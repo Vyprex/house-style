@@ -1,0 +1,90 @@
+> General migration onto this doc system. Handles any current setup — three docs,
+> six, or partial. Open Claude Code in the project, keep it in **plan mode** for the
+> first exchange, and paste this.
+
+---
+
+Migrate this project's documentation onto the doc system whose target shape is the
+templates in `C:\Coding\house-style\templates`: `CLAUDE.md`, `PROJECT_MANIFEST.md`,
+`README.md`, `STATUS.md` and `DEVELOPMENT.md` (plus `DEVELOPMENT.android.md`, a block
+pasted into DEVELOPMENT.md for an Android app).
+Plan first (**plan mode**): inventory and propose, then wait for my approval before
+changing anything. Lose nothing — above all no design-decision rationale.
+
+**The templates are the specification.** Read them. The target structure is *exactly*
+those — same sections, same order, same fixed lines (CLAUDE.md's Start-of-session block
+and its numbered standing rules, the documents table, the Commits section; the
+manifest's *What a source comment may say*, whose last clause names the working
+documents the rule reaches; README without a duplicated architecture "short version").
+Read structure from the files; do not hand-transcribe it from this prompt.
+
+**The system in one paragraph** (so this prompt stands alone). Five core docs. Standing
+docs — what the project *is*: `PROJECT_MANIFEST.md` (source of truth for structure,
+rules, decisions and environment), `README.md` (user-facing only), `CLAUDE.md` (thin
+agent rules, loaded every session), `DEVELOPMENT.md` (the machine, the build, test and
+run recipes, the traps that cost time, publishing). Moving doc — what's *happening*:
+`STATUS.md` (§ Now = current Round + handoff, § Next = upcoming Rounds, backlog and any
+build plan not yet built, § Done = completed Rounds, milestone-level). One home per
+concern — history is git's, structure is the manifest's. A section splits into its own
+file only when it outgrows its home: a decision needing history → `docs/decisions/`
+(ADRs); a *published* history → `CHANGELOG.md`. All of them are committed like the
+code: the working documents have a history too, and the manifest's comment philosophy
+therefore applies to every one of them.
+
+**Rules are fixed; only detection varies.** Given the same project state, produce the
+same result. The steps below are not a menu to reinterpret per project.
+
+**Step 1 — Inventory.** List every doc-like file in the repo (README, CLAUDE.md,
+PROJECT_MANIFEST.md, DEVELOPMENT.md wherever it lives, any CHANGELOG, docs/BACKLOG,
+ADRs, strays). Say which target doc each maps to and what content currently has no
+home. Report the current state before touching anything.
+
+**Step 2 — Conform each standing doc to its template (structure only; content kept).**
+For `PROJECT_MANIFEST.md`, `README.md`, `CLAUDE.md`: reshape the existing file so its
+sections and order match the template and it contains every section the template
+defines. Project-specific manifest sections go between Architecture rules and Design
+decisions. Carry all existing real content into the matching section, verbatim in
+meaning. Add the sections/lines the template has that the file lacks — in CLAUDE.md
+that includes every numbered standing rule, with the definition of done filled from
+this project's own build, test and run commands. Remove only the duplication the
+template removes (README's architecture "short version" that repeats the manifest).
+Never replace real content with template placeholder text. If some existing content
+fits no template section, keep it and flag it — do not delete. Do not change the
+commit format or any code.
+
+**Step 3 — Create or conform DEVELOPMENT.md** at the project root. Move into it the
+build, test, run and publishing recipes and every trap, from wherever they live now —
+the manifest's Build & run, `docs/DEVELOPMENT.md`, CLAUDE.md, a README. The manifest's
+Build & run keeps a short command list and the test story and points at
+DEVELOPMENT.md; CLAUDE.md's Build & run keeps the two or three commands and any
+"NEVER run" line.
+
+**Step 4 — Create STATUS.md and seed it from live state** (the one part templates
+cannot express — it depends on the repo, not on document shape):
+- **§ Now** — reconstruct the current Round/focus from the manifest's `State:` line,
+  the latest commits, and any existing "next steps" note. If nothing is in flight, say
+  so plainly — that is the correct content at migration time, not a gap.
+- **§ Next** — if `docs/BACKLOG.md` or a plan/spec document exists, move its
+  unbuilt items here, then delete it. Otherwise collect `TODO`/`FIXME` markers from
+  the code. If none, leave the header with an empty body — do not fabricate.
+- **§ Done** — one line noting pre-migration history lives in git log. If a
+  `CHANGELOG.md` exists AND is internal history, summarise its milestones here at Round
+  level, then delete it — UNLESS it is a published, user-facing changelog, in which
+  case leave it as a graduated `CHANGELOG.md` and have § Done point to it.
+
+**Step 5 — Reconcile the rest.**
+- ADRs (`docs/decisions/`): leave in place only if they can't be folded into the
+  manifest's Design decisions cleanly.
+- Any stray doc: map to its nearest target home, or flag it — never silently drop it.
+- Strip every HTML-comment guidance block and leftover `<placeholder>`; nothing
+  shipped mentions the template.
+
+**Step 6 — Commit.** One commit in this project's existing house style (no format
+change, no history rewrite, no branch). Subject in that voice, e.g.
+`Add STATUS and adopt the standing/moving doc system`. Body: prose naming what moved
+where and why, and any file folded-and-deleted.
+
+**Step 7 — Verify and report.** Diff the old docs against their new homes and report
+anything dropped. Confirm: the five core docs match the templates; STATUS exists with
+its three sections seeded; BACKLOG/CHANGELOG absorbed (deleted, or kept only as a
+justified graduated file); no real content lost. Show the summary before I merge.

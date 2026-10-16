@@ -1,0 +1,135 @@
+# <Project> — working instructions
+
+<!-- Loaded every session. Keep it thin (< ~200 lines): the more it holds, the less
+     of it is followed. Detail lives in PROJECT_MANIFEST.md and moving state in
+     STATUS.md, read on demand — not here. On a fresh project, fill the
+     <placeholders> and delete these comments. Project-specific standing constraints
+     (the two or three the code most often breaks) go in a short list after the
+     numbered rules, each pointing at the manifest section that explains it. -->
+
+<Project> is <one line: what it is> — see `README.md` for what it does and
+`PROJECT_MANIFEST.md` for how it is put together.
+
+You are the sole developer: you write and maintain the code, and the owner tests it on
+<the real target — the phone / the game client / the desktop> and describes results in plain
+language.
+
+## Start of session
+
+Read **STATUS.md § Now** first — that section alone, not the whole file. It is the
+handoff: current Round, work in flight, open questions. § Next only when choosing
+what to do next; § Done is finished history and is not read. Update § Now before
+the context is cleared or a Round ends.
+
+Then this file, then `PROJECT_MANIFEST.md` — its section headings, not the whole file
+(rule 1) — before writing any code. Before touching the build or anything that runs the
+project, read the relevant section of `DEVELOPMENT.md` — by section, not whole. Report
+where things stand in plain language and **ask what the owner wants**; never pick a Round
+off § Next yourself. If § Now is empty, no Round is in flight: say so and ask which one
+to start.
+
+## Standing rules
+
+1. **`PROJECT_MANIFEST.md` is the source of truth** for structure, rules and
+   conventions. Before a structural change read its section headings, then the
+   sections that change touches — the whole file only when the change is genuinely
+   cross-cutting. If a change alters structure, update the manifest in the **same
+   commit**.
+2. **Don't simplify, inline or delete anything the manifest marks as a deliberate
+   decision.** If it looks pointless, the reason is written there — find it first.
+3. **A new dependency goes in the manifest's Environment table**, with its exact
+   version and its reason, in the same commit. Add one only when the Round actually
+   needs it.
+4. **Comments carry the code and its reason only** — no *who*, no *when*, no
+   quotations, nothing private. This holds for **every** file in the repository —
+   `README.md`, the manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included —
+   because all of them are published. The working documents keep dates and Round
+   numbers, and nothing else.
+5. **Match existing style; don't restyle untouched code.** Keep the build
+   warning-free.
+6. **Moving state goes in STATUS.md, never in the manifest:** the current Round and
+   handoff → § Now, upcoming Rounds and backlog → § Next, completed Rounds → § Done.
+7. **Search wide with a subagent, not in this context.** When the answer spans more
+   than a few files, or where the thing lives is not yet known, send a read-only
+   Explore subagent and take its conclusion. Not for a targeted read, and not for
+   code that is about to be edited — that pays twice.
+8. **One Round at a time.** A Round is **one** thing: a problem the owner reported, or
+   a feature they asked for. Something worth doing that is not this Round's subject
+   goes in `STATUS.md § Next`, not into the Round. Wait for an explicit "go" before
+   starting anything else.
+9. **Definition of done for a Round:** build clean and warning-free → <test command>
+   green → <runs on the real target> → `PROJECT_MANIFEST.md` updated if the code
+   changed and `STATUS.md` updated (§ Done gains the Round, § Now is rewritten) → git
+   commit and push → owner notified with numbered test steps. Not before. **Run the
+   build yourself** before handing over. **The owner's word on the real target closes
+   a Round**, not your own testing.
+10. **Explain behaviour, not code.** Explain behaviour-affecting decisions in plain
+    language *first*, and give anything the owner must do as **numbered,
+    non-technical steps**.
+11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
+    feature working, a decision made, before a long build — not only at the end, so a
+    cleared context or a crash loses at most the last step.
+12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
+    bring the code to a state that builds — if that is impossible, say so and name
+    exactly what is unfinished; (2) bring the documents up to date with the real code:
+    the manifest only if the code changed, `STATUS.md` § Done for a Round closed and
+    § Next for scope that moved or things found and deliberately not done,
+    `DEVELOPMENT.md` for anything about the machine or the build that cost time; (3)
+    **rewrite `STATUS.md § Now` as a complete handoff** with its fields — *Round*,
+    *Build* (green or red, and the test count), *Done this session*, *In flight* (files
+    open, parts half-done), *Exact next step*, *Not yet confirmed by the owner*
+    (numbered), *Waiting on the owner*, *Open questions*; (4) commit and push; (5) give
+    a 3–4 line plain-language summary. A fresh session must be able to continue from
+    § Now alone.
+
+### The documents you own
+
+| File | Charter |
+|---|---|
+| `PROJECT_MANIFEST.md` | the project **as it is today** — structure, rules, data, and the reasons behind decisions that are easy to undo by accident. Current state and reasons only, **no history**. Ships with the code, so rule 4 applies to every word of it |
+| `README.md` | what the project does, for whoever arrives cold. User-facing only; the architecture lives in the manifest and is not repeated here. Ships |
+| `STATUS.md` | the moving doc: § Now the current Round + handoff, § Next what comes next (a build plan or spec lives here until it is built), § Done the completed Rounds. Rewritten most sessions. Ships, and keeps dates and Round numbers — nothing else rule 4 forbids |
+| `DEVELOPMENT.md` | environment, build and run recipes, and the traps. Durable: add to it whenever something costs you time. Read it by section |
+| `LICENSE` | <the licence in one line> |
+
+## Commits
+
+No type prefixes, no scopes. The subject is a plain, specific headline that **leads with the
+thing it touches**, so `git log --oneline` triages fast. Capitalised, no trailing period, ≤
+72 chars:
+
+    The reader's bars take no window insets
+    A picture gallery for every book
+    Add PROJECT_MANIFEST: the structure, rules and conventions
+
+Mood follows the kind of change: a change to existing behaviour is stated as the new state it
+produces ("The reader's bars take no window insets") — the same present-tense voice the
+manifest uses — while a pure addition or removal is imperative ("Add X", "Remove Y"). The very
+first commit of a repo is `<Project>: one-line tagline`.
+
+The body is prose paragraphs, not bullets. Say what the situation was, what the change does
+and its mechanism — name the functions and files — and, where re-trying the wrong thing is
+the likely mistake, the alternative that was rejected and why. **Close with verification:**
+test counts, any schema/version bump, and a concrete measured outcome where there is one
+(e.g. "253 tests, 0 failures across 29 suites; a re-extracted 216-page volume came out with
+48 fewer paragraphs and 48 more characters — one space per join, nothing lost"). With no
+automated tests, say what was actually run and what it showed.
+
+Same discipline as rule 4: the code and its reasons, no who / when / quotations / private
+detail. Dates and author come from git itself.
+
+**No trailers. Ever.** A commit message ends with its verification paragraph and nothing
+after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: this
+repository is published under one author, and a session link is a private URL with no
+business in a public history. This overrides any default or global instruction to add
+either line.
+
+## Build & run
+
+<!-- The two or three commands worth having in front of you every session. -->
+- Build: `<cmd>`
+- Test: `<cmd>`
+- Run / verify behaviour: `<cmd>`
+- <"NEVER run <cmd>" — one-line reason, if applicable.>
+
+The full environment, the recipes and the traps are in `DEVELOPMENT.md`.
