@@ -1,8 +1,9 @@
 # house-style
 
 The shared shape of the projects in `C:\Coding\Projects`: the working documents every project
-carries, and the two prompts that put a project into that shape. It holds no code and is not a
-project itself, so it has none of those documents of its own.
+carries, the spec a new project starts from, the prompts that put a project into that shape,
+and the lessons the projects have taught. It holds no project code and is not a project itself,
+so it has none of the working documents of its own.
 
 ---
 
@@ -13,25 +14,55 @@ mentions the template afterwards.
 
 | Template | What it becomes |
 |---|---|
-| `CLAUDE.md` | the working instructions loaded every session: start of session, the standing rules (Rounds, definition of done, checkpoints, wind-down), the documents table, the commit style, the two or three build commands |
+| `CLAUDE.md` | the working instructions loaded every session: start of session, the standing rules (Rounds, definition of done, checkpoints, wind-down), the project's constraints, the documents table, the commit style, the build, test and real-target lines |
 | `PROJECT_MANIFEST.md` | the source of truth for structure, rules, decisions and environment — the project as it is today, with the reasons |
 | `README.md` | what the project does, for whoever arrives cold; user-facing only |
 | `STATUS.md` | the moving doc: § Now the current Round and handoff, § Next the backlog and any build plan, § Done the completed Rounds |
 | `DEVELOPMENT.md` | the machine, the build, test and run recipes, the traps that cost time, publishing |
 | `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, looking at the phone, Room) |
+| `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
 The templates are platform-neutral; anything true of only one kind of project goes in a block
 like `DEVELOPMENT.android.md`, not into the templates themselves.
 
+## Shared and project-owned
+
+Most of a project's documents are its own and are meant to grow apart: the manifest, the
+README, STATUS, DEVELOPMENT, and in CLAUDE.md the opening paragraphs, *Project constraints*
+and *Build & run*.
+
+One part is **shared, word for word, in every project**: in `CLAUDE.md`, *Start of session*,
+*Standing rules* (rules 1–12 and the paragraph after them), *The documents you own* (apart
+from a LICENSE row) and *Commits*. It is never filled or reworded in a project — it refers to
+the project's values (the real target, the test command, the real-target check) instead of
+containing them, and anything a project needs beyond it goes under *Project constraints*.
+`bash check-shared.sh` compares every project's shared text with the template and shows any
+difference.
+
+A change to the shared text is made here and copied into every project in the same go, one
+commit per project (`COLLECT.md`, step 6), so the shared part never drifts. A change to any
+other template reaches new projects through `BOOTSTRAP.md`.
+
 ## Which prompt
 
-- **A new project** — paste [`BOOTSTRAP.md`](BOOTSTRAP.md) after the project description. It
-  copies the templates in, fills what the description already says, and makes the first commit.
-- **An existing project with other documents** — paste [`MIGRATE.md`](MIGRATE.md) in plan mode.
-  It maps what is there onto the templates without losing anything, and waits for approval.
+- **A spec for a new project** — paste [`WRITE_SPEC.md`](WRITE_SPEC.md) after a short
+  description of the project, or after "Revise `<spec>`". It interviews the owner, checks the
+  technical assumptions, writes the spec from `templates/SPEC.md` and reviews it.
+- **A new project** — paste [`BOOTSTRAP.md`](BOOTSTRAP.md) (or point the prompt at it) after
+  the project's name, licence and repository, with a `SPEC.md` in the folder or a description.
+  It copies the templates in, distributes the spec into them, and makes the first commit.
+- **An existing project with other documents** — paste [`MIGRATE.md`](MIGRATE.md) in plan
+  mode. It maps what is there onto the templates without losing anything, and waits for
+  approval.
+- **Collecting lessons** — paste [`COLLECT.md`](COLLECT.md) in a session here. It reads what the
+  projects did since the last collection, proposes what to lift, and carries the agreed
+  changes into every project.
 
 ## Changing the style
 
-A rule that grows useful in one project and makes sense everywhere is lifted into the templates,
-and the projects in `C:\Coding\Projects` are brought in line in a commit of their own. Commits
-here follow the same style the templates' `CLAUDE.md` describes.
+The style changes through [`LESSONS.md`](LESSONS.md): a candidate from a project's history (or
+added by hand) is decided — lifted into a template or a block, or rejected with its reason —
+and the decision stays recorded, so the same thing is not proposed twice. `WRITE_SPEC.md` and
+`BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done
+work since the last collection, so a new project starts from the current style. Commits here
+follow the same style the templates' `CLAUDE.md` describes.

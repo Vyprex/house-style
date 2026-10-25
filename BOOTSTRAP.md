@@ -1,46 +1,90 @@
-**Repository setup** Before implementation, copy CLAUDE.md, PROJECT_MANIFEST.md,
-README.md, STATUS.md and DEVELOPMENT.md from `C:\Coding\house-style\templates` into the
-repository — for an Android app, also paste the sections of `DEVELOPMENT.android.md`
-that apply into DEVELOPMENT.md — and apply the standard bootstrap procedure to those
-copies.
+> Setting up a new project. Start a session in the project's folder and paste — or point the
+> prompt at this file — after the project's name, licence and GitHub repository, and either a
+> project description or a `SPEC.md` in the folder (written with `WRITE_SPEC.md`).
 
-GitHub repository: <https://github.com/Vyprex/...>
+---
 
-1. From my project description above, fill what is already known: the project name
-   and one-line purpose; the manifest's Environment table (language, build tool,
-   pinned deps and why any is held back); and the build/run commands in CLAUDE.md, the
-   manifest's Build & run and DEVELOPMENT.md. Ask me only for facts you cannot infer
-   — licence, host/runtime versions, anything genuinely unknown. Don't guess.
+**Repository setup.** Before implementation, set up the repository from
+`C:\Coding\house-style\templates`, following `C:\Coding\house-style\BOOTSTRAP.md` exactly. The
+project's name, licence and GitHub repository are given in the prompt; ask for any of them that
+is missing.
 
-2. Leave Package tree and Architecture rules in the manifest mostly empty. They grow
-   as the code does — do not invent structure that does not exist yet. Rules and
-   decisions my description already fixes for all the code (principles, security,
-   key decisions with their reasons) go in Architecture rules and Design decisions
-   from the start.
+0. **The lesson check.** Run *The check* in `C:\Coding\house-style\LESSONS.md` and act on it
+   before anything else.
 
-3. Fill README.md from the same facts. Delete any section that does not apply
-   (Requirements, Network use, the unofficial disclaimer). Keep "How it is put
-   together" pointing at PROJECT_MANIFEST.md and DEVELOPMENT.md.
+1. **Copy the templates.** Copy CLAUDE.md, PROJECT_MANIFEST.md, README.md, STATUS.md and
+   DEVELOPMENT.md from the templates into the repository — for an Android app, also paste the
+   sections of `DEVELOPMENT.android.md` that apply into DEVELOPMENT.md. In CLAUDE.md the shared
+   text (see `C:\Coding\house-style\README.md`, *Shared and project-owned*) stays exactly as
+   the template has it: it is never filled, reworded or rewrapped. Only the project-owned parts
+   are filled.
 
-4. Create STATUS.md from the skeleton. § Now says no Round is in flight. § Next stays
-   empty unless my description brings a plan or a spec: then that plan is § Next,
-   worded as I gave it, and its open points are § Now's open questions. § Done stays
-   empty — git holds the first commit. Do not invent focus or tasks that don't exist.
+2. **Fill what is already known**, from the spec or the description: the project name and
+   one-line purpose; the real target in CLAUDE.md's opening paragraph; the manifest's
+   Environment table (language and build tool with the versions installed on this machine —
+   read them, do not guess; no library dependency yet, each one arrives with the Round that
+   needs it); the build, test and real-target lines in CLAUDE.md's *Build & run*, the
+   manifest's Build & run and DEVELOPMENT.md. A test command that does not exist yet is
+   written as "none yet — <the part that builds it>". Ask only for facts that cannot be read
+   or inferred.
 
-5. Fill DEVELOPMENT.md with what is known about the machine and the build; leave
-   *Traps that have cost time* as a bare heading.
+3. **With a spec: check it first.** Compare `SPEC.md` with `templates/SPEC.md`. Report any
+   core section that is missing, and any open point in its text that is not under Open
+   Questions; ask the owner how to proceed before distributing.
 
-6. In all five files, strip every HTML-comment guidance block and every leftover
-   <placeholder> once the real content is in. Nothing shipped should mention the
-   template. A recipe's own arguments (`<device>`, `<ip:port>`) are not placeholders.
+4. **With a spec: distribute it — do not copy it.** Every section of `SPEC.md` goes where the
+   destination table at the top of `templates/SPEC.md` says. In particular:
+   - Principles, Invariants, Extensibility and the Interface's rules for every Round become
+     the manifest's **Architecture rules**; Key Decisions its **Design decisions**, each with
+     its rationale; Non-Goals a project section `## Non-goals`; Known Platform Limits a project
+     section of that name. The two or three invariants the code is most likely to break also
+     go into CLAUDE.md's **Project constraints**, each pointing at its manifest section.
+   - **The manifest and README describe only what exists.** Behaviour not yet built lives in
+     STATUS.md § Next and moves into the manifest in the commit of the Round that builds it.
+     README's *What it does* is one short paragraph on what the project is for and that it is
+     not usable yet. Package tree stays empty.
+   - **STATUS.md § Next** holds the Build Order, one entry per part, nearest first. Each entry
+     carries the spec text of the sections that part builds — complete, with every reason —
+     and the owner's check for it. Failure Behavior rows go with the part that builds them.
+   - **STATUS.md § Now:** no Round in flight; the spec's Open Questions are its open
+     questions, each with the part that needs it.
+   - Never: CLAUDE.md's *Build & run* "NEVER" lines, and DEVELOPMENT.md.
 
-7. Add a LICENSE that matches the README's licence statement and a .gitignore for the
-   toolchain.
+   **Plan first:** before writing any document, show the owner where each section of the
+   spec goes and wait for approval.
 
-8. Initialise the repo and make the first commit in the house style: subject
-   `<Project>: <one-line tagline>`, body a short prose summary of what the project is
-   and how it is put together, closing with what was verified.
+5. **Without a spec**, from the description alone: leave Package tree and Architecture rules
+   mostly empty — they grow as the code does; do not invent structure. Rules and decisions the
+   description already fixes for all the code (principles, security, key decisions with their
+   reasons) go in Architecture rules and Design decisions from the start. § Next stays empty
+   unless the description brings a plan, which is then § Next as given, its open points in
+   § Now. Do not invent focus or tasks.
 
-From here on, follow CLAUDE.md — it carries the standing rules and the commit style,
-and it loads every session, so this bootstrap block is never needed again for this
-project.
+6. **The rest of the documents.** README.md from the same facts: delete any section that does
+   not apply (Requirements, Network use, the unofficial disclaimer), keep "How it is put
+   together" pointing at PROJECT_MANIFEST.md and DEVELOPMENT.md. DEVELOPMENT.md with what is
+   known about the machine and the build; *Traps that have cost time* as a bare heading.
+   STATUS.md § Done stays empty — git holds the first commit.
+
+7. **Strip the template.** In all five files, remove every HTML-comment guidance block and
+   every leftover <placeholder>. Nothing shipped mentions the template. A recipe's own
+   arguments (`<device>`, `<ip:port>`) are not placeholders.
+
+8. **With a spec: lose nothing.** Compare `SPEC.md` with the documents section by section and
+   report anything dropped or changed in meaning; above all no rationale may be lost. When
+   nothing is missing, delete `SPEC.md`: from now on the documents are the only source of
+   truth.
+
+9. **Licence and ignores.** Add a LICENSE that matches the README's licence statement and a
+   .gitignore for the toolchain (and for any local folder the spec keeps out of the
+   repository).
+
+10. **First commit.** Initialise the repository and make the first commit in the house style:
+    subject `<Project>: <one-line tagline>`, body a short prose summary of what the project is
+    and how it is put together, closing with what was verified. Push it to the given
+    repository.
+
+No application code in this session. From here on, follow CLAUDE.md — it carries the standing
+rules and the commit style and loads every session, so this file is never needed again for the
+project. End with CLAUDE.md's start-of-session report: where things stand, and which Round the
+owner wants to start.

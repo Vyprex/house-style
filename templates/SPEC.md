@@ -1,0 +1,174 @@
+# SPEC: <Working title>
+
+<!--
+  What this file is: the specification a new project is built from. It is written before
+  the repository exists (WRITE_SPEC.md), and BOOTSTRAP.md distributes it into the five
+  working documents and then deletes it. Every core section below therefore corresponds to
+  exactly one destination — keep the sections, their names and their order, so the
+  distribution needs no mapping of its own:
+
+  | Section                 | Goes to                                                        |
+  |-------------------------|----------------------------------------------------------------|
+  | 1 Purpose               | README: the one-line description and the scope note            |
+  | 1 Principles            | manifest Architecture rules                                    |
+  | 2 Key Decisions         | manifest Design decisions; stack rows also the Environment table |
+  | 3 Invariants            | manifest Architecture rules; the most easily broken also       |
+  |                         | CLAUDE.md Project constraints                                  |
+  | Domain sections         | STATUS.md § Next, under the Build Order part that builds them  |
+  | Failure Behavior        | STATUS.md § Next, with the part that builds each row           |
+  | Known Platform Limits   | manifest, a project section of the same name                   |
+  | Interface (optional)    | its Rules for every Round → Architecture rules and CLAUDE.md   |
+  |                         | Project constraints; the concept and the kit → STATUS.md      |
+  |                         | § Next with their Build Order parts                            |
+  | Extensibility           | manifest Architecture rules                                    |
+  | Non-Goals               | manifest, a project section `## Non-goals`                     |
+  | Build Order             | STATUS.md § Next, one entry per part                           |
+  | Open Questions          | STATUS.md § Now, Open questions                                |
+  | Never                   | CLAUDE.md Build & run "NEVER" lines and DEVELOPMENT.md         |
+
+  Writing rules — the spec is read by an agent that implements it literally:
+  - Every decision carries its reason; a rejected alternative is named with why it lost.
+    The reason is what keeps a later session from "simplifying" the decision away.
+  - A number is either a limit (the code must hold it) or a goal (measured and reported).
+    Say which. A goal nobody has measured is a goal.
+  - Features that touch the same thing get a precedence rule (what wins when both apply).
+    An agent fills a missing one with a guess and does not say so.
+  - A rule must be right when taken literally. "Identified by X" is implemented as exactly
+    X; name the cases where X breaks.
+  - Anything not yet known is an Open Question with the part that needs the answer — never
+    a guess written as fact. Platform claims (an API exists, a limit holds) are verified
+    before they are written, or listed as open.
+  - Behaviour, not implementation: what happens and why, not which function does it. The
+    stack is a Key Decision; libraries are chosen by the Round that needs them.
+  - Nothing personal: the spec ends up in published documents. "The owner", never a name;
+    no own devices, accounts, paths or content. The owner's setup, where it matters, is
+    stated as a kind ("a Bluetooth headset"), not a product.
+
+  Status and version are drafting aids only; the documents made from the spec carry none.
+-->
+
+> Status: Draft v<0.1>
+> <One line: what this document fixes and what it leaves to the project.>
+
+---
+
+## 1. Purpose
+
+<!-- What the project is, for whom, and the problem it solves — a short paragraph. Then the
+     scope boundary worth stating up front (e.g. "everything is local"). -->
+
+### Principles
+
+<!-- The few product-level rules everything else follows, each a line. Example:
+- Free, no accounts, no telemetry, fully offline. -->
+
+- <principle>
+
+## 2. Key Decisions
+
+<!-- One row per decision that shapes the whole project: platform, stack, the big
+     architectural choices, and what was deliberately not chosen. Example row:
+| Output via a virtual cable instead of a custom driver | A virtual device needs a Microsoft-signed kernel driver; the obstacle is organizational. The output is abstracted so a driver can replace it later. | -->
+
+| Decision | Rationale |
+|---|---|
+| <decision> | <why — and the alternative it beat> |
+
+## 3. Invariants
+
+<!-- Rules every part of the code must keep, whatever is being built — each with its reason.
+     These become Architecture rules from the first commit. Example:
+- **Mute is never lifted by an error, a crash or a restart.** Mute is a promise; a wrong
+  guess must fail toward silence. -->
+
+- **<rule>.** <reason>
+
+<!-- ======================================================================================
+     DOMAIN SECTIONS GO HERE, numbered from 4: one section per area of behaviour, in the order
+     a reader needs them. Shapes that have worked:
+       - per component: **Job**, **Benefit**, **Defaults**, **Must not** (what it must never
+         do — the line an agent most needs)
+       - a decision table: Situation | Behaviour | Rationale
+       - "Why this order" / "Why this way" lists right after a structure
+       - a Precedence subsection where several features act on the same thing
+     ====================================================================================== -->
+
+## <N>. Failure Behavior
+
+<!-- What happens when things go wrong, and why that and not something else. Example row:
+| Processing fails (a model does not load) | Pass the raw signal, prominent notification | Bad sound beats becoming silent without noticing | -->
+
+| Situation | Behavior | Rationale |
+|---|---|---|
+| <situation> | <behavior> | <why> |
+
+## <N>. Known Platform Limits
+
+<!-- What the platform does not allow, stated as expected behaviour rather than a defect, so
+     no Round tries to fix it. Example: "Overlays cannot appear over exclusive-fullscreen
+     games; the change itself still applies." -->
+
+- <limit — and what the project does instead>
+
+## <N>. Interface
+
+<!-- Only for a project with screens; delete otherwise. Fixed content — adapt the list of
+     screens and the realistic data, keep the three parts:
+
+### The concept
+Before any interface is built, a clickable prototype covers the whole app: <every screen,
+dialog, notification, overlay>. It uses invented data in realistic amounts (<the large and
+awkward cases: many entries, long names, several at once>). It is agreed with the owner screen
+by screen, and the agreed prototype is the specification the interface Rounds build. It is
+built in the interface's own technology where that is possible, so its parts carry over.
+
+### The screen kit
+Built from the agreed prototype before the first real screen: the design tokens and the
+components. It is the only place styling lives.
+
+### Rules for every Round
+- Every screen is assembled from the kit, never given its own way of showing or editing.
+- What the kit lacks is added to the kit first, as a reusable part, then used.
+- A screen is done when it matches the agreed prototype; nothing ships as "good enough".
+- A change to a screen — including one real data forces — is made in the prototype first.
+
+Reason, to keep with it: screens built each as the smallest thing that shows their feature
+end up with as many ways of editing as features, and get rebuilt in a clean-up at the end. -->
+
+## <N>. Extensibility
+
+<!-- What must stay easy to add or replace, and the structural rule that keeps it easy. -->
+
+- <what — and the rule that keeps it open>
+
+## <N>. Non-Goals
+
+- <non-goal — with a reason where it is not obvious>
+
+## <N>. Build Order
+
+<!-- Round-sized parts, nearest first. Each: what is built, and what the owner checks on the
+     real target afterwards. The first part that produces code also produces the way it is
+     tested (the test command rule 9 refers to). A project with an Interface starts with the
+     concept. Example:
+2. **Offline harness and the simple modules.** A command-line tool that runs a file through
+   the chain and reports … The harness is the test command from here on.
+   *Owner checks:* processed files sound as described. -->
+
+1. **<part>.** <what is built>
+   *Owner checks:* <behaviour on the real target>
+
+## <N>. Open Questions
+
+<!-- Numbered, each with the Build Order part that needs the answer and who answers it when
+     it is the owner. -->
+
+1. <question> (part <n>)
+
+## <N>. Never
+
+<!-- What a development session must never do on this machine or the real target, each with
+     its reason. Example: "Never uninstall the app or clear its data: the data exists only on
+     the device." -->
+
+- <never — and why>

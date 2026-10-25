@@ -44,9 +44,12 @@ For `PROJECT_MANIFEST.md`, `README.md`, `CLAUDE.md`: reshape the existing file s
 sections and order match the template and it contains every section the template
 defines. Project-specific manifest sections go between Architecture rules and Design
 decisions. Carry all existing real content into the matching section, verbatim in
-meaning. Add the sections/lines the template has that the file lacks — in CLAUDE.md
-that includes every numbered standing rule, with the definition of done filled from
-this project's own build, test and run commands. Remove only the duplication the
+meaning. Add the sections/lines the template has that the file lacks. **CLAUDE.md's shared
+text** (house-style `README.md`, *Shared and project-owned*) is copied from the template
+word for word — never filled, reworded or rewrapped; anything the project had added to a
+shared rule moves, meaning intact, under *Project constraints*, and the project's build,
+test and real-target values go into *Build & run*, where rule 9 refers to them. Afterwards
+`bash C:\Coding\house-style\check-shared.sh` must show the project "in sync". Remove only the duplication the
 template removes (README's architecture "short version" that repeats the manifest).
 Never replace real content with template placeholder text. If some existing content
 fits no template section, keep it and flag it — do not delete. Do not change the
