@@ -75,11 +75,14 @@ machine or a network:
 
 ```
 git diff --cached --name-only | tr '\n' '\0' | xargs -0 \
-    grep -n -i -E "@gmail|C:\\\\|192\.168"
+    grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\]|192\.168"
 ```
 
-The copyright holder's name in `LICENSE` and `README.md` is expected. **Match any `C:\`, not
-only `C:\Users`**: a narrower pattern once let a path through.
+The copyright holder's name in `LICENSE` and `README.md` is expected. **Match any drive, not
+only `C:\Users`**: a narrower pattern once let a path through. The backslash is written `[\]`,
+never doubled: a command typed into a Bash tool arrives with every doubled backslash halved, and
+the doubled pattern then matched no path at all — which let a path off this machine through once
+more.
 
 Every commit message passes the commit-msg hook in `.githooks/` (the rules are in
 `CLAUDE.md`, *Commits*). A fresh clone turns it on once with

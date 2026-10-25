@@ -22,6 +22,9 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
   changed. Read the file as bytes and write back the line endings it had.
 - **A long quoted here-doc chokes on apostrophes and backticks** in code or Markdown. Write
   the text with the Write tool into the scratchpad and use the file.
+- **A command typed into a Bash tool arrives with every doubled backslash halved**:
+  `printf '%s\n' 'a\\b'` prints `a\b`. A pattern that needs a backslash writes it as `[\]`;
+  anything longer goes into a file the command reads.
 - **Git Bash rewrites any argument that looks like a Unix path** — `/sdcard/x` reaches the
   program as a path under the Git install. `export MSYS_NO_PATHCONV=1` stops it, and then a
   local path has to be given in Windows form, drive letter and backslashes.

@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-10-25 — the carry into the projects is in progress; the time is set when it is done.
+**Last collected:** 2026-10-25 22:55
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
@@ -70,7 +70,8 @@ None.
   (`COLLECT.md`, *Apply*).
 
 The first collection read every project's whole history (2026-10-25). The projects keep being
-worked on, so what would help them is carried into them as well as into the templates.
+worked on, so what would help them is carried into them as well as into the templates. Every
+carry below is done: all seven projects are in sync and pushed, none skipped.
 
 - **2026-10-25 — Measure; don't guess.** From four projects: a stale position dot fixed three
   times on guesses before a timed log found the cause; camera limits built three ways and
@@ -163,6 +164,15 @@ worked on, so what would help them is carried into them as well as into the temp
   number had to be rewritten when a manifest was reshaped. **Lifted** into
   `templates/PROJECT_MANIFEST.md`. New projects only: the one project that numbered its
   sections has already renamed every reference.
+- **2026-10-25 — The pre-push search catches every drive, typed or not.** Found while carrying
+  this collection: a command typed into a Bash tool arrives with every doubled backslash halved,
+  so the documented search (`C:\\\\`) matched no drive path whenever a session ran it, and named
+  only one drive besides; one project's own pattern was broken too (`C:\|`). A scan of every
+  tracked file with the pattern read from a file found two paths off this machine published in
+  the documents, one of them on another drive. **Lifted** into *Publishing* of
+  `templates/DEVELOPMENT.md` (the backslash as `[\]`, any drive letter not after another letter,
+  so a registry path is no hit) and the Windows block. Carried into all projects; both paths are
+  gone from the documents but remain in those projects' git history.
 - **2026-10-25 — A collection carries into the existing projects.** The projects keep being
   maintained, so a lesson carried only into new ones would miss the projects that taught it.
   **Lifted** into `COLLECT.md` (steps 4 to 6) and `README.md`.
