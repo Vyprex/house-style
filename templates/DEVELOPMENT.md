@@ -7,11 +7,12 @@
   costs you time. It is published with the code, so the manifest's comment rule applies
   (no who, no when, nothing private).
 
-  On a fresh project keep the four sections below and fill only what is already known;
-  delete a section that does not apply, and leave nothing but real content. Project-type
-  sections are added as the project needs them: for an Android app, paste from
-  DEVELOPMENT.android.md; for anything else, write the section when the first trap earns it.
-  Strip every comment block and <placeholder> once the real content is in.
+  On a fresh project keep the sections below and fill only what is already known; delete a
+  section that does not apply, and leave nothing but real content. Blocks are pasted in
+  where they apply: DEVELOPMENT.windows.md into every project developed on this machine,
+  DEVELOPMENT.android.md into an Android app; for anything else, write the section when the
+  first trap earns it. Strip every comment block and <placeholder> once the real content is
+  in.
 -->
 
 ---
@@ -30,13 +31,31 @@
 
 ## Build and test
 
-<!-- The exact commands, what "green" means (test counts, zero warnings), where the artifact
-     lands, and any command that must NEVER be run with the reason. -->
+<!-- The exact commands, what "green" means (every test passing, zero warnings — not a
+     count, which is stale by the next test), where the artifact lands, and any command
+     that must NEVER be run with the reason. -->
 
 ```
 <build command>
 <test command>
 ```
+
+## Testing practice
+
+<!-- For any project with a test command or a measuring tool; delete it for one with
+     neither. Add a project's own practice beneath these. -->
+
+- **A new test is seen to fail.** Plant the fault it guards against, watch the test catch
+  it, then take the fault out. A test that has never failed has not shown that it can.
+- **An instrument is checked before a plan rests on it.** A script, a simulator or a reading
+  of a log runs first on a case whose answer is known, and once on the clean tree, where it
+  must find nothing. A result that is missing means "did not run", never "passed".
+- **A test that builds its own input repeats its own mistakes.** A parser is checked against
+  data of the real shape; a chain is proven end to end in the conditions it really runs in,
+  not one half at a time with input written for it.
+- **An old failure is told from a new one on the commit before the change**: check it out in
+  a worktree on a short path (`git worktree add --detach <path> <commit>`) and run the same
+  check there. A failure there too predates the change.
 
 ## Traps that have cost time
 
@@ -61,3 +80,7 @@ git diff --cached --name-only | tr '\n' '\0' | xargs -0 \
 
 The copyright holder's name in `LICENSE` and `README.md` is expected. **Match any `C:\`, not
 only `C:\Users`**: a narrower pattern once let a path through.
+
+Every commit message passes the commit-msg hook in `.githooks/` (the rules are in
+`CLAUDE.md`, *Commits*). A fresh clone turns it on once with
+`git config core.hooksPath .githooks`.

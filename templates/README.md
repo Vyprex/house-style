@@ -70,7 +70,8 @@ should not be "simplified" away, and the rules the code depends on. Read it befo
 changing anything structural. [`DEVELOPMENT.md`](DEVELOPMENT.md) has the environment,
 the build and run recipes, and the traps.
 
-<!-- Test story, stated honestly. Example: "There are no automated tests.
+<!-- Test story, stated honestly: what the tests cover, never how many there are —
+     a count is stale by the next test. Example: "There are no automated tests.
      `<build>` verifies the project compiles and packages; it does not verify
      behaviour. Check <the risky part> with `<run command>`." -->
 

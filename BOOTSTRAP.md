@@ -13,8 +13,9 @@ is missing.
    before anything else.
 
 1. **Copy the templates.** Copy CLAUDE.md, PROJECT_MANIFEST.md, README.md, STATUS.md and
-   DEVELOPMENT.md from the templates into the repository — for an Android app, also paste the
-   sections of `DEVELOPMENT.android.md` that apply into DEVELOPMENT.md. In CLAUDE.md the shared
+   DEVELOPMENT.md from the templates into the repository. Paste `DEVELOPMENT.windows.md` into
+   DEVELOPMENT.md (every project is developed on this machine) and, for an Android app, the
+   sections of `DEVELOPMENT.android.md` that apply. In CLAUDE.md the shared
    text (see `C:\Coding\house-style\README.md`, *Shared and project-owned*) stays exactly as
    the template has it: it is never filled, reworded or rewrapped. Only the project-owned parts
    are filled.
@@ -49,6 +50,9 @@ is missing.
    - **STATUS.md § Now:** no Round in flight; the spec's Open Questions are its open
      questions, each with the part that needs it.
    - Never: CLAUDE.md's *Build & run* "NEVER" lines, and DEVELOPMENT.md.
+   - The Build Order's stand-ins (*Tried first on*) and its Test material: DEVELOPMENT.md —
+     the stand-ins as a section on trying a change away from the real target, the Test
+     material under *Testing practice*. A git-ignored folder it names goes into .gitignore.
 
    **Plan first:** before writing any document, show the owner where each section of the
    spec goes and wait for approval.
@@ -63,7 +67,8 @@ is missing.
 6. **The rest of the documents.** README.md from the same facts: delete any section that does
    not apply (Requirements, Network use, the unofficial disclaimer), keep "How it is put
    together" pointing at PROJECT_MANIFEST.md and DEVELOPMENT.md. DEVELOPMENT.md with what is
-   known about the machine and the build; *Traps that have cost time* as a bare heading.
+   known about the machine and the build; *Testing practice* kept when the project will have a
+   test command or a measuring tool; *Traps that have cost time* as a bare heading.
    STATUS.md § Done stays empty — git holds the first commit.
 
 7. **Strip the template.** In all five files, remove every HTML-comment guidance block and
@@ -75,14 +80,17 @@ is missing.
    nothing is missing, delete `SPEC.md`: from now on the documents are the only source of
    truth.
 
-9. **Licence and ignores.** Add a LICENSE that matches the README's licence statement and a
-   .gitignore for the toolchain (and for any local folder the spec keeps out of the
-   repository).
+9. **Licence, ignores and the commit hook.** Add a LICENSE that matches the README's licence
+   statement and a .gitignore for the toolchain (and for any local folder the spec keeps out
+   of the repository). Copy `templates/githooks/commit-msg` to `.githooks/commit-msg` and add
+   `.githooks/* text eol=lf` to `.gitattributes`.
 
-10. **First commit.** Initialise the repository and make the first commit in the house style:
-    subject `<Project>: <one-line tagline>`, body a short prose summary of what the project is
-    and how it is put together, closing with what was verified. Push it to the given
-    repository.
+10. **First commit.** Initialise the repository, run `git config core.hooksPath .githooks`, and
+    make the first commit in the house style: subject `<Project>: <one-line tagline>`, body a
+    short prose summary of what the project is and how it is put together, closing with what
+    was verified. The hook accepts it as written; never bypass it. Run
+    `bash C:\Coding\house-style\check-shared.sh` — the project shows "in sync" — and push to
+    the given repository.
 
 No application code in this session. From here on, follow CLAUDE.md — it carries the standing
 rules and the commit style and loads every session, so this file is never needed again for the

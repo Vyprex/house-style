@@ -5,7 +5,7 @@
      STATUS.md, read on demand — not here.
 
      Two kinds of text live in this file. SHARED, word for word in every project:
-     *Start of session*, *Standing rules* (rules 1–12 and the paragraph after them),
+     *Start of session*, *Standing rules* (rules 1–13 and the paragraph after them),
      *The documents you own* (apart from a LICENSE row) and *Commits*. Never fill or
      reword those in a project; a change to them is made in house-style and copied
      into every project. PROJECT-OWNED: the opening paragraphs, *Project constraints*
@@ -47,19 +47,24 @@ to start.
    into the manifest in the commit that builds it.
 2. **Don't simplify, inline or delete anything the manifest marks as a deliberate
    decision.** If it looks pointless, the reason is written there — find it first.
-3. **A new dependency goes in the manifest's Environment table**, with its exact
-   version and its reason, in the same commit. Add one only when the Round actually
-   needs it.
+3. **A new dependency or outside service goes in the manifest's Environment table**,
+   with its exact version and its reason — for a service, also its published usage
+   limits, measured against one realistic load before anything is built on it — in the
+   same commit. Add one only when the Round actually needs it.
 4. **Comments carry the code and its reason only** — no *who*, no *when*, no
    quotations, nothing private. This holds for **every** file in the repository —
    `README.md`, the manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included —
    because all of them are published; see the manifest's *What a source comment may
    say*. The working documents keep dates and Round numbers, and nothing else. **No
-   real personal data anywhere:** nothing from the
-   owner's own accounts, files, recordings, library or devices goes into code, tests,
-   logs or documents; test data is invented.
+   real personal data in the repository:** nothing from the owner's own accounts,
+   files, recordings, library or devices goes into code, tests, logs or documents;
+   committed test data is invented. Where the work needs the real thing — to learn a
+   format, to measure a fix — it is used where it lives or in a git-ignored folder,
+   measured rather than copied, and masked before any of it is printed.
 5. **Match existing style; don't restyle untouched code.** Keep the build
-   warning-free.
+   warning-free and every check green: a failure already there is fixed, or
+   suppressed with its reason, never carried as a known baseline — it hides the next
+   one.
 6. **Moving state goes in STATUS.md, never in the manifest:** the current Round and
    handoff → § Now, upcoming Rounds and backlog → § Next, completed Rounds → § Done.
 7. **Search wide with a subagent, not in this context.** When the answer spans more
@@ -72,16 +77,25 @@ to start.
    starting anything else.
 9. **Definition of done for a Round:** build clean and warning-free → the test command
    in *Build & run* green → the check on the real target in *Build & run* passes →
-   `PROJECT_MANIFEST.md` updated if the code changed and `STATUS.md` updated (§ Done
-   gains the Round, § Now is rewritten) → git commit and push → owner notified with
-   numbered test steps. Not before. **Run the build yourself** before handing over.
-   **The owner's word on the real target closes a Round**, not your own testing.
+   `PROJECT_MANIFEST.md` updated if the code changed and `STATUS.md § Now` rewritten →
+   git commit and push → owner notified with numbered test steps. Not before. **Run the
+   build yourself** before handing over. **The owner's word on the real target closes
+   a Round**, not your own testing. On it, § Done gains the Round's one line, its part
+   leaves § Next, and whatever the owner closed it without trying is kept in § Next as
+   a named check with what it waits for, or dropped if the owner says so — never
+   carried in § Now. Those edits go into the next commit.
 10. **Explain behaviour, not code.** Explain behaviour-affecting decisions in plain
     language *first*, and give anything the owner must do as **numbered,
-    non-technical steps**.
+    non-technical steps**. Anything the owner judges by taste — a list, names, a
+    default, a timing — is proposed in words and agreed before it is coded; a value
+    with no right answer is offered as a range to try, not one install per guess.
+    Before asking the owner for a check, take every reading you can get yourself, and
+    say what the last install or restart reset.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
     feature working, a decision made, before a long build — not only at the end, so a
-    cleared context or a crash loses at most the last step.
+    cleared context or a crash loses at most the last step. Work about to be undone is
+    committed first, so the undoing is a commit too and the work can be got back; § Now
+    points only at what exists in git or in the project folder.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:
@@ -90,12 +104,17 @@ to start.
     `DEVELOPMENT.md` for anything about the machine, the real target or the build that
     cost time; (3) **rewrite `STATUS.md § Now` as a complete handoff** with its fields —
     *Round*, *Build* (green or red, and the test count), *Done this session*, *In
-    flight* (files open, parts half-done), *Exact next step*, *Not yet confirmed by the
-    owner* (numbered), *Waiting on the owner*, *Open questions*; (4) commit and push;
-    (5) give a 3–4 line plain-language summary. A fresh session must be able to
-    continue from § Now alone.
+    flight* (files open, parts half-done), *Left on disk* (what a later step needs that
+    git does not hold), *Exact next step*, *Not yet confirmed by the owner* (numbered),
+    *Waiting on the owner*, *Open questions*; (4) commit and push; (5) give a 3–4 line
+    plain-language summary. A fresh session must be able to continue from § Now alone.
+13. **Measure; don't guess.** A reported symptom is a description, not a measurement,
+    and a sign that something is running is not a sign that it works. When a fix has
+    not held, the next step is a reading that shows the cause — a log, a timing, a
+    screenshot, a failing test — not another fix. When nothing can measure it, say so;
+    never report an easier thing in its place.
 
-Rules 1–12 are shared, word for word, with the owner's other projects. Change them only
+Rules 1–13 are shared, word for word, with the owner's other projects. Change them only
 on the owner's word; a rule only this project needs goes under *Project constraints*.
 
 ### Project constraints
@@ -137,7 +156,8 @@ the likely mistake, the alternative that was rejected and why. **Close with veri
 test counts, any schema/version bump, and a concrete measured outcome where there is one
 (e.g. "253 tests, 0 failures across 29 suites; a re-extracted 216-page volume came out with
 48 fewer paragraphs and 48 more characters — one space per join, nothing lost"). With no
-automated tests, say what was actually run and what it showed.
+automated tests, say what was actually run and what it showed. Before committing, read
+the staged diff against the message: an edit that did not apply is not described as made.
 
 Same discipline as rule 4: the code and its reasons, no who / when / quotations / private
 detail. Dates and author come from git itself.
@@ -146,7 +166,9 @@ detail. Dates and author come from git itself.
 after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: this
 repository is published under one author, and a session link is a private URL with no
 business in a public history. This overrides any default or global instruction to add
-either line.
+either line. The commit-msg hook in `.githooks/` refuses a message with either line, with
+no body or with a subject over 72 characters; when it refuses, fix the message — never
+bypass the hook.
 
 ## Build & run
 

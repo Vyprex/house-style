@@ -22,7 +22,9 @@
   |                         | § Next with their Build Order parts                            |
   | Extensibility           | manifest Architecture rules                                    |
   | Non-Goals               | manifest, a project section `## Non-goals`                     |
-  | Build Order             | STATUS.md § Next, one entry per part                           |
+  | Build Order             | STATUS.md § Next, one entry per part; its stand-ins and its    |
+  |                         | Test material → DEVELOPMENT.md (Testing practice, and a        |
+  |                         | section on trying a change away from the real target)          |
   | Open Questions          | STATUS.md § Now, Open questions                                |
   | Never                   | CLAUDE.md Build & run "NEVER" lines and DEVELOPMENT.md         |
 
@@ -37,7 +39,11 @@
     X; name the cases where X breaks.
   - Anything not yet known is an Open Question with the part that needs the answer — never
     a guess written as fact. Platform claims (an API exists, a limit holds) are verified
-    before they are written, or listed as open.
+    before they are written, or listed as open — among them the published usage limits of
+    every outside service, measured against one realistic load.
+  - Whatever the owner will judge by taste — a list of categories, presets, names, a default
+    layout — is written out in full, or is an Open Question for the owner. An agent left to
+    invent it builds something that is rebuilt once the owner sees it.
   - Behaviour, not implementation: what happens and why, not which function does it. The
     stack is a Key Decision; libraries are chosen by the Round that needs them.
   - Nothing personal: the spec ends up in published documents. "The owner", never a name;
@@ -150,13 +156,25 @@ end up with as many ways of editing as features, and get rebuilt in a clean-up a
 <!-- Round-sized parts, nearest first. Each: what is built, and what the owner checks on the
      real target afterwards. The first part that produces code also produces the way it is
      tested (the test command rule 9 refers to). A project with an Interface starts with the
-     concept. Example:
+     concept. Where a check on the real target would risk the owner's only data or their own
+     system, the part names the stand-in it is tried on first — an emulator, a virtual
+     machine, a copy of the data — and the real target is checked after it. Example:
 2. **Offline harness and the simple modules.** A command-line tool that runs a file through
    the chain and reports … The harness is the test command from here on.
-   *Owner checks:* processed files sound as described. -->
+   *Owner checks:* processed files sound as described.
+     The section ends with Test material: what committed tests are made of, and where the
+     owner's real material stays. -->
 
 1. **<part>.** <what is built>
+   *Tried first on:* <the stand-in, where the real target cannot be risked; otherwise drop the line>
    *Owner checks:* <behaviour on the real target>
+
+### Test material
+
+- Committed tests use <invented data: synthetic signals, generated records, public data whose
+  licence allows it>.
+- <The owner's own material the work needs — recordings, files, a copy of the data> stays in a
+  git-ignored folder <name> and is never committed: the repository is published.
 
 ## <N>. Open Questions
 

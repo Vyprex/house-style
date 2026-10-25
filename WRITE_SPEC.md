@@ -24,13 +24,19 @@ questions at a time, section by section in the template's order — purpose and 
 first, then the key decisions, then each area of behaviour, then failure behaviour, the
 interface if there is one, non-goals and the build order. Offer concrete options with a
 recommendation where one exists, and say what each choice costs. Ask about precedence wherever
-two features act on the same thing, and about every number: is it a limit or a goal? Continue
-until every section can be filled. Never invent an answer: what the owner leaves open becomes
+two features act on the same thing, and about every number: is it a limit or a goal? Whatever
+the owner will judge by taste — a list of categories, presets, names, a default layout — is
+asked for in full, or offered as a written proposal for the owner to correct, never left for
+the build to invent. Ask where each part is checked when the real target cannot be risked (the
+owner's only data, their own system), and what the tests may be made of. Continue until every
+section can be filled. Never invent an answer: what the owner leaves open becomes
 an Open Question. When revising, ask only about what is missing, contradictory or out of date.
 
 **Step 3 — Check what can be checked.** Verify the technical assumptions the spec rests on —
 that an interface or API exists and does what is assumed, platform limits, licences of
-anything to be used, realistic performance figures — by research, citing what settled each.
+anything to be used, realistic performance figures, and the published usage policy and quotas
+of every outside service, against one realistic load of what the project will ask of it — by
+research, citing what settled each.
 What cannot be settled goes into Open Questions with the Build Order part that needs it. Tell
 the owner plainly when an assumption turns out wrong, and ask before changing a decision
 because of it.
@@ -60,6 +66,10 @@ section and look for:
    published documents.
 8. **Scattered open points** — every "to be verified" in the text has an entry in Open
    Questions.
+9. **Taste left to the build** — a list, a set of presets, names or defaults the owner will
+   judge, mentioned but not written out.
+10. **Checks that risk the only copy** — a Build Order check on the real target that could
+    cost the owner's data or system, with no stand-in named.
 
 Fix what can be fixed without a decision. Bring the rest to the owner as numbered questions,
 each with a recommendation, and apply the answers.

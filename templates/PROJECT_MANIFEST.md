@@ -11,10 +11,12 @@
   SAME commit as any structural change. Read it before changing anything structural.
 
   Frame below is fixed. Fill the required sections; insert project-specific sections
-  only in the marked slot. Do not rename or reorder the required core.
+  only in the marked slot. Do not rename or reorder the required core. Cite a section
+  — here, in another document or in a source comment — by its name, never by a
+  number: numbers shift when a section is added.
 -->
 
-**State:** <one line — version, feature-completeness, test count if any, "build warning-free" if true.>
+**State:** <one line — version, feature-completeness, "build warning-free" if true. No figure that changes with ordinary work (test or line counts): the commits and STATUS § Now carry those.>
 
 ---
 
@@ -41,9 +43,10 @@ detail.
 
 ## Environment
 
-<!-- Tech stack & pinned versions. One row per dependency that matters. Note any
-     version that is deliberately held back and why. Record a new dependency HERE
-     the moment a change adds one. -->
+<!-- Tech stack & pinned versions. One row per dependency that matters, and one per
+     outside service the code talks to, with its published usage limits and the load
+     measured against them (rule 3). Note any version that is deliberately held back
+     and why. Record a new dependency HERE the moment a change adds one. -->
 
 | Piece | Version | Notes |
 |---|---|---|

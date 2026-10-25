@@ -19,7 +19,9 @@ mentions the template afterwards.
 | `README.md` | what the project does, for whoever arrives cold; user-facing only |
 | `STATUS.md` | the moving doc: § Now the current Round and handoff, § Next the backlog and any build plan, § Done the completed Rounds |
 | `DEVELOPMENT.md` | the machine, the build, test and run recipes, the traps that cost time, publishing |
-| `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, looking at the phone, Room) |
+| `DEVELOPMENT.windows.md` | not a file of its own: the section every project pastes into its DEVELOPMENT.md — the traps of this machine's shells |
+| `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, looking at the phone, the emulator first, Gradle, Room) |
+| `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
 The templates are platform-neutral; anything true of only one kind of project goes in a block
@@ -32,16 +34,17 @@ README, STATUS, DEVELOPMENT, and in CLAUDE.md the opening paragraphs, *Project c
 and *Build & run*.
 
 One part is **shared, word for word, in every project**: in `CLAUDE.md`, *Start of session*,
-*Standing rules* (rules 1–12 and the paragraph after them), *The documents you own* (apart
+*Standing rules* (rules 1–13 and the paragraph after them), *The documents you own* (apart
 from a LICENSE row) and *Commits*. It is never filled or reworded in a project — it refers to
 the project's values (the real target, the test command, the real-target check) instead of
 containing them, and anything a project needs beyond it goes under *Project constraints*.
-`bash check-shared.sh` compares every project's shared text with the template and shows any
-difference.
+The commit-msg hook is shared the same way. `bash check-shared.sh` compares every project's
+shared text and hook with the templates and shows any difference.
 
 A change to the shared text is made here and copied into every project in the same go, one
 commit per project (`COLLECT.md`, step 6), so the shared part never drifts. A change to any
-other template reaches new projects through `BOOTSTRAP.md`.
+other template reaches new projects through `BOOTSTRAP.md`, and the existing projects — which
+keep being worked on — wherever the collection decides they need it.
 
 ## Which prompt
 

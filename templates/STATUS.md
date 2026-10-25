@@ -9,10 +9,13 @@
   Now  — the current Round: what's being built, what's half-done, the exact next
          step, open questions. This is the session handoff — a fresh session reads
          it first, and it is rewritten at every checkpoint, before the context is
-         cleared and when a Round ends. A field with nothing to say is dropped.
+         cleared and when a Round ends. A field with nothing to say is dropped. It
+         holds only the Round in flight: when the owner closes a Round, what they
+         did not try moves to § Next (rule 9).
   Next — upcoming Rounds and the backlog, roughly ordered, nearest first.
-  Done — completed Rounds, newest first, one line each, milestone-level. NOT a commit
-         mirror — git is the commit-level history. Pre-STATUS history lives in git log.
+  Done — completed Rounds, newest first, one line each, milestone-level, written
+         when the owner closes the Round. NOT a commit mirror — git is the
+         commit-level history. Pre-STATUS history lives in git log.
 
   Standing truth — structure, rules, decisions — is in PROJECT_MANIFEST.md. This file
   is state, not truth.
@@ -24,8 +27,9 @@
 **Build:** <green or red, and the test count.>
 **Done this session:** <what landed.>
 **In flight:** <what's half-done; which files are open.>
+**Left on disk:** <what a later step needs that git does not hold — a recording, a pulled database, a build — and where it is.>
 **Exact next step:** <the one thing a fresh session does first.>
-**Not yet confirmed by the owner:** <numbered: changes the owner has not yet tried on the real target.>
+**Not yet confirmed by the owner:** <numbered: what of this Round the owner has not yet tried on the real target — and, beside an item confirmed only in part, what the confirmation did not show.>
 **Waiting on the owner:** <answers or checks only the owner can give.>
 **Open questions:** <decisions not yet made that block or shape the next step. Empty is fine.>
 
@@ -34,10 +38,13 @@
 ## Next
 
 <!-- Upcoming Rounds and backlog, nearest at top. Each: what, and why if not obvious.
-     Promote an item into § Now when it becomes the current Round. On a project built
-     from a plan or a spec, the plan lives here until it is built: when a Round builds a
-     part, its rules and decisions graduate into PROJECT_MANIFEST.md in the same commit
-     and the part leaves this section. -->
+     Only what the owner asked for or a Round found: an empty § Next beats an invented
+     one. Promote an item into § Now when it becomes the current Round. On a project built
+     from a plan or a spec, the plan lives here until it is built and changes only on the
+     owner's word: when a Round builds a part, its rules and decisions graduate into
+     PROJECT_MANIFEST.md in the same commit, and when the owner closes the Round the part
+     leaves this section — no "built, see § Done" stub stays behind. What a closed Round
+     left untried waits here as a named check: what to try, and what it waits for. -->
 
 - <upcoming Round or backlog item — and its point, if not obvious>
 - <item>

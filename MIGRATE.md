@@ -6,8 +6,9 @@
 
 Migrate this project's documentation onto the doc system whose target shape is the
 templates in `C:\Coding\house-style\templates`: `CLAUDE.md`, `PROJECT_MANIFEST.md`,
-`README.md`, `STATUS.md` and `DEVELOPMENT.md` (plus `DEVELOPMENT.android.md`, a block
-pasted into DEVELOPMENT.md for an Android app).
+`README.md`, `STATUS.md` and `DEVELOPMENT.md` (plus the blocks pasted into DEVELOPMENT.md:
+`DEVELOPMENT.windows.md` for every project on this machine, `DEVELOPMENT.android.md` for an
+Android app), and the commit-msg hook `templates/githooks/commit-msg`.
 Plan first (**plan mode**): inventory and propose, then wait for my approval before
 changing anything. Lose nothing — above all no design-decision rationale.
 
@@ -49,7 +50,8 @@ text** (house-style `README.md`, *Shared and project-owned*) is copied from the 
 word for word — never filled, reworded or rewrapped; anything the project had added to a
 shared rule moves, meaning intact, under *Project constraints*, and the project's build,
 test and real-target values go into *Build & run*, where rule 9 refers to them. Afterwards
-`bash C:\Coding\house-style\check-shared.sh` must show the project "in sync". Remove only the duplication the
+`bash C:\Coding\house-style\check-shared.sh` must show no difference in the shared text
+(it shows "in sync" once Step 6 has installed the hook). Remove only the duplication the
 template removes (README's architecture "short version" that repeats the manifest).
 Never replace real content with template placeholder text. If some existing content
 fits no template section, keep it and flag it — do not delete. Do not change the
@@ -60,7 +62,8 @@ build, test, run and publishing recipes and every trap, from wherever they live 
 the manifest's Build & run, `docs/DEVELOPMENT.md`, CLAUDE.md, a README. The manifest's
 Build & run keeps a short command list and the test story and points at
 DEVELOPMENT.md; CLAUDE.md's Build & run keeps the two or three commands and any
-"NEVER run" line.
+"NEVER run" line. Paste in the blocks that apply, leaving out what the project already
+says, and keep *Testing practice* when the project has a test command or a measuring tool.
 
 **Step 4 — Create STATUS.md and seed it from live state** (the one part templates
 cannot express — it depends on the repo, not on document shape):
@@ -82,7 +85,9 @@ cannot express — it depends on the repo, not on document shape):
 - Strip every HTML-comment guidance block and leftover `<placeholder>`; nothing
   shipped mentions the template.
 
-**Step 6 — Commit.** One commit in this project's existing house style (no format
+**Step 6 — Commit.** Install the commit hook first: copy `templates/githooks/commit-msg`
+to `.githooks/commit-msg`, add `.githooks/* text eol=lf` to `.gitattributes`, and run
+`git config core.hooksPath .githooks`. Then one commit in this project's existing house style (no format
 change, no history rewrite, no branch). Subject in that voice, e.g.
 `Add STATUS and adopt the standing/moving doc system`. Body: prose naming what moved
 where and why, and any file folded-and-deleted.

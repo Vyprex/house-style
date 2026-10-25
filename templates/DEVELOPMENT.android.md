@@ -100,7 +100,12 @@ A reported symptom is a description, not a measurement.
 - `adb -s <device> shell uiautomator dump /sdcard/ui.xml`, then read it with
   `exec-out cat /sdcard/ui.xml`, finds a control by its text. Tap the middle of what the dump says,
   never a remembered coordinate. **A dump taken while the screen is off is the lock screen's**, not the
-  app's — wake the phone first (`input keyevent 224`).
+  app's — wake the phone first (`input keyevent 224`). **A dump holds everything on screen, typed
+  fields included**; only password fields come out masked. Replace the text before printing it
+  (`sed -E 's/text="[^"]+"/text=<filled>/'`) wherever the screen can show the user's own data.
+- **A gesture sent blind lands in whatever is in front.** Between gestures check
+  `dumpsys activity activities | grep topResumedActivity` and look at a screenshot; when two
+  gestures in a row change nothing, stop and ask the user to do it by hand.
 - `adb -s <device> logcat -d -s <tag>` for what the app printed. To check a launch for crashes, grep
   `FATAL`, **not** `AndroidRuntime`: `monkey`, the launcher used from the shell, prints its own
   `AndroidRuntime` lines on every run, and they look like a crash. `pidof <package>` a few seconds
@@ -111,6 +116,34 @@ A reported symptom is a description, not a measurement.
   path.
 - **Granting a permission from the shell to test the granted path is fine, but revoke it after**
   (`pm grant` / `pm revoke`), so the next person to open the app sees the real permission prompt.
+- **Reinstalling restarts the app and empties every field.** Before asking the user to tap
+  something, say which fields to fill in again.
+
+## Trying a change away from the phone
+
+The phone holds the only copy of the user's data, so anything that can be tried elsewhere is
+tried elsewhere first.
+
+- **A first check on the emulator is cheap and safe.** `installDebug` or `adb install -r` to
+  `emulator-5554` touches none of the user's data. Start it with `emulator -avd <name>` from the
+  SDK's `emulator` folder and wait for `getprop sys.boot_completed` to print 1. With the phone on
+  wireless adb as well, every command names `-s emulator-5554`: one without a serial can reach the
+  phone.
+- **A schema migration runs on the emulator before the phone.** Build the last released commit in
+  a worktree, install it on the emulator and open it, then `adb install -r` the new build over it
+  and open it again.
+- **A cold-booted emulator sits on its own lock screen**, and an app launched then never gets the
+  focus: the dump comes back empty and a screenshot is black. Wake and unlock it first
+  (`input keyevent 224`, `wm dismiss-keyguard`); `svc power stayon true` keeps it awake. Started
+  with `-no-snapshot-save`, the next boot loses everything installed since.
+
+## Gradle
+
+- **Gradle can miss a file change made from outside the IDE**: a task reports UP-TO-DATE with
+  edited sources on disk. `--rerun-tasks` settles it either way.
+- **`assembleDebug` runs only `lintVitalDebug`, which checks fatal issues alone**: a real
+  `MissingPermission` error can sit in the tree unseen. Run `.\gradlew.bat lintDebug` after adding
+  any call a runtime permission guards; its errors are fixed, not carried (rule 5).
 
 ## The database (Room)
 

@@ -1,0 +1,41 @@
+<!--
+  BLOCK for DEVELOPMENT.md — every project developed on this Windows machine. Not a project
+  file: paste the section below into the project's DEVELOPMENT.md (after "The machine",
+  before "Traps that have cost time"), leave out a line the project cannot meet, and do not
+  copy this comment. Every line here cost time in more than one project.
+-->
+
+## The shells on this machine
+
+Two shells, each for what it does well: **Git Bash** for pipelines, here-docs, anything that
+handles binary output, and the commands in these documents written in POSIX form;
+**PowerShell 5.1** for the registry and Windows cmdlets. Git checks text files out with CRLF
+endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.githooks/` at LF.
+
+- **A `.ps1` does not run directly**: the execution policy is `Restricted`. Run it as
+  `powershell -ExecutionPolicy Bypass -File <script>`, or through a `.cmd` shim.
+- **PowerShell 5.1 writes a byte-order mark** with `Set-Content -Encoding utf8` and
+  `Out-File`, and its `>` re-encodes whatever passes through it, so binary output (a
+  screenshot, a database pulled off a device) comes out corrupt. Edit files with the editor
+  tools; take binary output in Git Bash.
+- **A script that writes `\n` turns a whole CRLF file into LF**, and the diff shows every line
+  changed. Read the file as bytes and write back the line endings it had.
+- **A long quoted here-doc chokes on apostrophes and backticks** in code or Markdown. Write
+  the text with the Write tool into the scratchpad and use the file.
+- **Git Bash rewrites any argument that looks like a Unix path** — `/sdcard/x` reaches the
+  program as a path under the Git install. `export MSYS_NO_PATHCONV=1` stops it, and then a
+  local path has to be given in Windows form, drive letter and backslashes.
+- **Python dies with `UnicodeEncodeError: 'charmap' codec` when its output is piped or
+  redirected**, and it looks like the script failing part-way. Set `PYTHONIOENCODING=utf-8`.
+- **Python starts a `.bat` or `.cmd` only through the shell**:
+  `subprocess.run("gradlew.bat …", shell=True)`. The list form fails with `'.' is not
+  recognized` or `WinError 2`.
+- **A command keeps running when the tool call that started it times out**; its output goes
+  to the task's output file. Read that instead of starting it again, which only queues behind
+  the first (a Gradle build waits on its lock).
+- **Finding where a tool is installed costs minutes if you guess.** Ask the registry rather
+  than searching the disk:
+  `Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object DisplayName -like "<name>*" | Select-Object DisplayName, InstallLocation, DisplayIcon`.
+- **A worktree inside the scratchpad cannot be removed by git** once a build has nested deep
+  in it (`Filename too long`). Put a worktree on a short path; to clear one that is stuck,
+  `rm -rf <path>` from Git Bash, then `git worktree prune`.

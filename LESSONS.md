@@ -1,10 +1,10 @@
 # Lessons
 
-**Last collected:** never — the first collection reads every project's whole history.
+**Last collected:** 2026-10-25 — the carry into the projects is in progress; the time is set when it is done.
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
-`STATUS.md § Done` since the date above; the owner may also add one by hand under *Open*. Every
+`STATUS.md § Done` since the date and time above; the owner may also add one by hand under *Open*. Every
 candidate ends up under *Decided*: lifted (and where to), or rejected (and why), so a later
 collection does not propose it again.
 
@@ -25,8 +25,7 @@ A lesson is lifted only when all three hold:
 
 1. Read **Last collected** above.
 2. For every folder in `C:\Coding\Projects` that is a git repository, count its commits since
-   that date (`git -C <folder> log --oneline --since=<date>`; every commit when it says
-   *never*).
+   that date and time (`git -C <folder> log --oneline --since="<date> <time>"`).
 3. If every count is zero, say nothing and continue.
 4. Otherwise stop and tell the owner, in one short list, how many commits each project has
    since the last collection, and ask: **collect first** (a separate session in
@@ -69,3 +68,113 @@ None.
   of containing them, project additions live under *Project constraints*, `check-shared.sh`
   shows any difference, and a change is copied into every project when it is made
   (`COLLECT.md`, *Apply*).
+
+The first collection read every project's whole history (2026-10-25). The projects keep being
+worked on, so what would help them is carried into them as well as into the templates.
+
+- **2026-10-25 — Measure; don't guess.** From four projects: a stale position dot fixed three
+  times on guesses before a timed log found the cause; camera limits built three ways and
+  removed, none checkable before the owner saw it; a four-stage plan built on readings of an
+  instrument nobody had checked; a rule written because "every obvious signal here lies". The
+  Android block already said a symptom is not a measurement, and it was broken anyway, so it
+  belongs in the rules read every session. **Lifted** as shared rule 13. Carried into all
+  projects.
+- **2026-10-25 — A Round closes on the owner's word, and only then reaches § Done.** Rule 9
+  had § Done gain a Round before the handover and also said the owner's word closes it. Three
+  projects show the result: a run of commits that only call a Round closed (one of them undoing
+  a premature close), lists of untried checks carried in § Now for weeks, a Round left open
+  while forty others ran, and "built, see § Done" stubs and a built plan left in § Next.
+  **Lifted** as the rewritten shared rule 9 (§ Now rewritten at the handover; on the owner's
+  word § Done gains its line, the part leaves § Next, untried items wait in § Next as named
+  checks or are dropped on the owner's word) and into `templates/STATUS.md`, whose *Not yet
+  confirmed* field also says what a partial confirmation did not show. Carried into all
+  projects; the untried lists in two projects' § Now moved to § Next, and one project's § Next
+  lost its built stubs, its built plan checked against the manifest first.
+- **2026-10-25 — Real data is used where it lives, never kept.** Rule 4 forbade the owner's
+  recordings in tests outright, while one spec needs the owner's voice to tune against and
+  another project works on the owner's own PC; the projects that met it measured real entries
+  without keeping them, masked a screen dump before printing it, and kept recordings in a
+  git-ignored folder. **Lifted** as the rewritten end of shared rule 4, the *Test material*
+  part of `templates/SPEC.md`'s Build Order, and the dump masking in the Android block. Carried
+  into all projects.
+- **2026-10-25 — A failing check is never a baseline.** A lint error carried as "the one
+  pre-existing error" for weeks hid four more; a self-test carried one failure. **Lifted** into
+  shared rule 5, with the way to tell an old failure from a new one in *Testing practice*.
+  Carried into all projects; one project's stale note on its lint error corrected.
+- **2026-10-25 — An outside service's limits are checked before anything is built on it.** Path
+  loading was built on a public server — client, parser, queue, rate-limit handling — then
+  found to exceed its published daily quota many times over, and deleted. **Lifted** into shared
+  rule 3, the Environment comment of `templates/PROJECT_MANIFEST.md`, the writing rules of
+  `templates/SPEC.md` and step 3 of `WRITE_SPEC.md`. Carried into all projects (rule 3).
+- **2026-10-25 — Taste is agreed in words first; the owner's time is spent last.** Default
+  categories coded with a migration and no proposal were rejected, rebuilt and merged again,
+  three migrations in all; constants were tuned one install per guess; owner round trips were
+  spent on what a self-report or a log would have answered. **Lifted** into shared rule 10, the
+  writing rules of `templates/SPEC.md` and steps 2 and 5 of `WRITE_SPEC.md`. Carried into all
+  projects.
+- **2026-10-25 — Commit before undoing; § Now points only at what exists.** A change was built,
+  installed and reverted without a commit; the handoff told the next session to recover it from
+  history, where it never was, and it was written again. Recordings that cost phone time sat in
+  a session's temporary folder. **Lifted** into shared rule 11 and the *Left on disk* field of
+  rule 12 and `templates/STATUS.md`. Carried into all projects.
+- **2026-10-25 — The staged diff is read against the message.** A commit described document
+  edits that had silently failed to apply. **Lifted** into the shared *Commits*. Carried into
+  all projects.
+- **2026-10-25 — The commit rules are checked by a hook, not remembered.** "No trailers. Ever."
+  stood in every project, and still five commits carried a co-author trailer, injected by the
+  agent's environment; fourteen had no body; 74 subjects ran over 72 characters, the last
+  shared-text carry among them. **Lifted** as `templates/githooks/commit-msg`, compared by
+  `check-shared.sh`, installed by `BOOTSTRAP.md` and `MIGRATE.md`, and named in the shared
+  *Commits* and the *Publishing* section of `templates/DEVELOPMENT.md`. Carried into all
+  projects.
+- **2026-10-25 — This machine's shells have traps every project meets.** The byte-order mark
+  from PowerShell, line endings, here-docs breaking on apostrophes, Git Bash rewriting paths,
+  Python's console encoding, a command outliving its timed-out call and a worktree too deep to
+  remove were each learned separately in two to four projects. **Lifted** as the block
+  `templates/DEVELOPMENT.windows.md`, pasted by `BOOTSTRAP.md` into every project. Carried:
+  each project's `DEVELOPMENT.md` gains the lines it did not already have.
+- **2026-10-25 — Testing practice.** Planting the fault a test guards against was called "the
+  standing rule" in one project and written down nowhere; a test harness reported every fix as
+  unnecessary three times until it was null-tested itself; a decoder passed a test that built
+  its input with the same two wrong field numbers. **Lifted** as *Testing practice* in
+  `templates/DEVELOPMENT.md`. Carried into the five projects with tests, without the lines each
+  already had.
+- **2026-10-25 — Android: the emulator first, Gradle, dumps and gestures.** Two apps wrote the
+  same "try it away from the phone" section; the lint `assembleDebug` runs checks fatal
+  issues only; Gradle missed edits made outside the IDE; blind gestures landed in other apps; a
+  reinstall emptied the fields the owner was asked to tap. **Lifted** into
+  `templates/DEVELOPMENT.android.md`. Carried into the three Android apps, without the lines
+  each already had.
+- **2026-10-25 — A spec names the stand-in for a real target that cannot be risked.** The
+  Android apps tried migrations on an emulator and on copies of the real database before the
+  phone; a coming project's real target is a reset PC. **Lifted** into the Build Order of
+  `templates/SPEC.md` (*Tried first on*, *Test material*), its destination table, `BOOTSTRAP.md`
+  step 4 and `WRITE_SPEC.md` steps 2 and 5. New projects only: the existing ones have no spec.
+- **2026-10-25 — No figure that changes with ordinary work in a standing document.** Test counts
+  in a README and a manifest went stale (512 and 538 against 638), and a schema version with
+  them. **Lifted** into the State line of `templates/PROJECT_MANIFEST.md`, the test story of
+  `templates/README.md` and *Build and test* of `templates/DEVELOPMENT.md`. Carried: the counts
+  leave the projects' State lines and READMEs, and the stale schema version is corrected.
+- **2026-10-25 — § Next holds only what was asked for or found.** Two projects reasoned that an
+  invented backlog is worse than an empty one; a screenshots item added to three projects was
+  removed from each as unwanted; one project ruled that its build plan changes only at the
+  owner's word. **Lifted** into `templates/STATUS.md`. New projects only: a template comment.
+- **2026-10-25 — A section is cited by its name.** Twenty-seven cross-references by section
+  number had to be rewritten when a manifest was reshaped. **Lifted** into
+  `templates/PROJECT_MANIFEST.md`. New projects only: the one project that numbered its
+  sections has already renamed every reference.
+- **2026-10-25 — A collection carries into the existing projects.** The projects keep being
+  maintained, so a lesson carried only into new ones would miss the projects that taught it.
+  **Lifted** into `COLLECT.md` (steps 4 to 6) and `README.md`.
+- **2026-10-25 — Rejected.** A Round joining two things at the owner's request: what the owner
+  asks for already is a Round. A replay mode built from the backlog and removed the next commit:
+  rule 8 already forbade it; it was broken, not missing. Stopgap screens moved onto a new kit
+  and replaced a commit later, and a behaviour copied to a second screen and removed from both:
+  one case each — the first goes into the *Interface* rules if it recurs in a project adopting
+  a concept. A declared order of which document wins: rule 1 already makes the manifest the
+  source of truth. Committing the working documents from the start: already the style. Naming
+  the commands that destroy the owner's data: already in the spec's *Never*, the Android block
+  and *Build & run*. A one-line cap with commit ranges for § Done and an age limit for untried
+  items: rule 9's rewrite replaces both. Large documents: read by section they cost a tenth of
+  reading them whole, and nothing shows their size causing a mistake. Migrating stored formats
+  on read, and the other technical decisions in the histories: about technology (criterion 1).
