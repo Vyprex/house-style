@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-10-25 22:55
+**Last collected:** 2026-10-28 19:55
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
@@ -191,13 +191,15 @@ carry below is done: all seven projects are in sync and pushed, none skipped.
 
 The second collection read the commits of 2026-10-25 to 2026-10-28 (Prospera 10, Sonora 4,
 Vocara 26). A project naming a Round in § Now with nothing in flight is carried into, as in the
-first collection.
+first collection. All projects stay in sync; MacroManager, Novara, Prospera, Sonora and Ventura
+are carried and pushed, Vocara is skipped (below).
 
 - **2026-10-28 — A planted fault is never taken out with `git checkout`.** From Prospera's own
   *Testing practice*: undoing the planted edit by checking the file out throws away every
   uncommitted change in it. **Lifted** into the first bullet of *Testing practice* in
-  `templates/DEVELOPMENT.md`. Carried into MacroManager, Novara, Sonora, Ventura and Vocara;
-  Prospera had it, justmymodig and skyblocktorei have no tests.
+  `templates/DEVELOPMENT.md`. Carried into MacroManager, Novara, Sonora and Ventura; Prospera
+  had it, justmymodig and skyblocktorei have no tests. **Still to carry into Vocara**: its
+  concept Round had uncommitted work when the carry ran, so it was skipped.
 - **2026-10-28 — The concept is checked in a real browser, in real time.** Vocara found that
   headless Chrome's virtual time freezes transitions and animation frames, so motion measured
   0 px, and checked every screen after that over the DevTools protocol; Sonora had lost an hour
