@@ -135,7 +135,13 @@ tried elsewhere first.
 - **A cold-booted emulator sits on its own lock screen**, and an app launched then never gets the
   focus: the dump comes back empty and a screenshot is black. Wake and unlock it first
   (`input keyevent 224`, `wm dismiss-keyguard`); `svc power stayon true` keeps it awake. Started
-  with `-no-snapshot-save`, the next boot loses everything installed since.
+  with `-no-snapshot-save`, the next boot loses everything installed since. With a PIN set, the
+  app's own storage stays locked until that first unlock: an instrumented test that opens a file
+  fails with `SQLITE_CANTOPEN` while the tests in memory pass.
+- **A unit test runs on the JVM, whose libraries are not Android's.** `java.text` on the phone is
+  ICU (`BreakIterator`, collation, date formats), and its answers differ from the JVM's: a sentence
+  splitter passed every unit test and split a real book wrongly on the phone. Where a result depends
+  on such a library, the test pins the device's answer rather than the JVM's.
 
 ## Gradle
 

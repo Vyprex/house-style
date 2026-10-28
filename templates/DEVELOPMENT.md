@@ -47,6 +47,8 @@
 
 - **A new test is seen to fail.** Plant the fault it guards against, watch the test catch
   it, then take the fault out. A test that has never failed has not shown that it can.
+  Take it out by undoing that one edit, or from a copy made before it — never with
+  `git checkout -- <file>`, which throws away every uncommitted change in the file with it.
 - **An instrument is checked before a plan rests on it.** A script, a simulator or a reading
   of a log runs first on a case whose answer is known, and once on the clean tree, where it
   must find nothing. A result that is missing means "did not run", never "passed".
@@ -56,6 +58,19 @@
 - **An old failure is told from a new one on the commit before the change**: check it out in
   a worktree on a short path (`git worktree add --detach <path> <commit>`) and run the same
   check there. A failure there too predates the change.
+
+## Checking the concept
+
+<!-- Only for a project with screens whose concept is a page in a browser; delete otherwise. -->
+
+The prototype is checked in a real browser, in real time: start Chrome with
+`--headless=new --remote-debugging-port=<port>` and drive it from a short Node script over the
+DevTools protocol (Node has `WebSocket` and `fetch` built in, so no package is needed) —
+`Runtime.evaluate` with `awaitPromise` runs a check inside the page and reads back any script
+error, `Page.captureScreenshot` takes the picture. `--dump-dom` and `--virtual-time-budget` are
+for still states only: under virtual time transitions and animation frames do not advance and a
+reply from a server never arrives, and `--dump-dom` shows a script that failed to parse as an
+empty page with no error.
 
 ## Traps that have cost time
 

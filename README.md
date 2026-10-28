@@ -18,7 +18,7 @@ mentions the template afterwards.
 | `PROJECT_MANIFEST.md` | the source of truth for structure, rules, decisions and environment — the project as it is today, with the reasons |
 | `README.md` | what the project does, for whoever arrives cold; user-facing only |
 | `STATUS.md` | the moving doc: § Now the current Round and handoff, § Next the backlog and any build plan, § Done the completed Rounds |
-| `DEVELOPMENT.md` | the machine, the build, test and run recipes, the traps that cost time, publishing |
+| `DEVELOPMENT.md` | the machine, the build, test and run recipes, the testing practice, how the concept is checked, the traps that cost time, publishing |
 | `DEVELOPMENT.windows.md` | not a file of its own: the section every project pastes into its DEVELOPMENT.md — the traps of this machine's shells |
 | `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, looking at the phone, the emulator first, Gradle, Room) |
 | `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |

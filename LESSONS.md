@@ -188,3 +188,45 @@ carry below is done: all seven projects are in sync and pushed, none skipped.
   items: rule 9's rewrite replaces both. Large documents: read by section they cost a tenth of
   reading them whole, and nothing shows their size causing a mistake. Migrating stored formats
   on read, and the other technical decisions in the histories: about technology (criterion 1).
+
+The second collection read the commits of 2026-10-25 to 2026-10-28 (Prospera 10, Sonora 4,
+Vocara 26). A project naming a Round in § Now with nothing in flight is carried into, as in the
+first collection.
+
+- **2026-10-28 — A planted fault is never taken out with `git checkout`.** From Prospera's own
+  *Testing practice*: undoing the planted edit by checking the file out throws away every
+  uncommitted change in it. **Lifted** into the first bullet of *Testing practice* in
+  `templates/DEVELOPMENT.md`. Carried into MacroManager, Novara, Sonora, Ventura and Vocara;
+  Prospera had it, justmymodig and skyblocktorei have no tests.
+- **2026-10-28 — The concept is checked in a real browser, in real time.** Vocara found that
+  headless Chrome's virtual time freezes transitions and animation frames, so motion measured
+  0 px, and checked every screen after that over the DevTools protocol; Sonora had lost an hour
+  to `--dump-dom` showing a script that failed to parse as an empty page, and found virtual time
+  never waits for a server's reply. **Lifted** as *Checking the concept* in
+  `templates/DEVELOPMENT.md`, for a project whose concept is a browser page. Carried into
+  Sonora, beside its own headless lines; Vocara had it.
+- **2026-10-28 — Android: an emulator with a PIN keeps the app's storage locked until unlocked.**
+  From Prospera: an instrumented migration test failed with `SQLITE_CANTOPEN` while the tests in
+  memory passed. **Lifted** into the cold-boot bullet of `templates/DEVELOPMENT.android.md`.
+  Carried into Sonora and Ventura; Prospera had it.
+- **2026-10-28 — Android: a unit test on the JVM does not run Android's libraries.** From Sonora:
+  `BreakIterator` is ICU on the phone, the unit tests passed on the JVM's and a real book split
+  wrongly; the fix fed the test ICU's real boundaries. **Lifted** into *Trying a change away
+  from the phone* of `templates/DEVELOPMENT.android.md`. Carried into Prospera and Ventura;
+  Sonora had it.
+- **2026-10-28 — A look that is taste is chosen from variants built side by side.** From
+  Vocara, which built the looks, the Mixer, Settings, the setup and a button's mark each as two
+  to four variants behind a switch, removed the ones not chosen, and rebuilt none of them.
+  **Lifted** into *The concept* in `templates/SPEC.md`. New projects only: Vocara works this
+  way and Prospera's concept is agreed.
+- **2026-10-28 — Rejected.** A URL with `?` or `&` mangled by PowerShell's `Start-Process`: one
+  project so far, and the Windows block holds only what cost time in more than one — lift it
+  into `templates/DEVELOPMENT.windows.md` when a second project meets it. One button naming
+  the current state for any choice between two states, and nothing unfolding inside a list:
+  the owner's interface taste, kept in Vocara's kit, not how the work is done (criterion 1).
+  Moving what was held only in the conversation into § Now: rule 11, which worked. Keeping
+  the pre-change build to reproduce against: rule 12's *Left on disk*. Rounds closed without a
+  try, their checks moved to § Next: rule 9 working as rewritten. A feature built in the
+  prototype and removed a commit later: what the prototype is for. A secure screen black on a
+  debug build, due days worked out rather than stored, an ellipsis ending a sentence: about the
+  project or its technology (criterion 1).

@@ -127,6 +127,9 @@ dialog, notification, overlay>. It uses invented data in realistic amounts (<the
 awkward cases: many entries, long names, several at once>). It is agreed with the owner screen
 by screen, and the agreed prototype is the specification the interface Rounds build. It is
 built in the interface's own technology where that is possible, so its parts carry over.
+Where a screen's look or arrangement is a matter of taste, two or three variants are built
+side by side behind a switch in the prototype; once the owner chooses, the others are removed,
+so the kit holds only what the agreed screens use.
 
 ### The screen kit
 Built from the agreed prototype before the first real screen: the design tokens and the
