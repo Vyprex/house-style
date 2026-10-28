@@ -61,8 +61,9 @@ A change to a template that is not shared text — the manifest, README, STATUS 
 templates, a block, `templates/SPEC.md`, the prompts — reaches new projects through
 `BOOTSTRAP.md`, and existing ones only where the decision says so.
 
-When every project is done, set **Last collected** in `LESSONS.md` to the date and time now —
-after the carry commits, so the next check does not count them as new work — record in each
+When every project is done, set **Last collected** in `LESSONS.md` to the date and time now, to
+the second (`2026-10-28 19:55:39`) — after the last carry commit, so the next check does not
+count the carry as new work; a time cut to the minute can fall before it — record in each
 entry any project still to carry, and commit and push house-style again.
 
 **Step 7 — Report.** In a few lines: what was lifted and where, what was rejected, which

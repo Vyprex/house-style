@@ -70,7 +70,9 @@ DevTools protocol (Node has `WebSocket` and `fetch` built in, so no package is n
 error, `Page.captureScreenshot` takes the picture. `--dump-dom` and `--virtual-time-budget` are
 for still states only: under virtual time transitions and animation frames do not advance and a
 reply from a server never arrives, and `--dump-dom` shows a script that failed to parse as an
-empty page with no error.
+empty page with no error. A check reads after it waits: each step clicks, waits, then reads and
+takes the picture. Read before the wait, it reports the state from before the click, which looks
+like the page not working.
 
 ## Traps that have cost time
 

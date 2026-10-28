@@ -25,7 +25,7 @@ A lesson is lifted only when all three hold:
 
 1. Read **Last collected** above.
 2. For every folder in `C:\Coding\Projects` that is a git repository, count its commits since
-   that date and time (`git -C <folder> log --oneline --since="<date> <time>"`).
+   that date and time, to the second (`git -C <folder> log --oneline --since="<date> <time>"`).
 3. If every count is zero, say nothing and continue.
 4. Otherwise stop and tell the owner, in one short list, how many commits each project has
    since the last collection, and ask: **collect first** (a separate session in
@@ -232,3 +232,20 @@ are carried and pushed, Vocara is skipped (below).
   prototype and removed a commit later: what the prototype is for. A secure screen black on a
   debug build, due days worked out rather than stored, an ellipsis ending a sentence: about the
   project or its technology (criterion 1).
+
+The third collection read the commits of 2026-10-28 after 19:55 (Prospera 4, Sonora 1, Vocara 5;
+Sonora's one was the second collection's own carry). Vocara, skipped then, is carried now.
+
+- **2026-10-28 — A check reads after it waits.** From Vocara's own traps: a check script that
+  clicked, read the page and then waited reported the state from before the click, so a timer
+  that worked looked stopped. **Lifted** into *Checking the concept* in
+  `templates/DEVELOPMENT.md`. Carried into Sonora, beside its headless lines; Vocara had it.
+- **2026-10-28 — Last collected is written to the second.** From house-style itself: the second
+  collection wrote 19:55 while its last carry commit landed at 19:55:19, so the check counted
+  that carry as new work. **Lifted** into step 6 of `COLLECT.md` and step 2 of *The check*. No
+  project carry.
+- **2026-10-28 — Rejected.** A feature agreed in the prototype, built, and removed before it was
+  tried because the owner judged it did not belong in the app: the process held (rule 10); what
+  changed was a judgment about the domain (criterion 1). A month total fixed to count every
+  category: about the project (criterion 1). Looks built as variants behind a switch: already
+  decided in the second collection, and it held again.
