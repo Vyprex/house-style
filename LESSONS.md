@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-10-28 19:55
+**Last collected:** 2026-10-28 21:05:00
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
@@ -192,14 +192,14 @@ carry below is done: all seven projects are in sync and pushed, none skipped.
 The second collection read the commits of 2026-10-25 to 2026-10-28 (Prospera 10, Sonora 4,
 Vocara 26). A project naming a Round in § Now with nothing in flight is carried into, as in the
 first collection. All projects stay in sync; MacroManager, Novara, Prospera, Sonora and Ventura
-are carried and pushed, Vocara is skipped (below).
+are carried and pushed; Vocara was skipped then and carried in the third collection (below).
 
 - **2026-10-28 — A planted fault is never taken out with `git checkout`.** From Prospera's own
   *Testing practice*: undoing the planted edit by checking the file out throws away every
   uncommitted change in it. **Lifted** into the first bullet of *Testing practice* in
   `templates/DEVELOPMENT.md`. Carried into MacroManager, Novara, Sonora and Ventura; Prospera
-  had it, justmymodig and skyblocktorei have no tests. **Still to carry into Vocara**: its
-  concept Round had uncommitted work when the carry ran, so it was skipped.
+  had it, justmymodig and skyblocktorei have no tests. Vocara, skipped then because its concept
+  Round had uncommitted work, was carried in the third collection.
 - **2026-10-28 — The concept is checked in a real browser, in real time.** Vocara found that
   headless Chrome's virtual time freezes transitions and animation frames, so motion measured
   0 px, and checked every screen after that over the DevTools protocol; Sonora had lost an hour
@@ -234,7 +234,8 @@ are carried and pushed, Vocara is skipped (below).
   project or its technology (criterion 1).
 
 The third collection read the commits of 2026-10-28 after 19:55 (Prospera 4, Sonora 1, Vocara 5;
-Sonora's one was the second collection's own carry). Vocara, skipped then, is carried now.
+Sonora's one was the second collection's own carry). Vocara, skipped then, is carried now. All
+projects stay in sync; Sonora and Vocara are carried and pushed, none skipped.
 
 - **2026-10-28 — A check reads after it waits.** From Vocara's own traps: a check script that
   clicked, read the page and then waited reported the state from before the click, so a timer
