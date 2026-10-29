@@ -6,9 +6,12 @@
 #     one git writes, a subject-only `git commit -v` whose diff counted as a body, and CRLF
 #     line endings; beside them every message the hook has always refused, and the messages
 #     git writes itself, which it must accept;
+#   - the hook's own mode in the index: without the executable bit git on Linux and macOS
+#     skips it;
 #   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
-#     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a project running an old
-#     pre-push search, and a template whose search line cannot be read;
+#     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook committed without the
+#     executable bit, a project running an old pre-push search, and a template whose search
+#     line cannot be read;
 #   - the pre-push search in templates/DEVELOPMENT.md: what it must find, and what it must not.
 #
 # Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
@@ -84,6 +87,11 @@ if git -C "$repo" merge -q --no-ff --no-edit side > /dev/null 2>&1; then
   pass "accepts git merge"; else fail "accepts git merge"; fi
 accepted "git commit --fixup"                        --fixup HEAD
 
+case "$(git -C "$here" ls-files -s templates/githooks/commit-msg)" in
+  100755*) pass "the hook is committed as executable" ;;
+  *)       fail "the hook is committed as executable" ;;
+esac
+
 # --- check-shared.sh ---------------------------------------------------------------------
 
 # A project as BOOTSTRAP.md leaves it, with a graduated CHANGELOG.md and docs/decisions/ row.
@@ -102,6 +110,7 @@ project() {
     "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
   cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
   git -C "$dir" add -A
+  [ "$2" = nonexec ] || git -C "$dir" update-index --chmod=+x .githooks/commit-msg
   git -C "$dir" commit -q -m "Project: a test project" -m "Made by tests/tooling.sh." > /dev/null
 }
 
@@ -114,6 +123,7 @@ project "$all/good"
 git -C "$all/good" worktree add -q "$all/wt" 2> /dev/null
 mkdir -p "$all/nogit" && cp "$here/templates/CLAUDE.md" "$all/nogit/"
 project "$all/noclaude" && rm "$all/noclaude/CLAUDE.md"
+project "$all/nonexec" nonexec
 project "$all/oldsearch"
 sed 's/^\([[:space:]]*\)grep -n -i -E .*/\1grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\\]|192\\.168"/' \
   "$here/templates/DEVELOPMENT.md" > "$all/oldsearch/DEVELOPMENT.md"
@@ -124,6 +134,7 @@ expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
 expect "check-shared: a folder with no git repository differs"    '^nogit: DIFFERS'
 expect "check-shared: ... and says so"                            'not a git repository'
 expect "check-shared: a git folder with no CLAUDE.md differs"     '^noclaude: DIFFERS'
+expect "check-shared: a hook committed without the executable bit differs" 'not committed as executable'
 expect "check-shared: an old pre-push search differs"             'lacks the template.s pre-push search'
 [ "$code" = 1 ] && pass "check-shared: exit 1 when any differs" || fail "check-shared: exit 1 when any differs (got $code)"
 

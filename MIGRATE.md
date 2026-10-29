@@ -86,8 +86,8 @@ cannot express — it depends on the repo, not on document shape):
   shipped mentions the template.
 
 **Step 6 — Commit.** Install the commit hook first: copy `templates/githooks/commit-msg`
-to `.githooks/commit-msg`, add `.githooks/* text eol=lf` to `.gitattributes`, and run
-`git config core.hooksPath .githooks`. Then one commit in this project's existing house style (no format
+to `.githooks/commit-msg`, add `.githooks/* text eol=lf` to `.gitattributes`, stage it with
+`git update-index --chmod=+x .githooks/commit-msg`, and run `git config core.hooksPath .githooks`. Then one commit in this project's existing house style (no format
 change, no history rewrite, no branch). Subject in that voice, e.g.
 `Add STATUS and adopt the standing/moving doc system`. Body: prose naming what moved
 where and why, and any file folded-and-deleted.

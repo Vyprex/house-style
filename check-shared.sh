@@ -7,7 +7,7 @@
 #     a graduated CHANGELOG.md or docs/decisions/, and *Commits* (up to *Build & run*).
 #     Everything else in a CLAUDE.md is the project's own and is not compared;
 #   - the commit-msg hook: .githooks/commit-msg against templates/githooks/commit-msg,
-#     and core.hooksPath set to .githooks in that clone;
+#     committed with mode 100755, and core.hooksPath set to .githooks in that clone;
 #   - the pre-push search: the template's grep line in DEVELOPMENT.md, *Publishing*.
 #
 # Every folder in the projects folder is a project: one that is no git repository (a
@@ -61,8 +61,15 @@ for dir in "$projects"/*/; do
   fi
   if [ ! -e "$dir/.git" ]; then
     add "not a git repository"
-  elif [ "$(git -C "$dir" config core.hooksPath)" != ".githooks" ]; then
-    add "core.hooksPath is not .githooks"
+  else
+    if [ "$(git -C "$dir" config core.hooksPath)" != ".githooks" ]; then
+      add "core.hooksPath is not .githooks"
+    fi
+    # Without the executable bit git on Linux and macOS skips the hook without a word.
+    case "$(git -C "$dir" ls-files -s .githooks/commit-msg)" in
+      100755*) ;;
+      *) add ".githooks/commit-msg is not committed as executable (git update-index --chmod=+x)" ;;
+    esac
   fi
   if ! tr -d '\r' 2> /dev/null < "$dir/DEVELOPMENT.md" | grep -qF -- "$search"; then
     add "DEVELOPMENT.md lacks the template's pre-push search"

@@ -45,7 +45,8 @@ house-style in the house commit style.
 **Step 6 — Carry it into the projects.** When a change touched the shared text of
 `templates/CLAUDE.md` or the hook (see `README.md`, *Shared and project-owned*), copy it into
 every project word for word — the shared text into its `CLAUDE.md`, leaving everything
-project-owned untouched, the hook to `.githooks/commit-msg`. Run `bash check-shared.sh` again:
+project-owned untouched, the hook to `.githooks/commit-msg`, staged executable with
+`git update-index --chmod=+x .githooks/commit-msg`. Run `bash check-shared.sh` again:
 every project must show "in sync". Then make, in each project the decisions name, the changes
 decided for it — adding only what the project does not already say, and losing none of its
 own text. Then, per project:

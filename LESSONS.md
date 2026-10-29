@@ -307,6 +307,13 @@ shows every project as differing until it is done.
 - **2026-10-29 — house-style's own commits pass the hook.** `README.md` said its commits follow
   the style and nothing checked them. **Lifted** into `README.md`; this clone runs
   `git config core.hooksPath templates/githooks`. No project carry.
+- **2026-10-29 — The hook is committed executable.** Found before the carry: the hook was stored
+  as 100644 here and in all eight projects, since a copy made on this machine keeps no executable
+  bit, so git on Linux and macOS skips it without a word. **Lifted**: `templates/githooks/commit-msg`
+  is 100755; `check-shared.sh` requires the mode (`git ls-files -s`), `tests/tooling.sh` checks
+  the template's and plants a project without it; `BOOTSTRAP.md` step 9, `MIGRATE.md` step 6 and
+  `COLLECT.md` step 6 stage the hook with `git update-index --chmod=+x .githooks/commit-msg`.
+  Still to carry: the mode, with the hook, into every project.
 - **2026-10-29 — Left as it is: a quotation in Sonora's pushed history.** Sonora 650444a quotes a
   line of the owner's book in its commit message and § Now, with the reading position's page,
   against rule 4. Rewriting the history and force-pushing was weighed and rejected: every clone
