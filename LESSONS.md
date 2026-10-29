@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-10-28 21:05:00
+**Last collected:** 2026-10-29 17:53:41
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
@@ -254,17 +254,15 @@ projects stay in sync; Sonora and Vocara are carried and pushed, none skipped.
 
 A review of house-style itself (2026-10-29) read every file here and the project commits it
 cites, and planted every tooling fault in a scratch repository (`tests/tooling.sh`, which failed
-on 21 of its 47 checks before the fixes and passes all 47 after). No project was changed; every
-carry below is still to do, in the next collection (`COLLECT.md`, step 6), and `check-shared.sh`
-shows every project as differing until it is done.
+on 21 of its 47 checks before the fixes and passes all 47 after). No project was changed then; the
+fourth collection (below) carried every change marked for a project into all eight of them.
 
 - **2026-10-29 — The hook checks every message.** Its exemption for messages git writes ran
   before every check, so a hand-written "Revert the parser change" passed with a trailer or no
   body; and `git commit -v` with only a subject passed, the diff below git's scissors line
   counting as a body. **Lifted** into `templates/githooks/commit-msg`: the trailer check runs
   first, the exemption holds only git's own forms, everything from the scissors line on is cut
-  and carriage returns are dropped before any check. Still to carry: the hook into every
-  project.
+  and carriage returns are dropped before any check. Carried into every project.
 - **2026-10-29 — `check-shared.sh` lists every folder.** A folder with no git repository, a git
   folder with no CLAUDE.md, and a worktree (whose `.git` is a file) were left out of the output
   with exit 0. The live case, PhoneOnPC, was an abandoned folder, not a project, and is deleted.
@@ -281,25 +279,24 @@ shows every project as differing until it is done.
   `templates/DEVELOPMENT.md` (still no hit on a registry path or `172.15.`), and into
   `check-shared.sh`, which now requires the template's grep line in every `DEVELOPMENT.md` (and
   exits 2 when it cannot read that line); `README.md` names it shared, with a project's own
-  extra pattern in a second grep line. Still to carry: the line into every project's
-  *Publishing*.
+  extra pattern in a second grep line. Carried into every project's *Publishing*;
+  Prospera's, Sonora's and Ventura's own patterns moved into a second grep line.
 - **2026-10-29 — § Now names what it points at by its path, and the wind-down looks each one up.**
   Prospera's § Now pointed at a clickable prototype through seven commits (9e619cb to 756fff6)
   that was never in git or the project folder; Sonora built, installed and removed a temporary
   log without a commit (19e45c6). **Lifted** into shared rules 11 (a temporary log or probe is
   committed before it is undone too; every path § Now names exists) and 12 (step 3 looks up every
-  path). Still to carry: into every project.
+  path). Carried into every project.
 - **2026-10-29 — What waits on the owner's answer is not built, except as variants.** Vocara
   built what its § Now was still asking (6973f93, 1b784fc) and a step never proposed in words
   (c749c45); and rule 10's "agreed before it is coded" contradicted the variants *The concept*
-  builds before the owner chooses. **Lifted** into shared rule 10. Still to carry: into every
-  project.
+  builds before the owner chooses. **Lifted** into shared rule 10. Carried into every project.
 - **2026-10-29 — A concept check does what the owner will do.** Six owner round trips in Vocara
   (7a577a9 to 5021de9, bffc947 to 6973f93, 65a57dc to cd891f6, 10a6aa6 to 23ab063, ef933d2 and
   02d7be0 to bcd319e) followed checks that read "no script error" and a still picture while the
   interaction was broken. Rule 13 already forbids reporting the easier thing; what was missing
   was the concrete check. **Lifted** into *Checking the concept* of `templates/DEVELOPMENT.md`.
-  Still to carry: into Sonora and Vocara.
+  Carried into Sonora, in its headless Chrome trap, and into Vocara, as a trap of its own.
 - **2026-10-29 — A Round named with nothing in flight is carried into.** `COLLECT.md` step 6
   skipped a project "with a Round in flight", and the third collection carried into Vocara
   while § Now named a Round under "In flight: nothing", as this file had recorded for the second.
@@ -314,7 +311,7 @@ shows every project as differing until it is done.
   the template's and plants a project without it; `BOOTSTRAP.md` step 9, `MIGRATE.md` step 6 and
   `COLLECT.md` step 6 stage the hook with `git add --chmod=+x .githooks/commit-msg`, which,
   unlike `git update-index`, also takes the hook when it is not yet tracked.
-  Still to carry: the mode, with the hook, into every project.
+  Carried, with the hook, into every project.
 - **2026-10-29 — Left as it is: a quotation in Sonora's pushed history.** Sonora 650444a quotes a
   line of the owner's book in its commit message and § Now, with the reading position's page,
   against rule 4. Rewriting the history and force-pushing was weighed and rejected: every clone
@@ -324,3 +321,9 @@ shows every project as differing until it is done.
   drifts, but a project skipped in step 6 drifts until the next collection; step 6's "commit only
   the files this step changed" and the template-stripping steps of `BOOTSTRAP.md` and
   `MIGRATE.md` have no check that confirms them.
+
+The fourth collection (2026-10-29) found no commits in any project since the third and no local
+edit of shared text, so it proposed nothing and carried the review above: rules 10–12, the hook
+(staged executable), the pre-push search line and, in Sonora and Vocara, the concept check. The
+documents-table rows needed no project change, since `check-shared.sh` already passes over them.
+All eight projects are in sync and pushed, none skipped.
