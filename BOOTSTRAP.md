@@ -84,7 +84,7 @@ is missing.
    statement and a .gitignore for the toolchain (and for any local folder the spec keeps out
    of the repository). Copy `templates/githooks/commit-msg` to `.githooks/commit-msg` and add
    `.githooks/* text eol=lf` to `.gitattributes`; once the repository exists, stage the hook
-   with `git update-index --chmod=+x .githooks/commit-msg`, or git on Linux and macOS skips it.
+   with `git add --chmod=+x .githooks/commit-msg`, or git on Linux and macOS skips it.
 
 10. **First commit.** Initialise the repository, run `git config core.hooksPath .githooks`, and
     make the first commit in the house style: subject `<Project>: <one-line tagline>`, body a

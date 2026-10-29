@@ -110,7 +110,12 @@ project() {
     "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
   cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
   git -C "$dir" add -A
-  [ "$2" = nonexec ] || git -C "$dir" update-index --chmod=+x .githooks/commit-msg
+  # Planted either way: cp keeps the template's bit on Linux and macOS, and on Windows has none.
+  if [ "$2" = nonexec ]; then
+    git -C "$dir" update-index --chmod=-x .githooks/commit-msg
+  else
+    git -C "$dir" update-index --chmod=+x .githooks/commit-msg
+  fi
   git -C "$dir" commit -q -m "Project: a test project" -m "Made by tests/tooling.sh." > /dev/null
 }
 

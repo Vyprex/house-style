@@ -68,7 +68,7 @@ for dir in "$projects"/*/; do
     # Without the executable bit git on Linux and macOS skips the hook without a word.
     case "$(git -C "$dir" ls-files -s .githooks/commit-msg)" in
       100755*) ;;
-      *) add ".githooks/commit-msg is not committed as executable (git update-index --chmod=+x)" ;;
+      *) add ".githooks/commit-msg is not committed as executable (git add --chmod=+x)" ;;
     esac
   fi
   if ! tr -d '\r' 2> /dev/null < "$dir/DEVELOPMENT.md" | grep -qF -- "$search"; then

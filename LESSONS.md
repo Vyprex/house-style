@@ -312,7 +312,8 @@ shows every project as differing until it is done.
   bit, so git on Linux and macOS skips it without a word. **Lifted**: `templates/githooks/commit-msg`
   is 100755; `check-shared.sh` requires the mode (`git ls-files -s`), `tests/tooling.sh` checks
   the template's and plants a project without it; `BOOTSTRAP.md` step 9, `MIGRATE.md` step 6 and
-  `COLLECT.md` step 6 stage the hook with `git update-index --chmod=+x .githooks/commit-msg`.
+  `COLLECT.md` step 6 stage the hook with `git add --chmod=+x .githooks/commit-msg`, which,
+  unlike `git update-index`, also takes the hook when it is not yet tracked.
   Still to carry: the mode, with the hook, into every project.
 - **2026-10-29 — Left as it is: a quotation in Sonora's pushed history.** Sonora 650444a quotes a
   line of the owner's book in its commit message and § Now, with the reading position's page,
