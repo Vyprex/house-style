@@ -72,7 +72,9 @@ for still states only: under virtual time transitions and animation frames do no
 reply from a server never arrives, and `--dump-dom` shows a script that failed to parse as an
 empty page with no error. A check reads after it waits: each step clicks, waits, then reads and
 takes the picture. Read before the wait, it reports the state from before the click, which looks
-like the page not working.
+like the page not working. A check does what the owner will do with the change and reads what that
+promises — the scroll kept after a click, the mark gone once an edit is undone, the next step
+reached; no script error and a still picture show only that the page drew.
 
 ## Traps that have cost time
 
@@ -92,7 +94,7 @@ machine or a network:
 
 ```
 git diff --cached --name-only | tr '\n' '\0' | xargs -0 \
-    grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\]|192\.168"
+    grep -n -i -E "[a-z0-9._%+-]@[a-z0-9-]+\.[a-z]|(^|[^a-z])[a-z]:[\]|(^|[^a-z0-9.])/(users|home)/[a-z]|(^|[^0-9.])(10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.|192\.168\.)"
 ```
 
 The copyright holder's name in `LICENSE` and `README.md` is expected. **Match any drive, not

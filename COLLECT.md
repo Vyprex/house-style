@@ -11,8 +11,9 @@ before the owner has decided every candidate.
 *Decided* — and `README.md`. Nothing under *Decided* is proposed again unless a project shows
 it was decided wrongly; then say so and why.
 
-**Step 2 — Read the history.** For every folder in `C:\Coding\Projects` that is a git
-repository, read the commits since **Last collected**
+**Step 2 — Read the history.** For every folder in `C:\Coding\Projects` — naming to the
+owner any that is no git repository, whose history cannot be read — read the commits since
+**Last collected**
 (`git log --since="<its date and time>"`; subjects and bodies) and the entries of `STATUS.md § Done` from that period. A commit body in the
 house style already says what the situation was, what was tried and rejected and why — that is
 where lessons are written down. Use one read-only subagent per project with a long history and
@@ -50,8 +51,9 @@ decided for it — adding only what the project does not already say, and losing
 own text. Then, per project:
 
 - Commit only the files this step changed — never anything else in the working tree. A
-  project with a Round in flight (`STATUS.md § Now`) or with uncommitted changes to those same
-  files is skipped: name it in the report, and in the `LESSONS.md` entry as still to carry.
+  project whose `STATUS.md § Now` has something *In flight* — a Round named there with
+  nothing in flight does not count — or with uncommitted changes to those same files is
+  skipped: name it in the report, and in the `LESSONS.md` entry as still to carry.
 - One commit per project, in its own commit style, saying what changed in its working
   documents and why, and closing with the check that was run.
 - Before pushing, run the project's own pre-push check from its `DEVELOPMENT.md`

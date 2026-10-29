@@ -24,9 +24,10 @@ A lesson is lifted only when all three hold:
 `WRITE_SPEC.md` and `BOOTSTRAP.md` both run this before anything else:
 
 1. Read **Last collected** above.
-2. For every folder in `C:\Coding\Projects` that is a git repository, count its commits since
-   that date and time, to the second (`git -C <folder> log --oneline --since="<date> <time>"`).
-3. If every count is zero, say nothing and continue.
+2. For every folder in `C:\Coding\Projects`, count its commits since that date and time, to
+   the second (`git -C <folder> log --oneline --since="<date> <time>"`); a folder that is no
+   git repository is counted as such.
+3. If every count is zero and every folder is a repository, say nothing and continue.
 4. Otherwise stop and tell the owner, in one short list, how many commits each project has
    since the last collection, and ask: **collect first** (a separate session in
    `C:\Coding\house-style` with `COLLECT.md`, then come back) **or continue without it**.
@@ -250,3 +251,68 @@ projects stay in sync; Sonora and Vocara are carried and pushed, none skipped.
   changed was a judgment about the domain (criterion 1). A month total fixed to count every
   category: about the project (criterion 1). Looks built as variants behind a switch: already
   decided in the second collection, and it held again.
+
+A review of house-style itself (2026-10-29) read every file here and the project commits it
+cites, and planted every tooling fault in a scratch repository (`tests/tooling.sh`, which failed
+on 21 of its 47 checks before the fixes and passes all 47 after). No project was changed; every
+carry below is still to do, in the next collection (`COLLECT.md`, step 6), and `check-shared.sh`
+shows every project as differing until it is done.
+
+- **2026-10-29 — The hook checks every message.** Its exemption for messages git writes ran
+  before every check, so a hand-written "Revert the parser change" passed with a trailer or no
+  body; and `git commit -v` with only a subject passed, the diff below git's scissors line
+  counting as a body. **Lifted** into `templates/githooks/commit-msg`: the trailer check runs
+  first, the exemption holds only git's own forms, everything from the scissors line on is cut
+  and carriage returns are dropped before any check. Still to carry: the hook into every
+  project.
+- **2026-10-29 — `check-shared.sh` lists every folder.** A folder with no git repository, a git
+  folder with no CLAUDE.md, and a worktree (whose `.git` is a file) were left out of the output
+  with exit 0. The live case, PhoneOnPC, was an abandoned folder, not a project, and is deleted.
+  **Lifted** into `check-shared.sh`, and into step 2 of *The check* and of `COLLECT.md`, which
+  passed over the same folders. No project carry.
+- **2026-10-29 — A graduated CHANGELOG.md or docs/decisions/ row is not a difference.**
+  `MIGRATE.md` lets a project keep either; a row for it in *The documents you own* showed as
+  differing shared text. **Lifted** into `check-shared.sh`, `README.md` and the comment of
+  `templates/CLAUDE.md`, beside the LICENSE row. No project carry.
+- **2026-10-29 — The pre-push search finds any mail address, private network and home folder,
+  and is compared.** It missed mail domains other than one, `10.` and `172.16`–`31.` addresses,
+  `/Users/<name>` and `/home/<name>`; and nothing checked the pattern a project actually runs,
+  though one project's had been broken before. **Lifted** into *Publishing* of
+  `templates/DEVELOPMENT.md` (still no hit on a registry path or `172.15.`), and into
+  `check-shared.sh`, which now requires the template's grep line in every `DEVELOPMENT.md` (and
+  exits 2 when it cannot read that line); `README.md` names it shared, with a project's own
+  extra pattern in a second grep line. Still to carry: the line into every project's
+  *Publishing*.
+- **2026-10-29 — § Now names what it points at by its path, and the wind-down looks each one up.**
+  Prospera's § Now pointed at a clickable prototype through seven commits (9e619cb to 756fff6)
+  that was never in git or the project folder; Sonora built, installed and removed a temporary
+  log without a commit (19e45c6). **Lifted** into shared rules 11 (a temporary log or probe is
+  committed before it is undone too; every path § Now names exists) and 12 (step 3 looks up every
+  path). Still to carry: into every project.
+- **2026-10-29 — What waits on the owner's answer is not built, except as variants.** Vocara
+  built what its § Now was still asking (6973f93, 1b784fc) and a step never proposed in words
+  (c749c45); and rule 10's "agreed before it is coded" contradicted the variants *The concept*
+  builds before the owner chooses. **Lifted** into shared rule 10. Still to carry: into every
+  project.
+- **2026-10-29 — A concept check does what the owner will do.** Six owner round trips in Vocara
+  (7a577a9 to 5021de9, bffc947 to 6973f93, 65a57dc to cd891f6, 10a6aa6 to 23ab063, ef933d2 and
+  02d7be0 to bcd319e) followed checks that read "no script error" and a still picture while the
+  interaction was broken. Rule 13 already forbids reporting the easier thing; what was missing
+  was the concrete check. **Lifted** into *Checking the concept* of `templates/DEVELOPMENT.md`.
+  Still to carry: into Sonora and Vocara.
+- **2026-10-29 — A Round named with nothing in flight is carried into.** `COLLECT.md` step 6
+  skipped a project "with a Round in flight", and the third collection carried into Vocara
+  while § Now named a Round under "In flight: nothing", as this file had recorded for the second.
+  **Lifted** into step 6 of `COLLECT.md`: the test is § Now's *In flight*. No project carry.
+- **2026-10-29 — house-style's own commits pass the hook.** `README.md` said its commits follow
+  the style and nothing checked them. **Lifted** into `README.md`; this clone runs
+  `git config core.hooksPath templates/githooks`. No project carry.
+- **2026-10-29 — Left as it is: a quotation in Sonora's pushed history.** Sonora 650444a quotes a
+  line of the owner's book in its commit message and § Now, with the reading position's page,
+  against rule 4. Rewriting the history and force-pushing was weighed and rejected: every clone
+  and every hash cited in these lessons would break, and "never rewrite history" stands. No
+  project change.
+- **2026-10-29 — Listed for later, without a change.** `README.md` says the shared part never
+  drifts, but a project skipped in step 6 drifts until the next collection; step 6's "commit only
+  the files this step changed" and the template-stripping steps of `BOOTSTRAP.md` and
+  `MIGRATE.md` have no check that confirms them.

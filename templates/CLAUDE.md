@@ -6,7 +6,8 @@
 
      Two kinds of text live in this file. SHARED, word for word in every project:
      *Start of session*, *Standing rules* (rules 1–13 and the paragraph after them),
-     *The documents you own* (apart from a LICENSE row) and *Commits*. Never fill or
+     *The documents you own* (apart from a LICENSE row and a row for a graduated
+     CHANGELOG.md or docs/decisions/) and *Commits*. Never fill or
      reword those in a project; a change to them is made in house-style and copied
      into every project. PROJECT-OWNED: the opening paragraphs, *Project constraints*
      and *Build & run*. The shared text refers to the project-owned values (the real
@@ -87,15 +88,18 @@ to start.
 10. **Explain behaviour, not code.** Explain behaviour-affecting decisions in plain
     language *first*, and give anything the owner must do as **numbered,
     non-technical steps**. Anything the owner judges by taste — a list, names, a
-    default, a timing — is proposed in words and agreed before it is coded; a value
+    default, a timing — is proposed in words and agreed before it is coded. What
+    waits on the owner's answer is not built until the answer comes, except as
+    variants side by side in the prototype for the owner to choose from. A value
     with no right answer is offered as a range to try, not one install per guess.
     Before asking the owner for a check, take every reading you can get yourself, and
     say what the last install or restart reset.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
     feature working, a decision made, before a long build — not only at the end, so a
-    cleared context or a crash loses at most the last step. Work about to be undone is
-    committed first, so the undoing is a commit too and the work can be got back; § Now
-    points only at what exists in git or in the project folder.
+    cleared context or a crash loses at most the last step. Work about to be undone — a
+    temporary log or probe too — is committed first, so the undoing is a commit too and
+    the work can be got back. § Now names what it points at by its path, and every path
+    it names exists in git or in the project folder.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:
@@ -106,8 +110,9 @@ to start.
     *Round*, *Build* (green or red, and the test count), *Done this session*, *In
     flight* (files open, parts half-done), *Left on disk* (what a later step needs that
     git does not hold), *Exact next step*, *Not yet confirmed by the owner* (numbered),
-    *Waiting on the owner*, *Open questions*; (4) commit and push; (5) give a 3–4 line
-    plain-language summary. A fresh session must be able to continue from § Now alone.
+    *Waiting on the owner*, *Open questions* — and look up every path it names (rule 11);
+    (4) commit and push; (5) give a 3–4 line plain-language summary. A fresh session must
+    be able to continue from § Now alone.
 13. **Measure; don't guess.** A reported symptom is a description, not a measurement,
     and a sign that something is running is not a sign that it works. When a fix has
     not held, the next step is a reading that shows the cause — a log, a timing, a

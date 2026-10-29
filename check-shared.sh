@@ -3,19 +3,31 @@
 # project, "in sync" or what differs:
 #
 #   - the shared text of CLAUDE.md: *Start of session* and *Standing rules* (up to
-#     *Project constraints*), *The documents you own* without its LICENSE row, and
-#     *Commits* (up to *Build & run*). Everything else in a CLAUDE.md is the project's own
-#     and is not compared;
+#     *Project constraints*), *The documents you own* without its LICENSE row or a row for
+#     a graduated CHANGELOG.md or docs/decisions/, and *Commits* (up to *Build & run*).
+#     Everything else in a CLAUDE.md is the project's own and is not compared;
 #   - the commit-msg hook: .githooks/commit-msg against templates/githooks/commit-msg,
-#     and core.hooksPath set to .githooks in that clone.
+#     and core.hooksPath set to .githooks in that clone;
+#   - the pre-push search: the template's grep line in DEVELOPMENT.md, *Publishing*.
+#
+# Every folder in the projects folder is a project: one that is no git repository (a
+# worktree's .git file counts as one) or has no CLAUDE.md is shown as differing, never
+# skipped.
 #
 # Usage: bash check-shared.sh [projects-folder]   (default: the Projects folder beside
-# this one). Exit status 1 when any project differs.
+# this one). Exit status 1 when any project differs, 2 when the template's search line
+# cannot be read.
 
 here="$(cd "$(dirname "$0")" && pwd)"
 projects="${1:-$here/../Projects}"
 template="$here/templates/CLAUDE.md"
 hook="$here/templates/githooks/commit-msg"
+search="$(tr -d '\r' < "$here/templates/DEVELOPMENT.md" | sed -n 's/^[[:space:]]*\(grep -n -i -E .*\)$/\1/p')"
+
+if [ -z "$search" ]; then
+  echo "check-shared: no 'grep -n -i -E' line in templates/DEVELOPMENT.md to compare against" >&2
+  exit 2
+fi
 
 shared() {
   tr -d '\r' < "$1" | awk '
@@ -23,29 +35,37 @@ shared() {
     /^### Project constraints/    { on = 0 }
     /^### The documents you own/  { on = 1 }
     /^## Build & run/             { on = 0 }
-    on && /^\| `LICENSE`/         { next }
+    on && /^\| `(LICENSE|CHANGELOG\.md|docs\/decisions)/ { next }
     on                            { print }
   '
+}
+
+add() {
+  problems="${problems:+$problems
+}$1"
 }
 
 status=0
 for dir in "$projects"/*/; do
   name="$(basename "$dir")"
-  [ -d "$dir/.git" ] && [ -f "$dir/CLAUDE.md" ] || continue
   problems=""
-  if ! out="$(diff <(shared "$template") <(shared "$dir/CLAUDE.md"))"; then
-    problems="$out"
+  if [ ! -f "$dir/CLAUDE.md" ]; then
+    add "no CLAUDE.md"
+  elif ! out="$(diff <(shared "$template") <(shared "$dir/CLAUDE.md"))"; then
+    add "$out"
   fi
   if [ ! -f "$dir/.githooks/commit-msg" ]; then
-    problems="${problems:+$problems
-}no .githooks/commit-msg"
+    add "no .githooks/commit-msg"
   elif ! diff -q <(tr -d '\r' < "$hook") <(tr -d '\r' < "$dir/.githooks/commit-msg") > /dev/null; then
-    problems="${problems:+$problems
-}.githooks/commit-msg differs from the template"
+    add ".githooks/commit-msg differs from the template"
   fi
-  if [ "$(git -C "$dir" config core.hooksPath)" != ".githooks" ]; then
-    problems="${problems:+$problems
-}core.hooksPath is not .githooks"
+  if [ ! -e "$dir/.git" ]; then
+    add "not a git repository"
+  elif [ "$(git -C "$dir" config core.hooksPath)" != ".githooks" ]; then
+    add "core.hooksPath is not .githooks"
+  fi
+  if ! tr -d '\r' 2> /dev/null < "$dir/DEVELOPMENT.md" | grep -qF -- "$search"; then
+    add "DEVELOPMENT.md lacks the template's pre-push search"
   fi
   if [ -z "$problems" ]; then
     echo "$name: in sync"

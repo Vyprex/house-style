@@ -1,16 +1,14 @@
 #!/bin/sh
 # Refuses a commit message the house commit style does not allow: a Co-Authored-By or
-# Claude-Session trailer, a message with no body, or a subject over 72 characters.
+# Claude-Session trailer, a message with no body, or a subject over 72 characters. A
+# message git writes itself (a merge, a revert, a fixup) may have no body and a long
+# subject, but never a trailer.
 # Shared, word for word, by every project: a copy lives at .githooks/commit-msg and is
 # turned on per clone with `git config core.hooksPath .githooks`.
 
-msg=$(grep -v '^#' "$1")
+# git commit -v puts the diff below a scissors line and cuts it off only after this hook.
+msg=$(tr -d '\r' < "$1" | sed '/^# -\{24\} >8 -\{24\}$/,$d' | grep -v '^#')
 subject=$(printf '%s\n' "$msg" | sed -n '/[^[:space:]]/{p;q;}')
-
-# Messages git writes itself.
-case "$subject" in
-  "Merge "*|"Revert "*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
-esac
 
 refuse() {
   echo "commit-msg: $1" >&2
@@ -21,6 +19,13 @@ refuse() {
 if printf '%s\n' "$msg" | grep -qiE '^[[:space:]]*(Co-Authored-By|Claude-Session):'; then
   refuse "no trailers: remove the Co-Authored-By / Claude-Session line."
 fi
+
+# Messages git writes itself, in git's own words: a hand-written "Revert the parser change"
+# is held to the rules below.
+case "$subject" in
+  "Merge branch '"*|"Merge remote-tracking branch '"*|"Merge tag '"*|"Merge commit '"*) exit 0 ;;
+  "Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
 
 body=$(printf '%s\n' "$msg" | awk 'seen { print } !seen && /[^[:space:]]/ { seen = 1 }' | tr -d '[:space:]')
 if [ -z "$body" ]; then

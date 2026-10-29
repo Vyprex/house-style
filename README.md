@@ -35,11 +35,14 @@ and *Build & run*.
 
 One part is **shared, word for word, in every project**: in `CLAUDE.md`, *Start of session*,
 *Standing rules* (rules 1–13 and the paragraph after them), *The documents you own* (apart
-from a LICENSE row) and *Commits*. It is never filled or reworded in a project — it refers to
+from a LICENSE row and a row for a graduated `CHANGELOG.md` or `docs/decisions/`) and
+*Commits*. It is never filled or reworded in a project — it refers to
 the project's values (the real target, the test command, the real-target check) instead of
 containing them, and anything a project needs beyond it goes under *Project constraints*.
-The commit-msg hook is shared the same way. `bash check-shared.sh` compares every project's
-shared text and hook with the templates and shows any difference.
+The commit-msg hook is shared the same way, and so is the `grep -n -i -E` line of the
+pre-push search in `DEVELOPMENT.md`, *Publishing*: a project's own extra pattern goes in a
+second grep line beside it. `bash check-shared.sh` compares every project's shared text,
+hook and search line with the templates and shows any difference.
 
 A change to the shared text is made here and copied into every project in the same go, one
 commit per project (`COLLECT.md`, step 6), so the shared part never drifts. A change to any
@@ -68,4 +71,6 @@ added by hand) is decided — lifted into a template or a block, or rejected wit
 and the decision stays recorded, so the same thing is not proposed twice. `WRITE_SPEC.md` and
 `BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done
 work since the last collection, so a new project starts from the current style. Commits here
-follow the same style the templates' `CLAUDE.md` describes.
+follow the same style the templates' `CLAUDE.md` describes, checked by the same hook: a clone
+turns it on with `git config core.hooksPath templates/githooks`. `bash tests/tooling.sh`
+plants every fault the hook and `check-shared.sh` once let through and checks each is caught.

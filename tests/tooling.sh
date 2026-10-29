@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+# Plants every fault the tooling has let through and checks that each is caught, in scratch
+# repositories under a temporary folder, with real git commits:
+#
+#   - the commit-msg hook: a trailer or a missing body behind a subject that only looks like
+#     one git writes, a subject-only `git commit -v` whose diff counted as a body, and CRLF
+#     line endings; beside them every message the hook has always refused, and the messages
+#     git writes itself, which it must accept;
+#   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
+#     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a project running an old
+#     pre-push search, and a template whose search line cannot be read;
+#   - the pre-push search in templates/DEVELOPMENT.md: what it must find, and what it must not.
+#
+# Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
+
+here="$(cd "$(dirname "$0")/.." && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+failures=0
+
+pass() { echo "ok    $1"; }
+fail() { echo "FAIL  $1"; failures=$((failures + 1)); }
+
+# --- The hook ----------------------------------------------------------------------------
+
+repo="$tmp/repo"
+git init -q -b main "$repo"
+git -C "$repo" config user.name test
+git -C "$repo" config user.email test@example.invalid
+git -C "$repo" config core.autocrlf false
+git -C "$repo" config core.hooksPath "$here/templates/githooks"
+
+cat > "$tmp/editor" <<'EOF'
+#!/bin/sh
+# Writes $EDIT_MSG above git's own template, as a person typing into the editor would.
+{ printf '%b' "$EDIT_MSG"; cat "$1"; } > "$1.new"
+if [ -n "$EDIT_CRLF" ]; then sed 's/$/\r/' "$1.new" > "$1"; else mv "$1.new" "$1"; fi
+EOF
+
+commit() {
+  echo "$RANDOM$RANDOM" >> "$repo/f"
+  git -C "$repo" add f
+  git -C "$repo" commit -q "$@" > /dev/null 2>&1
+}
+refused()  { local what="$1"; shift; if commit "$@"; then fail "refuses $what"; else pass "refuses $what"; fi; }
+accepted() { local what="$1"; shift; if commit "$@"; then pass "accepts $what"; else fail "accepts $what"; fi; }
+
+accepted "a subject and a body"                     -m "The parser reads tabs" -m "Body."
+
+# Planted: what the hook once let through.
+refused "a Revert-looking subject with a trailer"    -m "Revert the parser change" -m "Body." -m "Co-Authored-By: A <a@example.invalid>"
+refused "a Revert-looking subject with no body"      -m "Revert the parser change"
+refused "git's revert form with a trailer"           -m 'Revert "The parser reads tabs"' -m "Body." -m "Co-Authored-By: A <a@example.invalid>"
+refused "a fixup with a trailer"                     -m "fixup! The parser reads tabs" -m "Claude-Session: https://example.invalid"
+refused "a Merge-looking subject with no body"       -m "Merge the two parsers"
+if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='Subject only\n' commit -v; then
+  fail "refuses git commit -v with only a subject"; else pass "refuses git commit -v with only a subject"; fi
+if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='Subject only\n' EDIT_CRLF=1 commit -v; then
+  fail "refuses git commit -v with only a subject, in CRLF"; else pass "refuses git commit -v with only a subject, in CRLF"; fi
+
+# Controls: what the hook has always refused.
+long73="$(printf 'A%.0s' $(seq 73))"
+refused "a subject only"                             -m "The parser reads tabs"
+refused "a Co-Authored-By trailer"                   -m "The parser reads tabs" -m "Body." -m "Co-Authored-By: A <a@example.invalid>"
+refused "a Claude-Session trailer"                   -m "The parser reads tabs" -m "Body." -m "Claude-Session: https://example.invalid"
+refused "a lower-case trailer"                       -m "The parser reads tabs" -m "Body." -m "co-authored-by: A <a@example.invalid>"
+refused "an indented trailer"                        -m "The parser reads tabs" -m "Body." -m "   Co-Authored-By: A <a@example.invalid>"
+refused "a body of whitespace"                       -m "The parser reads tabs" -m "   "
+refused "a 73-character subject"                     -m "$long73" -m "Body."
+
+# Controls: what it must accept.
+long72="$(printf 'A%.0s' $(seq 71))—"
+if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='The parser reads tabs\n\nBody.\n' commit -v; then
+  pass "accepts git commit -v with a subject and a body"; else fail "accepts git commit -v with a subject and a body"; fi
+printf '%s\r\n\r\nBody.\r\n' "$long72" > "$tmp/crlf-msg"
+accepted "a 72-character subject in CRLF"            -F "$tmp/crlf-msg"
+accepted "a 72-character subject holding a dash"     -m "$long72" -m "Body."
+if git -C "$repo" revert --no-edit HEAD > /dev/null 2>&1; then
+  pass "accepts git revert"; else fail "accepts git revert"; fi
+git -C "$repo" checkout -q -b side
+commit -m "The side branch reads spaces" -m "Body."
+git -C "$repo" checkout -q main
+if git -C "$repo" merge -q --no-ff --no-edit side > /dev/null 2>&1; then
+  pass "accepts git merge"; else fail "accepts git merge"; fi
+accepted "git commit --fixup"                        --fixup HEAD
+
+# --- check-shared.sh ---------------------------------------------------------------------
+
+# A project as BOOTSTRAP.md leaves it, with a graduated CHANGELOG.md and docs/decisions/ row.
+project() {
+  local dir="$1"
+  mkdir -p "$dir/.githooks"
+  git init -q -b main "$dir"
+  git -C "$dir" config user.name test
+  git -C "$dir" config user.email test@example.invalid
+  git -C "$dir" config core.autocrlf false
+  git -C "$dir" config core.hooksPath .githooks
+  cp "$here/templates/githooks/commit-msg" "$dir/.githooks/commit-msg"
+  awk '{ print } /^\| `DEVELOPMENT.md`/ {
+         print "| `CHANGELOG.md` | the published history |"
+         print "| `docs/decisions/` | the decisions that need their history |" }' \
+    "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
+  cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
+  git -C "$dir" add -A
+  git -C "$dir" commit -q -m "Project: a test project" -m "Made by tests/tooling.sh." > /dev/null
+}
+
+expect() {   # expect <what> <pattern> — in the output of the last run
+  if printf '%s\n' "$out" | grep -qE "$2"; then pass "$1"; else fail "$1"; fi
+}
+
+all="$tmp/projects"
+project "$all/good"
+git -C "$all/good" worktree add -q "$all/wt" 2> /dev/null
+mkdir -p "$all/nogit" && cp "$here/templates/CLAUDE.md" "$all/nogit/"
+project "$all/noclaude" && rm "$all/noclaude/CLAUDE.md"
+project "$all/oldsearch"
+sed 's/^\([[:space:]]*\)grep -n -i -E .*/\1grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\\]|192\\.168"/' \
+  "$here/templates/DEVELOPMENT.md" > "$all/oldsearch/DEVELOPMENT.md"
+
+out="$(bash "$here/check-shared.sh" "$all")"; code=$?
+expect "check-shared: a project with graduated rows is in sync"   '^good: in sync'
+expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
+expect "check-shared: a folder with no git repository differs"    '^nogit: DIFFERS'
+expect "check-shared: ... and says so"                            'not a git repository'
+expect "check-shared: a git folder with no CLAUDE.md differs"     '^noclaude: DIFFERS'
+expect "check-shared: an old pre-push search differs"             'lacks the template.s pre-push search'
+[ "$code" = 1 ] && pass "check-shared: exit 1 when any differs" || fail "check-shared: exit 1 when any differs (got $code)"
+
+clean="$tmp/clean"
+project "$clean/good"
+git -C "$clean/good" worktree add -q "$clean/wt" 2> /dev/null
+out="$(bash "$here/check-shared.sh" "$clean")"; code=$?
+[ "$code" = 0 ] && pass "check-shared: exit 0 when all are in sync" || fail "check-shared: exit 0 when all are in sync (got $code)"
+
+# A template whose search line is written differently: nothing to compare against.
+mkdir -p "$tmp/hs" && cp -r "$here/check-shared.sh" "$here/templates" "$tmp/hs/"
+sed 's/grep -n -i -E/grep -niE/' "$here/templates/DEVELOPMENT.md" > "$tmp/hs/templates/DEVELOPMENT.md"
+bash "$tmp/hs/check-shared.sh" "$clean" > /dev/null 2>&1; code=$?
+[ "$code" = 2 ] && pass "check-shared: exit 2 when the template's search line cannot be read" \
+  || fail "check-shared: exit 2 when the template's search line cannot be read (got $code)"
+
+# --- The pre-push search -----------------------------------------------------------------
+
+pattern="$(tr -d '\r' < "$here/templates/DEVELOPMENT.md" | sed -n 's/^[[:space:]]*grep -n -i -E "\(.*\)"[[:space:]]*$/\1/p')"
+[ -n "$pattern" ] || fail "the pre-push search is read from templates/DEVELOPMENT.md"
+for s in 'a@outlook.com' 'x.y@mail.example.org' '10.0.0.5' '172.20.1.1' '172.31.0.1' \
+         '192.168.1.2' '/Users/alex/x' '/home/alex' 'C:\x' 'D:\x'; do
+  printf '%s\n' "$s" | grep -q -i -E "$pattern" && pass "search finds $s" || fail "search finds $s"
+done
+for s in 'HKLM:\SOFTWARE\x' '172.15.0.1' '172.32.0.1' 'react@18.3.1' '@androidx.annotation.Keep' \
+         'github.com/users/x' '10.0.26200'; do
+  printf '%s\n' "$s" | grep -q -i -E "$pattern" && fail "search passes over $s" || pass "search passes over $s"
+done
+
+echo
+[ "$failures" = 0 ] && echo "all checks pass" || echo "$failures checks fail"
+[ "$failures" = 0 ]
