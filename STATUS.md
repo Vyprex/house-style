@@ -3,7 +3,8 @@
 ## Now
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
-wound down 2026-11-05 at the end of part (4). The rounds ahead are planned in § Next.
+parts (1)–(4) built; round 1 of the plan in § Next (the audit of every project) done 2026-11-05,
+round 2 (decide) next.
 
 **Agreed by the owner (2026-11-05):**
 - **Manhwara's design leads.** The owner likes it best: where projects differ, Manhwara's way is
@@ -73,35 +74,134 @@ here-doc through the shell fails on long blocks: write files with the editor too
 `layers.test.mjs` 66, `list.test.mjs` 87, `bash tests/tooling.sh` all checks pass. Not pushed:
 the push goes with the `H2` tag.
 
-**The Manhwara audit (2026-11-05, read-only, `Manhwara/web/src/`)** — what the kit cannot build
-today; the first input of round 1 in § Next.
-- **A, options parts lack.** The list: a search field in the head row beside the first column's
-  name (head row 52 px, `Library.tsx:114,161,179`); cards and a cover grid with picking and a view
-  switch; a head row that is only a toolbar; no head row, pick-all in the heading line; groups
-  each with pick-all under one bar (`Updates.tsx:147-175`); a thumbnail in rows; typed words
-  marked; column gap 24 not 12, a column dropping out when narrow; sort as a menu plus a direction
-  button, or the direction button alone; a filter button opening a facet menu (counts, several
-  ticked, two columns, its own ×); chips with counts or swatches, chips with a thumbnail and a
-  tick. Smaller parts: a stacked setting row (label and value over the control); answer lines
-  with a detail, danger, an own answer, a grid of candidates; a small button; a selection-bar
-  action opening a menu upward or turning into a field (Rate); a state line beside a heading.
-- **B, parts missing.** Toast with Undo (Manhwara has one, `App.tsx:116`), notice bar, badge or
-  tag, loading placeholders and faded old results, a key editor and key caps, a theme picker and
-  editor, icon meanings missing from the table (star, bookmark, book, play/pause, library,
-  account, folder, keyboard, the views, upload, pin, heart, flag, chat). For part (5): the bell,
-  global search, Back/Forward keeping scroll places. For part (6): tabs, a detail screen, a page
-  of steps.
-- **C, Manhwara's own.** Continue button, blurred covers, Asura's facts, Latest on Asura,
-  comments, download-queue details, the AniList panel; with the reader, read and sync marks (the
-  chapter list's read trail), status pill, shelf, score, place picker decided before.
-- **D, differences for the owner** (Manhwara's way now the default proposal): Downloads rows
-  unfold in the list; the status filter one of six as pills; Remove asks inside the bar; the bar
-  "N selected · Clear" first; the chosen mark grey, not accent; segmented pills each their own
-  width; a menu's current item shaded, no tick, picking the sort again turns it round; the
-  search field's Esc empties it, pill-shaped, accent focus; the toast at the top; a setting
-  repeated outside Settings; navigation by buttons, not links; several grey lines in search
-  results; an empty list as one centred line; no count in the Library heading; icons against the
-  table (× to remove, share for leaves-app, chevrons for order).
+**The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
+Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
+Tauri not chosen yet), and on Android S Sonora, P Prospera and Vt Ventura (Ventura is Android
+too). No project has an open **For the house interface:** entry. **Sorted by the owner's word
+(2026-11-05): reuse first** — a project's way is not copied into the kit; each need is
+*covered* (an existing part or rule does it: the project moves, in its own H2 round), an
+*option* or a *part* (only where nothing in the house does it, designed once for all), or the
+project's *own*. Proposals for round 2 in brackets.
+
+- **(1) The look.** *Covered, the projects move:* Lucide in place of Material (Vc S P Vt) and
+  hand-drawn icons (N); own palettes and radii (N blue-tinted base, Vc, P surface steps 0.04…,
+  Vt 28/16); faults amber, red only for destroying (S P Vt use Material red; Vt draws "not sure"
+  in the accent); English number form whatever the phone's language (S P Vt; N lacks the
+  thousands comma); figures of one width (Vt clock, P); the accent only to act on (N's headings);
+  every app has the themes and Animations (N Vc Vt have none; Vt's Slow ×1.75, the kit's ×1.6);
+  the eight presets the owner keeps — OLED Black and the Custom slot of M S P go, an own preset
+  does it (Vt and Vc's STATUS say "nine shipped": stale). Icon clashes, to move: bell for system
+  sounds (Vc; bell = needs you), `Refresh` for reset (Vt P; reset is `rotate-ccw`), × to cancel a
+  job (N; × = close). Vt's word *Look* means the map's look — Vt's own wording to change. The
+  engine-drawn overlays of Vc read the tokens from `kit/theme-table.json` (covered).
+  *Option:* the icon table gains every meaning in use: M's (star, bookmark, book, play/pause,
+  library, account, folder, keyboard, the views, upload, pin, heart, flag, chat), microphone,
+  mic off, volume, mute, mixer, push-to-talk (Vc), pause / resume / cancel a job, already on disk
+  (N), map, journal, statistics, route, fog, tree, record / stop, centre on me, the activities,
+  permissions (Vt), reports, accounts, bank, category, recurring, prices, backup / restore (P),
+  animations (Vt P). *Words:* the true minus sign "−" (Vc) [add]; "85 %" (Vc) [English: 85%].
+  *To decide:* a chart palette (P, four hues held to 4.5:1) and a green for money in [P's own
+  until a second app charts]; the one large number in the accent, or each figure in its chart's
+  colour (P) [accent, as the rule].
+- **(2) The controls.** *Covered:* tick boxes for settings → switch in a setting row (N); native
+  selects → menu (N); chips for one of two to four → segmented, five or more → menu (Vc S P Vt;
+  P's own rule "chips when every choice fits a line" yields to the house rule); the reset arrow on
+  every setting, not only sliders (S Vt N; N's always-shown *Reset to the default*); one filled
+  button per screen (N three, Vt one per Permissions row); greyed with a reason, never hidden or
+  answered by a toast (N, S's master switch hiding, Vt's Fog and Trees); a field's error on its
+  own line with room kept and its button greyed till right (N inline, S validates on Save, Vt's
+  hex line); tooltips from `tooltip.js` (N `title`); answer lines (S radio buttons, Vc's ✓ rows);
+  a cycle button (Vt's ScopePill); the Android slider moving by distance (S's page scrubber);
+  `hk-search` (N, P). A value from context as the default (Vc calibrated) is `hk-reset` as is.
+  *Options:* a number field with its unit, ↑/↓ steps, clamped (N delay, Vc) [steppers as keys,
+  no buttons — to show]; a multi-line field and a monospace one (N); a slider's words at its ends
+  and a value written as a word (Vc) [add]; a mark on the track at the default (Vc) [to show];
+  swatches in chips or pills (M, S highlight row); an own answer typed in place (M answer lines,
+  S's "Custom…" chip); a busy icon button, its icon turning (P fetch); the full text of a cut
+  cell in a tooltip (N). *Parts:* the badge (M N Vc S P), the notice bar (M Vc S Vt; N's job
+  strip is a notice bar with progress, and must not push the page down), the toast / snackbar
+  with Undo (rule exists, part missing; M has one; N S P Vt Vc have no Undo anywhere), reorder
+  by dragging a handle with ↑/↓ keys (S P, Vc's buttons), the key editor (M key caps with slots,
+  Vc one combination, *Press keys…*, taken from where it was) [one design for both],
+  presets as a part (the theme's model: N's profiles, Vc's presets) [to decide: apply at once,
+  as the house, or Vc's *unsaved* bar with Save]. *Own:* Vc's level meter and EQ curve, P's day
+  field with calendar and amount field [a part when a second app needs a date], S's press-and-
+  hold play, Vt's colour matrix and coloured switches, N's path field.
+- **(3) The layers.** *Covered:* Undo in place of asking first, asking only where Undo cannot
+  reach, the button naming it (*Delete 3 trips*) — N deletes from disk unasked, Vt P S ask for
+  one, Vc's *Forget all*; one stack (Vt's hand-made Back handlers, P's sheet replacing a sheet);
+  a bottom sheet for a question or menu of actions on Android (Vt dialogs, S dropdowns); the main
+  action last (P); a picker is the list (Vc's bare menu of programs, P's own picker screen);
+  `hk-scrollbar` (N's manifest argues against an overlay bar; Vc webkit rules). *Options:* a
+  menu item with a detail or count at its end (Vc S); a dialog's title with ×, and its widths
+  (Vc). *Own:* Vc's tray and its menus (submenus, switch and slider rows, a state head), its
+  overlays and desktop notifications; Vt's floating map cards, map buttons and a map filter that
+  leaves the map usable. For kit session 2: a sheet holding a scrolling list (S `SheetScroll`).
+- **(4) The list.** *Covered:* the list's top where the list has use for it (S P Vt have none;
+  Vt's backlog wants search later); `hk-picks` (N: no Shift, drag or Ctrl+A, and its pick-all
+  takes hidden rows); the selection bar at the foot (S at the top); the head row (N, Vc's
+  sentence case); a status icon in place of a footnote (N); a tick box never for a row's own
+  state (S volumes); rows of one height (Vt P); the count in a section label (Vc) is the heading
+  with count. *Options:* groups with headings — status (S), days *Today / Yesterday* (Vt P), each
+  with pick-all (M) — four apps; a leading picture (M thumbnail, S cover, P letter circle); cards
+  and a cover grid with a view switch (M; S three sizes) with badges on covers (S); a bar in a row
+  (S progress, Vt share); a switch in a row, the row faint while off (S P); controls in columns
+  (Vc mixer); N's picks that are an answer (the chapters of the book): a pick menu on the head
+  row (*All · None · Invert · New since last export · Not cached*) [the selection bar's action
+  *Build* stays N's own]; thousands of rows staying fast (N, `content-visibility`) [a check];
+  keeping the last rows faint while a query runs again (M P), loading placeholders (M). *Own:* N's
+  selection expression, P's *Load older*, Vc's master row, Vt's *Clean up trips* row (a notice).
+- **(5) The rail and navigation.** *Covered:* the narrow rail (N top tabs; Vc already has it; M
+  a top bar — the rail decided before); Back, Forward and a reload keep tab and scroll (N loses
+  the novel on reload; Vt's Journal its scroll); Android's tabs at the foot (S Vt P fit). *Parts
+  (planned):* the bell with its list of cards each with a button (M, P), the global search (M).
+  *Options:* a state button at the rail's foot (Vc: *Mic on / Muted / Talking*); the rail away on
+  a page of steps (Vc); Android's add button (S P FAB) [kit session 2]. *Own:* Vc's tray, its own
+  title bar.
+- **(6) The screen patterns.** *Covered:* no help paragraphs or footnotes (N Vc Vt); every
+  setting in Settings, applying at once, no Save (N keeps them on the build form behind a
+  profile's Save); settings sections down the left on the desktop (M Vc; INTERFACE says "tabs":
+  the same, said plainly in round 2); tabs or segmented, not chips, for a screen's sections (S
+  Stats and reader sheets, Vt Journal). *Patterns (planned):* the page of steps — numbered steps
+  beside, ✓ done, – skipped, a foot with Back, Skip and Continue, steps in any order where they
+  allow it (Vc setup and calibration, S onboarding, M); the editor — × and Save, Delete at the
+  foot, a question on leaving unsaved (Vt pins, P bookings) [to decide: an editor of a record
+  saves; a setting never does]; the detail screen (M, N's novel header); the page of figures —
+  the tile (S P Vt) and the ranked bar (S P), which INTERFACE names and the kit lacks; the theme
+  picker as small cards (M S P; S draws a small reading page). *Options:* a stepper *‹ title ›*
+  (Vt *‹ Week ›*, P *‹ 3 of 12 ›*), a bar against a limit that turns red past it (P). *Own:* the
+  Permissions screen (Vt), the full-screen picture viewer (S Vt) [kit session 2 if both keep
+  it], N's title and cleaning previews, P's chart and cards.
+- **To decide, differences across the projects** (Manhwara's way the default proposal):
+  M's own list stands (bar "N selected · Clear" first, chosen mark grey, segmented pills each
+  their own width, the search pill with accent focus, Esc empties, a setting repeated outside
+  Settings, buttons not links, several grey lines, no count in the Library heading, × to remove,
+  share for leaves-app, chevrons for order, Remove asking inside the bar, picking the sort again
+  turns it round); and across all:
+  1. **The chosen item in a menu**: M shaded, no tick; P's rule colour only, no tick or bold; Vc
+     accent, no tick; S a trailing ✓; the kit a tick in its own slot [M].
+  2. **Rows that unfold** in a list (M Downloads, Vc signal chain and programs, Vt activity
+     chooser) against *nothing unfolds* [allow as an option, Vc's way of keeping the scroll still].
+  3. **The toast**: M at the top, gone after 2.4 s / 6 s; INTERFACE and P at the foot; N keeps a
+     fault until dismissed, several lines [M's place; a fault stays until dismissed].
+  4. **The empty list**: M and Vt one centred line; S centred with a button; P one grey line to
+     the left; Vc a faint *None*; the kit what and how, to the left [M's centred line saying what
+     and how, with S's button where the how is one action].
+  5. **Presets that save** (Vc's unsaved bar) or apply at once (the house) — see (2).
+  6. **A reset for a whole group or screen** (S *Reset to defaults*, Vc *Reset to calibrated
+     values*) beside the per-setting arrows [decline: the arrows do it one by one, a group reset
+     only where a group has a default of its own, as Vc's calibration].
+  7. **The slider's typed value on Android** in a dialog (S Vt) or in place [kit session 2].
+- **For kit session 2, candidates (Android):** the theme engine (S `domain/theme/AppTheme.kt`,
+  P `paletteOf`/`ensureContrast`, Vt `AppPalette` — check each against `theme-table.json`), the
+  slider (S and Vt `SettingSlider`, the origin of the kit's slider rules), animations (S Vt
+  `LocalAnimations`), the colour field and sheet (S P Vt, after the hue-at-grey and error-line
+  fixes), sheets (S `SheetScroll`, P `SheetHost` given a stack), settings rows (S Vt P
+  `SwitchRow`, `HubRow`), P `EditorScreen`, `ReorderableColumn`, `CalendarSheet`, `keepsSwipe`,
+  S `ProgressBar` and `RankBar`, Vt and S `StatTile`, S `OnboardingOverlay`.
+- **Worth taking into the house:** N takes captions out of the pointer's path so only the control
+  answers a click; N lets no late preview paint over a newer one (a stale answer is dropped); P
+  keeps a list's place across the lock; Vc keeps the page still while a row opens.
 
 **Not yet confirmed by the owner:** the list as it stands on `kit.html` (the third round, (a)–(d)
 from Manhwara's library, the swapped lists) — the owner confirmed the wheel only; rows a filter
@@ -114,9 +214,8 @@ with columns: recommended later, when an app needs a screen reader (`hk-sort` al
 **In flight:** nothing half-done in the files. **Left on disk:** nothing a later step needs
 outside git.
 
-**Exact next step:** at the start of the next session, show the owner the plan in § Next and
-take any change to it; then round 1 — audit the other projects that take part, as Manhwara's
-was.
+**Exact next step:** round 2 — go through the *To decide* entries above with the owner, then
+write each part's options into `INTERFACE.md`. The plan in § Next agreed unchanged (2026-11-05).
 
 ---
 
@@ -126,11 +225,8 @@ The plan to H2 and into every project, agreed in shape 2026-11-05 (one round gat
 projects, Manhwara's design leading). Each round is one session or more; each ends with § Now
 rewritten and its work committed.
 
-1. **Audit every other project's interface** (kit session 1). Novara, Ventura, Vocara, and the
-   Android ones, Sonora and Prospera, each read-only as Manhwara's was (one agent each): what it
-   has that the kit cannot build (A options, B parts, C its own), and where it differs from
-   Manhwara (D) — the way it should move towards Manhwara. Their open **For the house
-   interface:** entries too. The result: one list per kit part, in § Now.
+1. ~~**Audit every other project's interface**~~ — done 2026-11-05: the list per kit part in
+   § Now, each need sorted as covered, option, part or own.
 2. **Decide** (with the owner). Manhwara's D differences, Manhwara's way proposed as the default;
    the other projects' differences, Manhwara's way the default; matters of taste as A/B on
    `kit.html`. Then each kit part's **options**, written into `INTERFACE.md` as a list per part —
@@ -151,12 +247,13 @@ rewritten and its work committed.
    *Changes* H2; the tag; `check-shared.sh` compares a project's kit copy with the kit at its
    `H<n>` tag; the push.
 8. **Kit session 2 — the Android kit:** the web kit's Android form, moving towards Manhwara's
-   design; the Compose module taken out of Sonora's `ui/components/` and theme and Prospera's
-   `ui/Kit.kt`, compared side by side on the emulator and `kit.html`; `kit/theme-table.json`
+   design; the Compose module taken out of Sonora's `ui/components/` and theme, Prospera's
+   `ui/Kit.kt` and Ventura's settings parts (the candidates in § Now), compared side by side on the emulator and `kit.html`; `kit/theme-table.json`
    matched; Android's way to pick every row.
 9. **Every project rebuilt with H2** (`KIT.md` Step 5, a Round in each project's § Next):
-   Manhwara first (*Bring the interface up to H2*), then the other web projects, then Sonora and
-   Prospera after kit session 2 — each towards Manhwara's design.
+   Manhwara first (*Bring the interface up to H2*), then the other web projects, then Sonora,
+   Prospera and Ventura after kit session 2 — each towards Manhwara's design, and each taking the
+   *covered* entries of the audit in § Now as its own list of what moves.
 
 ---
 
