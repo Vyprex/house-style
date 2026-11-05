@@ -359,16 +359,23 @@ covers Manhwara's own until a second project shows a queue of pictures.
   series, the title turning accent on hover (the rows open nothing on `kit.html` yet). **Seen
   by the owner with Manhwara's figures beside the kit's, 2026-11-05: good** (5f71422, 2f18188).
 
-**Exact next step:** the next of the list's options, measured against Manhwara's running app
-first (serve `Manhwara/web/dist` read-only, screenshot and measure the very screen in headless
-Chrome, write the checks to those figures): **cards and the cover grid with the view switch**
-(Manhwara's library, the two view buttons at the heading's end; `.cover-grid`, `.cover-card`
-in its `kit/kit.css`); then, one at a time: a bar in a row, a switch in a
-row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
-chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
-rows, reorder, marked words, columns 24 apart and dropping out when narrow, the large result.
-Offered to the owner, not yet decided: besides each part's figures, one whole Manhwara screen
-built from kit parts and compared with the real one side by side.
+**Decided by the owner (2026-11-05):** the rest of round 3 goes **by Manhwara screen**, a few
+options at a time, each batch shown to the owner as one screen judged against the real one — not
+one option at a time. The batches (the screens to be confirmed when measured): (1) **Library** —
+cards and the cover grid with the view switch, columns 24 apart and dropping out when narrow,
+loading placeholders and the last rows kept faint; (2) **Downloads** — a bar in a row, rows
+opening to sub-rows; (3) **the search page** — the large result, the facet filter menu, the typed
+words marked, the sort menu with a direction button, chips with counts; (4) **from the other
+projects** — a switch in a row, the row faint while off (S P), reorder by a handle or ↑ / ↓ (S P
+Vc), the pick menu on the head row's tick box (N).
+
+**Exact next step:** batch (1), Manhwara's library: serve `Manhwara/web/dist` read-only, screenshot
+and measure its library in each view (the list, cards, the cover grid — the view buttons at the
+heading's end; `.cover-grid`, `.cover-card` in its `kit/kit.css`) and at a narrow width, and its
+loading look; build the options in the kit with checks holding those figures, each seen to fail
+on a planted fault; show the owner `kit.html`'s library beside Manhwara's. Offered to the owner,
+not yet decided: one whole Manhwara screen built from kit parts and compared with the real one
+side by side.
 The plan in § Next agreed unchanged (2026-11-05).
 
 ---
@@ -383,7 +390,8 @@ rewritten and its work committed.
    § Now, each need sorted as covered, option, part or own.
 2. ~~**Decide**~~ — done 2026-11-05: the owner's decisions (a)–(w) in § Now, written into
    `INTERFACE.md` with *What each part may vary*.
-3. **The list's options** (finishes part (4)): the search field in the head row first, then cards
+3. **The list's options** (finishes part (4); the rest by Manhwara screen, in the four batches
+   of § Now): the search field in the head row first, then cards
    and a grid with a view switch, a toolbar head or none, groups each with pick-all, thumbnails,
    marked words, the column gap and narrow columns, a sort menu with a direction button, the
    facet filter menu, chips with counts — whichever round 2 kept, each on `kit.html` with checks.
