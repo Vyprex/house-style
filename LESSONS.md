@@ -386,6 +386,24 @@ out a path off this machine that § Now had named; it stays in that project's hi
   flight left behind with a Round. **Lifted** into `interface/INTERFACE.md`, shared rule 14,
   `KIT.md`, `COLLECT.md` steps 2 and 6, `BOOTSTRAP.md`, `README.md`, `check-shared.sh` and
   `tests/tooling.sh`. Carried: rule 14 into every project. The kit itself is *Open*.
+- **2026-11-05 — A session hands over once its context passes about 200k.** Measured from the
+  session transcripts since 2026-10-29: Manhwara read 1,076M tokens from the cache in 4,080
+  calls, about 264k a call, 83% of them at contexts over 200k and its five largest sessions at
+  400–605k; Prospera 802M (61% over 200k, eight compactions), Vocara 612M (74%). A session's
+  start costs about 55k in every project, so the documents are not the cost; every call rereads
+  the whole context, and sessions ran long past where a fresh one would do. Restarting at about
+  200k would have saved roughly half of Manhwara's tokens, a third of Prospera's and 40% of
+  Vocara's. **Lifted** into shared rule 11 (the next natural stopping point after about 200k is a
+  handover, § Now rewritten as at a wind-down). Carried into every project. The owner's status
+  line now shows the context, red from 200k (user settings, `statusline.js`).
+- **2026-11-05 — A screenshot only where no number can say it.** Manhwara read 243 screenshots
+  into its sessions, each staying in the context to the session's end, most repeating what its
+  checks had already reported as numbers. **Lifted** into *Checking the concept* of
+  `templates/DEVELOPMENT.md`. Carried into Manhwara, Prospera, Sonora and Vocara.
+- **2026-11-05 — house-style keeps a `STATUS.md` and a short `CLAUDE.md`.** The kit is work over
+  several sessions, and house-style had no handover. **Lifted**: `STATUS.md` (§ Now names kit
+  session 1 as the next step), `CLAUDE.md` (read § Now first; the rules that hold here; commits
+  and the pre-push search), `README.md`. No project carry.
 - **2026-11-05 — Documents are edited with the editor tools, never by a script.** Manhwara: an
   edit script failed and the commit claimed it anyway (39fa24d, repaired in 5a5484c), a `node -e`
   edit lost backticked words (512f570), a scripted CSS cut removed unrelated rules (6ad872e);
@@ -448,4 +466,5 @@ out a path off this machine that § Now had named; it stays in that project's hi
   Reporting (7dbcec4): one project, held until a second meets it. Commit bodies wrapped two ways:
   no harm shown. Broken, not missing, and left standing: Manhwara's `downloads.mjs` distrusted for
   about 20 commits (rule 5), Vocara's manifest a commit behind its code (931795b, rule 1),
-  Prospera's sixteen untried checks in § Next (rule 9, watched).
+  Prospera's sixteen untried checks in § Next (rule 9, watched). Manhwara's `downloads.mjs` is
+  named to the owner to fix in its next session.

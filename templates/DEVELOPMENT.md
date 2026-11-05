@@ -78,7 +78,9 @@ like the page not working. It paces its input as a person does: a pause between 
 leaving the field or pressing Enter, a drag started where a finger would start it; input sent
 all at once measures nothing. A check does what the owner will do with the change and reads what
 that promises — the scroll kept after a click, the mark gone once an edit is undone, the next step
-reached; no script error and a still picture show only that the page drew.
+reached; no script error and a still picture show only that the page drew. A screenshot is read
+into the session only where no number can say it, cropped to what is checked: each picture stays
+in the context for the rest of the session, and a check that measures says it in one line.
 
 ## Traps that have cost time
 

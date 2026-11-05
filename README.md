@@ -2,8 +2,9 @@
 
 The shared shape of the projects in `C:\Coding\Projects`: the working documents every project
 carries, the spec a new project starts from, the prompts that put a project into that shape,
-and the lessons the projects have taught. It holds no project code and is not a project itself,
-so it has none of the working documents of its own.
+and the lessons the projects have taught. It holds no project code and is not a project itself;
+of the working documents it keeps only a short `CLAUDE.md` and a `STATUS.md`, so its own work —
+the house kit above all — can run over several sessions with a handover.
 
 ---
 

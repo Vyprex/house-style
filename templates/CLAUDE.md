@@ -108,7 +108,10 @@ to start.
     the work can be got back. § Now names what it points at by its path, and every path
     it names exists in git or in the project folder. A reading recorded in § Now or a
     commit names the script or command that took it, kept in git or in the project
-    folder, so the next session repeats it rather than rebuilds it.
+    folder, so the next session repeats it rather than rebuilds it. Once the context
+    passes about 200k tokens, the next natural stopping point is a handover: § Now
+    rewritten as at a wind-down (rule 12, step 3), and a fresh session continues from it —
+    every call rereads the whole context, so a long session costs most for least.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:
