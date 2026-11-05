@@ -224,7 +224,8 @@ for what no option covers. Before an option is asked for, the parts already here
 project's own way of doing what a part does moves to the part. Agreed for H2 — each is built in
 the kit and shown on `kit.html` before a project uses it:
 
-- **Pills:** one width, the longest's, or each its own word's.
+- **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
+  pill keeps its width as the count changes; with a swatch of colour.
 - **Chips:** with a count; with a swatch of colour; with a picture and a tick.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
   a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.
@@ -237,7 +238,8 @@ the kit and shown on `kit.html` before a project uses it:
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
 - **A list —** *its kind:* on the page, in a box, large results, cards, a cover grid; several
-  kinds with a view switch. *Its top:* the count or none; a state line beside the heading. *Its
+  kinds with a view switch. *Its top:* the count or none; a state line beside the heading; the heading and its
+  filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
   of names; none, with pick-all in the heading line. *Its rows:* a picture at the start (a
   thumbnail, a cover, a letter in a circle); a bar (progress or a share); a switch, the row faint

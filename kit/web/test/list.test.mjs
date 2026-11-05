@@ -261,17 +261,26 @@ ok((await said()) === before && (await picked()).length === 2 && await visible('
 
 // --- Filters, and the empty list ----------------------------------------------------------------
 await reset();
-ok(await p.js(`document.getElementById('lib-clear').getAttribute('aria-disabled')`) === 'true', 'filters: Clear filters greyed with none on');
+/** Each status pill's count, by its value. */
+const counts = () => p.js(`Object.fromEntries([...document.querySelectorAll('#lib-status button')].map(b => [b.dataset.value, Number(b.querySelector('.hk-count').textContent)]))`);
+const pillsWidth = () => p.js(`document.getElementById('lib-status').getBoundingClientRect().width`);
+const atRest = await counts();
+const statusSum = Object.entries(atRest).filter(([v]) => v !== 'all').reduce((n, [, c]) => n + c, 0);
+ok(await p.js(`document.getElementById('lib-status').value`) === 'all' && atRest.all === 24 && statusSum === 24 && !await p.js(`document.getElementById('lib-status').closest('.hk-list-top').querySelector('.hk-list-count, .hk-button')`),
+    `filters: no count beside the heading and no Clear filters; All first and chosen, each pill with its count (${JSON.stringify(atRest)})`);
+const widthAtRest = await pillsWidth();
 await tick(0); await tick(1); await settle();
 const gone = (await picked())[0];
 const goneTitle = await p.js(`document.querySelector('[data-pick="${gone}"] .hk-row-text > span').textContent`);
 await p.click('#lib-search'); for (const k of 'or') await p.key(k); await settle();
 const left = await shownKeys();
-ok(left.length < 24 && await p.js(`document.getElementById('lib-count').textContent`) === `${left.length} of 24`, `filters: the heading's count says how many of all are shown (${left.length} of 24)`);
+const searched = await counts();
+ok(left.length < 24 && searched.all === left.length && Object.entries(searched).filter(([v]) => v !== 'all').reduce((n, [, c]) => n + c, 0) === left.length,
+    `filters: the pills count only the rows the search leaves (All ${searched.all} of 24)`);
+ok(Math.abs(await pillsWidth() - widthAtRest) < 0.5, 'filters: the pills keep their widths while their counts change');
 const saidBefore = await said();
 ok(!left.includes(gone) && !(await picked()).includes(gone) && (await picked()).every(k => left.includes(k)), `filters: a picked row the filter hides is no longer picked (${goneTitle})`);
 ok((await said()) === saidBefore, 'filters: rows leaving the pick that way say nothing: the app hid them');
-ok(await p.js(`document.getElementById('lib-clear').getAttribute('aria-disabled')`) === 'false', 'filters: Clear filters ready with one on');
 for (const k of 'zzq') await p.key(k); await settle();
 ok((await shownKeys()).length === 0 && await visible('#lib-empty') && await visible('#lib .hk-list-head') && await visible('#lists .hk-list-title'), 'empty: no rows, the empty line, the heading and head row kept');
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'empty: nothing picked, no bar');
@@ -279,8 +288,13 @@ await p.click('#lib-empty-clear'); await settle();
 ok((await shownKeys()).length === 24 && await p.js(`document.getElementById('lib-search').value`) === '' && !await visible('#lib-empty'), 'empty: its Clear filters brings every row back');
 await p.click('#lib-status button[data-value="paused"]'); await settle();
 const paused = (await shownKeys()).length;
-await p.click('#lib-clear'); await settle();
-ok(paused < 24 && (await shownKeys()).length === 24, `filters: a chip filters (${paused} paused), Clear filters clears it`);
+await p.click('#lib-status button[data-value="reading"]'); await settle();
+const reading = (await shownKeys()).length;
+const rowsOf = status => p.js(`document.getElementById('lib').rows().filter(r => !r.hidden).every(r => r.querySelector('.hk-note').textContent.startsWith(${q(status)}))`);
+ok(paused > 0 && paused === atRest.paused && reading === atRest.reading && await rowsOf('Reading') && await p.js(`document.querySelector('#lib-status [aria-checked="true"]').dataset.value`) === 'reading',
+    `filters: a pill shows its status alone, one at a time (${paused} on hold, then ${reading} reading)`);
+await p.click('#lib-status button[data-value="all"]'); await settle();
+ok((await shownKeys()).length === 24, 'filters: All shows every row again');
 
 // --- The search field ------------------------------------------------------------------------------
 await reset();
@@ -291,8 +305,8 @@ ok(await clearShown() && (await shownKeys()).length === 1, 'search: with text, i
 await p.key('Escape'); await settle();
 ok(await p.js(`document.getElementById('lib-search').value`) === 'salt' && await p.js(`document.activeElement !== document.getElementById('lib-search')`), 'search: Esc leaves the field, its text kept');
 await p.click('#lists .hk-search-clear'); await settle();
-ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement === document.getElementById('lib-search')`) && !await clearShown(),
-    'search: its × empties it, every row back, focus in the field, the × gone');
+ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement !== document.getElementById('lib-search')`) && !await clearShown(),
+    'search: its × empties it, every row back, focus not in the field, the × gone');
 
 // --- The scrolling box -------------------------------------------------------------------------------
 await top();

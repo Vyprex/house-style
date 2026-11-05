@@ -67,7 +67,10 @@ export const alignAudit = `(() => {
     const off = []; let compared = 0;
     for (const p of document.querySelectorAll('body *')) {
         if (p.closest('[data-align-skip]')) continue;
-        const kids = [...p.childNodes].map(c => ({ c, v: c.nodeType === 1 ? vbox(c) : c.nodeType === 3 && c.textContent.trim() ? textBox(c) : null }))
+        // A layer fixed to the window (a bar floating at its foot) stands beside nothing in its parent; a
+        // thing placed absolutely in its box (a field's icon) is still judged against what is beside it.
+        const laid = c => c.nodeType === 1 && getComputedStyle(c).position === 'fixed';
+        const kids = [...p.childNodes].map(c => ({ c, v: c.nodeType === 1 ? (laid(c) ? null : vbox(c)) : c.nodeType === 3 && c.textContent.trim() ? textBox(c) : null }))
             .filter(k => k.v && oneLine(k.v) && k.v.b - k.v.t < 64);
         if (kids.length < 2) continue;
         const pr = p.getBoundingClientRect(), ps = getComputedStyle(p);

@@ -122,7 +122,10 @@ ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border,
 await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
 await p.click('#controls .hk-search-clear'); await wait(100);
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × empties it, focus back in the field');
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × empties it and leaves it, focus not in the field');
+await p.js(`(() => { const i = document.querySelector('#controls .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#controls .hk-search-clear').focus(); })()`); await wait(50);
+await p.key('Enter'); await wait(100);
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
 const pillShape = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
 ok(pillShape.length === 2 && pillShape[0] === 12 && pillShape[1] > 20, `search: a field's shape, or a pill's (${pillShape})`);
 

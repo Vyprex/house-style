@@ -113,8 +113,9 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green at 35e42bc (2026-11-05): `theme`, `controls`, `layers` and `list` suites all
-passed, `bash tests/tooling.sh` all checks pass. Not pushed: the push goes with the `H2` tag.
+**Build:** green with the owner's three changes (2026-11-05): `theme`, `controls`, `layers` and
+`list` suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on
+its own planted fault (the six of the library's heading by a script putting each file back). Not pushed: the push goes with the `H2` tag.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -267,23 +268,27 @@ names it (`aria-labelledby`) without taking the caret. An app listening for the 
 checks `e.target`: the head row's search field says `change` too. Each new check seen to fail
 on its own planted fault (13 of 13). **Seen by the owner 2026-11-05:** the rest looks good
 (the bar's question in the house order *Cancel · Delete*, the pill's grey focus — both shown,
-neither objected to), with three changes asked for, not yet made (the owner: "not in this
-session"):
-1. **The search field's ×** empties it but no longer puts focus in the field (`controls.js`,
-   the `.hk-search-clear` handler's `input.focus()`; the checks in `controls.test.mjs` and
-   `list.test.mjs` that expect the focus turn round).
-2. **Too much room at the right of "the filter selection"** — as much at the right as at the
-   left. Most likely the *Filter* panel on `kit.html` (Layers: `hk-popover` with three status
-   chips, wider than its chips); confirm with the owner before changing it.
-3. **The library on `kit.html` leads by example: its heading and filters exactly as Manhwara's
-   library** (`Manhwara/web/src/library/Library.tsx`, its `kit/kit.css`) — not a rule, the
-   showcase. No count beside *Library*; each status pill carries its own count; an *All* pill
-   first; one status at a time (pills, not chips: `hk-segmented` with `.hk-own-widths`, so the
-   chosen is grey) — copied from Manhwara, the counts needing the pills' count option (*What
-   each part may vary*: chips/pills with a count). The checks on the heading's count
-   (`list.test.mjs`, "filters: the heading's count…") and on the chips filtering change with it.
+neither objected to), with three changes asked for, **made 2026-11-05, not yet seen by the
+owner:**
+1. **The search field's ×** empties it and leaves it (focus nowhere: the × itself goes with the
+   text); pressed from the keys (`e.detail === 0`) it puts focus in the field, rather than lose
+   it with the ×.
+2. **The Filters panel** (Layers, confirmed by the owner as the one meant) fits what it holds:
+   `kit.html`'s `.kp-panel` lost its `width: 300px`; a check measures the room at each side (the
+   heading's letters, not its stretched box).
+3. **The library's heading as Manhwara's:** *Library* and the status pills on one line
+   (`.hk-list-top.hk-one-line`, the heading's box trimmed to its capitals by `text-box` so it
+   centres on the pills' box); `hk-segmented.hk-own-widths` with *All* first and Manhwara's five
+   statuses, each pill with its swatch (`.hk-swatch`, `--hk-swatch`) and its count of the rows
+   the search leaves (`.hk-count`, room kept for `--hk-count-digits` figures so no pill moves
+   as counts change); no count beside the heading, no *Clear filters* at the top (the empty
+   line keeps its own). `INTERFACE.md` *What each part may vary* gains pills with a count and a
+   swatch, and the heading with its filters on one line.
+`checks/align.mjs` no longer pairs a layer fixed to the window with what flows in its parent
+(the selection bar was taken for a line stacked under the one-line heading); its fine case in
+`tests/align-faults.html`, seen flagged before the fix.
 
-**Exact next step:** make those three on `kit.html`, show the owner; then the rest of *What each
+**Exact next step:** show the owner the three changes on `kit.html`; then the rest of *What each
 part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
 at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,

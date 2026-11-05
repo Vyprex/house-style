@@ -30,7 +30,8 @@ document.addEventListener('click', e => {
 }, true);
 
 // --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
-// too, as from any field); its × empties it and puts the caret back in it -------------------------
+// too, as from any field); its × empties it and leaves it. Pressed from the keyboard, the × going
+// with the text, focus moves to the field rather than nowhere --------------------------------------
 document.addEventListener('keydown', e => {
     const input = e.target;
     if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || input.closest('dialog, [popover]')) return;
@@ -44,7 +45,8 @@ document.addEventListener('click', e => {
     if (!input) return;
     input.value = '';
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.focus();
+    if (e.detail === 0) input.focus();
+    else clear.blur();
 });
 
 /**

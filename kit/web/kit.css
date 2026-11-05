@@ -173,6 +173,17 @@ hk-icon { display: inline-flex; flex: none; }
 }
 .hk-segmented > button:hover { color: var(--text); }
 .hk-segmented > button[aria-checked="true"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+/* A pill may carry a swatch of colour before its word (--hk-swatch, set on the pill) and a count
+   after it, faint, on the word's baseline. The count keeps room for --hk-count-digits figures (two
+   unless the list says more), so a pill keeps its width while its count changes. */
+.hk-swatch {
+    display: inline-block; width: 8px; height: 8px; margin-inline-end: var(--space-2); border-radius: 50%;
+    background: var(--hk-swatch, var(--text-faint)); vertical-align: calc(0.35em - 4px);
+}
+.hk-count {
+    display: inline-block; min-width: calc(var(--hk-count-digits, 2) * 1ch); margin-inline-start: var(--space-2); text-align: start;
+    font-size: var(--type-small); font-weight: var(--weight-regular); color: var(--text-faint); font-variant-numeric: tabular-nums;
+}
 
 /* 4. A cycle button: names the mode on, with the swap sign; a press switches. As wide as its longest mode. */
 .hk-cycle .hk-icon { color: var(--text-muted); }
@@ -434,6 +445,10 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-tools > .hk-search { flex: 0 1 300px; }
 /* What stands after it goes to the end of the row: the sort. */
 .hk-list-tools > .hk-spring { flex: 1; }
+/* Or all on one line, the heading first and its filters beside it (Manhwara's library). */
+.hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+/* The heading's box trimmed to its capitals, so the line's middle is its capitals' middle. */
+.hk-list-top.hk-one-line .hk-title { text-box: trim-both cap alphabetic; }
 
 /* A row is 64 px high on the page and 44 in a box of its own, unless the list sets its own
    --hk-row-height; the head row is 40. */

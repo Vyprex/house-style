@@ -167,6 +167,12 @@ await p.click('[data-menu="p-filter"]'); await settle();
 await p.click('#p-filter [data-value="planning"]'); await settle();
 ok(await shown('p-filter') && await p.js(`document.querySelector('#p-filter [data-value="planning"]').getAttribute('aria-pressed')`) === 'true', 'panel: a press inside it acts and leaves it open');
 ok(await p.js(`!document.querySelector('#p-filter [data-close], #p-filter .hk-button')`), 'panel: no Done: what it holds applies at once');
+const room = await p.js(`(() => { const box = document.getElementById('p-filter').getBoundingClientRect();
+    // what it holds as seen: the chips, and a heading's letters, not its box, which a grid stretches
+    const words = [...document.querySelectorAll('#p-filter .hk-heading')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
+    const held = [...document.querySelectorAll('#p-filter button')].map(e => e.getBoundingClientRect()).concat(words);
+    return { left: Math.min(...held.map(r => r.left)) - box.left, right: box.right - Math.max(...held.map(r => r.right)) }; })()`);
+ok(Math.abs(room.left - room.right) < 1, `panel: as much room at the right of what it holds as at the left (${Math.round(room.left)}, ${Math.round(room.right)} px)`);
 await p.js(`dispatchEvent(new Event('blur'))`); await settle();
 ok(await shown('p-filter'), 'panel: the window losing focus closes nothing');
 await p.send('Emulation.setDeviceMetricsOverride', { width: 1300, height: 860, deviceScaleFactor: 1, mobile: false }); await wait(300);
