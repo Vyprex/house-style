@@ -1,0 +1,371 @@
+// The layers over a screen — menus, panels, dialogs — as one stack (INTERFACE.md, *Moving
+// around*). Esc, Back (the browser's, the mouse's back button), a click outside or Cancel closes
+// the topmost layer alone, never the one beneath it, and focus returns to what opened it; a
+// layer opened from a layer goes back to that layer. A screen never handles any of this itself.
+//
+// Menus and panels stand in the browser's top layer (popover="manual"), so no parent's overflow
+// or transform clips them and each one opened later stands over the one before; a dialog is a
+// native <dialog> opened modal, so the page beneath can be neither clicked nor tabbed into.
+// Each layer opened adds one entry to the browser's history, and Back takes it away: the URL
+// does not change, so a router that reads the location on popstate stays where it is.
+//
+// Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
+// value) calls preventDefault on it, and the stack leaves it be.
+
+import { iconSvg } from './icons.js';
+
+const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
+const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
+const edge = 8, gap = 6;
+
+/** The layers open, the lowest first: { el, kind: 'menu' | 'panel' | 'dialog', opener, onClose }. */
+const stack = [];
+
+/** The topmost layer's element, or null. */
+export const topLayer = () => stack.at(-1)?.el ?? null;
+/** Whether `el` is an open layer. */
+export const isOpen = el => stack.some(l => l.el === el);
+/** Whether the layer `el` was opened with the pointer rather than a key. */
+export const openedByPointer = el => stack.find(l => l.el === el)?.byPointer ?? false;
+
+// --- Focus without its ring, after the pointer -------------------------------------------------
+// A layer opened with the pointer gives focus back to its opener without the keyboard's ring:
+// the browser would draw it, since the Esc that closed it was a key. The first key pressed on it
+// (Tab, an arrow) brings the ring back. Opened by a key, the ring shows throughout.
+let lastInput = 'key';
+addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
+addEventListener('keydown', e => { if (e.key !== 'Escape') lastInput = 'key'; }, true);
+/** Focuses `el` without the keyboard's ring until a key is pressed on it. */
+export function quietFocus(el) {
+    el.setAttribute('data-hk-quiet', '');
+    const loud = () => { el.removeAttribute('data-hk-quiet'); el.removeEventListener('blur', loud); el.removeEventListener('keydown', loud); };
+    el.addEventListener('blur', loud);
+    el.addEventListener('keydown', loud);
+    el.focus({ preventScroll: true });
+}
+
+// --- History: one entry per layer, the operations kept in order -------------------------------
+// history.back() is answered later by a popstate; a layer opened meanwhile pushes its entry only
+// once that answer has come, or the entry it pushed would be the one taken away.
+let chain = Promise.resolve();
+let awaitingPop = null;
+const historyStep = op => { chain = chain.then(op, op); };
+const pushEntry = depth => historyStep(() => history.pushState({ ...(history.state ?? {}), hkLayer: depth }, ''));
+const popEntry = () => historyStep(() => new Promise(done => {
+    if ((history.state?.hkLayer ?? 0) === 0) return done();
+    const timer = setTimeout(() => { awaitingPop = null; done(); }, 1000);
+    awaitingPop = () => { clearTimeout(timer); awaitingPop = null; done(); };
+    history.back();
+}));
+// Reloaded on a layer's entry, no layer is open: the entry counts as none.
+if (history.state?.hkLayer) history.replaceState({ ...history.state, hkLayer: 0 }, '');
+addEventListener('popstate', e => {
+    if (awaitingPop) return awaitingPop();
+    // Back (or Forward) by the owner: close the layers above the depth now reached.
+    const depth = e.state?.hkLayer ?? 0;
+    while (stack.length > depth) close(stack.at(-1).el, 'back', { fromHistory: true });
+});
+
+/**
+ * Opens `el` as the topmost layer. `opener` is what focus returns to (by default what has it now);
+ * `kind` 'dialog' opens a <dialog> modal, 'menu' and 'panel' show a popover. `onClose(reason)` is
+ * called once it has closed: 'pick', 'done' (closed by the app), or the owner leaving it —
+ * 'escape', 'back', 'outside', 'cancel', 'away' (what it stands beside scrolled away, or the window
+ * resized under a right-click menu). `anchor` is what a menu or panel stands beside: it goes when
+ * that scrolls away, and `reposition` places it again when the window is resized.
+ */
+export function open(el, { kind = 'panel', opener = document.activeElement, anchor = null, reposition = null, onClose } = {}) {
+    if (isOpen(el)) return;
+    const at = anchor?.getBoundingClientRect();
+    stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
+    if (kind === 'dialog') el.showModal();
+    else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
+    pushEntry(stack.length);
+}
+
+/** Closes `el` and every layer opened from it, then gives focus back to what opened it. */
+export function close(el, reason = 'done', { fromHistory = false } = {}) {
+    const at = stack.findIndex(l => l.el === el);
+    if (at < 0) return;
+    for (const layer of stack.splice(at).reverse()) {
+        if (layer.kind === 'dialog') layer.el.close(); else if (layer.el.matches(':popover-open')) layer.el.hidePopover();
+        if (!fromHistory) popEntry();
+        const focusIn = document.activeElement;
+        // A closed <dialog> has given focus back to its opener itself, with the ring after an Esc.
+        if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) {
+            if (layer.byPointer) quietFocus(layer.opener); else layer.opener.focus({ preventScroll: true });
+        }
+        layer.onClose?.(reason);
+    }
+}
+
+// --- Closing the topmost alone -----------------------------------------------------------------
+
+// Esc, last of all: a part inside the layer that spends Esc first calls preventDefault.
+addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !stack.length) return;
+    e.preventDefault();
+    close(topLayer(), 'escape');
+});
+// A dialog's own close request (Esc where the keydown did not reach us) goes through the stack too.
+document.addEventListener('cancel', e => {
+    if (!(e.target instanceof HTMLDialogElement) || !isOpen(e.target)) return;
+    e.preventDefault();
+    if (topLayer() === e.target) close(e.target, 'escape');
+}, true);
+
+/** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
+const inside = (el, target, x, y) => {
+    if (!el.contains(target)) return false;
+    if (target !== el || !(el instanceof HTMLDialogElement)) return true;
+    const r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+};
+// A press outside the topmost layer closes it, and goes no further: it presses nothing beneath.
+let spend = false;
+addEventListener('pointerdown', e => {
+    const top = stack.at(-1);
+    if (!top || inside(top.el, e.target, e.clientX, e.clientY)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    // A right-click outside a menu still opens the menu where it lands, as the system's own do.
+    spend = e.button === 0;
+    close(top.el, 'outside');
+}, true);
+for (const type of ['mousedown', 'mouseup', 'click']) addEventListener(type, e => {
+    if (!spend) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (type === 'click') spend = false;
+}, true);
+addEventListener('pointerup', () => setTimeout(() => { spend = false; }), true);
+
+// A menu or panel goes when what it stands beside scrolls away — scrolled, not merely a scroll
+// event, which can arrive a frame after it opened. Leaving the window closes nothing: the owner
+// comes back to what was left. A dialog stays.
+const moved = l => {
+    if (!l.anchor?.isConnected) return true;
+    const r = l.anchor.getBoundingClientRect();
+    return Math.abs(r.left - l.at[0]) >= 1 || Math.abs(r.top - l.at[1]) >= 1;
+};
+const away = (keep = () => false) => {
+    while (stack.length && stack.at(-1).kind !== 'dialog' && !keep(stack.at(-1))) close(topLayer(), 'away');
+};
+document.addEventListener('scroll', e => away(l => l.el.contains(e.target) || !moved(l)), true);
+// Resized, a menu or panel is placed again beside what it stands beside; one opened at a
+// right-click, whose point means nothing in the new window, goes.
+addEventListener('resize', () => {
+    away(l => Boolean(l.reposition));
+    for (const l of stack) if (l.reposition) {
+        l.reposition();
+        const r = l.anchor.getBoundingClientRect();
+        l.at = [r.left, r.top];
+    }
+});
+
+// --- Where a menu or panel opens ---------------------------------------------------------------
+
+/**
+ * Places `el` (position: fixed) where there is room, never off the window. Beside an `anchor`: under
+ * it, its start on the anchor's start — or its end on the anchor's end where there is no room to
+ * the right, and above it where there is none below. At a `point` (a right-click): its corner
+ * there, turned left or up where there is no room. With no room either way it takes the side with
+ * more and scrolls inside.
+ */
+export function place(el, { anchor, point }) {
+    el.style.maxHeight = '';
+    el.style.left = '0px'; el.style.top = '0px';
+    const w = el.offsetWidth, vw = document.documentElement.clientWidth, vh = innerHeight;
+    let h = el.offsetHeight, x, y, side;
+    if (anchor) {
+        const a = anchor.getBoundingClientRect();
+        x = a.left + w <= vw - edge ? a.left : a.right - w;
+        const below = vh - edge - (a.bottom + gap), above = a.top - gap - edge;
+        side = h <= below || below >= above ? 'down' : 'up';
+        h = Math.min(h, side === 'down' ? below : above);
+        y = side === 'down' ? a.bottom + gap : a.top - gap - h;
+    } else {
+        x = point.x + w <= vw - edge ? point.x : point.x - w;
+        side = point.y + h <= vh - edge ? 'down' : 'up';
+        y = side === 'down' ? point.y : point.y - h;
+        h = Math.min(h, vh - 2 * edge);
+    }
+    if (h < el.offsetHeight) el.style.maxHeight = h + 'px';
+    el.style.left = Math.round(Math.max(edge, Math.min(x, vw - edge - w))) + 'px';
+    el.style.top = Math.round(Math.max(edge, Math.min(y, vh - edge - h))) + 'px';
+    el.dataset.side = side;
+}
+
+// --- Menus and panels ----------------------------------------------------------------------------
+
+/** What opens a menu or panel: a button naming it in data-menu, or a row in data-context-menu. */
+const target = id => { const el = id && document.getElementById(id); return el instanceof HkPopover ? el : null; };
+
+document.addEventListener('click', e => {
+    const opener = e.target instanceof Element && e.target.closest('[data-menu]');
+    const layer = opener && target(opener.dataset.menu);
+    if (!layer) return;
+    if (isOpen(layer)) close(layer, 'cancel'); else layer.openAt({ anchor: opener }, opener);
+});
+document.addEventListener('contextmenu', e => {
+    const row = e.target instanceof Element && e.target.closest('[data-context-menu]');
+    const layer = row && target(row.dataset.contextMenu);
+    if (!layer || e.shiftKey) return;
+    e.preventDefault();
+    if (isOpen(layer)) close(layer, 'cancel');
+    layer.openAt({ point: { x: e.clientX, y: e.clientY }, row }, row.matches(':focus-within') ? document.activeElement : row);
+});
+// The menu key, or Shift+F10, on a row with a context menu opens it there.
+document.addEventListener('keydown', e => {
+    if (!(e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) || !(e.target instanceof Element)) return;
+    const row = e.target.closest('[data-context-menu]');
+    const layer = row && target(row.dataset.contextMenu);
+    if (!layer) return;
+    e.preventDefault();
+    const r = e.target.getBoundingClientRect();
+    layer.openAt({ point: { x: r.left + Math.min(24, r.width / 2), y: r.top + r.height / 2 }, row }, e.target);
+});
+
+/**
+ * <hk-popover id="bell-list" label="New chapters">…</hk-popover>: a panel opened from a button with
+ * data-menu="bell-list", holding anything; a press inside it does not close it. `leave` when the
+ * owner closes it.
+ */
+class HkPopover extends HTMLElement {
+    connectedCallback() {
+        this.classList.add(this.kind === 'menu' ? 'hk-menu' : 'hk-popover');
+        this.setAttribute('popover', 'manual');
+        if (this.getAttribute('label')) this.setAttribute('aria-label', this.getAttribute('label'));
+        this.syncOpeners();
+    }
+    get kind() { return 'panel'; }
+    get openers() { return this.id ? [...document.querySelectorAll(`[data-menu="${CSS.escape(this.id)}"]`)] : []; }
+    syncOpeners(expanded = false) {
+        for (const b of this.openers) {
+            b.setAttribute('aria-haspopup', this.kind === 'menu' ? 'menu' : 'dialog');
+            b.setAttribute('aria-expanded', String(expanded));
+            if (this.id) b.setAttribute('aria-controls', this.id);
+        }
+    }
+    /** Opens it beside `anchor` or at `point` (on `row`, which it goes with); focus returns to `opener`. */
+    openAt(where, opener = document.activeElement) {
+        open(this, { kind: this.kind, opener, anchor: where.anchor ?? where.row, reposition: where.anchor ? () => place(this, where) : null, onClose: reason => { this.syncOpeners(false); this.closed(reason); } });
+        place(this, where);
+        this.syncOpeners(Boolean(where.anchor));
+        this.opened();
+    }
+    close(reason = 'done') { close(this, reason); }
+    /** Opened by a key, focus goes to its first control; by the pointer, to the layer itself, nothing lit. */
+    opened() {
+        if (openedByPointer(this)) { this.tabIndex = -1; this.focus({ preventScroll: true }); return; }
+        this.querySelector('[autofocus], input, button:not([aria-disabled="true"])')?.focus({ preventScroll: true });
+    }
+    closed(reason) { if (reason !== 'pick' && reason !== 'done') say(this, 'leave', reason); }
+}
+define('hk-popover', HkPopover);
+
+/**
+ * <hk-menu id="sort" label="Sort" value="added"><button data-value="added">Recently added</button>…</hk-menu>:
+ * one of many, opened from a button showing the current value (data-menu="sort"); the current one
+ * is marked, a pick says `change` and closes it. An hk-fit marked data-menu-value inside the
+ * button shows the value, as wide as the longest, so a pick never resizes the button.
+ *
+ * Without `value` it is a menu of actions on one thing: each item is a button the app gives its own
+ * click; the menu closes first, so an item that opens a dialog returns focus, when that closes, to
+ * what opened the menu. The same menu opens from a row's ⋮ and on a right-click on the row
+ * (data-context-menu="<id>" on the row). An <hr> divides it; a heading is .hk-menu-head;
+ * class="danger" marks what destroys; an item that would do nothing now is aria-disabled with a
+ * data-tip saying why. Arrow keys, Home and End move through it, a letter to the next item
+ * starting with it; Tab leaves it.
+ */
+class HkMenu extends HkPopover {
+    static observedAttributes = ['value'];
+    get kind() { return 'menu'; }
+    connectedCallback() {
+        super.connectedCallback();
+        this.setAttribute('role', 'menu');
+        if (!this.wired) {
+            this.wired = true;
+            // Capture: the menu is closed before the item's own click runs.
+            this.addEventListener('click', e => {
+                const item = this.itemOf(e.target);
+                if (!item) return;
+                close(this, 'pick');
+                if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
+            }, true);
+            this.addEventListener('keydown', e => this.key(e));
+        }
+        this.sync();
+    }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', v); }
+    attributeChangedCallback() { this.sync(); }
+    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this); }
+    itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
+    sync() {
+        const choosing = this.hasAttribute('value');
+        for (const b of this.items) {
+            b.classList.add('hk-menu-item');
+            b.tabIndex = -1;
+            b.setAttribute('role', choosing ? 'menuitemradio' : 'menuitem');
+            if (choosing) {
+                b.setAttribute('aria-checked', String(b.dataset.value === this.value));
+                if (!b.querySelector('.hk-menu-mark')) b.insertAdjacentHTML('afterbegin', iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-menu-mark"'));
+            }
+        }
+        for (const hr of this.querySelectorAll('hr')) hr.setAttribute('role', 'separator');
+        if (!choosing) return;
+        const labels = this.items.map(b => b.textContent.trim());
+        const current = this.items.find(b => b.dataset.value === this.value)?.textContent.trim() ?? '';
+        for (const opener of this.openers) for (const fit of opener.querySelectorAll('hk-fit[data-menu-value]')) {
+            fit.setAttribute('values', labels.join('|'));
+            fit.setAttribute('value', current);
+        }
+    }
+    /** The item a key starts from: the current value, or the first that acts. */
+    get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
+    /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. */
+    opened() {
+        if (openedByPointer(this)) { this.tabIndex = -1; this.focus({ preventScroll: true }); return; }
+        this.start?.focus({ preventScroll: true });
+    }
+    key(e) {
+        const items = this.items, at = items.indexOf(document.activeElement), from = items.indexOf(this.start);
+        const move = i => { e.preventDefault(); items[(i + items.length) % items.length]?.focus(); };
+        if (e.key === 'ArrowDown') move(at < 0 ? from : at + 1);
+        else if (e.key === 'ArrowUp') move(at < 0 ? from : at - 1);
+        else if (e.key === 'Home') move(0);
+        else if (e.key === 'End') move(-1);
+        else if (e.key === 'Tab') { e.preventDefault(); close(this, 'cancel'); }
+        else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const k = e.key.toLowerCase();
+            const next = [...items.slice(at + 1), ...items.slice(0, at + 1)].find(b => b.textContent.trim().toLowerCase().startsWith(k));
+            if (next) { e.preventDefault(); next.focus(); }
+        }
+    }
+}
+define('hk-menu', HkMenu);
+
+// --- Dialogs -------------------------------------------------------------------------------------
+
+/**
+ * <dialog class="hk-dialog" id="ask-delete" aria-labelledby="…">…</dialog>: a question, or a picker,
+ * over the screen. A button with data-dialog="ask-delete" opens it (or openDialog); a button with
+ * data-close inside closes it as Cancel does. The app's own button acts, then calls closeDialog.
+ * Focus goes to the element marked autofocus, or the first control; `leave` when the owner closes it.
+ */
+export function openDialog(dialog, opener = document.activeElement) {
+    open(dialog, { kind: 'dialog', opener, onClose: reason => { if (reason !== 'done') say(dialog, 'leave', reason); } });
+}
+export const closeDialog = (dialog, reason = 'done') => close(dialog, reason);
+
+document.addEventListener('click', e => {
+    if (!(e.target instanceof Element)) return;
+    const opener = e.target.closest('[data-dialog]');
+    const dialog = opener && document.getElementById(opener.dataset.dialog);
+    // Opened from a menu item, the menu has closed already and focus is back on what opened it.
+    if (dialog instanceof HTMLDialogElement) return openDialog(dialog, opener.closest('hk-menu, hk-popover') ? document.activeElement : opener);
+    const cancel = e.target.closest('[data-close]');
+    const layer = cancel?.closest('dialog, hk-popover, hk-menu');
+    if (layer && isOpen(layer)) close(layer, 'cancel');
+});

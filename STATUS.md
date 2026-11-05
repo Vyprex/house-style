@@ -54,6 +54,7 @@ Each part gets a section on `kit/kit.html` and checks in a `kit/web/test/*.test.
 starts its own server; a new check is seen to fail on a planted fault before it is trusted.
 
 **To run:** `node kit/web/test/theme.test.mjs`, `node kit/web/test/controls.test.mjs`,
+`node kit/web/test/layers.test.mjs`,
 `bash tests/tooling.sh`, `node checks/align.mjs <url>`; `kit.html` for the owner:
 `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. Not pushed: the push goes with
 the `H2` tag. This machine has no global git identity: commit with
@@ -61,12 +62,33 @@ the `H2` tag. This machine has no global git identity: commit with
 every earlier commit. A here-doc through the shell failed on a long CSS block: write files
 with the editor tools.
 
-**Exact next step:** part (3) — the layer stack (menus, sheets, dialogs as one stack: Esc,
-Cancel, Back or a click outside closes the topmost alone, focus returns to what opened it, a
-layer opened from a layer returns to it; opens where there is room, never off the screen), the
-popover and the right-click menu (from Manhwara's `web/src/kit/menu.tsx`), the dialog, and
-Manhwara's scrollbar drawn over the edge with its arrows (`web/src/kit/scrollbar.tsx`, its CSS
-in `kit.css` under *Our scrollbar*); then the owner's word on `kit.html`.
+**Part (3), the layers** — agreed by the owner 2026-11-05, committed: `layers.js` — one stack;
+Esc (last, after any part that spends it with preventDefault), Back (one history entry per
+layer, its operations chained so a close and an open at once do not cross), a click outside
+(spent: it presses nothing beneath) or `data-close` closes the topmost alone; focus back to the
+opener; menus and panels in the browser's top layer (`popover="manual"`), placed where there is
+room, gone when what they stand beside moves; dialogs native `<dialog>` opened modal.
+`hk-menu` (one of many with `value`, its button's `hk-fit[data-menu-value]` kept as wide as the
+longest; or actions, from ⋮ and on a right-click via `data-context-menu`, closed before the
+item's own click so a dialog it opens returns focus to ⋮), `hk-popover` (a panel holding
+anything), `.hk-dialog` (actions at the end, the main one last). `scrollbar.js`: `hk-scrollbar`
+from Manhwara, arrows masked in the theme's muted text. `kit.css` § 3; `kit.html` sections
+*Menus, panels and dialogs* and *The scrollbar*, the page itself on the house bar.
+`kit/web/test/layers.test.mjs` (with the browser's scrollbars shown, `launch({ scrollbars })`)
+— 13 planted faults each caught. `checks/browser.mjs`: Enter now carries its character, so it
+presses a focused button. `controls.js`: the search field's Esc calls preventDefault; a field's
+Esc inside a layer leaves the layer too.
+
+**The owner's first remarks on part (3), done:** (1) a layer opened with the pointer lights no
+item and gives focus back without the keyboard's ring (`quietFocus`, `data-hk-quiet`) until a key
+is pressed; opened by a key, the ring shows throughout; (2) no *Done* in a panel — it applies at
+once; (3) leaving the window closes nothing, a resize places a menu or panel again beside its
+button (a right-click menu goes); (4) the general focus ring is `:where(:focus-visible)`, so a
+field's accent border is not doubled by it. Each with a check seen to fail on its planted fault.
+Second round: (2)–(4) agreed; (1) also for a dialog — a closed `<dialog>` hands focus back to its
+opener itself, with the ring after Esc; the stack now quiets that focus too (checked, planted).
+
+**Exact next step:** part (4) — list, picks, selection bar.
 
 ---
 

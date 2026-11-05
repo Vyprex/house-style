@@ -59,6 +59,14 @@
     .kp-said { margin: var(--space-3) 0 0; min-height: 1.45em; }
 
     .kp-icons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .kp-layer-row { display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-2) 0 var(--space-3);
+        border-radius: var(--radius); background: var(--surface); }
+    .kp-layer-row:hover { background: var(--surface-high); }
+    .kp-row-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .kp-panel { display: grid; gap: var(--space-3); width: 300px; }
+    .kp-scroll { height: 220px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .kp-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
+
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
     .kp-icons > div > span { display: grid; }
     .kp-icons b { color: var(--text); font-weight: var(--weight-regular); font-size: var(--type-secondary); }
@@ -184,18 +192,81 @@
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>
 
+    <section class="kp-section" id="layers">
+        <h2>Menus, panels and dialogs</h2>
+        <p>One stack over the screen. Esc, Back, a click outside or Cancel closes the topmost alone, and focus returns to what opened it. Each opens where there is room.</p>
+        <div class="kp-controls">
+            <div class="kp-control"><h3>6 · A menu, one of many</h3>
+                <div class="hk-setting-row"><span class="hk-setting-label">Sort</span>
+                    <button class="hk-button" data-menu="m-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
+                <hk-menu id="m-sort" label="Sort" value="added" data-say>
+                    <button data-value="added">Recently added</button><button data-value="title">Title</button>
+                    <button data-value="read">Last read</button><button data-value="unread">Unread chapters</button></hk-menu>
+                <p class="hk-note">The button shows the value and keeps the width of the longest.</p></div>
+            <div class="kp-control"><h3>Actions on a row: its ⋮, or a right-click</h3>
+                <div class="kp-layer-row" tabindex="0" data-context-menu="m-row"><span class="kp-row-text"><span>Solo Leveling</span><span class="hk-note">Chapter 56 · 3 h ago</span></span>
+                    <button class="hk-icon-button small" aria-label="More actions" data-menu="m-row"><svg class="hk-icon" data-icon="more"></svg></button></div>
+                <hk-menu id="m-row" label="Solo Leveling">
+                    <button data-act="Edit"><svg class="hk-icon" data-icon="edit"></svg>Edit</button>
+                    <button data-act="Download"><svg class="hk-icon" data-icon="download"></svg>Download</button>
+                    <button data-act="Mark read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                    <button aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button>
+                    <hr><button class="danger" data-dialog="d-delete"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters…</button></hk-menu>
+                <p class="hk-note">The same menu both ways. Delete asks first: Undo cannot reach files.</p></div>
+            <div class="kp-control"><h3>A panel</h3>
+                <div class="kp-row"><button class="hk-button" data-menu="p-filter"><svg class="hk-icon" data-icon="filter"></svg>Filters<svg class="hk-icon" data-icon="opens-here"></svg></button></div>
+                <hk-popover id="p-filter" label="Filters" data-say>
+                    <div class="kp-panel"><span class="hk-heading">Status</span>
+                        <hk-chips><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button></hk-chips></div></hk-popover>
+                <p class="hk-note">Holds anything, applying at once; a press inside it leaves it open.</p></div>
+            <div class="kp-control"><h3>A dialog, and a layer over it</h3>
+                <div class="kp-row"><button class="hk-button" data-dialog="d-rename">Rename…</button></div>
+                <p class="hk-note">Its folder menu opens over it: Esc closes the menu first, then the dialog.</p></div>
+        </div>
+        <dialog class="hk-dialog" id="d-rename" aria-labelledby="d-rename-title" data-say>
+            <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-rename-title">Rename the series</h3>
+                <hk-field id="rename-field"><label>Name</label><div class="hk-field-row"><input value="Solo Leveling" autofocus></div></hk-field>
+                <div class="hk-setting-row"><span class="hk-setting-label">Folder</span>
+                    <button class="hk-button" data-menu="m-folder"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
+                <hk-menu id="m-folder" label="Folder" value="manhwa" data-say>
+                    <button data-value="manhwa">Manhwa</button><button data-value="manga">Manga</button><button data-value="webtoon">Webtoon</button></hk-menu>
+                <div class="hk-dialog-actions"><button class="hk-button" data-close>Cancel</button><button class="hk-button primary" id="rename-do">Rename</button></div></div>
+        </dialog>
+        <dialog class="hk-dialog" id="d-delete" aria-labelledby="d-delete-title" data-say>
+            <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-delete-title">Delete 5 chapters of Solo Leveling?</h3>
+                <p>Their files leave this device; Undo cannot bring them back.</p>
+                <div class="hk-dialog-actions"><button class="hk-button" data-close autofocus>Cancel</button><button class="hk-button danger primary" id="delete-do">Delete 5 chapters</button></div></div>
+        </dialog>
+        <p class="kp-said hk-note" id="layer-said" aria-live="polite">&nbsp;</p>
+    </section>
+
+    <section class="kp-section" id="scrolling">
+        <h2>The scrollbar</h2>
+        <p>Drawn over the edge of what scrolls, so nothing moves sideways when it comes or goes; this page's own is the same. Drag the handle, press the track, or hold an arrow.</p>
+        <div class="kp-controls">
+            <div class="kp-control"><h3>A box that scrolls</h3>
+                <div class="hk-scroll kp-scroll"><div class="hk-scroll-area" id="scroll-area"></div><hk-scrollbar></hk-scrollbar></div></div>
+            <div class="kp-control"><h3>Nothing to scroll</h3>
+                <div class="hk-scroll kp-scroll"><div class="hk-scroll-area" id="scroll-short"><div class="kp-line">Chapter 1</div><div class="kp-line">Chapter 2</div></div><hk-scrollbar></hk-scrollbar></div>
+                <p class="hk-note">No bar at all.</p></div>
+        </div>
+    </section>
+
     <section class="kp-section" id="icons">
         <h2>Icons</h2>
         <p>Lucide, stroke 1.8, one meaning each. The name is the meaning; the small line is Lucide's own name.</p>
         <div class="kp-grid kp-icons" id="icon-list"></div>
     </section>
 </main>
+<hk-scrollbar page></hk-scrollbar>
 
 <script type="module">
     import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, setMotion } from './web/theme.js';
     import { iconNames, iconSvg, lucideNames } from './web/icons.js';
     import './web/controls.js';
     import './web/tooltip.js';
+    import { closeDialog } from './web/layers.js';
+    import './web/scrollbar.js';
 
     // Icons named in the markup by meaning.
     for (const s of document.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);
@@ -210,6 +281,20 @@
     // Markup-only parts: the page sets their state, as a framework would.
     for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
     for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
+    // The layers: what each did, on its own line.
+    const layerSaid = document.getElementById('layer-said');
+    for (const type of ['change', 'leave']) document.addEventListener(type, e => {
+        if (e.target.closest?.('#layers') && e.target.matches('hk-menu, hk-popover, dialog')) layerSaid.textContent = `${e.target.id} said ${type}: ${JSON.stringify(e.detail?.value)}`;
+    });
+    for (const b of document.querySelectorAll('#m-row [data-act]')) b.addEventListener('click', () => { layerSaid.textContent = `${b.dataset.act}: Solo Leveling`; });
+    document.getElementById('delete-do').onclick = () => { closeDialog(document.getElementById('d-delete')); layerSaid.textContent = 'Deleted 5 chapters of Solo Leveling'; };
+    const rename = document.getElementById('rename-field');
+    rename.check = v => (v.trim() ? '' : 'A series needs a name');
+    const doRename = () => { if (!rename.validate(true)) return; closeDialog(document.getElementById('d-rename')); layerSaid.textContent = `Renamed to ${rename.value}`; };
+    document.getElementById('rename-do').onclick = doRename;
+    rename.addEventListener('confirm', doRename);
+    document.getElementById('scroll-area').innerHTML = Array.from({ length: 40 }, (_, i) => `<div class="kp-line">Chapter ${i + 1}</div>`).join('');
+
     const folder = document.getElementById('folder-field');
     folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');
     folder.validate(false);

@@ -29,12 +29,13 @@ document.addEventListener('click', e => {
     if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 
-// --- The search field: Esc empties it, and is spent there -------------------------------------
+// --- The search field: Esc empties it, and is spent there; empty, Esc closes the layer it is in --
 document.addEventListener('keydown', e => {
     const input = e.target;
     if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || !input.value) return;
     input.value = '';
     input.dispatchEvent(new Event('input', { bubbles: true }));
+    e.preventDefault();
     e.stopPropagation();
 }, true);
 
@@ -272,7 +273,8 @@ class HkField extends HTMLElement {
         this.input.addEventListener('input', () => this.validate(true));
         this.input.addEventListener('keydown', e => {
             if (e.key === 'Enter') { e.preventDefault(); if (this.validate(true)) say(this, 'confirm', this.input.value); }
-            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); say(this, 'leave', this.input.value); }
+            // In a menu, panel or dialog, leaving the field leaves the layer too (layers.js).
+            if (e.key === 'Escape') { if (!this.closest('dialog, hk-popover, hk-menu')) { e.preventDefault(); e.stopPropagation(); } say(this, 'leave', this.input.value); }
         });
         this.addEventListener('click', e => { if (e.target.closest('[data-confirm]') && this.validate(true)) say(this, 'confirm', this.input.value); });
         this.validate(false);

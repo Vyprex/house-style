@@ -10,11 +10,14 @@ import { join } from 'node:path';
 const chromePath = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/** A browser with one page, `width` × `height` CSS px at a device scale of 1. */
-export async function launch({ width = 1600, height = 1000, port = 9300 + Math.floor(Math.random() * 600) } = {}) {
+/**
+ * A browser with one page, `width` × `height` CSS px at a device scale of 1. Its scrollbars are
+ * hidden unless `scrollbars`: a check that a browser bar takes no room needs them.
+ */
+export async function launch({ width = 1600, height = 1000, port = 9300 + Math.floor(Math.random() * 600), scrollbars = false } = {}) {
     const profile = mkdtempSync(join(tmpdir(), 'house-chrome-'));
     const chrome = spawn(chromePath, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-        `--window-size=${width},${height}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+        `--window-size=${width},${height}`, '--no-first-run', ...(scrollbars ? [] : ['--hide-scrollbars']), 'about:blank'], { stdio: 'ignore' });
     let targets;
     for (let i = 0; i < 75 && !targets; i++) {
         try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch { await wait(200); }
@@ -78,7 +81,9 @@ export async function launch({ width = 1600, height = 1000, port = 9300 + Math.f
             const codes = { Escape: 27, Enter: 13, Tab: 9, Backspace: 8, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, ' ': 32 };
             const code = codes[key] ?? key.toUpperCase().charCodeAt(0);
             const base = { key, code: key.length === 1 ? 'Key' + key.toUpperCase() : key, windowsVirtualKeyCode: code, modifiers };
-            await send('Input.dispatchKeyEvent', { type: key.length === 1 ? 'keyDown' : 'rawKeyDown', ...base, text: key.length === 1 ? key : undefined });
+            // Enter carries its character, as a real key does: without it a focused button is not pressed.
+            const text = key.length === 1 ? key : key === 'Enter' ? '\r' : undefined;
+            await send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, text });
             await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
         },
         async close() { ws.close(); chrome.kill(); await wait(300); try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome still holds it */ } },

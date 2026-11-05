@@ -1,0 +1,238 @@
+// The layer stack and the scrollbar on kit.html, in headless Chrome: Esc, Back, a click outside and
+// Cancel close the topmost layer alone; focus returns to what opened it; a press that closes a
+// layer presses nothing beneath; a menu or panel opens where there is room; the scrollbar.
+// Usage: node kit/web/test/layers.test.mjs. Exit status 1 when any check fails.
+
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, wait } from '../../../checks/browser.mjs';
+import { alignAudit, report } from '../../../checks/align.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const port = 5300 + Math.floor(Math.random() * 400);
+const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
+await wait(500);
+// With the browser's scrollbars, so one taking room is seen.
+const p = await launch({ width: 1400, height: 900, scrollbars: true });
+await p.open(`http://localhost:${port}/kit.html`, 1000);
+
+let failures = 0;
+const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
+const q = s => JSON.stringify(s);
+const shown = id => p.js(`(() => { const e = document.getElementById(${q(id)}); return e.matches(':popover-open') || e.open === true; })()`);
+const focused = () => p.js(`(() => { const a = document.activeElement; return a ? (a.id || a.getAttribute('data-menu') || a.getAttribute('data-dialog') || a.getAttribute('data-value') || a.getAttribute('aria-label') || a.textContent.trim()) : null; })()`);
+const said = () => p.js(`document.getElementById('layer-said').textContent`);
+const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
+const depth = () => p.js(`history.state?.hkLayer ?? 0`);
+const inWindow = r => p.js(`${r.l} >= 0 && ${r.t} >= 0 && ${r.r} <= document.documentElement.clientWidth && ${r.b} <= innerHeight`);
+const back = async () => { await p.js('history.back()'); await wait(250); };
+const settle = () => wait(200);
+/** Scrolls `sel` to the middle of the window, so what it opens has room below it. */
+const middle = async sel => { await p.js(`document.querySelector(${q(sel)}).scrollIntoView({ block: 'center' })`); await wait(150); };
+
+// --- A menu, one of many --------------------------------------------------------------------------
+const sortButton = '[data-menu="m-sort"]';
+const width0 = (await rect(sortButton)).w;
+ok(await p.js(`document.querySelector('${sortButton} hk-fit').textContent.includes('Recently added')`), 'menu: its button shows the current value');
+await middle(sortButton);
+await p.click(sortButton); await settle();
+const bRect = await rect(sortButton), mRect = await rect('#m-sort');
+ok(await shown('m-sort') && mRect.t >= bRect.b && Math.abs(mRect.l - bRect.l) < 1, 'menu: opens under its button, from its start');
+ok(await focused() === 'm-sort' && await p.js(`document.querySelector(${q(sortButton)}).getAttribute('aria-expanded')`) === 'true', 'menu: opened by the pointer, focus on the menu, the button expanded');
+ok(await p.js(`!document.querySelector('#m-sort :focus-visible')`), 'menu: opened by the pointer, no item lit');
+await p.key('ArrowDown');
+ok(await focused() === 'added', 'menu: the first arrow lights the current value');
+await p.key('ArrowDown'); await p.key('Enter'); await settle();
+ok(!await shown('m-sort') && (await said()) === 'm-sort said change: "title"', 'menu: a pick closes it and says change');
+ok(await focused() === 'm-sort' && (await rect(sortButton)).w === width0, 'menu: focus back on the button, which keeps its width');
+ok(await p.js(`document.querySelector('${sortButton} .hk-fit-shown').textContent`) === 'Title', 'menu: the button shows the new value');
+ok(await depth() === 0, 'menu: its history entry goes with it');
+
+await p.click(sortButton); await settle();
+await p.key('Escape'); await settle();
+ok(!await shown('m-sort') && (await said()).includes('leave: "escape"') && await focused() === 'm-sort', 'menu: Esc closes it, says leave, focus back on the button');
+const ring = sel => p.js(`getComputedStyle(document.querySelector(${q(sel)})).outlineStyle`);
+ok(await ring(sortButton) === 'none', 'menu: opened by the pointer, the button gets focus back without the ring');
+await p.key('Tab'); await p.key('Tab', 8); await settle();
+ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: a key on it brings the ring back');
+await p.key('Enter'); await settle();
+ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [data-value="title"]') === 'none' && await p.js(`document.querySelector('#m-sort [data-value="title"]').matches(':focus-visible')`), 'menu: opened by a key, the current value has the focus');
+await p.key('Escape'); await settle();
+ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: closed after a key, the button keeps the ring');
+
+// A press outside closes it and presses nothing beneath.
+await p.click(sortButton); await settle();
+const switchBefore = await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`);
+await p.click('#s-caught button'); await settle();
+ok(!await shown('m-sort'), 'menu: a click outside closes it');
+ok(await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`) === switchBefore, 'menu: the click that closed it pressed nothing beneath');
+await p.click(sortButton); await settle();
+await p.click(sortButton); await settle();
+ok(!await shown('m-sort'), 'menu: its own button closes it again');
+
+// It goes when its button moves, not on a scroll event that moved nothing.
+await p.click(sortButton); await settle();
+await p.js(`document.dispatchEvent(new Event('scroll'))`); await settle();
+ok(await shown('m-sort'), 'menu: a scroll event that moved nothing leaves it open');
+await p.js(`scrollBy(0, 60)`); await settle();
+ok(!await shown('m-sort') && (await said()).includes('leave: "away"'), 'menu: the page scrolled under it, it goes');
+await middle(sortButton);
+
+// Back closes it, and only it.
+await p.click(sortButton); await settle();
+const url = await p.js('location.href');
+await back();
+ok(!await shown('m-sort') && await p.js('location.href') === url, 'menu: Back closes it and leaves the page where it is');
+// Closed and opened again at once: the entry closed is not mistaken for the new one.
+await p.click(sortButton); await settle(); await p.key('Escape'); await p.click(sortButton); await settle();
+ok(await shown('m-sort') && await depth() === 1, 'menu: opened again straight after closing, it has its own entry');
+await back();
+ok(!await shown('m-sort'), 'menu: and Back closes that one');
+
+// --- Actions on a row -----------------------------------------------------------------------------
+await middle('.kp-layer-row');
+const rowAt = await p.centre('.kp-layer-row .kp-row-text');
+await p.clickAt(rowAt.x, rowAt.y, 'right'); await settle();
+const ctx = await rect('#m-row');
+ok(await shown('m-row') && Math.abs(ctx.l - rowAt.x) < 1 && Math.abs(ctx.t - rowAt.y) < 1, 'row: a right-click opens its menu at the pointer');
+await p.key('Escape'); await settle();
+ok(!await shown('m-row') && await p.js(`document.activeElement.classList.contains('kp-layer-row')`), 'row: Esc gives focus back to the row');
+
+await p.click('[data-menu="m-row"]'); await settle();
+const dots = await rect('[data-menu="m-row"]'), rowMenu = await rect('#m-row');
+ok(await shown('m-row') && rowMenu.t >= dots.b, 'row: its ⋮ opens the same menu under it');
+await p.click('#m-row [aria-disabled="true"]'); await settle();
+ok(await shown('m-row'), 'row: a greyed item does nothing, and the menu stays');
+await p.click('#m-row [data-act="Edit"]'); await settle();
+ok(!await shown('m-row') && (await said()) === 'Edit: Solo Leveling' && await focused() === 'm-row', 'row: an item acts, the menu closes, focus back on ⋮');
+
+// An item that opens a dialog: the dialog stands alone, and returns focus to ⋮.
+await p.click('[data-menu="m-row"]'); await settle();
+await p.click('#m-row .danger'); await settle();
+ok(await shown('d-delete') && !await shown('m-row') && await depth() === 1, 'row: Delete closes the menu and asks in a dialog');
+ok(await focused() === 'Cancel', 'dialog: focus on its autofocus, Cancel');
+await p.key('Escape'); await settle();
+ok(!await shown('d-delete') && await focused() === 'm-row' && await depth() === 0, 'dialog: Esc closes it, focus back on ⋮');
+await p.click('[data-menu="m-row"]'); await settle(); await p.click('#m-row .danger'); await settle();
+await p.click('#delete-do'); await settle();
+ok(!await shown('d-delete') && (await said()) === 'Deleted 5 chapters of Solo Leveling', 'dialog: its own button acts and closes it');
+
+// --- A layer over a layer -------------------------------------------------------------------------
+await p.click('[data-dialog="d-rename"]'); await settle();
+ok(await shown('d-rename') && await p.js(`document.activeElement.closest('#rename-field') !== null`), 'dialog: opens with focus in its field');
+await p.click('[data-menu="m-folder"]'); await settle();
+ok(await shown('m-folder') && await depth() === 2, 'stack: a menu opens over the dialog');
+await p.key('Escape'); await settle();
+ok(!await shown('m-folder') && await shown('d-rename') && await focused() === 'm-folder', 'stack: Esc closes the menu alone, focus back on its button in the dialog');
+await p.click('[data-menu="m-folder"]'); await settle();
+await p.click('#d-rename-title'); await settle();
+ok(!await shown('m-folder') && await shown('d-rename'), 'stack: a click outside the menu, in the dialog, closes the menu alone');
+await p.click('[data-menu="m-folder"]'); await settle();
+await back();
+ok(!await shown('m-folder') && await shown('d-rename'), 'stack: Back closes the menu alone');
+await back();
+ok(!await shown('d-rename') && await focused() === 'd-rename', 'stack: Back again closes the dialog, focus back on what opened it');
+
+await p.click('[data-dialog="d-rename"]'); await settle();
+const caught = await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`);
+await p.clickAt(12, 450); await settle();
+ok(!await shown('d-rename') && (await said()).includes('leave: "outside"'), 'dialog: a click on the dimmed screen closes it and says leave');
+await p.click('[data-dialog="d-rename"]'); await settle();
+const sw = await p.centre('#s-caught button');
+ok(await p.js(`document.querySelector('#s-caught button').matches(':modal *') === false && document.getElementById('d-rename').matches(':modal')`), 'dialog: opened modal, the screen beneath out of reach');
+await p.clickAt(sw.x, sw.y); await settle();
+ok(await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`) === caught, 'dialog: a click on the screen beneath presses nothing there');
+await p.click('[data-dialog="d-rename"]'); await settle();
+await p.key('Tab'); await p.key('Tab'); await p.key('Tab'); await p.key('Tab'); await p.key('Tab');
+ok(await p.js(`document.getElementById('d-rename').contains(document.activeElement)`), 'dialog: Tab stays inside it');
+await p.click('#rename-field input'); await p.js(`document.querySelector('#rename-field input').select()`);
+for (const k of 'Ore') await p.key(k);
+await p.key('Enter'); await settle();
+ok(!await shown('d-rename') && (await said()) === 'Renamed to Ore', 'dialog: Enter in its field confirms and closes it');
+await p.click('[data-dialog="d-rename"]'); await settle();
+await p.key('Escape'); await settle();
+ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
+
+// --- A panel --------------------------------------------------------------------------------------
+await p.click('[data-menu="p-filter"]'); await settle();
+await p.click('#p-filter [data-value="planning"]'); await settle();
+ok(await shown('p-filter') && await p.js(`document.querySelector('#p-filter [data-value="planning"]').getAttribute('aria-pressed')`) === 'true', 'panel: a press inside it acts and leaves it open');
+ok(await p.js(`!document.querySelector('#p-filter [data-close], #p-filter .hk-button')`), 'panel: no Done: what it holds applies at once');
+await p.js(`dispatchEvent(new Event('blur'))`); await settle();
+ok(await shown('p-filter'), 'panel: the window losing focus closes nothing');
+await p.send('Emulation.setDeviceMetricsOverride', { width: 1300, height: 860, deviceScaleFactor: 1, mobile: false }); await wait(300);
+const fb = await rect('[data-menu="p-filter"]'), fp = await rect('#p-filter');
+ok(await shown('p-filter') && fp.t >= fb.b && Math.abs(fp.l - fb.l) < 1, 'panel: the window resized, it stands beside its button again');
+await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(300);
+await p.click('[data-menu="p-filter"]'); await settle();
+ok(!await shown('p-filter') && await focused() === 'p-filter', 'panel: its button closes it, focus back on the button');
+
+// --- A field's focus: its accent border, not the ring as well -------------------------------------
+await p.click('#folder-field input'); await settle();
+ok(await p.js(`getComputedStyle(document.querySelector('#folder-field input')).outlineStyle`) === 'none', 'field: focused, its border alone, no ring');
+await p.click('[data-dialog="d-rename"]'); await settle();
+ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'field: in a dialog too');
+await p.key('Escape'); await settle();
+ok(await focused() === 'd-rename' && await ring('[data-dialog="d-rename"]') === 'none', 'dialog: opened by the pointer, its button gets focus back without the ring');
+
+// --- Where there is room --------------------------------------------------------------------------
+await p.js(`(() => { const b = document.createElement('button'); b.id = 'corner'; b.className = 'hk-button'; b.dataset.menu = 'm-row'; b.textContent = 'Corner';
+    Object.assign(b.style, { position: 'fixed', right: '30px', bottom: '10px', zIndex: 900 }); document.body.append(b);
+    const r = document.createElement('div'); r.id = 'corner-row'; r.dataset.contextMenu = 'm-row';
+    Object.assign(r.style, { position: 'fixed', right: '0', bottom: '0', width: '60px', height: '60px', zIndex: 900 }); document.body.append(r); })()`);
+await p.click('#corner'); await settle();
+const up = await rect('#m-row'), corner = await rect('#corner');
+ok(up.b <= corner.t && Math.abs(up.r - corner.r) < 1 && await inWindow(up), 'room: near the bottom right it opens upwards, its end on the button\'s end');
+await p.key('Escape'); await settle();
+const vw = await p.js('document.documentElement.clientWidth'), vh = await p.js('innerHeight');
+await p.clickAt(vw - 40, vh - 40, "right"); await settle();
+const turned = await rect('#m-row');
+ok(await shown('m-row') && await inWindow(turned) && Math.abs(turned.r - (vw - 40)) < 1 && Math.abs(turned.b - (vh - 40)) < 1, 'room: a right-click in the corner turns the menu left and up, inside the window');
+await p.key('Escape'); await settle();
+await p.js(`document.getElementById('corner').remove(); document.getElementById('corner-row').remove()`);
+
+// --- The scrollbar --------------------------------------------------------------------------------
+const area = '#scroll-area', bar = '#scroll-area + hk-scrollbar';
+await p.centre(area);
+ok(await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.clientWidth === a.parentElement.clientWidth; })()`), 'scrollbar: the box keeps its whole width, the bar over its edge');
+ok(await p.js(`!document.querySelector(${q(bar)}).hidden`) && await p.js(`document.querySelector('#scroll-short + hk-scrollbar').hidden`), 'scrollbar: shown with something to scroll, absent with nothing');
+const hRect = await rect(bar + ' .hk-scroll-handle'), tRect = await rect(bar + ' .hk-scroll-track');
+const expect = await p.js(`(() => { const a = document.querySelector(${q(area)}); return Math.max(36, a.clientHeight / a.scrollHeight * ${tRect.h}); })()`);
+ok(Math.abs(hRect.h - expect) < 1, 'scrollbar: the handle as long as the part in sight');
+const down = await p.centre(bar + ' .hk-scroll-arrow.down');
+await p.mouse('mouseMoved', down.x, down.y, 'none'); await p.mouse('mousePressed', down.x, down.y); await p.mouse('mouseReleased', down.x, down.y); await settle();
+ok(await p.js(`document.querySelector(${q(area)}).scrollTop`) === 48, 'scrollbar: an arrow steps 48 px');
+const h0 = await rect(bar + ' .hk-scroll-handle');
+const from = { x: h0.l + h0.w / 2, y: h0.t + h0.h / 2 };
+await p.mouse('mouseMoved', from.x, from.y, 'none'); await p.mouse('mousePressed', from.x, from.y);
+await p.mouse('mouseMoved', from.x, from.y + 40); await p.mouse('mouseReleased', from.x, from.y + 40); await settle();
+const dragged = await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollTop; })()`);
+const wantDrag = await p.js(`(() => { const a = document.querySelector(${q(area)}); const t = document.querySelector(${q(bar + ' .hk-scroll-track')}).clientHeight;
+    const h = Math.max(36, a.clientHeight / a.scrollHeight * t); return 48 + 40 / (t - h) * (a.scrollHeight - a.clientHeight); })()`);
+ok(Math.abs(dragged - wantDrag) < 2, `scrollbar: dragging the handle moves the box with it (${Math.round(dragged)} for ${Math.round(wantDrag)})`);
+const before = dragged, client = await p.js(`document.querySelector(${q(area)}).clientHeight`);
+const t1 = await rect(bar + ' .hk-scroll-track');
+await p.clickAt(t1.l + t1.w / 2, t1.b - 4); await wait(600);
+const paged = await p.js(`document.querySelector(${q(area)}).scrollTop`);
+ok(Math.abs(paged - Math.min(before + client * 0.9, await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`))) < 2, 'scrollbar: a click on the track moves a screen towards it');
+ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
+
+// --- The page as a whole --------------------------------------------------------------------------
+await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-menu="m-folder"]'); await settle();
+const a = await p.js(alignAudit.replace(`'body *'`, `'#d-rename *'`));
+await p.key('Escape'); await p.key('Escape'); await settle();
+await p.click('[data-menu="m-row"]'); await settle();
+const m = await p.js(alignAudit.replace(`'body *'`, `'#m-row *'`));
+await p.key('Escape'); await settle();
+ok(a.compared > 0 && a.off.length === 0, `alignment in the dialog and its menu: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
+ok(m.compared > 0 && m.off.length === 0, `alignment in a menu of actions: ${m.compared} pairs, ${m.off.length} off${m.off.length ? '\n' + report(m.off) : ''}`);
+const all = await p.js(alignAudit);
+ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
+ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+
+await p.close();
+server.kill();
+console.log(failures ? `${failures} failed` : 'all passed');
+process.exit(failures ? 1 : 0);
