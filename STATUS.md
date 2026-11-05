@@ -313,14 +313,12 @@ number field in a sentence with a small *Set*, the toast with Undo, the notice b
 warn form). Neither — the strip of covers as tabs with *kind · 3 of 12 · Previous · Next*, the
 large cover beside the question, the AniList candidate (colour square, title, grey facts).
 Against the rules, M to move — the empty page's long paragraph, Previous / Next greyed with no
-reason. **Asked of the owner, answer pending:** whether the strip, the large cover and the
-candidate become kit parts; recommended: no new parts — the candidate is the agreed grid of
+reason. **Decided by the owner (2026-11-05), as recommended: no new parts** — the candidate is the agreed grid of
 candidates (an answer line with a picture at its start), the large cover the planned detail
 screen of part (6), Previous / Next the planned stepper (*‹ 3 of 12 ›*, Vt P too); the strip of
 covers Manhwara's own until a second project shows a queue of pictures.
 
-**Exact next step:** the owner's answer on the Sync elements, and a look at the second pass on
-`kit.html`; then the rest of *What each part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
+**Exact next step:** the rest of *What each part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
 at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
