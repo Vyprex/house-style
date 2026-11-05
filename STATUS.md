@@ -88,19 +88,11 @@ field's accent border is not doubled by it. Each with a check seen to fail on it
 Second round: (2)–(4) agreed; (1) also for a dialog — a closed `<dialog>` hands focus back to its
 opener itself, with the ring after Esc; the stack now quiets that focus too (checked, planted).
 
-**Build:** green, the session's wind-down 2026-11-05. `theme.test.mjs` all passed;
-`controls.test.mjs` all passed; `layers.test.mjs` 66 checks, all passed; `list.test.mjs` 55
-checks, all passed; `bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
+**Build:** green, 2026-11-05, after the owner's remarks on part (4). `theme.test.mjs` all passed;
+`controls.test.mjs` 41 checks, `layers.test.mjs` 66, `list.test.mjs` 61, all passed;
+`bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
 
-**Done this session:** part (3) agreed and committed (49dc711); the owner's Rename remark fixed;
-part (4) built, checked and committed for the owner to try (below), not yet agreed.
-
-**The owner's Rename remark, done (in part (4)'s commit):** *Rename…* opened with the caret at
-the start of its field; now a text field that has focus as a dialog opens has its whole text
-selected (`kit/web/layers.js`, `selectWhole`), checked on the first opening and on one after a
-rename, both seen to fail first.
-
-**Part (4), the list — built, committed, not yet agreed:** `kit/web/picks.js` — `hk-picks` around a
+**Part (4), the list — built (d0c68b6), the owner's remarks done in the commit after it:** `kit/web/picks.js` — `hk-picks` around a
 list whose rows (the app's markup, any framework) carry `data-pick` and one `.hk-check`; it keeps
 the boxes' `aria-checked`, the one state the styles read. Click, Shift-click a run (mousedown
 cancelled so no text is selected), a drag over the boxes picks or gives back a run and scrolls the
@@ -116,29 +108,51 @@ and rows on one `--hk-columns`, tick boxes 12 px in, shown on hover or once one 
 list. `checks/browser.mjs`: a letter with Ctrl carries no character. `kit/web/test/list.test.mjs`,
 55 checks; 14 planted faults, each caught (one check rewritten after a fault went through).
 
-**In flight:** nothing half-done in the files; part (4) waits on the owner's choice below.
+**The owner's remarks on part (4), done (2026-11-05), each check seen to fail on the old code:**
+- Filters agreed; the selection bar works. **Bar: A, floating at the window's foot** — B (in the
+  head row, `place="head"`) gone from `picks.js`, `kit.css`, `kit.html` and the checks. *Pick
+  all* gone from the bar (the head's tick box and Ctrl+A do it).
+- *Rename…*: the caret now at the end of the name, nothing selected (`layers.js`, `caretAtEnd`).
+- A box ticked and unticked by the pointer stayed shown (it kept focus, and the rows showed boxes
+  on `:focus-within`) — read as the owner's "browser selected". Now shown on hover or keyboard
+  focus only; `.hk-check` also `user-select: none`. No text selection was found in headless
+  Chrome on a double-click or a drag (checked, strictly: no range at all); Chrome in the browser
+  extension was not connected to look.
+- Shift-click now does to the run what the last click did: ticks after a tick, unticks after an
+  untick, whatever the row clicked holds (`anchorOn`). Was: the run took the clicked row's new
+  state, so giving back a run needed a ticked row.
+- A drag moved back: rows return to how they were before the press — kept, as it was built.
+- The search field: Esc leaves it with its text kept (in a layer, Esc leaves the layer as from any
+  field); a × at its right while it has text (`.hk-search-clear`, shown by `:placeholder-shown` —
+  a search field needs a placeholder) empties it and puts focus back in it.
+- The list's scrollbar starts below the head row (`scrollbar.js` measures a `.hk-list-head` in
+  what it scrolls); the end column keeps 24 px from the box's edge (was 16; 13 px to the bar).
+- `INTERFACE.md`, *A list of things*: the search field's × and Esc, the bar floating at the foot
+  without *Pick all*, the head's box, the drag, Ctrl+A / Esc (desktop). The Shift rule waits on
+  the owner.
+
+**In flight:** nothing half-done in the files; the remarks round waits on the owner below.
 
 **Left on disk:** nothing a later step needs outside git. A `kit/web/tools/serve.mjs` from an
 earlier session may still hold port 5178; it serves the files as they are on disk.
 
 **Not yet confirmed by the owner:**
-1. Part (4) as a whole, tried on `kit.html` § *A list of things*.
-2. The Rename field opening with its whole text selected.
-3. Rows that a filter hides or the app removes leave the picks without a `change` event (only
+1. The remarks above, tried on `kit.html` — above all the new Shift rule, and whether the box
+   that stayed shown was what "browser selected" meant (if not: a screenshot of it).
+2. Rows that a filter hides or the app removes leave the picks without a `change` event (only
    the owner's own picks say it).
 
-**Waiting on the owner — A/B on `kit.html`:** where the selection bar stands — A floating at the
-window's foot (Manhwara's), B in the list's head row over the column labels (the switch above
-the list).
+**Waiting on the owner — A/B on `kit.html` § Controls, *The search field*:** how a text field
+with focus is marked — A the accent border (as now, every field), B a grey border
+(`--text-muted`). The caret alone was not offered: a field with focus must show it.
 
-**Open questions:** the house scrollbar of a list's box reaches up beside the head row (its arrow
-sits in it) — start it below the head?
+**Open questions:** Android's way to pick every row, now that the bar has no *Pick all* — for kit
+session 2.
 
-**Exact next step:** the owner tries part (4) on `kit.html` and chooses A or B; then
-`interface/INTERFACE.md` gains the drag, Ctrl+A / Esc and the bar's place; the bar not chosen goes
-from `kit/web/kit.css` and `kit/web/picks.js` (and its demo from `kit/kit.html`, its checks from
-`kit/web/test/list.test.mjs`); commit (*The house kit's list keeps one selection bar*); part (5),
-the rail and navigation.
+**Exact next step:** the owner tries the remarks and chooses A or B; the focus look chosen goes
+into `kit/web/kit.css` (`.hk-input`, `hk-field input`, `.hk-search > input` on `:focus`) and its
+A/B out of `kit/kit.html`; `INTERFACE.md` gains the Shift rule once agreed; commit (*The house
+kit's fields keep one focus look*); part (5), the rail and navigation.
 
 ---
 

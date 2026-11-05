@@ -1,5 +1,6 @@
 // A list of things on kit.html, in headless Chrome: its rows and tick boxes, picking several (a
-// click, Shift, a drag, Ctrl+A, Esc), the selection bar in both places, the filters and the empty list.
+// click, Shift, a drag, Ctrl+A, Esc), the selection bar, the search field and filters, the scrolling
+// box and the empty list.
 // Usage: node kit/web/test/list.test.mjs. Exit status 1 when any check fails.
 
 import { spawn } from 'node:child_process';
@@ -22,6 +23,8 @@ const settle = () => wait(200);
 const CTRL = 2, SHIFT = 8;
 const picked = () => p.js(`document.getElementById('lib').value`);
 const said = () => p.js(`document.getElementById('list-said').textContent`);
+/** Nothing selected at all — a selection over an icon holds no text, yet the browser paints it. */
+const nothingSelected = () => p.js(`(() => { const s = getSelection(); return s.rangeCount === 0 || s.isCollapsed; })()`);
 const shownKeys = () => p.js(`document.getElementById('lib').keys`);
 const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
 const visible = sel => p.js(`(() => { const e = document.querySelector(${q(sel)}); return Boolean(e) && e.checkVisibility() && getComputedStyle(e).opacity !== '0'; })()`);
@@ -48,7 +51,6 @@ const top = async () => {
     await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
 };
 const reset = async () => { await p.js(`document.getElementById('lib').value = []`); await top(); };
-const choosePlace = async place => { await p.click(`#bar-place button[data-value="${place}"]`); await settle(); await top(); };
 
 await top();
 const keys = await shownKeys();
@@ -83,7 +85,7 @@ ok(await visible('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is tic
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
 ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 1 entry', 'bar: shown, "1 picked", "Delete 1 entry"');
-ok((await rect('#lib .hk-row')).t === rowTop0, 'bar A: nothing in the list moves as it comes');
+ok((await rect('#lib .hk-row')).t === rowTop0, 'bar: nothing in the list moves as it comes');
 const bar1 = await rect('#bar-foot'), x1 = await rect('#bar-foot [data-pick-none]');
 await press(await boxAt(5), SHIFT); await settle();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click picks the run from the last one ticked');
@@ -91,13 +93,28 @@ ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await barT
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
 ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
 await press(await boxAt(3), SHIFT); await settle();
-ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2]]), 'pick: Shift-click on a picked row gives the run back to it');
-ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(4)').contains(document.activeElement)`) && await p.js(`getSelection().toString()`) === '', 'pick: Shift-click selects no text');
+ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click does to the run what the last click did — after a tick, a picked row stays picked');
+await tick(4); await settle();
+await press(await boxAt(2), SHIFT); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[5]]), 'pick: after an untick, Shift-click gives the run back');
+await press(await boxAt(7), SHIFT); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: and goes on giving back from there, over rows picked or not');
+ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(8)').contains(document.activeElement)`) && await nothingSelected(), 'pick: Shift-click selects no text');
+await reset();
+const twice = await boxAt(2);
+await press(twice);
+await p.mouse('mousePressed', twice.x, twice.y, 'left', { clickCount: 2 });
+await p.mouse('mouseReleased', twice.x, twice.y, 'left', { clickCount: 2 }); await settle();
+ok((await picked()).length === 0 && await nothingSelected(), 'pick: a tick and an untick in quick succession select no text');
+await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+ok(!await visible('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: a box ticked and unticked by the pointer hides again once the pointer leaves its row');
+await p.key('Tab', SHIFT); await p.key('Tab'); await settle();
+ok(await visible('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: reached by the keys, the box shows');
 
 // --- All and none -------------------------------------------------------------------------------
 await p.click('#lib [data-pick-all]'); await settle();
 ok((await picked()).length === 24 && await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'true', 'all: the head\'s box picks every row shown');
-ok(await p.js(`document.querySelector('#bar-foot [data-pick-all]').getAttribute('aria-disabled')`) === 'true', 'all: the bar\'s Pick all greys once all are');
+ok(!await p.js(`Boolean(document.querySelector('hk-selection-bar [data-pick-all], hk-selection-bar[place]'))`), 'bar: no Pick all in it (the head\'s box does that), and one place for it');
 await p.click('#lib [data-pick-all]'); await settle();
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'all: the head\'s box again picks none, and the bar goes');
 await p.js(`document.activeElement.blur()`);
@@ -128,11 +145,19 @@ await reset();
 const c2 = await boxAt(2), c4 = await boxAt(4);
 await drag(c2, [{ x: c2.x, y: c4.y }, { x: c2.x, y: c2.y }]); await settle();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: back to the box it began on and let go there, that row alone stays picked (its click is the drag\'s)');
-ok(await p.js(`getSelection().toString()`) === '', 'drag: selects no text');
+ok(await nothingSelected(), 'drag: selects no text');
 await p.js(`document.getElementById('lib').value = ${q(keys.slice(2, 5))}`); await settle();
 const b3 = await boxAt(3), b8 = await boxAt(8);
-await drag(b3, [{ x: b3.x, y: b8.y }]);
+// An untick and a tick in quick succession, then a press held on the same box and dragged: the browser's triple click.
+await press(b3);
+await p.mouse('mousePressed', b3.x, b3.y, 'left', { clickCount: 2 });
+await p.mouse('mouseReleased', b3.x, b3.y, 'left', { clickCount: 2 });
+await p.mouse('mousePressed', b3.x, b3.y, 'left', { buttons: 1, clickCount: 3 });
+await p.mouse('mouseMoved', b3.x, b8.y, 'left', { buttons: 1 }); await wait(60);
+const midDrag = await nothingSelected();
+await p.mouse('mouseReleased', b3.x, b8.y, 'left', { clickCount: 3 }); await settle();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: from a picked box gives up the run');
+ok(midDrag && await nothingSelected(), 'drag: giving up a run straight after a tick and an untick selects no text');
 await reset();
 const box = await rect('#lists .hk-scroll');
 const b6 = await boxAt(6);
@@ -175,27 +200,35 @@ const paused = (await shownKeys()).length;
 await p.click('#lib-clear'); await settle();
 ok(paused < 24 && (await shownKeys()).length === 24, `filters: a chip filters (${paused} paused), Clear filters clears it`);
 
-// --- B: the bar in the head row --------------------------------------------------------------------
-await choosePlace('head');
+// --- The search field ------------------------------------------------------------------------------
 await reset();
-const head0 = await rect('#lib .hk-list-head'), all0 = await rect('#lib [data-pick-all]'), row0 = await rect('#lib .hk-row');
+const clearShown = () => visible('#lists .hk-search-clear');
+ok(!await clearShown(), 'search: no × while it is empty');
+await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settle();
+ok(await clearShown() && (await shownKeys()).length === 1, 'search: with text, its × at the right');
+await p.key('Escape'); await settle();
+ok(await p.js(`document.getElementById('lib-search').value`) === 'salt' && await p.js(`document.activeElement !== document.getElementById('lib-search')`), 'search: Esc leaves the field, its text kept');
+await p.click('#lists .hk-search-clear'); await settle();
+ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement === document.getElementById('lib-search')`) && !await clearShown(),
+    'search: its × empties it, every row back, focus in the field, the × gone');
+
+// --- The scrolling box -------------------------------------------------------------------------------
+await top();
+const barBox = await rect('#lists hk-scrollbar'), headBox = await rect('#lib .hk-list-head');
+ok(barBox.t >= headBox.b - 0.5, `scrollbar: starts below the head row (bar ${Math.round(barBox.t)}, head's foot ${Math.round(headBox.b)})`);
+// The bar seen at its widest (hovered): 8 px, 3 px from the box's edge.
+const lastColumn = await p.js(`Math.max(...[...document.querySelectorAll('#lib .hk-row .hk-end:last-child, #lib .hk-list-head .hk-end:last-of-type')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; }))`);
+const barSeen = barBox.r - 3 - 8;
+ok(barSeen - lastColumn >= 12, `scrollbar: at least 12 px between the last column and the bar (${Math.round(barSeen - lastColumn)} px)`);
+
+// --- The bar's actions, and the alignment ------------------------------------------------------------
+await reset();
 await tick(1); await tick(2); await settle();
-const head1 = await rect('#lib .hk-list-head'), all1 = await rect('#lib [data-pick-all]'), row1 = await rect('#lib .hk-row');
-ok(await visible('#bar-head') && !await visible('#bar-foot'), 'bar B: in the head row, none at the foot');
-ok(head0.h === head1.h && all0.l === all1.l && all0.t === all1.t && row0.t === row1.t, 'bar B: the head row keeps its height, its box its place; no row moves');
-ok(!await p.js(`[...document.querySelectorAll('#lib .hk-list-head > span')].some(s => s.checkVisibility())`), 'bar B: it stands over the column labels');
-ok(await barText('bar-head', '.hk-selection-count') === '2 picked', 'bar B: "2 picked"');
-const hb = await rect('#bar-head'), hx = await rect('#bar-head [data-pick-none]');
-ok(hb.t >= head1.t && hb.b <= head1.b && Math.abs(hx.r - hb.r) < 1, 'bar B: inside the head row, its × at the end');
-await p.click('#bar-head [data-act="Deleted"]'); await settle();
-ok((await shownKeys()).length === 22 && (await picked()).length === 0 && !await visible('#bar-head') && (await said()) === 'Deleted: 2 entries', 'bar: Delete takes the rows away, and the picks with them');
-await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
-const aB = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
-ok(aB.compared > 0 && aB.off.length === 0, `alignment with bar B: ${aB.compared} pairs, ${aB.off.length} off${aB.off.length ? '\n' + report(aB.off) : ''}`);
-await choosePlace('foot');
+await p.click('#bar-foot [data-act="Deleted"]'); await settle();
+ok((await shownKeys()).length === 22 && (await picked()).length === 0 && !await visible('#bar-foot') && (await said()) === 'Deleted: 2 entries', 'bar: Delete takes the rows away, and the picks with them');
 await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
 const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));
-ok(aA.compared > 0 && aA.off.length === 0, `alignment with bar A: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);
+ok(aA.compared > 0 && aA.off.length === 0, `alignment with the bar: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);
 const page = await p.js(alignAudit);
 ok(page.off.length === 0, `alignment on the page: ${page.compared} pairs, ${page.off.length} off${page.off.length ? '\n' + report(page.off) : ''}`);
 ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));

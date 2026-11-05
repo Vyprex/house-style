@@ -29,15 +29,23 @@ document.addEventListener('click', e => {
     if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 
-// --- The search field: Esc empties it, and is spent there; empty, Esc closes the layer it is in --
+// --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
+// too, as from any field); its × empties it and puts the caret back in it -------------------------
 document.addEventListener('keydown', e => {
     const input = e.target;
-    if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || !input.value) return;
-    input.value = '';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || input.closest('dialog, [popover]')) return;
+    input.blur();
     e.preventDefault();
     e.stopPropagation();
 }, true);
+document.addEventListener('click', e => {
+    const clear = e.target instanceof Element && e.target.closest('.hk-search-clear');
+    const input = clear?.closest('.hk-search')?.querySelector('input');
+    if (!input) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus();
+});
 
 /**
  * <hk-segmented value="day"><button data-value="day">Day</button>…</hk-segmented>: one of two to

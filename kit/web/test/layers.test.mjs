@@ -121,8 +121,8 @@ ok(!await shown('d-delete') && (await said()) === 'Deleted 5 chapters of Solo Le
 // --- A layer over a layer -------------------------------------------------------------------------
 await p.click('[data-dialog="d-rename"]'); await settle();
 ok(await shown('d-rename') && await p.js(`document.activeElement.closest('#rename-field') !== null`), 'dialog: opens with focus in its field');
-const wholeSelected = () => p.js(`(() => { const i = document.activeElement; return i instanceof HTMLInputElement && i.value.length > 0 && i.selectionStart === 0 && i.selectionEnd === i.value.length; })()`);
-ok(await wholeSelected(), 'dialog: its field opens with the whole text selected, so typing replaces it');
+const caretAtEnd = () => p.js(`(() => { const i = document.activeElement; return i instanceof HTMLInputElement && i.value.length > 0 && i.selectionStart === i.value.length && i.selectionEnd === i.value.length; })()`);
+ok(await caretAtEnd(), 'dialog: its field opens with the caret after its text, nothing selected');
 await p.click('[data-menu="m-folder"]'); await settle();
 ok(await shown('m-folder') && await depth() === 2, 'stack: a menu opens over the dialog');
 await p.key('Escape'); await settle();
@@ -153,7 +153,7 @@ for (const k of 'Ore') await p.key(k);
 await p.key('Enter'); await settle();
 ok(!await shown('d-rename') && (await said()) === 'Renamed to Ore', 'dialog: Enter in its field confirms and closes it');
 await p.click('[data-dialog="d-rename"]'); await settle();
-ok(await wholeSelected(), 'dialog: opened again, its field has the whole new text selected');
+ok(await caretAtEnd(), 'dialog: opened again, the caret after the whole new text');
 await p.key('Escape'); await settle();
 ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
 

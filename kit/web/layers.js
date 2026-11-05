@@ -78,18 +78,21 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     if (isOpen(el)) return;
     const at = anchor?.getBoundingClientRect();
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
-    if (kind === 'dialog') { el.showModal(); selectWhole(el); }
+    if (kind === 'dialog') { el.showModal(); caretAtEnd(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
     pushEntry(stack.length);
 }
 
 /**
- * A text field that has focus as its layer opens has its whole text selected, as a rename asks:
- * typing replaces it, an arrow key goes to either end. The browser puts the caret at the start.
+ * A text field that has focus as its layer opens has the caret after its text, as a rename asks:
+ * typing adds to the name, Backspace takes from its end. The browser puts the caret at the start.
  */
-function selectWhole(layer) {
+function caretAtEnd(layer) {
     const field = document.activeElement;
-    if (layer.contains(field) && field.matches('input:not([type]), input[type="text"], input[type="search"], textarea')) field.select();
+    if (layer.contains(field) && field.matches('input:not([type]), input[type="text"], input[type="search"], textarea')) {
+        const end = field.value.length;
+        field.setSelectionRange(end, end);
+    }
 }
 
 /** Closes `el` and every layer opened from it, then gives focus back to what opened it. */

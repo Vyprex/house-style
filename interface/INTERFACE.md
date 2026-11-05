@@ -145,11 +145,15 @@ pills there — and every one of them is rebuilt once the owner sees it.
 
 Each is one part of the kit, used everywhere the app shows that kind of thing.
 
-- **A list of things.** A heading with the count; a search field; filters as chips or menus
-  over the list, the active ones in sight and cleared in one go; a sort when there is more than
-  one useful order; rows of one height. Tick boxes appear for picking several (a long press on
-  Android, a tick box on the desktop) and bring the **selection bar**: how many are picked,
-  *Pick all*, the actions on them (*Delete 5 entries*), and leaving it.
+- **A list of things.** A heading with the count; a search field (its × empties it; Esc leaves
+  it, the text kept); filters as chips or menus over the list, the active ones in sight and
+  cleared in one go; a sort when there is more than one useful order; rows of one height. Tick
+  boxes appear for picking several (a long press on Android, a tick box on the desktop) and bring
+  the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
+  picked, the actions on them (*Delete 5 entries*), and leaving it. On the desktop the head
+  row's tick box picks every row shown; a press on a tick box dragged over others picks the run
+  (or gives it back, from a picked box), the list scrolling at its edges; Ctrl+A picks every
+  row shown, Esc none.
 - **A picker is that list.** Choosing one or several things of a kind opens the same list the
   app shows for that kind — its search, its filters, its sort — in a sheet or a dialog, with
   the current choice marked. A picker is never a bare list of names when the app has a screen

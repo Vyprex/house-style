@@ -1,9 +1,10 @@
 // Picking rows of a list with tick boxes, and the selection bar that acts on them (INTERFACE.md,
 // *A list of things*), taken from Manhwara's picks. The same in every list: a click on a row's tick
-// box ticks it, Shift ticks every row between it and the last one ticked, a press on a tick box held
-// and dragged ticks (or, if that box was ticked, unticks) every row from it to the one under the
-// pointer, so moving back gives rows up as Shift would; the list scrolls at its edges. Ctrl+A ticks
-// every row shown, Esc none, on the screen's main list.
+// box ticks or unticks it; Shift-click does the same to every row between it and the last box
+// clicked — ticks them after a tick, unticks them after an untick; a press on a tick box held and
+// dragged ticks (or, if that box was ticked, unticks) every row from it to the one under the
+// pointer, and a row the pointer moves back over is as it was before the press; the list scrolls
+// at its edges. Ctrl+A ticks every row shown, Esc none, on the screen's main list.
 //
 // The rows are the app's own markup, written by any framework: each carries data-pick with its key
 // and holds one tick box (.hk-check). hk-picks keeps the boxes' aria-checked, the one state the
@@ -45,7 +46,9 @@ function scrollerOf(el) {
  */
 class HkPicks extends HTMLElement {
     picked = new Set();
+    /** The row last clicked or dragged to, and whether that act ticked: what Shift-click carries on from. */
     anchor = null;
+    anchorOn = true;
     swallowClick = false;
 
     connectedCallback() {
@@ -72,7 +75,7 @@ class HkPicks extends HTMLElement {
     get value() { return this.keys.filter(k => this.picked.has(k)); }
     set value(keys) { this.picked = new Set([...keys].map(String)); this.rowsChanged(); }
 
-    /** Every row shown picked, as the owner's act (Pick all, Ctrl+A). */
+    /** Every row shown picked, as the owner's act (Ctrl+A). */
     pickAll() { this.set(this.keys); }
     /** None picked, as the owner's act (×, Esc); focus kept on the list, never lost to the page. */
     pickNone() {
@@ -127,12 +130,15 @@ class HkPicks extends HTMLElement {
         // The click that ends a drag lands on a box when the pointer is let go over one; the drag has picked already.
         if (this.swallowClick) return;
         const key = row.dataset.pick, keys = this.keys;
-        const on = !this.picked.has(key);
         const n = new Set(this.picked);
         if (e.shiftKey && this.anchor !== null && keys.includes(this.anchor)) {
-            const a = keys.indexOf(this.anchor), b = keys.indexOf(key);
+            // The run takes what the last click did, whatever the row clicked now holds.
+            const on = this.anchorOn, a = keys.indexOf(this.anchor), b = keys.indexOf(key);
             for (const k of keys.slice(Math.min(a, b), Math.max(a, b) + 1)) { if (on) n.add(k); else n.delete(k); }
-        } else if (on) n.add(key); else n.delete(key);
+        } else {
+            this.anchorOn = !this.picked.has(key);
+            if (this.anchorOn) n.add(key); else n.delete(key);
+        }
         this.anchor = key;
         this.set(this.keys.filter(k => n.has(k)));
     }
@@ -191,6 +197,7 @@ class HkPicks extends HTMLElement {
             const s = keys.indexOf(start), t = keys.indexOf(k);
             for (const p of keys.slice(Math.min(s, t), Math.max(s, t) + 1)) { if (on) n.add(p); else n.delete(p); }
             this.anchor = k;
+            this.anchorOn = on;
             this.set(keys.filter(p => n.has(p)));
         };
         // While the pointer is near or past the top or bottom of the list, the list scrolls towards it.
@@ -239,9 +246,8 @@ addEventListener('keydown', e => {
  * <hk-selection-bar for="list-id">…</hk-selection-bar>: what acts on the rows picked, shown while
  * any are. Its content is the app's: a text with data-count="{n} picked" (and data-count-one for
  * one) is filled with the count, each as wide as its longest form so nothing moves as the count
- * changes; a button with data-pick-all picks every row shown, greyed once all are; one with
- * data-pick-none (the leave sign, if it has no content) leaves picking. place="head" stands it in
- * the list's column-head row, over the column labels; otherwise it floats at the window's foot.
+ * changes; a button with data-pick-none (the leave sign, if it has no content) leaves picking. It
+ * floats at the window's foot. Picking every row is the head's tick box, or Ctrl+A.
  */
 class HkSelectionBar extends HTMLElement {
     static observedAttributes = ['for'];
@@ -258,7 +264,6 @@ class HkSelectionBar extends HTMLElement {
                 const b = e.target instanceof Element && e.target.closest('button');
                 if (!list || !b || b.getAttribute('aria-disabled') === 'true') return;
                 list.byPointer = e.detail > 0;
-                if (b.hasAttribute('data-pick-all')) list.pickAll();
                 if (b.hasAttribute('data-pick-none')) list.pickNone();
             });
         }
@@ -269,7 +274,6 @@ class HkSelectionBar extends HTMLElement {
 
     sync(list = this.list()) {
         const n = list?.value.length ?? 0;
-        // Only on a change: the list watches `hidden` in what it holds, and this bar may stand in its head.
         if (this.hidden !== (n === 0)) this.hidden = n === 0;
         if (!list) return;
         // The longest a count can be: every row shown.
@@ -281,11 +285,6 @@ class HkSelectionBar extends HTMLElement {
             if (!fit) { fit = document.createElement('hk-fit'); t.replaceChildren(fit); }
             if (fit.getAttribute('values') !== values) fit.setAttribute('values', values);
             if (fit.getAttribute('value') !== form(n)) fit.setAttribute('value', form(n));
-        }
-        for (const b of this.querySelectorAll('[data-pick-all]')) {
-            const all = n > 0 && n === most;
-            if (b.getAttribute('aria-disabled') !== String(all)) b.setAttribute('aria-disabled', String(all));
-            if (all) b.dataset.tip = 'Every row shown is picked'; else if ('tip' in b.dataset) delete b.dataset.tip;
         }
     }
 }

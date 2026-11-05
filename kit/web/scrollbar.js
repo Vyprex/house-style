@@ -75,10 +75,16 @@ class HkScrollbar extends HTMLElement {
     }
     handleHeight(m, trackHeight) { return Math.max(minHandle, m.size * trackHeight); }
     draw() {
-        if (!this.scroller) return;
+        const el = this.scroller;
+        if (!el) return;
         const m = this.measure();
         this.hidden = m.size >= 1;
         if (this.hidden) return;
+        // A list's head row stays at the top of the box as the rows scroll under it: the bar starts below it.
+        const head = this.hasAttribute('page') ? null : el.querySelector('.hk-list-head');
+        const below = head ? head.getBoundingClientRect().bottom - el.getBoundingClientRect().top : 0;
+        const top = below > 0 ? `${Math.round(below)}px` : '';
+        if (this.style.top !== top) this.style.top = top;
         const h = this.track.clientHeight, handle = this.handleHeight(m, h);
         this.handle.style.height = handle + 'px';
         this.handle.style.top = m.fraction * Math.max(0, h - handle) + 'px';

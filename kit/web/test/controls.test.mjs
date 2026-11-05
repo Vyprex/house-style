@@ -108,7 +108,9 @@ ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'N
 
 // Search
 await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '', 'search: Esc empties it');
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
+await p.click('#controls .hk-search-clear'); await wait(100);
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × empties it, focus back in the field');
 
 // Colour
 await p.centre('#s-accent .hk-color-square');
