@@ -58,7 +58,15 @@ round 2 (decide) next.
   it is on screen (Vc); (u) a control answers only on itself and its own words, never on the
   space around them — a switch's or tick box's words toggle it, on Android the whole setting row;
   a field's caption does not focus the field (it stays its label for a screen reader); (v) a
-  chart palette waits for a second app that charts (P's own until then).
+  chart palette waits for a second app that charts (P's own until then); (w) an editor of a
+  record saves (× and *Save*, *Delete* at its foot, a question on leaving unsaved); a setting
+  never does.
+- **Written into `INTERFACE.md`** (round 2, 2026-11-05): (a)–(w) as rules, and *What each part
+  may vary* — the options per part and the new parts and patterns agreed for H2. The file now
+  runs ahead of the kit: no *Changes* entry yet; H2 is written, tagged and pushed in round 7
+  with the kit that builds it. Still to show on `kit.html` as each is built: the number field
+  stepped by keys alone (no stepper buttons), the slider's mark at its default, the pill-shaped
+  search field's grey focus.
 
 **Built and agreed — parts (1) to (4):**
 - **(1) The look** (807021a): `kit.css` § 1 tokens, type 11–34, space 4–48, radii, motion scaled
@@ -249,8 +257,11 @@ with columns: recommended later, when an app needs a screen reader (`hk-sort` al
 **In flight:** nothing half-done in the files. **Left on disk:** nothing a later step needs
 outside git.
 
-**Exact next step:** round 2 — go through the *To decide* entries above with the owner, then
-write each part's options into `INTERFACE.md`. The plan in § Next agreed unchanged (2026-11-05).
+**Exact next step:** round 3 — the list's options on `kit.html`, the search field in the head
+row first, then the rest of *What each part may vary*, *A list*; and bring `kit.html` to the new
+rules it breaks today: the selection bar's actions without the count, its Delete asking inside
+the bar, a menu's current item shaded with no tick, the chosen pill grey, the empty list
+centred. The plan in § Next agreed unchanged (2026-11-05).
 
 ---
 
@@ -262,10 +273,8 @@ rewritten and its work committed.
 
 1. ~~**Audit every other project's interface**~~ — done 2026-11-05: the list per kit part in
    § Now, each need sorted as covered, option, part or own.
-2. **Decide** (with the owner). Manhwara's D differences, Manhwara's way proposed as the default;
-   the other projects' differences, Manhwara's way the default; matters of taste as A/B on
-   `kit.html`. Then each kit part's **options**, written into `INTERFACE.md` as a list per part —
-   what may go into it, how it may vary — so a project knows what it may pick.
+2. ~~**Decide**~~ — done 2026-11-05: the owner's decisions (a)–(w) in § Now, written into
+   `INTERFACE.md` with *What each part may vary*.
 3. **The list's options** (finishes part (4)): the search field in the head row first, then cards
    and a grid with a view switch, a toolbar head or none, groups each with pick-all, thumbnails,
    marked words, the column gap and narrow columns, a sort menu with a direction button, the

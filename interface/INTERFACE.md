@@ -77,14 +77,18 @@ pills there — and every one of them is rebuilt once the owner sees it.
    selection bar; or several of a set in one answer. Never for a setting, never for one row's
    own action.
 2. **A switch** for a setting that is on or off and applies at once.
-3. **A row of pills** (segmented) for one of two to four short choices that are compared with
-   each other, all in sight, applying at once (*Day · Night · Auto*, a sort order).
+3. **A row of pills** (segmented) for one of two or more short choices that are compared with
+   each other, all in sight, applying at once (*Day · Night · Auto*, a sort order) — as many as
+   fit on one line at the narrowest width; past that, a menu. The chosen pill is marked in grey,
+   a lighter surface: one of them is chosen, nothing to act on.
 4. **A cycle button** — one button naming the current mode, with the swap sign, switching on
    press — for two modes of one thing, where what matters is which one is on and the other is
    plain from it (*Hold* / *Toggle* for a key, *Simple* / *Expert*).
-5. **Chips** for any number of a set at once (several statuses, several genres).
+5. **Chips** for any number of a set at once (several statuses, several genres); a chosen chip
+   is marked in the accent.
 6. **A menu**, opened from a button showing the current value, for one of many, or for the
-   actions on one thing.
+   actions on one thing. Its current item is shaded, with no tick. In a sort menu, picking the
+   current sort again turns it round.
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
@@ -107,12 +111,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | Meaning | Lucide | Meaning | Lucide |
   |---|---|---|---|
   | done, read | `check` | back | `arrow-left` |
-  | waiting | `clock` | close | `x` |
+  | waiting | `clock` | close; take out of a set, nothing destroyed (a chip, a queue entry) | `x` |
   | syncing, fetching | `refresh-cw` | add | `plus` |
   | a fault | `triangle-alert` | reset to default | `rotate-ccw` |
   | delete | `trash-2` | switch mode (a cycle button) | `arrow-left-right` |
   | edit | `pencil` | download | `download` |
   | settings | `settings` | home | `house` |
+  | move to the front, do next | `chevron-up` | | |
   | what needs you | `bell` | information | `info` |
   | search | `search` | locked | `lock` |
   | filter | `list-filter` | theme | `palette` |
@@ -131,7 +136,14 @@ pills there — and every one of them is rebuilt once the owner sees it.
   answer arriving.** A control keeps the width of its longest label; something that can be
   absent keeps its place or is greyed; a line that can show an error keeps its room; new things
   appear only below what was touched, never above it.
-- **Nothing unfolds inside a list;** a row's details open on their own screen, sheet or panel.
+- **A row opens in place only to its own sub-rows** (a series to its chapters in a queue), by a
+  › at its start that turns to ⌄; the row opened stays where it is on the screen and only the
+  rows below it move. Anything more than its sub-rows opens on its own screen, sheet or panel.
+- **A control answers only on itself and its own words,** never on the space around them: a
+  switch's or a tick box's words toggle it (on Android the whole setting row); a field's caption
+  does not take the caret, and stays the field's label for a screen reader.
+- **A late answer never paints over a newer one:** a preview or a search that comes back after
+  a later one is dropped.
 - **Things side by side share one middle, and a text is placed by its letters:** the middle of a
   text is the middle of its capital letters, never of its line box, so a label beside a switch,
   an icon or a button sits on that thing's middle. Two texts of different sizes side by side share
@@ -146,7 +158,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
 
 Each is one part of the kit, used everywhere the app shows that kind of thing.
 
-- **A list of things.** A heading with the count; a search field (its × empties it; Esc leaves
+- **A list of things.** A heading, with the count where the list wants one; a search field (its × empties it; Esc leaves
   it, the text kept); filters as chips or menus over the list, the active ones in sight and
   cleared in one go; a sort when there is more than one useful order — in a list with columns,
   a column's name in the head row sorts by it in its own order, a second click the other way;
@@ -160,7 +172,9 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
   row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
-  picked, the actions on them (*Delete 5 entries*), and leaving it. On the desktop the head
+  picked, the actions on them (*Delete* — the count stands once, at the bar's start), and
+  leaving it, last. An action that must ask first asks inside the bar (*Remove 5 series? ·
+  Remove · Cancel*), never in a dialog over the list. On the desktop the head
   row's tick box picks every row shown; Shift-click does to the run from the last box clicked
   what that click did (ticks after a tick, unticks after an untick), and is a plain click with
   no click before it or straight after another Shift-click; a press on a tick box dragged over
@@ -171,21 +185,30 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   app shows for that kind — its search, its filters, its sort — in a sheet or a dialog, with
   the current choice marked. A picker is never a bare list of names when the app has a screen
   that lists those things better.
-- **An empty list** keeps its heading and says what would be there and how it gets there.
+- **An empty list** keeps its heading and says, in one centred line, what would be there and how
+  it gets there, with a button under it where the how is one action (*Import a book*).
 - **A setting** applies at once; there is no Save. Its row in the settings list says what it
   currently holds, never what the screen is for. Every setting the app has lives in Settings;
-  anywhere else holds at most a shortcut to it.
+  it may also stand where it is used — the same control on the same value (the reader's text
+  size on the reader).
+- **Presets** — named sets of settings, the themes the first of them — are chosen, edited,
+  renamed, duplicated, deleted and restored the same way in every app. A project picks how a
+  change is kept: at once, with Undo, as the themes are; or with *Save* — a bar at the foot,
+  *Discard · Save as new · Save*, while the chosen preset differs from what is kept — for values
+  tuned together and tried out live before they are kept (a microphone's chain).
 - **A setting off its default has the reset arrow.** Whatever control holds it — a switch, pills,
   a cycle button, chips, a slider, a field, a colour — the arrow stands just before the control
   (for a slider, before its value) while what it holds differs from the default, and puts that
   one setting back; its place is kept while it is away, so nothing beside it moves. A setting
   with no default worth returning to (a name the owner gave, a mode with no usual side) has no
-  arrow.
+  arrow. A whole group is reset by one button only where the group has a default of its own
+  (*Reset to the calibrated values*); a screen's settings are otherwise put back one by one.
 - **A change** applies at once and its message offers **Undo**: one line, *what: what
   happened*, a long name cut at 40 characters.
 - **Ask first** only where Undo cannot reach: several removed at once, or anything outside the
   app that cannot be taken back there. The question is one sentence of what will happen; its
-  button names it (*Delete 5 chapters*), never *OK*.
+  button names it (*Delete 5 chapters*), never *OK*. It is asked where the action was given —
+  inside the selection bar for picked rows — and in a dialog only where there is no such place.
 - **An action that would do nothing now** is greyed, never hidden, and says why (a tooltip on
   the desktop, a line on Android).
 - **A problem** is one line of what happened, beside the button that deals with it.
@@ -194,27 +217,75 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 - **What needs the owner** is one bell, with a count, opening a list where each item has the
   button that deals with it.
 
+### What each part may vary
+
+Each part names its options; a project picks among them freely, and asks (*How it changes*) only
+for what no option covers. Before an option is asked for, the parts already here are tried: a
+project's own way of doing what a part does moves to the part. Agreed for H2 — each is built in
+the kit and shown on `kit.html` before a project uses it:
+
+- **Pills:** one width, the longest's, or each its own word's.
+- **Chips:** with a count; with a swatch of colour; with a picture and a tick.
+- **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
+  a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.
+- **A slider:** words at its two ends (*gentle · strong*); its value said as a word (*centre*); a
+  mark on the track at its default.
+- **Answer lines:** with a grey line of detail; one in danger red; an own answer typed in place;
+  a grid of candidates.
+- **A button:** small. **An icon button:** busy, its icon turning while it works.
+- **A setting row:** the label and value stacked over the control.
+- **Text cut short** shows whole in a tooltip.
+- **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
+- **A list —** *its kind:* on the page, in a box, large results, cards, a cover grid; several
+  kinds with a view switch. *Its top:* the count or none; a state line beside the heading. *Its
+  head row:* names that sort; the search field in it beside the first name; a toolbar in place
+  of names; none, with pick-all in the heading line. *Its rows:* a picture at the start (a
+  thumbnail, a cover, a letter in a circle); a bar (progress or a share); a switch, the row faint
+  while it is off; controls in columns; sub-rows opening in place; the typed words marked.
+  *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
+  *Columns:* 12 or 24 apart; one that drops out when the window is narrow. *Sort:* by the column
+  names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
+  or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).
+  *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
+  selection-bar action opening a menu upward or turning into a field. *While loading:*
+  placeholders, or the last rows kept, faint, while a query runs again. *Order:* rows moved by a
+  handle dragged, or ↑ and ↓ on the keyboard. A list stays fast at thousands of rows.
+- **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
+
+New parts, agreed for H2 and still to be built: the badge; the notice bar (with progress for a
+running job, at a place kept for it so the page never moves down); the message with Undo; the
+key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
+theme picker of small cards. The screen patterns to be built: the editor (× and *Save*, *Delete*
+at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
+steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail
+screen, the page of figures, Settings.
+
 ### Text on a screen
 
 - A screen explains itself: a label, a grouping or a button carries what it means. No footnote
   under a list, no help paragraph; a screen that would need one is changed.
 - At most one short grey line under a row, and only for what the screen cannot show by itself:
   a state, or a behaviour that would otherwise look like a fault. None that restates the label.
-- A page of figures has exactly one large number, in the accent; everything else is a tile.
+  A list for browsing may take the *large result* kind instead, its rows several lines of facts
+  and links under the title (a search of a site).
+- A page of figures has exactly one large number, in the accent — or in its chart's colour where
+  the figure has one; everything else is a tile.
 
 ### Words
 
 - Sentence case everywhere; plain words, no jargon (not *conflict*, *token*, *entity*).
-- A button names what it does and to how many (*Delete 5 chapters*).
+- A button names what it does and to how many (*Delete 5 chapters*) — but in the selection bar,
+  where the count already stands at the start, it names only what it does.
 - **Numbers in English form:** a comma between thousands, a full stop before the decimals —
-  *1,250*, *4.2 h*, *4.6 GB*, *1,250.00 €* — whatever the system's language. Times as *just
+  *1,250*, *4.2 h*, *4.6 GB*, *1,250.00 €*, *85%* — whatever the system's language; a negative
+  number with the true minus sign, *−3 dB*. Times as *just
   now*, *5 min ago*, *3 h ago*, *yesterday*, *4 days ago*; sizes as *812 MB*.
 
 ### Moving around
 
 - A new screen opens at its top; Back returns to where it was left, scroll and all — by the
   mouse's back button, the browser's Back, the back gesture or the arrow alike — and so do
-  Forward and a reload.
+  Forward, a reload and the app's own lock.
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
 - **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click
@@ -262,7 +333,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   picks a run.
 - **A picker, a question:** a dialog over the screen; actions on a row: a menu from its ⋮, and
   the same menu on a right-click.
-- **The message after a change:** a toast at the foot of the window, with Undo.
+- **The message after a change:** a toast at the top of the window, with Undo, gone after a few
+  seconds; a fault's message stays until it is closed.
 - **Settings:** its sections as tabs on one screen.
 - Controls 40 px high, small icon buttons 32 px; the scrollbar drawn in the theme.
 
