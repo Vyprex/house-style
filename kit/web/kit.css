@@ -1,0 +1,107 @@
+/* The house kit, web form (INTERFACE.md). Copied into a project word for word, never edited there.
+   The colours below are Midnight Blue, the default; theme.js sets them for the preset chosen,
+   and theme-early.js before the first frame. */
+
+/* === 1. The look ============================================================================ */
+
+:root {
+    /* Colour: theme.js derives every one of these from a background and an accent. */
+    --bg: #141414;
+    --surface-low: #1b1b1b;
+    --surface: #222222;
+    --surface-high: #2c2c2c;
+    --surface-variant: #353535;
+    --accent: #6e9be8;
+    --on-accent: #0f1620;
+    --text: #f2f2f2;
+    --text-muted: #a8a8a8;
+    --text-faint: #7d7d7d;
+    --outline: #636363;
+    --good: #5bb585;
+    --warn: #dba24a;
+    --danger: #df6d66;
+    /* White on a dark theme, black on a light one: hairlines and faint fills are it at a low opacity. */
+    --ink: 255 255 255;
+    --hairline: rgb(var(--ink) / 0.07);
+    --hairline-strong: rgb(var(--ink) / 0.12);
+    --hover: rgb(var(--ink) / 0.07);
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+
+    /* Type: the system font; figures of one width wherever they change (.hk-figures). */
+    --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --type-caption: 11px;   /* a badge, a count on an icon */
+    --type-small: 12px;     /* the grey line under a row, a tooltip */
+    --type-secondary: 13px; /* a row's second column, a menu */
+    --type-body: 14px;
+    --type-heading: 16px;   /* a section's heading */
+    --type-title: 20px;     /* a screen's title */
+    --type-large: 26px;     /* a dialog's title on a page of steps */
+    --type-figure: 34px;    /* the one large number on a page of figures */
+    --weight-regular: 400;
+    --weight-strong: 600;
+    --weight-title: 700;
+
+    /* Space: every gap and padding is one of these. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+
+    /* Radii: large cards, controls, small parts. */
+    --radius-large: 18px;
+    --radius: 12px;
+    --radius-small: 8px;
+    --radius-pill: 999px;
+
+    /* Sizes on the desktop. */
+    --control-height: 40px;
+    --icon-button-small: 32px;
+    --icon-size: 20px;
+
+    /* Motion: one setting scales every duration; Off makes it 0 (theme.js, setMotion). */
+    --motion-scale: 1;
+    --motion-quick: calc(120ms * var(--motion-scale));
+    --motion: calc(240ms * var(--motion-scale));
+    --motion-slow: calc(400ms * var(--motion-scale));
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+
+    color-scheme: dark;
+}
+
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+    transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: var(--weight-regular) var(--type-body)/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { margin: 0; font-weight: var(--weight-title); }
+
+/* The scrollbar drawn in the theme, wherever the kit's own (hk-scroll) is not used. */
+html { scrollbar-color: var(--surface-variant) transparent; }
+
+.hk-icon { width: var(--icon-size); height: var(--icon-size); flex: none; display: block; }
+hk-icon { display: inline-flex; flex: none; }
+
+/* Figures of one width, wherever a number changes in place. */
+.hk-figures { font-variant-numeric: tabular-nums; }
+
+.hk-title { font: var(--weight-title) var(--type-title)/1.25 var(--font-display); }
+.hk-heading { font-size: var(--type-heading); font-weight: var(--weight-strong); line-height: 1.3; }
+.hk-secondary { font-size: var(--type-secondary); color: var(--text-muted); }
+.hk-note { font-size: var(--type-small); color: var(--text-muted); }
+.hk-faint { color: var(--text-faint); }
+.hk-figure { font: var(--weight-title) var(--type-figure)/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.hk-card { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); }

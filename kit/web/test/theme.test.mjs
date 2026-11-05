@@ -1,0 +1,71 @@
+// The web kit's theme against the shared table (kit/theme-table.json), the contrast floors on
+// backgrounds and accents across the colour cube, and the owner's preset operations.
+// Usage: node kit/web/test/theme.test.mjs. Exit status 1 when any check fails.
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+    paletteOf, parseHex, contrast, floors, shippedPresets, initialThemes, chosenPreset, choose,
+    editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped,
+} from '../theme.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const table = JSON.parse(readFileSync(join(here, '..', '..', 'theme-table.json'), 'utf8'));
+let failures = 0;
+const check = (ok, what) => { if (!ok) { failures++; console.log('FAIL  ' + what); } };
+
+// 1. The shared table: the presets shipped, in order, and the tokens.
+check(JSON.stringify(shippedPresets) === JSON.stringify(table.presets), 'the shipped presets are the table\'s, in its order');
+for (const row of table.rows) {
+    const got = paletteOf(row.background, row.accent);
+    for (const [k, v] of Object.entries(row.expect)) check(got[k] === v, `${row.case}: ${k} is ${got[k]}, the table says ${v}`);
+}
+console.log(`table: ${table.rows.length} cases`);
+
+// 2. The floors, on every background and accent of a grid over the colour cube.
+const levels = [0, 51, 102, 128, 153, 204, 255];
+let palettes = 0;
+for (const r of levels) for (const g of levels) for (const b of levels) for (const accent of ['#000000', '#6e9be8', '#808080', '#ffff00', '#ffffff']) {
+    const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+    const p = paletteOf(hex, accent);
+    const bg = parseHex(p['--bg']);
+    const need = { '--text': floors.text, '--text-muted': floors.muted, '--accent': floors.accent, '--text-faint': floors.faint,
+        '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status };
+    for (const [k, ratio] of Object.entries(need)) {
+        const c = contrast(parseHex(p[k]), bg);
+        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${p['--bg']} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+    }
+    check(contrast(parseHex(p['--on-accent']), parseHex(p['--accent'])) >= 4.5, `background ${hex}, accent ${accent}: text on the accent under 4.5:1`);
+    palettes++;
+}
+console.log(`floors: ${palettes} palettes`);
+
+// 3. The owner's presets.
+let s = initialThemes();
+check(s.presets.length === 8 && chosenPreset(s).name === 'Midnight Blue', 'the eight shipped presets, Midnight Blue chosen first');
+check(!canRestore(s), 'nothing to restore at first');
+s = editPreset(s, 'slate', { accent: '#FF0000', name: '  ' });
+check(s.presets[1].accent === '#ff0000' && s.presets[1].name === 'Slate', 'an edit keeps a colour as #rrggbb and ignores an empty name');
+check(editPreset(s, 'slate', { accent: 'red' }).presets[1].accent === '#ff0000', 'an edit ignores a colour that is no colour');
+check(canRestore(s), 'an edited shipped preset can be restored');
+s = duplicatePreset(s, 'slate');
+check(s.presets[2].name === 'Slate copy' && s.chosen === s.presets[2].id, 'a copy follows its preset, named "copy", and is chosen');
+s = duplicatePreset(s, 'slate');
+check(s.presets[2].name === 'Slate copy 2', 'a second copy is "copy 2"');
+const own = s.presets[2].id;
+s = deletePreset(s, 'midnight');
+check(!s.presets.some(p => p.id === 'midnight'), 'a shipped preset can be deleted');
+s = choose(s, 'gone');
+check(s.chosen === own, 'choosing a preset that does not exist changes nothing');
+s = restoreShipped(s);
+check(s.presets.length === 10 && s.presets[0].id === 'midnight' && s.presets[1].accent === '#8ab4c8', 'Restore brings back the deleted and changed shipped presets in their places');
+check(s.presets.slice(8).every(p => p.id.startsWith('own-')) && s.chosen === own, "Restore keeps the owner's own presets and the choice");
+let one = { presets: [s.presets[0]], chosen: s.presets[0].id };
+check(deletePreset(one, one.chosen) === one, 'the last preset cannot be deleted');
+s = deletePreset(choose(s, 'purple'), 'purple');
+check(s.chosen === 'slate', 'deleting the chosen preset chooses the one before it');
+check(shippedPresets.every(p => Object.isFrozen(p)), 'the shipped presets cannot be changed in place');
+
+console.log(failures ? `${failures} failed` : 'all passed');
+process.exit(failures ? 1 : 0);

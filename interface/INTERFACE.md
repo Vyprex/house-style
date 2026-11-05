@@ -50,19 +50,21 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - **One accent, the theme's, marks what to act on and never colours a surface.** A container
   is a surface step and the accent is the content on top of it. The default is Midnight Blue,
   `#6E9BE8`.
-- **Every app has the themes, and they are presets the owner keeps.** The app ships nine as
+- **Every app has the themes, and they are presets the owner keeps.** The app ships eight as
   starting points: Midnight Blue (the default, first), Slate, Deep Purple, Forest, Nord, Dracula,
-  Rose and Amber, an accent each on the shared base, and OLED Black, which moves the background
-  to black. A preset is a name, a background and an accent, nothing more — every other colour
-  is derived. Any preset can be chosen, edited, renamed, duplicated or deleted (all but the last
+  Rose and Amber, an accent each on the shared base; an even number, so their cards fill the
+  rows. A preset is a name, a background and an accent, nothing more — every other colour is
+  derived. Any preset can be chosen, edited, renamed, duplicated or deleted (all but the last
   one), and new ones added, as many as wanted; *Restore the shipped presets* brings back any of
-  the nine that were deleted or changed. There is no separate Custom slot: an own theme is a
+  the eight that were deleted or changed. There is no separate Custom slot: an own theme is a
   preset like the others.
-- **Contrast is enforced, not picked:** text 8:1, muted text and the accent 4.5:1, faint text
-  and outlines 3:1; a colour that falls short is moved toward white (black on a light
-  background). No text colour is ever chosen by hand, so no theme can hide its own text.
-- **Status colours** for statuses only; **amber** for a fault or a wait the owner did not
-  choose; **red** for what destroys something.
+- **Contrast is enforced, not picked:** text 8:1, muted text, the accent and the status colours
+  4.5:1, faint text and outlines 3:1; a colour that falls short is moved toward white (black on a
+  light background). A background too near the middle grey for any text to reach 8:1 is itself
+  moved toward black (white, if it is light) until it can. No text colour is ever chosen by
+  hand, so no theme can hide its own text.
+- **Status colours** for statuses only: **green** for done and well, **amber** for a fault or a
+  wait the owner did not choose, **red** for what destroys something.
 - The theme is painted before the first frame; nothing shows in another colour first.
 - The system font, figures of one width wherever they change.
 - Rounded: large cards 18, controls 12, small parts 8 (px on the desktop, dp on Android).
