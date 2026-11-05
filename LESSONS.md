@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-10-29 17:53:41
+**Last collected:** 2026-11-05 11:15:52
 
 What the projects have taught that might belong in the house style, and what was decided about
 each. Candidates come from a collection (`COLLECT.md`), which reads the projects' commits and
@@ -335,7 +335,9 @@ All eight projects are in sync and pushed, none skipped.
 The fifth collection read the commits of 2026-10-29 after 17:53 to 2026-11-05 (Manhwara 107, its
 whole history since its start on the current style; Prospera 104; Vocara 60). No project had a
 local edit of shared text. Its main subject was the owner's: the interface drifting within a
-project and between projects.
+project and between projects. All nine projects are carried, in sync and pushed, none skipped;
+the six with screens stand at H0 of H1. Moving Manhwara's agreed pieces out of § Now also took
+out a path off this machine that § Now had named; it stays in that project's history.
 
 - **2026-11-05 — The house interface.** From the owner, and from all six recent projects with
   screens: Prospera designed nearly every new screen from nothing (a picker for linking entries
