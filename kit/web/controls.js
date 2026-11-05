@@ -30,8 +30,9 @@ document.addEventListener('click', e => {
 }, true);
 
 // --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
-// too, as from any field); its × empties it and leaves it. Pressed from the keyboard, the × going
-// with the text, focus moves to the field rather than nowhere --------------------------------------
+// too, as from any field); its × empties it and changes nothing else: the field focused before is
+// focused after, one that was not stays so (a press on the × takes no focus). Pressed from the
+// keyboard, the × going with the text, focus moves to the field rather than nowhere ----------------
 document.addEventListener('keydown', e => {
     const input = e.target;
     if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || input.closest('dialog, [popover]')) return;
@@ -39,6 +40,9 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     e.stopPropagation();
 }, true);
+document.addEventListener('mousedown', e => {
+    if (e.target instanceof Element && e.target.closest('.hk-search-clear')) e.preventDefault();
+});
 document.addEventListener('click', e => {
     const clear = e.target instanceof Element && e.target.closest('.hk-search-clear');
     const input = clear?.closest('.hk-search')?.querySelector('input');
@@ -46,7 +50,6 @@ document.addEventListener('click', e => {
     input.value = '';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     if (e.detail === 0) input.focus();
-    else clear.blur();
 });
 
 /**

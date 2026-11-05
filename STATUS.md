@@ -113,9 +113,10 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green with the owner's three changes (2026-11-05): `theme`, `controls`, `layers` and
-`list` suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on
-its own planted fault (the six of the library's heading by a script putting each file back). Not pushed: the push goes with the `H2` tag.
+**Build:** green after the second pass (2026-11-05): `theme`, `controls`, `layers` and `list`
+suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on its
+own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
+planted text is matched within one line). Not pushed: the push goes with the `H2` tag.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -268,10 +269,11 @@ names it (`aria-labelledby`) without taking the caret. An app listening for the 
 checks `e.target`: the head row's search field says `change` too. Each new check seen to fail
 on its own planted fault (13 of 13). **Seen by the owner 2026-11-05:** the rest looks good
 (the bar's question in the house order *Cancel · Delete*, the pill's grey focus — both shown,
-neither objected to), with three changes asked for, **made 2026-11-05, not yet seen by the
-owner:**
-1. **The search field's ×** empties it and leaves it (focus nowhere: the × itself goes with the
-   text); pressed from the keys (`e.detail === 0`) it puts focus in the field, rather than lose
+neither objected to), with three changes asked for, made 2026-11-05 (4a1c783), then corrected
+by the owner (*second pass* below):
+1. **The search field's ×** empties it and changes nothing else: a field with focus keeps it, one
+   without stays without (a press on the × takes no focus: `mousedown` prevented); pressed from
+   the keys (`e.detail === 0`, the × itself focused) it puts focus in the field, rather than lose
    it with the ×.
 2. **The Filters panel** (Layers, confirmed by the owner as the one meant) fits what it holds:
    `kit.html`'s `.kp-panel` lost its `width: 300px`; a check measures the room at each side (the
@@ -288,8 +290,37 @@ owner:**
 (the selection bar was taken for a line stacked under the one-line heading); its fine case in
 `tests/align-faults.html`, seen flagged before the fix.
 
-**Exact next step:** show the owner the three changes on `kit.html`; then the rest of *What each
-part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
+**Second pass, the owner's word (2026-11-05):** the × as in (1) above; **both pill looks**: the
+joined row on one ground stays the default (it is Manhwara's own `.segmented`, in its settings),
+and Manhwara's library pills apart are `.hk-segmented.hk-apart` (each its word's width, 34 px,
+no ground under the row, only the chosen one with a ground and an edge, the hover a hairline
+ground) — the library on `kit.html` uses them; with no ground, their words and the heading share
+a baseline (`:has(> .hk-apart)`; Manhwara centres them, 2.2 px off by the house rule). Each new
+check seen to fail on its own planted fault (5 of 5); every suite green, `tooling.sh` all pass.
+**Decided:** grey is the default chosen mark for one of several; a project marks it in the
+accent where that makes more sense (Manhwara's place picker) — in `INTERFACE.md` rule 3, with the
+pills apart and **the place picker** (Manhwara's reader *Label position*, `PlacePicker` in its
+`kit/controls.tsx`: six small screens, a mark where the label goes, the place's name in the
+setting's label line; missed by the round 1 audit) as options. Neither built for the place
+picker yet: it goes with round 4's smaller parts, beside the stacked setting row it needs.
+
+**Manhwara's Sync questions against the kit (2026-11-05, read-only):** in the kit — the progress
+bar, `hk-fit`, the search field, quiet buttons with previous / next, tick boxes, tooltips.
+Agreed, not built — answer lines with a grey detail under the label, one in red, an own answer
+typed in place, a grid of candidates (the kit's `hk-answer` is a choice that stays ticked with
+its note at the end; M's act on a press), chips with a picture and a tick and with a swatch, the
+number field in a sentence with a small *Set*, the toast with Undo, the notice bar (with its
+warn form). Neither — the strip of covers as tabs with *kind · 3 of 12 · Previous · Next*, the
+large cover beside the question, the AniList candidate (colour square, title, grey facts).
+Against the rules, M to move — the empty page's long paragraph, Previous / Next greyed with no
+reason. **Asked of the owner, answer pending:** whether the strip, the large cover and the
+candidate become kit parts; recommended: no new parts — the candidate is the agreed grid of
+candidates (an answer line with a picture at its start), the large cover the planned detail
+screen of part (6), Previous / Next the planned stepper (*‹ 3 of 12 ›*, Vt P too); the strip of
+covers Manhwara's own until a second project shows a queue of pictures.
+
+**Exact next step:** the owner's answer on the Sync elements, and a look at the second pass on
+`kit.html`; then the rest of *What each part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
 at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
@@ -314,8 +345,9 @@ rewritten and its work committed.
    facet filter menu, chips with counts — whichever round 2 kept, each on `kit.html` with checks.
 4. **The smaller parts' options and the missing parts:** the small button, the stacked setting
    row, the answer lines, the selection bar's menu and field, the state line; the toast with Undo,
-   the notice bar, badges, loading states, the key editor, the theme picker; the icon table's new
-   meanings.
+   the notice bar, badges, loading states, the key editor, the theme picker, the place picker;
+   the icon table's new meanings. Manhwara's Sync questions page is the test of the answer lines,
+   chips with pictures and the number field in a sentence (§ Now).
 5. **Part (5), the rail and navigation:** the narrow rail, the bell, the global search,
    Back/Forward and a reload keeping each place's scroll (Manhwara's `places.ts`).
 6. **Part (6), the screen patterns:** tabs, settings, a detail screen, a page of steps, the

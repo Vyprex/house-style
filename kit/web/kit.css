@@ -173,6 +173,12 @@ hk-icon { display: inline-flex; flex: none; }
 }
 .hk-segmented > button:hover { color: var(--text); }
 .hk-segmented > button[aria-checked="true"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+/* Or apart (.hk-apart, Manhwara's library): each pill on its own, each its word's width, no ground
+   under the row; only the chosen one has a ground, a lighter surface with a faint edge. */
+.hk-segmented.hk-apart { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: 0; border: 0; border-radius: 0; background: none; }
+.hk-segmented.hk-apart > button { height: 34px; padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); }
+.hk-segmented.hk-apart > button:hover { background: var(--hairline); }
+.hk-segmented.hk-apart > button[aria-checked="true"] { background: var(--surface-high); border-color: var(--hairline-strong); box-shadow: none; }
 /* A pill may carry a swatch of colour before its word (--hk-swatch, set on the pill) and a count
    after it, faint, on the word's baseline. The count keeps room for --hk-count-digits figures (two
    unless the list says more), so a pill keeps its width while its count changes. */
@@ -449,6 +455,8 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 /* The heading's box trimmed to its capitals, so the line's middle is its capitals' middle. */
 .hk-list-top.hk-one-line .hk-title { text-box: trim-both cap alphabetic; }
+/* Pills apart have no ground of their own: their words and the heading share a baseline. */
+.hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) { align-items: baseline; }
 
 /* A row is 64 px high on the page and 44 in a box of its own, unless the list sets its own
    --hk-row-height; the head row is 40. */

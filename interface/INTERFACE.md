@@ -80,7 +80,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
 3. **A row of pills** (segmented) for one of two or more short choices that are compared with
    each other, all in sight, applying at once (*Day · Night · Auto*, a sort order) — as many as
    fit on one line at the narrowest width; past that, a menu. The chosen pill is marked in grey,
-   a lighter surface: one of them is chosen, nothing to act on.
+   a lighter surface: one of them is chosen, nothing to act on. Grey is the default for any one
+   of several chosen; a project marks it in the accent where that makes more sense, and says why
+   (Manhwara's place picker: a small screen's mark in the accent is what is being placed).
 4. **A cycle button** — one button naming the current mode, with the swap sign, switching on
    press — for two modes of one thing, where what matters is which one is on and the other is
    plain from it (*Hold* / *Toggle* for a key, *Simple* / *Expert*).
@@ -225,7 +227,10 @@ project's own way of doing what a part does moves to the part. Agreed for H2 —
 the kit and shown on `kit.html` before a project uses it:
 
 - **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
-  pill keeps its width as the count changes; with a swatch of colour.
+  pill keeps its width as the count changes; with a swatch of colour; joined on one ground, or
+  apart, only the chosen one with a ground (Manhwara's library).
+- **A place picker:** one of several places on a screen (where a label goes), each a small
+  screen with a mark where the thing would stand, its name in the setting's label line.
 - **Chips:** with a count; with a swatch of colour; with a picture and a tick.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
   a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.

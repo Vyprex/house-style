@@ -268,6 +268,13 @@ const atRest = await counts();
 const statusSum = Object.entries(atRest).filter(([v]) => v !== 'all').reduce((n, [, c]) => n + c, 0);
 ok(await p.js(`document.getElementById('lib-status').value`) === 'all' && atRest.all === 24 && statusSum === 24 && !await p.js(`document.getElementById('lib-status').closest('.hk-list-top').querySelector('.hk-list-count, .hk-button')`),
     `filters: no count beside the heading and no Clear filters; All first and chosen, each pill with its count (${JSON.stringify(atRest)})`);
+const apart = await p.js(`(() => { const row = document.getElementById('lib-status'), r = getComputedStyle(row);
+    const look = v => { const s = document.createElement('span'); s.style.backgroundColor = v; s.style.borderColor = v; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; };
+    const pills = [...row.querySelectorAll('button')], chosen = getComputedStyle(row.querySelector('[aria-checked="true"]')), other = getComputedStyle(row.querySelector('[aria-checked="false"]'));
+    const gaps = pills.slice(1).map((b, i) => b.getBoundingClientRect().left - pills[i].getBoundingClientRect().right);
+    return { noGround: r.backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(r.borderTopWidth) === 0, apart: gaps.every(g => g >= 4),
+        chosen: chosen.backgroundColor === look('var(--surface-high)') && chosen.borderTopColor === look('var(--hairline-strong)'), other: other.backgroundColor === 'rgba(0, 0, 0, 0)' }; })()`);
+ok(apart.noGround && apart.apart && apart.chosen && apart.other, `pills apart: no ground under the row, each pill on its own, only the chosen one with a ground and an edge (${JSON.stringify(apart)})`);
 const widthAtRest = await pillsWidth();
 await tick(0); await tick(1); await settle();
 const gone = (await picked())[0];
@@ -306,7 +313,11 @@ await p.key('Escape'); await settle();
 ok(await p.js(`document.getElementById('lib-search').value`) === 'salt' && await p.js(`document.activeElement !== document.getElementById('lib-search')`), 'search: Esc leaves the field, its text kept');
 await p.click('#lists .hk-search-clear'); await settle();
 ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement !== document.getElementById('lib-search')`) && !await clearShown(),
-    'search: its × empties it, every row back, focus not in the field, the × gone');
+    'search: its × on the field left empties it, every row back, the field still without focus, the × gone');
+await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settle();
+await p.click('#lists .hk-search-clear'); await settle();
+ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement === document.getElementById('lib-search')`),
+    'search: its × on the field being typed in empties it, the field still focused');
 
 // --- The scrolling box -------------------------------------------------------------------------------
 await top();

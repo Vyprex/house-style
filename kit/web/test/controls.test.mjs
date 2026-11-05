@@ -122,7 +122,10 @@ ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border,
 await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
 await p.click('#controls .hk-search-clear'); await wait(100);
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × empties it and leaves it, focus not in the field');
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × on a field without focus empties it, the field still without focus');
+await p.click('#controls .hk-search input'); for (const k of 'solo') await p.key(k); await wait(50);
+await p.click('#controls .hk-search-clear'); await wait(100);
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × on a field with focus empties it, the field still focused');
 await p.js(`(() => { const i = document.querySelector('#controls .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#controls .hk-search-clear').focus(); })()`); await wait(50);
 await p.key('Enter'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
