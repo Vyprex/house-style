@@ -92,9 +92,9 @@ ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.sign
 const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
     const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
 ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);
-const titleStarts = await p.js(`[...document.querySelectorAll('#lists .hk-row-text, #lists .hk-list-head > :nth-child(2)')].filter(e => e.checkVisibility()).map(e => {
+const titleStarts = await p.js(`[...document.querySelectorAll('#lists :not(.kp-plain) > .hk-row > :nth-child(2), #lists :not(.kp-plain) > .hk-list-head > :nth-child(2), #lists .hk-group-title')].filter(e => e.checkVisibility()).map(e => {
     const list = e.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round(e.getBoundingClientRect().left - list.left); })`);
-ok(new Set(titleStarts).size === 1, `rows: titles and the head's first label start at one edge (${[...new Set(titleStarts)].join(', ')})`);
+ok(new Set(titleStarts).size === 1, `rows: the first column, its name in the head row and a group's heading start at one edge (${[...new Set(titleStarts)].join(', ')})`);
 const emptyLine = await p.js(`(() => { const e = document.querySelector('.kp-downloads .hk-empty > p'), r = document.createRange(); r.selectNodeContents(e);
     const t = r.getBoundingClientRect(), list = e.closest('.hk-list').getBoundingClientRect();
     return { off: Math.abs((t.left + t.right) / 2 - (list.left + list.right) / 2), lines: Math.round(t.height / parseFloat(getComputedStyle(e).lineHeight)) }; })()`);
@@ -430,6 +430,39 @@ const seenEmpty = await p.js(`(() => { const b = document.querySelector(${q(allB
 ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.greyed === 'true' && seenEmpty.tip === 'Nothing here to pick' && await p.js(`document.querySelector(${q(allBox(1))}).getAttribute('aria-disabled')`) === 'false',
     `groups: a group with nothing to pick keeps its heading, its box greyed, saying why (${JSON.stringify(seenEmpty)})`);
 await p.js(`document.getElementById('updates').value = []`); await settle();
+
+// --- A picture at a row's start ------------------------------------------------------------------------
+await top();
+/** Each picture of a kind on the page, against its row, its title and the column's name over it. */
+const pictures = sel => p.js(`[...document.querySelectorAll(${q(sel)})].filter(e => e.checkVisibility()).map(e => {
+    const r = e.getBoundingClientRect(), row = e.closest('.hk-row'), rr = row.getBoundingClientRect(), text = row.querySelector('.hk-row-text').getBoundingClientRect();
+    const head = row.closest('.hk-group')?.querySelector('.hk-group-head') ?? row.closest('hk-picks, .hk-list').querySelector('.hk-list-head');
+    const name = head.children[[...row.children].indexOf(e.closest('.hk-row > *'))];
+    const nameX = (name.querySelector('hk-sort > button') ?? name).getBoundingClientRect().left, c = getComputedStyle(e);
+    return { w: r.width, h: r.height, radius: c.borderTopLeftRadius, ground: c.backgroundColor, row: rr.height, gap: text.left - r.right,
+        middle: (r.top + r.bottom) / 2 - (rr.top + 1 + rr.bottom) / 2, overName: r.left - nameX, alt: e.getAttribute('alt'), hidden: e.getAttribute('aria-hidden') }; })`);
+const same = (list, f) => list.length > 0 && list.every(f);
+const raised = await colourOf('var(--surface-high)');
+const covers = await pictures('#lib .hk-picture, #updates .hk-picture'), thumbs = await pictures('.hk-picture.hk-thumb'), letters = await pictures('.hk-picture.hk-letter');
+const coverRows = await p.js(`[...document.querySelectorAll('#lib .hk-row, #updates .hk-row')].filter(r => r.checkVisibility()).length`);
+ok(covers.length === coverRows && same(covers, c => c.w === 36 && c.h === 50 && c.radius === '6px' && c.row === 64),
+    `picture: a cover 36 × 50 with 6 px corners in every row of the library and New chapters, the rows still 64 (${covers.length} of ${coverRows} rows; ${JSON.stringify(covers[0])})`);
+ok(same(thumbs, c => c.w === 40 && c.h === 40 && c.radius === '8px') && same(letters, c => c.w === 40 && c.h === 40 && c.radius === '50%'),
+    `picture: a thumbnail square, 40 with 8 px corners; a letter in a circle of 40 (${thumbs.length} / ${letters.length})`);
+const all = [...covers, ...thumbs, ...letters];
+ok(same(all, c => Math.abs(c.gap - 14) < 0.5 && Math.abs(c.middle) < 0.5),
+    `picture: the title 14 px after it, the picture in the row's middle (${JSON.stringify(all.map(c => [c.gap, c.middle]).find(([g, m]) => Math.abs(g - 14) >= 0.5 || Math.abs(m) >= 0.5) ?? 'all')})`);
+ok(same(all, c => Math.abs(c.overName) < 0.5), `picture: the column's name in the head row starts where the picture does (${JSON.stringify(all.map(c => c.overName).find(x => Math.abs(x) >= 0.5) ?? 'all')})`);
+ok(same(all, c => c.ground === raised), `picture: on the raised surface, which shows while a picture loads (${all[0].ground} / ${raised})`);
+ok(same([...covers, ...thumbs], c => c.alt === '') && same(letters, c => c.hidden === 'true'), 'picture: says nothing to a screen reader, the title beside it names the thing');
+const letter = await p.js(`(() => { const e = document.querySelector('.hk-letter'), s = e.firstElementChild.getBoundingClientRect(), r = e.getBoundingClientRect();
+    const c = getComputedStyle(e); return { off: (s.top + s.bottom) / 2 - (r.top + r.bottom) / 2, caps: s.height / parseFloat(c.fontSize), colour: c.color, weight: c.fontWeight }; })()`);
+ok(Math.abs(letter.off) < 0.5 && letter.caps > 0.6 && letter.caps < 0.8 && letter.colour === await colourOf('var(--text-muted)'),
+    `picture: the letter grey, its capitals in the circle's middle (${JSON.stringify(letter)})`);
+const failing = await p.js(`(async () => { const img = document.querySelector('#lib .hk-picture'), src = img.src;
+    img.src = 'data:image/png;base64,AAAA'; await new Promise(go => { img.onerror = go; setTimeout(go, 2000); });
+    const r = img.getBoundingClientRect(), row = img.closest('.hk-row').getBoundingClientRect().height; img.onerror = null; img.src = src; return { w: r.width, h: r.height, row }; })()`);
+ok(failing.w === 36 && failing.h === 50 && failing.row === 64, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

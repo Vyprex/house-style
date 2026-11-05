@@ -520,10 +520,26 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius); background: var(--surface-low); overflow: hidden; }
 .hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
 .hk-scroll .hk-row { border-radius: 0; }
-.hk-scroll .hk-row:hover { background: var(--hover); }.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
+.hk-scroll .hk-row:hover { background: var(--hover); }
+.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
 /* The title and at most one grey line under it, cut short rather than wrapped. */
 .hk-row-text { display: grid; gap: 2px; min-width: 0; }
 .hk-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A picture at a row's start, in the first column with the title (.hk-row-main holds both), so the
+   column's name in the head row stands over the picture: a cover, 36 × 50 (Manhwara's library and
+   New chapters); a thumbnail, square; or, where a thing has no picture of its own, its first letter
+   in a circle (Prospera), grey, the letter's capitals in the circle's middle. Its box keeps its
+   size while the picture loads or when it fails, on the ground the picture would cover; it says
+   nothing to a screen reader (alt=""), the title beside it names the thing. On the page, 64 px
+   rows; a list in a box sets its own sizes if it wants pictures. */
+.hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.hk-picture { flex: none; display: block; width: 36px; height: 50px; border-radius: 6px; object-fit: cover; background: var(--surface-high); }
+.hk-picture.hk-thumb { width: 40px; height: 40px; border-radius: var(--radius-small); }
+.hk-picture.hk-letter {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    font-size: var(--type-heading); font-weight: var(--weight-strong); line-height: 1; color: var(--text-muted);
+}
+.hk-letter > span { text-box: trim-both cap alphabetic; }
 .hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }
 .hk-row .hk-figures { color: var(--text-muted); }
 

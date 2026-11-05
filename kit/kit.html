@@ -75,6 +75,8 @@
     .kp-list-box { height: calc(40px + 8 * 44px); }
     .kp-lib { --hk-columns: 20px minmax(0, 1fr) 64px 88px; }
     .kp-updates { --hk-columns: 20px minmax(0, 1fr) 88px; }
+    .kp-plain { --hk-columns: minmax(0, 1fr) 88px; --hk-list-bg: var(--surface-low); }
+    #pictures .hk-list + .hk-list { margin-top: var(--space-4); }
     .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
 
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
@@ -333,6 +335,10 @@
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
                 <p class="hk-note">In groups, each with its own pick-all in its heading line; Shift, a drag and Ctrl+A run over the whole list, one bar acts on them all. Mark read moves the picked to Seen; a group with nothing to pick has its box greyed.</p>
             </div>
+            <div class="kp-control" id="pictures"><h3>A picture at a row's start</h3>
+                <div class="hk-list kp-plain" id="pic-thumbs"><div class="hk-list-head"><span>Page kept</span><span class="hk-end">Kept</span></div></div>
+                <div class="hk-list kp-plain" id="pic-letters"><div class="hk-list-head"><span>Payee</span><span class="hk-end">Amount</span></div></div>
+                <p class="hk-note">A cover, as in the library and New chapters above; a square thumbnail; where a thing has no picture of its own, its first letter in a circle. The column's name stands over the picture.</p></div>
             <div class="kp-control"><h3>An empty list</h3>
                 <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
@@ -395,10 +401,19 @@
     let series = titles.map((title, i) => ({ id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1 }));
     const libRows = document.getElementById('lib-rows');
     const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);
+    // Covers drawn here, so the page needs nothing from outside: a sky in two hues, a moon, a hill.
+    const coverOf = title => {
+        const n = [...title].reduce((sum, c) => sum + c.charCodeAt(0), 0), h = (n * 47) % 360, h2 = (h + 40) % 360;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 50"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">`
+            + `<stop offset="0" stop-color="hsl(${h} 45% 40%)"/><stop offset="1" stop-color="hsl(${h2} 50% 16%)"/></linearGradient></defs>`
+            + `<rect width="36" height="50" fill="url(#g)"/><circle cx="${8 + (n * 7) % 20}" cy="${12 + n % 6}" r="5" fill="hsl(${h} 70% 85%)" opacity=".85"/>`
+            + `<path d="M0 38 Q12 ${28 + n % 8} 22 36 T36 33 V50 H0Z" fill="hsl(${h2} 35% 9%)" opacity=".85"/></svg>`;
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    };
     const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
     function writeRows() {
         libRows.innerHTML = series.map(s => `<div class="hk-row" data-pick="${s.id}">${tickBox('Pick ' + s.title)}
-            <span class="hk-row-text"><span>${s.title}</span><span class="hk-note">${statusNames[s.status]} · chapter ${s.read + 1} next</span></span>
+            <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-note">${statusNames[s.status]} · chapter ${s.read + 1} next</span></span></span>
             <span class="hk-end hk-figures">${s.read}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo)}</span></div>`).join('');
     }
     const lib = document.getElementById('lib'), libSearch = document.getElementById('lib-search'), libStatus = document.getElementById('lib-status');
@@ -474,7 +489,7 @@
             const rows = news.filter(u => u.seen === seen);
             document.getElementById(id).innerHTML = rows.length === 0 ? `<div class="hk-empty"><p>${empty}</p></div>`
                 : rows.map(u => `<div class="hk-row" data-pick="${u.id}">${tickBox('Pick ' + u.title)}
-                    <span class="hk-row-text"><span>${u.title}</span><span class="hk-note">${chaptersLabel(u)}</span></span>
+                    <span class="hk-row-main"><img class="hk-picture" src="${coverOf(u.title)}" alt=""><span class="hk-row-text"><span>${u.title}</span><span class="hk-note">${chaptersLabel(u)}</span></span></span>
                     <span class="hk-end hk-secondary">${ago(u.hoursAgo)}</span></div>`).join('');
         }
         const fresh = news.filter(u => !u.seen), old = news.filter(u => u.seen);
@@ -496,6 +511,12 @@
         writeUpdates();
     });
     writeUpdates();
+
+    // A picture at a row's start: square thumbnails, and letters where there is no picture.
+    document.getElementById('pic-thumbs').insertAdjacentHTML('beforeend', [['The Bell Tower', 'Second Bell, page 14', '2 h ago'], ['Low Tide', 'North of the Tide, page 3', '1 d ago'], ['Ashes', 'The Quiet Forge, page 27', '4 d ago']]
+        .map(([seed, name, when]) => `<div class="hk-row"><span class="hk-row-main"><img class="hk-picture hk-thumb" src="${coverOf(seed)}" alt=""><span class="hk-row-text"><span>${name}</span></span></span><span class="hk-end hk-secondary">${when}</span></div>`).join(''));
+    document.getElementById('pic-letters').insertAdjacentHTML('beforeend', [['Northside Grocers', '−42.18'], ['City Transit', '−2.90'], ['Wages', '2,400.00'], ['Harbour Rent', '−860.00']]
+        .map(([name, amount]) => `<div class="hk-row"><span class="hk-row-main"><span class="hk-picture hk-letter" aria-hidden="true"><span>${name[0].toUpperCase()}</span></span><span class="hk-row-text"><span>${name}</span></span></span><span class="hk-end hk-figures">${amount}</span></div>`).join(''));
 
     const folder = document.getElementById('folder-field');
     folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');

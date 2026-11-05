@@ -113,8 +113,8 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green with the groups (2026-11-05; each of their checks seen to fail on its own
-planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
+**Build:** green with the picture at a row's start (2026-11-05; its checks seen to fail, 10 of
+10) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
 suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on its
 own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
 planted text is matched within one line). Not pushed: the push goes with the `H2` tag.
@@ -335,11 +335,23 @@ covers Manhwara's own until a second project shows a queue of pictures.
   more than three quarters of the parent (a heading line with things at both ends over a centred
   empty line was taken for a pair off its axis); its fine case 6 in `tests/align-faults.html`,
   seen flagged before; `tooling.sh` now expects 13 pairs there.
+- **A picture at a row's start** — built 2026-11-05, **not yet shown to the owner**. Copied from
+  Manhwara's library and *New chapters* (`.cell-title img`: 36 × 50, 6 px corners, 14 px to the
+  title) and Prospera's letter circle (`EntriesScreen.kt`: 38 dp on the raised surface, the
+  letter grey). `kit.css`: `.hk-row-main` holds the picture and `.hk-row-text` in the first
+  column, so the column's name stands over the picture; `.hk-picture` a cover, `.hk-thumb` a
+  square of 40 (8 px corners), `.hk-letter` a circle of 40, its letter's capitals in the middle
+  (`text-box`); the picture's box keeps its size while it loads or fails, on `--surface-high`;
+  `alt=""` / `aria-hidden`. Sizes for 64 px rows only: a list in a box sets its own if it wants
+  pictures (none does yet). `kit.html`: covers drawn as SVG in the library and *New chapters*
+  rows; a small example, *A picture at a row's start*, with thumbnails and letters. Each new
+  check seen to fail on its own planted fault (10 of 10). One difference from Manhwara kept, to
+  say to the owner: the tick box stands 12 px before the picture (the kit's column gap), where
+  Manhwara has 20.
 
-**Exact next step:** the next of *What each part may vary*, *A list*: **a picture at a row's
-start** (a thumbnail, a cover, a letter in a circle — Manhwara's library and *New chapters* rows
-carry a cover, `dl-title` with its `img`; Sonora a cover, Prospera a letter circle), on `kit.html`
-with checks, shown to the owner; then, one at a time: cards and the cover grid with the view switch, cards and the cover grid with the view switch, a bar in a row, a switch in a
+**Exact next step:** show the owner the picture at a row's start (`kit.html`, the library, *New
+chapters* and the small example) and take their word; then, one at a time: cards and the cover
+grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
 rows, reorder, marked words, columns 24 apart and dropping out when narrow, the large result.
