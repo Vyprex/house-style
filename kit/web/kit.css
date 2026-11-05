@@ -497,6 +497,17 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    row, never under it. */
 .hk-row { scroll-margin-top: var(--hk-head-height); transition: background var(--motion-quick); }
 .hk-row * { scroll-margin-top: calc(var(--hk-head-height) + var(--hk-row-height, 64px) / 2); }
+/* A list in groups (each data-pick-group): a heading line over each group's rows — its tick box
+   in the rows' box column picking that group alone, the heading with a grey line of facts on its
+   baseline, the group's own actions at the end. In full at rest, as the head row's box. */
+.hk-group + .hk-group { margin-top: var(--space-5); }
+.hk-group-head {
+    display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3);
+    height: 48px; padding: 0 var(--space-2) 0 var(--space-3);
+}
+.hk-group-title { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
+.hk-group-title > .hk-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-group .hk-empty { padding-block: var(--space-5); }
 /* A line between rows, none under the last: each row's line at its top (the first's under the
    head row). */
 .hk-row { border-top: 1px solid var(--hairline); }

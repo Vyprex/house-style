@@ -183,11 +183,11 @@ done
 
 # --- The house checks --------------------------------------------------------------------
 # checks/align.mjs on tests/align-faults.html, in headless Chrome: its four planted faults are
-# reported and its four fine rows are not.
+# reported and its six fine rows are not.
 
 align="$(node "$here/checks/align.mjs" "file:///$(cd "$here/tests" && pwd -W 2> /dev/null || pwd)/align-faults.html" 2>&1)"
 align_status=$?
-printf '%s\n' "$align" | grep -q ': 10 pairs compared, 4 off$' && pass "align: four faults among ten pairs" || fail "align: four faults among ten pairs ($(printf '%s' "$align" | head -n 1))"
+printf '%s\n' "$align" | grep -q ': 13 pairs compared, 4 off$' && pass "align: four faults among thirteen pairs" || fail "align: four faults among thirteen pairs ($(printf '%s' "$align" | head -n 1))"
 [ "$align_status" = 1 ] && pass "align: exits 1 on a fault" || fail "align: exits 1 on a fault (exit $align_status)"
 printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span ~ span' && pass "align: a switch on the line's baseline" || fail "align: a switch on the line's baseline"
 printf '%s\n' "$align" | grep -q 'stacked | body > div.rail.fault' && pass "align: a label off its icon's axis" || fail "align: a label off its icon's axis"

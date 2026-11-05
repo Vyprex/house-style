@@ -291,6 +291,7 @@ ok((await said()) === saidBefore, 'filters: rows leaving the pick that way say n
 for (const k of 'zzq') await p.key(k); await settle();
 ok((await shownKeys()).length === 0 && await visible('#lib-empty') && await visible('#lib .hk-list-head') && await visible('#lists .hk-list-title'), 'empty: no rows, the empty line, the heading and head row kept');
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'empty: nothing picked, no bar');
+ok(await p.js(`(() => { const b = document.querySelector('#lib [data-pick-all]'); return b.getAttribute('aria-disabled') === 'true' && b.dataset.tip === 'Nothing here to pick'; })()`), 'empty: the head row\'s tick box greyed, saying why');
 await p.click('#lib-empty-clear'); await settle();
 ok((await shownKeys()).length === 24 && await p.js(`document.getElementById('lib-search').value`) === '' && !await visible('#lib-empty'), 'empty: its Clear filters brings every row back');
 await p.click('#lib-status button[data-value="paused"]'); await settle();
@@ -399,6 +400,36 @@ const pageFrom = await p.js('scrollY');
 await turn(100, 700, { x: libRow.l + 300, y: libRow.t + 10 });
 const pageMoved = await p.js('scrollY') - pageFrom;
 ok(pageMoved === 100, `wheel: on a page list, the browser's own turn (${Math.round(pageMoved)} px)`);
+
+// --- A list in groups ------------------------------------------------------------------------------------
+await reset();
+const ups = () => p.js(`document.getElementById('updates').value`);
+const groupKeys = id => p.js(`[...document.querySelectorAll('#${id} [data-pick]')].map(r => r.dataset.pick)`);
+const allBox = n => `#updates .hk-group:nth-of-type(${n}) [data-pick-all]`;
+const boxState = sel => p.js(`document.querySelector(${q(sel)}).getAttribute('aria-checked')`);
+const upRowBox = key => `#updates [data-pick="${key}"] .hk-check`;
+const newKeys = await groupKeys('up-new'), seenKeys = await groupKeys('up-seen');
+await p.js(`document.getElementById('updates').scrollIntoView({ block: 'center' })`); await settle();
+const headX = (await rect(allBox(1))).l, rowX = (await rect(upRowBox(newKeys[0]))).l, seenHeadX = (await rect(allBox(2))).l;
+ok(Math.abs(headX - rowX) < 0.5 && Math.abs(seenHeadX - rowX) < 0.5, `groups: each heading's tick box in the rows' box column (${headX}, ${seenHeadX}, rows ${rowX})`);
+await p.click(allBox(1)); await settle();
+ok(JSON.stringify(await ups()) === JSON.stringify(newKeys) && await boxState(allBox(1)) === 'true' && await boxState(allBox(2)) === 'false' && await visible('#bar-updates'),
+    `groups: a group's pick-all picks its rows alone (${newKeys.length} of ${newKeys.length + seenKeys.length}), the bar comes`);
+await p.click(upRowBox(seenKeys[1])); await settle();
+ok(await boxState(allBox(2)) === 'mixed' && await boxState(allBox(1)) === 'true', 'groups: one row picked in a group marks that group alone as partly picked');
+await p.click(allBox(1)); await settle();
+ok(JSON.stringify(await ups()) === JSON.stringify([seenKeys[1]]) && await boxState(allBox(1)) === 'false', 'groups: pressed again, it gives back its group\'s rows, the other group\'s picks kept');
+await p.js(`document.getElementById('updates').value = []`); await settle();
+await p.click(upRowBox(newKeys[3])); await settle();
+await press(await p.centre(upRowBox(seenKeys[1])), SHIFT); await settle();
+ok(JSON.stringify(await ups()) === JSON.stringify([newKeys[3], newKeys[4], seenKeys[0], seenKeys[1]]), `groups: Shift-click runs over the groups' line (${JSON.stringify(await ups())})`);
+await p.click('#up-read'); await settle();
+ok((await groupKeys('up-new')).length === newKeys.length - 2 && (await groupKeys('up-seen')).length === seenKeys.length + 2, 'groups: Mark read moves the picked new rows to Seen');
+await p.click('#up-clear'); await settle();
+const seenEmpty = await p.js(`(() => { const b = document.querySelector(${q(allBox(2))}); return { rows: document.querySelectorAll('#up-seen [data-pick]').length, empty: Boolean(document.querySelector('#up-seen .hk-empty')), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? null }; })()`);
+ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.greyed === 'true' && seenEmpty.tip === 'Nothing here to pick' && await p.js(`document.querySelector(${q(allBox(1))}).getAttribute('aria-disabled')`) === 'false',
+    `groups: a group with nothing to pick keeps its heading, its box greyed, saying why (${JSON.stringify(seenEmpty)})`);
+await p.js(`document.getElementById('updates').value = []`); await settle();
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

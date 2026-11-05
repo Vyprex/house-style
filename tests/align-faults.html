@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Planted alignment faults</title>
 <!-- tests/tooling.sh runs checks/align.mjs on this page: the four .fault rows must be reported,
-     the five .fine rows must not. -->
+     the six .fine rows must not. -->
 <style>
     body { font: 14px/1.45 'Segoe UI', system-ui, sans-serif; margin: 20px; }
     .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
@@ -35,3 +35,7 @@
      beside which it stands in the page's source -->
 <div class="fine"><div style="width: 60%; background: #ccc">Library</div>
     <div style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px; background: #888">2 picked</div></div>
+<!-- fine 6: a heading line with things at both its ends, over a line centred under it: the heading
+     line runs across, centred on nothing -->
+<div class="fine" style="width: 600px"><div style="display: flex; justify-content: space-between; padding: 0 24px 0 12px"><span class="icon"></span><span>Seen</span><span style="padding: 0 16px">Clear</span></div>
+    <p style="text-align: center">Nothing seen since the list was last cleared.</p></div>

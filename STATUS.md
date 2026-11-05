@@ -113,7 +113,8 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green after the second pass (2026-11-05): `theme`, `controls`, `layers` and `list`
+**Build:** green with the groups (2026-11-05; each of their checks seen to fail on its own
+planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
 suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on its
 own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
 planted text is matched within one line). Not pushed: the push goes with the `H2` tag.
@@ -318,7 +319,24 @@ candidates (an answer line with a picture at its start), the large cover the pla
 screen of part (6), Previous / Next the planned stepper (*‹ 3 of 12 ›*, Vt P too); the strip of
 covers Manhwara's own until a second project shows a queue of pictures.
 
-**Exact next step:** the rest of *What each part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
+**The list's options, one at a time (round 3 goes on):**
+- **Groups with headings, each with its own pick-all** — built 2026-11-05, not yet seen by the
+  owner. From Manhwara's *New chapters* (`updates/Updates.tsx`: *New* and *Seen*, one picks set,
+  one bar). A group is any element marked `data-pick-group` (`.hk-group`, `+ .hk-group` 24 apart);
+  its heading line `.hk-group-head` — the tick box (`data-pick-all`) in the rows' box column, then
+  `.hk-group-title` (the heading and a grey line of facts on one baseline), the group's own
+  actions at the end. `picks.js`: a pick-all in a group picks or gives back that group's shown
+  rows alone and shows that group's state; Shift, a drag and Ctrl+A run over the whole list. A
+  pick-all with no row to pick (an empty group, or a search leaving none) is greyed, its tip
+  *Nothing here to pick* unless the app gave its own (Manhwara hides it: against the rule).
+  `kit.html`: a third list, *New chapters*, *Mark read* moving the picked to *Seen*, *Seen*'s
+  *Clear* emptying it. `checks/align.mjs` judges a stacked pair only where neither runs across
+  more than three quarters of the parent (a heading line with things at both ends over a centred
+  empty line was taken for a pair off its axis); its fine case 6 in `tests/align-faults.html`,
+  seen flagged before; `tooling.sh` now expects 13 pairs there.
+
+**Exact next step:** the owner's look at the groups on `kit.html`; then the rest of *What each
+part may vary*, *A list*, one at a time on `kit.html` with checks: a picture
 at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old

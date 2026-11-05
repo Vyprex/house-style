@@ -77,6 +77,7 @@ export const alignAudit = `(() => {
         const left = pr.left + parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth);
         const right = pr.right - parseFloat(ps.paddingRight) - parseFloat(ps.borderRightWidth);
         const centred = v => v.r - v.l < right - left - 2 && Math.abs((v.l + v.r) / 2 - (left + right) / 2) < 1;
+        const across = v => v.r - v.l > 0.75 * (right - left);
         for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
             const a = kids[i].v, b = kids[j].v;
             const overlapY = Math.min(a.b, b.b) - Math.max(a.t, b.t), overlapX = Math.min(a.r, b.r) - Math.max(a.l, b.l);
@@ -86,8 +87,9 @@ export const alignAudit = `(() => {
                 const [what, d] = meet(a, b);
                 if (Math.abs(d) >= 1) off.push({ how: 'side by side, ' + what, parent: path(p), a: label(kids[i]), b: label(kids[j]), off: Math.round(d * 10) / 10 });
             }
-            // Stacked, one of them centred in the parent: their axes match.
-            else if ((a.b <= b.t + 1 || b.b <= a.t + 1) && overlapX > 0 && (centred(a) || centred(b))) {
+            // Stacked, one of them centred in the parent: their axes match. A line running across most
+            // of the parent (a heading line with things at both its ends) is centred on nothing.
+            else if ((a.b <= b.t + 1 || b.b <= a.t + 1) && overlapX > 0 && (centred(a) || centred(b)) && !across(a) && !across(b)) {
                 compared++;
                 const d = (a.l + a.r) / 2 - (b.l + b.r) / 2;
                 if (Math.abs(d) >= 1) off.push({ how: 'stacked', parent: path(p), a: label(kids[i]), b: label(kids[j]), off: Math.round(d * 10) / 10 });

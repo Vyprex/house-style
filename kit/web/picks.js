@@ -43,7 +43,10 @@ function scrollerOf(el) {
  * <hk-picks main>…rows with data-pick…</hk-picks>: the list whose rows can be picked. `value` is the
  * keys picked, in the rows' order (set by a script, it says nothing); `change` says each change
  * the owner makes, with the keys. `main` is the screen's main list: Ctrl+A and Esc reach it.
- * A head's tick box marked data-pick-all picks every row shown, or none once all are.
+ * A head's tick box marked data-pick-all picks every row shown, or none once all are. In a list of
+ * groups (each marked data-pick-group), the one in a group's heading line does so for that group's
+ * rows alone; Shift, a drag and Ctrl+A still run over the whole list. With no row to pick it is
+ * greyed, and says so unless the app gave it words of its own.
  */
 class HkPicks extends HTMLElement {
     picked = new Set();
@@ -73,6 +76,10 @@ class HkPicks extends HTMLElement {
     rows() { return [...this.querySelectorAll('[data-pick]')].filter(r => !r.closest('[hidden]')); }
     /** The keys of the rows shown, in order. */
     get keys() { return this.rows().map(r => r.dataset.pick); }
+    /** What a pick-all box acts on: its group, or the whole list. */
+    scopeOf(all) { const g = all.closest('[data-pick-group]'); return g && this.contains(g) ? g : this; }
+    /** The keys of the rows shown in a scope, in order. */
+    keysIn(scope) { return this.rows().filter(r => scope === this || scope.contains(r)).map(r => r.dataset.pick); }
     get value() { return this.keys.filter(k => this.picked.has(k)); }
     set value(keys) { this.picked = new Set([...keys].map(String)); this.rowsChanged(); }
 
@@ -114,10 +121,15 @@ class HkPicks extends HTMLElement {
             const on = String(this.picked.has(r.dataset.pick));
             if (box && box.getAttribute('aria-checked') !== on) box.setAttribute('aria-checked', on);
         }
-        const n = this.value.length;
         for (const all of this.querySelectorAll('[data-pick-all]')) {
-            const state = n === 0 ? 'false' : n === keys.length ? 'true' : 'mixed';
+            const scope = this.scopeOf(all), these = scope === this ? keys : this.keysIn(scope);
+            const n = these.filter(k => this.picked.has(k)).length;
+            const state = n === 0 ? 'false' : n === these.length ? 'true' : 'mixed';
             if (all.getAttribute('aria-checked') !== state) all.setAttribute('aria-checked', state);
+            const none = String(these.length === 0);
+            if (all.getAttribute('aria-disabled') !== none) all.setAttribute('aria-disabled', none);
+            if (these.length === 0 && !all.dataset.tip) { all.dataset.tip = 'Nothing here to pick'; all.dataset.hkTipOwn = ''; }
+            else if (these.length > 0 && 'hkTipOwn' in all.dataset) { delete all.dataset.tip; delete all.dataset.hkTipOwn; }
         }
         if (this.id) for (const bar of document.querySelectorAll(`hk-selection-bar[for="${CSS.escape(this.id)}"]`)) bar.sync?.(this);
     }
@@ -126,7 +138,11 @@ class HkPicks extends HTMLElement {
         const box = e.target instanceof Element && e.target.closest('.hk-check');
         if (!box || !this.contains(box) || box.getAttribute('aria-disabled') === 'true') return;
         this.byPointer = e.detail > 0;
-        if (box.hasAttribute('data-pick-all')) return this.set(this.value.length === this.keys.length ? [] : this.keys);
+        if (box.hasAttribute('data-pick-all')) {
+            const these = this.keysIn(this.scopeOf(box));
+            const all = these.every(k => this.picked.has(k));
+            return this.set(all ? [...this.picked].filter(k => !these.includes(k)) : [...this.picked, ...these]);
+        }
         const row = box.closest('[data-pick]');
         if (!row) return;
         // The click that ends a drag lands on a box when the pointer is let go over one; the drag has picked already.
