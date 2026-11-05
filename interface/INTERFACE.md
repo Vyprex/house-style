@@ -147,8 +147,12 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 - **A list of things.** A heading with the count; a search field (its × empties it; Esc leaves
   it, the text kept); filters as chips or menus over the list, the active ones in sight and
-  cleared in one go; a sort when there is more than one useful order; rows of one height. Tick
-  boxes appear for picking several (a long press on Android, a tick box on the desktop) and bring
+  cleared in one go; a sort when there is more than one useful order; rows of one height. Two
+  kinds: a list on the page, scrolled with it, has rounded rows — their line curving at its
+  ends, the hover a surface, both rounded; a list in a scrolling box of its own stands on a
+  ground of its own, its rows square from edge to edge, the hover the faint ink. Tick
+  boxes appear for picking several (a long press on Android; on the desktop a tick box on every
+  row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
   picked, the actions on them (*Delete 5 entries*), and leaving it. On the desktop the head
   row's tick box picks every row shown; Shift-click does to the run from the last box clicked

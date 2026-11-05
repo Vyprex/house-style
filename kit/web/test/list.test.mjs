@@ -28,6 +28,12 @@ const nothingSelected = () => p.js(`(() => { const s = getSelection(); return s.
 const shownKeys = () => p.js(`document.getElementById('lib').keys`);
 const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
 const visible = sel => p.js(`(() => { const e = document.querySelector(${q(sel)}); return Boolean(e) && e.checkVisibility() && getComputedStyle(e).opacity !== '0'; })()`);
+const opacity = sel => p.js(`Number(getComputedStyle(document.querySelector(${q(sel)})).opacity)`);
+/** A row's tick box at rest: in sight, but faint. */
+const faint = async sel => Math.abs(await opacity(sel) - 0.35) < 0.01;
+const full = async sel => await opacity(sel) === 1;
+/** A colour as the page computes it, for comparing with what an element shows. */
+const colourOf = value => p.js(`(() => { const s = document.createElement('span'); s.style.color = ${q(value)}; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; })()`);
 const barText = (id, sel) => p.js(`document.querySelector('#${id} ${sel} .hk-fit-shown').textContent`);
 /** The middle of the tick box of the n-th row shown (from 0), without scrolling. */
 const boxAt = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
@@ -65,10 +71,22 @@ ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px i
 const titleStarts = await p.js(`[...document.querySelectorAll('#lists .hk-row-text, #lists .hk-list-head > :nth-child(2), #lists .hk-empty-what')].filter(e => e.checkVisibility()).map(e => {
     const list = e.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round(e.getBoundingClientRect().left - list.left); })`);
 ok(new Set(titleStarts).size === 1, `rows: titles, the head's first label and an empty list's line start at one edge (${[...new Set(titleStarts)].join(', ')})`);
-ok(!await visible('#lib .hk-row:nth-child(3) .hk-check') && await visible('#lib [data-pick-all]'), 'ticks: a row\'s box unseen at rest, the head\'s in sight');
+ok(await faint('#lib .hk-row:nth-child(3) .hk-check') && await full('#lib [data-pick-all]'), 'ticks: a row\'s box faint at rest, the head\'s in full');
 const third = await rect('#lib .hk-row:nth-child(3)');
 await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await settle();
-ok(await visible('#lib .hk-row:nth-child(3) .hk-check') && !await visible('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box alone');
+ok(await full('#lib .hk-row:nth-child(3) .hk-check') && await faint('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box in full, it alone');
+// The two kinds of list: in its own scrolling box, and on the page.
+const boxRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor }; })()`);
+const ground = await p.js(`(() => { const b = getComputedStyle(document.querySelector('#lists .hk-scroll')), h = getComputedStyle(document.querySelector('#lib .hk-list-head')); return { bg: b.backgroundColor, radius: b.borderTopLeftRadius, head: h.backgroundColor }; })()`);
+const surfaceLow = await colourOf('var(--surface-low)'), hoverInk = await colourOf('var(--hover)');
+ok(ground.bg === surfaceLow && ground.radius === '18px' && ground.head === surfaceLow, `box list: on a ground of its own, the head row on it (${JSON.stringify(ground)})`);
+ok(boxRow.radius === '0px' && boxRow.bg === hoverInk, `box list: rows square, the hover the faint ink (${JSON.stringify(boxRow)})`);
+const pageThird = await rect('#chapters .hk-row:nth-child(3)');
+await p.mouse('mouseMoved', pageThird.l + 300, pageThird.t + pageThird.h / 2, 'none'); await settle();
+const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderBottomWidth }; })()`);
+ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
+ok(!await p.js(`Boolean(document.querySelector('#chapters').closest('.hk-scroll'))`), 'page list: in no scrolling box of its own');
+await top();
 await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
 const underHead = await p.js(`(() => { const a = document.querySelector(${q(area)}); a.scrollTop = 6 * 56;
     const box = document.querySelector('#lib .hk-row:nth-child(5) .hk-check'); box.scrollIntoView({ block: 'nearest' });
@@ -81,7 +99,7 @@ const rowTop0 = (await rect('#lib .hk-row')).t;
 await tick(1); await settle();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: a click on a box picks its row');
 ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(2)').matches(':has(.hk-check[aria-checked="true"])')`) && await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor !== getComputedStyle(document.querySelector('#lib .hk-row:nth-child(5)')).backgroundColor`), 'pick: a picked row is marked');
-ok(await visible('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box');
+ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box in full');
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
 ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 1 entry', 'bar: shown, "1 picked", "Delete 1 entry"');
@@ -110,9 +128,9 @@ await p.mouse('mousePressed', twice.x, twice.y, 'left', { clickCount: 2 });
 await p.mouse('mouseReleased', twice.x, twice.y, 'left', { clickCount: 2 }); await settle();
 ok((await picked()).length === 0 && await nothingSelected(), 'pick: a tick and an untick in quick succession select no text');
 await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
-ok(!await visible('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: a box ticked and unticked by the pointer hides again once the pointer leaves its row');
+ok(await faint('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: a box ticked and unticked by the pointer goes faint again once the pointer leaves its row');
 await p.key('Tab', SHIFT); await p.key('Tab'); await settle();
-ok(await visible('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: reached by the keys, the box shows');
+ok(await full('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: reached by the keys, the box shows in full');
 
 // --- All and none -------------------------------------------------------------------------------
 await p.click('#lib [data-pick-all]'); await settle();

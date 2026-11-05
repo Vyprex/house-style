@@ -448,7 +448,16 @@ hk-picks, .hk-list { display: block; --hk-row-height: 48px; --hk-columns: 20px m
    row, never under it. */
 .hk-row { border-bottom: 1px solid var(--hairline); transition: background var(--motion-quick); scroll-margin-top: calc(var(--hk-row-height) + 1px); }
 .hk-row * { scroll-margin-top: calc(var(--hk-row-height) * 1.5 + 1px); }
-.hk-row:hover { background: var(--hover); }
+/* Two kinds of list. On the page, scrolled with it: each row rounded, so its line curves at its
+   ends and the hover (a surface) and a picked row's tint are rounded too. In a scrolling box of its
+   own (.hk-scroll): the box on a ground of its own, the head row on it, the rows square from edge
+   to edge, the hover the faint ink — a surface would not show on that ground. */
+.hk-row { border-radius: var(--radius-small); }
+.hk-row:hover { background: var(--surface-low); }
+.hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius-large); background: var(--surface-low); overflow: hidden; }
+.hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
+.hk-scroll .hk-row { border-radius: 0; }
+.hk-scroll .hk-row:hover { background: var(--hover); }
 .hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
 /* The title and at most one grey line under it, cut short rather than wrapped. */
 .hk-row-text { display: grid; gap: 2px; min-width: 0; }
@@ -456,10 +465,10 @@ hk-picks, .hk-list { display: block; --hk-row-height: 48px; --hk-columns: 20px m
 .hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }
 .hk-row .hk-figures { color: var(--text-muted); }
 
-/* A row's tick box, on the desktop: shown on hover or when the keys reach it, and on every row once
-   one is ticked. A box the pointer pressed keeps focus quietly and hides with the rest. Unseen, it
-   keeps its place. */
-hk-picks .hk-row .hk-check { opacity: 0; user-select: none; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
+/* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
+   on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
+   with the rest. */
+hk-picks .hk-row .hk-check { opacity: 0.35; user-select: none; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
 hk-picks .hk-row:is(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check,
 hk-picks:has(.hk-row .hk-check:is([aria-checked="true"])) .hk-row .hk-check { opacity: 1; }
 /* While a drag picks rows, nothing on the page is selected as text. */

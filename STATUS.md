@@ -149,22 +149,39 @@ list. `checks/browser.mjs`: a letter with Ctrl carries no character. `kit/web/te
 **Left on disk:** nothing a later step needs outside git. A `kit/web/tools/serve.mjs` from an
 earlier session may still hold port 5178; it serves the files as they are on disk.
 
+**The owner's third round on part (4), done (2026-11-05), each check seen to fail first:**
+- The cursor typing hid was the mouse pointer: Windows' setting, fixed by the owner.
+- Both B sides into `kit.css` § 4: a row's tick box faint (0.35) at rest; a list in its own
+  scrolling box (`.hk-scroll` holding an `hk-picks` / `.hk-list`) on `--surface-low`, radius
+  large, its head row on that ground.
+- **Two kinds of list**, from Manhwara's library (on the page) and its chapter boxes: a list on
+  the page has rows rounded (`--radius-small`) — the line curving at its ends, the hover
+  `--surface-low`, the hover and the picked tint rounded; inside `.hk-scroll` the rows stay square
+  with the faint-ink hover (a surface would not show on that ground). The default `.hk-row` is
+  the page kind; `.hk-scroll .hk-row` the box kind. `kit.html`: *Chapters*, a list on the page
+  with its own bar; one list picked from at a time (the page's doing). `INTERFACE.md` says both.
+
 **Not yet confirmed by the owner:**
-1. The second round above, tried on `kit.html`; which cursor typing hides.
+1. The third round, tried on `kit.html`.
 2. Rows that a filter hides or the app removes leave the picks without a `change` event (only
    the owner's own picks say it).
 
-**Waiting on the owner — two A/Bs on `kit.html` § *A list of things*, B the Manhwara way:**
-(1) a row's tick box at rest — A unseen until hover, B faint (35 %); (2) a list in its own
-scrolling box — A on the page's ground, B on `--surface-low` with large radius. The B sides live
-only in `kit.html`'s page styles (`data-ticks-at-rest`, `data-list-ground`).
+**Waiting on the owner — further differences between Manhwara's two kinds, asked:**
+(a) Manhwara draws a row's line at its top, none on the first, so none under the last row;
+ours draws one under every row, the last too (in a box, against its foot). Recommended: lines
+only between rows, both kinds. (b) Manhwara's page-list head row is shorter than the rows (40
+against 64 px), its labels small, uppercase, letter-spaced, faint, each a button sorting by its
+column; its box lists have no head row. Ours: the head as tall as a row, labels in sentence case,
+the sort a menu. (c) Manhwara's box corners are 12 px (`--radius`); ours 18 (`--radius-large`),
+as shown when the owner chose B. (d) Density: Manhwara's page rows 64 px, box rows 42–46; ours
+set per list — no rule recommended. (e) Manhwara's library has its tick box 12 px nearer the
+title than the columns stand apart; ours one gap — keep ours (the alignment rule).
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** the owner chooses both A/Bs; a chosen B moves from `kit/kit.html`'s styles
-into `kit/web/kit.css` § 4 (the tick box: the `opacity` rules; the ground: on `.hk-scroll` holding
-an `hk-picks`, with `--hk-list-bg`), each with a check in `list.test.mjs` seen to fail first; the
-A/B switches go; `INTERFACE.md` if a rule changes; commit; part (5), the rail and navigation.
+**Exact next step:** the owner answers (a)–(e); each taken goes into `kit/web/kit.css` § 4 with a
+check in `list.test.mjs` seen to fail first (or as an A/B on `kit.html` if the owner wants to see
+it), `INTERFACE.md` if a rule changes; commit; part (5), the rail and navigation.
 
 ---
 
