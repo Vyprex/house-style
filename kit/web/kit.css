@@ -433,8 +433,7 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 
 /* A row is 64 px high on the page and 44 in a box of its own, unless the list sets its own
    --hk-row-height; the head row is 40. */
-hk-picks, .hk-list { display: block; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
-hk-picks, .hk-list, .hk-scroll { --hk-head-height: 40px; }
+hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
 .hk-scroll { --hk-row-height: 44px; }
 .hk-list-head, .hk-row {
     display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--space-3);
@@ -475,16 +474,7 @@ hk-sort.hk-end > button { flex-direction: row-reverse; }
 .hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius); background: var(--surface-low); overflow: hidden; }
 .hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
 .hk-scroll .hk-row { border-radius: 0; }
-.hk-scroll .hk-row:hover { background: var(--hover); }
-/* A list in a box scrolls by whole rows: wherever the wheel, a key or the bar leaves it, the top
-   row shown starts cleanly under the head row. Not while a drag picks rows or the bar's handle or
-   track is held, which move it smoothly; it settles on a row when they let go. A box as high as
-   the head row and whole rows ends cleanly too. */
-.hk-scroll-area:has(> :is(hk-picks, .hk-list)) { scroll-snap-type: y mandatory; }
-.hk-scroll-area:has(> :is(hk-picks, .hk-list) > .hk-list-head) { scroll-padding-top: var(--hk-head-height); }
-.hk-scroll .hk-row { scroll-snap-align: start; scroll-margin-top: 0; }
-html.hk-picking .hk-scroll-area, .hk-scroll:has(> hk-scrollbar.dragging) > .hk-scroll-area { scroll-snap-type: none; }
-.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
+.hk-scroll .hk-row:hover { background: var(--hover); }.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
 /* The title and at most one grey line under it, cut short rather than wrapped. */
 .hk-row-text { display: grid; gap: 2px; min-width: 0; }
 .hk-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

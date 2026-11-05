@@ -10,7 +10,8 @@
 // The handle is dragged; a press on the track moves what scrolls evenly towards the press — a
 // screen for a click, on to the pointer while held — with a short start and a short stop; the
 // arrows step, and repeat while held. With nothing to scroll it draws nothing. It is for the
-// pointer alone (aria-hidden): the wheel, the keys and a screen reader scroll what scrolls itself.
+// pointer alone (aria-hidden): the wheel, the keys and a screen reader scroll what scrolls itself,
+// the wheel in a box holding a list by whole rows (wheelByRows).
 
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
 
@@ -20,6 +21,8 @@ const trackSpeed = 20;
 const arrowStep = 48;
 /** The handle is never shorter than this, in px. */
 const minHandle = 36;
+/** A turn of the wheel, in px; anything less is a touchpad's glide, left to the browser. */
+const wheelTurn = 50;
 
 class HkScrollbar extends HTMLElement {
     connectedCallback() {
@@ -66,8 +69,34 @@ class HkScrollbar extends HTMLElement {
         for (const child of box.children) sizes.observe(child);
         const changes = new MutationObserver(() => { for (const child of box.children) sizes.observe(child); read(); });
         changes.observe(box, { childList: true, subtree: true });
-        this.unwatch = () => { source.removeEventListener('scroll', read); removeEventListener('resize', read); sizes.disconnect(); changes.disconnect(); this.watched = null; };
+        const wheel = e => this.wheelByRows(e), ended = () => { this.wheelGoal = undefined; };
+        if (!page) { el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('scrollend', ended); }
+        this.unwatch = () => {
+            source.removeEventListener('scroll', read); removeEventListener('resize', read); sizes.disconnect(); changes.disconnect();
+            el.removeEventListener('wheel', wheel); el.removeEventListener('scrollend', ended); this.watched = null;
+        };
         read();
+    }
+    /**
+     * In a box holding a list, a turn of the wheel moves it by whole rows, smoothly: as many as the
+     * browser's own turn is long, one at least, so from a row's edge it ends on a row's edge. Only
+     * the distance is set: a box the bar or a key left between two rows moves on from there. Turns
+     * in quick succession add up. A touchpad, Ctrl (zoom) and Shift (sideways) are the browser's.
+     */
+    wheelByRows(e) {
+        const el = this.watched;
+        const row = el.querySelector(':scope > :is(hk-picks, .hk-list) .hk-row:not([hidden])');
+        if (!row || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
+        if (Math.abs(px) < wheelTurn) return;
+        const h = row.getBoundingClientRect().height, rows = Math.max(1, Math.round(Math.abs(px) / h));
+        const from = this.wheelGoal ?? el.scrollTop;
+        const goal = Math.min(el.scrollHeight - el.clientHeight, Math.max(0, from + Math.sign(px) * rows * h));
+        // At its end, the turn goes on to what is around the box, as the browser's would.
+        if (Math.abs(goal - from) < 0.5) return;
+        e.preventDefault();
+        this.wheelGoal = goal;
+        el.scrollTo({ top: goal, behavior: document.documentElement.dataset.motion === 'off' ? 'instant' : 'smooth' });
     }
     measure() {
         const el = this.scroller, span = Math.max(1, el.scrollHeight - el.clientHeight);

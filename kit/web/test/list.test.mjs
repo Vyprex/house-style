@@ -234,9 +234,7 @@ await wait(700);
 const scrolled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 const during = (await p.js(`document.getElementById('chapters').value`)).length;
 await p.mouse('mouseReleased', ch6.x, box.b + 30, 'left'); await settle();
-const settled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 ok(scrolled > 0 && during > 8, `drag: held past the list's foot, the list scrolls and picks on (${Math.round(scrolled)} px, ${during} picked)`);
-ok(settled % 44 === 0, `drag: let go, the box settles on a whole row (${settled} px)`);
 await p.js(`document.getElementById('chapters').value = []`);
 
 // --- Leaving, and quiet sets ----------------------------------------------------------------------
@@ -293,37 +291,54 @@ const lastColumn = await p.js(`Math.max(...[...document.querySelectorAll('#chapt
 const barSeen = barBox.r - 3 - 8;
 ok(barSeen - lastColumn >= 12, `scrollbar: at least 12 px between the last column and the bar (${Math.round(barSeen - lastColumn)} px)`);
 
-// --- Scrolling by whole rows, in a box ------------------------------------------------------------
-// Wherever the wheel, the bar's arrow, its track or its handle leaves the box, the top row shown
-// starts at the head row's foot; at its end too (the box is the head row and eight whole rows).
+// --- The wheel in a box, by whole rows ----------------------------------------------------------
+// A turn of the wheel moves the box by as many whole rows as the browser's own turn is long (one at
+// least), gliding there; from a row's edge it ends on one. Only the distance is set: the bar leaves
+// the box wherever it lets go, and the wheel moves on from there.
 const scrollTop = () => p.js(`document.querySelector(${q(area)}).scrollTop`);
+const setTop = async t => { await p.js(`document.querySelector(${q(area)}).scrollTop = ${t}`); await settle(); };
 const cleanTop = () => p.js(`(() => { const head = document.querySelector('#chapters .hk-list-head').getBoundingClientRect().bottom;
     return [...document.querySelectorAll('#chapters .hk-row')].some(r => Math.abs(r.getBoundingClientRect().top - head) < 0.5); })()`);
 const inBox = { x: barBox.l - 300, y: barBox.t + 150 };
-const wheelStops = [];
-for (const d of [100, 53, 400]) { await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d }); await wait(700); wheelStops.push(await scrollTop()); }
-ok(wheelStops.every(t => t > 0 && t % 44 === 0) && await cleanTop(), `whole rows: the wheel stops on a row (${wheelStops.join(', ')} px)`);
-await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: 20000 }); await wait(900);
-const end = await scrollTop();
-ok(end === await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`) && end % 44 === 0 && await cleanTop(), `whole rows: at its end, the top row clean too (${end} px)`);
-await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
-const arrow = await rect('#lists hk-scrollbar .hk-scroll-arrow.down');
-await press({ x: arrow.l + arrow.w / 2, y: arrow.t + arrow.h / 2 }); await wait(700);
-const byArrow = await scrollTop();
-await press({ x: barBox.l + barBox.w / 2, y: barBox.b - 40 }); await wait(1000);
-const byTrack = await scrollTop();
-ok(byArrow === 44 && byTrack > 44 && byTrack % 44 === 0, `whole rows: the bar's arrow moves one row, a press on its track whole rows (${byArrow}, ${byTrack} px)`);
-await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
+const turn = async (d, ms = 700, at = inBox) => { await p.mouse('mouseWheel', at.x, at.y, 'none', { deltaX: 0, deltaY: d }); await wait(ms); return scrollTop(); };
+await setTop(0);
+const stops = [await turn(100), await turn(53), await turn(400)];
+ok(stops.join() === '88,132,528' && await cleanTop(), `wheel: a turn moves whole rows, 2 for 100 px, 1 for 53, 9 for 400, each ending on a row's edge (${stops.join(', ')} px)`);
+await setTop(0);
+const partway = await turn(100, 40), glided = await turn(0, 700);
+ok(partway > 0 && partway < 88 && glided === 88, `wheel: it glides there (${Math.round(partway)} px on the way to ${glided})`);
+await setTop(0);
+await turn(100, 0);
+ok(await turn(100) === 176, 'wheel: two turns in quick succession add up');
+await setTop(20);
+ok(await turn(100) === 108, 'wheel: from between two rows, the same distance on (20 → 108 px)');
+await setTop(0);
+ok(await turn(10) === 10, 'wheel: a touchpad\'s glide (10 px) is the browser\'s own');
+await p.js(`document.documentElement.dataset.motion = 'off'`);
+await setTop(0);
+const noMotion = await turn(100, 0);
+await p.js(`document.documentElement.dataset.motion = 'normal'`);
+ok(noMotion === 88, `wheel: with motion off, it is there at once (${noMotion} px)`);
+await setTop(0);
 const handle = await rect('#lists hk-scrollbar .hk-scroll-handle');
 const grab = { x: handle.l + handle.w / 2, y: handle.t + 10 };
 await drag(grab, [{ x: grab.x, y: grab.y + 7 }, { x: grab.x, y: grab.y + 13 }], true); await wait(300);
 const held = await scrollTop();
 await p.mouse('mouseReleased', grab.x, grab.y + 13, 'left'); await wait(700);
-const letGo = await scrollTop();
-ok(held % 44 !== 0 && letGo % 44 === 0 && await cleanTop(), `whole rows: the handle held moves smoothly, let go it settles on a row (${Math.round(held)} → ${letGo} px)`);
-await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
-const pageSnap = await p.js(`getComputedStyle(document.scrollingElement).scrollSnapType`);
-ok(pageSnap === 'none', `whole rows: in a box alone; the page scrolls freely (${pageSnap})`);
+ok(held % 44 !== 0 && await scrollTop() === held, `bar: its handle lets go between two rows, and the box stays there (${Math.round(held)} px)`);
+const endTop = await turn(20000, 900);
+const pageBefore = await p.js('scrollY');
+const stillEnd = await turn(100);
+const pageAfter = await p.js('scrollY');
+ok(endTop === await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`) && stillEnd === endTop && pageAfter > pageBefore,
+    `wheel: at its end, a turn goes on to the page (${endTop} px; page ${Math.round(pageBefore)} → ${Math.round(pageAfter)})`);
+await setTop(0);
+await top();
+const libRow = await rect('#lib .hk-row:nth-child(4)');
+const pageFrom = await p.js('scrollY');
+await turn(100, 700, { x: libRow.l + 300, y: libRow.t + 10 });
+const pageMoved = await p.js('scrollY') - pageFrom;
+ok(pageMoved === 100, `wheel: on a page list, the browser's own turn (${Math.round(pageMoved)} px)`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

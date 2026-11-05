@@ -155,8 +155,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   none under the last. Two kinds: a list on the page, scrolled with it, has rounded rows —
   their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
   box of its own stands on a ground of its own, its rows square from edge to edge, the hover
-  the faint ink, and scrolls by whole rows: wherever it stops, the top row shown starts cleanly
-  under the head row (a box as high as the head row and whole rows ends cleanly too). Tick
+  the faint ink; a turn of the wheel moves it by whole rows, gliding, so from a row's edge it
+  ends on one — only the distance is set, and the bar or a key may leave it between two rows. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
   row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
