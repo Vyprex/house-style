@@ -88,9 +88,9 @@ field's accent border is not doubled by it. Each with a check seen to fail on it
 Second round: (2)–(4) agreed; (1) also for a dialog — a closed `<dialog>` hands focus back to its
 opener itself, with the ring after Esc; the stack now quiets that focus too (checked, planted).
 
-**Build:** green, 2026-11-05, after the owner's remarks on part (4). `theme.test.mjs` all passed;
-`controls.test.mjs` 41 checks, `layers.test.mjs` 66, `list.test.mjs` 61, all passed;
-`bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
+**Build:** green, the session's wind-down 2026-11-05, after the owner's third round on part (4).
+`theme.test.mjs` all passed; `controls.test.mjs` 42 checks, `layers.test.mjs` 66, `list.test.mjs`
+67, all passed; `bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
 
 **Part (4), the list — built (d0c68b6), the owner's remarks done in the commit after it:** `kit/web/picks.js` — `hk-picks` around a
 list whose rows (the app's markup, any framework) carry `data-pick` and one `.hk-check`; it keeps
@@ -179,7 +179,8 @@ title than the columns stand apart; ours one gap — keep ours (the alignment ru
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** the owner answers (a)–(e); each taken goes into `kit/web/kit.css` § 4 with a
+**Exact next step:** at the start of the next session, ask the owner (a)–(e) above again — the
+owner asked for that at the wind-down, unanswered; each taken goes into `kit/web/kit.css` § 4 with a
 check in `list.test.mjs` seen to fail first (or as an A/B on `kit.html` if the owner wants to see
 it), `INTERFACE.md` if a rule changes; commit; part (5), the rail and navigation.
 
