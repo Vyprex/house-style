@@ -441,3 +441,45 @@ class HkReset extends HTMLElement {
     }
 }
 define('hk-reset', HkReset);
+
+/**
+ * <hk-sort value="updated" first="descending">Updated</hk-sort>: a column's name in a list's head
+ * row, a button sorting the list by it. A click on a column not sorted by sorts by it in its own
+ * order (`first`, ascending unless said), a click on the one sorted by turns it round; one column
+ * of a head row is sorted by at a time. The state is aria-sort ("ascending", "descending" or
+ * "none"); after the name, ⌄ while in the column's own order, ⌃ turned round (before it in a
+ * column set to the right, .hk-end, so the name keeps its edge). Says `sort` (detail: { value,
+ * order }) for the owner's click; `order` set by a script is quiet. The app sorts its rows.
+ */
+class HkSort extends HTMLElement {
+    connectedCallback() {
+        if (this.button) return;
+        this.setAttribute('role', 'columnheader');
+        if (!this.hasAttribute('aria-sort')) this.setAttribute('aria-sort', 'none');
+        this.button = document.createElement('button');
+        this.button.type = 'button';
+        this.button.append(document.createElement('span'));
+        this.button.firstChild.textContent = this.textContent.trim();
+        this.button.addEventListener('click', () => {
+            const first = this.first;
+            this.order = this.order === 'none' ? first : this.order === 'ascending' ? 'descending' : 'ascending';
+            this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: this.value, order: this.order } }));
+        });
+        this.replaceChildren(this.button);
+        this.draw();
+    }
+    get value() { return this.getAttribute('value') ?? ''; }
+    get first() { return this.getAttribute('first') === 'descending' ? 'descending' : 'ascending'; }
+    get order() { return this.getAttribute('aria-sort') ?? 'none'; }
+    set order(o) {
+        if (o !== 'none') for (const other of this.parentElement?.querySelectorAll(':scope > hk-sort') ?? []) if (other !== this) other.order = 'none';
+        this.setAttribute('aria-sort', o);
+        this.draw();
+    }
+    draw() {
+        if (!this.button) return;
+        this.button.querySelector('svg')?.remove();
+        if (this.order !== 'none') this.button.insertAdjacentHTML('beforeend', iconSvg(this.order === this.first ? 'sorted' : 'sorted-reverse'));
+    }
+}
+define('hk-sort', HkSort);

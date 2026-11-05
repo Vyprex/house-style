@@ -63,8 +63,24 @@ const keys = await shownKeys();
 ok(keys.length === 24, `list: 24 rows shown (${keys.length})`);
 
 // --- The rows ----------------------------------------------------------------------------------
-const heights = await p.js(`[...document.querySelectorAll('#lib .hk-row, #lib .hk-list-head')].map(r => r.getBoundingClientRect().height)`);
-ok(new Set(heights).size === 1, `rows: every row and the head row one height (${[...new Set(heights)].join(', ')})`);
+const heightsOf = sel => p.js(`[...new Set([...document.querySelectorAll(${q(sel)})].map(r => r.getBoundingClientRect().height))]`);
+const boxRows = await heightsOf('#lib .hk-row'), pageRows = await heightsOf('#chapters .hk-row'), heads = await heightsOf('#lists .hk-list-head');
+ok(boxRows.join() === '44' && pageRows.join() === '64' && heads.join() === '40', `rows: one height in a list, 44 px in a box and 64 on the page by default; the head row 40 (${boxRows} / ${pageRows} / ${heads})`);
+// A line between two rows, at the lower one's top, none under the last row nor under the head row.
+const lines = await p.js(`[...document.querySelectorAll('#lists .hk-row, #lists .hk-list-head')].map(r => { const c = getComputedStyle(r);
+    return (r.matches('.hk-row') ? 'row' : 'head') + ':' + c.borderTopWidth + '/' + c.borderBottomWidth + '/' + c.borderLeftWidth; })`);
+ok(new Set(lines.filter(l => l.startsWith('row'))).size === 1 && lines.includes('row:1px/0px/0px') && new Set(lines.filter(l => l.startsWith('head'))).size === 1 && lines.includes('head:0px/0px/0px'),
+    `rows: each row's line at its top alone, the head row none (${[...new Set(lines)].join(', ')})`);
+// The head row's names: small, in capitals, faint; the one sorted by in full, with its sign after it
+// (before it in a column set to the right).
+const headLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector('#lib hk-sort[value="title"] > button'));
+    return { size: c.fontSize, caps: c.textTransform, spacing: c.letterSpacing, colour: c.color }; })()`);
+const faintText = await colourOf('var(--text-faint)'), fullText = await colourOf('var(--text)');
+ok(headLook.size === '12px' && headLook.caps === 'uppercase' && headLook.spacing !== 'normal' && headLook.colour === faintText, `head: names small, in capitals, spaced, faint (${JSON.stringify(headLook)})`);
+const sortedBy = await p.js(`(() => { const s = document.querySelector('#lib hk-sort[aria-sort="descending"]'), b = s.querySelector('button');
+    const icon = b.querySelector('svg').getBoundingClientRect(), name = b.querySelector('span').getBoundingClientRect();
+    return { value: s.value, colour: getComputedStyle(b).color, signBefore: icon.right <= name.left, others: s.parentElement.querySelectorAll('svg:not(.hk-check svg)').length }; })()`);
+ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.signBefore && sortedBy.others === 1, `head: the column sorted by in full, its sign before its name at the right, no other sign (${JSON.stringify(sortedBy)})`);
 const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
     const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
 ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);
@@ -79,12 +95,13 @@ ok(await full('#lib .hk-row:nth-child(3) .hk-check') && await faint('#lib .hk-ro
 const boxRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor }; })()`);
 const ground = await p.js(`(() => { const b = getComputedStyle(document.querySelector('#lists .hk-scroll')), h = getComputedStyle(document.querySelector('#lib .hk-list-head')); return { bg: b.backgroundColor, radius: b.borderTopLeftRadius, head: h.backgroundColor }; })()`);
 const surfaceLow = await colourOf('var(--surface-low)'), hoverInk = await colourOf('var(--hover)');
-ok(ground.bg === surfaceLow && ground.radius === '18px' && ground.head === surfaceLow, `box list: on a ground of its own, the head row on it (${JSON.stringify(ground)})`);
+ok(ground.bg === surfaceLow && ground.radius === '12px' && ground.head === surfaceLow, `box list: on a ground of its own, the head row on it (${JSON.stringify(ground)})`);
 ok(boxRow.radius === '0px' && boxRow.bg === hoverInk, `box list: rows square, the hover the faint ink (${JSON.stringify(boxRow)})`);
+await p.js(`document.querySelector('#chapters .hk-row:nth-child(3)').scrollIntoView({ block: 'center' })`); await settle();
 const pageThird = await rect('#chapters .hk-row:nth-child(3)');
 await p.mouse('mouseMoved', pageThird.l + 300, pageThird.t + pageThird.h / 2, 'none'); await settle();
-const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderBottomWidth }; })()`);
-ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
+const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderTopWidth }; })()`);
+ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving down at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
 ok(!await p.js(`Boolean(document.querySelector('#chapters').closest('.hk-scroll'))`), 'page list: in no scrolling box of its own');
 await top();
 await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
@@ -93,6 +110,30 @@ const underHead = await p.js(`(() => { const a = document.querySelector(${q(area
     return box.getBoundingClientRect().top - document.querySelector('#lib .hk-list-head').getBoundingClientRect().bottom; })()`);
 ok(underHead >= 0, `rows: a tick box scrolled into sight stops below the head row, never under it (${Math.round(underHead)} px)`);
 await top();
+
+// --- Sorting by a column's name --------------------------------------------------------------------
+const titlesShown = () => p.js(`document.getElementById('lib').rows().map(r => r.querySelector('.hk-row-text > span').textContent)`);
+const sorts = () => p.js(`[...document.querySelectorAll('#lib hk-sort')].map(s => s.value + ':' + s.getAttribute('aria-sort')).join(' ')`);
+await p.js(`window.sortSaid = []; document.getElementById('lib').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
+await tick(0); await settle();
+const pickedBefore = await picked();
+await p.click('#lib hk-sort[value="title"] > button'); await settle();
+const az = await titlesShown();
+ok(JSON.stringify(az) === JSON.stringify([...az].sort((a, b) => a.localeCompare(b))) && await sorts() === 'title:ascending chapter:none updated:none',
+    `sort: a click on a name sorts by it, in its own order, and that column alone (${await sorts()})`);
+ok(JSON.stringify(await picked()) === JSON.stringify(pickedBefore) && (await p.js(`[...document.querySelectorAll('#lib hk-sort svg')].map(s => s.innerHTML)`)).length === 1, 'sort: the picks kept; one sign, on the column sorted by');
+await p.click('#lib hk-sort[value="title"] > button'); await settle();
+ok(JSON.stringify(await titlesShown()) === JSON.stringify([...az].reverse()) && await sorts() === 'title:descending chapter:none updated:none', 'sort: a second click turns it round');
+const signs = await p.js(`(() => { const svg = n => document.querySelector('#lib hk-sort[value="' + n + '"] svg').innerHTML; return svg('title'); })()`);
+await p.click('#lib hk-sort[value="chapter"] > button'); await settle();
+ok(await sorts() === 'title:none chapter:descending updated:none' && signs !== await p.js(`document.querySelector('#lib hk-sort[value="chapter"] svg').innerHTML`),
+    `sort: another column sorts in its own order (most read first), its sign ⌄, the one turned round showed ⌃ (${await sorts()})`);
+ok(JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'chapter:descending']), `sort: says sort for each click (${await p.js('sortSaid')})`);
+await p.js(`document.querySelector('#lib hk-sort[value="updated"]').order = 'descending'`); await settle();
+ok(await sorts() === 'title:none chapter:none updated:descending' && (await p.js('sortSaid')).length === 3, 'sort: set by a script, quietly, the others cleared');
+// The page sorts its rows again, as an app does after setting the order itself.
+await p.js(`document.getElementById('lib').dispatchEvent(new CustomEvent('sort', { detail: {} }))`); await settle();
+await reset();
 
 // --- One, then a run ------------------------------------------------------------------------------
 const rowTop0 = (await rect('#lib .hk-row')).t;
@@ -143,9 +184,9 @@ await p.key('a', CTRL); await settle();
 ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');
 await p.click('#bar-foot [data-act="Marked read"]'); await settle();
 ok((await said()) === 'Marked read: 24 entries', 'bar: an action acts on the rows picked');
-await p.click('[data-menu="m-lib-sort"]'); await settle();
+await p.click('[data-menu="m-sort"]'); await settle();
 await p.key('Escape'); await settle();
-ok(!await p.js(`document.getElementById('m-lib-sort').matches(':popover-open')`) && (await picked()).length === 24, 'keys: Esc closes an open menu first, the picks kept');
+ok(!await p.js(`document.getElementById('m-sort').matches(':popover-open')`) && (await picked()).length === 24, 'keys: Esc closes an open menu first, the picks kept');
 await p.key('Escape'); await settle();
 ok((await picked()).length === 0, 'keys: Esc then picks none');
 await p.click('#lib-search');

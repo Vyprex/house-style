@@ -30,13 +30,15 @@ const shapes = {
     'previous': '<path d="m15 18-6-6 6-6"/>',
     'next': '<path d="m9 18 6-6-6-6"/>',
     'some': '<path d="M5 12h14"/>',
+    'sorted': '<path d="m6 9 6 6 6-6"/>',
+    'sorted-reverse': '<path d="m18 15-6-6-6 6"/>',
 };
 
 /** The names of every icon the kit has. */
 export const iconNames = Object.keys(shapes);
 
 /** The Lucide icon drawn for each. */
-export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"list-filter","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
+export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"list-filter","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus","sorted":"chevron-down","sorted-reverse":"chevron-up"};
 
 /** An icon as SVG markup, for a framework that writes markup itself. */
 export function iconSvg(name) {

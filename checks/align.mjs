@@ -33,8 +33,10 @@ export const alignAudit = `(() => {
         const base = rect.top + m.fontBoundingBoxAscent;
         return { base, mid: base - m.actualBoundingBoxAscent / 2, size: s.fontSize };
     };
+    // A text with a sign or an icon beside it (no ground of its own) is placed by its letters too: the
+    // sign against the letters is judged where the two stand side by side, inside it.
     const unite = (a, b) => !a ? b : !b ? a : { t: Math.min(a.t, b.t), b: Math.max(a.b, b.b), l: Math.min(a.l, b.l), r: Math.max(a.r, b.r),
-        kind: a.kind === b.kind ? a.kind : 'mixed', text: a.kind === 'text' && b.kind === 'text' ? a.text : null, rects: a.rects.concat(b.rects) };
+        kind: a.kind === b.kind ? a.kind : 'mixed', text: a.text ?? b.text, rects: a.rects.concat(b.rects) };
     const textBox = n => {
         const rg = document.createRange(); rg.selectNodeContents(n);
         let u = null;

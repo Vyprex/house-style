@@ -431,30 +431,47 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 /* What stands after it goes to the end of the row: the sort. */
 .hk-list-tools > .hk-spring { flex: 1; }
 
-hk-picks, .hk-list { display: block; --hk-row-height: 48px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
+/* A row is 64 px high on the page and 44 in a box of its own, unless the list sets its own
+   --hk-row-height; the head row is 40. */
+hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
+.hk-scroll { --hk-row-height: 44px; }
 .hk-list-head, .hk-row {
     display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--space-3);
-    height: var(--hk-row-height); padding: 0 var(--space-2) 0 var(--space-3);
+    height: var(--hk-row-height, 64px); padding: 0 var(--space-2) 0 var(--space-3);
 }
-/* The head row stays at the top of what scrolls, its labels the columns' names. */
+/* The head row stays at the top of what scrolls, lower than a row, its labels the columns' names:
+   small, in capitals, faint; a name that sorts the list (hk-sort) a button, in full on hover and
+   while the list is sorted by it. */
 .hk-list-head {
-    position: sticky; top: 0; z-index: 2; background: var(--hk-list-bg);
-    border-bottom: 1px solid var(--hairline-strong); font-size: var(--type-secondary); color: var(--text-muted);
+    height: var(--hk-head-height); position: sticky; top: 0; z-index: 2; background: var(--hk-list-bg);
+    font-size: var(--type-small); font-weight: var(--weight-strong); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint);
 }
+hk-sort { display: flex; min-width: 0; }
+hk-sort > button {
+    display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; padding: var(--space-1) 0; border: 0; background: none;
+    color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: color var(--motion-quick);
+}
+hk-sort > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+hk-sort > button:hover, hk-sort:not([aria-sort="none"]) > button { color: var(--text); }
+hk-sort .hk-icon { width: 14px; height: 14px; }
+hk-sort.hk-end > button { flex-direction: row-reverse; }
 /* In a box with the house scrollbar, the end column keeps clear of the bar (which starts below the
    head row: scrollbar.js). */
 .hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
 /* A row, or what it holds, scrolled into sight (Tab to its tick box, a script) stops below the head
    row, never under it. */
-.hk-row { border-bottom: 1px solid var(--hairline); transition: background var(--motion-quick); scroll-margin-top: calc(var(--hk-row-height) + 1px); }
-.hk-row * { scroll-margin-top: calc(var(--hk-row-height) * 1.5 + 1px); }
-/* Two kinds of list. On the page, scrolled with it: each row rounded, so its line curves at its
-   ends and the hover (a surface) and a picked row's tint are rounded too. In a scrolling box of its
-   own (.hk-scroll): the box on a ground of its own, the head row on it, the rows square from edge
-   to edge, the hover the faint ink — a surface would not show on that ground. */
+.hk-row { scroll-margin-top: var(--hk-head-height); transition: background var(--motion-quick); }
+.hk-row * { scroll-margin-top: calc(var(--hk-head-height) + var(--hk-row-height, 64px) / 2); }
+/* A line between rows, none under the last: each row's line at its top (the first's under the
+   head row). */
+.hk-row { border-top: 1px solid var(--hairline); }
+/* Two kinds of list. On the page, scrolled with it: each row rounded, so its line curves down at
+   its ends and the hover (a surface) and a picked row's tint are rounded too. In a scrolling box of
+   its own (.hk-scroll): the box on a ground of its own, the head row on it, the rows square from
+   edge to edge, the hover the faint ink — a surface would not show on that ground. */
 .hk-row { border-radius: var(--radius-small); }
 .hk-row:hover { background: var(--surface-low); }
-.hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius-large); background: var(--surface-low); overflow: hidden; }
+.hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius); background: var(--surface-low); overflow: hidden; }
 .hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
 .hk-scroll .hk-row { border-radius: 0; }
 .hk-scroll .hk-row:hover { background: var(--hover); }

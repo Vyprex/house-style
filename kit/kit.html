@@ -68,11 +68,11 @@
     .kp-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
 
     .kp-ab { margin-bottom: var(--space-4); }
-    .kp-chapters { --hk-row-height: 48px; --hk-columns: 20px minmax(0, 1fr) 96px; }
+    .kp-chapters { --hk-columns: 20px minmax(0, 1fr) 96px; }
     .kp-lists { display: grid; gap: var(--space-5); }
     .kp-lists > .kp-control { max-width: 420px; }
     .kp-list-box { height: 504px; }
-    .kp-lib { --hk-row-height: 56px; --hk-columns: 20px minmax(0, 1fr) 64px 88px; }
+    .kp-lib { --hk-columns: 20px minmax(0, 1fr) 64px 88px; }
     .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
 
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
@@ -110,7 +110,7 @@
             <div><code>secondary · 13 / 400</code><span class="hk-secondary">Chapter 56 · 3 h ago</span></div>
             <div><code>small · 12 / 400</code><span class="hk-note">Waiting for the connection</span></div>
             <div><code>caption · 11 / 600</code><span style="font-size:var(--type-caption);font-weight:var(--weight-strong)">+12</span></div>
-            <div><code>figures of one width</code><span class="kp-row"><span class="kp-count hk-figures" id="count-tab">0</span><span class="hk-note">with <code>.hk-figures</code></span>
+            <div><code>figures of one width</code><span class="kp-row" style="align-items: baseline"><span class="kp-count hk-figures" id="count-tab">0</span><span class="hk-note">with <code>.hk-figures</code></span>
                 <span class="kp-count" id="count-plain">0</span><span class="hk-note">without: the box shifts</span></span></div>
         </div>
     </section>
@@ -262,11 +262,11 @@
 
     <section class="kp-section" id="lists">
         <h2>A list of things</h2>
-        <p>The heading with the count; search, filters and the sort over the rows; rows of one height. A row's tick box shows on hover, and on every row once one is ticked:
+        <p>The heading with the count; search and filters over the rows; the head row lower than a row, a column's name sorting the list by it (a second click turns it round); rows of one height, a line between two rows. A row's tick box shows on hover, and on every row once one is ticked:
             Shift-click does to the run what the last click did (ticks after a tick, unticks after an untick), a drag over the boxes picks a run (or gives one back),
             Ctrl+A picks every row shown, Esc none. The selection bar, floating at the window's foot, acts on them.</p>
         <p>Two kinds: a list in a scrolling box of its own (the library) stands on a ground of its own, its rows square from edge to edge;
-            a list on the page, scrolled with it (the chapters), has rounded rows, its hover a surface.</p>
+            a list on the page, scrolled with it (the chapters), has rounded rows, its hover a surface. A row is 44 px high in a box, 64 on the page, unless the list says otherwise.</p>
         <div class="kp-lists">
             <div class="kp-list">
                 <div class="hk-list-top">
@@ -275,15 +275,12 @@
                         <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                         <hk-chips id="lib-status"><button data-value="reading">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button><button data-value="completed">Completed</button></hk-chips>
                         <button class="hk-button quiet" id="lib-clear">Clear filters</button>
-                        <span class="hk-spring"></span>
-                        <button class="hk-button" data-menu="m-lib-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
-                        <hk-menu id="m-lib-sort" label="Sort" value="updated"><button data-value="updated">Recently updated</button><button data-value="title">Title</button><button data-value="chapter">Chapters read</button></hk-menu>
                     </div>
                 </div>
                 <div class="hk-scroll kp-list-box"><div class="hk-scroll-area">
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <span>Title</span><span class="hk-end">Read</span><span class="hk-end">Updated</span></div>
+                            <hk-sort value="title">Title</hk-sort><hk-sort class="hk-end" value="chapter" first="descending">Read</hk-sort><hk-sort class="hk-end" value="updated" first="descending" aria-sort="descending">Updated</hk-sort></div>
                         <div id="lib-rows"></div>
                         <div class="hk-empty" id="lib-empty" hidden><p class="hk-empty-what">No series match</p>
                             <p class="hk-empty-how">Nothing in the library has these words in its title, with these filters on.</p>
@@ -378,11 +375,13 @@
             <span class="hk-end hk-figures">${s.read}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo)}</span></div>`).join('');
     }
     const lib = document.getElementById('lib'), libSearch = document.getElementById('lib-search'), libStatus = document.getElementById('lib-status');
-    const libSort = document.getElementById('m-lib-sort'), libClear = document.getElementById('lib-clear'), listSaid = document.getElementById('list-said');
+    const libClear = document.getElementById('lib-clear'), listSaid = document.getElementById('list-said');
+    // Each column's own order (its hk-sort's `first`); turned round when it says the other.
     const sorts = { updated: (a, b) => a.hoursAgo - b.hoursAgo, title: (a, b) => a.title.localeCompare(b.title), chapter: (a, b) => b.read - a.read };
     function showRows() {
         const words = libSearch.value.trim().toLowerCase(), wanted = libStatus.value;
-        const order = [...series].sort(sorts[libSort.value]);
+        const by = lib.querySelector('hk-sort:not([aria-sort="none"])'), turned = by.order === by.first ? 1 : -1;
+        const order = [...series].sort((a, b) => turned * sorts[by.value](a, b));
         for (const s of order) {
             const row = libRows.querySelector(`[data-pick="${s.id}"]`);
             libRows.append(row);
@@ -398,7 +397,7 @@
     const clearFilters = () => { libSearch.value = ''; libStatus.value = []; showRows(); };
     libSearch.addEventListener('input', showRows);
     libStatus.addEventListener('change', showRows);
-    libSort.addEventListener('change', showRows);
+    lib.addEventListener('sort', showRows);
     libClear.addEventListener('click', () => { if (libClear.getAttribute('aria-disabled') !== 'true') clearFilters(); });
     document.getElementById('lib-empty-clear').addEventListener('click', clearFilters);
     lib.addEventListener('change', e => { listSaid.textContent = `lib said change: ${e.detail.value.length} picked`; });

@@ -182,16 +182,17 @@ for s in 'HKLM:\SOFTWARE\x' '172.15.0.1' '172.32.0.1' 'react@18.3.1' '@androidx.
 done
 
 # --- The house checks --------------------------------------------------------------------
-# checks/align.mjs on tests/align-faults.html, in headless Chrome: its three planted faults are
-# reported and its three fine rows are not.
+# checks/align.mjs on tests/align-faults.html, in headless Chrome: its four planted faults are
+# reported and its four fine rows are not.
 
 align="$(node "$here/checks/align.mjs" "file:///$(cd "$here/tests" && pwd -W 2> /dev/null || pwd)/align-faults.html" 2>&1)"
 align_status=$?
-printf '%s\n' "$align" | grep -q ': 6 pairs compared, 3 off$' && pass "align: three faults among six pairs" || fail "align: three faults among six pairs ($(printf '%s' "$align" | head -n 1))"
+printf '%s\n' "$align" | grep -q ': 10 pairs compared, 4 off$' && pass "align: four faults among ten pairs" || fail "align: four faults among ten pairs ($(printf '%s' "$align" | head -n 1))"
 [ "$align_status" = 1 ] && pass "align: exits 1 on a fault" || fail "align: exits 1 on a fault (exit $align_status)"
 printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span ~ span' && pass "align: a switch on the line's baseline" || fail "align: a switch on the line's baseline"
 printf '%s\n' "$align" | grep -q 'stacked | body > div.rail.fault' && pass "align: a label off its icon's axis" || fail "align: a label off its icon's axis"
 printf '%s\n' "$align" | grep -q 'side by side, baselines | body > div.row.fault' && pass "align: two sizes of text off one baseline" || fail "align: two sizes of text off one baseline"
+printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span.caps ~ span.caps.signed' && pass "align: a name with its sign off the name beside it" || fail "align: a name with its sign off the name beside it"
 printf '%s\n' "$align" | grep -q '\.fine' && fail "align: passes over the fine rows" || pass "align: passes over the fine rows"
 
 echo

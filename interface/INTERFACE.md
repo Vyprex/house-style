@@ -120,7 +120,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.
-- ⌄ opens a menu or panel here; › opens another screen; ↗ leaves the app; ‹ › step through.
+- ⌄ opens a menu or panel here; › opens another screen; ↗ leaves the app; ‹ › step through;
+  after a column's name, ⌄ the list sorted by it in the column's own order, ⌃ the other way.
 - A sign stands on the open side of its words: after words set to the left, before words set to
   the right, so the words keep their edge.
 
@@ -147,10 +148,14 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 - **A list of things.** A heading with the count; a search field (its × empties it; Esc leaves
   it, the text kept); filters as chips or menus over the list, the active ones in sight and
-  cleared in one go; a sort when there is more than one useful order; rows of one height. Two
-  kinds: a list on the page, scrolled with it, has rounded rows — their line curving at its
-  ends, the hover a surface, both rounded; a list in a scrolling box of its own stands on a
-  ground of its own, its rows square from edge to edge, the hover the faint ink. Tick
+  cleared in one go; a sort when there is more than one useful order — in a list with columns,
+  a column's name in the head row sorts by it in its own order, a second click the other way;
+  the head row lower than a row, its names small, in capitals, faint; rows of one height
+  (64 px on the page, 44 in a box, unless the list needs its own), a line between two rows and
+  none under the last. Two kinds: a list on the page, scrolled with it, has rounded rows —
+  their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
+  box of its own stands on a ground of its own, its rows square from edge to edge, the hover
+  the faint ink. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
   row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
