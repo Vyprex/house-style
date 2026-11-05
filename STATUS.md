@@ -131,28 +131,40 @@ list. `checks/browser.mjs`: a letter with Ctrl carries no character. `kit/web/te
   without *Pick all*, the head's box, the drag, Ctrl+A / Esc (desktop). The Shift rule waits on
   the owner.
 
+**The owner's second round on part (4), done (2026-11-05), each check seen to fail first:**
+- The box that stayed shown was the "browser selected" — agreed. The drag moved back — agreed.
+- Shift-click agreed, with two changes: with no click before it, or straight after another
+  Shift-click, it is a plain click (a run spends its anchor); Shift held for it no longer makes
+  the box's focus ring show (`quietFocus` ignores Shift, Ctrl, Alt, ⌘ alone — that ring was
+  the "blue shift-click highlight"). In `INTERFACE.md`.
+- A drag back onto the box it began on gives that box back too: let go there, nothing changed.
+- A field with focus: **B, the grey border** (`--text-muted`) in `kit.css`, the A/B gone.
+- "Typing hides the cursor": nothing in the kit hides the caret or the pointer; the mouse pointer
+  hiding while typing is Windows' *Hide pointer while typing* (Mouse settings → Additional mouse
+  settings → Pointer Options), on by default, which a page cannot change. Asked the owner which
+  cursor was meant.
+
 **In flight:** nothing half-done in the files; the remarks round waits on the owner below.
 
 **Left on disk:** nothing a later step needs outside git. A `kit/web/tools/serve.mjs` from an
 earlier session may still hold port 5178; it serves the files as they are on disk.
 
 **Not yet confirmed by the owner:**
-1. The remarks above, tried on `kit.html` — above all the new Shift rule, and whether the box
-   that stayed shown was what "browser selected" meant (if not: a screenshot of it).
+1. The second round above, tried on `kit.html`; which cursor typing hides.
 2. Rows that a filter hides or the app removes leave the picks without a `change` event (only
    the owner's own picks say it).
 
-**Waiting on the owner — A/B on `kit.html` § Controls, *The search field*:** how a text field
-with focus is marked — A the accent border (as now, every field), B a grey border
-(`--text-muted`). The caret alone was not offered: a field with focus must show it.
+**Waiting on the owner — two A/Bs on `kit.html` § *A list of things*, B the Manhwara way:**
+(1) a row's tick box at rest — A unseen until hover, B faint (35 %); (2) a list in its own
+scrolling box — A on the page's ground, B on `--surface-low` with large radius. The B sides live
+only in `kit.html`'s page styles (`data-ticks-at-rest`, `data-list-ground`).
 
-**Open questions:** Android's way to pick every row, now that the bar has no *Pick all* — for kit
-session 2.
+**Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** the owner tries the remarks and chooses A or B; the focus look chosen goes
-into `kit/web/kit.css` (`.hk-input`, `hk-field input`, `.hk-search > input` on `:focus`) and its
-A/B out of `kit/kit.html`; `INTERFACE.md` gains the Shift rule once agreed; commit (*The house
-kit's fields keep one focus look*); part (5), the rail and navigation.
+**Exact next step:** the owner chooses both A/Bs; a chosen B moves from `kit/kit.html`'s styles
+into `kit/web/kit.css` § 4 (the tick box: the `opacity` rules; the ground: on `.hk-scroll` holding
+an `hk-picks`, with `--hk-list-bg`), each with a check in `list.test.mjs` seen to fail first; the
+A/B switches go; `INTERFACE.md` if a rule changes; commit; part (5), the rail and navigation.
 
 ---
 

@@ -35,10 +35,16 @@ export const openedByPointer = el => stack.find(l => l.el === el)?.byPointer ?? 
 let lastInput = 'key';
 addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
 addEventListener('keydown', e => { if (e.key !== 'Escape') lastInput = 'key'; }, true);
-/** Focuses `el` without the keyboard's ring until a key is pressed on it. */
+/**
+ * Focuses `el` without the keyboard's ring until a key is pressed on it; Shift, Ctrl, Alt or ⌘
+ * alone are not such a key (Shift is held for Shift-click).
+ */
 export function quietFocus(el) {
     el.setAttribute('data-hk-quiet', '');
-    const loud = () => { el.removeAttribute('data-hk-quiet'); el.removeEventListener('blur', loud); el.removeEventListener('keydown', loud); };
+    const loud = e => {
+        if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+        el.removeAttribute('data-hk-quiet'); el.removeEventListener('blur', loud); el.removeEventListener('keydown', loud);
+    };
     el.addEventListener('blur', loud);
     el.addEventListener('keydown', loud);
     el.focus({ preventScroll: true });

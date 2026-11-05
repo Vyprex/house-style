@@ -107,6 +107,11 @@ await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await wait(700);
 ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'Nothing is picked', 'tooltip: a greyed action says why');
 
 // Search
+await p.click('#controls .hk-search input'); await wait(300);
+const focusLook = await p.js(`(() => { const s = document.createElement('span'); s.style.color = 'var(--text-muted)'; document.body.append(s);
+    const muted = getComputedStyle(s).color; s.remove();
+    return [...document.querySelectorAll('#controls .hk-search input, #folder-field input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
+ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border, not the accent (${focusLook})`);
 await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
 await p.click('#controls .hk-search-clear'); await wait(100);

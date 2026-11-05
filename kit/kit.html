@@ -68,8 +68,12 @@
     .kp-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
 
     .kp-ab { margin-bottom: var(--space-4); }
-    /* A/B: B, a field with focus marked in grey, not the accent. Whichever is chosen goes into kit.css. */
-    html[data-field-focus="quiet"] :is(.hk-input, hk-field input, .hk-search > input):focus { border-color: var(--text-muted); }
+    /* A/B, the B sides (Manhwara's); whichever is chosen goes into kit.css. A row's unticked box
+       faint at rest instead of unseen; a list in its own scrolling box on a ground of its own. */
+    html[data-ticks-at-rest="faint"] hk-picks:not(:has(.hk-row .hk-check[aria-checked="true"]))
+        .hk-row:not(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check { opacity: 0.35; }
+    html[data-list-ground="own"] .kp-list-box { border-radius: var(--radius-large); background: var(--surface-low); overflow: hidden; }
+    html[data-list-ground="own"] .kp-lib { --hk-list-bg: var(--surface-low); }
     .kp-lists { display: grid; gap: var(--space-5); }
     .kp-lists > .kp-control { max-width: 420px; }
     .kp-list-box { height: 504px; }
@@ -189,9 +193,7 @@
                 <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
             <div class="kp-control"><h3>The search field</h3>
                 <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
-                <p class="hk-note">Its × empties it; Esc leaves it, the text kept.</p>
-                <div class="kp-row kp-ab" style="margin-top: var(--space-3)"><span class="hk-secondary">A field with focus</span>
-                    <hk-segmented id="field-focus" value="accent"><button data-value="accent">A · accent border</button><button data-value="quiet">B · grey border</button></hk-segmented></div></div>
+                <p class="hk-note">Its × empties it; Esc leaves it, the text kept.</p></div>
             <div class="kp-control"><h3>Progress</h3>
                 <div class="kp-row" style="flex-wrap:nowrap"><span class="hk-progress"><span style="--value:.42"></span></span><span class="hk-secondary hk-figures">42%</span></div>
                 <div class="kp-row" style="flex-wrap:nowrap; margin-top: var(--space-3)"><span class="hk-progress halted"><span style="--value:.7"></span></span><span class="hk-note" style="color:var(--warn)">Stopped: the disk is full</span></div>
@@ -268,6 +270,10 @@
         <p>The heading with the count; search, filters and the sort over the rows; rows of one height. A row's tick box shows on hover, and on every row once one is ticked:
             Shift-click does to the run what the last click did (ticks after a tick, unticks after an untick), a drag over the boxes picks a run (or gives one back),
             Ctrl+A picks every row shown, Esc none. The selection bar, floating at the window's foot, acts on them.</p>
+        <div class="kp-row kp-ab"><span class="hk-secondary">A row's tick box at rest</span>
+            <hk-segmented id="ticks-at-rest" value="unseen"><button data-value="unseen">A · unseen</button><button data-value="faint">B · faint</button></hk-segmented></div>
+        <div class="kp-row kp-ab"><span class="hk-secondary">A list in its own scrolling box</span>
+            <hk-segmented id="list-ground" value="page"><button data-value="page">A · on the page's ground</button><button data-value="own">B · a ground of its own</button></hk-segmented></div>
         <div class="kp-lists">
             <div class="kp-list">
                 <div class="hk-list-top">
@@ -397,9 +403,11 @@
         listSaid.textContent = `${b.dataset.act}: ${n} ${n === 1 ? 'entry' : 'entries'}`;
     });
     writeRows(); showRows();
-    // A or B: how a field with focus is marked.
-    const fieldFocus = document.getElementById('field-focus');
-    fieldFocus.addEventListener('change', () => { document.documentElement.dataset.fieldFocus = fieldFocus.value; });
+    // A or B, for the owner: a row's tick box at rest, and the background of a list in its own scrolling box.
+    for (const id of ['ticks-at-rest', 'list-ground']) {
+        const ab = document.getElementById(id);
+        ab.addEventListener('change', () => { document.documentElement.dataset[id === 'ticks-at-rest' ? 'ticksAtRest' : 'listGround'] = ab.value; });
+    }
 
     const folder = document.getElementById('folder-field');
     folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');

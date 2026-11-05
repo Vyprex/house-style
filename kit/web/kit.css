@@ -259,7 +259,8 @@ hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
     border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0;
 }
 :is(.hk-input, hk-field input):hover { border-color: var(--outline); }
-:is(.hk-input, hk-field input):focus { border-color: var(--accent); background: var(--surface); }
+/* A field with focus: its border in the muted text's grey, never the accent; the caret says where. */
+:is(.hk-input, hk-field input):focus { border-color: var(--text-muted); background: var(--surface); }
 hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 .hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); }
 ::placeholder { color: var(--text-faint); }
@@ -271,7 +272,7 @@ hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 .hk-search > input { flex: 1; min-width: 0; height: var(--control-height); padding: 0 36px 0 36px;
     border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0; }
 .hk-search > input:hover { border-color: var(--outline); }
-.hk-search > input:focus { border-color: var(--accent); background: var(--surface); }
+.hk-search > input:focus { border-color: var(--text-muted); background: var(--surface); }
 .hk-search > input::-webkit-search-cancel-button { display: none; }
 .hk-search > .hk-search-clear {
     position: absolute; right: var(--space-1); display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0;

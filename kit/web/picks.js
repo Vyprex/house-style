@@ -1,10 +1,11 @@
 // Picking rows of a list with tick boxes, and the selection bar that acts on them (INTERFACE.md,
 // *A list of things*), taken from Manhwara's picks. The same in every list: a click on a row's tick
 // box ticks or unticks it; Shift-click does the same to every row between it and the last box
-// clicked — ticks them after a tick, unticks them after an untick; a press on a tick box held and
-// dragged ticks (or, if that box was ticked, unticks) every row from it to the one under the
-// pointer, and a row the pointer moves back over is as it was before the press; the list scrolls
-// at its edges. Ctrl+A ticks every row shown, Esc none, on the screen's main list.
+// clicked — ticks them after a tick, unticks them after an untick — and with no click before it,
+// or straight after another Shift-click, is a plain click; a press on a tick box held and dragged
+// ticks (or, if that box was ticked, unticks) every row from it to the one under the pointer, and
+// a row the pointer moves back over is as it was before the press, the first box too; the list
+// scrolls at its edges. Ctrl+A ticks every row shown, Esc none, on the screen's main list.
 //
 // The rows are the app's own markup, written by any framework: each carries data-pick with its key
 // and holds one tick box (.hk-check). hk-picks keeps the boxes' aria-checked, the one state the
@@ -132,14 +133,16 @@ class HkPicks extends HTMLElement {
         const key = row.dataset.pick, keys = this.keys;
         const n = new Set(this.picked);
         if (e.shiftKey && this.anchor !== null && keys.includes(this.anchor)) {
-            // The run takes what the last click did, whatever the row clicked now holds.
+            // The run takes what the last click did, whatever the row clicked now holds. The run spends
+            // that click: a Shift-click after it is a plain click, and starts the next run.
             const on = this.anchorOn, a = keys.indexOf(this.anchor), b = keys.indexOf(key);
             for (const k of keys.slice(Math.min(a, b), Math.max(a, b) + 1)) { if (on) n.add(k); else n.delete(k); }
+            this.anchor = null;
         } else {
             this.anchorOn = !this.picked.has(key);
             if (this.anchorOn) n.add(key); else n.delete(key);
+            this.anchor = key;
         }
-        this.anchor = key;
         this.set(this.keys.filter(k => n.has(k)));
     }
 
@@ -192,11 +195,12 @@ class HkPicks extends HTMLElement {
             if (k === undefined || (!moved && k === start)) return;
             if (!moved) { moved = true; document.documentElement.classList.add('hk-picking'); }
             const keys = this.keys;
-            // Each reading starts again from the rows as they were before the press, so a row given back is as it was.
+            // Each reading starts again from the rows as they were before the press, so a row given back is as it was;
+            // back on the box it began on, that box too: let go there, the drag has changed nothing.
             const n = new Set(base);
             const s = keys.indexOf(start), t = keys.indexOf(k);
-            for (const p of keys.slice(Math.min(s, t), Math.max(s, t) + 1)) { if (on) n.add(p); else n.delete(p); }
-            this.anchor = k;
+            if (k !== start) for (const p of keys.slice(Math.min(s, t), Math.max(s, t) + 1)) { if (on) n.add(p); else n.delete(p); }
+            this.anchor = k === start ? null : k;
             this.anchorOn = on;
             this.set(keys.filter(p => n.has(p)));
         };
