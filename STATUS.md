@@ -177,20 +177,36 @@ first — every one "copy Manhwara's library":**
   `kit.html` 1 px off, fixed. `tests/align-faults.html`: fault 4 and fine 4.
 - (e) not asked again: ours kept (one gap between the tick box and the title, the alignment rule).
 
+**The owner's next round on part (4), done (8109d91), each check seen to fail first:**
+- `kit.html`'s two lists swapped, everything with them (the owner's word: it makes more sense): the
+  library on the page, 64 px rows; the chapters, forty, in a box of the head row and eight rows.
+  The box's chapters keep their head row (for *Pick every chapter* and the column names).
+- A list in a box scrolls by whole rows (the owner's idea): CSS scroll snapping on the box's
+  `.hk-scroll-area`, `scroll-padding-top` the head row, rows `scroll-snap-align: start` with no
+  `scroll-margin-top` (it added 4 px); off during a drag picking rows and while the bar's handle
+  is held, settling on a row after. Wheel, arrow and track checked; the page does not snap.
+- ARIA table roles for lists with columns: the owner asked for a view. Recommended *not now* —
+  invisible, and the rows are the app's markup, so the kit would have to set roles on them; done
+  in one go when an app needs a screen reader. `hk-sort` keeps `role="columnheader"` and
+  `aria-sort`, which the styles read.
+
 **Not yet confirmed by the owner:**
-1. The third round, and now (a)–(d), tried on `kit.html`.
+1. The third round, (a)–(d), the swap and the whole-row scrolling, tried on `kit.html`.
 2. Rows that a filter hides or the app removes leave the picks without a `change` event (only
    the owner's own picks say it).
-3. Box lists keep their head row (Manhwara's have none): the library's box needs it for its
-   columns' names and its tick box for all. Asked in the report, not yet answered.
-4. `hk-sort` is `role="columnheader"` with `aria-sort` (the sortable-table pattern), but the
-   list is not an ARIA table; making `hk-picks` / rows a table is left until the owner wants it.
+
+**Waiting on the owner:** Manhwara's search field in the library's head row, beside *Title*
+(`.head-title`, its head row then 52 px, not 40). The owner likes it and asked whether Manhwara
+may have it outside the kit: by rule 14 an app copies the kit word for word, and a decision that
+would hold in another app is asked for as **For the house interface:**, so it belongs in the
+kit. Offered: build it in the kit, as an A/B on `kit.html` (search over the list, or in the head
+row) if the owner wants to compare.
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** the owner tries (a)–(d) on `kit.html` and answers 3 above; remarks go into
-`kit/web/kit.css` § 4 with a check in `list.test.mjs` seen to fail first; then part (5), the rail
-and navigation.
+**Exact next step:** the owner's answer on the search field in the head row (built in § 4 with
+its checks seen to fail first, as an A/B if asked); the owner's remarks from `kit.html`; then
+part (5), the rail and navigation.
 
 ---
 
