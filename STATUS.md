@@ -113,9 +113,8 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green at ec1ae80 (2026-11-05): `theme.test.mjs` all passed, `controls.test.mjs` 42,
-`layers.test.mjs` 66, `list.test.mjs` 87, `bash tests/tooling.sh` all checks pass. Not pushed:
-the push goes with the `H2` tag.
+**Build:** green at 35e42bc (2026-11-05): `theme`, `controls`, `layers` and `list` suites all
+passed, `bash tests/tooling.sh` all checks pass. Not pushed: the push goes with the `H2` tag.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -257,11 +256,25 @@ with columns: recommended later, when an app needs a screen reader (`hk-sort` al
 **In flight:** nothing half-done in the files. **Left on disk:** nothing a later step needs
 outside git.
 
-**Exact next step:** round 3 — the list's options on `kit.html`, the search field in the head
-row first, then the rest of *What each part may vary*, *A list*; and bring `kit.html` to the new
-rules it breaks today: the selection bar's actions without the count, its Delete asking inside
-the bar, a menu's current item shaded with no tick, the chosen pill grey, the empty list
-centred. The plan in § Next agreed unchanged (2026-11-05).
+**Round 3, begun 2026-11-05 (35e42bc):** `kit.html` follows the round 2 rules it broke — the
+search field a pill (`.hk-pill`) and in the library's head row beside *Title*
+(`.hk-head-cell`; the head row 52, the field 36); the selection bar's Delete without the count,
+asking inside the bar (`data-ask` / `data-ask-one` on the action; the bar says `confirm` with
+the button's `value`; Esc, Cancel or the picks changing leave it; the bar keeps its width;
+focus back on the list, `keepFocus()`, when the bar goes); a menu's current item shaded, no
+tick; the chosen pill grey, `.hk-own-widths`; the empty list one centred line; a field's caption
+names it (`aria-labelledby`) without taking the caret. An app listening for the list's `change`
+checks `e.target`: the head row's search field says `change` too. Each new check seen to fail
+on its own planted fault (13 of 13). **Not yet seen by the owner.**
+
+**Exact next step:** show the owner `kit.html` (round 3 so far: the head-row search, the bar's
+question, the menu, the pills, the empty line); then the rest of *What each part may vary*,
+*A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
+at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
+row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
+chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
+rows, reorder, marked words, columns 24 apart and dropping out when narrow, the large result.
+The plan in § Next agreed unchanged (2026-11-05).
 
 ---
 
