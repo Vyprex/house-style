@@ -82,11 +82,12 @@ class HkPicks extends HTMLElement {
     pickNone() {
         this.set([]);
         const focusIn = document.activeElement;
-        // The × that had focus has gone with its bar: focus goes to the last row ticked, else the head's box.
-        if (!focusIn || focusIn === document.body || !focusIn.checkVisibility?.()) {
-            const box = this.boxOf(this.rows().find(r => r.dataset.pick === this.anchor)) ?? this.querySelector('[data-pick-all]');
-            if (box) { if (this.byPointer) quietFocus(box); else box.focus({ preventScroll: true }); }
-        }
+        if (!focusIn || focusIn === document.body || !focusIn.checkVisibility?.()) this.keepFocus();
+    }
+    /** Focus back on the list, the bar that had it gone: the last row ticked, else the head's box. */
+    keepFocus() {
+        const box = this.boxOf(this.rows().find(r => r.dataset.pick === this.anchor)) ?? this.querySelector('[data-pick-all]');
+        if (box) { if (this.byPointer) quietFocus(box); else box.focus({ preventScroll: true }); }
     }
 
     set(keys) {
@@ -237,6 +238,13 @@ define('hk-picks', HkPicks);
 
 const mainList = () => document.querySelector('hk-picks[main]');
 
+// A question in a selection bar takes Esc before the list does: it is the topmost thing open.
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || topLayer()) return;
+    const bar = document.querySelector('hk-selection-bar[data-asking]');
+    if (bar) { e.preventDefault(); bar.stopAsking(true); }
+});
+
 // Ctrl+A ticks every row of the main list shown, Esc none; neither while typing, nor while a menu,
 // panel or dialog is open (Esc closes that first: layers.js spends it).
 addEventListener('keydown', e => {
@@ -252,6 +260,11 @@ addEventListener('keydown', e => {
  * one) is filled with the count, each as wide as its longest form so nothing moves as the count
  * changes; a button with data-pick-none (the leave sign, if it has no content) leaves picking. It
  * floats at the window's foot. Picking every row is the head's tick box, or Ctrl+A.
+ *
+ * An action that asks first carries data-ask="Delete {n} entries?" (and data-ask-one): its press
+ * puts the question in the bar's place — the question, *Cancel*, then the action again, the bar no
+ * narrower — and only the second press acts: the button says `confirm` with its `value`. Cancel,
+ * Esc, or the picks changing meanwhile leave the question unanswered.
  */
 class HkSelectionBar extends HTMLElement {
     static observedAttributes = ['for'];
@@ -269,15 +282,57 @@ class HkSelectionBar extends HTMLElement {
                 if (!list || !b || b.getAttribute('aria-disabled') === 'true') return;
                 list.byPointer = e.detail > 0;
                 if (b.hasAttribute('data-pick-none')) list.pickNone();
+                else if (b.hasAttribute('data-ask')) this.ask(b, e.detail > 0);
+                else if (b.hasAttribute('data-hk-answer')) this.answer(e.detail > 0);
+                else if (b.hasAttribute('data-hk-cancel')) this.stopAsking(true, e.detail > 0);
             });
         }
         this.sync();
+    }
+
+    /** Asks before `b` acts, in the bar's own place. */
+    ask(b, byPointer) {
+        const n = this.list()?.value.length ?? 0;
+        const question = (n === 1 && b.dataset.askOne ? b.dataset.askOne : b.dataset.ask).replaceAll('{n}', n.toLocaleString('en'));
+        this.style.minWidth = `${this.getBoundingClientRect().width}px`;
+        this.asking = { button: b, n };
+        const box = document.createElement('span');
+        box.className = 'hk-bar-question';
+        box.innerHTML = '<span class="hk-bar-ask"></span><button class="hk-button" data-hk-cancel>Cancel</button><button class="hk-button primary" data-hk-answer></button>';
+        box.firstElementChild.textContent = question;
+        const yes = box.lastElementChild;
+        yes.innerHTML = b.innerHTML;
+        if (b.classList.contains('danger')) yes.classList.add('danger');
+        this.append(box);
+        this.setAttribute('data-asking', '');
+        const cancel = box.querySelector('[data-hk-cancel]');
+        if (byPointer) quietFocus(cancel); else cancel.focus();
+    }
+    /** Leaves the question unanswered; focus back on the action that asked, if the bar is still there. */
+    stopAsking(focusBack, byPointer = false) {
+        if (!this.asking) return;
+        const { button } = this.asking;
+        this.asking = null;
+        this.querySelector(':scope > .hk-bar-question')?.remove();
+        this.removeAttribute('data-asking');
+        this.style.minWidth = '';
+        if (focusBack && button.isConnected && !this.hidden) { if (byPointer) quietFocus(button); else button.focus(); }
+    }
+    answer(byPointer) {
+        const button = this.asking?.button;
+        if (!button) return;
+        this.stopAsking(true, byPointer);
+        say(button, 'confirm', button.value);
     }
     attributeChangedCallback() { if (this.ready) this.sync(); }
     list() { const l = document.getElementById(this.getAttribute('for') ?? ''); return l instanceof HkPicks ? l : null; }
 
     sync(list = this.list()) {
         const n = list?.value.length ?? 0;
+        if (this.asking && this.asking.n !== n) this.stopAsking(false);
+        // Going while focus is in it (×, or an action done with the rows it acted on): focus back on
+        // the list, never lost to the page.
+        if (n === 0 && !this.hidden && this.contains(document.activeElement)) list?.keepFocus();
         if (this.hidden !== (n === 0)) this.hidden = n === 0;
         if (!list) return;
         // The longest a count can be: every row shown.

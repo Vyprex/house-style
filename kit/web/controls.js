@@ -270,8 +270,11 @@ class HkField extends HTMLElement {
         if (this.wired) return;
         this.wired = true;
         this.input = this.querySelector('input');
+        // The caption names the field for a screen reader, but a click on it does not take the caret:
+        // only the field answers the pointer (INTERFACE.md, *Stillness and layout*).
         const label = this.querySelector('label');
-        if (label && this.input) { this.input.id ||= 'hk-' + Math.random().toString(36).slice(2, 9); label.htmlFor = this.input.id; }
+        this.input.id ||= 'hk-' + Math.random().toString(36).slice(2, 9);
+        if (label) { label.id ||= this.input.id + '-name'; this.input.setAttribute('aria-labelledby', label.id); }
         this.error = document.createElement('p');
         this.error.className = 'hk-field-error';
         this.error.setAttribute('aria-live', 'polite');
@@ -472,7 +475,9 @@ class HkSort extends HTMLElement {
     get first() { return this.getAttribute('first') === 'descending' ? 'descending' : 'ascending'; }
     get order() { return this.getAttribute('aria-sort') ?? 'none'; }
     set order(o) {
-        if (o !== 'none') for (const other of this.parentElement?.querySelectorAll(':scope > hk-sort') ?? []) if (other !== this) other.order = 'none';
+        // The head row's other names, also one standing in a cell beside the search field.
+        const head = this.closest('.hk-list-head') ?? this.parentElement;
+        if (o !== 'none') for (const other of head?.querySelectorAll('hk-sort') ?? []) if (other !== this) other.order = 'none';
         this.setAttribute('aria-sort', o);
         this.draw();
     }

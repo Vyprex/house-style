@@ -150,7 +150,9 @@
                     <hk-reset for="s-caught"></hk-reset><hk-switch id="s-caught" label="Only series I'm caught up on" default="off" checked data-say></hk-switch></div></div>
             <div class="kp-control"><h3>3 · A row of pills</h3>
                 <div class="hk-setting-row"><span class="hk-setting-label">Reader</span>
-                    <hk-reset for="s-day"></hk-reset><hk-segmented id="s-day" value="auto" default="auto" data-say><button data-value="day">Day</button><button data-value="night">Night</button><button data-value="auto">Auto</button></hk-segmented></div></div>
+                    <hk-reset for="s-day"></hk-reset><hk-segmented id="s-day" value="auto" default="auto" data-say><button data-value="day">Day</button><button data-value="night">Night</button><button data-value="auto">Auto</button></hk-segmented></div>
+                <div class="kp-row" style="margin-top: var(--space-3)"><hk-segmented class="hk-own-widths" value="all" data-say><button data-value="all">All</button><button data-value="reading">Reading</button><button data-value="planning">Plan to read</button><button data-value="paused">On hold</button><button data-value="completed">Completed</button><button data-value="dropped">Dropped</button></hk-segmented></div>
+                <p class="hk-note">One width, the longest's; or each its own word's (<code>hk-own-widths</code>), as many as fit a line. The chosen one grey.</p></div>
             <div class="kp-control"><h3>4 · A cycle button</h3>
                 <div class="hk-setting-row"><span class="hk-setting-label">Push to talk</span>
                     <hk-reset for="s-key"></hk-reset><hk-cycle id="s-key" modes="Hold|Toggle" value="Hold" default="Hold" label="Push to talk" data-say></hk-cycle></div>
@@ -189,7 +191,8 @@
                 <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
             <div class="kp-control"><h3>The search field</h3>
                 <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
-                <p class="hk-note">Its × empties it; Esc leaves it, the text kept.</p></div>
+                <label class="hk-search hk-pill" style="margin-top: var(--space-3)"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
+                <p class="hk-note">A field's shape or a pill's (<code>hk-pill</code>), one behaviour: its × empties it; Esc leaves it, the text kept.</p></div>
             <div class="kp-control"><h3>Progress</h3>
                 <div class="kp-row" style="flex-wrap:nowrap"><span class="hk-progress"><span style="--value:.42"></span></span><span class="hk-secondary hk-figures">42%</span></div>
                 <div class="kp-row" style="flex-wrap:nowrap; margin-top: var(--space-3)"><span class="hk-progress halted"><span style="--value:.7"></span></span><span class="hk-note" style="color:var(--warn)">Stopped: the disk is full</span></div>
@@ -274,23 +277,21 @@
                 <div class="hk-list-top">
                     <div class="hk-list-title"><h3 class="hk-title">Library</h3><span class="hk-list-count" id="lib-count"></span></div>
                     <div class="hk-list-tools">
-                        <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                         <hk-chips id="lib-status"><button data-value="reading">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button><button data-value="completed">Completed</button></hk-chips>
                         <button class="hk-button quiet" id="lib-clear">Clear filters</button>
                     </div>
                 </div>
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <hk-sort value="title">Title</hk-sort><hk-sort class="hk-end" value="chapter" first="descending">Read</hk-sort><hk-sort class="hk-end" value="updated" first="descending" aria-sort="descending">Updated</hk-sort></div>
+                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end" value="chapter" first="descending">Read</hk-sort><hk-sort class="hk-end" value="updated" first="descending" aria-sort="descending">Updated</hk-sort></div>
                         <div id="lib-rows"></div>
-                        <div class="hk-empty" id="lib-empty" hidden><p class="hk-empty-what">No series match</p>
-                            <p class="hk-empty-how">Nothing in the library has these words in its title, with these filters on.</p>
+                        <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
                             <button class="hk-button quiet" id="lib-empty-clear">Clear filters</button></div>
                     </hk-picks>
                 <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
-                    <button class="hk-button danger" data-act="Deleted"><svg class="hk-icon" data-icon="delete"></svg><span data-count="Delete {n} entries" data-count-one="Delete 1 entry"></span></button>
+                    <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
                 <p class="kp-said hk-note" id="list-said" aria-live="polite">&nbsp;</p>
             </div>
@@ -304,15 +305,14 @@
                     </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
                 <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button danger" data-act-chapters="Deleted"><svg class="hk-icon" data-icon="delete"></svg><span data-count="Delete {n} chapters" data-count-one="Delete 1 chapter"></span></button>
+                    <button class="hk-button danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
             </div>
             <div class="kp-control"><h3>An empty list</h3>
                 <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
-                    <div class="hk-empty"><p class="hk-empty-what">Nothing is downloading</p>
-                        <p class="hk-empty-how">Chapters you download from a series wait here until they are on this device.</p></div></div>
-                <p class="hk-note">The heading and the head row stay; the line says what would be here and how it gets here.</p></div>
+                    <div class="hk-empty"><p>Nothing downloading: chapters you download wait here.</p></div></div>
+                <p class="hk-note">The heading and the head row stay; one centred line says what would be here and how it gets here, with a button where that is one action.</p></div>
         </div>
     </section>
 
@@ -402,11 +402,19 @@
     lib.addEventListener('sort', showRows);
     libClear.addEventListener('click', () => { if (libClear.getAttribute('aria-disabled') !== 'true') clearFilters(); });
     document.getElementById('lib-empty-clear').addEventListener('click', clearFilters);
-    lib.addEventListener('change', e => { listSaid.textContent = `lib said change: ${e.detail.value.length} picked`; });
+    // What the list itself says: the search field in its head row says change too.
+    lib.addEventListener('change', e => { if (e.target === lib) listSaid.textContent = `lib said change: ${e.detail.value.length} picked`; });
     for (const b of document.querySelectorAll('#bar-foot [data-act]')) b.addEventListener('click', () => {
+        const n = lib.value.length;
+        listSaid.textContent = `${b.dataset.act}: ${n} series`;
+    });
+    // Delete asks inside the bar; only its answer acts.
+    document.getElementById('bar-foot').addEventListener('confirm', e => {
         const picked = lib.value, n = picked.length;
-        if (b.dataset.act === 'Deleted') { series = series.filter(s => !picked.includes(s.id)); for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove(); showRows(); }
-        listSaid.textContent = `${b.dataset.act}: ${n} ${n === 1 ? 'entry' : 'entries'}`;
+        series = series.filter(s => !picked.includes(s.id));
+        for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove();
+        showRows();
+        listSaid.textContent = `Deleted: ${n} series (said confirm: ${JSON.stringify(e.detail.value)})`;
     });
     writeRows(); showRows();
 
@@ -424,6 +432,11 @@
     for (const b of document.querySelectorAll('#bar-chapters [data-act-chapters]')) b.addEventListener('click', () => {
         const n = chapters.value.length;
         listSaid.textContent = `${b.dataset.actChapters}: ${n} ${n === 1 ? 'chapter' : 'chapters'}`;
+    });
+    document.getElementById('bar-chapters').addEventListener('confirm', () => {
+        const n = chapters.value.length;
+        listSaid.textContent = `Deleted: ${n} ${n === 1 ? 'chapter' : 'chapters'}`;
+        chapters.value = [];
     });
 
     const folder = document.getElementById('folder-field');

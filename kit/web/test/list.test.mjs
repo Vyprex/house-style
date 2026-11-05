@@ -65,8 +65,15 @@ ok(keys.length === 24, `list: 24 rows shown (${keys.length})`);
 
 // --- The rows ----------------------------------------------------------------------------------
 const heightsOf = sel => p.js(`[...new Set([...document.querySelectorAll(${q(sel)})].map(r => r.getBoundingClientRect().height))]`);
-const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#lib .hk-row'), heads = await heightsOf('#lists .hk-list-head');
+const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#lib .hk-row'), heads = await heightsOf('#chapters .hk-list-head, .kp-downloads .hk-list-head');
+const searchHead = await heightsOf('#lib .hk-list-head'), searchField = await heightsOf('#lib .hk-list-head .hk-search > input');
 ok(boxRows.join() === '44' && pageRows.join() === '64' && heads.join() === '40', `rows: one height in a list, 44 px in a box and 64 on the page by default; the head row 40 (${boxRows} / ${pageRows} / ${heads})`);
+ok(searchHead.join() === '52' && searchField.join() === '36', `head: with the search field in it, the head row 52 and the field 36 (${searchHead} / ${searchField})`);
+const besideName = await p.js(`(() => { const name = document.querySelector('#lib hk-sort[value="title"]').getBoundingClientRect(), field = document.querySelector('#lib .hk-list-head .hk-search').getBoundingClientRect();
+    const c = getComputedStyle(document.querySelector('#lib-search'));
+    return { after: field.left - name.right, caps: c.textTransform, size: c.fontSize, pill: c.borderTopLeftRadius }; })()`);
+ok(besideName.after >= 12 && besideName.after <= 20 && besideName.caps === 'none' && besideName.size === '14px' && parseFloat(besideName.pill) >= 18,
+    `head: the search field right after the first column's name, in the body's type, a pill (${JSON.stringify(besideName)})`);
 // A line between two rows, at the lower one's top, none under the last row nor under the head row.
 const lines = await p.js(`[...document.querySelectorAll('#lists .hk-row, #lists .hk-list-head')].map(r => { const c = getComputedStyle(r);
     return (r.matches('.hk-row') ? 'row' : 'head') + ':' + c.borderTopWidth + '/' + c.borderBottomWidth + '/' + c.borderLeftWidth; })`);
@@ -80,14 +87,18 @@ const faintText = await colourOf('var(--text-faint)'), fullText = await colourOf
 ok(headLook.size === '12px' && headLook.caps === 'uppercase' && headLook.spacing !== 'normal' && headLook.colour === faintText, `head: names small, in capitals, spaced, faint (${JSON.stringify(headLook)})`);
 const sortedBy = await p.js(`(() => { const s = document.querySelector('#lib hk-sort[aria-sort="descending"]'), b = s.querySelector('button');
     const icon = b.querySelector('svg').getBoundingClientRect(), name = b.querySelector('span').getBoundingClientRect();
-    return { value: s.value, colour: getComputedStyle(b).color, signBefore: icon.right <= name.left, others: s.parentElement.querySelectorAll('svg:not(.hk-check svg)').length }; })()`);
+    return { value: s.value, colour: getComputedStyle(b).color, signBefore: icon.right <= name.left, others: s.parentElement.querySelectorAll('hk-sort svg').length }; })()`);
 ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.signBefore && sortedBy.others === 1, `head: the column sorted by in full, its sign before its name at the right, no other sign (${JSON.stringify(sortedBy)})`);
 const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
     const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
 ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);
-const titleStarts = await p.js(`[...document.querySelectorAll('#lists .hk-row-text, #lists .hk-list-head > :nth-child(2), #lists .hk-empty-what')].filter(e => e.checkVisibility()).map(e => {
+const titleStarts = await p.js(`[...document.querySelectorAll('#lists .hk-row-text, #lists .hk-list-head > :nth-child(2)')].filter(e => e.checkVisibility()).map(e => {
     const list = e.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round(e.getBoundingClientRect().left - list.left); })`);
-ok(new Set(titleStarts).size === 1, `rows: titles, the head's first label and an empty list's line start at one edge (${[...new Set(titleStarts)].join(', ')})`);
+ok(new Set(titleStarts).size === 1, `rows: titles and the head's first label start at one edge (${[...new Set(titleStarts)].join(', ')})`);
+const emptyLine = await p.js(`(() => { const e = document.querySelector('.kp-downloads .hk-empty > p'), r = document.createRange(); r.selectNodeContents(e);
+    const t = r.getBoundingClientRect(), list = e.closest('.hk-list').getBoundingClientRect();
+    return { off: Math.abs((t.left + t.right) / 2 - (list.left + list.right) / 2), lines: Math.round(t.height / parseFloat(getComputedStyle(e).lineHeight)) }; })()`);
+ok(emptyLine.off < 1 && emptyLine.lines === 1, `empty: one line, centred in its list (${JSON.stringify(emptyLine)})`);
 ok(await faint('#lib .hk-row:nth-child(3) .hk-check') && await full('#lib [data-pick-all]'), 'ticks: a row\'s box faint at rest, the head\'s in full');
 const third = await rect('#lib .hk-row:nth-child(3)');
 await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await settle();
@@ -148,12 +159,13 @@ ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(2)').matches(':has
 ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box in full');
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
-ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 1 entry', 'bar: shown, "1 picked", "Delete 1 entry"');
+const deleteText = () => p.js(`document.querySelector('#bar-foot [value="delete"]').textContent.trim()`);
+ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await deleteText() === 'Delete', 'bar: shown, "1 picked"; its Delete names no count');
 ok((await rect('#lib .hk-row')).t === rowTop0, 'bar: nothing in the list moves as it comes');
 const bar1 = await rect('#bar-foot'), x1 = await rect('#bar-foot [data-pick-none]');
 await press(await boxAt(5), SHIFT); await settle();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click picks the run from the last one ticked');
-ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 5 entries', 'bar: "5 picked", "Delete 5 entries"');
+ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await deleteText() === 'Delete', 'bar: "5 picked", the count once: Delete still names none');
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
 ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
 await press(await boxAt(3), SHIFT); await settle();
@@ -188,7 +200,7 @@ await p.js(`document.activeElement.blur()`);
 await p.key('a', CTRL); await settle();
 ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');
 await p.click('#bar-foot [data-act="Marked read"]'); await settle();
-ok((await said()) === 'Marked read: 24 entries', 'bar: an action acts on the rows picked');
+ok((await said()) === 'Marked read: 24 series', 'bar: an action acts on the rows picked');
 await p.click('[data-menu="m-sort"]'); await settle();
 await p.key('Escape'); await settle();
 ok(!await p.js(`document.getElementById('m-sort').matches(':popover-open')`) && (await picked()).length === 24, 'keys: Esc closes an open menu first, the picks kept');
@@ -241,7 +253,8 @@ await p.js(`document.getElementById('chapters').value = []`);
 await reset();
 await tick(2); await tick(4); await settle();
 await p.click('#bar-foot [data-pick-none]'); await settle();
-ok((await picked()).length === 0 && await p.js(`document.activeElement?.closest('#lib') !== null && document.activeElement.matches('.hk-check')`), 'leave: × picks none, focus kept on a tick box of the list');
+ok((await picked()).length === 0 && await p.js(`document.activeElement?.matches('.hk-check') && document.activeElement.closest('.hk-row')?.dataset.pick === document.getElementById('lib').rows()[4].dataset.pick`),
+    'leave: × picks none, focus kept on the list, on the last box ticked');
 const before = await said();
 await p.js(`document.getElementById('lib').value = ['s1', 's2']`); await settle();
 ok((await said()) === before && (await picked()).length === 2 && await visible('#bar-foot'), 'quiet: a value set by a script says nothing, and shows the bar');
@@ -365,8 +378,31 @@ ok(pageMoved === 100, `wheel: on a page list, the browser's own turn (${Math.rou
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();
 await tick(1); await tick(2); await settle();
-await p.click('#bar-foot [data-act="Deleted"]'); await settle();
-ok((await shownKeys()).length === 22 && (await picked()).length === 0 && !await visible('#bar-foot') && (await said()) === 'Deleted: 2 entries', 'bar: Delete takes the rows away, and the picks with them');
+// Delete asks first, inside the bar: the question, Cancel, then Delete again; the bar no narrower.
+const asking = () => p.js(`(() => { const b = document.getElementById('bar-foot'), q = b.querySelector('.hk-bar-question');
+    return q && q.checkVisibility() ? { ask: q.querySelector('.hk-bar-ask').textContent, buttons: [...q.querySelectorAll('button')].map(x => x.textContent.trim()),
+        own: [...b.children].filter(c => c !== q && c.checkVisibility()).length, focus: document.activeElement?.textContent.trim() } : null; })()`);
+const barWide = (await rect('#bar-foot')).w;
+await p.click('#bar-foot [value="delete"]'); await settle();
+const q1 = await asking();
+ok(q1?.ask === 'Delete 2 series?' && q1.buttons.join() === 'Cancel,Delete' && q1.own === 0 && q1.focus === 'Cancel' && (await shownKeys()).length === 24,
+    `ask: Delete asks inside the bar, the bar's own content away, focus on Cancel, nothing deleted (${JSON.stringify(q1)})`);
+ok((await rect('#bar-foot')).w >= barWide, `ask: the bar no narrower while it asks (${barWide} → ${(await rect('#bar-foot')).w})`);
+await p.key('Escape'); await settle();
+ok(!await asking() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'delete', 'ask: Esc leaves the question, the picks kept, focus back on Delete');
+await p.click('#bar-foot [value="delete"]'); await settle();
+await p.click('#bar-foot [data-hk-cancel]'); await settle();
+ok(!await asking() && (await picked()).length === 2 && (await shownKeys()).length === 24, 'ask: Cancel leaves it unanswered');
+await p.click('#bar-foot [value="delete"]'); await settle();
+await tick(3); await settle();
+ok(!await asking() && (await picked()).length === 3, 'ask: the picks changing leave the question unanswered');
+await tick(3); await settle();
+await p.click('#bar-foot [value="delete"]'); await settle();
+await p.click('#bar-foot [data-hk-answer]'); await settle();
+const afterAnswer = { rows: (await shownKeys()).length, picked: (await picked()).length, bar: await visible('#bar-foot'), said: await said(),
+    focus: await p.js(`document.activeElement?.matches('#lib .hk-check') || document.activeElement?.outerHTML.slice(0, 50)`) };
+ok(afterAnswer.rows === 22 && afterAnswer.picked === 0 && !afterAnswer.bar && afterAnswer.said === 'Deleted: 2 series (said confirm: "delete")' && afterAnswer.focus === true,
+    `ask: its answer acts — the rows gone, the picks with them, focus kept on the list's tick boxes (${JSON.stringify(afterAnswer)})`);
 await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
 const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));
 ok(aA.compared > 0 && aA.off.length === 0, `alignment with the bar: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);

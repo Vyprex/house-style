@@ -159,17 +159,20 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hk-link .hk-icon { width: 14px; height: 14px; }
 
-/* 3. A row of pills: one of two to four short choices, all in sight. Every pill one width. */
+/* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
+   width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
+   surface — one of them is chosen, nothing to act on. */
 .hk-segmented {
     display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px;
     border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline);
 }
+.hk-segmented.hk-own-widths { grid-auto-columns: auto; }
 .hk-segmented > button {
     height: 32px; padding: 0 var(--space-3); min-width: 0;
     border: 0; border-radius: 9px; background: transparent; color: var(--text-muted); white-space: nowrap;
 }
 .hk-segmented > button:hover { color: var(--text); }
-.hk-segmented > button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+.hk-segmented > button[aria-checked="true"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
 
 /* 4. A cycle button: names the mode on, with the swap sign; a press switches. As wide as its longest mode. */
 .hk-cycle .hk-icon { color: var(--text-muted); }
@@ -281,6 +284,8 @@ hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 .hk-search > .hk-search-clear:hover { background: var(--hover); color: var(--text); }
 .hk-search > .hk-search-clear .hk-icon { width: 16px; height: 16px; }
 .hk-search:has(> input:placeholder-shown) > .hk-search-clear { display: none; }
+/* The search field's other shape, the pill (.hk-pill): the same field, the same behaviour. */
+.hk-search.hk-pill > input, .hk-search.hk-pill > .hk-search-clear { border-radius: var(--radius-pill); }
 
 /* Progress: how far along, a bar with no mark at its end; a ranked bar is a length, nothing behind it. */
 .hk-progress { display: block; flex: 1; min-width: 40px; height: 4px; overflow: hidden; border-radius: 2px; background: var(--hairline-strong); }
@@ -361,10 +366,9 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu-item[aria-disabled="true"] { opacity: 0.38; cursor: default; }
 .hk-menu-item > .hk-icon { width: 16px; height: 16px; color: var(--text-muted); }
 .hk-menu-item.danger, .hk-menu-item.danger > .hk-icon { color: var(--danger); }
-/* One of many: the current one has the tick in its own slot, so every label starts at one edge. */
-.hk-menu-item .hk-menu-mark { color: var(--accent); stroke-width: 2.4; }
-.hk-menu-item[aria-checked="false"] .hk-menu-mark { visibility: hidden; }
-.hk-menu-item[aria-checked="true"] { color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+/* One of many: the current one shaded, a shade lighter than the hover's, with no tick. */
+.hk-menu-item[aria-checked="true"] { background: var(--hairline); text-shadow: 0 0 0.6px currentColor; }
+.hk-menu-item[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hairline-strong); }
 .hk-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--hairline-strong); }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* The button that opens a menu: the value, then the opens-here sign. */
@@ -455,6 +459,14 @@ hk-sort > button > span { overflow: hidden; text-overflow: ellipsis; white-space
 hk-sort > button:hover, hk-sort:not([aria-sort="none"]) > button { color: var(--text); }
 hk-sort .hk-icon { width: 14px; height: 14px; }
 hk-sort.hk-end > button { flex-direction: row-reverse; }
+/* The search field in the head row, beside the first column's name (.hk-head-cell holds both): the
+   head row grows to 52, the field 36 high, in the body's own type, not the names'. */
+hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-search) { --hk-head-height: 52px; }
+.hk-head-cell { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.hk-head-cell > hk-sort { flex: none; }
+.hk-head-cell > .hk-search { flex: 0 1 260px; }
+.hk-list-head .hk-search { font-size: var(--type-body); font-weight: normal; letter-spacing: normal; text-transform: none; color: var(--text); }
+.hk-list-head .hk-search > input { height: 36px; }
 /* In a box with the house scrollbar, the end column keeps clear of the bar (which starts below the
    head row: scrollbar.js). */
 .hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
@@ -490,13 +502,10 @@ hk-picks:has(.hk-row .hk-check:is([aria-checked="true"])) .hk-row .hk-check { op
 /* While a drag picks rows, nothing on the page is selected as text. */
 html.hk-picking, html.hk-picking * { user-select: none !important; }
 
-/* An empty list keeps its heading and head row, and says what would be here and how it gets
-   here; its lines start where the rows' titles do. */
-.hk-empty { display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-6) var(--space-3) var(--space-6) calc(var(--space-3) + 20px + var(--space-3)); }
-.hk-empty > p { margin: 0; }
-.hk-empty > .hk-empty-what { font-weight: var(--weight-strong); }
-.hk-empty > .hk-empty-how { color: var(--text-muted); }
-.hk-empty > .hk-button { margin-top: var(--space-2); margin-left: calc(-1 * var(--space-4)); }
+/* An empty list keeps its heading and head row, and says in one centred line what would be here
+   and how it gets here; a button under it where the how is one action. */
+.hk-empty { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-7) var(--space-3); text-align: center; }
+.hk-empty > p { margin: 0; color: var(--text-muted); }
 
 /* The selection bar, while rows are picked: how many, the actions on them, and ×, floating at the
    window's foot over whatever is there; nothing in the list moves as it comes or goes. */
@@ -510,5 +519,10 @@ hk-selection-bar {
 @starting-style { hk-selection-bar { opacity: 0; translate: 0 8px; } }
 hk-selection-bar .hk-selection-count { margin-right: var(--space-2); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
 hk-selection-bar .hk-bar-gap { width: var(--space-3); }
+/* Asking first, inside the bar: the question at its start and Cancel, then the action, at its end,
+   in place of the bar's own content; the bar no narrower (picks.js keeps its width). */
+hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
+.hk-bar-question { display: flex; flex: 1; align-items: center; gap: var(--space-1); }
+.hk-bar-question > .hk-bar-ask { margin-right: auto; padding-right: var(--space-3); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
 hk-selection-bar .hk-button:not(.primary) { background: transparent; }
 hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }

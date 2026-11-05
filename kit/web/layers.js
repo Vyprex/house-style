@@ -12,7 +12,6 @@
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
 
-import { iconSvg } from './icons.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
@@ -326,10 +325,7 @@ class HkMenu extends HkPopover {
             b.classList.add('hk-menu-item');
             b.tabIndex = -1;
             b.setAttribute('role', choosing ? 'menuitemradio' : 'menuitem');
-            if (choosing) {
-                b.setAttribute('aria-checked', String(b.dataset.value === this.value));
-                if (!b.querySelector('.hk-menu-mark')) b.insertAdjacentHTML('afterbegin', iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-menu-mark"'));
-            }
+            if (choosing) b.setAttribute('aria-checked', String(b.dataset.value === this.value));
         }
         for (const hr of this.querySelectorAll('hr')) hr.setAttribute('role', 'separator');
         if (!choosing) return;

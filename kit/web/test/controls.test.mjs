@@ -39,6 +39,13 @@ const widths = await p.js(`[...document.querySelectorAll('${seg} button')].map(b
 ok(new Set(widths).size === 1, 'pills: every pill one width');
 await p.click('hk-reset[for="s-day"] button'); await wait(150);
 ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
+await wait(400);
+const chosenLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector('${seg} [aria-checked="true"]'));
+    const s = document.createElement('span'); s.style.color = 'var(--text)'; s.style.backgroundColor = 'var(--surface-variant)'; document.body.append(s);
+    const v = getComputedStyle(s), r = { grey: c.backgroundColor === v.backgroundColor, ink: c.color === v.color }; s.remove(); return r; })()`);
+ok(chosenLook.grey && chosenLook.ink, `pills: the chosen one grey, a lighter surface in the text's colour, not the accent (${JSON.stringify(chosenLook)})`);
+const ownWidths = await p.js(`[...document.querySelectorAll('hk-segmented.hk-own-widths button')].map(b => Math.round(b.getBoundingClientRect().width))`);
+ok(new Set(ownWidths).size > 1, `pills: with hk-own-widths, each its own word's width (${ownWidths})`);
 
 // 4. Cycle
 const cyc = '#s-key';
@@ -116,6 +123,15 @@ await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
 await p.click('#controls .hk-search-clear'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × empties it, focus back in the field');
+const pillShape = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
+ok(pillShape.length === 2 && pillShape[0] === 12 && pillShape[1] > 20, `search: a field's shape, or a pill's (${pillShape})`);
+
+// A field's caption names it but takes no caret: only the field answers the pointer.
+await p.js(`document.activeElement.blur()`);
+const caption = await p.centre('#folder-field label');
+await p.clickAt(caption.x, caption.y); await wait(100);
+ok(await p.js(`!document.activeElement.closest('#folder-field') && document.querySelector('#folder-field input').getAttribute('aria-labelledby') === document.querySelector('#folder-field label').id`),
+    'field: a click on its caption takes no caret; the caption still names the field');
 
 // Colour
 await p.centre('#s-accent .hk-color-square');
