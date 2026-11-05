@@ -292,9 +292,10 @@ const barSeen = barBox.r - 3 - 8;
 ok(barSeen - lastColumn >= 12, `scrollbar: at least 12 px between the last column and the bar (${Math.round(barSeen - lastColumn)} px)`);
 
 // --- The wheel in a box, by whole rows ----------------------------------------------------------
-// A turn of the wheel moves the box by as many whole rows as the browser's own turn is long (one at
-// least), gliding there; from a row's edge it ends on one. Only the distance is set: the bar leaves
-// the box wherever it lets go, and the wheel moves on from there.
+// A turn of the wheel moves the box on to a row's edge, as many edges on as the browser's own turn
+// is long (one at least), gliding there. The bar leaves the box wherever it lets go; from there the
+// wheel's first edge is the next one. The owner's wheel sends 80 px a turn, six or seven turns
+// within 70 ms on a quick spin (measured in Chrome on Windows).
 const scrollTop = () => p.js(`document.querySelector(${q(area)}).scrollTop`);
 const setTop = async t => { await p.js(`document.querySelector(${q(area)}).scrollTop = ${t}`); await settle(); };
 const cleanTop = () => p.js(`(() => { const head = document.querySelector('#chapters .hk-list-head').getBoundingClientRect().bottom;
@@ -311,7 +312,28 @@ await setTop(0);
 await turn(100, 0);
 ok(await turn(100) === 176, 'wheel: two turns in quick succession add up');
 await setTop(20);
-ok(await turn(100) === 108, 'wheel: from between two rows, the same distance on (20 → 108 px)');
+ok(await turn(100) === 88, 'wheel: from between two rows, the next edge counts as the first (20 → 88 px)');
+// The owner's wheel as recorded in Chrome on Windows over this box: [ms since the last turn, px].
+// Replayed with its timing, the box must rest on a row's edge at the end of every pause of 150 ms
+// or more, and at the end. (The owner turned on past the box's end, so the page moves too, as
+// it should.) (The wheel before fdfc445's fix rested 20 to 40
+// px between rows here: the end let turns through to the browser, and its goal was lost between turns.)
+const recorded = [[0,80],[21,80],[7,80],[13,80],[14,80],[14,80],[542,80],[21,80],[14,80],[14,80],[13,80],[21,80],[49,80],[500,80],[35,80],[41,80],[28,80],[37,80],[63,80],[268,-80],[24,-80],[18,-80],[24,-80],[28,-80],[41,-80],[324,-80],[69,-80],[28,-80],[28,-80],[35,-80],[819,-80],[347,-80],[591,-80],[20,-80],[21,-80],[21,-80],[28,-80],[31,-80],[275,-80],[13,-80],[14,-80],[15,-80],[20,-80],[30,-80],[42,-80],[428,80],[674,80],[333,80],[21,80],[28,80],[14,80],[21,80],[34,80],[855,80],[14,80],[7,80],[13,80],[7,80],[7,80],[7,80],[799,80],[14,80],[10,80],[15,80],[3,80],[16,80],[4,80],[591,-80],[42,-80],[514,-80],[13,-80],[8,-80],[13,-80],[14,-80],[14,-80],[14,-80],[42,-80],[514,-80],[21,-80],[27,-80],[21,-80],[42,-80],[646,80],[14,80],[7,80],[7,80],[6,80],[14,80],[7,80]];
+await setTop(0);
+const rests = [];
+for (const [gap, d] of recorded) {
+    await wait(gap);
+    if (gap > 150) rests.push(await scrollTop());
+    await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d });
+}
+await wait(1200);
+rests.push(await scrollTop());
+const offRows = rests.filter(t => Math.abs(t / 44 - Math.round(t / 44)) > 0.02);
+ok(offRows.length === 0, `wheel: the owner's recorded turns, replayed, rest on rows' edges (${rests.join(' ')})`);
+await setTop(0);
+await turn(100, 60);
+await setTop(300);
+ok(await turn(0, 600) === 300, 'wheel: its glide gives way when the bar or a key moves the box');
 await setTop(0);
 ok(await turn(10) === 10, 'wheel: a touchpad\'s glide (10 px) is the browser\'s own');
 await p.js(`document.documentElement.dataset.motion = 'off'`);

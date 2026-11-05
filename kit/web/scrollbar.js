@@ -23,6 +23,10 @@ const arrowStep = 48;
 const minHandle = 36;
 /** A turn of the wheel, in px; anything less is a touchpad's glide, left to the browser. */
 const wheelTurn = 50;
+/** How quickly the wheel's glide closes on its goal, in seconds for two thirds of the way (scaled by the motion setting). */
+const glideTime = 0.07;
+/** The glide's slowest speed, in px a second at normal motion: its last pixels go at this pace. */
+const glideFloor = 300;
 
 class HkScrollbar extends HTMLElement {
     connectedCallback() {
@@ -69,34 +73,64 @@ class HkScrollbar extends HTMLElement {
         for (const child of box.children) sizes.observe(child);
         const changes = new MutationObserver(() => { for (const child of box.children) sizes.observe(child); read(); });
         changes.observe(box, { childList: true, subtree: true });
-        const wheel = e => this.wheelByRows(e), ended = () => { this.wheelGoal = undefined; };
-        if (!page) { el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('scrollend', ended); }
+        const wheel = e => this.wheelByRows(e);
+        if (!page) el.addEventListener('wheel', wheel, { passive: false });
         this.unwatch = () => {
             source.removeEventListener('scroll', read); removeEventListener('resize', read); sizes.disconnect(); changes.disconnect();
-            el.removeEventListener('wheel', wheel); el.removeEventListener('scrollend', ended); this.watched = null;
+            el.removeEventListener('wheel', wheel); this.glide = null; this.watched = null;
         };
         read();
     }
     /**
-     * In a box holding a list, a turn of the wheel moves it by whole rows, smoothly: as many as the
-     * browser's own turn is long, one at least, so from a row's edge it ends on a row's edge. Only
-     * the distance is set: a box the bar or a key left between two rows moves on from there. Turns
-     * in quick succession add up. A touchpad, Ctrl (zoom) and Shift (sideways) are the browser's.
+     * In a box holding a list, a turn of the wheel moves it on to a row's edge, gliding: as many
+     * rows' edges on as the browser's own turn is long (one at least), the edges where the rows
+     * stand, so a zoomed page does not drift. From between two rows (where the bar or a key may
+     * leave it) the first edge is the next one. Turns in quick succession move the one goal on. A
+     * touchpad, Ctrl (zoom) and Shift (sideways) are the browser's; a box already at its end and not
+     * gliding lets the turn go on to what is around it.
      */
     wheelByRows(e) {
         const el = this.watched;
-        const row = el.querySelector(':scope > :is(hk-picks, .hk-list) .hk-row:not([hidden])');
-        if (!row || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const list = el.querySelector(':scope > :is(hk-picks, .hk-list)');
+        const rows = list ? [...list.querySelectorAll('.hk-row')].filter(r => r.offsetParent !== null) : [];
+        if (!rows.length || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
         if (Math.abs(px) < wheelTurn) return;
-        const h = row.getBoundingClientRect().height, rows = Math.max(1, Math.round(Math.abs(px) / h));
-        const from = this.wheelGoal ?? el.scrollTop;
-        const goal = Math.min(el.scrollHeight - el.clientHeight, Math.max(0, from + Math.sign(px) * rows * h));
-        // At its end, the turn goes on to what is around the box, as the browser's would.
-        if (Math.abs(goal - from) < 0.5) return;
+        const dir = Math.sign(px), max = el.scrollHeight - el.clientHeight;
+        if (!this.glide && (dir > 0 ? el.scrollTop >= max - 0.5 : el.scrollTop <= 0.5)) return;
         e.preventDefault();
-        this.wheelGoal = goal;
-        el.scrollTo({ top: goal, behavior: document.documentElement.dataset.motion === 'off' ? 'instant' : 'smooth' });
+        // Each row's edge as the scroll position that starts it under the head row.
+        const origin = el.getBoundingClientRect().top - el.scrollTop;
+        const head = list.querySelector(':scope > .hk-list-head')?.getBoundingClientRect().height ?? 0;
+        const edges = rows.map(r => r.getBoundingClientRect().top - origin - head);
+        const count = Math.max(1, Math.round(Math.abs(px) / rows[0].getBoundingClientRect().height));
+        const from = this.glide?.goal ?? el.scrollTop;
+        const ahead = dir > 0 ? edges.filter(t => t > from + 0.5) : edges.filter(t => t < from - 0.5).reverse();
+        const goal = Math.min(max, Math.max(0, ahead[count - 1] ?? (dir > 0 ? max : 0)));
+        this.glideTo(goal);
+    }
+    /** The wheel's glide: eases out on to its goal and stops exactly there; a new goal carries it on. */
+    glideTo(goal) {
+        const el = this.watched;
+        if (document.documentElement.dataset.motion === 'off') { this.glide = null; el.scrollTop = goal; return; }
+        if (this.glide) { this.glide.goal = goal; return; }
+        const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--motion-scale')) || 1;
+        const g = this.glide = { goal, pos: el.scrollTop, set: el.scrollTop, last: performance.now(), tau: glideTime * scale };
+        const frame = now => {
+            if (this.glide !== g) return;
+            // Something else moved the box (the bar, a key): the glide gives way.
+            if (Math.abs(el.scrollTop - g.set) > 1.5) { this.glide = null; return; }
+            const dt = Math.min(0.05, (now - g.last) / 1000);
+            g.last = now;
+            // Eases out, but never slower than glideFloor, so the last pixels do not creep.
+            const left = g.goal - g.pos, step = Math.max(Math.abs(left) * (1 - Math.exp(-dt / g.tau)), glideFloor * dt / g.tau * glideTime);
+            g.pos += Math.sign(left) * Math.min(Math.abs(left), step);
+            if (Math.abs(g.goal - g.pos) < 0.5) { el.scrollTop = g.goal; this.glide = null; return; }
+            el.scrollTop = g.pos;
+            g.set = el.scrollTop;
+            requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
     }
     measure() {
         const el = this.scroller, span = Math.max(1, el.scrollHeight - el.clientHeight);
