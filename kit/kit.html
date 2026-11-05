@@ -52,6 +52,12 @@
     .kp-pick button { border: 0; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 10px; }
     .kp-pick button[aria-checked="true"] { background: var(--surface-high); color: var(--text); }
 
+    .kp-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-3); }
+    .kp-control { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+    .kp-control > h3 { font-size: var(--type-secondary); font-weight: var(--weight-strong); color: var(--text-muted); }
+    .kp-control > .hk-note { margin: 0; }
+    .kp-said { margin: var(--space-3) 0 0; min-height: 1.45em; }
+
     .kp-icons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
     .kp-icons > div > span { display: grid; }
@@ -111,6 +117,73 @@
         <button class="kp-bare kp-motion-track" id="motion-track" aria-label="Move"><span class="kp-motion-dot"></span></button>
     </section>
 
+    <section class="kp-section" id="controls">
+        <h2>Controls</h2>
+        <p>Numbered as in INTERFACE.md, <i>Which control for what</i>. Every one is live; the line under each says what it just did.</p>
+        <div class="kp-controls">
+            <div class="kp-control"><h3>1 · Tick boxes</h3>
+                <div class="kp-row">
+                    <button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                    <button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                    <button class="hk-check" role="checkbox" aria-checked="mixed" aria-label="Pick all"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                    <span class="hk-note">off · on · some</span>
+                </div></div>
+            <div class="kp-control"><h3>2 · A switch</h3>
+                <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span>
+                    <hk-reset for="s-caught"></hk-reset><hk-switch id="s-caught" label="Only series I'm caught up on" default="off" checked data-say></hk-switch></div></div>
+            <div class="kp-control"><h3>3 · A row of pills</h3>
+                <div class="hk-setting-row"><span class="hk-setting-label">Reader</span>
+                    <hk-reset for="s-day"></hk-reset><hk-segmented id="s-day" value="auto" default="auto" data-say><button data-value="day">Day</button><button data-value="night">Night</button><button data-value="auto">Auto</button></hk-segmented></div></div>
+            <div class="kp-control"><h3>4 · A cycle button</h3>
+                <div class="hk-setting-row"><span class="hk-setting-label">Push to talk</span>
+                    <hk-reset for="s-key"></hk-reset><hk-cycle id="s-key" modes="Hold|Toggle" value="Hold" default="Hold" label="Push to talk" data-say></hk-cycle></div>
+                <div class="hk-setting-row"><span class="hk-setting-label">Settings shown</span>
+                    <hk-cycle modes="Simple|Expert" value="Simple" data-say></hk-cycle></div>
+                <p class="hk-note">The second has no default worth returning to, so no arrow.</p></div>
+            <div class="kp-control"><h3>5 · Chips</h3>
+                <div class="hk-setting-row" style="align-items: start"><hk-chips id="s-notify" default="reading" data-say style="flex: 1"><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button>
+                    <button data-value="paused">Paused</button><button data-value="completed" aria-pressed="true">Completed</button><button data-value="dropped">Dropped</button></hk-chips>
+                    <hk-reset for="s-notify"></hk-reset></div>
+                <p class="hk-note">Notify for these statuses; the default is Reading alone.</p></div>
+            <div class="kp-control"><h3>7 · Buttons with words</h3>
+                <div class="kp-row"><button class="hk-button primary">Download 5 chapters</button><button class="hk-button">Mark read</button>
+                    <button class="hk-button quiet">See all</button><button class="hk-button danger"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
+                    <button class="hk-button" aria-disabled="true" data-tip="Nothing is picked">Move</button></div>
+                <p class="hk-note">One filled accent button on a screen. The greyed one says why under the pointer.</p></div>
+            <div class="kp-control"><h3>8 · Icon buttons, with tooltips</h3>
+                <div class="kp-row"><button class="hk-icon-button" aria-label="Edit"><svg class="hk-icon" data-icon="edit"></svg></button>
+                    <button class="hk-icon-button" aria-label="Download"><svg class="hk-icon" data-icon="download"></svg></button>
+                    <button class="hk-icon-button" aria-label="Filter" aria-pressed="true"><svg class="hk-icon" data-icon="filter"></svg></button>
+                    <button class="hk-icon-button danger" aria-label="Delete"><svg class="hk-icon" data-icon="delete"></svg></button>
+                    <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button>
+                    <button class="hk-icon-button" aria-label="Sync" aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg></button></div></div>
+            <div class="kp-control"><h3>9 · Links</h3>
+                <div class="kp-row"><a class="hk-link" href="#controls">Settings › Accounts</a><a class="hk-link" href="https://lucide.dev" target="_blank" rel="noopener">lucide.dev<svg class="hk-icon" data-icon="leaves-app"></svg></a></div></div>
+            <div class="kp-control"><h3>10 · A slider</h3>
+                <hk-slider min="50" max="200" step="10" value="120" default="100" unit="%" label="Text size" data-say></hk-slider>
+                <p class="hk-note">Click the value to type one: 137 stays 137, 900 becomes 200. The arrow before the value resets to 100%.</p></div>
+            <div class="kp-control"><h3>11 · Answer lines</h3>
+                <div class="hk-answers" role="radiogroup" id="answers">
+                    <button class="hk-answer" role="radio" aria-checked="true">Keep the one on this device<span class="hk-note">read to 56</span></button>
+                    <button class="hk-answer" role="radio" aria-checked="false">Keep the one on AniList<span class="hk-note">read to 61</span></button>
+                </div></div>
+            <div class="kp-control"><h3>12 · A field</h3>
+                <hk-field id="folder-field" default="Midnight Blue"><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"><hk-reset for="folder-field"></hk-reset><button class="hk-button" data-confirm>Rename</button></div></hk-field>
+                <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
+            <div class="kp-control"><h3>The search field</h3>
+                <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"></label>
+                <p class="hk-note">Esc empties it.</p></div>
+            <div class="kp-control"><h3>Progress</h3>
+                <div class="kp-row" style="flex-wrap:nowrap"><span class="hk-progress"><span style="--value:.42"></span></span><span class="hk-secondary hk-figures">42%</span></div>
+                <div class="kp-row" style="flex-wrap:nowrap; margin-top: var(--space-3)"><span class="hk-progress halted"><span style="--value:.7"></span></span><span class="hk-note" style="color:var(--warn)">Stopped: the disk is full</span></div>
+                <div class="kp-row" style="margin-top: var(--space-3)"><hk-ring value="0.65"></hk-ring><hk-ring value="0.3" halted></hk-ring><span class="hk-rank" style="--value:.5; width: 120px"></span><span class="hk-note">ring · halted · ranked bar</span></div></div>
+            <div class="kp-control"><h3>A colour</h3>
+                <div class="hk-setting-row" style="align-items: start"><hk-color id="s-accent" label="Accent" value="#6e9be8" default="#6e9be8" data-say style="flex: 1"></hk-color><hk-reset for="s-accent"></hk-reset></div>
+                <p class="hk-note">Drag in the square: the arrow brings back the shipped accent.</p></div>
+        </div>
+        <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
+    </section>
+
     <section class="kp-section" id="icons">
         <h2>Icons</h2>
         <p>Lucide, stroke 1.8, one meaning each. The name is the meaning; the small line is Lucide's own name.</p>
@@ -121,6 +194,25 @@
 <script type="module">
     import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, setMotion } from './web/theme.js';
     import { iconNames, iconSvg, lucideNames } from './web/icons.js';
+    import './web/controls.js';
+    import './web/tooltip.js';
+
+    // Icons named in the markup by meaning.
+    for (const s of document.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);
+    for (const s of document.querySelectorAll('svg.hk-tick')) s.outerHTML = iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"');
+    for (const s of document.querySelectorAll('svg.hk-some')) s.outerHTML = iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"');
+
+    // What each live control just said.
+    const said = document.getElementById('said');
+    for (const type of ['change', 'confirm', 'leave']) document.addEventListener(type, e => {
+        if (e.target.closest?.('[data-say], hk-field')) said.textContent = `${e.target.localName} said ${type}: ${JSON.stringify(e.detail?.value)}`;
+    });
+    // Markup-only parts: the page sets their state, as a framework would.
+    for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
+    const folder = document.getElementById('folder-field');
+    folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');
+    folder.validate(false);
 
     const store = themeStore('house-kit');
     let themes = store.load();

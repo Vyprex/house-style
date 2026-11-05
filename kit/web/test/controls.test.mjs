@@ -1,0 +1,131 @@
+// The web kit's controls on kit.html, in headless Chrome: what each says, that nothing resizes or
+// moves when it is used, the reset arrows, and the alignment check over the whole page.
+// Usage: node kit/web/test/controls.test.mjs. Exit status 1 when any check fails.
+
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, wait } from '../../../checks/browser.mjs';
+import { alignAudit, report } from '../../../checks/align.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const port = 5300 + Math.floor(Math.random() * 400);
+const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
+await wait(500);
+const p = await launch();
+await p.open(`http://localhost:${port}/kit.html`, 1000);
+
+let failures = 0;
+const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
+/** Size and place inside its card, so the page scrolling to it is not taken for movement. */
+const box = sel => p.js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); const r = e.getBoundingClientRect(); const c = e.closest('.kp-control').getBoundingClientRect();
+    return [r.x - c.x, r.y - c.y, r.width, r.height].map(v => Math.round(v * 10) / 10).join(','); })()`);
+const said = () => p.js(`document.getElementById('said').textContent`);
+const attr = (sel, a) => p.js(`document.querySelector(${JSON.stringify(sel)}).getAttribute(${JSON.stringify(a)})`);
+const resetShown = sel => p.js(`!document.querySelector(${JSON.stringify(sel)}).classList.contains('away')`);
+const type = async text => { for (const k of text) await p.key(k); };
+
+// 3. Pills
+const seg = '#s-day';
+const segBox = await box(seg);
+ok(!await resetShown('hk-reset[for="s-day"] button'), 'pills: no reset arrow at the default');
+await p.click(seg + ' [data-value="day"]'); await wait(150);
+ok(await attr(seg + ' [data-value="day"]', 'aria-checked') === 'true' && (await said()).includes('"day"'), 'pills: a click chooses and says change');
+ok(await resetShown('hk-reset[for="s-day"] button'), 'pills: the reset arrow shows off the default');
+await p.key('ArrowRight'); await wait(100);
+ok(await attr(seg, 'value') === 'night', 'pills: an arrow key moves the choice');
+ok(await box(seg) === segBox, 'pills: nothing moves on a pick or with the arrow shown');
+const widths = await p.js(`[...document.querySelectorAll('${seg} button')].map(b => Math.round(b.getBoundingClientRect().width))`);
+ok(new Set(widths).size === 1, 'pills: every pill one width');
+await p.click('hk-reset[for="s-day"] button'); await wait(150);
+ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
+
+// 4. Cycle
+const cyc = '#s-key';
+const cBox = await box(cyc + ' button');
+await p.click(cyc + ' button'); await wait(150);
+ok(await attr(cyc, 'value') === 'Toggle' && (await said()).includes('Toggle'), 'cycle: a press switches the mode');
+ok(await box(cyc + ' button') === cBox, 'cycle: as wide, and in one place, in each mode');
+ok(await resetShown('hk-reset[for="s-key"] button'), 'cycle: the reset arrow shows off the default');
+ok(await p.js(`document.querySelectorAll('.kp-control')[3].querySelectorAll('hk-reset').length`) === 1, 'cycle: no arrow where there is no default');
+
+// 2. Switch
+ok(await resetShown('hk-reset[for="s-caught"] button'), 'switch: on, off its default, shows the arrow');
+await p.click('#s-caught button'); await wait(150);
+ok(await attr('#s-caught button', 'aria-checked') === 'false' && (await said()).includes('false'), 'switch: a press turns it off and says so');
+ok(!await resetShown('hk-reset[for="s-caught"] button'), 'switch: at its default the arrow goes');
+
+// 5. Chips
+const chipBox = await box('#s-notify');
+await p.click('#s-notify [data-value="paused"]'); await wait(150);
+ok((await said()).includes('["reading","paused","completed"]'), 'chips: values in the order shown');
+ok(await box('#s-notify') === chipBox, 'chips: nothing moves on a pick');
+await p.click('hk-reset[for="s-notify"] button'); await wait(150);
+ok(JSON.stringify(await p.js(`document.querySelector('#s-notify').value`)) === '["reading"]', 'chips: the arrow puts the default set back');
+
+// 10. Slider
+const sl = '#controls hk-slider';
+const slBox = await box(sl);
+ok(await resetShown(sl + ' hk-reset button'), 'slider: the arrow shows while the value differs');
+ok(await attr(sl + ' hk-reset button', 'aria-label') === 'Reset to 100%', 'slider: the arrow names the default as the slider writes it');
+await p.click(sl + ' hk-reset button'); await wait(150);
+ok(await attr(sl, 'value') === '100' && !await resetShown(sl + ' hk-reset button'), 'slider: the arrow sets the default and goes');
+ok(await box(sl) === slBox, 'slider: its place is kept with the arrow away');
+await p.click(sl + ' .hk-slider-value'); await wait(100); await type('137'); await p.key('Enter'); await wait(150);
+ok(await attr(sl, 'value') === '137', 'slider: a typed value is not snapped (137)');
+await p.click(sl + ' .hk-slider-value'); await wait(100); await type('900'); await p.key('Enter'); await wait(150);
+ok(await attr(sl, 'value') === '200', 'slider: a typed value is clamped (900 to 200)');
+await p.click(sl + ' .hk-slider-value'); await wait(100); await type('60'); await p.key('Escape'); await wait(150);
+ok(await attr(sl, 'value') === '200' && await p.js(`document.querySelector('${sl} .hk-slider-value').value`) === '200%', 'slider: Esc keeps the old value');
+
+// 12. Field
+const fd = '#folder-field';
+const fBox = await box(fd);
+ok(await attr(fd + ' [data-confirm]', 'aria-disabled') === null, 'field: a right value leaves Rename on');
+ok(await resetShown(fd + ' hk-reset button'), 'field: off its default it shows the arrow');
+await p.click(fd + ' input'); await wait(50);
+await p.js(`document.querySelector('${fd} input').select()`); await p.key('Backspace'); await wait(100);
+ok(await p.js(`document.querySelector('${fd} .hk-field-error').textContent`) === 'A preset needs a name' && await attr(fd + ' [data-confirm]', 'aria-disabled') === 'true', 'field: an empty name says why and greys Rename');
+ok(await box(fd) === fBox, 'field: the reason has its room kept');
+await p.key('Enter'); await wait(100);
+ok(!(await said()).includes('confirm'), 'field: Enter on a wrong value confirms nothing');
+await p.click(fd + ' [data-confirm]'); await wait(100);
+ok(!(await said()).includes('confirm'), 'field: the greyed button does nothing');
+await p.click(fd + ' input'); await wait(50); await type('Ocean'); await p.key('Enter'); await wait(100);
+ok((await said()).includes('confirm: "Ocean"'), 'field: Enter on a right value confirms');
+await p.click(fd + ' hk-reset button'); await wait(100);
+ok(await p.js(`document.querySelector('${fd} input').value`) === 'Midnight Blue' && (await said()).includes('confirm: "Midnight Blue"'), 'field: the arrow puts the default back');
+
+// Greyed actions and tooltips
+await p.click('#controls .hk-button[aria-disabled="true"]'); await wait(100);
+const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');
+await p.mouse('mouseMoved', editAt.x, editAt.y, 'none'); await wait(700);
+const tip = await p.js(`(() => { const t = document.querySelector('.hk-tooltip.shown'); if (!t) return null; return { text: t.textContent, below: t.getBoundingClientRect().top > ${editAt.y} }; })()`);
+ok(tip?.text === 'Edit' && tip.below, 'tooltip: an icon button names itself, below it');
+const greyAt = await p.centre('#controls .hk-button[aria-disabled="true"]');
+await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await wait(700);
+ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'Nothing is picked', 'tooltip: a greyed action says why');
+
+// Search
+await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
+ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '', 'search: Esc empties it');
+
+// Colour
+await p.centre('#s-accent .hk-color-square');
+const sq = await p.js(`(() => { const r = document.querySelector('#s-accent .hk-color-square').getBoundingClientRect(); return { x: r.x + r.width * 0.9, y: r.y + r.height * 0.1 }; })()`);
+await p.clickAt(sq.x, sq.y); await wait(150);
+const col = await attr('#s-accent', 'value');
+ok(/^#[0-9a-f]{6}$/.test(col) && col !== '#6e9be8' && (await said()).includes(col), 'colour: a press on the square picks a colour');
+ok(await resetShown('hk-reset[for="s-accent"] button'), 'colour: off its default it shows the arrow');
+await p.click('hk-reset[for="s-accent"] button'); await wait(150);
+ok(await attr('#s-accent', 'value') === '#6e9be8' && await p.js(`document.querySelector('#s-accent input').value`) === '#6e9be8', 'colour: the arrow brings the default back, hex and all');
+
+// Alignment over the whole page
+const a = await p.js(alignAudit);
+ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
+ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+
+await p.close();
+server.kill();
+console.log(failures ? `${failures} failed` : 'all passed');
+process.exit(failures ? 1 : 0);

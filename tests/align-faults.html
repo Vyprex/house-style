@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Planted alignment faults</title>
+<!-- tests/tooling.sh runs checks/align.mjs on this page: the three .fault rows must be reported,
+     the three .fine rows must not. -->
+<style>
+    body { font: 14px/1.45 'Segoe UI', system-ui, sans-serif; margin: 20px; }
+    .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+    .knob { display: inline-block; width: 40px; height: 24px; border: 0; padding: 0; background: #888; border-radius: 12px; }
+    .rail { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 80px; margin: 12px 0; }
+    .icon { width: 20px; height: 20px; background: #888; }
+</style>
+<!-- fault 1: the switch inside an inline wrapper sits on the line's baseline, not the row's middle -->
+<div class="row fault"><span><button class="knob" aria-label="On"></button></span><span>Only series I follow</span></div>
+<!-- fault 2: a rail label 3 px off its icon's axis -->
+<div class="rail fault"><span class="icon"></span><span style="position: relative; left: 3px">Home</span></div>
+<!-- fault 3: a heading and a note centred on each other, so their baselines differ -->
+<div class="row fault"><b style="font-size: 26px">Library</b><span style="font-size: 12px">1,250 series</span></div>
+
+<!-- fine 1: the switch in a flex wrapper -->
+<div class="row fine"><span style="display: inline-flex"><button class="knob" aria-label="On"></button></span><span>Only series I follow</span></div>
+<!-- fine 2: a rail label on its icon's axis -->
+<div class="rail fine"><span class="icon"></span><span>Home</span></div>
+<!-- fine 3: a heading and a note on one baseline -->
+<div class="row fine" style="align-items: baseline"><b style="font-size: 26px">Library</b><span style="font-size: 12px">1,250 series</span></div>

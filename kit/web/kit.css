@@ -105,3 +105,211 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-figure { font: var(--weight-title) var(--type-figure)/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .hk-card { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); }
+
+/* === 2. Controls ============================================================================
+   A control's state is in its ARIA attributes (aria-checked, aria-pressed, aria-disabled), and
+   the styles read only those: a framework sets them itself, plain JavaScript through the hk-*
+   elements of controls.js. A chosen option is marked by colour and a faint shadow of its own
+   text, never a bolder face, which is wider and moves what is beside it. */
+
+.hk-button, .hk-icon-button, .hk-segmented > button, .hk-chip, .hk-answer, .hk-switch, .hk-check {
+    transition: background var(--motion) var(--ease), color var(--motion) var(--ease), border-color var(--motion) var(--ease), opacity var(--motion);
+}
+/* Greyed, never hidden: aria-disabled keeps it focusable and its tooltip says why (tooltip.js). */
+:is(.hk-button, .hk-icon-button, .hk-chip, .hk-answer, .hk-switch, .hk-check, .hk-segmented > button):is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.38; cursor: default;
+}
+
+/* 7. A button with words, for an action. One filled accent button on a screen: .primary. */
+.hk-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none;
+    height: var(--control-height); padding: 0 var(--space-4);
+    border: 0; border-radius: var(--radius);
+    background: var(--surface-high); color: var(--text); white-space: nowrap;
+}
+.hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); }
+.hk-button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong); }
+.hk-button.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 88%, rgb(var(--ink))); }
+.hk-button.quiet { background: transparent; color: var(--accent); }
+.hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--accent-soft); }
+.hk-button.danger { color: var(--danger); }
+.hk-button.danger.primary { background: var(--danger); color: var(--on-accent); }
+.hk-button .hk-icon { width: 18px; height: 18px; }
+
+/* 8. An icon button, for a frequent action on a row; its aria-label is its tooltip. */
+.hk-icon-button {
+    display: inline-grid; place-items: center; flex: none;
+    width: var(--control-height); height: var(--control-height); padding: 0;
+    border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted);
+}
+.hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
+.hk-icon-button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.hk-icon-button.small { width: var(--icon-button-small); height: var(--icon-button-small); border-radius: var(--radius-small); }
+.hk-icon-button.small .hk-icon { width: 18px; height: 18px; }
+.hk-icon-button.danger:not(:disabled, [aria-disabled="true"]):hover { color: var(--danger); }
+
+/* 9. A link goes somewhere; one that leaves the app has the leaves-app sign after it. */
+.hk-link { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); }
+.hk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hk-link .hk-icon { width: 14px; height: 14px; }
+
+/* 3. A row of pills: one of two to four short choices, all in sight. Every pill one width. */
+.hk-segmented {
+    display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px;
+    border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline);
+}
+.hk-segmented > button {
+    height: 32px; padding: 0 var(--space-3); min-width: 0;
+    border: 0; border-radius: 9px; background: transparent; color: var(--text-muted); white-space: nowrap;
+}
+.hk-segmented > button:hover { color: var(--text); }
+.hk-segmented > button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+
+/* 4. A cycle button: names the mode on, with the swap sign; a press switches. As wide as its longest mode. */
+.hk-cycle .hk-icon { color: var(--text-muted); }
+
+/* 5. Chips: any number of a set. A chosen one is coloured, never wider. */
+.hk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hk-chip {
+    display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-3);
+    border-radius: var(--radius-pill); border: 1px solid var(--hairline-strong); background: transparent; color: var(--text-muted);
+}
+.hk-chip:not(:disabled, [aria-disabled="true"]):hover { color: var(--text); background: var(--hover); }
+.hk-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.hk-chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+
+/* A custom element is inline unless told otherwise: on a line of text, what it holds would sit on
+   that line's baseline instead of on the middle of the row it stands in. */
+hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex: none; vertical-align: middle; }
+
+/* 2. A switch: a setting on or off, applying at once. */
+.hk-switch {
+    position: relative; width: 40px; height: 24px; flex: none; padding: 0;
+    border: 0; border-radius: var(--radius-pill); background: var(--surface-variant);
+}
+.hk-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+    transition: transform var(--motion) var(--ease);
+}
+.hk-switch[aria-checked="true"] { background: var(--accent); }
+.hk-switch[aria-checked="true"]::after { transform: translateX(16px); background: var(--on-accent); }
+
+/* 1. A tick box: picking several rows, or several of a set in one answer. */
+.hk-check {
+    display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; flex: none;
+    border: 1.5px solid var(--outline); border-radius: 6px; background: transparent; color: var(--on-accent);
+}
+.hk-check:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--text); }
+.hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { border-color: var(--accent); background: var(--accent); }
+.hk-check .hk-icon { width: 14px; height: 14px; stroke-width: 3; }
+.hk-check:not([aria-checked="true"]) .hk-tick, .hk-check:not([aria-checked="mixed"]) .hk-some { display: none; }
+
+/* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way. */
+hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+hk-slider input[type="range"] { flex: 1; min-width: 80px; height: 24px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+hk-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px; border-radius: var(--radius-pill);
+    background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--surface-variant) var(--fill, 0%));
+}
+hk-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+    background: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); transition: transform var(--motion-quick);
+}
+hk-slider input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+hk-slider input[type="range"]::-moz-range-track { height: 4px; border-radius: var(--radius-pill); background: var(--surface-variant); }
+hk-slider input[type="range"]::-moz-range-progress { height: 4px; border-radius: var(--radius-pill); background: var(--accent); }
+hk-slider input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); }
+hk-slider .hk-slider-value {
+    flex: none; width: var(--value-width, 64px); height: 28px; padding: 0 var(--space-2); text-align: right;
+    border: 1px solid transparent; border-radius: var(--radius-small); background: transparent; outline: 0;
+    color: var(--text-muted); font-size: var(--type-secondary); font-variant-numeric: tabular-nums; cursor: text;
+}
+hk-slider .hk-slider-value:hover { border-color: var(--hairline-strong); }
+hk-slider .hk-slider-value:focus { border-color: var(--accent); background: var(--surface-high); color: var(--text); }
+/* The reset arrow (hk-reset): away, it keeps its place. */
+.hk-reset.away { visibility: hidden; }
+
+/* A setting's row: its label (and at most one grey line) at the start, its reset arrow and control at the end. */
+.hk-setting-row { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; }
+.hk-setting-row > .hk-setting-label { flex: 1; min-width: 0; display: grid; gap: 2px; }
+
+/* 11. Answer lines: one answer of a question, full width, one height. */
+.hk-answers { display: grid; gap: var(--space-2); }
+.hk-answer {
+    display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 52px; padding: 0 var(--space-4); text-align: left;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text);
+}
+.hk-answer:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface); }
+.hk-answer[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.hk-answer .hk-note { margin-left: auto; }
+
+/* 12. A field: Enter confirms, Esc leaves; a wrong value says why on its own line, whose room is kept. */
+hk-field { display: grid; gap: 6px; min-width: 0; }
+hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
+.hk-field-row { display: flex; gap: var(--space-2); align-items: center; }
+.hk-input, hk-field input {
+    flex: 1; min-width: 0; height: var(--control-height); padding: 0 var(--space-3);
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0;
+}
+:is(.hk-input, hk-field input):hover { border-color: var(--outline); }
+:is(.hk-input, hk-field input):focus { border-color: var(--accent); background: var(--surface); }
+hk-field[aria-invalid="true"] input { border-color: var(--danger); }
+.hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); }
+::placeholder { color: var(--text-faint); }
+
+/* The search field: the icon inside, Esc empties it. */
+.hk-search { position: relative; display: flex; align-items: center; min-width: 0; }
+.hk-search > .hk-icon { position: absolute; left: var(--space-3); width: 16px; height: 16px; color: var(--text-muted); pointer-events: none; }
+.hk-search > input { flex: 1; min-width: 0; height: var(--control-height); padding: 0 var(--space-3) 0 36px;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0; }
+.hk-search > input:focus { border-color: var(--accent); background: var(--surface); }
+.hk-search > input::-webkit-search-cancel-button { display: none; }
+
+/* Progress: how far along, a bar with no mark at its end; a ranked bar is a length, nothing behind it. */
+.hk-progress { display: block; flex: 1; min-width: 40px; height: 4px; overflow: hidden; border-radius: 2px; background: var(--hairline-strong); }
+.hk-progress > span { display: block; height: 100%; width: calc(var(--value, 0) * 100%); border-radius: 2px; background: var(--accent); transition: width var(--motion-slow) linear; }
+.hk-progress.halted > span { background: var(--warn); }
+.hk-rank { display: block; height: 6px; width: calc(var(--value, 0) * 100%); border-radius: 3px; background: var(--accent); }
+hk-ring { display: inline-grid; width: var(--control-height); height: var(--control-height); }
+hk-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+hk-ring circle { fill: none; stroke-width: 2.2; }
+hk-ring .hk-ring-track { stroke: var(--hairline-strong); }
+hk-ring .hk-ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray var(--motion-slow) linear; }
+hk-ring[halted] .hk-ring-fill { stroke: var(--warn); }
+
+/* A label as wide as the longest value it can show: every value in one place, only the current one seen. */
+hk-fit { display: inline-grid; text-align: inherit; }
+hk-fit > span { grid-area: 1 / 1; white-space: nowrap; }
+hk-fit > span:not(.hk-fit-shown) { visibility: hidden; }
+
+/* The tooltip: one for the whole page (tooltip.js), on hover after a moment and on keyboard focus. */
+.hk-tooltip {
+    position: fixed; z-index: 1000; max-width: 280px; padding: 6px 10px; pointer-events: none;
+    border-radius: var(--radius-small); background: var(--surface-variant); color: var(--text);
+    font-size: var(--type-small); line-height: 1.35; box-shadow: var(--shadow);
+    opacity: 0; transition: opacity var(--motion-quick);
+}
+.hk-tooltip.shown { opacity: 1; }
+
+/* A colour picked by eye or typed (hk-color). */
+hk-color { display: flex; flex-direction: column; gap: 10px; }
+/* The swatch, label and hex on one middle; the hex's reason on its own line under all three. */
+.hk-color-head { display: grid; grid-template-columns: 30px 1fr 110px; align-items: center; column-gap: var(--space-3); row-gap: 4px; }
+.hk-color-head hk-field, .hk-color-head .hk-field-row { display: contents; }
+.hk-color-head .hk-field-error { grid-column: 1 / -1; text-align: right; }
+.hk-color-swatch { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--outline); }
+.hk-color-label { font-weight: var(--weight-strong); }
+hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums; }
+.hk-color-square {
+    position: relative; height: 140px; border-radius: var(--radius-small); cursor: crosshair; touch-action: none;
+    background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--hue));
+}
+.hk-color-hues {
+    position: relative; height: 22px; border-radius: 11px; cursor: pointer; touch-action: none;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.hk-color-marker {
+    position: absolute; width: 16px; height: 16px; transform: translate(-50%, -50%); pointer-events: none;
+    border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px rgb(0 0 0 / 0.4);
+}

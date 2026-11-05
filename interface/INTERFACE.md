@@ -90,8 +90,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
-   clamped to the range but not snapped; a reset arrow appears beside it while the value differs
-   from its default, in a place kept for it either way.
+   clamped to the range but not snapped; its reset arrow stands before the value (*A setting off
+   its default*).
 11. **Answer lines**, full width and one height, for choosing one answer of a question.
 12. **A field** for typing: Enter confirms, Esc (or Back) leaves; a wrong value says why on its
     own line, and its button stays greyed until the value is right.
@@ -131,8 +131,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
   absent keeps its place or is greyed; a line that can show an error keeps its room; new things
   appear only below what was touched, never above it.
 - **Nothing unfolds inside a list;** a row's details open on their own screen, sheet or panel.
-- Things side by side share one middle; the rows of one list are one height, its columns one
-  width; every list's tick boxes stand at the same distance from its edge.
+- **Things side by side share one middle, and a text is placed by its letters:** the middle of a
+  text is the middle of its capital letters, never of its line box, so a label beside a switch,
+  an icon or a button sits on that thing's middle. Two texts of different sizes side by side share
+  their baseline instead. A text over or under the thing it labels, centred on it (a rail's label
+  under its icon), shares its axis. The house alignment check measures all three on every screen.
+- The rows of one list are one height, its columns one width; every list's tick boxes stand at
+  the same distance from its edge.
 - A panel or menu opens where there is room, upwards near the bottom, never off the screen.
 - Bars across a screen are decided on arriving at it, never while it is looked at.
 
@@ -153,6 +158,12 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 - **A setting** applies at once; there is no Save. Its row in the settings list says what it
   currently holds, never what the screen is for. Every setting the app has lives in Settings;
   anywhere else holds at most a shortcut to it.
+- **A setting off its default has the reset arrow.** Whatever control holds it — a switch, pills,
+  a cycle button, chips, a slider, a field, a colour — the arrow stands just before the control
+  (for a slider, before its value) while what it holds differs from the default, and puts that
+  one setting back; its place is kept while it is away, so nothing beside it moves. A setting
+  with no default worth returning to (a name the owner gave, a mode with no usual side) has no
+  arrow.
 - **A change** applies at once and its message offers **Undo**: one line, *what: what
   happened*, a long name cut at 40 characters.
 - **Ask first** only where Undo cannot reach: several removed at once, or anything outside the

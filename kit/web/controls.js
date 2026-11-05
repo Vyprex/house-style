@@ -1,0 +1,433 @@
+// The controls that need behaviour, as custom elements without a shadow DOM: kit.css styles what
+// they hold like any markup. Each keeps the ARIA state the styles read in step with its value and
+// says `change` (detail: { value }) when the owner changes it — never when a script sets it.
+// Parts that are markup only (buttons, chips' look, tick boxes, links, answer lines) need none of
+// this: a framework writes their classes and ARIA attributes itself (kit.html shows each).
+
+import { iconSvg } from './icons.js';
+import { parseHex, toHex } from './theme.js';
+
+const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
+const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
+const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/**
+ * A control with a `default` attribute answers its reset arrow (hk-reset): atDefault() is true or
+ * false, or null with no default; resetToDefault() puts the default back and says so as the owner's
+ * change would; defaultLabel() is the default as the control writes it.
+ */
+function resettable(cls, { same = (el, d) => String(el.value) === d, apply, label = (el, d) => d }) {
+    cls.prototype.atDefault = function () { const d = this.getAttribute('default'); return d === null ? null : same(this, d); };
+    cls.prototype.resetToDefault = function () { const d = this.getAttribute('default'); if (d !== null && !this.atDefault()) apply(this, d); };
+    cls.prototype.defaultLabel = function () { const d = this.getAttribute('default'); return d === null ? '' : label(this, d); };
+}
+
+// --- Greyed actions ---------------------------------------------------------------------------
+// An action that would do nothing now is aria-disabled, not disabled: it stays focusable and
+// its tooltip can say why (data-tip), and a click on it reaches nothing.
+document.addEventListener('click', e => {
+    if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
+// --- The search field: Esc empties it, and is spent there -------------------------------------
+document.addEventListener('keydown', e => {
+    const input = e.target;
+    if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || !input.value) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    e.stopPropagation();
+}, true);
+
+/**
+ * <hk-segmented value="day"><button data-value="day">Day</button>…</hk-segmented>: one of two to
+ * four, every pill one width. Arrow keys move the choice, as in any radio group.
+ */
+class HkSegmented extends HTMLElement {
+    static observedAttributes = ['value'];
+    connectedCallback() {
+        this.classList.add('hk-segmented');
+        this.setAttribute('role', 'radiogroup');
+        if (this.wired) return;
+        this.wired = true;
+        this.addEventListener('click', e => {
+            const b = e.target.closest('button[data-value]');
+            if (b && this.contains(b) && b.dataset.value !== this.value) { this.value = b.dataset.value; say(this, 'change', this.value); }
+        });
+        this.addEventListener('keydown', e => {
+            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+            if (!step) return;
+            const all = [...this.querySelectorAll('button[data-value]')].filter(b => !b.disabled && b.getAttribute('aria-disabled') !== 'true');
+            const next = all[(all.findIndex(b => b.dataset.value === this.value) + step + all.length) % all.length];
+            if (!next) return;
+            e.preventDefault();
+            this.value = next.dataset.value;
+            next.focus();
+            say(this, 'change', this.value);
+        });
+        this.sync();
+    }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', v); }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        for (const b of this.querySelectorAll('button[data-value]')) {
+            const on = b.dataset.value === this.value;
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', String(on));
+            b.tabIndex = on ? 0 : -1;
+        }
+    }
+}
+resettable(HkSegmented, {
+    apply: (el, d) => { el.value = d; say(el, 'change', d); },
+    label: (el, d) => el.querySelector(`button[data-value="${CSS.escape(d)}"]`)?.textContent.trim() ?? d,
+});
+define('hk-segmented', HkSegmented);
+
+/** <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number at once. */
+class HkChips extends HTMLElement {
+    connectedCallback() {
+        this.classList.add('hk-chips');
+        if (this.wired) return;
+        this.wired = true;
+        for (const b of this.querySelectorAll('button[data-value]')) { b.classList.add('hk-chip'); if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); }
+        this.addEventListener('click', e => {
+            const b = e.target.closest('button[data-value]');
+            if (!b || !this.contains(b)) return;
+            b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+            say(this, 'change', this.value);
+        });
+    }
+    /** The values chosen, in the order shown. */
+    get value() { return [...this.querySelectorAll('button[data-value][aria-pressed="true"]')].map(b => b.dataset.value); }
+    set value(list) { for (const b of this.querySelectorAll('button[data-value]')) b.setAttribute('aria-pressed', String(list.includes(b.dataset.value))); }
+}
+/** A default of chips is the values chosen, joined by |; an empty default is none chosen. */
+const chipList = d => d.split('|').filter(Boolean);
+resettable(HkChips, {
+    same: (el, d) => [...el.value].sort().join('|') === chipList(d).sort().join('|'),
+    apply: (el, d) => { el.value = chipList(d); say(el, 'change', el.value); },
+    label: (el, d) => chipList(d).map(v => el.querySelector(`button[data-value="${CSS.escape(v)}"]`)?.textContent.trim() ?? v).join(', ') || 'none',
+});
+define('hk-chips', HkChips);
+
+/** <hk-switch label="Only series I follow" checked>: a setting on or off; the label is for a screen reader. */
+class HkSwitch extends HTMLElement {
+    static observedAttributes = ['checked', 'label', 'disabled'];
+    connectedCallback() {
+        if (!this.button) {
+            this.button = document.createElement('button');
+            this.button.className = 'hk-switch';
+            this.button.setAttribute('role', 'switch');
+            this.button.addEventListener('click', () => { this.checked = !this.checked; say(this, 'change', this.checked); });
+            this.append(this.button);
+        }
+        this.sync();
+    }
+    get checked() { return this.hasAttribute('checked'); }
+    set checked(v) { this.toggleAttribute('checked', Boolean(v)); }
+    /** On or off, as default="on" or "off" names it. */
+    get value() { return this.checked ? 'on' : 'off'; }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.button) return;
+        this.button.setAttribute('aria-checked', String(this.checked));
+        this.button.setAttribute('aria-label', this.getAttribute('label') ?? '');
+        if (this.hasAttribute('disabled')) this.button.setAttribute('aria-disabled', 'true'); else this.button.removeAttribute('aria-disabled');
+    }
+}
+resettable(HkSwitch, { apply: (el, d) => { el.checked = d === 'on'; say(el, 'change', el.checked); } });
+define('hk-switch', HkSwitch);
+
+/** <hk-fit values="Hold|Toggle" value="Hold">: a label as wide as the longest of its values. */
+class HkFit extends HTMLElement {
+    static observedAttributes = ['values', 'value'];
+    attributeChangedCallback() {
+        const all = (this.getAttribute('values') ?? '').split('|');
+        const shown = this.getAttribute('value') ?? all[0];
+        if (!all.includes(shown)) all.push(shown);
+        this.innerHTML = all.map(v => `<span${v === shown ? ' class="hk-fit-shown"' : ' aria-hidden="true"'}>${escapeHtml(v)}</span>`).join('');
+    }
+}
+define('hk-fit', HkFit);
+
+/**
+ * <hk-cycle modes="Hold|Toggle" value="Hold" label="Key">: one button naming the mode on, with the
+ * swap sign after it; a press moves to the next mode. As wide as its longest mode, so a press never resizes it.
+ */
+class HkCycle extends HTMLElement {
+    static observedAttributes = ['modes', 'value', 'label'];
+    connectedCallback() {
+        if (!this.button) {
+            this.button = document.createElement('button');
+            this.button.className = 'hk-button hk-cycle';
+            this.button.innerHTML = `<hk-fit></hk-fit>${iconSvg('switch-mode')}`;
+            this.button.addEventListener('click', () => {
+                const m = this.modes;
+                this.value = m[(m.indexOf(this.value) + 1) % m.length];
+                say(this, 'change', this.value);
+            });
+            this.append(this.button);
+        }
+        this.sync();
+    }
+    get modes() { return (this.getAttribute('modes') ?? '').split('|'); }
+    get value() { return this.getAttribute('value') ?? this.modes[0]; }
+    set value(v) { this.setAttribute('value', v); }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.button) return;
+        const fit = this.button.querySelector('hk-fit');
+        fit.setAttribute('values', this.modes.join('|'));
+        fit.setAttribute('value', this.value);
+        const label = this.getAttribute('label');
+        this.button.setAttribute('aria-label', (label ? label + ': ' : '') + this.value + ', press to switch');
+    }
+}
+resettable(HkCycle, { apply: (el, d) => { el.value = d; say(el, 'change', d); } });
+define('hk-cycle', HkCycle);
+
+/**
+ * <hk-slider min="0" max="100" step="5" value="40" default="50" unit="%" label="Brightness">: a number
+ * on a range, its value beside it. A click on the value types it, clamped to the range but not
+ * snapped to the step; Enter or leaving it applies, Esc keeps the old value. Its reset arrow
+ * (hk-reset) stands before the value and shows while what the value shows differs from what
+ * `default` would show, so a fraction too small to see never lights it. `input` while it is dragged,
+ * `change` once it is let go or typed. `format` (a property) writes the value; by default it has
+ * the step's decimals and the unit.
+ */
+class HkSlider extends HTMLElement {
+    static observedAttributes = ['min', 'max', 'step', 'value', 'default', 'unit', 'label'];
+    connectedCallback() {
+        if (!this.range) {
+            this.innerHTML = `<input type="range"><hk-reset></hk-reset><input class="hk-slider-value" inputmode="decimal" spellcheck="false">`;
+            [this.range, this.reset, this.box] = this.children;
+            this.reset.target = this;
+            this.range.addEventListener('input', e => { e.stopPropagation(); this.set(+this.range.value); say(this, 'input', this.value); });
+            this.range.addEventListener('change', e => { e.stopPropagation(); say(this, 'change', this.value); });
+            this.box.addEventListener('focus', () => this.box.select());
+            this.box.addEventListener('input', e => e.stopPropagation());
+            this.box.addEventListener('change', e => e.stopPropagation());
+            this.box.addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); this.typed(); this.box.blur(); }
+                // The old value back in the box first: leaving it applies what the box holds.
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.box.value = this.show(this.value); this.box.blur(); }
+            });
+            this.box.addEventListener('blur', () => this.typed());
+        }
+        this.sync();
+    }
+    num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+    get min() { return this.num('min', 0); }
+    get max() { return this.num('max', 100); }
+    get value() { return this.num('value', this.min); }
+    set value(v) { this.setAttribute('value', String(v)); }
+    set(v) { this.value = Math.min(this.max, Math.max(this.min, v)); }
+    typed() {
+        const v = parseFloat(this.box.value.replace(',', '.'));
+        if (Number.isFinite(v) && v !== this.value) { this.set(v); say(this, 'change', this.value); } else this.sync();
+    }
+    show(v) {
+        if (this.format) return this.format(v);
+        const decimals = (String(this.getAttribute('step') ?? '1').split('.')[1] ?? '').length;
+        return v.toLocaleString('en', { minimumFractionDigits: decimals, maximumFractionDigits: Math.max(decimals, 2) }) + (this.getAttribute('unit') ?? '');
+    }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.range) return;
+        Object.assign(this.range, { min: this.min, max: this.max, step: this.getAttribute('step') ?? 'any' });
+        this.range.value = this.value;
+        this.range.style.setProperty('--fill', ((this.value - this.min) / ((this.max - this.min) || 1)) * 100 + '%');
+        this.range.setAttribute('aria-label', this.getAttribute('label') ?? '');
+        this.box.setAttribute('aria-label', (this.getAttribute('label') ?? 'Value') + ', typed');
+        if (document.activeElement !== this.box) this.box.value = this.show(this.value);
+    }
+}
+resettable(HkSlider, {
+    same: (el, d) => el.show(el.value) === el.show(parseFloat(d)),
+    apply: (el, d) => { el.set(parseFloat(d)); say(el, 'change', el.value); },
+    label: (el, d) => el.show(parseFloat(d)),
+});
+define('hk-slider', HkSlider);
+
+/**
+ * <hk-field><label>…</label><div class="hk-field-row"><input>[<button data-confirm>…</button>]</div></hk-field>:
+ * typing. `check` (a property) gives why a value is wrong, or '' when it is right; the reason shows
+ * on the line below, whose room is always kept, and the confirm button stays greyed until the value
+ * is right. Enter on a right value says `confirm`; Esc says `leave`.
+ */
+class HkField extends HTMLElement {
+    connectedCallback() {
+        if (this.wired) return;
+        this.wired = true;
+        this.input = this.querySelector('input');
+        const label = this.querySelector('label');
+        if (label && this.input) { this.input.id ||= 'hk-' + Math.random().toString(36).slice(2, 9); label.htmlFor = this.input.id; }
+        this.error = document.createElement('p');
+        this.error.className = 'hk-field-error';
+        this.error.setAttribute('aria-live', 'polite');
+        this.error.id = this.input.id + '-why';
+        this.input.setAttribute('aria-describedby', this.error.id);
+        this.append(this.error);
+        this.input.addEventListener('input', () => this.validate(true));
+        this.input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); if (this.validate(true)) say(this, 'confirm', this.input.value); }
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); say(this, 'leave', this.input.value); }
+        });
+        this.addEventListener('click', e => { if (e.target.closest('[data-confirm]') && this.validate(true)) say(this, 'confirm', this.input.value); });
+        this.validate(false);
+    }
+    get value() { return this.input?.value ?? ''; }
+    set value(v) { if (this.input) { this.input.value = v; this.validate(false); } }
+    /** Whether the value is right; `tell` shows the reason, kept back until the owner has typed. */
+    validate(tell) {
+        const why = this.check ? this.check(this.input.value) || '' : '';
+        if (tell || !why) {
+            this.error.textContent = why;
+            if (why) this.setAttribute('aria-invalid', 'true'); else this.removeAttribute('aria-invalid');
+        }
+        const confirm = this.querySelector('[data-confirm]');
+        if (confirm) { if (why) confirm.setAttribute('aria-disabled', 'true'); else confirm.removeAttribute('aria-disabled'); }
+        return !why;
+    }
+}
+resettable(HkField, { apply: (el, d) => { el.value = d; say(el, 'confirm', d); } });
+define('hk-field', HkField);
+
+/** <hk-ring value="0.4" [halted]>: progress round an icon, filling clockwise from the top; amber while halted. */
+class HkRing extends HTMLElement {
+    static observedAttributes = ['value'];
+    connectedCallback() {
+        if (!this.fill) {
+            this.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="hk-ring-track" cx="20" cy="20" r="17"/><circle class="hk-ring-fill" cx="20" cy="20" r="17"/></svg>';
+            this.fill = this.querySelector('.hk-ring-fill');
+        }
+        this.attributeChangedCallback();
+    }
+    attributeChangedCallback() {
+        if (!this.fill) return;
+        const length = 2 * Math.PI * 17, v = Math.max(0, Math.min(1, parseFloat(this.getAttribute('value')) || 0));
+        this.fill.setAttribute('stroke-dasharray', `${length * v} ${length}`);
+    }
+}
+define('hk-ring', HkRing);
+
+// --- The colour field ---------------------------------------------------------------------------
+
+function toHsv(hex) {
+    const [r, g, b] = (parseHex(hex) ?? [0, 0, 0]).map(v => v / 255);
+    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    const h = d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, max === 0 ? 0 : d / max, max];
+}
+function fromHsv([h, s, v]) {
+    const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+    return toHex([f(5) * 255, f(3) * 255, f(1) * 255]);
+}
+
+/**
+ * <hk-color label="Accent" value="#6e9be8">: a colour picked by eye or typed — a swatch, the label and
+ * a hex field, then a square for saturation and brightness over a strip of hues. `input` at every
+ * step of a drag or a right hex typed. The hue is kept apart from the colour, so dragging to grey
+ * or black does not lose it.
+ */
+class HkColor extends HTMLElement {
+    static observedAttributes = ['value', 'label'];
+    connectedCallback() {
+        if (this.square) return this.sync();
+        this.innerHTML = `<div class="hk-color-head"><span class="hk-color-swatch"></span><span class="hk-color-label"></span>`
+            + `<hk-field><div class="hk-field-row"><input maxlength="7" spellcheck="false"></div></hk-field></div>`
+            + `<div class="hk-color-square"><span class="hk-color-marker"></span></div><div class="hk-color-hues"><span class="hk-color-marker"></span></div>`;
+        this.square = this.querySelector('.hk-color-square');
+        this.hues = this.querySelector('.hk-color-hues');
+        this.field = this.querySelector('hk-field');
+        this.field.check = v => (parseHex(v) ? '' : 'Six hex digits, e.g. #1e1e22');
+        this.field.addEventListener('input', e => {
+            e.stopPropagation();
+            const rgb = parseHex(this.field.value);
+            if (rgb) { this.hsv = this.keepHue(toHex(rgb)); this.setAttribute('value', toHex(rgb)); this.draw(); say(this, 'input', this.value); }
+        });
+        const drag = (el, move) => el.addEventListener('pointerdown', e => {
+            el.setPointerCapture(e.pointerId);
+            const at = p => { const r = el.getBoundingClientRect(); move(Math.min(1, Math.max(0, (p.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (p.clientY - r.top) / r.height))); };
+            at(e);
+            const up = () => { el.removeEventListener('pointermove', at); el.removeEventListener('pointerup', up); say(this, 'change', this.value); };
+            el.addEventListener('pointermove', at);
+            el.addEventListener('pointerup', up);
+        });
+        drag(this.square, (x, y) => this.pick([this.hsv[0], x, 1 - y]));
+        drag(this.hues, x => this.pick([x * 360, this.hsv[1], this.hsv[2]]));
+        this.sync();
+    }
+    get value() { return this.getAttribute('value') ?? '#000000'; }
+    set value(v) { this.setAttribute('value', v); }
+    keepHue(hex) { const n = toHsv(hex); return n[1] === 0 && this.hsv ? [this.hsv[0], n[1], n[2]] : n; }
+    pick(next) { this.hsv = next; this.setAttribute('value', fromHsv(next)); this.field.value = this.value; this.draw(); say(this, 'input', this.value); }
+    attributeChangedCallback() { if (this.square && (!this.hsv || fromHsv(this.hsv) !== this.value.toLowerCase())) this.sync(); }
+    sync() {
+        if (!this.square) return;
+        this.hsv = this.keepHue(this.value);
+        this.querySelector('.hk-color-label').textContent = this.getAttribute('label') ?? '';
+        this.field.querySelector('input').setAttribute('aria-label', (this.getAttribute('label') ?? 'Colour') + ', hex');
+        if (!this.contains(document.activeElement)) this.field.value = this.value;
+        this.draw();
+    }
+    draw() {
+        const [h, s, v] = this.hsv;
+        this.querySelector('.hk-color-swatch').style.background = this.value;
+        this.square.style.setProperty('--hue', `hsl(${h} 100% 50%)`);
+        Object.assign(this.square.firstChild.style, { left: s * 100 + '%', top: (1 - v) * 100 + '%' });
+        Object.assign(this.hues.firstChild.style, { left: (h / 360) * 100 + '%', top: '50%' });
+    }
+}
+resettable(HkColor, {
+    same: (el, d) => el.value.toLowerCase() === d.toLowerCase(),
+    apply: (el, d) => { el.value = d; el.sync(); say(el, 'change', el.value); },
+});
+define('hk-color', HkColor);
+
+/**
+ * <hk-reset for="text-size"> (or .target = the control): the reset arrow for a control with a
+ * `default` — every setting that has one. It shows while the control differs from its default and
+ * puts it back on a press; its place is kept while it is away, so nothing beside it moves. It
+ * stands just before the control, or for a slider before its value.
+ */
+class HkReset extends HTMLElement {
+    connectedCallback() {
+        // A target set before this element was defined is a plain property hiding the setter below.
+        if (Object.hasOwn(this, 'target')) { const t = this.target; delete this.target; this.held = t; }
+        if (!this.button) {
+            this.button = document.createElement('button');
+            this.button.className = 'hk-icon-button small hk-reset';
+            this.button.innerHTML = iconSvg('reset');
+            this.button.addEventListener('click', () => { this.target?.resetToDefault?.(); this.update(); });
+            this.append(this.button);
+        }
+        this.watch();
+    }
+    disconnectedCallback() { this.unwatch?.(); }
+    get target() { return this.held ?? (this.getAttribute('for') ? document.getElementById(this.getAttribute('for')) : null); }
+    set target(el) { this.held = el; if (this.isConnected) this.watch(); }
+    watch() {
+        this.unwatch?.();
+        const t = this.target;
+        if (!t) { this.update(); requestAnimationFrame(() => { if (this.isConnected && this.target) this.watch(); }); return; }
+        const update = () => this.update();
+        for (const e of ['change', 'input', 'confirm']) t.addEventListener(e, update);
+        const seen = new MutationObserver(update);
+        seen.observe(t, { attributes: true, subtree: true, attributeFilter: ['value', 'checked', 'default', 'aria-pressed'] });
+        this.unwatch = () => { for (const e of ['change', 'input', 'confirm']) t.removeEventListener(e, update); seen.disconnect(); };
+        customElements.whenDefined(t.localName).then(update, update);
+        update();
+    }
+    update() {
+        if (!this.button) return;
+        const t = this.target, shown = t?.atDefault?.() === false;
+        this.button.classList.toggle('away', !shown);
+        this.button.tabIndex = shown ? 0 : -1;
+        this.button.toggleAttribute('aria-hidden', !shown);
+        const label = shown ? `Reset to ${t.defaultLabel()}` : 'Reset to default';
+        this.button.setAttribute('aria-label', label);
+    }
+}
+define('hk-reset', HkReset);
