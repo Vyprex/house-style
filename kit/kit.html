@@ -67,6 +67,13 @@
     .kp-scroll { height: 220px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
     .kp-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
 
+    .kp-ab { margin-bottom: var(--space-4); }
+    .kp-lists { display: grid; gap: var(--space-5); }
+    .kp-lists > .kp-control { max-width: 420px; }
+    .kp-list-box { height: 504px; }
+    .kp-lib { --hk-row-height: 56px; --hk-columns: 20px minmax(0, 1fr) 64px 88px; }
+    .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
+
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
     .kp-icons > div > span { display: grid; }
     .kp-icons b { color: var(--text); font-weight: var(--weight-regular); font-size: var(--type-secondary); }
@@ -252,6 +259,57 @@
         </div>
     </section>
 
+    <section class="kp-section" id="lists">
+        <h2>A list of things</h2>
+        <p>The heading with the count; search, filters and the sort over the rows; rows of one height. A row's tick box shows on hover, and on every row once one is ticked:
+            Shift-click picks a run, a drag over the boxes picks a run (or gives one back), Ctrl+A picks every row shown, Esc none. The selection bar acts on them.</p>
+        <div class="kp-row kp-ab"><span class="hk-secondary">Where the selection bar stands</span>
+            <hk-segmented id="bar-place" value="foot"><button data-value="foot">A · at the window's foot</button><button data-value="head">B · in the head row</button></hk-segmented></div>
+        <div class="kp-lists">
+            <div class="kp-list">
+                <div class="hk-list-top">
+                    <div class="hk-list-title"><h3 class="hk-title">Library</h3><span class="hk-list-count" id="lib-count"></span></div>
+                    <div class="hk-list-tools">
+                        <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"></label>
+                        <hk-chips id="lib-status"><button data-value="reading">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button><button data-value="completed">Completed</button></hk-chips>
+                        <button class="hk-button quiet" id="lib-clear">Clear filters</button>
+                        <span class="hk-spring"></span>
+                        <button class="hk-button" data-menu="m-lib-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+                        <hk-menu id="m-lib-sort" label="Sort" value="updated"><button data-value="updated">Recently updated</button><button data-value="title">Title</button><button data-value="chapter">Chapters read</button></hk-menu>
+                    </div>
+                </div>
+                <div class="hk-scroll kp-list-box"><div class="hk-scroll-area">
+                    <hk-picks id="lib" main class="kp-lib">
+                        <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                            <span>Title</span><span class="hk-end">Read</span><span class="hk-end">Updated</span>
+                            <hk-selection-bar place="head" for="" id="bar-head" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span>
+                                <button class="hk-button" data-pick-all>Pick all</button><span class="hk-bar-gap"></span>
+                                <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                                <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
+                                <button class="hk-button danger" data-act="Deleted"><svg class="hk-icon" data-icon="delete"></svg><span data-count="Delete {n} entries" data-count-one="Delete 1 entry"></span></button>
+                                <button class="hk-icon-button" data-pick-none></button></hk-selection-bar></div>
+                        <div id="lib-rows"></div>
+                        <div class="hk-empty" id="lib-empty" hidden><p class="hk-empty-what">No series match</p>
+                            <p class="hk-empty-how">Nothing in the library has these words in its title, with these filters on.</p>
+                            <button class="hk-button quiet" id="lib-empty-clear">Clear filters</button></div>
+                    </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
+                <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span>
+                    <button class="hk-button" data-pick-all>Pick all</button><span class="hk-bar-gap"></span>
+                    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                    <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
+                    <button class="hk-button danger" data-act="Deleted"><svg class="hk-icon" data-icon="delete"></svg><span data-count="Delete {n} entries" data-count-one="Delete 1 entry"></span></button>
+                    <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
+                <p class="kp-said hk-note" id="list-said" aria-live="polite">&nbsp;</p>
+            </div>
+            <div class="kp-control"><h3>An empty list</h3>
+                <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
+                <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
+                    <div class="hk-empty"><p class="hk-empty-what">Nothing is downloading</p>
+                        <p class="hk-empty-how">Chapters you download from a series wait here until they are on this device.</p></div></div>
+                <p class="hk-note">The heading and the head row stay; the line says what would be here and how it gets here.</p></div>
+        </div>
+    </section>
+
     <section class="kp-section" id="icons">
         <h2>Icons</h2>
         <p>Lucide, stroke 1.8, one meaning each. The name is the meaning; the small line is Lucide's own name.</p>
@@ -267,6 +325,7 @@
     import './web/tooltip.js';
     import { closeDialog } from './web/layers.js';
     import './web/scrollbar.js';
+    import './web/picks.js';
 
     // Icons named in the markup by meaning.
     for (const s of document.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);
@@ -294,6 +353,61 @@
     document.getElementById('rename-do').onclick = doRename;
     rename.addEventListener('confirm', doRename);
     document.getElementById('scroll-area').innerHTML = Array.from({ length: 40 }, (_, i) => `<div class="kp-line">Chapter ${i + 1}</div>`).join('');
+
+    // The list: the page writes its rows, filters and sorts them, as an app would; picks.js does the picking.
+    const statusNames = { reading: 'Reading', planning: 'Planning', paused: 'Paused', completed: 'Completed' };
+    const titles = ['The Lantern Keeper', 'Ash and Ivory', 'North of the Tide', 'A Crown of Moths', 'Second Bell', 'The Quiet Forge',
+        'Glass Harbour', 'Under the Ninth Moon', 'Paper Wolves', 'The Last Cartographer', 'Salt Road', 'Hollow Choir',
+        'Iron Orchard', 'Seven Locks', 'The Copper Heir', 'Winter Ledger', 'Starfall Inn', 'The Long Errand',
+        'Bramble Court', 'A Debt of Ravens', 'Low Country', 'The Weaver’s Gate', 'Cinder Path', 'Moonwell'];
+    const statuses = Object.keys(statusNames);
+    let series = titles.map((title, i) => ({ id: 's' + (i + 1), title, status: statuses[(i * 5) % 4], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1 }));
+    const libRows = document.getElementById('lib-rows');
+    const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);
+    const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
+    function writeRows() {
+        libRows.innerHTML = series.map(s => `<div class="hk-row" data-pick="${s.id}">${tickBox('Pick ' + s.title)}
+            <span class="hk-row-text"><span>${s.title}</span><span class="hk-note">${statusNames[s.status]} · chapter ${s.read + 1} next</span></span>
+            <span class="hk-end hk-figures">${s.read}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo)}</span></div>`).join('');
+    }
+    const lib = document.getElementById('lib'), libSearch = document.getElementById('lib-search'), libStatus = document.getElementById('lib-status');
+    const libSort = document.getElementById('m-lib-sort'), libClear = document.getElementById('lib-clear'), listSaid = document.getElementById('list-said');
+    const sorts = { updated: (a, b) => a.hoursAgo - b.hoursAgo, title: (a, b) => a.title.localeCompare(b.title), chapter: (a, b) => b.read - a.read };
+    function showRows() {
+        const words = libSearch.value.trim().toLowerCase(), wanted = libStatus.value;
+        const order = [...series].sort(sorts[libSort.value]);
+        for (const s of order) {
+            const row = libRows.querySelector(`[data-pick="${s.id}"]`);
+            libRows.append(row);
+            row.hidden = !(s.title.toLowerCase().includes(words) && (wanted.length === 0 || wanted.includes(s.status)));
+        }
+        const shown = lib.keys.length;
+        document.getElementById('lib-count').textContent = shown === series.length ? String(series.length) : `${shown} of ${series.length}`;
+        document.getElementById('lib-empty').hidden = shown > 0;
+        const filtered = Boolean(words) || wanted.length > 0;
+        libClear.setAttribute('aria-disabled', String(!filtered));
+        if (filtered) delete libClear.dataset.tip; else libClear.dataset.tip = 'No filter is on';
+    }
+    const clearFilters = () => { libSearch.value = ''; libStatus.value = []; showRows(); };
+    libSearch.addEventListener('input', showRows);
+    libStatus.addEventListener('change', showRows);
+    libSort.addEventListener('change', showRows);
+    libClear.addEventListener('click', () => { if (libClear.getAttribute('aria-disabled') !== 'true') clearFilters(); });
+    document.getElementById('lib-empty-clear').addEventListener('click', clearFilters);
+    lib.addEventListener('change', e => { listSaid.textContent = `lib said change: ${e.detail.value.length} picked`; });
+    for (const b of document.querySelectorAll('hk-selection-bar [data-act]')) b.addEventListener('click', () => {
+        const picked = lib.value, n = picked.length;
+        if (b.dataset.act === 'Deleted') { series = series.filter(s => !picked.includes(s.id)); for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove(); showRows(); }
+        listSaid.textContent = `${b.dataset.act}: ${n} ${n === 1 ? 'entry' : 'entries'}`;
+    });
+    // A or B: which bar acts on the list.
+    const barPlace = document.getElementById('bar-place');
+    const placeBar = () => {
+        document.getElementById('bar-foot').setAttribute('for', barPlace.value === 'foot' ? 'lib' : '');
+        document.getElementById('bar-head').setAttribute('for', barPlace.value === 'head' ? 'lib' : '');
+    };
+    barPlace.addEventListener('change', placeBar);
+    writeRows(); showRows(); placeBar();
 
     const folder = document.getElementById('folder-field');
     folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');

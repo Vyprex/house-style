@@ -1,0 +1,206 @@
+// A list of things on kit.html, in headless Chrome: its rows and tick boxes, picking several (a
+// click, Shift, a drag, Ctrl+A, Esc), the selection bar in both places, the filters and the empty list.
+// Usage: node kit/web/test/list.test.mjs. Exit status 1 when any check fails.
+
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, wait } from '../../../checks/browser.mjs';
+import { alignAudit, report } from '../../../checks/align.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const port = 5300 + Math.floor(Math.random() * 400);
+const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
+await wait(500);
+const p = await launch({ width: 1400, height: 1000 });
+await p.open(`http://localhost:${port}/kit.html`, 1000);
+
+let failures = 0;
+const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
+const q = s => JSON.stringify(s);
+const settle = () => wait(200);
+const CTRL = 2, SHIFT = 8;
+const picked = () => p.js(`document.getElementById('lib').value`);
+const said = () => p.js(`document.getElementById('list-said').textContent`);
+const shownKeys = () => p.js(`document.getElementById('lib').keys`);
+const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
+const visible = sel => p.js(`(() => { const e = document.querySelector(${q(sel)}); return Boolean(e) && e.checkVisibility() && getComputedStyle(e).opacity !== '0'; })()`);
+const barText = (id, sel) => p.js(`document.querySelector('#${id} ${sel} .hk-fit-shown').textContent`);
+/** The middle of the tick box of the n-th row shown (from 0), without scrolling. */
+const boxAt = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+const press = async (at, modifiers = 0) => {
+    await p.mouse('mouseMoved', at.x, at.y, 'none', { modifiers });
+    await p.mouse('mousePressed', at.x, at.y, 'left', { modifiers });
+    await p.mouse('mouseReleased', at.x, at.y, 'left', { modifiers });
+};
+const tick = async n => { await press(await boxAt(n)); await wait(60); };
+/** Presses at `from`, moves through `path` with the button held, and lets go there (unless `hold`). */
+const drag = async (from, path, hold = false) => {
+    await p.mouse('mouseMoved', from.x, from.y, 'none');
+    await p.mouse('mousePressed', from.x, from.y, 'left', { buttons: 1 });
+    for (const at of path) { await p.mouse('mouseMoved', at.x, at.y, 'left', { buttons: 1 }); await wait(40); }
+    const end = path.at(-1) ?? from;
+    if (!hold) { await p.mouse('mouseReleased', end.x, end.y, 'left'); await wait(60); }
+};
+const area = '#lists .hk-scroll-area';
+const top = async () => {
+    await p.js(`document.querySelector(${q(area)}).scrollTop = 0; document.getElementById('lists').scrollIntoView(); scrollBy(0, 160)`);
+    await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+};
+const reset = async () => { await p.js(`document.getElementById('lib').value = []`); await top(); };
+const choosePlace = async place => { await p.click(`#bar-place button[data-value="${place}"]`); await settle(); await top(); };
+
+await top();
+const keys = await shownKeys();
+ok(keys.length === 24, `list: 24 rows shown (${keys.length})`);
+
+// --- The rows ----------------------------------------------------------------------------------
+const heights = await p.js(`[...document.querySelectorAll('#lib .hk-row, #lib .hk-list-head')].map(r => r.getBoundingClientRect().height)`);
+ok(new Set(heights).size === 1, `rows: every row and the head row one height (${[...new Set(heights)].join(', ')})`);
+const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
+    const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
+ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);
+const titleStarts = await p.js(`[...document.querySelectorAll('#lists .hk-row-text, #lists .hk-list-head > :nth-child(2), #lists .hk-empty-what')].filter(e => e.checkVisibility()).map(e => {
+    const list = e.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round(e.getBoundingClientRect().left - list.left); })`);
+ok(new Set(titleStarts).size === 1, `rows: titles, the head's first label and an empty list's line start at one edge (${[...new Set(titleStarts)].join(', ')})`);
+ok(!await visible('#lib .hk-row:nth-child(3) .hk-check') && await visible('#lib [data-pick-all]'), 'ticks: a row\'s box unseen at rest, the head\'s in sight');
+const third = await rect('#lib .hk-row:nth-child(3)');
+await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await settle();
+ok(await visible('#lib .hk-row:nth-child(3) .hk-check') && !await visible('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box alone');
+await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+const underHead = await p.js(`(() => { const a = document.querySelector(${q(area)}); a.scrollTop = 6 * 56;
+    const box = document.querySelector('#lib .hk-row:nth-child(5) .hk-check'); box.scrollIntoView({ block: 'nearest' });
+    return box.getBoundingClientRect().top - document.querySelector('#lib .hk-list-head').getBoundingClientRect().bottom; })()`);
+ok(underHead >= 0, `rows: a tick box scrolled into sight stops below the head row, never under it (${Math.round(underHead)} px)`);
+await top();
+
+// --- One, then a run ------------------------------------------------------------------------------
+const rowTop0 = (await rect('#lib .hk-row')).t;
+await tick(1); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: a click on a box picks its row');
+ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(2)').matches(':has(.hk-check[aria-checked="true"])')`) && await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor !== getComputedStyle(document.querySelector('#lib .hk-row:nth-child(5)')).backgroundColor`), 'pick: a picked row is marked');
+ok(await visible('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box');
+ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
+ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
+ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 1 entry', 'bar: shown, "1 picked", "Delete 1 entry"');
+ok((await rect('#lib .hk-row')).t === rowTop0, 'bar A: nothing in the list moves as it comes');
+const bar1 = await rect('#bar-foot'), x1 = await rect('#bar-foot [data-pick-none]');
+await press(await boxAt(5), SHIFT); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click picks the run from the last one ticked');
+ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await barText('bar-foot', '[data-act="Deleted"]') === 'Delete 5 entries', 'bar: "5 picked", "Delete 5 entries"');
+const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
+ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
+await press(await boxAt(3), SHIFT); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2]]), 'pick: Shift-click on a picked row gives the run back to it');
+ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(4)').contains(document.activeElement)`) && await p.js(`getSelection().toString()`) === '', 'pick: Shift-click selects no text');
+
+// --- All and none -------------------------------------------------------------------------------
+await p.click('#lib [data-pick-all]'); await settle();
+ok((await picked()).length === 24 && await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'true', 'all: the head\'s box picks every row shown');
+ok(await p.js(`document.querySelector('#bar-foot [data-pick-all]').getAttribute('aria-disabled')`) === 'true', 'all: the bar\'s Pick all greys once all are');
+await p.click('#lib [data-pick-all]'); await settle();
+ok((await picked()).length === 0 && !await visible('#bar-foot'), 'all: the head\'s box again picks none, and the bar goes');
+await p.js(`document.activeElement.blur()`);
+await p.key('a', CTRL); await settle();
+ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');
+await p.click('#bar-foot [data-act="Marked read"]'); await settle();
+ok((await said()) === 'Marked read: 24 entries', 'bar: an action acts on the rows picked');
+await p.click('[data-menu="m-lib-sort"]'); await settle();
+await p.key('Escape'); await settle();
+ok(!await p.js(`document.getElementById('m-lib-sort').matches(':popover-open')`) && (await picked()).length === 24, 'keys: Esc closes an open menu first, the picks kept');
+await p.key('Escape'); await settle();
+ok((await picked()).length === 0, 'keys: Esc then picks none');
+await p.click('#lib-search');
+await p.key('a', CTRL); await settle();
+ok((await picked()).length === 0, 'keys: Ctrl+A in the search field picks nothing');
+await p.js(`document.activeElement.blur()`);
+
+// --- A drag ------------------------------------------------------------------------------------
+await reset();
+const b2 = await boxAt(2), b5 = await boxAt(5), b4 = await boxAt(4);
+await drag(b2, [{ x: b2.x, y: b2.y + 30 }, { x: b2.x + 40, y: b5.y }], true);
+ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 6)), 'drag: down over four boxes picks those four');
+await p.mouse('mouseMoved', b4.x, b4.y, 'left', { buttons: 1 }); await wait(60);
+ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 5)), 'drag: moving back gives the last row up');
+await p.mouse('mouseReleased', b4.x, b4.y, 'left'); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 5)), 'drag: letting go over a box ticks nothing more');
+await reset();
+const c2 = await boxAt(2), c4 = await boxAt(4);
+await drag(c2, [{ x: c2.x, y: c4.y }, { x: c2.x, y: c2.y }]); await settle();
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: back to the box it began on and let go there, that row alone stays picked (its click is the drag\'s)');
+ok(await p.js(`getSelection().toString()`) === '', 'drag: selects no text');
+await p.js(`document.getElementById('lib').value = ${q(keys.slice(2, 5))}`); await settle();
+const b3 = await boxAt(3), b8 = await boxAt(8);
+await drag(b3, [{ x: b3.x, y: b8.y }]);
+ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: from a picked box gives up the run');
+await reset();
+const box = await rect('#lists .hk-scroll');
+const b6 = await boxAt(6);
+await drag(b6, [{ x: b6.x, y: box.b - 10 }, { x: b6.x, y: box.b + 30 }], true);
+await wait(700);
+const scrolled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
+const during = (await picked()).length;
+await p.mouse('mouseReleased', b6.x, box.b + 30, 'left'); await settle();
+ok(scrolled > 0 && during > 8, `drag: held past the list's foot, the list scrolls and picks on (${Math.round(scrolled)} px, ${during} picked)`);
+
+// --- Leaving, and quiet sets ----------------------------------------------------------------------
+await reset();
+await tick(2); await tick(4); await settle();
+await p.click('#bar-foot [data-pick-none]'); await settle();
+ok((await picked()).length === 0 && await p.js(`document.activeElement?.closest('#lib') !== null && document.activeElement.matches('.hk-check')`), 'leave: × picks none, focus kept on a tick box of the list');
+const before = await said();
+await p.js(`document.getElementById('lib').value = ['s1', 's2']`); await settle();
+ok((await said()) === before && (await picked()).length === 2 && await visible('#bar-foot'), 'quiet: a value set by a script says nothing, and shows the bar');
+
+// --- Filters, and the empty list ----------------------------------------------------------------
+await reset();
+ok(await p.js(`document.getElementById('lib-clear').getAttribute('aria-disabled')`) === 'true', 'filters: Clear filters greyed with none on');
+await tick(0); await tick(1); await settle();
+const gone = (await picked())[0];
+const goneTitle = await p.js(`document.querySelector('[data-pick="${gone}"] .hk-row-text > span').textContent`);
+await p.click('#lib-search'); for (const k of 'or') await p.key(k); await settle();
+const left = await shownKeys();
+ok(left.length < 24 && await p.js(`document.getElementById('lib-count').textContent`) === `${left.length} of 24`, `filters: the heading's count says how many of all are shown (${left.length} of 24)`);
+const saidBefore = await said();
+ok(!left.includes(gone) && !(await picked()).includes(gone) && (await picked()).every(k => left.includes(k)), `filters: a picked row the filter hides is no longer picked (${goneTitle})`);
+ok((await said()) === saidBefore, 'filters: rows leaving the pick that way say nothing: the app hid them');
+ok(await p.js(`document.getElementById('lib-clear').getAttribute('aria-disabled')`) === 'false', 'filters: Clear filters ready with one on');
+for (const k of 'zzq') await p.key(k); await settle();
+ok((await shownKeys()).length === 0 && await visible('#lib-empty') && await visible('#lib .hk-list-head') && await visible('#lists .hk-list-title'), 'empty: no rows, the empty line, the heading and head row kept');
+ok((await picked()).length === 0 && !await visible('#bar-foot'), 'empty: nothing picked, no bar');
+await p.click('#lib-empty-clear'); await settle();
+ok((await shownKeys()).length === 24 && await p.js(`document.getElementById('lib-search').value`) === '' && !await visible('#lib-empty'), 'empty: its Clear filters brings every row back');
+await p.click('#lib-status button[data-value="paused"]'); await settle();
+const paused = (await shownKeys()).length;
+await p.click('#lib-clear'); await settle();
+ok(paused < 24 && (await shownKeys()).length === 24, `filters: a chip filters (${paused} paused), Clear filters clears it`);
+
+// --- B: the bar in the head row --------------------------------------------------------------------
+await choosePlace('head');
+await reset();
+const head0 = await rect('#lib .hk-list-head'), all0 = await rect('#lib [data-pick-all]'), row0 = await rect('#lib .hk-row');
+await tick(1); await tick(2); await settle();
+const head1 = await rect('#lib .hk-list-head'), all1 = await rect('#lib [data-pick-all]'), row1 = await rect('#lib .hk-row');
+ok(await visible('#bar-head') && !await visible('#bar-foot'), 'bar B: in the head row, none at the foot');
+ok(head0.h === head1.h && all0.l === all1.l && all0.t === all1.t && row0.t === row1.t, 'bar B: the head row keeps its height, its box its place; no row moves');
+ok(!await p.js(`[...document.querySelectorAll('#lib .hk-list-head > span')].some(s => s.checkVisibility())`), 'bar B: it stands over the column labels');
+ok(await barText('bar-head', '.hk-selection-count') === '2 picked', 'bar B: "2 picked"');
+const hb = await rect('#bar-head'), hx = await rect('#bar-head [data-pick-none]');
+ok(hb.t >= head1.t && hb.b <= head1.b && Math.abs(hx.r - hb.r) < 1, 'bar B: inside the head row, its × at the end');
+await p.click('#bar-head [data-act="Deleted"]'); await settle();
+ok((await shownKeys()).length === 22 && (await picked()).length === 0 && !await visible('#bar-head') && (await said()) === 'Deleted: 2 entries', 'bar: Delete takes the rows away, and the picks with them');
+await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
+const aB = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
+ok(aB.compared > 0 && aB.off.length === 0, `alignment with bar B: ${aB.compared} pairs, ${aB.off.length} off${aB.off.length ? '\n' + report(aB.off) : ''}`);
+await choosePlace('foot');
+await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
+const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));
+ok(aA.compared > 0 && aA.off.length === 0, `alignment with bar A: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);
+const page = await p.js(alignAudit);
+ok(page.off.length === 0, `alignment on the page: ${page.compared} pairs, ${page.off.length} off${page.off.length ? '\n' + report(page.off) : ''}`);
+ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+
+await p.close();
+server.kill();
+console.log(failures ? `${failures} failed` : 'all passed');
+process.exit(failures ? 1 : 0);

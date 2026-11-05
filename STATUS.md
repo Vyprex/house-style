@@ -54,7 +54,7 @@ Each part gets a section on `kit/kit.html` and checks in a `kit/web/test/*.test.
 starts its own server; a new check is seen to fail on a planted fault before it is trusted.
 
 **To run:** `node kit/web/test/theme.test.mjs`, `node kit/web/test/controls.test.mjs`,
-`node kit/web/test/layers.test.mjs`,
+`node kit/web/test/layers.test.mjs`, `node kit/web/test/list.test.mjs`,
 `bash tests/tooling.sh`, `node checks/align.mjs <url>`; `kit.html` for the owner:
 `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. Not pushed: the push goes with
 the `H2` tag. This machine has no global git identity: commit with
@@ -62,7 +62,7 @@ the `H2` tag. This machine has no global git identity: commit with
 every earlier commit. A here-doc through the shell failed on a long CSS block: write files
 with the editor tools.
 
-**Part (3), the layers** — agreed by the owner 2026-11-05, committed: `layers.js` — one stack;
+**Part (3), the layers** — agreed by the owner 2026-11-05, 49dc711: `layers.js` — one stack;
 Esc (last, after any part that spends it with preventDefault), Back (one history entry per
 layer, its operations chained so a close and an open at once do not cross), a click outside
 (spent: it presses nothing beneath) or `data-close` closes the topmost alone; focus back to the
@@ -88,7 +88,57 @@ field's accent border is not doubled by it. Each with a check seen to fail on it
 Second round: (2)–(4) agreed; (1) also for a dialog — a closed `<dialog>` hands focus back to its
 opener itself, with the ring after Esc; the stack now quiets that focus too (checked, planted).
 
-**Exact next step:** part (4) — list, picks, selection bar.
+**Build:** green, the session's wind-down 2026-11-05. `theme.test.mjs` all passed;
+`controls.test.mjs` all passed; `layers.test.mjs` 66 checks, all passed; `list.test.mjs` 55
+checks, all passed; `bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
+
+**Done this session:** part (3) agreed and committed (49dc711); the owner's Rename remark fixed;
+part (4) built, checked and committed for the owner to try (below), not yet agreed.
+
+**The owner's Rename remark, done (in part (4)'s commit):** *Rename…* opened with the caret at
+the start of its field; now a text field that has focus as a dialog opens has its whole text
+selected (`kit/web/layers.js`, `selectWhole`), checked on the first opening and on one after a
+rename, both seen to fail first.
+
+**Part (4), the list — built, committed, not yet agreed:** `kit/web/picks.js` — `hk-picks` around a
+list whose rows (the app's markup, any framework) carry `data-pick` and one `.hk-check`; it keeps
+the boxes' `aria-checked`, the one state the styles read. Click, Shift-click a run (mousedown
+cancelled so no text is selected), a drag over the boxes picks or gives back a run and scrolls the
+list at its edges, Ctrl+A and Esc on the list marked `main` (not while typing, not while a layer is
+open). `value` set by a script, and rows the app hides or removes, change the picks quietly;
+`change` is for the owner's picks only. `hk-selection-bar for=…`: the count and action labels from
+`data-count="{n} picked"` / `data-count-one`, each in an `hk-fit` as wide as its longest form;
+`data-pick-all` greys once all are picked; `data-pick-none` (×) leaves, focus kept on a tick box.
+`kit.css` § 4: the list's top (heading with count, search, filters, *Clear filters*, sort), head row
+and rows on one `--hk-columns`, tick boxes 12 px in, shown on hover or once one is ticked, rows'
+`scroll-margin-top` so nothing scrolls in under the head row, the empty state, the bar.
+`[hidden]` now always hides. `kit.html` § *A list of things*: the live library list, and an empty
+list. `checks/browser.mjs`: a letter with Ctrl carries no character. `kit/web/test/list.test.mjs`,
+55 checks; 14 planted faults, each caught (one check rewritten after a fault went through).
+
+**In flight:** nothing half-done in the files; part (4) waits on the owner's choice below.
+
+**Left on disk:** nothing a later step needs outside git. A `kit/web/tools/serve.mjs` from an
+earlier session may still hold port 5178; it serves the files as they are on disk.
+
+**Not yet confirmed by the owner:**
+1. Part (4) as a whole, tried on `kit.html` § *A list of things*.
+2. The Rename field opening with its whole text selected.
+3. Rows that a filter hides or the app removes leave the picks without a `change` event (only
+   the owner's own picks say it).
+
+**Waiting on the owner — A/B on `kit.html`:** where the selection bar stands — A floating at the
+window's foot (Manhwara's), B in the list's head row over the column labels (the switch above
+the list).
+
+**Open questions:** the house scrollbar of a list's box reaches up beside the head row (its arrow
+sits in it) — start it below the head?
+
+**Exact next step:** the owner tries part (4) on `kit.html` and chooses A or B; then
+`interface/INTERFACE.md` gains the drag, Ctrl+A / Esc and the bar's place; the bar not chosen goes
+from `kit/web/kit.css` and `kit/web/picks.js` (and its demo from `kit/kit.html`, its checks from
+`kit/web/test/list.test.mjs`); commit (*The house kit's list keeps one selection bar*); part (5),
+the rail and navigation.
 
 ---
 

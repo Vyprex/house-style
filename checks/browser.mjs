@@ -82,7 +82,8 @@ export async function launch({ width = 1600, height = 1000, port = 9300 + Math.f
             const code = codes[key] ?? key.toUpperCase().charCodeAt(0);
             const base = { key, code: key.length === 1 ? 'Key' + key.toUpperCase() : key, windowsVirtualKeyCode: code, modifiers };
             // Enter carries its character, as a real key does: without it a focused button is not pressed.
-            const text = key.length === 1 ? key : key === 'Enter' ? '\r' : undefined;
+            // With Ctrl or ⌘ held (modifiers 2, 4) a letter carries none: Ctrl+A types no "a".
+            const text = modifiers & 6 ? undefined : key.length === 1 ? key : key === 'Enter' ? '\r' : undefined;
             await send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, text });
             await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
         },

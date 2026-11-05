@@ -78,6 +78,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Hidden is hidden, whatever display a part's own rule gives it (a row a filter hides). */
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body { font: var(--weight-regular) var(--type-body)/1.45 var(--font); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -404,3 +406,75 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 }
 .hk-scroll-arrow.down::before { transform: rotate(180deg); }
 .hk-scroll-arrow:hover { background: rgb(var(--ink) / 0.1); }
+
+/* === 4. A list of things: its head, its rows, picking several, the selection bar ===============
+   A list's head row and every row share one set of columns, --hk-columns, the tick boxes' first,
+   12 px in from the list's edge in every list. A row is picked when its tick box is
+   (aria-checked, kept by picks.js); nothing else marks it. */
+
+/* Above the list: the heading with the count, then its tools — search, filters, sort. */
+.hk-list-top { display: grid; gap: var(--space-3); margin-bottom: var(--space-2); }
+.hk-list-title { display: flex; align-items: baseline; gap: var(--space-2); }
+.hk-list-count { font-size: var(--type-heading); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hk-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.hk-list-tools > .hk-search { flex: 0 1 300px; }
+/* What stands after it goes to the end of the row: the sort. */
+.hk-list-tools > .hk-spring { flex: 1; }
+
+hk-picks, .hk-list { display: block; --hk-row-height: 48px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
+.hk-list-head, .hk-row {
+    display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--space-3);
+    height: var(--hk-row-height); padding: 0 var(--space-2) 0 var(--space-3);
+}
+/* The head row stays at the top of what scrolls, its labels the columns' names. */
+.hk-list-head {
+    position: sticky; top: 0; z-index: 2; background: var(--hk-list-bg);
+    border-bottom: 1px solid var(--hairline-strong); font-size: var(--type-secondary); color: var(--text-muted);
+}
+/* In a box with the house scrollbar, the end column keeps clear of the bar. */
+.hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-4); }
+/* A row, or what it holds, scrolled into sight (Tab to its tick box, a script) stops below the head
+   row, never under it. */
+.hk-row { border-bottom: 1px solid var(--hairline); transition: background var(--motion-quick); scroll-margin-top: calc(var(--hk-row-height) + 1px); }
+.hk-row * { scroll-margin-top: calc(var(--hk-row-height) * 1.5 + 1px); }
+.hk-row:hover { background: var(--hover); }
+.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
+/* The title and at most one grey line under it, cut short rather than wrapped. */
+.hk-row-text { display: grid; gap: 2px; min-width: 0; }
+.hk-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }
+.hk-row .hk-figures { color: var(--text-muted); }
+
+/* A row's tick box, on the desktop: shown on hover or focus, and on every row once one is ticked.
+   Unseen, it keeps its place. */
+hk-picks .hk-row .hk-check { opacity: 0; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
+hk-picks .hk-row:is(:hover, :focus-within) .hk-check,
+hk-picks:has(.hk-row .hk-check:is([aria-checked="true"])) .hk-row .hk-check { opacity: 1; }
+/* While a drag picks rows, nothing on the page is selected as text. */
+html.hk-picking, html.hk-picking * { user-select: none !important; }
+
+/* An empty list keeps its heading and head row, and says what would be here and how it gets
+   here; its lines start where the rows' titles do. */
+.hk-empty { display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-6) var(--space-3) var(--space-6) calc(var(--space-3) + 20px + var(--space-3)); }
+.hk-empty > p { margin: 0; }
+.hk-empty > .hk-empty-what { font-weight: var(--weight-strong); }
+.hk-empty > .hk-empty-how { color: var(--text-muted); }
+.hk-empty > .hk-button { margin-top: var(--space-2); margin-left: calc(-1 * var(--space-4)); }
+
+/* The selection bar, while rows are picked: how many, Pick all, the actions on them, and ×.
+   Floating at the window's foot, or (place="head") in the list's head row over its labels. */
+hk-selection-bar { display: flex; align-items: center; gap: var(--space-1); font-size: var(--type-body); color: var(--text); }
+hk-selection-bar:not([place="head"]) {
+    position: fixed; left: 50%; bottom: var(--space-5); z-index: 700; transform: translateX(-50%);
+    width: max-content; max-width: calc(100vw - 32px); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius-large); background: var(--surface-high); box-shadow: var(--shadow);
+    transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease);
+}
+@starting-style { hk-selection-bar:not([place="head"]) { opacity: 0; translate: 0 8px; } }
+hk-selection-bar .hk-selection-count { margin-right: var(--space-2); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+hk-selection-bar .hk-bar-gap { width: var(--space-3); }
+hk-selection-bar .hk-button:not(.primary) { background: transparent; }
+hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }
+hk-selection-bar[place="head"] { grid-column: 2 / -1; min-width: 0; height: 100%; }
+hk-selection-bar[place="head"] [data-pick-none] { margin-left: auto; }
+.hk-list-head:has(> hk-selection-bar[place="head"]:not([hidden])) > :not(hk-selection-bar, .hk-check) { display: none; }

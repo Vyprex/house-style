@@ -78,9 +78,18 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     if (isOpen(el)) return;
     const at = anchor?.getBoundingClientRect();
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
-    if (kind === 'dialog') el.showModal();
+    if (kind === 'dialog') { el.showModal(); selectWhole(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
     pushEntry(stack.length);
+}
+
+/**
+ * A text field that has focus as its layer opens has its whole text selected, as a rename asks:
+ * typing replaces it, an arrow key goes to either end. The browser puts the caret at the start.
+ */
+function selectWhole(layer) {
+    const field = document.activeElement;
+    if (layer.contains(field) && field.matches('input:not([type]), input[type="text"], input[type="search"], textarea')) field.select();
 }
 
 /** Closes `el` and every layer opened from it, then gives focus back to what opened it. */

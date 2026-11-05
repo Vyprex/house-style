@@ -1,0 +1,292 @@
+// Picking rows of a list with tick boxes, and the selection bar that acts on them (INTERFACE.md,
+// *A list of things*), taken from Manhwara's picks. The same in every list: a click on a row's tick
+// box ticks it, Shift ticks every row between it and the last one ticked, a press on a tick box held
+// and dragged ticks (or, if that box was ticked, unticks) every row from it to the one under the
+// pointer, so moving back gives rows up as Shift would; the list scrolls at its edges. Ctrl+A ticks
+// every row shown, Esc none, on the screen's main list.
+//
+// The rows are the app's own markup, written by any framework: each carries data-pick with its key
+// and holds one tick box (.hk-check). hk-picks keeps the boxes' aria-checked, the one state the
+// styles read; a framework that writes the rows again loses nothing, as the boxes are set again.
+
+import { iconSvg } from './icons.js';
+import './controls.js';
+import { topLayer, quietFocus } from './layers.js';
+
+const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
+const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
+
+/** How deep into a list's top or bottom edge, in px, the pointer starts it scrolling during a drag. */
+const edge = 48;
+/**
+ * How fast a drag scrolls the list, in px a second: `atEdge` with the pointer on the list's edge,
+ * less inside it, more past it, up to `fastest`. By time, not by frame, so a faster screen scrolls
+ * no faster.
+ */
+const atEdge = 600;
+const fastest = 2400;
+
+const typing = t => t instanceof Element && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+
+/** The part that scrolls around a list: the nearest box with its own scrolling, else the page. */
+function scrollerOf(el) {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+        const y = getComputedStyle(p).overflowY;
+        if ((y === 'auto' || y === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return document.scrollingElement;
+}
+
+/**
+ * <hk-picks main>…rows with data-pick…</hk-picks>: the list whose rows can be picked. `value` is the
+ * keys picked, in the rows' order (set by a script, it says nothing); `change` says each change
+ * the owner makes, with the keys. `main` is the screen's main list: Ctrl+A and Esc reach it.
+ * A head's tick box marked data-pick-all picks every row shown, or none once all are.
+ */
+class HkPicks extends HTMLElement {
+    picked = new Set();
+    anchor = null;
+    swallowClick = false;
+
+    connectedCallback() {
+        if (this.ready) return;
+        this.ready = true;
+        this.addEventListener('click', e => this.clicked(e));
+        this.addEventListener('pointerdown', e => this.pressed(e));
+        // Shift-click picks a run: no text is selected between the two rows. Only mousedown's default
+        // selects text, so it is the one cancelled; focus then goes to the box by hand.
+        this.addEventListener('mousedown', e => {
+            const box = e.shiftKey && e.target instanceof Element && e.target.closest('[data-pick] .hk-check');
+            if (box && this.contains(box)) { e.preventDefault(); quietFocus(box); }
+        });
+        // A framework writing the rows again, or a filter hiding some: the boxes are set again, and
+        // a row no longer shown is no longer picked.
+        new MutationObserver(() => this.rowsChanged()).observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-pick'] });
+        this.sync();
+    }
+
+    /** The rows shown, in order. */
+    rows() { return [...this.querySelectorAll('[data-pick]')].filter(r => !r.closest('[hidden]')); }
+    /** The keys of the rows shown, in order. */
+    get keys() { return this.rows().map(r => r.dataset.pick); }
+    get value() { return this.keys.filter(k => this.picked.has(k)); }
+    set value(keys) { this.picked = new Set([...keys].map(String)); this.rowsChanged(); }
+
+    /** Every row shown picked, as the owner's act (Pick all, Ctrl+A). */
+    pickAll() { this.set(this.keys); }
+    /** None picked, as the owner's act (×, Esc); focus kept on the list, never lost to the page. */
+    pickNone() {
+        this.set([]);
+        const focusIn = document.activeElement;
+        // The × that had focus has gone with its bar: focus goes to the last row ticked, else the head's box.
+        if (!focusIn || focusIn === document.body || !focusIn.checkVisibility?.()) {
+            const box = this.boxOf(this.rows().find(r => r.dataset.pick === this.anchor)) ?? this.querySelector('[data-pick-all]');
+            if (box) { if (this.byPointer) quietFocus(box); else box.focus({ preventScroll: true }); }
+        }
+    }
+
+    set(keys) {
+        const before = this.value.join('\u0001');
+        this.picked = new Set(keys);
+        this.sync();
+        if (this.value.join('\u0001') !== before) say(this, 'change', this.value);
+    }
+
+    /** Rows gone or hidden (the app's doing, a filter or a delete) leave the picks quietly: `value` says what is left. */
+    rowsChanged() {
+        const shown = new Set(this.keys);
+        this.picked = new Set([...this.picked].filter(k => shown.has(k)));
+        this.sync();
+    }
+
+    boxOf(row) { return row?.querySelector('.hk-check') ?? null; }
+
+    /** The tick boxes' state, and every selection bar that acts on this list. */
+    sync() {
+        const keys = this.keys;
+        for (const r of this.querySelectorAll('[data-pick]')) {
+            const box = this.boxOf(r);
+            const on = String(this.picked.has(r.dataset.pick));
+            if (box && box.getAttribute('aria-checked') !== on) box.setAttribute('aria-checked', on);
+        }
+        const n = this.value.length;
+        for (const all of this.querySelectorAll('[data-pick-all]')) {
+            const state = n === 0 ? 'false' : n === keys.length ? 'true' : 'mixed';
+            if (all.getAttribute('aria-checked') !== state) all.setAttribute('aria-checked', state);
+        }
+        if (this.id) for (const bar of document.querySelectorAll(`hk-selection-bar[for="${CSS.escape(this.id)}"]`)) bar.sync?.(this);
+    }
+
+    clicked(e) {
+        const box = e.target instanceof Element && e.target.closest('.hk-check');
+        if (!box || !this.contains(box) || box.getAttribute('aria-disabled') === 'true') return;
+        this.byPointer = e.detail > 0;
+        if (box.hasAttribute('data-pick-all')) return this.set(this.value.length === this.keys.length ? [] : this.keys);
+        const row = box.closest('[data-pick]');
+        if (!row) return;
+        // The click that ends a drag lands on a box when the pointer is let go over one; the drag has picked already.
+        if (this.swallowClick) return;
+        const key = row.dataset.pick, keys = this.keys;
+        const on = !this.picked.has(key);
+        const n = new Set(this.picked);
+        if (e.shiftKey && this.anchor !== null && keys.includes(this.anchor)) {
+            const a = keys.indexOf(this.anchor), b = keys.indexOf(key);
+            for (const k of keys.slice(Math.min(a, b), Math.max(a, b) + 1)) { if (on) n.add(k); else n.delete(k); }
+        } else if (on) n.add(key); else n.delete(key);
+        this.anchor = key;
+        this.set(this.keys.filter(k => n.has(k)));
+    }
+
+    pressed(e) {
+        const box = e.target instanceof Element && e.target.closest('.hk-check');
+        const row = box?.closest('[data-pick]');
+        if (!row || !this.contains(row) || box.hasAttribute('data-pick-all')) return;
+        if (e.shiftKey) return;
+        // Mouse and pen only: on a touch screen a finger dragged scrolls.
+        if (e.button !== 0 || e.pointerType === 'touch') return;
+        // No text is selected and no focus ring drawn as the pointer sweeps.
+        e.preventDefault();
+        quietFocus(box);
+        const start = row.dataset.pick;
+        const b = box.getBoundingClientRect();
+        const lineX = b.left + b.width / 2;
+        const scroller = scrollerOf(this);
+        const base = new Set(this.picked);
+        const on = !base.has(start);
+        let moved = false, x = e.clientX, y = e.clientY, frame = 0, then = performance.now();
+
+        /** Where the list shows its rows: inside its scroller, below a head that stays at its top. */
+        const shownPart = () => {
+            const r = scroller === document.scrollingElement ? { top: 0, bottom: innerHeight } : scroller.getBoundingClientRect();
+            const head = this.querySelector('.hk-list-head');
+            const headBottom = head ? head.getBoundingClientRect().bottom : 0;
+            return { top: Math.max(0, r.top, headBottom), bottom: Math.min(innerHeight, r.bottom) };
+        };
+        /** The row nearest the pointer, held within the part of the list on screen so a row out of sight is never reached. */
+        const rowAt = () => {
+            const part = shownPart();
+            const py = Math.min(part.bottom - 1, Math.max(part.top + 1, y));
+            let best, bestD = Infinity;
+            for (const px of [x, lineX]) {
+                for (const r of this.rows()) {
+                    const q = r.getBoundingClientRect();
+                    if (q.height === 0 || q.bottom <= part.top || q.top >= part.bottom) continue;
+                    const dy = py < q.top ? q.top - py : py > q.bottom ? py - q.bottom : 0;
+                    const dx = px < q.left ? q.left - px : px > q.right ? px - q.right : 0;
+                    // Nearest row first, then nearest along it: a list's rows by height alone, a grid's cards by both.
+                    const d = dy * 1e5 + dx;
+                    if (d < bestD) { bestD = d; best = r.dataset.pick; }
+                }
+                if (bestD === 0) break;
+            }
+            return best;
+        };
+        const follow = () => {
+            const k = rowAt();
+            if (k === undefined || (!moved && k === start)) return;
+            if (!moved) { moved = true; document.documentElement.classList.add('hk-picking'); }
+            const keys = this.keys;
+            // Each reading starts again from the rows as they were before the press, so a row given back is as it was.
+            const n = new Set(base);
+            const s = keys.indexOf(start), t = keys.indexOf(k);
+            for (const p of keys.slice(Math.min(s, t), Math.max(s, t) + 1)) { if (on) n.add(p); else n.delete(p); }
+            this.anchor = k;
+            this.set(keys.filter(p => n.has(p)));
+        };
+        // While the pointer is near or past the top or bottom of the list, the list scrolls towards it.
+        const roll = now => {
+            frame = requestAnimationFrame(roll);
+            const seconds = Math.min(0.1, (now - then) / 1000);
+            then = now;
+            if (!moved) return;
+            const part = shownPart();
+            const depth = y < part.top + edge ? -(part.top + edge - y) : y > part.bottom - edge ? y - (part.bottom - edge) : 0;
+            if (depth === 0) return;
+            const step = Math.sign(depth) * Math.max(1, Math.round(Math.min(fastest, atEdge * Math.abs(depth) / edge) * seconds));
+            const before = scroller.scrollTop;
+            scroller.scrollTop = before + step;
+            if (scroller.scrollTop !== before) follow();
+        };
+        const move = ev => { x = ev.clientX; y = ev.clientY; follow(); };
+        const end = () => {
+            cancelAnimationFrame(frame);
+            removeEventListener('pointermove', move);
+            removeEventListener('pointerup', end);
+            removeEventListener('pointercancel', end);
+            document.documentElement.classList.remove('hk-picking');
+            if (moved) { this.swallowClick = true; setTimeout(() => { this.swallowClick = false; }, 0); }
+        };
+        addEventListener('pointermove', move);
+        addEventListener('pointerup', end);
+        addEventListener('pointercancel', end);
+        frame = requestAnimationFrame(roll);
+    }
+}
+define('hk-picks', HkPicks);
+
+const mainList = () => document.querySelector('hk-picks[main]');
+
+// Ctrl+A ticks every row of the main list shown, Esc none; neither while typing, nor while a menu,
+// panel or dialog is open (Esc closes that first: layers.js spends it).
+addEventListener('keydown', e => {
+    const list = mainList();
+    if (!list || typing(e.target) || topLayer() || e.defaultPrevented) return;
+    if (e.key === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.byPointer = false; list.pickAll(); }
+    else if (e.key === 'Escape' && list.value.length) { e.preventDefault(); list.byPointer = false; list.pickNone(); }
+});
+
+/**
+ * <hk-selection-bar for="list-id">…</hk-selection-bar>: what acts on the rows picked, shown while
+ * any are. Its content is the app's: a text with data-count="{n} picked" (and data-count-one for
+ * one) is filled with the count, each as wide as its longest form so nothing moves as the count
+ * changes; a button with data-pick-all picks every row shown, greyed once all are; one with
+ * data-pick-none (the leave sign, if it has no content) leaves picking. place="head" stands it in
+ * the list's column-head row, over the column labels; otherwise it floats at the window's foot.
+ */
+class HkSelectionBar extends HTMLElement {
+    static observedAttributes = ['for'];
+    connectedCallback() {
+        if (!this.ready) {
+            this.ready = true;
+            this.setAttribute('role', 'toolbar');
+            for (const b of this.querySelectorAll('[data-pick-none]')) {
+                if (!b.innerHTML.trim()) b.innerHTML = iconSvg('close');
+                if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Pick none (Esc)');
+            }
+            this.addEventListener('click', e => {
+                const list = this.list();
+                const b = e.target instanceof Element && e.target.closest('button');
+                if (!list || !b || b.getAttribute('aria-disabled') === 'true') return;
+                list.byPointer = e.detail > 0;
+                if (b.hasAttribute('data-pick-all')) list.pickAll();
+                if (b.hasAttribute('data-pick-none')) list.pickNone();
+            });
+        }
+        this.sync();
+    }
+    attributeChangedCallback() { if (this.ready) this.sync(); }
+    list() { const l = document.getElementById(this.getAttribute('for') ?? ''); return l instanceof HkPicks ? l : null; }
+
+    sync(list = this.list()) {
+        const n = list?.value.length ?? 0;
+        // Only on a change: the list watches `hidden` in what it holds, and this bar may stand in its head.
+        if (this.hidden !== (n === 0)) this.hidden = n === 0;
+        if (!list) return;
+        // The longest a count can be: every row shown.
+        const most = list.keys.length;
+        for (const t of this.querySelectorAll('[data-count]')) {
+            const form = c => (c === 1 && t.dataset.countOne ? t.dataset.countOne : t.dataset.count).replaceAll('{n}', c.toLocaleString('en'));
+            const values = [...new Set([form(1), form(most), form(n)])].join('|');
+            let fit = t.querySelector(':scope > hk-fit');
+            if (!fit) { fit = document.createElement('hk-fit'); t.replaceChildren(fit); }
+            if (fit.getAttribute('values') !== values) fit.setAttribute('values', values);
+            if (fit.getAttribute('value') !== form(n)) fit.setAttribute('value', form(n));
+        }
+        for (const b of this.querySelectorAll('[data-pick-all]')) {
+            const all = n > 0 && n === most;
+            if (b.getAttribute('aria-disabled') !== String(all)) b.setAttribute('aria-disabled', String(all));
+            if (all) b.dataset.tip = 'Every row shown is picked'; else if ('tip' in b.dataset) delete b.dataset.tip;
+        }
+    }
+}
+define('hk-selection-bar', HkSelectionBar);
