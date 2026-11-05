@@ -88,9 +88,9 @@ field's accent border is not doubled by it. Each with a check seen to fail on it
 Second round: (2)–(4) agreed; (1) also for a dialog — a closed `<dialog>` hands focus back to its
 opener itself, with the ring after Esc; the stack now quiets that focus too (checked, planted).
 
-**Build:** green, the session's wind-down 2026-11-05, after the owner's third round on part (4).
+**Build:** green, 2026-11-05, after the owner's answers on (a)–(d) (c1ae298).
 `theme.test.mjs` all passed; `controls.test.mjs` 42 checks, `layers.test.mjs` 66, `list.test.mjs`
-67, all passed; `bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
+76, all passed; `bash tests/tooling.sh` all checks pass. Not pushed (the push goes with `H2`).
 
 **Part (4), the list — built (d0c68b6), the owner's remarks done in the commit after it:** `kit/web/picks.js` — `hk-picks` around a
 list whose rows (the app's markup, any framework) carry `data-pick` and one `.hk-check`; it keeps
@@ -161,28 +161,36 @@ earlier session may still hold port 5178; it serves the files as they are on dis
   the page kind; `.hk-scroll .hk-row` the box kind. `kit.html`: *Chapters*, a list on the page
   with its own bar; one list picked from at a time (the page's doing). `INTERFACE.md` says both.
 
+**The owner's answers on Manhwara's two kinds of list, done (c1ae298), each check seen to fail
+first — every one "copy Manhwara's library":**
+- (a) A row's line at its top (`border-top`): a line between two rows, none under the last nor
+  under the head row; on the page its rounded ends curve down (were up).
+- (b) The head row 40 px, its names small (12), in capitals, letter-spaced, faint; a column's
+  name sorts: `hk-sort` in `controls.js` (`aria-sort`, `first="descending"`, a second click turns
+  it round, one column at a time, says `sort` { value, order } for the owner's clicks only), its
+  sign the new `sorted` ⌄ / `sorted-reverse` ⌃ (`tools/icons.mjs`, lucide-static 1.56.0), before
+  the name in a right-set column. `kit.html`'s library lost its sort menu for these names.
+- (c) A box's corners 12 px (`--radius`). (d) Defaults: rows 64 on the page, 44 in a box
+  (`.hk-scroll` sets `--hk-row-height`; a list may set its own); `kit.html` shows the defaults.
+- `checks/align.mjs`: a text with an icon beside it (no ground of its own) is now placed by its
+  letters, not its line box (that reported the sorted name 1 px off); it found the figures row on
+  `kit.html` 1 px off, fixed. `tests/align-faults.html`: fault 4 and fine 4.
+- (e) not asked again: ours kept (one gap between the tick box and the title, the alignment rule).
+
 **Not yet confirmed by the owner:**
-1. The third round, tried on `kit.html`.
+1. The third round, and now (a)–(d), tried on `kit.html`.
 2. Rows that a filter hides or the app removes leave the picks without a `change` event (only
    the owner's own picks say it).
-
-**Waiting on the owner — further differences between Manhwara's two kinds, asked:**
-(a) Manhwara draws a row's line at its top, none on the first, so none under the last row;
-ours draws one under every row, the last too (in a box, against its foot). Recommended: lines
-only between rows, both kinds. (b) Manhwara's page-list head row is shorter than the rows (40
-against 64 px), its labels small, uppercase, letter-spaced, faint, each a button sorting by its
-column; its box lists have no head row. Ours: the head as tall as a row, labels in sentence case,
-the sort a menu. (c) Manhwara's box corners are 12 px (`--radius`); ours 18 (`--radius-large`),
-as shown when the owner chose B. (d) Density: Manhwara's page rows 64 px, box rows 42–46; ours
-set per list — no rule recommended. (e) Manhwara's library has its tick box 12 px nearer the
-title than the columns stand apart; ours one gap — keep ours (the alignment rule).
+3. Box lists keep their head row (Manhwara's have none): the library's box needs it for its
+   columns' names and its tick box for all. Asked in the report, not yet answered.
+4. `hk-sort` is `role="columnheader"` with `aria-sort` (the sortable-table pattern), but the
+   list is not an ARIA table; making `hk-picks` / rows a table is left until the owner wants it.
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** at the start of the next session, ask the owner (a)–(e) above again — the
-owner asked for that at the wind-down, unanswered; each taken goes into `kit/web/kit.css` § 4 with a
-check in `list.test.mjs` seen to fail first (or as an A/B on `kit.html` if the owner wants to see
-it), `INTERFACE.md` if a rule changes; commit; part (5), the rail and navigation.
+**Exact next step:** the owner tries (a)–(d) on `kit.html` and answers 3 above; remarks go into
+`kit/web/kit.css` § 4 with a check in `list.test.mjs` seen to fail first; then part (5), the rail
+and navigation.
 
 ---
 
