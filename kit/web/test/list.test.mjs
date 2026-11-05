@@ -36,6 +36,7 @@ const full = async sel => await opacity(sel) === 1;
 const colourOf = value => p.js(`(() => { const s = document.createElement('span'); s.style.color = ${q(value)}; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; })()`);
 const barText = (id, sel) => p.js(`document.querySelector('#${id} ${sel} .hk-fit-shown').textContent`);
 /** The middle of the tick box of the n-th row shown (from 0), without scrolling. */
+const chapterBoxAt = n => p.js(`(() => { const r = document.getElementById('chapters').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
 const boxAt = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
 const press = async (at, modifiers = 0) => {
     await p.mouse('mouseMoved', at.x, at.y, 'none', { modifiers });
@@ -64,7 +65,7 @@ ok(keys.length === 24, `list: 24 rows shown (${keys.length})`);
 
 // --- The rows ----------------------------------------------------------------------------------
 const heightsOf = sel => p.js(`[...new Set([...document.querySelectorAll(${q(sel)})].map(r => r.getBoundingClientRect().height))]`);
-const boxRows = await heightsOf('#lib .hk-row'), pageRows = await heightsOf('#chapters .hk-row'), heads = await heightsOf('#lists .hk-list-head');
+const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#lib .hk-row'), heads = await heightsOf('#lists .hk-list-head');
 ok(boxRows.join() === '44' && pageRows.join() === '64' && heads.join() === '40', `rows: one height in a list, 44 px in a box and 64 on the page by default; the head row 40 (${boxRows} / ${pageRows} / ${heads})`);
 // A line between two rows, at the lower one's top, none under the last row nor under the head row.
 const lines = await p.js(`[...document.querySelectorAll('#lists .hk-row, #lists .hk-list-head')].map(r => { const c = getComputedStyle(r);
@@ -91,24 +92,28 @@ ok(await faint('#lib .hk-row:nth-child(3) .hk-check') && await full('#lib [data-
 const third = await rect('#lib .hk-row:nth-child(3)');
 await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await settle();
 ok(await full('#lib .hk-row:nth-child(3) .hk-check') && await faint('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box in full, it alone');
-// The two kinds of list: in its own scrolling box, and on the page.
-const boxRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor }; })()`);
-const ground = await p.js(`(() => { const b = getComputedStyle(document.querySelector('#lists .hk-scroll')), h = getComputedStyle(document.querySelector('#lib .hk-list-head')); return { bg: b.backgroundColor, radius: b.borderTopLeftRadius, head: h.backgroundColor }; })()`);
+// The two kinds of list: on the page (the library, its third row hovered), and in its own scrolling box (the chapters).
 const surfaceLow = await colourOf('var(--surface-low)'), hoverInk = await colourOf('var(--hover)');
+const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderTopWidth }; })()`);
+ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving down at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
+ok(!await p.js(`Boolean(document.querySelector('#lib').closest('.hk-scroll'))`), 'page list: in no scrolling box of its own');
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
+const boxThird = await rect('#chapters .hk-row:nth-child(3)');
+await p.mouse('mouseMoved', boxThird.l + 300, boxThird.t + boxThird.h / 2, 'none'); await settle();
+const boxRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor }; })()`);
+const ground = await p.js(`(() => { const b = getComputedStyle(document.querySelector('#chapters').closest('.hk-scroll')), h = getComputedStyle(document.querySelector('#chapters .hk-list-head')); return { bg: b.backgroundColor, radius: b.borderTopLeftRadius, head: h.backgroundColor }; })()`);
 ok(ground.bg === surfaceLow && ground.radius === '12px' && ground.head === surfaceLow, `box list: on a ground of its own, the head row on it (${JSON.stringify(ground)})`);
 ok(boxRow.radius === '0px' && boxRow.bg === hoverInk, `box list: rows square, the hover the faint ink (${JSON.stringify(boxRow)})`);
-await p.js(`document.querySelector('#chapters .hk-row:nth-child(3)').scrollIntoView({ block: 'center' })`); await settle();
-const pageThird = await rect('#chapters .hk-row:nth-child(3)');
-await p.mouse('mouseMoved', pageThird.l + 300, pageThird.t + pageThird.h / 2, 'none'); await settle();
-const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderTopWidth }; })()`);
-ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving down at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
-ok(!await p.js(`Boolean(document.querySelector('#chapters').closest('.hk-scroll'))`), 'page list: in no scrolling box of its own');
 await top();
-await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
-const underHead = await p.js(`(() => { const a = document.querySelector(${q(area)}); a.scrollTop = 6 * 56;
-    const box = document.querySelector('#lib .hk-row:nth-child(5) .hk-check'); box.scrollIntoView({ block: 'nearest' });
+// A tick box scrolled into sight (Tab to it) stops below the head row: in the box, and on the page,
+// where the head row stays at the window's top.
+const underHead = await p.js(`(() => { const a = document.querySelector(${q(area)}); a.scrollTop = 6 * 44;
+    const box = document.querySelector('#chapters .hk-row:nth-child(5) .hk-check'); box.scrollIntoView({ block: 'nearest' });
+    return box.getBoundingClientRect().top - document.querySelector('#chapters .hk-list-head').getBoundingClientRect().bottom; })()`);
+const underPageHead = await p.js(`(() => { const row = document.querySelector('#lib .hk-row:nth-child(5)'); scrollBy(0, row.getBoundingClientRect().top + 10);
+    const box = row.querySelector('.hk-check'); box.scrollIntoView({ block: 'nearest' });
     return box.getBoundingClientRect().top - document.querySelector('#lib .hk-list-head').getBoundingClientRect().bottom; })()`);
-ok(underHead >= 0, `rows: a tick box scrolled into sight stops below the head row, never under it (${Math.round(underHead)} px)`);
+ok(underHead >= 0 && underPageHead >= 0, `rows: a tick box scrolled into sight stops below the head row, never under it (box ${Math.round(underHead)} px, page ${Math.round(underPageHead)} px)`);
 await top();
 
 // --- Sorting by a column's name --------------------------------------------------------------------
@@ -221,14 +226,18 @@ await p.mouse('mouseReleased', b3.x, b8.y, 'left', { clickCount: 3 }); await set
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: from a picked box gives up the run');
 ok(midDrag && await nothingSelected(), 'drag: giving up a run straight after a tick and an untick selects no text');
 await reset();
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
 const box = await rect('#lists .hk-scroll');
-const b6 = await boxAt(6);
-await drag(b6, [{ x: b6.x, y: box.b - 10 }, { x: b6.x, y: box.b + 30 }], true);
+const ch6 = await chapterBoxAt(6);
+await drag(ch6, [{ x: ch6.x, y: box.b - 10 }, { x: ch6.x, y: box.b + 30 }], true);
 await wait(700);
 const scrolled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
-const during = (await picked()).length;
-await p.mouse('mouseReleased', b6.x, box.b + 30, 'left'); await settle();
+const during = (await p.js(`document.getElementById('chapters').value`)).length;
+await p.mouse('mouseReleased', ch6.x, box.b + 30, 'left'); await settle();
+const settled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 ok(scrolled > 0 && during > 8, `drag: held past the list's foot, the list scrolls and picks on (${Math.round(scrolled)} px, ${during} picked)`);
+ok(settled % 44 === 0, `drag: let go, the box settles on a whole row (${settled} px)`);
+await p.js(`document.getElementById('chapters').value = []`);
 
 // --- Leaving, and quiet sets ----------------------------------------------------------------------
 await reset();
@@ -276,12 +285,45 @@ ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await sh
 
 // --- The scrolling box -------------------------------------------------------------------------------
 await top();
-const barBox = await rect('#lists hk-scrollbar'), headBox = await rect('#lib .hk-list-head');
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
+const barBox = await rect('#lists hk-scrollbar'), headBox = await rect('#chapters .hk-list-head');
 ok(barBox.t >= headBox.b - 0.5, `scrollbar: starts below the head row (bar ${Math.round(barBox.t)}, head's foot ${Math.round(headBox.b)})`);
 // The bar seen at its widest (hovered): 8 px, 3 px from the box's edge.
-const lastColumn = await p.js(`Math.max(...[...document.querySelectorAll('#lib .hk-row .hk-end:last-child, #lib .hk-list-head .hk-end:last-of-type')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; }))`);
+const lastColumn = await p.js(`Math.max(...[...document.querySelectorAll('#chapters .hk-row .hk-end:last-child, #chapters .hk-list-head .hk-end:last-of-type')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; }))`);
 const barSeen = barBox.r - 3 - 8;
 ok(barSeen - lastColumn >= 12, `scrollbar: at least 12 px between the last column and the bar (${Math.round(barSeen - lastColumn)} px)`);
+
+// --- Scrolling by whole rows, in a box ------------------------------------------------------------
+// Wherever the wheel, the bar's arrow, its track or its handle leaves the box, the top row shown
+// starts at the head row's foot; at its end too (the box is the head row and eight whole rows).
+const scrollTop = () => p.js(`document.querySelector(${q(area)}).scrollTop`);
+const cleanTop = () => p.js(`(() => { const head = document.querySelector('#chapters .hk-list-head').getBoundingClientRect().bottom;
+    return [...document.querySelectorAll('#chapters .hk-row')].some(r => Math.abs(r.getBoundingClientRect().top - head) < 0.5); })()`);
+const inBox = { x: barBox.l - 300, y: barBox.t + 150 };
+const wheelStops = [];
+for (const d of [100, 53, 400]) { await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d }); await wait(700); wheelStops.push(await scrollTop()); }
+ok(wheelStops.every(t => t > 0 && t % 44 === 0) && await cleanTop(), `whole rows: the wheel stops on a row (${wheelStops.join(', ')} px)`);
+await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: 20000 }); await wait(900);
+const end = await scrollTop();
+ok(end === await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`) && end % 44 === 0 && await cleanTop(), `whole rows: at its end, the top row clean too (${end} px)`);
+await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
+const arrow = await rect('#lists hk-scrollbar .hk-scroll-arrow.down');
+await press({ x: arrow.l + arrow.w / 2, y: arrow.t + arrow.h / 2 }); await wait(700);
+const byArrow = await scrollTop();
+await press({ x: barBox.l + barBox.w / 2, y: barBox.b - 40 }); await wait(1000);
+const byTrack = await scrollTop();
+ok(byArrow === 44 && byTrack > 44 && byTrack % 44 === 0, `whole rows: the bar's arrow moves one row, a press on its track whole rows (${byArrow}, ${byTrack} px)`);
+await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
+const handle = await rect('#lists hk-scrollbar .hk-scroll-handle');
+const grab = { x: handle.l + handle.w / 2, y: handle.t + 10 };
+await drag(grab, [{ x: grab.x, y: grab.y + 7 }, { x: grab.x, y: grab.y + 13 }], true); await wait(300);
+const held = await scrollTop();
+await p.mouse('mouseReleased', grab.x, grab.y + 13, 'left'); await wait(700);
+const letGo = await scrollTop();
+ok(held % 44 !== 0 && letGo % 44 === 0 && await cleanTop(), `whole rows: the handle held moves smoothly, let go it settles on a row (${Math.round(held)} → ${letGo} px)`);
+await p.js(`document.querySelector(${q(area)}).scrollTop = 0`); await settle();
+const pageSnap = await p.js(`getComputedStyle(document.scrollingElement).scrollSnapType`);
+ok(pageSnap === 'none', `whole rows: in a box alone; the page scrolls freely (${pageSnap})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

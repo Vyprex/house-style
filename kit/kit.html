@@ -71,7 +71,8 @@
     .kp-chapters { --hk-columns: 20px minmax(0, 1fr) 96px; }
     .kp-lists { display: grid; gap: var(--space-5); }
     .kp-lists > .kp-control { max-width: 420px; }
-    .kp-list-box { height: 504px; }
+    /* The head row and eight whole rows: scrolled to its end, the top row still starts cleanly. */
+    .kp-list-box { height: calc(40px + 8 * 44px); }
     .kp-lib { --hk-columns: 20px minmax(0, 1fr) 64px 88px; }
     .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
 
@@ -265,8 +266,9 @@
         <p>The heading with the count; search and filters over the rows; the head row lower than a row, a column's name sorting the list by it (a second click turns it round); rows of one height, a line between two rows. A row's tick box shows on hover, and on every row once one is ticked:
             Shift-click does to the run what the last click did (ticks after a tick, unticks after an untick), a drag over the boxes picks a run (or gives one back),
             Ctrl+A picks every row shown, Esc none. The selection bar, floating at the window's foot, acts on them.</p>
-        <p>Two kinds: a list in a scrolling box of its own (the library) stands on a ground of its own, its rows square from edge to edge;
-            a list on the page, scrolled with it (the chapters), has rounded rows, its hover a surface. A row is 44 px high in a box, 64 on the page, unless the list says otherwise.</p>
+        <p>Two kinds: a list on the page, scrolled with it (the library), has rounded rows, its hover a surface;
+            a list in a scrolling box of its own (a series' chapters) stands on a ground of its own, its rows square from edge to edge, and scrolls by whole rows:
+            wherever the wheel or the bar leaves it, the top row starts cleanly under the head row. A row is 64 px high on the page, 44 in a box, unless the list says otherwise.</p>
         <div class="kp-lists">
             <div class="kp-list">
                 <div class="hk-list-top">
@@ -277,7 +279,6 @@
                         <button class="hk-button quiet" id="lib-clear">Clear filters</button>
                     </div>
                 </div>
-                <div class="hk-scroll kp-list-box"><div class="hk-scroll-area">
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
                             <hk-sort value="title">Title</hk-sort><hk-sort class="hk-end" value="chapter" first="descending">Read</hk-sort><hk-sort class="hk-end" value="updated" first="descending" aria-sort="descending">Updated</hk-sort></div>
@@ -285,7 +286,7 @@
                         <div class="hk-empty" id="lib-empty" hidden><p class="hk-empty-what">No series match</p>
                             <p class="hk-empty-how">Nothing in the library has these words in its title, with these filters on.</p>
                             <button class="hk-button quiet" id="lib-empty-clear">Clear filters</button></div>
-                    </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
+                    </hk-picks>
                 <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
@@ -295,11 +296,12 @@
             </div>
             <div class="kp-list">
                 <div class="hk-list-top"><div class="hk-list-title"><h3 class="hk-title">Chapters</h3><span class="hk-list-count" id="chapters-count"></span></div></div>
-                <hk-picks id="chapters" class="kp-chapters">
-                    <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every chapter" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                        <span>Chapter</span><span class="hk-end">Released</span></div>
-                    <div id="chapter-rows"></div>
-                </hk-picks>
+                <div class="hk-scroll kp-list-box"><div class="hk-scroll-area">
+                    <hk-picks id="chapters" class="kp-chapters">
+                        <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every chapter" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                            <span>Chapter</span><span class="hk-end">Released</span></div>
+                        <div id="chapter-rows"></div>
+                    </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
                 <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-button danger" data-act-chapters="Deleted"><svg class="hk-icon" data-icon="delete"></svg><span data-count="Delete {n} chapters" data-count-one="Delete 1 chapter"></span></button>
@@ -408,14 +410,15 @@
     });
     writeRows(); showRows();
 
-    // The list on the page: a series' chapters. One list is picked from at a time, as on a screen.
+    // The list in a box: a series' chapters. One list is picked from at a time, as on a screen.
     const chapters = document.getElementById('chapters'), chapterRows = document.getElementById('chapter-rows');
     const chapterNames = ['The Bell Tower', 'Low Tide', 'What the River Kept', 'A Door in the Hill', 'Ashes', 'The Cartographer’s Daughter',
         'Second Winter', 'Lanterns', 'The Long Way Round', 'Home Again'];
-    chapterRows.innerHTML = chapterNames.map((name, i) => `<div class="hk-row" data-pick="c${i + 1}">${tickBox('Pick chapter ' + (i + 1))}
-        <span class="hk-row-text"><span>Chapter ${i + 1}</span><span class="hk-note">${name}</span></span>
-        <span class="hk-end hk-secondary">${ago((10 - i) * 30)}</span></div>`).join('');
-    document.getElementById('chapters-count').textContent = String(chapterNames.length);
+    const chapterCount = 40;
+    chapterRows.innerHTML = Array.from({ length: chapterCount }, (_, i) => `<div class="hk-row" data-pick="c${i + 1}">${tickBox('Pick chapter ' + (i + 1))}
+        <span class="hk-row-text"><span>Chapter ${i + 1}</span><span class="hk-note">${chapterNames[i % chapterNames.length]}</span></span>
+        <span class="hk-end hk-secondary">${ago((chapterCount - i) * 30)}</span></div>`).join('');
+    document.getElementById('chapters-count').textContent = String(chapterCount);
     lib.addEventListener('change', () => { if (lib.value.length) chapters.value = []; });
     chapters.addEventListener('change', e => { if (e.detail.value.length) lib.value = []; listSaid.textContent = `chapters said change: ${e.detail.value.length} picked`; });
     for (const b of document.querySelectorAll('#bar-chapters [data-act-chapters]')) b.addEventListener('click', () => {
