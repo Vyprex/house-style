@@ -24,6 +24,41 @@ round 2 (decide) next.
   up to H2* in its § Next; its 18 screen files move from its Preact kit to the house kit).
 - **Never snap a scroll:** a scroll's distance may be set (the wheel by whole rows), never where
   it ends; the bar and the keys may leave a box between two rows.
+- **Reuse first:** a project's way is not copied into the kit; what an existing part does, the
+  project moves to; only what nothing covers becomes an option or a part.
+- **Round 2 decisions (2026-11-05):** (a) a menu's current item is shaded, with no tick; (b) a
+  row may open in place to its sub-rows, as M's Downloads (› / ⌄ at its start; the row opened
+  stays still, only the rows below move) — a list option, *nothing unfolds* goes; (c) the toast
+  at the top on the desktop, a fault staying until closed; (d) an empty list is one centred line
+  of what and how, with a button where the how is one action; (e) presets are one part with two
+  options a project picks: applying at once with Undo (the theme's), or kept with Save — an
+  unsaved bar with *Save*, *Save as new*, *Discard* — for values tuned together and tried live
+  (Vc); (f) a reset for a group only where the group has a default of its own (Vc calibrated);
+  S's whole-screen *Reset to defaults* goes; (g) a page of figures' large number may be in its
+  chart's colour where it has one (P), else the accent; (h) the selection bar keeps the kit's
+  order (count, actions, × last), and its actions no longer repeat the count (*Delete*, not
+  *Delete 5 entries*) — the change to *Words* is for the bar alone, a question's button still
+  names it; (i) the search field has two shapes, pill (M) or field, one behaviour, the kit's (Esc
+  leaves, the text kept; grey focus, as every field — proposed, unless the owner wants M's accent
+  on the pill); (j) real links, as the rule — M moves; (k) a list's count in its heading is an
+  option per list; (l) pills for one of as many short choices as fit a line at the narrowest
+  width, a menu past that (M's six status pills stay); (m) the chosen mark is grey where one of
+  them is chosen (segmented) and the accent where several may be (chips); the pills' widths are
+  the project's pick — one width, or each its word's (M's library); (n) a list may take a *large
+  result* kind for browsing, with several lines of facts and links under the title (M's search
+  page); ordinary rows keep at most one grey line; (o) a setting may also stand where it is used,
+  the same control on the same value, and still lives in Settings; (p) removing several at once
+  asks inside the selection bar (*Remove 5 series? · Remove · Cancel*), no dialog — `kit.html`'s
+  bar deletes unasked today, against the rule; (q) picking the current sort in a sort menu again
+  turns it round; (r) × also means taking a thing out of a set without destroying it (a chip, a
+  queue entry), the bin destroying; chevron-up *move to the front / do next* joins the table;
+  leaves-the-app stays `external-link`; (s) negatives with the true minus sign "−"; percent in
+  English form, *85%*; (t) taken into the house: a late answer never paints over a newer one (N);
+  a list's place survives the app's lock (P); a row opening in place leaves the row clicked where
+  it is on screen (Vc); (u) a control answers only on itself and its own words, never on the
+  space around them — a switch's or tick box's words toggle it, on Android the whole setting row;
+  a field's caption does not focus the field (it stays its label for a screen reader); (v) a
+  chart palette waits for a second app that charts (P's own until then).
 
 **Built and agreed — parts (1) to (4):**
 - **(1) The look** (807021a): `kit.css` § 1 tokens, type 11–34, space 4–48, radii, motion scaled
