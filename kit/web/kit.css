@@ -526,18 +526,28 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-row-text { display: grid; gap: 2px; min-width: 0; }
 .hk-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A picture at a row's start, in the first column with the title (.hk-row-main holds both), so the
-   column's name in the head row stands over the picture: a cover, 36 × 50 (Manhwara's library and
-   New chapters); a thumbnail, square; or, where a thing has no picture of its own, its first letter
-   in a circle (Prospera), grey, the letter's capitals in the circle's middle. Its box keeps its
-   size while the picture loads or when it fails, on the ground the picture would cover; it says
-   nothing to a screen reader (alt=""), the title beside it names the thing. On the page, 64 px
-   rows; a list in a box sets its own sizes if it wants pictures. */
-.hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.hk-picture { flex: none; display: block; width: 36px; height: 50px; border-radius: 6px; object-fit: cover; background: var(--surface-high); }
-.hk-picture.hk-thumb { width: 40px; height: 40px; border-radius: var(--radius-small); }
+   column's name in the head row, and a group's heading, stand over the picture.
+   A cover, as Manhwara's library and New chapters (.cell-title img): 36 × 50, 6 px corners, no
+   ground, 14 px before the title, 8 px above and below it, so the row is 67 high with its line;
+   the title beside it in weight 600; the space from the tick box to it is the list's
+   --hk-tick-to-picture, 20 as New chapters, 28 in Manhwara's library. Its box keeps its size
+   while it loads or fails. It says nothing to a screen reader (alt=""): the title names the thing.
+   A letter in a circle where a thing has no picture of its own, as Prospera's entries
+   (EntriesScreen.kt): 38 across on the raised surface, its first letter grey, 14 px, weight 500,
+   its capitals in the circle's middle, 12 px before the title. */
+.hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }
+.hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; padding-block: 8px; }
+.hk-row-main:has(> .hk-picture) > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
+.hk-check + .hk-row-main,
+:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture) :is(.hk-list-head, .hk-group-head) > .hk-check + * {
+    margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--space-3));
+}
+.hk-picture { flex: none; display: block; width: 36px; height: 50px; border-radius: 6px; object-fit: cover; }
+.hk-row-main:has(> .hk-letter) { gap: var(--space-3); }
+.hk-row-main:has(> .hk-letter) > .hk-row-text > :first-child { font-weight: inherit; }
 .hk-picture.hk-letter {
-    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-    font-size: var(--type-heading); font-weight: var(--weight-strong); line-height: 1; color: var(--text-muted);
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface-high);
+    font-size: var(--type-body); font-weight: 500; line-height: 1; color: var(--text-muted);
 }
 .hk-letter > span { text-box: trim-both cap alphabetic; }
 .hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }

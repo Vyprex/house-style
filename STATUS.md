@@ -335,22 +335,30 @@ covers Manhwara's own until a second project shows a queue of pictures.
   more than three quarters of the parent (a heading line with things at both ends over a centred
   empty line was taken for a pair off its axis); its fine case 6 in `tests/align-faults.html`,
   seen flagged before; `tooling.sh` now expects 13 pairs there.
-- **A picture at a row's start** — built 2026-11-05, **not yet shown to the owner**. Copied from
-  Manhwara's library and *New chapters* (`.cell-title img`: 36 × 50, 6 px corners, 14 px to the
-  title) and Prospera's letter circle (`EntriesScreen.kt`: 38 dp on the raised surface, the
-  letter grey). `kit.css`: `.hk-row-main` holds the picture and `.hk-row-text` in the first
-  column, so the column's name stands over the picture; `.hk-picture` a cover, `.hk-thumb` a
-  square of 40 (8 px corners), `.hk-letter` a circle of 40, its letter's capitals in the middle
-  (`text-box`); the picture's box keeps its size while it loads or fails, on `--surface-high`;
-  `alt=""` / `aria-hidden`. Sizes for 64 px rows only: a list in a box sets its own if it wants
-  pictures (none does yet). `kit.html`: covers drawn as SVG in the library and *New chapters*
-  rows; a small example, *A picture at a row's start*, with thumbnails and letters. Each new
-  check seen to fail on its own planted fault (10 of 10). One difference from Manhwara kept, to
-  say to the owner: the tick box stands 12 px before the picture (the kit's column gap), where
-  Manhwara has 20.
+- **A picture at a row's start** — first built 2026-11-05 (979ea1c) from Manhwara's code alone;
+  the owner could not tell it was Manhwara's. **The owner's word (2026-11-05):** a part need not
+  look exactly as Manhwara on `kit.html`, but **it must be possible to build Manhwara's look
+  exactly with what the kit gives** — so each option is checked against Manhwara's own app,
+  measured: its built web app (`Manhwara/web/dist`, prototype data) served read-only and
+  screenshot / measured in headless Chrome by a scratch script (the library, the bell's *New
+  chapters*, `#screen=updates`). Measured there and now in the kit: a cover 36 × 50, 6 px
+  corners, no ground, no shadow, 8 px above and below (the row 67 with its line), 14 px to the
+  title, the title 14 px weight 600, *New chapters*' grey line 13 px weight 400 (`.hk-secondary`,
+  not `.hk-note`); the tick box 28 before the cover in Manhwara's library, 20 in *New chapters* —
+  `--hk-tick-to-picture` on the list, 20 by default; the column's name and a group's heading
+  over the picture. Prospera's letter as `EntriesScreen.kt`: 38 across, `--surface-high`, the
+  letter 14 px weight 500 grey, 12 px to the title. The square thumbnail went: no project has
+  one (the audit's "M thumbnail" was Manhwara's cover) — `INTERFACE.md` still names it, for the
+  owner to drop or keep. `kit.html`'s library rows are now Manhwara's library row (cover and
+  title alone; the status kept in `data-status` for the filter's check); *A letter at a row's
+  start* shows the letters. Not taken: Manhwara's cover and title are one button opening the
+  series, the title turning accent on hover (the rows open nothing on `kit.html` yet). **Not yet
+  shown to the owner.**
 
 **Exact next step:** show the owner the picture at a row's start (`kit.html`, the library, *New
-chapters* and the small example) and take their word; then, one at a time: cards and the cover
+chapters* and the letter example), with Manhwara's measured figures beside the kit's, and ask
+whether `INTERFACE.md` drops the thumbnail; then, one at a time, each option checked against
+Manhwara's running app the same way: cards and the cover
 grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old

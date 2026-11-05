@@ -65,7 +65,7 @@ ok(keys.length === 24, `list: 24 rows shown (${keys.length})`);
 
 // --- The rows ----------------------------------------------------------------------------------
 const heightsOf = sel => p.js(`[...new Set([...document.querySelectorAll(${q(sel)})].map(r => r.getBoundingClientRect().height))]`);
-const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#lib .hk-row'), heads = await heightsOf('#chapters .hk-list-head, .kp-downloads .hk-list-head');
+const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#pic-letters .hk-row'), heads = await heightsOf('#chapters .hk-list-head, .kp-downloads .hk-list-head');
 const searchHead = await heightsOf('#lib .hk-list-head'), searchField = await heightsOf('#lib .hk-list-head .hk-search > input');
 ok(boxRows.join() === '44' && pageRows.join() === '64' && heads.join() === '40', `rows: one height in a list, 44 px in a box and 64 on the page by default; the head row 40 (${boxRows} / ${pageRows} / ${heads})`);
 ok(searchHead.join() === '52' && searchField.join() === '36', `head: with the search field in it, the head row 52 and the field 36 (${searchHead} / ${searchField})`);
@@ -92,9 +92,10 @@ ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.sign
 const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
     const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
 ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);
-const titleStarts = await p.js(`[...document.querySelectorAll('#lists :not(.kp-plain) > .hk-row > :nth-child(2), #lists :not(.kp-plain) > .hk-list-head > :nth-child(2), #lists .hk-group-title')].filter(e => e.checkVisibility()).map(e => {
-    const list = e.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round(e.getBoundingClientRect().left - list.left); })`);
-ok(new Set(titleStarts).size === 1, `rows: the first column, its name in the head row and a group's heading start at one edge (${[...new Set(titleStarts)].join(', ')})`);
+const titleStarts = await p.js(`[...document.querySelectorAll('#lists :is(hk-picks, .hk-list)')].filter(l => l.checkVisibility()).map(l =>
+    [...new Set([...l.querySelectorAll(':scope > .hk-row > :nth-child(2), :scope > .hk-list-head > :nth-child(2), .hk-group-title, :scope > div > .hk-row > :nth-child(2), .hk-group > div > .hk-row > :nth-child(2)')]
+        .filter(e => e.checkVisibility() && !l.matches('.kp-plain')).map(e => Math.round(e.getBoundingClientRect().left - l.getBoundingClientRect().left)))].join('/')).filter(Boolean)`);
+ok(titleStarts.every(t => !t.includes('/')), `rows: in each list, the first column, its name in the head row and a group's heading start at one edge (${titleStarts.join(', ')})`);
 const emptyLine = await p.js(`(() => { const e = document.querySelector('.kp-downloads .hk-empty > p'), r = document.createRange(); r.selectNodeContents(e);
     const t = r.getBoundingClientRect(), list = e.closest('.hk-list').getBoundingClientRect();
     return { off: Math.abs((t.left + t.right) / 2 - (list.left + list.right) / 2), lines: Math.round(t.height / parseFloat(getComputedStyle(e).lineHeight)) }; })()`);
@@ -298,8 +299,8 @@ await p.click('#lib-status button[data-value="paused"]'); await settle();
 const paused = (await shownKeys()).length;
 await p.click('#lib-status button[data-value="reading"]'); await settle();
 const reading = (await shownKeys()).length;
-const rowsOf = status => p.js(`document.getElementById('lib').rows().filter(r => !r.hidden).every(r => r.querySelector('.hk-note').textContent.startsWith(${q(status)}))`);
-ok(paused > 0 && paused === atRest.paused && reading === atRest.reading && await rowsOf('Reading') && await p.js(`document.querySelector('#lib-status [aria-checked="true"]').dataset.value`) === 'reading',
+const rowsOf = status => p.js(`document.getElementById('lib').rows().filter(r => !r.hidden).every(r => r.dataset.status === ${q(status)})`);
+ok(paused > 0 && paused === atRest.paused && reading === atRest.reading && await rowsOf('reading') && await p.js(`document.querySelector('#lib-status [aria-checked="true"]').dataset.value`) === 'reading',
     `filters: a pill shows its status alone, one at a time (${paused} on hold, then ${reading} reading)`);
 await p.click('#lib-status button[data-value="all"]'); await settle();
 ok((await shownKeys()).length === 24, 'filters: All shows every row again');
@@ -432,37 +433,47 @@ ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.greyed === 'true' && see
 await p.js(`document.getElementById('updates').value = []`); await settle();
 
 // --- A picture at a row's start ------------------------------------------------------------------------
+// Each figure as measured in Manhwara's own app (its built web app, the library and New chapters,
+// 2026-11-05), and the letter as Prospera's entries (EntriesScreen.kt).
 await top();
-/** Each picture of a kind on the page, against its row, its title and the column's name over it. */
+/** Each picture of a kind on the page, against its row, its tick box, its title and the name over it. */
 const pictures = sel => p.js(`[...document.querySelectorAll(${q(sel)})].filter(e => e.checkVisibility()).map(e => {
-    const r = e.getBoundingClientRect(), row = e.closest('.hk-row'), rr = row.getBoundingClientRect(), text = row.querySelector('.hk-row-text').getBoundingClientRect();
+    const r = e.getBoundingClientRect(), row = e.closest('.hk-row'), rr = row.getBoundingClientRect(), box = row.querySelector('.hk-check')?.getBoundingClientRect();
+    const title = row.querySelector('.hk-row-text > :first-child'), tr = title.getBoundingClientRect(), tc = getComputedStyle(title), sub = row.querySelector('.hk-row-text > :nth-child(2)');
     const head = row.closest('.hk-group')?.querySelector('.hk-group-head') ?? row.closest('hk-picks, .hk-list').querySelector('.hk-list-head');
     const name = head.children[[...row.children].indexOf(e.closest('.hk-row > *'))];
-    const nameX = (name.querySelector('hk-sort > button') ?? name).getBoundingClientRect().left, c = getComputedStyle(e);
-    return { w: r.width, h: r.height, radius: c.borderTopLeftRadius, ground: c.backgroundColor, row: rr.height, gap: text.left - r.right,
-        middle: (r.top + r.bottom) / 2 - (rr.top + 1 + rr.bottom) / 2, overName: r.left - nameX, alt: e.getAttribute('alt'), hidden: e.getAttribute('aria-hidden') }; })`);
+    const nameX = (name.querySelector('hk-sort > button') ?? name).getBoundingClientRect().left, c = getComputedStyle(e), line = parseFloat(getComputedStyle(row).borderTopWidth);
+    return { w: r.width, h: r.height, radius: c.borderTopLeftRadius, ground: c.backgroundColor, shadow: c.boxShadow, row: rr.height, above: r.top - rr.top - line, below: rr.bottom - r.bottom,
+        fromTick: box ? r.left - box.right : null, toTitle: tr.left - r.right, title: tc.fontSize + '/' + tc.fontWeight, sub: sub ? getComputedStyle(sub).fontSize + '/' + getComputedStyle(sub).fontWeight + '/' + getComputedStyle(sub).color : null,
+        overName: r.left - nameX, alt: e.getAttribute('alt'), hidden: e.getAttribute('aria-hidden') }; })`);
 const same = (list, f) => list.length > 0 && list.every(f);
-const raised = await colourOf('var(--surface-high)');
-const covers = await pictures('#lib .hk-picture, #updates .hk-picture'), thumbs = await pictures('.hk-picture.hk-thumb'), letters = await pictures('.hk-picture.hk-letter');
+const firstOff = (list, f) => JSON.stringify(list.find(c => !f(c)) ?? 'all');
+const libCovers = await pictures('#lib .hk-picture'), upCovers = await pictures('#updates .hk-picture'), letters = await pictures('.hk-picture.hk-letter');
+const covers = [...libCovers, ...upCovers];
 const coverRows = await p.js(`[...document.querySelectorAll('#lib .hk-row, #updates .hk-row')].filter(r => r.checkVisibility()).length`);
-ok(covers.length === coverRows && same(covers, c => c.w === 36 && c.h === 50 && c.radius === '6px' && c.row === 64),
-    `picture: a cover 36 × 50 with 6 px corners in every row of the library and New chapters, the rows still 64 (${covers.length} of ${coverRows} rows; ${JSON.stringify(covers[0])})`);
-ok(same(thumbs, c => c.w === 40 && c.h === 40 && c.radius === '8px') && same(letters, c => c.w === 40 && c.h === 40 && c.radius === '50%'),
-    `picture: a thumbnail square, 40 with 8 px corners; a letter in a circle of 40 (${thumbs.length} / ${letters.length})`);
-const all = [...covers, ...thumbs, ...letters];
-ok(same(all, c => Math.abs(c.gap - 14) < 0.5 && Math.abs(c.middle) < 0.5),
-    `picture: the title 14 px after it, the picture in the row's middle (${JSON.stringify(all.map(c => [c.gap, c.middle]).find(([g, m]) => Math.abs(g - 14) >= 0.5 || Math.abs(m) >= 0.5) ?? 'all')})`);
-ok(same(all, c => Math.abs(c.overName) < 0.5), `picture: the column's name in the head row starts where the picture does (${JSON.stringify(all.map(c => c.overName).find(x => Math.abs(x) >= 0.5) ?? 'all')})`);
-ok(same(all, c => c.ground === raised), `picture: on the raised surface, which shows while a picture loads (${all[0].ground} / ${raised})`);
-ok(same([...covers, ...thumbs], c => c.alt === '') && same(letters, c => c.hidden === 'true'), 'picture: says nothing to a screen reader, the title beside it names the thing');
+const coverLook = c => c.w === 36 && c.h === 50 && c.radius === '6px' && c.ground === 'rgba(0, 0, 0, 0)' && c.shadow === 'none';
+ok(covers.length === coverRows && same(covers, coverLook), `picture: a cover in every row of the library and New chapters, 36 × 50, 6 px corners, no ground, no shadow (${covers.length} of ${coverRows}; ${firstOff(covers, coverLook)})`);
+const coverRow = c => c.row === 67 && c.above === 8 && c.below === 8;
+ok(same(covers, coverRow), `picture: 8 px above and below the cover, the row 67 with its line (${firstOff(covers, coverRow)})`);
+ok(same(libCovers, c => c.fromTick === 28) && same(upCovers, c => c.fromTick === 20), `picture: the tick box 28 before the cover in the library, 20 in New chapters (${libCovers[0]?.fromTick} / ${upCovers[0]?.fromTick})`);
+const muted = await colourOf('var(--text-muted)');
+const besideCover = c => Math.abs(c.toTitle - 14) < 0.5 && c.title === '14px/600';
+ok(same(covers, besideCover) && same(libCovers, c => c.sub === null) && same(upCovers, c => c.sub === `13px/400/${muted}`),
+    `picture: the title 14 after the cover in 14 px, weight 600; alone in the library, a grey line of 13 px in New chapters (${firstOff(covers, besideCover)}; ${upCovers[0]?.sub})`);
+const all = [...covers, ...letters];
+ok(same(all, c => Math.abs(c.overName) < 0.5), `picture: the column's name in the head row, or the group's heading, starts where the picture does (${firstOff(all, c => Math.abs(c.overName) < 0.5)})`);
+const raised = await colourOf('var(--surface-high)');
+const letterLook = c => c.w === 38 && c.h === 38 && c.radius === '50%' && c.ground === raised && Math.abs(c.toTitle - 12) < 0.5;
+ok(same(letters, letterLook), `picture: a letter in a circle 38 across on the raised surface, 12 before the title (${firstOff(letters, letterLook)})`);
 const letter = await p.js(`(() => { const e = document.querySelector('.hk-letter'), s = e.firstElementChild.getBoundingClientRect(), r = e.getBoundingClientRect();
-    const c = getComputedStyle(e); return { off: (s.top + s.bottom) / 2 - (r.top + r.bottom) / 2, caps: s.height / parseFloat(c.fontSize), colour: c.color, weight: c.fontWeight }; })()`);
-ok(Math.abs(letter.off) < 0.5 && letter.caps > 0.6 && letter.caps < 0.8 && letter.colour === await colourOf('var(--text-muted)'),
-    `picture: the letter grey, its capitals in the circle's middle (${JSON.stringify(letter)})`);
+    const c = getComputedStyle(e); return { off: (s.top + s.bottom) / 2 - (r.top + r.bottom) / 2, caps: s.height / parseFloat(c.fontSize), colour: c.color, type: c.fontSize + '/' + c.fontWeight }; })()`);
+ok(Math.abs(letter.off) < 0.5 && letter.caps > 0.6 && letter.caps < 0.8 && letter.colour === muted && letter.type === '14px/500',
+    `picture: the letter grey, 14 px, weight 500, its capitals in the circle's middle (${JSON.stringify(letter)})`);
+ok(same(covers, c => c.alt === '') && same(letters, c => c.hidden === 'true'), 'picture: says nothing to a screen reader, the title beside it names the thing');
 const failing = await p.js(`(async () => { const img = document.querySelector('#lib .hk-picture'), src = img.src;
     img.src = 'data:image/png;base64,AAAA'; await new Promise(go => { img.onerror = go; setTimeout(go, 2000); });
     const r = img.getBoundingClientRect(), row = img.closest('.hk-row').getBoundingClientRect().height; img.onerror = null; img.src = src; return { w: r.width, h: r.height, row }; })()`);
-ok(failing.w === 36 && failing.h === 50 && failing.row === 64, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
+ok(failing.w === 36 && failing.h === 50 && failing.row === 67, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();
