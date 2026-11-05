@@ -239,18 +239,34 @@ heading; icons against the table (× to remove, share for leaves-app, chevrons f
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**In flight — the wheel in a box (fdfc445) still does not look clean to the owner over several
-turns.** Measuring before fixing (rule 13): a recorder server in the session's scratchpad (port
-5199, serves `kit/` with a wheel and per-frame logger on `kit.html`) waits for the owner to scroll
-the Chapters box; a new session must rebuild one if the log is not taken. Suspects to tell apart:
-Chrome's smooth `scrollTo` restarting per turn (a jolt), `scrollend` clearing the goal between
-turns (ending between rows), or a high-resolution wheel sending steps under 50 px (left to the
-browser). Likely fix: the kit's own glide (rAF), carrying speed across turns, ending on the goal.
+**The wheel in a box, fixed by measurement (ec1ae80), not yet tried by the owner:** the owner's
+wheel, recorded in Chrome on Windows, sends 80 px turns, six or seven within 70 ms on a spin.
+fdfc445 rested rows and a half off: turns let through at the end scrolled the box mid-glide,
+Chrome's `scrollend` cleared the goal between turns, and from between rows the offset was kept.
+Now `scrollbar.js` `wheelByRows` moves the goal on by rows' real edges (from between rows the
+next edge is the first), `glideTo` is the kit's own rAF glide (ease-out, floor 300 px/s, ends on
+the goal, gives way to the bar or a key); a turn reaches the page only when the box is at its end
+and still. `list.test.mjs` replays the owner's 89 recorded turns with their timing (the old wheel
+fails it). If the owner still sees it unclean, record again: the recorder was a scratchpad server
+serving `kit/` with a wheel and per-frame logger added to `kit.html` (gone with the session).
 
-**Exact next step:** read the wheel log and fix the glide by what it shows, with checks seen to
-fail first; then the owner's go on the options model and its order (the list's options first,
-from audit A, as part (4) is the open part); the owner's choices on audit D; the search field in
-the head row is audit A's first item; then part (5), the rail and navigation.
+**Waiting on the owner — how to run the work the audit found.** The owner asked: a round per
+project, each building what it needs into the kit and then rebuilding with it; or one
+house-interface round gathered from every project, built into the kit the way that makes most
+sense, every project then rebuilding. Recommended: the second — it is what `KIT.md` already
+describes (Step 2 the requests of every project, Step 3 one answer that fits all, Step 5 carry
+into each) — with one addition: a project's requests come from an audit of its interface against
+the kit, as Manhwara's above, not only from its open entries; six projects take part (Manhwara,
+Novara, Prospera, Sonora, Ventura, Vocara; Sonora and Prospera are Android, kit session 2). Reason:
+options designed one app at a time take that app's shape and are reshaped by the next; designed
+from all at once, each part gets one coherent set of options. Proposed order: audit each project
+(read-only, one agent each, as Manhwara's) → per kit part, the options that cover all, the
+differences put to the owner (taste as A/B on `kit.html`) → `INTERFACE.md` lists each part's
+options → the kit builds them (parts 4–6) → `H2` → each project's own round to rebuild with it.
+
+**Exact next step (a fresh session — this one passed the context limit):** ask the owner whether
+the wheel is clean now (`kit.html` → Chapters box) and for the answer on the round above; on a
+yes, audit the other five projects as Manhwara's was, then gather the options per kit part.
 
 ---
 
