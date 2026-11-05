@@ -208,11 +208,49 @@ decides itself (filters, columns, Manhwara's read trail); answered from rule 14 
 `INTERFACE.md` (*What stays the project's*), and offered to write that line out in `INTERFACE.md`
 as a short list, since the rule leaves it to inference.
 
+**The owner's model, proposed 2026-11-05:** each kit part names its *options* — what may go into
+it and how it may vary (columns that sort or not, a search field in the head row, …) — and each
+project picks among them freely; only what no option covers is asked for as **For the house
+interface:**. Agreed in principle by me, not yet written into `INTERFACE.md`; waiting on the
+owner's go and the order.
+
+**Manhwara audit against the kit (2026-11-05, read-only, `Manhwara/web/src/`)** — what the kit
+cannot build today. A: options parts lack — list: search in the head row (52 px); cards and a
+cover grid with picking and a view switch; a head row that is only a toolbar; no head row, pick-all
+in the heading line; groups each with pick-all under one bar (`Updates.tsx:147-175`); a thumbnail
+in rows; typed words marked; column gap 24 not 12, a column dropping out when narrow; sort as menu
++ direction button, or direction button alone; filter button with a facet menu (counts, several
+ticked, two columns, its own ×); chips with counts or swatches, chips with a thumbnail and tick;
+setting row stacked (label and value over the control); answer lines with detail, danger, own
+answer, a grid of candidates; a small button; selection-bar action opening a menu upward or
+turning into a field (Rate); a state line beside a list's heading. B: parts missing — toast with
+Undo (Manhwara has one, `App.tsx:116`; the list above saying "missing there" was wrong), notice
+bar, badge/tag, loading placeholders and faded old results, key editor and key caps, theme
+picker/editor, icon meanings missing from the table; bell, global search, Back/Forward with
+scroll places → part (5); tabs, a detail screen, a page of steps → part (6). C: Manhwara's own —
+Continue button, blurred covers, Asura's facts, Latest on Asura, comments, download-queue details,
+AniList panel. D: differences for the owner — Downloads rows unfold in the list; status filter one
+of six as pills; Remove asks inside the bar; bar order ("N selected · Clear" first); the chosen
+mark grey not accent; segmented pills each their own width; menu's current item shaded, no tick,
+picking the sort again turns it round; search field Esc empties it, pill-shaped, accent focus;
+toast at the top; a setting duplicated outside Settings; navigation by buttons not links;
+several grey lines in search results; empty lists one centred line; no count in the Library
+heading; icons against the table (× to remove, share for leaves-app, chevrons for order).
+
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
-**Exact next step:** the owner's answer on the search field in the head row (built in § 4 with
-its checks seen to fail first, as an A/B if asked); the owner's remarks from `kit.html`; then
-part (5), the rail and navigation.
+**In flight — the wheel in a box (fdfc445) still does not look clean to the owner over several
+turns.** Measuring before fixing (rule 13): a recorder server in the session's scratchpad (port
+5199, serves `kit/` with a wheel and per-frame logger on `kit.html`) waits for the owner to scroll
+the Chapters box; a new session must rebuild one if the log is not taken. Suspects to tell apart:
+Chrome's smooth `scrollTo` restarting per turn (a jolt), `scrollend` clearing the goal between
+turns (ending between rows), or a high-resolution wheel sending steps under 50 px (left to the
+browser). Likely fix: the kit's own glide (rAF), carrying speed across turns, ending on the goal.
+
+**Exact next step:** read the wheel log and fix the glide by what it shows, with checks seen to
+fail first; then the owner's go on the options model and its order (the list's options first,
+from audit A, as part (4) is the open part); the owner's choices on audit D; the search field in
+the head row is audit A's first item; then part (5), the rail and navigation.
 
 ---
 
