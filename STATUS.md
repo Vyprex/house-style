@@ -320,8 +320,9 @@ screen of part (6), Previous / Next the planned stepper (*‹ 3 of 12 ›*, Vt P
 covers Manhwara's own until a second project shows a queue of pictures.
 
 **The list's options, one at a time (round 3 goes on):**
-- **Groups with headings, each with its own pick-all** — built 2026-11-05, not yet seen by the
-  owner. From Manhwara's *New chapters* (`updates/Updates.tsx`: *New* and *Seen*, one picks set,
+- **Groups with headings, each with its own pick-all** — built 2026-11-05 (8cede3e), **seen and
+  found good by the owner** the same day (the page also carrying the second pass: the × keeping
+  focus as it was, the library's pills apart — no objection). From Manhwara's *New chapters* (`updates/Updates.tsx`: *New* and *Seen*, one picks set,
   one bar). A group is any element marked `data-pick-group` (`.hk-group`, `+ .hk-group` 24 apart);
   its heading line `.hk-group-head` — the tick box (`data-pick-all`) in the rows' box column, then
   `.hk-group-title` (the heading and a grey line of facts on one baseline), the group's own
@@ -335,9 +336,10 @@ covers Manhwara's own until a second project shows a queue of pictures.
   empty line was taken for a pair off its axis); its fine case 6 in `tests/align-faults.html`,
   seen flagged before; `tooling.sh` now expects 13 pairs there.
 
-**Exact next step:** the owner's look at the groups on `kit.html`; then the rest of *What each
-part may vary*, *A list*, one at a time on `kit.html` with checks: a picture
-at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
+**Exact next step:** the next of *What each part may vary*, *A list*: **a picture at a row's
+start** (a thumbnail, a cover, a letter in a circle — Manhwara's library and *New chapters* rows
+carry a cover, `dl-title` with its `img`; Sonora a cover, Prospera a letter circle), on `kit.html`
+with checks, shown to the owner; then, one at a time: cards and the cover grid with the view switch, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
 rows, reorder, marked words, columns 24 apart and dropping out when narrow, the large result.
