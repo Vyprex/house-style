@@ -247,7 +247,7 @@ the kit and shown on `kit.html` before a project uses it:
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
   of names; none, with pick-all in the heading line. *Its rows:* a picture at the start (a
-  thumbnail, a cover, a letter in a circle); a bar (progress or a share); a switch, the row faint
+  cover; a letter in a circle where a thing has no picture); a bar (progress or a share); a switch, the row faint
   while it is off; controls in columns; sub-rows opening in place; the typed words marked.
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
   *Columns:* 12 or 24 apart; one that drops out when the window is narrow. *Sort:* by the column

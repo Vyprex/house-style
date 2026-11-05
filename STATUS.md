@@ -7,6 +7,10 @@ parts (1)–(4) built; round 1 of the plan in § Next (the audit of every projec
 round 2 (decide) next.
 
 **Agreed by the owner (2026-11-05):**
+- **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
+  its parts and options alone, looks basically exactly as it does now. `kit.html` need not look
+  as Manhwara; the kit must be able to. Each part taken from Manhwara is measured in Manhwara's
+  running app (`web/dist` on its prototype data, read-only) and its checks hold those figures.
 - **Manhwara's design leads.** The owner likes it best: where projects differ, Manhwara's way is
   the default, and the other projects can and should move towards it. (Decided before, and
   standing until the owner says otherwise: where Manhwara's kit departed from `INTERFACE.md` —
@@ -347,17 +351,17 @@ covers Manhwara's own until a second project shows a queue of pictures.
   not `.hk-note`); the tick box 28 before the cover in Manhwara's library, 20 in *New chapters* —
   `--hk-tick-to-picture` on the list, 20 by default; the column's name and a group's heading
   over the picture. Prospera's letter as `EntriesScreen.kt`: 38 across, `--surface-high`, the
-  letter 14 px weight 500 grey, 12 px to the title. The square thumbnail went: no project has
-  one (the audit's "M thumbnail" was Manhwara's cover) — `INTERFACE.md` still names it, for the
-  owner to drop or keep. `kit.html`'s library rows are now Manhwara's library row (cover and
+  letter 14 px weight 500 grey, 12 px to the title. The square thumbnail went, from the kit and
+  `INTERFACE.md`: no project has one (the audit's "M thumbnail" was Manhwara's cover); the owner
+  left it to me. `kit.html`'s library rows are now Manhwara's library row (cover and
   title alone; the status kept in `data-status` for the filter's check); *A letter at a row's
   start* shows the letters. Not taken: Manhwara's cover and title are one button opening the
   series, the title turning accent on hover (the rows open nothing on `kit.html` yet). **Not yet
   shown to the owner.**
 
 **Exact next step:** show the owner the picture at a row's start (`kit.html`, the library, *New
-chapters* and the letter example), with Manhwara's measured figures beside the kit's, and ask
-whether `INTERFACE.md` drops the thumbnail; then, one at a time, each option checked against
+chapters* and the letter example), with Manhwara's measured figures beside the kit's; then,
+one at a time, each option checked against
 Manhwara's running app the same way: cards and the cover
 grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
