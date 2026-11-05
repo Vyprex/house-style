@@ -1,21 +1,38 @@
 # The house interface
 
-How every project with screens looks and behaves, so that what every app has is the same in
-each of them: the look, which control is for what, the signs, a list and its search, filters
-and selection, a picker, a setting, a message. A project's kit follows it; a project's own
-screens add what only that project has. A departure is named in the project's manifest with its
-reason — the house rules are the default, not a cage.
+How every project that takes part looks, behaves and feels, so that what every app has is the
+same in each of them — not alike, the same: the look, which control is for what, how a list is
+searched, filtered and picked from, how a screen is left and returned to, how a menu or a sheet
+closes, a setting, a message. A project takes part when its manifest has the line
+`**House interface:** up to H<n>` (rule 14); MacroManager and the game mods do not.
 
-Three layers: **every platform** (most of this file), then what is different **on Android** and
-**on the desktop** (a Windows app, or an interface drawn in a browser).
+**Two parts.** This file holds the decisions: which part is used when, where things go, and why.
+The **house kit** beside it holds them as code, so that two apps do not build the same thing
+twice in two ways:
 
-This file holds the decisions: which part is used when, and why. The exact design — every
-colour, size, radius and motion as values, and every part drawn in its Android and its desktop
-form — goes into a reference kit page beside it, `kit.html`, which is still to be built
-(`LESSONS.md`, *Open*); until then the values below are the exact design. No code is shared
-between projects: each builds its kit in its own technology from these values — a browser
-interface takes them as CSS, an Android app into its Compose theme — and a new concept starts
-from them rather than from nothing.
+1. *The look* — colours and the themes, type, spacing, radii, motion.
+2. *The parts* — every control, the list row, the search field, the selection bar, tabs, the
+   message with Undo, the empty state.
+3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
+   (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
+   itself.
+4. *The screen patterns* — the frames a screen fills: a list screen, a detail screen, an editor,
+   the settings screen, a page of steps, the shell.
+5. *The checks* — alignment, stillness, Back and scroll, the topmost layer closing alone — run
+   from house-style on every app's screens before the owner sees them.
+
+There are two kits, as the apps are built in two ways: `kit/android/` (a Gradle module in
+Compose, with no resources of its own, its versions fixed in its build file) and `kit/web/`
+(CSS and web components in plain JavaScript without a shadow DOM, so one stylesheet styles
+them all, for browser and Windows interfaces of any framework). The web kit has an Android form
+too, which the browser prototypes of Android apps use; a kit change touches both forms in one
+commit, or says why one does not need it, and both theme implementations pass one shared table
+of expected colours. `kit.html` shows every part of the web kit live, in both forms. A project
+copies the kit word for word and never edits its copy; `check-shared.sh` compares the copy with
+the kit at the change the project records. What stays the project's: its screens' content and
+arrangement, its sections in the shell, and the parts only it has, built from the kit's look and
+smaller parts. The kits are still to be built (`LESSONS.md`, *Open*); until then this file is the
+house interface.
 
 Reason, to keep with it: each project and each screen that designs its parts from nothing ends
 up with its own way of doing the same thing — a picker of entries without the search and
@@ -80,7 +97,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 ### Icons and signs
 
 - **Every app draws [Lucide](https://lucide.dev) icons**, outlines on a 24-unit grid with a
-  stroke of 1.8 and round ends: as SVG on the desktop, imported as vector drawables on Android.
+  stroke of 1.8 and round ends: as SVG in the web kit, and in the Android kit as Kotlin image
+  vectors generated from the same SVGs, so the kit carries no resources.
   No icon from another set or drawn by hand stands beside them.
 - **One icon, one meaning, in every app:**
 
@@ -164,16 +182,21 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 ### Moving around
 
-- A new screen opens at its top; Back returns to where it was left, scroll and all.
+- A new screen opens at its top; Back returns to where it was left, scroll and all — by the
+  mouse's back button, the browser's Back, the back gesture or the arrow alike — and so do
+  Forward and a reload.
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
+- **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click
+  outside closes the topmost layer only, never the one beneath it; focus returns to what opened
+  it. A layer opened from a layer goes back to that layer, not to the screen.
 
 ### Working
 
 - Before anything new is designed, the kit, the screens that already show the same kind of
   thing, and this file are searched for the part that does it.
-- A part the kit lacks is added to the kit first, named, then used; a screen is made of kit
-  parts only.
+- A screen is made of kit parts and fills a kit screen pattern. What the kit lacks or does
+  not fit is asked for (*How it changes*), and the screen uses the closest kit part meanwhile.
 - The project's interface rules start with the first agreed screen: an owner's remark that holds
   beyond one screen becomes a numbered rule there, or a change here (*How it changes*).
 - Before a screen is shown to the owner it is checked against these rules and the project's —
@@ -184,8 +207,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 ## On Android
 
-- **The shell:** three tabs at the foot of the screen; every other screen is reached from inside
-  them and has a top bar with a back arrow. Back (the gesture or the arrow) leaves one step.
+- **The shell:** the app's main sections, two to five, as tabs at the foot of the screen; every
+  other screen is reached from inside them and has a top bar with a back arrow. Back (the gesture or the arrow) leaves one step.
 - **Touch:** every target at least 48 dp; a press shows where it landed.
 - **A swipe that starts on something that moves sideways stays with it** to its end; only a
   sideways drag moves a slider, and by the distance travelled, never to where the finger landed.
@@ -217,27 +240,33 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 ## How it changes
 
-The house interface changes the way the shared text does: in house-style, through
-`LESSONS.md`, and carried into every project with screens.
+Only in house-style, in a kit session (`KIT.md`) or a collection (`COLLECT.md`); a project
+never edits this file, the kit or its copy of it.
 
-1. **In a project.** When the owner agrees an interface decision that would hold in another
-   project — a part every app has, a control's use, a sign, the look, a word — the session
-   writes it in the project's manifest as usual and marks it *for the house interface*. It does
-   not edit house-style.
-2. **In a collection** (`COLLECT.md`), every decision so marked, and any other interface
-   decision a project made that this file lacks or contradicts, is a candidate. Lifted, it is
-   written here (and in `kit.html`, once it exists), and becomes the next numbered change below.
-3. **Carried.** Every project with screens records in its manifest the last change it follows
-   (`**House interface:** up to H3`; `up to H0` before it has brought in the first). The
-   originating project moves to the new number at once;
-   each other project gets one entry in `STATUS.md § Next` — *Bring the interface up to H<n>*,
-   listing the changes — done as a Round when the owner chooses, in the prototype first; the
-   Round moves the manifest's number. `bash check-shared.sh` shows each project's number against
-   the latest, so none falls behind unseen.
+1. **A request, in a project.** What the kit lacks or does not fit, and any interface decision
+   the owner agrees there that would hold in another app, is written in that project's
+   `STATUS.md § Next` as an entry starting `**For the house interface:**` — what is needed, on
+   which screen, and why. The screen meanwhile uses the closest kit part. `check-shared.sh`
+   counts each project's open requests.
+2. **Decided, in house-style.** A kit session reads every project's open requests together and
+   designs one answer that fits all of them, or the owner asks for a change directly. The change
+   goes into this file and the kit in one commit, becomes the next numbered change below, and is
+   tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
+   so it is not asked again; a request answered leaves the project's § Next in the carry.
+3. **Carried.** The kit at `H<n>` is copied into every project that takes part, its build and
+   test command run there; a project that is green is committed at `H<n>`, its manifest line
+   moved, and its § Next gains the named check *H<n> on the real target: <what changed>*, closed
+   by the owner's word (rule 9). A change that alters how a screen calls a part comes with the
+   screens adapted in the same carry where that is mechanical; otherwise — and in a project whose
+   build fails or whose § Now has something in flight — the project stays at its number and gets
+   the entry *Bring the interface up to H<n>* in § Next, done as a Round when the owner chooses.
+   `bash check-shared.sh` shows each project's number against the latest.
 
-An urgent change need not wait: the owner can start a collection for it alone.
+## Declined
+
+None yet.
 
 ## Changes
 
 - **H1** — 2026-11-05 — The first version, from Sonora, Ventura, Prospera, Vocara, Manhwara and
-  Novara.
+  Novara, in words only: the kits follow.

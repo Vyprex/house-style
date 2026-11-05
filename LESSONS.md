@@ -37,11 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
-- **2026-11-05 — The reference kit page, `interface/kit.html`.** Decided in the fifth
-  collection: one browser page showing every part of the house interface in its Android and
-  desktop form, in the house look, with Lucide icons, so a concept copies from it. It needs the
-  owner looking at it and choosing between variants, so it is a house-style session of its own;
-  when it is built, `INTERFACE.md` and `README.md` drop "still to be built".
+- **2026-11-05 — The house kit.** Decided in the fifth collection (see *Decided*, *The house
+  kit holds the interface as code*); built in kit sessions with the owner choosing as it goes:
+  (1) the web kit, desktop form, taken out of Manhwara's kit — look, parts, navigation with its
+  scroll restoring, the layer stack, the screen patterns — with `kit.html` and the house checks
+  gathered from Manhwara's `local/checks/`; Manhwara adopts it at once; (2) the web kit's
+  Android form and the Compose kit, taken out of Sonora's and Prospera's components, compared
+  side by side; Sonora adopts it first. Left to session 1: one bundled font everywhere, or each
+  platform's system font. Session 1 also teaches `check-shared.sh` to compare a project's copy
+  with the kit at the `H<n>` tag its manifest names; when the kits exist, `INTERFACE.md` and
+  `README.md` drop "still to be built".
 
 ---
 
@@ -362,6 +367,25 @@ out a path off this machine that § Now had named; it stays in that project's hi
   Round when the owner chooses; Manhwara's next step (its design rules into the manifest) keeps
   in the manifest only what H1 does not say. MacroManager and the two mods get rule 14's text
   alone.
+- **2026-11-05 — The house kit holds the interface as code.** From the owner, after H1: a
+  description lets two apps build the same part two ways, and a fix the owner wants should be
+  made once and reach every app. Decided: the kit holds the look, the parts, the behaviour
+  (moving between screens with Back and scroll restored by every means; menus, sheets and dialogs
+  as one stack whose topmost layer alone closes — Prospera's Cancel closed two), the screen
+  patterns and the checks; `INTERFACE.md` keeps when to use what and why. Every project that
+  takes part (its manifest has the *House interface* line; MacroManager and the mods do not)
+  copies the kit word for word and never edits it; a copy, not a library or a submodule, so
+  every repository builds alone. Two kits: Android as a Compose module without resources, its
+  versions fixed, the icons generated as code; web as CSS and web components without a shadow
+  DOM, for Preact, plain JavaScript and Tauri alike, with an Android form for prototypes, both
+  forms changed together and the theme tested against one table. The checks run from
+  house-style. A project asks for what the kit lacks in its § Next (`**For the house
+  interface:**`), counted by `check-shared.sh`; `KIT.md` answers all projects' requests
+  together, tags the change `H<n>`, and carries it with each project's build and test, a green
+  project committed with a named check for the owner on the real target, a red one or one in
+  flight left behind with a Round. **Lifted** into `interface/INTERFACE.md`, shared rule 14,
+  `KIT.md`, `COLLECT.md` steps 2 and 6, `BOOTSTRAP.md`, `README.md`, `check-shared.sh` and
+  `tests/tooling.sh`. Carried: rule 14 into every project. The kit itself is *Open*.
 - **2026-11-05 — Documents are edited with the editor tools, never by a script.** Manhwara: an
   edit script failed and the commit claimed it anyway (39fa24d, repaired in 5a5484c), a `node -e`
   edit lost backticked words (512f570), a scripted CSS cut removed unrelated rules (6ad872e);

@@ -11,8 +11,9 @@
 #   - the pre-push search: the template's grep line in DEVELOPMENT.md, *Publishing*.
 #
 # Beside that it names, for a project whose manifest has a "**House interface:** up to H<n>"
-# line, how far it is against the last change in interface/INTERFACE.md. Being behind is not
-# a difference: the project brings the changes in through a Round of its own (rule 14).
+# line, how far it is against the last change in interface/INTERFACE.md, and how many requests
+# for the house interface its STATUS.md holds. Neither is a difference: a project behind brings
+# the changes in through a Round of its own, and a kit session answers the requests (KIT.md).
 #
 # Every folder in the projects folder is a project: one that is no git repository (a
 # worktree's .git file counts as one) or has no CLAUDE.md is shown as differing, never
@@ -84,10 +85,13 @@ for dir in "$projects"/*/; do
   have="$(tr -d '\r' 2> /dev/null < "$dir/PROJECT_MANIFEST.md" | sed -n 's/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p' | head -n 1)"
   if [ -n "$have" ] && [ -n "$latest" ]; then
     if [ "$have" -lt "$latest" ]; then
-      note=" (house interface: H$have of H$latest, behind)"
+      note=" (house interface: H$have of H$latest, behind"
     else
-      note=" (house interface: H$have, current)"
+      note=" (house interface: H$have, current"
     fi
+    asks="$(tr -d '\r' 2> /dev/null < "$dir/STATUS.md" | grep -c '^[[:space:]]*- \*\*For the house interface:\*\*')"
+    [ "$asks" -gt 0 ] && note="$note; $asks open request(s) for KIT.md"
+    note="$note)"
   fi
   if [ -z "$problems" ]; then
     echo "$name: in sync$note"

@@ -71,8 +71,8 @@ is missing.
    test command or a measuring tool; *Traps that have cost time* as a bare heading.
    STATUS.md § Done stays empty — git holds the first commit. A project with screens gets, in
    the manifest's interface section, `**House interface:** up to H<n>` with the last change in
-   `C:\Coding\house-style\interface\INTERFACE.md` (rule 14), and its concept starts from that
-   file.
+   `C:\Coding\house-style\interface\INTERFACE.md` (rule 14), and a copy of the house kit at that
+   change for its platform, word for word, which its concept and its screens are built from.
 
 7. **Strip the template.** In all five files, remove every HTML-comment guidance block and
    every leftover <placeholder>. Nothing shipped mentions the template. A recipe's own

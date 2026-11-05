@@ -127,17 +127,19 @@ to start.
     not held, the next step is a reading that shows the cause — a log, a timing, a
     screenshot, a failing test — not another fix. When nothing can measure it, say so;
     never report an easier thing in its place.
-14. **The house interface.** A project with screens follows the house interface
-    (`../../house-style/interface/`): its kit is built from it, and the manifest names
-    the last house change it follows (`**House interface:** up to H<n>`) and every
-    departure, with its reason. The same kind of thing is shown by the same part
-    everywhere it appears, a picker included; before anything new is designed, the kit,
-    the screens that show the same thing and the house interface are searched for the
-    part that already shows it. Each screen is checked against the house rules and the
-    project's own before the owner sees it. An interface decision the owner agrees that
-    would hold in another project is marked *for the house interface* in the manifest,
-    for the next collection to lift; the house interface itself changes only in
-    house-style.
+14. **The house interface.** A project whose manifest has the line
+    `**House interface:** up to H<n>` follows the house interface
+    (`../../house-style/interface/`) at that change: its screens are made of the house
+    kit's parts and fill its screen patterns, the kit copied into the project word for
+    word and never edited there (until the kit exists, `INTERFACE.md` alone). The same
+    kind of thing is shown by the same part everywhere it appears, a picker included.
+    What the kit lacks or does not fit, and any interface decision the owner agrees that
+    would hold in another app, is asked for in `STATUS.md § Next` as an entry starting
+    `**For the house interface:**` — what, on which screen, why — and the screen uses the
+    closest kit part meanwhile. A part only this project has is built from the kit's look
+    and smaller parts; any departure is named in the manifest with its reason. Each
+    screen passes the house checks before the owner sees it. The house interface and its
+    kit change only in house-style.
 
 Rules 1–14 are shared, word for word, with the owner's other projects. Change them only
 on the owner's word; a rule only this project needs goes under *Project constraints*.

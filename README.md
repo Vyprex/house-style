@@ -29,15 +29,15 @@ like `DEVELOPMENT.android.md`, not into the templates themselves.
 
 ## The house interface
 
-[`interface/INTERFACE.md`](interface/INTERFACE.md) is how every project with screens looks and
-behaves: the look and the themes, which control is for what, the icons and signs, the parts
-every app has (a list with its search, filters and selection, a picker, a setting, a message),
-and what differs on Android and on the desktop. It holds the decisions and their values; each
-project builds its own kit from them in its own technology, and names in its manifest the last
-house change it follows and every departure (rule 14). A change to it starts in a project,
-marked *for the house interface*, is lifted by a collection as a numbered change, and reaches
-every other project as a § Next entry the owner schedules; `check-shared.sh` shows which
-projects are behind.
+[`interface/INTERFACE.md`](interface/INTERFACE.md) is how every project that takes part looks,
+behaves and feels: the look and the themes, which control is for what, the icons and signs, the
+parts every app has, moving between screens, the layers over a screen, and what differs on
+Android and on the desktop. The house kit beside it (still to be built) holds the same as code —
+look, parts, behaviour, screen patterns and checks, for Android and for the web — and every
+project copies it word for word, at the numbered change its manifest names (rule 14). A
+project asks for what the kit lacks in its § Next; a kit session (`KIT.md`) answers the requests
+of all projects together, changes the kit and carries it into every project, built and tested
+there. `check-shared.sh` shows each project's change and open requests.
 
 ## Shared and project-owned
 
@@ -72,6 +72,9 @@ keep being worked on — wherever the collection decides they need it.
 - **An existing project with other documents** — paste [`MIGRATE.md`](MIGRATE.md) in plan
   mode. It maps what is there onto the templates without losing anything, and waits for
   approval.
+- **Changing the house interface** — paste [`KIT.md`](KIT.md) in a session here, after what to
+  change, or alone to answer the projects' requests. It changes the interface and its kit and
+  carries the change into every project that takes part.
 - **Collecting lessons** — paste [`COLLECT.md`](COLLECT.md) in a session here. It reads what the
   projects did since the last collection, proposes what to lift, and carries the agreed
   changes into every project.
