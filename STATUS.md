@@ -181,10 +181,13 @@ first — every one "copy Manhwara's library":**
 - `kit.html`'s two lists swapped, everything with them (the owner's word: it makes more sense): the
   library on the page, 64 px rows; the chapters, forty, in a box of the head row and eight rows.
   The box's chapters keep their head row (for *Pick every chapter* and the column names).
-- A list in a box scrolls by whole rows (the owner's idea): CSS scroll snapping on the box's
-  `.hk-scroll-area`, `scroll-padding-top` the head row, rows `scroll-snap-align: start` with no
-  `scroll-margin-top` (it added 4 px); off during a drag picking rows and while the bar's handle
-  is held, settling on a row after. Wheel, arrow and track checked; the page does not snap.
+- A list in a box scrolls by whole rows (the owner's idea). First built as CSS snapping (8109d91);
+  the owner rejected it: it forced where every scroll ends, so the glide was pulled back and the
+  bar could not stop between rows. Now (fdfc445) only the wheel's distance is set:
+  `scrollbar.js` `wheelByRows` turns a wheel turn into whole rows, gliding (`scrollTo` smooth, at
+  once with motion off), quick turns adding up; from between two rows it moves the same distance
+  on; a touchpad (under 50 px), Ctrl, Shift are the browser's; at the end the turn goes to the
+  page. The bar and keys are free. Never snapping again: the owner's word.
 - ARIA table roles for lists with columns: the owner asked for a view. Recommended *not now* —
   invisible, and the rows are the app's markup, so the kit would have to set roles on them; done
   in one go when an app needs a screen reader. `hk-sort` keeps `role="columnheader"` and
@@ -200,7 +203,10 @@ first — every one "copy Manhwara's library":**
 may have it outside the kit: by rule 14 an app copies the kit word for word, and a decision that
 would hold in another app is asked for as **For the house interface:**, so it belongs in the
 kit. Offered: build it in the kit, as an A/B on `kit.html` (search over the list, or in the head
-row) if the owner wants to compare.
+row) if the owner wants to compare. The owner then asked how rule 14 works — what a project
+decides itself (filters, columns, Manhwara's read trail); answered from rule 14 and
+`INTERFACE.md` (*What stays the project's*), and offered to write that line out in `INTERFACE.md`
+as a short list, since the rule leaves it to inference.
 
 **Open questions:** Android's way to pick every row (the owner looks in kit session 2).
 
