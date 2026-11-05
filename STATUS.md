@@ -265,11 +265,26 @@ focus back on the list, `keepFocus()`, when the bar goes); a menu's current item
 tick; the chosen pill grey, `.hk-own-widths`; the empty list one centred line; a field's caption
 names it (`aria-labelledby`) without taking the caret. An app listening for the list's `change`
 checks `e.target`: the head row's search field says `change` too. Each new check seen to fail
-on its own planted fault (13 of 13). **Not yet seen by the owner.**
+on its own planted fault (13 of 13). **Seen by the owner 2026-11-05:** the rest looks good
+(the bar's question in the house order *Cancel · Delete*, the pill's grey focus — both shown,
+neither objected to), with three changes asked for, not yet made (the owner: "not in this
+session"):
+1. **The search field's ×** empties it but no longer puts focus in the field (`controls.js`,
+   the `.hk-search-clear` handler's `input.focus()`; the checks in `controls.test.mjs` and
+   `list.test.mjs` that expect the focus turn round).
+2. **Too much room at the right of "the filter selection"** — as much at the right as at the
+   left. Most likely the *Filter* panel on `kit.html` (Layers: `hk-popover` with three status
+   chips, wider than its chips); confirm with the owner before changing it.
+3. **The library on `kit.html` leads by example: its heading and filters exactly as Manhwara's
+   library** (`Manhwara/web/src/library/Library.tsx`, its `kit/kit.css`) — not a rule, the
+   showcase. No count beside *Library*; each status pill carries its own count; an *All* pill
+   first; one status at a time (pills, not chips: `hk-segmented` with `.hk-own-widths`, so the
+   chosen is grey) — copied from Manhwara, the counts needing the pills' count option (*What
+   each part may vary*: chips/pills with a count). The checks on the heading's count
+   (`list.test.mjs`, "filters: the heading's count…") and on the chips filtering change with it.
 
-**Exact next step:** show the owner `kit.html` (round 3 so far: the head-row search, the bar's
-question, the menu, the pills, the empty line); then the rest of *What each part may vary*,
-*A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
+**Exact next step:** make those three on `kit.html`, show the owner; then the rest of *What each
+part may vary*, *A list*, one at a time on `kit.html` with checks: groups with headings and pick-all, a picture
 at a row's start, cards and the cover grid with the view switch, a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
