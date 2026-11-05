@@ -37,7 +37,11 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
-None.
+- **2026-11-05 — The reference kit page, `interface/kit.html`.** Decided in the fifth
+  collection: one browser page showing every part of the house interface in its Android and
+  desktop form, in the house look, with Lucide icons, so a concept copies from it. It needs the
+  owner looking at it and choosing between variants, so it is a house-style session of its own;
+  when it is built, `INTERFACE.md` and `README.md` drop "still to be built".
 
 ---
 
@@ -327,3 +331,95 @@ edit of shared text, so it proposed nothing and carried the review above: rules 
 (staged executable), the pre-push search line and, in Sonora and Vocara, the concept check. The
 documents-table rows needed no project change, since `check-shared.sh` already passes over them.
 All eight projects are in sync and pushed, none skipped.
+
+The fifth collection read the commits of 2026-10-29 after 17:53 to 2026-11-05 (Manhwara 107, its
+whole history since its start on the current style; Prospera 104; Vocara 60). No project had a
+local edit of shared text. Its main subject was the owner's: the interface drifting within a
+project and between projects.
+
+- **2026-11-05 — The house interface.** From the owner, and from all six recent projects with
+  screens: Prospera designed nearly every new screen from nothing (a picker for linking entries
+  listed them bare, beside an entries screen that already had search and filters) and added "the
+  rule the owner's other projects keep" after the fact (205a378); Manhwara fixed the same classes
+  of fault screen by screen (39fa24d, 674b257, 9a18878, 02e93e9) until 32 design rules were agreed
+  after ten screens (3ce6c1c, 3d39115); Sonora's look reached Prospera and Manhwara only by being
+  copied. The 2026-10-28 rejection of the owner's interface taste as domain is revised: where
+  that taste is kept, and how it reaches every project, is how the work is done. **Lifted** as
+  `interface/INTERFACE.md` (every platform, Android, desktop; *How it changes* with numbered
+  changes, H1 the first), shared rule 14, *The concept* and *Rules for every Round* of
+  `templates/SPEC.md`, step 2 of `WRITE_SPEC.md`, step 6 of `BOOTSTRAP.md`, steps 2 and 6 of
+  `COLLECT.md`, `README.md`, and `check-shared.sh`, which names each project's house change
+  against the last (`tests/tooling.sh` plants it). Decided with it: every app has the themes as
+  presets the owner keeps — edited, renamed, duplicated, deleted, added without limit, the nine
+  shipped ones restorable, no separate Custom slot; pills for two to four choices compared with
+  each other, a cycle button for two modes of one thing (*Hold* / *Toggle*); Lucide icons at
+  stroke 1.8, one icon per meaning, chosen from a side-by-side page of five sets; numbers in
+  English form. The reference kit page is *Open*. Carried: rule 14 into every project; the
+  `**House interface:** up to H0` line into the manifests and a § Next entry *Bring the
+  interface up to H1* into Sonora, Ventura, Prospera, Vocara, Manhwara and Novara, done as a
+  Round when the owner chooses; Manhwara's next step (its design rules into the manifest) keeps
+  in the manifest only what H1 does not say. MacroManager and the two mods get rule 14's text
+  alone.
+- **2026-11-05 — Documents are edited with the editor tools, never by a script.** Manhwara: an
+  edit script failed and the commit claimed it anyway (39fa24d, repaired in 5a5484c), a `node -e`
+  edit lost backticked words (512f570), a scripted CSS cut removed unrelated rules (6ad872e);
+  Vocara: a one-line read and write emptied a file (d15051b), a quoted here-doc halved a
+  backslash (02dac3c), an apostrophe was lost (dd59160); Prospera met the here-doc trap
+  (cc924f9), and so did this collection, writing these lines. Two of these are also "read the
+  staged diff against the message" broken (39fa24d, Prospera adeb31f). **Lifted** into
+  `templates/DEVELOPMENT.windows.md`. Carried into every project's shells section.
+- **2026-11-05 — The owner opens the new build, and judges only what can be told apart.**
+  Prospera's owner looked for a change on a build that was never installed (28cf1b5, 9d6fd50) and
+  tried a published page that still held the copy from before the Round (ee888ec). Vocara's owner
+  could not tell processed sound files apart by ear (b9f34c1, d0781f5), and the project rebuilt
+  every *Owner checks* as measured checks with a physical part for the owner (1adc5b6); the
+  template's own example, "processed files sound as described", was that check. **Lifted** into
+  shared rule 10 and the Build Order example of `templates/SPEC.md`. Carried into every project.
+- **2026-11-05 — A reading names the script that took it.** Vocara's readings came from scripts
+  kept only in a session's scratch folder (6d72ecb, e2b77f0, f3d2ff8) until 2e49505 moved them;
+  rule 11 asked only for the paths § Now named. **Lifted** into shared rule 11. Carried into
+  every project.
+- **2026-11-05 — A Round agreed piece by piece puts each piece in § Done.** Manhwara's concept,
+  one Round of about 100 commits, filled § Now to 390 lines with 36 *Done this session* items from
+  three sessions, since § Done gained a line only at the Round's close. **Lifted** into shared rule
+  9 and `templates/STATUS.md` (*Done this session* holds this session only; a Round agreed piece
+  by piece has its heading in § Done and a line per piece). Carried into every project; Manhwara's
+  agreed pieces moved from § Now into § Done.
+- **2026-11-05 — The git-ignored folder holds the owner's material only.** Prospera's prototype,
+  the one a 2026-10-29 lesson found was never in git, moved into its git-ignored `private/`
+  folder (a8bf7b0) as the only copy besides a published page. **Lifted** into the end of shared
+  rule 4. Carried into every project; Prospera's prototype is committed, the owner having said it
+  holds none of their data.
+- **2026-11-05 — The concept check paces its input as a person does.** Manhwara: typing and
+  leaving a field in one go measured nothing (9d752ef), typing and Enter in one instant left a
+  value unset (c570ba9), a drag aimed at the wrong edge read a wrong speed (512f570). **Lifted**
+  into *Checking the concept* of `templates/DEVELOPMENT.md`. Carried into Sonora and Vocara beside
+  their concept checks; Manhwara had it.
+- **2026-11-05 — Prospera's concept check, carried wrongly on 2026-10-28.** That lesson was
+  carried into Sonora and Vocara only, while Prospera still builds a browser prototype every
+  Round and checked it "headlessly … no script error" (9be2db9, 3d516fe, e70a7e0). Carried now:
+  *Checking the concept* into Prospera's `DEVELOPMENT.md`.
+- **2026-11-05 — A fault the owner reports gets a check for its whole class.** Manhwara built
+  `align.mjs` "to find every such case rather than the ones seen" (9a18878), found a second
+  fault with it, and found more the same way (c026954, 9393e6b). **Lifted** into *Testing
+  practice* of `templates/DEVELOPMENT.md`. Carried into the seven projects with *Testing practice*.
+- **2026-11-05 — Android: unlocking the emulator, and three wireless adb traps.** From Prospera:
+  `wm dismiss-keyguard` alone left the keyguard showing (0423a59), which made the block's
+  cold-boot line wrong; the phone no longer trusting the PC (c236079), a fresh adb server listing
+  nothing (adeb31f) and an install failing on a slow link (e41e010, 3f7a820). **Lifted** into
+  `templates/DEVELOPMENT.android.md`. Carried into Sonora, Ventura and Manhwara; Prospera had them.
+- **2026-11-05 — Rejected.** Asking in words after a second set of variants is turned down
+  (Manhwara's reader heads, eight variants in five rounds, cb4f832 to 4b50f68): the owner
+  sometimes needs more variants to know what is wanted. Loosening rule 10 for prototype details
+  (96946e5, b4bf184): the rule held; 02e93e9 shows the cost of loosening it. Restating the
+  owner's remark before building (762319c, b66df1c): cheap one-commit misreadings. Recording what
+  was removed with its reason (fd6db00, bf7871f): already the style, and it worked. A fault that
+  vanishes under a probe read off the probe's diff (374a0bc): one case, the mechanism Kotlin's. A
+  repeated run keeping every failure's output (c159a88): rule 5 covers it. A result reported
+  against the agreed target (Vocara f06e491): rule 13 broken, not missing. Asking the owner what
+  they were doing (c5480a3): one episode. A summary score checked against its worst case
+  (e2ee836, 82cde35): about audio metrics. A program started from Git Bash without Windows Error
+  Reporting (7dbcec4): one project, held until a second meets it. Commit bodies wrapped two ways:
+  no harm shown. Broken, not missing, and left standing: Manhwara's `downloads.mjs` distrusted for
+  about 20 commits (rule 5), Vocara's manifest a commit behind its code (931795b, rule 1),
+  Prospera's sixteen untried checks in § Next (rule 9, watched).

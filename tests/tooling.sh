@@ -133,7 +133,16 @@ project "$all/oldsearch"
 sed 's/^\([[:space:]]*\)grep -n -i -E .*/\1grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\\]|192\\.168"/' \
   "$here/templates/DEVELOPMENT.md" > "$all/oldsearch/DEVELOPMENT.md"
 
+project "$all/behind"
+printf '%s\n' '# Behind' '' '**House interface:** up to H0' > "$all/behind/PROJECT_MANIFEST.md"
+latest="$(sed -n 's/^- \*\*H\([0-9][0-9]*\)\*\*.*/\1/p' "$here/interface/INTERFACE.md" | tail -n 1)"
+project "$all/current"
+printf '%s\n' '# Current' '' "**House interface:** up to H$latest" > "$all/current/PROJECT_MANIFEST.md"
+
 out="$(bash "$here/check-shared.sh" "$all")"; code=$?
+expect "check-shared: a project behind the house interface is named, and in sync" '^behind: in sync \(house interface: H0 of H[0-9]+, behind\)'
+expect "check-shared: a project at the last house change is current"  '^current: in sync \(house interface: H[0-9]+, current\)'
+expect "check-shared: a project with no house interface line has no note" '^good: in sync$'
 expect "check-shared: a project with graduated rows is in sync"   '^good: in sync'
 expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
 expect "check-shared: a folder with no git repository differs"    '^nogit: DIFFERS'

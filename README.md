@@ -27,6 +27,18 @@ mentions the template afterwards.
 The templates are platform-neutral; anything true of only one kind of project goes in a block
 like `DEVELOPMENT.android.md`, not into the templates themselves.
 
+## The house interface
+
+[`interface/INTERFACE.md`](interface/INTERFACE.md) is how every project with screens looks and
+behaves: the look and the themes, which control is for what, the icons and signs, the parts
+every app has (a list with its search, filters and selection, a picker, a setting, a message),
+and what differs on Android and on the desktop. It holds the decisions and their values; each
+project builds its own kit from them in its own technology, and names in its manifest the last
+house change it follows and every departure (rule 14). A change to it starts in a project,
+marked *for the house interface*, is lifted by a collection as a numbered change, and reaches
+every other project as a § Next entry the owner schedules; `check-shared.sh` shows which
+projects are behind.
+
 ## Shared and project-owned
 
 Most of a project's documents are its own and are meant to grow apart: the manifest, the
@@ -34,7 +46,7 @@ README, STATUS, DEVELOPMENT, and in CLAUDE.md the opening paragraphs, *Project c
 and *Build & run*.
 
 One part is **shared, word for word, in every project**: in `CLAUDE.md`, *Start of session*,
-*Standing rules* (rules 1–13 and the paragraph after them), *The documents you own* (apart
+*Standing rules* (rules 1–14 and the paragraph after them), *The documents you own* (apart
 from a LICENSE row and a row for a graduated `CHANGELOG.md` or `docs/decisions/`) and
 *Commits*. It is never filled or reworded in a project — it refers to
 the project's values (the real target, the test command, the real-target check) instead of

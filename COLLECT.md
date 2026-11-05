@@ -23,7 +23,9 @@ take its conclusions, each with the commit hashes that show it. Look for:
 - a rule a project added to its own documents that would hold anywhere;
 - a trap in `DEVELOPMENT.md` that is not about the project's technology;
 - friction with the documents themselves: a rule repeatedly ignored, a section nobody reads,
-  a handoff that lost something.
+  a handoff that lost something;
+- an interface decision the owner agreed in a project — every one marked *for the house
+  interface* in its manifest, and any other that `interface/INTERFACE.md` lacks or contradicts.
 
 **Step 3 — The shared text.** Run `bash check-shared.sh`. Each difference is either a change
 the template has and the project lacks, or a project's local edit of shared text or of the
@@ -47,7 +49,11 @@ house-style in the house commit style.
 every project word for word — the shared text into its `CLAUDE.md`, leaving everything
 project-owned untouched, the hook to `.githooks/commit-msg`, staged executable with
 `git add --chmod=+x .githooks/commit-msg`. Run `bash check-shared.sh` again:
-every project must show "in sync". Then make, in each project the decisions name, the changes
+every project must show "in sync". When a change touched `interface/INTERFACE.md`, it is a new
+numbered change there (*How it changes*): the project it came from moves its
+`**House interface:**` line to that number, and every other project with screens gets, in
+`STATUS.md § Next`, the entry *Bring the interface up to H<n>* naming the changes — one entry,
+extended if it is already there. Then make, in each project the decisions name, the changes
 decided for it — adding only what the project does not already say, and losing none of its
 own text. Then, per project:
 

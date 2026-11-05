@@ -69,7 +69,10 @@ is missing.
    together" pointing at PROJECT_MANIFEST.md and DEVELOPMENT.md. DEVELOPMENT.md with what is
    known about the machine and the build; *Testing practice* kept when the project will have a
    test command or a measuring tool; *Traps that have cost time* as a bare heading.
-   STATUS.md § Done stays empty — git holds the first commit.
+   STATUS.md § Done stays empty — git holds the first commit. A project with screens gets, in
+   the manifest's interface section, `**House interface:** up to H<n>` with the last change in
+   `C:\Coding\house-style\interface\INTERFACE.md` (rule 14), and its concept starts from that
+   file.
 
 7. **Strip the template.** In all five files, remove every HTML-comment guidance block and
    every leftover <placeholder>. Nothing shipped mentions the template. A recipe's own

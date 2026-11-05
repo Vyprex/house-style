@@ -69,6 +69,19 @@ as `adb devices` prints it). That works as a `-s` target and often survives when
 - **Gradle will not use the mdns name.** `installDebug` fails with `No connected devices!` against a
   phone `adb devices` lists as `device`. Set `ANDROID_SERIAL` to the `ip:port` form, or skip Gradle
   and run `adb -s <device> install -r ...`, which is all the task does.
+- **An adb server started fresh lists nothing, though the phone is still listening.** `adb devices`
+  and `adb mdns services` both come back empty, and it looks like Wireless debugging is off. The
+  last `ip:port` is in `%TEMP%\adb.log` (`connection terminated` lines); `adb connect` to it attaches
+  at once. Try that before asking anyone to touch the phone.
+- **An install that fails with an empty reason after minutes is a slow link.** Time a 2 MB push
+  first: a good link does several MB/s, a weak one tens of KB/s, where a debug APK of tens of MB
+  cannot arrive. Pings of hundreds of milliseconds say the same. The phone moved nearer the router,
+  or onto another access point (its address changes, `adb mdns services` shows the new one), fixes it.
+- **`failed to connect` at once, with the port open, is the phone no longer trusting this PC.** The
+  adb server log (`%TEMP%\adb.log`) shows `Post-handshake SSL_peek failed
+  [SSLV3_ALERT_CERTIFICATE_UNKNOWN]`. No toggle or port fixes it: the phone has to be paired again —
+  Wireless debugging → Pair device with pairing code, then `adb pair <ip:port> <code>` with the
+  pairing port it shows (not the connect port), then `adb connect` to the connect port.
 - **Know when to stop.** `ping` answers, `adb mdns services` advertises a port with no address in
   front of it, `connect` times out and a scan of 30000–50000 comes back empty: Wireless debugging is
   off on the phone. Nothing on this side fixes that; ask for the toggle rather than scanning again.
@@ -134,7 +147,10 @@ tried elsewhere first.
   and open it again.
 - **A cold-booted emulator sits on its own lock screen**, and an app launched then never gets the
   focus: the dump comes back empty and a screenshot is black. Wake and unlock it first
-  (`input keyevent 224`, `wm dismiss-keyguard`); `svc power stayon true` keeps it awake. Started
+  (`input keyevent 224`, then a swipe up — `input swipe 540 2000 540 500 300` — then the PIN with
+  `input text <pin>` and `input keyevent 66`; `wm dismiss-keyguard` alone can leave the keyguard
+  showing), and read `dumpsys window` for `isKeyguardShowing=false` before going on;
+  `svc power stayon true` keeps it awake. Started
   with `-no-snapshot-save`, the next boot loses everything installed since. With a PIN set, the
   app's own storage stays locked until that first unlock: an instrumented test that opens a file
   fails with `SQLITE_CANTOPEN` while the tests in memory pass.

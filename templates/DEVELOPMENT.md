@@ -58,6 +58,8 @@
 - **An old failure is told from a new one on the commit before the change**: check it out in
   a worktree on a short path (`git worktree add --detach <path> <commit>`) and run the same
   check there. A failure there too predates the change.
+- **A fault the owner reports is a sample of its class.** A check is built for the whole
+  class and run from then on, so the cases not yet seen are found too.
 
 ## Checking the concept
 
@@ -72,7 +74,9 @@ for still states only: under virtual time transitions and animation frames do no
 reply from a server never arrives, and `--dump-dom` shows a script that failed to parse as an
 empty page with no error. A check reads after it waits: each step clicks, waits, then reads and
 takes the picture. Read before the wait, it reports the state from before the click, which looks
-like the page not working. A check does what the owner will do with the change and reads what that
+like the page not working. It paces its input as a person does: a pause between typing and
+leaving the field or pressing Enter, a drag started where a finger would start it; input sent
+all at once measures nothing. A check does what the owner will do with the change and reads what that
 promises — the scroll kept after a click, the mark gone once an edit is undone, the next step
 reached; no script error and a still picture show only that the page drew.
 

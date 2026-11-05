@@ -122,6 +122,9 @@
      screens and the realistic data, keep the three parts:
 
 ### The concept
+The interface follows the house interface (`house-style/interface/INTERFACE.md`): its look,
+which control is for what, the parts every app has. This section names only what the project
+adds to it, and any departure with its reason.
 Before any interface is built, a clickable prototype covers the whole app: <every screen,
 dialog, notification, overlay>. It uses invented data in realistic amounts (<the large and
 awkward cases: many entries, long names, several at once>). It is agreed with the owner screen
@@ -137,6 +140,10 @@ components. It is the only place styling lives.
 
 ### Rules for every Round
 - Every screen is assembled from the kit, never given its own way of showing or editing.
+- The same kind of thing is shown by the same part everywhere it appears, a picker included.
+- The project's interface rules are written and numbered from the first agreed screen; every
+  remark of the owner's that holds beyond one screen becomes one, or a candidate for the house
+  interface.
 - What the kit lacks is added to the kit first, as a reusable part, then used.
 - A screen is done when it matches the agreed prototype; nothing ships as "good enough".
 - A change to a screen — including one real data forces — is made in the prototype first.
@@ -164,7 +171,10 @@ end up with as many ways of editing as features, and get rebuilt in a clean-up a
      machine, a copy of the data — and the real target is checked after it. Example:
 2. **Offline harness and the simple modules.** A command-line tool that runs a file through
    the chain and reports … The harness is the test command from here on.
-   *Owner checks:* processed files sound as described.
+   *Measured checks:* the harness reports each module's effect on the test material within
+   the limits agreed. *Owner checks:* one real recording runs through it without a fault
+   (the owner checks only what the owner can reliably tell apart; anything finer is
+   measured — rule 10).
      The section ends with Test material: what committed tests are made of, and where the
      owner's real material stays. -->
 

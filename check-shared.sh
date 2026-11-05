@@ -10,6 +10,10 @@
 #     committed with mode 100755, and core.hooksPath set to .githooks in that clone;
 #   - the pre-push search: the template's grep line in DEVELOPMENT.md, *Publishing*.
 #
+# Beside that it names, for a project whose manifest has a "**House interface:** up to H<n>"
+# line, how far it is against the last change in interface/INTERFACE.md. Being behind is not
+# a difference: the project brings the changes in through a Round of its own (rule 14).
+#
 # Every folder in the projects folder is a project: one that is no git repository (a
 # worktree's .git file counts as one) or has no CLAUDE.md is shown as differing, never
 # skipped.
@@ -23,6 +27,8 @@ projects="${1:-$here/../Projects}"
 template="$here/templates/CLAUDE.md"
 hook="$here/templates/githooks/commit-msg"
 search="$(tr -d '\r' < "$here/templates/DEVELOPMENT.md" | sed -n 's/^[[:space:]]*\(grep -n -i -E .*\)$/\1/p')"
+
+latest="$(tr -d '\r' 2> /dev/null < "$here/interface/INTERFACE.md" | sed -n 's/^- \*\*H\([0-9][0-9]*\)\*\*.*/\1/p' | tail -n 1)"
 
 if [ -z "$search" ]; then
   echo "check-shared: no 'grep -n -i -E' line in templates/DEVELOPMENT.md to compare against" >&2
@@ -74,10 +80,19 @@ for dir in "$projects"/*/; do
   if ! tr -d '\r' 2> /dev/null < "$dir/DEVELOPMENT.md" | grep -qF -- "$search"; then
     add "DEVELOPMENT.md lacks the template's pre-push search"
   fi
+  note=""
+  have="$(tr -d '\r' 2> /dev/null < "$dir/PROJECT_MANIFEST.md" | sed -n 's/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p' | head -n 1)"
+  if [ -n "$have" ] && [ -n "$latest" ]; then
+    if [ "$have" -lt "$latest" ]; then
+      note=" (house interface: H$have of H$latest, behind)"
+    else
+      note=" (house interface: H$have, current)"
+    fi
+  fi
   if [ -z "$problems" ]; then
-    echo "$name: in sync"
+    echo "$name: in sync$note"
   else
-    echo "$name: DIFFERS"
+    echo "$name: DIFFERS$note"
     echo "$problems" | sed 's/^/    /'
     status=1
   fi

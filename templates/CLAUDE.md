@@ -5,7 +5,7 @@
      STATUS.md, read on demand — not here.
 
      Two kinds of text live in this file. SHARED, word for word in every project:
-     *Start of session*, *Standing rules* (rules 1–13 and the paragraph after them),
+     *Start of session*, *Standing rules* (rules 1–14 and the paragraph after them),
      *The documents you own* (apart from a LICENSE row and a row for a graduated
      CHANGELOG.md or docs/decisions/) and *Commits*. Never fill or
      reword those in a project; a change to them is made in house-style and copied
@@ -61,7 +61,9 @@ to start.
    files, recordings, library or devices goes into code, tests, logs or documents;
    committed test data is invented. Where the work needs the real thing — to learn a
    format, to measure a fix — it is used where it lives or in a git-ignored folder,
-   measured rather than copied, and masked before any of it is printed.
+   measured rather than copied, and masked before any of it is printed. That folder holds
+   the owner's material only; a work product — a prototype, a script, a probe — is
+   committed.
 5. **Match existing style; don't restyle untouched code.** Keep the build
    warning-free and every check green: a failure already there is fixed, or
    suppressed with its reason, never carried as a known baseline — it hides the next
@@ -84,22 +86,29 @@ to start.
    a Round**, not your own testing. On it, § Done gains the Round's one line, its part
    leaves § Next, and whatever the owner closed it without trying is kept in § Next as
    a named check with what it waits for, or dropped if the owner says so — never
-   carried in § Now. Those edits go into the next commit.
+   carried in § Now. In a Round the owner agrees piece by piece — a concept, screen by
+   screen — each piece gets its § Done line on the owner's word, under the Round, so
+   § Now holds only what is still open. Those edits go into the next commit.
 10. **Explain behaviour, not code.** Explain behaviour-affecting decisions in plain
     language *first*, and give anything the owner must do as **numbered,
     non-technical steps**. Anything the owner judges by taste — a list, names, a
     default, a timing — is proposed in words and agreed before it is coded. What
     waits on the owner's answer is not built until the answer comes, except as
     variants side by side in the prototype for the owner to choose from. A value
-    with no right answer is offered as a range to try, not one install per guess.
-    Before asking the owner for a check, take every reading you can get yourself, and
-    say what the last install or restart reset.
+    with no right answer is offered as a range to try, not one install per guess. A
+    choice or check goes to the owner only where the owner can reliably tell the
+    difference; otherwise a measurement is agreed in words, and the owner's part is what
+    only the owner can do. Before asking the owner for a check, take every reading you
+    can get yourself, confirm on the target that what the owner will open is the new
+    build or page, and say what the last install or restart reset.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
     feature working, a decision made, before a long build — not only at the end, so a
     cleared context or a crash loses at most the last step. Work about to be undone — a
     temporary log or probe too — is committed first, so the undoing is a commit too and
     the work can be got back. § Now names what it points at by its path, and every path
-    it names exists in git or in the project folder.
+    it names exists in git or in the project folder. A reading recorded in § Now or a
+    commit names the script or command that took it, kept in git or in the project
+    folder, so the next session repeats it rather than rebuilds it.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:
@@ -118,8 +127,19 @@ to start.
     not held, the next step is a reading that shows the cause — a log, a timing, a
     screenshot, a failing test — not another fix. When nothing can measure it, say so;
     never report an easier thing in its place.
+14. **The house interface.** A project with screens follows the house interface
+    (`../../house-style/interface/`): its kit is built from it, and the manifest names
+    the last house change it follows (`**House interface:** up to H<n>`) and every
+    departure, with its reason. The same kind of thing is shown by the same part
+    everywhere it appears, a picker included; before anything new is designed, the kit,
+    the screens that show the same thing and the house interface are searched for the
+    part that already shows it. Each screen is checked against the house rules and the
+    project's own before the owner sees it. An interface decision the owner agrees that
+    would hold in another project is marked *for the house interface* in the manifest,
+    for the next collection to lift; the house interface itself changes only in
+    house-style.
 
-Rules 1–13 are shared, word for word, with the owner's other projects. Change them only
+Rules 1–14 are shared, word for word, with the owner's other projects. Change them only
 on the owner's word; a rule only this project needs goes under *Project constraints*.
 
 ### Project constraints

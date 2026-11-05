@@ -22,7 +22,9 @@ and keep every decision and reason in it unless the owner changes it.
 **Step 2 — Interview.** Ask the owner everything the spec needs, in batches of a few related
 questions at a time, section by section in the template's order — purpose and principles
 first, then the key decisions, then each area of behaviour, then failure behaviour, the
-interface if there is one, non-goals and the build order. Offer concrete options with a
+interface if there is one (read `interface/INTERFACE.md` first: the spec names only what the
+project adds to the house interface, and any departure with its reason), non-goals and the
+build order. Offer concrete options with a
 recommendation where one exists, and say what each choice costs. Ask about precedence wherever
 two features act on the same thing, and about every number: is it a limit or a goal? Whatever
 the owner will judge by taste — a list of categories, presets, names, a default layout — is

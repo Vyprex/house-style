@@ -25,7 +25,7 @@
 
 **Round:** <the current Round — its goal in one line; "none in flight" when nothing is.>
 **Build:** <green or red, and the test count.>
-**Done this session:** <what landed.>
+**Done this session:** <what landed in this session only; what an earlier session did is in § Done or in git.>
 **In flight:** <what's half-done; which files are open.>
 **Left on disk:** <what a later step needs that git does not hold — a recording, a pulled database, a build — and where it is.>
 **Exact next step:** <the one thing a fresh session does first.>
@@ -54,6 +54,8 @@
 ## Done
 
 <!-- One line per completed Round, newest first, milestone-level. Commit-level detail
-     stays in git; this is the "how far along" view. -->
+     stays in git; this is the "how far along" view. A Round the owner agrees piece by
+     piece (a concept, screen by screen) gets its heading here at the first piece agreed,
+     and a line beneath it for each piece on the owner's word (rule 9). -->
 
 - <Round N — what it delivered>

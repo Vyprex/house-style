@@ -22,6 +22,12 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
   changed. Read the file as bytes and write back the line endings it had.
 - **A long quoted here-doc chokes on apostrophes and backticks** in code or Markdown. Write
   the text with the Write tool into the scratchpad and use the file.
+- **A document or source file is edited with the editor tools, never by a script** —
+  `node -e`, `python -c`, `sed`, a here-doc. A quoted one-liner loses backticks and
+  apostrophes, a doubled backslash arrives halved even inside a quoted here-doc, a pattern
+  that no longer matches changes nothing and says nothing, and a read and a write in one line
+  empty the file. A script that must edit lives in a file, stops at its first failure (an
+  edit that finds nothing to replace is one), and the commit follows it only through `&&`.
 - **A command typed into a Bash tool arrives with every doubled backslash halved**:
   `printf '%s\n' 'a\\b'` prints `a\b`. A pattern that needs a backslash writes it as `[\]`;
   anything longer goes into a file the command reads.
