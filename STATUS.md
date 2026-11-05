@@ -117,8 +117,8 @@ machine has no global git identity: commit with
 `git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
 here-doc through the shell fails on long blocks: write files with the editor tools.
 
-**Build:** green with the picture at a row's start (2026-11-05; its checks seen to fail, 10 of
-10) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
+**Build:** green with the picture at a row's start as Manhwara measures (2026-11-05; its checks seen to fail, 13 of
+13) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
 suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on its
 own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
 planted text is matched within one line). Not pushed: the push goes with the `H2` tag.
@@ -356,17 +356,19 @@ covers Manhwara's own until a second project shows a queue of pictures.
   left it to me. `kit.html`'s library rows are now Manhwara's library row (cover and
   title alone; the status kept in `data-status` for the filter's check); *A letter at a row's
   start* shows the letters. Not taken: Manhwara's cover and title are one button opening the
-  series, the title turning accent on hover (the rows open nothing on `kit.html` yet). **Not yet
-  shown to the owner.**
+  series, the title turning accent on hover (the rows open nothing on `kit.html` yet). **Seen
+  by the owner with Manhwara's figures beside the kit's, 2026-11-05: good** (5f71422, 2f18188).
 
-**Exact next step:** show the owner the picture at a row's start (`kit.html`, the library, *New
-chapters* and the letter example), with Manhwara's measured figures beside the kit's; then,
-one at a time, each option checked against
-Manhwara's running app the same way: cards and the cover
-grid with the view switch, a bar in a row, a switch in a
+**Exact next step:** the next of the list's options, measured against Manhwara's running app
+first (serve `Manhwara/web/dist` read-only, screenshot and measure the very screen in headless
+Chrome, write the checks to those figures): **cards and the cover grid with the view switch**
+(Manhwara's library, the two view buttons at the heading's end; `.cover-grid`, `.cover-card`
+in its `kit/kit.css`); then, one at a time: a bar in a row, a switch in a
 row, rows opening to sub-rows, the sort menu with a direction button, the facet filter menu,
 chips with counts, the pick menu on the head's tick box, loading placeholders and faint old
 rows, reorder, marked words, columns 24 apart and dropping out when narrow, the large result.
+Offered to the owner, not yet decided: besides each part's figures, one whole Manhwara screen
+built from kit parts and compared with the real one side by side.
 The plan in § Next agreed unchanged (2026-11-05).
 
 ---
