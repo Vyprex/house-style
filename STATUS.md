@@ -25,8 +25,9 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` all pass, run again at the wind-down (2026-11-06; 126 checks
-before it, none added since). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
+**Build:** `bash tests/tooling.sh` all 126 checks pass, run at this wind-down (2026-11-06).
+The kit's suites not run since 1d789c5 (nothing in `kit/` changed). Manhwara: `npm run build`
+in `web/` green and `tools/checks/scroll.mjs` 23 of 23 (2026-11-06).
 
 **Done this session (older device, 2026-11-06, the third):** Manhwara's `local/` sorted on the
 owner's answers (2a9ac40, pushed): the 28 checks committed in `tools/checks/`, device paths gone
@@ -34,8 +35,10 @@ owner's answers (2a9ac40, pushed): the 28 checks committed in `tools/checks/`, d
 `tools/feasibility/har-reduce.mjs` to the API requests, account values masked, committed in
 `tools/feasibility/recordings/` with the two reports — the images and copied pages dropped, as
 Manhwara's re-hosting rule wants; the hook caught a base64 body past the masking, fixed
-(`LESSONS.md` *Open*). The debug key's commits are in (Prospera 3d3c1c0, Sonora 6b17014,
-Ventura 0ca84b6, Manhwara b6b19e7).
+(`LESSONS.md` *Open*); the rest of `local/` deleted by the owner, auto mode having refused it.
+The debug key's commits are in (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b6, Manhwara
+b6b19e7). The owner asked how Vocara's `target/` reaches another device: it does not — Cargo
+rebuilds it there at the first build (finding in § Next, *Found by the trims*).
 
 **In flight:** nothing; no file half-edited. All nine in sync.
 
@@ -47,8 +50,8 @@ outside the house left alone. On the newer device the worktree
 (git-ignored; `npm run build` in its `web/`).
 
 **Exact next step:** the manifests read in all nine for paragraphs no longer true or only
-history (§ Next, *Documents trimmed*), a commit each; then `carry/` deleted and
-`bash check-shared.sh` in sync.
+history (§ Next, *Documents trimmed*), a commit each, starting with Manhwara; then `carry/`
+deleted and `bash check-shared.sh` in sync.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -307,7 +310,9 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
   STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
   itself on 2 November) is past its date; Ventura's piece length (25 m or 10 m) undecided
-  since Round 6.
+  since Round 6; Vocara's `DEVELOPMENT.md` names Rust 1.99.1, but no `rust-toolchain.toml`
+  pins it, so another device builds with whatever stable rustup installs (`target/`, 9.6 GB
+  here, is rebuilt there by Cargo; `cargo clean` frees it at no cost but a rebuild).
 - **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
   `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
   (Prospera, Sonora and its test app, Ventura): **the key to commit** in each Android project as
