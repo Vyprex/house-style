@@ -10,8 +10,9 @@ are rebuilt from the kit by an agent in a worktree of Manhwara — the concept u
 configurator and the Manhwara rebuild* below. **The configurator's frame and the list made
 configurable are built (2026-11-06), and the owner's first and second looks at them answered** —
 *The configurator, built*, *The owner's first look* and *second look* below. **Manhwara's library
-rebuilt from the kit and its review given to the owner (2026-11-06)**; wound down there, the
-owner's answers to come in a fresh session — the handover at the end of § Now.
+rebuilt from the kit and its review given to the owner (2026-11-06)**; **the owner's answers
+built in the kit and on the branch, and wound down (2026-11-06)**: nothing half-done, the next
+step batch (2) — the handover at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -751,8 +752,8 @@ a page published on a hosting service (a Claude artifact included). In `template
   three new ones. *Check:* `checks/tokens.mjs <url> [<kit.css>]` (cd5737f): each kit token on
   the page against kit.css alone, compared as the browser reads them (a bundler rewrites quotes
   and colours); `tooling.sh` plants two and a clean page. New checks in `configurator` and
-  `layers`, each seen to fail on its planted fault (8 of 8, `plant.mjs` in the scratchpad
-  putting each file back). All suites pass (`layers` once failed with six suites run at once —
+  `layers`, each seen to fail on its planted fault (8 of 8, a scratch script planting each in
+  turn, running its suite and putting the file back; not kept). All suites pass (`layers` once failed with six suites run at once —
   the menu not open within 200 ms — and passed alone). *Branch* (3e6b495 merge of `main`;
   628f4d6 the kit at 1d789c5; d527ebb): Manhwara's `kit.css` defines no kit token again (its
   transitions `var(--motion) var(--ease)`), `applyTheme` paints `theme.js`'s palette (only
