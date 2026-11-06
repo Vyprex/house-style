@@ -763,8 +763,9 @@ a page published on a hosting service (a Claude artifact included). In `template
   views and with a cover picked (old: 10 a width); head row at 60 after a scroll; 16 under the
   top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
   in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
-- **First, before batch (2): where knowledge lives** (agreed in shape 2026-11-06; § Next, the
-  entry at its top). Then batch (2).
+- **First, before batch (2): private repositories, then where knowledge lives** (§ Next, its first
+  two entries). The house side is built on this device; **the next session runs on the other
+  device** and follows *The other device, the next session* there. Then batch (2).
 - **Exact next step after that:** build round 3's batch (2) from its concept below (measured and worked
   out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
   (the rhythm (a)). The Prospera line below stays for Prospera's session.
@@ -829,6 +830,60 @@ where one is running, the size, ×), no line over the first; opening moved the r
 
 ## Next
 
+**Private repositories: the house side, then the other device, then the carry (decided
+2026-11-06).** The owner's words: every repository is private, a public project would be a new
+repository; this device was first used for coding on 2026-11-06, and nearly everything private
+is on the other device, where the next session runs. Rule 4 rewritten (ce97d54–49c0935):
+everything the project needs is committed, reduced to what the work uses; out of every file only
+what is bound to one device, network or account, and a secret's value (it lives in the owner's
+password manager, on every device). Thought through against this device (measured 2026-11-06),
+decided by the owner:
+- **Built here, in house-style** (each ticked when committed): (a) rule 4 says three more things —
+  what can be rebuilt or downloaded (dependencies, build output, a model) is committed as its
+  recipe (name, version, source, checksum), not itself; a secret's value is never printed into
+  a session (a transcript keeps it); giving anyone access to a repository hands them everything
+  in it; (b) **a pre-commit hook** in `templates/githooks/`, shared word for word like
+  commit-msg, replacing the pre-push command by hand: it searches the **added lines** (not whole
+  files: the whole-file search showed six old lines in house-style and trains skipping its
+  output) for a mail address, a path on a drive or in a home folder, a private network, an adb
+  serial (Sonora's and Ventura's own line, lifted) and a token (Manhwara's own line, lifted), and
+  refuses a file over 1 MB; it names the file and line and never prints the hit (a token would
+  land in the transcript); a project's own patterns, its accepted texts and its accepted large
+  files are in a committed list beside the hook, each with its reason; tested in
+  `tests/tooling.sh` by real commits planting each fault; `check-shared.sh` compares the hook
+  and its executable bit instead of the `DEVELOPMENT.md` line; (c) `COLLECT.md` lists every
+  repository's visibility (`gh repo list --json name,visibility`) and names any not private to
+  the owner — the rule rests on it; (d) **the folder layout is a house convention**, the same on
+  every device — `C:\Coding\house-style`, `C:\Coding\Projects`, `C:\Coding\Specs` — so the
+  prompts' paths are no device's own; it stands in `README.md` and the hook accepts it in
+  house-style; (e) `templates/DEVELOPMENT.android.md`: the debug key committed, the build
+  signing with it; (f) the start-of-session hook (point 4 below) also reports what this device
+  has that never left it: commits not pushed, files uncommitted or untracked, a stash.
+- **The other device, the next session** (replaces point 6 below; open house-style there and
+  paste nothing — § Now points here): pull house-style and every project; accept the trust
+  dialog. Then, asking the owner where a choice is theirs: (1) **the layout** — are the three
+  folders where (d) says; if not, move them or say so before anything else; (2) **the debug
+  key** — that device's `~/.android/debug.keystore` signed the apps on the phone (this device
+  was new on 2026-11-06): confirm it against the phone (`apksigner verify --print-certs` on a
+  build there against `adb shell dumpsys package <package>`' signatures), then commit it in
+  each Android project as `app/debug.keystore` with the signing of (e), so every device builds
+  updates; (3) **the git-ignored folders** — Vocara `recordings/` and `tools/models/`, Manhwara
+  `local/` (chapters, network captures, tokens, account details), Prospera `/private/`,
+  MacroManager `config.json`: list what each holds there; what the work needs is committed
+  reduced (a capture's tokens and cookies stripped first), a downloadable model as its recipe,
+  the app's own runtime state left where it lives; the `.gitignore` line goes when nothing is
+  left for it; (4) **spec drafts** — `C:\Coding\Specs` exists only there: the owner's call,
+  recommended one private repository `Specs` for all drafts (a draft moves into its project's
+  repository at bootstrap); (5) **the Claude Code setup** — house-style keeps
+  `~/.claude/statusline.js` and the status line setting (committed here); compare that device's
+  with them and ask the owner which is right where they differ; (6) **the memories and the
+  owner's other private data there**, as point 5 below sorts them, each to its home by rule 4;
+  (7) confirm the password manager is reachable there. Then commit and push from there.
+- **Then carry into every project** (`COLLECT.md` step 6): rule 4 and *Commits* word for word;
+  the pre-commit hook and its list (Manhwara's token line and Sonora's and Ventura's adb line go,
+  lifted; Prospera's IBAN line and Sonora's others reconsidered under the new rule 4); each
+  *Publishing* section; Manhwara's `DEVELOPMENT.md` "the repository may be published" lines.
+
 **Where knowledge lives — before batch (2) (thought through 2026-11-06; nothing done yet;
 three decisions wait on the owner).** Claude Code's auto memory
 (`~/.claude/projects/<folder>/memory/`) is machine-local and per folder, while the owner works on
@@ -867,9 +922,10 @@ and an approval per project — the shared rules stay copied word for word.
    owner's word, 2026-11-06): the size rule holds for every file, not for private material
    alone, and what the work does not need is not kept at all.
 4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
-   when something is off: the branch behind its remote (`git fetch`; quiet offline), and auto
-   memory files left on this device. It answers the other hole of several devices, a session
-   working on a stale clone. Cost: a fetch at each start, the trust dialog once per machine and
+   when something is off: the branch behind its remote (`git fetch`; quiet offline), auto
+   memory files left on this device, and what this device has that never left it — commits not
+   pushed on any branch, files uncommitted or untracked, a stash. It answers both holes of
+   several devices: a session working on a stale clone, and work left behind on a device. Cost: a fetch at each start, the trust dialog once per machine and
    project; it arrives only with a pull, so the first pull on each device stays the owner's.
 5. **This device's memories** as candidates under `LESSONS.md` *Open*, each with its proposed home
    (only house-style's folder holds any here): *pages are HTML files, not artifacts* — rule 4
@@ -879,7 +935,8 @@ and an approval per project — the shared rules stay copied word for word.
    unasked** — a session proposes the structural improvement it sees (the house interface came
    only when the owner asked for it), and checks what the house already has (`LESSONS.md`,
    `COLLECT.md`) before designing anew. Then the memory files go.
-6. **The other device, next time:** pull house-style and every project; open house-style; accept
+6. **The other device, next time** (now part of *The other device, the next session* in the entry
+   above, which leads): pull house-style and every project; open house-style; accept
    the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
    in (5); confirm auto memory is off. **Also (the owner's word, 2026-11-06):** that device holds
    other private data relevant to the work — ask the owner what and where, then sort each piece
