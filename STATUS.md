@@ -763,7 +763,9 @@ a page published on a hosting service (a Claude artifact included). In `template
   views and with a cover picked (old: 10 a width); head row at 60 after a scroll; 16 under the
   top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
   in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
-- **Exact next step:** build round 3's batch (2) from its concept below (measured and worked
+- **First, before batch (2): where knowledge lives** (agreed in shape 2026-11-06; § Next, the
+  entry at its top). Then batch (2).
+- **Exact next step after that:** build round 3's batch (2) from its concept below (measured and worked
   out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
   (the rhythm (a)). The Prospera line below stays for Prospera's session.
 
@@ -826,6 +828,32 @@ where one is running, the size, ×), no line over the first; opening moved the r
 ---
 
 ## Next
+
+**Where knowledge lives — before batch (2) (agreed in shape 2026-11-06; nothing done yet).** A
+session's memories (`~/.claude/projects/<folder>/memory/`) are kept on one device and in one
+project's folder, while the owner works on several devices. What is learnt goes to one of three
+homes: what holds for every project into the shared rules of `templates/CLAUDE.md` (carried word
+for word into every project, each change on the owner's word); what holds for one project into
+that project's own documents; only what is true of one machine (a tool's place, its hardware) into
+that device's memory. To do, each piece drafted and shown to the owner before it is written:
+1. **The rule**, in the shared rules: the three homes; and at the start of a session, where this
+   device's memory holds anything not about this machine alone, sorting it into its home comes
+   first. It names no device (rule 4: nothing identifying a machine): it triggers on what the
+   memory holds, so it fires on each device in turn and stays quiet once sorted.
+2. **This device's memories, sorted** (only house-style's folder holds any here; each move's
+   wording confirmed): *pages for the owner are HTML files, not artifacts* — rule 4 already;
+   *Manhwara leads, not copied* — house-style's own, in § Now already; *push after every commit*
+   (the owner works on several devices) — every project, so the shared rules; *plans as worked
+   concepts* and *confirm an ambiguous target before changing it* (above all one that reverses a
+   decision) — every project, so the shared rules. Then the device's memory files go.
+3. **Each other device, the next time it is used:** pull house-style and every project first (a
+   session there reads the rules it has on disk), then, in house-style, list every
+   `~/.claude/projects/*/memory/` folder on it and sort them all; the rule of (1) covers a project
+   opened before house-style.
+4. **Separately, later: spending context with care.** Measured on how sessions in the projects
+   spend their context, with each habit's cost weighed (a part of a file read can miss what
+   explains the code — rule 2; trimmed output hides what was not asked; a subagent's summary
+   loses detail; § Now is the handover by rule) before any rule is proposed.
 
 The plan to H2 and into every project, agreed in shape 2026-11-05 (one round gathered from all
 projects, Manhwara's design leading). Each round is one session or more; each ends with § Now
