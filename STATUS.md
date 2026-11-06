@@ -123,8 +123,11 @@ machine with no global git identity commits with `git -c user.name=… -c user.e
 the owner's GitHub name and no-reply address. A here-doc through the shell fails on long blocks:
 write files with the editor tools.
 
-**On a new device:** clone `house-style` and the projects (`Projects/<name>` beside it, as
-`check-shared.sh` expects); in the house-style clone `git config core.hooksPath
+**On a new device:** clone `house-style` to `C:\Coding\house-style` (the prompts name that
+place) and the projects beside it as `C:\Coding\Projects\<folder>`, as `check-shared.sh`
+expects — each from `https://github.com/Vyprex/<repo>.git`, the repo named as its folder save
+one: `Manhwara`, `Novara`, `Prospera`, `Sonora`, `Ventura`, `Vocara`, `justmymodig`,
+`skyblocktorei`, and the folder `MacroManager` from the repo `Macro-Manager`; in the house-style clone `git config core.hooksPath
 templates/githooks`, and a git identity as above. The kit and its checks need Node 22 or later
 (the checks use its built-in `WebSocket`; 24 used so far) and Chrome — `checks/browser.mjs`
 looks in its Windows place, elsewhere set `CHROME` to its path. No `npm install` here: the kit is
