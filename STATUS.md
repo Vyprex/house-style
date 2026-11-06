@@ -576,8 +576,10 @@ from kit parts, is answered by the rebuild.)
   once without these changes (one rest at 419 or 420, not a row's edge), and passed on a rerun:
   timing in headless Chrome, to be made steady.
 
-**Exact next step (2026-11-06):** the owner looks at `kit.html` again
-(`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list); then the recipes for the
+**Exact next step (handover, 2026-11-06):** everything above is committed and pushed. The next
+session opens with **the owner's second look at `kit.html`** (`node kit/web/tools/serve.mjs` →
+http://localhost:5178/kit.html#list), brought as a pasted list as the first was — take it first;
+then the recipes for the
 search field and the pills (point 7) if the owner wants them first; then the class check (an
 unnamed `hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The
 configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) above wait for.
