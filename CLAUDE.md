@@ -7,8 +7,6 @@ its kit), `WRITE_SPEC.md`, `BOOTSTRAP.md` and `MIGRATE.md` (which a session else
 ## Start of session
 
 Read **`STATUS.md § Now`** first: it holds what a session before this one left unfinished.
-Where the projects folder beside this one is missing, the machine is new: follow
-`NEW_DEVICE.md` before any other work.
 Then follow the prompt the owner pasted; with none, report § Now in plain language and ask what
 the owner wants.
 

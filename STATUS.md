@@ -4,8 +4,7 @@
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
-round 3 (the list's options) in flight — the exact next step at the end of § Now. Moving to a
-new device (2026-11-06): `NEW_DEVICE.md` first.
+round 3 (the list's options) in flight — the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
