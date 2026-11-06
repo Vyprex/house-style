@@ -601,10 +601,12 @@ from kit parts, is answered by the rebuild.)
   *Continue*). `INTERFACE.md`, the catalogue and the badge's stage show both; a check holds them
   (failed without the CSS). Hiding the badge on *Continue* over a cover stays Manhwara's own.
 
-**Exact next step (2026-11-06):** everything above is committed and pushed. The owner looks at
-the two points again (`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list and
-#motion); then the recipes for the
-search field and the pills (point 7) if the owner wants them first; then the class check (an
+**Exact next step (handover, 2026-11-06):** everything above is committed and pushed; the owner
+saw the two points of the second look work. The next session starts **the recipes for the
+search field and the pills** (point 7; the owner's word: first), each as the list's and the
+badge's are (`kit/configurator/recipes/`, wired in `app.js`, its options in the catalogue, one
+shape at a time on its stage, checked in `configurator.test.mjs` and seen to fail first); then
+the class check (an
 unnamed `hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The
 configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) above wait for.
 
