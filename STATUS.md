@@ -2,19 +2,53 @@
 
 ## Now
 
-**Next session: before the kit, in this order (2026-11-06).** All of it is in § Next's first
-three entries. Two devices: the **older** (the one with `C:\Coding\Specs`) and the **newer**
-(first used 2026-11-06). (0) and (1) **done on the older device 2026-11-06** with the owner —
-*The older device, gone through* in § Next. Next: (2) the house side still to build, the STATUS
-budgets in the hook among it — on either device. (3) Trim house-style's own STATUS (this § Now
-first) — the hook refuses it once (2) is built. (4) Where knowledge lives: auto memory off by
-setting, the start-of-session hook, the memories as lessons — each device's memories sorted on
-that device. (5) Carry everything into every project, each trimmed first and its git-ignored
-folders sorted then — **on the older device**, which alone holds those folders and the debug
-key. Several sessions; each hands over here. **The newer device**, when next used: pull
-everything; its six memory files are all in § Next (where knowledge lives, point 5) — delete
-them; its Manhwara worktree (`house-kit`, pushed) stays. Then the kit, below, on any device (a
-device without the worktree adds its own).
+**Round:** before the kit — private repositories and trimmed documents, in this order
+(2026-11-06), all of it in § Next's entries *Private repositories*, *Documents trimmed* and
+*Where knowledge lives*. Two devices: the **older** (the one with `C:\Coding\Specs`) and the
+**newer** (first used 2026-11-06). Several sessions; each hands over here.
+- (0) and (1) **done on the older device** (2026-11-06, 4c68fcb), with the owner: § Next,
+  *The older device, gone through*.
+- (2) **The house side, done** (5e208b9): the pre-commit hook measures STATUS.md (§ Now 80
+  lines, a § Done entry 3, nothing struck through, a line over 100 characters counting once
+  per 100 begun) and replaces the pre-push search everywhere; `check-shared.sh` compares both
+  hooks; rule 4's three sentences, rule 1's deleted plan, *Commits* naming the hook;
+  `templates/STATUS.md` with each text's home and end; `COLLECT.md` lists visibility; the
+  layout in `README.md`; the Android block commits the debug key. Left of (2): (f), the
+  start-of-session hook, which is step (4).
+- (3) **Trim house-style's own STATUS — in flight.** Done so far, only what let this commit
+  through: § Now rewritten to this, the kit's state that § Now held moved **whole, unread**
+  to the top of § Next (*The kit session, as § Now held it*), three struck-through marks
+  removed. Still to do: read that moved block and § Next whole and trim them by the concept
+  (*Documents trimmed*, points 1–2): what `INTERFACE.md` already holds (the round 2
+  decisions (a)–(w)) deleted, what is built and recorded in the kit's checks and commits
+  deleted, each measurement and concept kept only with a plan not yet built; then this § Now
+  gets the kit's own handover back in a few lines.
+- (4) Where knowledge lives: auto memory off by setting, the start-of-session hook (point 4
+  and (f)), the memories as lessons — each device's memories sorted on that device.
+- (5) Carry everything into every project, each STATUS trimmed first (the hook now refuses
+  every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
+  its git-ignored folders sorted then — **on the older device**, which alone holds those
+  folders and the debug key. The first Android build of the carry checks the Gradle signing
+  block of `templates/DEVELOPMENT.android.md` (written, not yet built).
+- Then the kit (§ Next, *The kit session*), on any device. **The newer device**, when next
+  used: pull everything; its six memory files are all in § Next (*Where knowledge lives*,
+  point 5) — delete them; its Manhwara worktree (`house-kit`, pushed) stays.
+
+**Build:** `bash tests/tooling.sh` 105 checks, all pass; each new check seen to fail on a
+planted fault (nine in the hook, three in `check-shared.sh`). `check-shared.sh` shows every
+project differing until the carry. The kit's suites not run this session (nothing in `kit/`
+changed).
+
+**Left on disk:** the older device's git-ignored folders and its debug key, as § Next lists.
+
+**Exact next step:** step (3) — read the block *The kit session, as § Now held it* and the
+rest of § Next, and trim them as said above; commit through the hook.
+
+---
+
+## Next
+
+**The kit session, as § Now held it until 2026-11-06 (moved whole; step (3) trims it).**
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
@@ -839,10 +873,6 @@ where one is running, the size, ×), no line over the first; opening moved the r
   the published page"; the owner says they did not use an artifact — Prospera's next session
   checks that line.
 
----
-
-## Next
-
 **Private repositories: the house side, then the other device, then the carry (decided
 2026-11-06).** The owner's words: every repository is private, a public project would be a new
 repository; this device was first used for coding on 2026-11-06, and nearly everything private
@@ -980,7 +1010,7 @@ and an approval per project — the shared rules stay copied word for word.
    given in a session and never committed was invisible to it). About one project: that
    project's documents. About one machine: written generically in `DEVELOPMENT.md` (as `CHROME`),
    never a machine's name (rule 4).
-3. ~~**To decide: a private home.**~~ **Answered (the owner's word, 2026-11-06):** every
+3. **A private home — answered (the owner's word, 2026-11-06):** every
    repository is private (all 14 measured with `gh repo list`), and a project made public would
    be a new repository — so the repositories themselves are the private home: house-style for
    what holds across projects, each project for its own. Rule 4 rewritten for it in the
@@ -1018,9 +1048,9 @@ The plan to H2 and into every project, agreed in shape 2026-11-05 (one round gat
 projects, Manhwara's design leading). Each round is one session or more; each ends with § Now
 rewritten and its work committed.
 
-1. ~~**Audit every other project's interface**~~ — done 2026-11-05: the list per kit part in
+1. **Audit every other project's interface** — done 2026-11-05: the list per kit part in
    § Now, each need sorted as covered, option, part or own.
-2. ~~**Decide**~~ — done 2026-11-05: the owner's decisions (a)–(w) in § Now, written into
+2. **Decide** — done 2026-11-05: the owner's decisions (a)–(w) in § Now, written into
    `INTERFACE.md` with *What each part may vary*.
 3. **The configurator, then the list's options** (§ Now, *The configurator and the Manhwara
    rebuild*, agreed 2026-11-06): the configurator's frame and the list made configurable first;
