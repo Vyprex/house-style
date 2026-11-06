@@ -383,6 +383,20 @@ class HkMenu extends HkPopover {
 }
 define('hk-menu', HkMenu);
 
+// An opener the app draws after its menu (a view written again, a framework's render) is filled in
+// as it appears: its value, its sign, its ARIA — as one there from the start.
+new MutationObserver(records => {
+    const layers = new Set();
+    for (const r of records) for (const n of r.addedNodes) {
+        if (!(n instanceof Element)) continue;
+        for (const o of n.matches('[data-menu]') ? [n, ...n.querySelectorAll('[data-menu]')] : n.querySelectorAll('[data-menu]')) {
+            const layer = document.getElementById(o.dataset.menu);
+            if (layer instanceof HkPopover) layers.add(layer);
+        }
+    }
+    for (const layer of layers) { layer.syncOpeners(isOpen(layer)); layer.sync?.(); }
+}).observe(document.documentElement, { childList: true, subtree: true });
+
 // --- Dialogs -------------------------------------------------------------------------------------
 
 /**

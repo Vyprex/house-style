@@ -51,6 +51,13 @@ export function iconSvg(name) {
         + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + '</svg>';
 }
 
+/** Each <svg data-icon="<name>"> under root drawn as that icon, its classes kept: icons named in markup. */
+export function fillIcons(root = document) {
+    for (const s of root.querySelectorAll('svg[data-icon]')) {
+        s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', 'class="' + (s.getAttribute('class') ?? 'hk-icon') + '"');
+    }
+}
+
 /** <hk-icon name="delete">: the icon, sized by the part it stands in. */
 class HkIcon extends HTMLElement {
     static observedAttributes = ['name'];

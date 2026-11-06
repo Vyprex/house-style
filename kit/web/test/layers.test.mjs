@@ -53,6 +53,12 @@ ok(!await shown('m-sort') && (await said()) === 'm-sort said change: "title"', '
 ok(await focused() === 'm-sort' && (await rect(sortButton)).w === width0, 'menu: focus back on the button, which keeps its width');
 ok(await p.js(`document.querySelector('${sortButton} .hk-fit-shown').textContent`) === 'Title', 'menu: the button shows the new value');
 ok(await depth() === 0, 'menu: its history entry goes with it');
+// An opener the app draws after the menu (a view written again) is filled in as it appears.
+await p.js(`(() => { const b = document.createElement('button'); b.id = 'late-opener'; b.dataset.menu = 'm-sort'; b.innerHTML = '<hk-fit data-menu-value></hk-fit>'; document.querySelector(${q(sortButton)}).after(b); })()`);
+await settle();
+const late = await p.js(`(() => { const b = document.getElementById('late-opener'); return JSON.stringify({ shown: b.querySelector('.hk-fit-shown')?.textContent ?? '', popup: b.getAttribute('aria-haspopup'), controls: b.getAttribute('aria-controls') }); })()`);
+await p.js(`document.getElementById('late-opener').remove()`);
+ok(late === '{"shown":"Title","popup":"menu","controls":"m-sort"}', `menu: an opener drawn after it shows the current value and says what it opens (${late})`);
 
 await p.click(sortButton); await settle();
 await p.key('Escape'); await settle();

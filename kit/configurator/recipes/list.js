@@ -33,8 +33,13 @@ function columnsOf(o, kind) {
     const props = [`--hk-columns: ${tick}minmax(0, 1fr) ${read} ${status} ${updated}`];
     if (o.drop === 'on') props.push(`--hk-columns-narrow: ${tick}minmax(0, 1fr) ${read} ${status}`);
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
+    if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
     return props.join('; ');
 }
+/** The list's own classes: none beyond what it is, but where its column drops out sooner. */
+const listClasses = o => [o.picks === 'on' ? '' : 'hk-list', o.drop === 'on' && o['drop-at'] !== '700' ? `hk-drop-${o['drop-at']}` : ''].filter(Boolean).join(' ');
+/** What opens a series, where the rows open it: a link to its page (here an address of its own). */
+const opener = (o, s, cls, inner) => (o.opens === 'on' ? `<a class="${cls}" href="#series-${s.id}">${inner}</a>` : `<span class="${cls}">${inner}</span>`);
 
 /** One series as a row, a card or a cover card; `print` names the cover's file instead of drawing it. */
 function itemOf(s, o, kind, print) {
@@ -43,13 +48,14 @@ function itemOf(s, o, kind, print) {
     const cover = print ? `covers/${s.id}.jpg` : coverOf(s.title);
     const secondary = `<span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span>`;
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
-        <span class="hk-row-main"><img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span></span>
+        ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end">${statusOf(s)}</span></div>`;
-    if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover"><span class="hk-cover-picture"><img src="${cover}" alt=""></span>${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
-        <span class="hk-cover-title">${esc(s.title)}</span>${statusOf(s)}</div>`;
+    if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
+        ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
-    const main = o.picture === 'cover' ? `<span class="hk-row-main"><img class="hk-picture" src="${cover}" alt="">${text}</span>`
-        : o.picture === 'letter' ? `<span class="hk-row-main"><span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}</span>` : text;
+    const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
+        : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
+        : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text;
     return `<div class="hk-row" ${key}>${tick}
         ${main}
         <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary${o.drop === 'on' ? ' hk-drop' : ''}">${ago(s.hoursAgo)}</span></div>`;
@@ -101,7 +107,7 @@ const emptyLine = o => (o.search !== 'none' || o.filters !== 'none'
 function markup(o, { print = false } = {}) {
     const kind = o.kind, series = library();
     const tag = o.picks === 'on' ? 'hk-picks' : 'div';
-    const list = `<${tag} id="list" class="${o.picks === 'on' ? '' : 'hk-list'}"${o.picks === 'on' ? ' main' : ''} style="${columnsOf(o, kind)}">
+    const list = `<${tag} id="list" class="${listClasses(o)}"${o.picks === 'on' ? ' main' : ''} style="${columnsOf(o, kind)}">
     ${headOf(o, kind)}
     ${itemsOf(series, o, kind, { print, rows: print ? 2 : Infinity })}
     ${emptyLine(o)}
@@ -117,7 +123,9 @@ ${list}
     const menu = sortsByMenu(o, kind) || (o.views === 'on' && o.sort === 'names') ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
     ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''}>${n}</button>`).join('')}</hk-menu>` : '';
-    return `${topOf(o, kind)}\n${placed}${bar}${menu}`;
+    // The app's own bar, staying at the window's top, where the head row sticks below it.
+    const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
+    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}`;
 }
 
 function setup(root, o, { demo, said }) {
@@ -201,6 +209,13 @@ function setup(root, o, { demo, said }) {
     chips?.addEventListener('change', show);
     root.querySelector('.hk-list-top .hk-search input')?.addEventListener('input', show);
     root.addEventListener('click', e => { if (e.target.closest('[data-clear-filters]:not([aria-disabled="true"])')) clear(); });
+    // A row that opens its series: the app goes to the series' page; here it says so.
+    root.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#series-"]');
+        if (!a) return;
+        e.preventDefault();
+        said.textContent = `Opened: ${series.find(s => '#series-' + s.id === a.getAttribute('href'))?.title}`;
+    });
     root.querySelector('hk-segmented.hk-icons')?.addEventListener('change', e => { kind = e.detail.value === 'rows' ? o.kind : e.detail.value; write(); });
     wireHead();
 

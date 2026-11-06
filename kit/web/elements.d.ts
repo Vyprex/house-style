@@ -1,0 +1,72 @@
+// The kit's elements for TypeScript: each element's properties (HTMLElementTagNameMap, so
+// querySelector('hk-picks') is typed), the attributes an app writes on it (HkAttributes, for a
+// framework's JSX: Preact's declare module 'preact' { namespace JSX { interface IntrinsicElements
+// { 'hk-picks': HTMLAttributes<HTMLElement> & HkAttributes['hk-picks'] } } }), and what each says.
+// Every event bubbles, its detail { value } (sort: { value, order }), said only for the owner's acts.
+// Written by hand beside the scripts: an element's attribute changed there is changed here.
+
+export type Order = 'ascending' | 'descending';
+export type HkEvent<T> = CustomEvent<{ value: T }>;
+export type HkSortEvent = CustomEvent<{ value: string; order: Order }>;
+
+/** One of several: its value the chosen button's data-value. Says change. */
+export interface HkSegmentedElement extends HTMLElement { value: string }
+/** Any number at once: its value the pressed buttons' data-value. Says change. */
+export interface HkChipsElement extends HTMLElement { value: string[] }
+/** A setting on or off. Says change (true or false). */
+export interface HkSwitchElement extends HTMLElement { checked: boolean; readonly value: 'on' | 'off' }
+/** A label as wide as the longest of its values. */
+export interface HkFitElement extends HTMLElement {}
+/** One button naming the mode on. Says change. */
+export interface HkCycleElement extends HTMLElement { readonly modes: string[]; value: string }
+/** A number on a track, its value beside it. Says input while dragged, change once set. */
+export interface HkSliderElement extends HTMLElement { readonly min: number; readonly max: number; value: number }
+/** A field round an input. Says confirm (Enter, or its [data-confirm] button) and leave (Esc). */
+export interface HkFieldElement extends HTMLElement { value: string }
+/** Progress round an icon, 0 to 1. */
+export interface HkRingElement extends HTMLElement {}
+/** A colour, picked by eye or typed. Says input while it moves, change once set. */
+export interface HkColorElement extends HTMLElement { value: string }
+/** The reset arrow of a control with a default: `for` its id, or `target` the control. */
+export interface HkResetElement extends HTMLElement { target: HTMLElement | null }
+/** A column's name that sorts the list. Says sort. */
+export interface HkSortElement extends HTMLElement { readonly value: string; readonly first: Order; order: Order | 'none' }
+/** A panel opened from a button with data-menu="<its id>". Says leave when the owner closes it. */
+export interface HkPopoverElement extends HTMLElement { close(reason?: string): void }
+/** A menu: of actions (no value), one of many (value, says change), or a sort menu (order, says sort). */
+export interface HkMenuElement extends HkPopoverElement { value: string; order: Order }
+/** The list whose rows can be picked: value the keys picked (data-pick, as strings), in the rows' order. Says change. */
+export interface HkPicksElement extends HTMLElement { value: string[]; readonly keys: string[]; rows(): HTMLElement[] }
+/** What acts on the rows picked; an action with data-ask asks inside it, its answer saying confirm (detail.value its value) from that button. */
+export interface HkSelectionBarElement extends HTMLElement {}
+/** The house scrollbar of a .hk-scroll box. */
+export interface HkScrollbarElement extends HTMLElement {}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-fit': HkFitElement;
+        'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-ring': HkRingElement;
+        'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
+        'hk-menu': HkMenuElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
+    }
+}
+
+/** What the app writes on each element, beyond the HTML attributes every element takes. */
+export interface HkAttributes {
+    'hk-segmented': { value?: string; default?: string };
+    'hk-chips': {};
+    'hk-switch': { checked?: boolean; label?: string; disabled?: boolean };
+    'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
+    'hk-cycle': { modes?: string; value?: string; label?: string };
+    'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string };
+    'hk-field': {};
+    'hk-ring': { value?: number | string; halted?: boolean };
+    'hk-color': { value?: string; label?: string };
+    'hk-reset': { for?: string };
+    'hk-sort': { value: string; first?: Order; order?: Order | 'none' };
+    'hk-popover': { id: string; label?: string };
+    'hk-menu': { id: string; label?: string; value?: string; order?: Order };
+    'hk-picks': { main?: boolean | '' };
+    'hk-selection-bar': { for: string; hidden?: boolean };
+    'hk-scrollbar': { arrows?: boolean | '' };
+}

@@ -9,7 +9,9 @@
 // changes), `classes` (the classes of its markup that no option names: what a project writes for
 // the part itself, its pieces and the marks it sets on one of them, as .primary on a button), and,
 // until the part has a recipe on the configurator, `fixture`: the section of web/test/fixture.html
-// that shows it, with the headings of its cards where the section holds more.
+// that shows it, with the headings of its cards where the section holds more; `use`: how an app
+// works with it beyond its markup (its keys, events, what a framework must leave to the kit).
+// `loading` below says how an app loads the kit.
 //
 // `internal` below names the classes the kit's own scripts put in place, which a project never
 // writes. Every class in kit.css is an option's (in its `how`), a part's or internal; one that is
@@ -45,6 +47,7 @@ export const parts = [
         fixture: { section: 'colours' } },
     { id: 'type', name: 'Type', group: 'look', state: built, line: 'The look',
         classes: ['hk-title', 'hk-heading', 'hk-note', 'hk-faint', 'hk-figure', 'hk-figures'],
+        use: ['.hk-title a screen\'s heading, .hk-heading a section\'s; .hk-secondary a grey line in the body\'s size less one, .hk-note small and grey; .hk-faint the faint ink, for what is read last beside what matters (a date in a row); .hk-figure the one large number; .hk-figures figures of one width.'],
         fixed: ['The system font', 'Sizes 11 to 34 on one scale', 'Figures of one width wherever they change'],
         fixture: { section: 'type' } },
     { id: 'space', name: 'Space and radii', group: 'look', state: built, line: 'The look',
@@ -57,6 +60,7 @@ export const parts = [
     { id: 'icons', name: 'Icons and signs', group: 'look', state: built, line: 'Icons and signs',
         fixed: ['Lucide, stroke 1.8, round ends', 'One icon, one meaning, in every app', 'A sign on the open side of its words'],
         classes: ['hk-icon'],
+        use: ['iconSvg(name) from icons.js gives an icon as markup, for a framework that writes markup; fillIcons(root) draws each <svg data-icon="<name>"> under root, its classes kept. An icon stands in a kit part as the part\'s own svg.hk-icon, never wrapped in another element.'],
         fixture: { section: 'icons' } },
 
     // --- Controls ---------------------------------------------------------------------------
@@ -202,6 +206,15 @@ export const parts = [
         ],
         classes: ['hk-list-title', 'hk-row', 'hk-group-title', 'hk-card-art',
             'hk-cover', 'hk-cover-picture', 'hk-cover-title', 'hk-corner', 'hk-bottom', 'hk-selection-count', 'hk-bar-gap'],
+        use: [
+            'The rows are the app\'s: it writes them from its data, and hides or removes them to filter; picks of rows hidden or removed go quietly.',
+            'Each row (card, cover card) carries its key in data-pick; hk-picks\' value is the picked keys, as strings — an app with numeric ids turns them back.',
+            'hk-picks says change (detail.value) only for the owner\'s own acts, as an input does: a value set from a script says nothing, the app that set it knows.',
+            'The bar: <hk-selection-bar for="<the list\'s id>" hidden>; .hk-selection-count with data-count="{n} picked"; the actions; [data-pick-none], the ×, last (its icon and label filled in).',
+            'An action that asks first: data-ask="Delete {n} series?", data-ask-one for one, and a value; the bar asks inside itself, and its answer — the action pressed again — says confirm from that button, bubbling through the bar, detail.value the button\'s value: one listener on the bar tells the actions apart by it.',
+            'Sorting: hk-sort in the head row and hk-menu[order] both say sort (detail { value, order }); first="descending" (data-first on a menu item) where a sort starts newest or largest first.',
+            'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
+        ],
         options: [
             { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
                 { id: 'page', name: 'On the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
@@ -224,11 +237,15 @@ export const parts = [
                 { id: 'none', name: 'None, the groups\' pick-alls', how: 'no .hk-list-head; the sort, if any, by the menu over the list',
                     needs: [{ groups: ['on'], search: ['none', 'top'] }, { picks: ['off'], search: ['none', 'top'] }],
                     why: 'with no head row the pick-all stands in each group\'s heading line, and the search field over the list: it needs groups (or no picking) and the search not in the head row' }] },
+            { id: 'head-top', name: 'Sticking below the app\'s own top bar', group: 'Head row', onoff: true, default: 'off', how: '--hk-head-top on the list: the height of the bar that stays at the window\'s top',
+                needs: { kind: ['page', 'cards', 'covers'], head: ['names'] }, why: { kind: 'a list in a box scrolls inside it, under no bar', head: 'there is no head row' } },
             { id: 'picture', name: 'A picture at a row\'s start', group: 'Rows', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'cover', name: 'A cover', how: 'img.hk-picture in .hk-row-main; --hk-tick-to-picture on the list' },
                 { id: 'letter', name: 'A letter in a circle', how: '.hk-letter in .hk-row-main' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers are pictures already' },
             { id: 'secondary', name: 'A grey line under the title', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
+            { id: 'opens', name: 'The picture and title open the thing', group: 'Rows', onoff: true, default: 'off',
+                how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each' },
             { id: 'bar', name: 'A bar, progress or a share', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
             { id: 'switch', name: 'A switch, the row faint while off', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (4)') },
             { id: 'sub-rows', name: 'Sub-rows opening in place', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
@@ -237,7 +254,11 @@ export const parts = [
             { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
                 { id: '12', name: '12', how: '--hk-column-gap: 12px' },
                 { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'drop', name: 'A column that drops out under 700 px', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'drop', name: 'A column that drops out when narrow', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'drop-at', name: 'Where it drops out', group: 'Columns', default: '700', values: [
+                { id: '700', name: 'Under 700 px', how: 'the default: the sample\'s columns at their floors' },
+                { id: '900', name: 'Under 900 px', how: '.hk-drop-900 on the list' },
+                { id: '1100', name: 'Under 1100 px', how: '.hk-drop-1100 on the list' }], needs: { drop: ['on'] }, why: 'no column drops out' },
             { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
                 { id: 'none', name: 'None' },
                 { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },
@@ -302,6 +323,15 @@ export const parts = [
     { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
     { id: 'editor', name: 'The editor', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
     { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
+];
+
+/** How an app loads the kit, in this order (a project copies web/ by kit/copy-kit.sh, never edits it). */
+export const loading = [
+    'theme-early.js as a classic script at the top of <head>, data-app naming the app: it paints the kept theme before the first frame.',
+    'kit.css before the app\'s own stylesheet. The app styles its own content and arrangement, never a kit part, and never defines a kit token (--motion, --accent …) again: checks/tokens.mjs finds one.',
+    'The modules before the app\'s first render, each defining its elements: controls.js, tooltip.js, layers.js, scrollbar.js, picks.js; icons.js for iconSvg and fillIcons.',
+    'elements.d.ts for TypeScript: each element\'s properties, its attributes for a framework\'s JSX (HkAttributes), its events.',
+    'theme.js for the theme: themeStore(app) keeps the chosen preset and paint() writes its palette — every colour the kit uses, the app\'s own included. The app keeps no theme code of its own.',
 ];
 
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */

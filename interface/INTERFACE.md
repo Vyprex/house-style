@@ -256,12 +256,16 @@ the kit and shown on `kit.html` before a project uses it:
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
   of names; none, in a list of groups (each group's heading line its pick-all, as Manhwara's
-  *New chapters*) or one without picking, a sort menu then in place of the names. *Its rows:* a picture at the start (a
+  *New chapters*) or one without picking, a sort menu then in place of the names; sticking below
+  the app's own top bar. *Its rows:* a picture at the start (a
   cover; a letter in a circle where a thing has no picture); a bar (progress or a share); a switch, the row faint
-  while it is off; controls in columns; sub-rows opening in place; the typed words marked.
+  while it is off; controls in columns; sub-rows opening in place; the typed words marked; the
+  picture and title opening the thing (a link, or a button where it has no address; the title in
+  the accent under the pointer; only they open it, the tick box still picks).
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
   *Columns:* 12 or 24 apart; one that drops out where the list is narrower than 700 px, once
-  the columns are near their floors. *Sort:* by the column
+  the columns are near their floors, or sooner, under 900 or 1100, where they need more room.
+  *Sort:* by the column
   names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
   or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a

@@ -8,12 +8,12 @@
 // of the checks' page (web/test/fixture.html?only=…) as it is, marked not yet configurable.
 
 import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, setMotion } from '../web/theme.js';
-import { iconSvg } from '../web/icons.js';
+import { fillIcons } from '../web/icons.js';
 import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../web/options.js';
+import { groups, parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
@@ -22,7 +22,6 @@ const configurable = new Set(Object.keys(recipes));
 const nav = document.getElementById('kc-nav');
 const page = document.getElementById('kc-page');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const fillIcons = root => { for (const s of root.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`); };
 
 // --- The state in the address -----------------------------------------------------------------
 
@@ -182,7 +181,9 @@ function sideHtml(part, picked) {
     const legend = configurable.has(part.id) ? '' : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
     return `<section><h2>Options</h2>${byGroup ? legend + byGroup : `<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
         <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
-        <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>`;
+        <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>
+        ${part.use?.length ? `<section><h2>Using it</h2><ul>${part.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>` : ''}
+        <section><details><summary>Loading the kit</summary><ol>${loading.map(l => `<li>${esc(l)}</li>`).join('')}</ol></details></section>`;
 }
 
 function renderPart() {

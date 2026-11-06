@@ -31,7 +31,7 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 600 } };
+const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 600 }, 'drop-at': { width: 850 } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
     await resize(width);
@@ -235,6 +235,73 @@ await p.click('#stage .hk-search-clear'); await wait(150);
 const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#stage input').value, said: document.getElementById('said').textContent, focused: document.activeElement === document.querySelector('#stage input') })`);
 ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
     `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
+
+// 10. From Manhwara's library rebuilt from the kit (2026-11-06).
+const onStage = async (query, width = 1400) => { await resize(width); await p.open(`${base}/configurator/stage.html?part=list&${query}`, 300); await until(`document.documentElement.dataset.ready === 'true'`); await wait(150); };
+// The list's top stands 16 above the head row — more than the 12 inside it — on one line or not.
+for (const query of ['', 'one-line=on&filters=pills']) {
+    await onStage(query);
+    const gap = await p.js(`document.querySelector('#stage .hk-list-head').getBoundingClientRect().top - document.querySelector('#stage .hk-list-top').getBoundingClientRect().bottom`);
+    ok(Math.abs(gap - 16) < 0.5, `list top: 16 above the head row${query ? ' (' + query + ')' : ''} (${gap})`);
+}
+// Under the app's own top bar, the head row sticks below it, its names never covered.
+for (const [query, top] of [['head-top=on', 56], ['', 0]]) {
+    await onStage(query);
+    await p.js(`scrollTo(0, 500)`); await wait(200);
+    const stuck = JSON.parse(await p.js(`JSON.stringify((() => { const h = document.querySelector('#stage .hk-list-head'), r = h.getBoundingClientRect(), hit = document.elementFromPoint(r.left + 60, r.top + r.height / 2);
+        return { top: r.top, inHead: h.contains(hit), scrolled: scrollY }; })())`));
+    ok(stuck.scrolled === 500 && Math.abs(stuck.top - top) < 0.5 && stuck.inHead, `head row: after a scroll of 500 it sticks at ${top}${query ? ', under the app\'s 56-high bar' : ''}, its names on top (${JSON.stringify(stuck)})`);
+}
+// Where the column drops out: under the list's own drop width, never above it.
+for (const width of [850, 1050, 1300]) {
+    for (const at of ['700', '900', '1100']) {
+        await onStage(`drop=on&drop-at=${at}`, width);
+        const d = JSON.parse(await p.js(`JSON.stringify({ w: document.getElementById('list').getBoundingClientRect().width, gone: [...document.querySelectorAll('#stage .hk-drop')].every(e => !e.checkVisibility()),
+            tracks: getComputedStyle(document.querySelector('#stage .hk-row')).gridTemplateColumns.split(' ').length })`));
+        ok(d.gone === d.w < +at && d.tracks === (d.gone ? 4 : 5), `drop at ${at}: a list ${Math.round(d.w)} wide ${d.gone ? 'drops' : 'keeps'} Updated, its track with it (${JSON.stringify(d)})`);
+    }
+}
+// A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
+// the title in the accent under it; a click opens, the tick box still only picks; on a cover the
+// picture keeps its ground and the title its weight.
+await onStage('opens=on&picture=cover');
+const opens = JSON.parse(await p.js(`JSON.stringify((() => { const a = document.querySelector('#stage .hk-row a.hk-row-main'), t = a.querySelector('.hk-row-text > :first-child'), cell = a.parentElement.getBoundingClientRect();
+    const textRight = t.getBoundingClientRect().right;
+    return { cursor: getComputedStyle(a).cursor, width: a.getBoundingClientRect().width, toText: a.getBoundingClientRect().right - textRight, weight: getComputedStyle(t).fontWeight, deco: getComputedStyle(a).textDecorationLine,
+        accent: getComputedStyle(document.body).getPropertyValue('--accent') }; })())`));
+const titleAt = await p.centre('#stage .hk-row a.hk-row-main .hk-row-text > :first-child');
+await p.mouse('mouseMoved', titleAt.x, titleAt.y, 'none'); await wait(250);
+const hovered = await p.js(`(() => { const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe); const a = getComputedStyle(probe).color; probe.remove();
+    return getComputedStyle(document.querySelector('#stage .hk-row a.hk-row-main .hk-row-text > :first-child')).color === a; })()`);
+await p.click('#stage .hk-row a.hk-row-main .hk-row-text > :first-child'); await wait(150);
+const openedSaid = await p.js(`document.getElementById('said').textContent`);
+await p.click('#stage .hk-row .hk-check'); await wait(150);
+const tickSaid = await p.js(`JSON.stringify({ said: document.getElementById('said').textContent, picked: document.getElementById('list').value.length })`);
+ok(opens.cursor === 'pointer' && Math.abs(opens.toText) < 1 && opens.weight === '600' && opens.deco === 'none' && hovered && /^Opened: /.test(openedSaid) && /"picked":1/.test(tickSaid) && !/Opened/.test(tickSaid),
+    `opens: the picture and title a link as wide as they are, the pointer, the title in the accent under it; a click opens (${openedSaid}), the tick box picks alone (${tickSaid}) ${JSON.stringify(opens)}`);
+await onStage('opens=on&kind=covers');
+const coverOpens = JSON.parse(await p.js(`JSON.stringify((() => { const pic = document.querySelector('#stage a.hk-cover-picture'), t = document.querySelector('#stage a.hk-cover-title'), probe = document.createElement('span');
+    probe.style.background = 'var(--surface-high)'; document.body.append(probe); const ground = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { ground: getComputedStyle(pic).backgroundColor === ground, picCursor: getComputedStyle(pic).cursor, weight: getComputedStyle(t).fontWeight, line: getComputedStyle(t).lineHeight,
+        clamp: getComputedStyle(t).webkitLineClamp, room: t.getBoundingClientRect().height, wide: t.getBoundingClientRect().width < t.closest('.hk-cover-card').getBoundingClientRect().width - 1 || t.scrollWidth >= t.clientWidth }; })())`));
+ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 36.4) < 0.2,
+    `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, two lines' room (${JSON.stringify(coverOpens)})`);
+// On a picked cover the tick box and the badge share a middle.
+await onStage('kind=covers');
+await p.js(`document.getElementById('list').value = ['s1']`); await wait(200);
+const mids = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.querySelector('#stage [data-pick="s1"] .hk-cover'), m = e => { const r = c.querySelector(e).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+    return { tick: m('.hk-check'), badge: m('.hk-badge') }; })())`));
+const coverAudit = await p.js(alignAudit);
+ok(Math.abs(mids.tick - mids.badge) < 0.5 && coverAudit.off.length === 0, `covers: a picked cover's tick box and badge share a middle (${JSON.stringify(mids)}), ${coverAudit.compared} pairs aligned${coverAudit.off.length ? '\n' + report(coverAudit.off) : ''}`);
+// The empty line at one distance under the head row, whatever the list's kind.
+const emptyAt = [];
+for (const kind of ['page', 'cards', 'covers']) {
+    await onStage(`kind=${kind}`);
+    await p.js(`(() => { const i = document.querySelector('#stage .hk-search input'); i.value = 'no such words'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(150);
+    emptyAt.push(await p.js(`document.querySelector('#stage .hk-empty > p').getBoundingClientRect().top - document.querySelector('#stage .hk-list-head').getBoundingClientRect().bottom`));
+}
+ok(emptyAt.every(d => Math.abs(d - emptyAt[0]) < 0.5), `empty: the line at one distance under the head row over rows, cards and covers (${emptyAt.map(Math.round)})`);
+await resize(1400);
 
 ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
 await p.close();

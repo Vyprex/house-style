@@ -592,8 +592,8 @@ ok(cv.cols === cv.fits && cv.narrowest >= 176 && cv.down === 26 && cv.across ===
 ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35) 0px 6px 18px 0px' && cv.toTitle === 8 && cv.title.startsWith('600/18.2px/2/') && Math.abs(parseFloat(cv.title.split('/')[3]) - 36.4) < 0.1,
     `covers: each 5 : 7 with 12 px corners and a shadow; the title 8 under it, weight 600, the room of two lines kept (${JSON.stringify(cv)})`);
 const onAccent = await colourOf('var(--on-accent)');
-ok(cv.tick.join() === '8,8' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
-    `covers: the tick box on the cover 8 in from its top left, unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
+ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
+    `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
 const firstCover = await p.centre('#lib-rows > :first-child .hk-cover-picture');
 await p.mouse('mouseMoved', firstCover.x, firstCover.y, 'none'); await settle();
 ok(await opacity('#lib-rows > :first-child .hk-check') === 1 && await opacity('#lib-rows > :nth-child(2) .hk-check') === 0, 'covers: the pointer over a cover shows its tick box alone');

@@ -1,7 +1,7 @@
 // What the configurator's recipes share: the sample library (Manhwara's kind of content, drawn here
 // so the page needs nothing from outside) and the icons named in markup by meaning.
 
-import { iconSvg } from '../web/icons.js';
+import { fillIcons } from '../web/icons.js';
 
 export const statusNames = { reading: 'Reading', planning: 'Plan to read', paused: 'On hold', completed: 'Completed', dropped: 'Dropped' };
 export const statuses = Object.keys(statusNames);
@@ -29,9 +29,7 @@ export function coverOf(title) {
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 
-/** Each <svg data-icon="<meaning>"> in the markup drawn as that icon (iconSvg from web/icons.js), its classes kept. */
-export function fillIcons(root) {
-    for (const s of root.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);
-}
+/** Each <svg data-icon="<meaning>"> in the markup drawn as that icon: the kit's own, from web/icons.js. */
+export { fillIcons };
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
