@@ -8,8 +8,8 @@ round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for
 (the owner's word, 2026-11-06):** `kit.html` is rebuilt as a configurator, and Manhwara's screens
 are rebuilt from the kit by an agent in a worktree of Manhwara — the concept under *The
 configurator and the Manhwara rebuild* below. **The configurator's frame and the list made
-configurable are built (2026-11-06, not yet seen by the owner)** — *The configurator, built*
-below; the exact next step at the end of § Now.
+configurable are built (2026-11-06), and the owner's first look at them answered** — *The
+configurator, built* and *The owner's first look* below; the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -544,13 +544,43 @@ from kit parts, is answered by the rebuild.)
   configurator running `checks/align.mjs` over the kit.html page itself in a suite (it was 0 off
   by hand on #list, #pills, #place-picker); recipes for the other built parts.
 
-**Exact next step (handover, 2026-11-06):** the configurator and the list's recipe are committed
-and pushed. The next session opens with **the owner's feedback on what `kit.html` already shows**
-(`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list; only the list is
-configurable so far, every other part is framed from the fixture) — take it first; then the class check (an unnamed `hk-` class fails); then the Manhwara
-worktree and the library's rebuild report (*The configurator and the Manhwara rebuild*), which
-the owner's answers to (1) and (2) above wait for. The context of the session that built this ran long: hand over again
-at its next stopping point.
+**The owner's first look at `kit.html`, answered (2026-11-06):** fifteen points.
+- **Fixed** (f31636c): the theme's button had no ⌄ (the top bar's icons were never drawn); a
+  theme or the animations picked in the top bar or on a framed stage now reach the other (the
+  fixture listens to the storage and to a message); a framed part's card fills the stage (in
+  `?only=` the fixture's card grid is one column — at full width the pills had been one column
+  of two, which is also why the box was larger at 685 px); the motion track is a block (it was
+  inline, its box above the pills); a stage holding a menu, panel or dialog is at least 560 high
+  (a panel had been cut off); the options scroll on their own beside the stage
+  (`.kc-side-box`, the kit's `hk-scrollbar`); the picks option is *Tick boxes to pick rows, with
+  the selection bar*. In the kit: a field left by Esc loses focus, as the search field does;
+  joined pills are never narrower than their words (`min-width: max-content`; they had been
+  squeezed over each other); an empty search field gives the ×'s room to its placeholder.
+- **Decided by the owner:** (1) a menu button's value stays at its start, Manhwara's way, ⌄ at
+  the end; (13) **the reset arrow stands on its control's open side** — before a control set
+  right, after one set left — now in `INTERFACE.md`, the catalogue and the configurator's side;
+  (10) **a list's columns narrow in proportion** under 1000 px, each to its floor, the title with
+  them: every list is a container, a column written `clamp(floor, width ÷ 10 cqi, width)`; the
+  drop moved to under 700 px, where the sample's columns reach their floors (the floors 44 / 100
+  / 84 and the 700 are this session's pick, the owner's to change); (12) **the head row's
+  *none* is built**: a value of the catalogue may now need others (`whyNotValue`) — *none* needs
+  groups or no picking (Manhwara's *New chapters*: each group's heading line holds its pick-all;
+  `picks.js` finds a pick-all only inside the list) and the search not in the head row; the sort
+  is then the menu over the list. `INTERFACE.md`'s *none, with pick-all in the heading line*
+  reads so now.
+- **Answered, no change:** (7) a part not yet configurable frames the checks' page as it is —
+  the search field's card shows both shapes, its options a read-only list beside; with its
+  recipe it shows one shape at a time, as the list does. Recipes for the search field and the
+  pills would end that confusion soonest.
+- **A flaky check:** `list`'s *wheel: the owner's recorded turns, replayed* failed once with and
+  once without these changes (one rest at 419 or 420, not a row's edge), and passed on a rerun:
+  timing in headless Chrome, to be made steady.
+
+**Exact next step (2026-11-06):** the owner looks at `kit.html` again
+(`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list); then the recipes for the
+search field and the pills (point 7) if the owner wants them first; then the class check (an
+unnamed `hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The
+configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) above wait for.
 
 ---
 
