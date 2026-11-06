@@ -77,7 +77,16 @@ addEventListener('storage', e => {
 });
 motionPick.innerHTML = motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('');
 motionPick.sync();
-motionPick.addEventListener('change', e => { motion = e.detail.value; setMotion(motion); paintStage(); });
+motionPick.addEventListener('change', e => {
+    motion = e.detail.value; setMotion(motion); paintStage();
+    stageFrame()?.contentWindow.postMessage({ motion }, location.origin);
+});
+// The animations chosen on the stage (the Motion part) reach the top bar as a message.
+addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data?.motion) return;
+    motion = e.data.motion; motionPick.value = motion; setMotion(motion);
+});
+fillIcons(document.querySelector('.kc-top'));
 
 // The side navigation sits under the top bar, whatever its height.
 const top = document.querySelector('.kc-top');
@@ -95,6 +104,8 @@ let state = readAddress();
 let shownPart = null;
 
 const stageFrame = () => page.querySelector('.kc-stage iframe');
+/** A stage holding a layer is at least this tall, in px: the tallest layer on any stage opens whole in it. */
+const roomForLayers = 560;
 
 /** Where the stage's page is: the part's recipe, or its section of the checks' page. */
 function stageUrl({ part, picked }) {
@@ -183,7 +194,7 @@ function renderPart() {
         : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
     page.innerHTML = `<div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>
-        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><aside class="kc-side" id="kc-side">${sideHtml(part, picked)}</aside></div>`;
+        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });
@@ -193,8 +204,11 @@ function renderPart() {
     frame.addEventListener('load', () => {
         paintStage();
         const doc = frame.contentDocument;
-        // The stage as tall as what it holds.
+        // The stage as tall as what it holds, and where it holds a menu, a panel or a dialog, tall
+        // enough for that to open in: a layer stays inside the stage's frame.
         const content = doc.querySelector('.kp') ?? doc.body;
+        const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
+        frame.style.minHeight = layered ? roomForLayers + 'px' : '';
         new ResizeObserver(() => { frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'; }).observe(content);
         showMarkup();
     });

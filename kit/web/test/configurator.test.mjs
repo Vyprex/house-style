@@ -106,6 +106,39 @@ await p.key('ArrowRight', 8);
 await until(`!/w=/.test(location.hash)`);
 ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').textContent.endsWith('the full width')`), 'width: widened past the room it has, the stage is at the full width, and the address names no width');
 
+// 5. The top bar and the frame around a stage.
+const inStage = expr => p.js(`(() => { const d = document.querySelector('.kc-stage iframe').contentDocument; return ${expr}; })()`);
+const opened = async hash => { await p.open(`${base}/kit.html${hash}`, 300); await p.reload(1500); await until(`document.querySelector('.kc-stage iframe')?.contentDocument?.readyState === 'complete'`); await wait(300); };
+await opened('#themes');
+ok(await p.js(`document.querySelector('[data-menu="kc-theme"] svg.hk-icon')?.childElementCount > 0`), 'top bar: the theme\'s button shows the opens-here sign');
+await p.click('[data-menu="kc-theme"]'); await wait(300);
+await p.js(`document.querySelector('#kc-theme [data-value]:nth-of-type(3)').click()`);
+ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-theme[aria-checked="true"] b')?.textContent === 'Deep Purple'`),
+    'top bar: a theme chosen there is the one chosen on the Themes stage');
+await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-theme').click()`);
+ok(await until(`document.getElementById('kc-theme').getAttribute('value') === 'midnight'`), 'top bar: a theme chosen on the stage is the top bar\'s');
+await opened('#motion');
+await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
+ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#motion-levels [aria-checked="true"]')?.textContent === 'Slow'`),
+    'top bar: the animations picked there are the Motion stage\'s');
+await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#motion-levels button').click()`);
+ok(await until(`document.getElementById('kc-motion').getAttribute('value') === 'off'`), 'top bar: the animations picked on the stage are the top bar\'s');
+await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
+const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot'), d.getElementById('motion-levels')].map(e => e.getBoundingClientRect()))`));
+ok(Math.abs((track[0].top + track[0].bottom) - (track[1].top + track[1].bottom)) < 1 && track[0].top >= track[2].bottom,
+    `motion stage: the moving box in the middle of its track, the track under the pills (${track.map(r => Math.round(r.top) + '–' + Math.round(r.bottom)).join(', ')})`);
+await opened('#pills');
+const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
+ok(card[0] > card[1] - 40, `pills stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+await opened('#panel');
+await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await wait(400);
+const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
+ok(room.frame >= 560 && room.bottom <= room.frame, `panel stage: tall enough for the panel it opens, which stands whole inside it (${JSON.stringify(room)})`);
+await opened('#list');
+await p.js(`scrollTo(0, 2000)`); await wait(200);
+const held = JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side'); return { top: b.top, bottom: b.bottom, own: s.scrollHeight > s.clientHeight }; })())`));
+ok(held.top > 0 && held.bottom <= 1000 && held.own, `side: with the page scrolled down, the options stay in sight and scroll on their own (${JSON.stringify(held)})`);
+
 ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
 await p.close();
 server.kill();

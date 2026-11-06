@@ -290,7 +290,8 @@ class HkField extends HTMLElement {
         this.input.addEventListener('keydown', e => {
             if (e.key === 'Enter') { e.preventDefault(); if (this.validate(true)) say(this, 'confirm', this.input.value); }
             // In a menu, panel or dialog, leaving the field leaves the layer too (layers.js).
-            if (e.key === 'Escape') { if (!this.closest('dialog, hk-popover, hk-menu')) { e.preventDefault(); e.stopPropagation(); } say(this, 'leave', this.input.value); }
+            // Elsewhere Esc leaves the field itself, as the search field's does.
+            if (e.key === 'Escape') { if (!this.closest('dialog, hk-popover, hk-menu')) { e.preventDefault(); e.stopPropagation(); this.input.blur(); } say(this, 'leave', this.input.value); }
         });
         this.addEventListener('click', e => { if (e.target.closest('[data-confirm]') && this.validate(true)) say(this, 'confirm', this.input.value); });
         this.validate(false);
@@ -408,7 +409,8 @@ define('hk-color', HkColor);
  * <hk-reset for="text-size"> (or .target = the control): the reset arrow for a control with a
  * `default` — every setting that has one. It shows while the control differs from its default and
  * puts it back on a press; its place is kept while it is away, so nothing beside it moves. It
- * stands just before the control, or for a slider before its value.
+ * stands beside the control on its open side (before a control set right, after one set left),
+ * or for a slider beside its value; the markup places it.
  */
 class HkReset extends HTMLElement {
     connectedCallback() {

@@ -45,7 +45,7 @@
     .kp-space { background: var(--accent); height: 24px; border-radius: 2px; }
     .kp-radius { width: 72px; height: 72px; background: var(--surface-high); border: 1px solid var(--hairline-strong); }
 
-    .kp-motion-track { position: relative; height: 48px; border-radius: var(--radius); background: var(--surface-low); margin-top: var(--space-3); max-width: 520px; }
+    .kp-motion-track { display: block; position: relative; height: 48px; border-radius: var(--radius); background: var(--surface-low); margin-top: var(--space-3); max-width: 520px; }
     .kp-motion-dot { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: var(--radius-small); background: var(--accent);
         transition: left var(--motion-slow) var(--ease); }
     .kp-motion-track.end .kp-motion-dot { left: calc(100% - 40px); }
@@ -93,6 +93,8 @@
     .kp-only .kp { max-width: none; padding: var(--space-4); }
     .kp-only .kp-section { margin-top: 0; }
     .kp-only .kp-section > h2, .kp-only .kp-section > p:not(.kp-said) { display: none; }
+    /* The cards kept, one under another at the stage's width: the width handle alone narrows them. */
+    .kp-only .kp-controls { grid-template-columns: minmax(0, 1fr); }
 </style>
 </head>
 <body>
@@ -645,7 +647,7 @@
         for (const m of motionLevels) {
             const b = document.createElement('button');
             b.role = 'radio'; b.textContent = m.label; b.setAttribute('aria-checked', String(m.id === motion));
-            b.onclick = () => { motion = m.id; setMotion(motion); renderMotion(); };
+            b.onclick = () => { motion = m.id; setMotion(motion); renderMotion(); if (parent !== window) parent.postMessage({ motion }, location.origin); };
             document.getElementById('motion-levels').append(b);
         }
     }
@@ -658,6 +660,10 @@
 
     store.save(themes);
     render();
+    // Framed by the configurator, the page follows its top bar: a theme through the browser's
+    // storage, the animations by a message (and the other way, a message to it above).
+    addEventListener('storage', e => { if (e.key === 'house-kit.theme') { themes = store.load(); render(); } });
+    addEventListener('message', e => { if (e.origin === location.origin && e.data?.motion) { motion = e.data.motion; renderMotion(); } });
     renderMotion();
 
     // The configurator (kit.html) frames one part of this page, until the part has a recipe there:

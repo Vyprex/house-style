@@ -37,6 +37,10 @@ ok(await attr(seg, 'value') === 'night', 'pills: an arrow key moves the choice')
 ok(await box(seg) === segBox, 'pills: nothing moves on a pick or with the arrow shown');
 const widths = await p.js(`[...document.querySelectorAll('${seg} button')].map(b => Math.round(b.getBoundingClientRect().width))`);
 ok(new Set(widths).size === 1, 'pills: every pill one width');
+// In a card narrower than its row (the library's six statuses), the row runs over; its pills never over each other.
+const squeezed = await p.js(`[...document.querySelectorAll('#controls hk-segmented:not(.hk-apart)')].flatMap(s => [...s.querySelectorAll('button')]
+    .filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent.trim()))`);
+ok(squeezed.length === 0, `pills: every pill as wide as its words, however narrow its place (${squeezed.join(', ') || 'none squeezed'})`);
 await p.click('hk-reset[for="s-day"] button'); await wait(150);
 ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
 await wait(400);
@@ -102,6 +106,8 @@ await p.click(fd + ' input'); await wait(50); await type('Ocean'); await p.key('
 ok((await said()).includes('confirm: "Ocean"'), 'field: Enter on a right value confirms');
 await p.click(fd + ' hk-reset button'); await wait(100);
 ok(await p.js(`document.querySelector('${fd} input').value`) === 'Midnight Blue' && (await said()).includes('confirm: "Midnight Blue"'), 'field: the arrow puts the default back');
+await p.click(fd + ' input'); await wait(50); await p.key('Escape'); await wait(100);
+ok((await said()).includes('leave: "Midnight Blue"') && await p.js(`!document.activeElement.closest('hk-field')`), 'field: Esc says leave and leaves the field, its text kept');
 
 // Greyed actions and tooltips
 await p.click('#controls .hk-button[aria-disabled="true"]'); await wait(100);
@@ -131,6 +137,8 @@ await p.key('Enter'); await wait(100);
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
 const pillShape = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
 ok(pillShape.length === 2 && pillShape[0] === 12 && pillShape[1] > 20, `search: a field's shape, or a pill's (${pillShape})`);
+const room = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map((i, n) => { if (n === 0) i.value = 'solo'; return i; }).map(i => (i.value ? 'text ' : 'empty ') + getComputedStyle(i).paddingRight)`);
+ok(room.some(r => r === 'text 36px') && room.some(r => r === 'empty 12px'), `search: the ×'s room kept while it holds text, the placeholder's while it is empty (${room})`);
 
 // A field's caption names it but takes no caret: only the field answers the pointer.
 await p.js(`document.activeElement.blur()`);

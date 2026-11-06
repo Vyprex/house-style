@@ -162,9 +162,10 @@ hk-icon { display: inline-flex; flex: none; }
 
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
    width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
-   surface — one of them is chosen, nothing to act on. */
+   surface — one of them is chosen, nothing to act on. Never narrower than its words: where the line
+   has less room the row runs over it, its pills never over each other. */
 .hk-segmented {
-    display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px;
+    display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; min-width: max-content;
     border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline);
 }
 .hk-segmented.hk-own-widths { grid-auto-columns: auto; }
@@ -176,7 +177,7 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-segmented > button[aria-checked="true"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
 /* Or apart (.hk-apart, Manhwara's library): each pill on its own, each its word's width, no ground
    under the row; only the chosen one has a ground, a lighter surface with a faint edge. */
-.hk-segmented.hk-apart { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: 0; border: 0; border-radius: 0; background: none; }
+.hk-segmented.hk-apart { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 .hk-segmented.hk-apart > button { height: 34px; padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); }
 .hk-segmented.hk-apart > button:hover { background: var(--hairline); }
 .hk-segmented.hk-apart > button[aria-checked="true"] { background: var(--surface-high); border-color: var(--hairline-strong); box-shadow: none; }
@@ -311,6 +312,8 @@ hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 .hk-search > .hk-search-clear:hover { background: var(--hover); color: var(--text); }
 .hk-search > .hk-search-clear .hk-icon { width: 16px; height: 16px; }
 .hk-search:has(> input:placeholder-shown) > .hk-search-clear { display: none; }
+/* Empty, the × is gone and its room is the placeholder's. */
+.hk-search > input:placeholder-shown { padding-right: var(--space-3); }
 /* The search field's other shape, the pill (.hk-pill): the same field, the same behaviour. */
 .hk-search.hk-pill > input, .hk-search.hk-pill > .hk-search-clear { border-radius: var(--radius-pill); }
 

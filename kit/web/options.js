@@ -56,7 +56,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['1 · Tick boxes'] } },
     { id: 'switch', name: 'A switch', group: 'controls', state: built, line: 'Which control for what, 2',
         content: 'Its words.',
-        fixed: ['Applies at once', 'Its words toggle it, never the space around them', 'The reset arrow before it while off its default'],
+        fixed: ['Applies at once', 'Its words toggle it, never the space around them', 'The reset arrow on its open side while off its default'],
         fixture: { section: 'controls', cards: ['2 · A switch'] } },
     { id: 'pills', name: 'A row of pills', group: 'controls', state: built, line: 'Which control for what, 3',
         content: 'The choices and their words, as many as fit one line at the narrowest width.',
@@ -110,7 +110,7 @@ export const parts = [
         fixed: ['In the accent', '↗ where it leaves the app'],
         fixture: { section: 'controls', cards: ['9 · Links'] } },
     { id: 'slider', name: 'A slider', group: 'controls', state: built, line: 'Which control for what, 10',
-        fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow before the value'],
+        fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow on the value\'s open side'],
         options: [
             { id: 'ends', name: 'Words at its two ends', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
             { id: 'word', name: 'Its value said as a word', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
@@ -222,7 +222,7 @@ export const parts = [
                 { id: 'pills', name: 'Pills, one of them', how: 'hk-segmented in .hk-list-top' },
                 { id: 'chips', name: 'Chips, several', how: 'hk-chips in .hk-list-tools' },
                 { id: 'facets', name: 'A filter button opening facets', ...agreed('3, batch (3)') }] },
-            { id: 'picks', name: 'Picking several', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
+            { id: 'picks', name: 'Tick boxes to pick rows, with the selection bar', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
             { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off', ...agreed('3, batch (4)') },
             { id: 'bar-menu', name: 'A bar action opening a menu or a field', group: 'Picks', onoff: true, default: 'off', ...agreed('4') },
             { id: 'loading', name: 'While loading', group: 'Loading', default: 'none', values: [
@@ -238,7 +238,7 @@ export const parts = [
         fixed: ['The heading kept', 'One centred line'],
         fixture: { section: 'lists', cards: ['An empty list'] } },
     { id: 'setting', name: 'A setting and its reset arrow', group: 'parts', state: built, line: 'The parts every app has, a setting',
-        fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow just before the control while off its default, its place kept'],
+        fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow on the control\'s open side while off its default (before it set right, after it set left), its place kept'],
         options: [
             { id: 'stacked', name: 'The label and value over the control', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
             { id: 'group-reset', name: 'A reset for a group with its own default', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
