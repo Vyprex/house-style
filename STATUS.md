@@ -666,7 +666,8 @@ the rows and the badge would carry it; the gaps are round 5's.
 
 **The Manhwara worktree, set up (2026-11-06):** `../Manhwara-house-kit` (beside house-style, not
 in `Projects`, so `check-shared.sh` does not take it for a tenth project), branch `house-kit`
-from Manhwara's `main` at 23d691a, local only (not pushed: the owner's word wanted first).
+from Manhwara's `main` at 23d691a, pushed and pushed after every commit (the owner works on more
+than one device, 2026-11-06).
 `kit/copy-kit.sh <folder>` (55ae76c) copies `kit/web/` without its tests into `web/house-kit/` and
 stamps `web/house-kit.from` with the commit; it refuses an uncommitted `kit/web/`, a folder
 without a stamp and a copy edited there (each seen). On the branch: d0aa030, the kit at 1221980.
