@@ -45,6 +45,14 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
 - **Finding where a tool is installed costs minutes if you guess.** Ask the registry rather
   than searching the disk:
   `Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object DisplayName -like "<name>*" | Select-Object DisplayName, InstallLocation, DisplayIcon`.
+- **A language server for one of Claude Code's LSP plugins is started by a hand-written
+  `.cmd` launcher** in a folder on `PATH`, never by the one its distribution ships: Eclipse
+  JDT.LS's `bin/jdtls.bat` ends in `pause`, which reads stdin — the very pipe the server
+  speaks JSON-RPC on — so the launcher calls `python bin\jdtls` itself; the Kotlin LSP's
+  shipped `kotlin-lsp.cmd` is deprecated and only calls `bin\intellij-server.exe`, which the
+  launcher calls directly. The `.cmd` ending is needed: `PATHEXT` is how the bare name the
+  plugin starts is found. A broken launcher fails silently — the diagnostics just stop — so
+  when they do, the plugin's errors in `/plugin` come before any change to a launcher.
 - **A worktree inside the scratchpad cannot be removed by git** once a build has nested deep
   in it (`Filename too long`). Put a worktree on a short path; to clear one that is stuck,
   `rm -rf <path>` from Git Bash, then `git worktree prune`.

@@ -88,7 +88,10 @@ is missing.
    of the repository). Copy `templates/githooks/commit-msg` and `templates/githooks/pre-commit`
    into `.githooks/` and add `.githooks/* text eol=lf` to `.gitattributes`; once the
    repository exists, stage both with `git add --chmod=+x .githooks/commit-msg
-   .githooks/pre-commit`, or git on Linux and macOS skips them.
+   .githooks/pre-commit`, or git on Linux and macOS skips them. Copy `templates/claude/` to
+   `.claude/` (the settings that turn Claude Code's auto memory off, and the start-of-session
+   check) and add `.claude/hooks/* text eol=lf` to `.gitattributes`; a `.gitignore` leaves
+   `.claude/` committed, ignoring only `.claude/settings.local.json`.
 
 10. **First commit.** Initialise the repository, run `git config core.hooksPath .githooks`, and
     make the first commit in the house style: subject `<Project>: <one-line tagline>`, body a

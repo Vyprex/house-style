@@ -5,9 +5,10 @@
      STATUS.md, read on demand — not here.
 
      Two kinds of text live in this file. SHARED, word for word in every project:
-     *Start of session*, *Standing rules* (rules 1–14 and the paragraph after them),
+     *Start of session*, *Standing rules* (rules 1–15 and the paragraph after them),
      *The documents you own* (apart from a LICENSE row and a row for a graduated
-     CHANGELOG.md or docs/decisions/) and *Commits*. Never fill or
+     CHANGELOG.md or docs/decisions/) and *Commits*; beside it, `.claude/settings.json`
+     and `.claude/hooks/session-start.sh`. Never fill or
      reword those in a project; a change to them is made in house-style and copied
      into every project. PROJECT-OWNED: the opening paragraphs, *Project constraints*
      and *Build & run*. The shared text refers to the project-owned values (the real
@@ -29,6 +30,12 @@ Read **STATUS.md § Now** first — that section alone, not the whole file. It i
 handoff: current Round, work in flight, open questions. § Next only when choosing
 what to do next; § Done is finished history and is not read. Update § Now before
 the context is cleared or a Round ends.
+
+When the session opens with what the start-of-session check found on this device
+(`.claude/hooks/session-start.sh`), say it first. A branch behind its remote is brought
+up to date with `git pull --ff-only` when nothing is uncommitted, and the owner is asked
+otherwise; an auto memory file is sorted into its home (rule 15) and then deleted; what
+never left another device is the owner's to bring over.
 
 Then this file, then `PROJECT_MANIFEST.md` — its section headings, not the whole file
 (rule 1) — before writing any code. Before touching the build or anything that runs the
@@ -165,8 +172,17 @@ to start.
     and smaller parts; any departure is named in the manifest with its reason. Each
     screen passes the house checks before the owner sees it. The house interface and its
     kit change only in house-style.
+15. **What is learnt goes into the repository.** Claude Code's own memory is off
+    (`.claude/settings.json`): it stays on one machine, so what is learnt is written where
+    every device reads it, in the commit of the work that taught it. About this project:
+    its documents — a decision and its reason in the manifest, a trap or a recipe in
+    `DEVELOPMENT.md` (a kind of machine written as the kind, rule 4), a plan in § Next.
+    About how the work is done, holding in any project — an owner's correction, a way they
+    want the work done — an entry in § Next starting `**For the house rules:**`: what, what
+    taught it, why; the project follows it from then on, and a collection
+    (`../../house-style/COLLECT.md`) decides it for every project.
 
-Rules 1–14 are shared, word for word, with the owner's other projects. Change them only
+Rules 1–15 are shared, word for word, with the owner's other projects. Change them only
 on the owner's word; a rule only this project needs goes under *Project constraints*.
 
 ### Project constraints

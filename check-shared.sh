@@ -8,12 +8,15 @@
 #     Everything else in a CLAUDE.md is the project's own and is not compared;
 #   - the two hooks: .githooks/commit-msg and .githooks/pre-commit against their templates in
 #     templates/githooks/, each committed with mode 100755, and core.hooksPath set to
-#     .githooks in that clone. A project's .githooks/accepted is its own and not compared.
+#     .githooks in that clone. A project's .githooks/accepted is its own and not compared;
+#   - .claude/settings.json and .claude/hooks/session-start.sh against templates/claude/.
 #
 # Beside that it names, for a project whose manifest has a "**House interface:** up to H<n>"
 # line, how far it is against the last change in interface/INTERFACE.md, and how many requests
-# for the house interface its STATUS.md holds. Neither is a difference: a project behind brings
-# the changes in through a Round of its own, and a kit session answers the requests (KIT.md).
+# for the house interface its STATUS.md holds; and, for every project, how many entries for the
+# house rules (rule 15). None of these is a difference: a project behind brings the changes in
+# through a Round of its own, a kit session answers the requests (KIT.md), and a collection
+# decides the entries (COLLECT.md).
 #
 # Every folder in the projects folder is a project: one that is no git repository (a
 # worktree's .git file counts as one) or has no CLAUDE.md is shown as differing, never
@@ -60,6 +63,16 @@ for dir in "$projects"/*/; do
       add ".githooks/$hook differs from the template"
     fi
   done
+  for file in settings.json hooks/session-start.sh; do
+    if [ ! -f "$dir/.claude/$file" ]; then
+      add "no .claude/$file"
+    elif ! diff -q <(tr -d '\r' < "$here/templates/claude/$file") <(tr -d '\r' < "$dir/.claude/$file") > /dev/null; then
+      add ".claude/$file differs from the template"
+    elif [ -e "$dir/.git" ] && [ -z "$(git -C "$dir" ls-files ".claude/$file")" ]; then
+      # Not committed, it is on this device only, and every other device runs without it.
+      add ".claude/$file is not committed"
+    fi
+  done
   if [ ! -e "$dir/.git" ]; then
     add "not a git repository"
   else
@@ -87,6 +100,8 @@ for dir in "$projects"/*/; do
     [ "$asks" -gt 0 ] && note="$note; $asks open request(s) for KIT.md"
     note="$note)"
   fi
+  rules="$(tr -d '\r' 2> /dev/null < "$dir/STATUS.md" | grep -c '^[[:space:]]*- \*\*For the house rules:\*\*')"
+  [ "${rules:-0}" -gt 0 ] && note="$note ($rules entr$([ "$rules" = 1 ] && echo y || echo ies) for the house rules, for COLLECT.md)"
   if [ -z "$problems" ]; then
     echo "$name: in sync$note"
   else

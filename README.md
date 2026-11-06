@@ -24,6 +24,8 @@ mentions the template afterwards.
 | `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, the committed debug key, looking at the phone, the emulator first, Gradle, Room) |
 | `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |
 | `githooks/pre-commit` | the hook every project carries at `.githooks/pre-commit`: it refuses an added line bound to one device, network or account or holding a token's value, a file over 1 MB, and a `STATUS.md` over its budget; a project's own patterns, accepted texts and large files are in its `.githooks/accepted`, each under its reason |
+| `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15) and the start-of-session check |
+| `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it says what is off on this device — the branch behind its remote, what never left the device, auto memory files left from before — and nothing when nothing is |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
 The templates are platform-neutral; anything true of only one kind of project goes in a block
@@ -51,14 +53,16 @@ README, STATUS, DEVELOPMENT, and in CLAUDE.md the opening paragraphs, *Project c
 and *Build & run*.
 
 One part is **shared, word for word, in every project**: in `CLAUDE.md`, *Start of session*,
-*Standing rules* (rules 1–14 and the paragraph after them), *The documents you own* (apart
+*Standing rules* (rules 1–15 and the paragraph after them), *The documents you own* (apart
 from a LICENSE row and a row for a graduated `CHANGELOG.md` or `docs/decisions/`) and
 *Commits*. It is never filled or reworded in a project — it refers to
 the project's values (the real target, the test command, the real-target check) instead of
 containing them, and anything a project needs beyond it goes under *Project constraints*.
 The two hooks are shared the same way; a project's own pattern, accepted text or large file
-goes in its `.githooks/accepted` beside them, never into a hook. `bash check-shared.sh`
-compares every project's shared text and hooks with the templates and shows any difference.
+goes in its `.githooks/accepted` beside them, never into a hook; so are `.claude/settings.json`
+and the start-of-session check. `bash check-shared.sh` compares every project's shared text,
+hooks and settings with the templates and shows any difference, and counts each project's open
+requests for the house interface and for the house rules.
 
 A change to the shared text is made here and copied into every project in the same go, one
 commit per project (`COLLECT.md`, step 6), so the shared part never drifts. A change to any
@@ -87,12 +91,16 @@ keep being worked on — wherever the collection decides they need it.
 
 The style changes through [`LESSONS.md`](LESSONS.md): a candidate from a project's history (or
 added by hand) is decided — lifted into a template or a block, or rejected with its reason —
-and the decision stays recorded, so the same thing is not proposed twice. `WRITE_SPEC.md` and
+and the decision stays recorded, so the same thing is not proposed twice. What a session learns
+about how the work is done waits in its project's § Next as an entry starting `**For the house
+rules:**` (rule 15), which the next collection reads with the history. `WRITE_SPEC.md` and
 `BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done
 work since the last collection, so a new project starts from the current style. Commits here
 follow the same style the templates' `CLAUDE.md` describes, checked by the same hooks: a clone
-turns them on with `git config core.hooksPath templates/githooks`. `bash tests/tooling.sh`
-plants every fault the hooks and `check-shared.sh` must catch and checks each is caught.
+turns them on with `git config core.hooksPath templates/githooks`; its `.claude/` holds the
+same settings and start-of-session check as a project's, and a lesson learnt here goes straight
+under *Open* in `LESSONS.md`. `bash tests/tooling.sh` plants every fault the hooks, the
+start-of-session check and `check-shared.sh` must catch and checks each is caught.
 
 ## The folders
 

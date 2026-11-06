@@ -10,9 +10,14 @@
 #     skips them;
 #   - the pre-commit hook: what it must find in an added line and what it must not, a hit
 #     named and never printed, a project's own list, the size limit, and STATUS.md's budget;
+#   - the start-of-session check: every fact it must say — a branch behind, commits not
+#     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
+#     a detached HEAD, auto memory left, from a worktree too — and the cases it must keep
+#     quiet: clean, a git-ignored file, the memory index alone, offline, no repository;
 #   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
 #     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook missing, changed,
-#     untracked or committed without the executable bit;
+#     untracked or committed without the executable bit, the settings or the start-of-session
+#     check missing, changed or never committed, and the entries for the house rules counted;
 #   - the house checks align.mjs and tokens.mjs on their planted pages.
 #
 # Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
@@ -209,6 +214,79 @@ add_line h 'another file' && pass "pre-commit: a STATUS.md not staged is not mea
 mkdir -p "$pc/templates" && cp "$tmp/st" "$pc/templates/STATUS.md" && git -C "$pc" add -A
 git -C "$pc" commit -q -m "Template" -m "Body." > /dev/null 2>&1 && pass "pre-commit: only the top STATUS.md is measured" || { fail "pre-commit: only the top STATUS.md is measured"; git -C "$pc" reset -q --hard; }
 
+# --- The start-of-session check ----------------------------------------------------------
+# Each case a fresh clone of a scratch remote, with HOME in the scratch folder so the auto
+# memory folder is the test's own. SESSION_START points at another copy of the check, to see
+# these checks fail on a planted fault.
+
+ss_hook="${SESSION_START:-$here/templates/claude/hooks/session-start.sh}"
+ss="$tmp/ss"
+mkdir -p "$ss/home"
+git init -q --bare -b main "$ss/remote.git"
+ss_config() {
+  git -C "$1" config user.name test
+  git -C "$1" config user.email test@example.invalid
+  git -C "$1" config core.autocrlf false
+}
+git clone -q "$ss/remote.git" "$ss/seed" 2> /dev/null
+ss_config "$ss/seed"
+printf '%s\n' 'ignored/' > "$ss/seed/.gitignore"
+git -C "$ss/seed" add -A && git -C "$ss/seed" commit -q -m "Seed" -m "Body." && git -C "$ss/seed" push -q origin main 2> /dev/null
+n=0
+fresh() {   # a new clone of the remote, its path in $c
+  n=$((n + 1)); c="$ss/c$n"
+  # autocrlf off from the start: set after the checkout, it leaves a CRLF file looking changed.
+  git clone -q -c core.autocrlf=false "$ss/remote.git" "$c" 2> /dev/null && ss_config "$c"
+}
+check() {   # runs the check in $c, its output in $out and its exit status in $code
+  out="$(HOME="$ss/home" CLAUDE_PROJECT_DIR="$c" bash "$ss_hook" 2>&1)"; code=$?
+}
+says()  { if [ "$code" = 0 ] && printf '%s\n' "$out" | grep -qE "$2"; then pass "$1"; else fail "$1"; fi; }
+quiet() { if [ "$code" = 0 ] && [ -z "$out" ]; then pass "$1"; else fail "$1"; printf '%s\n' "$out" | sed 's/^/      said: /'; fi; }
+# The folder Claude Code keeps a repository's memory in, named here independently of the check.
+memory() {
+  local top
+  top="$(cygpath -m "$1" 2> /dev/null || (cd "$1" && pwd))"
+  printf '%s' "$ss/home/.claude/projects/$(printf '%s' "$top" | tr -c 'A-Za-z0-9' '-')/memory"
+}
+
+fresh; check
+quiet "session-start: a clean clone says nothing"
+fresh; mkdir -p "$(memory "$c")" && : > "$(memory "$c")/MEMORY.md"; check
+quiet "session-start: ... and with the auto memory index alone"
+fresh; mkdir -p "$c/ignored" && : > "$c/ignored/build.out"; check
+quiet "session-start: a git-ignored file is not counted"
+fresh; behind="$c"; fresh; : > "$c/b" && git -C "$c" add -A && git -C "$c" commit -q -m "B" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
+c="$behind"; check
+says "session-start: a branch behind its remote, after a fetch" '^- main is 1 commit\(s\) behind origin/main\.$'
+fresh; : > "$c/a" && git -C "$c" add -A && git -C "$c" commit -q -m "A" -m "Body."; check
+says "session-start: a commit not pushed" '^- main has 1 commit\(s\) not pushed to origin/main\.$'
+fresh; git -C "$c" checkout -q -b side && : > "$c/s" && git -C "$c" add -A && git -C "$c" commit -q -m "S" -m "Body." && git -C "$c" checkout -q main; check
+says "session-start: another branch with commits on no remote" '^- other branch\(es\) with commits on no remote: side\.$'
+fresh; git -C "$c" branch -q merged; check
+quiet "session-start: another branch with nothing of its own says nothing"
+fresh; : > "$c/u"; printf '%s\n' changed >> "$c/.gitignore"; check
+says "session-start: files changed and untracked" '^- 2 file\(s\) changed or untracked, not committed\.$'
+fresh; printf '%s\n' stashed >> "$c/.gitignore" && git -C "$c" stash -q; check
+says "session-start: a stash" '^- 1 stash\(es\)\.$'
+fresh; git -C "$c" checkout -q -b local --no-track; check
+says "session-start: a branch with no remote branch" '^- local has no remote branch'
+fresh; git -C "$c" checkout -q --detach; check
+says "session-start: a detached HEAD" '^- HEAD is detached'
+fresh; mkdir -p "$(memory "$c")" && : > "$(memory "$c")/MEMORY.md" && : > "$(memory "$c")/a-lesson.md"; check
+says "session-start: an auto memory file left on this device" '^- 1 auto memory file\(s\) on this device'
+git -C "$c" worktree add -q "$ss/wt" 2> /dev/null; main="$c"; c="$ss/wt"; check
+says "session-start: ... found from a worktree too, in its repository's folder" 'auto memory file\(s\) on this device'
+c="$main"; rm -rf "$(memory "$c")"
+fresh; git -C "$c" remote set-url origin "$ss/gone.git"; check
+quiet "session-start: offline, the fetch failing, it says nothing"
+c="$ss/plain"; mkdir -p "$c"; check
+quiet "session-start: outside a git repository it says nothing"
+diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
+  diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
+  pass "session-start: house-style's own .claude is the template's" ||
+  fail "session-start: house-style's own .claude is the template's"
+
 # --- check-shared.sh ---------------------------------------------------------------------
 
 # A project as BOOTSTRAP.md leaves it, with a graduated CHANGELOG.md and docs/decisions/ row.
@@ -226,12 +304,16 @@ project() {
          print "| `docs/decisions/` | the decisions that need their history |" }' \
     "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
   cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
+  cp -r "$here/templates/claude" "$dir/.claude"
   case "$2" in
     nopc)      rm "$dir/.githooks/pre-commit" ;;
     changedpc) printf '%s\n' '# a local edit' >> "$dir/.githooks/pre-commit" ;;
+    nosettings) rm "$dir/.claude/settings.json" ;;
+    changedss) printf '%s\n' '# a local edit' >> "$dir/.claude/hooks/session-start.sh" ;;
   esac
   git -C "$dir" add -A
   [ "$2" = untracked ] && git -C "$dir" rm -q --cached .githooks/pre-commit
+  [ "$2" = untrackedss ] && git -C "$dir" rm -q --cached .claude/settings.json
   # Planted either way: cp keeps the template's bit on Linux and macOS, and on Windows has none.
   git -C "$dir" update-index --chmod=+x .githooks/commit-msg
   [ -f "$dir/.githooks/pre-commit" ] && [ "$2" != untracked ] && git -C "$dir" update-index --chmod=+x .githooks/pre-commit
@@ -255,6 +337,14 @@ project "$all/nonexecpc" nonexecpc
 project "$all/nopc" nopc
 project "$all/changedpc" changedpc
 project "$all/untracked" untracked
+project "$all/nosettings" nosettings
+project "$all/changedss" changedss
+project "$all/untrackedss" untrackedss
+project "$all/lessons"
+printf '%s\n' '# Lessons' '' '## Next' '' '- **For the house rules:** a correction.' \
+  '  - **For the house rules:** another, nested.' '- **For the house interface:** not counted here.' > "$all/lessons/STATUS.md"
+project "$all/onelesson"
+printf '%s\n' '# One' '' '## Next' '' '- **For the house rules:** a correction.' > "$all/onelesson/STATUS.md"
 
 project "$all/behind"
 printf '%s\n' '# Behind' '' '**House interface:** up to H0' > "$all/behind/PROJECT_MANIFEST.md"
@@ -284,6 +374,11 @@ within "check-shared: a project with no pre-commit hook differs" nopc '^nopc: DI
 within "check-shared: ... and says so" nopc 'no \.githooks/pre-commit'
 within "check-shared: a pre-commit hook changed in a project differs" changedpc 'pre-commit differs from the template'
 within "check-shared: a pre-commit hook never committed differs" untracked 'pre-commit is not committed$'
+within "check-shared: a project with no .claude/settings.json differs" nosettings 'no \.claude/settings\.json'
+within "check-shared: a start-of-session check changed in a project differs" changedss 'session-start\.sh differs from the template'
+within "check-shared: settings never committed differ" untrackedss 'settings\.json is not committed$'
+expect "check-shared: entries for the house rules are counted, not as a difference" '^lessons: in sync \(2 entries for the house rules, for COLLECT\.md\)$'
+expect "check-shared: ... one in the singular" '^onelesson: in sync \(1 entry for the house rules, for COLLECT\.md\)$'
 [ "$code" = 1 ] && pass "check-shared: exit 1 when any differs" || fail "check-shared: exit 1 when any differs (got $code)"
 
 clean="$tmp/clean"

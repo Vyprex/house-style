@@ -14,9 +14,11 @@ it was decided wrongly; then say so and why.
 **Step 2 — Read the history.** For every folder in `C:\Coding\Projects` — naming to the
 owner any that is no git repository, whose history cannot be read — read the commits since
 **Last collected**
-(`git log --since="<its date and time>"`; subjects and bodies) and the entries of `STATUS.md § Done` from that period. A commit body in the
-house style already says what the situation was, what was tried and rejected and why — that is
-where lessons are written down. Use one read-only subagent per project with a long history and
+(`git log --since="<its date and time>"`; subjects and bodies), the entries of `STATUS.md § Done` from that period, and every entry
+in its `STATUS.md § Next` starting `**For the house rules:**`, whatever its date. A commit body in
+the house style already says what the situation was, what was tried and rejected and why — that
+is where lessons are written down; what a session learnt about the way of working without a
+commit to carry it waits in those entries (rule 15), each a candidate of its own. Use one read-only subagent per project with a long history and
 take its conclusions, each with the commit hashes that show it. Look for:
 
 - work done twice — built, then rebuilt — and what would have prevented it;
@@ -51,10 +53,12 @@ origin, its decision, where it went and which projects it is carried into. Commi
 house-style in the house commit style.
 
 **Step 6 — Carry it into the projects.** When a change touched the shared text of
-`templates/CLAUDE.md` or a hook (see `README.md`, *Shared and project-owned*), copy it into
-every project word for word — the shared text into its `CLAUDE.md`, leaving everything
-project-owned untouched, a hook into `.githooks/` under its own name, staged executable with
-`git add --chmod=+x`. Run `bash check-shared.sh` again:
+`templates/CLAUDE.md`, a hook or `templates/claude/` (see `README.md`, *Shared and
+project-owned*), copy it into every project word for word — the shared text into its
+`CLAUDE.md`, leaving everything project-owned untouched, a hook into `.githooks/` under its own
+name, staged executable with `git add --chmod=+x`, `templates/claude/` into `.claude/`. Every
+`**For the house rules:**` entry decided in this collection is deleted from its project's
+§ Next, `LESSONS.md` keeping the decision. Run `bash check-shared.sh` again:
 every project must show "in sync". A change to `interface/INTERFACE.md` or the kit is made and
 carried as `KIT.md` says (steps 4 and 5), as part of this step. Then make, in each project the
 decisions name, the changes

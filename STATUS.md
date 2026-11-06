@@ -10,13 +10,17 @@
 - (2) **The house side, done** (5e208b9): rule 4's three sentences, the pre-commit hook (the
   added lines searched, a file over 1 MB, STATUS.md's budget) shared and compared by
   `check-shared.sh`, the STATUS template's homes and ends, `COLLECT.md` lists visibility, the
-  folder layout in `README.md`, the Android block commits the debug key. Left of it: (f), the
-  start-of-session hook, which is step (4).
+  folder layout in `README.md`, the Android block commits the debug key; its (f) in step (4).
 - (3) **Done (2026-11-06):** house-style's STATUS trimmed by the concept — the kit's decisions
   stand in `interface/INTERFACE.md`, what is built in the kit's checks and the commits; § Next
   keeps the plans not yet built and the way the kit session works, which had no other home.
-- (4) Where knowledge lives: auto memory off by setting, the start-of-session hook (point 4
-  and (f)), the memories as lessons — each device's memories sorted on that device.
+- (4) **Where knowledge lives, built (2026-11-06; the design agreed with the owner):** rule 15
+  and the *Start of session* paragraph, `templates/claude/` (auto memory off, the
+  start-of-session check), `check-shared.sh`, `COLLECT.md`, `BOOTSTRAP.md`, `MIGRATE.md`,
+  house-style's own `.claude/`; the memories sorted (§ Next, *Where knowledge lives*), the
+  lessons under *Open*, the LSP launchers in `DEVELOPMENT.windows.md`. Measured in a real
+  session: no memory section and the check's report arrives; with the setting forced on, the
+  memory is back.
 - (5) Carry everything into every project, each STATUS trimmed first (the hook now refuses
   every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
   its git-ignored folders sorted then — **on the older device**, which alone holds those
@@ -33,11 +37,11 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` 105 checks, all pass (rerun at the wind-down, 2026-11-06).
-The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
+**Build:** `bash tests/tooling.sh` 126 checks, all pass (2026-11-06; the 21 new ones each seen
+to fail on a planted fault). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
-**Done this session (older device, 2026-11-06):** step (3) — STATUS.md trimmed from 1,091 lines
-to 344 (555c6f2).
+**Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives*; house-style's
+and the shared folders' six memory files deleted, their content homed.
 
 **In flight:** nothing; no file half-edited.
 
@@ -45,10 +49,12 @@ to 344 (555c6f2).
 repositories*); on the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
 `web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** step (4) on the older device — draft the design of *Where knowledge lives*
-(§ Next) and show it to the owner before anything is written; then step (5), there too.
+**Exact next step:** step (5) on the older device — the carry, project by project: STATUS
+trimmed first, then the shared text (rules 4 and 15, *Start of session*, *Commits*), both
+hooks, `.claude/`, the memories' facts (§ Next, *Where knowledge lives*), the git-ignored
+folders; `bash check-shared.sh` in sync at the end.
 
-**Waiting on the owner:** the design of step (4), once drafted.
+**Waiting on the owner:** nothing.
 
 ---
 
@@ -261,9 +267,8 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
 - **Open, Prospera:** its `STATUS.md` says the owner tried its prototype on the phone "from the
   published page"; the owner used no artifact — Prospera's next session checks that line.
 
-**Private repositories — what is left (decided 2026-11-06).** Built in house-style (§ Now, step
-(2)), but for (f): the start-of-session hook also reports what a device has that never left it
-— commits not pushed, files uncommitted or untracked, a stash (*Where knowledge lives*, point 4).
+**Private repositories — what is left (decided 2026-11-06).** Built in house-style (§ Now, steps
+(2) and (4)); what is left is the carry.
 - **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
   `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
   (Prospera, Sonora and its test app, Ventura): **the key to commit** in each Android project as
@@ -295,50 +300,37 @@ body says what went where: its STATUS by that concept, before the hook takes it;
 read for paragraphs no longer true or only history, its headings naming their content (not
 split: a session reads it by its headings).
 
-**Where knowledge lives (thought through 2026-11-06; the design drafted and shown to the owner
-before anything is written).** Claude Code's auto memory (`~/.claude/projects/<folder>/memory/`)
-is machine-local and per folder, while the owner works on several devices; the only channel
-Claude Code documents across machines is what is committed (`CLAUDE.md`,
-`.claude/settings.json`, `.claude/rules/`). From its docs (code.claude.com/docs/en/memory,
-settings-reference, hooks), read 2026-11-06: `"autoMemoryEnabled": false` in a project's
-committed `.claude/settings.json` turns auto memory off on every machine (a machine's
-`settings.local.json` outranks it); `autoMemoryDirectory` takes only an absolute or `~/` path;
-whether a `CLAUDE.md` line overrides auto memory's own instructions is not documented — the
-setting is needed; a `SessionStart` hook may be committed, runs after the folder's trust is
-accepted once per machine, its stdout added as context (10,000 characters at most), under Git
-Bash on Windows; `@` imports reach outside a repo but need the same layout on every machine and
-an approval per project — the shared rules stay copied word for word.
-1. **Auto memory off in every project and in house-style**, by the committed setting (Novara
-   ignores all of `.claude/`: it ignores `settings.local.json` alone instead). `templates/`
-   gains the settings file, `check-shared.sh` compares it, `BOOTSTRAP.md` and `MIGRATE.md` put
-   it in place. Measured, not assumed: a session started after it shows no memory section and
-   writes no file.
-2. **The homes of what is learnt, a shared rule.** About how the work is done, for every
-   project: `LESSONS.md` *Open*; in a project, an entry in its § Next starting `**For the house
-   rules:**` (as rule 14's *For the house interface:*), which `COLLECT.md` then also reads (it
-   reads only commits and § Done today, so feedback never committed was invisible to it). About
-   one project: its documents. About one machine: written generically in `DEVELOPMENT.md` (as
-   `CHROME`), never a machine's name (rule 4). The repositories are the private home (rule 4).
-3. **Decided by analysis: a `SessionStart` hook** in every project's committed settings, saying
-   only facts when something is off: the branch behind its remote (`git fetch`; quiet offline),
-   auto memory files left on this device, and (f) above. Cost: a fetch at each start, the trust
-   dialog once per machine and project; it arrives only with a pull, so the first pull on each
-   device stays the owner's.
-4. **The newer device's memories** as candidates under `LESSONS.md` *Open*, each with its home:
-   *pages are HTML files, not artifacts* — rule 4 already, drop; *Manhwara leads, not copied* —
-   the kit session's way above, drop; *push after every commit* (several devices), *plans as
-   worked concepts*, *confirm an ambiguous target before changing it* — every project; **say the
-   better way unasked** — a session proposes the structural improvement it sees, and checks what
-   the house has (`LESSONS.md`, `COLLECT.md`) before designing anew; **a point analysis can
-   settle is the session's to settle** — measured, reasoned, decided and said; the owner is
-   asked only what is theirs (taste, direction, facts only they know). Then the files go. **The
-   older device's 34 house memories** the same way, on that device: each read whole, what its
-   project's documents or the house rules hold dropped, a lesson for every project under *Open*,
-   a project's own fact into its documents in the carry; then the files go and auto memory is
-   confirmed off. (house-style's three here — decide clear collection candidates, reuse the house
-   parts first, copy Manhwara's look exactly — the last two now in the kit session's way and
-   `INTERFACE.md` *Working*.)
-5. **Separately, later: spending context with care** — measured on how sessions in the projects
+**Where knowledge lives — what is left (built 2026-11-06, § Now step (4)).**
+- **In the carry (step (5)), per project:** `.claude/` from `templates/claude/` and its
+  `.gitattributes` line (Novara ignores all of `.claude/`: it ignores `settings.local.json`
+  alone instead); then the project's memories on the older device, sorted 2026-11-06, go into
+  its documents, and the files are deleted. **Ventura:** `DEVELOPMENT.md` *The rule that costs
+  the owner's data* — every trip on the phone is real, none is changed without the owner's
+  word (a test trip recorded first; one changed by mistake is said and put back); the
+  manifest's no-attribution bullet gets its reason (the owner's own app, not distributed); its
+  reference pictures, kept out of git only by `.git/info/exclude`, are committed as reduced
+  crops (rule 4). **Sonora:** manifest *The document model* — the owner packs the library, so
+  an outline name and its printed heading come from one string and a mismatch is an
+  extraction fault; `DEVELOPMENT.md` — two `input tap`s in one call lose the second in a
+  Compose transition (tap, screencap, tap); an all-black screencap is a screen off (wake and
+  tap in one `adb shell`); compare pulled screenshots by size first; a test file goes into the
+  app's files by `cat | run-as … sh -c 'cat > …'`; an import self-tests by a VIEW intent with
+  `--grant-read-uri-permission`; an apostrophe in `strings.xml` needs a backslash (aapt2 names
+  a nearby line); an AndroidX API is read with `javap` on the AAR's `classes.jar`; the
+  extension's Chrome is not the owner's (its `localStorage` empty), click by coordinate; and a
+  `**For the house interface:**` request — a dialog for one value opens ready to type, an
+  editor of a filled form does not raise the keyboard. **Vocara:** the manifest's *The offline
+  harness* still says a value is "chosen by ear" — against its constraint. **Prospera:** the
+  published prototype's link goes (the prototype is committed; rule 4). All other memories
+  there are held by the documents. **Every project's `LICENSE`** and `templates/README.md`
+  *Licence* still say the source is publicly viewable: worded for a private repository.
+- **The newer device:** its six memory files are under `LESSONS.md` *Open* or held: delete them.
+- **The pre-commit hook is slow under Git Bash** (the owner asked why the checks take so long,
+  2026-11-06; measured): a process starts in about
+  68 ms under Git Bash here, and the pre-commit hook starts about 30, so a commit through the
+  hooks takes 2.4 s against 0.2 s, and `tests/tooling.sh` about 4½ minutes. Fewer processes in
+  the hook (one `awk` for what `sed`, `tr` and `grep` do now) would cut both — measured first.
+- **Separately, later: spending context with care** — measured on how sessions in the projects
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail) before
    any rule is proposed.

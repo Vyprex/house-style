@@ -17,6 +17,10 @@ the owner wants.
   nothing bound to one device and no secret goes into any file (rule 4); edits are made with the editor tools, a script only from
   a file that stops at its first failure (`templates/DEVELOPMENT.windows.md`); a check is seen to
   fail before it is trusted (`bash tests/tooling.sh` plants each fault).
+- **What is learnt goes into the repository** (rule 15 of `templates/CLAUDE.md`; auto memory is
+  off by `.claude/settings.json`, the same as a project's): about how the work is done, an entry
+  under *Open* in `LESSONS.md`; about house-style's own work, its documents. What the
+  start-of-session check finds is said first, as in a project.
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
   spans more than one session — what is done, what is half-done, the exact next step — and,
   once the context passes about 200k tokens, the next stopping point is a handover to a fresh

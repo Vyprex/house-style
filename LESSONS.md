@@ -47,6 +47,29 @@ A lesson is lifted only when all three hold:
   platform's system font. Session 1 also teaches `check-shared.sh` to compare a project's copy
   with the kit at the `H<n>` tag its manifest names; when the kits exist, `INTERFACE.md` and
   `README.md` drop "still to be built".
+- **2026-11-06 — From the auto memories, retired (rule 15).** What sessions had kept in Claude
+  Code's auto memory on two devices, each candidate here for the next collection; what the
+  documents already held, or what was only one project's, went to its home instead.
+  - **Push after every commit.** The work moves between several devices, and a commit left
+    unpushed is missing on the others (the start-of-session check now reports one).
+  - **A plan is a worked concept.** A plan is written out as a concept — the mechanism, the
+    figures, the parts it touches — before it is built, not as a list of intentions.
+  - **Confirm an ambiguous target before changing it.** Where a request could mean two files,
+    screens or values, ask which before changing either.
+  - **Say the better way unasked.** A session proposes the structural improvement it sees, and
+    checks what the house already has (`LESSONS.md`, `COLLECT.md`) before designing anew.
+  - **A point analysis can settle is the session's to settle** — measured, reasoned, decided
+    and said; the owner is asked only what is theirs: taste, direction, facts only they know.
+  - **A question is answered, not planned.** "Is it possible", "do you understand" gets the
+    findings and that understanding, then stops; planning waits for the owner's go (one
+    project).
+  - **A visual pick made from words is provisional** until the owner has seen it; rule 10's
+    "proposed in words" covers lists, names, defaults and timings, not a look (one project).
+  - **Pin down the owner's report before diagnosing it:** which build, when, what concretely
+    went wrong. A second episode after the one rejected on 2026-11-05 (*Asking the owner what
+    they were doing*).
+  - **Propose removing what a new feature makes redundant**, and offer the option that
+    removes a whole class of problem before patching around it (one project).
 
 ---
 

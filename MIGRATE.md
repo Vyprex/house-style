@@ -8,7 +8,8 @@ Migrate this project's documentation onto the doc system whose target shape is t
 templates in `C:\Coding\house-style\templates`: `CLAUDE.md`, `PROJECT_MANIFEST.md`,
 `README.md`, `STATUS.md` and `DEVELOPMENT.md` (plus the blocks pasted into DEVELOPMENT.md:
 `DEVELOPMENT.windows.md` for every project on this machine, `DEVELOPMENT.android.md` for an
-Android app), and the two commit hooks in `templates/githooks/`.
+Android app), the two commit hooks in `templates/githooks/`, and the settings and
+start-of-session check in `templates/claude/`.
 Plan first (**plan mode**): inventory and propose, then wait for my approval before
 changing anything. Lose nothing — above all no design-decision rationale.
 
@@ -88,7 +89,11 @@ cannot express — it depends on the repo, not on document shape):
 **Step 6 — Commit.** Install the commit hooks first: copy `templates/githooks/commit-msg`
 and `templates/githooks/pre-commit` into `.githooks/`, add `.githooks/* text eol=lf` to
 `.gitattributes`, stage both with `git add --chmod=+x .githooks/commit-msg
-.githooks/pre-commit`, and run `git config core.hooksPath .githooks`. Where the pre-commit
+.githooks/pre-commit`, and run `git config core.hooksPath .githooks`. Copy
+`templates/claude/` to `.claude/` and add `.claude/hooks/* text eol=lf` to `.gitattributes`
+(a `.gitignore` that ignores `.claude/` ignores only `.claude/settings.local.json` instead);
+the project's own auto memory files on this device are each sorted into its documents (rule
+15) and then deleted. Where the pre-commit
 hook refuses a line the project means (a name, a path inside it), list it in
 `.githooks/accepted` under a comment saying why; trim a `STATUS.md` over its budget. Then
 one commit in this project's existing house style (no format
