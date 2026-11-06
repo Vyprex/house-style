@@ -31,8 +31,8 @@ changed.
 
 **Done this session (older device, 2026-11-06, the fourth):** the manifests read in all nine,
 a commit each, pushed: Manhwara 5db462b, skyblocktorei 759ad3e, Vocara e286cc3, Novara
-ea7ed02, Prospera 6b7d5b4, Ventura c214806, MacroManager 954ca38, justmymodig 3b96e43,
-Sonora b6f6f95 — each body says what was no longer true and what was only history. Read by a
+ea7ed02, Prospera 6b7d5b4, Ventura c214806, MacroManager 954ca38, justmymodig 3b96e43 and
+8b58325, Sonora b6f6f95 — each body says what was no longer true and what was only history. Read by a
 subagent per project for findings with evidence, each finding checked and applied here (the
 three largest applied by their readers, the diff reviewed here). Then `carry/` deleted. What
 the reads found for the projects' own sessions: § Next, *Found by the trims*.
@@ -46,8 +46,13 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** the kit — build batch (2), Downloads, from its worked-out concept (§ Next,
-*The kit session*), on any device; on the newer device first the steps above.
+**Exact next step (the owner's word):** before the kit, check this round against its goals —
+private repositories, documents trimmed, where knowledge lives. The goals as planned are in
+`git show fe63d78:STATUS.md` (§ Now and § Next, written 8460452 to fe63d78, before the plan was
+trimmed to what was left); for each goal say whether it is met, with the evidence (the commit,
+the file, a check run), and what is not, and report that to the owner before anything is
+fixed. Then the kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit
+session*). On the newer device first the steps above.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -56,12 +61,12 @@ outside the house left alone. On the newer device the worktree
 3. The start-of-session check in the four carried projects: each asks once to trust its hook at
    its first session there, not yet seen.
 
-**Waiting on the owner:** the line for recordings (Open questions).
+**Waiting on the owner:** nothing.
 
 **Open questions:** whether rule 4 itself says a needed recording is committed whole while the
-set stays small (offered to the owner; for now the carry's rule alone). The owner asked whether
-that line rises to about 50 MB a project (Vocara's takes are 44 MB, committed on their word);
-recommended yes, their word awaited.
+set stays small, up to about 50 MB a project (the line the owner set, 2026-11-06; for now it
+stands in § Next, *The owner's word on the git-ignored folders*, alone) — for the round's
+check to raise.
 
 ---
 
@@ -292,7 +297,7 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   and use committed, rule 4) is the owner's word.
 - **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
   deleted. A recording the work reads is committed whole while the needed set stays small, up
-  to about 30 MB a project (about 50 MB asked, § Now), each file listed `large` in
+  to about 50 MB a project (raised from 30 on the owner's word), each file listed `large` in
   `.githooks/accepted` under its reason: a recording never changes, so git stores it once, and
   a cut copy can break the readings that take it by path and timing. Above that it is reduced,
   and public data (ARCTIC, AIR) is kept as its recipe. What can be rebuilt from a kept take is
@@ -308,8 +313,7 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   manifests' read: Novara's `core/jobs.py` docstrings (:233, :259) give other waits than its
   `_HOLD_WAITS` (60, 180, 300 s), which the manifest states; skyblocktorei's
   `ItemStackBuilder.java:185` comment still compares with 1.21.11; justmymodig's manifest keeps
-  the sentence after its deviations table ("only their **bodies** changed"; auto mode refused
-  that edit, the owner's) and a few 1.21 names (row 3's `InputUtil`/`Mouse`,
+  a few 1.21 names (row 3's `InputUtil`/`Mouse`,
   `getOrCreateCategory(Text)`, `Mouse.releaseMouse`); Manhwara's *Non-goals* "Comments" waits
   for their build, as its STATUS says.
 - **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
