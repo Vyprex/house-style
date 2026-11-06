@@ -27,8 +27,9 @@
   folders and the debug key. The first Android build of the carry checks the Gradle signing
   block of `templates/DEVELOPMENT.android.md` (written, not yet built).
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
-  memory files are all in § Next (*Where knowledge lives*, point 5) — delete them; its
-  Manhwara worktree (`house-kit`, pushed) stays.
+  memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
+  committed `.claude/` asks there once to trust its hook; its Manhwara worktree (`house-kit`,
+  pushed) stays.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -40,13 +41,15 @@ Downloads, from its worked-out concept, then the agent rebuilds Downloads on the
 **Build:** `bash tests/tooling.sh` 126 checks, all pass (2026-11-06; the 21 new ones each seen
 to fail on a planted fault). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
-**Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives*; house-style's
-and the shared folders' six memory files deleted, their content homed.
+**Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives* (8747d21);
+house-style's and the shared folders' six memory files deleted, their content homed.
 
 **In flight:** nothing; no file half-edited.
 
-**Left on disk:** the older device's git-ignored folders and its debug key (§ Next, *Private
-repositories*); on the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
+**Left on disk:** on the older device, its git-ignored folders and its debug key (§ Next,
+*Private repositories*), and the project memories of Prospera 8, Sonora 8, Ventura 10 and
+Vocara 3 files, kept until step (5) writes their facts in (§ Next, *Where knowledge lives*);
+the other memory folders there are empty. On the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
 `web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
 
 **Exact next step:** step (5) on the older device — the carry, project by project: STATUS
@@ -54,7 +57,14 @@ trimmed first, then the shared text (rules 4 and 15, *Start of session*, *Commit
 hooks, `.claude/`, the memories' facts (§ Next, *Where knowledge lives*), the git-ignored
 folders; `bash check-shared.sh` in sync at the end.
 
+**Not yet confirmed by the owner:**
+1. The start-of-session check on the newer device: its trust prompt and first report, never
+   seen there.
+2. Rule 15 in use: a project session writing a `**For the house rules:**` entry, not yet seen.
+
 **Waiting on the owner:** nothing.
+
+**Open questions:** none.
 
 ---
 
