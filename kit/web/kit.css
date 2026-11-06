@@ -36,7 +36,7 @@
     --type-secondary: 13px; /* a row's second column, a menu */
     --type-body: 14px;
     --type-heading: 16px;   /* a section's heading */
-    --type-title: 20px;     /* a screen's title */
+    --type-title: 26px;     /* a screen's title, as Manhwara's */
     --type-large: 26px;     /* a dialog's title on a page of steps */
     --type-figure: 34px;    /* the one large number on a page of figures */
     --weight-regular: 400;
@@ -103,7 +103,8 @@ hk-icon { display: inline-flex; flex: none; }
 /* Figures of one width, wherever a number changes in place. */
 .hk-figures { font-variant-numeric: tabular-nums; }
 
-.hk-title { font: var(--weight-title) var(--type-title)/1.25 var(--font-display); }
+/* A screen's title is 650, Manhwara's, between the strong and the title weight. */
+.hk-title { font: 650 var(--type-title)/1.25 var(--font-display); }
 .hk-heading { font-size: var(--type-heading); font-weight: var(--weight-strong); line-height: 1.3; }
 .hk-secondary { font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-note { font-size: var(--type-small); color: var(--text-muted); }

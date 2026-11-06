@@ -269,6 +269,10 @@ const atRest = await counts();
 const statusSum = Object.entries(atRest).filter(([v]) => v !== 'all').reduce((n, [, c]) => n + c, 0);
 ok(await p.js(`document.getElementById('lib-status').value`) === 'all' && atRest.all === 24 && statusSum === 24 && !await p.js(`document.getElementById('lib-status').closest('.hk-list-top').querySelector('.hk-list-count, .hk-button')`),
     `filters: no count beside the heading and no Clear filters; All first and chosen, each pill with its count (${JSON.stringify(atRest)})`);
+const libHeading = await p.js(`(() => { const h = document.querySelector('#lists .hk-list-title .hk-title'), s = getComputedStyle(h);
+    return { font: s.fontSize + '/' + s.fontWeight, toPills: document.getElementById('lib-status').getBoundingClientRect().left - h.getBoundingClientRect().right }; })()`);
+ok(libHeading.font === '26px/650' && Math.abs(libHeading.toPills - 24) < 0.5,
+    `heading: the screen's title as Manhwara's (Library, Downloads, Settings …), 26 px weight 650, the pills 24 after it (${JSON.stringify(libHeading)})`);
 const apart = await p.js(`(() => { const row = document.getElementById('lib-status'), r = getComputedStyle(row);
     const look = v => { const s = document.createElement('span'); s.style.backgroundColor = v; s.style.borderColor = v; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; };
     const pills = [...row.querySelectorAll('button')], chosen = getComputedStyle(row.querySelector('[aria-checked="true"]')), other = getComputedStyle(row.querySelector('[aria-checked="false"]'));

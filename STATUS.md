@@ -4,8 +4,10 @@
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
-round 3 (the list's options) in flight, batch (1) built 2026-11-06 and waiting for the owner's
-look — the exact next step at the end of § Now.
+round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for the configurator
+(the owner's word, 2026-11-06):** `kit.html` is rebuilt as a configurator, and Manhwara's screens
+are rebuilt from the kit by an agent in a worktree of Manhwara — the concept under *The
+configurator and the Manhwara rebuild* below, the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -143,6 +145,10 @@ each seen to fail on its own planted fault (28 planted, by a script putting each
 two alignment audits are the check's own); `theme`, `controls`, `layers` all passed;
 `tooling.sh` all checks pass; `checks/align.mjs` 0 off on `kit.html`. One suite run takes about
 two minutes, so a run of every planted fault about an hour: run it in the background.
+**Green with the screen title at 26 / 650 (2026-11-06):** its new check in `list`
+(the Library heading 26 px weight 650, the pills 24 after it) seen to fail at 20 / 700 first;
+`list`, `controls`, `layers`, `theme` all passed; `tooling.sh` all pass; `checks/align.mjs` 335
+pairs, 0 off on `kit.html`.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -427,31 +433,85 @@ by the list suite's checks:
 **Decided by the owner (2026-11-06):** (a) the card's title is 16 px, on the type scale (the
 heading's size), not Manhwara's 17 — Manhwara moves in its H2 round; (b) the joined pills keep the
 kit's ground, the low surface with a faint edge (the switch 114 × 38), not Manhwara's dark wash
-with no edge (112 × 36). **For Manhwara's own H2 round:** under 1150 px
+with no edge (112 × 36); (c) **a screen's title is Manhwara's, 26 px weight 650** (`--type-title`,
+`.hk-title`; was 20 / 700) — every Manhwara screen's (Library, Downloads, New chapters, Settings,
+Search, Sync questions; the series page's own 30 / 700), so every project's screen titles grow;
+650 is off the kit's weights (400, 600, 700) by the owner's word, `--weight-title` (700) stays for
+the figure, the badge and h1–h4. **For Manhwara's own H2 round:** under 1150 px
 its Banners and Covers views lose the sort button (its narrow rule for the table's columns also
 hides the toolbar's last cell); the kit's rule does not reach it. Not taken: Manhwara's own
 controls in its cards and covers (the continue button with its bar, the status picker, the
 rating box) — the bar in a row is batch (2); the cover and title as a button opening the series.
 
-**Exact next step (handover, 2026-11-06):** the session that built batch (1) wound down at the
-owner's word, the work committed (4737789), not pushed. The next session opens by giving the
-owner, in plain language, the report of batch (1) above (what was built, measured against which
-Manhwara screen, the change to the alignment check, what was not taken, the Manhwara bug for its
-own round), with how to look: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html,
-*A list of things* — its three views from the switch, a window under about 1050 px (Updated
-drops out), *Popular this week* (placeholders, then faint while asked again) — beside
-Manhwara's (`Manhwara/web/dist/index.html#screen=library`). Then it asks the owner:
-1. Does the library, in each view, look right beside Manhwara's — or what is to change?
-2. The card's title weight: Manhwara's 650 is also off the kit's weights (400, 600, 700): keep
-   650, or take 600 (the kit's strong)?
-3. Push to `main` now, or keep the work local until the round's end?
-4. Offered before and not yet decided: one whole Manhwara screen built from kit parts and set
-   beside the real one.
-After the answers: the owner's changes to batch (1), each check seen to fail on a planted fault
-(the plant script is gone with the old session: a new one in the scratchpad, run in the
-background — about two minutes a fault); then batch (2), Downloads (a bar in a row, rows opening
-to sub-rows), measured in Manhwara the same way.
-The plan in § Next agreed unchanged (2026-11-05).
+**Learnt 2026-11-06:** comparing `kit.html` with Manhwara by eye mixes real differences with the
+demo's own (its sample covers glow brighter, its column is 1072 wide to Manhwara's 1344): the
+owner saw "bigger banners" where the cards measured the same, while the real gap — the screen
+title, 20 / 700 against Manhwara's 26 / 650 — had no check. Part-by-part checks prove the parts,
+not a whole screen. Manhwara has three looks with a cover blurred behind: the library's Banners
+(`.banner-card`, title 17 — the kit's cards), Home's *Continue reading* (`.continue-card`: 14
+inside, cover 72 × 101, title 16, grey line 12, a continue button) and the series page's backdrop
+(`.series-banner`, 420 high, no card).
+
+**The configurator and the Manhwara rebuild — agreed by the owner (2026-11-06):**
+- **`kit.html` becomes a configurator.** Its purpose: the owner's catalogue of every part and of
+  the freedom each leaves a project, the place a look is agreed (`KIT.md` Step 4), and the
+  kit's usage reference for project sessions (projects copy only `kit/web/`, never the page).
+  Each part on a page of its own (a side navigation, in `INTERFACE.md`'s order of parts): the part
+  live at its default; beside it every option the house allows as a control, grouped as in
+  *What each part may vary* (for a list: kind, top, head row, rows, groups, columns, sort,
+  filters, picks, loading, order); each option *built*, *agreed, not built yet* (greyed, naming
+  its round) or *not here* (greyed with the reason, e.g. no columns on covers — the house's own
+  rule); a line of what is **fixed** (no project changes it: the tick box's size, the focus ring,
+  Shift-click, Esc …); the markup of exactly what is shown, to copy; a width handle on the stage
+  (narrow behaviour, the container queries). A top bar for what the app's user sets: theme,
+  animations, desktop or Android form. Three layers of a project's freedom shown apart: options
+  (picked), content (free: words, how many pills, which columns and actions), fixed.
+- **One catalogue behind it**, `kit/web/options.js`: every part and option — its name, how it is
+  switched on (class, attribute or custom property), values, default, built or not, what it
+  depends on, its line in `INTERFACE.md`. The page builds its controls from it; each part has a
+  recipe, setup → markup, so what is shown and the markup printed are one. The state in the
+  address (`kit.html#list?kind=cards&groups=on`): the owner can send what is on screen; checks
+  open exact states. New checks from it: every option changes something visible (a dead option
+  fails); every `hk-` class in `kit.css` belongs to an option or is marked internal (an unnamed
+  option fails); `checks/align.mjs` swept over every option one at a time. Which projects use
+  an option: **not shown, for now** (the owner's word).
+- **The tests:** the current `kit.html` moves unchanged to `kit/web/test/fixture.html` and the
+  four suites point there (one line each; 44 element ids in them would otherwise risk checks
+  that find nothing and pass); the configurator is a new page. Checks may move onto configurator
+  states later.
+- **The Manhwara rebuild, separate from building the kit (the owner's idea):** a git worktree of
+  Manhwara on a branch `house-kit` (Manhwara's `main` untouched; **Manhwara is not worked on in
+  parallel**, the owner's word, so the branch need not chase `main`); the kit copied in word for
+  word at a house-style commit, refreshed by a script as the kit changes, never edited there. An
+  agent I start works there under Manhwara's own `CLAUDE.md`, one screen at a time, only on
+  screens whose parts exist (the library now, Downloads after batch (2), …). Its rules: kit
+  parts and the catalogue's options only, Manhwara's own only content, arrangement and the parts
+  `INTERFACE.md` leaves to a project; **no CSS that changes a kit part's look** — where it would
+  need one it stops and writes a gap; it learns the kit from the configurator and catalogue,
+  not the kit's insides. Its report per screen: old and new at 1400 and 1100 wide, same data and
+  theme, side by side and an overlay of the pixels that differ; every difference sorted as a
+  decided move (which decision), not built yet (which round), a missing option, a kit bug,
+  Manhwara's own, or unclear; what was awkward to use (custom elements in Preact — for Novara and
+  Vocara later). I re-measure its claims, then give the owner a page with the pictures; the
+  owner decides each (the kit changes, Manhwara moves, or the difference stays). At H2 the branch
+  takes the tagged kit and merges: Manhwara's H2 round, mostly done.
+- **An option is done** from now on when it is built, in the catalogue, in the configurator and
+  checked.
+
+**Still open from batch (1)** (asked 2026-11-06, not answered): (1) does the library look right in
+each view beside Manhwara's — now best answered by the rebuild's report; (2) the card title's
+weight, Manhwara's 650 or the kit's 600; (3) push to `main` now, or at the round's end. (The
+fourth, one whole Manhwara screen from kit parts, is answered by the rebuild.)
+
+**Exact next step (handover, 2026-11-06):** the work is committed, not pushed. The next session
+builds **the configurator's frame** on a new `kit/kit.html`: first move the current page to
+`kit/web/test/fixture.html` (fix its relative paths) and point the four suites at it, all green
+again; then the side navigation, the top bar (theme, animations, form), `kit/web/options.js`,
+the state in the address, the markup view and the stage's width handle; every existing demo
+moved in as it is, marked *not yet configurable*. Then **the list made fully configurable** from
+the catalogue, with the catalogue's checks (each seen to fail on a planted fault) — and the owner
+looks. Then the Manhwara worktree and the library's rebuild report. Ask the three open questions
+above when the owner next looks.
 
 ---
 
@@ -465,7 +525,11 @@ rewritten and its work committed.
    § Now, each need sorted as covered, option, part or own.
 2. ~~**Decide**~~ — done 2026-11-05: the owner's decisions (a)–(w) in § Now, written into
    `INTERFACE.md` with *What each part may vary*.
-3. **The list's options** (finishes part (4); the rest by Manhwara screen, in the four batches
+3. **The configurator, then the list's options** (§ Now, *The configurator and the Manhwara
+   rebuild*, agreed 2026-11-06): the configurator's frame and the list made configurable first;
+   then Manhwara's library rebuilt from the kit in a worktree by an agent, its report to the
+   owner; then batches (2)–(4), each followed by its Manhwara screen's rebuild. Rounds 4–6 each
+   add their parts to the catalogue and the configurator. The list's options (finishes part (4); the rest by Manhwara screen, in the four batches
    of § Now): the search field in the head row first, then cards
    and a grid with a view switch, a toolbar head or none, groups each with pick-all, thumbnails,
    marked words, the column gap and narrow columns, a sort menu with a direction button, the
@@ -487,7 +551,8 @@ rewritten and its work committed.
    `ui/Kit.kt` and Ventura's settings parts (the candidates in § Now), compared side by side on the emulator and `kit.html`; `kit/theme-table.json`
    matched; Android's way to pick every row.
 9. **Every project rebuilt with H2** (`KIT.md` Step 5, a Round in each project's § Next):
-   Manhwara first (*Bring the interface up to H2*), then the other web projects, then Sonora,
+   Manhwara first (*Bring the interface up to H2* — largely its `house-kit` branch from round 3,
+   taking the tagged kit and merging), then the other web projects, then Sonora,
    Prospera and Ventura after kit session 2 — each towards Manhwara's design, and each taking the
    *covered* entries of the audit in § Now as its own list of what moves.
 
