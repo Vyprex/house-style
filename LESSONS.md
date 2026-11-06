@@ -100,6 +100,22 @@ A lesson is lifted only when all three hold:
   usage limit stopped all eight mid-read, a message to each resumed it where it stood. For
   the next collection: how a long read is split, and that a delegated reader reports, while
   the session that holds the house's context decides.
+- **2026-11-06 — A round is checked against its goals as they were planned, before the next.**
+  Read from the plan in git, not from the trimmed STATUS, the check found what "done" had hidden:
+  Prospera's product ID on one device only, with § Now saying nothing waited on the owner, and a
+  rule contradicting the owner's line on recordings. For the next collection: whether a round of
+  several sessions ends with this check.
+- **2026-11-06 — A check on what changes is also run once over what exists.** The pre-commit
+  hook searches added lines and staged files, so files older than it were never measured: three
+  large files and two with base64 skin textures passed until their next update, which it would
+  have refused. Found by the hook's patterns run over every file, and by planting an update of
+  each in a throwaway clone. A candidate for *Testing practice* and for `COLLECT.md`'s carry.
+- **2026-11-06 — Git Bash hides what a check needs to see.** `grep -c $'\r'` counted 0 in files
+  that hold CRLF (`git ls-files --eol` shows it), so a script built on that count missed its
+  text; its own check stopped it before it wrote anything. And an inline `set -e` did not stop a
+  command after a failing `python` in the Bash tool, cause not measured; `|| exit 1` did. A
+  candidate for `templates/DEVELOPMENT.windows.md`, beside its rule that a script comes from a
+  file that stops at its first failure.
 
 ---
 

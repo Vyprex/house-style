@@ -2,8 +2,8 @@
 
 ## Now
 
-**Round:** private repositories and trimmed documents closed (§ Done), but for Prospera's FinTS
-product ID below; then the kit, on any device. Two devices: the **older** (the one with
+**Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
+where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06). **The newer device**, when next
 used: pull everything; its six memory files are all homed (`LESSONS.md` *Open*, or held) —
 delete them; house-style's committed `.claude/` asks there once to trust its hook; its Manhwara
@@ -16,18 +16,21 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` all 126 checks pass, 2026-11-06, after this session's
-changes. `bash check-shared.sh`: all nine in sync. The kit's suites not run since 1d789c5
-(nothing in `kit/` changed). No project's build run: only its `CLAUDE.md` changed.
+**Build:** `bash tests/tooling.sh` all 126 checks pass, 2026-11-06 (only `LESSONS.md` and this
+§ Now changed since). `bash check-shared.sh`: all nine in sync. The kit's suites not run since
+1d789c5 (nothing in `kit/` changed). Of the projects, only Prospera's build run, its code being
+the only code changed: clean, 260 unit tests pass.
 
 **Done this session (older device, 2026-11-06, the fifth):** the round checked against its
-goals. On the owner's word: rule 4 commits a needed recording whole up to about 50 MB a project,
-carried into all nine and pushed (53fc49e in house-style); `tools/statusline.js` is back in the
-repository, `README.md` saying how a new device installs it (4a6cfad). The check's loose ends
-done: Vocara's and skyblocktorei's `.githooks/accepted` list what their next update needs, the
-Android block has the `signingReport` line, this STATUS cleared of the finished carry.
+goals, the check's points done and the round closed. On the owner's word: rule 4 commits a needed
+recording whole up to about 50 MB a project, carried into all nine (53fc49e in house-style);
+`tools/statusline.js` is back, `README.md` saying how a new device installs it (4a6cfad);
+Prospera's FinTS product ID is committed in `gradle.properties` (0a9d3fb: a fresh clone builds
+with it, and the build fails without it). Vocara's and skyblocktorei's `.githooks/accepted` list
+what their next update needs; the Android block has the `signingReport` line; § Next is cleared
+of the finished carry. § Next and the manifests barely shrank, as decided (no budget, not split).
 
-**In flight:** nothing; no file half-edited. All nine in sync.
+**In flight:** nothing; no file half-edited. All nine in sync and pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder
@@ -36,18 +39,10 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**The round's check (2026-11-06):** the goals are met but for one, and § Next and the manifests
-barely shrank, as decided (no budget, not split). **Prospera's FinTS product ID** is in
-`local.properties` alone: a build without it fails at bank sync (`FintsClient.kt:110`). The
-session's view, told to the owner: no secret by rule 4 (it names the product to the bank and
-opens nothing), so committed, its registration terms allowing.
+**Exact next step:** the kit: build batch (2), Downloads, from its worked-out concept (§ Next,
+*The kit session*). On the newer device first the steps above.
 
-**Exact next step:** on the owner's go, commit Prospera's product ID in a committed file the
-build reads, and change the three places that say it stays out (`app/build.gradle.kts`,
-`DEVELOPMENT.md`, `PROJECT_MANIFEST.md`). Then the kit: build batch (2), Downloads, from its
-worked-out concept (§ Next, *The kit session*). On the newer device first the steps above.
-
-**Waiting on the owner:** the go on Prospera's product ID.
+**Waiting on the owner:** nothing.
 
 ---
 
