@@ -63,7 +63,10 @@ to start.
    format, to measure a fix — it is used where it lives or in a git-ignored folder,
    measured rather than copied, and masked before any of it is printed. That folder holds
    the owner's material only; a work product — a prototype, a script, a probe — is
-   committed.
+   committed. A page for the owner — a prototype, a review, a report — is a plain HTML
+   file in the repository and opened from there, never a page published on a hosting
+   service (a Claude artifact included): that page lives outside the repository and its
+   history, and the copy the owner opens drifts from the one committed.
 5. **Match existing style; don't restyle untouched code.** Keep the build
    warning-free and every check green: a failure already there is fixed, or
    suppressed with its reason, never carried as a known baseline — it hides the next
