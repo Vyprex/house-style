@@ -292,11 +292,16 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   `android/` needs it too, not yet looked at); the git-ignored folders. Then in all nine the
   manifest read for paragraphs no longer true (*Documents trimmed*).
 - **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
-  deleted; a recording that is needed gets another option than being committed whole — to be
-  found. So for Vocara: find what the work still reads (the 18 scripts in
+  deleted. A recording the work reads is committed whole while the needed set stays small, up
+  to about 30 MB a project, each file listed `large` in `.githooks/accepted` under its reason:
+  a recording never changes, so git stores it once, and a cut copy can break the readings that
+  take it by path and timing. Above that it is reduced, and public data (ARCTIC, AIR) is kept
+  as its recipe. What can be rebuilt from a kept take (`.processed`, `.shiftN`, `.vN`) is
+  deleted. So for Vocara: find what the work still reads (the 18 scripts in
   `recordings/analysis/` read `voice-1.raw` and its variants by path relative to the project;
   `recordings/external/dereverb-proto/` holds 77 KB of evaluation scripts too; scripts are
-  committed, e.g. to `tools/analysis/`), propose for each needed take, then delete the rest.
+  committed, e.g. to `tools/analysis/`), commit the takes they need (likely `voice-1.raw`,
+  `cough-1.raw`, `cough-2.raw`, `breath-1.raw`, about 5–22 MB each), then delete the rest.
   The same for Manhwara's `local/`. Ventura's database copied before its reset (2026-10-15,
   on the older device, Ventura never having been worked on elsewhere) is deleted on the
   owner's word: no `ventura.db*` and no `*.db` from then under the home folder or the one
