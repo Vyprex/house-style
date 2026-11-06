@@ -6,32 +6,13 @@
 (2026-11-06), all of it in § Next's entries *Private repositories*, *Documents trimmed* and
 *Where knowledge lives*. Two devices: the **older** (the one with `C:\Coding\Specs`) and the
 **newer** (first used 2026-11-06). Several sessions; each hands over here.
-- (0) and (1) **done on the older device** (4c68fcb), with the owner.
-- (2) **The house side, done** (5e208b9): rule 4's three sentences, the pre-commit hook (the
-  added lines searched, a file over 1 MB, STATUS.md's budget) shared and compared by
-  `check-shared.sh`, the STATUS template's homes and ends, `COLLECT.md` lists visibility, the
-  folder layout in `README.md`, the Android block commits the debug key; its (f) in step (4).
-- (3) **Done (2026-11-06):** house-style's STATUS trimmed by the concept — the kit's decisions
-  stand in `interface/INTERFACE.md`, what is built in the kit's checks and the commits; § Next
-  keeps the plans not yet built and the way the kit session works, which had no other home.
-- (4) **Where knowledge lives, built (2026-11-06; the design agreed with the owner):** rule 15
-  and the *Start of session* paragraph, `templates/claude/` (auto memory off, the
-  start-of-session check), `check-shared.sh`, `COLLECT.md`, `BOOTSTRAP.md`, `MIGRATE.md`,
-  house-style's own `.claude/`; the memories sorted (§ Next, *Where knowledge lives*), the
-  lessons under *Open*, the LSP launchers in `DEVELOPMENT.windows.md`. Measured in a real
-  session: no memory section and the check's report arrives; with the setting forced on, the
-  memory is back.
-- (5) Carry everything into every project, each STATUS trimmed first (the hook now refuses
-  every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
-  its git-ignored folders sorted then — **on the older device**, which alone holds those
-  folders and the debug key. The first Android build of the carry checks the Gradle signing
-  block of `templates/DEVELOPMENT.android.md` (written, not yet built). **Done in
-  MacroManager, Novara, justmymodig, skyblocktorei** (2026-11-06, pushed, in sync): a trim
-  commit, then one carry commit — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest
-  comment section, Publishing, LICENSE, README licence), `carry/carry-files.sh` (hooks,
-  `.claude/`, `.gitattributes`, `.gitignore`); `carry/budget.sh` measures every STATUS.
-  `carry/` goes when step (5) is done. Left: Manhwara, Prospera, Sonora, Ventura, Vocara; and
-  in all nine the manifest read for paragraphs no longer true (*Documents trimmed*).
+- (0)–(4) **done** (4c68fcb, 5e208b9, 8747d21): the house side of private repositories, the
+  STATUS concept and house-style's own STATUS trimmed, *Where knowledge lives* (measured in a
+  real session: no memory section, the check's report arrives).
+- (5) **The carry, on the older device**, which alone holds the git-ignored folders and the
+  debug key: done in the four small projects; the five large ones trimmed, their carry left.
+  Where it stands, what is left and the owner's word on the folders: § Next, *Private
+  repositories*, its first entry *The carry, where it stands*.
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
   memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
   committed `.claude/` asks there once to trust its hook; its Manhwara worktree (`house-kit`,
@@ -49,7 +30,8 @@ to fail on a planted fault). The kit's suites not run since 1d789c5 (nothing in 
 
 **Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives* (8747d21);
 house-style's and the shared folders' six memory files deleted, their content homed; step (5)
-in the four small projects; `templates/README.md`'s licence worded for a private repository.
+in the four small projects; `templates/README.md`'s licence worded for a private repository;
+the five large projects' STATUS trimmed.
 
 **In flight:** nothing; no file half-edited.
 
@@ -59,10 +41,12 @@ Vocara 3 files, kept until step (5) writes their facts in (§ Next, *Where knowl
 the other memory folders there are empty. On the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
 `web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** step (5) on the older device in the five large projects — the carry,
-project by project: STATUS trimmed first, then the shared text (rules 4 and 15, *Start of session*, *Commits*), both
-hooks, `.claude/`, the memories' facts (§ Next, *Where knowledge lives*), the git-ignored
-folders; `bash check-shared.sh` in sync at the end.
+**Exact next step:** step (5) on the older device in the five large projects, their STATUS
+already trimmed — the carry, project by project, one commit each: their own search lines into
+`.githooks/accepted`, then `carry/carry-claude.sh`, `carry/carry_text.py`,
+`carry/carry-files.sh`, the published-repository lines, the memories' facts (§ Next, *Where
+knowledge lives*), the debug key; then the git-ignored folders as the owner said (§ Next);
+`bash check-shared.sh` in sync at the end.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -286,6 +270,42 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
 
 **Private repositories — what is left (decided 2026-11-06).** Built in house-style (§ Now, steps
 (2) and (4)); what is left is the carry.
+- **The carry, where it stands.** Every project gets it, each STATUS trimmed first (the hook
+  refused every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
+  its git-ignored folders sorted then — **on the older device**, which alone holds those
+  folders and the debug key. The first Android build of the carry checks the Gradle signing
+  block of `templates/DEVELOPMENT.android.md` (written, not yet built). **Done in
+  MacroManager, Novara, justmymodig, skyblocktorei** (2026-11-06, pushed, in sync): a trim
+  commit, then one carry commit — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest
+  comment section, Publishing, LICENSE, README licence), `carry/carry-files.sh` (hooks,
+  `.claude/`, `.gitattributes`, `.gitignore`); `carry/budget.sh` measures every STATUS.
+  `carry/` goes when step (5) is done. **In the five large projects the STATUS trim is done**
+  (pushed: Manhwara 9fa8ef8, Prospera f3ed338, Sonora 548ff6c, Ventura b77e98e, Vocara
+  47648c4), each by an agent, read and committed here; **their carry is left**: the three
+  scripts, then what is theirs alone — their `DEVELOPMENT.md` Publishing sections hold their
+  own search lines (no `.githooks/accepted` exists anywhere yet: Manhwara's token line,
+  Sonora's and Ventura's adb line, Prospera's IBAN line, decided in § Next *Private
+  repositories*), `carry_text.py` replaces the section, so carry those first; the
+  CLAUDE.md *NEVER* lines and `DEVELOPMENT.md` lines saying the repository is published
+  (Manhwara, Vocara); the memories' facts; `app/debug.keystore` and the signing block in
+  Prospera, Sonora, Ventura (the key's SHA-256 checked again 2026-11-06; whether Manhwara's
+  `android/` needs it too, not yet looked at); the git-ignored folders. Then in all nine the
+  manifest read for paragraphs no longer true (*Documents trimmed*).
+- **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
+  deleted; a recording that is needed gets another option than being committed whole — to be
+  found. So for Vocara: find what the work still reads (the 18 scripts in
+  `recordings/analysis/` read `voice-1.raw` and its variants by path relative to the project;
+  `recordings/external/dereverb-proto/` holds 77 KB of evaluation scripts too; scripts are
+  committed, e.g. to `tools/analysis/`), propose for each needed take, then delete the rest.
+  The same for Manhwara's `local/`. Ventura's database copied before its reset (2026-10-15,
+  on the older device, Ventura never having been worked on elsewhere) is deleted on the
+  owner's word: no `ventura.db*` and no `*.db` from then under the home folder or the one
+  holding house-style; a search for SQLite files written 2026-10-14 to 16 is the next look.
+- **Found by the trims, for each project's own next session** (not the carry's to fix):
+  Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
+  STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
+  itself on 2 November) is past its date; Ventura's piece length (25 m or 10 m) undecided
+  since Round 6.
 - **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
   `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
   (Prospera, Sonora and its test app, Ventura): **the key to commit** in each Android project as
