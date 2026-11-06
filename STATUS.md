@@ -2,6 +2,20 @@
 
 ## Now
 
+**Next session: the other device — before the kit, in this order (2026-11-06).** All of it is
+in § Next's first three entries. (0) Before pulling anything there: every repository's own state
+— commits not pushed, files uncommitted or untracked, a stash — pushed or sorted first; then pull
+house-style and every project. (1) With the owner, while they are there: *The other device, the
+next session* (layout, the debug key with the phone at hand, the git-ignored folders, spec
+drafts, the Claude Code setup, memories, the password manager, other repositories). (2) The house
+side still to build, the STATUS budgets in the hook among it. (3) Trim house-style's own STATUS
+(this § Now first) — the hook refuses it once (2) is built. (4) Where knowledge lives: auto memory
+off by setting, the start-of-session hook, the memories as lessons. (5) Carry everything into
+every project, each trimmed. Several sessions; each hands over here. **This device** (used first
+on 2026-11-06), when next used: pull everything; its six memory files are all in § Next (where
+knowledge lives, point 5) — delete them; its Manhwara worktree (`house-kit`, pushed) stays. Then
+the kit, below, on any device (a device without the worktree adds its own).
+
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
 round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for the configurator
