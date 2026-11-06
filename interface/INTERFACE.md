@@ -96,7 +96,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
-   clamped to the range but not snapped; its reset arrow stands before the value (*A setting off
+   clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
 11. **Answer lines**, full width and one height, for choosing one answer of a question.
 12. **A field** for typing: Enter confirms, Esc (or Back) leaves; a wrong value says why on its
@@ -166,7 +166,9 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   it, the text kept); filters as chips or menus over the list, the active ones in sight and
   cleared in one go; a sort when there is more than one useful order — in a list with columns,
   a column's name in the head row sorts by it in its own order, a second click the other way;
-  the head row lower than a row, its names small, in capitals, faint; rows of one height
+  the head row lower than a row, its names small, in capitals, faint; the columns at their
+  widths where the list is 1000 px wide or more, and narrower in proportion below that, each
+  down to its floor (the title and the others alike: none takes all the loss); rows of one height
   (64 px on the page, 44 in a box, unless the list needs its own), a line between two rows and
   none under the last. Two kinds: a list on the page, scrolled with it, has rounded rows —
   their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
@@ -201,9 +203,11 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   *Discard · Save as new · Save*, while the chosen preset differs from what is kept — for values
   tuned together and tried out live before they are kept (a microphone's chain).
 - **A setting off its default has the reset arrow.** Whatever control holds it — a switch, pills,
-  a cycle button, chips, a slider, a field, a colour — the arrow stands just before the control
-  (for a slider, before its value) while what it holds differs from the default, and puts that
-  one setting back; its place is kept while it is away, so nothing beside it moves. A setting
+  a cycle button, chips, a slider, a field, a colour — the arrow stands beside the control on its
+  open side (for a slider, beside its value) while what it holds differs from the default, and
+  puts that one setting back; its place is kept while it is away, so nothing beside it moves. The
+  open side, as a sign's: before a control set to the right (a setting row's), after one set to
+  the left (under its label), so its kept place is never an empty indent. A setting
   with no default worth returning to (a name the owner gave, a mode with no usual side) has no
   arrow. A whole group is reset by one button only where the group has a default of its own
   (*Reset to the calibrated values*); a screen's settings are otherwise put back one by one.
@@ -250,11 +254,13 @@ the kit and shown on `kit.html` before a project uses it:
   a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
-  of names; none, with pick-all in the heading line. *Its rows:* a picture at the start (a
+  of names; none, in a list of groups (each group's heading line its pick-all, as Manhwara's
+  *New chapters*) or one without picking, a sort menu then in place of the names. *Its rows:* a picture at the start (a
   cover; a letter in a circle where a thing has no picture); a bar (progress or a share); a switch, the row faint
   while it is off; controls in columns; sub-rows opening in place; the typed words marked.
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
-  *Columns:* 12 or 24 apart; one that drops out where the list is narrower than 1000 px. *Sort:* by the column
+  *Columns:* 12 or 24 apart; one that drops out where the list is narrower than 700 px, once
+  the columns are near their floors. *Sort:* by the column
   names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
   or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a

@@ -54,7 +54,7 @@
     .kc-side-box { position: sticky; top: calc(var(--kc-top, 61px) + var(--space-4)); max-height: calc(100vh - var(--kc-top, 61px) - 2 * var(--space-4));
         display: flex; flex-direction: column; min-width: 0; }
     @media (width < 1100px) { .kc-side-box { position: static; max-height: none; } }
-    .kc-side { display: grid; gap: var(--space-5); align-content: start; min-width: 0; padding-right: var(--space-4); }
+    .kc-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; min-width: 0; padding-right: var(--space-4); }
     .kc-control { display: flex; align-items: center; gap: var(--space-2); }
     .kc-side .hk-setting-row { min-height: 40px; }
     .kc-side h2 { font-size: var(--type-heading); font-weight: var(--weight-strong); margin: 0 0 var(--space-2); }

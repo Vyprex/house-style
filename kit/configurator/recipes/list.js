@@ -16,15 +16,22 @@ const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked=
 const statusOf = s => `<span class="app-status hk-secondary"><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
 const searchField = pill => `<label class="hk-search${pill ? ' hk-pill' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button>`;
-/** The sort menu's button stands where no names sort: over cards and covers, or wherever the project picked a menu. */
-const sortsByMenu = (o, kind) => o.sort === 'menu' || (o.sort === 'names' && !isRows(kind));
+/** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
+const sortsByMenu = (o, kind) => o.sort === 'menu' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
+/** Where it stands: at the head row's end over cards and covers, else over the list, after the tools. */
+const menuInHead = (o, kind) => !isRows(kind) && o.head !== 'none';
 
-/** The list's columns, as custom properties on it: the tick box, the title, Read, Status, Updated. */
+/**
+ * The list's columns, as custom properties on it: the tick box, the title, Read, Status, Updated.
+ * Each but the title is clamp(its floor, its width ÷ 10 in cqi, its width): at its width where the
+ * list is 1000 px wide or more, narrower in proportion below, the title with it.
+ */
+const read = 'clamp(44px, 6.4cqi, 64px)', status = 'clamp(100px, 12cqi, 120px)', updated = 'clamp(84px, 8.8cqi, 88px)';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
-    const props = [`--hk-columns: ${tick}minmax(0, 1fr) 64px 120px 88px`];
-    if (o.drop === 'on') props.push(`--hk-columns-narrow: ${tick}minmax(0, 1fr) 64px 120px`);
+    const props = [`--hk-columns: ${tick}minmax(0, 1fr) ${read} ${status} ${updated}`];
+    if (o.drop === 'on') props.push(`--hk-columns-narrow: ${tick}minmax(0, 1fr) ${read} ${status}`);
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     return props.join('; ');
 }
@@ -59,13 +66,14 @@ function itemsOf(series, o, kind, { print = false, rows = Infinity } = {}) {
 }
 
 function headOf(o, kind) {
+    if (o.head === 'none') return '';
     const pickAll = o.picks === 'on' ? tickBox('Pick every row shown').replace('<button', '<button data-pick-all') : '';
     const name = (v, cls = '') => o.sort === 'names' && isRows(kind)
         ? `<hk-sort${cls ? ` class="${cls}"` : ''} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
         : `<span${cls ? ` class="${cls}"` : ''}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', 'hk-end') + name('status') + name('updated', 'hk-end' + (o.drop === 'on' ? ' hk-drop' : '')) : '';
-    const menu = sortsByMenu(o, kind) && !isRows(kind) ? sortButton() : '';
+    const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
     return `<div class="hk-list-head">${pickAll}${first}${rest}${menu}</div>`;
 }
 
@@ -75,7 +83,7 @@ function topOf(o, kind) {
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
     const chips = o.filters === 'chips' ? `<hk-chips aria-label="Show">${statuses.map(s => `<button data-value="${s}">${statusNames[s]}</button>`).join('')}</hk-chips>
         <button class="hk-button quiet" data-clear-filters>Clear filters</button>` : '';
-    const menu = sortsByMenu(o, kind) && isRows(kind) ? `<span class="hk-spring"></span>${sortButton()}` : '';
+    const menu = sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-spring"></span>${sortButton()}` : '';
     const tools = o.search === 'top' || chips || menu ? `<div class="hk-list-tools">${o.search === 'top' ? searchField(false) : ''}${chips}${menu}</div>` : '';
     const views = o.views === 'on' ? `<hk-segmented class="hk-icons hk-end" value="${isRows(kind) ? 'rows' : kind}" aria-label="View">
         <button data-value="rows" aria-label="As rows"><svg class="hk-icon" data-icon="view-rows"></svg></button>
@@ -160,7 +168,8 @@ function setup(root, o, { demo, said }) {
     // Another view: the rows written again in its kind, the picks kept.
     function write() {
         const picked = o.picks === 'on' ? list.value : [];
-        list.querySelector('.hk-list-head').outerHTML = headOf(o, kind);
+        list.querySelector('.hk-list-head')?.remove();
+        list.insertAdjacentHTML('afterbegin', headOf(o, kind));
         for (const r of list.querySelectorAll('[data-rows], .hk-group')) r.remove();
         list.querySelector('.hk-empty').insertAdjacentHTML('beforebegin', itemsOf(series, o, kind));
         list.setAttribute('style', columnsOf(o, kind));

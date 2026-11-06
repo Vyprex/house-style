@@ -13,7 +13,8 @@
 // vary* groups them), `values` (each `{ id, name, how }`, `how` the class, attribute or custom
 // property that switches it on) or `onoff: true` with its own `how`, `default`, `state` and `round`
 // as a part's (on the option or on one value), `needs` (`{ option: [values] }`: shown only with
-// those) and `why` (the house's reason when it is not shown; one per option needed, or one for all).
+// those) and `why` (the house's reason when it is not shown; one per option needed, or one for all);
+// a value may have its own `needs` and `why` (whyNotValue).
 
 export const groups = [
     { id: 'look', name: 'The look' },
@@ -169,9 +170,10 @@ export const parts = [
 
     // --- The parts every app has ------------------------------------------------------------
     { id: 'list', name: 'A list of things', group: 'parts', state: built, line: 'The parts every app has, a list of things',
-        content: 'The heading\'s words, the columns and their widths, the rows\' words, the actions in the selection bar, the filters and their words.',
+        content: 'The heading\'s words, the columns and their widths (each but the title written clamp(its floor, its width ÷ 10 in cqi, its width)), the rows\' words, the actions in the selection bar, the filters and their words.',
         fixed: [
             'Rows of one height in a list', 'A line at each row\'s top, none under the last',
+            'The columns at their widths from 1000 px, narrower in proportion below, each to its floor',
             'The head row lower than a row, its names small, capital, faint',
             'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
             'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: the count, the actions, × last',
@@ -196,7 +198,9 @@ export const parts = [
             { id: 'head', name: 'The head row', group: 'Head row', default: 'names', values: [
                 { id: 'names', name: 'The columns\' names', how: '.hk-list-head, its first cell the pick-all' },
                 { id: 'toolbar', name: 'A toolbar in place of names', ...agreed('3') },
-                { id: 'none', name: 'None, pick-all in the heading line', ...agreed('3') }] },
+                { id: 'none', name: 'None, the groups\' pick-alls', how: 'no .hk-list-head; the sort, if any, by the menu over the list',
+                    needs: [{ groups: ['on'], search: ['none', 'top'] }, { picks: ['off'], search: ['none', 'top'] }],
+                    why: 'with no head row the pick-all stands in each group\'s heading line, and the search field over the list: it needs groups (or no picking) and the search not in the head row' }] },
             { id: 'picture', name: 'A picture at a row\'s start', group: 'Rows', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'cover', name: 'A cover', how: 'img.hk-picture in .hk-row-main; --hk-tick-to-picture on the list' },
@@ -210,10 +214,10 @@ export const parts = [
             { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
                 { id: '12', name: '12', how: '--hk-column-gap: 12px' },
                 { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'drop', name: 'A column that drops out under 1000 px', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'drop', name: 'A column that drops out under 700 px', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
             { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
                 { id: 'none', name: 'None' },
-                { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, where no names stand, the menu' },
+                { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },
                 { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers, after .hk-spring in .hk-list-tools over rows' },
                 { id: 'menu-direction', name: 'A menu with a direction button', ...agreed('3, batch (3)') },
                 { id: 'direction', name: 'The direction button alone', ...agreed('3, batch (3)') }] },
@@ -292,8 +296,19 @@ export function pickedOf(part, get) {
         const v = get(o.id);
         picked[o.id] = valuesOf(o).some(x => x.id === v && isBuilt(o, x)) ? v : o.default;
     }
-    for (const o of part.options ?? []) if (whyNot(o, picked)) picked[o.id] = o.default;
+    for (const o of part.options ?? []) if (whyNot(o, picked) || whyNotValue(valuesOf(o).find(v => v.id === picked[o.id]), picked)) picked[o.id] = o.default;
     return picked;
+}
+
+/**
+ * Why one value of an option is not shown with the others picked, or '' when it is. A value's
+ * `needs` is one set of conditions as an option's, or a list of sets any one of which will do;
+ * its `why` the house's reason.
+ */
+export function whyNotValue(value, picked) {
+    if (!value?.needs) return '';
+    const met = set => Object.entries(set).every(([other, allowed]) => allowed.includes(picked[other]));
+    return [value.needs].flat().some(met) ? '' : value.why ?? 'not with these';
 }
 
 /** Why an option is not shown with the others picked, or '' when it is. */

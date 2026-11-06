@@ -13,7 +13,7 @@ import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, whyNot, pickedOf } from '../web/options.js';
+import { groups, parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = { list: (await import('./recipes/list.js')).default };
@@ -141,7 +141,8 @@ function optionHtml(o, picked) {
 /**
  * One option of a configurable part as the kit's own control: a switch for on or off, pills for a
  * few short values, else a menu; greyed with the reason where it is agreed but not built or not
- * here; the reset arrow while it is off its default (a menu has none, as in the kit).
+ * here; the reset arrow while it is off its default, on its open side — before a switch set
+ * right, after pills set left under their name (a menu has none, as in the kit).
  */
 function controlHtml(o, picked) {
     const id = 'opt-' + o.id, name = esc(o.name);
@@ -157,13 +158,15 @@ function controlHtml(o, picked) {
     } else {
         const values = valuesOf(o);
         const items = values.map(v => {
-            const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="Agreed, not built yet: round ${esc(v.round)}"` : greyed;
+            const no = whyNotValue(v, picked);
+            const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="Agreed, not built yet: round ${esc(v.round)}"`
+                : no && !greyed ? ` aria-disabled="true" data-tip="Not here: ${esc(no)}"` : greyed;
             return `<button data-value="${v.id}"${later}>${esc(v.name)}</button>`;
         }).join('');
         // Pills where every value fits one pill's width side by side in the column, else a menu.
         const short = values.length * Math.max(...values.map(v => v.name.length)) <= 30;
         control = `<span class="kc-option-name" id="${id}-name">${name}</span><div class="kc-control">` + (short
-            ? `<hk-reset for="${id}"></hk-reset><hk-segmented id="${id}" value="${picked[o.id]}" default="${o.default}" aria-labelledby="${id}-name">${items}</hk-segmented>`
+            ? `<hk-segmented id="${id}" value="${picked[o.id]}" default="${o.default}" aria-labelledby="${id}-name">${items}</hk-segmented><hk-reset for="${id}"></hk-reset>`
             : `<button class="hk-button" data-menu="${id}" id="${id}-open" aria-labelledby="${id}-name ${id}-open"${greyed}><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
                 <hk-menu id="${id}" label="${name}" value="${picked[o.id]}">${items}</hk-menu>`) + '</div>';
     }

@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { partOf, valuesOf, isBuilt, whyNot } from '../options.js';
+import { partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const port = 5300 + Math.floor(Math.random() * 400);
@@ -29,7 +29,7 @@ const resize = width => p.send('Emulation.setDeviceMetricsOverride', { width, he
 const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisibility({ visibilityProperty: true }))
     .map(e => { const r = e.getBoundingClientRect(); return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 900 } };
+const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 600 } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
     await resize(width);
@@ -49,8 +49,10 @@ for (const id of ['list']) {
             // The options it needs, at the first value that allows it.
             const from = { ...defaults };
             for (const [other, allowed] of Object.entries(o.needs ?? {})) if (!allowed.includes(from[other])) from[other] = allowed[0];
+            // And what the value itself needs, by the first of its sets.
+            for (const [other, allowed] of Object.entries([v.needs ?? {}].flat()[0])) if (!allowed.includes(from[other])) from[other] = allowed[0];
             const to = { ...from, [o.id]: v.id };
-            if (whyNot(o, to)) { ok(false, `${id}: ${o.id}=${v.id} is not allowed with what it needs`); continue; }
+            if (whyNot(o, to) || whyNotValue(v, to)) { ok(false, `${id}: ${o.id}=${v.id} is not allowed with what it needs`); continue; }
             const errorsBefore = p.errors.length;
             const a = await stage(id, from, before[o.id]);
             const b = await stage(id, to, before[o.id]);
@@ -138,6 +140,27 @@ await opened('#list');
 await p.js(`scrollTo(0, 2000)`); await wait(200);
 const held = JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side'); return { top: b.top, bottom: b.bottom, own: s.scrollHeight > s.clientHeight }; })())`));
 ok(held.top > 0 && held.bottom <= 1000 && held.own, `side: with the page scrolled down, the options stay in sight and scroll on their own (${JSON.stringify(held)})`);
+
+// 6. A list with no head row, and the reset arrow on its control's open side.
+await opened('#list?groups=on&head=none');
+const headless = JSON.parse(await inStage(`JSON.stringify({ head: !!d.querySelector('#stage .hk-list-head'), groupAlls: d.querySelectorAll('#stage .hk-group-head [data-pick-all]').length,
+    menu: !!d.querySelector('#stage .hk-list-tools .hk-sort-menu') })`));
+ok(!headless.head && headless.groupAlls === 3 && headless.menu,
+    `head row none: no head row, each group's heading line holds its pick-all, the sort by a menu over the list (${JSON.stringify(headless)})`);
+await opened('#list?head=none');
+const refused = JSON.parse(await p.js(`JSON.stringify({ head: !!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-list-head'),
+    greyed: document.querySelector('#opt-head [data-value="none"]')?.getAttribute('aria-disabled'), tip: document.querySelector('#opt-head [data-value="none"]')?.dataset.tip ?? '' })`));
+ok(refused.head && refused.greyed === 'true' && /needs groups/.test(refused.tip),
+    `head row none: in a list of one run with picking, it is not here — the head row kept, the value greyed saying why (${JSON.stringify(refused)})`);
+await opened('#list?gap=24');
+const arrow = JSON.parse(await p.js(`JSON.stringify((() => { const o = document.querySelector('[data-option="gap"]'), r = s => o.querySelector(s).getBoundingClientRect();
+    return { name: r('.kc-option-name').left, pills: r('hk-segmented').left, pillsEnd: r('hk-segmented').right, arrow: r('hk-reset').left }; })())`));
+ok(Math.abs(arrow.pills - arrow.name) < 1 && arrow.arrow >= arrow.pillsEnd,
+    `side: pills set left under their name start at its edge, their reset arrow after them, on the open side (${JSON.stringify(arrow)})`);
+const clear = JSON.parse(await p.js(`JSON.stringify((() => { const bar = document.querySelector('.kc-side-box hk-scrollbar').getBoundingClientRect().left;
+    const over = [...document.querySelectorAll('#kc-side [data-option] *')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > bar + 0.5);
+    return { bar, over: over.map(e => e.closest('[data-option]').dataset.option + ' ' + e.localName).slice(0, 5) }; })())`));
+ok(clear.over.length === 0, `side: no option reaches under the side's own scrollbar (${JSON.stringify(clear)})`);
 
 ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
 await p.close();

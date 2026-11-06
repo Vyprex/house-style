@@ -75,7 +75,8 @@
     /* The head row and eight whole rows: scrolled to its end, the top row still starts cleanly. */
     .kp-list-box { height: calc(40px + 8 * 44px); }
     /* The tick box 28 before the cover, as Manhwara's library (New chapters keeps the kit's 20). */
-    .kp-lib { --hk-columns: 20px minmax(0, 1fr) 64px 120px 88px; --hk-columns-narrow: 20px minmax(0, 1fr) 64px 120px; --hk-column-gap: 24px; --hk-tick-to-picture: 28px; }
+    .kp-lib { --hk-columns: 20px minmax(0, 1fr) clamp(44px, 6.4cqi, 64px) clamp(100px, 12cqi, 120px) clamp(84px, 8.8cqi, 88px);
+        --hk-columns-narrow: 20px minmax(0, 1fr) clamp(44px, 6.4cqi, 64px) clamp(100px, 12cqi, 120px); --hk-column-gap: 24px; --hk-tick-to-picture: 28px; }
     /* As cards or covers, the head row holds the pick-all, the title with the search, and the sort menu. */
     .kp-lib:has(> #lib-rows:is(.hk-card-list, .hk-cover-grid)) { --hk-columns: 20px minmax(0, 1fr) auto; --hk-columns-narrow: 20px minmax(0, 1fr) auto; }
     .kp-status { display: inline-flex; align-items: center; white-space: nowrap; }

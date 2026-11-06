@@ -482,10 +482,13 @@ hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px 
 /* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library); the tick box keeps 12 to what
    follows it either way. */
 :is(.hk-list-head, .hk-row) > .hk-check + * { margin-left: calc(var(--space-3) - var(--hk-column-gap, var(--space-3))); }
-/* A column that drops out when the list is narrower than 1000 px: its name and its cells marked
-   .hk-drop; the list's columns there are --hk-columns-narrow, without its track. */
-:is(hk-picks, .hk-list):has(.hk-drop) { container: hk-list / inline-size; }
-@container hk-list (width < 1000px) {
+/* Every list is a container, so its columns narrow with it: a column written clamp(its floor, its
+   width ÷ 10 in cqi, its width) is at its width where the list is 1000 px wide or more and narrower
+   in proportion below, the title (minmax(0, 1fr)) with it, none taking all the loss. A column that
+   drops out once they are near their floors, where the list is narrower than 700 px: its name and
+   its cells marked .hk-drop; the list's columns there are --hk-columns-narrow, without its track. */
+hk-picks, .hk-list { container: hk-list / inline-size; }
+@container hk-list (width < 700px) {
     .hk-list-head, .hk-row { grid-template-columns: var(--hk-columns-narrow, var(--hk-columns)); }
     .hk-drop { display: none; }
 }

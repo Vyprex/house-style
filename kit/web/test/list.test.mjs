@@ -480,8 +480,9 @@ const failing = await p.js(`(async () => { const img = document.querySelector('#
 ok(failing.w === 36 && failing.h === 50 && failing.row === 67, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
 
 // --- Columns 24 apart, one dropping out when narrow -------------------------------------------------
-// As Manhwara's library (its built web app, 2026-11-06): its columns 24 apart; under its width it
-// leaves its last column out, and the columns left take its room.
+// As Manhwara's library (its built web app, 2026-11-06): its columns 24 apart; under a width it
+// leaves its last column out, and the columns left take its room. Narrowing in proportion is the
+// house's own (2026-11-06): every column gives way under 1000 px, the last drops under 700.
 await reset();
 const tracks = () => p.js(`(() => { const r = document.querySelector('#lib .hk-row'), h = document.querySelector('#lib .hk-list-head'), c = getComputedStyle(r);
     return { gap: c.columnGap, headGap: getComputedStyle(h).columnGap, n: c.gridTemplateColumns.split(' ').length, boxGap: getComputedStyle(document.querySelector('#chapters .hk-row')).columnGap,
@@ -490,11 +491,21 @@ const wide = await tracks();
 ok(wide.gap === '24px' && wide.headGap === '24px' && wide.boxGap === '12px', `columns: 24 apart in the library, head row and rows alike; 12 in a list that says nothing (${JSON.stringify(wide)})`);
 const lineX = await p.js(`(() => { const r = document.querySelector('#lib .hk-row'); return [r.querySelector('.hk-check'), r.querySelector('.hk-row-main')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x, width: r.width }; }); })()`);
 ok(Math.abs(lineX[1].x - lineX[0].x - lineX[0].width - 28) < 0.5, `columns: the tick box keeps its own distance to the cover however far apart the columns stand (${lineX[1].x - lineX[0].x - lineX[0].width})`);
-ok(wide.n === 5 && wide.name && wide.cells === 24, `columns: Updated stands where the list is 1000 px wide or more (${JSON.stringify(wide)})`);
-await p.send('Emulation.setDeviceMetricsOverride', { width: 1000, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+ok(wide.n === 5 && wide.name && wide.cells === 24, `columns: Updated stands where the list is 700 px wide or more (${JSON.stringify(wide)})`);
+// Under 1000 px every column narrows in proportion with the list, each to its floor, the title too.
+const trackWidths = () => p.js(`(() => { const l = document.getElementById('lib');
+    return { list: l.clientWidth, tracks: getComputedStyle(l.querySelector('.hk-row')).gridTemplateColumns.split(' ').map(parseFloat) }; })()`);
+const atFull = await trackWidths();
+await p.send('Emulation.setDeviceMetricsOverride', { width: 900, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+const atLess = await trackWidths();
+const narrowed = (floor, width) => Math.min(width, Math.max(floor, width / 1000 * atLess.list));
+const want = [narrowed(44, 64), narrowed(100, 120), narrowed(84, 88)];
+ok(atFull.list >= 1000 && atFull.tracks.slice(2).join() === '64,120,88' && atLess.list < 1000 && want.every((w, i) => Math.abs(atLess.tracks[2 + i] - w) < 0.5) && atLess.tracks[1] < atFull.tracks[1],
+    `columns: at their widths from 1000 px; at ${atLess.list} each narrower in proportion down to its floor, the title too (${atFull.tracks.map(Math.round)} → ${atLess.tracks.map(Math.round)})`);
+await p.send('Emulation.setDeviceMetricsOverride', { width: 700, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
 const narrow = await tracks();
 const narrowAudit = await p.js(alignAudit.replace(`'body *'`, `'#lib *'`));
-ok(narrow.n === 4 && !narrow.name && narrow.cells === 0 && await p.js(`document.getElementById('lib').getBoundingClientRect().width`) < 1000,
+ok(narrow.n === 4 && !narrow.name && narrow.cells === 0 && await p.js(`document.getElementById('lib').getBoundingClientRect().width`) < 700,
     `columns: narrower, Updated drops out, its name and its cells, and its track with them (${JSON.stringify(narrow)})`);
 ok(narrowAudit.off.length === 0, `columns: narrow, the rows still line up (${narrowAudit.off.length} off${narrowAudit.off.length ? '\n' + report(narrowAudit.off) : ''})`);
 await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
