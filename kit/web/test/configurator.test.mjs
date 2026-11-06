@@ -24,10 +24,12 @@ const until = async (expr, ms = 4000) => { for (let t = 0; t < ms; t += 100) { i
 const resize = width => p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
-// and size, and the words of each leaf. Class names are left out, so an option that only adds a
-// class changes nothing here.
+// and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
+// an option that only adds a class changes nothing here.
 const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisibility({ visibilityProperty: true }))
-    .map(e => { const r = e.getBoundingClientRect(); return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
+    .map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+        return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.borderColor].join(',')
+            + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
 const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 600 } };
 
@@ -41,7 +43,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list']) {
+for (const id of ['list', 'pills', 'search']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -133,9 +135,9 @@ await inStage(`d.getElementById('motion-track').click()`); await wait(1200);
 const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot')].map(e => e.getBoundingClientRect()))`));
 ok(moved[0].width > 200 && moved[1].left > moved[0].left + moved[0].width / 2 && moved[1].right <= moved[0].right,
     `motion stage: the box moves to the track's far end, inside it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
-await opened('#pills');
+await opened('#chips');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `pills stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+ok(card[0] > card[1] - 40, `chips stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await wait(400);
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
@@ -204,6 +206,35 @@ ok(more.shown && more.seen && more.height === 18 && more.size === '11px' && more
 await p.open(`${base}/configurator/stage.html?part=badge`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);
+
+// 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
+// its default; choosing another pill moves nothing and is said.
+await opened('#pills?look=apart&widths=own');
+const apart = JSON.parse(await p.js(`JSON.stringify({ row: document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage hk-segmented').className,
+    rows: document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#stage hk-segmented').length, hash: location.hash,
+    value: document.getElementById('opt-widths').getAttribute('value'), greyed: document.querySelector('#opt-widths [data-value="own"]').getAttribute('aria-disabled'),
+    tip: document.querySelector('#opt-widths [data-value="own"]').dataset.tip ?? '' })`));
+ok(apart.rows === 1 && /\bhk-apart\b/.test(apart.row) && !/hk-own-widths/.test(apart.row) && apart.value === 'one' && apart.greyed === 'true' && /own word's width/.test(apart.tip),
+    `pills: apart, one row on the stage; their widths are not here — at the default, greyed, saying why (${JSON.stringify(apart)})`);
+for (const query of ['', 'look=apart&count=on&swatch=on', 'widths=own&count=on']) {
+    await p.open(`${base}/configurator/stage.html?part=pills&${query}`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+    const places = `JSON.stringify([...document.querySelectorAll('#stage hk-segmented > button')].map(b => { const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(n => Math.round(n * 10)); }))`;
+    const was = await p.js(places);
+    await p.click('#stage [data-value="planning"]'); await wait(200);
+    const now = await p.js(places);
+    const told = await p.js(`[document.querySelector('#stage [data-value="planning"]').getAttribute('aria-checked'), document.getElementById('said').textContent].join(' · ')`);
+    ok(was === now && told === 'true · The row said change: planning', `pills ${query || 'at the defaults'}: Plan to read chosen, no pill moves, the change said (${told})`);
+}
+
+// 9. The search field: what the app does with the words is said under it; its × empties it.
+await p.open(`${base}/configurator/stage.html?part=search&shape=pill`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+await p.click('#stage input');
+for (const k of 'moon') await p.key(k);
+const typed = await p.js(`document.getElementById('said').textContent`);
+await p.click('#stage .hk-search-clear'); await wait(150);
+const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#stage input').value, said: document.getElementById('said').textContent, focused: document.activeElement === document.querySelector('#stage input') })`);
+ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
+    `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
 
 ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
 await p.close();

@@ -542,8 +542,8 @@ from kit parts, is answered by the rebuild.)
   focus; the width reaching the container query and the keys. **Not built yet** of the concept:
   the check that every `hk-` class in `kit.css` belongs to an option or is marked internal; the
   configurator running `checks/align.mjs` over the kit.html page itself in a suite (it was 0 off
-  by hand on #list, #pills, #place-picker); recipes for the other built parts (the badge has one
-  since the second look).
+  by hand on #list, #pills, #place-picker); recipes for the other built parts (the badge, the
+  pills and the search field have one).
 
 **The owner's first look at `kit.html`, answered (2026-11-06):** fifteen points.
 - **Fixed** (f31636c): the theme's button had no ⌄ (the top bar's icons were never drawn); a
@@ -601,14 +601,32 @@ from kit parts, is answered by the rebuild.)
   *Continue*). `INTERFACE.md`, the catalogue and the badge's stage show both; a check holds them
   (failed without the CSS). Hiding the badge on *Continue* over a cover stays Manhwara's own.
 
-**Exact next step (handover, 2026-11-06):** everything above is committed and pushed; the owner
-saw the two points of the second look work. The next session starts **the recipes for the
-search field and the pills** (point 7; the owner's word: first), each as the list's and the
-badge's are (`kit/configurator/recipes/`, wired in `app.js`, its options in the catalogue, one
-shape at a time on its stage, checked in `configurator.test.mjs` and seen to fail first); then
-the class check (an
-unnamed `hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The
-configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) above wait for.
+**The pills and the search field configurable (2026-11-06, point 7 of the first look):**
+`kit/configurator/recipes/pills.js` — one row on the stage, the sample library's statuses as
+Manhwara's library shows them (*All* first; a swatch and a count where picked), with icons in
+place of words the list's view switch (the content icons have); what the row said under it.
+`recipes/search.js` — one field, its shape as picked, 300 wide (the app's width), the app's side
+saying how many titles have the words. The catalogue now says what goes with what: widths need
+the joined look and no icons (apart, each pill is its word's width; icon pills are 34 each), a
+count and a swatch need words, icons are built only on the joined ground (the view switch); the
+search field's content is written. `configurator.test.mjs`: the sweep over every option takes
+in both parts and now sees each element's corners, ground and edge too (the search field's pill
+shape changed only its corners: the sweep called it dead, seen failing); new checks — pills
+apart greying their widths with the reason, choosing another pill moving nothing (three looks),
+the search stage saying the typed words and its × emptying it with the focus kept. Each seen to
+fail on its own planted fault (5 of 5, a scratch script putting each file back). The chips'
+stage now holds the check that a framed part's card fills its stage (the pills had held it).
+**For the owner's look:** at the narrowest stage (320) the six joined pills of one width (609
+wide) run past the stage, the stage scrolling — the house rule's own case (as many as fit one
+line at the narrowest width, past that a menu); apart, they wrap. Left as it is, unless the
+owner wants the default content shorter.
+
+**Exact next step (2026-11-06):** the owner looks at `#pills` and `#search` on `kit.html`. Then
+the class check (an unnamed `hk-` class fails; 101 classes in `kit.css`, most a part's base
+markup rather than an option, so the catalogue needs each part's own classes as well as a list
+of the ones the kit's scripts set — the shape to settle first); then the Manhwara worktree and
+the library's rebuild report (*The configurator and the Manhwara rebuild*), which the owner's
+answers to (1) and (2) above wait for.
 
 ---
 
