@@ -133,7 +133,12 @@ templates/githooks`, and a git identity as above. The kit and its checks need No
 looks in its Windows place, elsewhere set `CHROME` to its path. No `npm install` here: the kit is
 plain ES modules and Lucide's icons are already in `icons.js`. Manhwara's `web/dist` is not in
 git: build it once in `Manhwara/web` with `npm ci` and `npm run build`, then serve it read-only
-for measuring. Run every suite once and see it green before the next step.
+for measuring. The owner's Claude Code status line (the model, its effort, the context — red
+from 200k, when a session hands over — and the folder): copy `tools/statusline.js` to
+`.claude/statusline.js` in the user's home folder and set in that folder's
+`.claude/settings.json`, keeping what is there, `"statusLine": {"type": "command", "command":
+"node <home>/.claude/statusline.js"}` with the home folder written out in forward slashes; it
+shows from the next session. Run every suite once and see it green before the next step.
 
 **Build:** green with the picture at a row's start as Manhwara measures (2026-11-05; its checks seen to fail, 13 of
 13) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
