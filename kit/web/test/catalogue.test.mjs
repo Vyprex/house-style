@@ -1,0 +1,70 @@
+// The catalogue (web/options.js) against kit.css and the kit's scripts, read as text, no browser:
+// every class kit.css styles is named by an option (in its `how`), a part (`classes`) or as set by
+// the kit's own scripts (`internal`) — a class none names is an option, a piece or a mark no project
+// can learn of, and fails; every class the catalogue names is styled in kit.css (a name left behind
+// fails); each internal class is written by the script it names and claimed by no part.
+// Usage: node kit/web/test/catalogue.test.mjs. Exit status 1 when any check fails.
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parts, valuesOf, internal } from '../options.js';
+
+const web = join(dirname(fileURLToPath(import.meta.url)), '..');
+let failures = 0;
+const ok = (good, what) => { console.log((good ? 'ok    ' : 'FAIL  ') + what); if (!good) failures++; };
+
+// The classes kit.css styles: every .name in a selector or a property, comments, strings and url()
+// left out (a data URL's ".org" is no class), and a number's ".5" too (a class starts with a letter).
+const css = readFileSync(join(web, 'kit.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '').replace(/"[^"]*"|'[^']*'/g, '');
+const styled = new Set([...css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map(m => m[1]));
+ok(styled.size > 90, `kit.css read: ${styled.size} classes (more than 90)`);
+
+// What the catalogue names, and where.
+const named = new Map();   // class → where the catalogue names it
+const name = (c, where) => { if (!named.has(c)) named.set(c, where); };
+const dotted = [];         // [class, where]: the .names in an option's how, each to be styled
+for (const p of parts) {
+    for (const c of p.classes ?? []) name(c, `${p.id}'s classes`);
+    for (const o of p.options ?? []) for (const v of valuesOf(o)) {
+        const how = v.how ?? (v.id === 'on' ? o.how : undefined);
+        if (!how) continue;
+        const where = `${p.id}: ${o.id}${o.values ? '=' + v.id : ''}`;
+        // A .name is a class; a bare hk-name is an element or a class, claimed either way; a
+        // custom property (--hk-…) is neither.
+        for (const m of how.matchAll(/(?<!\d)\.([a-zA-Z][\w-]*)/g)) { name(m[1], where); dotted.push([m[1], where]); }
+        for (const m of how.matchAll(/(?<![\w.-])(hk-[\w-]+)/g)) name(m[1], where);
+    }
+}
+for (const c of Object.keys(internal)) name(c, `internal (${internal[c]})`);
+
+// 1. Every styled class is named.
+const unnamed = [...styled].filter(c => !named.has(c)).sort();
+ok(unnamed.length === 0, `every class in kit.css is an option's, a part's or internal${unnamed.length ? ' — not named: ' + unnamed.join(', ') : ''}`);
+
+// 2. Every class the catalogue names as a class is styled.
+const listed = [...parts.flatMap(p => (p.classes ?? []).map(c => [c, `${p.id}'s classes`])),
+    ...Object.entries(internal).map(([c, s]) => [c, `internal (${s})`]), ...dotted];
+const stale = listed.filter(([c]) => !styled.has(c)).map(([c, w]) => `${c} (${w})`);
+ok(stale.length === 0, `every class the catalogue names is in kit.css${stale.length ? ' — not there: ' + stale.join(', ') : ''}`);
+
+// 3. Each internal class is written by its script, inside a string (a class list, a className), and
+//    is no part's: a project writes a part's classes, never an internal one.
+const scripts = {};
+for (const [c, file] of Object.entries(internal)) {
+    scripts[file] ??= readFileSync(join(web, file), 'utf8');
+    const inString = new RegExp(`['"\`][^'"\`\\n]*(?<![\\w-])${c}(?![\\w-])[^'"\`\\n]*['"\`]`);
+    ok(inString.test(scripts[file]), `internal ${c}: written by ${file}`);
+}
+const both = parts.flatMap(p => (p.classes ?? []).filter(c => c in internal).map(c => `${c} (${p.id})`));
+ok(both.length === 0, `no internal class is also a part's${both.length ? ' — both: ' + both.join(', ') : ''}`);
+
+// 4. A part's classes once each.
+for (const p of parts) {
+    const c = p.classes ?? [];
+    if (c.length) ok(new Set(c).size === c.length, `${p.id}: its classes once each`);
+}
+
+console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
+process.exit(failures ? 1 : 0);

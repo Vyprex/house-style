@@ -6,8 +6,14 @@
 // A part: `id` (its page, kit.html#<id>), `name`, `group`, `line` (where INTERFACE.md says it),
 // `state` — 'built', or 'agreed' with the `round` of STATUS § Next that builds it — `options`,
 // `content` (what a project fills in freely: words, how many, which), `fixed` (what no project
-// changes), and, until the part has a recipe on the configurator, `fixture`: the section of
-// web/test/fixture.html that shows it, with the headings of its cards where the section holds more.
+// changes), `classes` (the classes of its markup that no option names: what a project writes for
+// the part itself, its pieces and the marks it sets on one of them, as .primary on a button), and,
+// until the part has a recipe on the configurator, `fixture`: the section of web/test/fixture.html
+// that shows it, with the headings of its cards where the section holds more.
+//
+// `internal` below names the classes the kit's own scripts put in place, which a project never
+// writes. Every class in kit.css is an option's (in its `how`), a part's or internal; one that is
+// none fails (web/test/catalogue.test.mjs).
 //
 // An option: `id` (its key in the address), `name`, `group` (as INTERFACE.md's *What each part may
 // vary* groups them), `values` (each `{ id, name, how }`, `how` the class, attribute or custom
@@ -38,6 +44,7 @@ export const parts = [
         fixed: ['Surfaces neutral grey steps, never tinted', 'The accent marks what to act on, never a surface', 'Contrast floors: text 8:1, muted, accent and status 4.5:1, faint and outlines 3:1', 'Status colours for statuses alone'],
         fixture: { section: 'colours' } },
     { id: 'type', name: 'Type', group: 'look', state: built, line: 'The look',
+        classes: ['hk-title', 'hk-heading', 'hk-note', 'hk-faint', 'hk-figure', 'hk-figures'],
         fixed: ['The system font', 'Sizes 11 to 34 on one scale', 'Figures of one width wherever they change'],
         fixture: { section: 'type' } },
     { id: 'space', name: 'Space and radii', group: 'look', state: built, line: 'The look',
@@ -49,11 +56,13 @@ export const parts = [
         fixture: { section: 'motion' } },
     { id: 'icons', name: 'Icons and signs', group: 'look', state: built, line: 'Icons and signs',
         fixed: ['Lucide, stroke 1.8, round ends', 'One icon, one meaning, in every app', 'A sign on the open side of its words'],
+        classes: ['hk-icon'],
         fixture: { section: 'icons' } },
 
     // --- Controls ---------------------------------------------------------------------------
     { id: 'tick-boxes', name: 'Tick boxes', group: 'controls', state: built, line: 'Which control for what, 1',
         fixed: ['Only to pick rows of a list, or several of a set in one answer', 'Never for a setting'],
+        classes: ['hk-check', 'hk-tick', 'hk-some'],
         fixture: { section: 'controls', cards: ['1 · Tick boxes'] } },
     { id: 'switch', name: 'A switch', group: 'controls', state: built, line: 'Which control for what, 2',
         content: 'Its words.',
@@ -92,6 +101,7 @@ export const parts = [
     { id: 'menu', name: 'A menu', group: 'controls', state: built, line: 'Which control for what, 6',
         content: 'Its items, and the actions on a row.',
         fixed: ['Opened from a button showing the current value', 'The current item shaded, no tick', 'In a sort menu, the current sort picked again turns it round', 'Opens where there is room'],
+        classes: ['hk-menu-head', 'hk-sort-sign', 'danger'],
         options: [
             { id: 'order', name: 'A sort menu', group: 'Menu', onoff: true, default: 'off', how: 'hk-menu[order], data-first on an item' },
             { id: 'detail', name: 'A detail or a count at an item\'s end', group: 'Menu item', onoff: true, default: 'off', ...agreed('4') },
@@ -99,6 +109,7 @@ export const parts = [
         fixture: { section: 'layers', cards: ['6 · A menu, one of many', 'Actions on a row: its ⋮, or a right-click'] } },
     { id: 'button', name: 'A button with words', group: 'controls', state: built, line: 'Which control for what, 7',
         fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why'],
+        classes: ['hk-button', 'primary', 'quiet', 'danger'],
         options: [
             { id: 'small', name: 'Small', group: 'Button', onoff: true, default: 'off', ...agreed('4') },
         ],
@@ -112,6 +123,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['8 · Icon buttons, with tooltips'] } },
     { id: 'link', name: 'A link', group: 'controls', state: built, line: 'Which control for what, 9',
         fixed: ['In the accent', '↗ where it leaves the app'],
+        classes: ['hk-link'],
         fixture: { section: 'controls', cards: ['9 · Links'] } },
     { id: 'slider', name: 'A slider', group: 'controls', state: built, line: 'Which control for what, 10',
         fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow on the value\'s open side'],
@@ -123,6 +135,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['10 · A slider'] } },
     { id: 'answers', name: 'Answer lines', group: 'controls', state: built, line: 'Which control for what, 11',
         fixed: ['Full width, one height'],
+        classes: ['hk-answers', 'hk-answer'],
         options: [
             { id: 'detail', name: 'A grey line of detail', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
             { id: 'danger', name: 'One in danger red', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
@@ -132,6 +145,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['11 · Answer lines'] } },
     { id: 'field', name: 'A field', group: 'controls', state: built, line: 'Which control for what, 12',
         fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, its button greyed', 'Grey focus', 'Its caption does not take the caret'],
+        classes: ['hk-field-row', 'hk-input'],
         options: [
             { id: 'number', name: 'A number with its unit, stepped by ↑ and ↓', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
             { id: 'lines', name: 'Several lines', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
@@ -141,6 +155,7 @@ export const parts = [
     { id: 'search', name: 'The search field', group: 'controls', state: built, line: 'The parts every app has, a list of things',
         content: 'Its placeholder, saying what is searched; its width (300 in a list\'s tools); what the app does with the words.',
         fixed: ['Its × empties it and changes nothing else', 'Esc leaves it, the text kept', 'Grey focus'],
+        classes: ['hk-search-clear'],
         options: [
             { id: 'shape', name: 'Shape', group: 'Search field', default: 'field', values: [
                 { id: 'field', name: 'A field', how: 'label.hk-search' },
@@ -150,6 +165,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['A colour'] } },
     { id: 'progress', name: 'Progress and the ranked bar', group: 'controls', state: built, line: 'The parts every app has, progress',
         fixed: ['A bar with no mark at its end', 'A ranked bar has nothing behind it'],
+        classes: ['hk-progress', 'hk-rank', 'halted'],
         fixture: { section: 'controls', cards: ['Progress'] } },
     { id: 'place-picker', name: 'A place picker', group: 'controls', ...agreed('4'), line: 'What each part may vary, a place picker' },
     { id: 'stepper', name: 'A stepper', group: 'controls', ...agreed('4'), line: 'What each part may vary' },
@@ -162,9 +178,10 @@ export const parts = [
     { id: 'dialog', name: 'A dialog', group: 'layers', state: built, line: 'The parts every app has, ask first',
         content: 'Its question, one sentence of what will happen; its button naming it.',
         fixed: ['Never OK', 'A layer over it closes first'],
+        classes: ['hk-dialog', 'hk-dialog-body', 'hk-dialog-title', 'hk-dialog-actions'],
         options: [
             { id: 'close', name: 'A title with ×', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', how: '.hk-dialog.wide', ...agreed('4') },
         ],
         fixture: { section: 'layers', cards: ['A dialog, and a layer over it'] } },
     { id: 'scrollbar', name: 'The scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
@@ -182,6 +199,8 @@ export const parts = [
             'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: the count, the actions, × last',
             'An action that must ask asks inside the bar', 'In a box, the wheel moves by whole rows; nothing snaps',
         ],
+        classes: ['hk-list-title', 'hk-row', 'hk-group-title', 'hk-card-art',
+            'hk-cover', 'hk-cover-picture', 'hk-cover-title', 'hk-corner', 'hk-bottom', 'hk-selection-count', 'hk-bar-gap'],
         options: [
             { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
                 { id: 'page', name: 'On the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
@@ -243,9 +262,11 @@ export const parts = [
     { id: 'empty', name: 'An empty list', group: 'parts', state: built, line: 'The parts every app has, an empty list',
         content: 'What would be there and how it gets there; the button where the how is one action.',
         fixed: ['The heading kept', 'One centred line'],
+        classes: ['hk-empty'],
         fixture: { section: 'lists', cards: ['An empty list'] } },
     { id: 'setting', name: 'A setting and its reset arrow', group: 'parts', state: built, line: 'The parts every app has, a setting',
         fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow on the control\'s open side while off its default (before it set right, after it set left), its place kept'],
+        classes: ['hk-setting-row', 'hk-setting-label'],
         options: [
             { id: 'stacked', name: 'The label and value over the control', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
             { id: 'group-reset', name: 'A reset for a group with its own default', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
@@ -261,7 +282,8 @@ export const parts = [
     { id: 'badge', name: 'The badge', group: 'parts', state: built, line: 'What each part may vary',
         content: 'Its count, as +3, or a short word; on a thing, where it stands (a row\'s column of its own, a button); on a picture, the corner; whether it is seen (.seen), as the app knows.',
         fixed: ['22 high, its ends round, at least 30 wide; the figures of one width', 'On a thing the accent\'s tint; on a picture the accent itself, with a shadow',
-            'In a button 18 high, 11 px, the button keeping its height', 'Seen: grey, the hairline\'s colour under the faint text\'s'] },
+            'In a button 18 high, 11 px, the button keeping its height', 'Seen: grey, the hairline\'s colour under the faint text\'s'],
+        classes: ['hk-badge', 'seen'] },
     { id: 'key-editor', name: 'The key editor', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
 
@@ -280,6 +302,20 @@ export const parts = [
     { id: 'editor', name: 'The editor', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
     { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
 ];
+
+/** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */
+export const internal = {
+    'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js',
+    'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
+    'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
+    'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',
+    'hk-color-square': 'controls.js', 'hk-color-hues': 'controls.js', 'hk-color-marker': 'controls.js',
+    'hk-popover': 'layers.js', 'hk-menu-item': 'layers.js',
+    'hk-picking': 'picks.js', 'hk-bar-question': 'picks.js', 'hk-bar-ask': 'picks.js',
+    'hk-own-scroll': 'scrollbar.js', 'hk-scroll-track': 'scrollbar.js', 'hk-scroll-handle': 'scrollbar.js',
+    'hk-scroll-arrow': 'scrollbar.js', 'down': 'scrollbar.js', 'dragging': 'scrollbar.js',
+    'hk-tooltip': 'tooltip.js', 'shown': 'tooltip.js',
+};
 
 /** The part with that id, or undefined. */
 export const partOf = id => parts.find(p => p.id === id);

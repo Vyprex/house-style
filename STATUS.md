@@ -121,6 +121,7 @@ A complaint about feel is measured before it is fixed (rule 13): the wheel was r
 owner's Chrome by a small server serving `kit/` with a logger added to `kit.html`.
 
 **To run:** `node kit/web/test/theme.test.mjs`, `controls.test.mjs`, `layers.test.mjs`,
+`catalogue.test.mjs` (no browser),
 `list.test.mjs`, `configurator.test.mjs` (in `kit/web/test/`; the first four check
 `web/test/fixture.html`, the old `kit.html`), `bash tests/tooling.sh`, `node checks/align.mjs <url>`;
 `kit.html` for the owner: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. A
@@ -539,8 +540,8 @@ from kit parts, is answered by the rebuild.)
   default (with what it needs), changes what the stage shows (element places, sizes and leaf
   words, not classes; *loading* after *Load again*, *drop* at 900 wide), with no page error and
   the alignment check at 0 off; the address in and out; the side's switch, its reset arrow and
-  focus; the width reaching the container query and the keys. **Not built yet** of the concept:
-  the check that every `hk-` class in `kit.css` belongs to an option or is marked internal; the
+  focus; the width reaching the container query and the keys. **Not built yet** of the concept
+  (the class check is built, below): the
   configurator running `checks/align.mjs` over the kit.html page itself in a suite (it was 0 off
   by hand on #list, #pills, #place-picker); recipes for the other built parts (the badge, the
   pills and the search field have one).
@@ -621,12 +622,27 @@ the stage scrolling — the house rule's own case (as many as fit one line at th
 past that a menu); apart, they wrap. **Seen by the owner 2026-11-06: looks good**, the narrow
 case left as it is (c062bdc).
 
-**Exact next step (wind-down, 2026-11-06):** everything above is committed and pushed. The
-next session starts the class check (an unnamed `hk-` class fails; 101 classes in `kit.css`, most a part's base
-markup rather than an option, so the catalogue needs each part's own classes as well as a list
-of the ones the kit's scripts set — the shape to settle first); then the Manhwara worktree and
-the library's rebuild report (*The configurator and the Manhwara rebuild*), which the owner's
-answers to (1) and (2) above wait for.
+**The class check, built (2026-11-06):** `kit/web/test/catalogue.test.mjs`, static (kit.css and
+the scripts read as text, no browser). Every class `kit.css` styles — 101 `hk-` ones and 11 bare
+marks (`.primary`, `.seen`, `.away` …), comments, strings and `url()` left out — is named by an
+option's `how`, a part's new `classes` (what a project writes for the part itself: its pieces
+and the marks it sets on one, as `.primary` on a button) or the catalogue's new `internal` (29
+classes the kit's scripts put in place, each with its script). Also: every class the catalogue
+names is styled (a name left behind fails); each internal class is written, inside a string, by
+the script it names, and claimed by no part; a part's classes once each. Nine planted faults
+each caught (a scratch script putting the files back), and a comment and a `url()` seen to hold
+no class. Sorting the 72 unnamed classes found **three questions for the owner**, each now
+catalogued as it stands so the check is green: (a) `.hk-dialog.wide` is styled, yet the dialog's
+*width* option is *agreed, round 4* (its `how` now names the class; it stays greyed) — build it
+now, or leave it to round 4? (b) `.hk-button.quiet` (accent words, no ground: *Clear filters*,
+*See all*) is a button look `INTERFACE.md` does not name — name it in item 7, or not? (c)
+`.hk-faint`, `.hk-input` (a plain input outside `hk-field`) and `.hk-bottom` (a cover's corner
+holding a sign) are styled but used on neither page — keep, or remove?
+
+**Exact next step (2026-11-06):** everything above is committed and pushed. The owner's answers
+to (a)–(c) just above; then the Manhwara worktree and the library's rebuild report (*The
+configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) of batch (1)
+wait for.
 
 ---
 
