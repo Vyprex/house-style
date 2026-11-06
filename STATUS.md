@@ -40,9 +40,9 @@ as `carry/commit-key.sh`; `carry/carry_text.py` reruns safely; a lesson in `LESS
 owner's run of `carry/commit-key.sh` (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b6,
 Manhwara b6b19e7), each tree clean, all nine in sync.
 
-**Left on disk:** on the older device, Manhwara's `local/` (§ Next) and the memories of
-house-style 3, `C:\Coding` 1 and `C:\Coding\Projects` 2 files (§ Next, *Found on the older
-device*); the four projects' memory folders are empty. On the newer device the worktree
+**Left on disk:** on the older device, Manhwara's `local/` (§ Next); every house memory folder
+there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`), only the two
+outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
