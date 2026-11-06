@@ -132,6 +132,11 @@ suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen 
 own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
 planted text is matched within one line). Pushed to `main` 2026-11-06, ahead of the `H2` tag
 (the owner's word, to carry the work to another device); the tag still comes in round 7.
+**Green again on the new device (2026-11-06):** `tooling.sh` all checks pass; `theme` (13
+cases, 1715 palettes), `controls`, `layers` and `list` all passed; `kit.html` served by
+`serve.mjs` and Manhwara's `web/dist/index.html` (opened as a file) both load in headless Chrome
+with no page errors. The Android tools for kit session 2 (adb, an emulator, the phone over
+wireless adb) not checked on this device yet: Android Studio and its SDK folder are installed.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -270,8 +275,9 @@ hides or the app removes leave the picks without a `change` event.
 with columns: recommended later, when an app needs a screen reader (`hk-sort` already carries
 `role="columnheader"` and `aria-sort`).
 
-**In flight:** nothing half-done in the files. **Left on disk:** nothing a later step needs
-outside git.
+**In flight:** nothing half-done in the files. **Left on disk:** Manhwara's built
+`web/dist` (outside git; `npm ci` and `npm run build` in `Manhwara/web` make it again), which
+batch (1) measures.
 
 **Round 3, begun 2026-11-05 (35e42bc):** `kit.html` follows the round 2 rules it broke — the
 search field a pill (`.hk-pill`) and in the library's head row beside *Title*
