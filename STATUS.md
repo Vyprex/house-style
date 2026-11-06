@@ -36,10 +36,9 @@ row of CLAUDE.md fixed in Novara, justmymodig, skyblocktorei; Vocara's recording
 owner's word (2af3d3f); the debug key built and checked in four projects, its commits written
 as `carry/commit-key.sh`; `carry/carry_text.py` reruns safely; a lesson in `LESSONS.md` *Open*.
 
-**In flight:** the debug key, uncommitted in Prospera, Sonora, Ventura and Manhwara: the key
-copied, the signing block and DEVELOPMENT.md's section edited, a build of each signing with it
-(signingReport names the committed store; each APK's SHA-256 is the key's). Auto mode refuses
-a session `git add` of a keystore, so **the owner runs `bash carry/commit-key.sh`**.
+**In flight:** nothing; no file half-edited. The debug key is committed and pushed by the
+owner's run of `carry/commit-key.sh` (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b6,
+Manhwara b6b19e7), each tree clean, all nine in sync.
 
 **Left on disk:** on the older device, Manhwara's `local/` (§ Next) and the memories of
 house-style 3, `C:\Coding` 1 and `C:\Coding\Projects` 2 files (§ Next, *Found on the older
@@ -47,8 +46,7 @@ device*); the four projects' memory folders are empty. On the newer device the w
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** see that `carry/commit-key.sh` ran (four commits, pushed); then Manhwara's
-`local/` as the owner said (§ Next, *Found on the older device*: `checks/` committed, `shots/`
+**Exact next step:** Manhwara's `local/` as the owner said (§ Next, *Found on the older device*: `checks/` committed, `shots/`
 deleted, the HARs reduced with tokens and cookies stripped — never printed — the test token to
 the password manager); then the manifests read in all nine (*Documents trimmed*), `carry/`
 deleted and `bash check-shared.sh` in sync.
@@ -60,7 +58,7 @@ deleted and `bash check-shared.sh` in sync.
 3. The start-of-session check in the four carried projects: each asks once to trust its hook at
    its first session there, not yet seen.
 
-**Waiting on the owner:** `bash carry/commit-key.sh`, run from house-style.
+**Waiting on the owner:** the line for recordings (Open questions).
 
 **Open questions:** whether rule 4 itself says a needed recording is committed whole while the
 set stays small (offered to the owner; for now the carry's rule alone). The owner asked whether
@@ -288,9 +286,9 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   real check digits; Vocara's `large` files); the other search lines lifted into the shared
   hook or dropped (Sonora's name, `.exe` and italic-quote searches: no leak in a private
   repository); the published-repository lines reworded to their real reasons; the memories'
-  facts written in. **Left:** (a) the debug key — `carry/commit-key.sh`, the owner's to run,
-  commits it in Prospera, Sonora, Ventura (`app/`) and Manhwara (`android/`, on the owner's
-  word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
+  facts written in. **Left:** (a) the debug key is committed (the owner ran
+  `carry/commit-key.sh`: Prospera, Sonora, Ventura in `app/`, Manhwara in `android/` on the
+  owner's word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
   block is checked — it wants `--no-configuration-cache` on `signingReport` and the
   owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`; (c) in all nine the
   manifest read for paragraphs no longer true (*Documents trimmed*); then `carry/` goes.
