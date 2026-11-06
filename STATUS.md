@@ -7,7 +7,13 @@ where knowledge lives) is closed (§ Done). Two devices: the **older** (the one 
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06). **The newer device**, when next
 used: pull everything; its six memory files are all homed (`LESSONS.md` *Open*, or held) —
 delete them; house-style's committed `.claude/` asks there once to trust its hook; its Manhwara
-worktree (`house-kit`, pushed) stays.
+worktree (`house-kit`, pushed) stays. Then **compare its Claude Code setup** with `README.md`,
+*A new device*, written from the older device only: its `~/.claude/settings.json` against the
+block (names and values, an `env` value that is no plain flag masked), `claude plugin list`, and
+each language server run with `--version` or its launcher. What is missing there is set up as the
+section says; where the two differ, ask the owner which is right and make the block and the older
+device follow. Its `node ~/.claude/statusline.js` is measured in Git Bash only: see it show in a
+real session. Then this comparison leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -29,6 +35,8 @@ Prospera's FinTS product ID is committed in `gradle.properties` (0a9d3fb: a fres
 with it, and the build fails without it). Vocara's and skyblocktorei's `.githooks/accepted` list
 what their next update needs; the Android block has the `signingReport` line; § Next is cleared
 of the finished carry. § Next and the manifests barely shrank, as decided (no budget, not split).
+`README.md` gains *A new device*: the clones, Claude Code's user settings, its plugins and
+language servers, from what NEW_DEVICE.md (git, 4431337~1) held and this device's setup.
 
 **In flight:** nothing; no file half-edited. All nine in sync and pushed.
 
@@ -39,8 +47,9 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** the kit: build batch (2), Downloads, from its worked-out concept (§ Next,
-*The kit session*). On the newer device first the steps above.
+**Exact next step (the owner continues on the newer device):** the newer device's steps at the
+top of § Now, its Claude Code comparison included. Then the kit: build batch (2), Downloads, from
+its worked-out concept (§ Next, *The kit session*).
 
 **Waiting on the owner:** nothing.
 

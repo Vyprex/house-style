@@ -110,7 +110,57 @@ The same on every device, so a path in the prompts holds on all of them: house-s
 bootstrapped). A new device clones them there; house-style's `.githooks/accepted` lets these
 paths through its hook.
 
-`tools/statusline.js` is the Claude Code status line the projects are worked under: the model
-and its effort, the context in use (red from 200k, when rule 11 hands a session over) and the
-folder. It lives in the user's settings, not in any project, so a new device copies it to
-`~/.claude/` and names it in *statusLine* there.
+## A new device
+
+**The clones.** Each project is cloned from `https://github.com/Vyprex/<folder>.git`, its
+repository named as its folder but for `MacroManager`, from `Macro-Manager`. Git needs the
+owner's GitHub name and no-reply address, and each clone turns its hooks on once:
+`git config core.hooksPath .githooks` (`templates/githooks` in house-style). `bash
+check-shared.sh` then says whether every clone is right. What each kind of work needs beyond
+that (Node, Chrome, an SDK) is in `STATUS.md` or the project's `DEVELOPMENT.md`.
+
+**Claude Code's user settings** stay on one device and no project holds them. They shape how a
+session runs, not what it knows, so the work goes on without them; these steps make a new device
+the same:
+
+1. Sign in. `~/.claude/.credentials.json` is never copied.
+2. Copy `tools/statusline.js` to `~/.claude/`: the status line the projects are worked under, with
+   the model and its effort, the context in use (red from 200k, when rule 11 hands a session over)
+   and the folder.
+3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
+
+   ```json
+   {
+     "cleanupPeriodDays": 36500,
+     "model": "opus",
+     "effortLevel": "high",
+     "modelSettings": { "claude-sonnet-4-6": { "autoCompactWindow": 1000000 } },
+     "autoUpdatesChannel": "latest",
+     "theme": "dark",
+     "switchModelsOnFlag": true,
+     "tui": "fullscreen",
+     "env": { "CLAUDE_CODE_NATIVE_CURSOR": "1" },
+     "statusLine": { "type": "command", "command": "node ~/.claude/statusline.js" },
+     "enabledPlugins": {
+       "context7@claude-plugins-official": true,
+       "session-report@claude-plugins-official": true,
+       "jdtls-lsp@claude-plugins-official": true,
+       "pyright-lsp@claude-plugins-official": true,
+       "rust-analyzer-lsp@claude-plugins-official": true,
+       "kotlin-lsp@claude-plugins-official": false
+     }
+   }
+   ```
+
+   `cleanupPeriodDays` keeps the transcripts that measuring how sessions spend their context
+   reads; left out, Claude Code deletes old ones.
+4. Start a session: Claude Code fetches the plugins these settings turn on. `claude plugin list`
+   shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
+5. The language plugins each start a server that is installed apart, and a missing one fails
+   silently: `npm install -g pyright`; `rustup component add rust-analyzer`; Eclipse JDT.LS and
+   the Kotlin LSP unpacked under `~/.local/share/`, each started by a `.cmd` launcher in
+   `~/.local/bin` (why, in `templates/DEVELOPMENT.windows.md`).
+
+Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
+what is worth keeping from a session is in the repositories (rule 15), and skills and plugins
+turned on for the claude.ai account arrive with the sign-in.
