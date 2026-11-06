@@ -829,31 +829,59 @@ where one is running, the size, ×), no line over the first; opening moved the r
 
 ## Next
 
-**Where knowledge lives — before batch (2) (agreed in shape 2026-11-06; nothing done yet).** A
-session's memories (`~/.claude/projects/<folder>/memory/`) are kept on one device and in one
-project's folder, while the owner works on several devices. What is learnt goes to one of three
-homes: what holds for every project into the shared rules of `templates/CLAUDE.md` (carried word
-for word into every project, each change on the owner's word); what holds for one project into
-that project's own documents; only what is true of one machine (a tool's place, its hardware) into
-that device's memory. To do, each piece drafted and shown to the owner before it is written:
-1. **The rule**, in the shared rules: the three homes; and at the start of a session, where this
-   device's memory holds anything not about this machine alone, sorting it into its home comes
-   first. It names no device (rule 4: nothing identifying a machine): it triggers on what the
-   memory holds, so it fires on each device in turn and stays quiet once sorted.
-2. **This device's memories, sorted** (only house-style's folder holds any here; each move's
-   wording confirmed): *pages for the owner are HTML files, not artifacts* — rule 4 already;
-   *Manhwara leads, not copied* — house-style's own, in § Now already; *push after every commit*
-   (the owner works on several devices) — every project, so the shared rules; *plans as worked
-   concepts* and *confirm an ambiguous target before changing it* (above all one that reverses a
-   decision) — every project, so the shared rules. Then the device's memory files go.
-3. **Each other device, the next time it is used:** pull house-style and every project first (a
-   session there reads the rules it has on disk), then, in house-style, list every
-   `~/.claude/projects/*/memory/` folder on it and sort them all; the rule of (1) covers a project
-   opened before house-style.
-4. **Separately, later: spending context with care.** Measured on how sessions in the projects
-   spend their context, with each habit's cost weighed (a part of a file read can miss what
-   explains the code — rule 2; trimmed output hides what was not asked; a subagent's summary
-   loses detail; § Now is the handover by rule) before any rule is proposed.
+**Where knowledge lives — before batch (2) (thought through 2026-11-06; nothing done yet;
+three decisions wait on the owner).** Claude Code's auto memory
+(`~/.claude/projects/<folder>/memory/`) is machine-local and per folder, while the owner works on
+several devices; the only channel Claude Code documents across machines is what is committed
+(`CLAUDE.md`, `.claude/settings.json`, `.claude/rules/`). Facts from Claude Code's docs
+(code.claude.com/docs/en/memory, settings-reference, hooks), read 2026-11-06:
+`"autoMemoryEnabled": false` in a project's committed `.claude/settings.json` turns auto memory off
+on every machine (a machine's `settings.local.json` outranks it); `autoMemoryDirectory` takes only
+an absolute or `~/` path (not into a repo portably); whether a `CLAUDE.md` line overrides auto
+memory's own instructions is not documented — a rule alone is not enough, the setting is; a
+`SessionStart` hook may be committed, runs after the folder's trust is accepted once per machine,
+its stdout added as context (10,000 characters at most), under Git Bash on Windows (PowerShell
+without it); `@` imports reach outside a repo but need the same folder layout on every machine
+and an approval per project — the shared rules stay copied word for word.
+**The design (to be drafted and shown before anything is written):**
+1. **Auto memory off in every project and in house-style**, by the committed setting (Novara
+   ignores all of `.claude/`: it ignores `settings.local.json` alone instead). Nothing collects
+   on a device any more, so no rule has to catch it later; `templates/` gains the settings file,
+   `check-shared.sh` compares it, `BOOTSTRAP.md` and `MIGRATE.md` put it in place. Measured, not
+   assumed: a session started after it shows no memory section and writes no file.
+2. **The homes of what is learnt, a shared rule.** About how the work is done, for every project:
+   a candidate for the house, through the existing channel — `LESSONS.md` *Open* (the three
+   criteria, decided by the owner, lifted and carried as every lesson); in a project, an entry in
+   its § Next starting `**For the house rules:**` (as rule 14's *For the house interface:*), which
+   `COLLECT.md` then also reads (a collection reads only commits and § Done today, so feedback
+   given in a session and never committed was invisible to it). About one project: that
+   project's documents. About one machine: written generically in `DEVELOPMENT.md` (as `CHROME`),
+   never a machine's name (rule 4).
+3. **To decide: a private home.** Everything committed is published (rule 4), so knowledge worth
+   keeping across devices that is private has no home. Options: none kept (the default today); a
+   private git repository; an Obsidian vault (a folder of Markdown the app shows as linked notes —
+   synced only by git or Obsidian's paid sync, so a private repository with a viewer). None of the
+   current memories is private.
+4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
+   when something is off: the branch behind its remote (`git fetch`; quiet offline), and auto
+   memory files left on this device. It answers the other hole of several devices, a session
+   working on a stale clone. Cost: a fetch at each start, the trust dialog once per machine and
+   project; it arrives only with a pull, so the first pull on each device stays the owner's.
+5. **This device's memories** as candidates under `LESSONS.md` *Open*, each with its proposed home
+   (only house-style's folder holds any here): *pages are HTML files, not artifacts* — rule 4
+   already, drop; *Manhwara leads, not copied* — house-style's own, in § Now already, drop; *push
+   after every commit* (several devices), *plans as worked concepts*, *confirm an ambiguous target
+   before changing it* — every project; and the owner's word of 2026-11-06: **say the better way
+   unasked** — a session proposes the structural improvement it sees (the house interface came
+   only when the owner asked for it), and checks what the house already has (`LESSONS.md`,
+   `COLLECT.md`) before designing anew. Then the memory files go.
+6. **The other device, next time:** pull house-style and every project; open house-style; accept
+   the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
+   in (5); confirm auto memory is off.
+7. **Separately, later: spending context with care** — measured on how sessions in the projects
+   spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
+   rule 2; trimmed output hides what was not asked; a subagent's summary loses detail; § Now is
+   the handover by rule) before any rule is proposed.
 
 The plan to H2 and into every project, agreed in shape 2026-11-05 (one round gathered from all
 projects, Manhwara's design leading). Each round is one session or more; each ends with § Now
