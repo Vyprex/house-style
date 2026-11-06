@@ -69,8 +69,11 @@ to start.
    committed** — the owner's own knowledge and material included — so that every device
    has it and nothing the work depends on lives on one machine only. **What is committed
    is reduced to what the work uses**, whatever it is: the chapters that show a fault,
-   not the library; a minute of a recording, not the hour; a screenshot cut to the part
-   it shows — git keeps every version of every file, on every device, for good. What can
+   not the library; a screenshot cut to the part it shows — git keeps every version of
+   every file, on every device, for good. A recording the work reads is committed whole
+   while the project's needed set stays small, up to about 50 MB: it never changes, so git
+   stores it once, and a cut copy can break the readings that take it by path and timing.
+   Above that it is reduced. What can
    be downloaded or rebuilt — a dependency, a build, a model, public test data — is
    committed as its recipe (name, version, source, checksum), not itself, unless it is
    small or its source may vanish; then it is committed itself. Giving anyone access to
