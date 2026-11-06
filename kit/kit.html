@@ -8,651 +8,87 @@
 <script src="web/theme-early.js" data-app="house-kit"></script>
 <link rel="stylesheet" href="web/kit.css">
 <style>
-    /* kit.html's own frame: not part of the kit. */
-    .kp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
-    .kp-head { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
-    .kp-section { margin-top: var(--space-7); }
-    .kp-section > h2 { font-size: var(--type-title); margin-bottom: var(--space-1); }
-    .kp-section > p { margin: 0 0 var(--space-4); color: var(--text-muted); max-width: 70ch; }
-    .kp-grid { display: grid; gap: var(--space-3); }
-    .kp-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-    .kp-bare { all: unset; cursor: pointer; }
-    .kp-bare:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+    /* The configurator's own frame (kc-): not part of the kit, and never copied into a project. */
+    body { margin: 0; }
+    .kc-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--space-5); flex-wrap: wrap;
+        padding: var(--space-3) var(--space-5); background: var(--bg); border-bottom: 1px solid var(--hairline); }
+    .kc-brand { display: flex; align-items: baseline; gap: var(--space-3); margin-right: auto; }
+    .kc-brand a { color: var(--text); text-decoration: none; font-size: var(--type-heading); font-weight: var(--weight-strong); }
+    .kc-top .hk-setting-row { gap: var(--space-3); }
 
-    .kp-themes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-    .kp-theme { display: block; border-radius: var(--radius); padding: var(--space-3); background: var(--t-bg); color: var(--t-text);
-        border: 1px solid rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 2px transparent; }
-    .kp-theme[aria-checked="true"] { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; }
-    .kp-theme b { display: block; color: var(--t-accent); font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
-    .kp-theme i { display: block; height: 6px; border-radius: 3px; background: var(--t-surface); margin-top: 6px; }
-    .kp-theme i:nth-of-type(2) { width: 70%; }
-    .kp-theme span { display: inline-block; margin-top: var(--space-2); padding: 2px 10px; border-radius: var(--radius-small);
-        background: var(--t-accent); color: var(--t-on-accent); font-size: var(--type-small); font-weight: var(--weight-strong); }
+    .kc-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+    .kc-nav { position: sticky; top: var(--kc-top, 61px); max-height: calc(100vh - var(--kc-top, 61px)); overflow-y: auto;
+        padding: var(--space-4) var(--space-3) var(--space-6); border-right: 1px solid var(--hairline); box-sizing: border-box; }
+    .kc-nav h2 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em;
+        color: var(--text-faint); margin: var(--space-4) var(--space-3) var(--space-2); }
+    .kc-nav h2:first-child { margin-top: 0; }
+    .kc-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .kc-nav a { display: flex; align-items: baseline; gap: var(--space-2); padding: 6px var(--space-3); border-radius: var(--radius-small);
+        color: var(--text-muted); text-decoration: none; font-size: var(--type-secondary); }
+    .kc-nav a:hover { background: var(--hover); color: var(--text); }
+    .kc-nav a[aria-current="page"] { background: var(--surface-high); color: var(--text); }
+    .kc-nav a.kc-agreed { color: var(--text-faint); }
+    .kc-nav a small { margin-left: auto; font-size: var(--type-caption); color: var(--text-faint); white-space: nowrap; }
 
-    .kp-swatches { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-    .kp-swatch { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: var(--radius); background: var(--surface-low); }
-    .kp-swatch > span:first-child { width: 40px; height: 40px; border-radius: var(--radius-small); border: 1px solid var(--hairline-strong); flex: none; }
-    .kp-swatch code { font-size: var(--type-small); color: var(--text-muted); }
-    .kp-swatch .ok { color: var(--good); } .kp-swatch .short { color: var(--danger); }
+    .kc-main { padding: var(--space-5) var(--space-5) var(--space-7); min-width: 0; }
+    .kc-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+    .kc-state { font-size: var(--type-secondary); color: var(--text-muted); }
+    .kc-line { margin: var(--space-1) 0 var(--space-4); color: var(--text-faint); font-size: var(--type-secondary); }
+    .kc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-5); align-items: start; }
+    @media (width < 1100px) { .kc-layout { grid-template-columns: minmax(0, 1fr); } }
 
-    .kp-type > div { display: grid; grid-template-columns: 150px 1fr; align-items: baseline; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
-    .kp-type code, .kp-measure code { font-size: var(--type-small); color: var(--text-faint); }
-    .kp-count { display: inline-block; padding: 2px 8px; border-radius: var(--radius-small); background: var(--surface); }
+    /* The stage: the part at the width the handle gives it. */
+    .kc-stage-wrap { min-width: 0; }
+    .kc-stage-bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); color: var(--text-muted); font-size: var(--type-secondary); }
+    .kc-stage-row { display: flex; align-items: stretch; }
+    .kc-stage { flex: none; max-width: calc(100% - 16px); border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--bg); overflow: hidden; box-sizing: border-box; }
+    .kc-stage iframe { display: block; width: 100%; border: 0; min-height: 120px; }
+    .kc-handle { flex: none; width: 16px; cursor: ew-resize; display: grid; place-items: center; touch-action: none; border-radius: var(--radius-small); }
+    .kc-handle::before { content: ""; width: 4px; height: 40px; border-radius: 2px; background: var(--hairline-strong); }
+    .kc-handle:hover::before, .kc-handle:focus-visible::before { background: var(--text-muted); }
+    .kc-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .kc-dragging iframe { pointer-events: none; }
+    .kc-unbuilt { padding: var(--space-6) var(--space-5); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); color: var(--text-muted); text-align: center; }
 
-    .kp-measure { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end; }
-    .kp-measure > div { display: grid; justify-items: center; gap: var(--space-2); }
-    .kp-space { background: var(--accent); height: 24px; border-radius: 2px; }
-    .kp-radius { width: 72px; height: 72px; background: var(--surface-high); border: 1px solid var(--hairline-strong); }
+    /* The options, the content and what is fixed. */
+    .kc-side { display: grid; gap: var(--space-5); align-content: start; }
+    .kc-side h2 { font-size: var(--type-heading); font-weight: var(--weight-strong); margin: 0 0 var(--space-2); }
+    .kc-side h3 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); margin: var(--space-4) 0 var(--space-2); }
+    .kc-side h2 + h3 { margin-top: 0; }
+    .kc-side p, .kc-side ul { margin: 0; color: var(--text-muted); font-size: var(--type-secondary); }
+    .kc-side ul { padding-left: 1.1em; display: grid; gap: var(--space-1); }
+    .kc-option { display: grid; gap: var(--space-1); padding: var(--space-2) 0; }
+    .kc-option-name { font-size: var(--type-secondary); }
+    .kc-values { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+    .kc-value { font-size: var(--type-small); padding: 2px 8px; border-radius: var(--radius-small); background: var(--surface-low); color: var(--text-muted); }
+    .kc-value.kc-default { color: var(--text); background: var(--surface-high); }
+    .kc-value.kc-agreed { color: var(--text-faint); background: none; border: 1px dashed var(--hairline-strong); }
+    .kc-how { font-size: var(--type-small); color: var(--text-faint); }
+    .kc-how code, .kc-side code { font-size: var(--type-small); }
+    .kc-off { opacity: .5; }
 
-    .kp-motion-track { position: relative; height: 48px; border-radius: var(--radius); background: var(--surface-low); margin-top: var(--space-3); max-width: 520px; }
-    .kp-motion-dot { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: var(--radius-small); background: var(--accent);
-        transition: left var(--motion-slow) var(--ease); }
-    .kp-motion-track.end .kp-motion-dot { left: calc(100% - 40px); }
-    .kp-pick { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline); }
-    .kp-pick button { border: 0; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 10px; }
-    .kp-pick button[aria-checked="true"] { background: var(--surface-high); color: var(--text); }
-
-    .kp-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-3); }
-    .kp-control { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
-    .kp-control > h3 { font-size: var(--type-secondary); font-weight: var(--weight-strong); color: var(--text-muted); }
-    .kp-control > .hk-note { margin: 0; }
-    .kp-said { margin: var(--space-3) 0 0; min-height: 1.45em; }
-
-    .kp-icons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .kp-layer-row { display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-2) 0 var(--space-3);
-        border-radius: var(--radius); background: var(--surface); }
-    .kp-layer-row:hover { background: var(--surface-high); }
-    .kp-row-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-    .kp-panel { display: grid; gap: var(--space-3); }
-    .kp-scroll { height: 220px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-    .kp-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
-
-    .kp-ab { margin-bottom: var(--space-4); }
-    .kp-chapters { --hk-columns: 20px minmax(0, 1fr) 96px; }
-    .kp-lists { display: grid; gap: var(--space-5); }
-    .kp-lists > .kp-control { max-width: 420px; }
-    /* The head row and eight whole rows: scrolled to its end, the top row still starts cleanly. */
-    .kp-list-box { height: calc(40px + 8 * 44px); }
-    /* The tick box 28 before the cover, as Manhwara's library (New chapters keeps the kit's 20). */
-    .kp-lib { --hk-columns: 20px minmax(0, 1fr) 64px 120px 88px; --hk-columns-narrow: 20px minmax(0, 1fr) 64px 120px; --hk-column-gap: 24px; --hk-tick-to-picture: 28px; }
-    /* As cards or covers, the head row holds the pick-all, the title with the search, and the sort menu. */
-    .kp-lib:has(> #lib-rows:is(.hk-card-list, .hk-cover-grid)) { --hk-columns: 20px minmax(0, 1fr) auto; --hk-columns-narrow: 20px minmax(0, 1fr) auto; }
-    .kp-status { display: inline-flex; align-items: center; white-space: nowrap; }
-    .kp-card-end { width: 120px; }
-    .kp-updates { --hk-columns: 20px minmax(0, 1fr) 88px; }
-    .kp-plain { --hk-columns: minmax(0, 1fr) 88px; --hk-list-bg: var(--surface-low); }
-    .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
-
-    .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
-    .kp-icons > div > span { display: grid; }
-    .kp-icons b { color: var(--text); font-weight: var(--weight-regular); font-size: var(--type-secondary); }
-    .kp-icons code { font-size: var(--type-caption); color: var(--text-faint); }
+    .kc-markup { margin-top: var(--space-5); }
+    .kc-markup summary { cursor: pointer; color: var(--text-muted); }
+    .kc-markup pre { max-height: 420px; overflow: auto; margin: var(--space-2) 0 0; padding: var(--space-3); border-radius: var(--radius); background: var(--surface-low);
+        font-size: var(--type-small); white-space: pre-wrap; word-break: break-all; }
 </style>
 </head>
 <body>
-<main class="kp">
-    <div class="kp-head"><h1 class="hk-title">The house kit</h1><span class="hk-secondary">web, desktop form · draft of H2</span></div>
-    <p class="hk-secondary" style="margin:0">Every part of <code>kit/web/</code>, live. The page is painted in the theme chosen below.</p>
-
-    <section class="kp-section" id="themes">
-        <h2>Themes</h2>
-        <p>The eight shipped presets: a name, a background and an accent each. Every other colour is derived.</p>
-        <div class="kp-grid kp-themes" role="radiogroup" aria-label="Theme" id="themes-list"></div>
-    </section>
-
-    <section class="kp-section" id="colours">
-        <h2>Colours</h2>
-        <p>The tokens of the theme chosen, each with its contrast against the background and the floor it must clear.</p>
-        <div class="kp-grid kp-swatches" id="swatches"></div>
-    </section>
-
-    <section class="kp-section" id="type">
-        <h2>Type</h2>
-        <p>The system font: Segoe UI Variable on Windows. Weights 400, 600 and 700; a screen's title 650, as Manhwara's.</p>
-        <div class="kp-type">
-            <div><code>figure · 34 / 700</code><span class="hk-figure">1,250</span></div>
-            <div><code>large · 26 / 700</code><span style="font: var(--weight-title) var(--type-large)/1.2 var(--font-display)">Choose a folder</span></div>
-            <div><code>title · 26 / 650</code><span class="hk-title">Library</span></div>
-            <div><code>heading · 16 / 600</code><span class="hk-heading">Reading</span></div>
-            <div><code>body · 14 / 400</code><span>Delete 5 chapters</span></div>
-            <div><code>secondary · 13 / 400</code><span class="hk-secondary">Chapter 56 · 3 h ago</span></div>
-            <div><code>small · 12 / 400</code><span class="hk-note">Waiting for the connection</span></div>
-            <div><code>caption · 11 / 600</code><span style="font-size:var(--type-caption);font-weight:var(--weight-strong)">+12</span></div>
-            <div><code>figures of one width</code><span class="kp-row" style="align-items: baseline"><span class="kp-count hk-figures" id="count-tab">0</span><span class="hk-note">with <code>.hk-figures</code></span>
-                <span class="kp-count" id="count-plain">0</span><span class="hk-note">without: the box shifts</span></span></div>
-        </div>
-    </section>
-
-    <section class="kp-section" id="space">
-        <h2>Space and radii</h2>
-        <p>Every gap and padding is one of seven steps. Large cards are rounded 18, controls 12, small parts 8.</p>
-        <div class="kp-measure" id="spaces"></div>
-        <div class="kp-measure" style="margin-top: var(--space-5)">
-            <div><span class="kp-radius" style="border-radius: var(--radius-large)"></span><code>large 18</code></div>
-            <div><span class="kp-radius" style="border-radius: var(--radius)"></span><code>control 12</code></div>
-            <div><span class="kp-radius" style="border-radius: var(--radius-small)"></span><code>small 8</code></div>
-        </div>
-    </section>
-
-    <section class="kp-section" id="motion">
-        <h2>Motion</h2>
-        <p>One setting, Off / Fast / Normal / Slow, scales every movement. Off stops them all.</p>
-        <div class="kp-pick" role="radiogroup" aria-label="Animations" id="motion-levels"></div>
-        <button class="kp-bare kp-motion-track" id="motion-track" aria-label="Move"><span class="kp-motion-dot"></span></button>
-    </section>
-
-    <section class="kp-section" id="controls">
-        <h2>Controls</h2>
-        <p>Numbered as in INTERFACE.md, <i>Which control for what</i>. Every one is live; the line under each says what it just did.</p>
-        <div class="kp-controls">
-            <div class="kp-control"><h3>1 · Tick boxes</h3>
-                <div class="kp-row">
-                    <button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                    <button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                    <button class="hk-check" role="checkbox" aria-checked="mixed" aria-label="Pick all"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                    <span class="hk-note">off · on · some</span>
-                </div></div>
-            <div class="kp-control"><h3>2 · A switch</h3>
-                <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span>
-                    <hk-reset for="s-caught"></hk-reset><hk-switch id="s-caught" label="Only series I'm caught up on" default="off" checked data-say></hk-switch></div></div>
-            <div class="kp-control"><h3>3 · A row of pills</h3>
-                <div class="hk-setting-row"><span class="hk-setting-label">Reader</span>
-                    <hk-reset for="s-day"></hk-reset><hk-segmented id="s-day" value="auto" default="auto" data-say><button data-value="day">Day</button><button data-value="night">Night</button><button data-value="auto">Auto</button></hk-segmented></div>
-                <div class="kp-row" style="margin-top: var(--space-3)"><hk-segmented class="hk-own-widths" value="all" data-say><button data-value="all">All</button><button data-value="reading">Reading</button><button data-value="planning">Plan to read</button><button data-value="paused">On hold</button><button data-value="completed">Completed</button><button data-value="dropped">Dropped</button></hk-segmented></div>
-                <p class="hk-note">One width, the longest's; or each its own word's (<code>hk-own-widths</code>), as many as fit a line. The chosen one grey. Or each apart, with no ground under the row (<code>hk-apart</code>), as the library's below.</p></div>
-            <div class="kp-control"><h3>4 · A cycle button</h3>
-                <div class="hk-setting-row"><span class="hk-setting-label">Push to talk</span>
-                    <hk-reset for="s-key"></hk-reset><hk-cycle id="s-key" modes="Hold|Toggle" value="Hold" default="Hold" label="Push to talk" data-say></hk-cycle></div>
-                <div class="hk-setting-row"><span class="hk-setting-label">Settings shown</span>
-                    <hk-cycle modes="Simple|Expert" value="Simple" data-say></hk-cycle></div>
-                <p class="hk-note">The second has no default worth returning to, so no arrow.</p></div>
-            <div class="kp-control"><h3>5 · Chips</h3>
-                <div class="hk-setting-row" style="align-items: start"><hk-chips id="s-notify" default="reading" data-say style="flex: 1"><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button>
-                    <button data-value="paused">Paused</button><button data-value="completed" aria-pressed="true">Completed</button><button data-value="dropped">Dropped</button></hk-chips>
-                    <hk-reset for="s-notify"></hk-reset></div>
-                <p class="hk-note">Notify for these statuses; the default is Reading alone.</p></div>
-            <div class="kp-control"><h3>7 · Buttons with words</h3>
-                <div class="kp-row"><button class="hk-button primary">Download 5 chapters</button><button class="hk-button">Mark read</button>
-                    <button class="hk-button quiet">See all</button><button class="hk-button danger"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
-                    <button class="hk-button" aria-disabled="true" data-tip="Nothing is picked">Move</button></div>
-                <p class="hk-note">One filled accent button on a screen. The greyed one says why under the pointer.</p></div>
-            <div class="kp-control"><h3>8 · Icon buttons, with tooltips</h3>
-                <div class="kp-row"><button class="hk-icon-button" aria-label="Edit"><svg class="hk-icon" data-icon="edit"></svg></button>
-                    <button class="hk-icon-button" aria-label="Download"><svg class="hk-icon" data-icon="download"></svg></button>
-                    <button class="hk-icon-button" aria-label="Filter" aria-pressed="true"><svg class="hk-icon" data-icon="filter"></svg></button>
-                    <button class="hk-icon-button danger" aria-label="Delete"><svg class="hk-icon" data-icon="delete"></svg></button>
-                    <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button>
-                    <button class="hk-icon-button" aria-label="Sync" aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg></button></div></div>
-            <div class="kp-control"><h3>9 · Links</h3>
-                <div class="kp-row"><a class="hk-link" href="#controls">Settings › Accounts</a><a class="hk-link" href="https://lucide.dev" target="_blank" rel="noopener">lucide.dev<svg class="hk-icon" data-icon="leaves-app"></svg></a></div></div>
-            <div class="kp-control"><h3>10 · A slider</h3>
-                <hk-slider min="50" max="200" step="10" value="120" default="100" unit="%" label="Text size" data-say></hk-slider>
-                <p class="hk-note">Click the value to type one: 137 stays 137, 900 becomes 200. The arrow before the value resets to 100%.</p></div>
-            <div class="kp-control"><h3>11 · Answer lines</h3>
-                <div class="hk-answers" role="radiogroup" id="answers">
-                    <button class="hk-answer" role="radio" aria-checked="true">Keep the one on this device<span class="hk-note">read to 56</span></button>
-                    <button class="hk-answer" role="radio" aria-checked="false">Keep the one on AniList<span class="hk-note">read to 61</span></button>
-                </div></div>
-            <div class="kp-control"><h3>12 · A field</h3>
-                <hk-field id="folder-field" default="Midnight Blue"><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"><hk-reset for="folder-field"></hk-reset><button class="hk-button" data-confirm>Rename</button></div></hk-field>
-                <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
-            <div class="kp-control"><h3>The search field</h3>
-                <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
-                <label class="hk-search hk-pill" style="margin-top: var(--space-3)"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
-                <p class="hk-note">A field's shape or a pill's (<code>hk-pill</code>), one behaviour: its × empties it; Esc leaves it, the text kept.</p></div>
-            <div class="kp-control"><h3>Progress</h3>
-                <div class="kp-row" style="flex-wrap:nowrap"><span class="hk-progress"><span style="--value:.42"></span></span><span class="hk-secondary hk-figures">42%</span></div>
-                <div class="kp-row" style="flex-wrap:nowrap; margin-top: var(--space-3)"><span class="hk-progress halted"><span style="--value:.7"></span></span><span class="hk-note" style="color:var(--warn)">Stopped: the disk is full</span></div>
-                <div class="kp-row" style="margin-top: var(--space-3)"><hk-ring value="0.65"></hk-ring><hk-ring value="0.3" halted></hk-ring><span class="hk-rank" style="--value:.5; width: 120px"></span><span class="hk-note">ring · halted · ranked bar</span></div></div>
-            <div class="kp-control"><h3>A colour</h3>
-                <div class="hk-setting-row" style="align-items: start"><hk-color id="s-accent" label="Accent" value="#6e9be8" default="#6e9be8" data-say style="flex: 1"></hk-color><hk-reset for="s-accent"></hk-reset></div>
-                <p class="hk-note">Drag in the square: the arrow brings back the shipped accent.</p></div>
-        </div>
-        <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
-    </section>
-
-    <section class="kp-section" id="layers">
-        <h2>Menus, panels and dialogs</h2>
-        <p>One stack over the screen. Esc, Back, a click outside or Cancel closes the topmost alone, and focus returns to what opened it. Each opens where there is room.</p>
-        <div class="kp-controls">
-            <div class="kp-control"><h3>6 · A menu, one of many</h3>
-                <div class="hk-setting-row"><span class="hk-setting-label">Sort</span>
-                    <button class="hk-button" data-menu="m-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
-                <hk-menu id="m-sort" label="Sort" value="added" data-say>
-                    <button data-value="added">Recently added</button><button data-value="title">Title</button>
-                    <button data-value="read">Last read</button><button data-value="unread">Unread chapters</button></hk-menu>
-                <p class="hk-note">The button shows the value and keeps the width of the longest.</p></div>
-            <div class="kp-control"><h3>Actions on a row: its ⋮, or a right-click</h3>
-                <div class="kp-layer-row" tabindex="0" data-context-menu="m-row"><span class="kp-row-text"><span>Solo Leveling</span><span class="hk-note">Chapter 56 · 3 h ago</span></span>
-                    <button class="hk-icon-button small" aria-label="More actions" data-menu="m-row"><svg class="hk-icon" data-icon="more"></svg></button></div>
-                <hk-menu id="m-row" label="Solo Leveling">
-                    <button data-act="Edit"><svg class="hk-icon" data-icon="edit"></svg>Edit</button>
-                    <button data-act="Download"><svg class="hk-icon" data-icon="download"></svg>Download</button>
-                    <button data-act="Mark read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button>
-                    <hr><button class="danger" data-dialog="d-delete"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters…</button></hk-menu>
-                <p class="hk-note">The same menu both ways. Delete asks first: Undo cannot reach files.</p></div>
-            <div class="kp-control"><h3>A panel</h3>
-                <div class="kp-row"><button class="hk-button" data-menu="p-filter"><svg class="hk-icon" data-icon="filter"></svg>Filters<svg class="hk-icon" data-icon="opens-here"></svg></button></div>
-                <hk-popover id="p-filter" label="Filters" data-say>
-                    <div class="kp-panel"><span class="hk-heading">Status</span>
-                        <hk-chips><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button></hk-chips></div></hk-popover>
-                <p class="hk-note">Holds anything, applying at once; a press inside it leaves it open.</p></div>
-            <div class="kp-control"><h3>A dialog, and a layer over it</h3>
-                <div class="kp-row"><button class="hk-button" data-dialog="d-rename">Rename…</button></div>
-                <p class="hk-note">Its folder menu opens over it: Esc closes the menu first, then the dialog.</p></div>
-        </div>
-        <dialog class="hk-dialog" id="d-rename" aria-labelledby="d-rename-title" data-say>
-            <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-rename-title">Rename the series</h3>
-                <hk-field id="rename-field"><label>Name</label><div class="hk-field-row"><input value="Solo Leveling" autofocus></div></hk-field>
-                <div class="hk-setting-row"><span class="hk-setting-label">Folder</span>
-                    <button class="hk-button" data-menu="m-folder"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
-                <hk-menu id="m-folder" label="Folder" value="manhwa" data-say>
-                    <button data-value="manhwa">Manhwa</button><button data-value="manga">Manga</button><button data-value="webtoon">Webtoon</button></hk-menu>
-                <div class="hk-dialog-actions"><button class="hk-button" data-close>Cancel</button><button class="hk-button primary" id="rename-do">Rename</button></div></div>
-        </dialog>
-        <dialog class="hk-dialog" id="d-delete" aria-labelledby="d-delete-title" data-say>
-            <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-delete-title">Delete 5 chapters of Solo Leveling?</h3>
-                <p>Their files leave this device; Undo cannot bring them back.</p>
-                <div class="hk-dialog-actions"><button class="hk-button" data-close autofocus>Cancel</button><button class="hk-button danger primary" id="delete-do">Delete 5 chapters</button></div></div>
-        </dialog>
-        <p class="kp-said hk-note" id="layer-said" aria-live="polite">&nbsp;</p>
-    </section>
-
-    <section class="kp-section" id="scrolling">
-        <h2>The scrollbar</h2>
-        <p>Drawn over the edge of what scrolls, so nothing moves sideways when it comes or goes; this page's own is the same. Drag the handle, press the track, or hold an arrow.</p>
-        <div class="kp-controls">
-            <div class="kp-control"><h3>A box that scrolls</h3>
-                <div class="hk-scroll kp-scroll"><div class="hk-scroll-area" id="scroll-area"></div><hk-scrollbar></hk-scrollbar></div></div>
-            <div class="kp-control"><h3>Nothing to scroll</h3>
-                <div class="hk-scroll kp-scroll"><div class="hk-scroll-area" id="scroll-short"><div class="kp-line">Chapter 1</div><div class="kp-line">Chapter 2</div></div><hk-scrollbar></hk-scrollbar></div>
-                <p class="hk-note">No bar at all.</p></div>
-        </div>
-    </section>
-
-    <section class="kp-section" id="lists">
-        <h2>A list of things</h2>
-        <p>The heading, its status pills beside it — one status at a time, each with its count of the rows the search leaves; the search in the head row beside the first name; the head row lower than a row, a column's name sorting the list by it (a second click turns it round); rows of one height, a line between two rows. A row's tick box shows on hover, and on every row once one is ticked:
-            Shift-click does to the run what the last click did (ticks after a tick, unticks after an untick), a drag over the boxes picks a run (or gives one back),
-            Ctrl+A picks every row shown, Esc none. The selection bar, floating at the window's foot, acts on them.</p>
-        <p>Two kinds: a list on the page, scrolled with it (the library), has rounded rows, its hover a surface;
-            a list in a scrolling box of its own (a series' chapters) stands on a ground of its own, its rows square from edge to edge;
-            a turn of the wheel moves it by whole rows, gliding, so from a row's edge it ends on one (the bar may leave it between two rows). A row is 64 px high on the page, 44 in a box, unless the list says otherwise.</p>
-        <p>The library has three views, from the switch at its heading's end, as Manhwara's: rows, their columns 24 apart, Updated dropping out where the list is narrower than 1000 px;
-            cards, each with its cover blurred behind it, an accent edge when picked; a grid of covers, the tick box on the cover, a ring when picked. Over cards and covers a menu sorts the list, and picking its current order again turns it round.</p>
-        <div class="kp-lists">
-            <div class="kp-list">
-                <div class="hk-list-top hk-one-line">
-                    <div class="hk-list-title"><h3 class="hk-title">Library</h3></div>
-                    <hk-segmented id="lib-status" class="hk-apart" value="all" aria-label="Show">
-                        <button data-value="all">All<span class="hk-count"></span></button>
-                        <button data-value="reading" style="--hk-swatch: #5b9be6"><span class="hk-swatch"></span>Reading<span class="hk-count"></span></button>
-                        <button data-value="planning" style="--hk-swatch: #9a8cf0"><span class="hk-swatch"></span>Plan to read<span class="hk-count"></span></button>
-                        <button data-value="paused" style="--hk-swatch: #dba24a"><span class="hk-swatch"></span>On hold<span class="hk-count"></span></button>
-                        <button data-value="completed" style="--hk-swatch: #5bb585"><span class="hk-swatch"></span>Completed<span class="hk-count"></span></button>
-                        <button data-value="dropped" style="--hk-swatch: #df6d66"><span class="hk-swatch"></span>Dropped<span class="hk-count"></span></button>
-                    </hk-segmented>
-                    <hk-segmented id="lib-view" class="hk-icons hk-end" value="rows" aria-label="View">
-                        <button data-value="rows" aria-label="As rows"><svg class="hk-icon" data-icon="view-rows"></svg></button>
-                        <button data-value="cards" aria-label="As cards"><svg class="hk-icon" data-icon="view-cards"></svg></button>
-                        <button data-value="covers" aria-label="As covers"><svg class="hk-icon" data-icon="view-covers"></svg></button>
-                    </hk-segmented>
-                </div>
-                    <hk-picks id="lib" main class="kp-lib">
-                        <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="hk-end hk-drop kp-column" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
-                            <button class="hk-sort-menu" data-menu="lib-sort" hidden><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button></div>
-                        <div id="lib-rows"></div>
-                        <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
-                            <button class="hk-button quiet" id="lib-empty-clear">Clear filters</button></div>
-                    </hk-picks>
-                <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
-                    <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-                    <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
-                <hk-menu id="lib-sort" label="Sort" value="updated" order="descending">
-                    <button data-value="title">Title</button><button data-value="chapter" data-first="descending">Read</button>
-                    <button data-value="status">Status</button><button data-value="updated" data-first="descending">Updated</button></hk-menu>
-                <p class="kp-said hk-note" id="list-said" aria-live="polite">&nbsp;</p>
-            </div>
-            <div class="kp-list" id="loading">
-                <div class="hk-list-top hk-one-line"><div class="hk-list-title"><h3 class="hk-title">Popular this week</h3></div>
-                    <span class="hk-end kp-row"><button class="hk-button" id="load-anew">Load from nothing</button><button class="hk-button" id="load-again">Ask again</button></span></div>
-                <div class="hk-cover-grid" id="popular"></div>
-                <p class="hk-note">While a list loads, a placeholder stands in each place it will fill, so nothing below moves when it comes; while a query runs again, the covers it last showed stay, faint.</p>
-            </div>
-            <div class="kp-list">
-                <div class="hk-list-top"><div class="hk-list-title"><h3 class="hk-title">Chapters</h3><span class="hk-list-count" id="chapters-count"></span></div></div>
-                <div class="hk-scroll kp-list-box"><div class="hk-scroll-area">
-                    <hk-picks id="chapters" class="kp-chapters">
-                        <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every chapter" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <span>Chapter</span><span class="hk-end">Released</span></div>
-                        <div id="chapter-rows"></div>
-                    </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
-                <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-                    <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
-            </div>
-            <div class="kp-list">
-                <div class="hk-list-top"><div class="hk-list-title"><h3 class="hk-title">New chapters</h3></div></div>
-                <hk-picks id="updates" class="kp-updates">
-                    <section class="hk-group" data-pick-group aria-labelledby="up-new-heading">
-                        <div class="hk-group-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every new chapter" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <div class="hk-group-title"><h4 class="hk-heading" id="up-new-heading">New</h4><span class="hk-note" id="up-new-facts"></span></div></div>
-                        <div id="up-new"></div>
-                    </section>
-                    <section class="hk-group" data-pick-group aria-labelledby="up-seen-heading">
-                        <div class="hk-group-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every seen chapter" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <div class="hk-group-title"><h4 class="hk-heading" id="up-seen-heading">Seen</h4><span class="hk-note" id="up-seen-facts"></span></div>
-                            <button class="hk-button quiet" id="up-clear">Clear</button></div>
-                        <div id="up-seen"></div>
-                    </section>
-                </hk-picks>
-                <hk-selection-bar for="updates" id="bar-updates" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" id="up-read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
-                <p class="hk-note">In groups, each with its own pick-all in its heading line; Shift, a drag and Ctrl+A run over the whole list, one bar acts on them all. Mark read moves the picked to Seen; a group with nothing to pick has its box greyed.</p>
-            </div>
-            <div class="kp-control" id="pictures"><h3>A letter at a row's start</h3>
-                <div class="hk-list kp-plain" id="pic-letters"><div class="hk-list-head"><span>Payee</span><span class="hk-end">Amount</span></div></div>
-                <p class="hk-note">Where a thing has no picture of its own, its first letter in a circle, as Prospera's entries. A cover, as Manhwara's library and New chapters, is in those lists above.</p></div>
-            <div class="kp-control"><h3>An empty list</h3>
-                <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
-                <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
-                    <div class="hk-empty"><p>Nothing downloading: chapters you download wait here.</p></div></div>
-                <p class="hk-note">The heading and the head row stay; one centred line says what would be here and how it gets here, with a button where that is one action.</p></div>
-        </div>
-    </section>
-
-    <section class="kp-section" id="icons">
-        <h2>Icons</h2>
-        <p>Lucide, stroke 1.8, one meaning each. The name is the meaning; the small line is Lucide's own name.</p>
-        <div class="kp-grid kp-icons" id="icon-list"></div>
-    </section>
-</main>
+<header class="kc-top">
+    <div class="kc-brand"><a href="#">The house kit</a><span class="hk-secondary">web · draft of H2 · every part and what a project may pick</span></div>
+    <div class="hk-setting-row"><span class="hk-setting-label">Theme</span>
+        <button class="hk-button" data-menu="kc-theme"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+        <hk-menu id="kc-theme" label="Theme"></hk-menu></div>
+    <div class="hk-setting-row"><span class="hk-setting-label">Animations</span>
+        <hk-segmented id="kc-motion" value="normal" aria-label="Animations"></hk-segmented></div>
+    <div class="hk-setting-row"><span class="hk-setting-label">Form</span>
+        <hk-segmented id="kc-form" value="desktop" aria-label="Form"><button data-value="desktop">Desktop</button><button data-value="android" aria-disabled="true" data-tip="The Android form comes with kit session 2">Android</button></hk-segmented></div>
+</header>
+<div class="kc-body">
+    <nav class="kc-nav" aria-label="Parts" id="kc-nav"></nav>
+    <main class="kc-main" id="kc-page"></main>
+</div>
 <hk-scrollbar page></hk-scrollbar>
-
-<script type="module">
-    import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, setMotion } from './web/theme.js';
-    import { iconNames, iconSvg, lucideNames } from './web/icons.js';
-    import './web/controls.js';
-    import './web/tooltip.js';
-    import { closeDialog } from './web/layers.js';
-    import './web/scrollbar.js';
-    import './web/picks.js';
-
-    // Icons named in the markup by meaning.
-    for (const s of document.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);
-    for (const s of document.querySelectorAll('svg.hk-tick')) s.outerHTML = iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"');
-    for (const s of document.querySelectorAll('svg.hk-some')) s.outerHTML = iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"');
-
-    // What each live control just said.
-    const said = document.getElementById('said');
-    for (const type of ['change', 'confirm', 'leave']) document.addEventListener(type, e => {
-        if (e.target.closest?.('[data-say], hk-field')) said.textContent = `${e.target.localName} said ${type}: ${JSON.stringify(e.detail?.value)}`;
-    });
-    // Markup-only parts: the page sets their state, as a framework would.
-    for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
-    // The layers: what each did, on its own line.
-    const layerSaid = document.getElementById('layer-said');
-    for (const type of ['change', 'leave']) document.addEventListener(type, e => {
-        if (e.target.closest?.('#layers') && e.target.matches('hk-menu, hk-popover, dialog')) layerSaid.textContent = `${e.target.id} said ${type}: ${JSON.stringify(e.detail?.value)}`;
-    });
-    for (const b of document.querySelectorAll('#m-row [data-act]')) b.addEventListener('click', () => { layerSaid.textContent = `${b.dataset.act}: Solo Leveling`; });
-    document.getElementById('delete-do').onclick = () => { closeDialog(document.getElementById('d-delete')); layerSaid.textContent = 'Deleted 5 chapters of Solo Leveling'; };
-    const rename = document.getElementById('rename-field');
-    rename.check = v => (v.trim() ? '' : 'A series needs a name');
-    const doRename = () => { if (!rename.validate(true)) return; closeDialog(document.getElementById('d-rename')); layerSaid.textContent = `Renamed to ${rename.value}`; };
-    document.getElementById('rename-do').onclick = doRename;
-    rename.addEventListener('confirm', doRename);
-    document.getElementById('scroll-area').innerHTML = Array.from({ length: 40 }, (_, i) => `<div class="kp-line">Chapter ${i + 1}</div>`).join('');
-
-    // The list: the page writes its rows, filters and sorts them, as an app would; picks.js does the picking.
-    const statusNames = { reading: 'Reading', planning: 'Plan to read', paused: 'On hold', completed: 'Completed', dropped: 'Dropped' };
-    const titles = ['The Lantern Keeper', 'Ash and Ivory', 'North of the Tide', 'A Crown of Moths', 'Second Bell', 'The Quiet Forge',
-        'Glass Harbour', 'Under the Ninth Moon', 'Paper Wolves', 'The Last Cartographer', 'Salt Road', 'Hollow Choir',
-        'Iron Orchard', 'Seven Locks', 'The Copper Heir', 'Winter Ledger', 'Starfall Inn', 'The Long Errand',
-        'Bramble Court', 'A Debt of Ravens', 'Low Country', 'The Weaver’s Gate', 'Cinder Path', 'Moonwell'];
-    const statuses = Object.keys(statusNames);
-    const swatches = Object.fromEntries([...document.querySelectorAll('#lib-status button[data-value]')].map(b => [b.dataset.value, b.style.getPropertyValue('--hk-swatch')]));
-    let series = titles.map((title, i) => ({ id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1, fresh: i % 4 === 0 ? 1 + i % 3 : 0 }));
-    const libRows = document.getElementById('lib-rows');
-    const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);
-    // Covers drawn here, so the page needs nothing from outside: a sky in two hues, a moon, a hill.
-    const coverOf = title => {
-        const n = [...title].reduce((sum, c) => sum + c.charCodeAt(0), 0), h = (n * 47) % 360, h2 = (h + 40) % 360;
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 50"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">`
-            + `<stop offset="0" stop-color="hsl(${h} 45% 40%)"/><stop offset="1" stop-color="hsl(${h2} 50% 16%)"/></linearGradient></defs>`
-            + `<rect width="36" height="50" fill="url(#g)"/><circle cx="${8 + (n * 7) % 20}" cy="${12 + n % 6}" r="5" fill="hsl(${h} 70% 85%)" opacity=".85"/>`
-            + `<path d="M0 38 Q12 ${28 + n % 8} 22 36 T36 33 V50 H0Z" fill="hsl(${h2} 35% 9%)" opacity=".85"/></svg>`;
-        return 'data:image/svg+xml,' + encodeURIComponent(svg);
-    };
-    const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
-    const statusOf = s => `<span class="kp-status hk-secondary"><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
-    // The same series in each of the list's three views, as Manhwara's library: rows, cards, covers.
-    const views = {
-        rows: s => `<div class="hk-row" data-pick="${s.id}" data-status="${s.status}">${tickBox('Pick ' + s.title)}
-            <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span></span></span>
-            <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary hk-drop">${ago(s.hoursAgo)}</span></div>`,
-        cards: s => `<div class="hk-card" data-pick="${s.id}" data-status="${s.status}"><span class="hk-card-art" style="--hk-art: url('${coverOf(s.title)}')"></span>${tickBox('Pick ' + s.title)}
-            <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span></span></span>
-            <span class="kp-card-end">${statusOf(s)}</span></div>`,
-        covers: s => `<div class="hk-cover-card" data-pick="${s.id}" data-status="${s.status}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(s.title)}" alt=""></span>${tickBox('Pick ' + s.title)}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
-            <span class="hk-cover-title">${s.title}</span>${statusOf(s)}</div>`,
-    };
-    const libView = document.getElementById('lib-view');
-    try { const v = localStorage.getItem('house-kit.library.view'); if (v in views) libView.value = v; } catch { /* storage unavailable: the view lasts this visit */ }
-    function writeRows() {
-        const view = libView.value, picked = lib.value;
-        libRows.className = { rows: '', cards: 'hk-card-list', covers: 'hk-cover-grid' }[view];
-        libRows.innerHTML = series.map(views[view]).join('');
-        for (const c of lib.querySelectorAll('.hk-list-head .kp-column')) c.hidden = view !== 'rows';
-        lib.querySelector('.hk-sort-menu').hidden = view === 'rows';
-        lib.value = picked;
-    }
-    const lib = document.getElementById('lib'), libSearch = document.getElementById('lib-search'), libStatus = document.getElementById('lib-status');
-    const libSort = document.getElementById('lib-sort');
-    const listSaid = document.getElementById('list-said');
-    // Each column's own order (its hk-sort's `first`); turned round when it says the other.
-    const sorts = { updated: (a, b) => a.hoursAgo - b.hoursAgo, title: (a, b) => a.title.localeCompare(b.title), chapter: (a, b) => b.read - a.read,
-        status: (a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.title.localeCompare(b.title) };
-    // One order, shown by the column names over the rows and by the sort menu over cards and covers.
-    let sortBy = { value: 'updated', order: 'descending' };
-    const firstOf = v => (v === 'updated' || v === 'chapter' ? 'descending' : 'ascending');
-    function showRows() {
-        const words = libSearch.value.trim().toLowerCase(), wanted = libStatus.value;
-        const turned = sortBy.order === firstOf(sortBy.value) ? 1 : -1;
-        const order = [...series].sort((a, b) => turned * sorts[sortBy.value](a, b));
-        // Each pill counts the rows of its status that the search leaves; All counts them all.
-        const matching = new Set(series.filter(s => s.title.toLowerCase().includes(words)).map(s => s.id));
-        for (const s of order) {
-            const row = libRows.querySelector(`[data-pick="${s.id}"]`);
-            libRows.append(row);
-            row.hidden = !(matching.has(s.id) && (wanted === 'all' || s.status === wanted));
-        }
-        for (const b of libStatus.querySelectorAll('button[data-value]')) {
-            const v = b.dataset.value;
-            b.querySelector('.hk-count').textContent = series.filter(s => matching.has(s.id) && (v === 'all' || s.status === v)).length;
-        }
-        document.getElementById('lib-empty').hidden = lib.keys.length > 0;
-    }
-    const clearFilters = () => { libSearch.value = ''; libStatus.value = 'all'; showRows(); };
-    libSearch.addEventListener('input', showRows);
-    libStatus.addEventListener('change', showRows);
-    const sorted = e => {
-        // Said by a name or the menu; with nothing said, the order a script set on the names.
-        const by = lib.querySelector('hk-sort:not([aria-sort="none"])');
-        sortBy = e.detail?.value ? { value: e.detail.value, order: e.detail.order } : by ? { value: by.value, order: by.order } : sortBy;
-        for (const h of lib.querySelectorAll('hk-sort')) h.order = h.value === sortBy.value ? sortBy.order : 'none';
-        libSort.value = sortBy.value; libSort.order = sortBy.order;
-        showRows();
-    };
-    lib.addEventListener('sort', sorted);
-    libSort.addEventListener('sort', sorted);
-    libView.addEventListener('change', () => {
-        try { localStorage.setItem('house-kit.library.view', libView.value); } catch { /* the view lasts this visit */ }
-        writeRows(); showRows();
-    });
-    document.getElementById('lib-empty-clear').addEventListener('click', clearFilters);
-    // What the list itself says: the search field in its head row says change too.
-    lib.addEventListener('change', e => { if (e.target === lib) listSaid.textContent = `lib said change: ${e.detail.value.length} picked`; });
-    for (const b of document.querySelectorAll('#bar-foot [data-act]')) b.addEventListener('click', () => {
-        const n = lib.value.length;
-        listSaid.textContent = `${b.dataset.act}: ${n} series`;
-    });
-    // Delete asks inside the bar; only its answer acts.
-    document.getElementById('bar-foot').addEventListener('confirm', e => {
-        const picked = lib.value, n = picked.length;
-        series = series.filter(s => !picked.includes(s.id));
-        for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove();
-        showRows();
-        listSaid.textContent = `Deleted: ${n} series (said confirm: ${JSON.stringify(e.detail.value)})`;
-    });
-    writeRows(); showRows();
-
-    // The list in a box: a series' chapters. One list is picked from at a time, as on a screen.
-    const chapters = document.getElementById('chapters'), chapterRows = document.getElementById('chapter-rows');
-    const chapterNames = ['The Bell Tower', 'Low Tide', 'What the River Kept', 'A Door in the Hill', 'Ashes', 'The Cartographer’s Daughter',
-        'Second Winter', 'Lanterns', 'The Long Way Round', 'Home Again'];
-    const chapterCount = 40;
-    chapterRows.innerHTML = Array.from({ length: chapterCount }, (_, i) => `<div class="hk-row" data-pick="c${i + 1}">${tickBox('Pick chapter ' + (i + 1))}
-        <span class="hk-row-text"><span>Chapter ${i + 1}</span><span class="hk-note">${chapterNames[i % chapterNames.length]}</span></span>
-        <span class="hk-end hk-secondary">${ago((chapterCount - i) * 30)}</span></div>`).join('');
-    document.getElementById('chapters-count').textContent = String(chapterCount);
-    lib.addEventListener('change', () => { if (lib.value.length) chapters.value = []; });
-    chapters.addEventListener('change', e => { if (e.detail.value.length) lib.value = []; listSaid.textContent = `chapters said change: ${e.detail.value.length} picked`; });
-    for (const b of document.querySelectorAll('#bar-chapters [data-act-chapters]')) b.addEventListener('click', () => {
-        const n = chapters.value.length;
-        listSaid.textContent = `${b.dataset.actChapters}: ${n} ${n === 1 ? 'chapter' : 'chapters'}`;
-    });
-    document.getElementById('bar-chapters').addEventListener('confirm', () => {
-        const n = chapters.value.length;
-        listSaid.textContent = `Deleted: ${n} ${n === 1 ? 'chapter' : 'chapters'}`;
-        chapters.value = [];
-    });
-
-    // A list in groups: New and Seen, as Manhwara's New chapters.
-    const updates = document.getElementById('updates');
-    let news = ['Second Bell', 'North of the Tide', 'Ash and Ivory', 'The Quiet Forge', 'A Crown of Moths'].map((title, i) => ({ id: 'u' + (i + 1), title, from: 40 + i * 7, n: 1 + (i * 2) % 4, hoursAgo: 1 + i * 3, seen: false }));
-    news = news.concat(['The Lantern Keeper', 'Salt and Silver', 'Glass Harbour', 'The Ninth Gate'].map((title, i) => ({ id: 'u' + (i + 6), title, from: 12 + i * 9, n: 1 + i % 2, hoursAgo: 26 + i * 11, seen: true })));
-    const chaptersLabel = u => (u.n === 1 ? `Chapter ${u.from}` : `Chapters ${u.from}–${u.from + u.n - 1}`);
-    function writeUpdates() {
-        for (const [seen, id, empty] of [[false, 'up-new', 'Nothing new: chapters come here as the sites release them.'], [true, 'up-seen', 'Nothing seen since the list was last cleared.']]) {
-            const rows = news.filter(u => u.seen === seen);
-            document.getElementById(id).innerHTML = rows.length === 0 ? `<div class="hk-empty"><p>${empty}</p></div>`
-                : rows.map(u => `<div class="hk-row" data-pick="${u.id}">${tickBox('Pick ' + u.title)}
-                    <span class="hk-row-main"><img class="hk-picture" src="${coverOf(u.title)}" alt=""><span class="hk-row-text"><span>${u.title}</span><span class="hk-secondary">${chaptersLabel(u)}</span></span></span>
-                    <span class="hk-end hk-secondary">${ago(u.hoursAgo)}</span></div>`).join('');
-        }
-        const fresh = news.filter(u => !u.seen), old = news.filter(u => u.seen);
-        document.getElementById('up-new-facts').textContent = fresh.length ? `${fresh.reduce((s, u) => s + u.n, 0)} chapters in ${fresh.length} series` : '';
-        document.getElementById('up-seen-facts').textContent = old.length ? `${old.length} since the list was last cleared` : '';
-        const clear = document.getElementById('up-clear');
-        clear.setAttribute('aria-disabled', String(old.length === 0));
-        if (old.length === 0) clear.dataset.tip = 'Nothing to clear'; else delete clear.dataset.tip;
-    }
-    document.getElementById('up-read').addEventListener('click', () => {
-        const picked = new Set(updates.value);
-        for (const u of news) if (picked.has(u.id)) u.seen = true;
-        writeUpdates();
-        listSaid.textContent = `Marked read: ${picked.size} series`;
-    });
-    document.getElementById('up-clear').addEventListener('click', () => {
-        if (document.getElementById('up-clear').getAttribute('aria-disabled') === 'true') return;
-        news = news.filter(u => !u.seen);
-        writeUpdates();
-    });
-    writeUpdates();
-
-    // While loading, as Manhwara's home: placeholders until the list comes; asked again, the old list faint until the new one replaces it.
-    const popular = document.getElementById('popular');
-    const loadMs = 1200;
-    let popularOrder = titles.slice(0, 6), loads = 0;
-    const showPopular = () => { popular.innerHTML = popularOrder.map(t => `<div class="hk-cover-card"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(t)}" alt=""></span></div>
-        <span class="hk-cover-title">${t}</span><span class="hk-note">${12 + (t.length * 7) % 40}k readers</span></div>`).join(''); popular.removeAttribute('aria-busy'); };
-    const load = fresh => {
-        const n = ++loads;
-        if (fresh) popular.innerHTML = `<div class="hk-cover-card hk-waiting" aria-hidden="true"><div class="hk-cover"><span class="hk-cover-picture"></span></div>
-            <span class="hk-cover-title">&nbsp;</span><span class="hk-note">&nbsp;</span></div>`.repeat(popularOrder.length);
-        popular.setAttribute('aria-busy', 'true');
-        // A late answer never paints over a newer one.
-        setTimeout(() => { if (n !== loads) return; popularOrder = titles.slice(loads % 3 * 6, loads % 3 * 6 + 6); showPopular(); }, loadMs);
-    };
-    document.getElementById('load-anew').addEventListener('click', () => load(true));
-    document.getElementById('load-again').addEventListener('click', () => load(false));
-    load(true);
-
-    // A letter in a circle, where a thing has no picture of its own (Prospera's entries).
-    document.getElementById('pic-letters').insertAdjacentHTML('beforeend', [['Northside Grocers', '−42.18'], ['City Transit', '−2.90'], ['Wages', '2,400.00'], ['Harbour Rent', '−860.00']]
-        .map(([name, amount]) => `<div class="hk-row"><span class="hk-row-main"><span class="hk-picture hk-letter" aria-hidden="true"><span>${name[0].toUpperCase()}</span></span><span class="hk-row-text"><span>${name}</span></span></span><span class="hk-end hk-figures">${amount}</span></div>`).join(''));
-
-    const folder = document.getElementById('folder-field');
-    folder.check = v => (!v.trim() ? 'A preset needs a name' : v.length > 24 ? `${v.length} letters: at most 24` : '');
-    folder.validate(false);
-
-    const store = themeStore('house-kit');
-    let themes = store.load();
-
-    const tokens = [
-        ['--bg', 'background', null], ['--surface-low', 'surface low', null], ['--surface', 'surface', null],
-        ['--surface-high', 'surface high', null], ['--surface-variant', 'surface variant', null],
-        ['--text', 'text', floors.text], ['--text-muted', 'muted text', floors.muted], ['--text-faint', 'faint text', floors.faint],
-        ['--outline', 'outline', floors.outline], ['--accent', 'accent', floors.accent], ['--on-accent', 'on the accent', 4.5],
-        ['--good', 'good', floors.status], ['--warn', 'a fault or a wait', floors.status], ['--danger', 'destroys', floors.status],
-    ];
-
-    function render() {
-        const p = paletteOf(chosenPreset(themes).background, chosenPreset(themes).accent);
-        const list = document.getElementById('themes-list');
-        list.innerHTML = '';
-        for (const preset of themes.presets) {
-            const t = paletteOf(preset.background, preset.accent);
-            const b = document.createElement('button');
-            b.className = 'kp-bare kp-theme';
-            b.role = 'radio';
-            b.setAttribute('aria-checked', String(preset.id === themes.chosen));
-            for (const k of ['bg', 'text', 'accent', 'on-accent', 'surface']) b.style.setProperty('--t-' + k, t['--' + k]);
-            b.innerHTML = `<b></b><i></i><i></i><span>Read</span>`;
-            b.querySelector('b').textContent = preset.name;
-            b.onclick = () => { themes = choose(themes, preset.id); store.save(themes); render(); };
-            list.append(b);
-        }
-        const bg = parseHex(p['--bg']);
-        document.getElementById('swatches').innerHTML = tokens.map(([k, label, floor]) => {
-            const against = k === '--on-accent' ? parseHex(p['--accent']) : bg;
-            const c = contrast(parseHex(p[k]), against);
-            const line = floor == null ? '' : `<br><code class="${c >= floor ? 'ok' : 'short'}">${c.toFixed(1)}:1 · floor ${floor}:1</code>`;
-            return `<div class="kp-swatch"><span style="background:${p[k]}"></span><span>${label}<br><code>${k} ${p[k]}</code>${line}</span></div>`;
-        }).join('');
-    }
-
-    document.getElementById('spaces').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
-        `<div><span class="kp-space" style="width: var(--space-${n})"></span><code>${getComputedStyle(document.documentElement).getPropertyValue('--space-' + n).trim()}</code></div>`).join('');
-
-    let motion = 'normal';
-    function renderMotion() {
-        document.getElementById('motion-levels').innerHTML = '';
-        for (const m of motionLevels) {
-            const b = document.createElement('button');
-            b.role = 'radio'; b.textContent = m.label; b.setAttribute('aria-checked', String(m.id === motion));
-            b.onclick = () => { motion = m.id; setMotion(motion); renderMotion(); };
-            document.getElementById('motion-levels').append(b);
-        }
-    }
-    document.getElementById('motion-track').onclick = e => e.currentTarget.classList.toggle('end');
-
-    document.getElementById('icon-list').innerHTML = iconNames.map(n => `<div>${iconSvg(n)}<span><b>${n}</b><code>${lucideNames[n]}</code></span></div>`).join('');
-
-    let n = 0;
-    setInterval(() => { n = (n * 7 + 13) % 1200; for (const id of ['count-tab', 'count-plain']) document.getElementById(id).textContent = n.toLocaleString('en'); }, 700);
-
-    store.save(themes);
-    render();
-    renderMotion();
-</script>
+<script type="module" src="configurator/app.js"></script>
 </body>
 </html>

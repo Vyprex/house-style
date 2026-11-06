@@ -1,5 +1,5 @@
-// The layer stack and the scrollbar on kit.html, in headless Chrome: Esc, Back, a click outside and
-// Cancel close the topmost layer alone; focus returns to what opened it; a press that closes a
+// The layer stack and the scrollbar on the checks' page (fixture.html), in headless Chrome: Esc,
+// Back, a click outside and Cancel close the topmost layer alone; focus returns to what opened it; a press that closes a
 // layer presses nothing beneath; a menu or panel opens where there is room; the scrollbar.
 // Usage: node kit/web/test/layers.test.mjs. Exit status 1 when any check fails.
 
@@ -15,7 +15,7 @@ const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), 
 await wait(500);
 // With the browser's scrollbars, so one taking room is seen.
 const p = await launch({ width: 1400, height: 900, scrollbars: true });
-await p.open(`http://localhost:${port}/kit.html`, 1000);
+await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };

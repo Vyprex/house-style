@@ -1,4 +1,4 @@
-// The web kit's controls on kit.html, in headless Chrome: what each says, that nothing resizes or
+// The web kit's controls on the checks' page (fixture.html), in headless Chrome: what each says, that nothing resizes or
 // moves when it is used, the reset arrows, and the alignment check over the whole page.
 // Usage: node kit/web/test/controls.test.mjs. Exit status 1 when any check fails.
 
@@ -13,7 +13,7 @@ const port = 5300 + Math.floor(Math.random() * 400);
 const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
 await wait(500);
 const p = await launch();
-await p.open(`http://localhost:${port}/kit.html`, 1000);
+await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };

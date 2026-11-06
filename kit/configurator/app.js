@@ -1,0 +1,243 @@
+// The configurator (kit.html): each part of the kit on a page of its own, built from the catalogue
+// (web/options.js) — the part live on a stage at the width its handle gives it, every option the
+// house allows beside it, what a project fills in freely, what is fixed, and the markup shown.
+//
+// The state is in the address, kit.html#<part>?<option>=<value>&w=<stage width>, so what is on
+// screen can be sent and the checks can open it. A part with a recipe (configurator/recipes/<id>.js)
+// is drawn by configurator/stage.html from that state; a part without one yet frames its section
+// of the checks' page (web/test/fixture.html?only=…) as it is, marked not yet configurable.
+
+import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, setMotion } from '../web/theme.js';
+import { iconSvg } from '../web/icons.js';
+import '../web/controls.js';
+import '../web/tooltip.js';
+import '../web/layers.js';
+import '../web/scrollbar.js';
+import { groups, parts, partOf, valuesOf, isBuilt, whyNot } from '../web/options.js';
+
+/** The parts with a recipe, drawn from the catalogue's options. */
+export const configurable = new Set([]);
+
+const nav = document.getElementById('kc-nav');
+const page = document.getElementById('kc-page');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fillIcons = root => { for (const s of root.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`); };
+
+// --- The state in the address -----------------------------------------------------------------
+
+/** { part, picked: each option's value (its default unless the address names another), w }. */
+function readAddress() {
+    const [id, query = ''] = decodeURIComponent(location.hash.slice(1)).split('?');
+    const part = partOf(id) ?? parts[0];
+    const q = new URLSearchParams(query);
+    const picked = {};
+    for (const o of part.options ?? []) {
+        const v = q.get(o.id);
+        picked[o.id] = valuesOf(o).some(x => x.id === v && isBuilt(o, x)) ? v : o.default;
+    }
+    const w = Number(q.get('w')) || null;
+    return { part, picked, w };
+}
+
+/** The address of a state: only what differs from the defaults is named. */
+function addressOf({ part, picked, w }) {
+    const q = new URLSearchParams();
+    for (const o of part.options ?? []) if (picked[o.id] !== o.default) q.set(o.id, picked[o.id]);
+    if (w) q.set('w', w);
+    const s = q.toString();
+    return '#' + part.id + (s ? '?' + s : '');
+}
+
+// --- The top bar: what the app's user sets ----------------------------------------------------
+
+const store = themeStore('house-kit');
+let themes = store.load();
+let motion = 'normal';
+const themeMenu = document.getElementById('kc-theme');
+const motionPick = document.getElementById('kc-motion');
+
+function showThemes() {
+    themeMenu.innerHTML = themes.presets.map(p => `<button data-value="${esc(p.id)}">${esc(p.name)}</button>`).join('');
+    themeMenu.setAttribute('value', themes.chosen);
+    themeMenu.sync?.();
+}
+/** Paints the stage as the page: the chosen theme and the animations. */
+function paintStage() {
+    const root = stageFrame()?.contentDocument?.documentElement;
+    if (!root) return;
+    const p = chosenPreset(themes);
+    paint(paletteOf(p.background, p.accent), root);
+    setMotion(motion, [], root);
+}
+themeMenu.addEventListener('change', e => { themes = choose(themes, e.detail.value); store.save(themes); paintStage(); });
+// A theme chosen on the stage (the Themes part) reaches the page through the browser's storage.
+addEventListener('storage', e => {
+    if (e.key !== 'house-kit.theme') return;
+    themes = store.load();
+    const p = chosenPreset(themes);
+    paint(paletteOf(p.background, p.accent));
+    showThemes();
+});
+motionPick.innerHTML = motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('');
+motionPick.sync();
+motionPick.addEventListener('change', e => { motion = e.detail.value; setMotion(motion); paintStage(); });
+
+// The side navigation sits under the top bar, whatever its height.
+const top = document.querySelector('.kc-top');
+new ResizeObserver(() => document.documentElement.style.setProperty('--kc-top', top.offsetHeight + 'px')).observe(top);
+
+// --- The side navigation, in INTERFACE.md's order ---------------------------------------------
+
+nav.innerHTML = groups.map(g => `<h2>${esc(g.name)}</h2><ul>${parts.filter(p => p.group === g.id).map(p => p.state === 'built'
+    ? `<li><a href="#${p.id}">${esc(p.name)}</a></li>`
+    : `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>round ${esc(p.round.split(',')[0])}</small></a></li>`).join('')}</ul>`).join('');
+
+// --- A part's page ----------------------------------------------------------------------------
+
+let state = readAddress();
+let shownPart = null;
+
+const stageFrame = () => page.querySelector('.kc-stage iframe');
+
+/** Where the stage's page is: the part's recipe, or its section of the checks' page. */
+function stageUrl({ part, picked }) {
+    if (configurable.has(part.id)) {
+        const q = new URLSearchParams({ part: part.id, ...picked });
+        return 'configurator/stage.html?' + q;
+    }
+    const q = new URLSearchParams({ only: part.fixture.section });
+    for (const c of part.fixture.cards ?? []) q.append('card', c);
+    return 'web/test/fixture.html?' + q;
+}
+
+function stateLine(part) {
+    if (part.state !== 'built') return `Agreed, not built yet — round ${esc(part.round)}`;
+    return configurable.has(part.id) ? 'Built' : 'Built · not yet configurable: the stage shows the checks\' page as it is';
+}
+
+/** One option: its name, its values (the default marked, the agreed ones dashed), how it is switched on. */
+function optionHtml(o, picked) {
+    const why = whyNot(o, picked);
+    const current = valuesOf(o).find(v => v.id === picked[o.id]);
+    const values = valuesOf(o).map(v => {
+        const cls = !isBuilt(o, v) ? 'kc-agreed' : v.id === picked[o.id] ? 'kc-default' : '';
+        const tip = !isBuilt(o, v) ? ` data-tip="Agreed, not built yet: round ${esc(v.state ? v.round : o.round)}"` : '';
+        return `<span class="kc-value ${cls}"${tip}>${esc(v.name)}</span>`;
+    }).join('');
+    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.`
+        : current?.how ? `<code>${esc(current.how)}</code>` : '';
+    return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
+        <div class="kc-values">${values}</div>${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
+}
+
+function sideHtml(part, picked) {
+    const options = part.options ?? [];
+    const byGroup = [...new Set(options.map(o => o.group))].map(g =>
+        `<h3>${esc(g)}</h3>${options.filter(o => o.group === g).map(o => optionHtml(o, picked)).join('')}`).join('');
+    const later = part.state === 'built' ? '' : `Written when round ${esc(part.round)} builds it.`;
+    const legend = configurable.has(part.id) ? '' : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
+    return `<section><h2>Options</h2>${byGroup ? legend + byGroup : `<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
+        <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
+        <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>`;
+}
+
+function renderPart() {
+    const { part, picked } = state;
+    shownPart = part;
+    const stage = part.state === 'built'
+        ? `<div class="kc-stage-bar"><span id="kc-width"></span><button class="hk-button quiet" id="kc-full">Full width</button></div>
+           <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
+           <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
+           <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
+           <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
+        : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
+    page.innerHTML = `<div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
+        <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>
+        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><aside class="kc-side">${sideHtml(part, picked)}</aside></div>`;
+    fillIcons(page);
+    for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });
+    if (part.state !== 'built') return;
+
+    const frame = stageFrame();
+    frame.addEventListener('load', () => {
+        paintStage();
+        const doc = frame.contentDocument;
+        // The stage as tall as what it holds.
+        const content = doc.querySelector('.kp, #stage') ?? doc.body;
+        new ResizeObserver(() => { frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'; }).observe(content);
+        showMarkup();
+    });
+    frame.src = stageUrl(state);
+    wireWidth();
+    document.getElementById('kc-copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(document.getElementById('kc-code').textContent); document.getElementById('kc-copied').textContent = 'Copied'; }
+        catch { document.getElementById('kc-copied').textContent = 'The browser kept the clipboard closed: select the markup and copy it'; }
+    };
+}
+
+/** The markup of exactly what the stage shows: the recipe's, or the framed section without what it hides. */
+function showMarkup() {
+    const doc = stageFrame()?.contentDocument;
+    const code = document.getElementById('kc-code');
+    if (!doc || !code) return;
+    const shown = doc.getElementById('stage') ?? doc.getElementById(shownPart.fixture?.section);
+    if (!shown) { code.textContent = ''; return; }
+    const copy = shown.cloneNode(true);
+    for (const h of copy.querySelectorAll('[hidden]')) h.remove();
+    code.textContent = (copy.id === 'stage' ? copy.innerHTML : copy.outerHTML).trim();
+}
+
+// --- The stage's width ------------------------------------------------------------------------
+
+const narrowest = 320;
+let watchingWidth = null;
+function wireWidth() {
+    const row = page.querySelector('.kc-stage-row'), stage = page.querySelector('.kc-stage'), handle = page.querySelector('.kc-handle');
+    const label = document.getElementById('kc-width');
+    const room = () => row.clientWidth - handle.offsetWidth;
+    const apply = () => {
+        const w = state.w ? Math.min(Math.max(state.w, narrowest), room()) : room();
+        stage.style.width = w + 'px';
+        handle.setAttribute('aria-valuenow', String(w));
+        handle.setAttribute('aria-valuemin', String(narrowest));
+        handle.setAttribute('aria-valuemax', String(room()));
+        label.textContent = `${w} px wide${state.w ? '' : ' · the full width'}`;
+    };
+    const set = (w, keep) => {
+        state.w = w >= room() ? null : Math.max(narrowest, Math.round(w));
+        apply();
+        if (keep) history.replaceState(null, '', addressOf(state));
+    };
+    handle.onpointerdown = e => {
+        handle.setPointerCapture(e.pointerId);
+        document.body.classList.add('kc-dragging');
+        const left = stage.getBoundingClientRect().left;
+        handle.onpointermove = m => set(m.clientX - left - handle.offsetWidth / 2, false);
+        handle.onpointerup = handle.onpointercancel = () => {
+            handle.onpointermove = handle.onpointerup = handle.onpointercancel = null;
+            document.body.classList.remove('kc-dragging');
+            history.replaceState(null, '', addressOf(state));
+        };
+    };
+    handle.onkeydown = e => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        set((state.w ?? room()) + step * (e.shiftKey ? 100 : 10), true);
+    };
+    document.getElementById('kc-full').onclick = () => set(Infinity, true);
+    watchingWidth?.disconnect();
+    watchingWidth = new ResizeObserver(apply);
+    watchingWidth.observe(row);
+}
+
+// --- Going between states ---------------------------------------------------------------------
+
+addEventListener('hashchange', () => {
+    state = readAddress();
+    renderPart();
+});
+
+showThemes();
+renderPart();

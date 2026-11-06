@@ -1,4 +1,4 @@
-// A list of things on kit.html, in headless Chrome: its rows and tick boxes, picking several (a
+// A list of things on the checks' page (fixture.html), in headless Chrome: its rows and tick boxes, picking several (a
 // click, Shift, a drag, Ctrl+A, Esc), the selection bar, the search field and filters, the scrolling
 // box and the empty list.
 // Usage: node kit/web/test/list.test.mjs. Exit status 1 when any check fails.
@@ -14,7 +14,7 @@ const port = 5300 + Math.floor(Math.random() * 400);
 const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
 await wait(500);
 const p = await launch({ width: 1400, height: 1000 });
-await p.open(`http://localhost:${port}/kit.html`, 1000);
+await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };

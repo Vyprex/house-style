@@ -1,0 +1,290 @@
+// The kit's catalogue: every part in INTERFACE.md's order, and the freedom each leaves a project.
+// A project reads it to learn what it may pick; kit.html (the configurator) builds its pages and
+// controls from it; the checks hold the kit to it (an option that changes nothing, or a class in
+// kit.css that no option names, fails).
+//
+// A part: `id` (its page, kit.html#<id>), `name`, `group`, `line` (where INTERFACE.md says it),
+// `state` — 'built', or 'agreed' with the `round` of STATUS § Next that builds it — `options`,
+// `content` (what a project fills in freely: words, how many, which), `fixed` (what no project
+// changes), and, until the part has a recipe on the configurator, `fixture`: the section of
+// web/test/fixture.html that shows it, with the headings of its cards where the section holds more.
+//
+// An option: `id` (its key in the address), `name`, `group` (as INTERFACE.md's *What each part may
+// vary* groups them), `values` (each `{ id, name, how }`, `how` the class, attribute or custom
+// property that switches it on) or `onoff: true` with its own `how`, `default`, `state` and `round`
+// as a part's (on the option or on one value), `needs` (`{ option: [values] }`: shown only with
+// those) and `why` (the house's reason when it is not shown).
+
+export const groups = [
+    { id: 'look', name: 'The look' },
+    { id: 'controls', name: 'Controls' },
+    { id: 'layers', name: 'Menus, panels and dialogs' },
+    { id: 'parts', name: 'The parts every app has' },
+    { id: 'rail', name: 'The rail and moving around' },
+    { id: 'screens', name: 'Screen patterns' },
+];
+
+const built = 'built';
+const agreed = round => ({ state: 'agreed', round });
+
+export const parts = [
+    // --- The look ---------------------------------------------------------------------------
+    { id: 'themes', name: 'Themes', group: 'look', state: built, line: 'The look',
+        content: 'The presets the owner keeps: any number, each a name, a background and an accent.',
+        fixed: ['Eight shipped presets, Midnight Blue first', 'Every other colour derived from the two', 'Restore the shipped presets', 'Painted before the first frame'],
+        fixture: { section: 'themes' } },
+    { id: 'colours', name: 'Colours', group: 'look', state: built, line: 'The look',
+        fixed: ['Surfaces neutral grey steps, never tinted', 'The accent marks what to act on, never a surface', 'Contrast floors: text 8:1, muted, accent and status 4.5:1, faint and outlines 3:1', 'Status colours for statuses alone'],
+        fixture: { section: 'colours' } },
+    { id: 'type', name: 'Type', group: 'look', state: built, line: 'The look',
+        fixed: ['The system font', 'Sizes 11 to 34 on one scale', 'Figures of one width wherever they change'],
+        fixture: { section: 'type' } },
+    { id: 'space', name: 'Space and radii', group: 'look', state: built, line: 'The look',
+        fixed: ['Seven steps of space, 4 to 48', 'Large cards 18, controls 12, small parts 8'],
+        fixture: { section: 'space' } },
+    { id: 'motion', name: 'Motion', group: 'look', state: built, line: 'The look',
+        content: 'A switch for each kind of movement the app has.',
+        fixed: ['One setting, Off · Fast · Normal · Slow', 'Off overrides every switch'],
+        fixture: { section: 'motion' } },
+    { id: 'icons', name: 'Icons and signs', group: 'look', state: built, line: 'Icons and signs',
+        fixed: ['Lucide, stroke 1.8, round ends', 'One icon, one meaning, in every app', 'A sign on the open side of its words'],
+        fixture: { section: 'icons' } },
+
+    // --- Controls ---------------------------------------------------------------------------
+    { id: 'tick-boxes', name: 'Tick boxes', group: 'controls', state: built, line: 'Which control for what, 1',
+        fixed: ['Only to pick rows of a list, or several of a set in one answer', 'Never for a setting'],
+        fixture: { section: 'controls', cards: ['1 · Tick boxes'] } },
+    { id: 'switch', name: 'A switch', group: 'controls', state: built, line: 'Which control for what, 2',
+        content: 'Its words.',
+        fixed: ['Applies at once', 'Its words toggle it, never the space around them', 'The reset arrow before it while off its default'],
+        fixture: { section: 'controls', cards: ['2 · A switch'] } },
+    { id: 'pills', name: 'A row of pills', group: 'controls', state: built, line: 'Which control for what, 3',
+        content: 'The choices and their words, as many as fit one line at the narrowest width.',
+        fixed: ['The chosen pill grey unless the project says why the accent', 'Nothing moves when another is chosen'],
+        options: [
+            { id: 'look', name: 'Look', group: 'Pills', default: 'joined', values: [
+                { id: 'joined', name: 'Joined on one ground', how: 'hk-segmented' },
+                { id: 'apart', name: 'Apart, only the chosen with a ground', how: 'hk-segmented.hk-apart' }] },
+            { id: 'widths', name: 'Widths', group: 'Pills', default: 'one', values: [
+                { id: 'one', name: 'One width, the longest\'s', how: 'hk-segmented' },
+                { id: 'own', name: 'Each its own word\'s', how: '.hk-own-widths' }] },
+            { id: 'count', name: 'A count', group: 'Pills', onoff: true, default: 'off', how: '.hk-count in each pill, --hk-count-digits on the row' },
+            { id: 'swatch', name: 'A swatch of colour', group: 'Pills', onoff: true, default: 'off', how: '.hk-swatch in each pill, --hk-swatch on it' },
+            { id: 'icons', name: 'Icons in place of words', group: 'Pills', onoff: true, default: 'off', how: 'hk-segmented.hk-icons, each button\'s aria-label its tooltip' },
+        ],
+        fixture: { section: 'controls', cards: ['3 · A row of pills'] } },
+    { id: 'cycle', name: 'A cycle button', group: 'controls', state: built, line: 'Which control for what, 4',
+        content: 'Its two modes and its label.',
+        fixture: { section: 'controls', cards: ['4 · A cycle button'] } },
+    { id: 'chips', name: 'Chips', group: 'controls', state: built, line: 'Which control for what, 5',
+        content: 'The set and its words.',
+        fixed: ['A chosen chip marked in the accent'],
+        options: [
+            { id: 'count', name: 'A count', group: 'Chips', onoff: true, default: 'off', ...agreed('3, batch (3)') },
+            { id: 'swatch', name: 'A swatch of colour', group: 'Chips', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'picture', name: 'A picture and a tick', group: 'Chips', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['5 · Chips'] } },
+    { id: 'menu', name: 'A menu', group: 'controls', state: built, line: 'Which control for what, 6',
+        content: 'Its items, and the actions on a row.',
+        fixed: ['Opened from a button showing the current value', 'The current item shaded, no tick', 'In a sort menu, the current sort picked again turns it round', 'Opens where there is room'],
+        options: [
+            { id: 'order', name: 'A sort menu', group: 'Menu', onoff: true, default: 'off', how: 'hk-menu[order], data-first on an item' },
+            { id: 'detail', name: 'A detail or a count at an item\'s end', group: 'Menu item', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'layers', cards: ['6 · A menu, one of many', 'Actions on a row: its ⋮, or a right-click'] } },
+    { id: 'button', name: 'A button with words', group: 'controls', state: built, line: 'Which control for what, 7',
+        fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why'],
+        options: [
+            { id: 'small', name: 'Small', group: 'Button', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['7 · Buttons with words'] } },
+    { id: 'icon-button', name: 'An icon button', group: 'controls', state: built, line: 'Which control for what, 8',
+        fixed: ['A tooltip on the desktop'],
+        options: [
+            { id: 'small', name: 'Small', group: 'Icon button', onoff: true, default: 'off', how: '.hk-icon-button.small' },
+            { id: 'busy', name: 'Busy, its icon turning', group: 'Icon button', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['8 · Icon buttons, with tooltips'] } },
+    { id: 'link', name: 'A link', group: 'controls', state: built, line: 'Which control for what, 9',
+        fixed: ['In the accent', '↗ where it leaves the app'],
+        fixture: { section: 'controls', cards: ['9 · Links'] } },
+    { id: 'slider', name: 'A slider', group: 'controls', state: built, line: 'Which control for what, 10',
+        fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow before the value'],
+        options: [
+            { id: 'ends', name: 'Words at its two ends', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'word', name: 'Its value said as a word', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'mark', name: 'A mark at its default', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['10 · A slider'] } },
+    { id: 'answers', name: 'Answer lines', group: 'controls', state: built, line: 'Which control for what, 11',
+        fixed: ['Full width, one height'],
+        options: [
+            { id: 'detail', name: 'A grey line of detail', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'danger', name: 'One in danger red', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'own', name: 'An own answer typed in place', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'grid', name: 'A grid of candidates', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['11 · Answer lines'] } },
+    { id: 'field', name: 'A field', group: 'controls', state: built, line: 'Which control for what, 12',
+        fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, its button greyed', 'Grey focus', 'Its caption does not take the caret'],
+        options: [
+            { id: 'number', name: 'A number with its unit, stepped by ↑ and ↓', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'lines', name: 'Several lines', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'mono', name: 'Monospaced, for code', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['12 · A field'] } },
+    { id: 'search', name: 'The search field', group: 'controls', state: built, line: 'The parts every app has, a list of things',
+        fixed: ['Its × empties it and changes nothing else', 'Esc leaves it, the text kept', 'Grey focus'],
+        options: [
+            { id: 'shape', name: 'Shape', group: 'Search field', default: 'field', values: [
+                { id: 'field', name: 'A field', how: 'label.hk-search' },
+                { id: 'pill', name: 'A pill', how: 'label.hk-search.hk-pill' }] },
+        ],
+        fixture: { section: 'controls', cards: ['The search field'] } },
+    { id: 'colour', name: 'A colour', group: 'controls', state: built, line: 'The parts every app has, a setting',
+        fixture: { section: 'controls', cards: ['A colour'] } },
+    { id: 'progress', name: 'Progress and the ranked bar', group: 'controls', state: built, line: 'The parts every app has, progress',
+        fixed: ['A bar with no mark at its end', 'A ranked bar has nothing behind it'],
+        fixture: { section: 'controls', cards: ['Progress'] } },
+    { id: 'place-picker', name: 'A place picker', group: 'controls', ...agreed('4'), line: 'What each part may vary, a place picker' },
+    { id: 'stepper', name: 'A stepper', group: 'controls', ...agreed('4'), line: 'What each part may vary' },
+    { id: 'tile', name: 'The tile', group: 'controls', ...agreed('4'), line: 'What each part may vary' },
+
+    // --- Menus, panels and dialogs ----------------------------------------------------------
+    { id: 'panel', name: 'A panel', group: 'layers', state: built, line: 'Stillness and layout',
+        fixed: ['Esc, Back, a click outside close the topmost layer alone', 'Focus back to what opened it', 'Opens where there is room, never off the screen', 'Fits what it holds'],
+        fixture: { section: 'layers', cards: ['A panel'] } },
+    { id: 'dialog', name: 'A dialog', group: 'layers', state: built, line: 'The parts every app has, ask first',
+        content: 'Its question, one sentence of what will happen; its button naming it.',
+        fixed: ['Never OK', 'A layer over it closes first'],
+        options: [
+            { id: 'close', name: 'A title with ×', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'layers', cards: ['A dialog, and a layer over it'] } },
+    { id: 'scrollbar', name: 'The scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
+        fixed: ['Never snaps a scroll'],
+        fixture: { section: 'scrolling' } },
+
+    // --- The parts every app has ------------------------------------------------------------
+    { id: 'list', name: 'A list of things', group: 'parts', state: built, line: 'The parts every app has, a list of things',
+        content: 'The heading\'s words, the columns and their widths, the rows\' words, the actions in the selection bar, the filters and their words.',
+        fixed: [
+            'Rows of one height in a list', 'A line at each row\'s top, none under the last',
+            'The head row lower than a row, its names small, capital, faint',
+            'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
+            'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: the count, the actions, × last',
+            'An action that must ask asks inside the bar', 'In a box, the wheel moves by whole rows; nothing snaps',
+        ],
+        options: [
+            { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
+                { id: 'page', name: 'On the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
+                { id: 'box', name: 'In a box', how: '.hk-scroll > .hk-scroll-area around it, hk-scrollbar: square rows, the faint-ink hover, 44 px' },
+                { id: 'cards', name: 'Cards', how: '.hk-card-list of .hk-card' },
+                { id: 'covers', name: 'A cover grid', how: '.hk-cover-grid of .hk-cover-card' },
+                { id: 'large', name: 'Large results', ...agreed('3, batch (3)') }] },
+            { id: 'views', name: 'A view switch', group: 'Kind', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end at the end of the heading\'s line', needs: { kind: ['page', 'cards', 'covers'] }, why: 'a list in a box keeps one kind' },
+            { id: 'count', name: 'The count beside the heading', group: 'Top', onoff: true, default: 'off', how: '.hk-list-count' },
+            { id: 'state-line', name: 'A state line beside the heading', group: 'Top', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'one-line', name: 'The heading and its filters on one line', group: 'Top', onoff: true, default: 'off', how: '.hk-list-top.hk-one-line' },
+            { id: 'search', name: 'The search field', group: 'Top', default: 'top', values: [
+                { id: 'none', name: 'None' },
+                { id: 'top', name: 'Over the list', how: 'label.hk-search in .hk-list-tools' },
+                { id: 'head', name: 'In the head row, beside the first name', how: '.hk-head-cell holding the first name and label.hk-search' }] },
+            { id: 'head', name: 'The head row', group: 'Head row', default: 'names', values: [
+                { id: 'names', name: 'The columns\' names', how: '.hk-list-head, its first cell the pick-all' },
+                { id: 'toolbar', name: 'A toolbar in place of names', ...agreed('3') },
+                { id: 'none', name: 'None, pick-all in the heading line', ...agreed('3') }] },
+            { id: 'picture', name: 'A picture at a row\'s start', group: 'Rows', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'cover', name: 'A cover', how: 'img.hk-picture in .hk-row-main; --hk-tick-to-picture on the list' },
+                { id: 'letter', name: 'A letter in a circle', how: '.hk-letter in .hk-row-main' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers are pictures already' },
+            { id: 'secondary', name: 'A grey line under the title', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
+            { id: 'bar', name: 'A bar, progress or a share', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
+            { id: 'switch', name: 'A switch, the row faint while off', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (4)') },
+            { id: 'sub-rows', name: 'Sub-rows opening in place', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
+            { id: 'marked', name: 'The typed words marked', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (3)') },
+            { id: 'groups', name: 'Groups under headings, each with its pick-all', group: 'Groups', onoff: true, default: 'off', how: '.hk-group[data-pick-group] with .hk-group-head' },
+            { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
+                { id: '12', name: '12', how: '--hk-column-gap: 12px' },
+                { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'drop', name: 'A column that drops out under 1000 px', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
+                { id: 'none', name: 'None' },
+                { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, where no names stand, the menu' },
+                { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers, after .hk-spring in .hk-list-tools over rows' },
+                { id: 'menu-direction', name: 'A menu with a direction button', ...agreed('3, batch (3)') },
+                { id: 'direction', name: 'The direction button alone', ...agreed('3, batch (3)') }] },
+            { id: 'filters', name: 'Filters', group: 'Filters', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'pills', name: 'Pills, one of them', how: 'hk-segmented in .hk-list-top' },
+                { id: 'chips', name: 'Chips, several', how: 'hk-chips in .hk-list-tools' },
+                { id: 'facets', name: 'A filter button opening facets', ...agreed('3, batch (3)') }] },
+            { id: 'picks', name: 'Picking several', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
+            { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off', ...agreed('3, batch (4)') },
+            { id: 'bar-menu', name: 'A bar action opening a menu or a field', group: 'Picks', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'loading', name: 'While loading', group: 'Loading', default: 'none', values: [
+                { id: 'none', name: 'Nothing shown' },
+                { id: 'placeholders', name: 'Placeholders', how: '.hk-waiting on a row, card or cover card' },
+                { id: 'faint', name: 'The last rows kept, faint', how: 'aria-busy="true" on what holds the rows' }] },
+            { id: 'order', name: 'Rows moved by a handle or ↑ ↓', group: 'Order', onoff: true, default: 'off', ...agreed('3, batch (4)') },
+        ],
+        fixture: { section: 'lists' } },
+    { id: 'picker', name: 'A picker', group: 'parts', ...agreed('6'), line: 'The parts every app has, a picker is that list' },
+    { id: 'empty', name: 'An empty list', group: 'parts', state: built, line: 'The parts every app has, an empty list',
+        content: 'What would be there and how it gets there; the button where the how is one action.',
+        fixed: ['The heading kept', 'One centred line'],
+        fixture: { section: 'lists', cards: ['An empty list'] } },
+    { id: 'setting', name: 'A setting and its reset arrow', group: 'parts', state: built, line: 'The parts every app has, a setting',
+        fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow just before the control while off its default, its place kept'],
+        options: [
+            { id: 'stacked', name: 'The label and value over the control', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'group-reset', name: 'A reset for a group with its own default', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
+        ],
+        fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button'] } },
+    { id: 'presets', name: 'Presets', group: 'parts', ...agreed('4'), line: 'The parts every app has, presets',
+        options: [
+            { id: 'keep', name: 'How a change is kept', group: 'Presets', default: 'undo', values: [
+                { id: 'undo', name: 'At once, with Undo' }, { id: 'save', name: 'With Save, a bar at the foot' }] },
+        ] },
+    { id: 'message', name: 'A message with Undo', group: 'parts', ...agreed('4'), line: 'The parts every app has, a change' },
+    { id: 'notice', name: 'The notice bar', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
+    { id: 'badge', name: 'The badge', group: 'parts', state: built, line: 'What each part may vary',
+        fixed: ['The accent\'s tint; on a picture the accent itself'],
+        fixture: { section: 'lists' } },
+    { id: 'key-editor', name: 'The key editor', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
+    { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
+
+    // --- The rail and moving around ---------------------------------------------------------
+    { id: 'rail', name: 'The rail', group: 'rail', ...agreed('5'), line: 'On the desktop',
+        options: [{ id: 'state', name: 'An app-wide state at its foot', group: 'Rail', onoff: true, default: 'off', ...agreed('5') }] },
+    { id: 'bell', name: 'The bell', group: 'rail', ...agreed('5'), line: 'The parts every app has, what needs the owner' },
+    { id: 'global-search', name: 'The global search', group: 'rail', ...agreed('5'), line: 'Moving around' },
+    { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed('5'), line: 'Moving around' },
+
+    // --- Screen patterns --------------------------------------------------------------------
+    { id: 'tabs', name: 'Tabs', group: 'screens', ...agreed('6'), line: 'Moving around' },
+    { id: 'settings', name: 'Settings', group: 'screens', ...agreed('6'), line: 'The parts every app has, a setting' },
+    { id: 'detail', name: 'A detail screen', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
+    { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
+    { id: 'editor', name: 'The editor', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
+    { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed('6'), line: 'What each part may vary' },
+];
+
+/** The part with that id, or undefined. */
+export const partOf = id => parts.find(p => p.id === id);
+
+/** An option's values, an on/off option's as two. */
+export const valuesOf = option => option.values ?? [{ id: 'off', name: 'Off' }, { id: 'on', name: 'On', how: option.how }];
+
+/** Whether an option, or one of its values, is in the kit now. */
+export const isBuilt = (option, value) => (value?.state ?? option.state ?? 'built') === 'built';
+
+/** Why an option is not shown with the others picked, or '' when it is. */
+export function whyNot(option, picked) {
+    for (const [other, allowed] of Object.entries(option.needs ?? {})) {
+        if (!allowed.includes(picked[other])) return option.why ?? 'not with ' + other;
+    }
+    return '';
+}
