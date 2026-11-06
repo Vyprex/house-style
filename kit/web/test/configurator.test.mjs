@@ -173,6 +173,24 @@ const clear = JSON.parse(await p.js(`JSON.stringify((() => { const bar = documen
     return { bar, over: over.map(e => e.closest('[data-option]').dataset.option + ' ' + e.localName).slice(0, 5) }; })())`));
 ok(clear.over.length === 0, `side: no option reaches under the side's own scrollbar (${JSON.stringify(clear)})`);
 
+// 7. The badge, in its two places: on a row in the accent's tint, in the middle of the row; on a
+// cover's corner in the accent itself, 8 in from its top right.
+await opened('#badge');
+const badges = JSON.parse(await inStage(`JSON.stringify((() => {
+    const one = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { top: r.top, bottom: r.bottom, right: r.right, height: r.height, bg: s.backgroundColor, color: s.color }; };
+    const row = d.querySelector('#stage .hk-row .hk-badge'), cover = d.querySelector('#stage .hk-cover .hk-badge');
+    if (!row?.checkVisibility() || !cover?.checkVisibility()) return { shown: false };
+    const r = row.closest('.hk-row').getBoundingClientRect(), c = cover.closest('.hk-cover').getBoundingClientRect();
+    return { shown: true, row: one(row), cover: one(cover), rowMiddle: (r.top + r.bottom) / 2, coverTop: c.top, coverRight: c.right };
+})())`));
+ok(badges.shown && badges.row.height === 22 && badges.cover.height === 22
+    && Math.abs((badges.row.top + badges.row.bottom) / 2 - badges.rowMiddle) < 1 && badges.row.bg !== badges.row.color && badges.cover.bg === badges.row.color
+    && Math.abs(badges.cover.top - badges.coverTop - 8) < 1 && Math.abs(badges.coverRight - badges.cover.right - 8) < 1,
+    `badge stage: on a row in the accent's tint, in its middle; on a cover the accent itself, 8 in from its corner (${JSON.stringify(badges)})`);
+await p.open(`${base}/configurator/stage.html?part=badge`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+const badgeAudit = await p.js(alignAudit);
+ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);
+
 ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
 await p.close();
 server.kill();

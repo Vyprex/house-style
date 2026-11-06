@@ -16,7 +16,7 @@ import '../web/scrollbar.js';
 import { groups, parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = { list: (await import('./recipes/list.js')).default };
+const recipes = { list: (await import('./recipes/list.js')).default, badge: (await import('./recipes/badge.js')).default };
 const configurable = new Set(Object.keys(recipes));
 
 const nav = document.getElementById('kc-nav');

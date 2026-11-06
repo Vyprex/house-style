@@ -542,7 +542,8 @@ from kit parts, is answered by the rebuild.)
   focus; the width reaching the container query and the keys. **Not built yet** of the concept:
   the check that every `hk-` class in `kit.css` belongs to an option or is marked internal; the
   configurator running `checks/align.mjs` over the kit.html page itself in a suite (it was 0 off
-  by hand on #list, #pills, #place-picker); recipes for the other built parts.
+  by hand on #list, #pills, #place-picker); recipes for the other built parts (the badge has one
+  since the second look).
 
 **The owner's first look at `kit.html`, answered (2026-11-06):** fifteen points.
 - **Fixed** (f31636c): the theme's button had no ⌄ (the top bar's icons were never drawn); a
@@ -588,6 +589,15 @@ from kit parts, is answered by the rebuild.)
 - Both had passed their checks, which never moved the box and asked only for `top > 0`; the
   checks now click the track and scroll the page to the top, part way and the end, and failed on
   the old code (the track 16–16, the box −24–8; the options at 95, 16, −16) before passing.
+- **The badge's tab showed no badge** (the owner's question): it framed the whole lists section
+  of the checks' page, six lists 4,850 px tall, and the badge stood only on covers, a view not
+  shown. The badge has a recipe now (`kit/configurator/recipes/badge.js`, no options): on a thing,
+  a row's column of its own (Manhwara's *New chapters*), and on a cover's corner (its library);
+  the catalogue says its content and what is fixed. A check finds both, each in its place and
+  colour (it failed with no badge shown before the recipe). **Asked of the owner:** Manhwara has
+  two more looks of it that the kit has not — grey once seen (an ended notification's count in
+  *New chapters*), and 18 high, 11 px, inside its *Continue* button — options of the badge, or
+  Manhwara's own?
 
 **Exact next step (2026-11-06):** everything above is committed and pushed. The owner looks at
 the two points again (`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list and
