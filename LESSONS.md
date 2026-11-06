@@ -88,6 +88,18 @@ A lesson is lifted only when all three hold:
   bodies, URL-encoded forms, compressed text) before trusting a mask. Also: auto mode refused
   deleting the git-ignored leftovers the owner had ordered deleted, as it refused staging the
   key above; the session finished the rest and handed the owner the one command.
+- **2026-11-06 — A long read is delegated for findings, and the findings are judged.** The
+  nine manifests (about 10,000 lines) were too long for one context, so a subagent per project
+  read one in full and reported findings with evidence (file and line, or a command's output),
+  editing nothing. Most were right; some were not the reader's to judge: Manhwara's *Non-goals*
+  line that its own STATUS drops at a later build, `## Build & run` that the template fixes,
+  Prospera's schema note that is a migration's reason, not history. So each was checked against
+  the repository before it went in. Three readers then applied the accepted set and the diff
+  was read here, which kept this context small. When auto mode refused one reader's edit, it
+  stayed refused and went to the owner (relaying it would bypass the refusal). And when the
+  usage limit stopped all eight mid-read, a message to each resumed it where it stood. For
+  the next collection: how a long read is split, and that a delegated reader reports, while
+  the session that holds the house's context decides.
 
 ---
 
