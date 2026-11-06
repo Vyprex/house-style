@@ -68,13 +68,18 @@ to start.
    **anything bound to one device, network or account** — a path off the project, a
    machine's or device's name or id, a network address, a mail address — because the
    work moves between several devices and such a line holds on one only (written as a
-   kind instead: "the laptop's browser", a variable such as `CHROME`); and **any
-   secret** — a password, token or key — because it goes to anyone the repository is
-   ever shared with. A test runs on committed data: invented where the cases must be
-   covered on purpose, a reduced real sample where the real thing is the point. A page for the owner — a prototype, a review, a report — is a plain HTML
-   file in the repository and opened from there, never a page published on a hosting
-   service (a Claude artifact included): that page lives outside the repository and its
-   history, and the copy the owner opens drifts from the one committed.
+   kind instead: "the laptop's browser", a variable such as `CHROME`); and **a
+   secret's value** — a password, token or key — because git keeps it in every clone
+   for good, it reaches whatever can read the repository, and only a new key at the
+   service takes it back. Everything else about a secret the project needs is
+   committed — its name, what it is for, where it is got and renewed, how the app reads
+   it — and the value lives in the owner's password manager, which every device has. A
+   test runs on committed data: invented where the cases must be covered on purpose, a
+   reduced real sample where the real thing is the point. A page for the owner — a
+   prototype, a review, a report — is a plain HTML file in the repository and opened
+   from there, never a page published on a hosting service (a Claude artifact
+   included): that page lives outside the repository and its history, and the copy the
+   owner opens drifts from the one committed.
 5. **Match existing style; don't restyle untouched code.** Keep the build
    warning-free and every check green: a failure already there is fixed, or
    suppressed with its reason, never carried as a known baseline — it hides the next

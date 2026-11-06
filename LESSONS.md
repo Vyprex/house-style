@@ -482,5 +482,6 @@ out a path off this machine that § Now had named; it stays in that project's hi
   one switched to public. Kept, each for a reason of its own: no who, when or quotations (the
   reader needs the reason, git has the rest); nothing bound to one device, network or account
   — the pre-push search stays unchanged, by the owner's word, since such a line ties the work
-  to one device; no secret, newly named; the trailer ban, its reason reworded. Still to carry
+  to one device; no secret's value, newly named (the owner's choice: everything else about a
+  secret is committed, the value lives in the password manager); the trailer ban, its reason reworded. Still to carry
   into every project.
