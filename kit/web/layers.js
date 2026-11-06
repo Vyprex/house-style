@@ -12,6 +12,7 @@
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
 
+import { iconSvg } from './icons.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
@@ -294,9 +295,17 @@ define('hk-popover', HkPopover);
  * class="danger" marks what destroys; an item that would do nothing now is aria-disabled with a
  * data-tip saying why. Arrow keys, Home and End move through it, a letter to the next item
  * starting with it; Tab leaves it.
+ *
+ * With `order` too ("ascending" or "descending") it is a sort menu: a pick sorts by that item in
+ * its own order (its data-first, ascending unless said), and picking the one sorted by again turns
+ * it round. It says `sort` (detail: { value, order }) for every pick, as hk-sort does; a
+ * .hk-sort-sign in the button shows ⌄ in the item's own order, ⌃ turned round.
  */
+/** A sort menu item's own order. */
+const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');
+
 class HkMenu extends HkPopover {
-    static observedAttributes = ['value'];
+    static observedAttributes = ['value', 'order'];
     get kind() { return 'menu'; }
     connectedCallback() {
         super.connectedCallback();
@@ -308,7 +317,13 @@ class HkMenu extends HkPopover {
                 const item = this.itemOf(e.target);
                 if (!item) return;
                 close(this, 'pick');
-                if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
+                if (this.hasAttribute('order')) {
+                    const v = item.dataset.value;
+                    const order = v !== this.value ? firstOf(item) : this.order === 'ascending' ? 'descending' : 'ascending';
+                    this.value = v;
+                    this.order = order;
+                    this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: v, order } }));
+                } else if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
             }, true);
             this.addEventListener('keydown', e => this.key(e));
         }
@@ -316,6 +331,8 @@ class HkMenu extends HkPopover {
     }
     get value() { return this.getAttribute('value') ?? ''; }
     set value(v) { this.setAttribute('value', v); }
+    get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
+    set order(o) { this.setAttribute('order', o); }
     attributeChangedCallback() { this.sync(); }
     get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this); }
     itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
@@ -334,6 +351,12 @@ class HkMenu extends HkPopover {
         for (const opener of this.openers) for (const fit of opener.querySelectorAll('hk-fit[data-menu-value]')) {
             fit.setAttribute('values', labels.join('|'));
             fit.setAttribute('value', current);
+        }
+        if (!this.hasAttribute('order')) return;
+        const item = this.items.find(b => b.dataset.value === this.value);
+        const sign = item && this.order !== firstOf(item) ? 'sorted-reverse' : 'sorted';
+        for (const opener of this.openers) for (const s of opener.querySelectorAll('.hk-sort-sign')) {
+            if (s.dataset.sign !== sign) { s.dataset.sign = sign; s.innerHTML = iconSvg(sign); }
         }
     }
     /** The item a key starts from: the current value, or the first that acts. */

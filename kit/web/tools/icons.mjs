@@ -21,6 +21,8 @@ export const names = {
     'switch-mode': 'arrow-left-right', edit: 'pencil', download: 'download', settings: 'settings',
     home: 'house', 'needs-you': 'bell', info: 'info', search: 'search', locked: 'lock',
     filter: 'list-filter', theme: 'palette', more: 'ellipsis-vertical', 'leaves-app': 'external-link',
+    // A list's view switch: as rows, as wide cards with a picture, as a grid of covers.
+    'view-rows': 'list', 'view-cards': 'image', 'view-covers': 'layout-grid',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick;
     // after a column's name, the list sorted by it in its own order (⌄) or the other way (⌃).
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',

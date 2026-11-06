@@ -1,4 +1,4 @@
-// The alignment check: every pair of things side by side shares one middle, and every pair stacked
+// The alignment check: every thing shares one middle with the thing beside it, and every pair stacked
 // one over the other and centred shares one axis (INTERFACE.md, *Stillness and layout*). A text is
 // placed by what the eye sees, the middle of its capital letters, never by its line box, which
 // has room above and below the letters; two texts of different sizes side by side share their
@@ -78,11 +78,15 @@ export const alignAudit = `(() => {
         const right = pr.right - parseFloat(ps.paddingRight) - parseFloat(ps.borderRightWidth);
         const centred = v => v.r - v.l < right - left - 2 && Math.abs((v.l + v.r) / 2 - (left + right) / 2) < 1;
         const across = v => v.r - v.l > 0.75 * (right - left);
+        // Something on the same line standing between two things: each is judged against what is beside
+        // it (a box beside the smaller of two texts on one baseline is on that text's middle, not the larger's).
+        const between = (a, b) => kids.some(({ v: k }) => k !== a && k !== b && k.l >= Math.min(a.r, b.r) - 1 && k.r <= Math.max(a.l, b.l) + 1
+            && Math.min(k.b, a.b) - Math.max(k.t, a.t) > 0 && Math.min(k.b, b.b) - Math.max(k.t, b.t) > 0);
         for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
             const a = kids[i].v, b = kids[j].v;
             const overlapY = Math.min(a.b, b.b) - Math.max(a.t, b.t), overlapX = Math.min(a.r, b.r) - Math.max(a.l, b.l);
-            // Side by side: their middles (or two texts' baselines) match.
-            if ((a.r <= b.l + 1 || b.r <= a.l + 1) && overlapY > 0) {
+            // Side by side, nothing between them: their middles (or two texts' baselines) match.
+            if ((a.r <= b.l + 1 || b.r <= a.l + 1) && overlapY > 0 && !between(a, b)) {
                 compared++;
                 const [what, d] = meet(a, b);
                 if (Math.abs(d) >= 1) off.push({ how: 'side by side, ' + what, parent: path(p), a: label(kids[i]), b: label(kids[j]), off: Math.round(d * 10) / 10 });

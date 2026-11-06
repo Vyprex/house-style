@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Planted alignment faults</title>
 <!-- tests/tooling.sh runs checks/align.mjs on this page: the four .fault rows must be reported,
-     the six .fine rows must not. -->
+     the seven .fine rows must not. -->
 <style>
     body { font: 14px/1.45 'Segoe UI', system-ui, sans-serif; margin: 20px; }
     .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
@@ -39,3 +39,6 @@
      line runs across, centred on nothing -->
 <div class="fine" style="width: 600px"><div style="display: flex; justify-content: space-between; padding: 0 24px 0 12px"><span class="icon"></span><span>Seen</span><span style="padding: 0 16px">Clear</span></div>
     <p style="text-align: center">Nothing seen since the list was last cleared.</p></div>
+<!-- fine 7: a heading and a smaller text on one baseline, a box beside the smaller on its letters'
+     middle: the box is judged against the text beside it, not against the heading past it -->
+<div class="row fine" style="align-items: baseline"><b style="font-size: 26px">Library</b><span>All 24</span><span class="knob" style="display: inline-flex; align-items: center; color: transparent">On</span></div>

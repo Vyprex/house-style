@@ -136,18 +136,18 @@ await tick(0); await settle();
 const pickedBefore = await picked();
 await p.click('#lib hk-sort[value="title"] > button'); await settle();
 const az = await titlesShown();
-ok(JSON.stringify(az) === JSON.stringify([...az].sort((a, b) => a.localeCompare(b))) && await sorts() === 'title:ascending chapter:none updated:none',
+ok(JSON.stringify(az) === JSON.stringify([...az].sort((a, b) => a.localeCompare(b))) && await sorts() === 'title:ascending chapter:none status:none updated:none',
     `sort: a click on a name sorts by it, in its own order, and that column alone (${await sorts()})`);
 ok(JSON.stringify(await picked()) === JSON.stringify(pickedBefore) && (await p.js(`[...document.querySelectorAll('#lib hk-sort svg')].map(s => s.innerHTML)`)).length === 1, 'sort: the picks kept; one sign, on the column sorted by');
 await p.click('#lib hk-sort[value="title"] > button'); await settle();
-ok(JSON.stringify(await titlesShown()) === JSON.stringify([...az].reverse()) && await sorts() === 'title:descending chapter:none updated:none', 'sort: a second click turns it round');
+ok(JSON.stringify(await titlesShown()) === JSON.stringify([...az].reverse()) && await sorts() === 'title:descending chapter:none status:none updated:none', 'sort: a second click turns it round');
 const signs = await p.js(`(() => { const svg = n => document.querySelector('#lib hk-sort[value="' + n + '"] svg').innerHTML; return svg('title'); })()`);
 await p.click('#lib hk-sort[value="chapter"] > button'); await settle();
-ok(await sorts() === 'title:none chapter:descending updated:none' && signs !== await p.js(`document.querySelector('#lib hk-sort[value="chapter"] svg').innerHTML`),
+ok(await sorts() === 'title:none chapter:descending status:none updated:none' && signs !== await p.js(`document.querySelector('#lib hk-sort[value="chapter"] svg').innerHTML`),
     `sort: another column sorts in its own order (most read first), its sign ⌄, the one turned round showed ⌃ (${await sorts()})`);
 ok(JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'chapter:descending']), `sort: says sort for each click (${await p.js('sortSaid')})`);
 await p.js(`document.querySelector('#lib hk-sort[value="updated"]').order = 'descending'`); await settle();
-ok(await sorts() === 'title:none chapter:none updated:descending' && (await p.js('sortSaid')).length === 3, 'sort: set by a script, quietly, the others cleared');
+ok(await sorts() === 'title:none chapter:none status:none updated:descending' && (await p.js('sortSaid')).length === 3, 'sort: set by a script, quietly, the others cleared');
 // The page sorts its rows again, as an app does after setting the order itself.
 await p.js(`document.getElementById('lib').dispatchEvent(new CustomEvent('sort', { detail: {} }))`); await settle();
 await reset();
@@ -474,6 +474,149 @@ const failing = await p.js(`(async () => { const img = document.querySelector('#
     img.src = 'data:image/png;base64,AAAA'; await new Promise(go => { img.onerror = go; setTimeout(go, 2000); });
     const r = img.getBoundingClientRect(), row = img.closest('.hk-row').getBoundingClientRect().height; img.onerror = null; img.src = src; return { w: r.width, h: r.height, row }; })()`);
 ok(failing.w === 36 && failing.h === 50 && failing.row === 67, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
+
+// --- Columns 24 apart, one dropping out when narrow -------------------------------------------------
+// As Manhwara's library (its built web app, 2026-11-06): its columns 24 apart; under its width it
+// leaves its last column out, and the columns left take its room.
+await reset();
+const tracks = () => p.js(`(() => { const r = document.querySelector('#lib .hk-row'), h = document.querySelector('#lib .hk-list-head'), c = getComputedStyle(r);
+    return { gap: c.columnGap, headGap: getComputedStyle(h).columnGap, n: c.gridTemplateColumns.split(' ').length, boxGap: getComputedStyle(document.querySelector('#chapters .hk-row')).columnGap,
+        name: document.querySelector('#lib hk-sort[value="updated"]').checkVisibility(), cells: [...document.querySelectorAll('#lib .hk-row .hk-drop')].filter(e => e.checkVisibility()).length }; })()`);
+const wide = await tracks();
+ok(wide.gap === '24px' && wide.headGap === '24px' && wide.boxGap === '12px', `columns: 24 apart in the library, head row and rows alike; 12 in a list that says nothing (${JSON.stringify(wide)})`);
+const lineX = await p.js(`(() => { const r = document.querySelector('#lib .hk-row'); return [r.querySelector('.hk-check'), r.querySelector('.hk-row-main')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x, width: r.width }; }); })()`);
+ok(Math.abs(lineX[1].x - lineX[0].x - lineX[0].width - 28) < 0.5, `columns: the tick box keeps its own distance to the cover however far apart the columns stand (${lineX[1].x - lineX[0].x - lineX[0].width})`);
+ok(wide.n === 5 && wide.name && wide.cells === 24, `columns: Updated stands where the list is 1000 px wide or more (${JSON.stringify(wide)})`);
+await p.send('Emulation.setDeviceMetricsOverride', { width: 1000, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+const narrow = await tracks();
+const narrowAudit = await p.js(alignAudit.replace(`'body *'`, `'#lib *'`));
+ok(narrow.n === 4 && !narrow.name && narrow.cells === 0 && await p.js(`document.getElementById('lib').getBoundingClientRect().width`) < 1000,
+    `columns: narrower, Updated drops out, its name and its cells, and its track with them (${JSON.stringify(narrow)})`);
+ok(narrowAudit.off.length === 0, `columns: narrow, the rows still line up (${narrowAudit.off.length} off${narrowAudit.off.length ? '\n' + report(narrowAudit.off) : ''})`);
+await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+ok((await tracks()).n === 5, 'columns: wide again, Updated is back');
+
+// --- Other views: cards and a grid of covers -----------------------------------------------------------
+// Each figure as measured in Manhwara's library, its Banners and Covers views (2026-11-06).
+const view = async v => { await p.click(`#lib-view button[data-value="${v}"]`); await settle(); await top(); };
+const switchLook = await p.js(`[...document.querySelectorAll('#lib-view button')].map(b => { const r = b.getBoundingClientRect(), i = b.querySelector('svg').getBoundingClientRect();
+    return r.width + 'x' + r.height + ' ' + i.width + ' ' + b.getAttribute('role') + ' ' + b.getAttribute('aria-checked'); })`);
+ok(switchLook.join() === '34x30 18 radio true,34x30 18 radio false,34x30 18 radio false', `view: the switch, three icons 34 × 30, the icon 18, one of them chosen (${switchLook})`);
+const atCards = await p.centre('#lib-view button[data-value="cards"]');
+await p.mouse('mouseMoved', atCards.x, atCards.y, 'none'); await wait(800);
+ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'As cards', 'view: each icon names its view in a tooltip');
+await p.js(`document.getElementById('lib').value = ['s2']`);
+await view('cards');
+/** The first two things shown in the library, and what is in the first. */
+const cardLook = () => p.js(`(() => { const shown = [...document.getElementById('lib-rows').children].filter(c => c.checkVisibility()), a = shown[0], b = shown[1];
+    const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect(), head = document.querySelector('#lib .hk-list-head').getBoundingClientRect(), c = getComputedStyle(a);
+    const box = a.querySelector('.hk-check'), bx = box.getBoundingClientRect(), pic = a.querySelector('.hk-picture'), pr = pic.getBoundingClientRect(), pc = getComputedStyle(pic);
+    const t = a.querySelector('.hk-row-text > :first-child'), tr = t.getBoundingClientRect(), tc = getComputedStyle(t), s = a.querySelector('.hk-row-text > :nth-child(2)'), sr = s.getBoundingClientRect();
+    const art = getComputedStyle(a.querySelector('.hk-card-art'));
+    return { h: ar.height, apart: br.top - ar.bottom, underHead: ar.top - head.bottom, radius: c.borderTopLeftRadius, edge: c.borderTopWidth + ' ' + c.borderTopColor, ground: c.backgroundColor,
+        tickIn: bx.left - ar.left, tickToPicture: pr.left - bx.right, picture: pr.width + 'x' + pr.height + ' ' + pc.borderTopLeftRadius + ' ' + pc.boxShadow, toTitle: tr.left - pr.right,
+        title: tc.fontSize + '/' + tc.fontWeight + '/' + tc.lineHeight + '/' + tc.webkitLineClamp, under: sr.top - tr.bottom, sub: getComputedStyle(s).fontSize + '/' + getComputedStyle(s).color,
+        tick: +getComputedStyle(box).opacity, art: art.filter + ' ' + art.opacity }; })()`);
+const card = await cardLook();
+const hairline = await colourOf('var(--hairline)');
+ok(card.h === 116 && card.apart === 10 && card.underHead === 8 && card.radius === '18px' && card.edge === `1px ${hairline}` && card.ground === surfaceLow,
+    `cards: 116 high, 10 apart, 8 under the head row, on the low surface with a faint edge, 18 px corners (${JSON.stringify(card)})`);
+ok(card.tickIn === 17 && card.tickToPicture === 16 && card.picture === '64x90 9px rgba(0, 0, 0, 0.45) 0px 6px 16px 0px' && card.toTitle === 18,
+    `cards: the tick box 16 inside the edge, the picture 16 after it, 64 × 90 with 9 px corners and a shadow, the title 18 after it (${JSON.stringify(card)})`);
+ok(card.title === '16px/650/20px/2' && Math.abs(card.under - 6) < 0.5 && card.sub === `13px/${muted}`,
+    `cards: the title 16 px, the heading's size, weight 650, up to two lines; a grey line of 13 px 6 under it (${JSON.stringify(card)})`);
+ok(card.art === 'blur(28px) saturate(1.4) brightness(0.5) 0.85', `cards: the cover blurred behind, dimmed (${card.art})`);
+const pickedCard = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a); return { edge: c.borderTopColor, ground: c.backgroundColor, box: a.querySelector('.hk-check').getAttribute('aria-checked') }; })()`);
+const accent = await colourOf('var(--accent)');
+ok(pickedCard.edge === accent && pickedCard.ground === surfaceLow && pickedCard.box === 'true' && JSON.stringify(await picked()) === '["s2"]',
+    `cards: the pick kept from the rows; a picked card's edge the accent, its ground as it was (${JSON.stringify(pickedCard)})`);
+const cardHead = await p.js(`(() => { const h = document.querySelector('#lib .hk-list-head'), m = h.querySelector('.hk-sort-menu'), hr = h.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    return { names: [...h.querySelectorAll('hk-sort')].filter(s => s.checkVisibility()).map(s => s.value).join(), menu: m.checkVisibility(), end: hr.right - 8 - mr.right,
+        says: m.querySelector('.hk-fit-shown')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign }; })()`);
+ok(cardHead.names === 'title' && cardHead.menu && Math.abs(cardHead.end) < 0.5 && cardHead.says === 'Updated' && cardHead.sign === 'sorted',
+    `cards: the head row keeps Title and the search, the column names give way to a sort menu at its end, naming the order (${JSON.stringify(cardHead)})`);
+
+// The sort menu: a pick sorts in that order's own direction; the order sorted by, picked again, turns round.
+await p.js(`window.sortSaid = []; document.getElementById('lib-sort').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
+const sortTo = async v => { await p.click('#lib .hk-sort-menu'); await settle(); await p.click(`#lib-sort button[data-value="${v}"]`); await settle(); };
+const menuState = () => p.js(`(() => { const m = document.querySelector('#lib .hk-sort-menu'); return { says: m.querySelector('.hk-fit-shown')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign,
+    title: document.querySelector('#lib hk-sort[value="title"]').getAttribute('aria-sort'), current: document.querySelector('#lib-sort [aria-checked="true"]')?.dataset.value }; })()`);
+const cardTitles = () => p.js(`document.getElementById('lib').rows().map(r => r.querySelector('.hk-row-text > span').textContent)`);
+await sortTo('title');
+const byTitle = await cardTitles(), m1 = await menuState();
+ok(JSON.stringify(byTitle) === JSON.stringify([...byTitle].sort((a, b) => a.localeCompare(b))) && m1.says === 'Title' && m1.sign === 'sorted' && m1.title === 'ascending' && m1.current === 'title',
+    `sort menu: a pick sorts by it in its own order, the button names it, the column name agrees (${JSON.stringify(m1)})`);
+await sortTo('title');
+const m2 = await menuState();
+ok(JSON.stringify(await cardTitles()) === JSON.stringify([...byTitle].reverse()) && m2.sign === 'sorted-reverse' && m2.title === 'descending',
+    `sort menu: the order sorted by, picked again, turns round, its sign ⌃ (${JSON.stringify(m2)})`);
+await sortTo('updated');
+const m3 = await menuState();
+ok(m3.sign === 'sorted' && m3.says === 'Updated' && m3.title === 'none' && JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'updated:descending']),
+    `sort menu: another order in its own direction (newest first); says sort for every pick (${JSON.stringify(m3)} ${await p.js('sortSaid')})`);
+const cardsAudit = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
+ok(cardsAudit.off.length === 0, `cards: aligned (${cardsAudit.compared} pairs, ${cardsAudit.off.length} off${cardsAudit.off.length ? '\n' + report(cardsAudit.off) : ''})`);
+
+await p.js(`document.getElementById('lib').value = []`); await settle();
+await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+ok(await opacity('#lib-rows > :first-child .hk-check') === 0.5, 'cards: with nothing picked, the tick boxes half seen at rest');
+await view('covers');
+const coverLook2 = () => p.js(`(() => { const grid = document.getElementById('lib-rows'), g = getComputedStyle(grid), shown = [...grid.children].filter(c => c.checkVisibility());
+    const cols = g.gridTemplateColumns.split(' ').map(parseFloat), a = shown[0], ar = a.getBoundingClientRect();
+    const next = shown.find(c => c.getBoundingClientRect().top > ar.bottom), nr = next.getBoundingClientRect(), side = shown[1].getBoundingClientRect();
+    const pic = a.querySelector('.hk-cover-picture'), pr = pic.getBoundingClientRect(), pc = getComputedStyle(pic), box = a.querySelector('.hk-check'), bx = box.getBoundingClientRect();
+    const t = a.querySelector('.hk-cover-title'), tr = t.getBoundingClientRect(), tc = getComputedStyle(t);
+    const badge = grid.querySelector('.hk-badge'), b = badge.getBoundingClientRect(), bc = getComputedStyle(badge), bp = badge.closest('.hk-cover').getBoundingClientRect();
+    return { cols: cols.length, narrowest: Math.min(...cols), fits: Math.floor((grid.clientWidth + 20) / 196), down: nr.top - ar.bottom, across: side.left - ar.right,
+        ratio: Math.round(pr.height / pr.width * 1000) / 1000, radius: pc.borderTopLeftRadius, shadow: pc.boxShadow, tick: [bx.left - pr.left, bx.top - pr.top], tickSeen: +getComputedStyle(box).opacity,
+        toTitle: tr.top - pr.bottom, title: tc.fontWeight + '/' + tc.lineHeight + '/' + tc.webkitLineClamp + '/' + tr.height,
+        badge: [Math.round(bp.right - b.right), Math.round(b.top - bp.top), b.height, bc.backgroundColor, bc.color, bc.fontSize + '/' + bc.fontWeight] }; })()`);
+const cv = await coverLook2();
+ok(cv.cols === cv.fits && cv.narrowest >= 176 && cv.down === 26 && cv.across === 20,
+    `covers: as many a line as fit at 176 px or more, 26 apart down, 20 across (${JSON.stringify(cv)})`);
+ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35) 0px 6px 18px 0px' && cv.toTitle === 8 && cv.title.startsWith('600/18.2px/2/') && Math.abs(parseFloat(cv.title.split('/')[3]) - 36.4) < 0.1,
+    `covers: each 5 : 7 with 12 px corners and a shadow; the title 8 under it, weight 600, the room of two lines kept (${JSON.stringify(cv)})`);
+const onAccent = await colourOf('var(--on-accent)');
+ok(cv.tick.join() === '8,8' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
+    `covers: the tick box on the cover 8 in from its top left, unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
+const firstCover = await p.centre('#lib-rows > :first-child .hk-cover-picture');
+await p.mouse('mouseMoved', firstCover.x, firstCover.y, 'none'); await settle();
+ok(await opacity('#lib-rows > :first-child .hk-check') === 1 && await opacity('#lib-rows > :nth-child(2) .hk-check') === 0, 'covers: the pointer over a cover shows its tick box alone');
+await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+await p.js(`document.getElementById('lib').value = ['s2']`); await settle();
+const picked1 = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a.querySelector('.hk-cover-picture'));
+    return { ring: c.outlineWidth + ' ' + c.outlineStyle + ' ' + c.outlineColor + ' ' + c.outlineOffset, seen: [...document.querySelectorAll('#lib-rows .hk-check')].every(b => getComputedStyle(b).opacity === '1') }; })()`);
+ok(picked1.ring === `2px solid ${accent} 2px` && picked1.seen, `covers: a picked cover ringed in the accent 2 outside it; every tick box seen while one is picked (${JSON.stringify(picked1)})`);
+await p.js(`document.getElementById('lib').value = []`); await settle();
+const coverBox = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+const firstBox = await coverBox(0), thirdBox = await coverBox(2), coverKeys = await shownKeys();
+await p.mouse('mouseMoved', firstBox.x, firstBox.y, 'none'); await settle();
+await drag(firstBox, [{ x: (firstBox.x + thirdBox.x) / 2, y: firstBox.y }, thirdBox]);
+ok(JSON.stringify(await picked()) === JSON.stringify(coverKeys.slice(0, 3)), `covers: a drag along a line of covers picks the run (${await picked()})`);
+await p.js(`document.getElementById('lib').value = []`); await settle();
+const coversAudit = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
+ok(coversAudit.off.length === 0, `covers: aligned (${coversAudit.compared} pairs, ${coversAudit.off.length} off${coversAudit.off.length ? '\n' + report(coversAudit.off) : ''})`);
+await view('rows');
+ok(await p.js(`document.querySelector('#lib-rows > .hk-row') !== null && document.querySelector('#lib hk-sort[value="updated"]').checkVisibility()`), 'view: back to rows, the column names back');
+
+// --- While loading --------------------------------------------------------------------------------------
+// Placeholders stand where the covers will, each the size of the cover card it stands for, so nothing
+// below moves when they come; asked again, the covers shown stay, faint, until the answer.
+await p.js(`document.getElementById('loading').scrollIntoView()`);
+const noteTop = () => p.js(`document.querySelector('#loading > .hk-note').getBoundingClientRect().top`);
+await p.click('#load-anew'); await settle();
+const waiting = await p.js(`(() => { const w = [...document.querySelectorAll('#popular > .hk-waiting')]; return { n: w.length, hidden: w.every(e => e.getAttribute('aria-hidden') === 'true'),
+    h: w[0]?.getBoundingClientRect().height, ground: getComputedStyle(w[0]).backgroundColor, inside: [...w[0].children].every(c => getComputedStyle(c).visibility === 'hidden') }; })()`);
+const noteBefore = await noteTop();
+await wait(1400);
+const came = await p.js(`(() => { const c = document.querySelector('#popular > .hk-cover-card:not(.hk-waiting)'); return { n: document.querySelectorAll('#popular > .hk-waiting').length, h: c?.getBoundingClientRect().height }; })()`);
+ok(waiting.n === 6 && waiting.hidden && waiting.inside && waiting.ground === surfaceLow, `loading: a placeholder in each place, one block on the low surface, saying nothing (${JSON.stringify(waiting)})`);
+ok(came.n === 0 && Math.abs(came.h - waiting.h) < 0.5 && Math.abs(await noteTop() - noteBefore) < 0.5, `loading: each placeholder the size of the cover that replaces it: nothing below moves (${waiting.h} → ${came.h})`);
+await p.click('#load-again'); await wait(500);
+const busy = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), n: g.children.length, faint: [...g.children].every(c => getComputedStyle(c).opacity === '0.5') }; })()`);
+await wait(1200);
+const answered = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), faint: [...g.children].some(c => getComputedStyle(c).opacity !== '1') }; })()`);
+ok(busy.busy === 'true' && busy.n === 6 && busy.faint && answered.busy === null && !answered.faint, `loading: asked again, the covers shown stay, faint, until the answer comes (${JSON.stringify(busy)} → ${JSON.stringify(answered)})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

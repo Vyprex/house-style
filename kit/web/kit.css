@@ -179,6 +179,15 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-segmented.hk-apart > button { height: 34px; padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); }
 .hk-segmented.hk-apart > button:hover { background: var(--hairline); }
 .hk-segmented.hk-apart > button[aria-checked="true"] { background: var(--surface-high); border-color: var(--hairline-strong); box-shadow: none; }
+/* Or icons alone (.hk-icons, a list's view switch in Manhwara's library): each 34 × 30, its icon 18,
+   its aria-label its tooltip; the chosen one a lighter surface, no shadow. */
+.hk-segmented.hk-icons > button { display: grid; place-items: center; width: 34px; height: 30px; padding: 0; }
+.hk-segmented.hk-icons > button[aria-checked="true"] { box-shadow: none; }
+.hk-segmented.hk-icons .hk-icon { width: 18px; height: 18px; }
+/* At the end of the heading's line, on the middle of the pills beside it: it takes no more of the
+   line's height than they do (34 of its 38), so the line is theirs and it is centred in it. */
+.hk-list-top.hk-one-line > .hk-end { margin-left: auto; align-self: center; }
+.hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) > .hk-segmented.hk-end { margin-block: -2px; }
 /* A pill may carry a swatch of colour before its word (--hk-swatch, set on the pill) and a count
    after it, faint, on the word's baseline. The count keeps room for --hk-count-digits figures (two
    unless the list says more), so a pill keeps its width while its count changes. */
@@ -463,8 +472,18 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
 .hk-scroll { --hk-row-height: 44px; }
 .hk-list-head, .hk-row {
-    display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--space-3);
+    display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--hk-column-gap, var(--space-3));
     height: var(--hk-row-height, 64px); padding: 0 var(--space-2) 0 var(--space-3);
+}
+/* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library); the tick box keeps 12 to what
+   follows it either way. */
+:is(.hk-list-head, .hk-row) > .hk-check + * { margin-left: calc(var(--space-3) - var(--hk-column-gap, var(--space-3))); }
+/* A column that drops out when the list is narrower than 1000 px: its name and its cells marked
+   .hk-drop; the list's columns there are --hk-columns-narrow, without its track. */
+:is(hk-picks, .hk-list):has(.hk-drop) { container: hk-list / inline-size; }
+@container hk-list (width < 1000px) {
+    .hk-list-head, .hk-row { grid-template-columns: var(--hk-columns-narrow, var(--hk-columns)); }
+    .hk-drop { display: none; }
 }
 /* The head row stays at the top of what scrolls, lower than a row, its labels the columns' names:
    small, in capitals, faint; a name that sorts the list (hk-sort) a button, in full on hover and
@@ -478,13 +497,18 @@ hk-sort > button {
     display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; padding: var(--space-1) 0; border: 0; background: none;
     color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: color var(--motion-quick);
 }
-hk-sort > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Its words give its baseline, never its sign (which comes first in a name set to the right). */
+hk-sort > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; align-self: baseline; }
 hk-sort > button:hover, hk-sort:not([aria-sort="none"]) > button { color: var(--text); }
 hk-sort .hk-icon { width: 14px; height: 14px; }
 hk-sort.hk-end > button { flex-direction: row-reverse; }
 /* The search field in the head row, beside the first column's name (.hk-head-cell holds both): the
    head row grows to 52, the field 36 high, in the body's own type, not the names'. */
 hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-search) { --hk-head-height: 52px; }
+/* Its texts on one baseline, the names' and a sort menu's of a larger type alike; the field, the
+   tallest, fills the row between 8 above and 8 below, so the line is in the row's middle. */
+.hk-list-head:has(.hk-search) { align-items: baseline; padding-block: var(--space-2); }
+.hk-list-head:has(.hk-search) > .hk-check { align-self: center; }
 .hk-head-cell { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .hk-head-cell > hk-sort { flex: none; }
 .hk-head-cell > .hk-search { flex: 0 1 260px; }
@@ -495,7 +519,7 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
 /* A row, or what it holds, scrolled into sight (Tab to its tick box, a script) stops below the head
    row, never under it. */
-.hk-row { scroll-margin-top: var(--hk-head-height); transition: background var(--motion-quick); }
+.hk-row { scroll-margin-top: var(--hk-head-height); transition: background var(--motion-quick), opacity var(--motion); }
 .hk-row * { scroll-margin-top: calc(var(--hk-head-height) + var(--hk-row-height, 64px) / 2); }
 /* A list in groups (each data-pick-group): a heading line over each group's rows — its tick box
    in the rows' box column picking that group alone, the heading with a grey line of facts on its
@@ -538,10 +562,11 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }
 .hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; padding-block: 8px; }
 .hk-row-main:has(> .hk-picture) > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
-.hk-check + .hk-row-main,
-:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture) :is(.hk-list-head, .hk-group-head) > .hk-check + * {
-    margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--space-3));
+.hk-row > .hk-check + .hk-row-main,
+:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture, .hk-cover) .hk-list-head > .hk-check + * {
+    margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-column-gap, var(--space-3)));
 }
+:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture) .hk-group-head > .hk-check + * { margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--space-3)); }
 .hk-picture { flex: none; display: block; width: 36px; height: 50px; border-radius: 6px; object-fit: cover; }
 .hk-row-main:has(> .hk-letter) { gap: var(--space-3); }
 .hk-row-main:has(> .hk-letter) > .hk-row-text > :first-child { font-weight: inherit; }
@@ -556,11 +581,98 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 /* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
    on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
    with the rest. */
-hk-picks .hk-row .hk-check { opacity: 0.35; user-select: none; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
-hk-picks .hk-row:is(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check,
-hk-picks:has(.hk-row .hk-check:is([aria-checked="true"])) .hk-row .hk-check { opacity: 1; }
+hk-picks :is(.hk-row, .hk-card, .hk-cover-card) .hk-check { opacity: 0.35; user-select: none; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
+/* Half on a card, whose picture glows behind it; none on a cover, until the pointer is over it. */
+hk-picks .hk-card .hk-check { opacity: 0.5; }
+hk-picks .hk-cover-card .hk-check { opacity: 0; }
+hk-picks :is(.hk-row, .hk-card, .hk-cover-card):is(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check,
+hk-picks:has(:is(.hk-row, .hk-card, .hk-cover-card) .hk-check:is([aria-checked="true"])) :is(.hk-row, .hk-card, .hk-cover-card) .hk-check { opacity: 1; }
 /* While a drag picks rows, nothing on the page is selected as text. */
 html.hk-picking, html.hk-picking * { user-select: none !important; }
+
+/* Other kinds of list, from Manhwara's library; a view switch (.hk-icons) may offer several. The
+   same head row stands over each: its pick-all, the search, and the sort (a menu, .hk-sort-menu,
+   where no column names stand), 8 above the first card. */
+.hk-list-head:has(+ :is(.hk-card-list, .hk-cover-grid)) { margin-bottom: var(--space-2); }
+/* Cards (Manhwara's banners): one a line, 10 apart, each on a surface with an edge, 116 high at
+   least; the tick box, the picture (64 × 90, 9 px corners, a shadow under it, 18 before the text),
+   the title of up to two lines in the heading's size (Manhwara's 17 is off the scale), a grey
+   line under it 6 below, and the card's own controls at its end. Picked, its edge is the accent. */
+.hk-card-list { display: flex; flex-direction: column; gap: 10px; }
+.hk-card-list > .hk-card {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+    min-height: 116px; padding: var(--space-3) 18px var(--space-3) var(--space-4);
+    transition: border-color var(--motion-quick), opacity var(--motion);
+}
+.hk-card-list > .hk-card:has(.hk-check[aria-checked="true"]) { border-color: var(--accent); }
+.hk-card .hk-row-main { gap: 18px; padding-block: 0; }
+.hk-card .hk-picture { width: 64px; height: 90px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); }
+.hk-card .hk-row-text { gap: 6px; }
+.hk-card .hk-row-main > .hk-row-text > :first-child {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal;
+    font-size: var(--type-heading); font-weight: 650; line-height: 1.25;
+}
+/* A card's picture, blurred and dimmed behind it, fading out towards its end; clearer under the pointer. */
+.hk-card-art {
+    position: absolute; inset: -40px; z-index: -1; background: var(--hk-art) center 30% / cover;
+    filter: blur(28px) saturate(140%) brightness(0.5); opacity: 0.85; transition: opacity var(--motion);
+    mask-image: linear-gradient(90deg, #000 30%, transparent 85%);
+}
+.hk-card:hover > .hk-card-art { opacity: 1; }
+/* A grid of covers: as many a line as fit at 176 px or more (--hk-cover-width), 26 apart down and
+   20 across; each cover 5 : 7 with 12 px corners and a shadow under it, the title under it in at
+   most two lines (their room kept), then the card's own. The tick box stands on the cover at its
+   top left, on a dark ground; a corner (.hk-corner) holds a badge at its top right, or with
+   .hk-bottom a sign at its bottom right. Picked, an accent ring 2 outside the cover. */
+.hk-cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hk-cover-width, 176px), 1fr)); gap: 26px 20px; }
+.hk-cover-card { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; transition: opacity var(--motion); }
+.hk-cover { position: relative; }
+.hk-cover-picture {
+    display: block; width: 100%; aspect-ratio: 5 / 7; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius);
+    background: var(--surface-high); box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+.hk-cover-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion); }
+.hk-cover-picture:hover > img { transform: scale(1.03); }
+.hk-cover-card:has(.hk-check[aria-checked="true"]) .hk-cover-picture { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hk-cover > .hk-check { position: absolute; top: var(--space-2); left: var(--space-2); background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
+.hk-cover > .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
+.hk-corner { position: absolute; top: var(--space-2); right: var(--space-2); }
+.hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }
+.hk-cover-title {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em;
+    font-weight: var(--weight-strong); line-height: 1.3;
+}
+/* While loading: a placeholder in each place the list will fill, so nothing below moves when it
+   comes — the row, card or cover card itself with its texts blank (.hk-waiting), seen as one
+   block on a surface; and, while a query runs again, the rows it last showed kept, faint
+   (aria-busy on what holds them). */
+.hk-waiting { border-radius: var(--radius); background: var(--surface-low); }
+.hk-waiting > * { visibility: hidden; }
+.hk-row.hk-waiting { border-top-color: transparent; border-radius: var(--radius-small); }
+.hk-card.hk-waiting { border-radius: var(--radius-large); }
+[aria-busy="true"] > :is(.hk-row, .hk-card, .hk-cover-card) { opacity: 0.5; }
+
+/* A badge: a count or a word on a thing, in the accent's tint; on a picture, the accent itself. */
+.hk-badge {
+    display: inline-block; flex: none; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--radius-pill);
+    background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title); line-height: 22px;
+    text-align: center; font-variant-numeric: tabular-nums;
+}
+.hk-cover .hk-badge { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
+
+/* A sort menu's button, where no column names stand (a head row over cards): the order's name and
+   its sign, grey until the pointer is over it. */
+.hk-sort-menu {
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-small);
+    background: transparent; color: var(--text-muted); font: var(--weight-regular) var(--type-body) var(--font);
+    letter-spacing: normal; text-transform: none; transition: background var(--motion-quick), color var(--motion-quick);
+}
+.hk-sort-menu:hover { background: var(--hairline-strong); color: var(--text); }
+.hk-sort-menu .hk-icon { width: 14px; height: 14px; }
+/* Its name kept against the sign, which stays put as the name changes. */
+.hk-sort-menu hk-fit[data-menu-value] { text-align: right; }
+.hk-sort-sign { display: inline-flex; }
 
 /* An empty list keeps its heading and head row, and says in one centred line what would be here
    and how it gets here; a button under it where the how is one action. */

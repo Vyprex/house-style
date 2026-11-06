@@ -4,7 +4,8 @@
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
-round 3 (the list's options) in flight — the exact next step at the end of § Now.
+round 3 (the list's options) in flight, batch (1) built 2026-11-06 and waiting for the owner's
+look — the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -137,6 +138,11 @@ cases, 1715 palettes), `controls`, `layers` and `list` all passed; `kit.html` se
 `serve.mjs` and Manhwara's `web/dist/index.html` (opened as a file) both load in headless Chrome
 with no page errors. The Android tools for kit session 2 (adb, an emulator, the phone over
 wireless adb) not checked on this device yet: Android Studio and its SDK folder are installed.
+**Green with batch (1) (2026-11-06, not pushed):** `list` 145 checks all passed, 30 of them new,
+each seen to fail on its own planted fault (28 planted, by a script putting each file back; the
+two alignment audits are the check's own); `theme`, `controls`, `layers` all passed;
+`tooling.sh` all checks pass; `checks/align.mjs` 0 off on `kit.html`. One suite run takes about
+two minutes, so a run of every planted fault about an hour: run it in the background.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -385,13 +391,53 @@ words marked, the sort menu with a direction button, chips with counts; (4) **fr
 projects** — a switch in a row, the row faint while off (S P), reorder by a handle or ↑ / ↓ (S P
 Vc), the pick menu on the head row's tick box (N).
 
-**Exact next step:** batch (1), Manhwara's library: serve `Manhwara/web/dist` read-only, screenshot
-and measure its library in each view (the list, cards, the cover grid — the view buttons at the
-heading's end; `.cover-grid`, `.cover-card` in its `kit/kit.css`) and at a narrow width, and its
-loading look; build the options in the kit with checks holding those figures, each seen to fail
-on a planted fault; show the owner `kit.html`'s library beside Manhwara's. Offered to the owner,
-not yet decided: one whole Manhwara screen built from kit parts and compared with the real one
-side by side.
+**Batch (1), Manhwara's library — built 2026-11-06, not yet seen by the owner.** Measured in
+Manhwara's built app (its three views, Table, Banners and Covers, at 1400 and 1100 wide) and held
+by the list suite's checks:
+- **Columns** 24 apart (`--hk-column-gap`), the tick box keeping its own distance to what follows;
+  **a column that drops out** (`.hk-drop` on its name and cells, the list's `--hk-columns-narrow`)
+  where the list is narrower than 1000 px, by a container query (Manhwara drops at a 1150 window,
+  a 1094 list; with H2's rail about the same window).
+- **The view switch**, `hk-segmented.hk-icons` (34 × 30, icons 18, its aria-label its tooltip —
+  `tooltip.js` reads it) at the end of the heading's line (`.hk-end`), on the pills' middle.
+  Three icons in `INTERFACE.md`'s table and `icons.js`: `view-rows` (`list`), `view-cards`
+  (`image`), `view-covers` (`layout-grid`), by `tools/icons.mjs` from lucide-static 1.56.0.
+- **Cards** (`.hk-card-list` of `.hk-card`, Manhwara's Banners): 116 high, 10 apart, 8 under the
+  head row; the tick box 16 inside, half seen at rest; the picture 64 × 90, 9 px corners, a
+  shadow, 16 after the box; the title 18 after it, 16 px weight 650 (the owner's word), two lines at most; a grey
+  line 6 under; `.hk-card-art`, the cover blurred and dimmed behind; picked, an accent edge.
+- **The cover grid** (`.hk-cover-grid` of `.hk-cover-card`): 176 px or more a column, 26 / 20
+  apart; the cover 5 : 7, 12 px corners, a shadow; its tick box on it 8 in, unseen until the
+  pointer is over it or one is picked; picked, an accent ring 2 outside; `.hk-corner` for a badge
+  (top right, 8 in) or a sign (`.hk-bottom`); the title 8 under, two lines' room kept.
+- **The badge** (`.hk-badge`, Manhwara's `.new-count`): 22 high, the accent's tint; on a cover
+  the accent itself. Moved in `INTERFACE.md` from "still to be built" to built.
+- **The sort menu**: `hk-menu` with `order` (`layers.js`) — a pick sorts in the item's own order
+  (`data-first`), the current one picked again turns round, `sort` said for every pick; its
+  button `.hk-sort-menu` (`hk-fit` and `.hk-sort-sign`) stands at the head row's end over cards
+  and covers, in place of the column names. A head row with the search puts its texts on one
+  baseline (8 above and below the field); a name's words give its baseline, never its sign.
+- **While loading**: `.hk-waiting`, the row, card or cover card itself left blank, one block on
+  the low surface — exact at every width, where Manhwara's fixed 5 : 8.4 block moves the page
+  when the covers come; `aria-busy` on what holds the rows keeps them, faint (0.5).
+- `kit.html`: the library's three views (the view kept in localStorage), a Status column,
+  *Popular this week* for loading. `checks/align.mjs` judges a thing against what stands beside
+  it, not across a third (a box beside the smaller of two texts on one baseline): its fine case
+  7 in `tests/align-faults.html`, seen flagged before; `tooling.sh` expects 14 pairs there.
+**Decided by the owner (2026-11-06):** (a) the card's title is 16 px, on the type scale (the
+heading's size), not Manhwara's 17 — Manhwara moves in its H2 round; (b) the joined pills keep the
+kit's ground, the low surface with a faint edge (the switch 114 × 38), not Manhwara's dark wash
+with no edge (112 × 36). **For Manhwara's own H2 round:** under 1150 px
+its Banners and Covers views lose the sort button (its narrow rule for the table's columns also
+hides the toolbar's last cell); the kit's rule does not reach it. Not taken: Manhwara's own
+controls in its cards and covers (the continue button with its bar, the status picker, the
+rating box) — the bar in a row is batch (2); the cover and title as a button opening the series.
+
+**Exact next step:** show the owner `kit.html`'s library (`node kit/web/tools/serve.mjs` →
+http://localhost:5178/kit.html, *A list of things*, its three views, a narrow window, *Popular
+this week*) beside Manhwara's (`Manhwara/web/dist/index.html#screen=library`);
+then batch (2), Downloads. Offered to the owner, not yet decided: one whole Manhwara screen built
+from kit parts and compared with the real one side by side.
 The plan in § Next agreed unchanged (2026-11-05).
 
 ---

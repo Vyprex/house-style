@@ -124,6 +124,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | search | `search` | locked | `lock` |
   | filter | `list-filter` | theme | `palette` |
   | more actions | `ellipsis-vertical` | leaves the app | `external-link` |
+  | a list as rows (its view switch) | `list` | as wide cards | `image` |
+  | as a grid of covers | `layout-grid` | | |
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.
@@ -242,24 +244,28 @@ the kit and shown on `kit.html` before a project uses it:
 - **A setting row:** the label and value stacked over the control.
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
-- **A list —** *its kind:* on the page, in a box, large results, cards, a cover grid; several
-  kinds with a view switch. *Its top:* the count or none; a state line beside the heading; the heading and its
+- **A list —** *its kind:* on the page, in a box, large results, cards (a card's picture may
+  glow, blurred, behind it), a cover grid (a badge or a sign on a cover's corner); several kinds
+  with a view switch of icons at the end of the heading's line, its head row the same over each,
+  a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
   of names; none, with pick-all in the heading line. *Its rows:* a picture at the start (a
   cover; a letter in a circle where a thing has no picture); a bar (progress or a share); a switch, the row faint
   while it is off; controls in columns; sub-rows opening in place; the typed words marked.
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
-  *Columns:* 12 or 24 apart; one that drops out when the window is narrow. *Sort:* by the column
+  *Columns:* 12 or 24 apart; one that drops out where the list is narrower than 1000 px. *Sort:* by the column
   names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
   or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
   selection-bar action opening a menu upward or turning into a field. *While loading:*
-  placeholders, or the last rows kept, faint, while a query runs again. *Order:* rows moved by a
+  placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
+  or the last rows kept, faint, while a query runs again. *Order:* rows moved by a
   handle dragged, or ↑ and ↓ on the keyboard. A list stays fast at thousands of rows.
 - **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 
-New parts, agreed for H2 and still to be built: the badge; the notice bar (with progress for a
+New for H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
+picture, the accent itself). Agreed and still to be built: the notice bar (with progress for a
 running job, at a place kept for it so the page never moves down); the message with Undo; the
 key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
 theme picker of small cards. The screen patterns to be built: the editor (× and *Save*, *Delete*

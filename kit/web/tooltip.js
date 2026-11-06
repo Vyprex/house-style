@@ -10,8 +10,9 @@ tip.setAttribute('role', 'tooltip');
 tip.id = 'hk-tooltip';
 let shownFor = null, timer = 0;
 
-const textOf = el => el.getAttribute('data-tip') || (el.matches('.hk-icon-button') ? el.getAttribute('aria-label') : '') || '';
-const target = node => (node instanceof Element ? node.closest('[data-tip], .hk-icon-button[aria-label]') : null);
+const iconOnly = '.hk-icon-button, .hk-icons > button';
+const textOf = el => el.getAttribute('data-tip') || (el.matches(iconOnly) ? el.getAttribute('aria-label') : '') || '';
+const target = node => (node instanceof Element ? node.closest('[data-tip], .hk-icon-button[aria-label], .hk-icons > button[aria-label]') : null);
 
 function show(el) {
     const text = textOf(el);
