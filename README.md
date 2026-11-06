@@ -109,3 +109,8 @@ The same on every device, so a path in the prompts holds on all of them: house-s
 `C:\Coding\Specs` (the private repository `Specs`, a draft leaving it when its project is
 bootstrapped). A new device clones them there; house-style's `.githooks/accepted` lets these
 paths through its hook.
+
+`tools/statusline.js` is the Claude Code status line the projects are worked under: the model
+and its effort, the context in use (red from 200k, when rule 11 hands a session over) and the
+folder. It lives in the user's settings, not in any project, so a new device copies it to
+`~/.claude/` and names it in *statusLine* there.
