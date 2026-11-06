@@ -81,8 +81,9 @@ the build and run recipes, and the traps.
 
 <!-- Match the project's actual licence. Existing projects use one of:
      "**All rights reserved.** Copyright © <year> <name>. See [LICENSE](LICENSE)."
-     or "**None.** All rights reserved. Published for reference; no permission is
-     granted to use, copy, modify or distribute the code."
+     or "**None.** All rights reserved; no permission is granted to use, copy, modify
+     or distribute the code." The repository is private (rule 4): no licence offers a
+     look at the source or a fork.
      Keep the third-party notices line if the build bundles anything. -->
 
 <licence statement>

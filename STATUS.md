@@ -25,7 +25,13 @@
   every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
   its git-ignored folders sorted then — **on the older device**, which alone holds those
   folders and the debug key. The first Android build of the carry checks the Gradle signing
-  block of `templates/DEVELOPMENT.android.md` (written, not yet built).
+  block of `templates/DEVELOPMENT.android.md` (written, not yet built). **Done in
+  MacroManager, Novara, justmymodig, skyblocktorei** (2026-11-06, pushed, in sync): a trim
+  commit, then one carry commit — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest
+  comment section, Publishing, LICENSE, README licence), `carry/carry-files.sh` (hooks,
+  `.claude/`, `.gitattributes`, `.gitignore`); `carry/budget.sh` measures every STATUS.
+  `carry/` goes when step (5) is done. Left: Manhwara, Prospera, Sonora, Ventura, Vocara; and
+  in all nine the manifest read for paragraphs no longer true (*Documents trimmed*).
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
   memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
   committed `.claude/` asks there once to trust its hook; its Manhwara worktree (`house-kit`,
@@ -42,7 +48,8 @@ Downloads, from its worked-out concept, then the agent rebuilds Downloads on the
 to fail on a planted fault). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
 **Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives* (8747d21);
-house-style's and the shared folders' six memory files deleted, their content homed.
+house-style's and the shared folders' six memory files deleted, their content homed; step (5)
+in the four small projects; `templates/README.md`'s licence worded for a private repository.
 
 **In flight:** nothing; no file half-edited.
 
@@ -52,8 +59,8 @@ Vocara 3 files, kept until step (5) writes their facts in (§ Next, *Where knowl
 the other memory folders there are empty. On the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
 `web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** step (5) on the older device — the carry, project by project: STATUS
-trimmed first, then the shared text (rules 4 and 15, *Start of session*, *Commits*), both
+**Exact next step:** step (5) on the older device in the five large projects — the carry,
+project by project: STATUS trimmed first, then the shared text (rules 4 and 15, *Start of session*, *Commits*), both
 hooks, `.claude/`, the memories' facts (§ Next, *Where knowledge lives*), the git-ignored
 folders; `bash check-shared.sh` in sync at the end.
 
@@ -332,8 +339,8 @@ split: a session reads it by its headings).
   editor of a filled form does not raise the keyboard. **Vocara:** the manifest's *The offline
   harness* still says a value is "chosen by ear" — against its constraint. **Prospera:** the
   published prototype's link goes (the prototype is committed; rule 4). All other memories
-  there are held by the documents. **Every project's `LICENSE`** and `templates/README.md`
-  *Licence* still say the source is publicly viewable: worded for a private repository.
+  there are held by the documents. **`LICENSE` and the README's licence**, worded for a
+  private repository by `carry/carry_text.py` (the four small projects done).
 - **The newer device:** its six memory files are under `LESSONS.md` *Open* or held: delete them.
 - **The pre-commit hook is slow under Git Bash** (the owner asked why the checks take so long,
   2026-11-06; measured): a process starts in about
