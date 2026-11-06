@@ -9,7 +9,9 @@ round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for
 are rebuilt from the kit by an agent in a worktree of Manhwara — the concept under *The
 configurator and the Manhwara rebuild* below. **The configurator's frame and the list made
 configurable are built (2026-11-06), and the owner's first and second looks at them answered** —
-*The configurator, built*, *The owner's first look* and *second look* below; the exact next step at the end of § Now.
+*The configurator, built*, *The owner's first look* and *second look* below. **Manhwara's library
+rebuilt from the kit and its review given to the owner (2026-11-06)**; wound down there, the
+owner's answers to come in a fresh session — the handover at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -695,9 +697,34 @@ faint, one distance; (13) the bar's buttons wait for round 4's small button; (14
 `.d.ts`, the icon filler into the kit, load order, the bar's protocol and `.hk-faint` in the
 catalogue, picks' string keys, a `change` when emptied from code.
 
-**Exact next step (2026-11-06):** the owner's answers to the fourteen points; then build what is
-answered in the kit (each with its check seen to fail), recopy into the branch with
-`copy-kit.sh`, and let the branch follow (its own theme and `--motion`).
+**Rule 4 gains plain HTML pages (the owner's word, 2026-11-06):** a page for the owner — a
+prototype, a review, a report — is a plain HTML file in the repository, opened from there, never
+a page published on a hosting service (a Claude artifact included). In `templates/CLAUDE.md`
+(aebb7a2) and carried word for word into all nine projects, each committed and pushed;
+`check-shared.sh` shows all in sync. The library's review moved from an artifact (deleted) to
+`reviews/library-2026-11-06/` (1510d52); README names `reviews/`.
+
+**Handover (wind-down, 2026-11-06).**
+- **Build:** green; no kit code changed this session. `kit/copy-kit.sh` new (its refusals seen);
+  the `house-kit` branch builds clean (`npm run build` in its `web/`).
+- **Done this session:** the worktree and `copy-kit.sh`; the library rebuilt on `house-kit`
+  (bd2d6a1–c117d23); its main claims re-measured; the review page and report; rule 4 carried.
+- **In flight:** nothing half-done. **Left on disk:** the worktree `../Manhwara-house-kit` (on
+  another device: clone Manhwara, check out `house-kit`, `npm ci` in `web/`); Manhwara's `main`
+  `web/dist` built as the old picture (git-ignored; rebuild with `npm run build` in its `web/`).
+- **Exact next step:** the owner gives the answers to the fourteen points of
+  `reviews/library-2026-11-06/index.html` (listed above, *The library rebuilt*). Then build what is
+  answered in the kit, each with its check seen to fail first; recopy into the branch with
+  `bash kit/copy-kit.sh ../Manhwara-house-kit/web/house-kit` and commit there; let the branch
+  follow (the kit's `theme.js` and `--motion`, if points 5 and 6 are agreed); rebuild the review
+  if the owner wants to see the result.
+- **Not yet confirmed by the owner:** (1) the fourteen points; (2) the configurator's points still
+  open above.
+- **Open questions:** the `house-kit` branch's `CLAUDE.md` lacks rule 4's new sentence (`main` has
+  it, 005e34d): merge `main` into the branch, or leave it until H2 (the concept: the branch need
+  not chase `main`). Prospera's `STATUS.md` says the owner tried its prototype on the phone "from
+  the published page"; the owner says they did not use an artifact — Prospera's next session
+  checks that line.
 
 ---
 
