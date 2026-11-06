@@ -51,7 +51,9 @@
     .kc-unbuilt { padding: var(--space-6) var(--space-5); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); color: var(--text-muted); text-align: center; }
 
     /* The options, the content and what is fixed. */
-    .kc-side { display: grid; gap: var(--space-5); align-content: start; }
+    .kc-side { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+    .kc-control { display: flex; align-items: center; gap: var(--space-2); }
+    .kc-side .hk-setting-row { min-height: 40px; }
     .kc-side h2 { font-size: var(--type-heading); font-weight: var(--weight-strong); margin: 0 0 var(--space-2); }
     .kc-side h3 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); margin: var(--space-4) 0 var(--space-2); }
     .kc-side h2 + h3 { margin-top: 0; }

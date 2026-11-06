@@ -1,0 +1,113 @@
+// The configurator (kit.html) and the catalogue behind it (web/options.js), in headless Chrome: every
+// option a configurable part offers as built changes what its stage shows (a dead option fails),
+// draws with no page error and passes the alignment check, one option at a time; the address holds
+// the state and comes back from it; an option not allowed with the others is greyed and at its
+// default; the side's controls move the address and the stage; the stage's width reaches the part.
+// Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
+
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, wait } from '../../../checks/browser.mjs';
+import { alignAudit, report } from '../../../checks/align.mjs';
+import { partOf, valuesOf, isBuilt, whyNot } from '../options.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const port = 5300 + Math.floor(Math.random() * 400);
+const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
+await wait(500);
+const p = await launch({ width: 1400, height: 1000 });
+const base = `http://localhost:${port}`;
+let failures = 0;
+const ok = (good, what) => { console.log((good ? 'ok    ' : 'FAIL  ') + what); if (!good) failures++; };
+const until = async (expr, ms = 4000) => { for (let t = 0; t < ms; t += 100) { if (await p.js(expr)) return true; await wait(100); } return false; };
+const resize = width => p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+
+// What the stage shows, as the eye would tell two states apart: each visible element's kind, place
+// and size, and the words of each leaf. Class names are left out, so an option that only adds a
+// class changes nothing here.
+const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisibility({ visibilityProperty: true }))
+    .map(e => { const r = e.getBoundingClientRect(); return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
+// What an option needs before it shows: the stage acts or narrows first.
+const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 900 } };
+
+async function stage(part, picked, { width = 1400, act } = {}) {
+    await resize(width);
+    await p.open(`${base}/configurator/stage.html?` + new URLSearchParams({ part, ...picked }), 300);
+    await until(`document.documentElement.dataset.ready === 'true'`);
+    await wait(150);
+    if (act) { await p.js(act); await wait(150); }
+    return p.js(seen);
+}
+
+// 1. Every built value of every option, one at a time, against the same state at the default.
+for (const id of ['list']) {
+    const part = partOf(id);
+    const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
+    for (const o of part.options) {
+        for (const v of valuesOf(o).filter(v => v.id !== o.default && isBuilt(o, v) && isBuilt(o))) {
+            // The options it needs, at the first value that allows it.
+            const from = { ...defaults };
+            for (const [other, allowed] of Object.entries(o.needs ?? {})) if (!allowed.includes(from[other])) from[other] = allowed[0];
+            const to = { ...from, [o.id]: v.id };
+            if (whyNot(o, to)) { ok(false, `${id}: ${o.id}=${v.id} is not allowed with what it needs`); continue; }
+            const errorsBefore = p.errors.length;
+            const a = await stage(id, from, before[o.id]);
+            const b = await stage(id, to, before[o.id]);
+            const audit = await p.js(alignAudit);
+            ok(a !== b && p.errors.length === errorsBefore && audit.off.length === 0,
+                `${id}: ${o.id}=${v.id} changes what the stage shows (${a === b ? 'nothing changed' : 'changed'}), no page error, ${audit.compared} pairs aligned`
+                + (audit.off.length ? '\n' + report(audit.off) : '') + (p.errors.length > errorsBefore ? '\n' + p.errors.slice(errorsBefore).join('\n') : ''));
+        }
+    }
+}
+await resize(1400);
+
+// 2. The address holds the state; an option not allowed with the others stays at its default, greyed.
+const side = `(() => { const s = id => document.getElementById('opt-' + id);
+    return JSON.stringify({ kind: s('kind').getAttribute('value'), views: s('views').hasAttribute('checked'), viewsGreyed: s('views').hasAttribute('disabled'),
+        frame: document.querySelector('.kc-stage iframe').getAttribute('src'), tip: s('views').dataset.tip ?? '' }); })()`;
+await p.open(`${base}/kit.html#list?kind=cards&views=on&one-line=on`, 1500);
+const shown = JSON.parse(await p.js(side));
+ok(shown.kind === 'cards' && shown.views && !shown.viewsGreyed && /kind=cards/.test(shown.frame) && /views=on/.test(shown.frame),
+    `address: kit.html#list?kind=cards&views=on&one-line=on opens with those picked, on the side and the stage (${JSON.stringify(shown)})`);
+await p.open(`${base}/kit.html#list?kind=box&views=on&one-line=on`, 300);
+await p.reload(1500);
+const boxed = JSON.parse(await p.js(side));
+ok(boxed.kind === 'box' && !boxed.views && boxed.viewsGreyed && /views=off/.test(boxed.frame) && /keeps one kind/.test(boxed.tip),
+    `address: a view switch on a list in a box is not here — off, greyed, saying why (${JSON.stringify(boxed)})`);
+
+// 3. A control on the side moves the address and the stage; its reset arrow puts the default back.
+await p.open(`${base}/kit.html#list`, 300);
+await p.reload(1500);
+await p.click('#opt-count button');
+await until(`/count=on/.test(location.hash) && document.querySelector('.kc-stage iframe').contentDocument?.querySelector('#stage .hk-list-count')?.textContent === '24'`);
+const counted = await p.js(`JSON.stringify({ hash: location.hash, count: document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-list-count')?.textContent,
+    markup: document.getElementById('kc-code').textContent.includes('hk-list-count'), focus: document.activeElement.closest('[data-option]')?.dataset.option })`);
+ok(/"hash":"#list\?count=on".*"count":"24".*"markup":true.*"focus":"count"/.test(counted),
+    `side: the count's switch writes count=on in the address, the stage shows 24 beside the heading, the markup has it, focus stays on it (${counted})`);
+await p.click('hk-reset[for="opt-count"] button, hk-reset[for="opt-count"]');
+await until(`location.hash === '#list'`);
+ok(await p.js(`location.hash === '#list' && !document.getElementById('opt-count').hasAttribute('checked')`), 'side: the reset arrow puts the count back to its default, and the address with it');
+
+// 4. The stage's width reaches the part: at 700 the column that drops out has gone.
+await p.open(`${base}/kit.html#list?drop=on&w=700`, 300);
+await p.reload(1800);
+const narrow = await p.js(`(() => { const f = document.querySelector('.kc-stage iframe'), d = f.contentDocument;
+    return JSON.stringify({ frame: Math.round(f.getBoundingClientRect().width), label: document.getElementById('kc-width').textContent,
+        dropped: [...d.querySelectorAll('#stage .hk-drop')].every(e => !e.checkVisibility()) }); })()`);
+ok(/"frame":698.*"label":"700 px wide".*"dropped":true/.test(narrow), `width: #list?drop=on&w=700 draws the stage 700 wide, the Updated column dropped out (${narrow})`);
+await p.js(`document.querySelector('.kc-handle').focus()`);
+await p.key('ArrowLeft', 8);
+await until(`/w=600/.test(location.hash)`);
+ok(await p.js(`/w=600/.test(location.hash) && document.getElementById('kc-width').textContent.startsWith('600')`), 'width: Shift+← on the handle narrows the stage by 100, into the address');
+await p.key('ArrowRight', 8);
+await p.key('ArrowRight', 8);
+await until(`!/w=/.test(location.hash)`);
+ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').textContent.endsWith('the full width')`), 'width: widened past the room it has, the stage is at the full width, and the address names no width');
+
+ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
+await p.close();
+server.kill();
+console.log(failures ? `${failures} failed` : 'all passed');
+process.exit(failures ? 1 : 0);

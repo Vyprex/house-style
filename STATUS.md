@@ -7,7 +7,9 @@ parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Nex
 round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for the configurator
 (the owner's word, 2026-11-06):** `kit.html` is rebuilt as a configurator, and Manhwara's screens
 are rebuilt from the kit by an agent in a worktree of Manhwara — the concept under *The
-configurator and the Manhwara rebuild* below, the exact next step at the end of § Now.
+configurator and the Manhwara rebuild* below. **The configurator's frame and the list made
+configurable are built (2026-11-06, not yet seen by the owner)** — *The configurator, built*
+below; the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -119,7 +121,8 @@ A complaint about feel is measured before it is fixed (rule 13): the wheel was r
 owner's Chrome by a small server serving `kit/` with a logger added to `kit.html`.
 
 **To run:** `node kit/web/test/theme.test.mjs`, `controls.test.mjs`, `layers.test.mjs`,
-`list.test.mjs` (in `kit/web/test/`), `bash tests/tooling.sh`, `node checks/align.mjs <url>`;
+`list.test.mjs`, `configurator.test.mjs` (in `kit/web/test/`; the first four check
+`web/test/fixture.html`, the old `kit.html`), `bash tests/tooling.sh`, `node checks/align.mjs <url>`;
 `kit.html` for the owner: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. A
 machine with no global git identity commits with `git -c user.name=… -c user.email=… commit`,
 the owner's GitHub name and no-reply address. A here-doc through the shell fails on long blocks:
@@ -503,15 +506,50 @@ each view beside Manhwara's — now best answered by the rebuild's report; (2) t
 weight, Manhwara's 650 or the kit's 600; (3) push to `main` now, or at the round's end. (The
 fourth, one whole Manhwara screen from kit parts, is answered by the rebuild.)
 
-**Exact next step (handover, 2026-11-06):** the work is committed, not pushed. The next session
-builds **the configurator's frame** on a new `kit/kit.html`: first move the current page to
-`kit/web/test/fixture.html` (fix its relative paths) and point the four suites at it, all green
-again; then the side navigation, the top bar (theme, animations, form), `kit/web/options.js`,
-the state in the address, the markup view and the stage's width handle; every existing demo
-moved in as it is, marked *not yet configurable*. Then **the list made fully configurable** from
-the catalogue, with the catalogue's checks (each seen to fail on a planted fault) — and the owner
-looks. Then the Manhwara worktree and the library's rebuild report. Ask the three open questions
-above when the owner next looks.
+**The configurator, built 2026-11-06 (eb41a55 and the commit after it):**
+- **The frame** (eb41a55): the old page is `kit/web/test/fixture.html`, unchanged but for its
+  paths and an `?only=<section>&card=<heading start>` mode that hides the rest. `kit/kit.html` +
+  `kit/configurator/app.js`: a top bar (the theme as a menu, sharing `house-kit.theme` with the
+  stage both ways; animations; the form, Android greyed), the side navigation in `INTERFACE.md`'s
+  order (agreed parts faint with their round), a page per part — its `INTERFACE.md` line, a stage
+  (an iframe, so a width reaches media and container queries alike, and the selection bar floats
+  at the stage's foot) at a width set by a handle (pointer, ←/→, Shift by 100; `w=` in the
+  address, none at the full width), the options, *Content*, *Fixed*, the markup to copy. A part
+  without a recipe frames its fixture section, marked *not yet configurable*; an agreed part says
+  which round builds it.
+- **The catalogue** `kit/web/options.js`: `groups`, `parts` (state, round, line, content, fixed,
+  options, `fixture`), `valuesOf`, `isBuilt`, `whyNot` (an option's `needs`, its `why` one per
+  option needed), `pickedOf` (the address read: unbuilt values and options not allowed with the
+  others fall to their default). The list's options in full; the search became an option of its
+  own (none · over the list · in the head row); the view switch needs the heading's one line (the
+  only place it is built).
+- **The list, configurable**: `kit/configurator/stage.html?part=list&…` draws a part from its
+  recipe, `kit/configurator/recipes/list.js` (`markup(picked, { print })` — the printed markup
+  names covers as files and cuts the rows to two a run — and `setup`, the app's side: search,
+  pills or chips, sort by names or the menu, the view switch writing the rows again, Delete
+  confirmed in the bar, *Load again* for the loading options); `kit/configurator/common.js` the
+  sample library and `fillIcons`. On the side, each option is the kit's own control (a switch;
+  pills where the values fit, else a menu; the reset arrow off the default; greyed with its
+  reason). Its own app classes on the stage: `.app-status`, `.app-card-end`.
+- **A kit gap the sweep found**: over cards and covers with no search field, the head row's
+  *Title* stood 1.2 px off the sort menu's baseline. `kit.css` now centres that row and trims the
+  names' and the menu's boxes to their capitals (`text-box`), middles exact, baselines 0.7 apart.
+- **`configurator.test.mjs`**: every built value of every list option, one at a time against the
+  default (with what it needs), changes what the stage shows (element places, sizes and leaf
+  words, not classes; *loading* after *Load again*, *drop* at 900 wide), with no page error and
+  the alignment check at 0 off; the address in and out; the side's switch, its reset arrow and
+  focus; the width reaching the container query and the keys. **Not built yet** of the concept:
+  the check that every `hk-` class in `kit.css` belongs to an option or is marked internal; the
+  configurator running `checks/align.mjs` over the kit.html page itself in a suite (it was 0 off
+  by hand on #list, #pills, #place-picker); recipes for the other built parts.
+
+**Exact next step (handover, 2026-11-06):** the configurator and the list's recipe are committed,
+not pushed. The next session shows the owner `kit.html` (`node kit/web/tools/serve.mjs` →
+http://localhost:5178/kit.html#list) — the frame, the list's options live, the not-yet-configurable
+parts framed — and asks the three open questions above with it; then the class check (an unnamed
+`hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The configurator
+and the Manhwara rebuild*). The context of the session that built this ran long: hand over again
+at its next stopping point.
 
 ---
 

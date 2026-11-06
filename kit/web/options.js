@@ -13,7 +13,7 @@
 // vary* groups them), `values` (each `{ id, name, how }`, `how` the class, attribute or custom
 // property that switches it on) or `onoff: true` with its own `how`, `default`, `state` and `round`
 // as a part's (on the option or on one value), `needs` (`{ option: [values] }`: shown only with
-// those) and `why` (the house's reason when it is not shown).
+// those) and `why` (the house's reason when it is not shown; one per option needed, or one for all).
 
 export const groups = [
     { id: 'look', name: 'The look' },
@@ -184,7 +184,8 @@ export const parts = [
                 { id: 'cards', name: 'Cards', how: '.hk-card-list of .hk-card' },
                 { id: 'covers', name: 'A cover grid', how: '.hk-cover-grid of .hk-cover-card' },
                 { id: 'large', name: 'Large results', ...agreed('3, batch (3)') }] },
-            { id: 'views', name: 'A view switch', group: 'Kind', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end at the end of the heading\'s line', needs: { kind: ['page', 'cards', 'covers'] }, why: 'a list in a box keeps one kind' },
+            { id: 'views', name: 'A view switch', group: 'Kind', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end at the end of the heading\'s line',
+                needs: { kind: ['page', 'cards', 'covers'], 'one-line': ['on'] }, why: { kind: 'a list in a box keeps one kind', 'one-line': 'built so far at the end of the heading\'s one line' } },
             { id: 'count', name: 'The count beside the heading', group: 'Top', onoff: true, default: 'off', how: '.hk-list-count' },
             { id: 'state-line', name: 'A state line beside the heading', group: 'Top', onoff: true, default: 'off', ...agreed('4') },
             { id: 'one-line', name: 'The heading and its filters on one line', group: 'Top', onoff: true, default: 'off', how: '.hk-list-top.hk-one-line' },
@@ -281,10 +282,24 @@ export const valuesOf = option => option.values ?? [{ id: 'off', name: 'Off' }, 
 /** Whether an option, or one of its values, is in the kit now. */
 export const isBuilt = (option, value) => (value?.state ?? option.state ?? 'built') === 'built';
 
+/**
+ * Each option of a part as `get(optionId)` names it, where that value is built, else its default;
+ * an option not allowed with the others picked (`needs`) is at its default too.
+ */
+export function pickedOf(part, get) {
+    const picked = {};
+    for (const o of part.options ?? []) {
+        const v = get(o.id);
+        picked[o.id] = valuesOf(o).some(x => x.id === v && isBuilt(o, x)) ? v : o.default;
+    }
+    for (const o of part.options ?? []) if (whyNot(o, picked)) picked[o.id] = o.default;
+    return picked;
+}
+
 /** Why an option is not shown with the others picked, or '' when it is. */
 export function whyNot(option, picked) {
     for (const [other, allowed] of Object.entries(option.needs ?? {})) {
-        if (!allowed.includes(picked[other])) return option.why ?? 'not with ' + other;
+        if (!allowed.includes(picked[other])) return (typeof option.why === 'object' ? option.why[other] : option.why) ?? 'not with ' + other;
     }
     return '';
 }

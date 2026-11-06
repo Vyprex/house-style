@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A part of the house kit</title>
+<link rel="icon" href="data:,">
+<script src="../web/theme-early.js" data-app="house-kit"></script>
+<link rel="stylesheet" href="../web/kit.css">
+<style>
+    /* The stage of kit.html: one part drawn by its recipe from the state in this page's address,
+       stage.html?part=<id>&<option>=<value>…, as an app would draw it. #stage holds the part alone;
+       #demo the stage's own buttons (load again …) and what the part said. */
+    body { margin: 0; }
+    #stage { padding: var(--space-4); }
+    #demo { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4) 0; }
+    #demo:empty { display: none; }
+    #said { min-height: 1.45em; margin: 0; padding: 0 var(--space-4) var(--space-4); }
+
+    /* The app's own, beside the kit's: what a project writes for its content. */
+    .app-status { display: inline-flex; align-items: center; white-space: nowrap; }
+    .app-card-end { width: 120px; }
+</style>
+</head>
+<body>
+<div id="demo"></div>
+<div id="stage"></div>
+<p class="hk-note" id="said" aria-live="polite"></p>
+<script type="module">
+    import '../web/controls.js';
+    import '../web/tooltip.js';
+    import '../web/layers.js';
+    import '../web/scrollbar.js';
+    import '../web/picks.js';
+    import { partOf, pickedOf } from '../web/options.js';
+    import { fillIcons } from './common.js';
+
+    const q = new URLSearchParams(location.search);
+    const part = partOf(q.get('part'));
+    const picked = pickedOf(part, id => q.get(id));
+    const recipe = (await import(`./recipes/${part.id}.js`)).default;
+    const stage = document.getElementById('stage');
+    stage.innerHTML = recipe.markup(picked);
+    fillIcons(stage);
+    recipe.setup?.(stage, picked, { demo: document.getElementById('demo'), said: document.getElementById('said') });
+    fillIcons(document.getElementById('demo'));
+    document.documentElement.dataset.ready = 'true';
+</script>
+</body>
+</html>

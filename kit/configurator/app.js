@@ -13,10 +13,11 @@ import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, whyNot } from '../web/options.js';
+import { groups, parts, partOf, valuesOf, isBuilt, whyNot, pickedOf } from '../web/options.js';
 
-/** The parts with a recipe, drawn from the catalogue's options. */
-export const configurable = new Set([]);
+/** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
+const recipes = { list: (await import('./recipes/list.js')).default };
+const configurable = new Set(Object.keys(recipes));
 
 const nav = document.getElementById('kc-nav');
 const page = document.getElementById('kc-page');
@@ -30,11 +31,7 @@ function readAddress() {
     const [id, query = ''] = decodeURIComponent(location.hash.slice(1)).split('?');
     const part = partOf(id) ?? parts[0];
     const q = new URLSearchParams(query);
-    const picked = {};
-    for (const o of part.options ?? []) {
-        const v = q.get(o.id);
-        picked[o.id] = valuesOf(o).some(x => x.id === v && isBuilt(o, x)) ? v : o.default;
-    }
+    const picked = pickedOf(part, o => q.get(o));
     const w = Number(q.get('w')) || null;
     return { part, picked, w };
 }
@@ -130,10 +127,43 @@ function optionHtml(o, picked) {
         <div class="kc-values">${values}</div>${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
 }
 
+/**
+ * One option of a configurable part as the kit's own control: a switch for on or off, pills for a
+ * few short values, else a menu; greyed with the reason where it is agreed but not built or not
+ * here; the reset arrow while it is off its default (a menu has none, as in the kit).
+ */
+function controlHtml(o, picked) {
+    const id = 'opt-' + o.id, name = esc(o.name);
+    const why = whyNot(o, picked);
+    const tip = why ? `Not here: ${esc(why)}` : !isBuilt(o) ? `Agreed, not built yet: round ${esc(o.round)}` : '';
+    const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
+    const current = valuesOf(o).find(v => v.id === picked[o.id]);
+    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.` : current?.how ? `<code>${esc(current.how)}</code>` : '';
+    let control;
+    if (o.onoff) {
+        control = `<div class="hk-setting-row"><span class="hk-setting-label">${name}</span><hk-reset for="${id}"></hk-reset>
+            <hk-switch id="${id}" label="${name}" default="${o.default}"${picked[o.id] === 'on' ? ' checked' : ''}${tip ? ` disabled data-tip="${tip}"` : ''}></hk-switch></div>`;
+    } else {
+        const values = valuesOf(o);
+        const items = values.map(v => {
+            const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="Agreed, not built yet: round ${esc(v.round)}"` : greyed;
+            return `<button data-value="${v.id}"${later}>${esc(v.name)}</button>`;
+        }).join('');
+        // Pills where every value fits one pill's width side by side in the column, else a menu.
+        const short = values.length * Math.max(...values.map(v => v.name.length)) <= 30;
+        control = `<span class="kc-option-name" id="${id}-name">${name}</span><div class="kc-control">` + (short
+            ? `<hk-reset for="${id}"></hk-reset><hk-segmented id="${id}" value="${picked[o.id]}" default="${o.default}" aria-labelledby="${id}-name">${items}</hk-segmented>`
+            : `<button class="hk-button" data-menu="${id}" id="${id}-open" aria-labelledby="${id}-name ${id}-open"${greyed}><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+                <hk-menu id="${id}" label="${name}" value="${picked[o.id]}">${items}</hk-menu>`) + '</div>';
+    }
+    return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}">${control}${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
+}
+
 function sideHtml(part, picked) {
     const options = part.options ?? [];
+    const one = configurable.has(part.id) ? controlHtml : optionHtml;
     const byGroup = [...new Set(options.map(o => o.group))].map(g =>
-        `<h3>${esc(g)}</h3>${options.filter(o => o.group === g).map(o => optionHtml(o, picked)).join('')}`).join('');
+        `<h3>${esc(g)}</h3>${options.filter(o => o.group === g).map(o => one(o, picked)).join('')}`).join('');
     const later = part.state === 'built' ? '' : `Written when round ${esc(part.round)} builds it.`;
     const legend = configurable.has(part.id) ? '' : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
     return `<section><h2>Options</h2>${byGroup ? legend + byGroup : `<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
@@ -153,7 +183,7 @@ function renderPart() {
         : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
     page.innerHTML = `<div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>
-        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><aside class="kc-side">${sideHtml(part, picked)}</aside></div>`;
+        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><aside class="kc-side" id="kc-side">${sideHtml(part, picked)}</aside></div>`;
     fillIcons(page);
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });
@@ -164,7 +194,7 @@ function renderPart() {
         paintStage();
         const doc = frame.contentDocument;
         // The stage as tall as what it holds.
-        const content = doc.querySelector('.kp, #stage') ?? doc.body;
+        const content = doc.querySelector('.kp') ?? doc.body;
         new ResizeObserver(() => { frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'; }).observe(content);
         showMarkup();
     });
@@ -181,6 +211,11 @@ function showMarkup() {
     const doc = stageFrame()?.contentDocument;
     const code = document.getElementById('kc-code');
     if (!doc || !code) return;
+    if (configurable.has(shownPart.id)) {
+        code.textContent = '<!-- Each svg[data-icon] is iconSvg(<its name>) from web/icons.js; the rows are the app\'s, written from its data. -->\n'
+            + recipes[shownPart.id].markup(state.picked, { print: true });
+        return;
+    }
     const shown = doc.getElementById('stage') ?? doc.getElementById(shownPart.fixture?.section);
     if (!shown) { code.textContent = ''; return; }
     const copy = shown.cloneNode(true);
@@ -233,6 +268,24 @@ function wireWidth() {
 }
 
 // --- Going between states ---------------------------------------------------------------------
+
+// An option picked: the address and the stage follow, the side is written again with focus kept on
+// the option's control.
+page.addEventListener('change', e => {
+    const row = e.target.closest?.('#kc-side [data-option]');
+    if (!row || !configurable.has(state.part.id)) return;
+    const o = state.part.options.find(x => x.id === row.dataset.option);
+    const v = o.onoff ? e.target.value : e.detail.value;
+    const before = state.picked;
+    state.picked = pickedOf(state.part, id => (id === o.id ? v : before[id]));
+    history.replaceState(null, '', addressOf(state));
+    const side = document.getElementById('kc-side');
+    side.innerHTML = sideHtml(state.part, state.picked);
+    fillIcons(side);
+    const again = side.querySelector(`[data-option="${o.id}"]`);
+    again?.querySelector('hk-segmented button[aria-checked="true"], hk-switch button, [data-menu]')?.focus({ preventScroll: true });
+    stageFrame().src = stageUrl(state);
+});
 
 addEventListener('hashchange', () => {
     state = readAddress();

@@ -510,6 +510,11 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    tallest, fills the row between 8 above and 8 below, so the line is in the row's middle. */
 .hk-list-head:has(.hk-search) { align-items: baseline; padding-block: var(--space-2); }
 .hk-list-head:has(.hk-search) > .hk-check { align-self: center; }
+/* With a sort menu and no field, the row stays centred and the names and the menu are placed by
+   their letters, each box trimmed to its capitals: every middle is the row's, and the menu's larger
+   type sits within a pixel of the names' baseline. */
+.hk-list-head:has(> .hk-sort-menu:not([hidden])):not(:has(.hk-search)) > :not(.hk-check, .hk-sort-menu),
+.hk-list-head:not(:has(.hk-search)) > .hk-sort-menu hk-fit > span { text-box: trim-both cap alphabetic; }
 .hk-head-cell { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .hk-head-cell > hk-sort { flex: none; }
 .hk-head-cell > .hk-search { flex: 0 1 260px; }
