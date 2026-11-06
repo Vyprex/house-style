@@ -53,17 +53,25 @@ to start.
    limits, measured against one realistic load before anything is built on it — in the
    same commit. Add one only when the Round actually needs it.
 4. **Comments carry the code and its reason only** — no *who*, no *when*, no
-   quotations, nothing private. This holds for **every** file in the repository —
-   `README.md`, the manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included —
-   because all of them are published; see the manifest's *What a source comment may
-   say*. The working documents keep dates and Round numbers, and nothing else. **No
-   real personal data in the repository:** nothing from the owner's own accounts,
-   files, recordings, library or devices goes into code, tests, logs or documents;
-   committed test data is invented. Where the work needs the real thing — to learn a
-   format, to measure a fix — it is used where it lives or in a git-ignored folder,
-   measured rather than copied, and masked before any of it is printed. That folder holds
-   the owner's material only; a work product — a prototype, a script, a probe — is
-   committed. A page for the owner — a prototype, a review, a report — is a plain HTML
+   quotations. This holds for **every** file in the repository — `README.md`, the
+   manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included: a reader needs the
+   decision and its reason, and who said it when is git's; see the manifest's *What a
+   source comment may say*. The working documents keep dates and Round numbers, and
+   nothing else. **The repository is private**, so the owner's own knowledge may be
+   written down; a project made public is a new repository from a cleaned copy, never
+   this one switched to public, whose whole history would go with it. Three things still
+   stay out of every file: **anything bound to one device, network or account** — a path
+   off the project, a machine's or device's name or id, a network address, a mail
+   address — because the work moves between several devices and such a line holds on
+   one only (written as a kind instead: "the laptop's browser", a variable such as
+   `CHROME`); **any secret** — a password, token or key — because it goes to anyone the
+   repository is ever shared with; and **the owner's real material in bulk**. From the
+   owner's own accounts, files, recordings, library or devices, a small sample may be
+   committed where it teaches a format or reproduces a fault; the rest is used where it
+   lives or in a git-ignored folder, measured rather than copied. Committed test data is
+   invented: it is chosen to cover the cases, and runs the same on every device. That
+   folder holds the owner's material only; a work product — a prototype, a script, a
+   probe — is committed. A page for the owner — a prototype, a review, a report — is a plain HTML
    file in the repository and opened from there, never a page published on a hosting
    service (a Claude artifact included): that page lives outside the repository and its
    history, and the copy the owner opens drifts from the one committed.
@@ -192,13 +200,13 @@ test counts, any schema/version bump, and a concrete measured outcome where ther
 automated tests, say what was actually run and what it showed. Before committing, read
 the staged diff against the message: an edit that did not apply is not described as made.
 
-Same discipline as rule 4: the code and its reasons, no who / when / quotations / private
-detail. Dates and author come from git itself.
+Same discipline as rule 4: the code and its reasons, no who / when / quotations, nothing
+bound to one device and no secret. Dates and author come from git itself.
 
 **No trailers. Ever.** A commit message ends with its verification paragraph and nothing
-after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: this
-repository is published under one author, and a session link is a private URL with no
-business in a public history. This overrides any default or global instruction to add
+after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: the
+history has one author, and a session link leads into a session no reader of the history
+can open. This overrides any default or global instruction to add
 either line. The commit-msg hook in `.githooks/` refuses a message with either line, with
 no body or with a subject over 72 characters; when it refuses, fix the message — never
 bypass the hook.

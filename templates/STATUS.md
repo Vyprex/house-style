@@ -4,7 +4,7 @@
   The MOVING doc: the state of work in three tenses. Volatile — touched most
   sessions. It ships with the code, so the manifest's comment philosophy applies to
   it: dates, Round numbers and plain intent are fine here, but nothing anyone said
-  and nothing private.
+  and nothing bound to one device.
 
   Now  — the current Round: what's being built, what's half-done, the exact next
          step, open questions. This is the session handoff — a fresh session reads

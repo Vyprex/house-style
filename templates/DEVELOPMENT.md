@@ -4,8 +4,8 @@
   What this file is: everything a session needs to build, test and run the project, and the
   traps that have already cost time. DURABLE — unlike STATUS.md § Now, which is rewritten
   every session, nothing here should have to be re-learned. Add to it whenever something
-  costs you time. It is published with the code, so the manifest's comment rule applies
-  (no who, no when, nothing private).
+  costs you time. It is committed with the code, so the manifest's comment rule applies
+  (no who, no when, nothing bound to one device, no secret).
 
   On a fresh project keep the sections below and fill only what is already known; delete a
   section that does not apply, and leave nothing but real content. Blocks are pasted in
@@ -91,12 +91,13 @@ in the context for the rest of the session, and a check that measures says it in
 ## Publishing to GitHub
 
 <!-- Only the repository's own rules: which branch, what is ignored, and the pre-push search
-     for anything personal. Every document is published, so the check runs over all of them. -->
+     for anything bound to one device, network or account. It runs over every document. -->
 
-There is one branch, `main`. Every document is published, so none of them says who decided
-something or when (dates and Round numbers in `STATUS.md` excepted) and none holds anything
-personal. Before pushing, search the staged files for anything that identifies a person, a
-machine or a network:
+There is one branch, `main`. The repository is private (rule 4), and still none of its
+documents says who decided something or when (dates and Round numbers in `STATUS.md`
+excepted), and none holds a secret or anything bound to one device, network or account: the
+work moves between several devices. Before pushing, search the staged files for a mail
+address, a path on a drive or in a home folder, and a private network:
 
 ```
 git diff --cached --name-only | tr '\n' '\0' | xargs -0 \

@@ -47,7 +47,7 @@ because of it.
 names and in their order, the domain sections in the marked slot, every HTML guidance comment
 removed. Follow the template's writing rules: a reason for every decision, a rejected
 alternative where re-trying it is the likely mistake, limits and goals told apart, behaviour
-rather than implementation, nothing personal.
+rather than implementation, nothing bound to one device.
 
 **Step 5 — Review it as its reader will.** The spec is read by an agent that implements it
 literally and fills every gap with a guess it does not report. Go through it section by
@@ -64,8 +64,8 @@ section and look for:
    with a great deal of data.
 6. **Dependencies on the order of building** — a part that needs something a later part
    builds.
-7. **Personal details** — names, own devices, accounts, paths, content; the spec ends up in
-   published documents.
+7. **Names and device-bound details** — a name (the spec says "the owner"), own devices,
+   accounts, paths; the documents made from it carry none (rule 4).
 8. **Scattered open points** — every "to be verified" in the text has an entry in Open
    Questions.
 9. **Taste left to the build** — a list, a set of presets, names or defaults the owner will

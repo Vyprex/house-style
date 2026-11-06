@@ -468,3 +468,16 @@ out a path off this machine that § Now had named; it stays in that project's hi
   about 20 commits (rule 5), Vocara's manifest a commit behind its code (931795b, rule 1),
   Prospera's sixteen untried checks in § Next (rule 9, watched). Manhwara's `downloads.mjs` is
   named to the owner to fix in its next session.
+- **2026-11-06 — The repositories are private; rule 4 keeps what has its own reason.** The
+  owner's word: every repository is private (measured: all 14), and a project made public
+  would be a new repository. Rule 4 had kept everything private out of every file because
+  "all of them are published". **Lifted** into the shared rule 4 of `templates/CLAUDE.md`,
+  *Commits*, *Publishing* of `templates/DEVELOPMENT.md`, the manifest's *What a source comment
+  may say*, `templates/SPEC.md`, `templates/STATUS.md` and `WRITE_SPEC.md`: the owner's own
+  knowledge may be written down; a small real sample may be committed where it teaches a
+  format or reproduces a fault; a public project is a cleaned copy in a new repository, never
+  one switched to public. Kept, each for a reason of its own: no who, when or quotations (the
+  reader needs the reason, git has the rest); nothing bound to one device, network or account
+  — the pre-push search stays unchanged, by the owner's word, since such a line ties the work
+  to one device; no secret, newly named; real material in bulk out; committed test data
+  invented; the trailer ban, its reason reworded. Still to carry into every project.

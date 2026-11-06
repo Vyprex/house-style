@@ -857,11 +857,13 @@ and an approval per project — the shared rules stay copied word for word.
    given in a session and never committed was invisible to it). About one project: that
    project's documents. About one machine: written generically in `DEVELOPMENT.md` (as `CHROME`),
    never a machine's name (rule 4).
-3. **To decide: a private home.** Everything committed is published (rule 4), so knowledge worth
-   keeping across devices that is private has no home. Options: none kept (the default today); a
-   private git repository; an Obsidian vault (a folder of Markdown the app shows as linked notes —
-   synced only by git or Obsidian's paid sync, so a private repository with a viewer). None of the
-   current memories is private.
+3. ~~**To decide: a private home.**~~ **Answered (the owner's word, 2026-11-06):** every
+   repository is private (all 14 measured with `gh repo list`), and a project made public would
+   be a new repository — so the repositories themselves are the private home: house-style for
+   what holds across projects, each project for its own. Rule 4 rewritten for it in the
+   templates (see `LESSONS.md`, *Decided*, 2026-11-06); still out of every file: anything bound
+   to one device, network or account (the pre-push search stays, by the owner's word), secrets,
+   and the owner's real material in bulk.
 4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
    when something is off: the branch behind its remote (`git fetch`; quiet offline), and auto
    memory files left on this device. It answers the other hole of several devices, a session
@@ -877,7 +879,11 @@ and an approval per project — the shared rules stay copied word for word.
    `COLLECT.md`) before designing anew. Then the memory files go.
 6. **The other device, next time:** pull house-style and every project; open house-style; accept
    the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
-   in (5); confirm auto memory is off.
+   in (5); confirm auto memory is off. **Also (the owner's word, 2026-11-06):** that device holds
+   other private data relevant to the work — ask the owner what and where, then sort each piece
+   into its home by (3): house-style or a project's documents; a small sample committed, the
+   bulk in a project's git-ignored folder; device-bound detail written as a kind in
+   `DEVELOPMENT.md`, or left on the device; a secret never in a file.
 7. **Separately, later: spending context with care** — measured on how sessions in the projects
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail; § Now is

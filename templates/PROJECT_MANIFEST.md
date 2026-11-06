@@ -22,7 +22,7 @@
 
 ## What a source comment may say
 
-The code is published and read by people who have none of these documents, so a
+The code is read by people and sessions that have none of these documents, so a
 comment explains **the code** and nothing about the people around it.
 
 **A comment carries:** what the thing does and **why it is that way** (above all the
@@ -32,10 +32,11 @@ that cost is the reason for its shape.
 
 **A comment never carries:** *who* (no "the owner", no "we agreed", no names, no
 attribution); *when* (no dates, no "recently", no round numbers); quotations of
-anything anyone said; anything private (paths off this machine, device names, ids,
-emails, real content). The reason stays; only its provenance moves. This rule applies
-to `README.md` and this file too — and, now that they are published beside it, to
-`STATUS.md`, `DEVELOPMENT.md` and `CLAUDE.md`. The one licence the working documents keep is
+anything anyone said; anything bound to one device, network or account (paths off
+the project, device names and ids, mail addresses), a secret, or real content. The
+reason stays; only its provenance moves. This rule applies to `README.md` and this
+file too — and, as they sit beside it, to `STATUS.md`, `DEVELOPMENT.md` and
+`CLAUDE.md`. The one licence the working documents keep is
 dates and Round numbers: those are the project's own history, not anyone's personal
 detail.
 

@@ -46,9 +46,9 @@
     invent it builds something that is rebuilt once the owner sees it.
   - Behaviour, not implementation: what happens and why, not which function does it. The
     stack is a Key Decision; libraries are chosen by the Round that needs them.
-  - Nothing personal: the spec ends up in published documents. "The owner", never a name;
-    no own devices, accounts, paths or content. The owner's setup, where it matters, is
-    stated as a kind ("a Bluetooth headset"), not a product.
+  - Nothing bound to one device: the documents made from the spec carry none (rule 4).
+    "The owner", never a name; no own device's name, account or path. The owner's setup,
+    where it matters, is stated as a kind ("a Bluetooth headset"), not a product.
 
   Status and version are drafting aids only; the documents made from the spec carry none.
 -->
@@ -187,7 +187,8 @@ end up with as many ways of editing as features, and get rebuilt in a clean-up a
 - Committed tests use <invented data: synthetic signals, generated records, public data whose
   licence allows it>.
 - <The owner's own material the work needs — recordings, files, a copy of the data> stays in a
-  git-ignored folder <name> and is never committed: the repository is published.
+  git-ignored folder <name>; a small sample that teaches its format or reproduces a fault may be
+  committed (rule 4).
 
 ## <N>. Open Questions
 

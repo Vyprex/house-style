@@ -13,8 +13,8 @@ the owner wants.
 ## How the work is done here
 
 - The standing rules of `templates/CLAUDE.md` are the projects'; here these hold: decisions are
-  the owner's (a prompt says where to wait for them); everything is published, so nothing
-  private goes into any file (rule 4); edits are made with the editor tools, a script only from
+  the owner's (a prompt says where to wait for them); the repositories are private, and still
+  nothing bound to one device and no secret goes into any file (rule 4); edits are made with the editor tools, a script only from
   a file that stops at its first failure (`templates/DEVELOPMENT.windows.md`); a check is seen to
   fail before it is trusted (`bash tests/tooling.sh` plants each fault).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
