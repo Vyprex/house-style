@@ -2,19 +2,19 @@
 
 ## Now
 
-**Next session: the other device — before the kit, in this order (2026-11-06).** All of it is
-in § Next's first three entries. (0) Before pulling anything there: every repository's own state
-— commits not pushed, files uncommitted or untracked, a stash — pushed or sorted first; then pull
-house-style and every project. (1) With the owner, while they are there: *The other device, the
-next session* (layout, the debug key with the phone at hand, the git-ignored folders, spec
-drafts, the Claude Code setup, memories, the password manager, other repositories). (2) The house
-side still to build, the STATUS budgets in the hook among it. (3) Trim house-style's own STATUS
-(this § Now first) — the hook refuses it once (2) is built. (4) Where knowledge lives: auto memory
-off by setting, the start-of-session hook, the memories as lessons. (5) Carry everything into
-every project, each trimmed. Several sessions; each hands over here. **This device** (used first
-on 2026-11-06), when next used: pull everything; its six memory files are all in § Next (where
-knowledge lives, point 5) — delete them; its Manhwara worktree (`house-kit`, pushed) stays. Then
-the kit, below, on any device (a device without the worktree adds its own).
+**Next session: before the kit, in this order (2026-11-06).** All of it is in § Next's first
+three entries. Two devices: the **older** (the one with `C:\Coding\Specs`) and the **newer**
+(first used 2026-11-06). (0) and (1) **done on the older device 2026-11-06** with the owner —
+*The older device, gone through* in § Next. Next: (2) the house side still to build, the STATUS
+budgets in the hook among it — on either device. (3) Trim house-style's own STATUS (this § Now
+first) — the hook refuses it once (2) is built. (4) Where knowledge lives: auto memory off by
+setting, the start-of-session hook, the memories as lessons — each device's memories sorted on
+that device. (5) Carry everything into every project, each trimmed first and its git-ignored
+folders sorted then — **on the older device**, which alone holds those folders and the debug
+key. Several sessions; each hands over here. **The newer device**, when next used: pull
+everything; its six memory files are all in § Next (where knowledge lives, point 5) — delete
+them; its Manhwara worktree (`house-kit`, pushed) stays. Then the kit, below, on any device (a
+device without the worktree adds its own).
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
@@ -778,10 +778,7 @@ a page published on a hosting service (a Claude artifact included). In `template
   top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
   in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
 - **First, before batch (2): private repositories, then where knowledge lives** (§ Next, its first
-  entries). The pre-commit hook is built on this device, the rest of the house side listed
-  there; **the next session runs on the other device**: it finishes the house side (small, all
-  in house-style), then follows *The other device, the next session*, then asks the owner the
-  builds *Documents trimmed* as decided there. Then batch (2).
+  entries), in the order at the top of § Now. Then batch (2).
 - **Exact next step after that:** build round 3's batch (2) from its concept below (measured and worked
   out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
   (the rhythm (a)). The Prospera line below stays for Prospera's session.
@@ -881,27 +878,35 @@ decided by the owner:
   house-style; (e) `templates/DEVELOPMENT.android.md`: the debug key committed, the build
   signing with it; (f) the start-of-session hook (point 4 below) also reports what this device
   has that never left it: commits not pushed, files uncommitted or untracked, a stash.
-- **The other device, the next session** (replaces point 6 below; open house-style there and
-  paste nothing — § Now points here): pull house-style and every project; accept the trust
-  dialog. Then, asking the owner where a choice is theirs: (1) **the layout** — are the three
-  folders where (d) says; if not, move them or say so before anything else; (2) **the debug
-  key** — that device's `~/.android/debug.keystore` signed the apps on the phone (this device
-  was new on 2026-11-06): confirm it against the phone (`apksigner verify --print-certs` on a
-  build there against `adb shell dumpsys package <package>`' signatures), then commit it in
-  each Android project as `app/debug.keystore` with the signing of (e), so every device builds
-  updates; (3) **the git-ignored folders** — Vocara `recordings/` and `tools/models/`, Manhwara
-  `local/` (chapters, network captures, tokens, account details), Prospera `/private/`,
-  MacroManager `config.json`: list what each holds there; what the work needs is committed
-  reduced (a capture's tokens and cookies stripped first), a downloadable model as its recipe,
-  the app's own runtime state left where it lives; the `.gitignore` line goes when nothing is
-  left for it; (4) **spec drafts** — `C:\Coding\Specs` exists only there: the owner's call,
-  recommended one private repository `Specs` for all drafts (a draft moves into its project's
-  repository at bootstrap); (5) **the Claude Code setup** — house-style keeps
-  `~/.claude/statusline.js` and the status line setting (committed here); compare that device's
-  with them and ask the owner which is right where they differ; (6) **the memories and the
-  owner's other private data there**, as point 5 below sorts them, each to its home by rule 4;
-  (7) confirm the password manager is reachable there; (8) any other repository on that device
-  (outside the house too) with work not pushed. Then commit and push from there.
+- **The older device (the one with `C:\Coding\Specs`), gone through with the owner
+  (2026-11-06).** Every house repository was level with its remote; Ventura's throwaway branch
+  `round19-own-street-names` deleted (the owner's word; Round 20 built it); `autofisher`, outside
+  the house, left as it is (the owner's word). (1) The layout is as (d) says. (2) Its
+  `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
+  (Prospera, Sonora and its test app, Ventura; `apksigner verify --print-certs` on each APK
+  pulled with `adb pull`): **it is the key to commit** in each Android project as
+  `app/debug.keystore` with the signing of (e) — copied from that device, the only one holding
+  it. (3) The git-ignored folders are sorted **in the carry, per project, trimmed first and then
+  saved** (the owner's word: what a project needs is clear only once it is trimmed) — so that
+  carry runs on the older device. Found there: MacroManager `config.json` (the owner's macros,
+  runtime state: stays); Prospera `/private/` (empty: the line goes); Vocara `tools/models/` (the
+  1.2 MB model, decided: committed itself, `large`), `recordings/` 7.2 GB — `external/` 5.3 GB of
+  public speech (ARCTIC, AIR: a recipe), `analysis/` 25 scripts (code: committed) and 500 MB of
+  their output, `expander/`, `sweep/`, `dereverb-check/` and the derived takes (`.processed`,
+  `.shiftN`, `.vN`: regenerable, not kept), and the owner's own takes (`Recording`, `Noisy*`,
+  `voice-1`, `cough-1/2`, `breath-1`, raw and `.cable`, 70–110 MB: decided at the trimming);
+  Manhwara `local/` 165 MB — `checks/` 28 headless checks its STATUS relies on (code:
+  committed), `shots/` 80 MB of their pictures (not kept), two HARs 84 MB with `probe/`, `block/`
+  and two reports (reduced to the requests used, tokens and cookies stripped), a test token (to
+  the password manager, the file deleted). (4) `C:\Coding\Specs` is the private repository
+  `Vyprex/Specs` (the owner's word), the house hooks in it. (5) Its status line is house-style's
+  as committed in 309c9d7 (`tools/statusline.js`, later removed with `NEW_DEVICE.md`), the setting
+  the same. (6) Its memories: 36 files — Prospera 8, Sonora 8, Ventura 10, Vocara 3, house-style
+  3, `C:\Coding` 1, `C:\Coding\Projects` 2 (`jdtls.cmd` / `kotlin-lsp.cmd` wrappers in
+  `~/.local/bin`, a kind for `DEVELOPMENT.windows.md`; PhoneOnPC, gone from disk: drop), and two
+  outside the house (Fanfics, a repository of its own, clean and pushed; a Fire TV note) left
+  alone as `autofisher` — sorted as point 5 below. (7) The password manager is there. (8) No
+  other repository with work not pushed. The GitHub CLI installed there (`winget`), signed in.
 - **Then carry into every project** (`COLLECT.md` step 6): rule 4 and *Commits* word for word;
   the pre-commit hook and its list (Manhwara's token line and Sonora's and Ventura's adb line go,
   lifted; Prospera's IBAN line and Sonora's others reconsidered under the new rule 4); each
@@ -1000,15 +1005,11 @@ and an approval per project — the shared rules stay copied word for word.
    `COLLECT.md`) before designing anew; and (2026-11-06) **a point analysis can settle is the
    session's to settle** — measured, reasoned, decided and said, never handed to the owner as a
    choice; the owner is asked only what is theirs (taste, direction, facts only they know). Then the memory files go.
-6. **The other device, next time** (now part of *The other device, the next session* in the entry
-   above, which leads): pull house-style and every project; open house-style; accept
-   the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
-   in (5); confirm auto memory is off. **Also (the owner's word, 2026-11-06):** that device holds
-   other private data relevant to the work — ask the owner what and where, then sort each piece
-   into its home by (3): house-style or a project's documents; material a project needs
-   committed in it, reduced to what the work uses; device-bound detail written as a kind in
-   `DEVELOPMENT.md`, or left on the device; a secret never in a file.
-7. **Separately, later: spending context with care** — measured on how sessions in the projects
+   **The older device's 34 house memories** (listed in the entry on it above) are sorted the same
+   way, on that device: each read whole, what is already in its project's documents or the house
+   rules dropped, a lesson for every project a candidate under *Open*, a project's own fact into
+   that project's documents in the carry; then those files go and auto memory is confirmed off.
+6. **Separately, later: spending context with care** — measured on how sessions in the projects
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail; § Now is
    the handover by rule) before any rule is proposed.
