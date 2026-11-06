@@ -764,8 +764,10 @@ a page published on a hosting service (a Claude artifact included). In `template
   top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
   in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
 - **First, before batch (2): private repositories, then where knowledge lives** (§ Next, its first
-  two entries). The house side is built on this device; **the next session runs on the other
-  device** and follows *The other device, the next session* there. Then batch (2).
+  entries). The pre-commit hook is built on this device, the rest of the house side listed
+  there; **the next session runs on the other device**: it finishes the house side (small, all
+  in house-style), then follows *The other device, the next session*, then asks the owner the
+  three points of *Documents trimmed*. Then batch (2).
 - **Exact next step after that:** build round 3's batch (2) from its concept below (measured and worked
   out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
   (the rhythm (a)). The Prospera line below stays for Prospera's session.
@@ -838,7 +840,13 @@ everything the project needs is committed, reduced to what the work uses; out of
 what is bound to one device, network or account, and a secret's value (it lives in the owner's
 password manager, on every device). Thought through against this device (measured 2026-11-06),
 decided by the owner:
-- **Built here, in house-style** (each ticked when committed): (a) rule 4 says three more things —
+- **Built here, in house-style** — **(b) the hook and its tests built (2a09c22)**; still to do,
+  on either device: (a), the rest of (b) (`check-shared.sh` compares both hooks and drops the
+  `DEVELOPMENT.md` line and its exit 2, with their tests; *Publishing* of
+  `templates/DEVELOPMENT.md` names the hook instead of the command; `README.md`'s hook row and
+  its line on a project's own pattern; `BOOTSTRAP.md` step 9 and `MIGRATE.md` copy both hooks;
+  *Commits* names it), (c), (d), (e), and the STATUS template's *Left on disk* field, which rule
+  4 now mostly empties: (a) rule 4 says three more things —
   what can be rebuilt or downloaded (dependencies, build output, a model) is committed as its
   recipe (name, version, source, checksum), not itself; a secret's value is never printed into
   a session (a transcript keeps it); giving anyone access to a repository hands them everything
@@ -883,6 +891,33 @@ decided by the owner:
   the pre-commit hook and its list (Manhwara's token line and Sonora's and Ventura's adb line go,
   lifted; Prospera's IBAN line and Sonora's others reconsidered under the new rule 4); each
   *Publishing* section; Manhwara's `DEVELOPMENT.md` "the repository may be published" lines.
+
+**Documents trimmed to what they hold — a concept, to decide (the owner's word, 2026-11-06:
+documents grow far too long far too fast; what the next sessions need is not needed for
+ever).** Measured 2026-11-06, lines: house-style § Now 828; Vocara § Next 984, Manhwara 505,
+Prospera 387, Sonora 381; Sonora § Done 665, Prospera 445; manifests up to 3016 (Sonora). The
+template already says § Done is one line per Round and § Now is rewritten; nothing enforces
+it, and nothing says when a decision, a measurement or a concept has done its work. The
+cause: deleting feels like losing it, and nothing marks the end. The concept:
+1. **Git is the archive; a document holds what its reader needs now.** Deleting is safe —
+   every word stays in the history — so a text that has done its work is deleted, not kept
+   "in case".
+2. **Every kind of text has a home and an end**, written into the STATUS template: a decision
+   goes to its standing home (the manifest; `INTERFACE.md` here) when it is decided and leaves
+   § Now then — house-style's (a)–(w) stand in `INTERFACE.md` already and in § Now as well; a
+   measurement or concept lives with its plan in § Next and is deleted when the plan is built
+   (its results are in the manifest and the commit); a Round done is one line in § Done; the
+   handover is replaced at each checkpoint, never added to.
+3. **A budget the house checks**: § Now at most about 60 lines, each § Done entry one line;
+   the start-of-session hook (where knowledge lives, point 4) reports a document over its
+   budget, and the session trims it first; a wind-down trims as its last step.
+4. **One trimming pass** in house-style and every project, each a commit of its own whose body
+   says what went where.
+5. **The manifests apart:** they describe the product and grow with it; each is read for
+   paragraphs no longer true or only history, and one past a size may split by area with an
+   index, read by part (rule 2's reasons kept findable).
+To decide: the budgets; the check's place (start-of-session hook, `check-shared.sh`, or both);
+whether manifests split.
 
 **Where knowledge lives — before batch (2) (thought through 2026-11-06; nothing done yet;
 three decisions wait on the owner).** Claude Code's auto memory
