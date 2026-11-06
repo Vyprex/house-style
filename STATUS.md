@@ -2,17 +2,15 @@
 
 ## Now
 
-**Round:** before the kit — private repositories and trimmed documents, in this order
+**Round:** before the kit — private repositories and trimmed documents, **done**, in this order
 (2026-11-06), all of it in § Next's entries *Private repositories*, *Documents trimmed* and
 *Where knowledge lives*. Two devices: the **older** (the one with `C:\Coding\Specs`) and the
 **newer** (first used 2026-11-06). Several sessions; each hands over here.
 - (0)–(4) **done** (4c68fcb, 5e208b9, 8747d21): the house side of private repositories, the
   STATUS concept and house-style's own STATUS trimmed, *Where knowledge lives* (measured in a
   real session: no memory section, the check's report arrives).
-- (5) **The carry, on the older device**, which alone holds the git-ignored folders and the
-  debug key: done in all nine, the debug key and Manhwara's `local/` included (2a9ac40), all
-  nine in sync; left: the manifests read, `carry/` deleted. Where it stands: § Next, *Private
-  repositories*, its first entry *The carry, where it stands*.
+- (5) **The carry, on the older device**: **done** — in all nine, the debug key, Manhwara's
+  `local/` and the manifests read included; `carry/` deleted, all nine in sync (2026-11-06).
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
   memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
   committed `.claude/` asks there once to trust its hook; its Manhwara worktree (`house-kit`,
@@ -25,25 +23,21 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` all 126 checks pass, run at this wind-down (2026-11-06).
-The kit's suites not run since 1d789c5 (nothing in `kit/` changed). Manhwara: `npm run build`
-in `web/` green and `tools/checks/scroll.mjs` 23 of 23 (2026-11-06).
+**Build:** `bash tests/tooling.sh` all 126 checks pass, last run 2026-11-06 before this
+session; not run since (only `carry/`, which no check reads, left the repository).
+`bash check-shared.sh`: all nine in sync. The kit's suites not run since 1d789c5 (nothing in
+`kit/` changed). No project's build run: only its manifest (and MacroManager's DEVELOPMENT.md)
+changed.
 
-**Done this session (older device, 2026-11-06, the third):** Manhwara's `local/` sorted on the
-owner's answers (2a9ac40, pushed): the 28 checks committed in `tools/checks/`, device paths gone
-(`scroll.mjs` 23 of 23 from there); the two HARs reduced by the new
-`tools/feasibility/har-reduce.mjs` to the API requests, account values masked, committed in
-`tools/feasibility/recordings/` with the two reports — the images and copied pages dropped, as
-Manhwara's re-hosting rule wants; the hook caught a base64 body past the masking, fixed
-(`LESSONS.md` *Open*); the rest of `local/` deleted by the owner, auto mode having refused it.
-The debug key's commits are in (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b6, Manhwara
-b6b19e7). The owner asked how Vocara's `target/` reaches another device: it does not — Cargo
-rebuilds it there at the first build (finding in § Next, *Found by the trims*).
+**Done this session (older device, 2026-11-06, the fourth):** the manifests read in all nine,
+a commit each, pushed: Manhwara 5db462b, skyblocktorei 759ad3e, Vocara e286cc3, Novara
+ea7ed02, Prospera 6b7d5b4, Ventura c214806, MacroManager 954ca38, justmymodig 3b96e43,
+Sonora b6f6f95 — each body says what was no longer true and what was only history. Read by a
+subagent per project for findings with evidence, each finding checked and applied here (the
+three largest applied by their readers, the diff reviewed here). Then `carry/` deleted. What
+the reads found for the projects' own sessions: § Next, *Found by the trims*.
 
-**In flight:** the manifests read (the exact next step): Manhwara's done (5db462b, pushed:
-State, Build & run and the package tree name the prototype, `tools/checks/` and the reduced
-recordings; its *Non-goals* "Comments" kept, as its STATUS drops it when they are built); the
-other eight being read by subagents for findings, no file edited yet. All nine in sync.
+**In flight:** nothing; no file half-edited. All nine in sync.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder
@@ -52,9 +46,8 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** the manifests read in all nine for paragraphs no longer true or only
-history (§ Next, *Documents trimmed*), a commit each, starting with Manhwara; then `carry/`
-deleted and `bash check-shared.sh` in sync.
+**Exact next step:** the kit — build batch (2), Downloads, from its worked-out concept (§ Next,
+*The kit session*), on any device; on the newer device first the steps above.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -291,14 +284,10 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   real check digits; Vocara's `large` files); the other search lines lifted into the shared
   hook or dropped (Sonora's name, `.exe` and italic-quote searches: no leak in a private
   repository); the published-repository lines reworded to their real reasons; the memories'
-  facts written in. **Left:** (a) the debug key is committed (the owner ran
-  `carry/commit-key.sh`: Prospera, Sonora, Ventura in `app/`, Manhwara in `android/` on the
-  owner's word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
-  block is checked — it wants `--no-configuration-cache` on `signingReport` and the
-  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`, done (2a9ac40, the rest
-  deleted by the owner); (c) in all nine the
-  manifest read for paragraphs no longer true (*Documents trimmed*); then `carry/` goes.
-  Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
+  facts written in; the debug key committed (Prospera, Sonora, Ventura in `app/`, Manhwara in
+  `android/`; `templates/DEVELOPMENT.android.md`'s block wants `--no-configuration-cache` on
+  `signingReport` and the owner-runs-it note, `LESSONS.md` *Open*); Manhwara's `local/`
+  sorted (2a9ac40); the manifests read; `carry/` deleted (2026-11-06). Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
   kept out as the code says — whether it is a secret (then: in the password manager, its name
   and use committed, rule 4) is the owner's word.
 - **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
@@ -315,7 +304,14 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   itself on 2 November) is past its date; Ventura's piece length (25 m or 10 m) undecided
   since Round 6; Vocara's `DEVELOPMENT.md` names Rust 1.99.1, but no `rust-toolchain.toml`
   pins it, so another device builds with whatever stable rustup installs (`target/`, 9.6 GB
-  here, is rebuilt there by Cargo; `cargo clean` frees it at no cost but a rebuild).
+  here, is rebuilt there by Cargo; `cargo clean` frees it at no cost but a rebuild). From the
+  manifests' read: Novara's `core/jobs.py` docstrings (:233, :259) give other waits than its
+  `_HOLD_WAITS` (60, 180, 300 s), which the manifest states; skyblocktorei's
+  `ItemStackBuilder.java:185` comment still compares with 1.21.11; justmymodig's manifest keeps
+  the sentence after its deviations table ("only their **bodies** changed"; auto mode refused
+  that edit, the owner's) and a few 1.21 names (row 3's `InputUtil`/`Mouse`,
+  `getOrCreateCategory(Text)`, `Mouse.releaseMouse`); Manhwara's *Non-goals* "Comments" waits
+  for their build, as its STATUS says.
 - **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
   `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
   (Prospera, Sonora and its test app, Ventura): **the key to commit** in each Android project as
@@ -337,11 +333,9 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   in `~/.local/bin`, a kind for `DEVELOPMENT.windows.md`; PhoneOnPC, gone from disk: drop); two
   outside the house (Fanfics, a Fire TV note) left alone, as `autofisher` is.
 
-**Documents trimmed — what is left.** The concept stands in `templates/STATUS.md` and the
-pre-commit hook's budget. In the carry, each project's trimming pass, a commit of its own whose
-body says what went where: its STATUS by that concept, before the hook takes it; its manifest
-read for paragraphs no longer true or only history, its headings naming their content (not
-split: a session reads it by its headings).
+**Documents trimmed — done (2026-11-06).** The concept stands in `templates/STATUS.md` and the
+pre-commit hook's budget; in all nine the STATUS trimmed by it and the manifest read for
+paragraphs no longer true or only history, its headings naming their content, a commit each.
 
 **Where knowledge lives — what is left (built 2026-11-06, § Now step (4)).**
 - **In the carry (step (5)), per project: done** (2026-11-06) — `.claude/` and its lines in
