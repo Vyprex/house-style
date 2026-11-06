@@ -24,7 +24,11 @@ owner's answers to come in a fresh session — the handover at the end of § Now
   before a cover in the library, 20 in *New chapters*) — and say which Manhwara screen each
   look comes from.
 - **Manhwara's design leads.** The owner likes it best: where projects differ, Manhwara's way is
-  the default, and the other projects can and should move towards it. (Decided before, and
+  the default, and the other projects can and should move towards it. **Its general look leads,
+  not its every figure (the owner's word, 2026-11-06):** where the kit and Manhwara differ in a
+  detail (a ground, a gap, a colour, a weight), each is judged on its merits and on its fit with
+  the rest of the kit (its tokens, its spacing scale, its own consistency), and the kit keeps its
+  own where it is as good — "Manhwara is not some holy relic". The kit's search field stays. (Decided before, and
   standing until the owner says otherwise: where Manhwara's kit departed from `INTERFACE.md` —
   Lucide icons, the narrow rail as the shell, editable presets with *Restore* and no Custom slot
   — the kit follows `INTERFACE.md`.)
@@ -712,17 +716,33 @@ a page published on a hosting service (a Claude artifact included). In `template
 - **In flight:** nothing half-done. **Left on disk:** the worktree `../Manhwara-house-kit` (on
   another device: clone Manhwara, check out `house-kit`, `npm ci` in `web/`); Manhwara's `main`
   `web/dist` built as the old picture (git-ignored; rebuild with `npm run build` in its `web/`).
-- **Exact next step:** the owner gives the answers to the fourteen points of
-  `reviews/library-2026-11-06/index.html` (listed above, *The library rebuilt*). Then build what is
-  answered in the kit, each with its check seen to fail first; recopy into the branch with
+- **Answered (2026-11-06, a later session):** the owner asked to be asked only what is theirs to
+  decide, and whether the rebuild came too early (most of Manhwara's screen pieces and its frame,
+  icons included — the settings icon in the top bar — are not in the kit yet; only `Library.tsx`
+  draws the kit's icons). **The rhythm, the owner's pick (a):** after each batch, the agent
+  rebuilds only the Manhwara screen that batch was built for, and only once most of its parts
+  exist (Downloads after batch (2)); the frame and its icons wait for round 5. **The fourteen
+  points, left to me:** (1) the owner has no problem with the new version; (2) a sticky offset
+  for the head row, an option on the list; (3) the drop width per list, an option (700 default,
+  Manhwara about 1100); (4) a row's opener, picture and title as one link or button, a part of
+  the row; (5) on the branch Manhwara takes the kit's `--motion` / `--ease`, and a check that no
+  kit token is redefined; (6) the branch hands its theme to `theme.js`; (7) (8) kit bugs, fixed
+  with checks; (9) the gap between the list's top and its head row 8 → 16 — on the kit's own
+  ground: it was smaller than the gaps inside the top (12), so the top did not read as a group
+  of its own; (10) the kit's search field stays (the owner's word); (11) all the kit's — the
+  tick box faint at rest (agreed), the view switch's icons muted as the pills' words beside
+  them, the bar's count 600 as a label beside buttons (700 is headings and large figures),
+  Remove's red the theme's `--danger` under its contrast floors, the row's end 8 on the scale;
+  (12) the empty line stays muted (it says what and how, to be read) at one distance in every
+  view (the covers' 56 → 48, a kit bug); (13) round 4; (14) the Preact fixes as listed. The
+  branch takes `main`'s rule-4 sentence by a merge.
+- **Exact next step:** build what is answered above in the kit, each with its check seen to fail
+  first; recopy into the branch with
   `bash kit/copy-kit.sh ../Manhwara-house-kit/web/house-kit` and commit there; let the branch
   follow (the kit's `theme.js` and `--motion`, if points 5 and 6 are agreed); rebuild the review
   if the owner wants to see the result.
-- **Not yet confirmed by the owner:** (1) the fourteen points; (2) the configurator's points still
-  open above.
-- **Open questions:** the `house-kit` branch's `CLAUDE.md` lacks rule 4's new sentence (`main` has
-  it, 005e34d): merge `main` into the branch, or leave it until H2 (the concept: the branch need
-  not chase `main`). Prospera's `STATUS.md` says the owner tried its prototype on the phone "from
+- **Not yet confirmed by the owner:** the configurator's points still open above.
+- **Open questions:** Prospera's `STATUS.md` says the owner tried its prototype on the phone "from
   the published page"; the owner says they did not use an artifact — Prospera's next session
   checks that line.
 
