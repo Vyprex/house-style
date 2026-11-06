@@ -616,13 +616,13 @@ apart greying their widths with the reason, choosing another pill moving nothing
 the search stage saying the typed words and its × emptying it with the focus kept. Each seen to
 fail on its own planted fault (5 of 5, a scratch script putting each file back). The chips'
 stage now holds the check that a framed part's card fills its stage (the pills had held it).
-**For the owner's look:** at the narrowest stage (320) the six joined pills of one width (609
-wide) run past the stage, the stage scrolling — the house rule's own case (as many as fit one
-line at the narrowest width, past that a menu); apart, they wrap. Left as it is, unless the
-owner wants the default content shorter.
+At the narrowest stage (320) the six joined pills of one width (609 wide) run past the stage,
+the stage scrolling — the house rule's own case (as many as fit one line at the narrowest width,
+past that a menu); apart, they wrap. **Seen by the owner 2026-11-06: looks good**, the narrow
+case left as it is (c062bdc).
 
-**Exact next step (2026-11-06):** the owner looks at `#pills` and `#search` on `kit.html`. Then
-the class check (an unnamed `hk-` class fails; 101 classes in `kit.css`, most a part's base
+**Exact next step (wind-down, 2026-11-06):** everything above is committed and pushed. The
+next session starts the class check (an unnamed `hk-` class fails; 101 classes in `kit.css`, most a part's base
 markup rather than an option, so the catalogue needs each part's own classes as well as a list
 of the ones the kit's scripts set — the shape to settle first); then the Manhwara worktree and
 the library's rebuild report (*The configurator and the Manhwara rebuild*), which the owner's
