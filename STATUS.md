@@ -675,10 +675,28 @@ Manhwara's `main` `web/dist` rebuilt from 23d691a as the old picture. An agent i
 library there under the rules of the concept; its report goes to the session's scratchpad
 (`rebuild/library/`), not into any repository.
 
-**Exact next step (2026-11-06):** the agent's library report: re-measure its claims, then give
-the owner a page with the pictures and the differences sorted, for the owner's answers to (1) and
-(2) of batch (1). If this session ended first, the scratchpad is gone: start the agent again on
-the branch as it stands (its brief is the concept above).
+**The library rebuilt (2026-11-06, `house-kit` bd2d6a1–c117d23, pushed):** all three views, the
+head, pills, search, sort, picks and the bar from kit parts and options, no CSS of its own on a
+kit part; Manhwara's own kept: the continue button, status picker, rating box, sync mark, the
+bar's Set status and Rate. Build clean; `align.mjs` 0 off in 10 of 12 states (old: 1 off in all).
+Re-measured by me: the head row under the top bar after a scroll, *Updated* dropping, the 11.7 px
+shift, the `--motion` clash, the sort label (by the code), the card title (650 both sides, so
+batch (1)'s (2) is settled). `copy-kit.sh` now stamps the kit's own last commit and leaves a
+current copy alone (e5a10ec). **Shown to the owner as a page (a private artifact) with fourteen
+numbered points, each with my recommendation:** (1) the library as a whole; (2) a sticky offset
+for the head row (missing option); (3) the drop width per list (Manhwara ~1100, the kit 700);
+(4) a row's opener, picture and title as one button; (5) `--motion` clash, Manhwara moves on the
+branch, plus a check that no kit token is redefined; (6) the branch's theme handed to `theme.js`;
+(7) the sort label of a later opener (kit bug, fix); (8) the picked cover's 1 px (kit bug, fix);
+(9) the 16 gap under the heading; (10) the search field's look → Manhwara's; (11) tick edge, view
+switch icons, bar count 700, Remove's red, row end padding → Manhwara's; (12) the empty line,
+faint, one distance; (13) the bar's buttons wait for round 4's small button; (14) for Preact: a
+`.d.ts`, the icon filler into the kit, load order, the bar's protocol and `.hk-faint` in the
+catalogue, picks' string keys, a `change` when emptied from code.
+
+**Exact next step (2026-11-06):** the owner's answers to the fourteen points; then build what is
+answered in the kit (each with its check seen to fail), recopy into the branch with
+`copy-kit.sh`, and let the branch follow (its own theme and `--motion`).
 
 ---
 
