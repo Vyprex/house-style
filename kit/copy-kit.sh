@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies the web kit (kit/web/ without its tests) word for word into a project's folder, and
-# writes beside that folder a stamp naming the house-style commit it came from:
+# writes beside that folder a stamp naming the last house-style commit that changed the kit:
 # <folder>.from holds "house-style <commit>".
 #
 # It stops, changing nothing, when kit/web/ has changes not yet committed here (the stamp would
@@ -25,7 +25,8 @@ if [ -n "$(git -C "$here" status --porcelain -- kit/web)" ]; then
   echo "copy-kit: kit/web/ has changes not committed in house-style; commit them first" >&2
   exit 1
 fi
-commit="$(git -C "$here" rev-parse HEAD)"
+# The last commit that changed the kit, so a copy is stamped alike whatever else house-style did since.
+commit="$(git -C "$here" log -1 --format=%H -- kit/web)"
 
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
@@ -47,6 +48,10 @@ if [ -e "$target" ]; then
     echo "copy-kit: $target differs from the kit at ${was:0:7}; the copy is never edited there:" >&2
     head -n 40 "$scratch/diff" >&2
     exit 1
+  fi
+  if [ "$was" = "$commit" ]; then
+    echo "copy-kit: $target holds the kit at ${commit:0:7} already"
+    exit 0
   fi
 fi
 
