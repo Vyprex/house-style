@@ -129,6 +129,10 @@ await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`)
 const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot'), d.getElementById('motion-levels')].map(e => e.getBoundingClientRect()))`));
 ok(Math.abs((track[0].top + track[0].bottom) - (track[1].top + track[1].bottom)) < 1 && track[0].top >= track[2].bottom,
     `motion stage: the moving box in the middle of its track, the track under the pills (${track.map(r => Math.round(r.top) + '–' + Math.round(r.bottom)).join(', ')})`);
+await inStage(`d.getElementById('motion-track').click()`); await wait(1200);
+const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot')].map(e => e.getBoundingClientRect()))`));
+ok(moved[0].width > 200 && moved[1].left > moved[0].left + moved[0].width / 2 && moved[1].right <= moved[0].right,
+    `motion stage: the box moves to the track's far end, inside it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
 await opened('#pills');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
 ok(card[0] > card[1] - 40, `pills stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
@@ -137,9 +141,16 @@ await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await wait(4
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
 ok(room.frame >= 560 && room.bottom <= room.frame, `panel stage: tall enough for the panel it opens, which stands whole inside it (${JSON.stringify(room)})`);
 await opened('#list');
-await p.js(`scrollTo(0, 2000)`); await wait(200);
-const held = JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side'); return { top: b.top, bottom: b.bottom, own: s.scrollHeight > s.clientHeight }; })())`));
-ok(held.top > 0 && held.bottom <= 1000 && held.own, `side: with the page scrolled down, the options stay in sight and scroll on their own (${JSON.stringify(held)})`);
+// The page's scroll never moves the options: at the top, part way and at the end alike they stand
+// one gap under the top bar and end inside the window.
+const held = [];
+for (const y of [0, 150, 99999]) {
+    await p.js(`scrollTo(0, ${y})`); await wait(200);
+    held.push(JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side');
+        return { y: scrollY, top: Math.round(b.top - document.querySelector('.kc-top').offsetHeight), bottom: Math.round(innerHeight - b.bottom), own: s.scrollHeight > s.clientHeight }; })())`)));
+}
+ok(held.every(h => h.top === 24 && h.bottom >= 0 && h.own) && held.at(-1).y > 0,
+    `side: the options stay one gap under the top bar however far the page is scrolled, and scroll on their own (${JSON.stringify(held)})`);
 
 // 6. A list with no head row, and the reset arrow on its control's open side.
 await opened('#list?groups=on&head=none');

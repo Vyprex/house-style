@@ -45,7 +45,7 @@
     .kp-space { background: var(--accent); height: 24px; border-radius: 2px; }
     .kp-radius { width: 72px; height: 72px; background: var(--surface-high); border: 1px solid var(--hairline-strong); }
 
-    .kp-motion-track { display: block; position: relative; height: 48px; border-radius: var(--radius); background: var(--surface-low); margin-top: var(--space-3); max-width: 520px; }
+    .kp-motion-track { display: block; box-sizing: border-box; position: relative; width: 100%; height: 48px; border-radius: var(--radius); background: var(--surface-low); margin-top: var(--space-3); max-width: 520px; }
     .kp-motion-dot { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: var(--radius-small); background: var(--accent);
         transition: left var(--motion-slow) var(--ease); }
     .kp-motion-track.end .kp-motion-dot { left: calc(100% - 40px); }

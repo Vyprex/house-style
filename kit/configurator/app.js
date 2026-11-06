@@ -195,9 +195,9 @@ function renderPart() {
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
            <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
         : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
-    page.innerHTML = `<div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
-        <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>
-        <div class="kc-layout"><div class="kc-stage-wrap">${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
+    page.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
+        <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
+        <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });

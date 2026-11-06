@@ -8,8 +8,8 @@ round 3 (the list's options) in flight, batch (1) built 2026-11-06. **Paused for
 (the owner's word, 2026-11-06):** `kit.html` is rebuilt as a configurator, and Manhwara's screens
 are rebuilt from the kit by an agent in a worktree of Manhwara — the concept under *The
 configurator and the Manhwara rebuild* below. **The configurator's frame and the list made
-configurable are built (2026-11-06), and the owner's first look at them answered** — *The
-configurator, built* and *The owner's first look* below; the exact next step at the end of § Now.
+configurable are built (2026-11-06), and the owner's first and second looks at them answered** —
+*The configurator, built*, *The owner's first look* and *second look* below; the exact next step at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -576,10 +576,22 @@ from kit parts, is answered by the rebuild.)
   once without these changes (one rest at 419 or 420, not a row's edge), and passed on a rerun:
   timing in headless Chrome, to be made steady.
 
-**Exact next step (handover, 2026-11-06):** everything above is committed and pushed. The next
-session opens with **the owner's second look at `kit.html`** (`node kit/web/tools/serve.mjs` →
-http://localhost:5178/kit.html#list), brought as a pasted list as the first was — take it first;
-then the recipes for the
+**The owner's second look, answered (2026-11-06):** two points, both left over from the first.
+- **(3) The motion stage's box ran off its track to the left:** the track is a button with
+  `all: unset` holding only an absolutely placed box, so it shrank to 0 wide and `100% − 40px`
+  went to −24. The track is now `width: 100%`.
+- **(9) The options moved with the page's scroll:** they started under the part's heading, 95 px
+  below where they stick, and their box, sticky only inside the stage's grid, was pushed up 16 px
+  under the top bar at the page's end. The part's heading and its `INTERFACE.md` line now stand
+  in the stage's column, so the options start where they stick (24 under the top bar); the page
+  ends 24 below them at 1100 and wider: the same place at any scroll.
+- Both had passed their checks, which never moved the box and asked only for `top > 0`; the
+  checks now click the track and scroll the page to the top, part way and the end, and failed on
+  the old code (the track 16–16, the box −24–8; the options at 95, 16, −16) before passing.
+
+**Exact next step (2026-11-06):** everything above is committed and pushed. The owner looks at
+the two points again (`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list and
+#motion); then the recipes for the
 search field and the pills (point 7) if the owner wants them first; then the class check (an
 unnamed `hk-` class fails); then the Manhwara worktree and the library's rebuild report (*The
 configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) above wait for.

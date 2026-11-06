@@ -50,9 +50,12 @@
     .kc-dragging iframe { pointer-events: none; }
     .kc-unbuilt { padding: var(--space-6) var(--space-5); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); color: var(--text-muted); text-align: center; }
 
-    /* The options, the content and what is fixed: held in sight beside the stage, scrolling on their own. */
-    .kc-side-box { position: sticky; top: calc(var(--kc-top, 61px) + var(--space-4)); max-height: calc(100vh - var(--kc-top, 61px) - 2 * var(--space-4));
+    /* The options, the content and what is fixed: held in sight beside the stage, scrolling on their own.
+       They start at the top of the page, where they stick, and the page ends one gap below them, so
+       the page's scroll never moves them: the part's heading stands in the stage's column. */
+    .kc-side-box { position: sticky; top: calc(var(--kc-top, 61px) + var(--space-5)); max-height: calc(100vh - var(--kc-top, 61px) - 2 * var(--space-5));
         display: flex; flex-direction: column; min-width: 0; }
+    @media (width >= 1100px) { .kc-main { padding-bottom: var(--space-5); } }
     @media (width < 1100px) { .kc-side-box { position: static; max-height: none; } }
     .kc-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; min-width: 0; padding-right: var(--space-4); }
     .kc-control { display: flex; align-items: center; gap: var(--space-2); }
