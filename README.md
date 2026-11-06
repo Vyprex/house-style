@@ -38,7 +38,10 @@ look, parts, behaviour, screen patterns and checks, for Android and for the web 
 project copies it word for word, at the numbered change its manifest names (rule 14). A
 project asks for what the kit lacks in its § Next; a kit session (`KIT.md`) answers the requests
 of all projects together, changes the kit and carries it into every project, built and tested
-there. `check-shared.sh` shows each project's change and open requests.
+there. `check-shared.sh` shows each project's change and open requests. `reviews/` keeps the
+pages the owner judges a look on — a project's screen beside its rebuild from the kit, with the
+pictures and the differences found — each a folder named for its screen and date, opened from the
+disk.
 
 ## Shared and project-owned
 

@@ -682,8 +682,9 @@ bar's Set status and Rate. Build clean; `align.mjs` 0 off in 10 of 12 states (ol
 Re-measured by me: the head row under the top bar after a scroll, *Updated* dropping, the 11.7 px
 shift, the `--motion` clash, the sort label (by the code), the card title (650 both sides, so
 batch (1)'s (2) is settled). `copy-kit.sh` now stamps the kit's own last commit and leaves a
-current copy alone (e5a10ec). **Shown to the owner as a page (a private artifact) with fourteen
-numbered points, each with my recommendation:** (1) the library as a whole; (2) a sticky offset
+current copy alone (e5a10ec). **Shown to the owner as a page, `reviews/library-2026-11-06/index.html`
+(opened from the disk; the agent's full report `report.md` beside it), with fourteen numbered
+points, each with my recommendation:** (1) the library as a whole; (2) a sticky offset
 for the head row (missing option); (3) the drop width per list (Manhwara ~1100, the kit 700);
 (4) a row's opener, picture and title as one button; (5) `--motion` clash, Manhwara moves on the
 branch, plus a check that no kit token is redefined; (6) the branch's theme handed to `theme.js`;

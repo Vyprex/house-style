@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhwara Library Rebuild</title>
+<!-- A review page: open it from the disk. The pictures beside it were taken 2026-11-06 from
+     Manhwara's main (23d691a) and its house-kit branch (4609d45), kit at 1221980. -->
+<style>
+/* Layout: one reading column; the comparison viewer runs wider, the points below it read as a numbered worksheet. */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --line: #dcdfe5; --fg: #1b1e24; --muted: #5d6470;
+  --accent: #3767c4; --accent-soft: #e4ecfa; --diff: #c0268f;
+  --good: #2e7d55; --warn: #9a6512; --bad: #b3362f;
+  --sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.read { max-width: 760px; }
+h1 { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 48px 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.lede { color: var(--muted); font-size: 16px; }
+code, .fig { font-family: var(--mono); font-size: 13px; }
+.fig { font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.fact { border-top: 2px solid var(--line); padding-top: 8px; }
+.fact b { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* The viewer */
+.viewer { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 13px var(--sans); color: var(--fg); background: transparent; border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.seg button:focus-visible, .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-label { font-size: 12px; color: var(--muted); margin-right: 6px; }
+.shot { display: block; width: 100%; border: 0; padding: 0; background: #000; cursor: pointer; border-radius: 6px; overflow: hidden; position: relative; }
+.shot img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.tag { position: absolute; top: 10px; left: 10px; font: 600 12px var(--sans); letter-spacing: .05em; text-transform: uppercase;
+  background: rgb(0 0 0 / .7); color: #fff; padding: 3px 8px; border-radius: 4px; }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+.share { font-variant-numeric: tabular-nums; }
+
+/* Points */
+ol.points { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.point { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.point .n { font: 600 18px var(--mono); color: var(--accent); }
+.point > div { min-width: 0; }
+.point h3 { margin: 0 0 4px; }
+.mine { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--fg); }
+.mine b { color: var(--accent); font-weight: 600; }
+.chip { display: inline-block; font: 600 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; border: 1px solid currentColor; }
+.chip.bug { color: var(--bad); } .chip.miss { color: var(--warn); } .chip.look { color: var(--accent); } .chip.clash { color: var(--diff); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tbl { overflow-x: auto; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.fig { white-space: nowrap; }
+ul { padding-left: 20px; margin: 0 0 12px; } li { margin: 3px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<div class="read">
+  <h1>Manhwara's library, rebuilt from the house kit</h1>
+  <p class="lede">The library screen of Manhwara's <code>house-kit</code> branch, made only of kit parts and catalogue options, beside the screen as it is on <code>main</code>. Same prototype data, Midnight Blue, animations off, a 900 px high window.</p>
+  <div class="facts">
+    <div class="fact"><b>Built</b>All three views, the head, the pills, search, sort, picks and the selection bar. No CSS of its own on any kit part.</div>
+    <div class="fact"><b>Kept as Manhwara's</b>The continue button, status picker, rating box, sync mark, and the bar's Set status and Rate. The kit has no such parts yet.</div>
+    <div class="fact"><b>Checks</b>Build and <code>tsc</code> clean. Alignment check 0 off in 10 of 12 states (the old screen: 1 off in every state).</div>
+  </div>
+</div>
+
+<h2>Old and new</h2>
+<div class="read"><p>Click the picture, or press the space bar on it, to flip between old and new in place. <em>Differences</em> shows the new screen dimmed with every pixel that differs in magenta, after moving the new list 12 px down onto the old one (it sits 11.7 px higher, point 9), so the colour marks real differences rather than the shift.</p></div>
+<div class="viewer">
+  <div class="controls">
+    <span><span class="seg-label">View</span><span class="seg" id="seg-view"><button id="v-table" data-v="table">Table</button><button id="v-banners" data-v="banners">Banners</button><button id="v-covers" data-v="covers">Covers</button></span></span>
+    <span><span class="seg-label">Window</span><span class="seg" id="seg-width"><button id="w-1400" data-w="1400">1400</button><button id="w-1100" data-w="1100">1100</button></span></span>
+    <span><span class="seg-label">Rows</span><span class="seg" id="seg-picks"><button id="p-none" data-p="">None picked</button><button id="p-three" data-p="-picks">Three picked</button></span></span>
+    <span><span class="seg-label">Show</span><span class="seg" id="seg-show"><button id="s-old" data-s="old">Old</button><button id="s-new" data-s="new">New</button><button id="s-diff" data-s="diff">Differences</button></span></span>
+  </div>
+  <button class="shot" id="shot" aria-label="Flip between old and new"><img id="img" alt=""><span class="tag" id="tag"></span></button>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div class="read">
+<h2>Your answers</h2>
+<p>Each point has my recommendation. A reply like “1 yes, 4 Manhwara's, 9 kit stays” is enough. Where the kit and Manhwara differ in look and no decision covers it, the house rule so far is that Manhwara's design leads, so my default is that the kit moves.</p>
+
+<ol class="points">
+  <li class="point"><span class="n">1</span><div>
+    <h3>The library as a whole</h3>
+    <p>Batch (1)'s first open question: does the library look right in each view beside Manhwara's? The pictures above are the answer's material; points 2–14 are the differences found.</p>
+    <p>Batch (1)'s second question, the card title's weight, is settled already: both screens draw it at 650 (the size is the decided 16 against Manhwara's 17).</p>
+  </div></li>
+
+  <li class="point"><span class="n">2</span><div>
+    <h3><span class="chip miss">Missing option</span>The head row hides under Manhwara's top bar when the list scrolls</h3>
+    <p>After scrolling 800 px, Manhwara's head row sticks at <span class="fig">y 73</span>, under its top bar. The kit's sticks at <span class="fig">y 17</span>, behind the top bar, so the names, the search and the pick-all are covered (re-measured: the point under the Title is the top bar).</p>
+    <p class="mine"><b>Mine:</b> an option, the head row's sticking offset (a custom property on the list), so any app with a fixed top bar can set it. Round 5's shell could set it itself later.</p>
+  </div></li>
+
+  <li class="point"><span class="n">3</span><div>
+    <h3><span class="chip miss">Missing option</span>Where a column drops out</h3>
+    <p>Manhwara drops <em>Updated</em> when the list is narrower than <span class="fig">1096</span> px (a 1150 window). The kit narrows its columns under 1000 and drops only under <span class="fig">700</span>, the figure I picked when you decided columns narrow in proportion. At a 1100 window the title column is <span class="fig">482</span> px in Manhwara, <span class="fig">352</span> in the rebuild, with one more column. Look at Table, 1100.</p>
+    <p class="mine"><b>Mine:</b> keep the rule, and let a project set the drop width per list (an option, 700 by default). Manhwara would set about 1100.</p>
+  </div></li>
+
+  <li class="point"><span class="n">4</span><div>
+    <h3><span class="chip miss">Missing option</span>A row that opens something</h3>
+    <p>In Manhwara the cover and the title are buttons that open the series: pointer cursor, reachable by Tab. The kit's row has no such piece, so the rebuild puts a click handler on plain text: no pointer cursor, not reachable by keyboard.</p>
+    <p class="mine"><b>Mine:</b> a part of the row, its <em>opener</em>: the picture and title as one button or link, the title in accent under the pointer as Manhwara has it, the tick box still picking on its own. It was noted as "not taken" in batch (1); the rebuild shows it is needed.</p>
+  </div></li>
+
+  <li class="point"><span class="n">5</span><div>
+    <h3><span class="chip clash">Clash</span>The kit's transitions die beside Manhwara's stylesheet</h3>
+    <p>Both stylesheets define <code>--motion</code>. Manhwara's is <code>240ms cubic-bezier(…)</code>, the kit's is a duration alone, used as <code>var(--motion) var(--ease)</code>. Manhwara's wins, which gives two easings, so the browser drops the whole rule. Pills, the view switch, tick boxes and the search field change state with no transition. Not visible in the pictures, since animations are off there.</p>
+    <p class="mine"><b>Mine:</b> Manhwara moves. On the branch its own stylesheet takes the kit's <code>--motion</code> and <code>--ease</code>, which it will do at H2 anyway. Separately, I'll add a check that every kit token keeps its meaning (a project redefining one is caught).</p>
+  </div></li>
+
+  <li class="point"><span class="n">6</span><div>
+    <h3><span class="chip clash">Clash</span>Two theme stores</h3>
+    <p>Manhwara's own theme code writes the colours both stylesheets share. The kit's five extra colours (<code>--outline</code>, <code>--good</code>, <code>--warn</code>, <code>--danger</code>, <code>--hover</code>) are never written by it, so under any theme other than Midnight Blue they stay Midnight Blue. Not measured in other themes.</p>
+    <p class="mine"><b>Mine:</b> the branch hands its theme to the kit's <code>theme.js</code> now, with Manhwara's settings screen calling it. The theme picker as a part stays round 4.</p>
+  </div></li>
+
+  <li class="point"><span class="n">7</span><div>
+    <h3><span class="chip bug">Kit bug</span>The sort button's label stays empty when the app draws it later</h3>
+    <p>The sort menu fills its button's label only when its own value changes. A button the app draws after that (switching from Table to Banners) shows no words, 26 × 32. The rebuild works around it with one button kept in every view. Confirmed in the kit's code.</p>
+    <p class="mine"><b>Mine:</b> fix in the kit (a new opener is filled when it appears), with a check that fails on the old code. No answer needed unless you object.</p>
+  </div></li>
+
+  <li class="point"><span class="n">8</span><div>
+    <h3><span class="chip bug">Kit bug</span>On a picked cover, the tick box and the badge miss each other's middle by 1 px</h3>
+    <p>Both are 8 px from the top; the box is 20 high, the badge 22. Manhwara has the same 1 px. The alignment check flags it in Covers with three picked.</p>
+    <p class="mine"><b>Mine:</b> fix in the kit (the box 9 px down, the middles shared). Manhwara's 1 px goes with it.</p>
+  </div></li>
+
+  <li class="point"><span class="n">9</span><div>
+    <h3><span class="chip look">Look</span>The list starts 11.7 px higher</h3>
+    <p>Under the heading, Manhwara has a 38 px row and 16 px gap before the head row; the kit's top line is 34 and the gap 8. Everything below moves up.</p>
+    <p class="mine"><b>Mine:</b> the kit takes Manhwara's 16 gap. The 38 against 34 comes from the title's line box (the kit trims it to the capitals), which should stay.</p>
+  </div></li>
+
+  <li class="point"><span class="n">10</span><div>
+    <h3><span class="chip look">Look</span>The search field's look</h3>
+    <p>Manhwara: ground <code>#2c2c2c</code>, edge 7 %, magnifier 18 px faint, 15 px in, text 41 in. Kit: <code>#1b1b1b</code>, edge 12 %, magnifier 16 px muted, 12 in, text 36 in. Same size.</p>
+    <p class="mine"><b>Mine:</b> the kit takes Manhwara's look.</p>
+  </div></li>
+
+  <li class="point"><span class="n">11</span><div>
+    <h3><span class="chip look">Look</span>Small colour and weight differences</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Where</th><th>Manhwara</th><th>Kit</th></tr></thead>
+      <tbody>
+        <tr><td>Tick box edge at rest</td><td class="fig">#7d7d7d</td><td class="fig">#636363</td></tr>
+        <tr><td>View switch, icons not chosen</td><td class="fig">faint #7d7d7d</td><td class="fig">muted #a8a8a8</td></tr>
+        <tr><td>Selection bar's count</td><td class="fig">700</td><td class="fig">600</td></tr>
+        <tr><td>Remove's red</td><td class="fig">#ef8a84</td><td class="fig">#df6d66</td></tr>
+        <tr><td>Row's end padding</td><td class="fig">10</td><td class="fig">8</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mine"><b>Mine:</b> the kit takes Manhwara's in each row (the count's 700 is also the kit's weight for figures). Say which rows you want otherwise.</p>
+  </div></li>
+
+  <li class="point"><span class="n">12</span><div>
+    <h3><span class="chip bug">Kit bug</span><span class="chip look">Look</span>The empty list's line</h3>
+    <p>Search for something with no match. Manhwara: one faint line, 14 px, 54 under the head row in every view. Kit: muted, 48 under the head row over rows and 56 over covers (the empty cover grid keeps its gap).</p>
+    <p class="mine"><b>Mine:</b> the kit takes Manhwara's: faint, at one distance in every view.</p>
+  </div></li>
+
+  <li class="point"><span class="n">13</span><div>
+    <h3>The selection bar's buttons are smaller in Manhwara</h3>
+    <p>Manhwara's bar buttons are 36 high, radius 8, icons 16; the kit's 40, 12, 18 (bar 608 × 54 against 622 × 58). Manhwara's Set status and Rate stay its own, so they now stand 36 high beside 40-high kit buttons. The small button is agreed for round 4.</p>
+    <p class="mine"><b>Mine:</b> nothing now; round 4 builds the small button at Manhwara's figures.</p>
+  </div></li>
+
+  <li class="point"><span class="n">14</span><div>
+    <h3>Making the kit easier for a Preact app</h3>
+    <p>What the agent found hard, and what I would change in the kit (no answer needed unless you object):</p>
+    <ul>
+      <li>No type declarations, so a misspelt attribute passes <code>tsc</code>. The kit gets a <code>.d.ts</code> for its elements.</li>
+      <li>Icons: the function that draws <code>data-icon</code> lives in the configurator, not the kit. It moves into the kit.</li>
+      <li>Which scripts to load, in what order, before the first render: only learnt from the configurator's stage. The catalogue says it.</li>
+      <li>The selection bar's attributes (<code>data-count</code>, <code>data-ask</code>, <code>confirm</code> …) and what <code>.hk-faint</code> does: only in a recipe or the CSS. The catalogue says them.</li>
+      <li>Picked keys arrive as strings, and emptying the picks from code fires no <code>change</code>. Both noted in the catalogue; the second a fix.</li>
+    </ul>
+  </div></li>
+</ol>
+
+<h2>Already decided, so not asked</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Difference</th><th>Manhwara → kit</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Screen title's baseline</td><td>5.3 px below the pills' → on it</td><td>Texts side by side share a baseline</td></tr>
+    <tr><td>Card title</td><td class="fig">17 → 16 px</td><td>Your decision (a), the type scale</td></tr>
+    <tr><td>View switch ground</td><td>dark wash, no edge, 112 × 36 → low surface, faint edge, 114 × 38</td><td>Your decision (b)</td></tr>
+    <tr><td>Pill counts</td><td>own width → room for 3 digits kept</td><td>A count's room is kept</td></tr>
+    <tr><td>Sorted column name</td><td class="fig">grows to 13 px → stays 12</td><td>Nothing resizes on a pick</td></tr>
+    <tr><td>Title over cards and covers</td><td>a sort button → words, sorted by the menu</td><td>A sort menu in place of the names</td></tr>
+    <tr><td>Leaving the selection</td><td>“Clear” first → × last</td><td>The bar's rule</td></tr>
+    <tr><td>Remove's question</td><td>Keep · Remove → Cancel · Remove</td><td>The bar's rule</td></tr>
+    <tr><td>Sort button at 1100 over cards</td><td>missing (Manhwara's bug) → shown</td><td>Manhwara's known H2 item</td></tr>
+  </tbody>
+</table></div>
+<p style="margin-top:12px">Measured the same on both sides: rows 67 high, tick boxes, the cover and title in a row, the date columns, the cards' size, picture and art, the covers' size and badge, the pills' height.</p>
+
+<h2>What I checked again</h2>
+<p>With my own script against both builds: the head row hidden under the top bar after scrolling (2), <em>Updated</em> dropped at 1100 in Manhwara and kept in the rebuild (3), the 11.7 px shift (9), Manhwara's <code>--motion</code> winning (5), the sort label in the kit's code (7), the card title's weight (1). The kit copy on the branch is unedited, and the branch is pushed.</p>
+<p>The rebuild's own report, with every figure, is in <code>report.md</code> beside this page.</p>
+</div>
+</div>
+
+<script>
+const notes = {
+  'table': 'Table: compare the head row, the pills\' widths, and the dates\' columns.',
+  'banners': 'Banners: the card title is 16 against 17; the art and geometry measure the same.',
+  'covers': 'Covers: with three picked, see the tick box and badge in a picked cover\'s corner (point 8).'
+};
+const st = { v: 'table', w: '1400', p: '', s: 'new' };
+try { Object.assign(st, JSON.parse(localStorage.getItem('rebuild-view') || '{}')); } catch {}
+const img = document.getElementById('img'), tag = document.getElementById('tag'), hint = document.getElementById('hint');
+const preload = new Set();
+function src(s) { return `pictures/${s}-${st.v}-${st.w}${st.p}.webp`; }
+function draw() {
+  for (const [id, key] of [['seg-view', 'v'], ['seg-width', 'w'], ['seg-picks', 'p'], ['seg-show', 's']])
+    for (const b of document.getElementById(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset[key] === st[key]));
+  img.src = src(st.s);
+  img.alt = `${st.s} screen, ${st.v} view, ${st.w} px window${st.p ? ', three rows picked' : ''}`;
+  tag.textContent = st.s === 'diff' ? 'Differences' : st.s === 'old' ? 'Old · main' : 'New · house-kit';
+  hint.textContent = notes[st.v] + (st.w === '1100' && st.v === 'table' ? ' At 1100 Manhwara has dropped Updated; the rebuild keeps it (point 3).' : '');
+  for (const s of ['old', 'new', 'diff']) { const u = src(s); if (!preload.has(u)) { preload.add(u); new Image().src = u; } }
+  try { localStorage.setItem('rebuild-view', JSON.stringify(st)); } catch {}
+}
+for (const [id, key] of [['seg-view', 'v'], ['seg-width', 'w'], ['seg-picks', 'p'], ['seg-show', 's']])
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st[key] = b.dataset[key]; draw(); } });
+document.getElementById('shot').addEventListener('click', () => { st.s = st.s === 'old' ? 'new' : 'old'; draw(); });
+draw();
+</script>
