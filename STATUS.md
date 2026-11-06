@@ -433,11 +433,24 @@ hides the toolbar's last cell); the kit's rule does not reach it. Not taken: Man
 controls in its cards and covers (the continue button with its bar, the status picker, the
 rating box) — the bar in a row is batch (2); the cover and title as a button opening the series.
 
-**Exact next step:** show the owner `kit.html`'s library (`node kit/web/tools/serve.mjs` →
-http://localhost:5178/kit.html, *A list of things*, its three views, a narrow window, *Popular
-this week*) beside Manhwara's (`Manhwara/web/dist/index.html#screen=library`);
-then batch (2), Downloads. Offered to the owner, not yet decided: one whole Manhwara screen built
-from kit parts and compared with the real one side by side.
+**Exact next step (handover, 2026-11-06):** the session that built batch (1) wound down at the
+owner's word, the work committed (4737789), not pushed. The next session opens by giving the
+owner, in plain language, the report of batch (1) above (what was built, measured against which
+Manhwara screen, the change to the alignment check, what was not taken, the Manhwara bug for its
+own round), with how to look: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html,
+*A list of things* — its three views from the switch, a window under about 1050 px (Updated
+drops out), *Popular this week* (placeholders, then faint while asked again) — beside
+Manhwara's (`Manhwara/web/dist/index.html#screen=library`). Then it asks the owner:
+1. Does the library, in each view, look right beside Manhwara's — or what is to change?
+2. The card's title weight: Manhwara's 650 is also off the kit's weights (400, 600, 700): keep
+   650, or take 600 (the kit's strong)?
+3. Push to `main` now, or keep the work local until the round's end?
+4. Offered before and not yet decided: one whole Manhwara screen built from kit parts and set
+   beside the real one.
+After the answers: the owner's changes to batch (1), each check seen to fail on a planted fault
+(the plant script is gone with the old session: a new one in the scratchpad, run in the
+background — about two minutes a fault); then batch (2), Downloads (a bar in a row, rows opening
+to sub-rows), measured in Manhwara the same way.
 The plan in § Next agreed unchanged (2026-11-05).
 
 ---
