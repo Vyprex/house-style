@@ -92,7 +92,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    actions on one thing. Its current item is shaded, with no tick. In a sort menu, picking the
    current sort again turns it round.
 7. **A button with words** for an action, saying what it does. At most one filled accent
-   button on a screen: its main action.
+   button on a screen: its main action. A minor action beside others (*Clear filters*) may be
+   a quiet button: its words in the accent, no ground, underlined under the pointer.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,

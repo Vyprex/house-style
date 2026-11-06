@@ -108,7 +108,8 @@ export const parts = [
         ],
         fixture: { section: 'layers', cards: ['6 · A menu, one of many', 'Actions on a row: its ⋮, or a right-click'] } },
     { id: 'button', name: 'A button with words', group: 'controls', state: built, line: 'Which control for what, 7',
-        fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why'],
+        content: 'Its words, and which button each is: plain, the main action (.primary), a minor action beside others (.quiet), one that destroys (.danger).',
+        fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why', 'A quiet button: accent words, no ground, underlined under the pointer'],
         classes: ['hk-button', 'primary', 'quiet', 'danger'],
         options: [
             { id: 'small', name: 'Small', group: 'Button', onoff: true, default: 'off', ...agreed('4') },
@@ -181,7 +182,7 @@ export const parts = [
         classes: ['hk-dialog', 'hk-dialog-body', 'hk-dialog-title', 'hk-dialog-actions'],
         options: [
             { id: 'close', name: 'A title with ×', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', how: '.hk-dialog.wide', ...agreed('4') },
+            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'layers', cards: ['A dialog, and a layer over it'] } },
     { id: 'scrollbar', name: 'The scrollbar', group: 'layers', state: built, line: 'Stillness and layout',

@@ -137,8 +137,10 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); }
 .hk-button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong); }
 .hk-button.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 88%, rgb(var(--ink))); }
-.hk-button.quiet { background: transparent; color: var(--accent); }
-.hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--accent-soft); }
+/* A quiet button, for a minor action beside others (Manhwara's Clear filters): accent words, no
+   ground, underlined under the pointer. */
+.hk-button.quiet { padding: 0; background: none; color: var(--accent); font-weight: var(--weight-strong); }
+.hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: none; text-decoration: underline; }
 .hk-button.danger { color: var(--danger); }
 .hk-button.danger.primary { background: var(--danger); color: var(--on-accent); }
 .hk-button .hk-icon { width: 18px; height: 18px; }
@@ -412,7 +414,6 @@ hk-fit[data-menu-value] { text-align: left; }
     background: var(--surface); color: var(--text); box-shadow: var(--shadow);
     opacity: 1; transform: none; transition: opacity var(--motion), transform var(--motion) var(--ease);
 }
-.hk-dialog.wide { width: min(720px, calc(100vw - 32px)); }
 .hk-dialog::backdrop { background: rgb(0 0 0 / 0.55); transition: opacity var(--motion); }
 @starting-style {
     .hk-dialog[open] { opacity: 0; transform: scale(0.97); }

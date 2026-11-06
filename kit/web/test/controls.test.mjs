@@ -157,6 +157,23 @@ ok(await resetShown('hk-reset[for="s-accent"] button'), 'colour: off its default
 await p.click('hk-reset[for="s-accent"] button'); await wait(150);
 ok(await attr('#s-accent', 'value') === '#6e9be8' && await p.js(`document.querySelector('#s-accent input').value`) === '#6e9be8', 'colour: the arrow brings the default back, hex and all');
 
+// A quiet button: Manhwara's Clear filters — accent words, 600, no ground and no inner space, one
+// height with the buttons beside it, underlined only under the pointer.
+const quietLook = `(() => { const b = document.querySelector('.hk-button.quiet'), s = getComputedStyle(b), t = document.documentElement;
+    const accent = getComputedStyle(t).getPropertyValue('--accent').trim(), probe = document.createElement('i');
+    probe.style.color = accent; t.append(probe); const want = getComputedStyle(probe).color; probe.remove();
+    return { line: s.textDecorationLine, ground: s.backgroundColor, ink: s.color === want, weight: s.fontWeight, pad: s.paddingLeft + ' ' + s.paddingRight,
+        height: b.offsetHeight === b.parentElement.querySelector('.hk-button.primary').offsetHeight }; })()`;
+const quietAt = await p.centre('.hk-button.quiet');
+await p.mouse('mouseMoved', 5, 5, 'none'); await wait(300);
+const calm = await p.js(quietLook);
+await p.mouse('mouseMoved', quietAt.x, quietAt.y, 'none'); await wait(300);
+const hovered = await p.js(quietLook);
+await p.mouse('mouseMoved', 5, 5, 'none');
+ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.ink && calm.weight === '600' && calm.pad === '0px 0px' && calm.height,
+    'quiet button: accent words, 600, no ground, no inner space, one height with its row ' + JSON.stringify(calm));
+ok(hovered.line === 'underline' && hovered.ground === 'rgba(0, 0, 0, 0)', 'quiet button: under the pointer underlined, still no ground ' + JSON.stringify(hovered));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

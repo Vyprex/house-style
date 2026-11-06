@@ -631,18 +631,42 @@ classes the kit's scripts put in place, each with its script). Also: every class
 names is styled (a name left behind fails); each internal class is written, inside a string, by
 the script it names, and claimed by no part; a part's classes once each. Nine planted faults
 each caught (a scratch script putting the files back), and a comment and a `url()` seen to hold
-no class. Sorting the 72 unnamed classes found **three questions for the owner**, each now
-catalogued as it stands so the check is green: (a) `.hk-dialog.wide` is styled, yet the dialog's
-*width* option is *agreed, round 4* (its `how` now names the class; it stays greyed) — build it
-now, or leave it to round 4? (b) `.hk-button.quiet` (accent words, no ground: *Clear filters*,
-*See all*) is a button look `INTERFACE.md` does not name — name it in item 7, or not? (c)
-`.hk-faint`, `.hk-input` (a plain input outside `hk-field`) and `.hk-bottom` (a cover's corner
-holding a sign) are styled but used on neither page — keep, or remove?
+no class. Sorting the 72 unnamed classes raised three questions; **answered (2026-11-06)**:
+- **(a) `.hk-dialog.wide`, left to me:** removed. It was 720 wide, a width Manhwara has nowhere
+  (its dialogs are 440, the kit's default too, and 560 for the keys); the dialog's *width*
+  option stays *agreed, round 4*, built then from Manhwara's measured widths.
+- **(b) The quiet button, into item 7 (the owner's word):** `INTERFACE.md` item 7 now names it.
+  The owner saw *Clear filters* underlined under the pointer and *See all* behaving otherwise:
+  in Manhwara, *Clear filters* is `.link-button` (accent, 14 px, 600, no ground, no inner space,
+  underlined under the pointer), while the kit's `.quiet` had a ground under the pointer and the
+  kit's own inner space. `.hk-button.quiet` is now Manhwara's look, keeping the button's height
+  (a new `controls` check, failing on the old CSS); the catalogue says which button is which. The
+  checks' page's example is *Clear filters* now, no longer *See all*. **Manhwara's *See all* is no
+  quiet button**: it goes somewhere, and comes in three looks — at a home shelf's end
+  (`.shelf-all`: muted words with ›, 32 high, a ground under the pointer), in the site search's
+  section line (`.search-section-action`: 12 px, muted, 24 high, a ground under the pointer) and
+  at the foot of the bell's list (`.notices-all`: full width, accent, 13 px 600, a hairline
+  above). None is in the kit yet; the home screen is round 6, the bell round 5.
+- **(c) `.hk-faint`, `.hk-input`, `.hk-bottom`, left to me:** all kept. `.hk-faint` is the type
+  scale's faint ink beside `.hk-note` (Manhwara writes faint text in a dozen places);
+  `.hk-input` styles a bare input for a framework that keeps its own (Preact's controlled inputs,
+  for the rebuild); `.hk-bottom` is Manhwara's library's sync mark in a cover's corner. It goes on
+  the covers stage when the rebuild needs it (it needs a *sync* icon the kit lacks).
 
-**Exact next step (2026-11-06):** everything above is committed and pushed. The owner's answers
-to (a)–(c) just above; then the Manhwara worktree and the library's rebuild report (*The
-configurator and the Manhwara rebuild*), which the owner's answers to (1) and (2) of batch (1)
-wait for.
+**The owner's question: could the bell's list of new chapters (Manhwara's notification popup) be
+built from the kit now?** Read from Manhwara's code (`web/src/kit/shell.tsx`, `kit.css`), not
+measured. Most of it, not all. In the kit: the panel it opens in (`hk-popover`: room, Esc, focus
+back), the scroll box, the badge (`+3` on a row), a cover at a row's start with a grey line under
+the title, the empty list's one line, a switch in a setting row. Missing: the bell itself and its
+count on the icon's corner (a badge on an icon button: the bell is round 5); a panel's heading
+line with its count; a row whose end (the time over the badge) gives way under the pointer to a
+round *Mark read* button; rounded rows in a box (the box kind has square rows, the faint-ink
+hover); the foot's *See all*; the smaller type it uses (13 px setting, 11 px time). The panel,
+the rows and the badge would carry it; the gaps are round 5's.
+
+**Exact next step (2026-11-06):** everything above is committed and pushed. The Manhwara worktree
+and the library's rebuild report (*The configurator and the Manhwara rebuild*), which the owner's
+answers to (1) and (2) of batch (1) wait for.
 
 ---
 
