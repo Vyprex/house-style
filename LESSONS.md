@@ -477,7 +477,7 @@ out a path off this machine that § Now had named; it stays in that project's hi
   project needs is committed, the owner's knowledge and material included, so nothing the work
   depends on lives on one device — and, for every file and not only private material, reduced
   to what the work uses (the owner's word: a small-sample rule would have left needed data
-  local); the owner's data the app works on is used where it lives; a test runs on invented
+  local), and what the work does not need is not kept at all; a test runs on invented
   data or a reduced real sample; a public project is a cleaned copy in a new repository, never
   one switched to public. Kept, each for a reason of its own: no who, when or quotations (the
   reader needs the reason, git has the rest); nothing bound to one device, network or account

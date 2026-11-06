@@ -70,9 +70,7 @@ to start.
    work moves between several devices and such a line holds on one only (written as a
    kind instead: "the laptop's browser", a variable such as `CHROME`); and **any
    secret** — a password, token or key — because it goes to anyone the repository is
-   ever shared with. The owner's data the app works on — the library, the accounts, the
-   recordings — is used where it lives, and what of it the work needs is committed in
-   its reduced form. A test runs on committed data: invented where the cases must be
+   ever shared with. A test runs on committed data: invented where the cases must be
    covered on purpose, a reduced real sample where the real thing is the point. A page for the owner — a prototype, a review, a report — is a plain HTML
    file in the repository and opened from there, never a page published on a hosting
    service (a Claude artifact included): that page lives outside the repository and its

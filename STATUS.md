@@ -865,7 +865,7 @@ and an approval per project — the shared rules stay copied word for word.
    to one device, network or account (the pre-push search stays, by the owner's word) and
    secrets. **Everything the project needs is committed, reduced to what the work uses** (the
    owner's word, 2026-11-06): the size rule holds for every file, not for private material
-   alone; the owner's data the app works on is used where it lives.
+   alone, and what the work does not need is not kept at all.
 4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
    when something is off: the branch behind its remote (`git fetch`; quiet offline), and auto
    memory files left on this device. It answers the other hole of several devices, a session
