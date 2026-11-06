@@ -302,10 +302,7 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   `recordings/external/dereverb-proto/` holds 77 KB of evaluation scripts too; scripts are
   committed, e.g. to `tools/analysis/`), commit the takes they need (likely `voice-1.raw`,
   `cough-1.raw`, `cough-2.raw`, `breath-1.raw`, about 5–22 MB each), then delete the rest.
-  The same for Manhwara's `local/`. Ventura's database copied before its reset (2026-10-15,
-  on the older device, Ventura never having been worked on elsewhere) is deleted on the
-  owner's word: no `ventura.db*` and no `*.db` from then under the home folder or the one
-  holding house-style; a search for SQLite files written 2026-10-14 to 16 is the next look.
+  The same for Manhwara's `local/`.
 - **Found by the trims, for each project's own next session** (not the carry's to fix):
   Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
   STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
