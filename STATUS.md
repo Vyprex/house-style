@@ -708,8 +708,8 @@ a page published on a hosting service (a Claude artifact included). In `template
 `check-shared.sh` shows all in sync. The library's review moved from an artifact (deleted) to
 `reviews/library-2026-11-06/` (1510d52); README names `reviews/`.
 
-**Handover (wind-down, 2026-11-06).**
-- **Build:** green; no kit code changed this session. `kit/copy-kit.sh` new (its refusals seen);
+**Handover (wind-down, 2026-11-06; the build since, in its *Built* line below).**
+- **Build:** green; no kit code changed in that session. `kit/copy-kit.sh` new (its refusals seen);
   the `house-kit` branch builds clean (`npm run build` in its `web/`).
 - **Done this session:** the worktree and `copy-kit.sh`; the library rebuilt on `house-kit`
   (bd2d6a1–c117d23); its main claims re-measured; the review page and report; rule 4 carried.
@@ -736,11 +736,35 @@ a page published on a hosting service (a Claude artifact included). In `template
   (12) the empty line stays muted (it says what and how, to be read) at one distance in every
   view (the covers' 56 → 48, a kit bug); (13) round 4; (14) the Preact fixes as listed. The
   branch takes `main`'s rule-4 sentence by a merge.
-- **Exact next step:** build what is answered above in the kit, each with its check seen to fail
-  first; recopy into the branch with
-  `bash kit/copy-kit.sh ../Manhwara-house-kit/web/house-kit` and commit there; let the branch
-  follow (the kit's `theme.js` and `--motion`, if points 5 and 6 are agreed); rebuild the review
-  if the owner wants to see the result.
+- **Built (2026-11-06):** the answered points, in the kit (1d789c5) and on the branch.
+  *Kit:* `--hk-head-top`; `.hk-drop-900` / `.hk-drop-1100` (the catalogue's *Where it drops out*;
+  a container query cannot read a property, so steps); `a.hk-row-main` or a button as a row's
+  opener, on covers the picture and title each (`:where`, so a cover title keeps its weight);
+  `layers.js` fills an opener drawn after its menu (a document `MutationObserver`); the cover's
+  tick box 9 down; the empty line one distance (the head's 8 over cards and covers only while
+  one is shown); the list's top 16 above the head row. The catalogue's `use` (the list's keys,
+  events, the bar's protocol, what a framework leaves to the kit; `.hk-faint` and the type
+  classes; icons) and `loading`, both on the configurator's side; `fillIcons` in `icons.js`;
+  `web/elements.d.ts`. One change from (14): **`hk-picks` emptied from a script still says no
+  `change`** — the kit's rule (events only for the owner's acts, as an input's), now written in
+  `use`; the branch empties its own state beside it. `INTERFACE.md`'s list options name the
+  three new ones. *Check:* `checks/tokens.mjs <url> [<kit.css>]` (cd5737f): each kit token on
+  the page against kit.css alone, compared as the browser reads them (a bundler rewrites quotes
+  and colours); `tooling.sh` plants two and a clean page. New checks in `configurator` and
+  `layers`, each seen to fail on its planted fault (8 of 8, `plant.mjs` in the scratchpad
+  putting each file back). All suites pass (`layers` once failed with six suites run at once —
+  the menu not open within 200 ms — and passed alone). *Branch* (3e6b495 merge of `main`;
+  628f4d6 the kit at 1d789c5; d527ebb): Manhwara's `kit.css` defines no kit token again (its
+  transitions `var(--motion) var(--ease)`), `applyTheme` paints `theme.js`'s palette (only
+  `--art-dim`/`--art-fade` its own), the library uses the three options and drops the hidden
+  sort button, `houseKit.tsx` types from `elements.d.ts` (which caught the menu's order typed
+  as possibly *none*). Measured on its `dist`: tokens 0 again; `align.mjs` 0 off in all three
+  views and with a cover picked (old: 10 a width); head row at 60 after a scroll; 16 under the
+  top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
+  in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
+- **Exact next step:** round 3's batch (2) (Downloads: sub-rows opening in place, a bar in a
+  row), then the agent rebuilds Manhwara's Downloads on the branch (the rhythm (a)). The Prospera
+  line below stays for Prospera's session.
 - **Not yet confirmed by the owner:** the configurator's points still open above.
 - **Open questions:** Prospera's `STATUS.md` says the owner tried its prototype on the phone "from
   the published page"; the owner says they did not use an artifact — Prospera's next session
