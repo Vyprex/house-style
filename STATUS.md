@@ -664,9 +664,20 @@ round *Mark read* button; rounded rows in a box (the box kind has square rows, t
 hover); the foot's *See all*; the smaller type it uses (13 px setting, 11 px time). The panel,
 the rows and the badge would carry it; the gaps are round 5's.
 
-**Exact next step (2026-11-06):** everything above is committed and pushed. The Manhwara worktree
-and the library's rebuild report (*The configurator and the Manhwara rebuild*), which the owner's
-answers to (1) and (2) of batch (1) wait for.
+**The Manhwara worktree, set up (2026-11-06):** `../Manhwara-house-kit` (beside house-style, not
+in `Projects`, so `check-shared.sh` does not take it for a tenth project), branch `house-kit`
+from Manhwara's `main` at 23d691a, local only (not pushed: the owner's word wanted first).
+`kit/copy-kit.sh <folder>` (55ae76c) copies `kit/web/` without its tests into `web/house-kit/` and
+stamps `web/house-kit.from` with the commit; it refuses an uncommitted `kit/web/`, a folder
+without a stamp and a copy edited there (each seen). On the branch: d0aa030, the kit at 1221980.
+Manhwara's `main` `web/dist` rebuilt from 23d691a as the old picture. An agent is rebuilding the
+library there under the rules of the concept; its report goes to the session's scratchpad
+(`rebuild/library/`), not into any repository.
+
+**Exact next step (2026-11-06):** the agent's library report: re-measure its claims, then give
+the owner a page with the pictures and the differences sorted, for the owner's answers to (1) and
+(2) of batch (1). If this session ended first, the scratchpad is gone: start the agent again on
+the branch as it stands (its brief is the concept above).
 
 ---
 
