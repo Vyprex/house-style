@@ -10,8 +10,8 @@
   STATUS concept and house-style's own STATUS trimmed, *Where knowledge lives* (measured in a
   real session: no memory section, the check's report arrives).
 - (5) **The carry, on the older device**, which alone holds the git-ignored folders and the
-  debug key: done in the four small projects; the five large ones trimmed, their carry left.
-  Where it stands, what is left and the owner's word on the folders: § Next, *Private
+  debug key: done in all nine but the debug key's commits (the owner runs them) and Manhwara's
+  `local/`; all nine in sync. Where it stands and what is left: § Next, *Private
   repositories*, its first entry *The carry, where it stands*.
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
   memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
@@ -28,26 +28,30 @@ Downloads, from its worked-out concept, then the agent rebuilds Downloads on the
 **Build:** `bash tests/tooling.sh` all pass, run again at the wind-down (2026-11-06; 126 checks
 before it, none added since). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
-**Done this session (older device, 2026-11-06):** step (5) in the four small projects, pushed
-and in sync; the five large projects' STATUS trimmed and pushed; `carry/` with the carry's
-scripts; `templates/README.md`'s licence worded for a private repository; the owner's word on
-the git-ignored folders and on committing a needed recording whole (§ Next, *The carry, where
-it stands*); Ventura's four impossible checks dropped, its pre-reset database copy found gone.
+**Done this session (older device, 2026-11-06, the second):** the carry in the five large
+projects, pushed, in sync (Prospera 30ca6fb, Ventura a94ba27, Sonora bf84868, Vocara 009423b,
+Manhwara 060009e), their memories' facts written in and the memory files deleted; the LICENSE
+row of CLAUDE.md fixed in Novara, justmymodig, skyblocktorei; Vocara's recordings sorted
+(65fc8f4: four takes and 25 scripts committed, 7 GB deleted); Sonora's `dist/` deleted on the
+owner's word (2af3d3f); the debug key built and checked in four projects, its commits written
+as `carry/commit-key.sh`; `carry/carry_text.py` reruns safely; a lesson in `LESSONS.md` *Open*.
 
-**In flight:** nothing; no file half-edited.
+**In flight:** the debug key, uncommitted in Prospera, Sonora, Ventura and Manhwara: the key
+copied, the signing block and DEVELOPMENT.md's section edited, a build of each signing with it
+(signingReport names the committed store; each APK's SHA-256 is the key's). Auto mode refuses
+a session `git add` of a keystore, so **the owner runs `bash carry/commit-key.sh`**.
 
-**Left on disk:** on the older device, its git-ignored folders and its debug key (§ Next,
-*Private repositories*), and the project memories of Prospera 8, Sonora 8, Ventura 10 and
-Vocara 3 files, kept until step (5) writes their facts in (§ Next, *Where knowledge lives*);
-the other memory folders there are empty. On the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
-`web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
+**Left on disk:** on the older device, Manhwara's `local/` (§ Next) and the memories of
+house-style 3, `C:\Coding` 1 and `C:\Coding\Projects` 2 files (§ Next, *Found on the older
+device*); the four projects' memory folders are empty. On the newer device the worktree
+`../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
+(git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** step (5) on the older device in the five large projects, their STATUS
-already trimmed — the carry, project by project, one commit each: their own search lines into
-`.githooks/accepted`, then `carry/carry-claude.sh`, `carry/carry_text.py`,
-`carry/carry-files.sh`, the published-repository lines, the memories' facts (§ Next, *Where
-knowledge lives*), the debug key; then the git-ignored folders as the owner said (§ Next);
-`bash check-shared.sh` in sync at the end.
+**Exact next step:** see that `carry/commit-key.sh` ran (four commits, pushed); then Manhwara's
+`local/` as the owner said (§ Next, *Found on the older device*: `checks/` committed, `shots/`
+deleted, the HARs reduced with tokens and cookies stripped — never printed — the test token to
+the password manager); then the manifests read in all nine (*Documents trimmed*), `carry/`
+deleted and `bash check-shared.sh` in sync.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -56,10 +60,12 @@ knowledge lives*), the debug key; then the git-ignored folders as the owner said
 3. The start-of-session check in the four carried projects: each asks once to trust its hook at
    its first session there, not yet seen.
 
-**Waiting on the owner:** nothing.
+**Waiting on the owner:** `bash carry/commit-key.sh`, run from house-style.
 
 **Open questions:** whether rule 4 itself says a needed recording is committed whole while the
-set stays small (offered to the owner; for now the carry's rule alone).
+set stays small (offered to the owner; for now the carry's rule alone). The owner asked whether
+that line rises to about 50 MB a project (Vocara's takes are 44 MB, committed on their word);
+recommended yes, their word awaited.
 
 ---
 
@@ -274,39 +280,31 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
 
 **Private repositories — what is left (decided 2026-11-06).** Built in house-style (§ Now, steps
 (2) and (4)); what is left is the carry.
-- **The carry, where it stands.** Every project gets it, each STATUS trimmed first (the hook
-  refused every project's: Manhwara's § Now, the others' § Done entries, Prospera's struck text) and
-  its git-ignored folders sorted then — **on the older device**, which alone holds those
-  folders and the debug key. The first Android build of the carry checks the Gradle signing
-  block of `templates/DEVELOPMENT.android.md` (written, not yet built). **Done in
-  MacroManager, Novara, justmymodig, skyblocktorei** (2026-11-06, pushed, in sync): a trim
-  commit, then one carry commit — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest
-  comment section, Publishing, LICENSE, README licence), `carry/carry-files.sh` (hooks,
-  `.claude/`, `.gitattributes`, `.gitignore`); `carry/budget.sh` measures every STATUS.
-  `carry/` goes when step (5) is done. **In the five large projects the STATUS trim is done**
-  (pushed: Manhwara 9fa8ef8, Prospera f3ed338, Sonora 548ff6c, Ventura b77e98e, Vocara
-  47648c4), each by an agent, read and committed here; **their carry is left**: the three
-  scripts, then what is theirs alone — their `DEVELOPMENT.md` Publishing sections hold their
-  own search lines (no `.githooks/accepted` exists anywhere yet: Manhwara's token line,
-  Sonora's and Ventura's adb line, Prospera's IBAN line, decided in § Next *Private
-  repositories*), `carry_text.py` replaces the section, so carry those first; the
-  CLAUDE.md *NEVER* lines and `DEVELOPMENT.md` lines saying the repository is published
-  (Manhwara, Vocara); the memories' facts; `app/debug.keystore` and the signing block in
-  Prospera, Sonora, Ventura (the key's SHA-256 checked again 2026-11-06; whether Manhwara's
-  `android/` needs it too, not yet looked at); the git-ignored folders. Then in all nine the
-  manifest read for paragraphs no longer true (*Documents trimmed*).
+- **The carry, where it stands.** **Done in all nine, pushed, in sync** (2026-11-06): a trim
+  commit, then the carry — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest comment
+  section, Publishing, LICENSE, README licence, CLAUDE.md's LICENSE row; reruns safely,
+  `--manifest-done` after a hand-reworded section), `carry/carry-files.sh`; then what was each
+  project's own: `.githooks/accepted` only where needed (Prospera's IBAN search narrowed to
+  real check digits; Vocara's `large` files); the other search lines lifted into the shared
+  hook or dropped (Sonora's name, `.exe` and italic-quote searches: no leak in a private
+  repository); the published-repository lines reworded to their real reasons; the memories'
+  facts written in. **Left:** (a) the debug key — `carry/commit-key.sh`, the owner's to run,
+  commits it in Prospera, Sonora, Ventura (`app/`) and Manhwara (`android/`, on the owner's
+  word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
+  block is checked — it wants `--no-configuration-cache` on `signingReport` and the
+  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`; (c) in all nine the
+  manifest read for paragraphs no longer true (*Documents trimmed*); then `carry/` goes.
+  Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
+  kept out as the code says — whether it is a secret (then: in the password manager, its name
+  and use committed, rule 4) is the owner's word.
 - **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
   deleted. A recording the work reads is committed whole while the needed set stays small, up
-  to about 30 MB a project, each file listed `large` in `.githooks/accepted` under its reason:
-  a recording never changes, so git stores it once, and a cut copy can break the readings that
-  take it by path and timing. Above that it is reduced, and public data (ARCTIC, AIR) is kept
-  as its recipe. What can be rebuilt from a kept take (`.processed`, `.shiftN`, `.vN`) is
-  deleted. So for Vocara: find what the work still reads (the 18 scripts in
-  `recordings/analysis/` read `voice-1.raw` and its variants by path relative to the project;
-  `recordings/external/dereverb-proto/` holds 77 KB of evaluation scripts too; scripts are
-  committed, e.g. to `tools/analysis/`), commit the takes they need (likely `voice-1.raw`,
-  `cough-1.raw`, `cough-2.raw`, `breath-1.raw`, about 5–22 MB each), then delete the rest.
-  The same for Manhwara's `local/`.
+  to about 30 MB a project (about 50 MB asked, § Now), each file listed `large` in
+  `.githooks/accepted` under its reason: a recording never changes, so git stores it once, and
+  a cut copy can break the readings that take it by path and timing. Above that it is reduced,
+  and public data (ARCTIC, AIR) is kept as its recipe. What can be rebuilt from a kept take is
+  deleted. Done for Vocara (65fc8f4, the four raw takes, 44 MB, on the owner's word) and
+  Sonora (`dist/` deleted, 2af3d3f); Ventura's reference pictures were already gone from disk.
 - **Found by the trims, for each project's own next session** (not the carry's to fix):
   Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
   STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
@@ -332,10 +330,6 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   house-style 3, `C:\Coding` 1, `C:\Coding\Projects` 2 (`jdtls.cmd` / `kotlin-lsp.cmd` wrappers
   in `~/.local/bin`, a kind for `DEVELOPMENT.windows.md`; PhoneOnPC, gone from disk: drop); two
   outside the house (Fanfics, a Fire TV note) left alone, as `autofisher` is.
-- **Then carry into every project** (`COLLECT.md` step 6): rule 4 and *Commits* word for word;
-  both hooks and `.githooks/accepted` (Manhwara's token line and Sonora's and Ventura's adb line
-  go, lifted; Prospera's IBAN line and Sonora's others reconsidered under rule 4); each
-  *Publishing* section; Manhwara's `DEVELOPMENT.md` "the repository may be published" lines.
 
 **Documents trimmed — what is left.** The concept stands in `templates/STATUS.md` and the
 pre-commit hook's budget. In the carry, each project's trimming pass, a commit of its own whose
@@ -344,29 +338,9 @@ read for paragraphs no longer true or only history, its headings naming their co
 split: a session reads it by its headings).
 
 **Where knowledge lives — what is left (built 2026-11-06, § Now step (4)).**
-- **In the carry (step (5)), per project:** `.claude/` from `templates/claude/` and its
-  `.gitattributes` line (Novara ignores all of `.claude/`: it ignores `settings.local.json`
-  alone instead); then the project's memories on the older device, sorted 2026-11-06, go into
-  its documents, and the files are deleted. **Ventura:** `DEVELOPMENT.md` *The rule that costs
-  the owner's data* — every trip on the phone is real, none is changed without the owner's
-  word (a test trip recorded first; one changed by mistake is said and put back); the
-  manifest's no-attribution bullet gets its reason (the owner's own app, not distributed); its
-  reference pictures, kept out of git only by `.git/info/exclude`, are committed as reduced
-  crops (rule 4). **Sonora:** manifest *The document model* — the owner packs the library, so
-  an outline name and its printed heading come from one string and a mismatch is an
-  extraction fault; `DEVELOPMENT.md` — two `input tap`s in one call lose the second in a
-  Compose transition (tap, screencap, tap); an all-black screencap is a screen off (wake and
-  tap in one `adb shell`); compare pulled screenshots by size first; a test file goes into the
-  app's files by `cat | run-as … sh -c 'cat > …'`; an import self-tests by a VIEW intent with
-  `--grant-read-uri-permission`; an apostrophe in `strings.xml` needs a backslash (aapt2 names
-  a nearby line); an AndroidX API is read with `javap` on the AAR's `classes.jar`; the
-  extension's Chrome is not the owner's (its `localStorage` empty), click by coordinate; and a
-  `**For the house interface:**` request — a dialog for one value opens ready to type, an
-  editor of a filled form does not raise the keyboard. **Vocara:** the manifest's *The offline
-  harness* still says a value is "chosen by ear" — against its constraint. **Prospera:** the
-  published prototype's link goes (the prototype is committed; rule 4). All other memories
-  there are held by the documents. **`LICENSE` and the README's licence**, worded for a
-  private repository by `carry/carry_text.py` (the four small projects done).
+- **In the carry (step (5)), per project: done** (2026-11-06) — `.claude/` and its lines in
+  every project; the project memories of Prospera, Sonora, Ventura and Vocara written into
+  their documents (and Sonora's interface request into its § Next) and the files deleted.
 - **The newer device:** its six memory files are under `LESSONS.md` *Open* or held: delete them.
 - **The pre-commit hook is slow under Git Bash** (the owner asked why the checks take so long,
   2026-11-06; measured): a process starts in about

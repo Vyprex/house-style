@@ -70,6 +70,13 @@ A lesson is lifted only when all three hold:
     they were doing*).
   - **Propose removing what a new feature makes redundant**, and offer the option that
     removes a whole class of problem before patching around it (one project).
+- **2026-11-06 — A key file is staged by the owner, not by a session.** In the carry, Claude
+  Code's auto mode refused `git add app/debug.keystore` as a sensitive source, though the owner
+  had decided to commit that key and it is no secret. The session prepared everything around
+  it — the key copied, the signing block, the section, a build proving both — and wrote the
+  commits as a script the owner runs (`carry/commit-key.sh`), then went on with the rest. A
+  candidate for `templates/DEVELOPMENT.android.md`'s section on the key and for the rules on
+  what a session hands the owner.
 
 ---
 

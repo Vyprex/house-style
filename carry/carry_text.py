@@ -2,6 +2,7 @@
 LICENSE for a private repository. Stops at the first text it cannot find.
 
 Usage: python carry_text.py <project folder> [extra paragraph for Publishing, as a file]
+                            [--manifest-done: the manifest's section was reworded by hand]
 """
 import re
 import sys
@@ -76,10 +77,15 @@ def publishing_template():
 
 def main():
     project = Path(sys.argv[1])
-    extra = Path(sys.argv[2]).read_text(encoding="utf-8").strip("\n") if len(sys.argv) > 2 else ""
+    args = [a for a in sys.argv[2:] if a != "--manifest-done"]
+    extra = Path(args[0]).read_text(encoding="utf-8").strip("\n") if args else ""
 
+    # A manifest whose section differs from the shared wording is reworded by hand first;
+    # a part already reworded, by hand or by an earlier run, is left as it is.
+    manifest = project / "PROJECT_MANIFEST.md"
     for old, new in zip(MANIFEST_OLD, MANIFEST_NEW):
-        replace_once(project / "PROJECT_MANIFEST.md", old, new)
+        if "--manifest-done" not in sys.argv and new not in load(manifest)[0]:
+            replace_once(manifest, old, new)
 
     dev = project / "DEVELOPMENT.md"
     text, crlf = load(dev)
@@ -92,14 +98,19 @@ def main():
     save(dev, text[: m.start()] + section + text[m.end():], crlf)
 
     lic = project / "LICENSE"
-    if lic.exists():
+    if lic.exists() and LICENSE_NEW not in load(lic)[0]:
         replace_once(lic, LICENSE_OLD, LICENSE_NEW)
     readme = project / "README.md"
     text, crlf = load(readme)
-    new, n = re.subn(r"^The source is (public|viewable) so you can read it.*?\n\n", "", text,
-                     flags=re.M | re.S)
+    new, n = re.subn(r"^The source is (public|viewable) so you can read it.*?(\n\n|\n?\Z)", "",
+                     text, flags=re.M | re.S)
     if n:
-        save(readme, new, crlf)
+        save(readme, new.rstrip("\n") + "\n", crlf)
+    claude = project / "CLAUDE.md"
+    text, crlf = load(claude)
+    old_row = "| `LICENSE` | all rights reserved; the source is public to read |"
+    if old_row in text:
+        save(claude, text.replace(old_row, "| `LICENSE` | all rights reserved; the source is private |"), crlf)
     print(f"{project}: text carried; README paragraphs on a public source removed: {n}")
 
 
