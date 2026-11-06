@@ -23,19 +23,14 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` all 126 checks pass, last run 2026-11-06 before this
-session; not run since (only `carry/`, which no check reads, left the repository).
-`bash check-shared.sh`: all nine in sync. The kit's suites not run since 1d789c5 (nothing in
-`kit/` changed). No project's build run: only its manifest (and MacroManager's DEVELOPMENT.md)
-changed.
+**Build:** `bash tests/tooling.sh` all 126 checks pass, 2026-11-06, after this session's
+changes. `bash check-shared.sh`: all nine in sync. The kit's suites not run since 1d789c5
+(nothing in `kit/` changed). No project's build run: only its `CLAUDE.md` changed.
 
-**Done this session (older device, 2026-11-06, the fourth):** the manifests read in all nine,
-a commit each, pushed: Manhwara 5db462b, skyblocktorei 759ad3e, Vocara e286cc3, Novara
-ea7ed02, Prospera 6b7d5b4, Ventura c214806, MacroManager 954ca38, justmymodig 3b96e43 and
-8b58325, Sonora b6f6f95 — each body says what was no longer true and what was only history. Read by a
-subagent per project for findings with evidence, each finding checked and applied here (the
-three largest applied by their readers, the diff reviewed here). Then `carry/` deleted. What
-the reads found for the projects' own sessions: § Next, *Found by the trims*.
+**Done this session (older device, 2026-11-06, the fifth):** the round checked against its
+goals. On the owner's word: rule 4 commits a needed recording whole up to about 50 MB a project,
+carried into all nine and pushed (53fc49e in house-style); `tools/statusline.js` is back in the
+repository, `README.md` saying how a new device installs it (4a6cfad).
 
 **In flight:** nothing; no file half-edited. All nine in sync.
 
@@ -46,13 +41,21 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step (the owner's word):** before the kit, check this round against its goals —
-private repositories, documents trimmed, where knowledge lives. The goals as planned are in
-`git show fe63d78:STATUS.md` (§ Now and § Next, written 8460452 to fe63d78, before the plan was
-trimmed to what was left); for each goal say whether it is met, with the evidence (the commit,
-the file, a check run), and what is not, and report that to the owner before anything is
-fixed. Then the kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit
-session*). On the newer device first the steps above.
+**The round's check, reported to the owner (2026-11-06):** the goals are met but for these, and
+§ Next and the manifests barely shrank, as decided (no budget, not split).
+1. **Prospera's FinTS product ID** is in `local.properties` alone: a build without it fails at
+   bank sync (`FintsClient.kt:110`), and whether it reaches other devices is unsettled. The
+   session's view: no secret by rule 4 (it names the product to the bank and opens nothing), so
+   committed, its registration terms allowing. Waits on the owner's go.
+2. **Loose ends, waiting on the owner's go:** Vocara's `silero_vad_16k.onnx` and skyblocktorei's
+   `neurepo.zip` and `items.json` listed `large`; the `signingReport --no-configuration-cache`
+   line in `templates/DEVELOPMENT.android.md`; "Still to carry" in `LESSONS.md`'s two older
+   2026-11-06 entries; house-style's § Next cleared of the carry's finished text, this round's
+   § Done line, and the three unconfirmed items below moved to § Next as named checks.
+
+**Exact next step:** take the owner's word on points 1 and 2 and do them. Then the kit: build
+batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*). On the newer
+device first the steps above.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -61,12 +64,7 @@ session*). On the newer device first the steps above.
 3. The start-of-session check in the four carried projects: each asks once to trust its hook at
    its first session there, not yet seen.
 
-**Waiting on the owner:** nothing.
-
-**Open questions:** whether rule 4 itself says a needed recording is committed whole while the
-set stays small, up to about 50 MB a project (the line the owner set, 2026-11-06; for now it
-stands in § Next, *The owner's word on the git-ignored folders*, alone) — for the round's
-check to raise.
+**Waiting on the owner:** the two points of the round's check above.
 
 ---
 
@@ -295,14 +293,6 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   sorted (2a9ac40); the manifests read; `carry/` deleted (2026-11-06). Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
   kept out as the code says — whether it is a secret (then: in the password manager, its name
   and use committed, rule 4) is the owner's word.
-- **The owner's word on the git-ignored folders (2026-11-06):** whatever is not needed is
-  deleted. A recording the work reads is committed whole while the needed set stays small, up
-  to about 50 MB a project (raised from 30 on the owner's word), each file listed `large` in
-  `.githooks/accepted` under its reason: a recording never changes, so git stores it once, and
-  a cut copy can break the readings that take it by path and timing. Above that it is reduced,
-  and public data (ARCTIC, AIR) is kept as its recipe. What can be rebuilt from a kept take is
-  deleted. Done for Vocara (65fc8f4, the four raw takes, 44 MB, on the owner's word) and
-  Sonora (`dist/` deleted, 2af3d3f); Ventura's reference pictures were already gone from disk.
 - **Found by the trims, for each project's own next session** (not the carry's to fix):
   Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
   STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
