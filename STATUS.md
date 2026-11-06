@@ -39,10 +39,8 @@ Ventura 0ca84b6, Manhwara b6b19e7).
 
 **In flight:** nothing; no file half-edited. All nine in sync.
 
-**Left on disk:** on the older device, the rest of Manhwara's `local/` — `shots/`, `probe/`,
-`block/`, `har/`, the two full HARs and the AniList token's file, all deleted on the owner's
-word (the token is in the password manager), but auto mode refused the deletion: the owner runs
-`rm -rf /c/Coding/Projects/Manhwara/local`. Every house memory folder
+**Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
+2026-11-06; the token is in the password manager). Every house memory folder
 there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`), only the two
 outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
@@ -291,8 +289,8 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   `carry/commit-key.sh`: Prospera, Sonora, Ventura in `app/`, Manhwara in `android/` on the
   owner's word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
   block is checked — it wants `--no-configuration-cache` on `signingReport` and the
-  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`, done (2a9ac40) but its
-  deletion, which the owner runs (§ Now); (c) in all nine the
+  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`, done (2a9ac40, the rest
+  deleted by the owner); (c) in all nine the
   manifest read for paragraphs no longer true (*Documents trimmed*); then `carry/` goes.
   Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
   kept out as the code says — whether it is a secret (then: in the password manager, its name
