@@ -545,9 +545,9 @@ from kit parts, is answered by the rebuild.)
   by hand on #list, #pills, #place-picker); recipes for the other built parts.
 
 **Exact next step (handover, 2026-11-06):** the configurator and the list's recipe are committed
-and pushed. The owner looks at `kit.html` (`node kit/web/tools/serve.mjs` →
-http://localhost:5178/kit.html#list; only the list is configurable so far, every other part is
-framed from the fixture); then the class check (an unnamed `hk-` class fails); then the Manhwara
+and pushed. The next session opens with **the owner's feedback on what `kit.html` already shows**
+(`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list; only the list is
+configurable so far, every other part is framed from the fixture) — take it first; then the class check (an unnamed `hk-` class fails); then the Manhwara
 worktree and the library's rebuild report (*The configurator and the Manhwara rebuild*), which
 the owner's answers to (1) and (2) above wait for. The context of the session that built this ran long: hand over again
 at its next stopping point.
