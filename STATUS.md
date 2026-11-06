@@ -40,7 +40,10 @@ The debug key's commits are in (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b
 b6b19e7). The owner asked how Vocara's `target/` reaches another device: it does not — Cargo
 rebuilds it there at the first build (finding in § Next, *Found by the trims*).
 
-**In flight:** nothing; no file half-edited. All nine in sync.
+**In flight:** the manifests read (the exact next step): Manhwara's done (5db462b, pushed:
+State, Build & run and the package tree name the prototype, `tools/checks/` and the reduced
+recordings; its *Non-goals* "Comments" kept, as its STATUS drops it when they are built); the
+other eight being read by subagents for findings, no file edited yet. All nine in sync.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder
