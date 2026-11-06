@@ -25,13 +25,14 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` 126 checks, all pass (2026-11-06; the 21 new ones each seen
-to fail on a planted fault). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
+**Build:** `bash tests/tooling.sh` all pass, run again at the wind-down (2026-11-06; 126 checks
+before it, none added since). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
-**Done this session (older device, 2026-11-06):** step (4), *Where knowledge lives* (8747d21);
-house-style's and the shared folders' six memory files deleted, their content homed; step (5)
-in the four small projects; `templates/README.md`'s licence worded for a private repository;
-the five large projects' STATUS trimmed.
+**Done this session (older device, 2026-11-06):** step (5) in the four small projects, pushed
+and in sync; the five large projects' STATUS trimmed and pushed; `carry/` with the carry's
+scripts; `templates/README.md`'s licence worded for a private repository; the owner's word on
+the git-ignored folders and on committing a needed recording whole (§ Next, *The carry, where
+it stands*); Ventura's four impossible checks dropped, its pre-reset database copy found gone.
 
 **In flight:** nothing; no file half-edited.
 
@@ -52,10 +53,13 @@ knowledge lives*), the debug key; then the git-ignored folders as the owner said
 1. The start-of-session check on the newer device: its trust prompt and first report, never
    seen there.
 2. Rule 15 in use: a project session writing a `**For the house rules:**` entry, not yet seen.
+3. The start-of-session check in the four carried projects: each asks once to trust its hook at
+   its first session there, not yet seen.
 
 **Waiting on the owner:** nothing.
 
-**Open questions:** none.
+**Open questions:** whether rule 4 itself says a needed recording is committed whole while the
+set stays small (offered to the owner; for now the carry's rule alone).
 
 ---
 
