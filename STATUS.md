@@ -11,8 +11,8 @@ configurator and the Manhwara rebuild* below. **The configurator's frame and the
 configurable are built (2026-11-06), and the owner's first and second looks at them answered** —
 *The configurator, built*, *The owner's first look* and *second look* below. **Manhwara's library
 rebuilt from the kit and its review given to the owner (2026-11-06)**; **the owner's answers
-built in the kit and on the branch, and wound down (2026-11-06)**: nothing half-done, the next
-step batch (2) — the handover at the end of § Now.
+built in the kit and on the branch, and wound down (2026-11-06)**; **batch (2) measured and its
+concept worked out, not built (2026-11-06)** — the handover at the end of § Now.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -763,9 +763,61 @@ a page published on a hosting service (a Claude artifact included). In `template
   views and with a cover picked (old: 10 a width); head row at 60 after a scroll; 16 under the
   top; the empty line 48 in every view; the menu says *Last read* after a switch; Updated gone
   in a 1044 list; Deep Purple's colours all the kit's; long cover titles cut at two lines.
-- **Exact next step:** round 3's batch (2) (Downloads: sub-rows opening in place, a bar in a
-  row), then the agent rebuilds Manhwara's Downloads on the branch (the rhythm (a)). The Prospera
-  line below stays for Prospera's session.
+- **Exact next step:** build round 3's batch (2) from its concept below (measured and worked
+  out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
+  (the rhythm (a)). The Prospera line below stays for Prospera's session.
+
+**Batch (2), Downloads — the concept, ready to build (2026-11-06).** Measured in Manhwara's built
+app by `node kit/measure/manhwara-downloads.mjs <Manhwara folder> [width] [picture.png]` (its
+`main` `web/dist`; the screen is `Downloads.tsx`, its CSS `.dl-*` in `web/src/kit/kit.css`). At
+1400: a queue row 66 (67 with its line), padding 0 10, columns `32 1fr 220 80 80`, 20 apart; the
+toggle a small icon button 32 (icon 18) 10 in, › (`next`) swapped for ⌄ (`down`), its label *Show
+/ Hide its chapters*; the cover as the library's (36 × 50, 14 to the title, 600); the bar cell 220:
+the bar 4 high on `--hairline-strong`, the accent, then 12 apart its count (*1 of 40*, 13 px muted,
+figures of one width) in a room 76 wide set right, so the bar never changes length; the opened
+row on `--surface-low`; under it, 4 below, its chapters in a scroll box of their own (radius 12,
+`--surface-low`, at most 360 high, 52 in from the list's edge, 10 above the next row), chapter rows
+42 high, padding 0 14 0 16, columns `140 1fr 80 32` (the name 600, a grey state with a 120 bar
+where one is running, the size, ×), no line over the first; opening moved the row by 0.
+- **`bar`** (Rows) becomes values *none · progress · share*: `.hk-row-bar` in a row's cell holds
+  the kit's `.hk-progress` (`.halted` amber) or `.hk-rank` (nothing behind it, `width:
+  calc(var(--value) * (100% − the count's room − 12px))`), then its figures
+  `.hk-secondary.hk-figures`, 12 apart, in `--hk-bar-count` (76px by default) set right. The
+  configurator's sample: the Read column becomes the bar cell (`clamp(140px, 22cqi, 220px)`),
+  progress *57 of 120* (a total of chapters added to `common.js`'s library), a share the read
+  count against the most read.
+- **`sub-rows`** (Rows), needs kind *page* and picks *off* (the reason: built so far for a list
+  that does not pick, as Manhwara's queue: the toggle stands where the tick box would). Markup: a
+  `.hk-row-group` per row holding the `.hk-row` and its `.hk-sub-rows.hk-scroll` (its
+  `.hk-scroll-area` > `.hk-list` with its own `--hk-columns`, and `hk-scrollbar`); the row's first
+  cell `button.hk-icon-button.small.hk-row-toggle` with `aria-expanded`, `aria-controls`, its
+  `aria-label` for the state it is in and `data-other-label` for the other; a row with nothing to
+  open keeps the column with an empty cell. Kit (in `picks.js`, the list's script, a document
+  click listener): a click turns `aria-expanded`, swaps the two labels, keeps the row's top where
+  it was (scrolling back by any shift it can) and says `change` from the toggle, `detail.value`
+  true when opened — an app that draws the sub-rows only when open draws them then; a framework
+  setting `aria-expanded` itself after its render sets the same value. Styles only read
+  `aria-expanded`: the sign (`next`) turned 90° under `--motion-quick`; the opened row on
+  `--surface-low`; the box hidden while closed (`.hk-row-group:has(> .hk-row > .hk-row-toggle
+  [aria-expanded="false"]) > .hk-sub-rows`); the box `max-height: var(--hk-sub-rows-height,
+  360px)`, 4 above and 8 below (the kit's scale, not Manhwara's 10), starting at `calc(32px +
+  the column gap)` from the row's start so the sub-rows' words start where the title (or the
+  cover) does — Manhwara's box is at 52, its words 6 right of the cover; rows 44 as every box's
+  (Manhwara 42); no line over the first sub-row; a sub-row's first cell in weight 600;
+  `--hk-columns-narrow` and `--hk-head-top` reset on the box (they would come down from the outer
+  list). The configurator: each series opens to its last chapters (*Chapter N*, *Read* / *New* /
+  *Not read*, when); `setup`'s `show()` moves a row's `.hk-row-group`, not the row.
+- **Checks** (`configurator.test.mjs`, each seen to fail on a planted fault): the sweep takes the
+  new values by itself; the bar and its figures 12 apart, a count changing moves no bar, a share's
+  length in proportion; the toggle opens and closes (`aria-expanded`, the label, the sign turned,
+  `change` with true / false), the row's top unchanged and the rows below moved, the box 360 at
+  most and scrolling, its words at the title's start, no line over its first row, the opened row
+  on `--surface-low`; `checks/align.mjs` 0 off with both on. Then `INTERFACE.md`'s list options
+  say both as built (the bar's figures in a room of their own; the › turning to ⌄, the row on a
+  ground, its sub-rows in a box under the title), and the catalogue's `how` for each.
+- **Left for the owner when shown:** the differences from Manhwara above (the box at the title's
+  start, 8 below, rows 44, the sign turning rather than swapped), and Manhwara's 20 column gap
+  (the kit offers 12 or 24; the sample uses 24).
 - **Not yet confirmed by the owner:** the configurator's points still open above.
 - **Open questions:** Prospera's `STATUS.md` says the owner tried its prototype on the phone "from
   the published page"; the owner says they did not use an artifact — Prospera's next session
