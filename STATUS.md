@@ -594,10 +594,12 @@ from kit parts, is answered by the rebuild.)
   shown. The badge has a recipe now (`kit/configurator/recipes/badge.js`, no options): on a thing,
   a row's column of its own (Manhwara's *New chapters*), and on a cover's corner (its library);
   the catalogue says its content and what is fixed. A check finds both, each in its place and
-  colour (it failed with no badge shown before the recipe). **Asked of the owner:** Manhwara has
-  two more looks of it that the kit has not — grey once seen (an ended notification's count in
-  *New chapters*), and 18 high, 11 px, inside its *Continue* button — options of the badge, or
-  Manhwara's own?
+  colour (it failed with no badge shown before the recipe). **Manhwara's two other looks of it,
+  in the kit by the owner's word:** not options a project picks but rules of the part, as on a
+  picture: grey once seen (`.hk-badge.seen`, which the app sets: an ended notification's count
+  in *New chapters*), and in a button 18 high, 11 px, the button keeping its height (its
+  *Continue*). `INTERFACE.md`, the catalogue and the badge's stage show both; a check holds them
+  (failed without the CSS). Hiding the badge on *Continue* over a cover stays Manhwara's own.
 
 **Exact next step (2026-11-06):** everything above is committed and pushed. The owner looks at
 the two points again (`node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html#list and

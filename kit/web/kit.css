@@ -665,13 +665,16 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-card.hk-waiting { border-radius: var(--radius-large); }
 [aria-busy="true"] > :is(.hk-row, .hk-card, .hk-cover-card) { opacity: 0.5; }
 
-/* A badge: a count or a word on a thing, in the accent's tint; on a picture, the accent itself. */
+/* A badge: a count or a word on a thing, in the accent's tint; on a picture, the accent itself;
+   in a button, smaller, so the button keeps its height; grey once seen (.seen, the app's to set). */
 .hk-badge {
     display: inline-block; flex: none; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--radius-pill);
     background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title); line-height: 22px;
     text-align: center; font-variant-numeric: tabular-nums;
 }
 .hk-cover .hk-badge { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
+.hk-button .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
+.hk-badge.seen { background: var(--hairline); color: var(--text-faint); }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's name and
    its sign, grey until the pointer is over it. */

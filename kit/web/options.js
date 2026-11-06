@@ -256,8 +256,9 @@ export const parts = [
     { id: 'message', name: 'A message with Undo', group: 'parts', ...agreed('4'), line: 'The parts every app has, a change' },
     { id: 'notice', name: 'The notice bar', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
     { id: 'badge', name: 'The badge', group: 'parts', state: built, line: 'What each part may vary',
-        content: 'Its count, as +3, or a short word; on a thing, where it stands (a row\'s column of its own); on a picture, the corner.',
-        fixed: ['22 high, its ends round, at least 30 wide; the figures of one width', 'On a thing the accent\'s tint; on a picture the accent itself, with a shadow'] },
+        content: 'Its count, as +3, or a short word; on a thing, where it stands (a row\'s column of its own, a button); on a picture, the corner; whether it is seen (.seen), as the app knows.',
+        fixed: ['22 high, its ends round, at least 30 wide; the figures of one width', 'On a thing the accent\'s tint; on a picture the accent itself, with a shadow',
+            'In a button 18 high, 11 px, the button keeping its height', 'Seen: grey, the hairline\'s colour under the faint text\'s'] },
     { id: 'key-editor', name: 'The key editor', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
 

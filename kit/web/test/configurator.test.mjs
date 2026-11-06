@@ -187,6 +187,20 @@ ok(badges.shown && badges.row.height === 22 && badges.cover.height === 22
     && Math.abs((badges.row.top + badges.row.bottom) / 2 - badges.rowMiddle) < 1 && badges.row.bg !== badges.row.color && badges.cover.bg === badges.row.color
     && Math.abs(badges.cover.top - badges.coverTop - 8) < 1 && Math.abs(badges.coverRight - badges.cover.right - 8) < 1,
     `badge stage: on a row in the accent's tint, in its middle; on a cover the accent itself, 8 in from its corner (${JSON.stringify(badges)})`);
+// Once seen, grey: the hairline's colour under the faint text's; in a button, 18 high and 11 px, in
+// the button's middle, the button as high as one with none.
+const more = JSON.parse(await inStage(`JSON.stringify((() => {
+    const probe = d.createElement('span'); probe.style.cssText = 'background: var(--hairline); color: var(--text-faint)'; d.body.append(probe);
+    const grey = getComputedStyle(probe), seen = d.querySelector('#stage .hk-badge.seen'), inButton = d.querySelector('#stage .hk-button .hk-badge');
+    const plain = d.createElement('button'); plain.className = 'hk-button'; plain.textContent = 'Continue'; d.body.append(plain);
+    if (!seen?.checkVisibility() || !inButton?.checkVisibility()) return { shown: false };
+    const s = getComputedStyle(seen), b = inButton.getBoundingClientRect(), btn = inButton.closest('.hk-button').getBoundingClientRect();
+    const out = { shown: true, seen: s.backgroundColor === grey.backgroundColor && s.color === grey.color, height: b.height, size: getComputedStyle(inButton).fontSize,
+        off: Math.abs((b.top + b.bottom) / 2 - (btn.top + btn.bottom) / 2), button: btn.height, plain: plain.getBoundingClientRect().height };
+    probe.remove(); plain.remove(); return out;
+})())`));
+ok(more.shown && more.seen && more.height === 18 && more.size === '11px' && more.off < 1 && more.button === more.plain,
+    `badge stage: once seen, grey; in a button 18 high and 11 px, in its middle, the button as high as one without (${JSON.stringify(more)})`);
 await p.open(`${base}/configurator/stage.html?part=badge`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);

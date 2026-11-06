@@ -271,7 +271,8 @@ the kit and shown on `kit.html` before a project uses it:
 - **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 
 New for H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
-picture, the accent itself). Agreed and still to be built: the notice bar (with progress for a
+picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
+which the app says). Agreed and still to be built: the notice bar (with progress for a
 running job, at a place kept for it so the page never moves down); the message with Undo; the
 key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
 theme picker of small cards. The screen patterns to be built: the editor (× and *Save*, *Delete*
