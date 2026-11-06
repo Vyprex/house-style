@@ -10,8 +10,8 @@
   STATUS concept and house-style's own STATUS trimmed, *Where knowledge lives* (measured in a
   real session: no memory section, the check's report arrives).
 - (5) **The carry, on the older device**, which alone holds the git-ignored folders and the
-  debug key: done in all nine but the debug key's commits (the owner runs them) and Manhwara's
-  `local/`; all nine in sync. Where it stands and what is left: § Next, *Private
+  debug key: done in all nine, the debug key and Manhwara's `local/` included (2a9ac40), all
+  nine in sync; left: the manifests read, `carry/` deleted. Where it stands: § Next, *Private
   repositories*, its first entry *The carry, where it stands*.
 - Then the kit, on any device. **The newer device**, when next used: pull everything; its six
   memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
@@ -28,28 +28,29 @@ Downloads, from its worked-out concept, then the agent rebuilds Downloads on the
 **Build:** `bash tests/tooling.sh` all pass, run again at the wind-down (2026-11-06; 126 checks
 before it, none added since). The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
 
-**Done this session (older device, 2026-11-06, the second):** the carry in the five large
-projects, pushed, in sync (Prospera 30ca6fb, Ventura a94ba27, Sonora bf84868, Vocara 009423b,
-Manhwara 060009e), their memories' facts written in and the memory files deleted; the LICENSE
-row of CLAUDE.md fixed in Novara, justmymodig, skyblocktorei; Vocara's recordings sorted
-(65fc8f4: four takes and 25 scripts committed, 7 GB deleted); Sonora's `dist/` deleted on the
-owner's word (2af3d3f); the debug key built and checked in four projects, its commits written
-as `carry/commit-key.sh`; `carry/carry_text.py` reruns safely; a lesson in `LESSONS.md` *Open*.
+**Done this session (older device, 2026-11-06, the third):** Manhwara's `local/` sorted on the
+owner's answers (2a9ac40, pushed): the 28 checks committed in `tools/checks/`, device paths gone
+(`scroll.mjs` 23 of 23 from there); the two HARs reduced by the new
+`tools/feasibility/har-reduce.mjs` to the API requests, account values masked, committed in
+`tools/feasibility/recordings/` with the two reports — the images and copied pages dropped, as
+Manhwara's re-hosting rule wants; the hook caught a base64 body past the masking, fixed
+(`LESSONS.md` *Open*). The debug key's commits are in (Prospera 3d3c1c0, Sonora 6b17014,
+Ventura 0ca84b6, Manhwara b6b19e7).
 
-**In flight:** nothing; no file half-edited. The debug key is committed and pushed by the
-owner's run of `carry/commit-key.sh` (Prospera 3d3c1c0, Sonora 6b17014, Ventura 0ca84b6,
-Manhwara b6b19e7), each tree clean, all nine in sync.
+**In flight:** nothing; no file half-edited. All nine in sync.
 
-**Left on disk:** on the older device, Manhwara's `local/` (§ Next); every house memory folder
+**Left on disk:** on the older device, the rest of Manhwara's `local/` — `shots/`, `probe/`,
+`block/`, `har/`, the two full HARs and the AniList token's file, all deleted on the owner's
+word (the token is in the password manager), but auto mode refused the deletion: the owner runs
+`rm -rf /c/Coding/Projects/Manhwara/local`. Every house memory folder
 there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`), only the two
 outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** Manhwara's `local/` as the owner said (§ Next, *Found on the older device*: `checks/` committed, `shots/`
-deleted, the HARs reduced with tokens and cookies stripped — never printed — the test token to
-the password manager); then the manifests read in all nine (*Documents trimmed*), `carry/`
-deleted and `bash check-shared.sh` in sync.
+**Exact next step:** the manifests read in all nine for paragraphs no longer true or only
+history (§ Next, *Documents trimmed*), a commit each; then `carry/` deleted and
+`bash check-shared.sh` in sync.
 
 **Not yet confirmed by the owner:**
 1. The start-of-session check on the newer device: its trust prompt and first report, never
@@ -290,7 +291,8 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   `carry/commit-key.sh`: Prospera, Sonora, Ventura in `app/`, Manhwara in `android/` on the
   owner's word, before its first install); built in all four, so `templates/DEVELOPMENT.android.md`'s
   block is checked — it wants `--no-configuration-cache` on `signingReport` and the
-  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`; (c) in all nine the
+  owner-runs-it note (`LESSONS.md` *Open*); (b) Manhwara's `local/`, done (2a9ac40) but its
+  deletion, which the owner runs (§ Now); (c) in all nine the
   manifest read for paragraphs no longer true (*Documents trimmed*); then `carry/` goes.
   Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
   kept out as the code says — whether it is a secret (then: in the password manager, its name

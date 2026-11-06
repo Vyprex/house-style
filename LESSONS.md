@@ -41,7 +41,7 @@ A lesson is lifted only when all three hold:
   kit holds the interface as code*); built in kit sessions with the owner choosing as it goes:
   (1) the web kit, desktop form, taken out of Manhwara's kit — look, parts, navigation with its
   scroll restoring, the layer stack, the screen patterns — with `kit.html` and the house checks
-  gathered from Manhwara's `local/checks/`; Manhwara adopts it at once; (2) the web kit's
+  gathered from Manhwara's checks (`tools/checks/` since 2026-11-06); Manhwara adopts it at once; (2) the web kit's
   Android form and the Compose kit, taken out of Sonora's and Prospera's components, compared
   side by side; Sonora adopts it first. Left to session 1: one bundled font everywhere, or each
   platform's system font. Session 1 also teaches `check-shared.sh` to compare a project's copy
@@ -77,6 +77,17 @@ A lesson is lifted only when all three hold:
   commits as a script the owner runs (`carry/commit-key.sh`), then went on with the rest. A
   candidate for `templates/DEVELOPMENT.android.md`'s section on the key and for the rules on
   what a session hands the owner.
+- **2026-11-06 — A recording masked as text can carry a value encoded.** Reducing Manhwara's
+  browser recordings for the repository, the masking walked every body as text and JSON, and
+  so did both scans that checked it — one in the tool, one written apart from it. The browser
+  had stored one answer base64-encoded (a chapter's comments, for its emoji): all three passed
+  it untouched; the shared pre-commit hook caught it, `eyJ` being base64 for `{"`. Fixed by
+  decoding before masking and before every scan. Two lessons for the next collection: a check
+  written apart still shares the author's picture of the data, so the hook's unrelated
+  patterns earn their place; and a reduction lists every encoding its input may hold (base64
+  bodies, URL-encoded forms, compressed text) before trusting a mask. Also: auto mode refused
+  deleting the git-ignored leftovers the owner had ordered deleted, as it refused staging the
+  key above; the session finished the rest and handed the owner the one command.
 
 ---
 
