@@ -38,7 +38,9 @@ the proposed decision — lift into a template (which one, and the exact wording
 block for one kind of project, or reject (why) — and, for anything lifted, whether the existing
 projects get it too: the projects keep being worked on, so a lesson that would help them is
 carried, and the proposal names what carrying it means in each one (which file, what moves).
-Add any *Open* entry the same way. Wait for the owner's decision on each.
+Add any *Open* entry the same way. Decide the candidates whose outcome is clear from the
+criteria and the precedents under *Decided* yourself, each with its reason in a line; wait for
+the owner's decision on the uncertain ones alone.
 
 **Step 5 — Apply in house-style.** Make the agreed changes to the templates, the prompts and
 `README.md`. Write every decided candidate under *Decided* in `LESSONS.md` — dated, with its

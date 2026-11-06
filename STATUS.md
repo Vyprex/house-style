@@ -3,14 +3,20 @@
 ## Now
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
-parts (1)–(4) built; round 1 of the plan in § Next (the audit of every project) done 2026-11-05,
-round 2 (decide) next.
+parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
+round 3 (the list's options) in flight — the exact next step at the end of § Now. Paused
+2026-11-06 to move to another device: everything pushed to `main` (see *On a new device*).
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
   its parts and options alone, looks basically exactly as it does now. `kit.html` need not look
   as Manhwara; the kit must be able to. Each part taken from Manhwara is measured in Manhwara's
   running app (`web/dist` on its prototype data, read-only) and its checks hold those figures.
+  Built from Manhwara's code or from the nearest kit part, the look came out wrong twice (the
+  joined pills, the row's cover): copy the look Manhwara uses in that very place — it often has
+  two for one thing (its settings join the pills, its library sets them apart; the tick box 28
+  before a cover in the library, 20 in *New chapters*) — and say which Manhwara screen each
+  look comes from.
 - **Manhwara's design leads.** The owner likes it best: where projects differ, Manhwara's way is
   the default, and the other projects can and should move towards it. (Decided before, and
   standing until the owner says otherwise: where Manhwara's kit departed from `INTERFACE.md` —
@@ -112,16 +118,26 @@ owner's Chrome by a small server serving `kit/` with a logger added to `kit.html
 
 **To run:** `node kit/web/test/theme.test.mjs`, `controls.test.mjs`, `layers.test.mjs`,
 `list.test.mjs` (in `kit/web/test/`), `bash tests/tooling.sh`, `node checks/align.mjs <url>`;
-`kit.html` for the owner: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. This
-machine has no global git identity: commit with
-`git -c user.name=Vyprex -c user.email=110845263+vyprex@users.noreply.github.com commit`. A
-here-doc through the shell fails on long blocks: write files with the editor tools.
+`kit.html` for the owner: `node kit/web/tools/serve.mjs` → http://localhost:5178/kit.html. A
+machine with no global git identity commits with `git -c user.name=… -c user.email=… commit`,
+the owner's GitHub name and no-reply address. A here-doc through the shell fails on long blocks:
+write files with the editor tools.
+
+**On a new device:** clone `house-style` and the projects (`Projects/<name>` beside it, as
+`check-shared.sh` expects); in the house-style clone `git config core.hooksPath
+templates/githooks`, and a git identity as above. The kit and its checks need Node 22 or later
+(the checks use its built-in `WebSocket`; 24 used so far) and Chrome — `checks/browser.mjs`
+looks in its Windows place, elsewhere set `CHROME` to its path. No `npm install` here: the kit is
+plain ES modules and Lucide's icons are already in `icons.js`. Manhwara's `web/dist` is not in
+git: build it once in `Manhwara/web` with `npm ci` and `npm run build`, then serve it read-only
+for measuring. Run every suite once and see it green before the next step.
 
 **Build:** green with the picture at a row's start as Manhwara measures (2026-11-05; its checks seen to fail, 13 of
 13) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`
 suites all passed, `bash tests/tooling.sh` all checks pass; each new check seen to fail on its
 own planted fault (by a script putting each file back; `controls.js` has CRLF line ends, so a
-planted text is matched within one line). Not pushed: the push goes with the `H2` tag.
+planted text is matched within one line). Pushed to `main` 2026-11-06, ahead of the `H2` tag
+(the owner's word, to carry the work to another device); the tag still comes in round 7.
 
 **The audit of every project (round 1, done 2026-11-05, read-only, one agent each)** — M
 Manhwara (`web/src/`), N Novara (`novara/web/`), Vc Vocara (its HTML prototype in `concept/`;
@@ -406,7 +422,7 @@ rewritten and its work committed.
    library and its views as the pattern the other lists follow.
 7. **H2:** the house checks in `checks/` seen to fail in `tests/tooling.sh`; `INTERFACE.md`
    *Changes* H2; the tag; `check-shared.sh` compares a project's kit copy with the kit at its
-   `H<n>` tag; the push.
+   `H<n>` tag; the tag pushed (`main` is pushed already, 2026-11-06).
 8. **Kit session 2 — the Android kit:** the web kit's Android form, moving towards Manhwara's
    design; the Compose module taken out of Sonora's `ui/components/` and theme, Prospera's
    `ui/Kit.kt` and Ventura's settings parts (the candidates in § Now), compared side by side on the emulator and `kit.html`; `kit/theme-table.json`
