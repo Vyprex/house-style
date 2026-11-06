@@ -33,15 +33,22 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` 105 checks, all pass. The kit's suites not run since
-1d789c5 (nothing in `kit/` changed).
+**Build:** `bash tests/tooling.sh` 105 checks, all pass (rerun at the wind-down, 2026-11-06).
+The kit's suites not run since 1d789c5 (nothing in `kit/` changed).
+
+**Done this session (older device, 2026-11-06):** step (3) — STATUS.md trimmed from 1,091 lines
+to 344 (555c6f2).
+
+**In flight:** nothing; no file half-edited.
 
 **Left on disk:** the older device's git-ignored folders and its debug key (§ Next, *Private
 repositories*); on the newer device the worktree `../Manhwara-house-kit` and Manhwara's `main`
 `web/dist`, built as the old picture (git-ignored; `npm run build` in its `web/`).
 
-**Exact next step:** step (4) on this device (the older) — draft the design of *Where knowledge
-lives* and show it to the owner before anything is written; then step (5), here too.
+**Exact next step:** step (4) on the older device — draft the design of *Where knowledge lives*
+(§ Next) and show it to the owner before anything is written; then step (5), there too.
+
+**Waiting on the owner:** the design of step (4), once drafted.
 
 ---
 
