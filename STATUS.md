@@ -4,8 +4,8 @@
 
 **Round:** kit session 1 — the web kit, desktop form (`KIT.md`), in flight since 2026-11-05;
 parts (1)–(4) built; rounds 1 (the audit) and 2 (decide) of the plan in § Next done 2026-11-05;
-round 3 (the list's options) in flight — the exact next step at the end of § Now. Paused
-2026-11-06 to move to another device: everything pushed to `main` (see *On a new device*).
+round 3 (the list's options) in flight — the exact next step at the end of § Now. Moving to a
+new device (2026-11-06): `NEW_DEVICE.md` first.
 
 **Agreed by the owner (2026-11-05):**
 - **The kit's test is Manhwara (2026-11-05):** the kit is built so that Manhwara, rebuilt from
@@ -123,22 +123,9 @@ machine with no global git identity commits with `git -c user.name=… -c user.e
 the owner's GitHub name and no-reply address. A here-doc through the shell fails on long blocks:
 write files with the editor tools.
 
-**On a new device:** clone `house-style` to `C:\Coding\house-style` (the prompts name that
-place) and the projects beside it as `C:\Coding\Projects\<folder>`, as `check-shared.sh`
-expects — each from `https://github.com/Vyprex/<repo>.git`, the repo named as its folder save
-one: `Manhwara`, `Novara`, `Prospera`, `Sonora`, `Ventura`, `Vocara`, `justmymodig`,
-`skyblocktorei`, and the folder `MacroManager` from the repo `Macro-Manager`; in the house-style clone `git config core.hooksPath
-templates/githooks`, and a git identity as above. The kit and its checks need Node 22 or later
-(the checks use its built-in `WebSocket`; 24 used so far) and Chrome — `checks/browser.mjs`
-looks in its Windows place, elsewhere set `CHROME` to its path. No `npm install` here: the kit is
-plain ES modules and Lucide's icons are already in `icons.js`. Manhwara's `web/dist` is not in
-git: build it once in `Manhwara/web` with `npm ci` and `npm run build`, then serve it read-only
-for measuring. The owner's Claude Code status line (the model, its effort, the context — red
-from 200k, when a session hands over — and the folder): copy `tools/statusline.js` to
-`.claude/statusline.js` in the user's home folder and set in that folder's
-`.claude/settings.json`, keeping what is there, `"statusLine": {"type": "command", "command":
-"node <home>/.claude/statusline.js"}` with the home folder written out in forward slashes; it
-shows from the next session. Run every suite once and see it green before the next step.
+The kit and its checks need Node 22 or later (the built-in `WebSocket`) and Chrome
+(`CHROME` where it is not in its Windows place); no `npm install`. Manhwara's `web/dist` is not
+in git: built in `Manhwara/web` with `npm ci` and `npm run build`, then served read-only.
 
 **Build:** green with the picture at a row's start as Manhwara measures (2026-11-05; its checks seen to fail, 13 of
 13) and with the groups (each of their checks seen to fail on its own planted fault, 4 of 4), as after the second pass: `theme`, `controls`, `layers` and `list`

@@ -90,6 +90,3 @@ work since the last collection, so a new project starts from the current style. 
 follow the same style the templates' `CLAUDE.md` describes, checked by the same hook: a clone
 turns it on with `git config core.hooksPath templates/githooks`. `bash tests/tooling.sh`
 plants every fault the hook and `check-shared.sh` once let through and checks each is caught.
-`tools/statusline.js` is the Claude Code status line the projects are worked under: the model
-and its effort, the context in use (red from 200k, when rule 11 hands a session over) and the
-folder; it lives in the user's settings, not in any project.
