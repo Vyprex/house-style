@@ -71,7 +71,9 @@ It is no secret: its passwords are Android's own defaults, it signs debug builds
 installing over the app with it takes the phone in hand. A release key, if the app ever has
 one, is a secret (rule 4). Before committing the key, confirm against the phone that it is the
 one: `apksigner verify --print-certs` on the APK `adb pull`s off the phone (its path from
-`adb shell pm path <package>`) shows the same SHA-256 as `keytool -list -v` on the key.
+`adb shell pm path <package>`) shows the same SHA-256 as `keytool -list -v` on the key. Whether
+a build carries it: `.\gradlew.bat :app:signingReport --no-configuration-cache` names the store
+(a reused configuration cache fails the task).
 
 ## Wireless adb drops constantly
 

@@ -2,19 +2,12 @@
 
 ## Now
 
-**Round:** before the kit — private repositories and trimmed documents, **done**, in this order
-(2026-11-06), all of it in § Next's entries *Private repositories*, *Documents trimmed* and
-*Where knowledge lives*. Two devices: the **older** (the one with `C:\Coding\Specs`) and the
-**newer** (first used 2026-11-06). Several sessions; each hands over here.
-- (0)–(4) **done** (4c68fcb, 5e208b9, 8747d21): the house side of private repositories, the
-  STATUS concept and house-style's own STATUS trimmed, *Where knowledge lives* (measured in a
-  real session: no memory section, the check's report arrives).
-- (5) **The carry, on the older device**: **done** — in all nine, the debug key, Manhwara's
-  `local/` and the manifests read included; `carry/` deleted, all nine in sync (2026-11-06).
-- Then the kit, on any device. **The newer device**, when next used: pull everything; its six
-  memory files are all homed (`LESSONS.md` *Open*, or held) — delete them; house-style's
-  committed `.claude/` asks there once to trust its hook; its Manhwara worktree (`house-kit`,
-  pushed) stays.
+**Round:** private repositories and trimmed documents closed (§ Done), but for Prospera's FinTS
+product ID below; then the kit, on any device. Two devices: the **older** (the one with
+`C:\Coding\Specs`) and the **newer** (first used 2026-11-06). **The newer device**, when next
+used: pull everything; its six memory files are all homed (`LESSONS.md` *Open*, or held) —
+delete them; house-style's committed `.claude/` asks there once to trust its hook; its Manhwara
+worktree (`house-kit`, pushed) stays.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -30,7 +23,9 @@ changes. `bash check-shared.sh`: all nine in sync. The kit's suites not run sinc
 **Done this session (older device, 2026-11-06, the fifth):** the round checked against its
 goals. On the owner's word: rule 4 commits a needed recording whole up to about 50 MB a project,
 carried into all nine and pushed (53fc49e in house-style); `tools/statusline.js` is back in the
-repository, `README.md` saying how a new device installs it (4a6cfad).
+repository, `README.md` saying how a new device installs it (4a6cfad). The check's loose ends
+done: Vocara's and skyblocktorei's `.githooks/accepted` list what their next update needs, the
+Android block has the `signingReport` line, this STATUS cleared of the finished carry.
 
 **In flight:** nothing; no file half-edited. All nine in sync.
 
@@ -41,30 +36,18 @@ outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`).
 
-**The round's check, reported to the owner (2026-11-06):** the goals are met but for these, and
-§ Next and the manifests barely shrank, as decided (no budget, not split).
-1. **Prospera's FinTS product ID** is in `local.properties` alone: a build without it fails at
-   bank sync (`FintsClient.kt:110`), and whether it reaches other devices is unsettled. The
-   session's view: no secret by rule 4 (it names the product to the bank and opens nothing), so
-   committed, its registration terms allowing. Waits on the owner's go.
-2. **Loose ends, waiting on the owner's go:** Vocara's `silero_vad_16k.onnx` and skyblocktorei's
-   `neurepo.zip` and `items.json` listed `large`; the `signingReport --no-configuration-cache`
-   line in `templates/DEVELOPMENT.android.md`; "Still to carry" in `LESSONS.md`'s two older
-   2026-11-06 entries; house-style's § Next cleared of the carry's finished text, this round's
-   § Done line, and the three unconfirmed items below moved to § Next as named checks.
+**The round's check (2026-11-06):** the goals are met but for one, and § Next and the manifests
+barely shrank, as decided (no budget, not split). **Prospera's FinTS product ID** is in
+`local.properties` alone: a build without it fails at bank sync (`FintsClient.kt:110`). The
+session's view, told to the owner: no secret by rule 4 (it names the product to the bank and
+opens nothing), so committed, its registration terms allowing.
 
-**Exact next step:** take the owner's word on points 1 and 2 and do them. Then the kit: build
-batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*). On the newer
-device first the steps above.
+**Exact next step:** on the owner's go, commit Prospera's product ID in a committed file the
+build reads, and change the three places that say it stays out (`app/build.gradle.kts`,
+`DEVELOPMENT.md`, `PROJECT_MANIFEST.md`). Then the kit: build batch (2), Downloads, from its
+worked-out concept (§ Next, *The kit session*). On the newer device first the steps above.
 
-**Not yet confirmed by the owner:**
-1. The start-of-session check on the newer device: its trust prompt and first report, never
-   seen there.
-2. Rule 15 in use: a project session writing a `**For the house rules:**` entry, not yet seen.
-3. The start-of-session check in the four carried projects: each asks once to trust its hook at
-   its first session there, not yet seen.
-
-**Waiting on the owner:** the two points of the round's check above.
+**Waiting on the owner:** the go on Prospera's product ID.
 
 ---
 
@@ -277,23 +260,14 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
 - **Open, Prospera:** its `STATUS.md` says the owner tried its prototype on the phone "from the
   published page"; the owner used no artifact — Prospera's next session checks that line.
 
-**Private repositories — what is left (decided 2026-11-06).** Built in house-style (§ Now, steps
-(2) and (4)); what is left is the carry.
-- **The carry, where it stands.** **Done in all nine, pushed, in sync** (2026-11-06): a trim
-  commit, then the carry — `carry/carry-claude.sh`, `carry/carry_text.py` (manifest comment
-  section, Publishing, LICENSE, README licence, CLAUDE.md's LICENSE row; reruns safely,
-  `--manifest-done` after a hand-reworded section), `carry/carry-files.sh`; then what was each
-  project's own: `.githooks/accepted` only where needed (Prospera's IBAN search narrowed to
-  real check digits; Vocara's `large` files); the other search lines lifted into the shared
-  hook or dropped (Sonora's name, `.exe` and italic-quote searches: no leak in a private
-  repository); the published-repository lines reworded to their real reasons; the memories'
-  facts written in; the debug key committed (Prospera, Sonora, Ventura in `app/`, Manhwara in
-  `android/`; `templates/DEVELOPMENT.android.md`'s block wants `--no-configuration-cache` on
-  `signingReport` and the owner-runs-it note, `LESSONS.md` *Open*); Manhwara's `local/`
-  sorted (2a9ac40); the manifests read; `carry/` deleted (2026-11-06). Found: Prospera's `local.properties` holds the registered FinTS product ID beside `sdk.dir`,
-  kept out as the code says — whether it is a secret (then: in the password manager, its name
-  and use committed, rule 4) is the owner's word.
-- **Found by the trims, for each project's own next session** (not the carry's to fix):
+**Named checks the closed round left, each waiting for its first real use:**
+- The start-of-session check on the newer device: its trust prompt and first report.
+- Rule 15 in use: a project session writing a `**For the house rules:**` entry.
+- The start-of-session check in the four carried projects: each asks once to trust its hook at
+  its first session there.
+
+**Left by the closed round:**
+- **Found by the trims, for each project's own next session**:
   Manhwara's *Non-goals* still list comments, which its reader decision now has; Sonora's
   STATUS preamble says § Done is one line each; Prospera's check 6 (a savings plan booking
   itself on 2 November) is past its date; Ventura's piece length (25 m or 10 m) undecided
@@ -306,36 +280,6 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   a few 1.21 names (row 3's `InputUtil`/`Mouse`,
   `getOrCreateCategory(Text)`, `Mouse.releaseMouse`); Manhwara's *Non-goals* "Comments" waits
   for their build, as its STATUS says.
-- **Found on the older device, gone through with the owner (2026-11-06), for the carry:** its
-  `~/.android/debug.keystore` (SHA-256 `B5:2D:A5:52…AA:4E`) signed every app on the phone
-  (Prospera, Sonora and its test app, Ventura): **the key to commit** in each Android project as
-  `app/debug.keystore`, with the signing of `templates/DEVELOPMENT.android.md`, copied from that
-  device, the only one holding it. The git-ignored folders are sorted **per project in the
-  carry, its STATUS trimmed first** (only then is it clear what it needs): MacroManager
-  `config.json` (runtime state: stays); Prospera `/private/` (empty: the line goes); Vocara
-  `tools/models/` (the 1.2 MB model, committed itself, `large`), `recordings/` 7.2 GB —
-  `external/` 5.3 GB of public speech (ARCTIC, AIR: a recipe), `analysis/` 25 scripts
-  (committed) and 500 MB of their output, `expander/`, `sweep/`, `dereverb-check/` and the
-  derived takes (`.processed`, `.shiftN`, `.vN`: not kept), the owner's own takes (`Recording`,
-  `Noisy*`, `voice-1`, `cough-1/2`, `breath-1`, raw and `.cable`, 70–110 MB: decided at the
-  trimming); Manhwara `local/` 165 MB — `checks/` 28 headless checks its STATUS relies on
-  (committed), `shots/` 80 MB (not kept), two HARs 84 MB with `probe/`, `block/` and two reports
-  (reduced to the requests used, tokens and cookies stripped), a test token (to the password
-  manager, the file deleted). `C:\Coding\Specs` is the private repository `Vyprex/Specs`, the
-  house hooks in it. Its memories: 36 files — Prospera 8, Sonora 8, Ventura 10, Vocara 3,
-  house-style 3, `C:\Coding` 1, `C:\Coding\Projects` 2 (`jdtls.cmd` / `kotlin-lsp.cmd` wrappers
-  in `~/.local/bin`, a kind for `DEVELOPMENT.windows.md`; PhoneOnPC, gone from disk: drop); two
-  outside the house (Fanfics, a Fire TV note) left alone, as `autofisher` is.
-
-**Documents trimmed — done (2026-11-06).** The concept stands in `templates/STATUS.md` and the
-pre-commit hook's budget; in all nine the STATUS trimmed by it and the manifest read for
-paragraphs no longer true or only history, its headings naming their content, a commit each.
-
-**Where knowledge lives — what is left (built 2026-11-06, § Now step (4)).**
-- **In the carry (step (5)), per project: done** (2026-11-06) — `.claude/` and its lines in
-  every project; the project memories of Prospera, Sonora, Ventura and Vocara written into
-  their documents (and Sonora's interface request into its § Next) and the files deleted.
-- **The newer device:** its six memory files are under `LESSONS.md` *Open* or held: delete them.
 - **The pre-commit hook is slow under Git Bash** (the owner asked why the checks take so long,
   2026-11-06; measured): a process starts in about
   68 ms under Git Bash here, and the pre-commit hook starts about 30, so a commit through the
@@ -350,5 +294,8 @@ paragraphs no longer true or only history, its headings naming their content, a 
 
 ## Done
 
+- **2026-11-06 — Private repositories, trimmed documents, where knowledge lives:** rule 4 and
+  the pre-commit hook on private repositories, STATUS to a budget, auto memory off, rule 15 and
+  the start-of-session check, all carried into all nine, with the debug key.
 - **2026-11-05 — The fifth collection:** the house interface (H1), rule 14, `KIT.md`, rules 4,
   9, 10, 11 and the handover at about 200k, carried into all nine projects.
