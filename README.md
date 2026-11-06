@@ -134,7 +134,6 @@ the same:
      "cleanupPeriodDays": 36500,
      "model": "opus",
      "effortLevel": "high",
-     "modelSettings": { "claude-sonnet-4-6": { "autoCompactWindow": 1000000 } },
      "autoUpdatesChannel": "latest",
      "theme": "dark",
      "switchModelsOnFlag": true,
