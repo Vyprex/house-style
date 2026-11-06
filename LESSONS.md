@@ -473,11 +473,14 @@ out a path off this machine that § Now had named; it stays in that project's hi
   would be a new repository. Rule 4 had kept everything private out of every file because
   "all of them are published". **Lifted** into the shared rule 4 of `templates/CLAUDE.md`,
   *Commits*, *Publishing* of `templates/DEVELOPMENT.md`, the manifest's *What a source comment
-  may say*, `templates/SPEC.md`, `templates/STATUS.md` and `WRITE_SPEC.md`: the owner's own
-  knowledge may be written down; a small real sample may be committed where it teaches a
-  format or reproduces a fault; a public project is a cleaned copy in a new repository, never
+  may say*, `templates/SPEC.md`, `templates/STATUS.md` and `WRITE_SPEC.md`: everything the
+  project needs is committed, the owner's knowledge and material included, so nothing the work
+  depends on lives on one device — and, for every file and not only private material, reduced
+  to what the work uses (the owner's word: a small-sample rule would have left needed data
+  local); the owner's data the app works on is used where it lives; a test runs on invented
+  data or a reduced real sample; a public project is a cleaned copy in a new repository, never
   one switched to public. Kept, each for a reason of its own: no who, when or quotations (the
   reader needs the reason, git has the rest); nothing bound to one device, network or account
   — the pre-push search stays unchanged, by the owner's word, since such a line ties the work
-  to one device; no secret, newly named; real material in bulk out; committed test data
-  invented; the trailer ban, its reason reworded. Still to carry into every project.
+  to one device; no secret, newly named; the trailer ban, its reason reworded. Still to carry
+  into every project.

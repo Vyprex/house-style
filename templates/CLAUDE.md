@@ -57,21 +57,23 @@ to start.
    manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included: a reader needs the
    decision and its reason, and who said it when is git's; see the manifest's *What a
    source comment may say*. The working documents keep dates and Round numbers, and
-   nothing else. **The repository is private**, so the owner's own knowledge may be
-   written down; a project made public is a new repository from a cleaned copy, never
-   this one switched to public, whose whole history would go with it. Three things still
-   stay out of every file: **anything bound to one device, network or account** — a path
-   off the project, a machine's or device's name or id, a network address, a mail
-   address — because the work moves between several devices and such a line holds on
-   one only (written as a kind instead: "the laptop's browser", a variable such as
-   `CHROME`); **any secret** — a password, token or key — because it goes to anyone the
-   repository is ever shared with; and **the owner's real material in bulk**. From the
-   owner's own accounts, files, recordings, library or devices, a small sample may be
-   committed where it teaches a format or reproduces a fault; the rest is used where it
-   lives or in a git-ignored folder, measured rather than copied. Committed test data is
-   invented: it is chosen to cover the cases, and runs the same on every device. That
-   folder holds the owner's material only; a work product — a prototype, a script, a
-   probe — is committed. A page for the owner — a prototype, a review, a report — is a plain HTML
+   nothing else. **The repository is private, and everything the project needs is
+   committed** — the owner's own knowledge and material included — so that every device
+   has it and nothing the work depends on lives on one machine only. **What is committed
+   is reduced to what the work uses**, whatever it is: the chapters that show a fault,
+   not the library; a minute of a recording, not the hour; a screenshot cut to the part
+   it shows — git keeps every version of every file, on every device, for good. A project
+   made public is a new repository from a cleaned copy, never this one switched to
+   public, whose whole history would go with it. Two things stay out of every file:
+   **anything bound to one device, network or account** — a path off the project, a
+   machine's or device's name or id, a network address, a mail address — because the
+   work moves between several devices and such a line holds on one only (written as a
+   kind instead: "the laptop's browser", a variable such as `CHROME`); and **any
+   secret** — a password, token or key — because it goes to anyone the repository is
+   ever shared with. The owner's data the app works on — the library, the accounts, the
+   recordings — is used where it lives, and what of it the work needs is committed in
+   its reduced form. A test runs on committed data: invented where the cases must be
+   covered on purpose, a reduced real sample where the real thing is the point. A page for the owner — a prototype, a review, a report — is a plain HTML
    file in the repository and opened from there, never a page published on a hosting
    service (a Claude artifact included): that page lives outside the repository and its
    history, and the copy the owner opens drifts from the one committed.

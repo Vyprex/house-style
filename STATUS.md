@@ -862,8 +862,10 @@ and an approval per project — the shared rules stay copied word for word.
    be a new repository — so the repositories themselves are the private home: house-style for
    what holds across projects, each project for its own. Rule 4 rewritten for it in the
    templates (see `LESSONS.md`, *Decided*, 2026-11-06); still out of every file: anything bound
-   to one device, network or account (the pre-push search stays, by the owner's word), secrets,
-   and the owner's real material in bulk.
+   to one device, network or account (the pre-push search stays, by the owner's word) and
+   secrets. **Everything the project needs is committed, reduced to what the work uses** (the
+   owner's word, 2026-11-06): the size rule holds for every file, not for private material
+   alone; the owner's data the app works on is used where it lives.
 4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
    when something is off: the branch behind its remote (`git fetch`; quiet offline), and auto
    memory files left on this device. It answers the other hole of several devices, a session
@@ -881,8 +883,8 @@ and an approval per project — the shared rules stay copied word for word.
    the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
    in (5); confirm auto memory is off. **Also (the owner's word, 2026-11-06):** that device holds
    other private data relevant to the work — ask the owner what and where, then sort each piece
-   into its home by (3): house-style or a project's documents; a small sample committed, the
-   bulk in a project's git-ignored folder; device-bound detail written as a kind in
+   into its home by (3): house-style or a project's documents; material a project needs
+   committed in it, reduced to what the work uses; device-bound detail written as a kind in
    `DEVELOPMENT.md`, or left on the device; a secret never in a file.
 7. **Separately, later: spending context with care** — measured on how sessions in the projects
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,

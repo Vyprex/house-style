@@ -185,10 +185,10 @@ end up with as many ways of editing as features, and get rebuilt in a clean-up a
 ### Test material
 
 - Committed tests use <invented data: synthetic signals, generated records, public data whose
-  licence allows it>.
-- <The owner's own material the work needs — recordings, files, a copy of the data> stays in a
-  git-ignored folder <name>; a small sample that teaches its format or reproduces a fault may be
-  committed (rule 4).
+  licence allows it> and <reduced samples of the owner's real material, where the real thing
+  is the point>.
+- <The owner's own material the work needs — recordings, files, a copy of the data> is
+  committed reduced to <what the work uses>; the rest is used where it lives (rule 4).
 
 ## <N>. Open Questions
 
