@@ -5,6 +5,12 @@
 #     adb serial — each holds on one device, network or account — and a token's value.
 #   - Every staged file over 1 MB: what is committed is reduced to what the work uses, and git
 #     keeps every version of it on every device for good.
+#   - STATUS.md, when it is staged: § Now over 80 lines, a § Done entry over 3 lines, or
+#     struck-through text. A session reads § Now whole every time, so its length is the cost;
+#     a finished item is deleted, not struck through, git keeping it. A line over 100
+#     characters counts once for every 100 begun, so an unwrapped paragraph is no way round
+#     the budget; an HTML comment is not counted. A § Done entry is a list item (a nested one
+#     on its own), a heading, or a paragraph.
 # A hit is named by file and line and never printed: a token would land in the transcript.
 # The hook's own file is not searched: its patterns would find themselves.
 # A project's own additions are in .githooks/accepted, one per line, each under a comment
@@ -60,7 +66,38 @@ big=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | 
     if [ "$size" -gt "$limit" ] && ! grep -qxF -- "$f" "$tmp/large"; then echo "$f ($size bytes)"; fi
   done)
 
-[ -z "$hits" ] && [ -z "$big" ] && exit 0
+over=""
+if git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | tr -d '\r' | grep -qx 'STATUS.md'; then
+  # Characters, not bytes: a UTF-8 character has exactly one byte outside 0x80-0xBF, so with
+  # the others taken out awk counts bytes under C, whatever the device's own locale.
+  over=$(git show :STATUS.md | tr -d '\r' | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk '
+    function weight(s) { n = int((length(s) + 99) / 100); return n < 1 ? 1 : n }
+    function close_entry() {
+      if (open && w > 3) print "  STATUS.md:" at ": a § Done entry of " w " lines; at most 3"
+      open = 0; w = 0
+    }
+    comment || /<!--/ { comment = ($0 !~ /-->/); next }
+    /~~/ { print "  STATUS.md:" NR ": struck-through text; delete what is finished" }
+    /^## / {
+      close_entry()
+      if (sec == "now" && now > 80) print "  STATUS.md: § Now is " now " lines; at most 80"
+      sec = ($0 ~ /^## Now/) ? "now" : ($0 ~ /^## Done/) ? "done" : "other"
+      next
+    }
+    sec == "now" { now += weight($0) }
+    sec == "done" {
+      if ($0 ~ /^[[:space:]]*$/) { close_entry(); next }
+      if (!open || $0 ~ /^[[:space:]]*[-*] / || $0 ~ /^#/) { close_entry(); open = 1; at = NR }
+      w += weight($0)
+    }
+    END {
+      close_entry()
+      if (sec == "now" && now > 80) print "  STATUS.md: § Now is " now " lines; at most 80"
+    }
+  ')
+fi
+
+[ -z "$hits" ] && [ -z "$big" ] && [ -z "$over" ] && exit 0
 if [ -n "$hits" ]; then
   echo "pre-commit: an added line holds what is bound to one device, network or account, or a" >&2
   echo "pre-commit: token's value (rule 4); not printed here:" >&2
@@ -72,6 +109,11 @@ if [ -n "$big" ]; then
   echo "pre-commit: over 1 MB — reduce it to what the work uses, or add 'large <path>' to" >&2
   echo "pre-commit: .githooks/accepted under a comment saying why:" >&2
   printf '%s\n' "$big" | sed 's/^/  /' >&2
+fi
+if [ -n "$over" ]; then
+  echo "pre-commit: STATUS.md is over its budget. Git is the archive: delete what has done its" >&2
+  echo "pre-commit: work or move it to its home (the comment in house-style's templates/STATUS.md):" >&2
+  printf '%s\n' "$over" >&2
 fi
 echo "pre-commit: never bypass the hook." >&2
 exit 1

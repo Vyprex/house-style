@@ -41,8 +41,8 @@ something *In flight* or it has uncommitted changes to the kit's folder:
    up to H<n>* in § Next with the changes it lacks.
 3. Green: move its manifest's `**House interface:**` line to `H<n>`, take the answered requests
    out of its § Next, and add the named check *H<n> on the real target: <what changed>*.
-   Commit only those files, in the project's own style, closing with the build and test run;
-   run its pre-push check and push.
+   Commit only those files, in the project's own style, closing with the build and test run,
+   through its hooks; then push.
 
 Run `bash check-shared.sh` again: every carried project shows `H<n>`, every copy unedited.
 

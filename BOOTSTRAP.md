@@ -83,16 +83,17 @@ is missing.
    nothing is missing, delete `SPEC.md`: from now on the documents are the only source of
    truth.
 
-9. **Licence, ignores and the commit hook.** Add a LICENSE that matches the README's licence
+9. **Licence, ignores and the commit hooks.** Add a LICENSE that matches the README's licence
    statement and a .gitignore for the toolchain (and for any local folder the spec keeps out
-   of the repository). Copy `templates/githooks/commit-msg` to `.githooks/commit-msg` and add
-   `.githooks/* text eol=lf` to `.gitattributes`; once the repository exists, stage the hook
-   with `git add --chmod=+x .githooks/commit-msg`, or git on Linux and macOS skips it.
+   of the repository). Copy `templates/githooks/commit-msg` and `templates/githooks/pre-commit`
+   into `.githooks/` and add `.githooks/* text eol=lf` to `.gitattributes`; once the
+   repository exists, stage both with `git add --chmod=+x .githooks/commit-msg
+   .githooks/pre-commit`, or git on Linux and macOS skips them.
 
 10. **First commit.** Initialise the repository, run `git config core.hooksPath .githooks`, and
     make the first commit in the house style: subject `<Project>: <one-line tagline>`, body a
     short prose summary of what the project is and how it is put together, closing with what
-    was verified. The hook accepts it as written; never bypass it. Run
+    was verified. The hooks accept it as written; never bypass them. Run
     `bash C:\Coding\house-style\check-shared.sh` — the project shows "in sync" — and push to
     the given repository.
 

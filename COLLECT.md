@@ -28,9 +28,12 @@ take its conclusions, each with the commit hashes that show it. Look for:
   that is not already asked for in its § Next (`**For the house interface:**`) — the requests
   themselves are answered in a kit session (`KIT.md`), which the report names when any are open.
 
-**Step 3 — The shared text.** Run `bash check-shared.sh`. Each difference is either a change
-the template has and the project lacks, or a project's local edit of shared text or of the
-hook; the second kind is a candidate like any other.
+**Step 3 — The shared text, and who can read the repositories.** Run `bash check-shared.sh`.
+Each difference is either a change the template has and the project lacks, or a project's
+local edit of shared text or of a hook; the second kind is a candidate like any other. Then
+list every repository's visibility with `gh repo list --json name,visibility --limit 200` and
+name to the owner any that is not private: rule 4 commits the owner's own material on the
+ground that the repository is private.
 
 **Step 4 — Propose.** Show the owner every candidate, numbered: what happened (project and
 commits), the general rule it suggests, which criterion in `LESSONS.md` it meets or fails, and
@@ -48,10 +51,10 @@ origin, its decision, where it went and which projects it is carried into. Commi
 house-style in the house commit style.
 
 **Step 6 — Carry it into the projects.** When a change touched the shared text of
-`templates/CLAUDE.md` or the hook (see `README.md`, *Shared and project-owned*), copy it into
+`templates/CLAUDE.md` or a hook (see `README.md`, *Shared and project-owned*), copy it into
 every project word for word — the shared text into its `CLAUDE.md`, leaving everything
-project-owned untouched, the hook to `.githooks/commit-msg`, staged executable with
-`git add --chmod=+x .githooks/commit-msg`. Run `bash check-shared.sh` again:
+project-owned untouched, a hook into `.githooks/` under its own name, staged executable with
+`git add --chmod=+x`. Run `bash check-shared.sh` again:
 every project must show "in sync". A change to `interface/INTERFACE.md` or the kit is made and
 carried as `KIT.md` says (steps 4 and 5), as part of this step. Then make, in each project the
 decisions name, the changes
@@ -64,8 +67,8 @@ own text. Then, per project:
   skipped: name it in the report, and in the `LESSONS.md` entry as still to carry.
 - One commit per project, in its own commit style, saying what changed in its working
   documents and why, and closing with the check that was run.
-- Before pushing, run the project's own pre-push check from its `DEVELOPMENT.md`
-  (*Publishing*), then push.
+- Commit through the project's hooks, never past them (the pre-commit hook searches what
+  is added), then push.
 
 A change to a template that is not shared text — the manifest, README, STATUS or DEVELOPMENT
 templates, a block, `templates/SPEC.md`, the prompts — reaches new projects through

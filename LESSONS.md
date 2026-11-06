@@ -485,3 +485,20 @@ out a path off this machine that § Now had named; it stays in that project's hi
   to one device; no secret's value, newly named (the owner's choice: everything else about a
   secret is committed, the value lives in the password manager); the trailer ban, its reason reworded. Still to carry
   into every project.
+- **2026-11-06 — A hook searches every commit, and STATUS has a budget.** From house-style and
+  every project: the pre-push search was a command typed by hand, skipped without a trace, and
+  its whole-file reading showed old lines each time, which trained skipping its output; and
+  the documents grew far too long far too fast (§ Now 828 lines here, Manhwara 220; § Done
+  665 in Sonora), the template's "one line per Round" never enforced. **Lifted:** the
+  pre-commit hook in `templates/githooks/`, shared word for word, searching the added lines
+  only, never printing a hit, refusing a file over 1 MB and a staged `STATUS.md` over its
+  budget — § Now 80 lines, a § Done entry 3, nothing struck through, a line over 100
+  characters counting once per 100 begun (else an unwrapped paragraph passes, as Ventura's
+  § Done is written) — a refusal, not a report, since a report is ignored and a refusal
+  comes while the context is there; a project's own patterns, texts and large files in
+  `.githooks/accepted`. Rule 4 gains: a download or a build committed as its recipe unless
+  small or its source may vanish; a secret's value never printed into a session; access to a
+  repository is access to all of it. Rule 1 gains: the plan leaves § Next once its Round is
+  closed. `templates/STATUS.md` says each text's home and end; `COLLECT.md` lists the
+  repositories' visibility; `templates/DEVELOPMENT.android.md` commits the debug key. Still
+  to carry into every project, each STATUS trimmed first.

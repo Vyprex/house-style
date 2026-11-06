@@ -21,6 +21,6 @@ the owner wants.
   spans more than one session — what is done, what is half-done, the exact next step — and,
   once the context passes about 200k tokens, the next stopping point is a handover to a fresh
   session.
-- **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hook
-  (`git config core.hooksPath templates/githooks` in a clone). Before pushing, run the pre-push
-  search of `templates/DEVELOPMENT.md`, *Publishing*, over the staged files.
+- **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks
+  (`git config core.hooksPath templates/githooks` in a clone); what house-style's own hook lets
+  through is in `.githooks/accepted`.

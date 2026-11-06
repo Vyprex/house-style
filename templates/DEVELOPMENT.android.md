@@ -46,6 +46,33 @@ adb shell am instrument -w -e class <Class> \
 `adb install -r` replaces the app in place and keeps its data. A debug build signed with a different
 key refuses to install over it; uninstalling to get around that is exactly what must not happen.
 
+## The debug key is committed
+
+Android installs an update only when it is signed with the key of the app already installed.
+Android Studio signs a debug build with a key of its own device (`~/.android/debug.keystore`),
+made the first time it builds, so a build from any other device would refuse to install over
+the app on the phone. The key that signed the app on the phone is therefore committed as
+`app/debug.keystore`, and the debug build signs with it on every device:
+
+```kotlin
+android {
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+}
+```
+
+It is no secret: its passwords are Android's own defaults, it signs debug builds alone, and
+installing over the app with it takes the phone in hand. A release key, if the app ever has
+one, is a secret (rule 4). Before committing the key, confirm against the phone that it is the
+one: `apksigner verify --print-certs` on the APK `adb pull`s off the phone (its path from
+`adb shell pm path <package>`) shows the same SHA-256 as `keytool -list -v` on the key.
+
 ## Wireless adb drops constantly
 
 **The connection dies whenever the phone locks**, and it looks like a network fault. The port changes

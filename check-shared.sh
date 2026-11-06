@@ -6,9 +6,9 @@
 #     *Project constraints*), *The documents you own* without its LICENSE row or a row for
 #     a graduated CHANGELOG.md or docs/decisions/, and *Commits* (up to *Build & run*).
 #     Everything else in a CLAUDE.md is the project's own and is not compared;
-#   - the commit-msg hook: .githooks/commit-msg against templates/githooks/commit-msg,
-#     committed with mode 100755, and core.hooksPath set to .githooks in that clone;
-#   - the pre-push search: the template's grep line in DEVELOPMENT.md, *Publishing*.
+#   - the two hooks: .githooks/commit-msg and .githooks/pre-commit against their templates in
+#     templates/githooks/, each committed with mode 100755, and core.hooksPath set to
+#     .githooks in that clone. A project's .githooks/accepted is its own and not compared.
 #
 # Beside that it names, for a project whose manifest has a "**House interface:** up to H<n>"
 # line, how far it is against the last change in interface/INTERFACE.md, and how many requests
@@ -20,21 +20,13 @@
 # skipped.
 #
 # Usage: bash check-shared.sh [projects-folder]   (default: the Projects folder beside
-# this one). Exit status 1 when any project differs, 2 when the template's search line
-# cannot be read.
+# this one). Exit status 1 when any project differs.
 
 here="$(cd "$(dirname "$0")" && pwd)"
 projects="${1:-$here/../Projects}"
 template="$here/templates/CLAUDE.md"
-hook="$here/templates/githooks/commit-msg"
-search="$(tr -d '\r' < "$here/templates/DEVELOPMENT.md" | sed -n 's/^[[:space:]]*\(grep -n -i -E .*\)$/\1/p')"
 
 latest="$(tr -d '\r' 2> /dev/null < "$here/interface/INTERFACE.md" | sed -n 's/^- \*\*H\([0-9][0-9]*\)\*\*.*/\1/p' | tail -n 1)"
-
-if [ -z "$search" ]; then
-  echo "check-shared: no 'grep -n -i -E' line in templates/DEVELOPMENT.md to compare against" >&2
-  exit 2
-fi
 
 shared() {
   tr -d '\r' < "$1" | awk '
@@ -61,25 +53,27 @@ for dir in "$projects"/*/; do
   elif ! out="$(diff <(shared "$template") <(shared "$dir/CLAUDE.md"))"; then
     add "$out"
   fi
-  if [ ! -f "$dir/.githooks/commit-msg" ]; then
-    add "no .githooks/commit-msg"
-  elif ! diff -q <(tr -d '\r' < "$hook") <(tr -d '\r' < "$dir/.githooks/commit-msg") > /dev/null; then
-    add ".githooks/commit-msg differs from the template"
-  fi
+  for hook in commit-msg pre-commit; do
+    if [ ! -f "$dir/.githooks/$hook" ]; then
+      add "no .githooks/$hook"
+    elif ! diff -q <(tr -d '\r' < "$here/templates/githooks/$hook") <(tr -d '\r' < "$dir/.githooks/$hook") > /dev/null; then
+      add ".githooks/$hook differs from the template"
+    fi
+  done
   if [ ! -e "$dir/.git" ]; then
     add "not a git repository"
   else
     if [ "$(git -C "$dir" config core.hooksPath)" != ".githooks" ]; then
       add "core.hooksPath is not .githooks"
     fi
-    # Without the executable bit git on Linux and macOS skips the hook without a word.
-    case "$(git -C "$dir" ls-files -s .githooks/commit-msg)" in
-      100755*) ;;
-      *) add ".githooks/commit-msg is not committed as executable (git add --chmod=+x)" ;;
-    esac
-  fi
-  if ! tr -d '\r' 2> /dev/null < "$dir/DEVELOPMENT.md" | grep -qF -- "$search"; then
-    add "DEVELOPMENT.md lacks the template's pre-push search"
+    # Without the executable bit git on Linux and macOS skips a hook without a word.
+    for hook in commit-msg pre-commit; do
+      case "$(git -C "$dir" ls-files -s ".githooks/$hook")" in
+        100755*) ;;
+        "") [ -f "$dir/.githooks/$hook" ] && add ".githooks/$hook is not committed" ;;
+        *) add ".githooks/$hook is not committed as executable (git add --chmod=+x)" ;;
+      esac
+    done
   fi
   note=""
   have="$(tr -d '\r' 2> /dev/null < "$dir/PROJECT_MANIFEST.md" | sed -n 's/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p' | head -n 1)"

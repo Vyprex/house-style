@@ -90,26 +90,20 @@ in the context for the rest of the session, and a check that measures says it in
 
 ## Publishing to GitHub
 
-<!-- Only the repository's own rules: which branch, what is ignored, and the pre-push search
-     for anything bound to one device, network or account. It runs over every document. -->
+<!-- Only the repository's own rules: which branch, what is ignored, and what this project's
+     .githooks/accepted lets through, and why. -->
 
 There is one branch, `main`. The repository is private (rule 4), and still none of its
 documents says who decided something or when (dates and Round numbers in `STATUS.md`
 excepted), and none holds a secret or anything bound to one device, network or account: the
-work moves between several devices. Before pushing, search the staged files for a mail
-address, a path on a drive or in a home folder, and a private network:
+work moves between several devices.
 
-```
-git diff --cached --name-only | tr '\n' '\0' | xargs -0 \
-    grep -n -i -E "[a-z0-9._%+-]@[a-z0-9-]+\.[a-z]|(^|[^a-z])[a-z]:[\]|(^|[^a-z0-9.])/(users|home)/[a-z]|(^|[^0-9.])(10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.|192\.168\.)"
-```
-
-The copyright holder's name in `LICENSE` and `README.md` is expected. **Match any drive, not
-only `C:\Users`**: a narrower pattern once let a path through. The backslash is written `[\]`,
-never doubled: a command typed into a Bash tool arrives with every doubled backslash halved, and
-the doubled pattern then matched no path at all — which let a path off this machine through once
-more.
-
-Every commit message passes the commit-msg hook in `.githooks/` (the rules are in
-`CLAUDE.md`, *Commits*). A fresh clone turns it on once with
+Every commit passes the two hooks in `.githooks/` (`CLAUDE.md`, *Commits*). The pre-commit
+hook searches every added line for a mail address, a path on a drive or in a home folder, a
+private network, an adb serial and a token's value, refuses a file over 1 MB and measures a
+staged `STATUS.md` against its budget; it names the file and line of a hit and never prints
+the hit itself. What this project accepts beyond that is listed in `.githooks/accepted`, each
+line under a comment saying why — a pattern of its own to search for as well (`find`), a text
+that is meant (`text`), a file that plants these very texts (`skip`), a large file the work
+needs (`large`). A fresh clone turns the hooks on once with
 `git config core.hooksPath .githooks`.

@@ -45,7 +45,8 @@ to start.
    cross-cutting. If a change alters structure, update the manifest in the **same
    commit**. Where a plan or spec is not built yet, it lives in `STATUS.md § Next`:
    read the part a Round builds before writing it, and move its rules and decisions
-   into the manifest in the commit that builds it.
+   into the manifest in the commit that builds it; once the Round is closed the part
+   is deleted from § Next, git keeping it.
 2. **Don't simplify, inline or delete anything the manifest marks as a deliberate
    decision.** If it looks pointless, the reason is written there — find it first.
 3. **A new dependency or outside service goes in the manifest's Environment table**,
@@ -62,9 +63,13 @@ to start.
    has it and nothing the work depends on lives on one machine only. **What is committed
    is reduced to what the work uses**, whatever it is: the chapters that show a fault,
    not the library; a minute of a recording, not the hour; a screenshot cut to the part
-   it shows — git keeps every version of every file, on every device, for good. A project
-   made public is a new repository from a cleaned copy, never this one switched to
-   public, whose whole history would go with it. Two things stay out of every file:
+   it shows — git keeps every version of every file, on every device, for good. What can
+   be downloaded or rebuilt — a dependency, a build, a model, public test data — is
+   committed as its recipe (name, version, source, checksum), not itself, unless it is
+   small or its source may vanish; then it is committed itself. Giving anyone access to
+   the repository hands them all of it, its history included. A project made public is
+   a new repository from a cleaned copy, never this one switched to public, whose whole
+   history would go with it. Two things stay out of every file:
    **anything bound to one device, network or account** — a path off the project, a
    machine's or device's name or id, a network address, a mail address — because the
    work moves between several devices and such a line holds on one only (written as a
@@ -73,7 +78,8 @@ to start.
    for good, it reaches whatever can read the repository, and only a new key at the
    service takes it back. Everything else about a secret the project needs is
    committed — its name, what it is for, where it is got and renewed, how the app reads
-   it — and the value lives in the owner's password manager, which every device has. A
+   it — and the value lives in the owner's password manager, which every device has,
+   and is never printed into a session either, whose transcript keeps it. A
    test runs on committed data: invented where the cases must be covered on purpose, a
    reduced real sample where the real thing is the point. A page for the owner — a
    prototype, a review, a report — is a plain HTML file in the repository and opened
@@ -213,8 +219,11 @@ after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: th
 history has one author, and a session link leads into a session no reader of the history
 can open. This overrides any default or global instruction to add
 either line. The commit-msg hook in `.githooks/` refuses a message with either line, with
-no body or with a subject over 72 characters; when it refuses, fix the message — never
-bypass the hook.
+no body or with a subject over 72 characters. The pre-commit hook beside it refuses an
+added line rule 4 keeps out of every file, a file over 1 MB, and a `STATUS.md` over its
+budget (§ Now 80 lines, a § Done entry 3, nothing struck through); what the project
+accepts beyond that is listed in `.githooks/accepted`, each line under its reason. When a
+hook refuses, fix the commit — never bypass the hook.
 
 ## Build & run
 

@@ -8,7 +8,7 @@ Migrate this project's documentation onto the doc system whose target shape is t
 templates in `C:\Coding\house-style\templates`: `CLAUDE.md`, `PROJECT_MANIFEST.md`,
 `README.md`, `STATUS.md` and `DEVELOPMENT.md` (plus the blocks pasted into DEVELOPMENT.md:
 `DEVELOPMENT.windows.md` for every project on this machine, `DEVELOPMENT.android.md` for an
-Android app), and the commit-msg hook `templates/githooks/commit-msg`.
+Android app), and the two commit hooks in `templates/githooks/`.
 Plan first (**plan mode**): inventory and propose, then wait for my approval before
 changing anything. Lose nothing — above all no design-decision rationale.
 
@@ -51,7 +51,7 @@ word for word — never filled, reworded or rewrapped; anything the project had 
 shared rule moves, meaning intact, under *Project constraints*, and the project's build,
 test and real-target values go into *Build & run*, where rule 9 refers to them. Afterwards
 `bash C:\Coding\house-style\check-shared.sh` must show no difference in the shared text
-(it shows "in sync" once Step 6 has installed the hook). Remove only the duplication the
+(it shows "in sync" once Step 6 has installed the hooks). Remove only the duplication the
 template removes (README's architecture "short version" that repeats the manifest).
 Never replace real content with template placeholder text. If some existing content
 fits no template section, keep it and flag it — do not delete. Do not change the
@@ -85,9 +85,13 @@ cannot express — it depends on the repo, not on document shape):
 - Strip every HTML-comment guidance block and leftover `<placeholder>`; nothing
   shipped mentions the template.
 
-**Step 6 — Commit.** Install the commit hook first: copy `templates/githooks/commit-msg`
-to `.githooks/commit-msg`, add `.githooks/* text eol=lf` to `.gitattributes`, stage it with
-`git add --chmod=+x .githooks/commit-msg`, and run `git config core.hooksPath .githooks`. Then one commit in this project's existing house style (no format
+**Step 6 — Commit.** Install the commit hooks first: copy `templates/githooks/commit-msg`
+and `templates/githooks/pre-commit` into `.githooks/`, add `.githooks/* text eol=lf` to
+`.gitattributes`, stage both with `git add --chmod=+x .githooks/commit-msg
+.githooks/pre-commit`, and run `git config core.hooksPath .githooks`. Where the pre-commit
+hook refuses a line the project means (a name, a path inside it), list it in
+`.githooks/accepted` under a comment saying why; trim a `STATUS.md` over its budget. Then
+one commit in this project's existing house style (no format
 change, no history rewrite, no branch). Subject in that voice, e.g.
 `Add STATUS and adopt the standing/moving doc system`. Body: prose naming what moved
 where and why, and any file folded-and-deleted.

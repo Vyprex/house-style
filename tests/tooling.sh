@@ -6,13 +6,14 @@
 #     one git writes, a subject-only `git commit -v` whose diff counted as a body, and CRLF
 #     line endings; beside them every message the hook has always refused, and the messages
 #     git writes itself, which it must accept;
-#   - the hook's own mode in the index: without the executable bit git on Linux and macOS
-#     skips it;
+#   - the hooks' own mode in the index: without the executable bit git on Linux and macOS
+#     skips them;
+#   - the pre-commit hook: what it must find in an added line and what it must not, a hit
+#     named and never printed, a project's own list, the size limit, and STATUS.md's budget;
 #   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
-#     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook committed without the
-#     executable bit, a project running an old pre-push search, and a template whose search
-#     line cannot be read;
-#   - the pre-push search in templates/DEVELOPMENT.md: what it must find, and what it must not.
+#     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook missing, changed,
+#     untracked or committed without the executable bit;
+#   - the house checks align.mjs and tokens.mjs on their planted pages.
 #
 # Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
 
@@ -159,6 +160,55 @@ git -C "$pc" commit -q -m "Edge" -m "Body." > /dev/null 2>&1 && pass "pre-commit
 head -c 2000000 /dev/zero > "$pc/big.bin" && git -C "$pc" add -A
 git -C "$pc" commit -q -m "Big" -m "Body." > /dev/null 2>&1 && pass "pre-commit: a listed large file passes" || { fail "pre-commit: a listed large file passes"; git -C "$pc" reset -q; }
 
+# STATUS.md's budget: § Now at most 80 lines, a § Done entry at most 3, nothing struck through.
+lines() { local i; for i in $(seq "$1"); do printf '%s\n' "${2:-a line}"; done; }
+long() { local i; for i in $(seq "$1"); do printf '%s' "${2:-x}"; done; printf '\n'; }
+status() {   # status <what> <yes|no>: commits STATUS.md as written to $tmp/st, refused or not
+  cp "$tmp/st" "$pc/STATUS.md" && git -C "$pc" add -A
+  if git -C "$pc" commit -q -m "Status" -m "Body." > "$tmp/pc-out" 2>&1; then
+    [ "$2" = no ] && pass "pre-commit: $1" || fail "pre-commit: $1"
+  else
+    [ "$2" = yes ] && pass "pre-commit: $1" || fail "pre-commit: $1"
+    git -C "$pc" reset -q --hard
+  fi
+}
+frame() {   # frame <§ Now body file> <§ Done body file>; § Now is its blank line and the body
+  { printf '%s\n' '# T — Status' '' '<!--' "$(lines 90 'a comment')" '-->' '' '## Now' ''
+    cat "$1"; printf '%s\n' '## Next' '' '- an item' '' '## Done' ''; cat "$2"; } > "$tmp/st"
+}
+lines 1 '- Round 1 — done' > "$tmp/d1"
+lines 79 > "$tmp/now80"; frame "$tmp/now80" "$tmp/d1"
+status "a § Now of 80 lines passes" no
+lines 80 > "$tmp/now81"; frame "$tmp/now81" "$tmp/d1"
+status "refuses a § Now of 81 lines" yes
+grep -q '§ Now is 81 lines; at most 80' "$tmp/pc-out" && pass "pre-commit: says how long § Now is" || fail "pre-commit: says how long § Now is"
+{ lines 78; long 101; } > "$tmp/nlong"; frame "$tmp/nlong" "$tmp/d1"
+status "refuses a § Now that a line of 101 characters takes past 80" yes
+{ lines 70; printf '%s\n' '<!--'; lines 30; printf '%s\n' '-->'; } > "$tmp/ncom"; frame "$tmp/ncom" "$tmp/d1"
+status "a comment in § Now is not counted" no
+{ printf '%s\n' '- Round 2 — the parser' '  reads tabs' '  and spaces'; printf '\n'; cat "$tmp/d1"; } > "$tmp/d3"; frame "$tmp/now80" "$tmp/d3"
+status "a § Done entry of 3 lines passes" no
+{ printf '%s\n' '- Round 2 — the parser' '  reads tabs' '  and spaces' '  and more'; cat "$tmp/d1"; } > "$tmp/d4"; frame "$tmp/now80" "$tmp/d4"
+status "refuses a § Done entry of 4 lines" yes
+grep -q 'STATUS.md:[0-9]*: a § Done entry of 4 lines; at most 3' "$tmp/pc-out" && pass "pre-commit: names the entry's line" || fail "pre-commit: names the entry's line"
+{ printf '%s' '- '; long 298; } > "$tmp/d300"; frame "$tmp/now80" "$tmp/d300"
+status "a § Done entry on one line of 300 characters passes" no
+{ printf '%s' '- '; long 298 'é'; } > "$tmp/dacc"; frame "$tmp/now80" "$tmp/dacc"
+status "counts characters, not bytes" no
+{ printf '%s' '- '; long 299; } > "$tmp/d301"; frame "$tmp/now80" "$tmp/d301"
+status "refuses a § Done entry on one line of 301 characters" yes
+printf '%s\n' '### Round 3' '' 'One.' 'Two.' 'Three.' 'Four.' > "$tmp/dpara"; frame "$tmp/now80" "$tmp/dpara"
+status "refuses a § Done paragraph of 4 lines" yes
+printf '%s\n' '- Round 4, piece by piece' '  - one' '  - two' '  - three' > "$tmp/dnest"; frame "$tmp/now80" "$tmp/dnest"
+status "a nested § Done item is an entry of its own" no
+{ cat "$tmp/d1"; printf '%s\n' '- ~~Round 0~~'; } > "$tmp/dstrike"; frame "$tmp/now80" "$tmp/dstrike"
+status "refuses struck-through text" yes
+lines 80 > "$tmp/now81"; frame "$tmp/now81" "$tmp/d1"; cp "$tmp/st" "$pc/STATUS.md" && git -C "$pc" add -A
+git -C "$pc" -c core.hooksPath=/dev/null commit -q -m "Over" -m "Planted past the hook." > /dev/null
+add_line h 'another file' && pass "pre-commit: a STATUS.md not staged is not measured" || { fail "pre-commit: a STATUS.md not staged is not measured"; git -C "$pc" reset -q --hard; }
+mkdir -p "$pc/templates" && cp "$tmp/st" "$pc/templates/STATUS.md" && git -C "$pc" add -A
+git -C "$pc" commit -q -m "Template" -m "Body." > /dev/null 2>&1 && pass "pre-commit: only the top STATUS.md is measured" || { fail "pre-commit: only the top STATUS.md is measured"; git -C "$pc" reset -q --hard; }
+
 # --- check-shared.sh ---------------------------------------------------------------------
 
 # A project as BOOTSTRAP.md leaves it, with a graduated CHANGELOG.md and docs/decisions/ row.
@@ -170,20 +220,25 @@ project() {
   git -C "$dir" config user.email test@example.invalid
   git -C "$dir" config core.autocrlf false
   git -C "$dir" config core.hooksPath .githooks
-  cp "$here/templates/githooks/commit-msg" "$dir/.githooks/commit-msg"
+  cp "$here/templates/githooks/commit-msg" "$here/templates/githooks/pre-commit" "$dir/.githooks/"
   awk '{ print } /^\| `DEVELOPMENT.md`/ {
          print "| `CHANGELOG.md` | the published history |"
          print "| `docs/decisions/` | the decisions that need their history |" }' \
     "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
   cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
+  case "$2" in
+    nopc)      rm "$dir/.githooks/pre-commit" ;;
+    changedpc) printf '%s\n' '# a local edit' >> "$dir/.githooks/pre-commit" ;;
+  esac
   git -C "$dir" add -A
+  [ "$2" = untracked ] && git -C "$dir" rm -q --cached .githooks/pre-commit
   # Planted either way: cp keeps the template's bit on Linux and macOS, and on Windows has none.
-  if [ "$2" = nonexec ]; then
-    git -C "$dir" update-index --chmod=-x .githooks/commit-msg
-  else
-    git -C "$dir" update-index --chmod=+x .githooks/commit-msg
-  fi
-  git -C "$dir" commit -q -m "Project: a test project" -m "Made by tests/tooling.sh." > /dev/null
+  git -C "$dir" update-index --chmod=+x .githooks/commit-msg
+  [ -f "$dir/.githooks/pre-commit" ] && [ "$2" != untracked ] && git -C "$dir" update-index --chmod=+x .githooks/pre-commit
+  [ "$2" = nonexec ] && git -C "$dir" update-index --chmod=-x .githooks/commit-msg
+  [ "$2" = nonexecpc ] && git -C "$dir" update-index --chmod=-x .githooks/pre-commit
+  # The fixture's own commit past its hooks: the templates it copies hold texts they find.
+  git -C "$dir" -c core.hooksPath=/dev/null commit -q -m "Project: a test project" -m "Made by tests/tooling.sh." > /dev/null
 }
 
 expect() {   # expect <what> <pattern> — in the output of the last run
@@ -196,9 +251,10 @@ git -C "$all/good" worktree add -q "$all/wt" 2> /dev/null
 mkdir -p "$all/nogit" && cp "$here/templates/CLAUDE.md" "$all/nogit/"
 project "$all/noclaude" && rm "$all/noclaude/CLAUDE.md"
 project "$all/nonexec" nonexec
-project "$all/oldsearch"
-sed 's/^\([[:space:]]*\)grep -n -i -E .*/\1grep -n -i -E "@gmail|(^|[^a-z])[a-z]:[\\]|192\\.168"/' \
-  "$here/templates/DEVELOPMENT.md" > "$all/oldsearch/DEVELOPMENT.md"
+project "$all/nonexecpc" nonexecpc
+project "$all/nopc" nopc
+project "$all/changedpc" changedpc
+project "$all/untracked" untracked
 
 project "$all/behind"
 printf '%s\n' '# Behind' '' '**House interface:** up to H0' > "$all/behind/PROJECT_MANIFEST.md"
@@ -218,8 +274,16 @@ expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
 expect "check-shared: a folder with no git repository differs"    '^nogit: DIFFERS'
 expect "check-shared: ... and says so"                            'not a git repository'
 expect "check-shared: a git folder with no CLAUDE.md differs"     '^noclaude: DIFFERS'
-expect "check-shared: a hook committed without the executable bit differs" 'not committed as executable'
-expect "check-shared: an old pre-push search differs"             'lacks the template.s pre-push search'
+within() {   # within <what> <project> <pattern> — in that project's lines of the last run
+  if printf '%s\n' "$out" | awk -v p="$2:" 'index($0, p) == 1 { on = 1; print; next } /^[^ ]/ { on = 0 } on' |
+     grep -qE "$3"; then pass "$1"; else fail "$1"; fi
+}
+within "check-shared: commit-msg committed without the executable bit differs" nonexec 'commit-msg is not committed as executable'
+within "check-shared: pre-commit committed without the executable bit differs" nonexecpc 'pre-commit is not committed as executable'
+within "check-shared: a project with no pre-commit hook differs" nopc '^nopc: DIFFERS|no \.githooks/pre-commit'
+within "check-shared: ... and says so" nopc 'no \.githooks/pre-commit'
+within "check-shared: a pre-commit hook changed in a project differs" changedpc 'pre-commit differs from the template'
+within "check-shared: a pre-commit hook never committed differs" untracked 'pre-commit is not committed$'
 [ "$code" = 1 ] && pass "check-shared: exit 1 when any differs" || fail "check-shared: exit 1 when any differs (got $code)"
 
 clean="$tmp/clean"
@@ -227,26 +291,6 @@ project "$clean/good"
 git -C "$clean/good" worktree add -q "$clean/wt" 2> /dev/null
 out="$(bash "$here/check-shared.sh" "$clean")"; code=$?
 [ "$code" = 0 ] && pass "check-shared: exit 0 when all are in sync" || fail "check-shared: exit 0 when all are in sync (got $code)"
-
-# A template whose search line is written differently: nothing to compare against.
-mkdir -p "$tmp/hs" && cp -r "$here/check-shared.sh" "$here/templates" "$tmp/hs/"
-sed 's/grep -n -i -E/grep -niE/' "$here/templates/DEVELOPMENT.md" > "$tmp/hs/templates/DEVELOPMENT.md"
-bash "$tmp/hs/check-shared.sh" "$clean" > /dev/null 2>&1; code=$?
-[ "$code" = 2 ] && pass "check-shared: exit 2 when the template's search line cannot be read" \
-  || fail "check-shared: exit 2 when the template's search line cannot be read (got $code)"
-
-# --- The pre-push search -----------------------------------------------------------------
-
-pattern="$(tr -d '\r' < "$here/templates/DEVELOPMENT.md" | sed -n 's/^[[:space:]]*grep -n -i -E "\(.*\)"[[:space:]]*$/\1/p')"
-[ -n "$pattern" ] || fail "the pre-push search is read from templates/DEVELOPMENT.md"
-for s in 'a@outlook.com' 'x.y@mail.example.org' '10.0.0.5' '172.20.1.1' '172.31.0.1' \
-         '192.168.1.2' '/Users/alex/x' '/home/alex' 'C:\x' 'D:\x'; do
-  printf '%s\n' "$s" | grep -q -i -E "$pattern" && pass "search finds $s" || fail "search finds $s"
-done
-for s in 'HKLM:\SOFTWARE\x' '172.15.0.1' '172.32.0.1' 'react@18.3.1' '@androidx.annotation.Keep' \
-         'github.com/users/x' '10.0.26200'; do
-  printf '%s\n' "$s" | grep -q -i -E "$pattern" && fail "search passes over $s" || pass "search passes over $s"
-done
 
 # --- The house checks --------------------------------------------------------------------
 # checks/align.mjs on tests/align-faults.html, in headless Chrome: its four planted faults are

@@ -21,8 +21,9 @@ mentions the template afterwards.
 | `STATUS.md` | the moving doc: § Now the current Round and handoff, § Next the backlog and any build plan, § Done the completed Rounds |
 | `DEVELOPMENT.md` | the machine, the build, test and run recipes, the testing practice, how the concept is checked, the traps that cost time, publishing |
 | `DEVELOPMENT.windows.md` | not a file of its own: the section every project pastes into its DEVELOPMENT.md — the traps of this machine's shells |
-| `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, looking at the phone, the emulator first, Gradle, Room) |
+| `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, the committed debug key, looking at the phone, the emulator first, Gradle, Room) |
 | `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |
+| `githooks/pre-commit` | the hook every project carries at `.githooks/pre-commit`: it refuses an added line bound to one device, network or account or holding a token's value, a file over 1 MB, and a `STATUS.md` over its budget; a project's own patterns, accepted texts and large files are in its `.githooks/accepted`, each under its reason |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
 The templates are platform-neutral; anything true of only one kind of project goes in a block
@@ -55,10 +56,9 @@ from a LICENSE row and a row for a graduated `CHANGELOG.md` or `docs/decisions/`
 *Commits*. It is never filled or reworded in a project — it refers to
 the project's values (the real target, the test command, the real-target check) instead of
 containing them, and anything a project needs beyond it goes under *Project constraints*.
-The commit-msg hook is shared the same way, and so is the `grep -n -i -E` line of the
-pre-push search in `DEVELOPMENT.md`, *Publishing*: a project's own extra pattern goes in a
-second grep line beside it. `bash check-shared.sh` compares every project's shared text,
-hook and search line with the templates and shows any difference.
+The two hooks are shared the same way; a project's own pattern, accepted text or large file
+goes in its `.githooks/accepted` beside them, never into a hook. `bash check-shared.sh`
+compares every project's shared text and hooks with the templates and shows any difference.
 
 A change to the shared text is made here and copied into every project in the same go, one
 commit per project (`COLLECT.md`, step 6), so the shared part never drifts. A change to any
@@ -90,6 +90,14 @@ added by hand) is decided — lifted into a template or a block, or rejected wit
 and the decision stays recorded, so the same thing is not proposed twice. `WRITE_SPEC.md` and
 `BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done
 work since the last collection, so a new project starts from the current style. Commits here
-follow the same style the templates' `CLAUDE.md` describes, checked by the same hook: a clone
-turns it on with `git config core.hooksPath templates/githooks`. `bash tests/tooling.sh`
-plants every fault the hook and `check-shared.sh` once let through and checks each is caught.
+follow the same style the templates' `CLAUDE.md` describes, checked by the same hooks: a clone
+turns them on with `git config core.hooksPath templates/githooks`. `bash tests/tooling.sh`
+plants every fault the hooks and `check-shared.sh` must catch and checks each is caught.
+
+## The folders
+
+The same on every device, so a path in the prompts holds on all of them: house-style at
+`C:\Coding\house-style`, the projects in `C:\Coding\Projects`, the spec drafts in
+`C:\Coding\Specs` (the private repository `Specs`, a draft leaving it when its project is
+bootstrapped). A new device clones them there; house-style's `.githooks/accepted` lets these
+paths through its hook.
