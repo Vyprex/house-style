@@ -87,10 +87,77 @@ if git -C "$repo" merge -q --no-ff --no-edit side > /dev/null 2>&1; then
   pass "accepts git merge"; else fail "accepts git merge"; fi
 accepted "git commit --fixup"                        --fixup HEAD
 
-case "$(git -C "$here" ls-files -s templates/githooks/commit-msg)" in
-  100755*) pass "the hook is committed as executable" ;;
-  *)       fail "the hook is committed as executable" ;;
-esac
+for h in commit-msg pre-commit; do
+  case "$(git -C "$here" ls-files -s templates/githooks/$h)" in
+    100755*) pass "the $h hook is committed as executable" ;;
+    *)       fail "the $h hook is committed as executable" ;;
+  esac
+done
+
+# --- The pre-commit hook -----------------------------------------------------------------
+
+pc="$tmp/pc"
+git init -q -b main "$pc"
+git -C "$pc" config user.name test
+git -C "$pc" config user.email test@example.invalid
+git -C "$pc" config core.autocrlf false
+git -C "$pc" config core.hooksPath "$here/templates/githooks"
+mkdir -p "$pc/.githooks"
+
+add_line() {   # add_line <file> <text>: appends the text as a new line and commits it
+  printf '%s\n' "$2" >> "$pc/$1"
+  git -C "$pc" add -A
+  git -C "$pc" commit -q -m "Add a line" -m "Made by tests/tooling.sh." > "$tmp/pc-out" 2>&1
+}
+finds() {
+  if add_line "f$RANDOM" "x $1 y"; then fail "pre-commit finds $1"; else pass "pre-commit finds $1"; git -C "$pc" reset -q --hard; git -C "$pc" clean -qfd -e .githooks; fi
+}
+passes() {
+  if add_line "f$RANDOM" "x $1 y"; then pass "pre-commit passes over $1"; else fail "pre-commit passes over $1"; git -C "$pc" reset -q --hard; fi
+}
+add_line base "the first line"
+
+for s in 'a@outlook.com' 'x.y@mail.example.org' '10.0.0.5' '172.20.1.1' '172.31.0.1' \
+         '192.168.1.2' '/Users/alex/x' '/home/alex' 'C:\x' 'D:\x' 'adb-R5CT12AB' \
+         'Bearer abcdefghij0123456789' 'ghp_abcdefghij0123456789' 'github_pat_x' \
+         'access_token=a1' 'eyJabcdefghij0123456789'; do
+  finds "$s"
+done
+for s in 'HKLM:\SOFTWARE\x' '172.15.0.1' '172.32.0.1' 'react@18.3.1' '@androidx.annotation.Keep' \
+         'github.com/users/x' '10.0.26200' 'adb-connects' 'Bearer token' 'eyJ'; do
+  passes "$s"
+done
+
+# A hit is named by file and line, never printed.
+printf '%s\n' one two > "$pc/named" && git -C "$pc" add -A && git -C "$pc" commit -q -m "Named" -m "Body." > /dev/null 2>&1
+if add_line named "ghp_abcdefghij0123456789"; then fail "pre-commit refuses a token on line 3"; else
+  grep -q '^  named:3$' "$tmp/pc-out" && pass "pre-commit names the file and line" || fail "pre-commit names the file and line"
+  grep -q 'ghp_' "$tmp/pc-out" && fail "pre-commit never prints the hit" || pass "pre-commit never prints the hit"
+  git -C "$pc" reset -q --hard
+fi
+
+# Added lines only: a line committed before the hook is not searched again.
+printf '%s\n' 'C:\old' >> "$pc/old" && git -C "$pc" add -A
+git -C "$pc" -c core.hooksPath=/dev/null commit -q -m "Old" -m "Planted past the hook." > /dev/null
+add_line old "a new line" && pass "pre-commit searches the added lines only" || fail "pre-commit searches the added lines only"
+
+# The project's list, written with CRLF as an editor on Windows may leave it.
+printf '%s\r\n' '# why' 'text C:\Coding\' 'find secret-[0-9]+' 'skip planted.txt' 'large big.bin' > "$pc/.githooks/accepted"
+git -C "$pc" add -A && git -C "$pc" commit -q -m "List" -m "Body." > /dev/null 2>&1 \
+  && pass "pre-commit lets its own list through" || fail "pre-commit lets its own list through"
+add_line g 'see C:\Coding\house-style' && pass "pre-commit: a listed text passes" || { fail "pre-commit: a listed text passes"; git -C "$pc" reset -q --hard; }
+if add_line g 'secret-42'; then fail "pre-commit: a listed pattern is found"; else pass "pre-commit: a listed pattern is found"; git -C "$pc" reset -q --hard; fi
+add_line planted.txt 'C:\x a@outlook.com' && pass "pre-commit: a listed file is skipped" || { fail "pre-commit: a listed file is skipped"; git -C "$pc" reset -q --hard; }
+
+# Size: one byte over 1 MB is refused unless listed; exactly 1 MB passes.
+head -c 1048577 /dev/zero > "$pc/huge.bin" && git -C "$pc" add -A
+if git -C "$pc" commit -q -m "Huge" -m "Body." > "$tmp/pc-out" 2>&1; then fail "pre-commit refuses a file over 1 MB"; else
+  grep -q 'huge.bin (1048577 bytes)' "$tmp/pc-out" && pass "pre-commit refuses a file over 1 MB" || fail "pre-commit refuses a file over 1 MB (named)"
+  git -C "$pc" reset -q && rm "$pc/huge.bin"; fi
+head -c 1048576 /dev/zero > "$pc/edge.bin" && git -C "$pc" add -A
+git -C "$pc" commit -q -m "Edge" -m "Body." > /dev/null 2>&1 && pass "pre-commit passes a file of exactly 1 MB" || { fail "pre-commit passes a file of exactly 1 MB"; git -C "$pc" reset -q; }
+head -c 2000000 /dev/zero > "$pc/big.bin" && git -C "$pc" add -A
+git -C "$pc" commit -q -m "Big" -m "Body." > /dev/null 2>&1 && pass "pre-commit: a listed large file passes" || { fail "pre-commit: a listed large file passes"; git -C "$pc" reset -q; }
 
 # --- check-shared.sh ---------------------------------------------------------------------
 

@@ -1,0 +1,8 @@
+# What the pre-commit hook (templates/githooks/pre-commit) lets through in house-style.
+
+# The folder layout is a house convention, the same on every device (README.md), so the
+# prompts' paths into it hold on all of them.
+text C:\Coding\
+
+# The tests plant every text the hook must find.
+skip tests/tooling.sh

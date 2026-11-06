@@ -1,0 +1,77 @@
+#!/bin/sh
+# Refuses a commit that adds what rule 4 keeps out of every file, or a file over 1 MB.
+#   - Searched in the added lines only (a line already committed was searched when it was
+#     added): a mail address, a path on a drive or in a home folder, a private network and an
+#     adb serial — each holds on one device, network or account — and a token's value.
+#   - Every staged file over 1 MB: what is committed is reduced to what the work uses, and git
+#     keeps every version of it on every device for good.
+# A hit is named by file and line and never printed: a token would land in the transcript.
+# The hook's own file is not searched: its patterns would find themselves.
+# A project's own additions are in .githooks/accepted, one per line, each under a comment
+# saying why:
+#   find <extended regex>   searched as well, ignoring case
+#   text <fixed text>       an added line holding it passes
+#   skip <path>             this file is not searched (a test planting these very texts)
+#   large <path>            this file may be over 1 MB
+# Shared, word for word, by every project: a copy lives at .githooks/pre-commit beside
+# commit-msg, turned on per clone with `git config core.hooksPath .githooks`.
+
+limit=1048576
+device='[a-z0-9._%+-]@[a-z0-9-]+\.[a-z]|(^|[^a-z])[a-z]:[\]|(^|[^a-z0-9.])/(users|home)/[a-z]|(^|[^0-9.])(10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.|192\.168\.)'
+exact='adb-[0-9A-Z]{8}|Bearer [A-Za-z0-9._-]{20}|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|access_token=[A-Za-z0-9]|eyJ[A-Za-z0-9_-]{20}'
+
+top=$(git rev-parse --show-toplevel) || exit 1
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+list="$top/.githooks/accepted"
+if [ -f "$list" ]; then tr -d '\r' < "$list" > "$tmp/list"; else : > "$tmp/list"; fi
+sed -n 's/^find //p'  "$tmp/list" > "$tmp/find"
+sed -n 's/^text //p'  "$tmp/list" > "$tmp/text"
+sed -n 's/^skip //p'  "$tmp/list" > "$tmp/skip"
+sed -n 's/^large //p' "$tmp/list" > "$tmp/large"
+
+# Every added line, its text in one file and its "file:line" in another, line for line.
+git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-prefix --diff-filter=AMR |
+  tr -d '\r' |
+  awk -v where="$tmp/where" -v text="$tmp/content" -v skip="$tmp/skip" '
+    BEGIN { while ((getline s < skip) > 0) skipped[s] = 1; printf "" > where; printf "" > text }
+    /^diff --git / { head = 1; next }
+    head && /^\+\+\+ / { file = substr($0, 5); next }
+    /^@@ / { head = 0; split($3, a, ","); line = substr(a[1], 2) + 0; next }
+    head { next }
+    /^\+/ { if (!(file in skipped) && file !~ /githooks\/pre-commit$/) { print file ":" line > where; print substr($0, 2) > text }; line++ }
+  '
+
+: > "$tmp/hits"
+grep -n -i -E "$device" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
+grep -n -E "$exact" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
+while IFS= read -r p; do
+  [ -n "$p" ] && grep -n -i -E -- "$p" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
+done < "$tmp/find"
+: > "$tmp/ok"
+[ -s "$tmp/text" ] && grep -n -F -f "$tmp/text" "$tmp/content" | cut -d: -f1 > "$tmp/ok"
+hits=$(sort -un "$tmp/hits" | while read -r n; do
+  grep -qx "$n" "$tmp/ok" || sed -n "${n}p" "$tmp/where"
+done)
+
+big=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | tr -d '\r' |
+  while IFS= read -r f; do
+    size=$(git cat-file -s ":$f" 2> /dev/null) || continue
+    if [ "$size" -gt "$limit" ] && ! grep -qxF -- "$f" "$tmp/large"; then echo "$f ($size bytes)"; fi
+  done)
+
+[ -z "$hits" ] && [ -z "$big" ] && exit 0
+if [ -n "$hits" ]; then
+  echo "pre-commit: an added line holds what is bound to one device, network or account, or a" >&2
+  echo "pre-commit: token's value (rule 4); not printed here:" >&2
+  printf '%s\n' "$hits" | sed 's/^/  /' >&2
+  echo "pre-commit: reword it; where it belongs, add 'text <the part>' to .githooks/accepted under" >&2
+  echo "pre-commit: a comment saying why." >&2
+fi
+if [ -n "$big" ]; then
+  echo "pre-commit: over 1 MB — reduce it to what the work uses, or add 'large <path>' to" >&2
+  echo "pre-commit: .githooks/accepted under a comment saying why:" >&2
+  printf '%s\n' "$big" | sed 's/^/  /' >&2
+fi
+echo "pre-commit: never bypass the hook." >&2
+exit 1
