@@ -767,7 +767,7 @@ a page published on a hosting service (a Claude artifact included). In `template
   entries). The pre-commit hook is built on this device, the rest of the house side listed
   there; **the next session runs on the other device**: it finishes the house side (small, all
   in house-style), then follows *The other device, the next session*, then asks the owner the
-  three points of *Documents trimmed*. Then batch (2).
+  builds *Documents trimmed* as decided there. Then batch (2).
 - **Exact next step after that:** build round 3's batch (2) from its concept below (measured and worked
   out 2026-11-06, nothing built yet), then the agent rebuilds Manhwara's Downloads on the branch
   (the rhythm (a)). The Prospera line below stays for Prospera's session.
@@ -886,7 +886,8 @@ decided by the owner:
   `~/.claude/statusline.js` and the status line setting (committed here); compare that device's
   with them and ask the owner which is right where they differ; (6) **the memories and the
   owner's other private data there**, as point 5 below sorts them, each to its home by rule 4;
-  (7) confirm the password manager is reachable there. Then commit and push from there.
+  (7) confirm the password manager is reachable there; (8) any other repository on that device
+  (outside the house too) with work not pushed. Then commit and push from there.
 - **Then carry into every project** (`COLLECT.md` step 6): rule 4 and *Commits* word for word;
   the pre-commit hook and its list (Manhwara's token line and Sonora's and Ventura's adb line go,
   lifted; Prospera's IBAN line and Sonora's others reconsidered under the new rule 4); each
@@ -916,8 +917,21 @@ cause: deleting feels like losing it, and nothing marks the end. The concept:
 5. **The manifests apart:** they describe the product and grow with it; each is read for
    paragraphs no longer true or only history, and one past a size may split by area with an
    index, read by part (rule 2's reasons kept findable).
-To decide: the budgets; the check's place (start-of-session hook, `check-shared.sh`, or both);
-whether manifests split.
+**Decided by analysis (2026-11-06; the owner: such points are the session's to work out, not
+to hand back).** A session reads § Now whole every time, the manifest by its headings, § Next
+only when choosing, § Done never (*Start of session*) — so the cost is in § Now. (i) **Budgets:**
+§ Now at most 80 lines (the healthy projects hold 12–75; 80 catches Manhwara's 220 and
+house-style's 828); each § Done entry at most 3 lines; no struck-through text anywhere in
+STATUS.md (a finished item is deleted; Prospera holds 14 and house-style 3); § Next has no
+line budget — a spec for a coming Round may be long — but an entry ends when it is built
+(rule 1 gains "and the plan is deleted"). (ii) **The check's place: the pre-commit hook, refusing,**
+when STATUS.md is staged — a report is ignored (the template's one-line rule existed and § Done
+reached 665), and a refusal comes when STATUS is being written and the context is there; tested
+as every hook fault. (iii) **Manifests are not split:** they are read by headings already; the
+trimming pass reads each for paragraphs no longer true or only history, and its headings must
+name their content. Also decided: (a)'s recipe sentence — a downloaded thing is committed as
+its recipe unless it is small or its source may vanish (Vocara's 1.27 MB model), then itself,
+listed `large` with its reason.
 
 **Where knowledge lives — before batch (2) (thought through 2026-11-06; nothing done yet;
 three decisions wait on the owner).** Claude Code's auto memory
@@ -956,7 +970,7 @@ and an approval per project — the shared rules stay copied word for word.
    secrets. **Everything the project needs is committed, reduced to what the work uses** (the
    owner's word, 2026-11-06): the size rule holds for every file, not for private material
    alone, and what the work does not need is not kept at all.
-4. **To decide: a `SessionStart` hook** in every project's committed settings, saying only facts
+4. **Decided (2026-11-06, by analysis): a `SessionStart` hook** in every project's committed settings, saying only facts
    when something is off: the branch behind its remote (`git fetch`; quiet offline), auto
    memory files left on this device, and what this device has that never left it — commits not
    pushed on any branch, files uncommitted or untracked, a stash. It answers both holes of
@@ -969,7 +983,9 @@ and an approval per project — the shared rules stay copied word for word.
    before changing it* — every project; and the owner's word of 2026-11-06: **say the better way
    unasked** — a session proposes the structural improvement it sees (the house interface came
    only when the owner asked for it), and checks what the house already has (`LESSONS.md`,
-   `COLLECT.md`) before designing anew. Then the memory files go.
+   `COLLECT.md`) before designing anew; and (2026-11-06) **a point analysis can settle is the
+   session's to settle** — measured, reasoned, decided and said, never handed to the owner as a
+   choice; the owner is asked only what is theirs (taste, direction, facts only they know). Then the memory files go.
 6. **The other device, next time** (now part of *The other device, the next session* in the entry
    above, which leads): pull house-style and every project; open house-style; accept
    the trust dialog; list every `~/.claude/projects/*/memory/` folder there and sort each memory as
