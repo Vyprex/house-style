@@ -195,6 +195,19 @@ printf '%s\n' "$align" | grep -q 'side by side, baselines | body > div.row.fault
 printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span.caps ~ span.caps.signed' && pass "align: a name with its sign off the name beside it" || fail "align: a name with its sign off the name beside it"
 printf '%s\n' "$align" | grep -q '\.fine' && fail "align: passes over the fine rows" || pass "align: passes over the fine rows"
 
+# checks/tokens.mjs on tests/token-faults.html: the two kit tokens its own stylesheet defines again
+# are reported, its own custom property is not; with ?fine nothing is.
+faults_page="file:///$(cd "$here/tests" && pwd -W 2> /dev/null || pwd)/token-faults.html"
+tokens="$(node "$here/checks/tokens.mjs" "$faults_page" 2>&1)"
+tokens_status=$?
+printf '%s\n' "$tokens" | grep -q 'tokens compared, 2 defined again$' && pass "tokens: two tokens defined again" || fail "tokens: two tokens defined again ($(printf '%s' "$tokens" | head -n 1))"
+[ "$tokens_status" = 1 ] && pass "tokens: exits 1 on a fault" || fail "tokens: exits 1 on a fault (exit $tokens_status)"
+printf '%s\n' "$tokens" | grep -q '^  --motion: 240ms cubic-bezier' && pass "tokens: --motion with an easing" || fail "tokens: --motion with an easing"
+printf '%s\n' "$tokens" | grep -q '^  --space-4: 15px' && pass "tokens: --space-4 changed" || fail "tokens: --space-4 changed"
+printf '%s\n' "$tokens" | grep -q 'app-gap' && fail "tokens: passes over the app's own property" || pass "tokens: passes over the app's own property"
+tokens_fine="$(node "$here/checks/tokens.mjs" "$faults_page?fine" 2>&1)"
+[ $? = 0 ] && printf '%s\n' "$tokens_fine" | grep -q 'tokens compared, 0 defined again$' && pass "tokens: kit.css alone, nothing" || fail "tokens: kit.css alone, nothing ($(printf '%s' "$tokens_fine" | head -n 1))"
+
 echo
 [ "$failures" = 0 ] && echo "all checks pass" || echo "$failures checks fail"
 [ "$failures" = 0 ]

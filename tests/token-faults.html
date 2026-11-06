@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Planted token faults</title>
+<!-- tests/tooling.sh runs checks/tokens.mjs on this page: the two tokens the app's own stylesheet
+     defines again (--motion, --space-4) must be reported; with ?fine that stylesheet is left out
+     and nothing must be. Its own class (.app-note) is no token and never reported. -->
+<link rel="stylesheet" href="../kit/web/kit.css">
+<style id="app">
+    :root { --motion: 240ms cubic-bezier(0.2, 0, 0, 1); --space-4: 15px; --app-gap: 10px; }
+    .app-note { margin: var(--app-gap); }
+</style>
+<script>if (location.search === '?fine') document.getElementById('app').textContent = '.app-note { margin: 10px; }';</script>
+<p class="app-note hk-note">An app's page beside the house kit.</p>
