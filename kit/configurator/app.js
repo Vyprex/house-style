@@ -99,9 +99,12 @@ new ResizeObserver(underTop).observe(top);
 
 // --- The side navigation, in INTERFACE.md's order ---------------------------------------------
 
-nav.innerHTML = groups.map(g => `<h2>${esc(g.name)}</h2><ul>${parts.filter(p => p.group === g.id).map(p => p.state === 'built'
-    ? `<li><a href="#${p.id}">${esc(p.name)}</a></li>`
-    : `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>round ${esc(p.round.split(',')[0])}</small></a></li>`).join('')}</ul>`).join('');
+// A part with options says so where the others are only built, so the few worth opening for their
+// options are found among the many.
+nav.innerHTML = groups.map(g => `<h2>${esc(g.name)}</h2><ul>${parts.filter(p => p.group === g.id).map(p => p.state !== 'built'
+    ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>round ${esc(p.round.split(',')[0])}</small></a></li>`
+    : configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
+    : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>`).join('');
 
 // --- A part's page ----------------------------------------------------------------------------
 
@@ -123,9 +126,12 @@ function stageUrl({ part, picked }) {
     return 'web/test/fixture.html?' + q;
 }
 
-function stateLine(part) {
-    if (part.state !== 'built') return `Agreed, not built yet — round ${esc(part.round)}`;
-    return configurable.has(part.id) ? 'Built' : 'Built · not yet configurable: the stage shows the checks\' page as it is';
+/** The part's state in a word beside its heading, the sentence behind it in its tooltip. */
+function stateHtml(part) {
+    const [label, tip] = part.state !== 'built' ? [`Round ${part.round.split(',')[0]}`, `Agreed, not built yet: round ${part.round} builds it`]
+        : configurable.has(part.id) ? ['Options', 'Built, with its options beside: each one changes the stage']
+        : ['Built', 'Not yet configurable: the stage shows its section of the checks\' page as it is'];
+    return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
 }
 
 /** One option: its name, its values (the default marked, the agreed ones dashed), how it is switched on. */
@@ -178,14 +184,23 @@ function controlHtml(o, picked) {
     return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}">${control}${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
 }
 
+/** Over a configurable part's options: how many are off their default, Reset all, Copy link (the address is the state). */
+function changedHtml(part, picked) {
+    const n = (part.options ?? []).filter(o => picked[o.id] !== o.default).length;
+    const none = n ? '' : ' aria-disabled="true" data-tip="Every option is at its default"';
+    return `<div class="kc-changed"><span id="kc-changed">${n ? `${n} changed` : 'Nothing changed'}</span><span aria-hidden="true">·</span>
+        <button class="hk-button quiet" id="kc-reset-all"${none}>Reset all</button><span aria-hidden="true">·</span>
+        <button class="hk-button quiet" id="kc-copy-link">Copy link</button><span class="hk-note" id="kc-link-copied" role="status"></span></div>`;
+}
+
 function sideHtml(part, picked) {
     const options = part.options ?? [];
     const one = configurable.has(part.id) ? controlHtml : optionHtml;
     const byGroup = [...new Set(options.map(o => o.group))].map(g =>
         `<h3>${esc(g)}</h3>${options.filter(o => o.group === g).map(o => one(o, picked)).join('')}`).join('');
     const later = part.state === 'built' ? '' : `Written when round ${esc(part.round)} builds it.`;
-    const legend = configurable.has(part.id) ? '' : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
-    return `<section><h2>Options</h2>${byGroup ? legend + byGroup : `<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
+    const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
+    return `<section><h2>Options</h2>${byGroup ? legend + byGroup :`<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
         <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
         <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>
         ${part.use?.length ? `<section><h2>Using it</h2><ul>${part.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>` : ''}
@@ -196,14 +211,15 @@ function renderPart() {
     const { part, picked } = state;
     shownPart = part;
     const stage = part.state === 'built'
-        ? `<div class="kc-stage-bar"><span id="kc-width"></span><button class="hk-button quiet" id="kc-full">Full width</button></div>
+        ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
+           <button class="hk-button quiet" id="kc-full">Full width</button></div>
            <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
            <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
            <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
         : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
     page.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
-        <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1><span class="kc-state">${stateLine(part)}</span></div>
+        <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -271,19 +287,37 @@ function showMarkup() {
 // --- The stage's width ------------------------------------------------------------------------
 
 const narrowest = 320;
+/** The windows the reviews look at: one click sets the stage as wide as this page gives it in such a window. */
+const reviewWindows = [1100, 1400];
+/** The side's column and its gap, beside the stage from a 1100 window up (kit.html's .kc-layout). */
+const sideColumn = 320 + 24, twoColumns = 1100;
 let watchingWidth = null;
 function wireWidth() {
     const row = page.querySelector('.kc-stage-row'), stage = page.querySelector('.kc-stage'), handle = page.querySelector('.kc-handle');
     const label = document.getElementById('kc-width');
     const room = () => row.clientWidth - handle.offsetWidth;
+    // The stage's room in another window: the page's own room, what the window adds, and the side's
+    // column where one of the two windows has it beside the stage and the other under it.
+    const windowWidth = () => document.documentElement.clientWidth;
+    const roomAt = w => room() + (w - windowWidth()) - ((w >= twoColumns) - (windowWidth() >= twoColumns)) * sideColumn;
+    const presets = [...page.querySelectorAll('[data-window]')];
     const apply = () => {
         const w = state.w ? Math.min(Math.max(state.w, narrowest), room()) : room();
         stage.style.width = w + 'px';
         handle.setAttribute('aria-valuenow', String(w));
         handle.setAttribute('aria-valuemin', String(narrowest));
         handle.setAttribute('aria-valuemax', String(room()));
-        label.textContent = `${w} px wide${state.w ? '' : ' · the full width'}`;
+        const as = reviewWindows.find(x => roomAt(x) === w);
+        label.textContent = `${w} px wide${as ? ` · as in a ${as} window` : ''}${state.w ? '' : ' · the full width'}`;
         full.hidden = w >= room();
+        for (const b of presets) {
+            const at = roomAt(Number(b.dataset.window));
+            const tip = at > room() ? `Wider than the stage's room here (${room()} px): the window is narrower than ${b.dataset.window}`
+                : `The stage as this page gives it in a ${b.dataset.window} px window: ${at} px`;
+            b.dataset.tip = tip;
+            if (at > room()) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+            b.onclick = () => { if (at <= room()) set(at, true); };
+        }
     };
     const full = document.getElementById('kc-full');
     const set = (w, keep) => {
@@ -317,22 +351,36 @@ function wireWidth() {
 
 // --- Going between states ---------------------------------------------------------------------
 
-// An option picked: the address and the stage follow, the side is written again with focus kept on
-// the option's control.
+/** New options picked: the address and the stage follow, the side is written again, `focus` the control focused after. */
+function repick(picked, focus) {
+    state.picked = picked;
+    history.replaceState(null, '', addressOf(state));
+    const side = document.getElementById('kc-side');
+    side.innerHTML = sideHtml(state.part, state.picked);
+    fillIcons(side);
+    side.querySelector(focus)?.focus({ preventScroll: true });
+    stageFrame().src = stageUrl(state);
+}
+
+// An option picked: focus kept on the option's control.
 page.addEventListener('change', e => {
     const row = e.target.closest?.('#kc-side [data-option]');
     if (!row || !configurable.has(state.part.id)) return;
     const o = state.part.options.find(x => x.id === row.dataset.option);
     const v = o.onoff ? e.target.value : e.detail.value;
     const before = state.picked;
-    state.picked = pickedOf(state.part, id => (id === o.id ? v : before[id]));
-    history.replaceState(null, '', addressOf(state));
-    const side = document.getElementById('kc-side');
-    side.innerHTML = sideHtml(state.part, state.picked);
-    fillIcons(side);
-    const again = side.querySelector(`[data-option="${o.id}"]`);
-    again?.querySelector('hk-segmented button[aria-checked="true"], hk-switch button, [data-menu]')?.focus({ preventScroll: true });
-    stageFrame().src = stageUrl(state);
+    repick(pickedOf(state.part, id => (id === o.id ? v : before[id])),
+        `[data-option="${o.id}"] :is(hk-segmented button[aria-checked="true"], hk-switch button, [data-menu])`);
+});
+
+// Reset all puts every option at its default, the stage's width kept; Copy link copies the address.
+page.addEventListener('click', async e => {
+    const b = e.target.closest?.('#kc-reset-all, #kc-copy-link');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (b.id === 'kc-reset-all') { repick(pickedOf(state.part, () => null), '#kc-reset-all'); return; }
+    const said = document.getElementById('kc-link-copied');
+    try { await navigator.clipboard.writeText(location.href); said.textContent = 'Copied'; }
+    catch { said.textContent = 'The browser kept the clipboard closed: copy the address bar'; }
 });
 
 addEventListener('hashchange', () => {

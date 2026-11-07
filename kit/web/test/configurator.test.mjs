@@ -279,4 +279,58 @@ const broken = await p.js(`(() => { const code = document.getElementById('kc-cod
     return cut; })()`);
 ok(broken === 0, `markup: no word of six letters or more is broken across two lines (${broken} broken)`);
 
+// 11. Finding one's way: the parts with options marked in the navigation; the state a word beside
+// the heading; over the options, what is changed, Reset all and Copy link; the reviews' windows one
+// click each, as wide as the stage really is in such a window.
+await opened('#list');
+const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
+ok(marked === '#badge #list #pills #search', `nav: the parts with options, and only they, marked "options" (${marked})`);
+const states = [];
+for (const hash of ['#list', '#scrollbar', '#picker']) {
+    await opened(hash);
+    states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
+}
+ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Round 6 \| .*round 6/.test(states[2]),
+    `heading: the state a word, Options, Built or Round 6, its sentence in the tooltip (${states.join(' ; ')})`);
+
+const line = `JSON.stringify({ said: document.getElementById('kc-changed').textContent, reset: document.getElementById('kc-reset-all').getAttribute('aria-disabled'), hash: location.hash,
+    frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`;
+await opened('#list');
+const clean = JSON.parse(await p.js(line));
+await opened('#list?count=on&gap=24&w=500');
+const two = JSON.parse(await p.js(line));
+await p.click('#kc-reset-all');
+await until(`location.hash === '#list?w=500'`);
+const reset = JSON.parse(await p.js(line));
+ok(clean.said === 'Nothing changed' && clean.reset === 'true' && two.said === '2 changed' && two.reset === null
+    && reset.said === 'Nothing changed' && reset.hash === '#list?w=500' && !/count=on|gap=24/.test(reset.frame)
+    && await p.js(`document.activeElement?.id === 'kc-reset-all'`),
+    `side: the changed line counts what is off its default; Reset all, greyed with none, puts each back, the width kept and the focus on it (${JSON.stringify([clean.said, two.said, reset])})`);
+await p.js(`navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }`);
+await p.click('#kc-copy-link'); await wait(150);
+ok(await p.js(`window.copied === location.href && /#list\\?w=500$/.test(window.copied) && document.getElementById('kc-link-copied').textContent === 'Copied'`),
+    `side: Copy link copies the address, which holds the state (${await p.js(`String(window.copied)`)})`);
+
+await resize(1100);
+await opened('#list');
+const real = await p.js(`Math.round(document.querySelector('.kc-stage').getBoundingClientRect().width)`);
+const wider = await p.js(`document.querySelector('[data-window="1400"]').getAttribute('aria-disabled')`);
+// From a 1000 window, where the side stands under the stage, the same width.
+await resize(1000);
+await opened('#list');
+await p.click('[data-window="1100"]');
+await until(`/w=/.test(location.hash)`);
+const from1000 = await p.js(`location.hash`);
+ok(from1000 === `#list?w=${real}`, `width: from a 1000 window, the side under the stage, "As at 1100" is the same ${real} (${from1000})`);
+await resize(1400);
+await opened('#list');
+await p.click('[data-window="1100"]');
+await until(`/w=/.test(location.hash)`);
+const as1100 = await p.js(`location.hash + ' | ' + Math.round(document.querySelector('.kc-stage').getBoundingClientRect().width) + ' | ' + document.getElementById('kc-width').textContent`);
+await p.click('[data-window="1400"]');
+await until(`!/w=/.test(location.hash)`);
+const as1400 = await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent`);
+ok(as1100 === `#list?w=${real} | ${real} | ${real} px wide · as in a 1100 window` && /^#list \| \d+ px wide · as in a 1400 window · the full width$/.test(as1400) && wider === 'true',
+    `width: "As at 1100" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As at 1400" is the full width; in a 1100 window "As at 1400" greyed (${as1100} ; ${as1400} ; ${wider})`);
+
 await finish();

@@ -120,6 +120,15 @@ const faults = [
     { name: 'clicked link moves', file: 'kit/configurator/app.js', text: 'if (link.top >= n.top && link.bottom <= bottom) return;', with: '', suite: 'configurator', check: 'frame: a link clicked in the navigation' },
     { name: 'full width always offered', file: 'kit/configurator/app.js', text: 'full.hidden = w >= room();', with: '', suite: 'configurator', check: 'frame at 1000, #badge opened' },
     { name: 'markup breaks words', file: 'kit/kit.html', text: 'white-space: pre-wrap; overflow-wrap: anywhere; }', with: 'white-space: pre-wrap; word-break: break-all; }', suite: 'configurator', check: 'markup: no word' },
+    // Finding one's way in the configurator.
+    { name: 'options unmarked', file: 'kit/configurator/app.js', text: 'class="kc-has-options">${esc(p.name)}<small>options</small></a>', with: '>${esc(p.name)}</a>', suite: 'configurator', check: 'nav: the parts with options' },
+    { name: 'state a sentence', file: 'kit/configurator/app.js', text: ": ['Built', 'Not yet configurable", with: ": ['Built · not yet configurable: the stage shows the checks\\' page as it is', 'Not yet configurable", suite: 'configurator', check: 'heading: the state a word' },
+    { name: "search line the list's", file: 'kit/web/options.js', text: "line: 'What each part may vary, the search field',", with: "line: 'The parts every app has, a list of things',", suite: 'catalogue', check: "lines: no part's" },
+    { name: 'every option changed', file: 'kit/configurator/app.js', text: '.filter(o => picked[o.id] !== o.default).length;', with: '.length;', suite: 'configurator', check: 'side: the changed line' },
+    { name: 'reset all drops the width', file: 'kit/configurator/app.js', text: "repick(pickedOf(state.part, () => null), '#kc-reset-all'); return;", with: "location.hash = '#' + state.part.id; return;", suite: 'configurator', check: 'side: the changed line' },
+    { name: 'copy link copies the part', file: 'kit/configurator/app.js', text: 'writeText(location.href)', with: 'writeText(location.hash)', suite: 'configurator', check: 'side: Copy link' },
+    { name: 'preset the window itself', file: 'kit/configurator/app.js', text: 'const roomAt = w => room() + (w - windowWidth())', with: 'const roomAt = w => w + (0 * windowWidth())', suite: 'configurator', check: 'width: "As at 1100"' },
+    { name: 'preset forgets the side', file: 'kit/configurator/app.js', text: ' - ((w >= twoColumns) - (windowWidth() >= twoColumns)) * sideColumn;', with: ';', suite: 'configurator', check: 'width: from a 1000 window' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },
     { name: 'several closes', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: "close(this, 'pick');", suite: 'layers', check: 'facets, several: each pick leaves' },

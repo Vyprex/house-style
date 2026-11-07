@@ -72,8 +72,8 @@ control's buttons not items, setters, six facts into `use`) to build in the kit,
 fail, then on the branch. The owner's look adds, in `INTERFACE.md`: the sort mirrored at a
 line's end (replaces point 3); grey links underlined faintly; a facet menu one inset, 12, to what
 is seen, no tick room in a pick-one menu, tick boxes in Genres (pictures for the owner first).
-**Exact next step, in order:** (1) § Next's *The configurator for its one user*; (2) points 2
-and 4–10 with these three.
+The configurator's four steps built (eighteenth, its 8 faults caught). **Exact next step:**
+points 2 and 4–10 with these three, the facet-menu pictures first.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -136,24 +136,15 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
 under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
 at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background, and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+goes in the background (107 since the configurator), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.
 
-**The configurator for its one user (recommended 2026-11-07, the owner trusting it; small,
-between batches).** Reviewed in the owner's Chrome and headless at 1600–390: sound at desktop
-width, its four faults fixed (35c9f9a); what is left is finding one's way. Only the owner uses
-it, so only what helps that: (1) the navigation marks the parts with options (list, badge, pills,
-search), now alike to the ~22 built ones whose stage is the checks' page as it is; (2) the heading's state a short label
-(*Options*, *Built*, *Round 4*) for the sentence about the checks' page, and the INTERFACE.md
-line right where it is wrong (the search field shows the list's); (3) on a part with options, one
-line over them, *N changed · Reset all · Copy link* (the address holds the state already);
-(4) beside the width's label, the widths the reviews use, one click each (450 and the stage at
-a 1100 window). Each with its check, seen to fail. Weighed and left out: a start page, a filter
-over the 47 links, unbuilt parts hidden (the page is also the record of what is agreed), plainer
-option notes, and narrow windows (at 700 the top bar takes three rows; at 390 the 240 px
-navigation leaves the part 150): the owner's two desktops do not need them.
+**The configurator for its one user: built (2026-11-07),** the four steps in their commit.
+Left out, as weighed: a start page, a filter over the links, unbuilt parts hidden, plainer notes,
+narrow windows. Found: `checks/align.mjs` on `kit.html#scrollbar` 63 off, all in the markup's
+`<pre>`, as before the build (a check's false reading or a real fault: not yet looked at).
 
 **Round 3 — the list's options, by Manhwara screen** (a batch shown as one screen judged
 against the real one). Batch (1), the library, built.

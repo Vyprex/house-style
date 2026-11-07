@@ -168,7 +168,7 @@ export const parts = [
             { id: 'mono', name: 'Monospaced, for code', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['12 · A field'] } },
-    { id: 'search', name: 'The search field', group: 'controls', state: built, line: 'The parts every app has, a list of things',
+    { id: 'search', name: 'The search field', group: 'controls', state: built, line: 'What each part may vary, the search field',
         content: 'Its placeholder, saying what is searched; its width (300 in a list\'s tools); what the app does with the words.',
         fixed: ['Its × empties it and changes nothing else', 'Esc leaves it, the text kept', 'Grey focus'],
         classes: ['hk-search-clear'],

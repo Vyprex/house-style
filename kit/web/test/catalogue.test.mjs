@@ -66,5 +66,11 @@ for (const p of parts) {
     if (c.length) ok(new Set(c).size === c.length, `${p.id}: its classes once each`);
 }
 
+// A part's INTERFACE.md line points to where that part is written: after its heading, never another
+// part's name (the search field once pointed to the list's).
+const names = new Map(parts.map(p => [p.name.toLowerCase(), p.id]));
+const astray = parts.filter(p => { const rest = p.line?.split(', ').slice(1).join(', ').toLowerCase(); return rest && names.has(rest) && names.get(rest) !== p.id; });
+ok(astray.length === 0, `lines: no part's INTERFACE.md line names another part (${astray.map(p => `${p.id} → ${p.line}`).join('; ') || 'none'})`);
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);
