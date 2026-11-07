@@ -12,11 +12,11 @@ and the check was only ever run on the newer device. What fails is set up as `RE
 device*, says, and the owner has said anything needed may be installed; a value that differs from
 the block is asked of the owner. The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
-word. Then this paragraph leaves § Now.
-
-**The newer device, at its next session:** the settings merged here take effect only in a new
-session. See that the status line still shows now it is started as `node ~/.claude/statusline.js`
-(the owner saw it show with the full path); the owner's word on it ends this paragraph.
+word. Also count the calls to Context7's tools in that device's transcripts (`grep -rhoE
+'"name":"mcp__[a-zA-Z0-9_]*context7[a-zA-Z0-9_]*"' --include='*.jsonl' ~/.claude/projects | sort |
+uniq -c`) and give the owner the figure: the newer device's say nothing, the plugin being new
+there, and the owner makes an account for it only if it is really used. Few or none: the session
+proposes taking it out of the block. Then this paragraph leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -54,8 +54,8 @@ behind the WinGet one on `PATH`.
 **Exact next step:** whichever device comes next does its paragraph at the top of § Now. Then the
 kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*).
 
-**Waiting on the owner:** on the newer device, Context7's sign-in through `/mcp` (`README.md`, *A
-new device*) and the status line's showing, above.
+**Waiting on the owner:** whether to make a Context7 account, once the older device's figure is
+in; until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
 
