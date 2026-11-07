@@ -3,7 +3,7 @@
 // error the page throws or logs. Taken from Manhwara's local/checks.
 
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -14,13 +14,18 @@ export const wait = ms => new Promise(r => setTimeout(r, ms));
  * A browser with one page, `width` × `height` CSS px at a device scale of 1. Its scrollbars are
  * hidden unless `scrollbars`: a check that a browser bar takes no room needs them.
  */
-export async function launch({ width = 1600, height = 1000, port = 9300 + Math.floor(Math.random() * 600), scrollbars = false } = {}) {
+export async function launch({ width = 1600, height = 1000, scrollbars = false } = {}) {
+    // Port 0: Chrome takes one the system says is free and writes it in its profile. A port picked
+    // at random here could be another suite's Chrome, run at once, and this one would drive that.
     const profile = mkdtempSync(join(tmpdir(), 'house-chrome-'));
-    const chrome = spawn(chromePath, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+    const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
         `--window-size=${width},${height}`, '--no-first-run', ...(scrollbars ? [] : ['--hide-scrollbars']), 'about:blank'], { stdio: 'ignore' });
     let targets;
     for (let i = 0; i < 75 && !targets; i++) {
-        try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch { await wait(200); }
+        try {
+            const port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0];
+            targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+        } catch { await wait(200); }
     }
     if (!targets) { chrome.kill(); throw new Error('Chrome did not start at ' + chromePath); }
     const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
