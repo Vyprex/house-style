@@ -52,9 +52,10 @@ project's own dependencies set up beyond MacroManager's.
 `kit/web/kit.css`, `kit/web/options.js`, `kit/web/picks.js`, `kit/web/tools/serve.mjs`,
 `kit/web/test/` (`configurator`, `controls`, `layers`, `list`, `fixture.html` changed;
 `faults.mjs` changed since bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new),
-`kit/web/columns.js`, `kit/web/tools/pictures.mjs` (new), `checks/browser.mjs`, `LESSONS.md`.
-Since step 4b: the printed markup's empty line for an absent part gone (`markup` in the recipe),
-a `configurator` check for it and the 39th fault, caught (141 s). No fault left planted. The older
+`kit/web/columns.js`, `kit/web/tools/pictures.mjs` (new), `checks/browser.mjs`, `LESSONS.md`,
+`kit/configurator/app.js`, `kit/kit.html`. Since step 4b: the printed markup's empty line gone;
+the side's notes keep a hyphenated piece of code whole (`codeHtml`, `.kc-whole`, the owner's
+word); a `configurator` check for each, failing first, and faults 39 and 40, caught. The older
 device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
@@ -69,8 +70,7 @@ started by the 2026-11-07 session, harmless, left for the owner to close.
 (`serve.mjs 0`, `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`),
 told what is new, not shown screenshots (`LESSONS.md`, 2026-11-07); build what their feedback
 asks. My look: at 1400 `32 228 158 100 41`, nothing hidden; at 1100 all three hidden, title 342,
-nothing cut. Asked (recommended: fix): the side's notes break `var(--hk-title)` at its hyphen.
-Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
+nothing cut. Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
 device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
 for the newer device.
 
