@@ -62,17 +62,16 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2), step 5: the owner tried it in `kit.html`
-(`#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`)
-and answered (2026-11-07): (a) the opening row is good, but the sub-rows' box has a scrollbar
-and the rows do not, so the last column of the rows and of the sub-rows end in different places
-(at 1400, about 16 px apart in the pictures): make them line up. (b) The hiding order is not
-liked: columns hide while there is room left — the gaps and the title's empty space — that
-should go first. Think out a good concept for narrowing (what gives way, in what order, before
-any column hides; the title's 200 floor in it), and bring it as one plan before building.
-Measure both first (`columns.js`, `kit.css`, `pictures.mjs`). Then step 6. On the older
-device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
-for the newer device.
+**Exact next step:** on the newer device, batch (2), step 5, the owner's answers (2026-11-07) on
+`kit.html#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`.
+Measured (seventh session) and a plan brought, **waiting on the owner's yes**: (a) the rows end
+8 in from the list's edge, the sub-rows 24 (their box's room for its bar), 16 apart: a list whose
+rows open gives its rows the same 24 from the start. (b) Columns hide with room left: the title
+keeps 200 though the samples need 174, the others narrow by `cqi` while the title has room
+empty. In order: the title's room past its longest title (floor `min(200, that)`, by
+`columns.js`); the columns to their floors (`minmax(floor, width)`, no `cqi`: Chrome fills them
+first); the gaps to 12; the title's text to 200; a column hides; the title below 200. Now →
+plan: 1300 one hides → none; 1200 two → one; 1100 three → two. Then build, checks, step 6.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
