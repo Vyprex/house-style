@@ -98,7 +98,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its words in the accent, no ground, underlined under the pointer.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
-9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗.
+9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗. Among
+   grey words (a large result's names and genres) a link is grey, in the accent and underlined
+   under the pointer.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
@@ -259,7 +261,8 @@ the kit and shown on `kit.html` before a project uses it:
 - **A setting row:** the label and value stacked over the control.
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
-- **A list —** *its kind:* on the page, in a box, large results, cards (a card's picture may
+- **A list —** *its kind:* on the page, in a box, large results (a cover and several lines: the
+  title, a grey line of facts, a second column of grey links), cards (a card's picture may
   glow, blurred, behind it), a cover grid (a badge or a sign on a cover's corner); several kinds
   with a view switch of icons at the end of the heading's line, its head row the same over each,
   a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
@@ -285,8 +288,16 @@ the kit and shown on `kit.html` before a project uses it:
   cut would not read). A list whose rows open keeps its last column 24 from its end, the room
   its sub-rows' box keeps for its bar, so both end at one line.
   *Sort:* by the column
-  names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
-  or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).
+  names, by a menu with a direction button, or by the direction button alone; the direction
+  button on the group's outer side, away from what the group stands beside; the group at the end
+  of its line, on whichever line the tools wrap to; beside chips, the menu's button outlined as
+  they are and at their height. *Filters:* chips, or chips each opening a menu of facets — the
+  chip naming its filter, or once set its value, with its own ×, the chips of one width (a value
+  cut short whole in its tooltip); a facet ticked, a count at its end (a count of 0 greyed, saying
+  why), several ticked in columns under a grey line, or one picked and the menu closed; for a set
+  too long to list, a search field at the menu's head over the facets, the picked ones first, as
+  many as the app gives and a grey line for the rest; *Clear filters* greyed while nothing is
+  set.
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
   selection-bar action opening a menu upward or turning into a field. *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
