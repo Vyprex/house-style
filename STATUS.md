@@ -38,17 +38,15 @@ Then this paragraph leaves § Now.
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
-answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is committed and
-pushed (d3cd095, the port fix apart in 282b28b), the owner having looked at the queue and agreed
-it: *Batch (2) — the plan to finish it* in § Next, steps 1–6 done (the concept shrunk, ninth
-session).
+answers to its review built (1d789c5 and the branch). Batch (2), Downloads, built (d3cd095),
+its rebuild reviewed and the answers built (below): *Batch (2) — the plan to finish it* in
+§ Next, steps 1–8 done.
 
 **Build:** on the newer device, 2026-11-07 (twelfth session), with the review's build below:
 every kit suite one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`,
 `configurator`, `list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off,
-`checks/tokens.mjs` 52 tokens 0 again; the faults as 5a and 5b say. `bash tests/tooling.sh` last at 4b (`checks/` and the hooks
-unchanged since). `node tools/check-device.mjs` passes there. No project's own build run on this
-device, and no project's own dependencies set up beyond MacroManager's.
+`checks/tokens.mjs` 52 0 again. `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged
+since); `check-device.mjs` passes; of the projects only Manhwara's `house-kit` built here.
 
 **Done (eleventh and twelfth sessions, 2026-11-07, newer device), committed and pushed:** the
 Downloads review's points built in the kit (what and how in the commit; 29 faults new or moved,
@@ -56,9 +54,12 @@ all caught, 2 at once for memory; two lessons in `LESSONS.md`; point 6 in batch 
 of § Next). Seen by eye: `groups=on&picks=off` and the queue's options at 1400 and 1100 as
 written, but at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines: their grid
 takes no part in the narrowing. Already so at e239a81; not fixed, for batch (4) or the owner.
-**On `../Manhwara-house-kit`, uncommitted:** the 480 dropped (`Library.tsx`), the live chapter's
-words in full ink (no `hk-secondary` on the live one; `.dl-words` 13 px), the *when* cell's
-`hk-figures` back, the two greyed-click guards removed (`Downloads.tsx`). Not yet built.
+**On `house-kit`, pushed:** the kit copied in at 482d1bf (86d32f9); the review's answers
+(71ca31d): the 480 dropped, the *when* cell's `hk-figures`, the greyed-click guards gone, built
+and measured: Updated shown at 870, hidden at 860; the queue's gap 24, Sword Saint cut at 1400
+and 1100; headings x 138, 18/600; `align.mjs` 0 off (Downloads 154 pairs, library 1558). **Not
+met: the live chapter's words still grey**, rgb(168): `hk-secondary` is off the live one, but
+`kit.css` mutes every `.hk-row .hk-figures`, and the kit has no full-ink class (*Waiting*).
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -68,12 +69,13 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** `bash kit/copy-kit.sh ../Manhwara-house-kit/web/house-kit`, commit that
-on `house-kit`, commit the branch edits above, `npm run build` in its `web/`, and measure: Updated shown down to about
-870, the queue's gap 24 with the Sword Saint cut, the headings at 138 in 18 px, the live words
-rgb(242); `align.mjs` on Downloads and the library. Push the branch. Then step 9 of § Next.
+**Exact next step:** the owner's answer on the live words (*Waiting*); built as answered
+(`INTERFACE.md` first, a check seen to fail, copied in again, measured rgb(242)). Then step 9
+of § Next (the method into `LESSONS.md`; the plan leaves).
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
+**Waiting on the owner:** how the kit lets a row's moving figures stand in full ink (asked
+2026-11-07, twelfth session; recommended: a type class `.hk-ink`, which the row's muting skips).
+Whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
