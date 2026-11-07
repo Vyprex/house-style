@@ -38,28 +38,26 @@ Then this paragraph leaves § Now.
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
-answers to its review built (1d789c5 and the branch). Batch (2), Downloads, built (d3cd095),
-its rebuild reviewed and the answers built (below): *Batch (2) — the plan to finish it* in
-§ Next, steps 1–8 done.
+answers to its review built (1d789c5 and the branch). Batch (2), Downloads, done: built
+(d3cd095), rebuilt, reviewed, the answers built in the kit and on the branch, its plan out of
+§ Next (one line there says where everything went).
 
-**Build:** on the newer device, 2026-11-07 (twelfth session), with the review's build below:
-every kit suite one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`,
-`configurator`, `list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off,
-`checks/tokens.mjs` 52 0 again. `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged
-since); `check-device.mjs` passes; of the projects only Manhwara's `house-kit` built here.
+**Build:** on the newer device, 2026-11-07 (thirteenth session), with `.hk-ink`: every kit suite
+one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
+`list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 0
+again. `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged since); `check-device.mjs`
+passes; of the projects only Manhwara's `house-kit` built here.
 
-**Done (eleventh and twelfth sessions, 2026-11-07, newer device), committed and pushed:** the
-Downloads review's points built in the kit (what and how in the commit; 29 faults new or moved,
-all caught, 2 at once for memory; two lessons in `LESSONS.md`; point 6 in batch (4) and round 4
-of § Next). Seen by eye: `groups=on&picks=off` and the queue's options at 1400 and 1100 as
-written, but at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines: their grid
-takes no part in the narrowing. Already so at e239a81; not fixed, for batch (4) or the owner.
-**On `house-kit`, pushed:** the kit copied in at 482d1bf (86d32f9); the review's answers
-(71ca31d): the 480 dropped, the *when* cell's `hk-figures`, the greyed-click guards gone, built
-and measured: Updated shown at 870, hidden at 860; the queue's gap 24, Sword Saint cut at 1400
-and 1100; headings x 138, 18/600; `align.mjs` 0 off (Downloads 154 pairs, library 1558). **Not
-met: the live chapter's words still grey**, rgb(168): `hk-secondary` is off the live one, but
-`kit.css` mutes every `.hk-row .hk-figures`, and the kit has no full-ink class (next step).
+**Done (thirteenth session, 2026-11-07, newer device), committed and pushed:** `.hk-ink` in the
+kit (f66cfcf): full ink over a row's grey figures and over `.hk-secondary`'s grey, the size
+kept; `INTERFACE.md` first, the catalogue's Type, a check in `list-options` seen to fail at
+rgb(168), two faults new and one moved, all caught. **On `house-kit`:** the kit copied in
+(14f0a37), the live chapter's words `hk-secondary hk-figures dl-words hk-ink` (e32287b), read in
+the built app at 1400: rgb(242), 13 px, x 490; the *Waiting* lines rgb(168) at 358 as before.
+Step 9 of the plan: the fault tool's method under *Open* in `LESSONS.md`, *To run* brought to 66
+faults. Still open from the twelfth session: at 1100 (a 450 stage) the sub-rows' *Not read*
+wraps to two lines, their grid taking no part in the narrowing (older than e239a81; for batch
+(4) or the owner).
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -69,11 +67,12 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** build `.hk-ink`, the owner's yes (2026-11-07): a type class, full ink for
-the one line that moves among grey ones, which `.hk-row .hk-figures` skips. `INTERFACE.md`
-first, the catalogue's type `use`, a check in `list-options` seen to fail; copy in again, put
-it on the live `.dl-words`, measure rgb(242), push. Then step 9 of § Next (the method into
-`LESSONS.md`; the plan leaves).
+**Exact next step:** batch (3), the search page (§ Next), begun as batch (2) was: Manhwara's
+search page measured in its running app (its `main` `web/dist`, a measure script beside
+`kit/measure/manhwara-downloads.mjs`), and the concept written in § Next — the large result, the
+facet filter menu, the typed words marked, the sort menu with its direction button, chips with
+counts; what the kit already has for each, the figures, the checks — then shown to the owner
+before anything is built.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -135,184 +134,18 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 **To run:** in `kit/web/test/`, `node theme.test.mjs`, `controls`, `layers`, `catalogue` (no
 browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
 under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
-at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown), so it
-goes in the background. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 66 now, so a whole run
+goes in the background, and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.
 
 **Round 3 — the list's options, by Manhwara screen** (a batch shown as one screen judged
 against the real one). Batch (1), the library, built.
-- **Batch (2) — the plan to finish it (2026-11-07).** Built in the working tree from the concept
-  below. A run of 14 planted faults against the whole `configurator` suite: 12 caught, about 90 s
-  each, 21 minutes with the kit's files unusable meanwhile. Each step ends in something proved.
-  **Where it stands (2026-11-07, second session):** steps 1–4 done (what follows each step says
-  how). `configurator` timed by section: the sweep 35.6 s, section 5 13.3 s, 10 and 11 together
-  17.5 s, the whole 89 s. Sections 10 and 11 are now `list-options.test.mjs` (28 s with the new
-  checks); `configurator` 71 s. The faults: 29, all caught, 28 s each, about 14 minutes in all,
-  the working files usable meanwhile; one fault rerun about a minute with its clean pass. The
-  owner asked why a whole run still takes so long: each fault reruns its whole suite, one at a
-  time, and the list doubled. Done in step 4: the toggle listens in the capture phase (the
-  double flip proven by a real click first); the row-top correction removed (five cases measured
-  with and without it, all alike: a row closed at the page's very end moves down by what the
-  page loses, and nothing can help, for the owner when shown); the group heading without picking
-  has its room (its note was 0 wide); the opened-ground check parks the pointer first (an opened
-  row and a hovered one look alike, for the owner when shown); checks for the real queue's shape,
-  the rows' columns (`alignAudit` reads middles, never columns), the keys, the box's scrollbar
-  and wheel, the outer list's values stopping at the box, the box fading while loading.
-  - **4a. Done (third session): faults at once, measured.** `faults.mjs --at-once <n>`, each run
-    in its own scratch copy. Headless Chrome's debugging port was drawn at random, so runs at
-    once could drive another's browser: `checks/browser.mjs` now takes port 0 and reads it back
-    (`LESSONS.md`). Four at once: `--proof` all as they should be (45 s); the 29 all caught, as
-    one at a time, each 29–36 s, 288 s in all against about 14 minutes; the default is now half
-    the logical cores (the owner's word), 4 here.
-    Passing runs at once sometimes leave processes (1–15) that the tool ends: Chrome's children
-    still closing, likely, not looked into. Then every suite one at a time, all passed: `theme`,
-    `catalogue`, `controls` 10 s, `layers` 19 s, `list` 61 s, `configurator` 72 s, `list-options`
-    28 s; `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 tokens 0 again.
-    The scratch script for step 5's pictures, written in the second session, is gone: write it
-    again from step 5.
-  - **4b. Done (third and fourth sessions): the list narrower than its floors.** Step 5's first
-    pictures (`kit.html#list`, the queue's shape and bar with sub-rows, picks off, closed and
-    opened, 1400 and 1100, Midnight Blue and Amber, beside Manhwara at 1400): at 1400 both read
-    as Manhwara's queue; at 1100 (the stage 450 wide) the title column was 0 (`minmax(0, 1fr)`,
-    the only column with no floor; measured `32 0 140 100 84`), the bar over the cover and the
-    time cut. The owner's answers, both to the recommendation: the title's floor measured on
-    Manhwara's real titles, not guessed; and a project gives its columns an order of importance,
-    the kit hiding the least important while the floors do not fit, the title never hiding and
-    alone going below its floor (not a project's choice), in place of `drop`. The title's floor,
-    measured: **200 px**, the pick (twelve of Manhwara's titles from `web/src/proto/library.ts`
-    and `data.ts`; cover and gap take 50: at 120, 7–10 characters; at 160, 14–15, the generated
-    titles cut where they differ; at 200, 18–21, every title told apart). Built in the working
-    tree: `INTERFACE.md` first (floor 200; *Columns:* the order of importance), then
-    `kit/web/columns.js` (imported by `picks.js`) watching each list's width and rows; an app
-    marks a column that may hide `data-hk-hide="1"`, `"2"`, … and writes the title's track
-    `var(--hk-title)` in `--hk-columns` on the list; while the floors overflow, the next rank
-    hides (`data-hk-hiding`, `--hk-columns-shown`), and only with all hidden does
-    `data-hk-squeezed` let the title below 200. `drop`, `drop-at`, `.hk-drop*`,
-    `--hk-columns-narrow` gone; the catalogue's `hide` is the order. Manhwara's `house-kit` branch
-    still uses `hk-drop-1100`: it moves over when that branch is next worked on. Checks:
-    `list-options` (what hides at seven widths for each order, from the floors alone; rows after
-    the measure), `list` (Updated standing at 652, hiding at 532, the title below its floor at
-    392 only), `configurator` (`w=500`); ten new faults, each caught (*rows written unseen* first
-    missed, then caught with a list of set height). Every suite one at a time passed (`theme`,
-    `catalogue`, `controls` 10 s, `layers` 20 s, `list` 62 s, `configurator` 69 s,
-    `list-options` 31 s); the 38 faults all caught, 461 s at 4 at once; `--proof` as it should
-    be (49 s); `bash tests/tooling.sh` all pass. Faults beyond 4 at once: 6 at once 323 s, 8 at
-    once 348 s against 4's 288 s, each losing one fault to a suite thrown under the load: half
-    the logical cores stays the default. The pictures to show the owner with the 200 are taken
-    by setting the stage's `--hk-columns` title to the width.
-  1. **Look first.** `git status` as *In flight* says; `node kit/web/test/configurator.test.mjs`
-     on the clean tree. Time each section (`console.time` in a scratch copy, the file untouched),
-     and the sweep apart, so the tool's gain below is a measured figure.
-  2. **The fault tool, its own commit, before anything rests on it:** `kit/web/test/faults.mjs`
-     (`copy-kit.sh` leaves `test/` out, so no project takes it). It copies `kit/` and `checks/` to
-     a scratch folder (the suites run from a copy unchanged) and plants there, never in the
-     working files. A clean pass first, which must find nothing. Each fault names its file, a
-     one-line text found exactly once (CRLF: never across lines), the suite, and the check that
-     must fail: another check failing is not *caught*. A run with no closing summary line is
-     *did not run*, never caught or missed. On a timeout it kills the process tree (`taskkill
-     /T /F`), since a suite that throws leaves its server and Chrome running (no suite has a
-     `finally`). One at a time: suites at once time out, and a false failure must not read as
-     caught. Arguments rerun one fault or the faults of one check, so a fixed check does not
-     rerun the list. Proved on: a fault that breaks nothing (missed), one tripping only another
-     check (not caught), a suite that throws (did not run).
-  3. **Shorter runs, by the step 1 figures.** No filter inside the suites: `list`, `layers` and
-     `controls` run on one page whose state carries from section to section, so a section alone
-     does not hold there. Instead split what is costly and independent: `configurator`'s sections
-     10 and 11 into a suite of their own (`list-options.test.mjs`) with `onStage` in a shared
-     helper, the sweep staying where it is. Done only if the figures show a real gain. Fixed
-     waits are left: a separate job, weighed against flakiness.
-  4. **The kit's faults, each check seen to fail first:**
-     - **The toggle may flip twice in Manhwara (expected from its code, not yet seen).** Preact
-       renders in a microtask, which runs between listeners on a real click: an app's `onClick`
-       sets `aria-expanded` to true before the kit's listener on `document` reads it, and the kit
-       turns it back. Prove it with a real click (`p.click`) on a toggle whose own listener sets
-       the attribute in a microtask. The likely fix: the kit's listener in the capture phase.
-       `use` then tells apps to answer `change`, and `kit.html` shows it.
-     - **The row-top correction in `picks.js` was never shown to do anything** (*top not kept*
-       missed: a row 20 off the top held anyway; Chrome anchors on it). Look for a case it fixes:
-       sub-rows drawn after `change` (the correction runs before that render, so it may need a
-       frame later), closing at the page's end (the scroll is clamped, so perhaps nothing can
-       help). A case found gets a check; none found, the code goes, and the owner is told a row
-       closed at the page's very end moves down.
-     - **The check for the opened ground proved nothing** (*opened ground* missed): the pointer
-       still on the row, and hover is the same `--surface-low`. Park the pointer first. Say to
-       the owner that an opened row and a hovered one look alike.
-     - **The real queue's shape is unchecked:** Manhwara's queue has no head row and no search,
-       sort or picking, and shares its grid with *Finished* and *On this PC*, whose rows keep an
-       empty first cell. Check `head=none&picks=off&search=none&sort=none` with both options, and
-       the search field in the head row with sub-rows; `checks/align.mjs` 0 off on each.
-     - **A group's heading without picking** looks squeezed: `.hk-group-head`'s first column is
-       20 px and holds the title when there is no tick box (read in the CSS, not yet seen). See
-       `groups=on&picks=off`; if so, fix and check.
-     - **Unchecked behaviour:** after opening, `hk-scrollbar` shows with a handle (the box started
-       hidden); the wheel moves by rows inside the box and goes on to the page at its end; Enter
-       and Space on the toggle, focus staying on it; the margins 4 and 8 alone; `--hk-head-top`
-       and `--hk-columns-narrow` reset on the box (`drop=on&head-top=on`); `aria-busy` fading a
-       `.hk-row-group`.
-     - **The fault list** in the tool: the 14 already run (bar gap, count room, share length, sign
-       not turned, opened ground, box always shown, box height, box start, line over first, first
-       cell weight, labels not swapped, change not said, change says the old, top not kept), one
-       for each check above, and all caught.
-  5. **By eye, before the commit:** `kit.html#list` with both options, closed, opened and at a
-     narrow width, in two themes, beside `node kit/measure/manhwara-downloads.mjs <Manhwara
-     folder> 1400 <picture>`. The side's new controls and the printed markup looked at too.
-     - **5a. Done (seventh session): the owner's two answers built.** `INTERFACE.md` first (*A
-       list of things*: what gives way, in order; *Columns:* the gap narrowing, the rows' end).
-       (a) A list whose rows open ends its rows and head row 24 in (`kit.css`, `:has(.hk-row-toggle)`):
-       the rows' last column ends on the sub-rows' at every width. (b) `columns.js` measures the
-       longest title (text ranges, every row: a cut title's whole words count) when rows are
-       written and fonts load, and writes on the list `--hk-gap-shown` (the gap in use, which the
-       tick box's, picture's and sub-rows' margins follow through `--hk-gap`) and
-       `--hk-columns-shown`: the title `minmax(its longest, 1fr)` beside the columns as written
-       (`minmax(floor, width)`, `cqi` and the list's `container` gone, `contain: inline-size`
-       kept so a list is never as wide as its floors); else the gap between 12 and the list's
-       own; else the gap 12, the columns at their floors, the title `minmax(min(200, longest),
-       1fr)`; else the next rank hides and all of it starts again; with nothing left, squeezed.
-       Readings (`narrowing.mjs`, now reading every row and the right list), the queue in
-       `kit.html`, before → after: 1400 none → none; 1300 one → one; 1200 two → two; 1100 three
-       → three; 1000 one → none (gap 18.75); 900 two → one (gap 19.66); 800 two → two. The plan
-       expected 1300–1100 to keep one more: it read the first row's title, 124 + the cover's 50 =
-       174; the longest, *Under the Ninth Moon*, is 145 + 50 = 195 (`LESSONS.md`). Checks:
-       `order.mjs` works out the stage each width should be in from the floors, the titles
-       measured by a max-content copy apart from `columns.js`; `list-options` judges 48 widths
-       (two looks, two orders) and that every stage is reached, a list whose rows come late (a
-       one-letter row first, so it must measure again), fonts loaded (titles grown by a style,
-       judged at 560 and wider again), the rows' end, the sub-rows' start with the gap narrowed;
-       `list` six stages on the fixture's library and the tick box's 28 with the gap narrowed;
-       `configurator`'s stage width at 440 (at 500 nothing hides now). 22 faults new or changed,
-       each caught (*cut words measured as shown* first missed: no sample title is longer than
-       200, so only titles grown and measured while cut show it). The whole list (51) not yet
-       run since: started 4 at once in the background, it was stopped by Claude Code for the
-       system's low memory after its clean passes and 4 faults (all caught), with the two kit
-       servers; rerun at `--at-once 2` (eighth session): all 51 caught, 1519 s.
-     - **5b. Done (eighth session): the cover kept in place.** The owner, looking, saw the cover
-       and title move left at some widths: the gap after the toggle's column followed the
-       narrowed gap. `INTERFACE.md` first (never the gap after a tick box or a toggle); `kit.css`:
-       what follows the toggle keeps the written gap, in the rows and the head row, and the
-       sub-rows' box starts at the written gap. A check in `list-options` (24 after the toggle at
-       600); three faults new or changed, with *box start*, all caught, run alone (the owner: the
-       whole run need not be redone for a simple fix). `list-options`, `list`, `configurator`
-       pass; `align.mjs` 0 off on `kit.html`, and on the queue's view 0 in the list (5 in the
-       side's notes, wrapped text). The queue hides as before; at 1000 and 900 the gap 17 and 17.5.
-  6. **Commit and push.** Done (eighth session, d3cd095; the concept below shrunk in the ninth).
-     Nothing is tagged: H2 is step 7 of the rounds.
-  7. **The rebuild, by an agent, as *How the session works* says:** `bash kit/copy-kit.sh
-     ../Manhwara-house-kit/web/house-kit`, committed and pushed on `house-kit`. The agent's brief
-     is those rules and its report's form. It should not be surprised by what is not built yet:
-     the state line beside a heading and its pause and retry (round 4), the icons `up`, `pause`,
-     `play`, `folder` (round 4), the top bar's ring (round 5), Manhwara's prototype `Switcher`
-     (its own). **The one to watch:** a chapter's state beside its 120 bar. Words as long as
-     *Early access: waits for the Asura login* do not fit `.hk-row-bar`'s 76 room, so it writes
-     a gap or arranges them itself; which is right is decided on its report, not assumed.
-  8. **The review:** I re-measure the agent's claims, decide what analysis settles, and write
-     `reviews/downloads-<date>/` for the owner: what is theirs, with the differences kept from
-     the concept's *For the owner when shown*. Waiting on the owner's answers, the kit's fixes
-     and a copy again, as for the library.
-  9. **What is learnt:** the method under *Open* in `LESSONS.md`, for the next collection to lift
-     into *Testing practice* (the shared template is not changed by hand); *To run* above says
-     how the tool is run and its measured figures; this plan leaves.
+- **Batch (2), Downloads, done (2026-11-07):** built (d3cd095), rebuilt on `house-kit`,
+  reviewed (`reviews/downloads-2026-11-07/`), the answers built (482d1bf, `.hk-ink` f66cfcf) and
+  on the branch (71ca31d, e32287b). Its plan left § Next; the fault tool's method is in
+  `LESSONS.md`, how it is run in *To run* above, the steps in the commits.
 - **Batch (2), Downloads — the concept (2026-11-06), built (d3cd095).** What the kit does is in
   `INTERFACE.md` (*A list of things*), the catalogue's `bar` and `sub-rows` with the list's
   `use`, and the checks in `list-options`, `list` and `configurator`. What they do not say:

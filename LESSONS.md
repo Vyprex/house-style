@@ -37,6 +37,24 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-07 — Planted faults kept as a list and run by a tool.** The kit's checks grew past
+  what planting by hand could keep up with (14 faults, then 66), so `kit/web/test/faults.mjs`
+  holds them: each names its file, a one-line text found there exactly once, its replacement,
+  the suite and the check that must fail. It plants in a scratch copy, never in the working
+  files, so they stay usable meanwhile and runs at once cannot meet. A clean pass of each suite
+  comes first and must find nothing. Each fault ends as *caught* (the check it names failed),
+  *not caught* (only others did), *missed*, *did not run* (no closing summary line: thrown or
+  timed out, never counted as caught) or *not planted* (its text not found exactly once). After
+  every run it ends whatever names the scratch folder, since a suite killed on Windows leaves
+  its server and Chrome running. It was proved first on faults whose ending is known
+  (`--proof`). A fix reruns only its own faults by name, not the list (the owner's word: the
+  whole run need not be redone for a simple fix). Measured on the way: a slow suite was timed
+  by section before being split, and only its costly, independent sections went to a suite of
+  their own (`configurator` 89 s to 71 s plus 28 s); a filter inside a suite whose page state
+  carries from section to section would not have held. Runs at once gained up to 4 here (288 s
+  against about 14 minutes) and lost at 6 and 8, each with one suite thrown under the load.
+  The shared rule (*A new test is seen to fail*) says to plant a fault; this says how, once
+  there are many. For the next collection to weigh for *Testing practice*.
 - **2026-11-07 — A part that borrows a token for its value moves when the token's meaning
   does.** The section heading went from 16 to 18 (`--type-heading`, the Downloads review's point
   4). A card's title had taken the same token because Manhwara's cards are 16 too, not because a
