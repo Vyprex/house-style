@@ -48,17 +48,10 @@ one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `con
 again. `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged since); `check-device.mjs`
 passes; of the projects only Manhwara's `house-kit` built here.
 
-**Done (thirteenth session, 2026-11-07, newer device), committed and pushed:** `.hk-ink` in the
-kit (f66cfcf): full ink over a row's grey figures and over `.hk-secondary`'s grey, the size
-kept; `INTERFACE.md` first, the catalogue's Type, a check in `list-options` seen to fail at
-rgb(168), two faults new and one moved, all caught. **On `house-kit`:** the kit copied in
-(14f0a37), the live chapter's words `hk-secondary hk-figures dl-words hk-ink` (e32287b), read in
-the built app at 1400 by `node kit/measure/house-kit-queue-words.mjs ../Manhwara-house-kit`:
-rgb(242), 13 px, x 490; the *Waiting* lines rgb(168) at 358 as before.
-Step 9 of the plan: the fault tool's method under *Open* in `LESSONS.md`, *To run* brought to 66
-faults. Still open from the twelfth session: at 1100 (a 450 stage) the sub-rows' *Not read*
-wraps to two lines, their grid taking no part in the narrowing (older than e239a81; for batch
-(4) or the owner).
+**Done (thirteenth session):** `.hk-ink` in the kit (f66cfcf) and on `house-kit` (e32287b), read
+by `kit/measure/house-kit-queue-words.mjs`. Still open from the twelfth: at 1100 (a 450 stage)
+the sub-rows' *Not read* wraps to two lines, their grid taking no part in the narrowing (older
+than e239a81; for batch (4) or the owner).
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -68,14 +61,15 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** batch (3), the search page (§ Next), begun as batch (2) was: Manhwara's
-search page measured in its running app (its `main` `web/dist`, a measure script beside
-`kit/measure/manhwara-downloads.mjs`), and the concept written in § Next — the large result, the
-facet filter menu, the typed words marked, the sort menu with its direction button, chips with
-counts; what the kit already has for each, the figures, the checks — then shown to the owner
-before anything is built.
+**Done (fourteenth session, 2026-11-07, newer device):** batch (3)'s concept — Manhwara's search
+page measured at 1400 and 1100 by `kit/measure/manhwara-search.mjs` (no page errors), the
+figures and eight points for the owner in § Next — and shown to the owner.
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
+**Exact next step:** the owner's answers to batch (3)'s eight points (§ Next) written into the
+concept, then the build as batch (2)'s was: `INTERFACE.md` first where a point changes it, each
+option in the kit, the catalogue and the configurator, its checks seen to fail.
+
+**Waiting on the owner:** batch (3)'s eight points (§ Next); whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
@@ -168,8 +162,84 @@ against the real one). Batch (1), the library, built.
     ends its rows 24 in, so the rows' last column and the sub-rows' end on one line. And: an
     opened row and a hovered one look alike (`--surface-low` both); a row closed at the page's
     very end moves down by what the page loses, and nothing can help.
-- **Batch (3), the search page:** the large result, the facet filter menu, the typed words
-  marked, the sort menu with a direction button, chips with counts.
+- **Batch (3), the search page — the concept (2026-11-07), shown to the owner, nothing built.**
+  - **Manhwara's search page, measured** in its built app by `node kit/measure/manhwara-search.mjs
+    <Manhwara folder> [width] [query] [picture.png]` (its `main` `web/dist`, `#screen=search&q=the`;
+    the screen `web/src/search/SearchPage.tsx`, its rows `Result` in `SiteSearch.tsx`, the CSS
+    `.search-tools`, `.filter-*`, `.facet*`, `.result*` in `web/src/kit/kit.css`). At 1400: the
+    title 26/650 (*“the”*), its count 24 right in 14 px faint (*199 series*); the tools 16 below,
+    8 apart both ways; the results 14 below them.
+    *The filter buttons:* pills 148 × 34, one width for all so nothing moves when one is set, a
+    line of `--hairline-strong`, muted words, ⌄ 14 at the end; set, `--accent-soft` under accent
+    words, the value in place of the name (*Manhwa*, *Genres · 2*, *50+ chapters*; tooltip *Type:
+    Manhwa*), a round × 22 (icon 13) 7 from the end in the ⌄'s place, clearing that one. *Hide
+    bookmarked* the same pill, pressed on and off; *Clear filters* an accent word button 600, 90
+    wide, hidden (its room kept) while nothing is set.
+    *A filter's menu:* the panel as every menu (6 in, radius 12, `--surface-high`), as wide as its
+    widest facet (Type 180); facets 32 high, 2 apart, radius 8, padding 0 8: a tick room 16 (✓ 14),
+    the name, at the end the count of series picking it would leave (12 px faint, one width);
+    picked, ✓ and accent words; a count of 0 greyed (35 %, no reason). A one-of filter (Status,
+    Type) closes on a pick; the genres, several, stay open, two columns (2 × max-content, 2 6
+    apart) under a grey line (*A series must have every genre picked*). Length and Added end in a
+    slider with its own count; Creator holds a search field over the names it finds.
+    *The sort:* an outlined pill 34 as the filter buttons (Manhwara's reason: its ⌄ reads apart
+    from the direction's), as wide as its longest name (164); its menu 180, 11 items 34 high, the
+    current shaded; then a small icon button 32 (icon 18), ⌄ or ⌃, its tooltip the order and the
+    other (*Highest rated: press for lowest rated*), greyed at *Best match* (30 %, *Best match has
+    one order*); a new sort starts in its first order. The button alone orders a series' chapters
+    (`SeriesPage.tsx`, *Newest first: press for oldest first*; the same `IconButton`, not measured
+    there).
+    *A large result:* 92 high (cover 56 × 78, radius 7, 7 above and below, 8 in), 2 apart, no
+    line, radius 12, hovered `--hairline`; the title 16 px 600, 12 from the cover, accent under the
+    pointer; a facts line 13 px faint, 12 apart (the rating amber 600 with a star 13, bookmarks,
+    chapters, Ongoing, *#10 this week* accent 600); a second column, at most 340 (x 886), 12 px:
+    *By* name *· art by* name, muted, the names full ink 600, each a link to a search by them;
+    under it the type and genres, faint, 10 apart, links (accent, underlined, under the pointer);
+    the end 128, the status picker or *Bookmark* (30 high, round 4's, Manhwara's own in the
+    rebuild). At 1100 the title is cut with …, the second column keeps 340.
+    *The typed words marked:* every place a typed word stands in the title, any case: accent
+    words, no ground, the weight kept, so the title keeps its width. *While a query runs again:*
+    the last results at 50 % — the kit's *The last rows kept, faint*.
+    *Found:* the tools wrap, and the sort's place depends on the width: at 1400 the sort and its
+    button go alone to a second line set left (the spring stays on the first); at 1100 *Hide
+    bookmarked* and *Clear filters* wrap with them and the sort stands at the end.
+  - **What the kit does — the recommendation, each a point for the owner:**
+    1. *Filter buttons are chips:* the kit's chip has the look (pill, line, muted, accent-soft set);
+       with `aria-haspopup` it opens facets, plain it is *Hide bookmarked*. 32 high, the chip's
+       (Manhwara 34). One width for the chips in the tools, set by the list (Manhwara 148), a value
+       cut with … whole in the tooltip.
+    2. *Facets* are `hk-menu` items that tick (`menuitemcheckbox`, ✓ in a 16 room), 34 high as
+       every menu item (Manhwara 32), the count at the end — round 4's *a count at an item's end*,
+       brought into this batch; a count of 0 greyed with the app's reason in `data-tip`, as every
+       greyed thing; columns by a custom property; the grey line `.hk-menu-head`. The slider and
+       the creator field in a menu stay Manhwara's arrangement of kit parts (a gap if they need CSS).
+    3. *Clear filters* greyed while nothing is set, saying so, not hidden (*greyed, never
+       hidden*); a quiet button at the chips' height (it is 40 now; the Downloads review met the
+       same, round 4's small button).
+    4. *The sort with a direction button:* the menu's button outlined as the chips when the button
+       follows it (`opens-here` and `sorted` are one ⌄); the direction an `hk-icon-button.small`
+       showing `sorted` / `sorted-reverse` as `hk-sort-sign` does, its tooltip from the item's two
+       orders' words (`data-orders`), greyed on an item with one order, saying `sort` as the menu
+       does; picking the current item again still turns it round (the menu's fixed rule). *The
+       direction button alone* is that button with no menu.
+    5. *The sort at the end of its line, on whichever line:* the sort group pushed to the end by
+       its own margin, not a spring, so it never sets left on a line of its own.
+    6. *Large results* as a list kind: rows 92 with the cover 56 × 78; the line between rows kept
+       (every list's; Manhwara none, 2 apart); the facts `.hk-secondary` (13, muted: faint is for
+       what is read last, these are read); the second column `.hk-note` with grey links — new: a
+       link in grey words, accent and underlined under the pointer; the title 16, a step the scale
+       (11 12 13 14 18 26) lacks: one new step for it, or 18. The rating's amber is Manhwara's own.
+       The kit keeps its own top: the count 18 muted, the tools 12 below the title, the rows 16
+       below the tools.
+    7. *The typed words marked:* `mark` in a row's title, accent, no ground, the weight kept; and
+       a function in the kit splitting a title by the typed words, so no project writes its own
+       (Novara and Prospera search too).
+    8. *Chips with a count:* no Manhwara screen has them (the audit's came from the library's
+       status filter, now pills with a count, batch (1)): built as the pills' `.hk-count`, its room
+       kept, nothing to measure; or left until a project wants them.
+  - **Then:** each option built, in the catalogue and the configurator, its figures held in
+    `list-options` and `controls`, each check seen to fail (`faults.mjs`), the tools line read at
+    1400 and 1100; the search screen rebuilt on `house-kit`; its review as Downloads'.
 - **Batch (4), from the other projects:** a switch in a row, the row faint while off (S P),
   reorder by a handle or ↑ / ↓ (S P Vc), the pick menu on the head row's tick box (N). From the
   Downloads review (point 6): a row faint while its thing is unavailable (Manhwara's *No folder*:
