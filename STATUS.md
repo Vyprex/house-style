@@ -31,6 +31,9 @@ owner how many of the web lookups were for a library's or framework's documentat
 the commits or `LESSONS.md` show it, what an outdated API cost. And run `node tools/sessions.mjs`
 (and with `40000`) on the projects' sessions there: if the replay differs from house-style's
 (`LESSONS.md`, 2026-11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
+The owner's question (2026-11-07): `context.mjs` speaks only with an owner's message, so should a
+hook after each tool (`PostToolUse`) tell a turn its size too? From the same transcripts, count
+the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against.
 Then this paragraph leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
@@ -62,16 +65,14 @@ outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Batch (2), what is left:** step 5's rest and step 6, by § Next (*Batch (2) — the plan to
-finish it*; step 4b holds the readings so far and the owner's answers). The pictures' scripts
-were in a session's scratch folder and are gone: written again, into `kit/web/tools/`.
-
 **Exact next step:** on the newer device, a fresh session: (1) carry the handover into the nine
 projects — in each, `.claude/settings.json` and `.claude/hooks/context.mjs` from
 `templates/claude/`, and rules 10 and 11 of `templates/CLAUDE.md` into its `CLAUDE.md`; one commit
 and push each; `bash check-shared.sh` all nine in sync. (2) Then batch (2): step 5's rest —
 pictures of `kit.html#list` in the queue's shape at 1100 (the title should keep 200, the bar no
-longer over the cover) and the printed markup (behind *Markup*) — then step 6. On the older
+longer over the cover) and the printed markup (behind *Markup*), the pictures' scripts (lost
+with a scratch folder) written again into `kit/web/tools/` — then step 6 (§ Next, *Batch (2) —
+the plan to finish it*; step 4b holds the readings and the owner's answers). On the older
 device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
 for the newer device.
 
