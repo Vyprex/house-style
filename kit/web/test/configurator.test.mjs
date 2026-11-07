@@ -18,7 +18,8 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 480 } };
+const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 480 },
+    marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
     await resize(width);

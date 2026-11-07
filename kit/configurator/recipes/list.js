@@ -4,11 +4,24 @@
 // them again for another view, deletes what the bar confirms, loads. The kit's own behaviour
 // (picking, the bar, the menus, the scrollbar) is the kit's, wired by nothing here.
 
-import { library, statusNames, statuses, swatches, ago, coverOf, fillIcons, esc } from '../common.js';
+import { library, statusNames, statuses, swatches, ago, coverOf, fillIcons, esc, creators, genres, types } from '../common.js';
+import { markWords } from '../../web/controls.js';
 
-const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid' };
+const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid', large: 'hk-large' };
 const isRows = kind => kind === 'page' || kind === 'box';
 const sortNames = { title: 'Title', chapter: 'Read', status: 'Status', updated: 'Updated' };
+/** Each sort's two orders, its own first, for the direction button; Status has one, the statuses' own order. */
+const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', updated: 'Newest first|Oldest first' };
+/** The filters that open facets: one of them, or several in columns under a grey line, or names found by a field. */
+const facetFilters = [
+    { id: 'f-status', label: 'Status', facets: 'one', values: statuses.map(s => [s, statusNames[s]]), test: (s, v) => v.includes(s.status) },
+    { id: 'f-type', label: 'Type', facets: 'one', values: types.map(t => [t.toLowerCase(), t]), test: (s, v) => v.includes(s.type.toLowerCase()) },
+    { id: 'f-genres', label: 'Genres', facets: 'several', values: genres.map(g => [g.toLowerCase(), g]), head: 'A series must have every genre picked',
+        test: (s, v) => v.every(g => s.genres.some(x => x.toLowerCase() === g)) },
+    { id: 'f-creator', label: 'Creator', facets: 'one', field: 'Find an author or artist', test: (s, v) => v.includes(s.author) || v.includes(s.artist) },
+];
+/** How many names the Creator filter's field shows at most, most series first. */
+const namesShown = 8;
 const firstOf = v => (v === 'updated' || v === 'chapter' ? 'descending' : 'ascending');
 const groupsOf = [['today', 'Today', s => s.hoursAgo < 24], ['yesterday', 'Yesterday', s => s.hoursAgo >= 24 && s.hoursAgo < 48], ['earlier', 'Earlier', s => s.hoursAgo >= 48]];
 
@@ -18,8 +31,20 @@ const searchField = pill => `<label class="hk-search${pill ? ' hk-pill' : ''}"><
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button>`;
 /** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
 const sortsByMenu = (o, kind) => o.sort === 'menu' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
-/** Where it stands: at the head row's end over cards and covers, else over the list, after the tools. */
+/** Where it stands: at the head row's end over cards, covers and large results, else over the list, at the tools' end. */
 const menuInHead = (o, kind) => !isRows(kind) && o.head !== 'none';
+/**
+ * The sort group at the end of the tools' line, on whichever line they wrap to: the menu's button
+ * alone, the button and the direction button after it (the button's ⌄ then only opens the menu), or
+ * the direction button alone, ordering by when a series updated.
+ */
+function sortGroup(o, kind) {
+    if (o.sort === 'menu-direction') return `<span class="hk-sort-group"><button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button><hk-sort-direction menu="list-sort"></hk-sort-direction></span>`;
+    if (o.sort === 'direction') return '<span class="hk-sort-group"><hk-sort-direction order="descending" first="descending" orders="Newest first|Oldest first"></hk-sort-direction></span>';
+    return sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-sort-group">${sortButton()}</span>` : '';
+}
+/** Whether the sort menu is written: wherever its button stands, and where a view switch may need it. */
+const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || o.sort === 'menu-direction' || (o.views === 'on' && o.sort === 'names');
 
 /**
  * The list's columns, as custom properties on it: the tick box, the title, Read, Status, Updated.
@@ -31,6 +56,8 @@ const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'm
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
+    // Large results: the title and its facts, the names and genres at most 340, the status at the end.
+    if (kind === 'large') return `--hk-columns: ${tick}minmax(0, 1fr) minmax(0, 340px) ${status}`;
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
     const lead = tick + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
     const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}`];
@@ -79,6 +106,15 @@ function itemOf(s, o, kind, print) {
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end">${statusOf(s)}</span></div>`;
+    if (kind === 'large') {
+        const link = (filter, value, words) => `<a class="hk-link grey" href="#" data-filter="${filter}" data-value="${esc(value)}">${esc(words)}</a>`;
+        const facts = `<span class="hk-secondary hk-facts"><span>Rated ${s.rating}</span><span>${s.total} chapters</span><span>Updated ${ago(s.hoursAgo)}</span></span>`;
+        const by = `By ${link('f-creator', s.author, s.author)}${s.artist !== s.author ? ` · art by ${link('f-creator', s.artist, s.artist)}` : ''}`;
+        const tags = [link('f-type', s.type.toLowerCase(), s.type), ...s.genres.map(g => link('f-genres', g.toLowerCase(), g))].join('');
+        return `<div class="hk-row" ${key}>${tick}
+        ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${facts}</span>`)}
+        <span class="hk-large-more hk-note"><span>${by}</span><span class="hk-tags">${tags}</span></span><span class="hk-end">${statusOf(s)}</span></div>`;
+    }
     if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
         ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
@@ -110,7 +146,8 @@ function headOf(o, kind) {
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
-    const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
+    // Over large results the menu's button stands in the last column, past the names and genres'.
+    const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? (kind === 'large' ? '<span></span>' : '') + sortButton() : '';
     return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}</div>`;
 }
 
@@ -118,10 +155,15 @@ function topOf(o, kind) {
     const count = o.count === 'on' ? '<span class="hk-list-count"></span>' : '';
     const pills = o.filters === 'pills' ? `<hk-segmented class="hk-apart" value="all" aria-label="Show"><button data-value="all">All<span class="hk-count"></span></button>${statuses.map(s =>
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
+    const clearAll = '<button class="hk-button quiet" data-clear-filters>Clear filters</button>';
     const chips = o.filters === 'chips' ? `<hk-chips aria-label="Show">${statuses.map(s => `<button data-value="${s}">${statusNames[s]}</button>`).join('')}</hk-chips>
-        <button class="hk-button quiet" data-clear-filters>Clear filters</button>` : '';
-    const menu = sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-spring"></span>${sortButton()}` : '';
-    const tools = o.search === 'top' || chips || menu ? `<div class="hk-list-tools">${o.search === 'top' ? searchField(false) : ''}${chips}${menu}</div>` : '';
+        ${clearAll}` : '';
+    // Chips opening facets, all of one width, and a lone chip among them taking it too.
+    const facets = o.filters === 'facets' ? `${facetFilters.map(f => `<hk-filter menu="${f.id}" label="${f.label}"></hk-filter>`).join('')}
+        <hk-chips class="hk-filter-width" aria-label="Show"><button data-value="new">New chapters</button></hk-chips>${clearAll}` : '';
+    const sort = sortGroup(o, kind);
+    const tools = o.search === 'top' || chips || facets || sort
+        ? `<div class="hk-list-tools"${facets ? ' style="--hk-filter-width: 148px"' : ''}>${o.search === 'top' ? searchField(false) : ''}${chips}${facets}${sort}</div>` : '';
     const views = o.views === 'on' ? `<hk-segmented class="hk-icons hk-end" value="${isRows(kind) ? 'rows' : kind}" aria-label="View">
         <button data-value="rows" aria-label="As rows"><svg class="hk-icon" data-icon="view-rows"></svg></button>
         <button data-value="cards" aria-label="As cards"><svg class="hk-icon" data-icon="view-cards"></svg></button>
@@ -151,12 +193,17 @@ ${list}
     <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
     <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>` : '';
-    const menu = sortsByMenu(o, kind) || (o.views === 'on' && o.sort === 'names') ? `
+    const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
-    ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''}>${n}</button>`).join('')}</hk-menu>` : '';
+    ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
+    // Each filter's facets, their counts written by the app as the other filters change.
+    const facetMenus = o.filters === 'facets' ? facetFilters.map(f => `
+<hk-menu id="${f.id}" label="${f.label}" facets="${f.facets}" style="--hk-count-digits: 2">${f.field
+        ? `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${f.field}" aria-label="${f.field}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label><div class="hk-menu-list"></div>`
+        : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets === 'several' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets === 'several' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
-    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}`;
+    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}${facetMenus}`;
 }
 
 function setup(root, o, { demo, said }) {
@@ -164,28 +211,67 @@ function setup(root, o, { demo, said }) {
     let kind = o.kind;
     let sortBy = { value: 'updated', order: 'descending' };
     const list = root.querySelector('#list');
-    const search = () => root.querySelector('.hk-search input');
+    // The list's own search field: a filter's menu may hold one too.
+    const search = () => root.querySelector('.hk-search:not(hk-menu .hk-search) input');
     const pills = root.querySelector('.hk-list-top hk-segmented.hk-apart');
-    const chips = root.querySelector('.hk-list-top hk-chips');
+    const chips = root.querySelector('.hk-list-top hk-chips:not(.hk-filter-width)');
+    // Chips opening facets: each filter's menu, and the lone chip among them (only the series with new chapters).
+    const facetMenus = facetFilters.map(f => ({ ...f, menu: root.querySelector('#' + f.id) })).filter(f => f.menu);
+    const freshOnly = root.querySelector('.hk-list-tools hk-chips.hk-filter-width');
+    const creator = facetMenus.find(f => f.field);
     const menu = root.querySelector('#list-sort');
     const key = o.picks === 'on' ? 'pick' : 'id';
     const sorts = { updated: (a, b) => a.hoursAgo - b.hoursAgo, title: (a, b) => a.title.localeCompare(b.title), chapter: (a, b) => b.read - a.read,
         status: (a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.title.localeCompare(b.title) };
+    const words = () => (search()?.value ?? '').trim().toLowerCase();
+    /** Whether a series passes the facets picked, one filter's taken as `instead` where it is `skip`: what picking there would leave. */
+    const facetsPass = (s, skip, instead) => facetMenus.every(f => { const v = f === skip ? instead : f.menu.values; return !v.length || f.test(s, v); })
+        && !(freshOnly?.value?.length && !s.fresh);
+    /** A facet's count, the series picking it would leave; 0, it is greyed, saying why. */
+    const countOf = (f, v, matching) => series.filter(s => matching.has(s.id) && facetsPass(s, f, f.facets === 'several' ? [...new Set([...f.menu.values, v])] : [v])).length;
+    function countFacets(f, matching) {
+        for (const b of f.menu.querySelectorAll('button[data-value]')) {
+            const n = countOf(f, b.dataset.value, matching), picked = f.menu.values.includes(b.dataset.value);
+            b.querySelector('.hk-count').textContent = n;
+            if (n || picked) { b.removeAttribute('aria-disabled'); delete b.dataset.tip; }
+            else { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = 'Picked, it would leave no series'; }
+        }
+    }
+    // The Creator filter, as an app writes it from what is typed: the picked name first, then at most
+    // eight found, most series first, and a grey line for the rest; a grey line before two letters
+    // are typed and when nothing is found.
+    function findCreators() {
+        if (!creator) return;
+        const field = creator.menu.querySelector('input'), typed = field.value.trim().toLowerCase(), picked = creator.menu.values;
+        const matching = new Set(series.filter(s => s.title.toLowerCase().includes(words())).map(s => s.id));
+        const facet = n => `<button data-value="${esc(n)}">${esc(n)}<span class="hk-count"></span></button>`;
+        const hits = typed.length < 2 ? [] : creators.filter(n => n.toLowerCase().includes(typed) && !picked.includes(n))
+            .map(n => [n, countOf(creator, n, matching)]).sort((a, b) => b[1] - a[1]).map(([n]) => n);
+        creator.menu.querySelector('.hk-menu-list').innerHTML = picked.map(facet).join('')
+            + (typed.length < 2 ? `<p class="hk-menu-head">Type two letters of a name: the library has ${creators.length} authors and artists</p>`
+                : !hits.length ? '<p class="hk-menu-head">No author or artist is called that</p>'
+                : hits.slice(0, namesShown).map(facet).join('') + (hits.length > namesShown ? `<p class="hk-menu-head">${hits.length - namesShown} more; type more of the name</p>` : ''));
+        countFacets(creator, matching);
+    }
 
     // Searches, filters and sorts: each row is moved into its order and hidden or shown, never written again.
     function show() {
-        const words = (search()?.value ?? '').trim().toLowerCase();
+        const typed = words();
         const wanted = pills ? [pills.value] : chips?.value?.length ? chips.value : ['all'];
-        const passes = s => wanted.includes('all') || wanted.includes(s.status);
+        const passes = s => (wanted.includes('all') || wanted.includes(s.status)) && facetsPass(s);
         const turned = sortBy.order === firstOf(sortBy.value) ? 1 : -1;
-        const matching = new Set(series.filter(s => s.title.toLowerCase().includes(words)).map(s => s.id));
+        const matching = new Set(series.filter(s => s.title.toLowerCase().includes(typed)).map(s => s.id));
         let shown = 0;
         for (const s of [...series].sort((a, b) => turned * sorts[sortBy.value](a, b))) {
             const found = list.querySelector(`[data-${key}="${s.id}"]`), item = found.closest('.hk-row-group') ?? found;
             item.parentElement.append(item);
             item.hidden = !(matching.has(s.id) && passes(s));
             if (!item.hidden) shown++;
+            // The typed words marked in the title, by the kit's markWords.
+            if (o.marked === 'on') item.querySelector('.hk-row-text > :first-child, .hk-cover-title').innerHTML = markWords(s.title, typed);
         }
+        for (const f of facetMenus) if (!f.field) countFacets(f, matching);
+        findCreators();
         if (pills) for (const b of pills.querySelectorAll('button[data-value]')) {
             const v = b.dataset.value;
             b.querySelector('.hk-count').textContent = series.filter(s => matching.has(s.id) && (v === 'all' || s.status === v)).length;
@@ -198,7 +284,7 @@ function setup(root, o, { demo, said }) {
         if (count) count.textContent = String(shown);
         list.querySelector('.hk-empty').hidden = shown > 0;
         for (const c of root.querySelectorAll('[data-clear-filters]')) {
-            const nothing = !words && !(chips?.value?.length) && (!pills || pills.value === 'all');
+            const nothing = !typed && !(chips?.value?.length) && (!pills || pills.value === 'all') && facetMenus.every(f => !f.menu.values.length) && !freshOnly?.value?.length;
             if (c.closest('.hk-empty')) continue;
             c.setAttribute('aria-disabled', String(nothing));
             if (nothing) c.dataset.tip = 'No filter is on'; else delete c.dataset.tip;
@@ -228,6 +314,8 @@ function setup(root, o, { demo, said }) {
         if (search()) search().value = '';
         if (pills) pills.value = 'all';
         if (chips) chips.value = [];
+        for (const f of facetMenus) f.menu.values = [];
+        if (freshOnly) freshOnly.value = [];
         show();
     };
     function wireHead() {
@@ -238,6 +326,24 @@ function setup(root, o, { demo, said }) {
     menu?.addEventListener('sort', sorted);
     pills?.addEventListener('change', show);
     chips?.addEventListener('change', show);
+    freshOnly?.addEventListener('change', show);
+    for (const f of facetMenus) f.menu.addEventListener('change', () => {
+        if (f.field) f.menu.querySelector('input').value = '';
+        show();
+    });
+    creator?.menu.querySelector('input').addEventListener('input', findCreators);
+    // A large result's names, type and genres: each sets its filter, where the list has it.
+    root.addEventListener('click', e => {
+        const a = e.target.closest('a[data-filter]');
+        if (!a) return;
+        e.preventDefault();
+        const f = facetMenus.find(x => x.id === a.dataset.filter);
+        if (!f) { said.textContent = `Searched for: ${a.textContent}`; return; }
+        f.menu.values = f.facets === 'several' ? [...new Set([...f.menu.values, a.dataset.value])] : [a.dataset.value];
+        show();
+    });
+    // The direction button alone: the rows by when they updated, in the order it says.
+    root.querySelector('.hk-list-tools hk-sort-direction:not([menu])')?.addEventListener('sort', e => { sortBy = { value: 'updated', order: e.detail.order }; show(); });
     root.querySelector('.hk-list-top .hk-search input')?.addEventListener('input', show);
     root.addEventListener('click', e => { if (e.target.closest('[data-clear-filters]:not([aria-disabled="true"])')) clear(); });
     // A row that opens its series: the app goes to the series' page; here it says so.

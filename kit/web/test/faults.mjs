@@ -134,6 +134,19 @@ const faults = [
     { name: 'down stays in the field', file: lay, text: "if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }", with: 'if (this.field && e.target === this.field) return;', suite: 'layers', check: 'facets with a field: ↓ leaves' },
     { name: "the field's change leaks", file: lay, text: "if (this.facets) this.addEventListener('change', e => { if (e.target !== this) e.stopImmediatePropagation(); });", with: '', suite: 'layers', check: 'facets with a field: ↓ leaves' },
     { name: 'up stays on the facets', file: lay, text: "if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }", with: '', suite: 'layers', check: 'facets with a field: ↑' },
+    // The search page: large results, the typed words marked, the sort group and its direction button.
+    // A row with a picture is as tall as what it holds (the cover and 7 above and below), not its --hk-row-height.
+    { name: 'large rows short', file: css, text: '.hk-large .hk-row-main { gap: 12px; padding-block: 7px; }', with: '.hk-large .hk-row-main { gap: 12px; padding-block: 4px; }', suite: lo, check: 'large results: rows 92' },
+    { name: 'large cover small', file: css, text: '.hk-large .hk-picture { width: 56px; height: 78px; border-radius: 7px; }', with: '', suite: lo, check: 'large results: rows 92' },
+    { name: 'marks by case', file: 'kit/web/controls.js', text: 'for (const w of words) for (let i = low.indexOf(w); i >= 0; i = low.indexOf(w, i + 1))', with: 'for (const w of words) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1))', suite: lo, check: 'marked: every place' },
+    { name: 'marks bold', file: css, text: '.hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: inherit; }', with: '.hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: 800; }', suite: lo, check: 'marked: the title keeps its width' },
+    { name: 'group by the spring', file: css, text: '.hk-sort-group { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; }', with: '.hk-sort-group { display: inline-flex; align-items: center; gap: var(--space-2); }', suite: lo, check: 'sort group: at the end of its line' },
+    { name: 'start not reversed', file: css, text: '.hk-sort-group.hk-start { flex-direction: row-reverse;', with: '.hk-sort-group.hk-start { flex-direction: row;', suite: lo, check: 'sort group: .hk-start' },
+    { name: 'outlined alone too', file: css, text: '.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu:has(+ hk-sort-direction) {', with: '.hk-sort-group > .hk-sort-menu {', suite: lo, check: 'sort group: the menu\'s button outlined' },
+    { name: 'direction tooltip bare', file: lay, text: "this.button.setAttribute('aria-label', `${now}: press for ${lower(other)}`);", with: "this.button.setAttribute('aria-label', 'Sort direction');", suite: lo, check: 'direction button: its tooltip' },
+    { name: 'one order turns', file: lay, text: "const oneOrder = item => item.dataset.orders !== undefined && item.dataset.orders.split('|').filter(Boolean).length < 2;", with: 'const oneOrder = item => false;', suite: lo, check: 'direction button: greyed on an item with one order' },
+    { name: 'direction alone silent', file: lay, text: "this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));", with: '', suite: lo, check: 'direction button alone' },
+    { name: 'clear never greyed', file: recipe, text: "c.setAttribute('aria-disabled', String(nothing));", with: "c.setAttribute('aria-disabled', 'false');", suite: lo, check: 'facets: Clear filters greyed' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */

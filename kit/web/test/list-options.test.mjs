@@ -347,4 +347,104 @@ ok(groupHead.cell > 100 && groupHead.note > 0 && Math.ceil(groupHead.note) >= gr
 const groupAudit = await p.js(alignAudit);
 ok(groupAudit.off.length === 0, `group heading without picking: ${groupAudit.compared} pairs aligned${groupAudit.off.length ? '\n' + report(groupAudit.off) : ''}`);
 
+// 3. From Manhwara's search page (round 3's batch 3). Large results: rows 92, the cover 56 × 78, the
+// title 16 in 600, the facts 12 apart; the second column at most 340 and in one place on every row.
+const searchPage = 'kind=large&filters=facets&sort=menu-direction&picks=off';
+await onStage(searchPage);
+const large = JSON.parse(await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')], r = rows[0], pic = r.querySelector('.hk-picture').getBoundingClientRect(), t = getComputedStyle(r.querySelector('.hk-row-text > :first-child'));
+    const facts = [...r.querySelectorAll('.hk-facts > span')].map(e => e.getBoundingClientRect()), more = rows.map(x => x.querySelector('.hk-large-more').getBoundingClientRect());
+    return { height: r.getBoundingClientRect().height - parseFloat(getComputedStyle(r).borderTopWidth), cover: [pic.width, pic.height], title: t.fontSize + '/' + t.fontWeight, gap: facts[1].left - facts[0].right,
+        moreLefts: new Set(more.map(m => Math.round(m.left))).size, moreWidth: Math.max(...more.map(m => m.width)) }; })())`));
+ok(large.height === 92 && large.cover.join() === '56,78' && large.title === '16px/600' && Math.abs(large.gap - 12) < 0.5,
+    `large results: rows 92, the cover 56 × 78, the title 16 in 600, the facts 12 apart (${JSON.stringify(large)})`);
+ok(large.moreLefts === 1 && large.moreWidth <= 340.5, `large results: the names and genres in one column on every row, at most 340 (${JSON.stringify(large)})`);
+const searchAudit = await p.js(alignAudit);
+ok(searchAudit.off.length === 0, `large results with facets and the sort group: ${searchAudit.compared} pairs aligned${searchAudit.off.length ? '\n' + report(searchAudit.off) : ''}`);
+// A name, a type or a genre in a result sets its filter.
+await p.click('#stage .hk-large-more a[data-filter="f-creator"]'); await wait(200);
+const byLink = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-creator"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-creator"]').hasAttribute('set'),
+    shown: [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden).length })`));
+ok(byLink.set && byLink.chip === 'Blue Lantern' && byLink.shown > 0 && byLink.shown < 24, `large results: a name's link sets the Creator filter (${JSON.stringify(byLink)})`);
+
+// The typed words marked: every place a word stands, any case; the title keeps its width, the
+// marks in the accent on no ground.
+const marks = await p.js(`(async () => (await import('/web/controls.js')).markWords('The Other <Theme>', 'the r'))()`);
+ok(marks === '<mark>The</mark> O<mark>ther</mark> &lt;<mark>The</mark>me&gt;',
+    `marked: every place a typed word stands, in any case, the rest escaped (${marks})`);
+await onStage('kind=large&marked=on&picks=off');
+const titleOf = `[...document.querySelectorAll('#stage .hk-large .hk-row-text > :first-child')].find(e => e.textContent === 'Under the Ninth Moon')`;
+const plainWidth = await p.js(`${titleOf}.getBoundingClientRect().width`);
+await p.js(`(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'THE'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(200);
+const marked = JSON.parse(await p.js(`JSON.stringify((() => { const t = ${titleOf}, m = t.querySelector('mark'), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
+    const accent = getComputedStyle(probe).color; probe.remove();
+    return { html: t.innerHTML, width: t.getBoundingClientRect().width, accent: getComputedStyle(m).color === accent, ground: getComputedStyle(m).backgroundColor, weight: getComputedStyle(m).fontWeight }; })())`));
+ok(Math.abs(marked.width - plainWidth) < 0.5 && marked.accent && marked.ground === 'rgba(0, 0, 0, 0)' && marked.weight === '600' && marked.html === 'Under <mark>the</mark> Ninth Moon',
+    `marked: the title keeps its width (${plainWidth} → ${marked.width}), the marks in the accent on no ground (${JSON.stringify(marked)})`);
+
+// The sort group: at the end of its line at 1400, on the second line and at its end at 1100, the
+// direction button last; with .hk-start at the line's start, the direction button first.
+const groupAt = `JSON.stringify((() => { const tools = document.querySelector('#stage .hk-list-tools'), g = tools.querySelector('.hk-sort-group'), r = e => e.getBoundingClientRect(), first = tools.firstElementChild;
+    return { end: r(tools).right - r(g).right, start: r(g).left - r(tools).left, line: Math.round((r(g).top + r(g).bottom) / 2 - (r(first).top + r(first).bottom) / 2), directionLast: r(g.querySelector('hk-sort-direction')).left > r(g.querySelector('.hk-sort-menu')).left }; })())`;
+const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => p.js(groupAt))));
+const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => p.js(groupAt))));
+ok(at1400.end < 0.5 && Math.abs(at1400.line) < 0.5 && at1400.directionLast && at1100.end < 0.5 && at1100.line > 30 && at1100.directionLast,
+    `sort group: at the end of its line at 1400 and on the second line at 1100, the direction button last (${JSON.stringify({ at1400, at1100 })})`);
+// Where an app stands the group first on its line, before the search field.
+await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); })()`); await wait(100);
+const started = JSON.parse(await p.js(groupAt.replace('first = tools.firstElementChild', 'first = tools.querySelector(".hk-search")')));
+ok(started.start < 0.5 && !started.directionLast && Math.abs(started.line) < 0.5, `sort group: .hk-start stands it at the line's start, the direction button first (${JSON.stringify(started)})`);
+// Beside chips, the menu's button with the direction button after it outlined as a chip and at its
+// height; the menu's button alone keeps its own look.
+const outline = sel => `JSON.stringify((() => { const b = document.querySelector('#stage .hk-sort-group > .hk-sort-menu'), chip = document.querySelector('${sel}'), s = getComputedStyle(b), c = getComputedStyle(chip);
+    return { border: s.borderTopWidth, radius: s.borderRadius === c.borderRadius, line: s.borderTopColor === c.borderTopColor, height: b.getBoundingClientRect().height, chip: chip.getBoundingClientRect().height }; })())`;
+await onStage(searchPage);
+const outlined = JSON.parse(await p.js(outline('#stage hk-filter .hk-chip')));
+await onStage('filters=chips&sort=menu');
+const alone = JSON.parse(await p.js(outline('#stage hk-chips .hk-chip, #stage hk-chips button')));
+ok(outlined.border === '1px' && outlined.radius && outlined.line && outlined.height === outlined.chip && alone.border === '0px',
+    `sort group: the menu's button outlined as a chip beside chips with the direction button after it, its own look alone (${JSON.stringify({ outlined, alone })})`);
+
+// The direction button after the menu: its tooltip the order and the other, a press turning the rows
+// round and saying sort on the menu; greyed on an item with one order, which picked again stays in it.
+await onStage(searchPage);
+await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);
+const direction = `JSON.stringify((() => { const b = document.querySelector('#stage hk-sort-direction button'), rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden);
+    return { label: b.getAttribute('aria-label'), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? '', first: rows[0].querySelector('.hk-row-text > :first-child').textContent, order: document.getElementById('list-sort').order, sorts }; })())`;
+const newest = JSON.parse(await p.js(direction));
+await p.click('#stage hk-sort-direction button'); await wait(200);
+const oldest = JSON.parse(await p.js(direction));
+ok(newest.label === 'Newest first: press for oldest first' && oldest.label === 'Oldest first: press for newest first' && newest.first !== oldest.first
+    && JSON.stringify(oldest.sorts) === '[{"value":"updated","order":"ascending"}]', `direction button: its tooltip the order and the other, a press turning the rows round, sort said (${JSON.stringify({ newest, oldest })})`);
+const pickStatus = async () => { await p.click('#stage .hk-sort-group .hk-sort-menu'); await wait(250); await p.click('#list-sort button[data-value="status"]'); await wait(250); };
+await pickStatus();
+const one = JSON.parse(await p.js(direction));
+await pickStatus();
+const again = JSON.parse(await p.js(direction));
+ok(one.greyed === 'true' && one.tip === 'Status has one order' && again.order === one.order && again.first === one.first,
+    `direction button: greyed on an item with one order, saying so; picked again, it stays in it (${JSON.stringify({ one, again })})`);
+// The direction button alone: the rows by when they updated, turned round by a press.
+await onStage('sort=direction');
+await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);
+const aloneOrder = `JSON.stringify({ label: document.querySelector('#stage hk-sort-direction button').getAttribute('aria-label'), first: document.querySelector('#stage [data-rows] > [data-pick]:not([hidden]) .hk-row-text').textContent, sorts })`;
+const aloneBefore = JSON.parse(await p.js(aloneOrder));
+await p.click('#stage hk-sort-direction button'); await wait(200);
+const aloneAfter = JSON.parse(await p.js(aloneOrder));
+ok(aloneBefore.label === 'Newest first: press for oldest first' && aloneAfter.label === 'Oldest first: press for newest first' && aloneBefore.first !== aloneAfter.first
+    && JSON.stringify(aloneAfter.sorts) === '[{"order":"ascending"}]', `direction button alone: a press turns the rows round, sort said with the order (${JSON.stringify({ aloneBefore, aloneAfter })})`);
+
+// Facets: Clear filters greyed while nothing is set, saying so; a facet set, it acts and clears all;
+// a count of 0 greyed with the app's reason.
+await onStage(searchPage);
+const clearState = `JSON.stringify((() => { const c = document.querySelector('#stage .hk-list-tools [data-clear-filters]'), novel = document.querySelector('#f-type [data-value="novel"]');
+    return { greyed: c.getAttribute('aria-disabled'), tip: c.dataset.tip ?? '', type: document.getElementById('f-type').values, novel: [novel.getAttribute('aria-disabled'), novel.dataset.tip, novel.querySelector('.hk-count').textContent] }; })())`;
+const nothingSet = JSON.parse(await p.js(clearState));
+await p.click('#stage hk-filter[menu="f-type"] .hk-chip'); await wait(250);
+await p.click('#f-type [data-value="manhwa"]'); await wait(250);
+const typeSet = JSON.parse(await p.js(clearState));
+await p.click('#stage .hk-list-tools [data-clear-filters]'); await wait(200);
+const cleared = JSON.parse(await p.js(clearState));
+ok(nothingSet.greyed === 'true' && nothingSet.tip === 'No filter is on' && typeSet.greyed === 'false' && typeSet.type.join() === 'manhwa' && cleared.greyed === 'true' && !cleared.type.length,
+    `facets: Clear filters greyed while nothing is set, saying so; a facet set, it clears it (${JSON.stringify({ nothingSet, typeSet, cleared })})`);
+ok(nothingSet.novel[0] === 'true' && nothingSet.novel[1] && nothingSet.novel[2] === '0', `facets: a count of 0 greyed, saying why (${JSON.stringify(nothingSet.novel)})`);
+
 await finish();

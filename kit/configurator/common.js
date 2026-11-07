@@ -12,10 +12,22 @@ const titles = ['The Lantern Keeper', 'Ash and Ivory', 'North of the Tide', 'A C
     'Iron Orchard', 'Seven Locks', 'The Copper Heir', 'Winter Ledger', 'Starfall Inn', 'The Long Errand',
     'Bramble Court', 'A Debt of Ravens', 'Low Country', 'The Weaver’s Gate', 'Cinder Path', 'Moonwell'];
 
-/** The library: 24 series, each with a status, the chapter read to, its chapters in all, when it last updated, and new chapters. */
+/** The authors and artists, the genres and the types a series may have; Novel has none in the library, so its facet counts 0. */
+export const creators = ['Blue Lantern', 'Jang Se-young', 'Jang Yun', 'Kang Bo-ra', 'Kang Ji-hoon', 'Studio Haneul', 'Han Seo-jin',
+    'Hwang Do-yun', 'Seo Anna', 'Lee Dan', 'Moon Hana', 'Park Minjun', 'Oh Seyoung'];
+export const genres = ['Action', 'Fantasy', 'Adventure', 'Drama', 'Comedy', 'Romance'];
+export const types = ['Manhwa', 'Manhua', 'Manga', 'Novel'];
+
+/**
+ * The library: 24 series, each with a status, the chapter read to, its chapters in all, when it last
+ * updated, new chapters; its author and artist (one person for every third), genres, type and rating.
+ */
 export const library = () => titles.map((title, i) => {
     const read = (i * 37) % 180 + 4, fresh = i % 4 === 0 ? 1 + i % 3 : 0;
-    return { id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read, total: read + fresh + 12 + (i * 11) % 40, hoursAgo: (i * 13) % 70 + 1, fresh };
+    const author = creators[(i * 5) % 13], artist = i % 3 === 0 ? author : creators[(i * 7 + 3) % 13];
+    const own = [...new Set([genres[i % 6], genres[(i * 5 + 2) % 6], ...(i % 4 === 1 ? [genres[(i + 3) % 6]] : [])])];
+    return { id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read, total: read + fresh + 12 + (i * 11) % 40, hoursAgo: (i * 13) % 70 + 1, fresh,
+        author, artist, genres: own, type: types[[0, 0, 0, 1, 2][i % 5]], rating: (3.5 + ((i * 29) % 15) / 10).toFixed(1) };
 });
 
 export const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);

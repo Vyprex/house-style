@@ -509,8 +509,6 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-count { font-size: var(--type-heading); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .hk-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .hk-list-tools > .hk-search { flex: 0 1 300px; }
-/* What stands after it goes to the end of the row: the sort. */
-.hk-list-tools > .hk-spring { flex: 1; }
 /* Or all on one line, the heading first and its filters beside it (Manhwara's library). */
 .hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 /* The heading's box trimmed to its capitals, so the line's middle is its capitals' middle. */
@@ -810,14 +808,17 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* Its name kept against the sign, which stays put as the name changes. */
 .hk-sort-menu hk-fit[data-menu-value] { text-align: right; }
 .hk-sort-sign { display: inline-flex; }
-/* A sort menu with its direction button, at the end of its line, whichever line the tools wrap to
-   (its own margin, not a spring, which would stay on the first); the direction button on the
-   group's outer side: last at a line's end, first where the group starts a line (.hk-start). Beside
-   chips, the menu's button outlined as they are and at their height, its ⌄ the opens-here sign. */
+/* The sort over a list — its menu's button, the direction button, or both — at the end of its line,
+   whichever line the tools wrap to (its own margin, not a spring, which would stay on the first);
+   the direction button on the group's outer side: last at a line's end, first where the group
+   starts a line (.hk-start). Beside chips, the menu's button with the direction button after it is
+   outlined as they are and at their height, its ⌄ the opens-here sign. */
 .hk-sort-group { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; }
 .hk-sort-group.hk-start { flex-direction: row-reverse; margin-left: 0; margin-right: auto; }
-.hk-sort-group > .hk-sort-menu { border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3); }
-.hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }
+.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu:has(+ hk-sort-direction) {
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3);
+}
+.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu:has(+ hk-sort-direction):hover { background: var(--hover); }
 hk-sort-direction { display: inline-flex; flex: none; }
 
 /* An empty list keeps its heading and head row, and says in one centred line what would be here

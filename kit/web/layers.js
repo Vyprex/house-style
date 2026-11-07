@@ -303,7 +303,7 @@ define('hk-popover', HkPopover);
  * it round. It says `sort` (detail: { value, order }) for every pick, as hk-sort does; a
  * .hk-sort-sign in the button shows ⌄ in the item's own order, ⌃ turned round. An item's
  * data-orders names its two orders, its own first ("Highest rated|Lowest rated"), for the
- * direction button (hk-sort-direction); one name, and it has one order.
+ * direction button (hk-sort-direction); one name, and it has one order: picked again, it stays in it.
  *
  * With `facets` ("one" or "several") it is a filter's menu of facets, opened from an hk-filter:
  * each item ticks (✓ in a room of its own), its count at its end (<span class="hk-count">), `value`
@@ -316,6 +316,8 @@ define('hk-popover', HkPopover);
  */
 /** A sort menu item's own order. */
 const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');
+/** Whether a sort menu item names one order alone in its data-orders: picked again, it stays in it. */
+const oneOrder = item => item.dataset.orders !== undefined && item.dataset.orders.split('|').filter(Boolean).length < 2;
 /** A facet menu's picked values, from its `value`. */
 const valuesOf = menu => (menu.getAttribute('value') ?? '').split('|').filter(Boolean);
 /** An item's words, its count left out. */
@@ -344,7 +346,7 @@ class HkMenu extends HkPopover {
                 close(this, 'pick');
                 if (this.hasAttribute('order')) {
                     const v = item.dataset.value;
-                    const order = v !== this.value ? firstOf(item) : this.order === 'ascending' ? 'descending' : 'ascending';
+                    const order = v !== this.value || oneOrder(item) ? firstOf(item) : this.order === 'ascending' ? 'descending' : 'ascending';
                     this.value = v;
                     this.order = order;
                     this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: v, order } }));
