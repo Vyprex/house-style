@@ -40,7 +40,8 @@ configurator over the catalogue `kit/web/options.js`; round 3 in flight — batc
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
 answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is committed and
 pushed (d3cd095, the port fix apart in 282b28b), the owner having looked at the queue and agreed
-it: *Batch (2) — the plan to finish it* in § Next, steps 1–6 done but step 6's last part.
+it: *Batch (2) — the plan to finish it* in § Next, steps 1–6 done (the concept shrunk, ninth
+session).
 
 **Build:** on the newer device, 2026-11-07 (eighth session), at d3cd095: every kit suite one at a
 time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
@@ -59,9 +60,9 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** step 6's last part, in `STATUS.md` alone: *Batch (2), Downloads — the
-concept* in § Next shrinks to what the code does not say (the owner's differences kept for the
-review). Then step 7, the rebuild on Manhwara's `house-kit` by an agent, as that step says.
+**Exact next step:** step 7, the rebuild of Manhwara's Downloads on its `house-kit` branch by an
+agent, as that step says (the kit copied in first; the branch's `hk-drop-1100` moves to the
+order of importance then).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -284,10 +285,8 @@ against the real one). Batch (1), the library, built.
        whole run need not be redone for a simple fix). `list-options`, `list`, `configurator`
        pass; `align.mjs` 0 off on `kit.html`, and on the queue's view 0 in the list (5 in the
        side's notes, wrapped text). The queue hides as before; at 1000 and 900 the gap 17 and 17.5.
-  6. **Commit and push.** Done (eighth session, d3cd095), but the concept's shrinking. Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
-     `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
-     with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
-     tagged: H2 is step 7 of the rounds.
+  6. **Commit and push.** Done (eighth session, d3cd095; the concept below shrunk in the ninth).
+     Nothing is tagged: H2 is step 7 of the rounds.
   7. **The rebuild, by an agent, as *How the session works* says:** `bash kit/copy-kit.sh
      ../Manhwara-house-kit/web/house-kit`, committed and pushed on `house-kit`. The agent's brief
      is those rules and its report's form. It should not be surprised by what is not built yet:
@@ -303,58 +302,27 @@ against the real one). Batch (1), the library, built.
   9. **What is learnt:** the method under *Open* in `LESSONS.md`, for the next collection to lift
      into *Testing practice* (the shared template is not changed by hand); *To run* above says
      how the tool is run and its measured figures; this plan leaves.
-- **Batch (2), Downloads — the concept, ready to build (2026-11-06).** Measured in Manhwara's
-  built app by `node kit/measure/manhwara-downloads.mjs <Manhwara folder> [width] [picture.png]`
-  (its `main` `web/dist`; the screen is `Downloads.tsx`, its CSS `.dl-*` in `web/src/kit/kit.css`).
-  At 1400: a queue row 66 (67 with its line), padding 0 10, columns `32 1fr 220 80 80`, 20 apart;
-  the toggle a small icon button 32 (icon 18) 10 in, › (`next`) swapped for ⌄ (`down`), its label
-  *Show / Hide its chapters*; the cover as the library's (36 × 50, 14 to the title, 600); the bar
-  cell 220: the bar 4 high on `--hairline-strong`, the accent, then 12 apart its count (*1 of
-  40*, 13 px muted, figures of one width) in a room 76 wide set right, so the bar never changes
-  length; the opened row on `--surface-low`; under it, 4 below, its chapters in a scroll box of
-  their own (radius 12, `--surface-low`, at most 360 high, 52 in from the list's edge, 10 above
-  the next row), chapter rows 42 high, padding 0 14 0 16, columns `140 1fr 80 32` (the name 600,
-  a grey state with a 120 bar where one is running, the size, ×), no line over the first;
-  opening moved the row by 0.
-  - **`bar`** (Rows) becomes values *none · progress · share*: `.hk-row-bar` in a row's cell
-    holds the kit's `.hk-progress` (`.halted` amber) or `.hk-rank` (nothing behind it, `width:
-    calc(var(--value) * (100% − the count's room − 12px))`), then its figures
-    `.hk-secondary.hk-figures`, 12 apart, in `--hk-bar-count` (76px by default) set right. The
-    configurator's sample: the Read column becomes the bar cell (`clamp(140px, 22cqi, 220px)`),
-    progress *57 of 120* (a total of chapters added to `common.js`'s library), a share the read
-    count against the most read.
-  - **`sub-rows`** (Rows), needs kind *page* and picks *off* (the reason: built so far for a
-    list that does not pick, as Manhwara's queue: the toggle stands where the tick box would).
-    Markup: a `.hk-row-group` per row holding the `.hk-row` and its `.hk-sub-rows.hk-scroll` (its
-    `.hk-scroll-area` > `.hk-list` with its own `--hk-columns`, and `hk-scrollbar`); the row's
-    first cell `button.hk-icon-button.small.hk-row-toggle` with `aria-expanded`,
-    `aria-controls`, its `aria-label` for the state it is in and `data-other-label` for the
-    other; a row with nothing to open keeps the column with an empty cell. Kit (in `picks.js`, a
-    document click listener): a click turns `aria-expanded`, swaps the two labels, keeps the
-    row's top where it was (scrolling back by any shift it can) and says `change` from the
-    toggle, `detail.value` true when opened — an app that draws the sub-rows only when open draws
-    them then; a framework setting `aria-expanded` itself after its render sets the same value.
-    Styles only read `aria-expanded`: the sign (`next`) turned 90° under `--motion-quick`; the
-    opened row on `--surface-low`; the box hidden while closed (`.hk-row-group:has(> .hk-row >
-    .hk-row-toggle[aria-expanded="false"]) > .hk-sub-rows`); the box `max-height:
-    var(--hk-sub-rows-height, 360px)`, 4 above and 8 below (the kit's scale, not Manhwara's 10),
-    starting at `calc(32px + the column gap)` from the row's start so the sub-rows' words start
-    where the title (or the cover) does — Manhwara's box is at 52, its words 6 right of the
-    cover; rows 44 as every box's (Manhwara 42); no line over the first sub-row; a sub-row's
-    first cell in weight 600; `--hk-columns-narrow` and `--hk-head-top` reset on the box (they
-    would come down from the outer list). The configurator: each series opens to its last
-    chapters (*Chapter N*, *Read* / *New* / *Not read*, when); `setup`'s `show()` moves a row's
-    `.hk-row-group`, not the row.
-  - **Checks** (`configurator.test.mjs`, each seen to fail on a planted fault): the sweep takes
-    the new values by itself; the bar and its figures 12 apart, a count changing moves no bar, a
-    share's length in proportion; the toggle opens and closes (`aria-expanded`, the label, the
-    sign turned, `change` with true / false), the row's top unchanged and the rows below moved,
-    the box 360 at most and scrolling, its words at the title's start, no line over its first
-    row, the opened row on `--surface-low`; `checks/align.mjs` 0 off with both on. Then
-    `INTERFACE.md`'s list options say both as built, and the catalogue's `how` for each.
-  - **For the owner when shown:** the differences from Manhwara above (the box at the title's
-    start, 8 below, rows 44, the sign turning rather than swapped), and Manhwara's 20 column gap
-    (the kit offers 12 or 24; the sample uses 24).
+- **Batch (2), Downloads — the concept (2026-11-06), built (d3cd095).** What the kit does is in
+  `INTERFACE.md` (*A list of things*), the catalogue's `bar` and `sub-rows` with the list's
+  `use`, and the checks in `list-options`, `list` and `configurator`. What they do not say:
+  - **Manhwara's queue, measured** in its built app by `node kit/measure/manhwara-downloads.mjs
+    <Manhwara folder> [width] [picture.png]` (its `main` `web/dist`; the screen `Downloads.tsx`,
+    its CSS `.dl-*` in `web/src/kit/kit.css`). At 1400: a row 66 (67 with its line), padding 0
+    10, columns `32 1fr 220 80 80`, 20 apart; the toggle a small icon button 32 (icon 18) 10 in,
+    › swapped for ⌄, *Show / Hide its chapters*; the cover as the library's (36 × 50, 14 to the
+    title, 600); the bar 4 high on `--hairline-strong`, its count (*1 of 40*, 13 px muted) 12
+    apart in a room 76 set right; the opened row on `--surface-low`; its chapters 4 below in a
+    scroll box (radius 12, `--surface-low`, at most 360, 52 in, 10 above the next row), rows 42,
+    padding 0 14 0 16, columns `140 1fr 80 32` (the name 600, a grey state with a 120 bar where
+    one runs, the size, ×); opening moved the row by 0.
+  - **For the owner when shown (step 8's review):** where the kit differs from Manhwara: the box
+    starting where the title does (the toggle's 32 and the written gap; Manhwara's at 52, its
+    words 6 right of the cover), 8 below it (the kit's scale; Manhwara 10), its rows 44 as every
+    box's (42), the sign turning 90° rather than swapped; Manhwara's 20 column gap (the kit offers
+    12 or 24, narrowing to 12 before anything hides; the sample uses 24); a list whose rows open
+    ends its rows 24 in, so the rows' last column and the sub-rows' end on one line. And: an
+    opened row and a hovered one look alike (`--surface-low` both); a row closed at the page's
+    very end moves down by what the page loses, and nothing can help.
 - **Batch (3), the search page:** the large result, the facet filter menu, the typed words
   marked, the sort menu with a direction button, chips with counts.
 - **Batch (4), from the other projects:** a switch in a row, the row faint while off (S P),
