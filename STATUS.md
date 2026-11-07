@@ -68,12 +68,13 @@ chips no longer fit one line); the Creator filter, till then only named, measure
 (`manhwara-search.mjs`, 1400 and 1100, no page errors) and made point 9; the owner's word that
 the direction button stands on the sort group's outer side put in point 4, as read.
 
-**Exact next step:** the owner's answers to points 1–9 (and whether the direction button's side
-was read right) into the concept, then the build as batch (2)'s: `INTERFACE.md` first where a
-point changes it, each option in the kit, the catalogue and the configurator, its checks seen to
-fail.
+The owner agreed points 1–9 as recommended (the direction button's side as read), with a new
+type step 16 for point 6 and point 8 left.
 
-**Waiting on the owner:** batch (3)'s points 1–9 (§ Next); whether to make a Context7 account, the older device's figures to help;
+**Exact next step:** batch (3)'s build as batch (2)'s: `INTERFACE.md` first where a point changes
+it, each option in the kit, the catalogue and the configurator, its checks seen to fail.
+
+**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
@@ -217,7 +218,7 @@ against the real one). Batch (1), the library, built.
     *Found:* the tools wrap, and the sort's place depends on the width: at 1400 the sort and its
     button go alone to a second line set left (the spring stays on the first); at 1100 *Hide
     bookmarked* and *Clear filters* wrap with them and the sort stands at the end.
-  - **What the kit does — the recommendation, each a point for the owner:**
+  - **What the kit does — agreed by the owner (2026-11-07) as recommended, 6 and 8 as said there:**
     1. *Filter buttons are chips:* the kit's chip has the look (pill, line, muted, accent-soft set);
        with `aria-haspopup` it opens facets, plain it is *Hide bookmarked*. 32 high, the chip's
        (Manhwara 34). One width for the chips in the tools, set by the list (Manhwara 148), a value
@@ -262,7 +263,8 @@ against the real one). Batch (1), the library, built.
        (every list's; Manhwara none, 2 apart); the facts `.hk-secondary` (13, muted: faint is for
        what is read last, these are read); the second column `.hk-note` with grey links — new: a
        link in grey words, accent and underlined under the pointer; the title 16, a step the scale
-       (11 12 13 14 18 26) lacks: one new step for it, or 18. The rating's amber is Manhwara's own.
+       (11 12 13 14 18 26) lacks: the owner's choice, a new step 16 for it (not 18). The rating's
+       amber is Manhwara's own.
        The kit keeps its own top: the count 18 muted, the tools 12 below the title, the rows 16
        below the tools.
     7. *The typed words marked:* `mark` in a row's title, accent, no ground, the weight kept; and
@@ -270,7 +272,7 @@ against the real one). Batch (1), the library, built.
        (Novara and Prospera take `hk-search` at H2; whether they mark words, not checked).
     8. *Chips with a count:* no Manhwara screen has them now (the audit names no screen; likely
        the library's status filter, now pills with a count, batch (1), not checked): built as the pills' `.hk-count`, its room
-       kept, nothing to measure; or left until a project wants them.
+       kept, nothing to measure; or left until a project wants them — the owner's choice: left.
     9. *A field over the facets* (the Creator filter): an option of the facet menu, for a set too
        long to list (234 names): `hk-search` at the menu's head, the menu's width fixed so it does
        not jump as names come and go; focused on opening, ↓ into the names (Manhwara needs a
