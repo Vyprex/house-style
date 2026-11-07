@@ -12,10 +12,11 @@ const titles = ['The Lantern Keeper', 'Ash and Ivory', 'North of the Tide', 'A C
     'Iron Orchard', 'Seven Locks', 'The Copper Heir', 'Winter Ledger', 'Starfall Inn', 'The Long Errand',
     'Bramble Court', 'A Debt of Ravens', 'Low Country', 'The Weaver’s Gate', 'Cinder Path', 'Moonwell'];
 
-/** The library: 24 series, each with a status, the chapter read to, when it last updated, and new chapters. */
-export const library = () => titles.map((title, i) => ({
-    id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1, fresh: i % 4 === 0 ? 1 + i % 3 : 0,
-}));
+/** The library: 24 series, each with a status, the chapter read to, its chapters in all, when it last updated, and new chapters. */
+export const library = () => titles.map((title, i) => {
+    const read = (i * 37) % 180 + 4, fresh = i % 4 === 0 ? 1 + i % 3 : 0;
+    return { id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read, total: read + fresh + 12 + (i * 11) % 40, hoursAgo: (i * 13) % 70 + 1, fresh };
+});
 
 export const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);
 

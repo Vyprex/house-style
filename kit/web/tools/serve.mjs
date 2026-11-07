@@ -1,5 +1,6 @@
 // Serves the kit folder on http://localhost:5178/, so kit.html can load the kit's modules (a
-// browser refuses ES modules from file://). Usage: node kit/web/tools/serve.mjs [port]
+// browser refuses ES modules from file://). Usage: node kit/web/tools/serve.mjs [port]; port 0 takes
+// one that is free, and says which.
 
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -21,4 +22,4 @@ createServer(async (req, res) => {
     if (e.code !== 'EADDRINUSE') throw e;
     console.log(`Port ${port} is taken already: if that is this server, kit.html is on http://localhost:${port}/ (or give another port: node kit/web/tools/serve.mjs 5179)`);
     process.exit(1);
-}).listen(port, '127.0.0.1', () => console.log(`kit.html on http://localhost:${port}/`));
+}).listen(port, '127.0.0.1', function () { console.log(`kit.html on http://localhost:${this.address().port}/`); });

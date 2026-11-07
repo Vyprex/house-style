@@ -478,32 +478,38 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px minmax(0, 1fr); --hk-list-bg: var(--bg); }
 .hk-scroll { --hk-row-height: 44px; }
 .hk-list-head, .hk-row {
-    display: grid; grid-template-columns: var(--hk-columns); align-items: center; column-gap: var(--hk-column-gap, var(--space-3));
+    display: grid; grid-template-columns: var(--hk-columns-shown, var(--hk-columns)); align-items: center; column-gap: var(--hk-gap);
     height: var(--hk-row-height, 64px); padding: 0 var(--space-2) 0 var(--space-3);
 }
-/* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library); the tick box keeps 12 to what
-   follows it either way. */
-:is(.hk-list-head, .hk-row) > .hk-check + * { margin-left: calc(var(--space-3) - var(--hk-column-gap, var(--space-3))); }
-/* Every list is a container, so its columns narrow with it: a column written clamp(its floor, its
-   width ÷ 10 in cqi, its width) is at its width where the list is 1000 px wide or more and narrower
-   in proportion below, the title (minmax(0, 1fr)) with it, none taking all the loss. A column that
-   drops out once they are near their floors, where the list is narrower than 700 px: its name and
-   its cells marked .hk-drop; the list's columns there are --hk-columns-narrow, without its track. */
-hk-picks, .hk-list { container: hk-list / inline-size; }
-@container hk-list (width < 700px) {
-    .hk-list-head, .hk-row { grid-template-columns: var(--hk-columns-narrow, var(--hk-columns)); }
-    .hk-drop { display: none; }
+/* A list whose rows open ends its rows 24 in from its end, the room its sub-rows' box keeps for
+   its bar, so the last column of both ends at one line. */
+:is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
+/* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library), --hk-gap the gap in use (below);
+   the tick box keeps 12 to what follows it either way. */
+:is(.hk-list-head, .hk-row) > .hk-check + * { margin-left: calc(var(--space-3) - var(--hk-gap)); }
+/* Where rows open, what follows the toggle's column keeps the written gap, so the cover and title
+   never move while the gap narrows (the sub-rows' own lists are left alone). */
+.hk-row-group > .hk-row > :first-child + *,
+:is(hk-picks, .hk-list):has(.hk-row-group) .hk-list-head:not(.hk-sub-rows *) > :first-child + * {
+    margin-left: calc(var(--hk-column-gap, var(--space-3)) - var(--hk-gap));
 }
-/* Or sooner, where a list's columns need more room than the sample's: under 900 or 1100 px
-   (.hk-drop-900, .hk-drop-1100 on the list; a container's width cannot come from a property). */
-@container hk-list (width < 900px) {
-    .hk-drop-900 :is(.hk-list-head, .hk-row) { grid-template-columns: var(--hk-columns-narrow, var(--hk-columns)); }
-    .hk-drop-900 .hk-drop { display: none; }
+/* A list's columns: the title's track var(--hk-title), each other column minmax(its floor, its
+   width) or a length. Where the list narrows, what gives way, in order (columns.js, which measures
+   the list and writes --hk-gap-shown and --hk-columns-shown on it): the title's room past its
+   longest title; the columns, to their floors; the gap, to 12; the title, to its floor (200 px
+   unless the list sets --hk-title-floor, or its longest title where that is shorter); then the
+   columns whose name and cells carry data-hk-hide hide, "1" first, then "2", and so on, the list's
+   data-hk-hiding naming the ranks hidden, and the order starts again on the columns left. With
+   nothing left to hide, data-hk-squeezed: the title below its floor. Without the script, the title
+   minmax(its floor, 1fr) and the gap as written. A list in a list's rows (sub-rows) has its own
+   columns and marks none to hide. Its width is its place's, never its columns' (contain), so it
+   can be narrower than they need. */
+hk-picks, .hk-list {
+    contain: inline-size; --hk-title: minmax(var(--hk-title-floor, 200px), 1fr); --hk-columns-shown: initial;
+    --hk-gap: var(--hk-gap-shown, var(--hk-column-gap, var(--space-3)));
 }
-@container hk-list (width < 1100px) {
-    .hk-drop-1100 :is(.hk-list-head, .hk-row) { grid-template-columns: var(--hk-columns-narrow, var(--hk-columns)); }
-    .hk-drop-1100 .hk-drop { display: none; }
-}
+:is([data-hk-hiding~="1"] [data-hk-hide="1"], [data-hk-hiding~="2"] [data-hk-hide="2"], [data-hk-hiding~="3"] [data-hk-hide="3"],
+    [data-hk-hiding~="4"] [data-hk-hide="4"], [data-hk-hiding~="5"] [data-hk-hide="5"], [data-hk-hiding~="6"] [data-hk-hide="6"]) { display: none; }
 /* The head row stays at the top of what scrolls, lower than a row, its labels the columns' names:
    small, in capitals, faint; a name that sorts the list (hk-sort) a button, in full on hover and
    while the list is sorted by it. Under a bar of the app's own that stays at the window's top, it
@@ -554,6 +560,7 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
     display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3);
     height: 48px; padding: 0 var(--space-2) 0 var(--space-3);
 }
+.hk-group-head:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; }
 .hk-group-title { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
 .hk-group-title > .hk-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hk-group .hk-empty { padding-block: var(--space-5); }
@@ -589,7 +596,7 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-row-main:has(> .hk-picture) > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
 .hk-row > .hk-check + .hk-row-main,
 :is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture, .hk-cover) .hk-list-head > .hk-check + * {
-    margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-column-gap, var(--space-3)));
+    margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-gap));
 }
 :is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture) .hk-group-head > .hk-check + * { margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--space-3)); }
 .hk-picture { flex: none; display: block; width: 36px; height: 50px; border-radius: 6px; object-fit: cover; }
@@ -616,6 +623,27 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-cover-card:has(> .hk-cover > :is(a, button).hk-cover-picture:hover) :is(a, button).hk-cover-title { color: var(--accent); }
 .hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }
 .hk-row .hk-figures { color: var(--text-muted); }
+/* A bar in a row's cell (.hk-row-bar), Manhwara's queue: progress or a share, then 12 on its figures
+   in a room of their own, set right, so a count changing never changes the bar's length. A share's
+   full length is what that room leaves. */
+.hk-row-bar { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.hk-row-bar > .hk-figures { flex: none; width: var(--hk-bar-count, 76px); margin-left: auto; text-align: right; white-space: nowrap; }
+.hk-row-bar > .hk-rank { flex: none; width: calc(var(--value, 0) * (100% - var(--hk-bar-count, 76px) - var(--space-3))); }
+/* A row that opens in place to its sub-rows (.hk-row-group holds both), Manhwara's queue. Its toggle
+   in the first column, › turned to ⌄ by aria-expanded (picks.js keeps it), the row opened on a
+   surface; under it the sub-rows in a scrolling box of their own, 4 below and 8 above the next row,
+   starting one column in, so their words start where the title does. Values of the outer list that
+   are its own stop at the box. */
+.hk-row-toggle > .hk-icon { transition: rotate var(--motion-quick); }
+.hk-row-toggle[aria-expanded="true"] > .hk-icon { rotate: 90deg; }
+.hk-row:has(> .hk-row-toggle[aria-expanded="true"]) { background: var(--surface-low); }
+.hk-row-group:has(> .hk-row > .hk-row-toggle[aria-expanded="false"]) > .hk-sub-rows { display: none; }
+.hk-sub-rows {
+    max-height: var(--hk-sub-rows-height, 360px); margin: var(--space-1) 0 var(--space-2) calc(32px + var(--hk-column-gap, var(--space-3)));
+    --hk-head-top: 0px;
+}
+.hk-sub-rows .hk-row:first-child { border-top: 0; }
+.hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }
 
 /* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
    on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
@@ -691,7 +719,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-waiting > * { visibility: hidden; }
 .hk-row.hk-waiting { border-top-color: transparent; border-radius: var(--radius-small); }
 .hk-card.hk-waiting { border-radius: var(--radius-large); }
-[aria-busy="true"] > :is(.hk-row, .hk-card, .hk-cover-card) { opacity: 0.5; }
+[aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card) { opacity: 0.5; }
 
 /* A badge: a count or a word on a thing, in the accent's tint; on a picture, the accent itself;
    in a button, smaller, so the button keeps its height; grey once seen (.seen, the app's to set). */

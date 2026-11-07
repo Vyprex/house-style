@@ -168,8 +168,12 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   cleared in one go; a sort when there is more than one useful order — in a list with columns,
   a column's name in the head row sorts by it in its own order, a second click the other way;
   the head row lower than a row, its names small, in capitals, faint; the columns at their
-  widths where the list is 1000 px wide or more, and narrower in proportion below that, each
-  down to its floor (the title and the others alike: none takes all the loss); rows of one height
+  widths where the list has room, and as it narrows, what gives way, in order: the title's room
+  past its longest title; the other columns, down to their floors; the gaps between columns,
+  down to 12 (never the one after a tick box or a row's toggle, so the cover and title stay
+  where they are); the title, down to its floor (200 px, about 20 characters of a long title beside
+  its cover, or its longest title where that is shorter); then a column hides (*Columns*
+  below), the gaps and the title taking back its room first; rows of one height
   (64 px on the page, 44 in a box, unless the list needs its own), a line between two rows and
   none under the last. Two kinds: a list on the page, scrolled with it, has rounded rows —
   their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
@@ -258,13 +262,18 @@ the kit and shown on `kit.html` before a project uses it:
   of names; none, in a list of groups (each group's heading line its pick-all, as Manhwara's
   *New chapters*) or one without picking, a sort menu then in place of the names; sticking below
   the app's own top bar. *Its rows:* a picture at the start (a
-  cover; a letter in a circle where a thing has no picture); a bar (progress or a share); a switch, the row faint
-  while it is off; controls in columns; sub-rows opening in place; the typed words marked; the
+  cover; a letter in a circle where a thing has no picture); a bar (progress or a share, its figures in a room of their own so a count changing never changes its length); a switch, the row faint
+  while it is off; controls in columns; sub-rows opening in place (in a scrolling box of their own, their words under the title; built so far for a list on the page that does not pick); the typed words marked; the
   picture and title opening the thing (a link, or a button where it has no address; the title in
   the accent under the pointer; only they open it, the tick box still picks).
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
-  *Columns:* 12 or 24 apart; one that drops out where the list is narrower than 700 px, once
-  the columns are near their floors, or sooner, under 900 or 1100, where they need more room.
+  *Columns:* 12 or 24 apart (24 narrowing to 12 before the title gives way). Where the list is
+  too narrow for every column at its floor, 12 apart, beside the title at its floor, they
+  hide in the order of importance the app gives them, the least important first, the next only
+  while the rest still do not fit; the title never hides, and is the one column that goes below
+  its floor, once nothing that can hide is left (cut text ends in "…", where a bar or a figure
+  cut would not read). A list whose rows open keeps its last column 24 from its end, the room
+  its sub-rows' box keeps for its bar, so both end at one line.
   *Sort:* by the column
   names, by a menu with a direction button, or by the direction button alone. *Filters:* chips,
   or a filter button opening a menu of facets (counts, several ticked, in columns, its own ×).

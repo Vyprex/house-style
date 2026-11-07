@@ -13,7 +13,7 @@ const firstOf = v => (v === 'updated' || v === 'chapter' ? 'descending' : 'ascen
 const groupsOf = [['today', 'Today', s => s.hoursAgo < 24], ['yesterday', 'Yesterday', s => s.hoursAgo >= 24 && s.hoursAgo < 48], ['earlier', 'Earlier', s => s.hoursAgo >= 48]];
 
 const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${esc(label)}"><svg class="hk-icon hk-tick" data-icon="done"></svg><svg class="hk-icon hk-some" data-icon="some"></svg></button>`;
-const statusOf = s => `<span class="app-status hk-secondary"><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
+const statusOf = (s, rank = '') => `<span class="app-status hk-secondary"${rank}><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
 const searchField = pill => `<label class="hk-search${pill ? ' hk-pill' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button>`;
 /** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
@@ -23,23 +23,52 @@ const menuInHead = (o, kind) => !isRows(kind) && o.head !== 'none';
 
 /**
  * The list's columns, as custom properties on it: the tick box, the title, Read, Status, Updated.
- * Each but the title is clamp(its floor, its width ÷ 10 in cqi, its width): at its width where the
- * list is 1000 px wide or more, narrower in proportion below, the title with it.
+ * The title var(--hk-title), each other minmax(its floor, its width): the kit's columns script
+ * narrows them in the order INTERFACE.md gives.
  */
-const read = 'clamp(44px, 6.4cqi, 64px)', status = 'clamp(100px, 12cqi, 120px)', updated = 'clamp(84px, 8.8cqi, 88px)';
+const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', updated = 'minmax(84px, 88px)';
+/** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
+const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
-    const props = [`--hk-columns: ${tick}minmax(0, 1fr) ${read} ${status} ${updated}`];
-    if (o.drop === 'on') props.push(`--hk-columns-narrow: ${tick}minmax(0, 1fr) ${read} ${status}`);
+    const lead = tick + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
+    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
     return props.join('; ');
 }
-/** The list's own classes: none beyond what it is, but where its column drops out sooner. */
-const listClasses = o => [o.picks === 'on' ? '' : 'hk-list', o.drop === 'on' && o['drop-at'] !== '700' ? `hk-drop-${o['drop-at']}` : ''].filter(Boolean).join(' ');
+/** The list's own classes: none beyond what it is. */
+const listClasses = o => (o.picks === 'on' ? '' : 'hk-list');
+/**
+ * Each column's rank in the order of importance, as its name and cells carry it: the first to hide
+ * "1". Read, Status and Updated: the least important first, as the order picked says.
+ */
+const orders = { updated: { updated: 1, status: 2, chapter: 3 }, status: { status: 1, updated: 2, chapter: 3 } };
+const hide = (o, column) => ` data-hk-hide="${orders[o.hide][column]}"`;
 /** What opens a series, where the rows open it: a link to its page (here an address of its own). */
 const opener = (o, s, cls, inner) => (o.opens === 'on' ? `<a class="${cls}" href="#series-${s.id}">${inner}</a>` : `<span class="${cls}">${inner}</span>`);
+
+/** The Read column's cell: the figure, or a bar and its figures. A series stopped has its bar amber; a share is against the most read. */
+const mostRead = Math.max(...library().map(s => s.read));
+function readCell(o, s) {
+    const rank = hide(o, 'chapter');
+    if (o.bar === 'progress') return `<span class="hk-row-bar"${rank}><span class="hk-progress${s.status === 'paused' ? ' halted' : ''}" style="--value: ${(s.read / s.total).toFixed(3)}"><span></span></span><span class="hk-secondary hk-figures">${s.read} of ${s.total}</span></span>`;
+    if (o.bar === 'share') return `<span class="hk-row-bar"${rank}><span class="hk-rank" style="--value: ${(s.read / mostRead).toFixed(3)}"></span><span class="hk-secondary hk-figures">${s.read}</span></span>`;
+    return `<span class="hk-end hk-figures"${rank}>${s.read}</span>`;
+}
+
+/** A series' last chapters, as sub-rows; a series planned, nothing read of it, has nothing to open. */
+const chaptersOf = s => (s.status === 'planning' ? [] : Array.from({ length: 12 }, (_, i) => s.total - i).filter(n => n > 0));
+const toggleOf = s => (chaptersOf(s).length ? `<button class="hk-icon-button small hk-row-toggle" aria-expanded="false" aria-controls="chapters-${s.id}" aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>` : '<span></span>');
+function subRowsOf(s, print) {
+    const all = chaptersOf(s);
+    if (!all.length) return '';
+    const stateOf = n => (n <= s.read ? 'Read' : n > s.total - s.fresh ? 'New' : 'Not read');
+    const rows = (print ? all.slice(0, 2) : all).map(n => `<div class="hk-row"><span>Chapter ${n}</span><span class="hk-secondary">${stateOf(n)}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo + (s.total - n) * 168)}</span></div>`).join('')
+        + (print ? `\n<!-- ${all.length - 2} more written the same way -->` : '');
+    return `<div class="hk-sub-rows hk-scroll" id="chapters-${s.id}"><div class="hk-scroll-area"><div class="hk-list" style="--hk-columns: minmax(100px, 140px) minmax(0, 1fr) ${updated}">${rows}</div></div><hk-scrollbar></hk-scrollbar></div>`;
+}
 
 /** One series as a row, a card or a cover card; `print` names the cover's file instead of drawing it. */
 function itemOf(s, o, kind, print) {
@@ -56,9 +85,11 @@ function itemOf(s, o, kind, print) {
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
         : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text;
-    return `<div class="hk-row" ${key}>${tick}
+    const opensHere = opensRows(o, kind);
+    const row = `<div class="hk-row" ${key}>${tick}${opensHere ? toggleOf(s) : ''}
         ${main}
-        <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary${o.drop === 'on' ? ' hk-drop' : ''}">${ago(s.hoursAgo)}</span></div>`;
+        ${readCell(o, s)}${statusOf(s, hide(o, 'status'))}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span></div>`;
+    return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
 }
 
 /** The rows, under their group headings where the list has groups; `rows` cuts each run short, for the printed markup. */
@@ -74,13 +105,13 @@ function itemsOf(series, o, kind, { print = false, rows = Infinity } = {}) {
 function headOf(o, kind) {
     if (o.head === 'none') return '';
     const pickAll = o.picks === 'on' ? tickBox('Pick every row shown').replace('<button', '<button data-pick-all') : '';
-    const name = (v, cls = '') => o.sort === 'names' && isRows(kind)
-        ? `<hk-sort${cls ? ` class="${cls}"` : ''} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
-        : `<span${cls ? ` class="${cls}"` : ''}>${sortNames[v]}</span>`;
+    const name = (v, cls = '', rank = '') => o.sort === 'names' && isRows(kind)
+        ? `<hk-sort${cls ? ` class="${cls}"` : ''}${rank} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
+        : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
-    const rest = isRows(kind) ? name('chapter', 'hk-end') + name('status') + name('updated', 'hk-end' + (o.drop === 'on' ? ' hk-drop' : '')) : '';
+    const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
-    return `<div class="hk-list-head">${pickAll}${first}${rest}${menu}</div>`;
+    return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}</div>`;
 }
 
 function topOf(o, kind) {
@@ -107,10 +138,10 @@ const emptyLine = o => (o.search !== 'none' || o.filters !== 'none'
 function markup(o, { print = false } = {}) {
     const kind = o.kind, series = library();
     const tag = o.picks === 'on' ? 'hk-picks' : 'div';
+    // A part with nothing to write (no head row, say) leaves no empty line in the printed markup.
+    const inner = [headOf(o, kind), itemsOf(series, o, kind, { print, rows: print ? 2 : Infinity }), emptyLine(o)].filter(s => s.trim());
     const list = `<${tag} id="list" class="${listClasses(o)}"${o.picks === 'on' ? ' main' : ''} style="${columnsOf(o, kind)}">
-    ${headOf(o, kind)}
-    ${itemsOf(series, o, kind, { print, rows: print ? 2 : Infinity })}
-    ${emptyLine(o)}
+    ${inner.join('\n    ')}
 </${tag}>`.replace(' class=""', '');
     const placed = kind === 'box' ? `<div class="hk-scroll" style="height: 392px"><div class="hk-scroll-area">
 ${list}
@@ -150,7 +181,7 @@ function setup(root, o, { demo, said }) {
         const matching = new Set(series.filter(s => s.title.toLowerCase().includes(words)).map(s => s.id));
         let shown = 0;
         for (const s of [...series].sort((a, b) => turned * sorts[sortBy.value](a, b))) {
-            const item = list.querySelector(`[data-${key}="${s.id}"]`);
+            const found = list.querySelector(`[data-${key}="${s.id}"]`), item = found.closest('.hk-row-group') ?? found;
             item.parentElement.append(item);
             item.hidden = !(matching.has(s.id) && passes(s));
             if (!item.hidden) shown++;
@@ -160,7 +191,7 @@ function setup(root, o, { demo, said }) {
             b.querySelector('.hk-count').textContent = series.filter(s => matching.has(s.id) && (v === 'all' || s.status === v)).length;
         }
         for (const g of list.querySelectorAll('.hk-group')) {
-            const n = g.querySelectorAll(`[data-${key}]:not([hidden])`).length;
+            const n = [...g.querySelectorAll(`[data-${key}]`)].filter(r => !r.closest('[hidden]')).length;
             g.querySelector('.hk-group-title .hk-note').textContent = n ? `${n} series` : '';
         }
         const count = root.querySelector('.hk-list-count');
@@ -216,6 +247,8 @@ function setup(root, o, { demo, said }) {
         e.preventDefault();
         said.textContent = `Opened: ${series.find(s => '#series-' + s.id === a.getAttribute('href'))?.title}`;
     });
+    // A row opened or closed: the sample has its chapters written already; an app may draw them now.
+    root.addEventListener('change', e => { if (e.target.closest('.hk-row-toggle')) said.textContent = `The toggle said change: ${e.detail.value}`; });
     root.querySelector('hk-segmented.hk-icons')?.addEventListener('change', e => { kind = e.detail.value === 'rows' ? o.kind : e.detail.value; write(); });
     wireHead();
 

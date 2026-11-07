@@ -3,16 +3,15 @@
 // box and the empty list.
 // Usage: node kit/web/test/list.test.mjs. Exit status 1 when any check fails.
 
-import { spawn } from 'node:child_process';
+import { serveKit } from './server.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
+import { expectedFit, wordsJs } from './order.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const port = 5300 + Math.floor(Math.random() * 400);
-const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
-await wait(500);
+const { server, port } = await serveKit();
 const p = await launch({ width: 1400, height: 1000 });
 await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
 
@@ -479,35 +478,52 @@ const failing = await p.js(`(async () => { const img = document.querySelector('#
     const r = img.getBoundingClientRect(), row = img.closest('.hk-row').getBoundingClientRect().height; img.onerror = null; img.src = src; return { w: r.width, h: r.height, row }; })()`);
 ok(failing.w === 36 && failing.h === 50 && failing.row === 67, `picture: a cover that fails to load keeps its box, the row its height (${JSON.stringify(failing)})`);
 
-// --- Columns 24 apart, one dropping out when narrow -------------------------------------------------
-// As Manhwara's library (its built web app, 2026-11-06): its columns 24 apart; under a width it
-// leaves its last column out, and the columns left take its room. Narrowing in proportion is the
-// house's own (2026-11-06): every column gives way under 1000 px, the last drops under 700.
+// --- Columns 24 apart, hiding when too narrow ------------------------------------------------------
+// As Manhwara's library (its built web app, 2026-11-06): its columns 24 apart; when narrow it
+// leaves its last column out, and the columns left take its room. The order in which things give
+// way as the list narrows, and hiding by importance, are the owner's (2026-11-07).
 await reset();
 const tracks = () => p.js(`(() => { const r = document.querySelector('#lib .hk-row'), h = document.querySelector('#lib .hk-list-head'), c = getComputedStyle(r);
-    return { gap: c.columnGap, headGap: getComputedStyle(h).columnGap, n: c.gridTemplateColumns.split(' ').length, boxGap: getComputedStyle(document.querySelector('#chapters .hk-row')).columnGap,
-        name: document.querySelector('#lib hk-sort[value="updated"]').checkVisibility(), cells: [...document.querySelectorAll('#lib .hk-row .hk-drop')].filter(e => e.checkVisibility()).length }; })()`);
+    return { gap: c.columnGap, headGap: getComputedStyle(h).columnGap, n: c.gridTemplateColumns.split(' ').length, title: Math.round(parseFloat(c.gridTemplateColumns.split(' ')[1])), boxGap: getComputedStyle(document.querySelector('#chapters .hk-row')).columnGap,
+        name: document.querySelector('#lib hk-sort[value="updated"]').checkVisibility(), cells: [...document.querySelectorAll('#lib .hk-row [data-hk-hide]')].filter(e => e.checkVisibility()).length }; })()`);
 const wide = await tracks();
 ok(wide.gap === '24px' && wide.headGap === '24px' && wide.boxGap === '12px', `columns: 24 apart in the library, head row and rows alike; 12 in a list that says nothing (${JSON.stringify(wide)})`);
 const lineX = await p.js(`(() => { const r = document.querySelector('#lib .hk-row'); return [r.querySelector('.hk-check'), r.querySelector('.hk-row-main')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x, width: r.width }; }); })()`);
 ok(Math.abs(lineX[1].x - lineX[0].x - lineX[0].width - 28) < 0.5, `columns: the tick box keeps its own distance to the cover however far apart the columns stand (${lineX[1].x - lineX[0].x - lineX[0].width})`);
-ok(wide.n === 5 && wide.name && wide.cells === 24, `columns: Updated stands where the list is 700 px wide or more (${JSON.stringify(wide)})`);
-// Under 1000 px every column narrows in proportion with the list, each to its floor, the title too.
-const trackWidths = () => p.js(`(() => { const l = document.getElementById('lib');
-    return { list: l.clientWidth, tracks: getComputedStyle(l.querySelector('.hk-row')).gridTemplateColumns.split(' ').map(parseFloat) }; })()`);
-const atFull = await trackWidths();
-await p.send('Emulation.setDeviceMetricsOverride', { width: 900, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
-const atLess = await trackWidths();
-const narrowed = (floor, width) => Math.min(width, Math.max(floor, width / 1000 * atLess.list));
-const want = [narrowed(44, 64), narrowed(100, 120), narrowed(84, 88)];
-ok(atFull.list >= 1000 && atFull.tracks.slice(2).join() === '64,120,88' && atLess.list < 1000 && want.every((w, i) => Math.abs(atLess.tracks[2 + i] - w) < 0.5) && atLess.tracks[1] < atFull.tracks[1],
-    `columns: at their widths from 1000 px; at ${atLess.list} each narrower in proportion down to its floor, the title too (${atFull.tracks.map(Math.round)} → ${atLess.tracks.map(Math.round)})`);
-await p.send('Emulation.setDeviceMetricsOverride', { width: 700, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
-const narrow = await tracks();
-const narrowAudit = await p.js(alignAudit.replace(`'body *'`, `'#lib *'`));
-ok(narrow.n === 4 && !narrow.name && narrow.cells === 0 && await p.js(`document.getElementById('lib').getBoundingClientRect().width`) < 700,
-    `columns: narrower, Updated drops out, its name and its cells, and its track with them (${JSON.stringify(narrow)})`);
-ok(narrowAudit.off.length === 0, `columns: narrow, the rows still line up (${narrowAudit.off.length} off${narrowAudit.off.length ? '\n' + report(narrowAudit.off) : ''})`);
+ok(wide.n === 5 && wide.name && wide.cells === 24, `columns: Updated stands where the list is wide (${JSON.stringify(wide)})`);
+// As the list narrows, what gives way, in INTERFACE.md's order (worked out in order.mjs from the
+// floors, Read 44 to 64, Status 100 to 120, Updated 84 to 88, the titles measured apart from
+// columns.js): at each window width, the stage the list should be in, and the list as it is.
+const libWidth = () => p.js(`document.getElementById('lib').clientWidth`);
+const laidOut = () => p.js(`(() => { const l = document.getElementById('lib'), r = l.querySelector('.hk-row'), s = getComputedStyle(r);
+    return { list: l.clientWidth, room: r.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), gap: parseFloat(s.columnGap), tracks: s.gridTemplateColumns.split(' ').map(parseFloat),
+        words: ${wordsJs}(l, 1), lead: parseFloat(getComputedStyle(r.children[1]).marginLeft) + parseFloat(s.columnGap), name: l.querySelector('hk-sort[value="updated"]').checkVisibility(),
+        cells: [...l.querySelectorAll('.hk-row [data-hk-hide]')].filter(e => e.checkVisibility()).length, over: [...l.querySelectorAll('.hk-row, .hk-list-head')].some(e => e.scrollWidth > e.clientWidth) }; })()`);
+const libFloors = [44, 100, 84], libWidths = [64, 120, 88];
+for (const [width, stage, what] of [
+    [900, 'widths', 'the title\'s room past its longest title gives way first, the columns at their widths'],
+    [700, 'widths', 'the columns narrower, toward their floors, the title at its longest title'],
+    [580, 'gap', 'the columns at their floors, the gap narrower than 24'],
+    [570, 'title', 'the gap at 12, the title narrower, to its floor'],
+    [545, 'widths after a hide', 'Updated hidden, its name and cells and its track, the gap and the title back first'],
+    [440, 'squeezed after a hide', 'nothing left to hide, the title alone below its floor']]) {
+    await p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+    const d = await laidOut();
+    const want = expectedFit({ room: d.room, columns: [{ floor: 20 }, { floor: 44 }, { floor: 100 }, { floor: 84, rank: 1 }], words: d.words, lead: d.lead, most: 24 });
+    const others = d.tracks.slice(2), at = list => others.every((t, i) => Math.abs(t - list[i]) < 0.5);
+    const shape = want.hidden ? !d.name && d.cells === 0 && d.tracks.length === 4 : d.name && d.cells === 24 && d.tracks.length === 5;
+    const good = `${want.stage}${want.hidden ? ' after a hide' : ''}` === stage && shape && !d.over && Math.abs(d.gap - want.gap) < 0.5 && d.tracks[1] >= want.title - 0.5
+        && (want.stage === 'widths' ? d.tracks[1] <= want.title + 0.5 || at(libWidths) : at(libFloors));
+    ok(good, `columns: at ${d.list}, ${what} (${JSON.stringify({ d, want })})`);
+    if (stage === 'gap') {
+        const tickTo = await p.js(`(() => { const r = document.querySelector('#lib .hk-row'); return r.querySelector('.hk-row-main').getBoundingClientRect().x - r.querySelector('.hk-check').getBoundingClientRect().right; })()`);
+        ok(Math.abs(tickTo - 28) < 0.5, `columns: with the gap narrowed to ${d.gap}, the tick box keeps its distance to the cover (${tickTo})`);
+    }
+    if (width === 545) {
+        const narrowAudit = await p.js(alignAudit.replace(`'body *'`, `'#lib *'`));
+        ok(narrowAudit.off.length === 0, `columns: narrow, the rows still line up (${narrowAudit.off.length} off${narrowAudit.off.length ? '\n' + report(narrowAudit.off) : ''})`);
+    }
+}
 await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
 ok((await tracks()).n === 5, 'columns: wide again, Updated is back');
 

@@ -75,10 +75,10 @@
     /* The head row and eight whole rows: scrolled to its end, the top row still starts cleanly. */
     .kp-list-box { height: calc(40px + 8 * 44px); }
     /* The tick box 28 before the cover, as Manhwara's library (New chapters keeps the kit's 20). */
-    .kp-lib { --hk-columns: 20px minmax(0, 1fr) clamp(44px, 6.4cqi, 64px) clamp(100px, 12cqi, 120px) clamp(84px, 8.8cqi, 88px);
-        --hk-columns-narrow: 20px minmax(0, 1fr) clamp(44px, 6.4cqi, 64px) clamp(100px, 12cqi, 120px); --hk-column-gap: 24px; --hk-tick-to-picture: 28px; }
+    .kp-lib { --hk-columns: 20px var(--hk-title) minmax(44px, 64px) minmax(100px, 120px) minmax(84px, 88px);
+        --hk-column-gap: 24px; --hk-tick-to-picture: 28px; }
     /* As cards or covers, the head row holds the pick-all, the title with the search, and the sort menu. */
-    .kp-lib:has(> #lib-rows:is(.hk-card-list, .hk-cover-grid)) { --hk-columns: 20px minmax(0, 1fr) auto; --hk-columns-narrow: 20px minmax(0, 1fr) auto; }
+    .kp-lib:has(> #lib-rows:is(.hk-card-list, .hk-cover-grid)) { --hk-columns: 20px minmax(0, 1fr) auto; }
     .kp-status { display: inline-flex; align-items: center; white-space: nowrap; }
     .kp-card-end { width: 120px; }
     .kp-updates { --hk-columns: 20px minmax(0, 1fr) 88px; }
@@ -288,7 +288,7 @@
         <p>Two kinds: a list on the page, scrolled with it (the library), has rounded rows, its hover a surface;
             a list in a scrolling box of its own (a series' chapters) stands on a ground of its own, its rows square from edge to edge;
             a turn of the wheel moves it by whole rows, gliding, so from a row's edge it ends on one (the bar may leave it between two rows). A row is 64 px high on the page, 44 in a box, unless the list says otherwise.</p>
-        <p>The library has three views, from the switch at its heading's end, as Manhwara's: rows, their columns 24 apart, Updated dropping out where the list is narrower than 1000 px;
+        <p>The library has three views, from the switch at its heading's end, as Manhwara's: rows, their columns 24 apart, Updated hiding where the list is too narrow for every column at its floor, the title going below its own only after;
             cards, each with its cover blurred behind it, an accent edge when picked; a grid of covers, the tick box on the cover, a ring when picked. Over cards and covers a menu sorts the list, and picking its current order again turns it round.</p>
         <div class="kp-lists">
             <div class="kp-list">
@@ -310,7 +310,7 @@
                 </div>
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="hk-end hk-drop kp-column" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
+                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="hk-end kp-column" data-hk-hide="1" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
                             <button class="hk-sort-menu" data-menu="lib-sort" hidden><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button></div>
                         <div id="lib-rows"></div>
                         <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
@@ -446,7 +446,7 @@
     const views = {
         rows: s => `<div class="hk-row" data-pick="${s.id}" data-status="${s.status}">${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span></span></span>
-            <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary hk-drop">${ago(s.hoursAgo)}</span></div>`,
+            <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary" data-hk-hide="1">${ago(s.hoursAgo)}</span></div>`,
         cards: s => `<div class="hk-card" data-pick="${s.id}" data-status="${s.status}"><span class="hk-card-art" style="--hk-art: url('${coverOf(s.title)}')"></span>${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span></span></span>
             <span class="kp-card-end">${statusOf(s)}</span></div>`,

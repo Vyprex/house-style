@@ -2,8 +2,7 @@
 // should find it. It works in a scratch copy of kit/ and checks/, so the working files are never
 // changed and stay usable meanwhile; the suites run from the copy unchanged.
 //
-// A clean pass of each suite comes first, and must find nothing. Then, one at a time (suites run at
-// once time out, and a false failure must not read as caught), each fault ends as one of:
+// A clean pass of each suite comes first, and must find nothing. Then each fault ends as one of:
 //   caught       the check it names failed; another check failing as well is said beside it
 //   not caught   other checks failed, not the one it names
 //   missed       every check passed
@@ -14,27 +13,96 @@
 // the next run. So each suite's temporary folder is inside the scratch folder, and whatever names
 // that folder on its command line is ended after every run.
 //
+// Runs at once (`--at-once`) each have a scratch copy of their own, so a plant never reaches
+// another run and what one leaves running is ended by it alone.
+//
 // Usage, from anywhere:
 //   node kit/web/test/faults.mjs                every fault
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
 //   node kit/web/test/faults.mjs --list         what there is, nothing run
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known
+//   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
 // Exit status 1 unless every fault ended as it should.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const inTests = name => `kit/web/test/${name}.test.mjs`;
+const shared = 'kit/web/test/suite.mjs';
 
 /**
  * Each fault: a `name`; the `file` to plant in, from the repository's top; a one-line `text` found
  * there exactly once (never across lines: files here may have CRLF ends) and what goes `with` it;
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
-const faults = [];
+const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
+const lo = 'list-options';
+const faults = [
+    // The bar in a row's cell.
+    { name: 'bar gap', file: css, text: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-3)', with: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-2)', suite: lo, check: 'bar: progress 4 high' },
+    { name: 'count room', file: css, text: '.hk-row-bar > .hk-figures { flex: none; width: var(--hk-bar-count, 76px)', with: '.hk-row-bar > .hk-figures { flex: none; width: var(--hk-bar-count, 60px)', suite: lo, check: 'bar: progress 4 high' },
+    { name: 'share length', file: css, text: 'calc(var(--value, 0) * (100% - var(--hk-bar-count, 76px) - var(--space-3)))', with: 'calc(var(--value, 0) * 100%)', suite: lo, check: "bar: a share's length" },
+    // The toggle.
+    { name: 'sign not turned', file: css, text: '.hk-row-toggle[aria-expanded="true"] > .hk-icon { rotate: 90deg; }', with: '', suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'labels not swapped', file: picks, text: "if (other) { toggle.dataset.otherLabel = toggle.getAttribute('aria-label') ?? ''; toggle.setAttribute('aria-label', other); }", with: '', suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'change not said', file: picks, text: "say(toggle, 'change', open);", with: '', suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'change says the old', file: picks, text: "say(toggle, 'change', open);", with: "say(toggle, 'change', !open);", suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'closing says nothing', file: picks, text: "say(toggle, 'change', open);", with: "if (open) say(toggle, 'change', open);", suite: lo, check: 'sub-rows: change said with false' },
+    { name: 'top not kept', file: picks, text: "say(toggle, 'change', open);", with: "say(toggle, 'change', open); scrollBy(0, 40);", suite: lo, check: 'sub-rows: a row partly off the top' },
+    { name: 'turned after the framework', file: picks, text: "document.addEventListener('click', rowToggled, true);", with: "document.addEventListener('click', rowToggled);", suite: lo, check: "sub-rows: a framework's render" },
+    { name: 'keys not heard', file: picks, text: "const toggle = e.target instanceof Element && e.target.closest('.hk-row-toggle');", with: "const toggle = e.detail > 0 && e.target instanceof Element && e.target.closest('.hk-row-toggle');", suite: lo, check: 'sub-rows: Enter and Space' },
+    { name: 'focus lost', file: picks, text: "say(toggle, 'change', open);", with: "say(toggle, 'change', open); toggle.blur();", suite: lo, check: 'sub-rows: Enter and Space' },
+    // The opened row and its box.
+    { name: 'opened ground', file: css, text: '.hk-row:has(> .hk-row-toggle[aria-expanded="true"]) { background: var(--surface-low); }', with: '', suite: lo, check: 'sub-rows: the opened row on' },
+    { name: 'box always shown', file: css, text: '.hk-row-group:has(> .hk-row > .hk-row-toggle[aria-expanded="false"]) > .hk-sub-rows { display: none; }', with: '', suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'box height', file: css, text: 'max-height: var(--hk-sub-rows-height, 360px)', with: 'max-height: var(--hk-sub-rows-height, 500px)', suite: lo, check: 'sub-rows: the box 360' },
+    { name: 'box 4 below the row', file: css, text: 'margin: var(--space-1) 0 var(--space-2) calc(32px', with: 'margin: var(--space-2) 0 var(--space-2) calc(32px', suite: lo, check: 'sub-rows: the box 360' },
+    { name: 'box 8 above the next', file: css, text: 'margin: var(--space-1) 0 var(--space-2) calc(32px', with: 'margin: var(--space-1) 0 var(--space-1) calc(32px', suite: lo, check: 'sub-rows: the box 360' },
+    { name: 'box start', file: css, text: 'calc(32px + var(--hk-column-gap, var(--space-3)))', with: '32px', suite: lo, check: 'sub-rows: their words' },
+    { name: 'box start follows the gap', file: css, text: 'calc(32px + var(--hk-column-gap, var(--space-3)))', with: 'calc(32px + var(--hk-gap))', suite: lo, check: 'sub-rows: with the gap narrowed, their words' },
+    { name: 'title follows the gap after the toggle', file: css, text: 'margin-left: calc(var(--hk-column-gap, var(--space-3)) - var(--hk-gap));', with: 'margin-left: 0;', suite: lo, check: 'sub-rows: with the gap narrowed, the cover' },
+    { name: 'head row follows the gap after the toggle', file: css, text: ':is(hk-picks, .hk-list):has(.hk-row-group) .hk-list-head:not(.hk-sub-rows *) > :first-child + * {', with: '.hk-never {', suite: lo, check: 'sub-rows: with the gap narrowed, the cover' },
+    { name: 'rows end 8 in', file: css, text: ':is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }', with: '', suite: lo, check: 'sub-rows: the rows, the head row' },
+    { name: 'line over first', file: css, text: '.hk-sub-rows .hk-row:first-child { border-top: 0; }', with: '', suite: lo, check: 'sub-rows: their words' },
+    { name: 'first cell weight', file: css, text: '.hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }', with: '', suite: lo, check: 'sub-rows: their words' },
+    // The order of giving way and hiding (columns.js and its rules).
+    { name: 'hides too soon', file: cols, text: 'for (let n = 0; ; n++) {', with: 'for (let n = 1; ; n++) {', suite: lo, check: 'narrowing, updated first' },
+    { name: 'never hides', file: cols, text: 'if (n === order.length) {', with: 'if (true) {', suite: lo, check: 'narrowing, updated first' },
+    { name: 'order turned round', file: cols, text: '.sort((a, b) => a - b);', with: '.sort((a, b) => b - a);', suite: lo, check: 'narrowing, updated first' },
+    { name: 'track kept', file: cols, text: "set('--hk-columns-shown', shown.map(i =>", with: "set('--hk-columns-shown', tracks.map((_, i) => i).map(i =>", suite: lo, check: 'narrowing, updated first' },
+    { name: 'title squeezed first', file: cols, text: 'if (total(least, floor) <= room) return write(least, `minmax(${floor}px, 1fr)`, true);', with: "return write(least, 'minmax(0, 1fr)', true);", suite: lo, check: 'narrowing, updated first' },
+    { name: 'gap not counted', file: cols, text: 'const total = (gap, titleWidth) => floors + titleWidth + (shown.length - 1) * gap;', with: 'const total = (gap, titleWidth) => floors + titleWidth;', suite: lo, check: 'narrowing, updated first' },
+    { name: 'columns give way before the title', file: cols, text: 'return write(mostGap, `minmax(${wide}px, 1fr)`, false);', with: 'return write(mostGap, `minmax(${wide}px, 1fr)`, true);', suite: lo, check: 'narrowing, updated first' },
+    { name: 'gap never narrows', file: cols, text: 'if (total(least, close) <= room) {', with: 'if (false) {', suite: lo, check: 'narrowing, updated first, 24 apart' },
+    { name: 'gap not back after a hide', file: cols, text: 'if (total(mostGap, wide) <= room) return write(mostGap,', with: 'if (total(mostGap, wide) <= room) return write(n ? least : mostGap,', suite: lo, check: 'narrowing, updated first, 24 apart' },
+    { name: 'title margin not counted', file: cols, text: 'return words + parseFloat(c.marginLeft) + parseFloat(c.marginRight);', with: 'return words;', suite: lo, check: 'narrowing, updated first' },
+    { name: 'title floor 150', file: cols, text: "const floorWritten = parseFloat(ls.getPropertyValue('--hk-title-floor')) || 200;", with: "const floorWritten = parseFloat(ls.getPropertyValue('--hk-title-floor')) || 150;", suite: lo, check: 'narrowing, updated first' },
+    { name: 'first row measured alone', file: cols, text: "for (const row of list.querySelectorAll('.hk-row')) {", with: "for (const row of [list.querySelector('.hk-row')]) {", suite: lo, check: 'narrowing, updated first' },
+    { name: 'cut words measured as shown', file: cols, text: 'end = range.getBoundingClientRect().right;', with: 'end = Math.min(range.getBoundingClientRect().right, n.parentElement.getBoundingClientRect().right);', suite: lo, check: 'fonts loaded' },
+    { name: 'rows written unseen', file: cols, text: 'for (const list of touched) fitColumns(list, true);', with: '', suite: lo, check: 'hide: a list whose rows come' },
+    { name: 'rows written not measured', file: cols, text: 'for (const list of touched) fitColumns(list, true);', with: 'for (const list of touched) fitColumns(list);', suite: lo, check: 'hide: a list whose rows come' },
+    { name: 'fonts not heard', file: cols, text: "document.fonts?.addEventListener('loadingdone', remeasure);", with: '', suite: lo, check: 'fonts loaded' },
+    { name: 'second rank shown', file: css, text: '[data-hk-hiding~="2"] [data-hk-hide="2"], ', with: '', suite: lo, check: 'narrowing, updated first' },
+    { name: 'tick box keeps the written gap', file: css, text: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-gap));', with: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-column-gap, var(--space-3)));', suite: 'list', check: 'columns: with the gap narrowed' },
+    { name: 'columns shown come down', file: css, text: ' --hk-columns-shown: initial;', with: '', suite: lo, check: "sub-rows: the outer list's columns shown" },
+    { name: 'head top comes down', file: css, text: ' --hk-head-top: 0px;', with: '', suite: lo, check: "sub-rows: the outer list's head row's place" },
+    { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
+    // The box's scrollbar and wheel.
+    { name: 'scrollbar not drawn', file: bars, text: 'const read = () => this.draw();', with: 'const read = () => {};', suite: lo, check: "sub-rows: once opened, the box's scrollbar" },
+    { name: 'wheel the browser\'s', file: bars, text: "if (!page) el.addEventListener('wheel', wheel, { passive: false });", with: '', suite: lo, check: 'sub-rows: the wheel moves the box' },
+    { name: 'wheel stops at the end', file: bars, text: 'if (!this.glide && (dir > 0 ? el.scrollTop >= max - 0.5 : el.scrollTop <= 0.5)) return;', with: '', suite: lo, check: "sub-rows: from the box's end" },
+    // The shapes it is used in.
+    { name: 'no empty cell for a row with nothing to open', file: recipe, text: `aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>\` : '<span></span>');`, with: `aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>\` : '');`, suite: lo, check: "sub-rows, the real queue: every row's title" },
+    { name: 'no empty cell in the head row', file: recipe, text: "${opensRows(o, kind) ? '<span></span>' : ''}${first}", with: '${first}', suite: lo, check: "sub-rows, the search field in the head row: every row's title" },
+    { name: 'group heading squeezed', file: css, text: '.hk-group-head:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; }', with: '', suite: lo, check: 'group heading without picking: its title' },
+    // The printed markup.
+    { name: 'markup keeps an empty line', file: recipe, text: 'emptyLine(o)].filter(s => s.trim());', with: 'emptyLine(o)];', suite: 'configurator', check: 'head row none: the printed markup' },
+    // The side's notes.
+    { name: 'note breaks at a hyphen', file: 'kit/kit.html', text: '.kc-whole { white-space: nowrap; }', with: '', suite: 'configurator', check: 'side at 1100: no piece of code' },
+];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
 const proof = [
@@ -44,9 +112,9 @@ const proof = [
     { name: 'a text found twice', file: inTests('catalogue'), text: 'join(web,', with: 'join(web ,', suite: 'catalogue', check: 'every class in kit.css', expect: 'not planted' },
     { name: 'a text found nowhere', file: inTests('catalogue'), text: 'no such words in this file', with: '', suite: 'catalogue', check: 'every class in kit.css', expect: 'not planted' },
     { name: 'a check no suite has', file: inTests('catalogue'), text: 'styled.size > 90', with: 'styled.size > 99999', suite: 'catalogue', check: 'no such check', expect: 'not planted' },
-    { name: 'a suite that throws, its browser open', file: inTests('configurator'), text: 'const base =', with: "throw new Error('planted'); const base =", suite: 'configurator', check: 'no page errors', expect: 'did not run' },
-    { name: 'a suite that never ends', file: inTests('configurator'), text: 'const base =', with: 'await new Promise(() => {}); const base =', suite: 'configurator', check: 'no page errors', expect: 'did not run', timeout: 15000 },
-    { name: 'a suite that throws, something left running', file: inTests('configurator'), text: 'const base =', with: "spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', process.argv[1]], { detached: true, stdio: 'ignore' }).unref(); throw new Error('planted'); const base =", suite: 'configurator', check: 'no page errors', expect: 'did not run', left: true },
+    { name: 'a suite that throws, its browser open', file: shared, text: 'export const base =', with: "throw new Error('planted'); export const base =", suite: 'list-options', check: 'no page errors', expect: 'did not run' },
+    { name: 'a suite that never ends', file: shared, text: 'export const base =', with: 'await new Promise(() => {}); export const base =', suite: 'list-options', check: 'no page errors', expect: 'did not run', timeout: 15000 },
+    { name: 'a suite that throws, something left running', file: shared, text: 'export const base =', with: "(await import('node:child_process')).spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', process.argv[1]], { detached: true, stdio: 'ignore' }).unref(); throw new Error('planted'); export const base =", suite: 'list-options', check: 'no page errors', expect: 'did not run', left: true },
 ];
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -54,6 +122,13 @@ const closing = /^(all (checks )?passed|\d+ (check\(s\) )?failed)$/;
 const seconds = ms => `${Math.round(ms / 1000)} s`;
 
 const args = process.argv.slice(2);
+const atOnceAt = args.indexOf('--at-once');
+// Half the logical cores by default: 4 on a device of 4 cores and 8 threads, where the 29 faults of
+// 2026-11-07 ended as they did one at a time, in 288 s for about 14 minutes. Beyond it, slower and
+// less sure: 6 at once 323 s and 8 at once 348 s, each with one suite thrown under the load.
+const atOnce = atOnceAt < 0 ? Math.max(1, Math.floor(availableParallelism() / 2)) : Number(args[atOnceAt + 1]);
+if (!Number.isInteger(atOnce) || atOnce < 1) { console.log('--at-once takes a whole number, 1 or more'); process.exit(1); }
+if (atOnceAt >= 0) args.splice(atOnceAt, 2);
 const proving = args[0] === '--proof';
 const every = proving ? proof : faults;
 if (args[0] === '--list') {
@@ -68,15 +143,18 @@ for (const a of wanted) {
 const chosen = wanted.length ? every.filter(f => wanted.some(a => f.name === a || f.check.startsWith(a))) : every;
 if (!chosen.length) { console.log('no faults to plant'); process.exit(0); }
 
-const scratch = mkdtempSync(join(tmpdir(), 'house-faults-'));
-const mark = basename(scratch);
-const temp = join(scratch, 'tmp');
-mkdirSync(temp);
-cpSync(join(repo, 'kit'), join(scratch, 'kit'), { recursive: true });
-cpSync(join(repo, 'checks'), join(scratch, 'checks'), { recursive: true });
+/** A scratch copy for one run at a time: its folder, the mark its processes carry, its own temp. */
+function makeCopy() {
+    const scratch = mkdtempSync(join(tmpdir(), 'house-faults-'));
+    const temp = join(scratch, 'tmp');
+    mkdirSync(temp);
+    cpSync(join(repo, 'kit'), join(scratch, 'kit'), { recursive: true });
+    cpSync(join(repo, 'checks'), join(scratch, 'checks'), { recursive: true });
+    return { scratch, mark: basename(scratch), temp };
+}
 
-/** The processes naming the scratch folder on their command line. */
-function running() {
+/** The processes naming the copy's folder on their command line. */
+function running({ mark }) {
     if (process.platform === 'win32') {
         const found = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
             `Get-CimInstance Win32_Process -Filter "CommandLine LIKE '%${mark}%'" | Where-Object { $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId }`], { encoding: 'utf8' });
@@ -87,9 +165,9 @@ function running() {
 }
 
 /** Ends what a run left; returns how many it found. A process that outlives this stops the whole run. */
-async function clearUp() {
-    const left = running();
-    for (let tries = 0, now = left; now.length; tries++, now = running()) {
+async function clearUp(copy) {
+    const left = running(copy);
+    for (let tries = 0, now = left; now.length; tries++, now = running(copy)) {
         if (tries === 10) throw new Error(`still running after a run: ${now.join(', ')}`);
         for (const pid of now) {
             if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', pid], { stdio: 'ignore' });
@@ -101,7 +179,8 @@ async function clearUp() {
 }
 
 /** Runs a suite from the copy, as far as `limit` lets it; what it printed, how long it took, and what it left. */
-async function run(suite, limit) {
+async function run(copy, suite, limit) {
+    const { scratch, temp } = copy;
     const started = Date.now();
     const child = spawn(process.execPath, [join(scratch, inTests(suite))], { cwd: scratch, stdio: ['ignore', 'pipe', 'pipe'],
         env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp } });
@@ -116,18 +195,18 @@ async function run(suite, limit) {
     const finished = !timedOut && closing.test(lines.at(-1) ?? '');
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
     const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
-    return { finished, failed, passed, lines, timedOut, took: Date.now() - started, left: await clearUp() };
+    return { finished, failed, passed, lines, timedOut, took: Date.now() - started, left: await clearUp(copy) };
 }
 
 /** Plants the fault, runs its suite, puts the file back. */
-async function plant(f, limit) {
-    const path = join(scratch, f.file);
+async function plant(copy, f, limit) {
+    const path = join(copy.scratch, f.file);
     const was = readFileSync(path, 'utf8');
     const times = was.split(f.text).length - 1;
     if (/[\r\n]/.test(f.text) || times !== 1) return { verdict: 'not planted', said: `its text is in ${f.file} ${times} times` };
     writeFileSync(path, was.replace(f.text, () => f.with));
     try {
-        const r = await run(f.suite, f.timeout ?? limit);
+        const r = await run(copy, f.suite, f.timeout ?? limit);
         const verdict = !r.finished ? 'did not run' : !r.failed.length ? 'missed' : r.failed.some(l => l.startsWith(f.check)) ? 'caught' : 'not caught';
         const others = r.failed.filter(l => !l.startsWith(f.check)).map(l => l.slice(0, 70));
         const said = verdict === 'did not run' ? (r.timedOut ? 'out of time' : r.lines.find(l => /Error/.test(l)) ?? r.lines.at(-1) ?? 'nothing printed')
@@ -138,39 +217,57 @@ async function plant(f, limit) {
     }
 }
 
+/** Gives each copy the next of `jobs` until none are left; `job(copy, item)` runs alone in its copy. */
+async function share(copies, jobs, job) {
+    let next = 0;
+    await Promise.all(copies.map(async copy => { while (next < jobs.length) await job(copy, jobs[next++]); }));
+}
+
 let bad = 0;
+const copies = [];
+const began = Date.now();
 try {
-    // The clean passes. Anything found here is no fault's doing, and every ending after it would mean nothing.
+    for (let i = 0; i < Math.min(atOnce, chosen.length); i++) copies.push(makeCopy());
+
+    // The clean passes, as many at once as the faults will be. Anything found here is no fault's doing,
+    // and every ending after it would mean nothing.
     const clean = new Map();
-    for (const suite of new Set(chosen.map(f => f.suite))) {
-        const r = await run(suite, 600000);
+    let dirty = false;
+    await share(copies, [...new Set(chosen.map(f => f.suite))], async (copy, suite) => {
+        if (dirty) return;
+        const r = await run(copy, suite, 600000);
         if (!r.finished || r.failed.length) {
             console.log(`the clean pass of ${suite} did not pass, so no fault was planted:\n` + (r.failed.length ? r.failed.join('\n') : r.lines.slice(-8).join('\n')));
-            bad++;
-            throw new Error('not clean');
+            dirty = true;
+            return;
         }
         clean.set(suite, r);
         console.log(`clean     ${suite} (${seconds(r.took)})`);
-    }
+    });
+    if (dirty) { bad++; throw new Error('not clean'); }
 
+    // Said as each ends: with runs at once, not in the list's order.
     const counts = {};
-    for (const f of chosen) {
+    await share(copies, chosen, async (copy, f) => {
         const c = clean.get(f.suite);
         // A suite that prints what passed can say at once that a named check is not among them.
         const named = !c.passed.length || c.passed.some(l => l.startsWith(f.check));
-        const r = named ? await plant(f, Math.max(60000, 3 * c.took)) : { verdict: 'not planted', said: `${f.suite} has no check starting "${f.check}"` };
+        // Runs at once share the machine, so each has longer before it is out of time.
+        const r = named ? await plant(copy, f, Math.max(60000, 3 * c.took * copies.length)) : { verdict: 'not planted', said: `${f.suite} has no check starting "${f.check}"` };
         counts[r.verdict] = (counts[r.verdict] ?? 0) + 1;
         const right = proving ? r.verdict === f.expect && (r.verdict === 'not planted' || Boolean(f.left) === r.left > 0) : r.verdict === 'caught';
         if (!right) bad++;
         const left = r.left ? `, ended ${r.left} left running` : '';
         console.log(`${right ? 'as it should ' : 'WRONG        '}${r.verdict.padEnd(12)} ${f.name}${r.took === undefined ? '' : ` (${seconds(r.took)}${left})`}${r.said ? ': ' + r.said : ''}`);
-    }
-    console.log(`\n${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}; ${bad ? `${bad} not as they should be` : 'all as they should be'}`);
+    });
+    console.log(`\n${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}; ${bad ? `${bad} not as they should be` : 'all as they should be'} (${seconds(Date.now() - began)}, ${copies.length} at once)`);
 } catch (e) {
     if (e.message !== 'not clean') { console.log(String(e.stack ?? e)); bad++; }
 } finally {
-    await clearUp().catch(e => console.log(e.message));
-    try { rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
-    catch { console.log(`could not delete ${scratch}; delete it by hand`); }
+    for (const copy of copies) {
+        await clearUp(copy).catch(e => console.log(e.message));
+        try { rmSync(copy.scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
+        catch { console.log(`could not delete ${copy.scratch}; delete it by hand`); }
+    }
 }
 process.exit(bad ? 1 : 0);

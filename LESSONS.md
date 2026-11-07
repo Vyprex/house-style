@@ -72,7 +72,9 @@ A lesson is lifted only when all three hold:
   server's files: a planted fault passed (seen by forcing the port). The fault tool showed it,
   as one fault caught by hand and missed in its run. So a test's server takes a port the system
   gives and says it, or the test stops; and a fault missed once and caught once is a fault in
-  the harness until shown otherwise. Also: a check is judged by what it reads — the alignment
+  the harness until shown otherwise. The same held for headless Chrome's debugging port, drawn
+  at random from 600: suites run at once could drive another's browser (found in reading, not
+  seen; now port 0, read back from the profile's `DevToolsActivePort`). Also: a check is judged by what it reads — the alignment
   audit reads middles, so a column shifted sideways passed it. For the next collection to weigh
   for *Testing practice*.
   - **Pin down the owner's report before diagnosing it:** which build, when, what concretely
@@ -125,7 +127,10 @@ A lesson is lifted only when all three hold:
   text; its own check stopped it before it wrote anything. And an inline `set -e` did not stop a
   command after a failing `python` in the Bash tool, cause not measured; `|| exit 1` did. A
   candidate for `templates/DEVELOPMENT.windows.md`, beside its rule that a script comes from a
-  file that stops at its first failure.
+  file that stops at its first failure. Seen again 2026-11-07: edits written as `node - <<'EOF'`
+  in the Bash tool, quoted heredoc and all, lost one backslash before a quote (`\\'` came out
+  `'`), twice, breaking a JavaScript string in the file edited; a syntax check and a suite caught
+  both. The same edits from a file written with the editor tool came out as written.
 - **2026-11-07 — Setup steps written from a device that has everything leave out what it already
   had.** `README.md`'s *A new device*, tried on a second device: Rust was absent where the steps
   began at `rustup component add`, the launchers' folder was not on `PATH`, the launchers' text
@@ -135,6 +140,19 @@ A lesson is lifted only when all three hold:
   older version installed second becomes the default. Candidates for
   `templates/DEVELOPMENT.windows.md`, and, for the next collection: whether a project's setup
   section is proved the same way, on a device or folder without it.
+- **2026-11-07 — The owner looks at the real thing, told what is new.** For the owner's look at a
+  part of the kit, a session lists what is new in it — each option and what it does — and serves
+  `kit.html` (`node kit/web/tools/serve.mjs 0`) with a link set to the case, not screenshots: the
+  owner tries it themselves (their word, batch (2)'s step 5). Pictures stay the session's own way
+  to look first. And *in the kit* means in its files: committed is said as committed — "not in
+  the kit" for an uncommitted batch read as the work not done. For the next collection: the same
+  wherever a project shows the owner a screen.
+- **2026-11-07 — An expected figure is read where the rule reads it.** The plan for the list's
+  narrowing promised what each width would keep, worked from the title's need as the measuring
+  tool read it: the first row's title (174). The rule takes the longest title, and the longest
+  was 195, so at three of the widths promised the build kept what it had before; the owner was
+  told after the build, not when agreeing. A tool that measures for a plan reads what the rule
+  will read (every row, here), and a figure promised to the owner says what it rests on.
 
 ---
 

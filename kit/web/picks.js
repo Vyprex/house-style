@@ -14,6 +14,8 @@
 import { iconSvg } from './icons.js';
 import './controls.js';
 import { topLayer, quietFocus } from './layers.js';
+// Every list's columns fitted to its width, picking or not: loaded with picks.js, which every page with a list loads.
+import './columns.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
@@ -251,6 +253,21 @@ class HkPicks extends HTMLElement {
     }
 }
 define('hk-picks', HkPicks);
+
+// A row's toggle opens it to its sub-rows, in any list: aria-expanded turned, its two labels swapped,
+// and `change` said from the toggle, true when opened. In the capture phase, so before any listener
+// of the app's: a framework's render runs between the listeners of a real click, and what it wrote
+// would be read here as the state before the click and turned back.
+function rowToggled(e) {
+    const toggle = e.target instanceof Element && e.target.closest('.hk-row-toggle');
+    if (!toggle || toggle.getAttribute('aria-disabled') === 'true') return;
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    const other = toggle.dataset.otherLabel;
+    if (other) { toggle.dataset.otherLabel = toggle.getAttribute('aria-label') ?? ''; toggle.setAttribute('aria-label', other); }
+    say(toggle, 'change', open);
+}
+document.addEventListener('click', rowToggled, true);
 
 const mainList = () => document.querySelector('hk-picks[main]');
 

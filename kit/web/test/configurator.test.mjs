@@ -5,23 +5,10 @@
 // default; the side's controls move the address and the stage; the stage's width reaches the part.
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
-import { spawn } from 'node:child_process';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { launch, wait } from '../../../checks/browser.mjs';
+import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const port = 5300 + Math.floor(Math.random() * 400);
-const server = spawn(process.execPath, [join(here, '..', 'tools', 'serve.mjs'), String(port)], { stdio: 'ignore' });
-await wait(500);
-const p = await launch({ width: 1400, height: 1000 });
-const base = `http://localhost:${port}`;
-let failures = 0;
-const ok = (good, what) => { console.log((good ? 'ok    ' : 'FAIL  ') + what); if (!good) failures++; };
-const until = async (expr, ms = 4000) => { for (let t = 0; t < ms; t += 100) { if (await p.js(expr)) return true; await wait(100); } return false; };
-const resize = width => p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+import { p, base, ok, until, resize, opened, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
@@ -31,7 +18,7 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, drop: { width: 600 }, 'drop-at': { width: 850 } };
+const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 480 } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
     await resize(width);
@@ -94,25 +81,27 @@ await p.click('hk-reset[for="opt-count"] button, hk-reset[for="opt-count"]');
 await until(`location.hash === '#list'`);
 ok(await p.js(`location.hash === '#list' && !document.getElementById('opt-count').hasAttribute('checked')`), 'side: the reset arrow puts the count back to its default, and the address with it');
 
-// 4. The stage's width reaches the part: at 700 the column that drops out has gone.
-await p.open(`${base}/kit.html#list?drop=on&w=700`, 300);
+// 4. The stage's width reaches the part: at 440 the list is too narrow for every column at its
+// floor, 12 apart, beside its longest title, and the first to hide, Updated, has gone, Status not.
+await p.open(`${base}/kit.html#list?w=440`, 300);
 await p.reload(1800);
-const narrow = await p.js(`(() => { const f = document.querySelector('.kc-stage iframe'), d = f.contentDocument;
+const narrow = await p.js(`(() => { const f = document.querySelector('.kc-stage iframe'), d = f.contentDocument, shown = r => [...d.querySelectorAll('#stage [data-hk-hide="' + r + '"]')].map(e => e.checkVisibility());
     return JSON.stringify({ frame: Math.round(f.getBoundingClientRect().width), label: document.getElementById('kc-width').textContent,
-        dropped: [...d.querySelectorAll('#stage .hk-drop')].every(e => !e.checkVisibility()) }); })()`);
-ok(/"frame":698.*"label":"700 px wide".*"dropped":true/.test(narrow), `width: #list?drop=on&w=700 draws the stage 700 wide, the Updated column dropped out (${narrow})`);
+        hidden: shown(1).length > 0 && shown(1).every(v => !v), kept: shown(2).length > 0 && shown(2).every(v => v) }); })()`);
+ok(/"frame":438.*"label":"440 px wide".*"hidden":true,"kept":true/.test(narrow), `width: #list?w=440 draws the stage 440 wide, Updated hidden and Status kept (${narrow})`);
+// The handle, from 500.
+await p.open(`${base}/kit.html#list?w=500`, 300);
+await p.reload(1800);
 await p.js(`document.querySelector('.kc-handle').focus()`);
 await p.key('ArrowLeft', 8);
-await until(`/w=600/.test(location.hash)`);
-ok(await p.js(`/w=600/.test(location.hash) && document.getElementById('kc-width').textContent.startsWith('600')`), 'width: Shift+← on the handle narrows the stage by 100, into the address');
-await p.key('ArrowRight', 8);
-await p.key('ArrowRight', 8);
+await until(`/w=400/.test(location.hash)`);
+ok(await p.js(`/w=400/.test(location.hash) && document.getElementById('kc-width').textContent.startsWith('400')`), 'width: Shift+← on the handle narrows the stage by 100, into the address');
+for (let i = 0; i < 4; i++) await p.key('ArrowRight', 8);
 await until(`!/w=/.test(location.hash)`);
 ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').textContent.endsWith('the full width')`), 'width: widened past the room it has, the stage is at the full width, and the address names no width');
 
 // 5. The top bar and the frame around a stage.
 const inStage = expr => p.js(`(() => { const d = document.querySelector('.kc-stage iframe').contentDocument; return ${expr}; })()`);
-const opened = async hash => { await p.open(`${base}/kit.html${hash}`, 300); await p.reload(1500); await until(`document.querySelector('.kc-stage iframe')?.contentDocument?.readyState === 'complete'`); await wait(300); };
 await opened('#themes');
 ok(await p.js(`document.querySelector('[data-menu="kc-theme"] svg.hk-icon')?.childElementCount > 0`), 'top bar: the theme\'s button shows the opens-here sign');
 await p.click('[data-menu="kc-theme"]'); await wait(300);
@@ -160,6 +149,8 @@ const headless = JSON.parse(await inStage(`JSON.stringify({ head: !!d.querySelec
     menu: !!d.querySelector('#stage .hk-list-tools .hk-sort-menu') })`));
 ok(!headless.head && headless.groupAlls === 3 && headless.menu,
     `head row none: no head row, each group's heading line holds its pick-all, the sort by a menu over the list (${JSON.stringify(headless)})`);
+const blank = await p.js(`document.getElementById('kc-code').textContent.split('\\n').findIndex(l => !l.trim())`);
+ok(blank === -1, `head row none: the printed markup leaves no empty line where the head row would be (${blank === -1 ? 'none' : 'line ' + (blank + 1)})`);
 await opened('#list?head=none');
 const refused = JSON.parse(await p.js(`JSON.stringify({ head: !!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-list-head'),
     greyed: document.querySelector('#opt-head [data-value="none"]')?.getAttribute('aria-disabled'), tip: document.querySelector('#opt-head [data-value="none"]')?.dataset.tip ?? '' })`));
@@ -174,6 +165,18 @@ const clear = JSON.parse(await p.js(`JSON.stringify((() => { const bar = documen
     const over = [...document.querySelectorAll('#kc-side [data-option] *')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > bar + 0.5);
     return { bar, over: over.map(e => e.closest('[data-option]').dataset.option + ' ' + e.localName).slice(0, 5) }; })())`));
 ok(clear.over.length === 0, `side: no option reaches under the side's own scrollbar (${JSON.stringify(clear)})`);
+// At 1100 the side is narrow enough that the order's note reaches var(--hk-title) at a line's end.
+await resize(1100);
+await opened('#list?sub-rows=on&picks=off&head=none&search=none&sort=none&gap=24');
+const split = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#kc-side code')].flatMap(code => {
+    const texts = [], walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT); let at = 0;
+    while (walk.nextNode()) { texts.push({ node: walk.currentNode, at }); at += walk.currentNode.length; }
+    const point = i => { const t = texts.findLast(t => t.at <= i); return [t.node, i - t.at]; };
+    return [...code.textContent.matchAll(/\\S*-\\S*/g)].filter(m => { const r = document.createRange();
+        r.setStart(...point(m.index)); r.setEnd(...point(m.index + m[0].length - 1)); r.setEnd(r.endContainer, r.endOffset + 1);
+        return new Set([...r.getClientRects()].filter(q => q.width).map(q => Math.round(q.top))).size > 1; }).map(m => m[0]); }))`));
+ok(split.length === 0, `side at 1100: no piece of code in an option's note breaks at its hyphen (${split.join(' ') || 'none'})`);
+await resize(1400);
 
 // 7. The badge, in its two places: on a row in the accent's tint, in the middle of the row; on a
 // cover's corner in the accent itself, 8 in from its top right.
@@ -236,75 +239,4 @@ const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#sta
 ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
     `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
 
-// 10. From Manhwara's library rebuilt from the kit (2026-11-06).
-const onStage = async (query, width = 1400) => { await resize(width); await p.open(`${base}/configurator/stage.html?part=list&${query}`, 300); await until(`document.documentElement.dataset.ready === 'true'`); await wait(150); };
-// The list's top stands 16 above the head row — more than the 12 inside it — on one line or not.
-for (const query of ['', 'one-line=on&filters=pills']) {
-    await onStage(query);
-    const gap = await p.js(`document.querySelector('#stage .hk-list-head').getBoundingClientRect().top - document.querySelector('#stage .hk-list-top').getBoundingClientRect().bottom`);
-    ok(Math.abs(gap - 16) < 0.5, `list top: 16 above the head row${query ? ' (' + query + ')' : ''} (${gap})`);
-}
-// Under the app's own top bar, the head row sticks below it, its names never covered.
-for (const [query, top] of [['head-top=on', 56], ['', 0]]) {
-    await onStage(query);
-    await p.js(`scrollTo(0, 500)`); await wait(200);
-    const stuck = JSON.parse(await p.js(`JSON.stringify((() => { const h = document.querySelector('#stage .hk-list-head'), r = h.getBoundingClientRect(), hit = document.elementFromPoint(r.left + 60, r.top + r.height / 2);
-        return { top: r.top, inHead: h.contains(hit), scrolled: scrollY }; })())`));
-    ok(stuck.scrolled === 500 && Math.abs(stuck.top - top) < 0.5 && stuck.inHead, `head row: after a scroll of 500 it sticks at ${top}${query ? ', under the app\'s 56-high bar' : ''}, its names on top (${JSON.stringify(stuck)})`);
-}
-// Where the column drops out: under the list's own drop width, never above it.
-for (const width of [850, 1050, 1300]) {
-    for (const at of ['700', '900', '1100']) {
-        await onStage(`drop=on&drop-at=${at}`, width);
-        const d = JSON.parse(await p.js(`JSON.stringify({ w: document.getElementById('list').getBoundingClientRect().width, gone: [...document.querySelectorAll('#stage .hk-drop')].every(e => !e.checkVisibility()),
-            tracks: getComputedStyle(document.querySelector('#stage .hk-row')).gridTemplateColumns.split(' ').length })`));
-        ok(d.gone === d.w < +at && d.tracks === (d.gone ? 4 : 5), `drop at ${at}: a list ${Math.round(d.w)} wide ${d.gone ? 'drops' : 'keeps'} Updated, its track with it (${JSON.stringify(d)})`);
-    }
-}
-// A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
-// the title in the accent under it; a click opens, the tick box still only picks; on a cover the
-// picture keeps its ground and the title its weight.
-await onStage('opens=on&picture=cover');
-const opens = JSON.parse(await p.js(`JSON.stringify((() => { const a = document.querySelector('#stage .hk-row a.hk-row-main'), t = a.querySelector('.hk-row-text > :first-child'), cell = a.parentElement.getBoundingClientRect();
-    const textRight = t.getBoundingClientRect().right;
-    return { cursor: getComputedStyle(a).cursor, width: a.getBoundingClientRect().width, toText: a.getBoundingClientRect().right - textRight, weight: getComputedStyle(t).fontWeight, deco: getComputedStyle(a).textDecorationLine,
-        accent: getComputedStyle(document.body).getPropertyValue('--accent') }; })())`));
-const titleAt = await p.centre('#stage .hk-row a.hk-row-main .hk-row-text > :first-child');
-await p.mouse('mouseMoved', titleAt.x, titleAt.y, 'none'); await wait(250);
-const hovered = await p.js(`(() => { const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe); const a = getComputedStyle(probe).color; probe.remove();
-    return getComputedStyle(document.querySelector('#stage .hk-row a.hk-row-main .hk-row-text > :first-child')).color === a; })()`);
-await p.click('#stage .hk-row a.hk-row-main .hk-row-text > :first-child'); await wait(150);
-const openedSaid = await p.js(`document.getElementById('said').textContent`);
-await p.click('#stage .hk-row .hk-check'); await wait(150);
-const tickSaid = await p.js(`JSON.stringify({ said: document.getElementById('said').textContent, picked: document.getElementById('list').value.length })`);
-ok(opens.cursor === 'pointer' && Math.abs(opens.toText) < 1 && opens.weight === '600' && opens.deco === 'none' && hovered && /^Opened: /.test(openedSaid) && /"picked":1/.test(tickSaid) && !/Opened/.test(tickSaid),
-    `opens: the picture and title a link as wide as they are, the pointer, the title in the accent under it; a click opens (${openedSaid}), the tick box picks alone (${tickSaid}) ${JSON.stringify(opens)}`);
-await onStage('opens=on&kind=covers');
-const coverOpens = JSON.parse(await p.js(`JSON.stringify((() => { const pic = document.querySelector('#stage a.hk-cover-picture'), t = document.querySelector('#stage a.hk-cover-title'), probe = document.createElement('span');
-    probe.style.background = 'var(--surface-high)'; document.body.append(probe); const ground = getComputedStyle(probe).backgroundColor; probe.remove();
-    return { ground: getComputedStyle(pic).backgroundColor === ground, picCursor: getComputedStyle(pic).cursor, weight: getComputedStyle(t).fontWeight, line: getComputedStyle(t).lineHeight,
-        clamp: getComputedStyle(t).webkitLineClamp, room: t.getBoundingClientRect().height, wide: t.getBoundingClientRect().width < t.closest('.hk-cover-card').getBoundingClientRect().width - 1 || t.scrollWidth >= t.clientWidth }; })())`));
-ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 36.4) < 0.2,
-    `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, two lines' room (${JSON.stringify(coverOpens)})`);
-// On a picked cover the tick box and the badge share a middle.
-await onStage('kind=covers');
-await p.js(`document.getElementById('list').value = ['s1']`); await wait(200);
-const mids = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.querySelector('#stage [data-pick="s1"] .hk-cover'), m = e => { const r = c.querySelector(e).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
-    return { tick: m('.hk-check'), badge: m('.hk-badge') }; })())`));
-const coverAudit = await p.js(alignAudit);
-ok(Math.abs(mids.tick - mids.badge) < 0.5 && coverAudit.off.length === 0, `covers: a picked cover's tick box and badge share a middle (${JSON.stringify(mids)}), ${coverAudit.compared} pairs aligned${coverAudit.off.length ? '\n' + report(coverAudit.off) : ''}`);
-// The empty line at one distance under the head row, whatever the list's kind.
-const emptyAt = [];
-for (const kind of ['page', 'cards', 'covers']) {
-    await onStage(`kind=${kind}`);
-    await p.js(`(() => { const i = document.querySelector('#stage .hk-search input'); i.value = 'no such words'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(150);
-    emptyAt.push(await p.js(`document.querySelector('#stage .hk-empty > p').getBoundingClientRect().top - document.querySelector('#stage .hk-list-head').getBoundingClientRect().bottom`));
-}
-ok(emptyAt.every(d => Math.abs(d - emptyAt[0]) < 0.5), `empty: the line at one distance under the head row over rows, cards and covers (${emptyAt.map(Math.round)})`);
-await resize(1400);
-
-ok(p.errors.length === 0, `no page errors${p.errors.length ? ':\n' + p.errors.join('\n') : ''}`);
-await p.close();
-server.kill();
-console.log(failures ? `${failures} failed` : 'all passed');
-process.exit(failures ? 1 : 0);
+await finish();

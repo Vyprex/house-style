@@ -195,10 +195,11 @@ export const parts = [
 
     // --- The parts every app has ------------------------------------------------------------
     { id: 'list', name: 'A list of things', group: 'parts', state: built, line: 'The parts every app has, a list of things',
-        content: 'The heading\'s words, the columns and their widths (each but the title written clamp(its floor, its width ÷ 10 in cqi, its width)), the rows\' words, the actions in the selection bar, the filters and their words.',
+        content: 'The heading\'s words, the columns and their widths (the title var(--hk-title), each other minmax(its floor, its width) in px), the rows\' words, the actions in the selection bar, the filters and their words.',
         fixed: [
             'Rows of one height in a list', 'A line at each row\'s top, none under the last',
-            'The columns at their widths from 1000 px, narrower in proportion below, each to its floor',
+            'As the list narrows, what gives way: the title\'s room past its longest title, the columns to their floors, the gaps to 12, the title to its floor (200, or its longest title), then a column hides',
+            'A list whose rows open ends its rows 24 in, as its sub-rows',
             'The head row lower than a row, its names small, capital, faint',
             'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
             'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: the count, the actions, × last',
@@ -213,6 +214,7 @@ export const parts = [
             'The bar: <hk-selection-bar for="<the list\'s id>" hidden>; .hk-selection-count with data-count="{n} picked"; the actions; [data-pick-none], the ×, last (its icon and label filled in).',
             'An action that asks first: data-ask="Delete {n} series?", data-ask-one for one, and a value; the bar asks inside itself, and its answer — the action pressed again — says confirm from that button, bubbling through the bar, detail.value the button\'s value: one listener on the bar tells the actions apart by it.',
             'Sorting: hk-sort in the head row and hk-menu[order] both say sort (detail { value, order }); first="descending" (data-first on a menu item) where a sort starts newest or largest first.',
+            'Sub-rows: the toggle carries aria-expanded, aria-controls naming its box, its aria-label for the state it is in and data-other-label for the other; a row with nothing to open keeps the column with an empty cell. The box holds .hk-scroll-area > .hk-list with its own --hk-columns, then hk-scrollbar. A click is the kit\'s: it turns aria-expanded, swaps the labels and says change from the toggle, detail.value true when opened. The app answers change, not the click: one that draws the sub-rows only when open draws them then, and a framework setting aria-expanded after its render sets the same value.',
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
         ],
         options: [
@@ -246,19 +248,24 @@ export const parts = [
             { id: 'secondary', name: 'A grey line under the title', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
             { id: 'opens', name: 'The picture and title open the thing', group: 'Rows', onoff: true, default: 'off',
                 how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each' },
-            { id: 'bar', name: 'A bar, progress or a share', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
+            { id: 'bar', name: 'A bar', group: 'Rows', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'progress', name: 'Progress', how: '.hk-row-bar in a row\'s cell holding .hk-progress (.halted amber where it stopped), then its figures, .hk-secondary.hk-figures, in a room of --hk-bar-count (76px by default)' },
+                { id: 'share', name: 'A share', how: '.hk-row-bar in a row\'s cell holding .hk-rank, --value the share of the largest, then its figures, .hk-secondary.hk-figures' }],
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
             { id: 'switch', name: 'A switch, the row faint while off', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (4)') },
-            { id: 'sub-rows', name: 'Sub-rows opening in place', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (2)') },
+            { id: 'sub-rows', name: 'Sub-rows opening in place', group: 'Rows', onoff: true, default: 'off',
+                how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default)',
+                needs: { kind: ['page'], picks: ['off'] }, why: { kind: 'built so far for a list on the page', picks: 'built so far for a list that does not pick: the toggle stands where the tick box would' } },
             { id: 'marked', name: 'The typed words marked', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (3)') },
             { id: 'groups', name: 'Groups under headings, each with its pick-all', group: 'Groups', onoff: true, default: 'off', how: '.hk-group[data-pick-group] with .hk-group-head' },
             { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
                 { id: '12', name: '12', how: '--hk-column-gap: 12px' },
                 { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'drop', name: 'A column that drops out when narrow', group: 'Columns', onoff: true, default: 'off', how: '.hk-drop on its name and cells, --hk-columns-narrow on the list', needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'drop-at', name: 'Where it drops out', group: 'Columns', default: '700', values: [
-                { id: '700', name: 'Under 700 px', how: 'the default: the sample\'s columns at their floors' },
-                { id: '900', name: 'Under 900 px', how: '.hk-drop-900 on the list' },
-                { id: '1100', name: 'Under 1100 px', how: '.hk-drop-1100 on the list' }], needs: { drop: ['on'] }, why: 'no column drops out' },
+            { id: 'hide', name: 'The order they hide in when too narrow', group: 'Columns', default: 'updated', values: [
+                { id: 'updated', name: 'Updated, then Status, then Read', how: 'data-hk-hide="1" on Updated\'s name and cells, "2" on Status\', "3" on Read\'s; the title var(--hk-title) in --hk-columns, set on the list; the kit\'s script measures the width (the columns script, loaded with the picking one)' },
+                { id: 'status', name: 'Status, then Updated, then Read', how: 'data-hk-hide="1" on Status\' name and cells, "2" on Updated\'s, "3" on Read\'s' }],
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
             { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
                 { id: 'none', name: 'None' },
                 { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },

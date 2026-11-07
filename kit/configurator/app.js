@@ -22,6 +22,9 @@ const configurable = new Set(Object.keys(recipes));
 const nav = document.getElementById('kc-nav');
 const page = document.getElementById('kc-page');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// An option's note as code, each piece with a hyphen kept whole: a line breaks only between pieces,
+// never inside var(--hk-title).
+const codeHtml = s => `<code>${esc(s).replace(/\S*-\S*/g, w => `<span class="kc-whole">${w}</span>`)}</code>`;
 
 // --- The state in the address -----------------------------------------------------------------
 
@@ -132,7 +135,7 @@ function optionHtml(o, picked) {
         return `<span class="kc-value ${cls}"${tip}>${esc(v.name)}</span>`;
     }).join('');
     const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.`
-        : current?.how ? `<code>${esc(current.how)}</code>` : '';
+        : current?.how ? codeHtml(current.how) : '';
     return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
         <div class="kc-values">${values}</div>${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
 }
@@ -149,7 +152,7 @@ function controlHtml(o, picked) {
     const tip = why ? `Not here: ${esc(why)}` : !isBuilt(o) ? `Agreed, not built yet: round ${esc(o.round)}` : '';
     const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
     const current = valuesOf(o).find(v => v.id === picked[o.id]);
-    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.` : current?.how ? `<code>${esc(current.how)}</code>` : '';
+    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.` : current?.how ? codeHtml(current.how) : '';
     let control;
     if (o.onoff) {
         control = `<div class="hk-setting-row"><span class="hk-setting-label">${name}</span><hk-reset for="${id}"></hk-reset>
