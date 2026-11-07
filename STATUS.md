@@ -67,11 +67,12 @@ faults caught, align 0 off and tokens 0 on `kit.html`. Decided there, beyond the
 item with one order stays in it when picked again (the sample's *Status*); the outline only with
 the direction button and chips; `.hk-spring` removed; a large row is 92 and its line (93).
 
-**Exact next step:** copy the kit to Manhwara's `house-kit` (`bash kit/copy-kit.sh
-../Manhwara-house-kit/web/house-kit`, its `npm run build`, commit, push the branch); then § Next's
-*Then*: the search screen rebuilt there by an agent, its review as Downloads'. In `%TEMP%`, four `house-faults-*` folders
-from 2026-11-07 15:04 (~460 MB), an earlier run's scratch copies: delete by hand. After it, or
-when the owner says, § Next's *The configurator for its one user* (four small steps).
+**Exact next step:** the kit is copied to `house-kit` at 35c9f9a (08c690b there, built,
+pushed; the four `house-faults-*` folders deleted); an agent is rebuilding the search screen
+there (seventeenth session), its pictures and scripts in the session's scratchpad. If the
+session ended before it reported, look at the branch's log and rerun it as Downloads' (§ Next's
+rules, five states at 1400 and 1100). Then its review: claims re-measured, `reviews/search-<date>/`.
+After it, or when the owner says, § Next's *The configurator for its one user* (four small steps).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
