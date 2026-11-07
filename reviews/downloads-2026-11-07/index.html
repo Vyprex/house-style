@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhwara Downloads Rebuild</title>
+<!-- A review page: open it from the disk. The pictures beside it were taken 2026-11-07 from
+     Manhwara's main web/dist and its house-kit branch (46e85c5), kit at d3cd095. -->
+<style>
+/* Layout: one reading column; the comparison viewer runs wider, the points below it read as a numbered worksheet. */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --line: #dcdfe5; --fg: #1b1e24; --muted: #5d6470;
+  --accent: #3767c4; --accent-soft: #e4ecfa; --diff: #c0268f;
+  --good: #2e7d55; --warn: #9a6512; --bad: #b3362f;
+  --sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.read { max-width: 760px; }
+h1 { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 48px 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.lede { color: var(--muted); font-size: 16px; }
+code, .fig { font-family: var(--mono); font-size: 13px; }
+.fig { font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.fact { border-top: 2px solid var(--line); padding-top: 8px; }
+.fact b { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* The viewer */
+.viewer { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 13px var(--sans); color: var(--fg); background: transparent; border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.seg button:focus-visible, .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-label { font-size: 12px; color: var(--muted); margin-right: 6px; }
+.shot { display: block; width: 100%; border: 0; padding: 0; background: #000; cursor: pointer; border-radius: 6px; overflow: hidden; position: relative; }
+.shot img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.tag { position: absolute; top: 10px; left: 10px; font: 600 12px var(--sans); letter-spacing: .05em; text-transform: uppercase;
+  background: rgb(0 0 0 / .7); color: #fff; padding: 3px 8px; border-radius: 4px; }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+
+/* Points */
+ol.points { list-style: none; padding: 0; margin: 0; }
+.point { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.point .n { font: 600 18px var(--mono); color: var(--accent); }
+.point > div { min-width: 0; }
+.point h3 { margin: 0 0 4px; }
+.mine { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--fg); }
+.mine b { color: var(--accent); font-weight: 600; }
+.chip { display: inline-block; font: 600 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; border: 1px solid currentColor; }
+.chip.bug { color: var(--bad); } .chip.miss { color: var(--warn); } .chip.look { color: var(--accent); } .chip.own { color: var(--good); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tbl { overflow-x: auto; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.fig { white-space: nowrap; }
+ul { padding-left: 20px; margin: 0 0 12px; } li { margin: 3px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<div class="read">
+  <h1>Manhwara's Downloads, rebuilt from the house kit</h1>
+  <p class="lede">The Downloads screen of Manhwara's <code>house-kit</code> branch, made only of kit parts and catalogue options, beside the screen as it is on <code>main</code>. Also the library, moved to the kit's new way of hiding columns. Same prototype data with the queue held still, Midnight Blue, animations off, a 900 px high window.</p>
+  <div class="facts">
+    <div class="fact"><b>Built</b>The queue with its bars and rows that open to their chapters, <em>Finished</em> and <em>On this PC</em>, all three on one grid. No CSS of its own on any kit part, and no gap written.</div>
+    <div class="fact"><b>Kept as Manhwara's</b>The state line with <em>Pause all</em> and its retries, the icons up, pause, play, clock, alert and folder, the top bar's ring, the prototype switcher. The kit has none of them yet.</div>
+    <div class="fact"><b>Checks</b>Build and <code>tsc</code> clean. Alignment check 0 off in all four Downloads states (the old screen: 3 off in each) and in the library.</div>
+  </div>
+</div>
+
+<h2>Old and new</h2>
+<div class="read"><p>Click the picture, or press the space bar on it, to flip between old and new in place. <em>Differences</em> shows the new screen dimmed with every pixel that differs in magenta: 6–7 % over Downloads, where most of it is the headings and rows sitting 3–13 px higher down the page (point 4).</p></div>
+<div class="viewer">
+  <div class="controls">
+    <span><span class="seg-label">Screen</span><span class="seg" id="seg-state"><button data-v="dl-closed">Downloads</button><button data-v="dl-opened">First row opened</button><button data-v="lib-table">Library</button></span></span>
+    <span><span class="seg-label">Window</span><span class="seg" id="seg-width"><button data-w="1400">1400</button><button data-w="1100">1100</button></span></span>
+    <span><span class="seg-label">Show</span><span class="seg" id="seg-show"><button data-s="old">Old</button><button data-s="new">New</button><button data-s="diff">Differences</button></span></span>
+  </div>
+  <button class="shot" id="shot" aria-label="Flip between old and new"><img id="img" alt=""><span class="tag" id="tag"></span></button>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div class="read">
+<h2>Your answers</h2>
+<p>Each point has my recommendation. A reply like “1 fine, 2 yes, 3 yes, 4 Manhwara's” is enough. Points 6–8 need no answer unless you object.</p>
+
+<ol class="points">
+  <li class="point"><span class="n">1</span><div>
+    <h3>Downloads as a whole</h3>
+    <p>Does the rebuilt queue read as Manhwara's, closed and opened, at both widths? The pictures above are the material. Points 2–5 are the differences that are yours to judge; the rest are below, already decided.</p>
+  </div></li>
+
+  <li class="point"><span class="n">2</span><div>
+    <h3><span class="chip look">Look</span>When the library hides <em>Updated</em></h3>
+    <p>Manhwara hides <em>Updated</em> at a 1150 window. The rebuild made the kit do the same by raising the title's floor from your 200 to <span class="fig">480</span>: hidden at 1146 and below. With the kit's 200, which you picked from Manhwara's real titles, <em>Updated</em> stays down to about an <span class="fig">870</span> window (re-measured: shown at 900, hidden at 862). Look at Library, 1100: old has hidden it, new too (by the 480).</p>
+    <p class="mine"><b>Mine:</b> the 200 stays, so the branch drops its 480 and <em>Updated</em> shows down to about 870. The kit keeps letting a list raise its floor (<code>--hk-title-floor</code>), and the catalogue names it, for a list whose titles need more.</p>
+  </div></li>
+
+  <li class="point"><span class="n">3</span><div>
+    <h3><span class="chip look">Look</span>One long title keeps the queue's columns 12 apart at every width</h3>
+    <p>The queue is written 24 apart, and the kit narrows the gap towards 12 before the title gives way. But <em>The Sword Saint Who Read Every Manual Twice Before Breakfast and Still Came Late to the Duel</em> is cut at any width, so the gap is 12 at 1400, 1100 and even 1900. The narrowing gains it nothing: it is cut either way. Manhwara's columns are 20 apart.</p>
+    <p class="mine"><b>Mine:</b> the gap narrows only where that lets the longest title show whole. Where a title is cut anyway, the gap stays as written until the columns are at their floors, and narrows then, before anything hides. The queue would be 24 apart at 1400 and 1100.</p>
+  </div></li>
+
+  <li class="point"><span class="n">4</span><div>
+    <h3><span class="chip look">Look</span>The section headings: where they start, and their size</h3>
+    <p>Manhwara's <em>Queue</em>, <em>Finished</em> and <em>On this PC</em> start at <span class="fig">138</span>, on the line of the screen title <em>Downloads</em> and the rows' edge, 18 px 650, their facts 13 px faint. The kit's group heading starts at <span class="fig">150</span>, where a row's content does (its tick box or toggle), 16 px 600, the facts 12 px muted, groups 24 apart. So the headings sit 12 px right of <em>Downloads</em>, and every row below is a little higher than before (−3, −8, −13 px down the page; the page 48 px shorter).</p>
+    <p class="mine"><b>Mine:</b> the kit takes Manhwara's start: a heading with no tick box starts at the list's edge, on the screen title's line. Size and weight stay the kit's (its heading on the type scale), as do the facts: muted reads better than faint there.</p>
+  </div></li>
+
+  <li class="point"><span class="n">5</span><div>
+    <h3><span class="chip own">Manhwara's own</span>A chapter's state beside its bar</h3>
+    <p>The kit's bar keeps its count in a 76 px room set right. A chapter's words run 44 to 290 px (<em>Waiting</em>, <em>Page 17 of 31</em>, <em>Early access: waits for the Asura login</em>), so they don't fit. The rebuild arranged them itself: a 120 px column with the kit's bar, then the words; a state with no bar starts where the bar would. That is within the rules and lands within 8 px of the old. In the rebuild the running chapter's words are grey; Manhwara has them in full ink.</p>
+    <p class="mine"><b>Mine:</b> it stays Manhwara's arrangement; a kit option (<em>a bar of fixed length, words after it</em>) waits for a second project. The branch puts the running chapter's words back in full ink (its own choice, no option needed).</p>
+  </div></li>
+
+  <li class="point"><span class="n">6</span><div>
+    <h3><span class="chip miss">Missing options</span>For round 4</h3>
+    <ul>
+      <li><strong>A warning badge:</strong> Manhwara's <em>Chapter 57 updated on the site</em> tag is amber, 11 px; the kit has only the accent badge (12 px, 22 high).</li>
+      <li><strong>A row faint while unavailable</strong> (no folder): Manhwara fades title, count and size to 45 %. It joins batch (4)'s <em>row faint while off</em>.</li>
+      <li><strong>An icon at a grey line's size:</strong> the lock is 20 px beside 13 px words; Manhwara's 15.</li>
+      <li><strong>An action inside running text:</strong> <em>Log in</em> as a quiet button makes its line 40 high (Manhwara's about 19). It goes with the state line.</li>
+    </ul>
+  </div></li>
+
+  <li class="point"><span class="n">7</span><div>
+    <h3><span class="chip bug">Kit bugs</span>Two, confirmed in the kit's code</h3>
+    <ul>
+      <li>The chapters' own list can't set its own gap: it inherits the outer list's gap in use. Invisible here only because both are 12.</li>
+      <li>A figure in a row can't be faint: the row's muted colour for figures wins, so the rebuild dropped figures of one width on the <em>when</em> cell to keep it faint.</li>
+    </ul>
+    <p class="mine"><b>Mine:</b> both fixed in the kit, each with a check seen to fail first.</p>
+  </div></li>
+
+  <li class="point"><span class="n">8</span><div>
+    <h3>Making the kit easier to use</h3>
+    <ul>
+      <li>The catalogue says that <em>groups</em> work without picking (three headed parts on one grid), the facts line beside a heading and the heading's action column, and <code>--hk-title-floor</code>.</li>
+      <li>The type declarations gain the toggle's <code>change</code> event and <code>hk-scrollbar</code>.</li>
+      <li>A greyed menu item or button: the kit stops its click itself, so an app no longer checks <code>aria-disabled</code> in every handler.</li>
+    </ul>
+  </div></li>
+</ol>
+
+<h2>Already decided, so not asked</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Difference</th><th>Manhwara → kit</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Cover and title</td><td class="fig">6 px further right (200 → 206)</td><td>After a toggle the written gap holds, so they never move as the list narrows</td></tr>
+    <tr><td>Rows' end</td><td class="fig">10 → 24 in; actions end 1252 → 1238</td><td>A list whose rows open ends where its chapters' box does</td></tr>
+    <tr><td>Chapters' box</td><td class="fig">at 190 → 194; 10 → 8 below; rows 42 → 44</td><td>Its words under the title; the kit's scale; every box's rows</td></tr>
+    <tr><td>The toggle's sign</td><td>› swapped for ⌄ → › turning 90°</td><td>Your look at batch (2)</td></tr>
+    <tr><td>A line over the first row</td><td>none → a line (row 66 → 67)</td><td>Every row has its line; only a box's first row none</td></tr>
+    <tr><td>Screen title</td><td class="fig">3 px higher</td><td>The kit trims the title's line box (batch 1)</td></tr>
+    <tr><td>Greyed controls</td><td class="fig">30 % → 38 %</td><td>The kit's greyed</td></tr>
+    <tr><td>Icons</td><td>Manhwara's → Lucide</td><td><code>INTERFACE.md</code></td></tr>
+    <tr><td>Empty</td><td>a line on a surface → centred, no surface</td><td>The kit's empty line</td></tr>
+    <tr><td>Heading and its facts</td><td class="fig">2.4 px off → one baseline</td><td>Texts side by side share a baseline</td></tr>
+  </tbody>
+</table></div>
+<p style="margin-top:12px">Measured the same on both sides: the rows' height, the toggle's size, the cover, the title's type, the bar (220 cell, 132 × 4, 12 to its count, the count's 76), the opened row's ground, the box's height and corners, a chapter's name, the row not moving on opening.</p>
+
+<h2>What I checked again</h2>
+<p>With my own script on the branch's build: the queue's columns, gap, padding, toggle, cover, bar and count at 1100; opened, the box, the chapters' rows and their bar. All as the rebuild reported. Also where the library hides <em>Updated</em>, with its 480 and with the kit's 200 (2); both kit bugs in <code>kit.css</code> (7); that the grey words are the rebuild's own choice (5); that the kit has no warning badge (6). By eye, the opened queue at 1400, old and new. Not checked by anyone: other themes, keys, tooltips, other widths.</p>
+<p>The rebuild's own report, with every figure, is in <code>report.md</code> beside this page.</p>
+</div>
+</div>
+
+<script>
+const notes = {
+  'dl-closed': 'Downloads: compare the headings (point 4) and the columns’ gap (point 3).',
+  'dl-opened': 'The first row opened: the chapters’ box, their bar and words (point 5).',
+  'lib-table': 'The library: Updated hidden at 1100 on both, the new by a floor of 480 (point 2). The 4 px shift is batch (1)’s.'
+};
+const st = { v: 'dl-closed', w: '1400', s: 'new' };
+try { Object.assign(st, JSON.parse(localStorage.getItem('downloads-review') || '{}')); } catch {}
+const img = document.getElementById('img'), tag = document.getElementById('tag'), hint = document.getElementById('hint');
+const segs = [['seg-state', 'v'], ['seg-width', 'w'], ['seg-show', 's']];
+const preload = new Set();
+function src(s) { return `pictures/${s}-${st.v}-${st.w}.webp`; }
+function draw() {
+  for (const [id, key] of segs)
+    for (const b of document.getElementById(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset[key] === st[key]));
+  img.src = src(st.s);
+  img.alt = `${st.s} screen, ${st.v}, ${st.w} px window`;
+  tag.textContent = st.s === 'diff' ? 'Differences' : st.s === 'old' ? 'Old · main' : 'New · house-kit';
+  hint.textContent = notes[st.v] || '';
+  for (const s of ['old', 'new', 'diff']) { const u = src(s); if (!preload.has(u)) { preload.add(u); new Image().src = u; } }
+  try { localStorage.setItem('downloads-review', JSON.stringify(st)); } catch {}
+}
+for (const [id, key] of segs)
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st[key] = b.dataset[key]; draw(); } });
+document.getElementById('shot').addEventListener('click', () => { st.s = st.s === 'old' ? 'new' : 'old'; draw(); });
+draw();
+</script>

@@ -60,11 +60,13 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** step 7, the rebuild of Manhwara's Downloads on its `house-kit` branch by an
-agent, is running (ninth session): the kit copied in at d3cd095 (bd90624 on the branch, pushed),
-the agent told also to move the library from `hk-drop-1100` to the order of importance, its
-report to the session's scratchpad. If the session ended before it reported, look at the
-branch's log and rerun it from step 7. Then step 8, the review.
+**Exact next step:** the owner answers `reviews/downloads-2026-11-07/index.html` (points 1–5;
+6–8 unless they object). Steps 7 and 8 done (ninth session): the kit copied onto `house-kit` at
+d3cd095 (bd90624), the agent's rebuild 46e85c5 (Downloads) over d9109b5 (the library hiding
+Updated by `data-hk-hide`, with a title floor of 480 that point 2 would drop), pushed; its
+report in `report.md` there, the claims re-measured. Then, as for the library: the answers built
+in the kit (the two kit bugs of point 7 each with a check seen to fail), copied again, the branch
+moved; then step 9.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
