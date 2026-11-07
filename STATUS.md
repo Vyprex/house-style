@@ -47,12 +47,10 @@ tests/tooling.sh` all pass, every kit suite and the 38 faults as § Next's step 
 `node tools/check-device.mjs` passes there. No project's own build run on this device, and no
 project's own dependencies set up beyond MacroManager's.
 
-**In flight (newer device, uncommitted, on this device only):** batch (2) and the fault work,
-every file `git status` shows (`faults.mjs` changed since bef6bea; `columns.js`,
-`pictures.mjs`, `list-options.test.mjs`, `suite.mjs`, `server.mjs` new). Since step 4b: the printed markup's empty line gone;
-the side's notes keep a hyphenated piece of code whole (`codeHtml`, `.kc-whole`, the owner's
-word); a `configurator` check for each, failing first, and faults 39 and 40, caught. The older
-device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
+**In flight (newer device, uncommitted, this device only):** batch (2) and the fault work, every
+file `git status` shows (`columns.js`, `pictures.mjs`, `narrowing.mjs`, `list-options.test.mjs`,
+`suite.mjs`, `server.mjs` new); since 4b the markup's empty line gone, hyphenated code kept whole
+(`codeHtml`, `.kc-whole`), each checked, faults 39 and 40 caught. All nine projects pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -62,16 +60,19 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2), step 5, the owner's answers (2026-11-07) on
-`kit.html#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`.
-Measured (seventh session) and a plan brought, **waiting on the owner's yes**: (a) the rows end
-8 in from the list's edge, the sub-rows 24 (their box's room for its bar), 16 apart: a list whose
-rows open gives its rows the same 24 from the start. (b) Columns hide with room left: the title
-keeps 200 though the samples need 174, the others narrow by `cqi` while the title has room
-empty. In order: the title's room past its longest title (floor `min(200, that)`, by
-`columns.js`); the columns to their floors (`minmax(floor, width)`, no `cqi`: Chrome fills them
-first); the gaps to 12; the title's text to 200; a column hides; the title below 200. Now →
-plan: 1300 one hides → none; 1200 two → one; 1100 three → two. Then build, checks, step 6.
+**Exact next step:** on the newer device, batch (2), step 5: build the owner's two answers on
+`kit.html#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
+the plan agreed ("sounds good", 2026-11-07), readings by `node kit/web/tools/narrowing.mjs`.
+(a) The rows end 8 in, the sub-rows 24 (their box's room for its bar): a list whose rows open
+gives its rows and head row the same 24 from the start (`kit.css`). (b) What gives way, in
+order: the title's room past its longest title (`--hk-title` floor `min(200, that)`, measured by
+`columns.js` when rows are written and fonts load); the columns to their floors (written
+`minmax(floor, width)` in `recipes/list.js`, `options.js`, `fixture.html`; `cqi` gone); the gaps
+to 12 (a gap `columns.js` sets, which the tick box's, picture's and sub-rows' margins follow);
+the title's text to 200; a column hides (gaps and title back first); the title below 200.
+Expected, now → plan: 1300 one hides → none (gap 13); 1200 two → one (12); 1100 three → two
+(18). `INTERFACE.md` first ("none takes all the loss" becomes the order). Turned down: the box
+16 past the list, its room 8, `cqi` kept, 200 kept, gaps before columns. Checks, faults, step 6.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
