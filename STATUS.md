@@ -65,11 +65,12 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2): step 5 is taken, waiting on the owner's
-look: `node kit/web/tools/pictures.mjs <folder> "list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24" 1400,1100 midnight,amber hide`.
-Read: at 1400 columns `32 228 158 100 41`, nothing hidden; at 1100 (stage 450) all three hidden,
-the title 342, no bar over the cover, nothing cut; markup right. Seen, not fixed: the side's
-notes break `var(--hk-title)` at its hyphen. Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
+**Exact next step:** on the newer device, batch (2): step 5, the owner trying it in `kit.html`
+(`serve.mjs 0`, `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`),
+told what is new, not shown screenshots (`LESSONS.md`, 2026-11-07); build what their feedback
+asks. My look: at 1400 `32 228 158 100 41`, nothing hidden; at 1100 all three hidden, title 342,
+nothing cut. Asked (recommended: fix): the side's notes break `var(--hk-title)` at its hyphen.
+Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
 device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
 for the newer device.
 
