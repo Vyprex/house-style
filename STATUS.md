@@ -6,8 +6,8 @@
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
 
-**The handover by relevance, built in house-style (fifth session, 2026-11-07), not yet in the
-projects:** shared rule 10 (one recommended plan; the better way unasked) and rule 11 (hand over
+**The handover by relevance, built in house-style (fifth session, 2026-11-07), carried into all
+nine projects (sixth, one commit each, pushed, `check-shared.sh` all in sync):** shared rule 10 (one recommended plan; the better way unasked) and rule 11 (hand over
 at a point where the session returns to the owner, grown ~50k and a new subject, or from ~150k;
 `/compact` not used), `templates/claude/hooks/context.mjs` on `UserPromptSubmit`,
 `check-shared.sh` comparing it, `tools/statusline.js` yellow and red (copied to `~/.claude/` on
@@ -33,7 +33,8 @@ the commits or `LESSONS.md` show it, what an outdated API cost. And run `node to
 (`LESSONS.md`, 2026-11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
 The owner's question (2026-11-07): `context.mjs` speaks only with an owner's message, so should a
 hook after each tool (`PostToolUse`) tell a turn its size too? From the same transcripts, count
-the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against.
+the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against
+(8ba4b0d turned it down unmeasured: the handover waits for the owner anyway).
 Then this paragraph leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
@@ -65,10 +66,7 @@ outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, a fresh session: (1) carry the handover into the nine
-projects — in each, `.claude/settings.json` and `.claude/hooks/context.mjs` from
-`templates/claude/`, and rules 10 and 11 of `templates/CLAUDE.md` into its `CLAUDE.md`; one commit
-and push each; `bash check-shared.sh` all nine in sync. (2) Then batch (2): step 5's rest —
+**Exact next step:** on the newer device, batch (2): step 5's rest —
 pictures of `kit.html#list` in the queue's shape at 1100 (the title should keep 200, the bar no
 longer over the cover) and the printed markup (behind *Markup*), the pictures' scripts (lost
 with a scratch folder) written again into `kit/web/tools/` — then step 6 (§ Next, *Batch (2) —
