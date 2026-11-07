@@ -47,13 +47,9 @@ tests/tooling.sh` all pass, every kit suite and the 38 faults as § Next's step 
 `node tools/check-device.mjs` passes there. No project's own build run on this device, and no
 project's own dependencies set up beyond MacroManager's.
 
-**In flight (newer device, uncommitted, on this device only):** batch (2) and the fault work in
-`interface/INTERFACE.md`, `kit/configurator/common.js`, `kit/configurator/recipes/list.js`,
-`kit/web/kit.css`, `kit/web/options.js`, `kit/web/picks.js`, `kit/web/tools/serve.mjs`,
-`kit/web/test/` (`configurator`, `controls`, `layers`, `list`, `fixture.html` changed;
-`faults.mjs` changed since bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new),
-`kit/web/columns.js`, `kit/web/tools/pictures.mjs` (new), `checks/browser.mjs`, `LESSONS.md`,
-`kit/configurator/app.js`, `kit/kit.html`. Since step 4b: the printed markup's empty line gone;
+**In flight (newer device, uncommitted, on this device only):** batch (2) and the fault work,
+every file `git status` shows (`faults.mjs` changed since bef6bea; `columns.js`,
+`pictures.mjs`, `list-options.test.mjs`, `suite.mjs`, `server.mjs` new). Since step 4b: the printed markup's empty line gone;
 the side's notes keep a hyphenated piece of code whole (`codeHtml`, `.kc-whole`, the owner's
 word); a `configurator` check for each, failing first, and faults 39 and 40, caught. The older
 device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
@@ -66,11 +62,15 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2): step 5, the owner trying it in `kit.html`
-(`serve.mjs 0`, `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`),
-told what is new, not shown screenshots (`LESSONS.md`, 2026-11-07); build what their feedback
-asks. My look: at 1400 `32 228 158 100 41`, nothing hidden; at 1100 all three hidden, title 342,
-nothing cut. Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
+**Exact next step:** on the newer device, batch (2), step 5: the owner tried it in `kit.html`
+(`#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`)
+and answered (2026-11-07): (a) the opening row is good, but the sub-rows' box has a scrollbar
+and the rows do not, so the last column of the rows and of the sub-rows end in different places
+(at 1400, about 16 px apart in the pictures): make them line up. (b) The hiding order is not
+liked: columns hide while there is room left — the gaps and the title's empty space — that
+should go first. Think out a good concept for narrowing (what gives way, in what order, before
+any column hides; the title's 200 floor in it), and bring it as one plan before building.
+Measure both first (`columns.js`, `kit.css`, `pictures.mjs`). Then step 6. On the older
 device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
 for the newer device.
 
