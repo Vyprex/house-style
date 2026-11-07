@@ -63,8 +63,9 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** `node kit/web/test/faults.mjs --at-once 2` (all 51; the run in 5a was
-stopped for low memory), each as it should be. Then the owner looks at the queue in `kit.html` (`node kit/web/tools/serve.mjs
+**Exact next step:** the 51 faults are run (eighth session, `--at-once 2`): clean passes, then
+all 51 caught, as they should be, 1519 s; one scratch copy the tool could not delete was deleted
+by hand. The owner looks at the queue in `kit.html` (`node kit/web/tools/serve.mjs
 0`, then `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
 narrowing the window or the stage's handle), told 5a's finding: the order is built as agreed, but
 the plan's expected figures read the first row's title (174) where the rule reads the longest
@@ -282,7 +283,7 @@ against the real one). Batch (1), the library, built.
        200, so only titles grown and measured while cut show it). The whole list (51) not yet
        run since: started 4 at once in the background, it was stopped by Claude Code for the
        system's low memory after its clean passes and 4 faults (all caught), with the two kit
-       servers; rerun it, perhaps `--at-once 2`, before step 6.
+       servers; rerun at `--at-once 2` (eighth session): all 51 caught, 1519 s.
   6. **Commit and push.** Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
      `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
      with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
