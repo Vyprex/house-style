@@ -90,9 +90,12 @@ addEventListener('message', e => {
 });
 fillIcons(document.querySelector('.kc-top'));
 
-// The side navigation sits under the top bar, whatever its height.
+// The side navigation sits under the top bar, whatever its height: known before the first part is
+// drawn, else the navigation reaches below the window and bringing its link into sight scrolls the page.
 const top = document.querySelector('.kc-top');
-new ResizeObserver(() => document.documentElement.style.setProperty('--kc-top', top.offsetHeight + 'px')).observe(top);
+const underTop = () => document.documentElement.style.setProperty('--kc-top', top.offsetHeight + 'px');
+underTop();
+new ResizeObserver(underTop).observe(top);
 
 // --- The side navigation, in INTERFACE.md's order ---------------------------------------------
 
@@ -204,7 +207,7 @@ function renderPart() {
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });
+    showLink();
     if (part.state !== 'built') return;
 
     const frame = stageFrame();
@@ -227,21 +230,42 @@ function renderPart() {
     };
 }
 
+/**
+ * The part's own link in sight in the side navigation, scrolling the navigation alone, never the
+ * page. A link already whole in sight stays where it is, so a click there moves nothing under the
+ * pointer; else its group's heading comes to the top with it, or, in a group too long for that, the
+ * link to the middle.
+ */
+function showLink() {
+    const a = nav.querySelector('a[aria-current]');
+    if (!a) return;
+    const n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
+    const link = a.getBoundingClientRect(), heading = a.closest('ul').previousElementSibling.getBoundingClientRect();
+    if (link.top >= n.top && link.bottom <= bottom) return;
+    const gap = 8;
+    nav.scrollTop += link.bottom - heading.top + 2 * gap <= bottom - n.top
+        ? heading.top - n.top - gap
+        : (link.top + link.bottom) / 2 - (n.top + bottom) / 2;
+}
+
+/** The markup as text, each piece with a hyphen kept whole, so a line breaks between attributes, never inside a class. */
+const markupHtml = s => esc(s).replace(/\S*-\S*/g, w => `<span class="kc-whole">${w}</span>`);
+
 /** The markup of exactly what the stage shows: the recipe's, or the framed section without what it hides. */
 function showMarkup() {
     const doc = stageFrame()?.contentDocument;
     const code = document.getElementById('kc-code');
     if (!doc || !code) return;
     if (configurable.has(shownPart.id)) {
-        code.textContent = '<!-- Each svg[data-icon] is iconSvg(<its name>) from web/icons.js; the rows are the app\'s, written from its data. -->\n'
-            + recipes[shownPart.id].markup(state.picked, { print: true });
+        code.innerHTML = markupHtml('<!-- Each svg[data-icon] is iconSvg(<its name>) from web/icons.js; the rows are the app\'s, written from its data. -->\n'
+            + recipes[shownPart.id].markup(state.picked, { print: true }));
         return;
     }
     const shown = doc.getElementById('stage') ?? doc.getElementById(shownPart.fixture?.section);
     if (!shown) { code.textContent = ''; return; }
     const copy = shown.cloneNode(true);
     for (const h of copy.querySelectorAll('[hidden]')) h.remove();
-    code.textContent = (copy.id === 'stage' ? copy.innerHTML : copy.outerHTML).trim();
+    code.innerHTML = markupHtml((copy.id === 'stage' ? copy.innerHTML : copy.outerHTML).trim());
 }
 
 // --- The stage's width ------------------------------------------------------------------------
@@ -259,7 +283,9 @@ function wireWidth() {
         handle.setAttribute('aria-valuemin', String(narrowest));
         handle.setAttribute('aria-valuemax', String(room()));
         label.textContent = `${w} px wide${state.w ? '' : ' · the full width'}`;
+        full.hidden = w >= room();
     };
+    const full = document.getElementById('kc-full');
     const set = (w, keep) => {
         state.w = w >= room() ? null : Math.max(narrowest, Math.round(w));
         apply();
@@ -282,7 +308,8 @@ function wireWidth() {
         e.preventDefault();
         set((state.w ?? room()) + step * (e.shiftKey ? 100 : 10), true);
     };
-    document.getElementById('kc-full').onclick = () => set(Infinity, true);
+    // Gone once used, so the focus goes on to the handle, which now stands at the stage's edge.
+    full.onclick = () => { set(Infinity, true); handle.focus(); };
     watchingWidth?.disconnect();
     watchingWidth = new ResizeObserver(apply);
     watchingWidth.observe(row);

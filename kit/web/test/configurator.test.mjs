@@ -240,4 +240,43 @@ const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#sta
 ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
     `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
 
+// 10. Opening a part: at a window whose top bar takes two rows, the page stays at its top, the part's
+// heading under the bar; the side navigation shows the part's own link whole, its group's heading
+// with it. Full width is offered only while the stage is narrower than its room.
+const frame = `JSON.stringify((() => { const nav = document.getElementById('kc-nav'), n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
+    const a = nav.querySelector('a[aria-current]').getBoundingClientRect(), h = nav.querySelector('a[aria-current]').closest('ul').previousElementSibling.getBoundingClientRect();
+    return { y: Math.round(scrollY), head: Math.round(document.querySelector('.kc-head').getBoundingClientRect().top - document.querySelector('.kc-top').getBoundingClientRect().bottom),
+        link: a.top >= n.top && a.bottom <= bottom, group: h.top >= n.top && h.bottom <= bottom, full: document.getElementById('kc-full').checkVisibility() }; })())`;
+for (const [width, hash] of [[1000, '#badge'], [1000, '#list'], [1400, '#scrollbar']]) {
+    await resize(width);
+    await p.open('about:blank', 100);
+    await p.open(`${base}/kit.html${hash}`, 1500);
+    const at = JSON.parse(await p.js(frame));
+    ok(at.y === 0 && at.head > 0 && at.link && at.group && !at.full,
+        `frame at ${width}, ${hash} opened: the page at its top, the heading under the bar, the part's link and its group's heading in the nav, no Full width at the full width (${JSON.stringify(at)})`);
+}
+// A link clicked in the navigation stays under the pointer, the navigation scrolled part way first.
+await opened('#themes');
+const target = await p.js(`(() => { const nav = document.getElementById('kc-nav'); nav.scrollTop = 150; const n = nav.getBoundingClientRect(), middle = (n.top + Math.min(n.bottom, innerHeight)) / 2;
+    return [...nav.querySelectorAll('a')].find(a => a.getBoundingClientRect().top > middle).getAttribute('href'); })()`);
+const under = `Math.round(document.querySelector('#kc-nav a[href="${target}"]').getBoundingClientRect().top)`;
+const was = await p.js(under);
+await p.click(`#kc-nav a[href="${target}"]`); await wait(500);
+ok(await p.js(under) === was, `frame: a link clicked in the navigation, ${target}, stays where it was (${was} → ${await p.js(under)})`);
+await resize(1400);
+await opened('#list?w=500');
+ok(await p.js(`document.getElementById('kc-full').checkVisibility()`), 'frame: at 500 wide the stage offers Full width');
+await p.click('#kc-full');
+ok(await until(`!document.getElementById('kc-full').checkVisibility() && !/w=/.test(location.hash)`), 'frame: Full width widens the stage and is no longer offered');
+// The printed markup breaks its lines between words where it can, never inside class or aria-label.
+const broken = await p.js(`(() => { const code = document.getElementById('kc-code'); document.querySelector('.kc-markup').open = true;
+    const texts = [], walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT); let at = 0, cut = 0;
+    while (walk.nextNode()) { texts.push({ node: walk.currentNode, at }); at += walk.currentNode.length; }
+    const point = i => { const t = texts.findLast(t => t.at <= i); return [t.node, i - t.at]; };
+    for (const m of code.textContent.matchAll(/[\\w-]{6,}/g)) { const r = document.createRange();
+        r.setStart(...point(m.index)); r.setEnd(...point(m.index + m[0].length - 1)); r.setEnd(r.endContainer, r.endOffset + 1);
+        if (new Set([...r.getClientRects()].filter(q => q.width).map(q => Math.round(q.top))).size > 1) cut++; }
+    return cut; })()`);
+ok(broken === 0, `markup: no word of six letters or more is broken across two lines (${broken} broken)`);
+
 await finish();

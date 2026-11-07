@@ -115,6 +115,11 @@ const faults = [
     { name: 'markup keeps an empty line', file: recipe, text: 'emptyLine(o)].filter(s => s.trim());', with: 'emptyLine(o)];', suite: 'configurator', check: 'head row none: the printed markup' },
     // The side's notes.
     { name: 'note breaks at a hyphen', file: 'kit/kit.html', text: '.kc-whole { white-space: nowrap; }', with: '', suite: 'configurator', check: 'side at 1100: no piece of code' },
+    // The frame: opening a part, the navigation, Full width, the markup's lines.
+    { name: 'link shown by the page\'s scroll', file: 'kit/configurator/app.js', text: 'showLink();', with: "nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });", suite: 'configurator', check: 'frame at 1000' },
+    { name: 'clicked link moves', file: 'kit/configurator/app.js', text: 'if (link.top >= n.top && link.bottom <= bottom) return;', with: '', suite: 'configurator', check: 'frame: a link clicked in the navigation' },
+    { name: 'full width always offered', file: 'kit/configurator/app.js', text: 'full.hidden = w >= room();', with: '', suite: 'configurator', check: 'frame at 1000, #badge opened' },
+    { name: 'markup breaks words', file: 'kit/kit.html', text: 'white-space: pre-wrap; overflow-wrap: anywhere; }', with: 'white-space: pre-wrap; word-break: break-all; }', suite: 'configurator', check: 'markup: no word' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },
     { name: 'several closes', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: "close(this, 'pick');", suite: 'layers', check: 'facets, several: each pick leaves' },
