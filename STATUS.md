@@ -54,7 +54,8 @@ behind the WinGet one on `PATH`.
 **Exact next step:** whichever device comes next does its paragraph at the top of § Now. Then the
 kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*).
 
-**Waiting on the owner:** nothing.
+**Waiting on the owner:** on the newer device, Context7's sign-in through `/mcp` (`README.md`, *A
+new device*) and the status line's showing, above.
 
 ---
 

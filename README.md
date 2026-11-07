@@ -155,6 +155,7 @@ the same:
    reads; left out, Claude Code deletes old ones.
 4. Start a session: Claude Code fetches the plugins these settings turn on. `claude plugin list`
    shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
+   Context7 then says it needs authentication: the owner signs in once a device through `/mcp`.
 5. The language plugins each start a server that is installed apart, and a missing one fails
    silently: `npm install -g pyright`; `winget install -e --id Rustlang.Rustup`, then `rustup
    component add rust-analyzer`; Eclipse JDT.LS (`download.eclipse.org/jdtls/milestones`, needs
