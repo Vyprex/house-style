@@ -66,13 +66,14 @@ item with one order stays in it when picked again; the outline only with the dir
 and chips; `.hk-spring` removed; a large row is 92 and its line (93).
 
 **Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
-page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: ten points, all
-settled, none the owner's. Points 2–10 (signs 14, the outlined sort and the lone chip's words
-left, the × at 8, a slider facet, the menu's `change` stopped in capture, a held control's
-buttons not items, setters, six facts into `use`) are to build in the kit, checks seen to fail,
-then copied to the branch, its guard and slider placed as the new option says.
-**Exact next step, in order:** (1) the owner's look at the review page, (2) § Next's *The
-configurator for its one user* (four small steps), (3) the review's points 2–10.
+page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: points 2–10 (signs
+14, the lone chip's words left, the × at 8, a slider facet, `change` stopped in capture, a held
+control's buttons not items, setters, six facts into `use`) to build in the kit, checks seen to
+fail, then on the branch. The owner's look (eighteenth): (a) the sort at a line's end mirrored,
+⇅ then *⌄ Rating*? (against point 3 and *outer side*, recorded "as read"); (b) grey links read
+as plain text; (c) the slider from the words (point 7); (d) a facet menu's insets unequal (CSS:
+words 39 in past the empty tick room, count 15, top ~14). **Exact next step, in order:** (1)
+the owner's answers to (a), (b), (d); (2) § Next's *The configurator for its one user*; (3) 2–10.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
