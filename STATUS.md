@@ -59,7 +59,7 @@ takes no part in the narrowing. Already so at e239a81; not fixed, for batch (4) 
 and measured: Updated shown at 870, hidden at 860; the queue's gap 24, Sword Saint cut at 1400
 and 1100; headings x 138, 18/600; `align.mjs` 0 off (Downloads 154 pairs, library 1558). **Not
 met: the live chapter's words still grey**, rgb(168): `hk-secondary` is off the live one, but
-`kit.css` mutes every `.hk-row .hk-figures`, and the kit has no full-ink class (*Waiting*).
+`kit.css` mutes every `.hk-row .hk-figures`, and the kit has no full-ink class (next step).
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -69,13 +69,13 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** the owner's answer on the live words (*Waiting*); built as answered
-(`INTERFACE.md` first, a check seen to fail, copied in again, measured rgb(242)). Then step 9
-of § Next (the method into `LESSONS.md`; the plan leaves).
+**Exact next step:** build `.hk-ink`, the owner's yes (2026-11-07): a type class, full ink for
+the one line that moves among grey ones, which `.hk-row .hk-figures` skips. `INTERFACE.md`
+first, the catalogue's type `use`, a check in `list-options` seen to fail; copy in again, put
+it on the live `.dl-words`, measure rgb(242), push. Then step 9 of § Next (the method into
+`LESSONS.md`; the plan leaves).
 
-**Waiting on the owner:** how the kit lets a row's moving figures stand in full ink (asked
-2026-11-07, twelfth session; recommended: a type class `.hk-ink`, which the row's muting skips).
-Whether to make a Context7 account, the older device's figures to help;
+**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
