@@ -22,15 +22,19 @@ the commits or `LESSONS.md` show it, what an outdated API cost. Then this paragr
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
-answers to its review built (1d789c5 and the branch). Next in the kit: build batch (2),
-Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
-§ Next, *The kit session*.
+answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is built, its faults
+fixed and every check seen to fail, but **not committed**: follow *Batch (2) — the plan to finish
+it* in § Next, steps 1–4 done.
 
 **Build:** on the newer device, 2026-11-07, `bash tests/tooling.sh`: all checks pass, its first
 run there. `bash check-shared.sh`: all nine in sync. `node tools/check-device.mjs` seen to fail
 on what was missing and on a launcher moved away (no check in `tests/tooling.sh`: it reads the
-real device). The kit's suites not run since 1d789c5 (nothing in `kit/` changed). No project's
-own build run on this device, and no project's own dependencies set up beyond MacroManager's.
+real device). With batch (2) in the working tree, 2026-11-07: `list-options` all passed (43
+checks, 28 s), `catalogue` passed, `node kit/web/test/faults.mjs` 29 of 29 caught and `--proof` all
+as they should be; `configurator` passed (65 checks, 71 s) but **before** the port change below;
+`controls`, `layers`, `list`, `theme` not run since 1d789c5, and the first three were changed since.
+No project's own build run on this device, and no project's own dependencies set up beyond
+MacroManager's.
 
 **Done this session (newer device, 2026-11-07):** all clones already current; the six memory
 files, each checked for its home, and their index deleted. Claude Code set up as `README.md` says
@@ -44,7 +48,18 @@ steps gained what they assumed; `tools/check-device.mjs` is new and passes there
 line shows in a fresh session in the block's `~` form (the owner saw it). Context7 installed,
 signed out; `tools/lookups.mjs` is new, for the owner's decision on its account.
 
-**In flight:** nothing; no file half-edited. All nine in sync and pushed.
+**Done this session (newer device, 2026-11-07, the second):** the fault tool,
+`kit/web/test/faults.mjs`, committed and pushed (bef6bea); the rest of the steps below in the
+working tree. Found and fixed there: a suite on a port another `serve.mjs` held tested its files
+(`LESSONS.md`, 2026-11-07); every browser suite now takes a free one (`kit/web/test/server.mjs`).
+A thrown suite takes its server and Chrome with it on Windows (measured; the plan said not).
+
+**In flight (newer device, uncommitted, on this device only):** batch (2) and the fault work in
+`interface/INTERFACE.md`, `kit/configurator/common.js`, `kit/configurator/recipes/list.js`,
+`kit/web/kit.css`, `kit/web/options.js`, `kit/web/picks.js`, `kit/web/tools/serve.mjs`,
+`kit/web/test/` (`configurator`, `controls`, `layers`, `list` changed; `faults.mjs` changed since
+bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new). No fault left planted. The older
+device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder
@@ -52,11 +67,12 @@ there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`)
 outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
-behind the WinGet one on `PATH`.
+behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
+started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step (the owner continues on the older device):** its paragraph at the top of § Now:
-the device check, then the Context7 figures for the owner. Then the kit: build batch (2),
-Downloads, from its worked-out concept (§ Next, *The kit session*).
+**Exact next step:** on the newer device, *Batch (2) — the plan to finish it* (§ Next), step 4a
+(the owner's pick, 2026-11-07: measure faults run at once). On the older device, first its
+paragraph at the top of § Now.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -125,6 +141,106 @@ Windows place); no `npm install`.
 
 **Round 3 — the list's options, by Manhwara screen** (a batch shown as one screen judged
 against the real one). Batch (1), the library, built.
+- **Batch (2) — the plan to finish it (2026-11-07).** Built in the working tree from the concept
+  below. A run of 14 planted faults against the whole `configurator` suite: 12 caught, about 90 s
+  each, 21 minutes with the kit's files unusable meanwhile. Each step ends in something proved.
+  **Where it stands (2026-11-07, second session):** steps 1–4 done (what follows each step says
+  how). `configurator` timed by section: the sweep 35.6 s, section 5 13.3 s, 10 and 11 together
+  17.5 s, the whole 89 s. Sections 10 and 11 are now `list-options.test.mjs` (28 s with the new
+  checks); `configurator` 71 s. The faults: 29, all caught, 28 s each, about 14 minutes in all,
+  the working files usable meanwhile; one fault rerun about a minute with its clean pass. The
+  owner asked why a whole run still takes so long: each fault reruns its whole suite, one at a
+  time, and the list doubled. Done in step 4: the toggle listens in the capture phase (the
+  double flip proven by a real click first); the row-top correction removed (five cases measured
+  with and without it, all alike: a row closed at the page's very end moves down by what the
+  page loses, and nothing can help, for the owner when shown); the group heading without picking
+  has its room (its note was 0 wide); the opened-ground check parks the pointer first (an opened
+  row and a hovered one look alike, for the owner when shown); checks for the real queue's shape,
+  the rows' columns (`alignAudit` reads middles, never columns), the keys, the box's scrollbar
+  and wheel, the outer list's values stopping at the box, the box fading while loading.
+  - **4a. Next: faults at once, measured.** The one-at-a-time rule came from `layers` timing out
+    beside another suite, perhaps the port fault above (not shown). Give `faults.mjs` a count of
+    runs at once (each in its own scratch copy, so a plant never reaches another run); the same
+    29 at four at once against the one-at-a-time endings and times above. Same endings: four at
+    once becomes the default and *To run* says so; else one at a time stays, with the figures.
+    Then, before step 5: every suite one at a time (`configurator`, `controls`, `layers`, `list`
+    not run since the port change), and `checks/align.mjs` and `checks/tokens.mjs` on `kit.html`.
+    A scratch script for step 5's pictures was written and not run: write it again from step 5.
+  1. **Look first.** `git status` as *In flight* says; `node kit/web/test/configurator.test.mjs`
+     on the clean tree. Time each section (`console.time` in a scratch copy, the file untouched),
+     and the sweep apart, so the tool's gain below is a measured figure.
+  2. **The fault tool, its own commit, before anything rests on it:** `kit/web/test/faults.mjs`
+     (`copy-kit.sh` leaves `test/` out, so no project takes it). It copies `kit/` and `checks/` to
+     a scratch folder (the suites run from a copy unchanged) and plants there, never in the
+     working files. A clean pass first, which must find nothing. Each fault names its file, a
+     one-line text found exactly once (CRLF: never across lines), the suite, and the check that
+     must fail: another check failing is not *caught*. A run with no closing summary line is
+     *did not run*, never caught or missed. On a timeout it kills the process tree (`taskkill
+     /T /F`), since a suite that throws leaves its server and Chrome running (no suite has a
+     `finally`). One at a time: suites at once time out, and a false failure must not read as
+     caught. Arguments rerun one fault or the faults of one check, so a fixed check does not
+     rerun the list. Proved on: a fault that breaks nothing (missed), one tripping only another
+     check (not caught), a suite that throws (did not run).
+  3. **Shorter runs, by the step 1 figures.** No filter inside the suites: `list`, `layers` and
+     `controls` run on one page whose state carries from section to section, so a section alone
+     does not hold there. Instead split what is costly and independent: `configurator`'s sections
+     10 and 11 into a suite of their own (`list-options.test.mjs`) with `onStage` in a shared
+     helper, the sweep staying where it is. Done only if the figures show a real gain. Fixed
+     waits are left: a separate job, weighed against flakiness.
+  4. **The kit's faults, each check seen to fail first:**
+     - **The toggle may flip twice in Manhwara (expected from its code, not yet seen).** Preact
+       renders in a microtask, which runs between listeners on a real click: an app's `onClick`
+       sets `aria-expanded` to true before the kit's listener on `document` reads it, and the kit
+       turns it back. Prove it with a real click (`p.click`) on a toggle whose own listener sets
+       the attribute in a microtask. The likely fix: the kit's listener in the capture phase.
+       `use` then tells apps to answer `change`, and `kit.html` shows it.
+     - **The row-top correction in `picks.js` was never shown to do anything** (*top not kept*
+       missed: a row 20 off the top held anyway; Chrome anchors on it). Look for a case it fixes:
+       sub-rows drawn after `change` (the correction runs before that render, so it may need a
+       frame later), closing at the page's end (the scroll is clamped, so perhaps nothing can
+       help). A case found gets a check; none found, the code goes, and the owner is told a row
+       closed at the page's very end moves down.
+     - **The check for the opened ground proved nothing** (*opened ground* missed): the pointer
+       still on the row, and hover is the same `--surface-low`. Park the pointer first. Say to
+       the owner that an opened row and a hovered one look alike.
+     - **The real queue's shape is unchecked:** Manhwara's queue has no head row and no search,
+       sort or picking, and shares its grid with *Finished* and *On this PC*, whose rows keep an
+       empty first cell. Check `head=none&picks=off&search=none&sort=none` with both options, and
+       the search field in the head row with sub-rows; `checks/align.mjs` 0 off on each.
+     - **A group's heading without picking** looks squeezed: `.hk-group-head`'s first column is
+       20 px and holds the title when there is no tick box (read in the CSS, not yet seen). See
+       `groups=on&picks=off`; if so, fix and check.
+     - **Unchecked behaviour:** after opening, `hk-scrollbar` shows with a handle (the box started
+       hidden); the wheel moves by rows inside the box and goes on to the page at its end; Enter
+       and Space on the toggle, focus staying on it; the margins 4 and 8 alone; `--hk-head-top`
+       and `--hk-columns-narrow` reset on the box (`drop=on&head-top=on`); `aria-busy` fading a
+       `.hk-row-group`.
+     - **The fault list** in the tool: the 14 already run (bar gap, count room, share length, sign
+       not turned, opened ground, box always shown, box height, box start, line over first, first
+       cell weight, labels not swapped, change not said, change says the old, top not kept), one
+       for each check above, and all caught.
+  5. **By eye, before the commit:** `kit.html#list` with both options, closed, opened and at a
+     narrow width, in two themes, beside `node kit/measure/manhwara-downloads.mjs <Manhwara
+     folder> 1400 <picture>`. The side's new controls and the printed markup looked at too.
+  6. **Commit and push.** Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
+     `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
+     with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
+     tagged: H2 is step 7 of the rounds.
+  7. **The rebuild, by an agent, as *How the session works* says:** `bash kit/copy-kit.sh
+     ../Manhwara-house-kit/web/house-kit`, committed and pushed on `house-kit`. The agent's brief
+     is those rules and its report's form. It should not be surprised by what is not built yet:
+     the state line beside a heading and its pause and retry (round 4), the icons `up`, `pause`,
+     `play`, `folder` (round 4), the top bar's ring (round 5), Manhwara's prototype `Switcher`
+     (its own). **The one to watch:** a chapter's state beside its 120 bar. Words as long as
+     *Early access: waits for the Asura login* do not fit `.hk-row-bar`'s 76 room, so it writes
+     a gap or arranges them itself; which is right is decided on its report, not assumed.
+  8. **The review:** I re-measure the agent's claims, decide what analysis settles, and write
+     `reviews/downloads-<date>/` for the owner: what is theirs, with the differences kept from
+     the concept's *For the owner when shown*. Waiting on the owner's answers, the kit's fixes
+     and a copy again, as for the library.
+  9. **What is learnt:** the method under *Open* in `LESSONS.md`, for the next collection to lift
+     into *Testing practice* (the shared template is not changed by hand); *To run* above says
+     how the tool is run and its measured figures; this plan leaves.
 - **Batch (2), Downloads — the concept, ready to build (2026-11-06).** Measured in Manhwara's
   built app by `node kit/measure/manhwara-downloads.mjs <Manhwara folder> [width] [picture.png]`
   (its `main` `web/dist`; the screen is `Downloads.tsx`, its CSS `.dl-*` in `web/src/kit/kit.css`).

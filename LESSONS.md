@@ -65,6 +65,14 @@ A lesson is lifted only when all three hold:
     project).
   - **A visual pick made from words is provisional** until the owner has seen it; rule 10's
     "proposed in words" covers lists, names, defaults and timings, not a look (one project).
+- **2026-11-07 — A check's pass can come from the wrong thing.** The kit's suites drew a random
+  port; where another server already held it, the suite's own died unseen and it tested that
+  server's files: a planted fault passed (seen by forcing the port). The fault tool showed it,
+  as one fault caught by hand and missed in its run. So a test's server takes a port the system
+  gives and says it, or the test stops; and a fault missed once and caught once is a fault in
+  the harness until shown otherwise. Also: a check is judged by what it reads — the alignment
+  audit reads middles, so a column shifted sideways passed it. For the next collection to weigh
+  for *Testing practice*.
   - **Pin down the owner's report before diagnosing it:** which build, when, what concretely
     went wrong. A second episode after the one rejected on 2026-11-05 (*Asking the owner what
     they were doing*).
