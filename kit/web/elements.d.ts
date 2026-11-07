@@ -1,13 +1,19 @@
 // The kit's elements for TypeScript: each element's properties (HTMLElementTagNameMap, so
 // querySelector('hk-picks') is typed), the attributes an app writes on it (HkAttributes, for a
 // framework's JSX: Preact's declare module 'preact' { namespace JSX { interface IntrinsicElements
-// { 'hk-picks': HTMLAttributes<HTMLElement> & HkAttributes['hk-picks'] } } }), and what each says.
+// { 'hk-picks': HTMLAttributes<HTMLElement> & HkAttributes['hk-picks'] } } }, one line for each
+// element the app uses, hk-scrollbar too), and what each says.
 // Every event bubbles, its detail { value } (sort: { value, order }), said only for the owner's acts.
 // Written by hand beside the scripts: an element's attribute changed there is changed here.
 
 export type Order = 'ascending' | 'descending';
 export type HkEvent<T> = CustomEvent<{ value: T }>;
 export type HkSortEvent = CustomEvent<{ value: string; order: Order }>;
+/**
+ * Said as change from a row's toggle (button.hk-row-toggle, picks.js), true when its row opened. A
+ * plain <button>, so a framework types its listener as Event: (e as HkToggleEvent).detail.value.
+ */
+export type HkToggleEvent = HkEvent<boolean>;
 
 /** One of several: its value the chosen button's data-value. Says change. */
 export interface HkSegmentedElement extends HTMLElement { value: string }

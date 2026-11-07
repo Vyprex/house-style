@@ -170,10 +170,13 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   the head row lower than a row, its names small, in capitals, faint; the columns at their
   widths where the list has room, and as it narrows, what gives way, in order: the title's room
   past its longest title; the other columns, down to their floors; the gaps between columns,
-  down to 12 (never the one after a tick box or a row's toggle, so the cover and title stay
-  where they are); the title, down to its floor (200 px, about 20 characters of a long title beside
-  its cover, or its longest title where that is shorter); then a column hides (*Columns*
-  below), the gaps and the title taking back its room first; rows of one height
+  down to 12, but only as far as that brings a title whole that is cut at the written gap (a
+  title cut either way gains a few letters and stays cut, while the columns lose their air);
+  the title, down to its floor (200 px, about 20 characters of a long title beside its cover, or
+  its longest title where that is shorter); the gaps, down to 12, so the title keeps its floor;
+  then a column hides (*Columns* below), the gaps and the title taking back its room first. No
+  gap narrows after a tick box or a row's toggle, so the cover and title stay where they are.
+  Rows of one height
   (64 px on the page, 44 in a box, unless the list needs its own), a line between two rows and
   none under the last. Two kinds: a list on the page, scrolled with it, has rounded rows —
   their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
@@ -266,8 +269,12 @@ the kit and shown on `kit.html` before a project uses it:
   while it is off; controls in columns; sub-rows opening in place (in a scrolling box of their own, their words under the title; built so far for a list on the page that does not pick); the typed words marked; the
   picture and title opening the thing (a link, or a button where it has no address; the title in
   the accent under the pointer; only they open it, the tick box still picks).
-  *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all.
-  *Columns:* 12 or 24 apart (24 narrowing to 12 before the title gives way). Where the list is
+  *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all
+  where the list picks; without picking, groups still share one grid (Manhwara's queue,
+  *Finished*, *On this PC*), and a heading with no tick box before it starts at the list's
+  edge, on the line of the screen's title and the rows' own.
+  *Columns:* 12 or 24 apart (24 narrowing to 12 only to bring a title whole, or to keep the
+  title at its floor, *A list of things* above). Where the list is
   too narrow for every column at its floor, 12 apart, beside the title at its floor, they
   hide in the order of importance the app gives them, the least important first, the next only
   while the rest still do not fit; the title never hides, and is the one column that goes below

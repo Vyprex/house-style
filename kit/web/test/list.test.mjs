@@ -504,7 +504,7 @@ for (const [width, stage, what] of [
     [900, 'widths', 'the title\'s room past its longest title gives way first, the columns at their widths'],
     [700, 'widths', 'the columns narrower, toward their floors, the title at its longest title'],
     [580, 'gap', 'the columns at their floors, the gap narrower than 24'],
-    [570, 'title', 'the gap at 12, the title narrower, to its floor'],
+    [570, 'floor', 'the title at its floor (its titles all shorter), the gap narrowed to keep it there'],
     [545, 'widths after a hide', 'Updated hidden, its name and cells and its track, the gap and the title back first'],
     [440, 'squeezed after a hide', 'nothing left to hide, the title alone below its floor']]) {
     await p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
@@ -555,7 +555,7 @@ ok(card.h === 116 && card.apart === 10 && card.underHead === 8 && card.radius ==
 ok(card.tickIn === 17 && card.tickToPicture === 16 && card.picture === '64x90 9px rgba(0, 0, 0, 0.45) 0px 6px 16px 0px' && card.toTitle === 18,
     `cards: the tick box 16 inside the edge, the picture 16 after it, 64 × 90 with 9 px corners and a shadow, the title 18 after it (${JSON.stringify(card)})`);
 ok(card.title === '16px/650/20px/2' && Math.abs(card.under - 6) < 0.5 && card.sub === `13px/${muted}`,
-    `cards: the title 16 px, the heading's size, weight 650, up to two lines; a grey line of 13 px 6 under it (${JSON.stringify(card)})`);
+    `cards: the title 16 px, weight 650, up to two lines; a grey line of 13 px 6 under it (${JSON.stringify(card)})`);
 ok(card.art === 'blur(28px) saturate(1.4) brightness(0.5) 0.85', `cards: the cover blurred behind, dimmed (${card.art})`);
 const pickedCard = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a); return { edge: c.borderTopColor, ground: c.backgroundColor, box: a.querySelector('.hk-check').getAttribute('aria-checked') }; })()`);
 const accent = await colourOf('var(--accent)');

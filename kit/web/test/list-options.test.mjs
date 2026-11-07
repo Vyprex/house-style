@@ -57,9 +57,27 @@ for (const [look, most] of [['', 12], ['gap=24&picture=cover', 24]]) for (const 
     }
 }
 // Each stage reached, and after a hide the gap and the title back first (12 apart, the titles
-// shorter than 200, there is no stage of the title's own).
-const everyStage = ['widths', 'gap', 'title', 'squeezed', 'widths after a hide'];
+// shorter than 200, there is no stage of the title's own). The sample's titles are short, so none
+// is cut at the written gap with room above the floor: that stage, *title*, is the next check's.
+const everyStage = ['widths', 'gap', 'floor', 'squeezed', 'widths after a hide'];
 ok(everyStage.every(st => [...stagesSeen].some(seen => seen.slice(3).startsWith(st))) && stagesSeen.has('24 widths after a hide'), `narrowing: the widths reach every stage of the order (${[...stagesSeen].join('; ')})`);
+// A title no gap brings whole (the longest in Manhwara's queue) keeps the written gap: narrowing
+// would only cost the columns their air. A shorter title cut at 24 that a narrower gap brings whole
+// narrows it that far and no further, the long one still cut (the review, 2026-11-07, point 3).
+const retitle = (i, text) => p.js(`(async () => { document.querySelectorAll('#list .hk-row')[${i}].querySelector('.hk-row-text > :first-child').textContent = ${JSON.stringify(text)};
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
+await onStage('gap=24&picture=cover', 900);
+await retitle(0, 'The Sword Saint Who Read Every Manual Twice Before Breakfast and Still Came Late to the Duel');
+const cutOnly = await judged('updated', 24);
+await retitle(1, 'The Quiet Archivist of the Northern Tower');
+const middle = await judged('updated', 24), w2 = [...middle.d.words].sort((a, b) => b - a)[1];
+// The room where that title is whole at a gap of 18: floors 248, four gaps, its margin lead − gap.
+await resize(Math.round(248 + w2 + middle.d.lead + 3 * 18 + 900 - middle.d.room)); await wait(300);
+const brought = await judged('updated', 24);
+ok(cutOnly.good && cutOnly.want.stage === 'title' && cutOnly.d.gap === 24,
+    `narrowing: a title no gap brings whole keeps the written 24 (${JSON.stringify({ stage: cutOnly.want.stage, gap: cutOnly.d.gap, tracks: cutOnly.d.tracks, good: cutOnly.good })})`);
+ok(brought.good && brought.want.stage === 'gap' && Math.abs(brought.want.whole - w2) < 0.5 && Math.abs(brought.d.gap - 18) < 0.5,
+    `narrowing: a shorter title cut at 24 brings the gap to 18 and no further, the longest still cut (${JSON.stringify({ stage: brought.want.stage, whole: brought.want.whole, w2, gap: brought.d.gap, want: brought.want.gap, tracks: brought.d.tracks, good: brought.good })})`);
 // A list measured before its rows are written, as a framework writes them: fitted again when they
 // come. Its height set, as a list in a box of its own may have it: rows that change the list's
 // height are seen by that change alone (measured: with nothing watching the rows, this passed).
@@ -82,7 +100,7 @@ ok(lateWant.hidden > 0 && late.before === null && late.after === ['1', '2', '3']
 // cut as they are measured, so their whole words count. Here the titles grow by a style alone,
 // which no resize or row written tells; then the fonts say they are done, and the list stands as
 // the order says.
-await onStage('gap=24&picture=cover', 560);
+await onStage('gap=24&picture=cover', 700);
 const fitNow = `JSON.stringify((() => { const l = document.getElementById('list'), s = getComputedStyle(l.querySelector('.hk-row')); return { gap: s.columnGap, tracks: s.gridTemplateColumns, hiding: l.dataset.hkHiding ?? '' }; })())`;
 const fontBefore = await p.js(fitNow);
 await p.js(`(async () => { const st = document.createElement('style'); st.textContent = '.hk-row-text > :first-child { font-size: 22px }'; document.head.append(st);
@@ -91,9 +109,9 @@ const fontStyled = await p.js(fitNow);
 await p.js(`(async () => { document.fonts.dispatchEvent(new Event('loadingdone')); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
 const fontDone = await p.js(fitNow), fontFit = [await judged('updated', 24)];
 // Wider again, with no rows written: what was measured holds.
-for (const width of [700, 800, 900]) { await resize(width); await wait(200); fontFit.push(await judged('updated', 24)); }
-ok(fontStyled === fontBefore && fontDone !== fontStyled && fontFit.every(f => f.good) && fontFit[0].d.words > 200,
-    `fonts loaded: the titles measured again, the columns fitted to them, at 560 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
+for (const width of [800, 900, 1000]) { await resize(width); await wait(200); fontFit.push(await judged('updated', 24)); }
+ok(fontStyled === fontBefore && fontDone !== fontStyled && fontFit.every(f => f.good) && Math.max(...fontFit[0].d.words) > 200,
+    `fonts loaded: the titles measured again, the columns fitted to them, at 700 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
 // A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
 // the title in the accent under it; a click opens, the tick box still only picks; on a cover the
 // picture keeps its ground and the title its weight.
@@ -278,6 +296,19 @@ const reset = JSON.parse(await p.js(`JSON.stringify((() => { const outer = docum
     return { outer: s(outer).gridTemplateColumns.split(' ').length, inner: s(inner).gridTemplateColumns.split(' ').length, margins: parseFloat(s(outer).scrollMarginTop) - parseFloat(s(inner).scrollMarginTop) }; })())`));
 ok(reset.outer === 4 && reset.inner === 3, `sub-rows: the outer list's columns shown stop at the box (${JSON.stringify(reset)})`);
 ok(reset.margins === 56, `sub-rows: the outer list's head row's place stops at the box (${JSON.stringify(reset)})`);
+// The sub-rows' own list keeps the gap it writes, whatever gap the outer list has narrowed to (the
+// rebuild wrote 24 and 30 there, and it stayed the outer's 12).
+await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 600);
+await p.click('#stage .hk-row-toggle'); await wait(300);
+const ownGap = JSON.parse(await p.js(`(async () => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), inner = g.querySelector('.hk-sub-rows .hk-list');
+    inner.style.setProperty('--hk-column-gap', '30px'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return JSON.stringify({ outer: getComputedStyle(g.querySelector('.hk-row')).columnGap, inner: getComputedStyle(inner.querySelector('.hk-row')).columnGap }); })()`));
+ok(ownGap.inner === '30px' && parseFloat(ownGap.outer) < 24, `sub-rows: their list keeps its own gap while the outer one is narrowed (${JSON.stringify(ownGap)})`);
+// A figure in a row may be faint (Manhwara's *when* cell): .hk-faint over the figures' muted.
+const faintFigure = await p.js(`(() => { const s = document.createElement('span'), probe = document.createElement('span'); s.className = 'hk-figures hk-faint'; s.textContent = '3 h ago';
+    probe.style.color = 'var(--text-faint)'; document.querySelector('#stage .hk-row').lastElementChild.append(s); document.body.append(probe);
+    const d = { color: getComputedStyle(s).color, faint: getComputedStyle(probe).color, nums: getComputedStyle(s).fontVariantNumeric }; s.remove(); probe.remove(); return JSON.stringify(d); })()`);
+ok(JSON.parse(faintFigure).color === JSON.parse(faintFigure).faint && JSON.parse(faintFigure).nums === 'tabular-nums', `a row's figures may be faint, still of one width (${faintFigure})`);
 // While loading: a row with its box fades as a row does.
 await onStage('sub-rows=on&picks=off&loading=faint');
 await p.js(`document.getElementById('load').click()`); await wait(100);
@@ -297,12 +328,16 @@ for (const [what, query, shape] of [
         return { titles: lefts('.hk-row-main'), bars: lefts('.hk-row-bar'), head: head ? Math.round(head.querySelector('.hk-head-cell').getBoundingClientRect().left) : null }; })())`));
     ok(columns.titles.length === 1 && columns.bars.length === 1 && (columns.head === null || columns.head === columns.titles[0]), `sub-rows, ${what}: every row's title and bar in their columns, the head row's name over the titles (${JSON.stringify(columns)})`);
 }
-// A group's heading without picking: no tick box's column to hold its title, its note shown.
+// A group's heading without picking: no tick box's column to hold its title, its note shown; it
+// starts at the list's edge, on the line of the rows' own (Manhwara's queue: the review's point 4),
+// 18 px in 600 (the kit's section heading), the facts muted.
 await onStage('groups=on&picks=off');
 const groupHead = JSON.parse(await p.js(`JSON.stringify((() => { const h = document.querySelector('#stage .hk-group-head'), t = h.querySelector('.hk-group-title'), n = t.querySelector('.hk-note'), row = h.closest('.hk-group').querySelector('.hk-row'); const nr = n.getBoundingClientRect();
-    return { cell: t.getBoundingClientRect().width, note: nr.width, wants: n.scrollWidth, text: n.textContent, off: t.getBoundingClientRect().left - row.firstElementChild.getBoundingClientRect().left }; })())`));
-ok(groupHead.cell > 100 && groupHead.note > 0 && Math.ceil(groupHead.note) >= groupHead.wants && /series/.test(groupHead.text) && Math.abs(groupHead.off) < 0.5,
-    `group heading without picking: its title and note have their room, at the rows' start (${JSON.stringify(groupHead)})`);
+    const hs = getComputedStyle(t.querySelector('.hk-heading')), probe = document.createElement('span'); probe.style.color = 'var(--text-muted)'; document.body.append(probe); const muted = getComputedStyle(probe).color; probe.remove();
+    return { cell: t.getBoundingClientRect().width, note: nr.width, wants: n.scrollWidth, text: n.textContent, off: t.getBoundingClientRect().left - row.getBoundingClientRect().left,
+        heading: hs.fontSize + '/' + hs.fontWeight, muted: getComputedStyle(n).color === muted }; })())`));
+ok(groupHead.cell > 100 && groupHead.note > 0 && Math.ceil(groupHead.note) >= groupHead.wants && /series/.test(groupHead.text) && Math.abs(groupHead.off) < 0.5 && groupHead.heading === '18px/600' && groupHead.muted,
+    `group heading without picking: its title and note have their room, at the list's edge, 18 px in 600, the facts muted (${JSON.stringify(groupHead)})`);
 const groupAudit = await p.js(alignAudit);
 ok(groupAudit.off.length === 0, `group heading without picking: ${groupAudit.compared} pairs aligned${groupAudit.off.length ? '\n' + report(groupAudit.off) : ''}`);
 

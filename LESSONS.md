@@ -37,6 +37,20 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-07 — A part that borrows a token for its value moves when the token's meaning
+  does.** The section heading went from 16 to 18 (`--type-heading`, the Downloads review's point
+  4). A card's title had taken the same token because Manhwara's cards are 16 too, not because a
+  card title is a section heading, so it grew with it. The `list` suite caught it: it holds
+  Manhwara's 16, measured in the app, not the token. A part takes a token for what the token
+  means; a figure that only happens to equal one is written as the figure. And a check holds the
+  figure measured, never the token, or a change like this passes unseen.
+- **2026-11-07 — What the kit does for an app is said where the app learns the kit.** The
+  Downloads rebuild checked `aria-disabled` in every click handler and asked the kit to stop a
+  greyed action's click, which `controls.js` had done all along, said only in its own comment.
+  The agent learns the kit from the catalogue and the configurator, as the rules tell it to. A
+  behaviour that spares the app work goes into the part's `use` in the catalogue, the same
+  as what the app must write. For `KIT.md`'s *How a part is built*.
+
 - **2026-11-07 — A review page asks only what analysis cannot settle.** The Downloads review
   handed the owner five points, four labelled *Look*, though each could be settled by comparing
   and measuring: a column hidden while its title had twice its floor, a heading lined up with an

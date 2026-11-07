@@ -1,10 +1,12 @@
 // A list's columns as it narrows (INTERFACE.md, *A list of things*): what gives way, in order —
 // the title's room past its longest title; the other columns, to their floors; the gap between
-// columns, to 12; the title, to its floor (200 px, or its longest title where that is shorter);
-// then a column hides, in the order of importance the app gives them, the least important first,
-// and the order starts again on the columns left, so the gaps and the title take back its room
-// first. The title never hides, and goes below its floor only once nothing that can hide is left.
-// CSS cannot know when floors stop fitting, nor how long the titles are, so this measures it.
+// columns, towards 12, but only as far as that brings whole a title cut at the written gap (one
+// cut either way gains a few letters and stays cut); the title, to its floor (200 px, or its
+// longest title where that is shorter); the gap, to 12, so the title keeps its floor; then a column
+// hides, in the order of importance the app gives them, the least important first, and the order
+// starts again on the columns left, so the gaps and the title take back its room first. The title
+// never hides, and goes below its floor only once nothing that can hide is left. CSS cannot know
+// when floors stop fitting, nor how long the titles are, so this measures it.
 //
 // The app writes the title's track var(--hk-title) in the list's --hk-columns, set on the list
 // itself (kit.css), and every other track minmax(its floor, its width) or a length, in px; it
@@ -38,15 +40,17 @@ function tracksOf(template) {
 const floorOf = track => parseFloat(/^minmax\((.*),.*\)$/.exec(track)?.[1] ?? track) || 0;
 
 /**
- * How wide the title's cell must be for the longest title in the list's rows: from the cell's start
- * to the furthest end of its words and pictures, whether or not they are cut now. 0 with no rows.
+ * How wide the title's cell must be for each title in the list's rows, the longest first: from the
+ * cell's start to the furthest end of its words and pictures, whether or not they are cut now. None
+ * with no rows.
  */
-function longestTitle(list, at) {
+function titleWidths(list, at) {
     const range = document.createRange();
-    let most = 0;
+    const widths = new Set();
     for (const row of list.querySelectorAll('.hk-row')) {
         const cell = row.children[at];
         if (!cell || !ownedBy(list)(row)) continue;
+        let most = 0;
         const start = cell.getBoundingClientRect().left;
         const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
         for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -59,12 +63,13 @@ function longestTitle(list, at) {
             else continue;
             most = Math.max(most, end - start);
         }
+        if (most > 0) widths.add(Math.ceil(most));
     }
-    return Math.ceil(most);
+    return [...widths].sort((a, b) => b - a);
 }
 
-/** Each list's longest title, kept between resizes. */
-const longest = new WeakMap();
+/** Each list's titles' widths, kept between resizes. */
+const measured = new WeakMap();
 
 /** Fits a list's columns to its width; `measure` measures its titles again. */
 export function fitColumns(list, measure = false) {
@@ -82,23 +87,27 @@ export function fitColumns(list, measure = false) {
     const tracks = tracksOf(ls.getPropertyValue('--hk-columns'));
     const title = tracks.indexOf(ls.getPropertyValue('--hk-title').trim());
     if (title < 0) return;
-    if (measure || !longest.has(list)) longest.set(list, longestTitle(list, title));
-    const words = longest.get(list);
+    if (measure || !measured.has(list)) measured.set(list, titleWidths(list, title));
+    const words = measured.get(list);
     const rankOf = i => row.children[i]?.dataset.hkHide;
     const order = [...new Set([...list.querySelectorAll('[data-hk-hide]')].filter(ownedBy(list)).map(e => e.dataset.hkHide))].sort((a, b) => a - b);
     const mostGap = parseFloat(ls.getPropertyValue('--hk-gap')) || leastGap;
     const least = Math.min(leastGap, mostGap);
     const floorWritten = parseFloat(ls.getPropertyValue('--hk-title-floor')) || 200;
-    // The title's track for its longest title, at a gap: its cell's margins follow the gap where a
-    // tick box or a toggle stands before it (kit.css), read on a row as the titles were. Rows not yet measured:
-    // the floor.
+    // The title's track for each title at a gap, the longest first: its cell's margins follow the
+    // gap where a tick box or a toggle stands before it (kit.css), read on a row as the titles were. Rows not
+    // yet measured: the floor.
     const titleCell = ([...list.querySelectorAll('.hk-row')].find(ownedBy(list)) ?? row).children[title];
-    const needAt = gap => {
-        if (!words) return floorWritten;
+    const needsAt = gap => {
+        if (!words.length) return [floorWritten];
         set('--hk-gap-shown', gap + 'px');
         const c = getComputedStyle(titleCell);
-        return words + parseFloat(c.marginLeft) + parseFloat(c.marginRight);
+        return words.map(w => w + parseFloat(c.marginLeft) + parseFloat(c.marginRight));
     };
+    const wide = needsAt(mostGap), close = needsAt(least);
+    // Where between 12 and the list's gap a room that grows as the gap narrows is just enough: short
+    // by -atMost at the list's gap, `atLeast` to spare at 12; the room is a line in the gap.
+    const gapWhere = (atMost, atLeast) => Math.floor((least + atLeast / (atLeast - atMost) * (mostGap - least)) * 100) / 100;
     for (let n = 0; ; n++) {
         const hidden = order.slice(0, n);
         const shown = tracks.map((_, i) => i).filter(i => !hidden.includes(rankOf(i)));
@@ -109,18 +118,23 @@ export function fitColumns(list, measure = false) {
             set('--hk-columns-shown', shown.map(i => (i === title ? titleTrack : atFloors ? floorOf(tracks[i]) + 'px' : tracks[i])).join(' '));
             if (hidden.length) list.dataset.hkHiding = hidden.join(' ');
         };
-        const wide = needAt(mostGap), close = needAt(least);
+        // The title's room at a gap, the other columns at their floors.
+        const titleRoom = gap => room - total(gap, 0);
         // The columns between their floors and widths, the title past its longest title.
-        if (total(mostGap, wide) <= room) return write(mostGap, `minmax(${wide}px, 1fr)`, false);
-        // The columns at their floors, the gap between 12 and the list's own (the total is a line in it).
-        if (total(least, close) <= room) {
-            const a = total(least, close), b = total(mostGap, wide);
-            const gap = Math.floor((least + (room - a) * (mostGap - least) / (b - a)) * 100) / 100;
-            return write(gap, `minmax(${needAt(gap)}px, 1fr)`, false);
+        if (total(mostGap, wide[0]) <= room) return write(mostGap, `minmax(${wide[0]}px, 1fr)`, false);
+        // The columns at their floors, a title cut. The gap as written, narrowed only as far as it
+        // brings whole the longest title that 12 would, and as far as the title's floor needs.
+        const floor = Math.min(floorWritten, close[0]);
+        if (total(least, floor) <= room) {
+            let gap = mostGap, titleLeast = floor;
+            if (titleRoom(mostGap) < floor) gap = gapWhere(titleRoom(mostGap) - floor, titleRoom(least) - floor);
+            const whole = wide.findIndex((w, i) => w > titleRoom(mostGap) && close[i] <= titleRoom(least));
+            if (whole >= 0) {
+                gap = Math.min(gap, gapWhere(titleRoom(mostGap) - wide[whole], titleRoom(least) - close[whole]));
+                titleLeast = Math.max(floor, needsAt(gap)[whole]);
+            }
+            return write(gap, `minmax(${Math.min(titleLeast, titleRoom(gap))}px, 1fr)`, true);
         }
-        // The gap at 12, the title between its floor and its longest title.
-        const floor = Math.min(floorWritten, close);
-        if (total(least, floor) <= room) return write(least, `minmax(${floor}px, 1fr)`, true);
         if (n === order.length) {
             write(least, 'minmax(0, 1fr)', true);
             list.setAttribute('data-hk-squeezed', '');

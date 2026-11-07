@@ -43,14 +43,22 @@ pushed (d3cd095, the port fix apart in 282b28b), the owner having looked at the 
 it: *Batch (2) — the plan to finish it* in § Next, steps 1–6 done (the concept shrunk, ninth
 session).
 
-**Build:** on the newer device, 2026-11-07 (eighth session), at d3cd095: every kit suite one at a
-time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
-`list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 tokens 0
-again; the faults as 5a and 5b say. `bash tests/tooling.sh` last at 4b (`checks/` and the hooks
+**Build:** on the newer device, 2026-11-07 (twelfth session), with the review's build below:
+every kit suite one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`,
+`configurator`, `list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off,
+`checks/tokens.mjs` 52 tokens 0 again; the faults as 5a and 5b say. `bash tests/tooling.sh` last at 4b (`checks/` and the hooks
 unchanged since). `node tools/check-device.mjs` passes there. No project's own build run on this
 device, and no project's own dependencies set up beyond MacroManager's.
 
-**In flight:** nothing uncommitted. All nine projects pushed.
+**Done (eleventh and twelfth sessions, 2026-11-07, newer device), committed and pushed:** the
+Downloads review's points built in the kit (what and how in the commit; 29 faults new or moved,
+all caught, 2 at once for memory; two lessons in `LESSONS.md`; point 6 in batch (4) and round 4
+of § Next). Seen by eye: `groups=on&picks=off` and the queue's options at 1400 and 1100 as
+written, but at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines: their grid
+takes no part in the narrowing. Already so at e239a81; not fixed, for batch (4) or the owner.
+**On `../Manhwara-house-kit`, uncommitted:** the 480 dropped (`Library.tsx`), the live chapter's
+words in full ink (no `hk-secondary` on the live one; `.dl-words` 13 px), the *when* cell's
+`hk-figures` back, the two greyed-click guards removed (`Downloads.tsx`). Not yet built.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -60,14 +68,10 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** build in the kit the points of `reviews/downloads-2026-11-07/index.html`,
-settled by the tenth session at the owner's word, the build agreed: (2) the floor stays 200;
-(3) the gap narrows only as far as that brings some title whole, otherwise as written until
-the floors; (4) a heading without a tick box starts at the list's edge, `--type-heading` 16 → 18
-for every project, weight 600, facts muted; 6–8 as written (each bug of 7 with a check seen to
-fail). The suites one at a time, `align.mjs` and `tokens.mjs` on `kit.html`. Then copy onto
-`house-kit` (rebuild 46e85c5 over d9109b5, step 8 of § Next) and move the branch: drop the 480,
-(5) the live chapter's words in full ink; then step 9.
+**Exact next step:** `bash kit/copy-kit.sh ../Manhwara-house-kit/web/house-kit`, commit that
+on `house-kit`, commit the branch edits above, `npm run build` in its `web/`, and measure: Updated shown down to about
+870, the queue's gap 24 with the Sword Saint cut, the headings at 138 in 18 px, the live words
+rgb(242); `align.mjs` on Downloads and the library. Push the branch. Then step 9 of § Next.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -331,7 +335,9 @@ against the real one). Batch (1), the library, built.
 - **Batch (3), the search page:** the large result, the facet filter menu, the typed words
   marked, the sort menu with a direction button, chips with counts.
 - **Batch (4), from the other projects:** a switch in a row, the row faint while off (S P),
-  reorder by a handle or ↑ / ↓ (S P Vc), the pick menu on the head row's tick box (N).
+  reorder by a handle or ↑ / ↓ (S P Vc), the pick menu on the head row's tick box (N). From the
+  Downloads review (point 6): a row faint while its thing is unavailable (Manhwara's *No folder*:
+  title, count and size at 45 %), with the row faint while off.
 - **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
   hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (it failed now and then on timing, one rest at
@@ -355,7 +361,12 @@ against the real one). Batch (1), the library, built.
    permissions (Vt), reports, accounts, bank, category, recurring, prices, backup / restore (P),
    animations (Vt P). Manhwara's Sync questions page tests the answer lines (with a picture: its
    grid of candidates), chips with pictures and the number field in a sentence; its strip of
-   covers stays its own until a second project shows a queue of pictures.
+   covers stays its own until a second project shows a queue of pictures. From the Downloads
+   review (point 6, 2026-11-07): a warning badge (Manhwara's amber *Chapter 57 updated on the
+   site*, 11 px; the kit has only the accent's); an icon at a grey line's size (the lock 15
+   beside 13 px words, the kit's 20); an action in running text, with the state line (*Log in*
+   as a quiet button makes its line 40 high, Manhwara's about 19). And, from point 5, a bar of
+   fixed length with words after it, set left, once a second project wants it.
 5. **The rail and navigation:** the narrow rail, Back / Forward and a reload keeping each place's
    scroll (Manhwara's `places.ts`), the global search, the bell. The bell's list (read from
    Manhwara's `web/src/kit/shell.tsx`, not measured) needs beyond today's kit: the bell with its

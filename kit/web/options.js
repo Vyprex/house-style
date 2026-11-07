@@ -198,7 +198,7 @@ export const parts = [
         content: 'The heading\'s words, the columns and their widths (the title var(--hk-title), each other minmax(its floor, its width) in px), the rows\' words, the actions in the selection bar, the filters and their words.',
         fixed: [
             'Rows of one height in a list', 'A line at each row\'s top, none under the last',
-            'As the list narrows, what gives way: the title\'s room past its longest title, the columns to their floors, the gaps to 12, the title to its floor (200, or its longest title), then a column hides',
+            'As the list narrows, what gives way: the title\'s room past its longest title, the columns to their floors, the gaps toward 12 only as far as that brings a cut title whole, the title to its floor (200, or its longest title), the gaps to 12 to keep that floor, then a column hides',
             'A list whose rows open ends its rows 24 in, as its sub-rows',
             'The head row lower than a row, its names small, capital, faint',
             'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
@@ -215,6 +215,8 @@ export const parts = [
             'An action that asks first: data-ask="Delete {n} series?", data-ask-one for one, and a value; the bar asks inside itself, and its answer — the action pressed again — says confirm from that button, bubbling through the bar, detail.value the button\'s value: one listener on the bar tells the actions apart by it.',
             'Sorting: hk-sort in the head row and hk-menu[order] both say sort (detail { value, order }); first="descending" (data-first on a menu item) where a sort starts newest or largest first.',
             'Sub-rows: the toggle carries aria-expanded, aria-controls naming its box, its aria-label for the state it is in and data-other-label for the other; a row with nothing to open keeps the column with an empty cell. The box holds .hk-scroll-area > .hk-list with its own --hk-columns, then hk-scrollbar. A click is the kit\'s: it turns aria-expanded, swaps the labels and says change from the toggle, detail.value true when opened. The app answers change, not the click: one that draws the sub-rows only when open draws them then, and a framework setting aria-expanded after its render sets the same value.',
+            'A greyed action, a button or a menu item: aria-disabled="true" and its reason in data-tip. The kit stops its click before any listener of the app\'s, so a handler need not check it.',
+            'The title\'s floor is 200 unless the list sets --hk-title-floor (px): raise it only where shorter titles would not read, since a column hides sooner for it.',
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
         ],
         options: [
@@ -258,7 +260,8 @@ export const parts = [
                 how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default)',
                 needs: { kind: ['page'], picks: ['off'] }, why: { kind: 'built so far for a list on the page', picks: 'built so far for a list that does not pick: the toggle stands where the tick box would' } },
             { id: 'marked', name: 'The typed words marked', group: 'Rows', onoff: true, default: 'off', ...agreed('3, batch (3)') },
-            { id: 'groups', name: 'Groups under headings, each with its pick-all', group: 'Groups', onoff: true, default: 'off', how: '.hk-group[data-pick-group] with .hk-group-head' },
+            { id: 'groups', name: 'Groups under headings', group: 'Groups', onoff: true, default: 'off',
+                how: '.hk-group[data-pick-group] on one grid, each with .hk-group-head: its tick box first, data-pick-all, where the list picks; .hk-group-title holding .hk-heading and a .hk-note of facts on its baseline; the group\'s own actions (a .hk-button.quiet) after it, at the end. Without picking, groups still share one grid, the heading at the list\'s edge' },
             { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
                 { id: '12', name: '12', how: '--hk-column-gap: 12px' },
                 { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
