@@ -12,14 +12,12 @@ and the check was only ever run on the newer device. What fails is set up as `RE
 device*, says, and the owner has said anything needed may be installed; a value that differs from
 the block is asked of the owner. The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
-word. Also, for Context7: signed out, it offers a session only `authenticate` and
-`complete_authentication` (seen on the newer device), so no lookup can happen and a count of zero
-proves nothing. See in `/mcp` whether that device is signed in, and count the tool calls in its
-transcripts (`grep -rhoE '"name":"mcp__[a-zA-Z0-9_]*context7[a-zA-Z0-9_]*"' --include='*.jsonl'
-~/.claude/projects | sort | uniq -c`), the two sign-in tools apart. Give the owner both: the owner
-makes an account only if lookups were really made. Never signed in, or few lookups: the session
-proposes taking it out of the block, the work having gone on without it. Then this paragraph
-leaves § Now.
+word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
+only `authenticate` and `complete_authentication`, so no lookup can happen, and not being used
+does not show it would not help. See in `/mcp` whether that device is signed in, run `node
+tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
+owner how many of the web lookups were for a library's or framework's documentation, and, where
+the commits or `LESSONS.md` show it, what an outdated API cost. Then this paragraph leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -57,8 +55,8 @@ behind the WinGet one on `PATH`.
 **Exact next step:** whichever device comes next does its paragraph at the top of § Now. Then the
 kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*).
 
-**Waiting on the owner:** whether to make a Context7 account, once the older device's figure is
-in; until then the newer device stays signed out, and its one message at a start is harmless.
+**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
+until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
 
