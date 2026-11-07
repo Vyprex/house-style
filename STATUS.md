@@ -40,17 +40,20 @@ configurator over the catalogue `kit/web/options.js`; round 3 in flight — batc
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
 answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is built, its faults
 fixed and every check seen to fail, but **not committed**: follow *Batch (2) — the plan to finish
-it* in § Next, steps 1–4a done.
+it* in § Next, steps 1–4b done and step 5's two answers built (5a).
 
-**Build:** on the newer device, 2026-11-07, with batch (2) in the working tree: `bash
-tests/tooling.sh` all pass, every kit suite and the 38 faults as § Next's step 4b says.
-`node tools/check-device.mjs` passes there. No project's own build run on this device, and no
-project's own dependencies set up beyond MacroManager's.
+**Build:** on the newer device, 2026-11-07 (seventh session), with batch (2) in the working tree:
+every kit suite one at a time all pass (`theme`, `catalogue`, `controls` 10 s, `layers` 20 s,
+`list` 61 s, `configurator` 72 s, `list-options` 53 s); `checks/align.mjs` on `kit.html` 32 pairs
+0 off, `checks/tokens.mjs` 52 tokens 0 again; the faults as 5a says. `bash tests/tooling.sh`
+last at 4b (`checks/` and the hooks unchanged since). `node tools/check-device.mjs` passes there.
+No project's own build run on this device, and no project's own dependencies set up beyond
+MacroManager's.
 
 **In flight (newer device, uncommitted, this device only):** batch (2) and the fault work, every
 file `git status` shows (`columns.js`, `pictures.mjs`, `narrowing.mjs`, `list-options.test.mjs`,
-`suite.mjs`, `server.mjs` new); since 4b the markup's empty line gone, hyphenated code kept whole
-(`codeHtml`, `.kc-whole`), each checked, faults 39 and 40 caught. All nine projects pushed.
+`suite.mjs`, `server.mjs`, `order.mjs` new); since 4b the markup's empty line gone, hyphenated
+code kept whole (`codeHtml`, `.kc-whole`), and 5a. All nine projects pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -60,19 +63,13 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2), step 5: build the owner's two answers on
-`kit.html#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
-the plan agreed ("sounds good", 2026-11-07), readings by `node kit/web/tools/narrowing.mjs`.
-(a) The rows end 8 in, the sub-rows 24 (their box's room for its bar): a list whose rows open
-gives its rows and head row the same 24 from the start (`kit.css`). (b) What gives way, in
-order: the title's room past its longest title (`--hk-title` floor `min(200, that)`, measured by
-`columns.js` when rows are written and fonts load); the columns to their floors (written
-`minmax(floor, width)` in `recipes/list.js`, `options.js`, `fixture.html`; `cqi` gone); the gaps
-to 12 (a gap `columns.js` sets, which the tick box's, picture's and sub-rows' margins follow);
-the title's text to 200; a column hides (gaps and title back first); the title below 200.
-Expected, now → plan: 1300 one hides → none (gap 13); 1200 two → one (12); 1100 three → two
-(18). `INTERFACE.md` first ("none takes all the loss" becomes the order). Turned down: the box
-16 past the list, its room 8, `cqi` kept, 200 kept, gaps before columns. Checks, faults, step 6.
+**Exact next step:** `node kit/web/test/faults.mjs --at-once 2` (all 51; the run in 5a was
+stopped for low memory), each as it should be. Then the owner looks at the queue in `kit.html` (`node kit/web/tools/serve.mjs
+0`, then `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
+narrowing the window or the stage's handle), told 5a's finding: the order is built as agreed, but
+the plan's expected figures read the first row's title (174) where the rule reads the longest
+(195), so at 1300, 1200 and 1100 the same columns hide as before; the gain is at 1000 and 900.
+On the owner's word, step 6 (commit and push, the kit in one commit with `INTERFACE.md`).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -257,6 +254,35 @@ against the real one). Batch (1), the library, built.
   5. **By eye, before the commit:** `kit.html#list` with both options, closed, opened and at a
      narrow width, in two themes, beside `node kit/measure/manhwara-downloads.mjs <Manhwara
      folder> 1400 <picture>`. The side's new controls and the printed markup looked at too.
+     - **5a. Done (seventh session): the owner's two answers built.** `INTERFACE.md` first (*A
+       list of things*: what gives way, in order; *Columns:* the gap narrowing, the rows' end).
+       (a) A list whose rows open ends its rows and head row 24 in (`kit.css`, `:has(.hk-row-toggle)`):
+       the rows' last column ends on the sub-rows' at every width. (b) `columns.js` measures the
+       longest title (text ranges, every row: a cut title's whole words count) when rows are
+       written and fonts load, and writes on the list `--hk-gap-shown` (the gap in use, which the
+       tick box's, picture's and sub-rows' margins follow through `--hk-gap`) and
+       `--hk-columns-shown`: the title `minmax(its longest, 1fr)` beside the columns as written
+       (`minmax(floor, width)`, `cqi` and the list's `container` gone, `contain: inline-size`
+       kept so a list is never as wide as its floors); else the gap between 12 and the list's
+       own; else the gap 12, the columns at their floors, the title `minmax(min(200, longest),
+       1fr)`; else the next rank hides and all of it starts again; with nothing left, squeezed.
+       Readings (`narrowing.mjs`, now reading every row and the right list), the queue in
+       `kit.html`, before → after: 1400 none → none; 1300 one → one; 1200 two → two; 1100 three
+       → three; 1000 one → none (gap 18.75); 900 two → one (gap 19.66); 800 two → two. The plan
+       expected 1300–1100 to keep one more: it read the first row's title, 124 + the cover's 50 =
+       174; the longest, *Under the Ninth Moon*, is 145 + 50 = 195 (`LESSONS.md`). Checks:
+       `order.mjs` works out the stage each width should be in from the floors, the titles
+       measured by a max-content copy apart from `columns.js`; `list-options` judges 48 widths
+       (two looks, two orders) and that every stage is reached, a list whose rows come late (a
+       one-letter row first, so it must measure again), fonts loaded (titles grown by a style,
+       judged at 560 and wider again), the rows' end, the sub-rows' start with the gap narrowed;
+       `list` six stages on the fixture's library and the tick box's 28 with the gap narrowed;
+       `configurator`'s stage width at 440 (at 500 nothing hides now). 22 faults new or changed,
+       each caught (*cut words measured as shown* first missed: no sample title is longer than
+       200, so only titles grown and measured while cut show it). The whole list (51) not yet
+       run since: started 4 at once in the background, it was stopped by Claude Code for the
+       system's low memory after its clean passes and 4 faults (all caught), with the two kit
+       servers; rerun it, perhaps `--at-once 2`, before step 6.
   6. **Commit and push.** Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
      `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
      with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
