@@ -61,18 +61,18 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Batch (3)'s build, done in house-style:** the concept agreed (1adf1cc); `INTERFACE.md` (503cbef); the kit (65ca9fd); the
-list recipe and the five options built (76a1594, sixteenth session): every suite passes, 11 new
-faults caught, align 0 off and tokens 0 on `kit.html`. Decided there, beyond the nine points: an
-item with one order stays in it when picked again (the sample's *Status*); the outline only with
-the direction button and chips; `.hk-spring` removed; a large row is 92 and its line (93).
+**Batch (3)'s build** (1adf1cc, 503cbef, 65ca9fd, 76a1594) decided beyond the nine points: an
+item with one order stays in it when picked again; the outline only with the direction button
+and chips; `.hk-spring` removed; a large row is 92 and its line (93).
 
-**Exact next step:** the kit is copied to `house-kit` at 35c9f9a (08c690b there, built,
-pushed; the four `house-faults-*` folders deleted); an agent is rebuilding the search screen
-there (seventeenth session), its pictures and scripts in the session's scratchpad. If the
-session ended before it reported, look at the branch's log and rerun it as Downloads' (§ Next's
-rules, five states at 1400 and 1100). Then its review: claims re-measured, `reviews/search-<date>/`.
-The session after the review: § Next's *The configurator for its one user* (four small steps).
+**Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
+page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: ten points, all
+settled, none the owner's. Points 2–10 (signs 14, the outlined sort and the lone chip's words
+left, the × at 8, a slider facet, the menu's `change` stopped in capture, a held control's
+buttons not items, setters, six facts into `use`) are to build in the kit, checks seen to fail,
+then copied to the branch, its guard and slider placed as the new option says.
+**Exact next step, in order:** (1) the owner's look at the review page, (2) § Next's *The
+configurator for its one user* (four small steps), (3) the review's points 2–10.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

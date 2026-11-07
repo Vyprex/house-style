@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhwara Search Rebuild</title>
+<!-- A review page: open it from the disk. The pictures beside it were taken 2026-11-07 from
+     Manhwara's main web/dist and its house-kit branch (aed354e), kit at 35c9f9a. -->
+<style>
+/* Layout: one reading column; the comparison viewer runs wider, the points below it read as a numbered worksheet. */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --line: #dcdfe5; --fg: #1b1e24; --muted: #5d6470;
+  --accent: #3767c4; --accent-soft: #e4ecfa; --diff: #c0268f;
+  --good: #2e7d55; --warn: #9a6512; --bad: #b3362f;
+  --sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141518; --panel: #1c1e22; --line: #2f333a; --fg: #e8eaee; --muted: #9aa1ad;
+  --accent: #6e9be8; --accent-soft: #1f2a3d; --diff: #ff5cc8;
+  --good: #5bb585; --warn: #dba24a; --bad: #df6d66; color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.read { max-width: 760px; }
+h1 { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 48px 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.lede { color: var(--muted); font-size: 16px; }
+code, .fig { font-family: var(--mono); font-size: 13px; }
+.fig { font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.fact { border-top: 2px solid var(--line); padding-top: 8px; }
+.fact b { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* The viewer */
+.viewer { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 13px var(--sans); color: var(--fg); background: transparent; border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.seg button:focus-visible, .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-label { font-size: 12px; color: var(--muted); margin-right: 6px; }
+.shot { display: block; width: 100%; border: 0; padding: 0; background: #000; cursor: pointer; border-radius: 6px; overflow: hidden; position: relative; }
+.shot img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.tag { position: absolute; top: 10px; left: 10px; font: 600 12px var(--sans); letter-spacing: .05em; text-transform: uppercase;
+  background: rgb(0 0 0 / .7); color: #fff; padding: 3px 8px; border-radius: 4px; }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+
+/* Points */
+ol.points { list-style: none; padding: 0; margin: 0; }
+.point { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.point .n { font: 600 18px var(--mono); color: var(--accent); }
+.point > div { min-width: 0; }
+.point h3 { margin: 0 0 4px; }
+.mine { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--fg); }
+.mine b { color: var(--accent); font-weight: 600; }
+.chip { display: inline-block; font: 600 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; border: 1px solid currentColor; }
+.chip.bug { color: var(--bad); } .chip.miss { color: var(--warn); } .chip.look { color: var(--accent); } .chip.own { color: var(--good); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tbl { overflow-x: auto; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.fig { white-space: nowrap; }
+ul { padding-left: 20px; margin: 0 0 12px; } li { margin: 3px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.pair figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.pair img { display: block; border-radius: 6px; }
+.pair figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+</style>
+
+<div class="wrap">
+<div class="read">
+  <h1>Manhwara's search page, rebuilt from the house kit</h1>
+  <p class="lede">The search page of Manhwara's <code>house-kit</code> branch, made only of kit parts and catalogue options, beside the page as it is on <code>main</code>. Nothing here needs your decision: every point was settled by measuring and comparing. What is left for you is to look, and to say if something reads wrong.</p>
+  <div class="facts">
+    <div class="fact"><b>Built</b>The heading and count, six filters with their facet menus (Creator with its field, Length and Added with a slider), Hide bookmarked, Clear filters, the sort and its direction button, the large results with the typed words marked. No CSS of its own on any kit part.</div>
+    <div class="fact"><b>Kept as Manhwara's</b>The status picker and <em>Bookmark</em> (round 4), the rating's amber and star, <em>#N this week</em>, the page's scrollbar.</div>
+    <div class="fact"><b>Checks</b>Build and <code>tsc</code> clean. Alignment check 0 off on 3172 pairs (the old page: 1 off). No token defined again. The copy of the kit unedited.</div>
+  </div>
+</div>
+
+<h2>Old and new</h2>
+<div class="read"><p>Click the picture, or press the space bar on it, to flip between old and new in place. <em>Differences</em> shows the new page dimmed with every pixel that differs in magenta: 12–15 % over the results, most of it the rows sitting 11 px higher and gaining 1 px each further down (the kit's top and its line between rows, both already decided). To try both yourself, open Manhwara's <code>web/dist/index.html#screen=search&amp;q=the</code> in the worktree and on <code>main</code>.</p></div>
+<div class="viewer">
+  <div class="controls">
+    <span><span class="seg-label">Screen</span><span class="seg" id="seg-state"><button data-v="results">Results</button><button data-v="sort">Sort menu open</button></span></span>
+    <span><span class="seg-label">Window</span><span class="seg" id="seg-width"><button data-w="1400">1400</button><button data-w="1100">1100</button></span></span>
+    <span><span class="seg-label">Show</span><span class="seg" id="seg-show"><button data-s="old">Old</button><button data-s="new">New</button><button data-s="diff">Differences</button></span></span>
+  </div>
+  <button class="shot" id="shot" aria-label="Flip between old and new"><img id="img" alt=""><span class="tag" id="tag"></span></button>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div class="read">
+<h2>The points, settled</h2>
+<p>Settled by comparing old and new and measuring (the owner's word: what analysis settles is the session's). Each says what was decided and why. Points 2–10 are built in the kit next, each with a check seen to fail, then copied to the branch.</p>
+
+<ol class="points">
+  <li class="point"><span class="n">1</span><div>
+    <h3>The search page as a whole</h3>
+    <p>Does the rebuilt page read as Manhwara's search, at both widths, with and without a menu open?</p>
+    <p class="mine"><b>Settled:</b> yes. The heading, the two lines of tools, the menus and the results hold the same pieces in the same order, the covers, titles and facts within 4 px across. What you can see differ is decided already: the count beside the title, everything 11 px higher, a line between rows, the names grey, <em>Clear filters</em> shown greyed, and the sort at the end of its line (below). The rest is points 2–6.</p>
+  </div></li>
+
+  <li class="point"><span class="n">2</span><div>
+    <h3><span class="chip bug">Kit bug</span>The chips' and the sort's ⌄ are 16, not 14</h3>
+    <p>The kit writes 14 for both, but a general rule for every button that opens a menu (<code>[aria-haspopup] &gt; .hk-icon:last-child</code>, 16) outranks them.</p>
+    <p class="mine"><b>Settled:</b> 14, as the kit means and Manhwara has: the two rules are made to win, and a check holds 14 on a chip and on the outlined sort.</p>
+  </div></li>
+
+  <li class="point"><span class="n">3</span><div>
+    <h3><span class="chip look">Look</span>The outlined sort's words set right</h3>
+    <p>The sort button is as wide as its longest name, and sets the current one right, against its sign: <em>Best match</em> starts 62 px in, the pill's start empty (Sort menu open, 1400). Manhwara sets it left, 13 in.</p>
+    <p class="mine"><b>Settled:</b> left, at the chips' inset, when it is outlined. It stands on the chips' line, as wide as they are by the same rule, with the same sign at its end, and every chip sets its words left at 12. Set right, its words line up with nothing and the gap reads as a missing word. The kit's filled menu button, which stands alone, keeps its words against its sign.</p>
+  </div></li>
+
+  <li class="point"><span class="n">4</span><div>
+    <h3><span class="chip look">Look</span><em>Hide bookmarked</em>'s words centred</h3>
+    <p>The lone chip takes the filters' width (148) and centres its words: they start 18.5 in. Manhwara's start 13 in, as the filters' do.</p>
+    <p class="mine"><b>Settled:</b> left at the chips' 12. On one line of chips of one width, the words then start at the same inset in every chip; centred, this one's start lines up with nothing.</p>
+  </div></li>
+
+  <li class="point"><span class="n">5</span><div>
+    <h3><span class="chip look">Look</span>The set chip's ×</h3>
+    <p>The kit's own words say the × stands <em>in the ⌄'s place</em>, but it is 5 from the chip's end: its centre 16 from the end, the ⌄'s (14, after point 2) 19. Manhwara's is 7 from the end.</p>
+    <p class="mine"><b>Settled:</b> 8 from the end, so the × is centred where the ⌄ was and nothing moves sideways as a filter is set.</p>
+  </div></li>
+
+  <li class="point"><span class="n">6</span><div>
+    <h3><span class="chip look">Look</span>The gaps inside a large result</h3>
+    <p>Title to facts 6 (Manhwara 2), names to genres 4 (2): the text sits 3 px lower in its 93 row.</p>
+    <p class="mine"><b>Settled:</b> the kit's 6 and 4 stay. They are the kit's own and as good: 6 is the gap between a title and its lines in every part that has one (a card's too). At 2, the 16 px title nearly touches the 13 px line under it.</p>
+  </div></li>
+
+  <li class="point"><span class="n">7</span><div>
+    <h3><span class="chip miss">Missing option</span>A value of one's own under the facets (Length, Added)</h3>
+    <p>Manhwara ends these two menus with a slider whose value is the last facet. The kit has no such option, so the rebuild placed a plain slider: from the menu's edge, with its value box and the empty room of its reset arrow, and the chip reads <em>Length</em> for as long as it is dragged.</p>
+    <div class="pair">
+      <figure><img src="pictures/old-length-menu.png" alt="Manhwara's Length menu: four facets, then 75+ chapters over a slider set in to the facets' words"><figcaption>Old: the slider set in to the facets' words, no box.</figcaption></figure>
+      <figure><img src="pictures/new-length-menu.png" alt="The rebuilt Length menu: the same facets, the slider from the menu's edge with a value box at its end"><figcaption>New, as the rebuild had to place it.</figcaption></figure>
+    </div>
+    <p class="mine"><b>Settled:</b> a new option of the facet menu, Manhwara's arrangement. The slider is set in to the facets' words, with no value box: the facet above it already says the value, and the slider's arrows, Page Up/Down, Home and End reach any value. There is no reset either, since picking the facet again or the chip's × clears it. The facet's words follow the slider as it moves, and the slider's parts are not menu items (point 9).</p>
+  </div></li>
+
+  <li class="point"><span class="n">8</span><div>
+    <h3><span class="chip bug">Kit bug</span>A facet menu lets out its field's and slider's <code>change</code></h3>
+    <p>The menu stops what it holds from saying <code>change</code> as if a facet were picked, but only to listeners added after its own. Preact adds its listener first, so the Creator field's <code>change</code> reached the app and threw. The rebuild guards against it in every menu.</p>
+    <p class="mine"><b>Settled:</b> the menu stops it on its way down, before any listener on the menu hears it, and a check holds that with a listener added first. The branch's guard comes out.</p>
+  </div></li>
+
+  <li class="point"><span class="n">9</span><div>
+    <h3><span class="chip bug">Kit bug</span>A slider's reset button counted as a facet</h3>
+    <p>The menu takes every button it holds as an item, so the slider's hidden reset button got a tick room, and ↓ stopped on it.</p>
+    <p class="mine"><b>Settled:</b> a menu's items are its own buttons, not those of a control it holds (as the search field's already are not).</p>
+  </div></li>
+
+  <li class="point"><span class="n">10</span><div>
+    <h3><span class="chip miss">Awkward</span>What the rebuild had to dig for</h3>
+    <p>Six things it found only in the configurator's recipe, not in the catalogue: the large kind's columns and its end, the facts' class, the count's digits on a menu, where a field menu's grey lines go, Clear filters' tooltip, the reason for a count of 0. And three properties (<code>menu</code>, <code>facets</code>) that can be read but not set, which Preact gets round only by falling back to the attribute.</p>
+    <p class="mine"><b>Settled:</b> each goes into the part's <code>use</code> in the catalogue, where an app learns the kit, and the properties can be set, as their attributes.</p>
+  </div></li>
+</ol>
+
+<h2>Already decided, so not asked</h2>
+<p>From the nine points agreed for this batch: chips 32 high, one width, the whole value in the tooltip; facets 34, the count at the end in a room of three figures; <em>Clear filters</em> greyed with its reason, never hidden; the sort outlined beside a direction button, which greys at <em>Best match</em> and turns round when the current sort is picked again; the sort group at the end of its line; rows 93 with a line between; the facts muted, the names and genres grey links; the kit's top (count 18 muted beside the title, tools 12 below, rows 16 below); the Creator field focused on opening. From <code>INTERFACE.md</code>: the field's grey focus, a picked name picked again closing the menu, only the cover, title and facts opening a result, a menu opening where there is room, an empty result offering Clear filters.</p>
+<p>Manhwara's own: Manhwara's global focus outline no longer overrides the kit's, so the library's search field also shows the grey focus; <em>N more</em> no longer counts the picked name; tooltips are the kit's.</p>
+
+<h2>What I checked again</h2>
+<p>With my own script on both builds at 1400: the chip, its sign, <em>Clear filters</em>, the sort's place and sign, the first row, the heading, <em>Hide bookmarked</em>'s words, all as the rebuild reported; the Length menu's items, the reset button among them (9). In the kit's code, the cause of each kit bug (2, 8, 9) and of points 3–5. By eye, the results and the Length menu, old and new. Not checked by anyone: other themes, tooltips showing, keys beyond ↓.</p>
+<p>The rebuild's own report, with every figure, is in <code>report.md</code> beside this page.</p>
+</div>
+</div>
+
+<script>
+const notes = {
+  'results': 'The results: the kit’s top and the line between rows (decided); the sort at the end of line 2 with its words set right (point 3).',
+  'sort': 'The sort menu open: it opens under the sort, now at the end of its line (decided); at 1400 the old opened at the left.'
+};
+const st = { v: 'results', w: '1400', s: 'new' };
+try { Object.assign(st, JSON.parse(localStorage.getItem('search-review') || '{}')); } catch {}
+const img = document.getElementById('img'), tag = document.getElementById('tag'), hint = document.getElementById('hint');
+const segs = [['seg-state', 'v'], ['seg-width', 'w'], ['seg-show', 's']];
+const preload = new Set();
+function src(s) { return `pictures/${s}-${st.v}-${st.w}.webp`; }
+function draw() {
+  for (const [id, key] of segs)
+    for (const b of document.getElementById(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset[key] === st[key]));
+  img.src = src(st.s);
+  img.alt = `${st.s} screen, ${st.v}, ${st.w} px window`;
+  tag.textContent = st.s === 'diff' ? 'Differences' : st.s === 'old' ? 'Old · main' : 'New · house-kit';
+  hint.textContent = notes[st.v] || '';
+  for (const s of ['old', 'new', 'diff']) { const u = src(s); if (!preload.has(u)) { preload.add(u); new Image().src = u; } }
+  try { localStorage.setItem('search-review', JSON.stringify(st)); } catch {}
+}
+for (const [id, key] of segs)
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st[key] = b.dataset[key]; draw(); } });
+document.getElementById('shot').addEventListener('click', () => { st.s = st.s === 'old' ? 'new' : 'old'; draw(); });
+draw();
+</script>
