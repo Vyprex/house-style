@@ -14,6 +14,8 @@
 
 import { iconSvg } from './icons.js';
 
+const escapeAttr = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
 const edge = 8, gap = 6;
@@ -299,10 +301,25 @@ define('hk-popover', HkPopover);
  * With `order` too ("ascending" or "descending") it is a sort menu: a pick sorts by that item in
  * its own order (its data-first, ascending unless said), and picking the one sorted by again turns
  * it round. It says `sort` (detail: { value, order }) for every pick, as hk-sort does; a
- * .hk-sort-sign in the button shows ⌄ in the item's own order, ⌃ turned round.
+ * .hk-sort-sign in the button shows ⌄ in the item's own order, ⌃ turned round. An item's
+ * data-orders names its two orders, its own first ("Highest rated|Lowest rated"), for the
+ * direction button (hk-sort-direction); one name, and it has one order.
+ *
+ * With `facets` ("one" or "several") it is a filter's menu of facets, opened from an hk-filter:
+ * each item ticks (✓ in a room of its own), its count at its end (<span class="hk-count">), `value`
+ * the picked ones joined by "|". "one": a pick ticks it alone, or unticks it, and closes the menu;
+ * "several": a pick ticks or unticks it and the menu stays open, its items in columns by
+ * --hk-menu-columns. Either says `change` (detail: { value: [the picked] }). A facet that would
+ * leave nothing (a count of 0) is aria-disabled with the app's data-tip. A search field
+ * (label.hk-search) at its head, for a set too long to list, takes focus on opening, ↓ leaving it
+ * for the facets; the app writes the facets found, and the menu takes them as they come.
  */
 /** A sort menu item's own order. */
 const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');
+/** A facet menu's picked values, from its `value`. */
+const valuesOf = menu => (menu.getAttribute('value') ?? '').split('|').filter(Boolean);
+/** An item's words, its count left out. */
+const wordsOf = item => [...item.childNodes].filter(n => !(n instanceof Element && n.matches('.hk-count, .hk-icon'))).map(n => n.textContent).join('').trim();
 
 class HkMenu extends HkPopover {
     static observedAttributes = ['value', 'order'];
@@ -316,6 +333,14 @@ class HkMenu extends HkPopover {
             this.addEventListener('click', e => {
                 const item = this.itemOf(e.target);
                 if (!item) return;
+                if (this.facets) {
+                    const v = item.dataset.value, was = valuesOf(this);
+                    const now = this.facets === 'several' ? (was.includes(v) ? was.filter(x => x !== v) : [...was, v]) : was.includes(v) ? [] : [v];
+                    if (this.facets === 'one') close(this, 'pick');
+                    this.setAttribute('value', now.join('|'));
+                    say(this, 'change', now);
+                    return;
+                }
                 close(this, 'pick');
                 if (this.hasAttribute('order')) {
                     const v = item.dataset.value;
@@ -326,17 +351,28 @@ class HkMenu extends HkPopover {
                 } else if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
             }, true);
             this.addEventListener('keydown', e => this.key(e));
+            // Facets the app writes as they are found (a field's names) are taken as they come.
+            if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true });
+            // The field's own change (the browser's, on leaving it) is not the menu's: an app listening
+            // for the menu's change would take it for a pick.
+            if (this.facets) this.addEventListener('change', e => { if (e.target !== this) e.stopImmediatePropagation(); });
         }
         this.sync();
     }
+    get facets() { const f = this.getAttribute('facets'); return f === 'one' || f === 'several' ? f : null; }
+    /** A facet menu's picked values; set, the menu shows them and says nothing. */
+    get values() { return valuesOf(this); }
+    set values(list) { this.setAttribute('value', list.join('|')); }
+    get field() { return this.querySelector('.hk-search input'); }
     get value() { return this.getAttribute('value') ?? ''; }
     set value(v) { this.setAttribute('value', v); }
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
     attributeChangedCallback() { this.sync(); }
-    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this); }
+    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !b.closest('.hk-search')); }
     itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
     sync() {
+        if (this.facets) return this.syncFacets();
         const choosing = this.hasAttribute('value');
         for (const b of this.items) {
             b.classList.add('hk-menu-item');
@@ -358,17 +394,38 @@ class HkMenu extends HkPopover {
         for (const opener of this.openers) for (const s of opener.querySelectorAll('.hk-sort-sign')) {
             if (s.dataset.sign !== sign) { s.dataset.sign = sign; s.innerHTML = iconSvg(sign); }
         }
+        for (const d of document.querySelectorAll(`hk-sort-direction[menu="${CSS.escape(this.id)}"]`)) d.sync?.();
     }
+    /** A facet menu: each item a tick box of the menu, its ✓ in a room of its own; the hk-filters opening it told. */
+    syncFacets() {
+        const picked = valuesOf(this);
+        for (const b of this.items) {
+            b.classList.add('hk-menu-item', 'hk-facet');
+            b.tabIndex = -1;
+            b.setAttribute('role', 'menuitemcheckbox');
+            const on = String(picked.includes(b.dataset.value));
+            if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
+            if (!b.querySelector(':scope > .hk-facet-tick')) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}</span>`);
+        }
+        for (const f of document.querySelectorAll(`hk-filter[menu="${CSS.escape(this.id)}"]`)) f.sync?.();
+    }
+    /** The words of the picked facets, in the menu's order, for the hk-filter. */
+    get pickedWords() { const picked = valuesOf(this); return this.items.filter(b => picked.includes(b.dataset.value)).map(wordsOf); }
     /** The item a key starts from: the current value, or the first that acts. */
     get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
-    /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. */
+    /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. A field at its head takes focus either way. */
     opened() {
+        if (this.field) { this.field.focus({ preventScroll: true }); return; }
         if (openedByPointer(this)) { this.tabIndex = -1; this.focus({ preventScroll: true }); return; }
         this.start?.focus({ preventScroll: true });
     }
     key(e) {
         const items = this.items, at = items.indexOf(document.activeElement), from = items.indexOf(this.start);
         const move = i => { e.preventDefault(); items[(i + items.length) % items.length]?.focus(); };
+        // In the field the keys type; ↓ leaves it for the first facet, ↑ from the first facet comes back.
+        if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }
+        if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }
+        if (this.field && e.target.closest?.('.hk-search')) return;
         if (e.key === 'ArrowDown') move(at < 0 ? from : at + 1);
         else if (e.key === 'ArrowUp') move(at < 0 ? from : at - 1);
         else if (e.key === 'Home') move(0);
@@ -382,6 +439,99 @@ class HkMenu extends HkPopover {
     }
 }
 define('hk-menu', HkMenu);
+
+/**
+ * <hk-filter menu="f-type" label="Type"></hk-filter>: a filter's chip, opening its menu of facets
+ * (hk-menu facets). It names its filter; set, it is the chip chosen, naming the facet picked (one)
+ * or the filter and how many ("Genres · 2", several), the whole in its tooltip ("Type: Manhwa"),
+ * and its × in the ⌄'s place clears it, saying `change` on the menu as a pick does. The chips of
+ * one row of tools are one width, --hk-filter-width on what holds them, a value cut with "…".
+ */
+class HkFilter extends HTMLElement {
+    connectedCallback() {
+        if (!this.chip) {
+            const label = this.getAttribute('label') ?? '';
+            this.innerHTML = `<button class="hk-chip" data-menu="${escapeAttr(this.getAttribute('menu') ?? '')}"><span class="hk-filter-text"></span>${iconSvg('opens-here')}</button>`
+                + `<button class="hk-filter-clear" aria-label="Clear ${escapeAttr(label)}">${iconSvg('close')}</button>`;
+            this.chip = this.querySelector('.hk-chip');
+            this.querySelector('.hk-filter-clear').addEventListener('click', () => {
+                const menu = this.menu;
+                if (!menu) return;
+                menu.values = [];
+                this.chip.focus();
+                say(menu, 'change', []);
+            });
+        }
+        this.sync();
+    }
+    get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
+    sync() {
+        if (!this.chip) return;
+        const label = this.getAttribute('label') ?? '', menu = this.menu, words = menu ? menu.pickedWords : [];
+        const several = menu?.facets === 'several';
+        const text = !words.length ? label : several ? `${label} · ${words.length}` : words[0];
+        this.chip.querySelector('.hk-filter-text').textContent = text;
+        this.toggleAttribute('set', words.length > 0);
+        this.querySelector('.hk-filter-clear').hidden = !words.length;
+        if (words.length) this.chip.dataset.tip = `${label}: ${words.join(', ')}`; else delete this.chip.dataset.tip;
+    }
+}
+define('hk-filter', HkFilter);
+
+/**
+ * <hk-sort-direction menu="list-sort"></hk-sort-direction>: the direction button after a sort menu,
+ * ⌄ in the item's own order, ⌃ turned round, its tooltip the order and the other from the item's
+ * data-orders ("Highest rated: press for lowest rated"); greyed on an item with one order. A press
+ * turns the order round and says `sort` on the menu, as a pick there does. Alone, with no menu:
+ * <hk-sort-direction order="descending" orders="Newest first|Oldest first">, saying `sort`
+ * (detail: { order }) itself. It stands on the sort group's outer side (kit.css, .hk-sort-group).
+ */
+class HkSortDirection extends HTMLElement {
+    static observedAttributes = ['order', 'orders'];
+    connectedCallback() {
+        if (!this.button) {
+            this.innerHTML = `<button class="hk-icon-button small"></button>`;
+            this.button = this.querySelector('button');
+            this.button.addEventListener('click', () => {
+                const menu = this.menu;
+                if (menu) {
+                    menu.order = menu.order === 'ascending' ? 'descending' : 'ascending';
+                    menu.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: menu.value, order: menu.order } }));
+                } else {
+                    this.order = this.order === 'ascending' ? 'descending' : 'ascending';
+                    this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));
+                }
+            });
+        }
+        this.sync();
+    }
+    attributeChangedCallback() { this.sync(); }
+    get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
+    get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
+    set order(o) { this.setAttribute('order', o); }
+    sync() {
+        if (!this.button) return;
+        const menu = this.menu, item = menu?.items.find(b => b.dataset.value === menu.value);
+        // The two orders' words, its own order first; which is shown, from the order now against the item's own.
+        const orders = (menu ? item?.dataset.orders ?? '' : this.getAttribute('orders') ?? '').split('|').filter(Boolean);
+        const own = menu ? (item ? firstOf(item) : 'ascending') : this.getAttribute('first') === 'descending' ? 'descending' : 'ascending';
+        const turned = (menu ? menu.order : this.order) !== own;
+        const sign = turned ? 'sorted-reverse' : 'sorted';
+        if (this.button.dataset.sign !== sign) { this.button.dataset.sign = sign; this.button.innerHTML = iconSvg(sign); }
+        const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+        if (orders.length < 2) {
+            this.button.setAttribute('aria-label', 'Sort direction');
+            this.button.setAttribute('aria-disabled', 'true');
+            this.button.dataset.tip = `${orders[0] ?? (item ? wordsOf(item) : 'This sort')} has one order`;
+        } else {
+            const [now, other] = turned ? [orders[1], orders[0]] : orders;
+            this.button.removeAttribute('aria-disabled');
+            delete this.button.dataset.tip;
+            this.button.setAttribute('aria-label', `${now}: press for ${lower(other)}`);
+        }
+    }
+}
+define('hk-sort-direction', HkSortDirection);
 
 // An opener the app draws after its menu (a view written again, a framework's render) is filled in
 // as it appears: its value, its sign, its ARIA — as one there from the start.

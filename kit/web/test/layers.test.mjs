@@ -183,6 +183,67 @@ await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, d
 await p.click('[data-menu="p-filter"]'); await settle();
 ok(!await shown('p-filter') && await focused() === 'p-filter', 'panel: its button closes it, focus back on the button');
 
+// --- A filter's facets ----------------------------------------------------------------------------
+const chip = id => `hk-filter[menu="${id}"] > .hk-chip`;
+await middle('#filters');
+const chipWidths = await p.js(`[...document.querySelectorAll('#filters hk-filter')].map(f => f.getBoundingClientRect().width)`);
+ok(chipWidths.every(w => Math.abs(w - 148) < 0.5), `facets: the chips one width, --hk-filter-width (${chipWidths.map(Math.round)})`);
+await p.click(chip('f-type')); await settle();
+ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.querySelector(':scope > .hk-facet-tick'))`),
+    'facets: each a tick box of the menu, ✓ in a room of its own');
+const ends = await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].map(b => b.getBoundingClientRect().right - b.querySelector('.hk-count').getBoundingClientRect().right)`);
+ok(ends.every(e => Math.abs(e - ends[0]) < 0.5 && e < 12), `facets: the count at the item's end, one edge for all (${ends.map(Math.round)} px in)`);
+ok(await p.js(`document.querySelector('#f-type [data-value="novel"]').getAttribute('aria-disabled')`) === 'true', 'facets: a count of 0 greyed, saying why in its tip');
+await p.click('#f-type [data-value="novel"]'); await settle();
+ok(await shown('f-type') && await p.js(`document.getElementById('f-type').values.length`) === 0, 'facets: a greyed facet picks nothing');
+await p.click('#f-type [data-value="manhua"]'); await settle();
+ok(!await shown('f-type') && await said() === 'f-type said change: ["manhua"]', 'facets, one: a pick closes the menu and says change with the picked');
+ok(await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`) && await p.js(`document.querySelector(${q(chip('f-type'))}).textContent.trim()`) === 'Manhua'
+    && await p.js(`document.querySelector(${q(chip('f-type'))}).dataset.tip`) === 'Type: Manhua', 'filter chip: set, it names the facet picked, the whole in its tooltip');
+await p.mouse('mouseMoved', 5, 5); await settle();
+const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.color = 'var(--accent)'; s.style.backgroundColor = 'var(--accent-soft)'; document.body.append(s);
+    const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
+ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
+const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await rect(chip('f-type'));
+ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && ch.r - x.r < 8 && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × in the ⌄\'s place, on its middle');
+await p.click(chip('f-type')); await settle();
+await p.click('#f-type [data-value="manhua"]'); await settle();
+ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');
+await p.click(chip('f-type')); await settle();
+await p.click('#f-type [data-value="manga"]'); await settle();
+await p.click('hk-filter[menu="f-type"] .hk-filter-clear'); await settle();
+ok(await said() === 'f-type said change: []' && await focused() === 'f-type' && await p.js(`document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`),
+    'filter chip: its × clears it, says change on the menu, focus on the chip');
+await p.click(chip('f-genres')); await settle();
+await p.click('#f-genres [data-value="fantasy"]'); await settle();
+await p.click('#f-genres [data-value="drama"]'); await settle();
+ok(await shown('f-genres') && await said() === 'f-genres said change: ["fantasy","drama"]', 'facets, several: each pick leaves the menu open and says all picked');
+const cols = await p.js(`new Set([...document.querySelectorAll('#f-genres .hk-menu-item')].map(b => Math.round(b.getBoundingClientRect().left))).size`);
+ok(cols === 2, `facets, several: in columns, --hk-menu-columns (${cols})`);
+const ticked = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="drama"]'), t = b.querySelector('.hk-facet-tick .hk-icon');
+    return getComputedStyle(t).visibility === 'visible' && getComputedStyle(document.querySelector('#f-genres [data-value="action"] .hk-facet-tick .hk-icon')).visibility === 'hidden'; })()`);
+ok(ticked, 'facets: picked, its ✓ shows; not picked, its room kept empty');
+await p.key('Escape'); await settle();
+ok(await p.js(`document.querySelector(${q(chip('f-genres'))}).textContent.trim()`) === 'Genres · 2' && await p.js(`document.querySelector(${q(chip('f-genres'))}).dataset.tip`) === 'Genres: Fantasy, Drama',
+    'filter chip, several: the filter and how many, the picked in its tooltip');
+await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settle();
+await p.click(chip('f-creator')); await settle();
+ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: opened by the pointer, the field takes focus');
+const w0 = (await rect('#f-creator')).w;
+for (const k of 'an') await p.key(k);
+await settle();
+ok(Math.abs((await rect('#f-creator')).w - w0) < 0.5 && await p.js(`document.querySelectorAll('#f-creator .hk-menu-item').length`) === 8, 'facets with a field: the facets found taken as they come, the menu one width');
+await p.key('ArrowDown'); await settle();
+ok(await focused() === 'Blue Lantern' && await shown('f-creator'), 'facets with a field: ↓ leaves the field for the first facet; the field\'s own change reaches nothing');
+await p.key('ArrowUp'); await settle();
+ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: ↑ from the first facet back to the field');
+await p.key('ArrowDown'); await p.key('Enter'); await settle();
+ok(!await shown('f-creator') && await p.js(`document.querySelector(${q(chip('f-creator'))}).textContent.trim()`) === 'Blue Lantern', 'facets with a field: a facet picked from the keyboard sets the chip');
+await p.click(chip('f-creator')); await settle();
+ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute('aria-checked')`) === 'true', 'facets with a field: reopened, the picked one first, ticked');
+await p.key('Escape'); await settle();
+await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settle();
+
 // --- A field's focus: its accent border, not the ring as well -------------------------------------
 await p.click('#folder-field input'); await settle();
 ok(await p.js(`getComputedStyle(document.querySelector('#folder-field input')).outlineStyle`) === 'none', 'field: focused, its border alone, no ring');

@@ -35,6 +35,7 @@
     --type-small: 12px;     /* the grey line under a row, a tooltip */
     --type-secondary: 13px; /* a row's second column, a menu */
     --type-body: 14px;
+    --type-lead: 16px;      /* a large result's title, as Manhwara's search */
     --type-heading: 18px;   /* a section's heading, as Manhwara's: 1.44 under the title, 1.29 over a row's 14 */
     --type-title: 26px;     /* a screen's title, as Manhwara's */
     --type-large: 26px;     /* a dialog's title on a page of steps */
@@ -164,6 +165,10 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-link { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); }
 .hk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hk-link .hk-icon { width: 14px; height: 14px; }
+/* Among grey words (a large result's names and genres), a link in their grey, the accent and
+   underlined under the pointer. */
+.hk-link.grey { color: inherit; }
+.hk-link.grey:hover { color: var(--accent); }
 
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
    width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
@@ -406,6 +411,43 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu-item[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hairline-strong); }
 .hk-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--hairline-strong); }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
+/* A filter's facets: each ticks, ✓ in a room of its own, its count at its end in one width; picked,
+   ✓ and the words in the accent, no shade (several can be). Several in columns. A search field at
+   the head of a menu too long to list: the menu one width whatever it holds, the facets 8 below. */
+.hk-facet { gap: 8px; padding: 0 8px; }
+.hk-facet-tick { display: inline-flex; flex: none; width: 16px; }
+.hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }
+.hk-facet[aria-checked="true"] { background: transparent; color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+.hk-facet[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hover); }
+.hk-facet[aria-checked="true"] .hk-facet-tick > .hk-icon { visibility: visible; color: var(--accent); }
+.hk-menu-item > .hk-count { margin-inline-start: auto; padding-inline-start: var(--space-4); text-align: end; }
+.hk-menu-columns { display: grid; grid-template-columns: repeat(var(--hk-menu-columns, 2), max-content); gap: 2px 6px; }
+.hk-menu[facets] > .hk-search { margin-bottom: var(--space-2); }
+/* What the app writes the facets found into, under the field: a column of them, as the menu's own. */
+.hk-menu-list { display: flex; flex-direction: column; }
+.hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }
+.hk-menu[facets]:has(> .hk-search) .hk-menu-head { white-space: normal; }
+
+/* A filter's chip (hk-filter): the chip's look, naming its filter; set, the chip chosen, its × in
+   the ⌄'s place. The chips of one row of tools one width (--hk-filter-width), a value cut with "…". */
+hk-filter { position: relative; display: inline-flex; flex: none; width: var(--hk-filter-width, auto); }
+hk-filter > .hk-chip { flex: 1; min-width: 0; justify-content: space-between; gap: var(--space-2); }
+hk-filter > .hk-chip > .hk-filter-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+hk-filter > .hk-chip > .hk-icon { flex: none; width: 14px; height: 14px; }
+hk-filter[set] > .hk-chip { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+hk-filter[set] > .hk-chip:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+hk-filter[set] > .hk-chip > .hk-icon { visibility: hidden; }
+.hk-filter-clear {
+    position: absolute; top: 50%; right: 5px; translate: 0 -50%; display: inline-grid; place-items: center;
+    width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent);
+}
+.hk-filter-clear:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.hk-filter-clear[hidden] { display: none; }
+.hk-filter-clear > .hk-icon { width: 13px; height: 13px; }
+/* A lone chip among them (Hide bookmarked) takes their width too. */
+.hk-list-tools > hk-chips.hk-filter-width > .hk-chip, .hk-list-tools > hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: center; }
+/* Clear filters, a quiet button, at the chips' height on their line. */
+.hk-list-tools > .hk-button.quiet { height: 32px; }
 /* The button that opens a menu: the value, then the opens-here sign. */
 [aria-haspopup] > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
 hk-fit[data-menu-value] { text-align: left; }
@@ -602,6 +644,20 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    (EntriesScreen.kt): 38 across on the raised surface, its first letter grey, 14 px, weight 500,
    its capitals in the circle's middle, 12 px before the title. */
 .hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }
+/* Large results (.hk-large on what holds the rows): a cover 56 × 78 and several lines — the title
+   in the lead size, a grey line of facts 12 apart — then a second column of grey lines and links
+   (.hk-note, at most 340), then the row's end. */
+.hk-large { --hk-row-height: 92px; }
+.hk-large .hk-picture { width: 56px; height: 78px; border-radius: 7px; }
+.hk-large .hk-row-main { gap: 12px; padding-block: 7px; }
+.hk-large .hk-row-main > .hk-row-text { gap: 6px; }
+.hk-large .hk-row-main > .hk-row-text > :first-child { font-size: var(--type-lead); font-weight: var(--weight-strong); }
+.hk-facts { display: flex; gap: 12px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.hk-large-more { display: grid; gap: 4px; min-width: 0; }
+.hk-large-more > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-large-more > .hk-tags { display: flex; gap: 10px; }
+/* The typed words marked in a title: the accent, no ground, the weight kept, so the title keeps its width. */
+.hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: inherit; }
 .hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; padding-block: 8px; }
 .hk-row-main:has(> .hk-picture) > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
 .hk-row > .hk-check + .hk-row-main,
@@ -754,6 +810,15 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* Its name kept against the sign, which stays put as the name changes. */
 .hk-sort-menu hk-fit[data-menu-value] { text-align: right; }
 .hk-sort-sign { display: inline-flex; }
+/* A sort menu with its direction button, at the end of its line, whichever line the tools wrap to
+   (its own margin, not a spring, which would stay on the first); the direction button on the
+   group's outer side: last at a line's end, first where the group starts a line (.hk-start). Beside
+   chips, the menu's button outlined as they are and at their height, its ⌄ the opens-here sign. */
+.hk-sort-group { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+.hk-sort-group.hk-start { flex-direction: row-reverse; margin-left: 0; margin-right: auto; }
+.hk-sort-group > .hk-sort-menu { border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3); }
+.hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }
+hk-sort-direction { display: inline-flex; flex: none; }
 
 /* An empty list keeps its heading and head row, and says in one centred line what would be here
    and how it gets here; a button under it where the how is one action. */

@@ -39,7 +39,7 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options';
+const lo = 'list-options', lay = 'kit/web/layers.js';
 const faults = [
     // The bar in a row's cell.
     { name: 'bar gap', file: css, text: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-3)', with: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-2)', suite: lo, check: 'bar: progress 4 high' },
@@ -115,6 +115,25 @@ const faults = [
     { name: 'markup keeps an empty line', file: recipe, text: 'emptyLine(o)].filter(s => s.trim());', with: 'emptyLine(o)];', suite: 'configurator', check: 'head row none: the printed markup' },
     // The side's notes.
     { name: 'note breaks at a hyphen', file: 'kit/kit.html', text: '.kc-whole { white-space: nowrap; }', with: '', suite: 'configurator', check: 'side at 1100: no piece of code' },
+    // A filter's facets and its chip (fixture.html, layers).
+    { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },
+    { name: 'several closes', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: "close(this, 'pick');", suite: 'layers', check: 'facets, several: each pick leaves' },
+    { name: 'picked again stays', file: lay, text: "const now = this.facets === 'several' ? (was.includes(v) ? was.filter(x => x !== v) : [...was, v]) : was.includes(v) ? [] : [v];", with: "const now = this.facets === 'several' ? (was.includes(v) ? was.filter(x => x !== v) : [...was, v]) : [v];", suite: 'layers', check: 'facets, one: the picked one picked again' },
+    { name: 'facets not tick boxes', file: lay, text: "b.setAttribute('role', 'menuitemcheckbox');", with: "b.setAttribute('role', 'menuitem');", suite: 'layers', check: 'facets: each a tick box' },
+    { name: 'count beside the words', file: css, text: '.hk-menu-item > .hk-count { margin-inline-start: auto;', with: '.hk-menu-item > .hk-count { margin-inline-start: 8px;', suite: 'layers', check: "facets: the count at the item's end" },
+    { name: 'tick always shown', file: css, text: '.hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }', with: '.hk-facet-tick > .hk-icon { width: 14px; height: 14px; }', suite: 'layers', check: 'facets: picked, its ✓ shows' },
+    { name: 'no columns', file: css, text: '.hk-menu-columns { display: grid;', with: '.hk-menu-columns { display: block;', suite: 'layers', check: 'facets, several: in columns' },
+    { name: 'chips their own widths', file: css, text: 'hk-filter { position: relative; display: inline-flex; flex: none; width: var(--hk-filter-width, auto); }', with: 'hk-filter { position: relative; display: inline-flex; flex: none; }', suite: 'layers', check: 'facets: the chips one width' },
+    { name: 'set chip keeps its name', file: lay, text: "const text = !words.length ? label : several ? `${label} · ${words.length}` : words[0];", with: 'const text = label;', suite: 'layers', check: 'filter chip: set, it names' },
+    { name: 'set chip not chosen', file: css, text: 'hk-filter[set] > .hk-chip { background: var(--accent-soft); border-color: transparent; color: var(--accent); }', with: '', suite: 'layers', check: 'filter chip: set, the chip chosen' },
+    { name: 'x after the chip', file: css, text: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%; display: inline-grid; place-items: center;', with: 'position: static; display: inline-grid; place-items: center;', suite: 'layers', check: "filter chip: its × in the ⌄'s place" },
+    { name: 'x says nothing', file: lay, text: "say(menu, 'change', []);", with: '', suite: 'layers', check: 'filter chip: its × clears it' },
+    { name: 'field not focused', file: lay, text: 'if (this.field) { this.field.focus({ preventScroll: true }); return; }', with: '', suite: 'layers', check: 'facets with a field: opened by the pointer' },
+    { name: 'found not taken', file: lay, text: 'if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true });', with: '', suite: 'layers', check: 'facets with a field: the facets found taken' },
+    { name: 'menu width jumps', file: css, text: '.hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }', with: '', suite: 'layers', check: 'facets with a field: the facets found taken' },
+    { name: 'down stays in the field', file: lay, text: "if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }", with: 'if (this.field && e.target === this.field) return;', suite: 'layers', check: 'facets with a field: ↓ leaves' },
+    { name: "the field's change leaks", file: lay, text: "if (this.facets) this.addEventListener('change', e => { if (e.target !== this) e.stopImmediatePropagation(); });", with: '', suite: 'layers', check: 'facets with a field: ↓ leaves' },
+    { name: 'up stays on the facets', file: lay, text: "if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }", with: '', suite: 'layers', check: 'facets with a field: ↑' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */

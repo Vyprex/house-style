@@ -12,6 +12,24 @@ const define = (name, cls) => { if (!customElements.get(name)) customElements.de
 const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /**
+ * A title with the typed words marked, as HTML: every place a typed word stands, in any case, in a
+ * <mark> (kit.css: the accent, no ground, the weight kept); the rest escaped. markWords('The Lantern
+ * Keeper', 'the ke') gives '<mark>The</mark> Lantern <mark>Ke</mark>eper'. One function, so no
+ * project writes its own.
+ */
+export function markWords(text, query) {
+    const t = String(text), low = t.toLowerCase(), words = String(query ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    const marked = new Array(t.length).fill(false);
+    for (const w of words) for (let i = low.indexOf(w); i >= 0; i = low.indexOf(w, i + 1)) marked.fill(true, i, i + w.length);
+    let html = '', open = false;
+    for (let i = 0; i < t.length; i++) {
+        if (marked[i] !== open) { html += marked[i] ? '<mark>' : '</mark>'; open = marked[i]; }
+        html += escapeHtml(t[i]);
+    }
+    return open ? html + '</mark>' : html;
+}
+
+/**
  * A control with a `default` attribute answers its reset arrow (hk-reset): atDefault() is true or
  * false, or null with no default; resetToDefault() puts the default back and says so as the owner's
  * change would; defaultLabel() is the default as the control writes it.
