@@ -37,6 +37,21 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-07 — An edit script goes in a file, not a heredoc to the Bash tool.** A Python
+  replacement script passed as a quoted heredoc through the Bash tool lost a backslash: `\\'`
+  arrived as `\'`, so a pattern for `item\'s` in `options.js` matched nothing (the assertion
+  caught it, nothing was written), and a replacement wrote a bare `'` into a JS string. Written
+  to a file with the editor tool and run from there, the same text matched. A script whose text
+  holds backslashes is written to a file first (the scratchpad), as
+  `templates/DEVELOPMENT.windows.md` asks of scripts anyway.
+- **2026-11-07 — A search field fires `change` of its own.** In a facet menu holding a search
+  field, the browser's native `change`, fired when the field loses focus after typing, bubbled to
+  the app's `change` listener on the menu, which took it for a pick, wrote the facets again and
+  so removed the one that had just taken focus: ↓ left focus on the body. The menu now stops
+  any `change` not its own (`stopImmediatePropagation`, as the app's listener is on the same
+  element); a fault plants its absence. Any kit part that holds a field and says `change`
+  needs the same.
+
 - **2026-11-07 — Planted faults kept as a list and run by a tool.** The kit's checks grew past
   what planting by hand could keep up with (14 faults, then 66), so `kit/web/test/faults.mjs`
   holds them: each names its file, a one-line text found there exactly once, its replacement,

@@ -61,18 +61,19 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Done (fourteenth and fifteenth sessions, 2026-11-07, newer device):** batch (3)'s concept in
-§ Next (6210e0a), shown to the owner; then the owner's question on points 1 and 4
-answered in the concept (chips, and the sort outlined beside them; the panel kept for where the
-chips no longer fit one line); the Creator filter, till then only named, measured
-(`manhwara-search.mjs`, 1400 and 1100, no page errors) and made point 9; the owner's word that
-the direction button stands on the sort group's outer side put in point 4, as read.
+**Done (fourteenth and fifteenth sessions):** batch (3)'s concept in § Next (6210e0a), the
+Creator filter measured; the owner agreed its nine points (9742164, 1adf1cc).
 
-The owner agreed points 1–9 as recommended (the direction button's side as read), with a new
-type step 16 for point 6 and point 8 left.
+**Batch (3)'s build, half done:** `INTERFACE.md` (503cbef); the kit (65ca9fd): `hk-menu[facets]`,
+`hk-filter`, `hk-sort-direction`, markWords and their CSS; 25 layers checks, 18 faults caught.
 
-**Exact next step:** batch (3)'s build as batch (2)'s: `INTERFACE.md` first where a point changes
-it, each option in the kit, the catalogue and the configurator, its checks seen to fail.
+**Exact next step:** the list recipe (`kit/configurator/recipes/list.js`) draws the list options
+still *agreed* with their `how` in `options.js` (large, marked, menu-direction, direction, filters
+facets): sample data gets authors, artists, genres, a type and a rating (`common.js`); the tools
+`.hk-sort-group` in place of `.hk-spring`; Clear filters greyed. Then each option built in the
+catalogue, checks in `list-options` (the direction button's tooltip, greyed, `sort`; the group at
+the line's end at 1400 and 1100, `.hk-start` reversed; rows 92, cover 56 × 78; marked words keep
+the title's width), `faults.mjs`, `elements.d.ts`, align and tokens on `kit.html`; `house-kit`.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
