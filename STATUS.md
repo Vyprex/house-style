@@ -4,16 +4,19 @@
 
 **Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
-`C:\Coding\Specs`) and the **newer** (first used 2026-11-06). **The newer device**, when next
-used: pull everything; its six memory files are all homed (`LESSONS.md` *Open*, or held) —
-delete them; house-style's committed `.claude/` asks there once to trust its hook; its Manhwara
-worktree (`house-kit`, pushed) stays. Then **compare its Claude Code setup** with `README.md`,
-*A new device*, written from the older device only: its `~/.claude/settings.json` against the
-block (names and values, an `env` value that is no plain flag masked), `claude plugin list`, and
-each language server run with `--version` or its launcher. What is missing there is set up as the
-section says; where the two differ, ask the owner which is right and make the block and the older
-device follow. Its `node ~/.claude/statusline.js` is measured in Git Bash only: see it show in a
-real session. Then this comparison leaves § Now.
+`C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
+
+**The older device, at its next session, before anything else:** pull everything (house-style
+and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
+and the check was only ever run on the newer device. What fails is set up as `README.md`, *A new
+device*, says, and the owner has said anything needed may be installed; a value that differs from
+the block is asked of the owner. The settings the newer device sets beyond the block
+(`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
+word. Then this paragraph leaves § Now.
+
+**The newer device, at its next session:** the settings merged here take effect only in a new
+session. See that the status line still shows now it is started as `node ~/.claude/statusline.js`
+(the owner saw it show with the full path); the owner's word on it ends this paragraph.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
@@ -22,21 +25,21 @@ answers to its review built (1d789c5 and the branch). Next in the kit: build bat
 Downloads, from its worked-out concept, then the agent rebuilds Downloads on the branch. All in
 § Next, *The kit session*.
 
-**Build:** `bash tests/tooling.sh` all 126 checks pass, 2026-11-06 (only `LESSONS.md` and this
-§ Now changed since). `bash check-shared.sh`: all nine in sync. The kit's suites not run since
-1d789c5 (nothing in `kit/` changed). Of the projects, only Prospera's build run, its code being
-the only code changed: clean, 260 unit tests pass.
+**Build:** on the newer device, 2026-11-07, `bash tests/tooling.sh`: all checks pass, its first
+run there. `bash check-shared.sh`: all nine in sync. `node tools/check-device.mjs` seen to fail
+on what was missing and on a launcher moved away (no check in `tests/tooling.sh`: it reads the
+real device). The kit's suites not run since 1d789c5 (nothing in `kit/` changed). No project's
+own build run on this device, and no project's own dependencies set up beyond MacroManager's.
 
-**Done this session (older device, 2026-11-06, the fifth):** the round checked against its
-goals, the check's points done and the round closed. On the owner's word: rule 4 commits a needed
-recording whole up to about 50 MB a project, carried into all nine (53fc49e in house-style);
-`tools/statusline.js` is back, `README.md` saying how a new device installs it (4a6cfad);
-Prospera's FinTS product ID is committed in `gradle.properties` (0a9d3fb: a fresh clone builds
-with it, and the build fails without it). Vocara's and skyblocktorei's `.githooks/accepted` list
-what their next update needs; the Android block has the `signingReport` line; § Next is cleared
-of the finished carry. § Next and the manifests barely shrank, as decided (no budget, not split).
-`README.md` gains *A new device*: the clones, Claude Code's user settings, its plugins and
-language servers, from what NEW_DEVICE.md (git, 4431337~1) held and this device's setup.
+**Done this session (newer device, 2026-11-07):** all clones already current; the six memory
+files, each checked for its home, and their index deleted. Claude Code set up as `README.md` says
+and each server proved by an `initialize` answered: the settings the block lacked, five plugins,
+pyright, Rust 1.99.1 with rust-analyzer (rustup was absent), JDT.LS 1.63.0 and the Kotlin LSP
+263.7084.0 with launchers, `~/.local/bin` on the user `PATH`. On the owner's word, what the builds
+need too: Build Tools 2022 (a small Rust program links), Python 3.12 with MacroManager's
+requirements, `local.properties` in the four Android projects. 3.12 is now the plain `python`
+there (its installer's doing, kept: every project naming a version names 3.12). `README.md`'s
+steps gained what they assumed; `tools/check-device.mjs` is new.
 
 **In flight:** nothing; no file half-edited. All nine in sync and pushed.
 
@@ -45,11 +48,11 @@ language servers, from what NEW_DEVICE.md (git, 4431337~1) held and this device'
 there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`), only the two
 outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
-(git-ignored; `npm run build` in its `web/`).
+(git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
+behind the WinGet one on `PATH`.
 
-**Exact next step (the owner continues on the newer device):** the newer device's steps at the
-top of § Now, its Claude Code comparison included. Then the kit: build batch (2), Downloads, from
-its worked-out concept (§ Next, *The kit session*).
+**Exact next step:** whichever device comes next does its paragraph at the top of § Now. Then the
+kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*).
 
 **Waiting on the owner:** nothing.
 
@@ -219,7 +222,7 @@ against the real one). Batch (1), the library, built.
    `ReorderableColumn`, `CalendarSheet`, `keepsSwipe`, S `ProgressBar` and `RankBar`, Vt and S
    `StatTile`, S `OnboardingOverlay`. To decide there: Android's way to pick every row, the
    slider's typed value in a dialog (S Vt) or in place, the add button (S P). Android Studio and
-   its SDK are on the newer device; adb and the emulator not checked there.
+   its SDK are on the newer device, adb runs and an emulator image is there, not yet started.
 9. **Every project rebuilt with H2** (`KIT.md` Step 5): Manhwara first (its `house-kit` branch),
    the other web projects, then Sonora, Prospera and Ventura after kit session 2 — each taking
    its entries of the list below as what moves. Later, when an app needs a screen reader: ARIA
@@ -265,7 +268,6 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   published page"; the owner used no artifact — Prospera's next session checks that line.
 
 **Named checks the closed round left, each waiting for its first real use:**
-- The start-of-session check on the newer device: its trust prompt and first report.
 - Rule 15 in use: a project session writing a `**For the house rules:**` entry.
 - The start-of-session check in the four carried projects: each asks once to trust its hook at
   its first session there.
