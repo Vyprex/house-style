@@ -93,7 +93,9 @@ const faults = [
     { name: 'tick box keeps the written gap', file: css, text: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-gap));', with: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-column-gap, var(--space-3)));', suite: 'list', check: 'columns: with the gap narrowed' },
     { name: 'columns shown come down', file: css, text: ' --hk-columns-shown: initial;', with: '', suite: lo, check: "sub-rows: the outer list's columns shown" },
     { name: 'gap shown comes down', file: css, text: ' --hk-gap-shown: initial;', with: '', suite: lo, check: 'sub-rows: their list keeps its own gap' },
-    { name: 'figures never faint', file: css, text: '.hk-row .hk-figures:not(.hk-faint) { color: var(--text-muted); }', with: '.hk-row .hk-figures { color: var(--text-muted); }', suite: lo, check: "a row's figures may be faint" },
+    { name: 'figures never faint', file: css, text: '.hk-row .hk-figures:not(.hk-faint, .hk-ink) { color: var(--text-muted); }', with: '.hk-row .hk-figures:not(.hk-ink) { color: var(--text-muted); }', suite: lo, check: "a row's figures may be faint" },
+    { name: 'figures never in ink', file: css, text: '.hk-row .hk-figures:not(.hk-faint, .hk-ink) { color: var(--text-muted); }', with: '.hk-row .hk-figures:not(.hk-faint) { color: var(--text-muted); }', suite: lo, check: "a row's figures may be in full ink" },
+    { name: 'ink under the secondary', file: css, text: '.hk-ink { color: var(--text); }', with: ':where(.hk-ink) { color: var(--text); }', suite: lo, check: "a row's figures may be in full ink" },
     { name: 'head top comes down', file: css, text: ' --hk-head-top: 0px;', with: '', suite: lo, check: "sub-rows: the outer list's head row's place" },
     { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
     // The box's scrollbar and wheel.

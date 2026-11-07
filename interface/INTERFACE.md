@@ -67,6 +67,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
   wait the owner did not choose, **red** for what destroys something.
 - The theme is painted before the first frame; nothing shows in another colour first.
 - The system font, figures of one width wherever they change.
+- Grey words for what is read beside the title (a row's figures, a line under it); the one
+  line among grey ones that is moving (the chapter downloading among those waiting) in full
+  ink, so the eye finds it.
 - Rounded: large cards 18, controls 12, small parts 8 (px on the desktop, dp on Android).
 - **Animations** are one setting, Off / Fast / Normal / Slow, with a switch for each kind of
   movement the app has; Off overrides every switch.

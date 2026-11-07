@@ -109,6 +109,9 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-secondary { font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-note { font-size: var(--type-small); color: var(--text-muted); }
 .hk-faint { color: var(--text-faint); }
+/* Full ink for the one line that moves among grey ones (the chapter downloading among those
+   waiting): after .hk-secondary and .hk-note, so it takes their colour and keeps their size. */
+.hk-ink { color: var(--text); }
 .hk-figure { font: var(--weight-title) var(--type-figure)/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .hk-card { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); }
@@ -629,7 +632,7 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 :is(a, button).hk-row-main:hover > .hk-row-text > :first-child, :is(a, button).hk-cover-title:hover,
 .hk-cover-card:has(> .hk-cover > :is(a, button).hk-cover-picture:hover) :is(a, button).hk-cover-title { color: var(--accent); }
 .hk-row .hk-end, .hk-list-head .hk-end { justify-self: end; text-align: right; }
-.hk-row .hk-figures:not(.hk-faint) { color: var(--text-muted); }
+.hk-row .hk-figures:not(.hk-faint, .hk-ink) { color: var(--text-muted); }
 /* A bar in a row's cell (.hk-row-bar), Manhwara's queue: progress or a share, then 12 on its figures
    in a room of their own, set right, so a count changing never changes the bar's length. A share's
    full length is what that room leaves. */

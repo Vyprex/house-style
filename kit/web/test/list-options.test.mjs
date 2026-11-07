@@ -309,6 +309,12 @@ const faintFigure = await p.js(`(() => { const s = document.createElement('span'
     probe.style.color = 'var(--text-faint)'; document.querySelector('#stage .hk-row').lastElementChild.append(s); document.body.append(probe);
     const d = { color: getComputedStyle(s).color, faint: getComputedStyle(probe).color, nums: getComputedStyle(s).fontVariantNumeric }; s.remove(); probe.remove(); return JSON.stringify(d); })()`);
 ok(JSON.parse(faintFigure).color === JSON.parse(faintFigure).faint && JSON.parse(faintFigure).nums === 'tabular-nums', `a row's figures may be faint, still of one width (${faintFigure})`);
+// ... or in full ink (Manhwara's live chapter among the waiting): .hk-ink over the figures' muted and
+// over .hk-secondary's, the secondary size kept.
+const inkFigure = JSON.parse(await p.js(`(() => { const s = document.createElement('span'), probe = document.createElement('span'); s.className = 'hk-secondary hk-figures hk-ink'; s.textContent = 'Page 17 of 31';
+    probe.style.cssText = 'color: var(--text); font-size: var(--type-secondary)'; document.querySelector('#stage .hk-row').lastElementChild.append(s); document.body.append(probe);
+    const a = getComputedStyle(s), b = getComputedStyle(probe), d = { color: a.color, ink: b.color, size: a.fontSize, secondary: b.fontSize }; s.remove(); probe.remove(); return JSON.stringify(d); })()`));
+ok(inkFigure.color === inkFigure.ink && inkFigure.size === inkFigure.secondary, `a row's figures may be in full ink, in the secondary size (${JSON.stringify(inkFigure)})`);
 // While loading: a row with its box fades as a row does.
 await onStage('sub-rows=on&picks=off&loading=faint');
 await p.js(`document.getElementById('load').click()`); await wait(100);
