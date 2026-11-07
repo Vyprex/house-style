@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-07 — An exact next step reads one way.** § Now ended its step with "After it, or
+  when the owner says, … *The configurator for its one user*", meant after the kit's copy (its
+  commit said so); the next session read *it* as the whole step, rebuild and review, and started
+  the rebuild first. The owner kept the rebuild for that session, the configurator for the next.
+  An exact next step is an ordered list of what is done next, each item named, no pronoun
+  pointing back across sentences; where the order is the owner's, it says so.
 - **2026-11-07 — An edit script goes in a file, not a heredoc to the Bash tool.** A Python
   replacement script passed as a quoted heredoc through the Bash tool lost a backslash: `\\'`
   arrived as `\'`, so a pattern for `item\'s` in `options.js` matched nothing (the assertion

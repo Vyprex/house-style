@@ -72,7 +72,7 @@ pushed; the four `house-faults-*` folders deleted); an agent is rebuilding the s
 there (seventeenth session), its pictures and scripts in the session's scratchpad. If the
 session ended before it reported, look at the branch's log and rerun it as Downloads' (§ Next's
 rules, five states at 1400 and 1100). Then its review: claims re-measured, `reviews/search-<date>/`.
-After it, or when the owner says, § Next's *The configurator for its one user* (four small steps).
+The session after the review: § Next's *The configurator for its one user* (four small steps).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
