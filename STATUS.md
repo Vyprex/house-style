@@ -61,8 +61,10 @@ behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 a
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
 **Exact next step:** step 7, the rebuild of Manhwara's Downloads on its `house-kit` branch by an
-agent, as that step says (the kit copied in first; the branch's `hk-drop-1100` moves to the
-order of importance then).
+agent, is running (ninth session): the kit copied in at d3cd095 (bd90624 on the branch, pushed),
+the agent told also to move the library from `hk-drop-1100` to the order of importance, its
+report to the session's scratchpad. If the session ended before it reported, look at the
+branch's log and rerun it from step 7. Then step 8, the review.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
