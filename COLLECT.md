@@ -43,7 +43,11 @@ the proposed decision — lift into a template (which one, and the exact wording
 block for one kind of project, or reject (why) — and, for anything lifted, whether the existing
 projects get it too: the projects keep being worked on, so a lesson that would help them is
 carried, and the proposal names what carrying it means in each one (which file, what moves).
-Add any *Open* entry the same way. Decide the candidates whose outcome is clear from the
+Add any *Open* entry the same way. Then, beyond what the history shows: what a well-run set of
+projects of these kinds would have that the house lacks — a shared part, a check, a way of
+working — and how others handle it, looked up, not recalled; each one found is proposed the
+same way, numbered after the candidates. A lesson only shows what went wrong; a missing piece
+of the house shows in no project's history. Decide the candidates whose outcome is clear from the
 criteria and the precedents under *Decided* yourself, each with its reason in a line; wait for
 the owner's decision on the uncertain ones alone.
 

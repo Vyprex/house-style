@@ -58,8 +58,10 @@ A lesson is lifted only when all three hold:
     screens or values, ask which before changing either.
   - **Say the better way unasked.** A session proposes the structural improvement it sees, and
     checks what the house already has (`LESSONS.md`, `COLLECT.md`) before designing anew.
+    Lifted 2026-11-07 (*Decided*, *A proposal comes as one plan*).
   - **A point analysis can settle is the session's to settle** — measured, reasoned, decided
     and said; the owner is asked only what is theirs: taste, direction, facts only they know.
+    Lifted 2026-11-07, the same.
   - **A question is answered, not planned.** "Is it possible", "do you understand" gets the
     findings and that understanding, then stops; planning waits for the owner's go (one
     project).
@@ -593,3 +595,32 @@ out a path off this machine that § Now had named; it stays in that project's hi
   its analysis reads four takes by path and timing, and a cut copy can break those readings,
   while a recording never changes, so git stores it once. **Lifted** into the shared rule 4,
   up to about 50 MB a project, reduced above that. Carried into every project.
+- **2026-11-07 — A session hands over when its context stops being what the next step needs.**
+  Measured with `tools/sessions.mjs` on one device's 20 sessions (1,302 calls, house-style but
+  one): the cost was 19% rereading each session's opening, 42% rereading what it added (a third
+  of that file reads by the shell, a quarter `Read`; tests 8%, faults and pictures 3%), 21%
+  writing, 19% output. A handover replayed at the first owner message past a threshold saved
+  8% at 80–150k when the next step is a new subject and cost 10–43% more at 80–100k when it
+  needs the same files again (40k reread), 2–3% saved at 150–200k; with a cached read weighed
+  up to a full input token the direction held and 150k beat 200k by 2–3 points. So the size
+  is not the measure: what the next step does not need is. Four of the eight sessions past 200k
+  ran 48–88 calls on, three without a word of a handover: a session cannot see its size. A
+  guess of the session before (hand over at 80–100k; the fault runs and pictures the dead
+  weight) was wrong on both counts. From Claude Code's documentation: Opus 5.5 compacts by
+  itself at about 967k; `/compact` keeps a summary the session writes, checked by no one and
+  outside git, and costs no less than `/clear`, after which the start-of-session check runs.
+  **Lifted**, on the owner's word, into the shared rule 11 (a handover at a point where the
+  session returns to the owner: grown ~50k and a new subject, or from ~150k; `/compact` not
+  used), `templates/claude/hooks/context.mjs` with its entry in `templates/claude/settings.json`
+  (checked in `tests/tooling.sh`, each fault planted by `tests/context-faults.sh` caught),
+  `check-shared.sh`, `tools/statusline.js` (yellow, red) and `README.md`. To carry into every
+  project; the older device runs `tools/sessions.mjs` on the projects' sessions.
+- **2026-11-07 — A proposal comes as one plan, and the better way is said unasked.** A session
+  laid out options for the owner to choose between where the research was its own to do, and
+  recommended a guess without saying it was one; the house interface came only when the owner
+  asked about it. Lifts two of the auto memories' candidates under *Open* (*Say the better way
+  unasked*, *A point analysis can settle is the session's to settle*). **Lifted**, on the
+  owner's word, into the shared rule 10 (one recommended plan for "go" or change, what it rests
+  on, the alternatives weighed; a better way said unasked; work of a new kind starts with how it
+  is best done elsewhere) and `COLLECT.md` step 4 (what the house lacks, looked up). To carry
+  into every project.

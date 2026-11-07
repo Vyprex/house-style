@@ -24,7 +24,8 @@ mentions the template afterwards.
 | `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, the committed debug key, looking at the phone, the emulator first, Gradle, Room) |
 | `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |
 | `githooks/pre-commit` | the hook every project carries at `.githooks/pre-commit`: it refuses an added line bound to one device, network or account or holding a token's value, a file over 1 MB, and a `STATUS.md` over its budget; a project's own patterns, accepted texts and large files are in its `.githooks/accepted`, each under its reason |
-| `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15) and the start-of-session check |
+| `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15), the start-of-session check and the context hook |
+| `claude/hooks/context.mjs` | the hook every project carries at `.claude/hooks/context.mjs`: with each of the owner's messages it tells the session its context once it has grown 50k since the session opened, and from 150k to hand over at that stopping point (rule 11), as a session cannot see its own size |
 | `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it says what is off on this device — the branch behind its remote, what never left the device, auto memory files left from before — and nothing when nothing is |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
@@ -125,8 +126,9 @@ the same:
 
 1. Sign in. `~/.claude/.credentials.json` is never copied.
 2. Copy `tools/statusline.js` to `~/.claude/`: the status line the projects are worked under, with
-   the model and its effort, the context in use (red from 200k, when rule 11 hands a session over)
-   and the folder.
+   the model and its effort, the context in use (yellow once it has grown 50k since the session
+   opened, when rule 11 hands over on a new subject; red from 150k, when it hands over whatever
+   the subject) and the folder.
 3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
 
    ```json

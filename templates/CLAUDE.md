@@ -132,7 +132,12 @@ to start.
     difference; otherwise a measurement is agreed in words, and the owner's part is what
     only the owner can do. Before asking the owner for a check, take every reading you
     can get yourself, confirm on the target that what the owner will open is the new
-    build or page, and say what the last install or restart reset.
+    build or page, and say what the last install or restart reset. A proposal about how
+    the work is done comes as one recommended plan, for the owner's "go" or change: what it
+    rests on, measured or guessed, and in a line the alternatives weighed, those the owner
+    did not ask about included. A better way the session sees is said unasked, and work
+    of a kind the project has not done before starts with how it is best done elsewhere,
+    proposed before anything is built.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
     feature working, a decision made, before a long build — not only at the end, so a
     cleared context or a crash loses at most the last step. Work about to be undone — a
@@ -140,10 +145,19 @@ to start.
     the work can be got back. § Now names what it points at by its path, and every path
     it names exists in git or in the project folder. A reading recorded in § Now or a
     commit names the script or command that took it, kept in git or in the project
-    folder, so the next session repeats it rather than rebuilds it. Once the context
-    passes about 200k tokens, the next natural stopping point is a handover: § Now
-    rewritten as at a wind-down (rule 12, step 3), and a fresh session continues from it —
-    every call rereads the whole context, so a long session costs most for least.
+    folder, so the next session repeats it rather than rebuilds it. **Handover:** every
+    call rereads the whole context, and what the next step does not need is paid for on
+    every call and is in the way; what it needs, a fresh session would read again. So at a
+    point where the session returns to the owner anyway, it hands over once the context has
+    grown about 50k since the session opened and the next step is a new subject — another
+    numbered step, § Next item or Round, or files this session has not opened — and from
+    about 150k whatever the next step is. A session cannot see its size:
+    `.claude/hooks/context.mjs` tells it with each of the owner's messages. A handover is
+    § Now rewritten as at a wind-down (rule 12, step 3), the owner's answers in their words
+    and the alternatives turned down in a line; every script the next step needs moved
+    into the repository; finished work committed and what is left uncommitted named; then
+    the owner types `/clear` and `go`. `/compact` is not used: its summary is checked by no
+    one, lives outside git and costs no less.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:

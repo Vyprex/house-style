@@ -21,10 +21,13 @@ the owner wants.
   off by `.claude/settings.json`, the same as a project's): about how the work is done, an entry
   under *Open* in `LESSONS.md`; about house-style's own work, its documents. What the
   start-of-session check finds is said first, as in a project.
+- **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
+  `templates/CLAUDE.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
-  spans more than one session — what is done, what is half-done, the exact next step — and,
-  once the context passes about 200k tokens, the next stopping point is a handover to a fresh
-  session.
+  spans more than one session — what is done, what is half-done, the exact next step — and a
+  session hands over as rule 11 of `templates/CLAUDE.md` says: at a point where it returns to the
+  owner, grown about 50k and on to a new subject, or from about 150k whatever the next step is
+  (`.claude/hooks/context.mjs` tells it its size).
 - **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks
   (`git config core.hooksPath templates/githooks` in a clone); what house-style's own hook lets
   through is in `.githooks/accepted`.

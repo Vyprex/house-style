@@ -6,6 +6,17 @@
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
 
+**The handover by relevance, built in house-style (fifth session, 2026-11-07), not yet in the
+projects:** shared rule 10 (one recommended plan; the better way unasked) and rule 11 (hand over
+at a point where the session returns to the owner, grown ~50k and a new subject, or from ~150k;
+`/compact` not used), `templates/claude/hooks/context.mjs` on `UserPromptSubmit`,
+`check-shared.sh` comparing it, `tools/statusline.js` yellow and red (copied to `~/.claude/` on
+the newer device), `COLLECT.md` step 4, `tools/sessions.mjs`; why in `LESSONS.md` (2026-11-07,
+two entries). Checked: `tests/tooling.sh` all 141 pass (13 context checks, 2 more in
+check-shared, those 2 seen to fail with the comparison taken out), `tests/context-faults.sh` 8 of
+8 caught; live, the line came at 207k, on background-task notices too. `context-faults.sh`
+takes 30 minutes, each fault rerunning all of `tooling.sh`: let it run the context section alone.
+
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
 and the check was only ever run on the newer device. What fails is set up as `README.md`, *A new
@@ -17,48 +28,29 @@ only `authenticate` and `complete_authentication`, so no lookup can happen, and 
 does not show it would not help. See in `/mcp` whether that device is signed in, run `node
 tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
 owner how many of the web lookups were for a library's or framework's documentation, and, where
-the commits or `LESSONS.md` show it, what an outdated API cost. Then this paragraph leaves § Now.
+the commits or `LESSONS.md` show it, what an outdated API cost. And run `node tools/sessions.mjs`
+(and with `40000`) on the projects' sessions there: if the replay differs from house-style's
+(`LESSONS.md`, 2026-11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
+Then this paragraph leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
 answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is built, its faults
 fixed and every check seen to fail, but **not committed**: follow *Batch (2) — the plan to finish
-it* in § Next, steps 1–4 done.
+it* in § Next, steps 1–4a done.
 
-**Build:** on the newer device, 2026-11-07, `bash tests/tooling.sh`: all checks pass, its first
-run there. `bash check-shared.sh`: all nine in sync. `node tools/check-device.mjs` seen to fail
-on what was missing and on a launcher moved away (no check in `tests/tooling.sh`: it reads the
-real device). With batch (2) in the working tree, 2026-11-07: `list-options` all passed (43
-checks, 28 s), `catalogue` passed, `node kit/web/test/faults.mjs` 29 of 29 caught and `--proof` all
-as they should be; `configurator` passed (65 checks, 71 s) but **before** the port change below;
-`controls`, `layers`, `list`, `theme` not run since 1d789c5, and the first three were changed since.
-No project's own build run on this device, and no project's own dependencies set up beyond
-MacroManager's.
-
-**Done this session (newer device, 2026-11-07):** all clones already current; the six memory
-files, each checked for its home, and their index deleted. Claude Code set up as `README.md` says
-and each server proved by an `initialize` answered: the settings the block lacked, five plugins,
-pyright, Rust 1.99.1 with rust-analyzer (rustup was absent), JDT.LS 1.63.0 and the Kotlin LSP
-263.7084.0 with launchers, `~/.local/bin` on the user `PATH`. On the owner's word, what the builds
-need too: Build Tools 2022 (a small Rust program links), Python 3.12 with MacroManager's
-requirements, `local.properties` in the four Android projects. 3.12 is now the plain `python`
-there (its installer's doing, kept: every project naming a version names 3.12). `README.md`'s
-steps gained what they assumed; `tools/check-device.mjs` is new and passes there, and the status
-line shows in a fresh session in the block's `~` form (the owner saw it). Context7 installed,
-signed out; `tools/lookups.mjs` is new, for the owner's decision on its account.
-
-**Done this session (newer device, 2026-11-07, the second):** the fault tool,
-`kit/web/test/faults.mjs`, committed and pushed (bef6bea); the rest of the steps below in the
-working tree. Found and fixed there: a suite on a port another `serve.mjs` held tested its files
-(`LESSONS.md`, 2026-11-07); every browser suite now takes a free one (`kit/web/test/server.mjs`).
-A thrown suite takes its server and Chrome with it on Windows (measured; the plan said not).
+**Build:** on the newer device, 2026-11-07, with batch (2) in the working tree: `bash
+tests/tooling.sh` all pass, every kit suite and the 38 faults as § Next's step 4b says.
+`node tools/check-device.mjs` passes there. No project's own build run on this device, and no
+project's own dependencies set up beyond MacroManager's.
 
 **In flight (newer device, uncommitted, on this device only):** batch (2) and the fault work in
 `interface/INTERFACE.md`, `kit/configurator/common.js`, `kit/configurator/recipes/list.js`,
 `kit/web/kit.css`, `kit/web/options.js`, `kit/web/picks.js`, `kit/web/tools/serve.mjs`,
-`kit/web/test/` (`configurator`, `controls`, `layers`, `list` changed; `faults.mjs` changed since
-bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new). No fault left planted. The older
+`kit/web/test/` (`configurator`, `controls`, `layers`, `list`, `fixture.html` changed;
+`faults.mjs` changed since bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new),
+`kit/web/columns.js` (new), `checks/browser.mjs`, `LESSONS.md`. No fault left planted. The older
 device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
@@ -70,9 +62,18 @@ outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, *Batch (2) — the plan to finish it* (§ Next), step 4a
-(the owner's pick, 2026-11-07: measure faults run at once). On the older device, first its
-paragraph at the top of § Now.
+**Batch (2), what is left:** step 5's rest and step 6, by § Next (*Batch (2) — the plan to
+finish it*; step 4b holds the readings so far and the owner's answers). The pictures' scripts
+were in a session's scratch folder and are gone: written again, into `kit/web/tools/`.
+
+**Exact next step:** on the newer device, a fresh session: (1) carry the handover into the nine
+projects — in each, `.claude/settings.json` and `.claude/hooks/context.mjs` from
+`templates/claude/`, and rules 10 and 11 of `templates/CLAUDE.md` into its `CLAUDE.md`; one commit
+and push each; `bash check-shared.sh` all nine in sync. (2) Then batch (2): step 5's rest —
+pictures of `kit.html#list` in the queue's shape at 1100 (the title should keep 200, the bar no
+longer over the cover) and the printed markup (behind *Markup*) — then step 6. On the older
+device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
+for the newer device.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -132,9 +133,10 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 (rule 13): the wheel was recorded in the owner's Chrome by a small server with a logger.
 
 **To run:** in `kit/web/test/`, `node theme.test.mjs`, `controls`, `layers`, `catalogue` (no
-browser), `list`, `configurator` (the first four and `list` check `fixture.html`); about two
-minutes a suite, so a run of every planted fault goes in the background; suites run at once can
-time out (`layers` did). `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
+under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
+at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown), so it
+goes in the background. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.
@@ -158,14 +160,48 @@ against the real one). Batch (1), the library, built.
   row and a hovered one look alike, for the owner when shown); checks for the real queue's shape,
   the rows' columns (`alignAudit` reads middles, never columns), the keys, the box's scrollbar
   and wheel, the outer list's values stopping at the box, the box fading while loading.
-  - **4a. Next: faults at once, measured.** The one-at-a-time rule came from `layers` timing out
-    beside another suite, perhaps the port fault above (not shown). Give `faults.mjs` a count of
-    runs at once (each in its own scratch copy, so a plant never reaches another run); the same
-    29 at four at once against the one-at-a-time endings and times above. Same endings: four at
-    once becomes the default and *To run* says so; else one at a time stays, with the figures.
-    Then, before step 5: every suite one at a time (`configurator`, `controls`, `layers`, `list`
-    not run since the port change), and `checks/align.mjs` and `checks/tokens.mjs` on `kit.html`.
-    A scratch script for step 5's pictures was written and not run: write it again from step 5.
+  - **4a. Done (third session): faults at once, measured.** `faults.mjs --at-once <n>`, each run
+    in its own scratch copy. Headless Chrome's debugging port was drawn at random, so runs at
+    once could drive another's browser: `checks/browser.mjs` now takes port 0 and reads it back
+    (`LESSONS.md`). Four at once: `--proof` all as they should be (45 s); the 29 all caught, as
+    one at a time, each 29–36 s, 288 s in all against about 14 minutes; the default is now half
+    the logical cores (the owner's word), 4 here.
+    Passing runs at once sometimes leave processes (1–15) that the tool ends: Chrome's children
+    still closing, likely, not looked into. Then every suite one at a time, all passed: `theme`,
+    `catalogue`, `controls` 10 s, `layers` 19 s, `list` 61 s, `configurator` 72 s, `list-options`
+    28 s; `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 tokens 0 again.
+    The scratch script for step 5's pictures, written in the second session, is gone: write it
+    again from step 5.
+  - **4b. Done (third and fourth sessions): the list narrower than its floors.** Step 5's first
+    pictures (`kit.html#list`, the queue's shape and bar with sub-rows, picks off, closed and
+    opened, 1400 and 1100, Midnight Blue and Amber, beside Manhwara at 1400): at 1400 both read
+    as Manhwara's queue; at 1100 (the stage 450 wide) the title column was 0 (`minmax(0, 1fr)`,
+    the only column with no floor; measured `32 0 140 100 84`), the bar over the cover and the
+    time cut. The owner's answers, both to the recommendation: the title's floor measured on
+    Manhwara's real titles, not guessed; and a project gives its columns an order of importance,
+    the kit hiding the least important while the floors do not fit, the title never hiding and
+    alone going below its floor (not a project's choice), in place of `drop`. The title's floor,
+    measured: **200 px**, the pick (twelve of Manhwara's titles from `web/src/proto/library.ts`
+    and `data.ts`; cover and gap take 50: at 120, 7–10 characters; at 160, 14–15, the generated
+    titles cut where they differ; at 200, 18–21, every title told apart). Built in the working
+    tree: `INTERFACE.md` first (floor 200; *Columns:* the order of importance), then
+    `kit/web/columns.js` (imported by `picks.js`) watching each list's width and rows; an app
+    marks a column that may hide `data-hk-hide="1"`, `"2"`, … and writes the title's track
+    `var(--hk-title)` in `--hk-columns` on the list; while the floors overflow, the next rank
+    hides (`data-hk-hiding`, `--hk-columns-shown`), and only with all hidden does
+    `data-hk-squeezed` let the title below 200. `drop`, `drop-at`, `.hk-drop*`,
+    `--hk-columns-narrow` gone; the catalogue's `hide` is the order. Manhwara's `house-kit` branch
+    still uses `hk-drop-1100`: it moves over when that branch is next worked on. Checks:
+    `list-options` (what hides at seven widths for each order, from the floors alone; rows after
+    the measure), `list` (Updated standing at 652, hiding at 532, the title below its floor at
+    392 only), `configurator` (`w=500`); ten new faults, each caught (*rows written unseen* first
+    missed, then caught with a list of set height). Every suite one at a time passed (`theme`,
+    `catalogue`, `controls` 10 s, `layers` 20 s, `list` 62 s, `configurator` 69 s,
+    `list-options` 31 s); the 38 faults all caught, 461 s at 4 at once; `--proof` as it should
+    be (49 s); `bash tests/tooling.sh` all pass. Faults beyond 4 at once: 6 at once 323 s, 8 at
+    once 348 s against 4's 288 s, each losing one fault to a suite thrown under the load: half
+    the logical cores stays the default. The pictures to show the owner with the 200 are taken
+    by setting the stage's `--hk-columns` title to the width.
   1. **Look first.** `git status` as *In flight* says; `node kit/web/test/configurator.test.mjs`
      on the clean tree. Time each section (`console.time` in a scratch copy, the file untouched),
      and the sweep apart, so the tool's gain below is a measured figure.
