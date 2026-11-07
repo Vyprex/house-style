@@ -156,9 +156,23 @@ the same:
 4. Start a session: Claude Code fetches the plugins these settings turn on. `claude plugin list`
    shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
 5. The language plugins each start a server that is installed apart, and a missing one fails
-   silently: `npm install -g pyright`; `rustup component add rust-analyzer`; Eclipse JDT.LS and
-   the Kotlin LSP unpacked under `~/.local/share/`, each started by a `.cmd` launcher in
-   `~/.local/bin` (why, in `templates/DEVELOPMENT.windows.md`).
+   silently: `npm install -g pyright`; `winget install -e --id Rustlang.Rustup`, then `rustup
+   component add rust-analyzer`; Eclipse JDT.LS (`download.eclipse.org/jdtls/milestones`, needs
+   Java and Python) in `~/.local/share/jdtls` and the Kotlin LSP (the standalone Windows archive
+   of `Kotlin/kotlin-lsp`'s latest release) in `~/.local/share/kotlin-lsp`, each started by a
+   `.cmd` launcher in `~/.local/bin` (why, in `templates/DEVELOPMENT.windows.md`), and that folder
+   put on the user `PATH`, last, as it may hold an older `claude.exe`. `jdtls.cmd` runs
+   `python "%USERPROFILE%\.local\share\jdtls\bin\jdtls" %*`, `kotlin-lsp.cmd` runs
+   `"%USERPROFILE%\.local\share\kotlin-lsp\bin\intellij-server.exe" %*`. A server is proved by
+   an `initialize` sent over its stdin and answered, started by the bare name its plugin uses.
+6. For the builds: Visual Studio Build Tools 2022 with its C++ workload for Rust's linker
+   (`winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --quiet
+   --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`), Python 3.12 for
+   MacroManager, and each Android project's git-ignored `local.properties`, which Android Studio
+   writes on first open.
+
+`node tools/check-device.mjs` says whether a device is set up as these steps ask, changing nothing:
+what fails is set up as above. A value set on a device and not in the block is only noted.
 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
 what is worth keeping from a session is in the repositories (rule 15), and skills and plugins

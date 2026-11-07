@@ -116,6 +116,15 @@ A lesson is lifted only when all three hold:
   command after a failing `python` in the Bash tool, cause not measured; `|| exit 1` did. A
   candidate for `templates/DEVELOPMENT.windows.md`, beside its rule that a script comes from a
   file that stops at its first failure.
+- **2026-11-07 — Setup steps written from a device that has everything leave out what it already
+  had.** `README.md`'s *A new device*, tried on a second device: Rust was absent where the steps
+  began at `rustup component add`, the launchers' folder was not on `PATH`, the launchers' text
+  and the build tools were nowhere. Fixed there, and `tools/check-device.mjs` now states the setup
+  as a check that can fail. Measured on the way: Git Bash's `tar` takes the `C:` of a path for a
+  remote host (`--force-local`); Python's installer puts itself first on the user `PATH`, so an
+  older version installed second becomes the default. Candidates for
+  `templates/DEVELOPMENT.windows.md`, and, for the next collection: whether a project's setup
+  section is proved the same way, on a device or folder without it.
 
 ---
 
