@@ -69,11 +69,11 @@ and chips; `.hk-spring` removed; a large row is 92 and its line (93).
 page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: points 2–10 (signs
 14, the lone chip's words left, the × at 8, a slider facet, `change` stopped in capture, a held
 control's buttons not items, setters, six facts into `use`) to build in the kit, checks seen to
-fail, then on the branch. The owner's look (eighteenth): (a) the sort at a line's end mirrored,
-⇅ then *⌄ Rating*? (against point 3 and *outer side*, recorded "as read"); (b) grey links read
-as plain text; (c) the slider from the words (point 7); (d) a facet menu's insets unequal (CSS:
-words 39 in past the empty tick room, count 15, top ~14). **Exact next step, in order:** (1)
-the owner's answers to (a), (b), (d); (2) § Next's *The configurator for its one user*; (3) 2–10.
+fail, then on the branch. The owner's look adds, in `INTERFACE.md`: the sort mirrored at a
+line's end (replaces point 3); grey links underlined faintly; a facet menu one inset, 12, to what
+is seen, no tick room in a pick-one menu, tick boxes in Genres (pictures for the owner first).
+**Exact next step, in order:** (1) § Next's *The configurator for its one user*; (2) points 2
+and 4–10 with these three.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -268,10 +268,10 @@ against the real one). Batch (1), the library, built.
        chips: the kit's menu button (40, filled `--surface-high`) beside 32 pills and the 32
        direction button makes the one line of tools two heights and two weights. Where no chips
        share its line, the sort keeps the kit's menu button.
-       *The direction button's side (the owner's word, 2026-11-07):* always on the sort group's
-       outer side, away from what the group stands beside — at the end of the line the button is
-       last (*Rating ⌄* then ⌄), at the start of one it is first; a fixed rule of the part, held by
-       a check at both ends. (As read: the owner to say if the side meant is another.)
+       *The direction button's side (the owner's word, 2026-11-07, corrected at the search
+       review):* the group mirrored at a line's end — the direction button first, then the
+       menu's button, sign before words, words at the line's end; at a line's start the reverse.
+       A fixed rule of the part, held by a check at both ends.
     5. *The sort at the end of its line, on whichever line:* the sort group pushed to the end by
        its own margin, not a spring, so it never sets left on a line of its own.
     6. *Large results* as a list kind: rows 92 with the cover 56 × 78; the line between rows kept

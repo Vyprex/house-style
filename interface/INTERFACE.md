@@ -99,8 +99,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    a quiet button: its words in the accent, no ground, underlined under the pointer.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗. Among
-   grey words (a large result's names and genres) a link is grey, in the accent and underlined
-   under the pointer.
+   grey words (a large result's names and genres) a link is grey with a faint underline always,
+   so it reads as a link before the pointer finds it, in the accent under the pointer.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
@@ -288,13 +288,16 @@ the kit and shown on `kit.html` before a project uses it:
   cut would not read). A list whose rows open keeps its last column 24 from its end, the room
   its sub-rows' box keeps for its bar, so both end at one line.
   *Sort:* by the column
-  names, by a menu with a direction button, or by the direction button alone; the direction
-  button on the group's outer side, away from what the group stands beside; the group at the end
-  of its line, on whichever line the tools wrap to; beside chips, the menu's button outlined as
-  they are and at their height. *Filters:* chips, or chips each opening a menu of facets — the
+  names, by a menu with a direction button, or by the direction button alone; the group at the
+  end of its line, on whichever line the tools wrap to, and mirrored there: the direction button
+  first, then the menu's button with its sign before its words and the words against the line's
+  end (at a line's start the words first, the signs after them); beside chips, the menu's button
+  outlined as they are and at their height. *Filters:* chips, or chips each opening a menu of facets — the
   chip naming its filter, or once set its value, with its own ×, the chips of one width (a value
-  cut short whole in its tooltip); a facet ticked, a count at its end (a count of 0 greyed, saying
-  why), several ticked in columns under a grey line, or one picked and the menu closed; for a set
+  cut short whole in its tooltip); a facet with a count at its end (a count of 0 greyed, saying
+  why), several ticked in tick boxes in columns under a grey line, or one picked, in the accent
+  with no tick room, and the menu closed; the menu's content one inset on all four sides,
+  measured to what is seen (the words, a tick box, the count); for a set
   too long to list, a search field at the menu's head over the facets, the picked ones first, as
   many as the app gives and a grey line for the rest; *Clear filters* greyed while nothing is
   set.
