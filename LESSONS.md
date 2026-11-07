@@ -153,6 +153,13 @@ A lesson is lifted only when all three hold:
   was 195, so at three of the widths promised the build kept what it had before; the owner was
   told after the build, not when agreeing. A tool that measures for a plan reads what the rule
   will read (every row, here), and a figure promised to the owner says what it rests on.
+- **2026-11-07 — A subagent's report comes back as text.** The Downloads rebuild's brief asked
+  for `report.md` in the session's scratch folder; Claude Code refused the agent that file
+  ("Subagents should return findings as text"), while its pictures and scripts were written.
+  The report arrived as its final message, and I wrote it into `reviews/` myself. A brief asks
+  for the report as the final message, its pictures and figures to a named folder. Its claims
+  still get measured again: one of the agent's *missing options* (the grey words) was its own
+  styling.
 
 ---
 
