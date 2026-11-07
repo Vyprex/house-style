@@ -65,11 +65,16 @@ started by the 2026-11-07 session, harmless, left for the owner to close.
 page measured at 1400 and 1100 by `kit/measure/manhwara-search.mjs` (no page errors), the
 figures and eight points for the owner in § Next — and shown to the owner.
 
-**Exact next step:** the owner's answers to batch (3)'s eight points (§ Next) written into the
-concept, then the build as batch (2)'s was: `INTERFACE.md` first where a point changes it, each
-option in the kit, the catalogue and the configurator, its checks seen to fail.
+**Exact next step:** answer the owner's question on points 1 and 4 (2026-11-07): "do the kit's
+chips fit better than the kit's panel for that purpose?" — for the filter button (1) and the sort
+menu's outlined button (4). First ask which is meant if unclear: the button's look (a chip, or
+the pills apart, 34 as Manhwara's), or the facets themselves shown as chips on the page rather
+than in a menu or panel (`hk-popover`). Compare on `kit.html` and Manhwara's figures, one
+recommendation. Then the remaining points' answers into the concept, and the build as batch
+(2)'s: `INTERFACE.md` first where a point changes it, each option in the kit, the catalogue and
+the configurator, its checks seen to fail.
 
-**Waiting on the owner:** batch (3)'s eight points (§ Next); whether to make a Context7 account, the older device's figures to help;
+**Waiting on the owner:** batch (3)'s points 2, 3 and 5–8 (§ Next); whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 
 ---
@@ -219,8 +224,8 @@ against the real one). Batch (1), the library, built.
     4. *The sort with a direction button:* the menu's button outlined as the chips when the button
        follows it (`opens-here` and `sorted` are one ⌄); the direction an `hk-icon-button.small`
        showing `sorted` / `sorted-reverse` as `hk-sort-sign` does, its tooltip from the item's two
-       orders' words (`data-orders`), greyed on an item with one order, saying `sort` as the menu
-       does; picking the current item again still turns it round (the menu's fixed rule). *The
+       orders' words (`data-orders`), greyed on an item with one order; the button says `sort` as
+       the menu does; picking the current item again still turns it round (the menu's fixed rule). *The
        direction button alone* is that button with no menu.
     5. *The sort at the end of its line, on whichever line:* the sort group pushed to the end by
        its own margin, not a spring, so it never sets left on a line of its own.
@@ -233,9 +238,9 @@ against the real one). Batch (1), the library, built.
        below the tools.
     7. *The typed words marked:* `mark` in a row's title, accent, no ground, the weight kept; and
        a function in the kit splitting a title by the typed words, so no project writes its own
-       (Novara and Prospera search too).
-    8. *Chips with a count:* no Manhwara screen has them (the audit's came from the library's
-       status filter, now pills with a count, batch (1)): built as the pills' `.hk-count`, its room
+       (Novara and Prospera take `hk-search` at H2; whether they mark words, not checked).
+    8. *Chips with a count:* no Manhwara screen has them now (the audit names no screen; likely
+       the library's status filter, now pills with a count, batch (1), not checked): built as the pills' `.hk-count`, its room
        kept, nothing to measure; or left until a project wants them.
   - **Then:** each option built, in the catalogue and the configurator, its figures held in
     `list-options` and `controls`, each check seen to fail (`faults.mjs`), the tools line read at
