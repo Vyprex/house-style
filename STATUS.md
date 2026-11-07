@@ -38,22 +38,18 @@ Then this paragraph leaves § Now.
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
 library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
-answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is built, its faults
-fixed and every check seen to fail, but **not committed**: follow *Batch (2) — the plan to finish
-it* in § Next, steps 1–4b done and step 5's two answers built (5a).
+answers to its review built (1d789c5 and the branch). Batch (2), Downloads, is committed and
+pushed (d3cd095, the port fix apart in 282b28b), the owner having looked at the queue and agreed
+it: *Batch (2) — the plan to finish it* in § Next, steps 1–6 done but step 6's last part.
 
-**Build:** on the newer device, 2026-11-07 (seventh session), with batch (2) in the working tree:
-every kit suite one at a time all pass (`theme`, `catalogue`, `controls` 10 s, `layers` 20 s,
-`list` 61 s, `configurator` 72 s, `list-options` 53 s); `checks/align.mjs` on `kit.html` 32 pairs
-0 off, `checks/tokens.mjs` 52 tokens 0 again; the faults as 5a says. `bash tests/tooling.sh`
-last at 4b (`checks/` and the hooks unchanged since). `node tools/check-device.mjs` passes there.
-No project's own build run on this device, and no project's own dependencies set up beyond
-MacroManager's.
+**Build:** on the newer device, 2026-11-07 (eighth session), at d3cd095: every kit suite one at a
+time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
+`list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 tokens 0
+again; the faults as 5a and 5b say. `bash tests/tooling.sh` last at 4b (`checks/` and the hooks
+unchanged since). `node tools/check-device.mjs` passes there. No project's own build run on this
+device, and no project's own dependencies set up beyond MacroManager's.
 
-**In flight (newer device, uncommitted, this device only):** batch (2) and the fault work, every
-file `git status` shows (`columns.js`, `pictures.mjs`, `narrowing.mjs`, `list-options.test.mjs`,
-`suite.mjs`, `server.mjs`, `order.mjs` new); since 4b the markup's empty line gone, hyphenated
-code kept whole (`codeHtml`, `.kc-whole`), and 5a. All nine projects pushed.
+**In flight:** nothing uncommitted. All nine projects pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -63,12 +59,9 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** the 51 faults all caught (eighth session); the cover moving left, found by
-the owner, fixed (5b in § Next). The owner looks again at the queue in `kit.html` (`node
-kit/web/tools/serve.mjs 0`, then `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
-narrowing the window or the stage's handle), told 5a's finding (the same columns hide at 1300,
-1200 and 1100 as before, the gain at 1000 and 900). On the owner's word, step 6 (commit and
-push, the kit in one commit with `INTERFACE.md`).
+**Exact next step:** step 6's last part, in `STATUS.md` alone: *Batch (2), Downloads — the
+concept* in § Next shrinks to what the code does not say (the owner's differences kept for the
+review). Then step 7, the rebuild on Manhwara's `house-kit` by an agent, as that step says.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -291,7 +284,7 @@ against the real one). Batch (1), the library, built.
        whole run need not be redone for a simple fix). `list-options`, `list`, `configurator`
        pass; `align.mjs` 0 off on `kit.html`, and on the queue's view 0 in the list (5 in the
        side's notes, wrapped text). The queue hides as before; at 1000 and 900 the gap 17 and 17.5.
-  6. **Commit and push.** Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
+  6. **Commit and push.** Done (eighth session, d3cd095), but the concept's shrinking. Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
      `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
      with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
      tagged: H2 is step 7 of the rounds.
