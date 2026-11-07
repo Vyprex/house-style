@@ -11,11 +11,9 @@ nine projects (sixth, one commit each, pushed, `check-shared.sh` all in sync):**
 at a point where the session returns to the owner, grown ~50k and a new subject, or from ~150k;
 `/compact` not used), `templates/claude/hooks/context.mjs` on `UserPromptSubmit`,
 `check-shared.sh` comparing it, `tools/statusline.js` yellow and red (copied to `~/.claude/` on
-the newer device), `COLLECT.md` step 4, `tools/sessions.mjs`; why in `LESSONS.md` (2026-11-07,
-two entries). Checked: `tests/tooling.sh` all 141 pass (13 context checks, 2 more in
-check-shared, those 2 seen to fail with the comparison taken out), `tests/context-faults.sh` 8 of
-8 caught; live, the line came at 207k, on background-task notices too. `context-faults.sh`
-takes 30 minutes, each fault rerunning all of `tooling.sh`: let it run the context section alone.
+the newer device), `COLLECT.md` step 4, `tools/sessions.mjs`; why in `LESSONS.md`, checks in
+8ba4b0d. `context-faults.sh` takes 30 minutes, each fault rerunning all of `tooling.sh`: let it
+run the context section alone.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
@@ -54,23 +52,24 @@ project's own dependencies set up beyond MacroManager's.
 `kit/web/kit.css`, `kit/web/options.js`, `kit/web/picks.js`, `kit/web/tools/serve.mjs`,
 `kit/web/test/` (`configurator`, `controls`, `layers`, `list`, `fixture.html` changed;
 `faults.mjs` changed since bef6bea; `list-options.test.mjs`, `suite.mjs`, `server.mjs` new),
-`kit/web/columns.js` (new), `checks/browser.mjs`, `LESSONS.md`. No fault left planted. The older
+`kit/web/columns.js`, `kit/web/tools/pictures.mjs` (new), `checks/browser.mjs`, `LESSONS.md`.
+Since step 4b: the printed markup's empty line for an absent part gone (`markup` in the recipe),
+a `configurator` check for it and the 39th fault, caught (141 s). No fault left planted. The older
 device cannot continue this until it is committed and pushed. All nine projects in sync and pushed.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
-2026-11-06; the token is in the password manager). Every house memory folder
-there is empty (the LSP wrappers' fact is in `templates/DEVELOPMENT.windows.md`), only the two
-outside the house left alone. On the newer device the worktree
+2026-11-06; the token is in the password manager). Every house memory folder there is empty,
+only the two outside the house left alone. On the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** on the newer device, batch (2): step 5's rest —
-pictures of `kit.html#list` in the queue's shape at 1100 (the title should keep 200, the bar no
-longer over the cover) and the printed markup (behind *Markup*), the pictures' scripts (lost
-with a scratch folder) written again into `kit/web/tools/` — then step 6 (§ Next, *Batch (2) —
-the plan to finish it*; step 4b holds the readings and the owner's answers). On the older
+**Exact next step:** on the newer device, batch (2): step 5 is taken, waiting on the owner's
+look: `node kit/web/tools/pictures.mjs <folder> "list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24" 1400,1100 midnight,amber hide`.
+Read: at 1400 columns `32 228 158 100 41`, nothing hidden; at 1100 (stage 450) all three hidden,
+the title 342, no bar over the cover, nothing cut; markup right. Seen, not fixed: the side's
+notes break `var(--hk-title)` at its hyphen. Then step 6 (§ Next, *Batch (2)…*, step 4b). On the older
 device, first its paragraph at the top of § Now; batch (2) is not committed, so its rest waits
 for the newer device.
 
