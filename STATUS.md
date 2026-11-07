@@ -60,8 +60,13 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** the owner answers `reviews/downloads-2026-11-07/index.html` (points 1–5;
-6–8 unless they object). Steps 7 and 8 done (ninth session): the kit copied onto `house-kit` at
+**Exact next step:** build the settled points of `reviews/downloads-2026-11-07/index.html` in
+the kit. The tenth session settled 1–5 itself, at the owner's word (the review had asked what
+analysis settles): (2) the floor stays 200, the branch drops its 480; (3) the gap narrows only
+as far as that brings some title whole, otherwise as written until the floors; (4) a heading
+without a tick box starts at the list's edge, `--type-heading` 16 → 18 for every project, weight
+600, facts muted; (5) the live chapter's words in full ink, Manhwara's arrangement kept. 6–8
+stand unless the owner objects. Steps 7 and 8 done (ninth session): the kit copied onto `house-kit` at
 d3cd095 (bd90624), the agent's rebuild 46e85c5 (Downloads) over d9109b5 (the library hiding
 Updated by `data-hk-hide`, with a title floor of 480 that point 2 would drop), pushed; its
 report in `report.md` there, the claims re-measured. Then, as for the library: the answers built

@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-07 — A review page asks only what analysis cannot settle.** The Downloads review
+  handed the owner five points, four labelled *Look*, though each could be settled by comparing
+  and measuring: a column hidden while its title had twice its floor, a heading lined up with an
+  invisible box, a type step of 1.14, live words greyed like the waiting ones. The owner sent it
+  back: "answer the questions you are sure about yourself". This was the second time; the first
+  was the library's. Rule 10 already says it (*a choice goes to the owner only where the owner
+  can reliably tell the difference*), so the rule was broken, not missing. A review's *Look*
+  label is not taste: for each difference, first ask which one is objectively better (alignment
+  to something visible, contrast, the type scale's steps, what a hidden thing costs). Only what
+  stays even after that goes to the owner, as variants. For the next collection, and for
+  `KIT.md`'s review step.
 - **2026-11-05 — The house kit.** Decided in the fifth collection (see *Decided*, *The house
   kit holds the interface as code*); built in kit sessions with the owner choosing as it goes:
   (1) the web kit, desktop form, taken out of Manhwara's kit — look, parts, navigation with its

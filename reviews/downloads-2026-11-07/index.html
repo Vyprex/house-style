@@ -101,37 +101,38 @@ ul { padding-left: 20px; margin: 0 0 12px; } li { margin: 3px 0; }
 </div>
 
 <div class="read">
-<h2>Your answers</h2>
-<p>Each point has my recommendation. A reply like “1 fine, 2 yes, 3 yes, 4 Manhwara's” is enough. Points 6–8 need no answer unless you object.</p>
+<h2>The points, settled</h2>
+<p>All five were settled by comparing old and new and measuring, not by taste (2026-11-07, at the owner's word that what analysis settles is the session's). Each says what was decided and why. Points 6–8 stand unless you object.</p>
 
 <ol class="points">
   <li class="point"><span class="n">1</span><div>
     <h3>Downloads as a whole</h3>
     <p>Does the rebuilt queue read as Manhwara's, closed and opened, at both widths? The pictures above are the material. Points 2–5 are the differences that are yours to judge; the rest are below, already decided.</p>
+    <p class="mine"><b>Settled:</b> yes. Closed and opened, at 1400 and 1100, the rows, covers, bars, figures and chapters' box lie within 8 px of the old and read as the same screen. The differences you can see are the ones in points 4 and 5.</p>
   </div></li>
 
   <li class="point"><span class="n">2</span><div>
     <h3><span class="chip look">Look</span>When the library hides <em>Updated</em></h3>
     <p>Manhwara hides <em>Updated</em> at a 1150 window. The rebuild made the kit do the same by raising the title's floor from your 200 to <span class="fig">480</span>: hidden at 1146 and below. With the kit's 200, which you picked from Manhwara's real titles, <em>Updated</em> stays down to about an <span class="fig">870</span> window (re-measured: shown at 900, hidden at 862). Look at Library, 1100: old has hidden it, new too (by the 480).</p>
-    <p class="mine"><b>Mine:</b> the 200 stays, so the branch drops its 480 and <em>Updated</em> shows down to about 870. The kit keeps letting a list raise its floor (<code>--hk-title-floor</code>), and the catalogue names it, for a list whose titles need more.</p>
+    <p class="mine"><b>Settled:</b> the 200 stays, so the branch drops its 480 and <em>Updated</em> shows down to about 870. Why: hiding a column only pays when the title would otherwise drop below what reads. At 1100 with <em>Updated</em> shown, the title still has about 418 px, twice the floor picked from Manhwara's real titles. Hiding it there throws a column away for nothing. The kit keeps letting a list raise its floor (<code>--hk-title-floor</code>), and the catalogue names it.</p>
   </div></li>
 
   <li class="point"><span class="n">3</span><div>
     <h3><span class="chip look">Look</span>One long title keeps the queue's columns 12 apart at every width</h3>
     <p>The queue is written 24 apart, and the kit narrows the gap towards 12 before the title gives way. But <em>The Sword Saint Who Read Every Manual Twice Before Breakfast and Still Came Late to the Duel</em> is cut at any width, so the gap is 12 at 1400, 1100 and even 1900. The narrowing gains it nothing: it is cut either way. Manhwara's columns are 20 apart.</p>
-    <p class="mine"><b>Mine:</b> the gap narrows only where that lets the longest title show whole. Where a title is cut anyway, the gap stays as written until the columns are at their floors, and narrows then, before anything hides. The queue would be 24 apart at 1400 and 1100.</p>
+    <p class="mine"><b>Settled:</b> narrowing the gap costs the columns their air, so it is worth it only when it brings a cut title back whole. The gap narrows only as far as that brings some title on the list whole. A title cut at either gap gains a few more letters and stays cut, which is no gain. Where no title comes whole, the gap stays as written until the columns reach their floors, and narrows then, before anything hides. This is broader than the first proposal (only the longest title), which would have kept a medium title cut when 12 px less gap shows it whole.</p>
   </div></li>
 
   <li class="point"><span class="n">4</span><div>
     <h3><span class="chip look">Look</span>The section headings: where they start, and their size</h3>
     <p>Manhwara's <em>Queue</em>, <em>Finished</em> and <em>On this PC</em> start at <span class="fig">138</span>, on the line of the screen title <em>Downloads</em> and the rows' edge, 18 px 650, their facts 13 px faint. The kit's group heading starts at <span class="fig">150</span>, where a row's content does (its tick box or toggle), 16 px 600, the facts 12 px muted, groups 24 apart. So the headings sit 12 px right of <em>Downloads</em>, and every row below is a little higher than before (−3, −8, −13 px down the page; the page 48 px shorter).</p>
-    <p class="mine"><b>Mine:</b> the kit takes Manhwara's start: a heading with no tick box starts at the list's edge, on the screen title's line. Size and weight stay the kit's (its heading on the type scale), as do the facts: muted reads better than faint there.</p>
+    <p class="mine"><b>Settled, three parts.</b> <b>Start:</b> Manhwara's 138. The kit's 150 lines up with the toggle's box, which has no ground and cannot be seen, so in the picture the heading just looks indented from <em>Downloads</em> and the rows' lines. 138 lines up with both. <b>Size:</b> 18 px, Manhwara's, as the kit's <code>--type-heading</code> for every project. The kit's 16 was set when its screen title was 20; the title is 26 now, and 16 leaves a jump of 1.63 from the title and only 1.14 to the 14 px row titles beside it (both 600), so the heading barely stands above a row. 18 makes the two steps 1.44 and 1.29, near the even step of 19, and the heading reads as one. Weight stays the kit's 600: 650 against 600 is hardly visible. <b>Facts:</b> the kit's muted. Manhwara's faint is about 4.2:1 on the ground, under the 4.5:1 that 12–13 px text needs; muted is about 7:1.</p>
   </div></li>
 
   <li class="point"><span class="n">5</span><div>
     <h3><span class="chip own">Manhwara's own</span>A chapter's state beside its bar</h3>
     <p>The kit's bar keeps its count in a 76 px room set right. A chapter's words run 44 to 290 px (<em>Waiting</em>, <em>Page 17 of 31</em>, <em>Early access: waits for the Asura login</em>), so they don't fit. The rebuild arranged them itself: a 120 px column with the kit's bar, then the words; a state with no bar starts where the bar would. That is within the rules and lands within 8 px of the old. In the rebuild the running chapter's words are grey; Manhwara has them in full ink.</p>
-    <p class="mine"><b>Mine:</b> it stays Manhwara's arrangement; a kit option (<em>a bar of fixed length, words after it</em>) waits for a second project. The branch puts the running chapter's words back in full ink (its own choice, no option needed).</p>
+    <p class="mine"><b>Settled:</b> it stays Manhwara's arrangement, and a kit option (<em>a bar of fixed length, words after it</em>) waits for a second project. The running chapter's words go back to full ink. In grey, <em>Page 17 of 31</em> looks the same as the <em>Waiting</em> lines under it, and the one chapter that is moving no longer stands out. That is the line the eye is looking for in an opened queue.</p>
   </div></li>
 
   <li class="point"><span class="n">6</span><div>
