@@ -63,14 +63,12 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Exact next step:** the 51 faults are run (eighth session, `--at-once 2`): clean passes, then
-all 51 caught, as they should be, 1519 s; one scratch copy the tool could not delete was deleted
-by hand. The owner looks at the queue in `kit.html` (`node kit/web/tools/serve.mjs
-0`, then `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
-narrowing the window or the stage's handle), told 5a's finding: the order is built as agreed, but
-the plan's expected figures read the first row's title (174) where the rule reads the longest
-(195), so at 1300, 1200 and 1100 the same columns hide as before; the gain is at 1000 and 900.
-On the owner's word, step 6 (commit and push, the kit in one commit with `INTERFACE.md`).
+**Exact next step:** the 51 faults all caught (eighth session); the cover moving left, found by
+the owner, fixed (5b in § Next). The owner looks again at the queue in `kit.html` (`node
+kit/web/tools/serve.mjs 0`, then `#list?sub-rows=on&picks=off&picture=cover&head=none&search=none&sort=none&bar=progress&gap=24`,
+narrowing the window or the stage's handle), told 5a's finding (the same columns hide at 1300,
+1200 and 1100 as before, the gain at 1000 and 900). On the owner's word, step 6 (commit and
+push, the kit in one commit with `INTERFACE.md`).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -284,6 +282,15 @@ against the real one). Batch (1), the library, built.
        run since: started 4 at once in the background, it was stopped by Claude Code for the
        system's low memory after its clean passes and 4 faults (all caught), with the two kit
        servers; rerun at `--at-once 2` (eighth session): all 51 caught, 1519 s.
+     - **5b. Done (eighth session): the cover kept in place.** The owner, looking, saw the cover
+       and title move left at some widths: the gap after the toggle's column followed the
+       narrowed gap. `INTERFACE.md` first (never the gap after a tick box or a toggle); `kit.css`:
+       what follows the toggle keeps the written gap, in the rows and the head row, and the
+       sub-rows' box starts at the written gap. A check in `list-options` (24 after the toggle at
+       600); three faults new or changed, with *box start*, all caught, run alone (the owner: the
+       whole run need not be redone for a simple fix). `list-options`, `list`, `configurator`
+       pass; `align.mjs` 0 off on `kit.html`, and on the queue's view 0 in the list (5 in the
+       side's notes, wrapped text). The queue hides as before; at 1000 and 900 the gap 17 and 17.5.
   6. **Commit and push.** Every suite one at a time, `checks/align.mjs` and `checks/tokens.mjs` on
      `kit.html`, `bash tests/tooling.sh` if the hooks or `checks/` changed. The kit in one commit
      with `INTERFACE.md`. The concept below shrinks to what the code does not say. Nothing is
