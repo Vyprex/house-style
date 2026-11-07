@@ -40,7 +40,9 @@ pyright, Rust 1.99.1 with rust-analyzer (rustup was absent), JDT.LS 1.63.0 and t
 need too: Build Tools 2022 (a small Rust program links), Python 3.12 with MacroManager's
 requirements, `local.properties` in the four Android projects. 3.12 is now the plain `python`
 there (its installer's doing, kept: every project naming a version names 3.12). `README.md`'s
-steps gained what they assumed; `tools/check-device.mjs` is new.
+steps gained what they assumed; `tools/check-device.mjs` is new and passes there, and the status
+line shows in a fresh session in the block's `~` form (the owner saw it). Context7 installed,
+signed out; `tools/lookups.mjs` is new, for the owner's decision on its account.
 
 **In flight:** nothing; no file half-edited. All nine in sync and pushed.
 
@@ -52,8 +54,9 @@ outside the house left alone. On the newer device the worktree
 (git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
 behind the WinGet one on `PATH`.
 
-**Exact next step:** whichever device comes next does its paragraph at the top of § Now. Then the
-kit: build batch (2), Downloads, from its worked-out concept (§ Next, *The kit session*).
+**Exact next step (the owner continues on the older device):** its paragraph at the top of § Now:
+the device check, then the Context7 figures for the owner. Then the kit: build batch (2),
+Downloads, from its worked-out concept (§ Next, *The kit session*).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
