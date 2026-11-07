@@ -12,11 +12,14 @@ and the check was only ever run on the newer device. What fails is set up as `RE
 device*, says, and the owner has said anything needed may be installed; a value that differs from
 the block is asked of the owner. The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
-word. Also count the calls to Context7's tools in that device's transcripts (`grep -rhoE
-'"name":"mcp__[a-zA-Z0-9_]*context7[a-zA-Z0-9_]*"' --include='*.jsonl' ~/.claude/projects | sort |
-uniq -c`) and give the owner the figure: the newer device's say nothing, the plugin being new
-there, and the owner makes an account for it only if it is really used. Few or none: the session
-proposes taking it out of the block. Then this paragraph leaves § Now.
+word. Also, for Context7: signed out, it offers a session only `authenticate` and
+`complete_authentication` (seen on the newer device), so no lookup can happen and a count of zero
+proves nothing. See in `/mcp` whether that device is signed in, and count the tool calls in its
+transcripts (`grep -rhoE '"name":"mcp__[a-zA-Z0-9_]*context7[a-zA-Z0-9_]*"' --include='*.jsonl'
+~/.claude/projects | sort | uniq -c`), the two sign-in tools apart. Give the owner both: the owner
+makes an account only if lookups were really made. Never signed in, or few lookups: the session
+proposes taking it out of the block, the work having gone on without it. Then this paragraph
+leaves § Now.
 
 **The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
 configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
