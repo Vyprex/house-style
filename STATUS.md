@@ -53,7 +53,8 @@ kit (f66cfcf): full ink over a row's grey figures and over `.hk-secondary`'s gre
 kept; `INTERFACE.md` first, the catalogue's Type, a check in `list-options` seen to fail at
 rgb(168), two faults new and one moved, all caught. **On `house-kit`:** the kit copied in
 (14f0a37), the live chapter's words `hk-secondary hk-figures dl-words hk-ink` (e32287b), read in
-the built app at 1400: rgb(242), 13 px, x 490; the *Waiting* lines rgb(168) at 358 as before.
+the built app at 1400 by `node kit/measure/house-kit-queue-words.mjs ../Manhwara-house-kit`:
+rgb(242), 13 px, x 490; the *Waiting* lines rgb(168) at 358 as before.
 Step 9 of the plan: the fault tool's method under *Open* in `LESSONS.md`, *To run* brought to 66
 faults. Still open from the twelfth session: at 1100 (a 450 stage) the sub-rows' *Not read*
 wraps to two lines, their grid taking no part in the narrowing (older than e239a81; for batch
