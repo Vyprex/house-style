@@ -414,7 +414,7 @@ const groupAt = `JSON.stringify((() => { const tools = document.querySelector('#
     const parts = [menu.querySelector('.hk-sort-sign'), value, menu.querySelector(':scope > svg')].map(e => Math.round(r(e).left));
     return { end: r(tools).right - r(g).right, start: r(g).left - r(tools).left, line: Math.round((r(g).top + r(g).bottom) / 2 - (r(first).top + r(first).bottom) / 2),
         inOrder: parts[0] < parts[1] && parts[1] < parts[2], buttonEnd: r(g).right - r(menu).right, buttonStart: r(menu).left - r(g).left,
-        group: r(g).width, room: room ? r(room).width : 0, button: r(menu).width,
+        group: r(g).width, room: room ? r(room).width : 0, button: r(menu).width, under: room ? Math.round(r(room).top - r(menu).top) : null,
         unseen: room ? [getComputedStyle(room).visibility, room.getAttribute('aria-hidden'), room.inert, room.hasAttribute('data-menu')].join() : '' }; })())`;
 const sortTo = v => p.js(`(() => { document.getElementById('list-sort').value = '${v}'; })()`);
 const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => sortTo('title')).then(() => wait(100)).then(() => p.js(groupAt))));
@@ -422,18 +422,23 @@ const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => sortTo('ti
 const atEnd = a => a.end < 0.5 && a.inOrder && Math.abs(a.buttonEnd) < 0.5;
 ok(atEnd(at1400) && Math.abs(at1400.line) < 0.5 && atEnd(at1100) && at1100.line > 30,
     `sort group: at the end of its line at 1400 and on the second line at 1100, the button against its end; the arrow, the name, ⌄, nothing mirrored (${JSON.stringify({ at1400, at1100 })})`);
-ok(at1400.unseen === 'hidden,true,true,false' && Math.abs(at1400.group - at1400.room) < 0.5 && at1400.button < at1400.room - 1,
-    `sort group: its room a copy of the button at the longest name, unseen, out of reach, opening nothing; Title's button narrower than it (${JSON.stringify(at1400)})`);
+ok(at1400.unseen === 'hidden,true,true,false' && Math.abs(at1400.group - at1400.room) < 0.5 && at1400.button < at1400.room - 1 && at1400.under === 0,
+    `sort group: its room a copy of the button at the longest name, under it on its line, unseen, out of reach, opening nothing; Title's button narrower than it (${JSON.stringify(at1400)})`);
 // Stillness: every sort chosen, the group keeps its width and the button its end; the menu opens
-// from the group's end, so it stays put as the name changes.
+// from the group's end, so it stays put as the name changes. The list is 1400 in a window 600
+// wider (an app's panel beside it): in a list as wide as the window, a menu opening from the
+// button's start would have no room to the right and end on the group's end all the same.
 const menuEnd = async () => { await p.click(sortButtonSel); await wait(250); const x = await p.js(`(() => { const m = document.getElementById('list-sort').getBoundingClientRect(), g = document.querySelector('#stage .hk-sort-group').getBoundingClientRect(); return [Math.round(m.right - g.right), document.getElementById('list-sort').matches(':popover-open')]; })()`); await p.click(sortButtonSel); await wait(200); return x; };
 await onStage(searchPage, 1400);
+await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await wait(200);
 const still = [];
 for (const v of ['title', 'chapter', 'status', 'updated']) { await sortTo(v); await wait(100); const a = JSON.parse(await p.js(groupAt)); still.push([v, Math.round(a.group * 10) / 10, Math.round(a.buttonEnd * 10) / 10, ...(await menuEnd())]); }
 ok(new Set(still.map(s => s[1])).size === 1 && still.every(s => Math.abs(s[2]) < 0.5 && s[3] === 0 && s[4]),
     `sort group: whichever sort is chosen, one width, the button at its end, the menu's end on the group's end (${JSON.stringify(still)})`);
 // Where an app stands the group first on its line, before the search field: against the line's
-// start, the button against the group's start, its menu opening from there.
+// start, the button against the group's start, its menu opening from there. The window's 600 to
+// spare now on the list's left, so a menu opening from the group's end would have room there.
+await p.js(`(() => { const s = document.getElementById('stage'); s.style.marginRight = '0'; s.style.marginLeft = '600px'; })()`); await wait(200);
 await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); document.getElementById('list-sort').value = 'title'; })()`); await wait(100);
 const started = JSON.parse(await p.js(groupAt.replace('first = tools.firstElementChild', 'first = tools.querySelector(".hk-search")')));
 await p.click(sortButtonSel); await wait(250);

@@ -583,17 +583,23 @@ ok(cardHead.names === 'title' && cardHead.menu && Math.abs(cardHead.end) < 0.5 &
 await p.js(`window.sortSaid = []; document.getElementById('lib-sort').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
 const openSort = async () => { await p.click('#lib .hk-sort-menu'); await settle(); };
 const sortTo = async v => { await openSort(); await p.click(`#lib-sort button[data-value="${v}"]`); await settle(); };
-const orderTo = async o => { await openSort(); await p.click(`#lib-sort button[data-order="${o}"]`); await settle(); };
+// An order not drawn is closed on and left for the checks to find, not thrown on.
+const orderTo = async o => { await openSort(); const item = `#lib-sort button[data-order="${o}"]`; if (await p.js(`Boolean(document.querySelector('${item}'))`)) await p.click(item); else await openSort(); await settle(); };
 const menuState = () => p.js(`(() => { const m = document.querySelector('#lib .hk-sort-menu'), menu = document.getElementById('lib-sort');
     return { says: m.querySelector('[data-menu-value]')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign, label: m.getAttribute('aria-label'),
+        end: (() => { const h = m.parentElement, at = () => Math.round((h.getBoundingClientRect().right - 8 - m.getBoundingClientRect().right) * 10) / 10;
+            // The fixture's last track is auto, as wide as the button; an app's may be wider, where
+            // the button still stands against the row's end, as wide as its words (not stretched).
+            const own = at(), w = m.getBoundingClientRect().width; h.style.gridTemplateColumns = '20px minmax(0, 1fr) 160px';
+            const wide = at(), stretched = m.getBoundingClientRect().width - w; h.style.gridTemplateColumns = ''; return Math.max(Math.abs(own), Math.abs(wide), Math.abs(stretched)); })(),
         title: document.querySelector('#lib hk-sort[value="title"]').getAttribute('aria-sort'), current: menu.querySelector('[data-value][aria-checked="true"]')?.dataset.value,
         orders: [...menu.querySelectorAll('.hk-sort-orders > button')].map(b => b.textContent + (b.getAttribute('aria-checked') === 'true' ? '*' : '') + (b.getAttribute('aria-disabled') === 'true' ? '-' : '')).join('|'),
         last: menu.lastElementChild.matches('.hk-sort-orders') && menu.lastElementChild.previousElementSibling.matches('hr') }; })()`);
 const cardTitles = () => p.js(`document.getElementById('lib').rows().map(r => r.querySelector('.hk-row-text > span').textContent)`);
 await sortTo('title');
 const byTitle = await cardTitles(), m1 = await menuState();
-ok(JSON.stringify(byTitle) === JSON.stringify([...byTitle].sort((a, b) => a.localeCompare(b))) && m1.says === 'Title' && m1.sign === 'lowest-first' && m1.title === 'ascending' && m1.current === 'title',
-    `sort menu: a pick sorts by it in its own order, the button names it with the order's arrow, the column name agrees (${JSON.stringify(m1)})`);
+ok(JSON.stringify(byTitle) === JSON.stringify([...byTitle].sort((a, b) => a.localeCompare(b))) && m1.says === 'Title' && m1.sign === 'lowest-first' && m1.title === 'ascending' && m1.current === 'title' && Math.abs(m1.end) < 0.5,
+    `sort menu: a pick sorts by it in its own order, the button names it with the order's arrow, still against the head row's end and as wide as its words, a wider track or not, the column name agrees (${JSON.stringify(m1)})`);
 ok(m1.orders === 'A to Z*|Z to A' && m1.last, `sort menu: under a hairline, last, the chosen sort's two orders, its own first, the current one shaded (${JSON.stringify(m1)})`);
 await sortTo('title');
 const m2 = await menuState();
