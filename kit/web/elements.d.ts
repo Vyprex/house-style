@@ -47,8 +47,11 @@ export interface HkPopoverElement extends HTMLElement { close(reason?: string): 
  * a filter's facets (facets; values the picked, says change with them as its value).
  */
 export interface HkMenuElement extends HkPopoverElement { value: string; order: Order; readonly facets: 'one' | 'several' | null; values: string[] }
-/** A filter's chip opening its menu of facets (menu its id): its name, or once set its value, with its own ×. */
-export interface HkFilterElement extends HTMLElement { readonly menu: HkMenuElement | null }
+/**
+ * A filter's chip opening its menu of facets (menu its id): its name, or once set its value, with its own ×.
+ * Its menu an hk-popover holding the rarer filters' chips, it is More: a badge counting those set.
+ */
+export interface HkFilterElement extends HTMLElement { readonly menu: HkMenuElement | null; readonly panel: HkPopoverElement | null }
 /** The direction button, a list's one order where there is nothing else to sort by (order; says sort with { order }); with several sorts the sort menu holds the orders. */
 export interface HkSortDirectionElement extends HTMLElement { order: Order }
 /** The list whose rows can be picked: value the keys picked (data-pick, as strings), in the rows' order. Says change. */

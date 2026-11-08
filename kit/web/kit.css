@@ -459,8 +459,15 @@ hk-filter[set] > .hk-chip > .hk-icon { visibility: hidden; }
 .hk-filter-clear:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 .hk-filter-clear[hidden] { display: none; }
 .hk-filter-clear > .hk-icon { width: 13px; height: 13px; }
+/* More (an hk-filter opening a panel): the filter icon at the words' inset, the words, a badge
+   counting the filters set in the panel, the ⌄ at the end; one width with the others, so the badge
+   coming moves nothing. Its panel holds those filters' chips, two to a line, at the same width. */
+hk-filter[panel] > .hk-chip { justify-content: flex-start; }
+hk-filter[panel] > .hk-chip > .hk-icon:first-child { width: 16px; height: 16px; }
+hk-filter[panel] > .hk-chip > .hk-icon:last-child { margin-left: auto; }
+.hk-filter-panel:popover-open { display: grid; grid-template-columns: repeat(2, var(--hk-filter-width, auto)); gap: var(--space-2); }
 /* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start. */
-.hk-list-tools > hk-chips.hk-filter-width > .hk-chip, .hk-list-tools > hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: flex-start; }
+:is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }
 /* Clear filters, a quiet button, at the chips' height on their line. */
 .hk-list-tools > .hk-button.quiet { height: 32px; }
 /* The button that opens a menu: the value, then the opens-here sign; a chip's and the sort
@@ -525,6 +532,13 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-count { font-size: var(--type-heading); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .hk-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .hk-list-tools > .hk-search { flex: 0 1 300px; }
+/* The search field first, filling the line the filters leave (.hk-fill), down to 240 before they
+   wrap. A second line of tools (Clear filters and the sort under them) 8 below, as a wrapped line. */
+.hk-list-tools > .hk-search.hk-fill { flex: 1 1 240px; }
+.hk-list-tools + .hk-list-tools { margin-top: calc(var(--space-2) - var(--space-3)); }
+/* The view switch, with the heading's line its own, at that line's end, on its middle. */
+.hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end) > .hk-list-title { grid-area: 1 / 1; }
+.hk-list-top:not(.hk-one-line) > .hk-segmented.hk-end { grid-area: 1 / 1; justify-self: end; align-self: center; }
 /* Or all on one line, the heading first and its filters beside it (Manhwara's library). */
 .hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 /* The heading's box trimmed to its capitals, so the line's middle is its capitals' middle. */
@@ -724,6 +738,8 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 }
 .hk-sub-rows .hk-row:first-child { border-top: 0; }
 .hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }
+/* A sub-row's words stay on one line, cut with "…" where its column is narrower than they are. */
+.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
    on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
@@ -752,6 +768,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     min-height: 116px; padding: var(--space-3) 18px var(--space-3) var(--space-4);
     transition: border-color var(--motion-quick), opacity var(--motion);
 }
+/* A list that does not pick has no tick box: the picture first, at the card's inset. */
+.hk-card-list > .hk-card:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; }
 .hk-card-list > .hk-card:has(.hk-check[aria-checked="true"]) { border-color: var(--accent); }
 .hk-card .hk-row-main { gap: 18px; padding-block: 0; }
 .hk-card .hk-picture { width: 64px; height: 90px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); }
@@ -809,7 +827,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     text-align: center; font-variant-numeric: tabular-nums;
 }
 .hk-cover .hk-badge { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
-.hk-button .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
+.hk-badge[hidden] { display: none; }
+:is(.hk-button, .hk-chip) .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
 .hk-badge.seen { background: var(--hairline); color: var(--text-faint); }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's arrow,
@@ -835,15 +854,15 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    hidden copy of the button (.hk-sort-room, layers.js), so the line wraps on that; the button as
    wide as its words against the line's end, and its menu opens from the group's end. Where the
    group starts a line (.hk-start), against the line's start. Beside chips, the menu's button is
-   outlined as they are and at their height. */
+   outlined as they are and at their height, on their line or on the tools' second line under them. */
 .hk-sort-group { display: inline-grid; justify-items: end; align-items: center; margin-left: auto; }
 .hk-sort-group > * { grid-area: 1 / 1; }
 .hk-sort-group > .hk-sort-room { visibility: hidden; }
 .hk-sort-group.hk-start { justify-items: start; margin-left: 0; margin-right: auto; }
-.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu {
+:is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu {
     gap: var(--space-2); border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3);
 }
-.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }
+:is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }
 hk-sort-direction { display: inline-flex; flex: none; }
 /* The menu's orders, under its hairline: items as the sorts are. */
 .hk-sort-orders { display: flex; flex-direction: column; }

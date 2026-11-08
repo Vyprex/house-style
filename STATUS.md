@@ -41,32 +41,36 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
-**Search, second pass — the owner's word (twentieth session, 2026-11-08),** after looking at the
-branch beside Atsumaru (atsu.moe/explore: a line of fields filling the width, 212 × 38, a sliders
-button opening the rarer filters, a muted *Clear filters*, its sort a plain select): the parts
-are mostly fine, the layout is not; done now, before batch (4), concept agreed, nothing built.
-- **First line, filling the width:** the search field first, holding the typed words, editable
-  in place (the results refine; the last ones faint while it runs). Then Genres, Type, Status at
-  one width; *More* (sliders icon) at the end, a panel holding Creator, Length, Added and *Hide
-  bookmarked*, showing how many of them are set. A set filter as now: its value in the button, ×
-  clearing it. No line of applied filters (things would move; most filters take one answer).
-- **Second line:** *Clear filters* (a quiet button, rule 7), its room kept; the sort at the end.
-- **Title:** *Search* and the count (the field holds the words, so no *“the”*).
-- **Results:** the library's view switch, banners (today's facts) and covers; the tall rows go.
-- Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
-  taking no part in the narrowing (older than e239a81).
-- **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
-**The sort and the floors: built, run and merged** (`sort-orders`, 3c15673 to 6291589, merged
-in e64d168; the messages say what changed). The 35 new faults each seen caught; six had ended
-wrong, five of them blind checks (a stage as wide as the window leaves a menu no room to open
-wrong; 6291589 says how each was fixed). Floors on every surface, the menu's hover (7%) and a
-set chip's tint (12%, its hover a ring) on the owner's word each time; no table figure moved.
-**Manhwara's `house-kit` has the new kit** (35e8dba, at 6291589): the search's sort group the
-menu's button alone, the library's sort menu its orders' words (*Most recent*, *Longest ago*…);
-run headless, no error, align and tokens 0. At 1400 the search's sort group, holding the room of
-*Popular of all time*, takes a line of its own: the second pass's layout settles it.
-**Exact next step:** the search's second pass, above, in the kit first (`kit/web/`, its fixture
-and suites), then on `house-kit`; a fresh session, it being a new subject.
+**Search, second pass — built in the kit (twenty-first session, 2026-11-08), the branch next.**
+What: options `search=fill` (`.hk-search.hk-fill` first, filling; Clear filters and the sort in
+a second `.hk-list-tools` 8 below) and `more` (an `hk-filter` naming an
+`hk-popover.hk-filter-panel`: the filter icon, a badge counting the chips set in the panel, a
+MutationObserver following them; the panel opens end-aligned; menus open over it by the layer
+stack); the view switch at the heading line's end without `one-line` (its views the app's: no
+rows button where the list starts as cards); the rows faint 400 ms while typed words run (the
+recipe, `loading=faint`); `INTERFACE.md` *Sort* and *The tools' lines* rewritten (the *Sort*
+lines still described the direction button, a hole 18150b9 left). Found and fixed: banners in a
+list that does not pick lost their titles (the card's grid kept a 20 tick column). The sample is
+`list-options`' `second`: `kind=cards&views=on&search=fill&filters=facets&more=on&sort=menu-tools
+&picks=off&head=none&count=on&loading=faint`. Suites: list-options (with section 4), list,
+layers, controls, theme, catalogue pass; **configurator not run**. Faults: 195 plant; the 15 new
+and 2 re-aimed run: 16 caught, **`sub-row words wrap` missed** — the check is blind: in
+`sub-rows=on&picks=off` at 450 nothing wraps even without the fix (`.hk-sub-rows .hk-row > *`
+nowrap, kept). **For the owner, unasked yet:** (1) the sliders icon: the table gives *filter*
+`list-filter` and one meaning has one icon, so More draws `list-filter` — should *filter* become
+`sliders-horizontal` everywhere? (2) the field 40 beside 32 chips on one line, the very mismatch
+that made the sort outlined — the field at 32 there? (3) the large kind kept in the kit, unused
+by the sample now — remove it? The concept, agreed after Atsumaru's explore page, is in
+`INTERFACE.md` (*The tools' lines*) and 84fc12a; the owner saw the sub-rows' *Not read* wrap at
+1100 (a 450 stage). `reviews/search-sort-2026-11-08/` is old. **Manhwara's `house-kit`** has
+the kit at 6291589 (35e8dba), the sort merged in e64d168.
+**Exact next step:** make the sub-row check see the wrap (try Downloads' options, `bar=progress
+&gap=24&sub-rows=on&picks=off`, at 450 and 1100 with the fix removed), rerun `node
+kit/web/test/faults.mjs 'sub-row words wrap'`, run `configurator.test.mjs`, then the three
+questions above to the owner with pictures (`kit.html#list?` the sample's options); then the
+search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
+More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
+place of `LargeResult`), after `kit/copy-kit.sh`.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

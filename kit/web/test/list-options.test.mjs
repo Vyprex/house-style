@@ -498,4 +498,76 @@ ok(nothingSet.greyed === 'true' && nothingSet.tip === 'No filter is on' && typeS
     `facets: Clear filters greyed while nothing is set, saying so; a facet set, it clears it (${JSON.stringify({ nothingSet, typeSet, cleared })})`);
 ok(nothingSet.novel[0] === 'true' && nothingSet.novel[1] && nothingSet.novel[2] === '0', `facets: a count of 0 greyed, saying why (${JSON.stringify(nothingSet.novel)})`);
 
+// 4. The search's second pass (the owner's word, 2026-11-08): the field first, filling the line the
+// filters leave; More last, at their width, opening a panel of the rarer filters; Clear filters and
+// the sort on a second line 8 below; the view switch at the end of the heading's line; banners and
+// covers, the rows faint while the typed words run.
+const second = 'kind=cards&views=on&search=fill&filters=facets&more=on&sort=menu-tools&picks=off&head=none&count=on&loading=faint';
+const linesOf = `JSON.stringify((() => { const r = e => e.getBoundingClientRect(), [one, two] = [...document.querySelectorAll('#stage .hk-list-tools')], field = one.querySelector('.hk-search.hk-fill');
+    const chips = [...one.querySelectorAll(':scope > hk-filter')], more = one.querySelector('hk-filter[menu="f-more"]'), middle = e => (r(e).top + r(e).bottom) / 2;
+    const title = document.querySelector('#stage .hk-list-title'), views = document.querySelector('#stage .hk-segmented.hk-icons'), sortMenu = two?.querySelector('.hk-sort-group > .hk-sort-menu:not(.hk-sort-room)');
+    return { first: one.firstElementChild === field, last: one.lastElementChild === more, fieldToChip: r(chips[0]).left - r(field).right, moreEnd: r(one).right - r(more).right, field: r(field).width,
+        widths: chips.map(c => r(c).width), oneLine: new Set([field, ...chips].map(e => Math.round(middle(e)))).size, apart: r(two).top - r(one).bottom,
+        clearStart: r(two.querySelector('[data-clear-filters]')).left - r(two).left, sortEnd: r(two).right - r(two.querySelector('.hk-sort-group')).right,
+        sortLook: [getComputedStyle(sortMenu).borderTopWidth, r(sortMenu).height === r(chips[0]).height],
+        switchEnd: r(title).right - r(views).right, switchMiddle: Math.abs(middle(views) - middle(title)), views: [...views.querySelectorAll('button')].map(b => b.dataset.value).join() }; })())`;
+const lines = {};
+for (const w of [1400, 1100]) { await onStage(second, w); lines[w] = JSON.parse(await p.js(linesOf)); }
+const linesGood = l => l.first && l.last && Math.abs(l.fieldToChip - 8) < 0.5 && Math.abs(l.moreEnd) < 0.5 && l.widths.every(x => Math.abs(x - 148) < 0.5) && l.oneLine === 1 && l.field >= 240;
+ok(linesGood(lines[1400]) && linesGood(lines[1100]) && Math.abs(lines[1400].field - lines[1100].field - 300) < 0.5,
+    `second pass: the field first, filling what the filters leave (8 before them), Genres, Type, Status and More one width, More at the line's end, one line at 1400 and 1100 (${JSON.stringify(lines)})`);
+ok([1400, 1100].every(w => Math.abs(lines[w].apart - 8) < 0.5 && Math.abs(lines[w].clearStart) < 0.5 && Math.abs(lines[w].sortEnd) < 0.5 && lines[w].sortLook.join() === '1px,true'),
+    `second pass: Clear filters and the sort a line of their own 8 below, at its start and its end, the sort outlined at the chips' height (${JSON.stringify(lines)})`);
+ok([1400, 1100].every(w => Math.abs(lines[w].switchEnd) < 0.5 && lines[w].switchMiddle < 1 && lines[w].views === 'cards,covers'),
+    `second pass: the view switch at the end of the heading's line, on its middle, banners and covers (${JSON.stringify(lines)})`);
+// Banners with nothing to pick: the picture at the card's start, the title its room.
+const banner = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.querySelector('#stage .hk-card'), pic = c.querySelector('.hk-picture').getBoundingClientRect(), t = c.querySelector('.hk-row-text > :first-child').getBoundingClientRect();
+    return { inset: pic.left - c.getBoundingClientRect().left, title: t.width }; })())`));
+ok(Math.abs(banner.inset - 17) < 0.5 && banner.title > 100, `second pass: a banner with no tick box, its picture at the card's inset and its title whole (${JSON.stringify(banner)})`);
+
+// More: its panel opens with its end on More's, its chips at their width two to a line; a filter's
+// menu opens over the panel, a press in the panel closes the menu alone; the badge counts what is
+// set there, by a press or by the app, and its coming moves nothing in More.
+const moreChip = '#stage hk-filter[menu="f-more"] .hk-chip';
+const moreState = `JSON.stringify((() => { const r = e => e.getBoundingClientRect(), m = document.querySelector('${moreChip}'), b = m.querySelector('.hk-badge'), panel = document.getElementById('f-more');
+    const chips = [...panel.querySelectorAll(':scope > hk-filter, :scope > hk-chips > button')].map(e => [Math.round(r(e).left - r(panel).left), Math.round(r(e).top - r(panel).top), Math.round(r(e).width)]);
+    return { open: panel.matches(':popover-open'), creator: document.getElementById('f-creator').matches(':popover-open'), end: Math.round(r(panel).right - r(m).right), chips,
+        badge: b.hidden ? '' : b.textContent, tip: m.dataset.tip ?? '', set: m.parentElement.hasAttribute('set'), words: Math.round(r(m.querySelector('.hk-filter-text')).left), sign: Math.round(r(m.querySelector(':scope > svg:last-child')).left) }; })())`;
+// The list 1400 in a window 600 wider, so a panel opening from More's start would have room to.
+await onStage(second, 1400);
+await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await wait(200);
+await p.click(moreChip); await wait(300);
+const panelOpen = JSON.parse(await p.js(moreState));
+ok(panelOpen.open && panelOpen.end === 0 && panelOpen.chips.length === 2 && panelOpen.chips.every(c => c[2] === 148) && panelOpen.chips[0][1] === panelOpen.chips[1][1] && panelOpen.chips[1][0] - panelOpen.chips[0][0] === 156,
+    `More: its panel ends on its end, the rarer filters' chips at 148, two to a line 8 apart (${JSON.stringify(panelOpen)})`);
+await p.click('#f-more hk-filter[menu="f-creator"] .hk-chip'); await wait(300);
+const overPanel = JSON.parse(await p.js(moreState));
+await p.clickAt(...JSON.parse(await p.js(`JSON.stringify((b => [b.left + 6, b.bottom - 6])(document.getElementById('f-more').getBoundingClientRect()))`))); await wait(300);
+const pressedInPanel = JSON.parse(await p.js(moreState));
+ok(overPanel.open && overPanel.creator && pressedInPanel.open && !pressedInPanel.creator,
+    `More: a filter's menu opens over the panel, and a press in the panel closes the menu alone (${JSON.stringify({ overPanel, pressedInPanel })})`);
+await p.click('#f-more hk-chips > button'); await wait(300);
+const pressed = JSON.parse(await p.js(moreState));
+await p.js(`(() => { const c = document.getElementById('f-creator'); c.values = ['Blue Lantern']; c.dispatchEvent(new CustomEvent('change', { detail: { value: c.values } })); })()`); await wait(300);
+const byApp = JSON.parse(await p.js(moreState));
+ok(panelOpen.badge === '' && !panelOpen.tip && pressed.badge === '1' && pressed.tip === 'New chapters' && byApp.badge === '2' && byApp.tip === 'Creator: Blue Lantern · New chapters' && !byApp.set,
+    `More: a badge counting the filters set in its panel, pressed or set by the app, their values its tooltip, More itself never set (${JSON.stringify({ panelOpen, pressed, byApp })})`);
+ok(byApp.words === panelOpen.words && byApp.sign === panelOpen.sign, `More: the badge coming moves neither its words nor its ⌄ (${JSON.stringify({ panelOpen, byApp })})`);
+
+// The rows faint while the typed words run, then the answer: the rows refined, faint no longer.
+await onStage(second, 1400);
+const busy = `JSON.stringify([document.querySelector('#stage [data-rows]').getAttribute('aria-busy'), document.querySelector('#stage .hk-list-count').textContent])`;
+await p.js(`(() => { const i = document.querySelector('#stage .hk-search.hk-fill input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(100);
+const running = JSON.parse(await p.js(busy));
+await wait(600);
+const answered = JSON.parse(await p.js(busy));
+ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Number(answered[1]) < 24,
+    `second pass: the rows faint while the typed words run, then refined (${JSON.stringify({ running, answered })})`);
+
+// Folded in: at 1100 (a stage of 450) a sub-row's words stay on one line.
+await onStage('sub-rows=on&picks=off', 450);
+await p.click('#stage .hk-row-toggle'); await wait(300);
+const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight)])))`));
+ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)), `sub-rows: each word on one line in a stage of 450 (${JSON.stringify(subLines)})`);
+
 await finish();

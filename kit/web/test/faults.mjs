@@ -187,7 +187,7 @@ const faults = [
     { name: 'menu from the button', file: lay, text: "if (group) return { anchor: group, align: group.classList.contains('hk-start') ? 'start' : 'end' };", with: '', suite: lo, check: 'sort group: whichever sort' },
     { name: 'end alignment ignored', file: lay, text: "if (align === 'end') x = a.right - w >= edge ? a.right - w : a.left;", with: 'if (false) x = 0;', suite: lo, check: 'sort group: whichever sort' },
     { name: 'start opens from the end', file: lay, text: "group.classList.contains('hk-start') ? 'start' : 'end'", with: "'end'", suite: lo, check: 'sort group: .hk-start' },
-    { name: 'outlined alone too', file: css, text: '.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu {', with: '.hk-sort-group > .hk-sort-menu {', suite: lo, check: 'sort group: the menu\'s button outlined' },
+    { name: 'outlined alone too', file: css, text: ':is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu {', with: '.hk-sort-group > .hk-sort-menu {', suite: lo, check: 'sort group: the menu\'s button outlined' },
     // The sort menu's orders: one order shown alone and greyed; the direction button alone.
     { name: 'one order turns', file: lay, text: 'if (names.length === 1) return [[own, names[0]]];', with: '', suite: lo, check: 'sort menu: a sort with one order' },
     { name: 'direction tooltip bare', file: lay, text: "this.button.setAttribute('aria-label', now && other ? `${now}: press for ${lowerFirst(other)}` : 'Sort direction');", with: "this.button.setAttribute('aria-label', 'Sort direction');", suite: lo, check: 'direction button alone' },
@@ -196,7 +196,7 @@ const faults = [
     { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'result link' },
     // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was.
     { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child {', with: '[aria-haspopup] > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
-    { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: flex-start; }', with: 'hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },
+    { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }', with: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },
     { name: 'cross off its place', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: lo, check: "chips: a set chip's ×" },
     { name: 'cross off, the menus', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: 'layers', check: "filter chip: its × centred" },
     // The sort menu in the list: a sort in its own order, the current one picked again staying, an
@@ -247,6 +247,22 @@ const faults = [
     { name: 'own width follows', file: lay, text: "if (fit.getAttribute('values') !== widest) fit.setAttribute('values', widest);", with: '', suite: 'layers', check: 'own value: its words one width' },
     { name: 'own picked while moved', file: lay, text: 'const has = own ? was.some(ownValue) : was.includes(v), rest = was.filter(x => (own ? !ownValue(x) : x !== v));', with: 'const has = was.includes(v), rest = was.filter(x => x !== v);', suite: 'layers', check: 'own value: picked while moved off' },
     { name: 'clear never greyed', file: recipe, text: "c.setAttribute('aria-disabled', String(nothing));", with: "c.setAttribute('aria-disabled', 'false');", suite: lo, check: 'facets: Clear filters greyed' },
+    // The search's second pass: the tools' two lines, the view switch, banners, More and its panel.
+    { name: 'field not filling', file: css, text: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 240px; }', with: '', suite: lo, check: 'second pass: the field first' },
+    { name: 'second line 12 below', file: css, text: '.hk-list-tools + .hk-list-tools { margin-top: calc(var(--space-2) - var(--space-3)); }', with: '', suite: lo, check: 'second pass: Clear filters and the sort' },
+    { name: 'second line sort plain', file: css, text: ':is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu {', with: '.hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu {', suite: lo, check: 'second pass: Clear filters and the sort' },
+    { name: 'switch on a line of its own', file: css, text: '.hk-list-top:not(.hk-one-line) > .hk-segmented.hk-end { grid-area: 1 / 1; justify-self: end; align-self: center; }', with: '', suite: lo, check: 'second pass: the view switch' },
+    { name: 'switch offers rows', file: recipe, text: "${isRows(o.kind) ? '<button data-value=\"rows\"", with: "${true ? '<button data-value=\"rows\"", suite: lo, check: 'second pass: the view switch' },
+    { name: 'banner keeps the tick column', file: css, text: '.hk-card-list > .hk-card:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; }', with: '', suite: lo, check: 'second pass: a banner' },
+    { name: 'panel from More\'s start', file: lay, text: "if (opener.matches('hk-filter[panel] > .hk-chip')) return { anchor: opener, align: 'end' };", with: '', suite: lo, check: 'More: its panel ends' },
+    { name: 'panel one chip a line', file: css, text: '.hk-filter-panel:popover-open { display: grid; grid-template-columns: repeat(2, var(--hk-filter-width, auto));', with: '.hk-filter-panel:popover-open { display: grid; grid-template-columns: repeat(1, var(--hk-filter-width, auto));', suite: lo, check: 'More: its panel ends' },
+    { name: 'lone chip narrow in the panel', file: css, text: ':is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width', with: '.hk-list-tools > hk-chips.hk-filter-width', suite: lo, check: 'More: its panel ends' },
+    { name: 'badge not following', file: lay, text: "this.watcher.observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ['set', 'aria-pressed'] });", with: '', suite: lo, check: 'More: a badge counting' },
+    { name: 'badge counts menus alone', file: lay, text: "panel.querySelectorAll('hk-filter[set] > .hk-chip, hk-chips > [aria-pressed=\"true\"]')", with: "panel.querySelectorAll('hk-filter[set] > .hk-chip')", suite: lo, check: 'More: a badge counting' },
+    { name: 'More set itself', file: lay, text: "this.removeAttribute('set');", with: "this.toggleAttribute('set', set.length > 0);", suite: lo, check: 'More: a badge counting' },
+    { name: 'badge moves the sign', file: css, text: 'hk-filter[panel] > .hk-chip > .hk-icon:last-child { margin-left: auto; }', with: '', suite: lo, check: 'More: the badge coming moves' },
+    { name: 'never faint while typing', file: recipe, text: "if (o.loading !== 'faint') return show();", with: 'return show();', suite: lo, check: 'second pass: the rows faint' },
+    { name: 'sub-row words wrap', file: css, text: '.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', with: '', suite: lo, check: 'sub-rows: each word on one line' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */

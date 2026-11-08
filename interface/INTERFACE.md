@@ -313,11 +313,17 @@ the kit and shown on `kit.html` before a project uses it:
   cut would not read). A list whose rows open keeps its last column 24 from its end, the room
   its sub-rows' box keeps for its bar, so both end at one line.
   *Sort:* by the column
-  names, by a menu with a direction button, or by the direction button alone; the group at the
-  end of its line, on whichever line the tools wrap to, and mirrored there: the direction button
-  first, then the menu's button with its sign before its words and the words against the line's
-  end (at a line's start the words first, the signs after them); beside chips, the menu's button
-  outlined as they are and at their height. *Filters:* chips, or chips each opening a menu of facets — the
+  names, by a menu holding its orders (*Menus*), or by the direction button alone where there is
+  one sort; at the end of its line, on whichever line the tools wrap to, keeping the room of its
+  longest name, nothing mirrored; beside chips, the menu's button outlined as they are and at
+  their height. *The tools' lines* (the search's second pass, the owner's word, 2026-11-08): the
+  search field first, filling the line the filters leave, the typed words kept in it and the
+  results refining as they change; then the common filters, one width; then *More*, a chip at
+  that width with the filter icon, opening a panel of the rarer filters' chips (and a lone chip
+  such as *Hide bookmarked*), a badge on it counting those set. No line of the filters applied:
+  each set chip shows its value. Under them, a second line: *Clear filters* at its start, the
+  sort at its end. A view switch stands at the end of the heading's line.
+  *Filters:* chips, or chips each opening a menu of facets — the
   chip naming its filter, or once set its value, with its own ×, the chips of one width (a value
   cut short whole in its tooltip); a facet with a count at its end (a count of 0 greyed, saying
   why), several ticked in columns under a grey line, each with a ✓ in a room of its own and,
