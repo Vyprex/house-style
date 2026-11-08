@@ -62,16 +62,17 @@ behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 a
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
 **Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
-page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: points 2–10 (signs
-14, the lone chip's words left, the × at 8, a slider facet, `change` stopped in capture, a held
-control's buttons not items, setters, six facts into `use`) to build in the kit, checks seen to
-fail, then on the branch. The owner's look adds, in `INTERFACE.md`: the sort mirrored at a
-line's end (replaces point 3); grey links underlined faintly; a facet menu with no tick room in a
-pick-one menu; Genres keeps Manhwara's ✓ and accent words, as the kit has it (owner, 2026-11-08).
-Pictures (nineteenth): Manhwara's hover (rounded, 6 in, `--hairline-strong`), so `INTERFACE.md`
-says 12 at the sides (to the ✓'s room), 18 top and bottom where rows are (panel 6, facet padding
-0 6; Genres' head and foot measured anew, 7 and 11 were for boxes; the Creator field 12 round). The configurator's four steps built (eighteenth, its 8 faults caught). **Exact
-next step:** points 2 and 4–10 with these three, each check seen to fail.
+page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`. Built in the kit
+(twentieth, faults caught): points 2, 4, 5 (× at 9: centred on the ⌄, 20 from the end), 8, 9,
+10's setters, grey links (8ddc869, 48c90c6). **Exact next step,** each check seen to fail:
+point 7, the slider facet (planned: a facet button `data-own="{n}+ chapters"` before an
+`hk-slider`, its words and `data-value` following the slider, the menu saying `slide` for the
+count, a let-go picking it, the menu open; ↑↓ leave the slider; no value box or reset); 10's six
+facts into `use`; the sort mirrored at a line's end; a pick-one menu with no tick room, in the
+accent; insets 12 at the sides (to the ✓'s room), 18 top and bottom (panel 6, facet padding 0 6;
+Genres' head and foot measured anew), the Creator field 12 round; hover rounded, 6 in,
+`--hairline-strong`. Then the branch. `layers`' *the click that closed it pressed nothing
+beneath* fails under load (faults at three at once): run its faults `--at-once 1`.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
