@@ -51,28 +51,28 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
   one width; *More* (sliders icon) at the end, a panel holding Creator, Length, Added and *Hide
   bookmarked*, showing how many of them are set. A set filter as now: its value in the button, ×
   clearing it. No line of applied filters (things would move; most filters take one answer).
-- **Second line:** *Clear filters* in Atsumaru's look (quiet, muted, an icon), its room kept;
-  the sort at the end.
+- **Second line:** *Clear filters* (a quiet button, rule 7), its room kept; the sort at the end.
 - **Title:** *Search* and the count (the field holds the words, so no *“the”*).
 - **Results:** the library's view switch, banners (today's facts) and covers; the tall rows go.
-- **Links** (names, type, genres): too hard to tell from the words around them — accent at
-  rest, underlined under the pointer (recommended, not yet answered).
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
-- **The sort and its reverse button** looked loose to the owner, mirrored at the line's end with
-  the longest name's room (5ee18a8): "every design bad" (2026-11-08). Researched (twenty-first
-  session): no system mirrors a menu's ⌄; it trails in Primer, a native `<select>` (Atsumaru's),
-  Material, Apple; a button sizes to its words, only a framed field keeps its widest option's;
-  Windows Explorer and GitHub put the two orders in the sort's menu. The fault: `INTERFACE.md`'s
-  open-side rule (140, for words in a fixed room) meeting the longest-label rule (146).
-  **Recommended:** a control sized to its words, signs where platforms put them (an icon before,
-  ⌄ after, direction last); the line keeps the longest name's room, the sort flush at its end.
-  So `.hk-sort-group`/`.hk-start` drop the mirroring, the `hk-fit` moves to the group; facets,
-  segmented pills, cycle buttons keep the longest width. A–C redrawn so in
-  `reviews/search-sort-2026-11-08/index.html` (from disk); A recommended.
-**Exact next step:** the owner picks A, B or C under that rule, says yes or no to the rule
-(and to *Clear filters*' × moving before its words, which it brings), and answers the links;
-then `INTERFACE.md` lines 140 and 146 are rewritten and the kit follows.
+- **Links** and **the sort**: decided (the owner picked B and left the rest to the twenty-first
+  session), written in `INTERFACE.md` (menus 6, quiet button 7, links 9, signs, stillness,
+  contrast). No design system mirrors a menu's ⌄; Windows Explorer and GitHub put the orders in
+  the sort's menu. Holes closed: no ticks (rule 6); the current sort picked again stays; a
+  one-order sort's order greyed; an order is its arrow everywhere, column heads too; a quiet
+  button muted with its icon, so only links are accent; floors measured on surfaces (accent
+  links fell to 4.29 on a light theme's top one). `reviews/search-sort-2026-11-08/` is old.
+**Exact next step (a new session, the build):** (1) `icons.js`: Lucide `arrow-down-wide-narrow`
+and `arrow-up-narrow-wide` replace `sorted`/`sorted-reverse`, chosen by the order (aria-sort),
+in `hk-sort`, the menu's `.hk-sort-sign` and a lone `hk-sort-direction`; (2) `layers.js`: a
+sort menu draws its orders group (hr, `role=group`, from the item's `data-orders`, else
+Ascending|Descending), its button's aria-label the sort and order; `hk-sort-direction` only
+alone; (3) `kit.css`: `.hk-sort-group` unmirrored, its room a hidden copy at the longest name
+(the `hk-fit` out of the button), the menu anchored to the group's edge; `.hk-button.quiet`;
+`.hk-link.grey` goes; (4) `options.js` and `recipes/list.js`: `menu-direction` becomes the menu
+with orders; (5) `theme.js` floors on surfaces, `theme-table.json`; (6) suites, each fault
+planted, align; then Manhwara's house-kit branch, then the search's second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

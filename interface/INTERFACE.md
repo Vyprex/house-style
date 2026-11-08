@@ -59,8 +59,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
   the eight that were deleted or changed. There is no separate Custom slot: an own theme is a
   preset like the others.
 - **Contrast is enforced, not picked:** text 8:1, muted text, the accent and the status colours
-  4.5:1, faint text and outlines 3:1; a colour that falls short is moved toward white (black on a
-  light background). A background too near the middle grey for any text to reach 8:1 is itself
+  4.5:1, faint text and outlines 3:1, on every surface text stands on, the nearest to it in
+  lightness the measure (the background alone left a light theme's accent at 4.29 on its highest
+  surface, 2026-11-08); a colour that falls short is moved toward white (black on a light
+  background). A background too near the middle grey for any text to reach 8:1 is itself
   moved toward black (white, if it is light) until it can. No text colour is ever chosen by
   hand, so no theme can hide its own text.
 - **Status colours** for statuses only: **green** for done and well, **amber** for a fault or a
@@ -92,15 +94,19 @@ pills there — and every one of them is rebuilt once the owner sees it.
 5. **Chips** for any number of a set at once (several statuses, several genres); a chosen chip
    is marked in the accent.
 6. **A menu**, opened from a button showing the current value, for one of many, or for the
-   actions on one thing. Its current item is shaded, with no tick. In a sort menu, picking the
-   current sort again turns it round.
+   actions on one thing. Its current item is shaded, with no tick. A sort menu holds the sorts,
+   then, under a hairline, the two orders of the sort chosen, named for it (*Highest first*,
+   *Lowest first*), the current one shaded; a sort picked comes in its own order, the current
+   one picked again stays as it is; a sort with one order shows that one, greyed. Its button:
+   the order's arrow, the sort's name, ⌄ (the owner's pick, 2026-11-08).
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
-   a quiet button: its words in the accent, no ground, underlined under the pointer.
+   a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
+   it never looks like a link.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
-9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗. Among
-   grey words (a large result's names and genres) a link is grey with a faint underline always,
-   so it reads as a link before the pointer finds it, in the accent under the pointer.
+9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
+   underlined under the pointer. Among grey words too (a large result's names and genres): grey
+   with a faint underline was too hard to tell from the words around it (2026-11-08).
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
@@ -132,18 +138,29 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | more actions | `ellipsis-vertical` | leaves the app | `external-link` |
   | a list as rows (its view switch) | `list` | as wide cards | `image` |
   | as a grid of covers | `layout-grid` | | |
+  | a list's order, highest first | `arrow-down-wide-narrow` | lowest first | `arrow-up-narrow-wide` |
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.
-- ⌄ opens a menu or panel here; › opens another screen; ↗ leaves the app; ‹ › step through;
-  after a column's name, ⌄ the list sorted by it in the column's own order, ⌃ the other way.
-- A sign stands on the open side of its words: after words set to the left, before words set to
-  the right, so the words keep their edge.
+- ⌄ opens a menu or panel here; › opens another screen; ↗ leaves the app; ‹ › step through. A
+  list's order is its arrow (the table) wherever it shows: after a column's name, in a sort
+  menu's button, on a direction button standing alone — never a ⌄, which opens.
+- A control as wide as its words has its signs where every platform puts them: an icon for what
+  it does or shows before its words, ⌄ after them, a button acting on it after it. Words set to
+  an edge of a room wider than they are (a column's name in the head row) have their sign on the
+  open side: after words set to the left, before words set to the right, so the words keep
+  their edge. Nothing is mirrored to suit the end of a line (designs, the search's sort,
+  2026-11-08: no design system does it).
 
 ### Stillness and layout
 
 - **Nothing moves or resizes on a pick, a tick, a switch, a keystroke, a count changing or an
-  answer arriving.** A control keeps the width of its longest label; something that can be
+  answer arriving.** A control whose words change keeps the room of its longest words. Among
+  others on its line (a filter's button, a pill, a cycle button) the room is its own: its words
+  at its start, a ⌄ at its end. The last at a line's end (or the first at its start), free room
+  beside it, takes its room from the line: the line wraps on the longest, the control as wide as
+  its words against that edge, so only its own inner edge moves, and what it opens, anchored to
+  that edge, stays put. Something that can be
   absent keeps its place or is greyed; a line that can show an error keeps its room; new things
   appear only below what was touched, never above it.
 - **A row opens in place only to its own sub-rows** (a series to its chapters in a queue), by a
@@ -262,7 +279,7 @@ the kit and shown on `kit.html` before a project uses it:
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
 - **A list —** *its kind:* on the page, in a box, large results (a cover and several lines: the
-  title, a grey line of facts, a second column of grey links), cards (a card's picture may
+  title, a grey line of facts, a second column of links), cards (a card's picture may
   glow, blurred, behind it), a cover grid (a badge or a sign on a cover's corner); several kinds
   with a view switch of icons at the end of the heading's line, its head row the same over each,
   a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
