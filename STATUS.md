@@ -43,34 +43,28 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 
 **Search, second pass** (sessions 21–24, 2026-11-08; why in their commits): the concept in
 `INTERFACE.md` (*The tools' lines*), the sample `list-options`' `second`; 197 faults plant; every
-kit suite passes but **list's wheel replay, failing one run in two or three, on e64d168 too** (its
-sixth turn rests between rows): not yet looked into. The sort unoutlined, a menu's current item
+kit suite passes but **list's wheel checks read at fixed times** (thirty-first session, a probe
+logging every frame and turn): the replay passed 61 runs of 61 (alone, 3 and 4 at once, beside
+every other suite), yet under load one turn's rests shift and *"it glides there"* failed once in
+16 (read late, the glide already done); the 419–420 rest seen before is one frame into a glide,
+the glide given way or frames stalled, which of the two not seen. Two defects found, logged:
+a turn Chrome sends uncancelable (the rest of a wheel sequence whose first turn went on to the
+page) still starts a glide, so box and page both move; a glide's first frame can be timed before
+it starts (6008 against 6010), its `dt` negative, so it steps 1 px back first. The replay's turns
+after the top go to the page and miss the box (rests #10–12 vary, always on edges). The sort unoutlined, a menu's current item
 12 % ink (0b4197b, 045c8c5): unseen in the light themes. Manhwara's `house-kit` has the kit at
 1254445 and the search page on it. **The wide screen the owner agreed** is built (Manhwara
 0666660, what and why in its commit); `kit/measure/manhwara-search-page.mjs` drives it, passing
 at 1536, 1400, 1250 and 1000. **Proposed, for the owner:** the filters joining, the credits'
 column and the links in ink stay Manhwara's until a second project wants them (as with the bar
-of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there. **The owner's four points** (twenty-sixth session) are done: the tags in
-`--text` (Manhwara cd8d86a), the covers' status on the cover (`CoverMark`, cd8d86a), the sort
-outlined (`.hk-outlined`, option `sort-outlined`, cac88c3; Manhwara f473400), Back dropped; the
-owner saw them (twenty-eighth session, `web/dist/index.html#screen=search&q=the` from file):
-*"looks mostly good"*, and three things in the covers view, **now done** (twenty-ninth session):
-a cover's zoom and accent title follow `.hk-cover:hover`, so the chip over the picture keeps them
-(kit 1254445, a `list-options` check and two faults, each seen to fail); no tooltip on the covers'
-picture or title, search's and library's; a grey line `33 chapters · Ongoing` 4 under a search
-cover's title (Manhwara c95ddf6 the kit copied, b95722a). Four driver steps, each seen to fail on
-f473400's build, pass at the four widths; every kit suite passes. The owner saw them: *"looks
-good"*. **The cover title as a button** (`LESSONS.md`, 2026-11-08, *two elements*) is done
-(thirtieth session): `button.hk-cover-title` a grid from its top, its words in a span taking the
-clamp (kit 88e3a7b, a `list-options` check and two faults, each seen to fail; 199 plant; every
-kit suite passes); Manhwara's two titles wrap their words (b469c0b, the kit copied in); two
-driver steps (7d17bf6), failing on b95722a's build, pass at the four widths. The owner then
-found the empty line under a one-line title too big; from a mock of five ways (an artifact,
-*Manhwara Cover Titles*) chose **the grey line following the title**, 4 under its last line, on
-the search's covers only (Manhwara's `.search-cover-facts`; the library keeps its room, its
-controls level). Built in Manhwara (5fab149), a driver step failing first (22.2 under a one-line title),
-passing at the four widths. The owner saw it: *"looks good"*. **Exact next step:** the list's
-wheel replay above (it fails one run in two or three; find why before changing anything).
+of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there. **Done and seen** (sessions 26–30, *"looks good"*; what and why in the commits): the owner's
+four points, the covers view's three things, the cover title as a button (kit 88e3a7b) and the grey
+line following it (Manhwara 5fab149), each with driver steps passing at the four widths.
+**Exact next step:** the owner's
+word on the plan proposed for the wheel (above): in `scrollbar.js`, an uncancelable turn left to
+the browser and a negative `dt` taken as 0, each with a check and a fault seen to fail; the
+replay and the glide checks reading, in the page, where each glide ends and whether one gave way,
+not the box at fixed times.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
