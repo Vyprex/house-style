@@ -56,14 +56,15 @@ seen to fail. **Proposed, for the owner when shown:** the joining, the column an
 stay Manhwara's (no other project has a search page; the kit takes them when a second wants
 them, as with the bar of fixed length); the kit's rule *a link is always the accent* then holds
 everywhere but there. **The owner saw it (twenty-sixth session) and said:** (a) the sort has
-no border: the kit unoutlined it (0b4197b); on a tools line it takes the chips' border back
-unless the owner says otherwise (a kit change, `copy-kit.sh` after); (b) grey tags beside white
-names: answered *as the mock agreed*, theirs to change; (c) in covers the status picker under
+no border (the kit unoutlined it, 0b4197b): **decided:** the kit offers both, outlined and not,
+an option in the catalogue and configurator; Manhwara's search keeps the unoutlined (`copy-kit.sh`
+after); (b) **decided:** the tags in `--text` too, as the names, or one would not see they are
+links (Manhwara's `.search-link`; the driver's colour step changed to match); (c) in covers the status picker under
 the title looks unclean: put it on the cover as Home does (measure Home's cover first); (d) **a
 bug:** the touchpad's Back swipe changes only `q` in the address, the search does not follow.
 Suspect 0666660's key by history step (`places.ts` `stepKey`). **Exact next step:** reproduce
 (d) in the driver (type, search again from the top bar, Back; and Back from a series), seen to
-fail, fix; then (a) and (c), each in the driver; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+fail, fix; then (b), (c) and (a), each seen to fail first; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
