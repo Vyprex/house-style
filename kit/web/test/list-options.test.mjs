@@ -564,8 +564,9 @@ const answered = JSON.parse(await p.js(busy));
 ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Number(answered[1]) < 24,
     `second pass: the rows faint while the typed words run, then refined (${JSON.stringify({ running, answered })})`);
 
-// Folded in: at 1100 (a stage of 450) a sub-row's words stay on one line.
-await onStage('sub-rows=on&picks=off', 450);
+// Folded in: at 1100 (a stage of 450) a sub-row's words stay on one line. Downloads' options, the
+// bar and the gap of 24 taking the room: with the list's defaults nothing wraps even unfixed.
+await onStage('bar=progress&gap=24&sub-rows=on&picks=off', 450);
 await p.click('#stage .hk-row-toggle'); await wait(300);
 const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight)])))`));
 ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)), `sub-rows: each word on one line in a stage of 450 (${JSON.stringify(subLines)})`);

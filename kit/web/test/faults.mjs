@@ -263,6 +263,7 @@ const faults = [
     { name: 'badge moves the sign', file: css, text: 'hk-filter[panel] > .hk-chip > .hk-icon:last-child { margin-left: auto; }', with: '', suite: lo, check: 'More: the badge coming moves' },
     { name: 'never faint while typing', file: recipe, text: "if (o.loading !== 'faint') return show();", with: 'return show();', suite: lo, check: 'second pass: the rows faint' },
     { name: 'sub-row words wrap', file: css, text: '.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', with: '', suite: lo, check: 'sub-rows: each word on one line' },
+    { name: 'switch off the heading\'s middle', file: css, text: '.hk-list-title { grid-area: 1 / 1; align-self: center; }', with: '.hk-list-title { grid-area: 1 / 1; }', suite: 'configurator', check: 'list: views=on changes' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
@@ -329,7 +330,8 @@ if (plantedAt >= 0) {
             }
             return true;
         };
-        for (let i = text.indexOf(check[0]); i >= 0; i = text.indexOf(check[0], i + 1)) if (`'"\``.includes(text[i - 1]) && from(i, 0)) return true;
+        // From each quote: a name may begin with a `${…}`, as `${id}: …` does.
+        for (let i = 1; i < text.length; i++) if (`'"\``.includes(text[i - 1]) && from(i, 0)) return true;
         return false;
     };
     let stale = 0;
