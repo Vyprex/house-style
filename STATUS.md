@@ -59,9 +59,8 @@ a cover's zoom and accent title follow `.hk-cover:hover`, so the chip over the p
 (kit 1254445, a `list-options` check and two faults, each seen to fail); no tooltip on the covers'
 picture or title, search's and library's; a grey line `33 chapters · Ongoing` 4 under a search
 cover's title (Manhwara c95ddf6 the kit copied, b95722a). Four driver steps, each seen to fail on
-f473400's build, pass at the four widths; every kit suite passes. **Exact next step:** show the
-owner (build is in `web/dist`; `#screen=search&q=the`, covers view; the library's covers too).
-**Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+f473400's build, pass at the four widths; every kit suite passes. The owner saw them: *"looks
+good"*. **Exact next step:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
