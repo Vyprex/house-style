@@ -456,6 +456,12 @@ await onStage('sort=menu-tools');
 const alone = JSON.parse(await p.js(outline('#stage hk-chips .hk-chip')));
 ok(outlined.border === '0px' && outlined.height === outlined.chip && outlined.room === `0px ${outlined.height}` && alone.border === '0px',
     `sort group: the menu's button its own look beside chips, unoutlined, at their height, its room alike; the same with none (${JSON.stringify({ outlined, alone })})`);
+// Outlined, the project's pick (.hk-outlined on the group): beside chips, bordered as they are and
+// at their height, its room alike, so the line wraps on its true width.
+await onStage(`${searchPage}&sort-outlined=on`);
+const picked = JSON.parse(await p.js(outline('#stage hk-filter .hk-chip')));
+ok(picked.border === '1px' && picked.radius && picked.line && picked.height === picked.chip && picked.room === `1px ${picked.height}`,
+    `sort group: .hk-outlined, the menu's button outlined as a chip beside chips, at their height, its room alike (${JSON.stringify(picked)})`);
 
 // The orders in the menu: a sort with one order shows it, greyed, saying so; picked again, the sort
 // stays in it. The menu says sort only for a pick that changes something.

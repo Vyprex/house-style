@@ -293,6 +293,10 @@ export const parts = [
                 { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers; over rows in a .hk-sort-group, last in .hk-list-tools' },
                 { id: 'menu-tools', name: 'By a menu among the tools', how: 'hk-menu[order] from a .hk-sort-menu button in a .hk-sort-group, last in .hk-list-tools over any kind of list (the menu keeps the group\'s room, the longest name\'s); .hk-start where the group starts a line' },
                 { id: 'direction', name: 'The direction button alone', how: '<hk-sort-direction order first orders="Newest first|Oldest first"> in a .hk-sort-group' }] },
+            { id: 'sort-outlined', name: 'The sort outlined beside chips', group: 'Sort', onoff: true, default: 'off',
+                how: '.hk-outlined on the .hk-sort-group: its menu\'s button outlined as the chips are, at their height; without, its own look, unoutlined as Clear filters is (it orders the list, the chips narrow it)',
+                needs: { sort: ['menu-tools'], filters: ['chips', 'facets'] },
+                why: { sort: 'it is the menu\'s button among the tools that is outlined', filters: 'it is outlined as the chips beside it' } },
             { id: 'filters', name: 'Filters', group: 'Filters', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'pills', name: 'Pills, one of them', how: 'hk-segmented in .hk-list-top' },

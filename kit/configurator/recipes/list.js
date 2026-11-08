@@ -47,7 +47,7 @@ const menuInHead = (o, kind) => o.sort !== 'menu-tools' && !isRows(kind) && o.he
  */
 function sortGroup(o, kind) {
     if (o.sort === 'direction') return '<span class="hk-sort-group"><hk-sort-direction order="descending" first="descending" orders="Newest first|Oldest first"></hk-sort-direction></span>';
-    return sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-sort-group">${sortButton()}</span>` : '';
+    return sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-sort-group${o['sort-outlined'] === 'on' ? ' hk-outlined' : ''}">${sortButton()}</span>` : '';
 }
 /** Whether the sort menu is written: wherever its button stands, and where a view switch may need it. */
 const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.sort === 'names');

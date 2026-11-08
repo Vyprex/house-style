@@ -316,7 +316,9 @@ the kit and shown on `kit.html` before a project uses it:
   names, by a menu holding its orders (*Menus*), or by the direction button alone where there is
   one sort; at the end of its line, on whichever line the tools wrap to, keeping the room of its
   longest name, nothing mirrored; beside chips, the menu's button unoutlined, as *Clear
-  filters* is (it orders the list, the chips narrow it), at their height. *The tools' lines* (the search's second pass, the owner's word, 2026-11-08): the
+  filters* is (it orders the list, the chips narrow it), at their height, or outlined as they are,
+  the project's pick (2026-11-08: Manhwara's search takes it, as everything else on its line is
+  outlined). *The tools' lines* (the search's second pass, the owner's word, 2026-11-08): the
   search field first, filling the line the filters leave, the typed words kept in it and the
   results refining as they change, as high as the chips on its line; then the common filters, one
   width; then *More*, the filter icon alone in a chip, on that line, opening a panel of the

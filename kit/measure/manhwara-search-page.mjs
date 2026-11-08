@@ -4,9 +4,9 @@
 // the heading and the view switch on one middle; one tools line, the field first and filling, the
 // common filters, the rarer ones joining it as it widens (Length from a line of 1170, Added 1330,
 // Creator 1490, Hide bookmarked 1600, the field kept at 320 or more), More after them while any is
-// left in its panel, the sort at the line's end, no Clear filters; a banner's credits and tags in a
-// column of 380 before its end from a list of 1100, a third line below that, names and
-// tags in full ink, accent and underlined under the pointer; Bookmark a pill as wide as the status
+// left in its panel, the sort at the line's end and outlined as the chips, no Clear filters; a
+// banner's credits and tags in a column of 380 before its end from a list of 1100, a third line
+// below that, names and tags in full ink, accent and underlined under the pointer; Bookmark a pill as wide as the status
 // pickers; typed words refining the results, marked, the rows faint until the answer, and kept in
 // the address with no step of history; More's panel holding the rest, its badge counting those
 // set; covers; the sort; a genre link searching by it without opening the series. Prints one line
@@ -68,6 +68,10 @@ say(filters.every(c => c.w === 148), 'the filters 148 wide', filters.map(c => c.
 const field = line.find(c => c.name === 'field');
 say(!joined.length || field?.w >= 320, 'the field 320 wide at least while a filter has joined', field?.w);
 say(line.at(-1)?.r === listBox.r, 'the sort at the line\'s end', { sort: line.at(-1)?.r, list: listBox.r });
+// The sort outlined as the chips are (.hk-outlined, the owner's pick), as everything else on its line.
+const outline = await page.js(`(() => { const s = getComputedStyle(document.querySelector('.search-page .hk-sort-group > .hk-sort-menu:not(.hk-sort-room)')),
+    c = getComputedStyle(document.querySelector('.search-page hk-filter[menu="search-status"] > .hk-chip')); return [s.borderTopWidth, s.borderTopColor === c.borderTopColor, s.borderRadius === c.borderRadius]; })()`);
+say(outline.join() === '1px,true,true', 'the sort outlined as the chips', outline);
 const more = line.find(c => c.name === 'More');
 say(left.length ? more?.w === 32 : !more, left.length ? 'More 32 square' : 'no More, its filters all on the line', more);
 
