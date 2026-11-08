@@ -250,7 +250,7 @@
                         <hk-chips><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button><button data-value="paused">Paused</button></hk-chips></div></hk-popover>
                 <p class="hk-note">Holds anything, applying at once; a press inside it leaves it open.</p></div>
             <div class="kp-control"><h3>Facets of a filter</h3>
-                <div class="kp-row" id="filters" style="--hk-filter-width: 148px"><hk-filter menu="f-type" label="Type"></hk-filter><hk-filter menu="f-genres" label="Genres"></hk-filter><hk-filter menu="f-creator" label="Creator"></hk-filter></div>
+                <div class="kp-row" id="filters" style="--hk-filter-width: 148px"><hk-filter menu="f-type" label="Type"></hk-filter><hk-filter menu="f-genres" label="Genres"></hk-filter><hk-filter menu="f-creator" label="Creator"></hk-filter><hk-filter menu="f-length" label="Length"></hk-filter></div>
                 <hk-menu id="f-type" label="Type" facets="one" style="--hk-count-digits: 3">
                     <button data-value="manhwa">Manhwa<span class="hk-count">153</span></button><button data-value="manhua">Manhua<span class="hk-count">35</span></button>
                     <button data-value="manga">Manga<span class="hk-count">11</span></button><button data-value="novel" aria-disabled="true" data-tip="No series found is a novel">Novel<span class="hk-count">0</span></button></hk-menu>
@@ -260,7 +260,11 @@
                         <button data-value="comedy">Comedy<span class="hk-count">9</span></button><button data-value="romance">Romance<span class="hk-count">12</span></button></div></hk-menu>
                 <hk-menu id="f-creator" label="Creator" facets="one"><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Find an author or artist" aria-label="Find an author or artist"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                     <div class="hk-menu-list" id="f-creator-found"></div></hk-menu>
-                <p class="hk-note">Type closes on a pick, Genres stays open; Creator finds its names as you type.</p></div>
+                <hk-menu id="f-length" label="Length" facets="one" style="--hk-count-digits: 3">
+                    <button data-value="50">50+ chapters<span class="hk-count">152</span></button><button data-value="100">100+ chapters<span class="hk-count">109</span></button>
+                    <button data-value="200">200+ chapters<span class="hk-count">38</span></button><button data-own="{n}+ chapters"><span class="hk-count">130</span></button>
+                    <hk-slider min="1" max="300" step="1" value="75" label="At least this many chapters"></hk-slider></hk-menu>
+                <p class="hk-note">Type closes on a pick, Genres stays open; Creator finds its names as you type; Length's slider sets a value of its own.</p></div>
             <div class="kp-control"><h3>A dialog, and a layer over it</h3>
                 <div class="kp-row"><button class="hk-button" data-dialog="d-rename">Rename…</button></div>
                 <p class="hk-note">Its folder menu opens over it: Esc closes the menu first, then the dialog.</p></div>
@@ -441,6 +445,9 @@
     creatorField.addEventListener('input', findCreators);
     creatorMenu.addEventListener('change', () => { creatorField.value = ''; findCreators(); });
     findCreators();
+    // The Length filter's value of its own, as an app writes it: the count of what n would leave, as the slider moves.
+    const lengthMenu = document.getElementById('f-length'), leaving = n => Math.round(200 * (1 - n / 300) ** 1.5);
+    lengthMenu.addEventListener('slide', e => { lengthMenu.querySelector('[data-own] .hk-count').textContent = leaving(e.detail.value); });
     document.getElementById('delete-do').onclick = () => { closeDialog(document.getElementById('d-delete')); layerSaid.textContent = 'Deleted 5 chapters of Solo Leveling'; };
     const rename = document.getElementById('rename-field');
     rename.check = v => (v.trim() ? '' : 'A series needs a name');

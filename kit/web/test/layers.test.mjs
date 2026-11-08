@@ -245,6 +245,67 @@ await p.click(chip('f-creator')); await settle();
 ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute('aria-checked')`) === 'true', 'facets with a field: reopened, the picked one first, ticked');
 await p.key('Escape'); await settle();
 await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settle();
+// A value of one's own under the facets: a facet whose words follow the slider under it, the
+// slider set in to the facets' words, ending with their counts, no value box, no reset.
+const own = '#f-length [data-own]', range = '#f-length hk-slider input[type="range"]';
+const ownState = () => p.js(`(() => { const m = document.getElementById('f-length'), b = m.querySelector('[data-own]');
+    return JSON.stringify({ words: b.querySelector('hk-fit .hk-fit-shown')?.textContent, value: b.dataset.value, ticked: b.getAttribute('aria-checked'), count: b.querySelector('.hk-count').textContent,
+        chip: document.querySelector(${q(chip('f-length'))}).textContent.trim(), tip: document.querySelector(${q(chip('f-length'))}).dataset.tip ?? '', open: m.matches(':popover-open') }); })()`);
+const st = (words, value, ticked, count, chipWords, open = true) => JSON.stringify({ words, value, ticked, count, chip: chipWords, tip: chipWords === 'Length' ? '' : 'Length: ' + chipWords, open });
+const leaving = n => String(Math.round(200 * (1 - n / 300) ** 1.5));
+await p.click(chip('f-length')); await settle();
+const ownLook = await p.js(`(() => { const m = document.getElementById('f-length'), b = m.querySelector('[data-own]'), s = m.querySelector('hk-slider');
+    const preset = m.querySelector('[data-value="50"]'), t = document.createRange(); t.selectNodeContents([...preset.childNodes].find(n => n.nodeType === 3));
+    const r = s.querySelector('input[type="range"]').getBoundingClientRect(), count = preset.querySelector('.hk-count').getBoundingClientRect();
+    return JSON.stringify({ items: m.items.length, tick: !!b.querySelector(':scope > .hk-facet-tick'), from: Math.round(r.left - t.getBoundingClientRect().left), to: Math.round(r.right - count.right),
+        boxAndReset: [...s.querySelectorAll('hk-reset, .hk-slider-value')].filter(e => e.getClientRects().length).length }); })()`);
+ok(ownLook === JSON.stringify({ items: 4, tick: true, from: 0, to: 0, boxAndReset: 0 }), `own value: a facet with its ✓'s room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
+ok(await ownState() === st('75+ chapters', 'own:75', 'false', '130', 'Length'), `own value: the facet's words and value from the slider's (${await ownState()})`);
+// Dragged, the words and the count follow, nothing picked yet; let go, it is picked, the menu open.
+const said0 = await said(), track = await rect(range), y = track.t + track.h / 2, x0 = track.l + 8 + (track.w - 16) * 74 / 299;
+await p.mouse('mouseMoved', x0, y, 'none'); await p.mouse('mousePressed', x0, y);
+await p.mouse('mouseMoved', x0 + 60, y, 'left', { buttons: 1 }); await wait(150);
+const sliding = JSON.parse(await ownState()), n1 = Number((sliding.words ?? '').split('+')[0]);
+ok(n1 > 75 && sliding.value === 'own:' + n1 && sliding.count === leaving(n1) && sliding.chip === 'Length' && await said() === said0,
+    `own value: dragged, the words and count follow (slide), nothing said yet (${JSON.stringify(sliding)})`);
+await p.mouse('mouseReleased', x0 + 60, y); await settle();
+ok(await ownState() === st(`${n1}+ chapters`, 'own:' + n1, 'true', leaving(n1), `${n1}+ chapters`) && await said() === `f-length said change: ["own:${n1}"]`,
+    `own value: let go, it is picked, the menu left open, the chip naming it (${await ownState()})`);
+// Set, and moved again: the facet stays ticked, the chip names what is picked until it is let go.
+await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 250; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settle();
+ok(await ownState() === st('250+ chapters', 'own:250', 'true', leaving(250), `${n1}+ chapters`), `own value: moved after it is set, still ticked, the chip as picked (${await ownState()})`);
+await p.js(`document.querySelector(${q(range)}).dispatchEvent(new Event('change', { bubbles: true }))`); await settle();
+ok(await said() === 'f-length said change: ["own:250"]', 'own value: the move picked once it ends');
+// Keys: ←→ move it and pick; ↑↓ step off it; Home and End on it move it.
+await p.key('ArrowRight'); await settle();
+ok(await said() === 'f-length said change: ["own:251"]' && await focused() === 'At least this many chapters', 'own value: → moves the slider and picks, focus kept on it');
+await p.key('ArrowUp'); await settle();
+ok(await focused() === 'own:251', 'own value: ↑ from the slider to its facet');
+await p.key('ArrowDown'); await settle();
+const onSlider = await focused();
+await p.key('ArrowDown'); await settle();
+ok(onSlider === 'At least this many chapters' && await focused() === '50', `own value: ↓ from its facet to the slider, ↓ again round to the first facet (${onSlider})`);
+await p.key('End'); await settle(); await p.key('Home'); await settle();
+ok(await said() === 'f-length said change: ["own:1"]' && (await ownState()).includes('"words":"1+ chapters"'), 'own value: End reaches the slider, Home on it moves it to its start');
+// Picked again it is cleared; picked unset, it picks the value slid, as a facet does.
+await p.key('ArrowUp'); await settle(); await p.key('Enter'); await settle();
+ok(await ownState() === st('1+ chapters', 'own:1', 'false', leaving(1), 'Length', false) && await said() === 'f-length said change: []', `own value: picked again, it is cleared (${await ownState()})`);
+await p.click(chip('f-length')); await settle();
+await p.click(own); await settle();
+ok(await ownState() === st('1+ chapters', 'own:1', 'true', leaving(1), '1+ chapters', false), `own value: picked, the value slid, the menu closed as a pick does (${await ownState()})`);
+await p.click('hk-filter[menu="f-length"] .hk-filter-clear'); await settle();
+ok(await said() === 'f-length said change: []' && (await ownState()).includes('"ticked":"false"'), 'own value: the chip\'s × clears it');
+// Set by the app: the slider moved there, nothing said; the menu one width whatever the value.
+await p.click(chip('f-length')); await settle();
+const said1 = await said(), widths = [];
+for (const n of [1, 120, 288, 300]) { await p.js(`document.getElementById('f-length').values = ['own:${n}']`); await settle(); widths.push(await p.js(`document.querySelector('#f-length [data-own] > hk-fit')?.getBoundingClientRect().width ?? -1`)); }
+ok(await p.js(`document.querySelector('#f-length hk-slider').getAttribute('value')`) === '300' && (await ownState()).includes('"words":"300+ chapters"') && await said() === said1,
+    'own value: the menu\'s value set to own:300 moves the slider there, saying nothing');
+ok(widths[0] > 0 && widths.every(w => Math.abs(w - widths[0]) < 0.5), `own value: its words one width at 1, 120, 288 and 300, so the menu keeps its own (${widths.map(w => Number(w).toFixed(1))})`);
+// Picked while its slider stands away from the value picked (moved, not let go): cleared, as ticked.
+await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 200; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settle();
+await p.click(own); await settle();
+ok(await p.js(`document.getElementById('f-length').values.length`) === 0 && !await shown('f-length'), 'own value: picked while moved off the value set, it is cleared, as its tick says');
 // What a facet menu holds says change of its own: no listener on the menu hears it, even one added
 // before the menu's own (as a framework adds its listener before the element is in the page).
 const heardFirst = await p.js(`(() => { const m = document.createElement('hk-menu'); m.id = 'f-early'; m.setAttribute('facets', 'one');

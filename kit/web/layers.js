@@ -315,6 +315,14 @@ define('hk-popover', HkPopover);
  * leave nothing (a count of 0) is aria-disabled with the app's data-tip. A search field
  * (label.hk-search) at its head, for a set too long to list, takes focus on opening, ↓ leaving it
  * for the facets; the app writes the facets found, and the menu takes them as they come.
+ *
+ * A value of one's own under the facets: a facet <button data-own="{n}+ chapters"> holding only
+ * its count, then an <hk-slider>. The menu writes the facet's words from the slider's value as it
+ * moves, its value "own:{n}", and says `slide` (detail: { value: n }) for the app to write the
+ * count; let go (or moved by a key), the slider picks it, the menu staying open. Ticked while a
+ * value of its own is picked, the chip naming that value; picked again, or the chip's ×, clears
+ * it. The menu's value set to "own:{n}" moves the slider there. ↑↓ step off the slider; ←→, Page
+ * Up/Down, Home and End move it. Set in to the facets' words, with no value box and no reset.
  */
 /** A sort menu item's own order. */
 const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');
@@ -329,6 +337,12 @@ const heldIn = (button, menu) => {
 };
 /** An item's words, its count left out. */
 const wordsOf = item => [...item.childNodes].filter(n => !(n instanceof Element && n.matches('.hk-count, .hk-icon'))).map(n => n.textContent).join('').trim();
+/** A facet of a value of one's own: the hk-slider after it, or null. */
+const sliderOf = item => { const s = item?.nextElementSibling; return item?.hasAttribute('data-own') && s?.localName === 'hk-slider' ? s : null; };
+const ownValue = v => v.startsWith('own:');
+/** A slider's value, read from its attribute, so it holds before hk-slider is defined. */
+const slid = slider => { const v = parseFloat(slider.getAttribute('value')); return Number.isFinite(v) ? v : parseFloat(slider.getAttribute('min')) || 0; };
+const ownWords = (item, n) => item.dataset.own.replaceAll('{n}', String(n));
 
 class HkMenu extends HkPopover {
     static observedAttributes = ['value', 'order'];
@@ -344,8 +358,10 @@ class HkMenu extends HkPopover {
                 const item = this.itemOf(e.target);
                 if (!item) return;
                 if (this.facets) {
-                    const v = item.dataset.value, was = valuesOf(this);
-                    const now = this.facets === 'several' ? (was.includes(v) ? was.filter(x => x !== v) : [...was, v]) : was.includes(v) ? [] : [v];
+                    // A facet of one's own is picked while any value of its own is.
+                    const v = item.dataset.value, was = valuesOf(this), own = Boolean(sliderOf(item));
+                    const has = own ? was.some(ownValue) : was.includes(v), rest = was.filter(x => (own ? !ownValue(x) : x !== v));
+                    const now = this.facets === 'several' ? (has ? rest : [...rest, v]) : has ? [] : [v];
                     if (this.facets === 'one') close(this, 'pick');
                     this.setAttribute('value', now.join('|'));
                     say(this, 'change', now);
@@ -361,18 +377,46 @@ class HkMenu extends HkPopover {
                 } else if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
             }, true);
             this.addEventListener('keydown', e => this.key(e));
-            // Facets the app writes as they are found (a field's names) are taken as they come.
-            if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true });
+            // Facets the app writes as they are found (a field's names) are taken as they come, and
+            // a slider's value however it moves.
+            if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['value'] });
             // What it holds says change of its own (the field, on leaving it): not the menu's, which an
             // app listening on the menu would take for a pick. Stopped on its way down, so no listener
             // on the menu hears it, whenever it was added. A slider's own events inside it go on: the
-            // slider stops them itself and says its change.
+            // slider stops them itself and says its change, which picks a facet of one's own.
             if (this.facets) this.addEventListener('change', e => {
                 if (e.target === this || (e.target instanceof Element && e.target.parentElement?.closest('hk-slider'))) return;
                 e.stopImmediatePropagation();
+                const item = this.ownOf(e.target);
+                if (item) this.pickOwn(item);
             }, { capture: true });
+            // A slider of one's own moving: its facet's words follow, and the app is told, for the count.
+            if (this.facets) this.addEventListener('input', e => {
+                if (!this.ownOf(e.target)) return;
+                this.sync();
+                say(this, 'slide', slid(e.target));
+            });
         }
+        this.followOwn();
         this.sync();
+    }
+    /** The facet of one's own whose slider `node` is, or null. */
+    ownOf(node) { return node instanceof Element && node.localName === 'hk-slider' ? this.items.find(b => sliderOf(b) === node) ?? null : null; }
+    /** The slider let go: its value picked, the menu left open. */
+    pickOwn(item) {
+        this.sync();
+        const v = item.dataset.value, was = valuesOf(this);
+        const now = this.facets === 'several' ? [...was.filter(x => !ownValue(x)), v] : [v];
+        if (now.join('|') === was.join('|')) return;
+        this.setAttribute('value', now.join('|'));
+        say(this, 'change', now);
+    }
+    /** A value of one's own set on the menu: its slider moved there. */
+    followOwn() {
+        const own = this.facets && valuesOf(this).find(ownValue);
+        if (!own) return;
+        const n = own.slice(4);
+        for (const b of this.items) { const s = sliderOf(b); if (s && s.getAttribute('value') !== n) s.setAttribute('value', n); }
     }
     get facets() { const f = this.getAttribute('facets'); return f === 'one' || f === 'several' ? f : null; }
     set facets(f) { if (f) this.setAttribute('facets', f); else this.removeAttribute('facets'); }
@@ -384,7 +428,7 @@ class HkMenu extends HkPopover {
     set value(v) { this.setAttribute('value', v); }
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
-    attributeChangedCallback() { this.sync(); }
+    attributeChangedCallback(name) { if (name === 'value') this.followOwn(); this.sync(); }
     /** Its own buttons: not those of a control it holds (a field's ×, a slider's reset arrow). */
     get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !heldIn(b, this)); }
     itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
@@ -420,14 +464,34 @@ class HkMenu extends HkPopover {
             b.classList.add('hk-menu-item', 'hk-facet');
             b.tabIndex = -1;
             b.setAttribute('role', 'menuitemcheckbox');
-            const on = String(picked.includes(b.dataset.value));
+            const slider = sliderOf(b);
+            if (slider) this.writeOwn(b, slider);
+            const on = String(slider ? picked.some(ownValue) : picked.includes(b.dataset.value));
             if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
             if (!b.querySelector(':scope > .hk-facet-tick')) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}</span>`);
         }
         for (const f of document.querySelectorAll(`hk-filter[menu="${CSS.escape(this.id)}"]`)) f.sync?.();
     }
-    /** The words of the picked facets, in the menu's order, for the hk-filter. */
-    get pickedWords() { const picked = valuesOf(this); return this.items.filter(b => picked.includes(b.dataset.value)).map(wordsOf); }
+    /**
+     * A facet of one's own: its value and words from its slider's. The words in an hk-fit as wide as
+     * the widest the slider can give (its most figures, each the widest), so the menu keeps its width.
+     */
+    writeOwn(b, slider) {
+        const n = slid(slider), max = Math.round(Math.max(Math.abs(parseFloat(slider.getAttribute('max')) || 100), Math.abs(parseFloat(slider.getAttribute('min')) || 0)));
+        if (b.dataset.value !== 'own:' + n) b.dataset.value = 'own:' + n;
+        let fit = b.querySelector(':scope > hk-fit');
+        if (!fit) { fit = document.createElement('hk-fit'); b.insertBefore(fit, b.querySelector(':scope > .hk-count')); }
+        const widest = [...'0123456789'].map(d => ownWords(b, d.repeat(String(max).length))).join('|');
+        if (fit.getAttribute('values') !== widest) fit.setAttribute('values', widest);
+        if (fit.getAttribute('value') !== ownWords(b, n)) fit.setAttribute('value', ownWords(b, n));
+    }
+    /** The words of the picked facets, in the menu's order, for the hk-filter; a value of one's own as picked, not as slid. */
+    get pickedWords() {
+        const picked = valuesOf(this), own = picked.find(ownValue);
+        return this.items.flatMap(b => (sliderOf(b) ? (own ? [ownWords(b, own.slice(4))] : []) : picked.includes(b.dataset.value) ? [wordsOf(b)] : []));
+    }
+    /** Where ↑↓ stop: the items, and after a facet of one's own, its slider. */
+    get stops() { return this.items.flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
     /** The item a key starts from: the current value, or the first that acts. */
     get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
     /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. A field at its head takes focus either way. */
@@ -437,8 +501,10 @@ class HkMenu extends HkPopover {
         this.start?.focus({ preventScroll: true });
     }
     key(e) {
-        const items = this.items, at = items.indexOf(document.activeElement), from = items.indexOf(this.start);
-        const move = i => { e.preventDefault(); items[(i + items.length) % items.length]?.focus(); };
+        const items = this.items, stops = this.stops, at = stops.indexOf(document.activeElement), from = stops.indexOf(this.start);
+        const move = i => { e.preventDefault(); stops[(i + stops.length) % stops.length]?.focus(); };
+        // On a slider of one's own, ↑↓ and Tab are the menu's; the other keys move the slider.
+        if (e.target instanceof HTMLInputElement && e.target.type === 'range' && stops.includes(e.target) && !['ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) return;
         // In the field the keys type; ↓ leaves it for the first facet, ↑ from the first facet comes back.
         if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }
         if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }
@@ -449,8 +515,9 @@ class HkMenu extends HkPopover {
         else if (e.key === 'End') move(-1);
         else if (e.key === 'Tab') { e.preventDefault(); close(this, 'cancel'); }
         else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-            const k = e.key.toLowerCase();
-            const next = [...items.slice(at + 1), ...items.slice(0, at + 1)].find(b => b.textContent.trim().toLowerCase().startsWith(k));
+            const k = e.key.toLowerCase(), i = items.indexOf(document.activeElement);
+            const words = b => (sliderOf(b) ? ownWords(b, slid(sliderOf(b))) : b.textContent.trim()).toLowerCase();
+            const next = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(b => words(b).startsWith(k));
             if (next) { e.preventDefault(); next.focus(); }
         }
     }

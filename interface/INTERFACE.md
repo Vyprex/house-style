@@ -304,8 +304,10 @@ the kit and shown on `kit.html` before a project uses it:
   from the panel, at the hairline's strength (the owner's word at the pictures, 2026-11-08: one
   inset on all four sides would take the shade to the panel's edge); for a set
   too long to list, a search field at the menu's head over the facets, the picked ones first, as
-  many as the app gives and a grey line for the rest; *Clear filters* greyed while nothing is
-  set.
+  many as the app gives and a grey line for the rest; a value of one's own (a length, an age)
+  as a last facet whose words follow a slider under it, the slider set in to the facets' words
+  with no value box and no reset, picked where it is let go and the menu left open (Manhwara's,
+  search review point 7, 2026-11-07); *Clear filters* greyed while nothing is set.
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
   selection-bar action opening a menu upward or turning into a field. *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
