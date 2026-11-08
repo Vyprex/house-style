@@ -10,7 +10,8 @@
 // pickers; typed words refining the results, marked, the rows faint until the answer, and kept in
 // the address with no step of history; More's panel holding the rest, its badge counting those
 // set; covers, the title in the accent and the picture larger with the pointer on the chip over
-// it, no tooltip (the library's neither), the chapters and status a grey line under the title, a
+// it, no tooltip (the library's neither), the chapters and status a grey line 4 under the title's
+// last line however many it takes, a
 // one-line title starting at its top as a two-line one does (the library's too), none past two; the
 // sort; a genre link searching by it without opening the series. Prints one line
 // a step and every error. Run it at 1536, 1400, 1250 and 1000 to see each joining.
@@ -266,6 +267,11 @@ say(facts && /^\d+ chapters · (Ongoing|Finished)$/.test(facts.text) && facts.co
 // A one-line title starts where a two-line one beside it does, at its top (a button centres it).
 const searchTitles = titlesAlike(await titles('.search-page .hk-cover-card'));
 say(searchTitles.ok, 'the covers\' titles start at their top, one line or two, none past two', searchTitles.got);
+// The grey line follows the title, 4 under its last line, whether it takes one line or two (the
+// owner's choice, thirtieth session): no empty line under a one-line title.
+const followed = await page.js(`[...new Set([...document.querySelectorAll('.search-page .hk-cover-card')].map(c =>
+    +(c.querySelector(':scope > .search-cover-facts').getBoundingClientRect().top - c.querySelector('.hk-cover-title > span').getBoundingClientRect().bottom).toFixed(1)))]`);
+say(followed.length === 1 && Math.abs(followed[0] - 4) < 0.5, 'every cover\'s grey line 4 under its title\'s last line, one line or two', followed);
 await page.click(`${theirs} .tile-corner .popover-button`);
 await wait(300);
 say(await text(`${theirs} .popover-panel .menu-head`) === 'Bookmark as', 'Bookmark opens the statuses under Bookmark as', await text(`${theirs} .popover-panel .menu-head`));

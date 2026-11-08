@@ -64,9 +64,13 @@ good"*. **The cover title as a button** (`LESSONS.md`, 2026-11-08, *two elements
 (thirtieth session): `button.hk-cover-title` a grid from its top, its words in a span taking the
 clamp (kit 88e3a7b, a `list-options` check and two faults, each seen to fail; 199 plant; every
 kit suite passes); Manhwara's two titles wrap their words (b469c0b, the kit copied in); two
-driver steps (7d17bf6), failing on b95722a's build, pass at the four widths. **Exact next
-step:** show the owner (`web/dist/index.html#screen=search&q=the`, and the library's covers),
-then the list's wheel replay above.
+driver steps (7d17bf6), failing on b95722a's build, pass at the four widths. The owner then
+found the empty line under a one-line title too big; from a mock of five ways (an artifact,
+*Manhwara Cover Titles*) chose **the grey line following the title**, 4 under its last line, on
+the search's covers only (Manhwara's `.search-cover-facts`; the library keeps its room, its
+controls level). Built in Manhwara (5fab149), a driver step failing first (22.2 under a one-line title),
+passing at the four widths. **Exact next step:** show the owner
+(`web/dist/index.html#screen=search&q=the`), then the list's wheel replay above.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
