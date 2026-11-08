@@ -17,6 +17,8 @@ import { iconSvg } from './icons.js';
 const escapeAttr = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
+/** A property set before its element was defined is a plain one hiding the setter: given to the setter. */
+const upgrade = (el, ...names) => { for (const n of names) if (Object.hasOwn(el, n)) { const v = el[n]; delete el[n]; el[n] = v; } };
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
 const edge = 8, gap = 6;
 
@@ -320,6 +322,11 @@ const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'a
 const oneOrder = item => item.dataset.orders !== undefined && item.dataset.orders.split('|').filter(Boolean).length < 2;
 /** A facet menu's picked values, from its `value`. */
 const valuesOf = menu => (menu.getAttribute('value') ?? '').split('|').filter(Boolean);
+/** Whether a button in a menu is a control's the menu holds: inside a field, or inside an hk-* element. */
+const heldIn = (button, menu) => {
+    for (let e = button.parentElement; e && e !== menu; e = e.parentElement) if (e.localName === 'label' || e.localName.startsWith('hk-')) return true;
+    return false;
+};
 /** An item's words, its count left out. */
 const wordsOf = item => [...item.childNodes].filter(n => !(n instanceof Element && n.matches('.hk-count, .hk-icon'))).map(n => n.textContent).join('').trim();
 
@@ -327,6 +334,7 @@ class HkMenu extends HkPopover {
     static observedAttributes = ['value', 'order'];
     get kind() { return 'menu'; }
     connectedCallback() {
+        upgrade(this, 'facets', 'values', 'value', 'order');
         super.connectedCallback();
         this.setAttribute('role', 'menu');
         if (!this.wired) {
@@ -355,13 +363,19 @@ class HkMenu extends HkPopover {
             this.addEventListener('keydown', e => this.key(e));
             // Facets the app writes as they are found (a field's names) are taken as they come.
             if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true });
-            // The field's own change (the browser's, on leaving it) is not the menu's: an app listening
-            // for the menu's change would take it for a pick.
-            if (this.facets) this.addEventListener('change', e => { if (e.target !== this) e.stopImmediatePropagation(); });
+            // What it holds says change of its own (the field, on leaving it): not the menu's, which an
+            // app listening on the menu would take for a pick. Stopped on its way down, so no listener
+            // on the menu hears it, whenever it was added. A slider's own events inside it go on: the
+            // slider stops them itself and says its change.
+            if (this.facets) this.addEventListener('change', e => {
+                if (e.target === this || (e.target instanceof Element && e.target.parentElement?.closest('hk-slider'))) return;
+                e.stopImmediatePropagation();
+            }, { capture: true });
         }
         this.sync();
     }
     get facets() { const f = this.getAttribute('facets'); return f === 'one' || f === 'several' ? f : null; }
+    set facets(f) { if (f) this.setAttribute('facets', f); else this.removeAttribute('facets'); }
     /** A facet menu's picked values; set, the menu shows them and says nothing. */
     get values() { return valuesOf(this); }
     set values(list) { this.setAttribute('value', list.join('|')); }
@@ -371,7 +385,8 @@ class HkMenu extends HkPopover {
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
     attributeChangedCallback() { this.sync(); }
-    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !b.closest('.hk-search')); }
+    /** Its own buttons: not those of a control it holds (a field's ×, a slider's reset arrow). */
+    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !heldIn(b, this)); }
     itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
     sync() {
         if (this.facets) return this.syncFacets();
@@ -451,6 +466,7 @@ define('hk-menu', HkMenu);
  */
 class HkFilter extends HTMLElement {
     connectedCallback() {
+        upgrade(this, 'menu');
         if (!this.chip) {
             const label = this.getAttribute('label') ?? '';
             this.innerHTML = `<button class="hk-chip" data-menu="${escapeAttr(this.getAttribute('menu') ?? '')}"><span class="hk-filter-text"></span>${iconSvg('opens-here')}</button>`
@@ -467,6 +483,8 @@ class HkFilter extends HTMLElement {
         this.sync();
     }
     get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
+    /** Set as its attribute, by the menu's id (or the menu itself), as a framework sets a property. */
+    set menu(m) { this.setAttribute('menu', typeof m === 'string' ? m : m?.id ?? ''); this.chip?.setAttribute('data-menu', this.getAttribute('menu')); this.sync(); }
     sync() {
         if (!this.chip) return;
         const label = this.getAttribute('label') ?? '', menu = this.menu, words = menu ? menu.pickedWords : [];
@@ -489,8 +507,9 @@ define('hk-filter', HkFilter);
  * (detail: { order }) itself. It stands on the sort group's outer side (kit.css, .hk-sort-group).
  */
 class HkSortDirection extends HTMLElement {
-    static observedAttributes = ['order', 'orders'];
+    static observedAttributes = ['order', 'orders', 'menu'];
     connectedCallback() {
+        upgrade(this, 'menu', 'order');
         if (!this.button) {
             this.innerHTML = `<button class="hk-icon-button small"></button>`;
             this.button = this.querySelector('button');
@@ -509,6 +528,8 @@ class HkSortDirection extends HTMLElement {
     }
     attributeChangedCallback() { this.sync(); }
     get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
+    /** Set as its attribute, by the menu's id (or the menu itself). */
+    set menu(m) { this.setAttribute('menu', typeof m === 'string' ? m : m?.id ?? ''); }
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
     sync() {

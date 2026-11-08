@@ -245,6 +245,27 @@ await p.click(chip('f-creator')); await settle();
 ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute('aria-checked')`) === 'true', 'facets with a field: reopened, the picked one first, ticked');
 await p.key('Escape'); await settle();
 await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settle();
+// What a facet menu holds says change of its own: no listener on the menu hears it, even one added
+// before the menu's own (as a framework adds its listener before the element is in the page).
+const heardFirst = await p.js(`(() => { const m = document.createElement('hk-menu'); m.id = 'f-early'; m.setAttribute('facets', 'one');
+    m.innerHTML = '<label class="hk-search"><input type="search"></label><button data-value="a">A<span class="hk-count"></span></button>';
+    const heard = []; m.addEventListener('change', e => heard.push(e.target === m ? 'menu' : 'held')); document.body.append(m);
+    m.querySelector('input').dispatchEvent(new Event('change', { bubbles: true })); m.querySelector('button').click(); m.remove(); return heard.join(); })()`);
+ok(heardFirst === 'menu', `facets: what the menu holds says change unheard on the menu, by a listener added first too; a pick still heard (${heardFirst})`);
+// A menu's items are its own buttons: a slider it holds keeps its reset arrow to itself.
+const held = await p.js(`(async () => { const m = document.createElement('hk-menu'); m.id = 'f-held'; m.setAttribute('facets', 'one');
+    m.innerHTML = '<button data-value="a">A<span class="hk-count"></span></button><hk-slider min="1" max="9" value="3" default="5"></hk-slider><button data-value="b">B<span class="hk-count"></span></button>';
+    document.body.append(m); await new Promise(r => setTimeout(r, 50));
+    const reset = m.querySelector('hk-slider button'), out = { items: m.items.length, resetItem: m.items.includes(reset), tickRoom: !!reset?.querySelector('.hk-facet-tick'), role: reset?.getAttribute('role') ?? '' };
+    m.remove(); return JSON.stringify(out); })()`);
+ok(held === JSON.stringify({ items: 2, resetItem: false, tickRoom: false, role: '' }), `menu: its items its own buttons, not a held slider's reset arrow (${held})`);
+// The properties a framework sets, taken as their attributes (one set before the element is in the page).
+const props = await p.js(`(() => { const f = document.createElement('hk-filter'); f.setAttribute('label', 'Type'); f.menu = 'f-type'; document.body.append(f);
+    const d = document.createElement('hk-sort-direction'); document.body.append(d); d.menu = 'f-type';
+    const m = document.createElement('hk-menu'); m.facets = 'several'; m.values = ['x'];
+    const out = { filter: f.getAttribute('menu'), opens: f.querySelector('.hk-chip').dataset.menu, direction: d.getAttribute('menu'), facets: m.getAttribute('facets'), value: m.getAttribute('value') };
+    f.remove(); d.remove(); return JSON.stringify(out); })()`);
+ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'f-type', facets: 'several', value: 'x' }), `properties: menu, facets and values set as their attributes (${props})`);
 
 // --- A field's focus: its accent border, not the ring as well -------------------------------------
 await p.click('#folder-field input'); await settle();

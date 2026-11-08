@@ -166,6 +166,12 @@ const faults = [
     { name: 'cross off its place', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: lo, check: "chips: a set chip's ×" },
     { name: 'cross off, the menus', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: 'layers', check: "filter chip: its × centred" },
     { name: 'grey link bare', file: css, text: '.hk-link.grey { color: inherit; text-decoration: underline;', with: '.hk-link.grey { color: inherit; text-decoration: none;', suite: lo, check: 'grey link: a faint underline' },
+    // A facet menu's held controls: their change stopped on its way down, their buttons not items; properties settable.
+    { name: 'held change heard', file: lay, text: "if (e.target === this || (e.target instanceof Element && e.target.parentElement?.closest('hk-slider'))) return;", with: 'return;', suite: 'layers', check: 'facets: what the menu holds says change' },
+    { name: 'held change on the way up', file: lay, text: '            }, { capture: true });', with: '            });', suite: 'layers', check: 'facets: what the menu holds says change' },
+    { name: 'held buttons items', file: lay, text: "get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !heldIn(b, this)); }", with: "get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !b.closest('.hk-search')); }", suite: 'layers', check: 'menu: its items its own buttons' },
+    { name: 'facets read-only', file: lay, text: "set facets(f) { if (f) this.setAttribute('facets', f); else this.removeAttribute('facets'); }", with: '', suite: 'layers', check: 'properties: menu, facets' },
+    { name: 'filter menu read-only', file: lay, text: "set menu(m) { this.setAttribute('menu', typeof m === 'string' ? m : m?.id ?? ''); this.chip?.setAttribute('data-menu', this.getAttribute('menu')); this.sync(); }", with: '', suite: 'layers', check: 'properties: menu, facets' },
     { name: 'clear never greyed', file: recipe, text: "c.setAttribute('aria-disabled', String(nothing));", with: "c.setAttribute('aria-disabled', 'false');", suite: lo, check: 'facets: Clear filters greyed' },
 ];
 
