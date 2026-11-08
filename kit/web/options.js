@@ -266,7 +266,7 @@ export const parts = [
                 { id: 'letter', name: 'A letter in a circle', how: '.hk-letter in .hk-row-main' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers are pictures already' },
             { id: 'secondary', name: 'A grey line under the title', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
             { id: 'opens', name: 'The picture and title open the thing', group: 'Rows', onoff: true, default: 'off',
-                how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each' },
+                how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each, a button title\'s words in a span' },
             { id: 'bar', name: 'A bar', group: 'Rows', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'progress', name: 'Progress', how: '.hk-row-bar in a row\'s cell holding .hk-progress (.halted amber where it stopped), then its figures, .hk-secondary.hk-figures, in a room of --hk-bar-count (76px by default)' },

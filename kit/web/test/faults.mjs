@@ -187,6 +187,9 @@ const faults = [
     { name: 'outlined beside chips', file: css, text: ':is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }', with: ':is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu { border: 1px solid var(--hairline-strong); }', suite: lo, check: 'sort group: the menu\'s button its own look' },
     // A cover under the pointer, whatever over its picture the pointer is on.
     { name: 'cover title follows the picture', file: css, text: '.hk-cover-card:has(> .hk-cover:hover > :is(a, button).hk-cover-picture)', with: '.hk-cover-card:has(> .hk-cover > :is(a, button).hk-cover-picture:hover)', suite: lo, check: 'opens on covers: the pointer on a tick box' },
+    // A cover title that is a button: from its top, its words clamped.
+    { name: 'button title centred', file: css, text: 'button.hk-cover-title { display: grid; align-content: start; }', with: '', suite: lo, check: 'opens on covers: a button title' },
+    { name: 'button title unclamped', file: css, text: '.hk-cover-title:not(button), button.hk-cover-title > span {', with: '.hk-cover-title:not(button) {', suite: lo, check: 'opens on covers: a button title' },
     { name: 'cover zoom follows the picture', file: css, text: '.hk-cover:hover > .hk-cover-picture > img { transform: scale(1.03); }', with: '.hk-cover-picture:hover > img { transform: scale(1.03); }', suite: lo, check: 'opens on covers: the pointer on a tick box' },
     { name: 'outlined not drawn', file: css, text: '> .hk-sort-group.hk-outlined > .hk-sort-menu {', with: '> .hk-sort-group.hk-outlined > .hk-sort-none {', suite: lo, check: 'sort group: .hk-outlined' },
     // The sort menu's orders: one order shown alone and greyed; the direction button alone.

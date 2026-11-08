@@ -147,6 +147,16 @@ const overCover = JSON.parse(await p.js(`JSON.stringify((() => { const on = docu
 await p.mouse('mouseMoved', 1, 1, 'none'); await wait(300);
 ok(/hk-check/.test(overCover.on) && overCover.accent && overCover.scale > 1.02,
     `opens on covers: the pointer on a tick box over the picture, the title still in the accent and the picture larger (${JSON.stringify(overCover)})`);
+// A title that is a button (no address, as in Manhwara), its words in a span: a one-line title
+// starts where a link's does, at the top of its two lines' room, and a long one is still clamped.
+const buttonTitles = JSON.parse(await p.js(`JSON.stringify((() => { const at = t => { const r = document.createRange(); r.selectNodeContents(document.createTreeWalker(t, NodeFilter.SHOW_TEXT).nextNode()); return r.getClientRects()[0].top - t.getBoundingClientRect().top; };
+    const [one, two] = document.querySelectorAll('#stage a.hk-cover-title'); one.textContent = 'Solo'; const link = at(one);
+    const button = (a, words) => { const b = document.createElement('button'); b.type = 'button'; b.className = a.className; b.innerHTML = '<span>' + words + '</span>'; a.replaceWith(b); return b; };
+    const short = button(one, 'Solo'), long = button(two, 'A title long enough to take far more than the two lines a cover keeps for it, every time');
+    const words = long.firstElementChild;
+    return { link, short: at(short), room: [short.getBoundingClientRect().height, long.getBoundingClientRect().height], lines: words.getBoundingClientRect().height, clipped: words.scrollHeight > words.clientHeight + 1 }; })())`));
+ok(Math.abs(buttonTitles.short - buttonTitles.link) < 0.5 && buttonTitles.room.every(h => Math.abs(h - 36.4) < 0.2) && buttonTitles.lines < 37 && buttonTitles.clipped,
+    `opens on covers: a button title, its words in a span, starts where a link's does and keeps two lines' room, a long one clamped (${JSON.stringify(buttonTitles)})`);
 // On a picked cover the tick box and the badge share a middle.
 await onStage('kind=covers');
 await p.js(`document.getElementById('list').value = ['s1']`); await wait(200);
