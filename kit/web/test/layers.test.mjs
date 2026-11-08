@@ -205,7 +205,9 @@ const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySe
     const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
 ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
 const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await rect(chip('f-type'));
-ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && ch.r - x.r < 8 && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × in the ⌄\'s place, on its middle');
+const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(chip('f-genres'));
+ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
+    && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × centred where an unset chip\'s ⌄ is, on its middle');
 await p.click(chip('f-type')); await settle();
 await p.click('#f-type [data-value="manhua"]'); await settle();
 ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');

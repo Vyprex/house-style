@@ -365,6 +365,28 @@ await p.click('#stage .hk-large-more a[data-filter="f-creator"]'); await wait(20
 const byLink = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-creator"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-creator"]').hasAttribute('set'),
     shown: [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden).length })`));
 ok(byLink.set && byLink.chip === 'Blue Lantern' && byLink.shown > 0 && byLink.shown < 24, `large results: a name's link sets the Creator filter (${JSON.stringify(byLink)})`);
+// The chips' line: every ⌄ 14, the outlined sort's too; the lone chip's words at the chips' inset,
+// as a filter chip's; a set chip's × centred where an unset one's ⌄ is, so nothing moves sideways.
+const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e.getBoundingClientRect(), tools = document.querySelector('#stage .hk-list-tools');
+    const unset = tools.querySelector('hk-filter:not([set])'), set = tools.querySelector('hk-filter[set]'), lone = tools.querySelector('hk-chips.hk-filter-width > button');
+    const sign = unset.querySelector('.hk-chip > .hk-icon'), x = set.querySelector('.hk-filter-clear'), sortSign = tools.querySelector('.hk-sort-group > .hk-sort-menu > .hk-icon');
+    const textLeft = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().left; };
+    return { signs: [r(sign).width, r(sortSign).width], words: [textLeft(unset.querySelector('.hk-filter-text')) - r(unset).left, textLeft(lone) - r(lone).left],
+        cross: (r(set).right - (r(x).left + r(x).right) / 2) - (r(unset).right - (r(sign).left + r(sign).right) / 2) }; })())`));
+ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the outlined sort (${chipLine.signs})`);
+ok(Math.abs(chipLine.words[0] - 13) < 0.5 && Math.abs(chipLine.words[1] - chipLine.words[0]) < 0.5, `chips: the lone chip's words at the chips' inset, 12 inside the border (${chipLine.words})`);
+ok(Math.abs(chipLine.cross) < 0.5, `chips: a set chip's × centred where the ⌄ was (${chipLine.cross} off)`);
+// A grey link among grey words: a faint underline at rest, the accent under the pointer.
+const greyLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-large-more a.hk-link.grey'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
+    const accent = getComputedStyle(probe).color; probe.remove(); const c = s.textDecorationColor, alpha = /\\/\\s*([\\d.]+)\\)$/.exec(c)?.[1] ?? /^rgba\\([^)]*,\\s*([\\d.]+)\\)$/.exec(c)?.[1] ?? '1';
+    return { line: s.textDecorationLine, alpha: +alpha, accent: s.color === accent, box: (b => [b.left + b.width / 2, b.top + b.height / 2])(a.getBoundingClientRect()) }; })())`;
+await p.mouse('mouseMoved', 5, 5); await wait(250);
+const atRest = JSON.parse(await p.js(greyLink));
+await p.mouse('mouseMoved', atRest.box[0], atRest.box[1]); await wait(250);
+const pointed = JSON.parse(await p.js(greyLink));
+await p.mouse('mouseMoved', 5, 5); await wait(150);
+ok(atRest.line === 'underline' && atRest.alpha > 0 && atRest.alpha < 0.6 && !atRest.accent && pointed.accent,
+    `grey link: a faint underline at rest, the accent under the pointer (${JSON.stringify({ atRest, pointed })})`);
 
 // The typed words marked: every place a word stands, any case; the title keeps its width, the
 // marks in the accent on no ground.

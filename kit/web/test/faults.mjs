@@ -160,6 +160,12 @@ const faults = [
     { name: 'direction tooltip bare', file: lay, text: "this.button.setAttribute('aria-label', `${now}: press for ${lower(other)}`);", with: "this.button.setAttribute('aria-label', 'Sort direction');", suite: lo, check: 'direction button: its tooltip' },
     { name: 'one order turns', file: lay, text: "const oneOrder = item => item.dataset.orders !== undefined && item.dataset.orders.split('|').filter(Boolean).length < 2;", with: 'const oneOrder = item => false;', suite: lo, check: 'direction button: greyed on an item with one order' },
     { name: 'direction alone silent', file: lay, text: "this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));", with: '', suite: lo, check: 'direction button alone' },
+    // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was; grey links.
+    { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child {', with: '[aria-haspopup] > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
+    { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: flex-start; }', with: 'hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },
+    { name: 'cross off its place', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: lo, check: "chips: a set chip's ×" },
+    { name: 'cross off, the menus', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: 'layers', check: "filter chip: its × centred" },
+    { name: 'grey link bare', file: css, text: '.hk-link.grey { color: inherit; text-decoration: underline;', with: '.hk-link.grey { color: inherit; text-decoration: none;', suite: lo, check: 'grey link: a faint underline' },
     { name: 'clear never greyed', file: recipe, text: "c.setAttribute('aria-disabled', String(nothing));", with: "c.setAttribute('aria-disabled', 'false');", suite: lo, check: 'facets: Clear filters greyed' },
 ];
 

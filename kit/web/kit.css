@@ -165,9 +165,9 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-link { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); }
 .hk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hk-link .hk-icon { width: 14px; height: 14px; }
-/* Among grey words (a large result's names and genres), a link in their grey, the accent and
-   underlined under the pointer. */
-.hk-link.grey { color: inherit; }
+/* Among grey words (a large result's names and genres), a link in their grey with a faint
+   underline always, so it reads as a link before the pointer finds it; the accent under it. */
+.hk-link.grey { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
 .hk-link.grey:hover { color: var(--accent); }
 
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
@@ -438,18 +438,19 @@ hk-filter[set] > .hk-chip { background: var(--accent-soft); border-color: transp
 hk-filter[set] > .hk-chip:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
 hk-filter[set] > .hk-chip > .hk-icon { visibility: hidden; }
 .hk-filter-clear {
-    position: absolute; top: 50%; right: 5px; translate: 0 -50%; display: inline-grid; place-items: center;
+    position: absolute; top: 50%; right: 9px; translate: 0 -50%; display: inline-grid; place-items: center;
     width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent);
 }
 .hk-filter-clear:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .hk-filter-clear[hidden] { display: none; }
 .hk-filter-clear > .hk-icon { width: 13px; height: 13px; }
-/* A lone chip among them (Hide bookmarked) takes their width too. */
-.hk-list-tools > hk-chips.hk-filter-width > .hk-chip, .hk-list-tools > hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: center; }
+/* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start. */
+.hk-list-tools > hk-chips.hk-filter-width > .hk-chip, .hk-list-tools > hk-chips.hk-filter-width > button { width: var(--hk-filter-width, auto); justify-content: flex-start; }
 /* Clear filters, a quiet button, at the chips' height on their line. */
 .hk-list-tools > .hk-button.quiet { height: 32px; }
-/* The button that opens a menu: the value, then the opens-here sign. */
-[aria-haspopup] > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
+/* The button that opens a menu: the value, then the opens-here sign; a chip's and the sort
+   button's are their own, 14. */
+[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
 hk-fit[data-menu-value] { text-align: left; }
 
 /* A dialog: a question or a picker, over a dimmed screen. Its actions at the end, the main one last. */
