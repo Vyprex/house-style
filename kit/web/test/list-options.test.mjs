@@ -137,6 +137,16 @@ const coverOpens = JSON.parse(await p.js(`JSON.stringify((() => { const pic = do
         clamp: getComputedStyle(t).webkitLineClamp, room: t.getBoundingClientRect().height, wide: t.getBoundingClientRect().width < t.closest('.hk-cover-card').getBoundingClientRect().width - 1 || t.scrollWidth >= t.clientWidth }; })())`));
 ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 36.4) < 0.2,
     `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, two lines' room (${JSON.stringify(coverOpens)})`);
+// The pointer on what stands over the picture (a tick box here; Manhwara's status picker): the cover
+// is still under it, so its title is in the accent and its picture a little larger.
+const overAt = await p.centre('#stage .hk-cover-card .hk-check');
+await p.mouse('mouseMoved', overAt.x, overAt.y, 'none'); await wait(400);
+const overCover = JSON.parse(await p.js(`JSON.stringify((() => { const on = document.elementFromPoint(${overAt.x}, ${overAt.y}), card = on.closest('.hk-cover-card'), probe = document.createElement('span');
+    probe.style.color = 'var(--accent)'; document.body.append(probe); const accent = getComputedStyle(probe).color; probe.remove();
+    return { on: on.className, accent: getComputedStyle(card.querySelector('.hk-cover-title')).color === accent, scale: new DOMMatrix(getComputedStyle(card.querySelector('.hk-cover-picture > img')).transform).a }; })())`));
+await p.mouse('mouseMoved', 1, 1, 'none'); await wait(300);
+ok(/hk-check/.test(overCover.on) && overCover.accent && overCover.scale > 1.02,
+    `opens on covers: the pointer on a tick box over the picture, the title still in the accent and the picture larger (${JSON.stringify(overCover)})`);
 // On a picked cover the tick box and the badge share a middle.
 await onStage('kind=covers');
 await p.js(`document.getElementById('list').value = ['s1']`); await wait(200);
