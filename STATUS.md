@@ -35,7 +35,8 @@ configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
 fail. Nobody has checked other themes, tooltips showing, or the library after the focus
-change. **Build** (newer device, `main`): every kit suite passes; `tests/tooling.sh` last at 4b.
+change. **Build** (newer device, `main` at e64d168): every kit suite passes; all 178 faults
+plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
@@ -55,21 +56,14 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
 - **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
-**The build, on branch `sort-orders`** (to 29b2188, its messages say what changed): parts
-(1)–(5) written and run. Every kit suite passes there; `kit.html` aligns 134 0 off, tokens 54 0;
-the search page at 1400 and 1100 and the cards' head row looked at, menus open, right. `main`
-keeps the old kit.
-**Faults:** 34 new (13 stale replaced, all 178 plant; 29b2188's message says 182, wrongly); the
-five of the chips caught; a run stopped at the handover ended three
-wrong, the rest unrun: *room beside the button* not caught (only the large results' align
-fails: aim it there); *end alignment ignored* did not run (the suite threw at a `p.js`: read
-it); *menu from the button* missed (the menu still ends on the group's end: find why).
-**Floors on every surface, the menu's hover, and a set chip's tint: applied** (5d59fac, 1df5758,
-29b2188; the owner's word each time: the hover's 7%, then the tint 12% everywhere, a set chip
-hovered keeping it with the accent on its edge). `theme.js` fits the accent and the grey words to
-the tint for any theme; no figure in the table moved.
-**Exact next step:** (1) `git switch sort-orders`; (2) the three faults, the rest of the new
-ones; (3) every suite; (4) merge; (5) Manhwara's house-kit branch; (6) the second pass.
+**The sort and the floors: built, run and merged** (`sort-orders`, 3c15673 to 6291589, merged
+in e64d168; the messages say what changed). The 35 new faults each seen caught; six had ended
+wrong, five of them blind checks (a stage as wide as the window leaves a menu no room to open
+wrong; 6291589 says how each was fixed). Floors on every surface, the menu's hover (7%) and a
+set chip's tint (12%, its hover a ring) on the owner's word each time; no table figure moved.
+**Exact next step:** (1) Manhwara's house-kit branch takes the new kit (`../Manhwara-house-kit`,
+`kit/copy-kit.sh`; the sort menu's markup and `menu-tools` changed, `elements.d.ts` with them);
+(2) the search's second pass, above.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

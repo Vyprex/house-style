@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — A check is given room for the wrong answer.** Of the sort's 35 new faults, six
+  ended wrong, and five of them were blind checks, not missing behaviour. The stage was as wide
+  as the window, so a menu opening from the wrong anchor or edge had no room. `place()` pushed
+  it back off the window's edge onto the group's end, and every placement check passed. A head
+  row's last track was `auto`, as wide as the button, so `justify-self: end` gone changed
+  nothing there. One fault deleted the `if` before an `else` and planted a syntax error. Room
+  was made where each was measured: a window 600 wider than the list, a 160 px track. Each fault
+  was then caught. A check of where something stands is measured where the wrong place would
+  differ: its fallback, a stretch or a fitted track gives it no room to show. A fault that
+  removes a line is read for what the remaining code then does.
 - **2026-11-08 — A contrast floor is measured on the ground as painted.** The floors were moved
   from the background to its five surfaces, and the session that wrote it measured only those
   tokens. The kit's hover and picked shades are white at 7% and 12% over `--surface-high` (a
