@@ -34,13 +34,11 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail (`LESSONS.md`, 2026-11-08). Nobody has checked other themes, tooltips showing, or the
-library after the focus change. **Build** (newer device): every kit suite passes; align on
-`kit.html` 134 0 off, tokens 53 0 (2026-11-08); `tests/tooling.sh` last at 4b.
+fail. Nobody has checked other themes, tooltips showing, or the library after the focus
+change. **Build** (newer device, `main`): every kit suite passes; `tests/tooling.sh` last at 4b.
 
-**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist` (the old
-picture); an older `claude.exe` (2.1.303) in `~/.local/bin` behind WinGet's; two `serve.mjs` from
-2026-11-06 on ports 5391 and 5393, harmless, for the owner to close.
+**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
+`claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
 **Search, second pass — the owner's word (twentieth session, 2026-11-08),** after looking at the
 branch beside Atsumaru (atsu.moe/explore: a line of fields filling the width, 212 × 38, a sliders
@@ -57,21 +55,23 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
 - **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
-**The build, on branch `sort-orders`** (to 7d4609b, its message says what changed): parts
-(1)–(5) written and run. Every kit suite passes there but `theme.test`, whose table rows wait
-on the owner (below); `kit.html` aligns 134 0 off, tokens 53 0; the search page at 1400 and
+**The build, on branch `sort-orders`** (to 5d59fac, its messages say what changed): parts
+(1)–(5) written and run. Every kit suite passes there, `theme.test` too since the table
+(below); `kit.html` aligns 134 0 off, tokens 53 0; the search page at 1400 and
 1100 and the cards' head row looked at, menus open, right. `main` keeps the old kit.
 **Faults:** 29 new (13 stale replaced, all 173 plant); a run stopped at the handover ended three
 wrong, the rest unrun: *room beside the button* not caught (only the large results' align
 fails: aim it there); *end alignment ignored* did not run (the suite threw at a `p.js`: read
 it); *menu from the button* missed (the menu still ends on the group's end: find why).
-**Waiting on the owner — floors on every surface** (part 5, INTERFACE.md as written): it moves
-every preset: Midnight Blue's accent #6e9be8 → #75a0e9 (4.35:1 on `--surface-variant`, a
-hover ground), `--outline` #636363 → #848484, faint #7d7d7d → #848484, danger → #e4837d.
-Measured up to `--surface-high` only, the accent stays, outline #7c7c7c. Recommended: as
-written (danger text stands on a hovered button's `--surface-variant`); then `theme-table.mjs`.
-**Exact next step:** `git switch sort-orders`; the three faults; the rest of the new ones; the
-table on the owner's word; every suite; merge; Manhwara's house-kit branch; the second pass.
+**Floors on every surface: applied** on the owner's word (5d59fac, its message says what).
+**Waiting on the owner — the shades over the surfaces:** coloured words on the see-through
+hover and picked shades, lighter than `--surface-variant`, are still short (a picked facet under
+the pointer 3.63 in Midnight Blue; the rest in `LESSONS.md`, 2026-11-08). (A) floors measured
+on the shades too: Midnight Blue's accent #98b8ef, paler presets; (B) those shades kept no
+lighter than the surfaces, the accents as now. Recommended: B (the shades are the kit's, the
+accent the owner's), its shades measured and shown on `kit.html` before they go in.
+**Exact next step:** (1) `git switch sort-orders`; (2) the owner's A or B; (3) the three
+faults, the rest of the new ones; (4) every suite; (5) merge; (6) Manhwara's house-kit branch; (7) the second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — A contrast floor is measured on the ground as painted.** The floors were moved
+  from the background to its five surfaces, and the session that wrote it measured only those
+  tokens. The kit's hover and picked shades are white at 7% and 12% over `--surface-high` (a
+  menu: #3b3b3b, #454545), lighter than `--surface-variant` (#353535), and a set chip's hover is
+  the accent at 24% over its ground. On them, after the change, a danger menu item under the
+  pointer reads 4.18, a picked facet under the pointer 3.63 in Midnight Blue, a set chip under
+  the pointer on `--surface` 3.96. A script reading `kit.css` for what colour of words stands on
+  which shade over which surface found them in a minute. A floor is measured on every ground
+  where the CSS puts words, see-through shades composed over what they lie on, not on the list of
+  surface tokens.
 - **2026-11-08 — A check of a press sees the state at the press.** `layers`' *the click that
   closed it pressed nothing beneath* failed now and then, under load and once one at a time.
   The test pressed a switch 1400 px from the sort menu; the browser tool's `click` scrolls its
