@@ -46,27 +46,17 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 kit suite passes but **list's wheel replay, failing one run in two or three, on e64d168 too** (its
 sixth turn rests between rows): not yet looked into. The sort unoutlined, a menu's current item
 12 % ink (0b4197b, 045c8c5): unseen in the light themes. Manhwara's `house-kit` has the kit at
-b628f18 and the search page on it (bab5040); `kit/measure/manhwara-search-page.mjs` passes.
-**The owner saw it (twenty-fifth session) and decided:** the top bar's field stays; the typed
-words go into the address. On a wide screen (theirs 1536 CSS px) the page looked stretched: no
-several columns of banners, no narrower page, no synopsis column (all mocked, all turned down).
-Agreed from a mock (rebuilt by a driver adding styles to the built page; the last one shown is in
-this session's scratchpad, not kept): (1) the top bar's contents in the screen's column, `.top-bar`
-`padding-inline: max(20px, calc((100% - 1480px) / 2 + 28px))`; (2) one tools line: field, Status,
-Type, Genres, More, the sort group last; Clear filters and the second line gone (the empty state
-keeps its own); (3) More's panel in the order Length, Added, Creator, Hide bookmarked, and its
-filters joining the line in that order when it is wide enough, the field kept at least ~320
-(fixed thresholds, not measured: Length at a line of ~1170, Added ~1330; each filter in one place
-only, More's badge counting those still in it, More gone when none is left); More keeps the chips'
-border (the owner, unmocked); (4) a banner's credits and its type and genres leave the third line
-for a column of 380 before the end (credits one line, then the tags spaced 12 without commas,
-as Manhwara's `main` has `result-more`), names in `--text`, tags `--text-muted`, both accent and
-underlined on hover; below a list of ~1100 they go back to a third line, same colours; (5)
-Bookmark as wide as the status pickers (`.result-end` 128) and a pill like them. Kit or
-Manhwara: (3)'s joining and (4)'s column are Manhwara's unless the kit wants them (to propose).
-**Exact next step:** build (1)–(5) and the address on `house-kit`, the page driver's steps
-changed to match (one line, the sort at its end, the column, the joining at 1536/1250/1000),
-each seen to fail first; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+b628f18 and the search page on it. **The wide screen the owner agreed (twenty-fifth session) is
+built** (Manhwara 0666660, what and why in its commit): the top bar in the screens' column, one
+tools line with the sort at its end and no Clear filters, More's filters joining it (Length 1170,
+Added 1330, Creator 1490, Hide bookmarked 1600), a banner's credits in a column of 380 from a list
+of 1100, Bookmark a 128 pill, the typed words in the address with no history step.
+`kit/measure/manhwara-search-page.mjs` passes at 1536, 1400, 1250 and 1000, its new steps each
+seen to fail. **Proposed, for the owner when shown:** the joining, the column and the grey links
+stay Manhwara's (no other project has a search page; the kit takes them when a second wants
+them, as with the bar of fixed length); the kit's rule *a link is always the accent* then holds
+everywhere but there. **Exact next step:** show the owner the page at their 1536 (serve
+`web/dist` read-only, as the mocks were) and at 1000. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
