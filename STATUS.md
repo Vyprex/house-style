@@ -57,8 +57,8 @@ stay Manhwara's (no other project has a search page; the kit takes them when a s
 them, as with the bar of fixed length); the kit's rule *a link is always the accent* then holds
 everywhere but there. **The owner saw it (twenty-sixth session) and said:** (a) the sort has
 no border (the kit unoutlined it, 0b4197b): **decided:** the kit offers both, outlined and not,
-an option in the catalogue and configurator; Manhwara's search keeps the unoutlined (`copy-kit.sh`
-after); (b) **decided:** the tags in `--text` too, as the names, or one would not see they are
+an option in the catalogue and configurator; Manhwara's search takes the **outlined**, as
+everything else on its line (`copy-kit.sh` after); (b) **decided:** the tags in `--text` too, as the names, or one would not see they are
 links (Manhwara's `.search-link`; the driver's colour step changed to match); (c) in covers the status picker under
 the title looks unclean: put it on the cover as Home does (measure Home's cover first); (d) **a
 bug:** the touchpad's Back swipe changes only `q` in the address, the search does not follow.
