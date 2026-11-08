@@ -64,11 +64,10 @@ started by the 2026-11-07 session, harmless, left for the owner to close.
 **Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
 page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`. Built in the kit
 (twentieth, faults caught): points 2, 4, 5 (× at 9: centred on the ⌄, 20 from the end), 8, 9,
-10's setters, grey links (8ddc869, 48c90c6). **Exact next step,** each check seen to fail:
-point 7, the slider facet (planned: a facet button `data-own="{n}+ chapters"` before an
-`hk-slider`, its words and `data-value` following the slider, the menu saying `slide` for the
-count, a let-go picking it, the menu open; ↑↓ leave the slider; no value box or reset); 10's six
-facts into `use`; the sort mirrored at a line's end; a pick-one menu with no tick room, in the
+10's setters, grey links (8ddc869, 48c90c6); point 7, a value of one's own (`data-own` before an
+`hk-slider`, `slide` for the count; c67648e, twenty-first session, its 14 faults caught, five
+suites pass). **Exact next step,** each check
+seen to fail: 10's six facts into `use`; the sort mirrored at a line's end; a pick-one menu with no tick room, in the
 accent; insets 12 at the sides (to the ✓'s room), 18 top and bottom (panel 6, facet padding 0 6;
 Genres' head and foot measured anew), the Creator field 12 round; hover rounded, 6 in,
 `--hairline-strong`. Then the branch. `layers`' *the click that closed it pressed nothing
