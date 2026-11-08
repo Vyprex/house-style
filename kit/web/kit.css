@@ -11,15 +11,15 @@
     --surface: #222222;
     --surface-high: #2c2c2c;
     --surface-variant: #353535;
-    --accent: #6e9be8;
-    --on-accent: #0f1620;
+    --accent: #75a0e9;
+    --on-accent: #101621;
     --text: #f2f2f2;
     --text-muted: #a8a8a8;
-    --text-faint: #7d7d7d;
-    --outline: #636363;
+    --text-faint: #848484;
+    --outline: #848484;
     --good: #5bb585;
     --warn: #dba24a;
-    --danger: #df6d66;
+    --danger: #e4837d;
     /* White on a dark theme, black on a light one: hairlines and faint fills are it at a low opacity. */
     --ink: 255 255 255;
     --hairline: rgb(var(--ink) / 0.07);
