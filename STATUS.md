@@ -69,8 +69,8 @@ found the empty line under a one-line title too big; from a mock of five ways (a
 *Manhwara Cover Titles*) chose **the grey line following the title**, 4 under its last line, on
 the search's covers only (Manhwara's `.search-cover-facts`; the library keeps its room, its
 controls level). Built in Manhwara (5fab149), a driver step failing first (22.2 under a one-line title),
-passing at the four widths. **Exact next step:** show the owner
-(`web/dist/index.html#screen=search&q=the`), then the list's wheel replay above.
+passing at the four widths. The owner saw it: *"looks good"*. **Exact next step:** the list's
+wheel replay above (it fails one run in two or three; find why before changing anything).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
