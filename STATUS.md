@@ -52,25 +52,21 @@ recipe, `loading=faint`); `INTERFACE.md` *Sort* and *The tools' lines* rewritten
 lines still described the direction button, a hole 18150b9 left). Found and fixed: banners in a
 list that does not pick lost their titles (the card's grid kept a 20 tick column). The sample is
 `list-options`' `second`: `kind=cards&views=on&search=fill&filters=facets&more=on&sort=menu-tools
-&picks=off&head=none&count=on&loading=faint`. Suites: list-options (with section 4), list,
-layers, controls, theme, catalogue pass; **configurator not run**. Faults: 195 plant; the 15 new
-and 2 re-aimed run: 16 caught, **`sub-row words wrap` missed** — the check is blind: in
-`sub-rows=on&picks=off` at 450 nothing wraps even without the fix (`.hk-sub-rows .hk-row > *`
-nowrap, kept). **For the owner, unasked yet:** (1) the sliders icon: the table gives *filter*
-`list-filter` and one meaning has one icon, so More draws `list-filter` — should *filter* become
-`sliders-horizontal` everywhere? (2) the field 40 beside 32 chips on one line, the very mismatch
-that made the sort outlined — the field at 32 there? (3) the large kind kept in the kit, unused
-by the sample now — remove it? The concept, agreed after Atsumaru's explore page, is in
-`INTERFACE.md` (*The tools' lines*) and 84fc12a; the owner saw the sub-rows' *Not read* wrap at
-1100 (a 450 stage). `reviews/search-sort-2026-11-08/` is old. **Manhwara's `house-kit`** has
-the kit at 6291589 (35e8dba), the sort merged in e64d168.
-**Exact next step:** make the sub-row check see the wrap (try Downloads' options, `bar=progress
-&gap=24&sub-rows=on&picks=off`, at 450 and 1100 with the fix removed), rerun `node
-kit/web/test/faults.mjs 'sub-row words wrap'`, run `configurator.test.mjs`, then the three
-questions above to the owner with pictures (`kit.html#list?` the sample's options); then the
-search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
-More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
-place of `LargeResult`), after `kit/copy-kit.sh`.
+&picks=off&head=none&count=on&loading=faint`. 338093b (twenty-second session): the sub-row
+check on Downloads' options, now catching; the view switch centred with the heading (the
+configurator's audit found it 2 px high). Every kit suite passes but **list's wheel replay,
+failing one run in two or three, on e64d168 too** (its sixth turn rests between rows): not yet
+looked into. Faults: 194 plant, all 18 of this pass caught. **Asked of the owner (2026-11-08),
+with pictures:** (1) *filter* as `sliders-horizontal` everywhere, not `list-filter`, which reads
+as the sort's `arrow-down-wide-narrow` beside it (recommended); (2) the field at 32 on a line it
+shares with chips (recommended); (3) remove the large kind, unused and its facts cut at 752
+(recommended). The concept, agreed after Atsumaru's explore page, is in `INTERFACE.md` (*The
+tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old. **Manhwara's `house-kit`**
+has the kit at 6291589 (35e8dba), the sort merged in e64d168.
+**Exact next step:** the owner's three answers made in the kit, each check seen to fail; then
+the search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the
+tools, More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers
+in place of `LargeResult`), after `kit/copy-kit.sh`.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
