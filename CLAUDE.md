@@ -30,4 +30,5 @@ the owner wants.
   (`.claude/hooks/context.mjs` tells it its size).
 - **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks
   (`git config core.hooksPath templates/githooks` in a clone); what house-style's own hook lets
-  through is in `.githooks/accepted`.
+  through is in `.githooks/accepted`. Each commit is pushed as soon as it is made, on the
+  owner's standing word; nothing waits to be pushed in a batch.
