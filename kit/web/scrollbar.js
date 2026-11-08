@@ -87,13 +87,15 @@ class HkScrollbar extends HTMLElement {
      * stand, so a zoomed page does not drift. From between two rows (where the bar or a key may
      * leave it) the first edge is the next one. Turns in quick succession move the one goal on. A
      * touchpad, Ctrl (zoom) and Shift (sideways) are the browser's; a box already at its end and not
-     * gliding lets the turn go on to what is around it.
+     * gliding lets the turn go on to what is around it. So is a turn the browser will not let be
+     * stopped: once a spin's first turn has gone on to the page, Chrome sends the rest of it so and
+     * scrolls the page with them, and a glide as well would move the box and the page together.
      */
     wheelByRows(e) {
         const el = this.watched;
         const list = el.querySelector(':scope > :is(hk-picks, .hk-list)');
         const rows = list ? [...list.querySelectorAll('.hk-row')].filter(r => r.offsetParent !== null) : [];
-        if (!rows.length || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (!e.cancelable || !rows.length || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
         if (Math.abs(px) < wheelTurn) return;
         const dir = Math.sign(px), max = el.scrollHeight - el.clientHeight;
@@ -120,8 +122,10 @@ class HkScrollbar extends HTMLElement {
             if (this.glide !== g) return;
             // Something else moved the box (the bar, a key): the glide gives way.
             if (Math.abs(el.scrollTop - g.set) > 1.5) { this.glide = null; return; }
-            const dt = Math.min(0.05, (now - g.last) / 1000);
-            g.last = now;
+            // A frame's time is when it began, which can be before the turn that started the glide:
+            // that frame moves nothing, rather than a step back.
+            const dt = Math.max(0, Math.min(0.05, (now - g.last) / 1000));
+            g.last = Math.max(g.last, now);
             // Eases out, but never slower than glideFloor, so the last pixels do not creep.
             const left = g.goal - g.pos, step = Math.max(Math.abs(left) * (1 - Math.exp(-dt / g.tau)), glideFloor * dt / g.tau * glideTime);
             g.pos += Math.sign(left) * Math.min(Math.abs(left), step);

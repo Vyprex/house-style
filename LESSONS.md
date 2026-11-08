@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — Motion is checked by what happened, not where it is at a time.** `list`'s wheel
+  checks read the box a fixed time after each turn. The replay failed one run in two or three in
+  sessions 21–24, then passed 61 of 61 here, while *"it glides there"* failed once in 16 under
+  load, read after its glide had ended. Neither said whether the code was wrong. Logging every
+  frame and turn from inside the page found two real defects the checks had passed. A turn
+  Chrome would not let be stopped still started a glide, so the box and the page moved
+  together. A glide's first frame was timed before its turn and stepped back by under a pixel,
+  which the box's rounding hid. The checks now record each glide's steps, its end and anything
+  moving the box without one, and read them once it rests. Each is seen to fail on its fault.
+  A check of an animation reads a record kept in the page; a wait only gives it time.
 - **2026-11-08 — A part that takes two elements is checked in both.** The kit lets a cover's
   title be a link or a button (`:where(a, button).hk-cover-title`), and its recipe writes only
   `<a>` or `<span>`. A button centres what it holds: in Manhwara's covers, the library's and the

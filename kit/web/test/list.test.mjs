@@ -355,38 +355,80 @@ const cleanTop = () => p.js(`(() => { const head = document.querySelector('#chap
     return [...document.querySelectorAll('#chapters .hk-row')].some(r => Math.abs(r.getBoundingClientRect().top - head) < 0.5); })()`);
 const inBox = { x: barBox.l - 300, y: barBox.t + 150 };
 const turn = async (d, ms = 700, at = inBox) => { await p.mouse('mouseWheel', at.x, at.y, 'none', { deltaX: 0, deltaY: d }); await wait(ms); return scrollTop(); };
+// The glide watched from inside the page, so a check reads what happened, not where the box is at
+// a moment a busy machine may reach late: each glide's end (where the box is, and its goal), each
+// position it passes on the way, whether each turn over the box could be stopped, and wherever the
+// box moves with no glide running and is off a row's edge (the browser's own scroll).
+await p.js(`(() => {
+    const el = document.querySelector(${q(area)}), bar = document.querySelector('#lists hk-scrollbar');
+    const w = window.glides = { ends: [], path: [], steps: [], strays: [], turns: [] };
+    let glide = bar.glide ?? null;
+    // A glide's own position, read each frame before its step (asked for first): the box's rounds
+    // away a step back of under a pixel.
+    const follow = g => requestAnimationFrame(() => { if (glide !== g) return; w.steps.push(g.pos); follow(g); });
+    Object.defineProperty(bar, 'glide', { configurable: true, get: () => glide, set: g => {
+        if (glide && !g) w.ends.push({ top: el.scrollTop, goal: glide.goal });
+        if (g && !glide) follow(g);
+        glide = g;
+    } });
+    const onEdge = t => Math.abs(t / 44 - Math.round(t / 44)) < 0.02 || t >= el.scrollHeight - el.clientHeight - 0.5;
+    el.addEventListener('scroll', () => { if (glide) w.path.push(el.scrollTop); else if (!onEdge(el.scrollTop)) w.strays.push(el.scrollTop); });
+    addEventListener('wheel', e => { if (el.contains(e.target)) w.turns.push(e.cancelable); }, { passive: true });
+})()`);
+const glides = () => p.js('window.glides');
+const freshGlides = () => p.js(`(() => { for (const k of ['ends', 'path', 'steps', 'strays', 'turns']) window.glides[k] = []; })()`);
+/** Waits until no glide runs (a few seconds at most); whether it came to rest. */
+const resting = async () => { for (let t = 0; t < 4000; t += 50) { if (await p.js(`!document.querySelector('#lists hk-scrollbar').glide`)) return true; await wait(50); } return false; };
 await setTop(0);
 const stops = [await turn(100), await turn(53), await turn(400)];
 ok(stops.join() === '88,132,528' && await cleanTop(), `wheel: a turn moves whole rows, 2 for 100 px, 1 for 53, 9 for 400, each ending on a row's edge (${stops.join(', ')} px)`);
-await setTop(0);
-const partway = await turn(100, 40), glided = await turn(0, 700);
-ok(partway > 0 && partway < 88 && glided === 88, `wheel: it glides there (${Math.round(partway)} px on the way to ${glided})`);
+// From a row's edge mid-box, as the first frame's time can be before the turn's.
+await setTop(88); await freshGlides();
+await turn(100, 0); await resting(); await wait(100);
+const glided = await glides(), between = glided.steps.filter(t => t > 88 && t < 176);
+ok(between.length >= 3 && glided.steps.every((t, i) => t >= 88 && t < 176 && (i === 0 || t >= glided.steps[i - 1])) && glided.ends.length === 1 && glided.ends[0].top === 176 && await scrollTop() === 176,
+    `wheel: it glides there, never a step back (from 88 by ${glided.steps.map(t => Math.round(t * 10) / 10).join(' ')} to ${glided.ends.map(e => e.top).join()})`);
 await setTop(0);
 await turn(100, 0);
 ok(await turn(100) === 176, 'wheel: two turns in quick succession add up');
 await setTop(20);
 ok(await turn(100) === 88, 'wheel: from between two rows, the next edge counts as the first (20 → 88 px)');
+// At the box's top a turn up goes on to the page, and Chrome sends the turn down straight after it
+// as one that cannot be stopped, scrolling the page back with it: the box must not move as well.
+// (Chrome sends it so from the second such pair on a page; up to three are tried.)
+let pair;
+for (let i = 0; i < 3 && !pair?.uncancelable; i++) {
+    await setTop(0); await freshGlides();
+    await turn(-100, 0); await turn(100, 800);
+    const seen = await glides();
+    pair = { uncancelable: seen.turns.length === 2 && seen.turns[1] === false, box: await scrollTop(), glides: seen.ends.length };
+}
+ok(pair.uncancelable && pair.box === 0 && pair.glides === 0,
+    `wheel: a turn the browser will not let be stopped is the browser's, the box still (${pair.uncancelable ? 'sent so' : 'never sent so'}; box ${pair.box} px, ${pair.glides} glides)`);
 // The owner's wheel as recorded in Chrome on Windows over this box: [ms since the last turn, px].
-// Replayed with its timing, the box must rest on a row's edge at the end of every pause of 150 ms
-// or more, and at the end. (The owner turned on past the box's end, so the page moves too, as
-// it should.) (The wheel before fdfc445's fix rested 20 to 40
-// px between rows here: the end let turns through to the browser, and its goal was lost between turns.)
+// Replayed with its timing, every glide must end on its goal, a row's edge, none giving way; the
+// box must never move off a row's edge without one; and it must rest on an edge at the end. (The
+// owner turned on past the box's end, so the page moves too, as it should.) (The wheel before
+// fdfc445's fix rested 20 to 40 px between rows here: the end let turns through to the browser,
+// and its goal was lost between turns.) Read from inside the page, not at the pauses' ends: on a
+// busy machine a glide was read still moving (2026-11-08).
 const recorded = [[0,80],[21,80],[7,80],[13,80],[14,80],[14,80],[542,80],[21,80],[14,80],[14,80],[13,80],[21,80],[49,80],[500,80],[35,80],[41,80],[28,80],[37,80],[63,80],[268,-80],[24,-80],[18,-80],[24,-80],[28,-80],[41,-80],[324,-80],[69,-80],[28,-80],[28,-80],[35,-80],[819,-80],[347,-80],[591,-80],[20,-80],[21,-80],[21,-80],[28,-80],[31,-80],[275,-80],[13,-80],[14,-80],[15,-80],[20,-80],[30,-80],[42,-80],[428,80],[674,80],[333,80],[21,80],[28,80],[14,80],[21,80],[34,80],[855,80],[14,80],[7,80],[13,80],[7,80],[7,80],[7,80],[799,80],[14,80],[10,80],[15,80],[3,80],[16,80],[4,80],[591,-80],[42,-80],[514,-80],[13,-80],[8,-80],[13,-80],[14,-80],[14,-80],[14,-80],[42,-80],[514,-80],[21,-80],[27,-80],[21,-80],[42,-80],[646,80],[14,80],[7,80],[7,80],[6,80],[14,80],[7,80]];
-await setTop(0);
-const rests = [];
+await setTop(0); await freshGlides();
 for (const [gap, d] of recorded) {
     await wait(gap);
-    if (gap > 150) rests.push(await scrollTop());
     await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d });
 }
-await wait(1200);
-rests.push(await scrollTop());
-const offRows = rests.filter(t => Math.abs(t / 44 - Math.round(t / 44)) > 0.02);
-ok(offRows.length === 0, `wheel: the owner's recorded turns, replayed, rest on rows' edges (${rests.join(' ')})`);
-await setTop(0);
-await turn(100, 60);
-await setTop(300);
-ok(await turn(0, 600) === 300, 'wheel: its glide gives way when the bar or a key moves the box');
+const replayRested = await resting(); await wait(100);
+const replay = await glides(), replayEnd = await scrollTop();
+const offGoal = replay.ends.filter(e => Math.abs(e.top - e.goal) > 0.5 || Math.abs(e.top / 44 - Math.round(e.top / 44)) > 0.02);
+ok(replayRested && replay.ends.length > 10 && offGoal.length === 0 && replay.strays.length === 0 && replayEnd % 44 === 0,
+    `wheel: the owner's recorded turns, replayed, glide on to rows' edges (${replay.ends.length} glides, ${offGoal.length} off their goal ${offGoal.map(e => `${e.top}/${e.goal}`).join(' ')}; ${replay.strays.length} stops off an edge without one ${replay.strays.slice(0, 8).join(' ')}; at the end ${replayEnd} px)`);
+await setTop(0); await freshGlides();
+await turn(100, 0);
+await setTop(300); await resting(); await wait(300);
+const yielded = await glides();
+ok(await scrollTop() === 300 && yielded.ends.length === 1 && yielded.ends[0].top === 300 && yielded.ends[0].goal === 88,
+    `wheel: its glide gives way when the bar or a key moves the box (${yielded.ends.map(e => `ended at ${e.top} on its way to ${e.goal}`).join()}; box ${await scrollTop()} px)`);
 await setTop(0);
 ok(await turn(10) === 10, 'wheel: a touchpad\'s glide (10 px) is the browser\'s own');
 await p.js(`document.documentElement.dataset.motion = 'off'`);
