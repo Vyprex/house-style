@@ -210,6 +210,14 @@ await p.mouse('mouseMoved', 5, 5); await settle();
 const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.color = 'var(--accent)'; s.style.backgroundColor = 'var(--accent-soft)'; document.body.append(s);
     const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
 ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
+{
+    const c = await rect(chip('f-type'));
+    await p.mouse('mouseMoved', c.l + 16, (c.t + c.b) / 2); await wait(400); // the edge fades in over --motion, 240 ms
+    const hovered = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.backgroundColor = 'var(--accent-soft)'; s.style.borderColor = 'var(--accent-ring)'; document.body.append(s);
+        const w = getComputedStyle(s), got = { tint: c.backgroundColor === w.backgroundColor, ring: c.borderTopColor === w.borderColor }; s.remove(); return got; })()`);
+    ok(hovered.tint && hovered.ring, `filter chip: set, under the pointer its tint kept, its edge the accent's (${JSON.stringify(hovered)})`);
+    await p.mouse('mouseMoved', 5, 5); await settle();
+}
 const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await rect(chip('f-type'));
 const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(chip('f-genres'));
 ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
@@ -220,6 +228,13 @@ const pickedOne = await p.js(`(() => { const b = document.querySelector('#f-type
     const accent = getComputedStyle(s).color; s.remove(); t.selectNodeContents([...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     return JSON.stringify({ checked: b.getAttribute('aria-checked'), accent: getComputedStyle(b).color === accent, words: Math.round(t.getBoundingClientRect().left - b.getBoundingClientRect().left - parseFloat(getComputedStyle(b).paddingLeft)) }); })()`);
 ok(pickedOne === JSON.stringify({ checked: 'true', accent: true, words: 0 }), `facets, one: the picked one in the accent, its words at the facet's padding (${pickedOne})`);
+// Under the pointer, the picked one takes the hover's shade, the one its accent is measured on; another the stronger.
+const shadeUnder = async sel => { const r = await rect(sel); await p.mouse('mouseMoved', (r.l + r.r) / 2, (r.t + r.b) / 2); await settle();
+    return p.js(`(() => { const s = document.createElement('span'); document.body.append(s); const of = v => { s.style.backgroundColor = v; return getComputedStyle(s).backgroundColor; };
+        const got = getComputedStyle(document.querySelector(${q(sel)})).backgroundColor, w = { hover: of('var(--hover)'), strong: of('var(--hairline-strong)') }; s.remove();
+        return Object.keys(w).find(k => w[k] === got) ?? got; })()`); };
+const pickedShade = await shadeUnder('#f-type [data-value="manhua"]'), otherShade = await shadeUnder('#f-type [data-value="manga"]');
+ok(pickedShade === 'hover' && otherShade === 'strong', `facets: under the pointer a picked one on the hover's shade, another on the stronger (${pickedShade}, ${otherShade})`);
 await p.click('#f-type [data-value="manhua"]'); await settle();
 ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');
 await p.click(chip('f-type')); await settle();
@@ -383,11 +398,11 @@ const held = await p.js(`(async () => { const m = document.createElement('hk-men
 ok(held === JSON.stringify({ items: 2, resetItem: false, tickRoom: false, role: '' }), `menu: its items its own buttons, not a held slider's reset arrow (${held})`);
 // The properties a framework sets, taken as their attributes (one set before the element is in the page).
 const props = await p.js(`(() => { const f = document.createElement('hk-filter'); f.setAttribute('label', 'Type'); f.menu = 'f-type'; document.body.append(f);
-    const d = document.createElement('hk-sort-direction'); document.body.append(d); d.menu = 'f-type';
+    const d = document.createElement('hk-sort-direction'); d.order = 'descending'; document.body.append(d);
     const m = document.createElement('hk-menu'); m.facets = 'several'; m.values = ['x'];
-    const out = { filter: f.getAttribute('menu'), opens: f.querySelector('.hk-chip').dataset.menu, direction: d.getAttribute('menu'), facets: m.getAttribute('facets'), value: m.getAttribute('value') };
+    const out = { filter: f.getAttribute('menu'), opens: f.querySelector('.hk-chip').dataset.menu, direction: d.getAttribute('order'), facets: m.getAttribute('facets'), value: m.getAttribute('value') };
     f.remove(); d.remove(); return JSON.stringify(out); })()`);
-ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'f-type', facets: 'several', value: 'x' }), `properties: menu, facets and values set as their attributes (${props})`);
+ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'descending', facets: 'several', value: 'x' }), `properties: menu, order, facets and values set as their attributes (${props})`);
 
 // --- A field's focus: its accent border, not the ring as well -------------------------------------
 await p.click('#folder-field input'); await settle();

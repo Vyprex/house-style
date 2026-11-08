@@ -152,12 +152,15 @@ ok(await resetShown('hk-reset[for="s-accent"] button'), 'colour: off its default
 await p.click('hk-reset[for="s-accent"] button'); await wait(150);
 ok(await attr('#s-accent', 'value') === '#6e9be8' && await p.js(`document.querySelector('#s-accent input').value`) === '#6e9be8', 'colour: the arrow brings the default back, hex and all');
 
-// A quiet button: Manhwara's Clear filters — accent words, 600, no ground and no inner space, one
-// height with the buttons beside it, underlined only under the pointer.
+// A quiet button: Manhwara's Clear filters (Atsumaru's) — its × and words muted, in the regular
+// weight, no ground at rest, one height with the buttons beside it; under the pointer the hover
+// ground and full ink, never an underline, so it never reads as a link.
 const quietLook = `(() => { const b = document.querySelector('.hk-button.quiet'), s = getComputedStyle(b), t = document.documentElement;
-    const accent = getComputedStyle(t).getPropertyValue('--accent').trim(), probe = document.createElement('i');
-    probe.style.color = accent; t.append(probe); const want = getComputedStyle(probe).color; probe.remove();
-    return { line: s.textDecorationLine, ground: s.backgroundColor, ink: s.color === want, weight: s.fontWeight, pad: s.paddingLeft + ' ' + s.paddingRight,
+    const colour = v => { const probe = document.createElement('i'); probe.style.color = getComputedStyle(t).getPropertyValue(v).trim(); t.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+    const ground = v => { const probe = document.createElement('i'); probe.style.background = 'var(' + v + ')'; t.append(probe); const c = getComputedStyle(probe).backgroundColor; probe.remove(); return c; };
+    const icon = b.querySelector('.hk-icon'), first = b.firstElementChild === icon;
+    return { line: s.textDecorationLine, ground: s.backgroundColor, hoverGround: s.backgroundColor === ground('--hover'), muted: s.color === colour('--text-muted'), full: s.color === colour('--text'),
+        weight: s.fontWeight, icon: icon ? [icon.localName, first, icon.getBoundingClientRect().width] : null,
         height: b.offsetHeight === b.parentElement.querySelector('.hk-button.primary').offsetHeight }; })()`;
 const quietAt = await p.centre('.hk-button.quiet');
 await p.mouse('mouseMoved', 5, 5, 'none'); await wait(300);
@@ -165,9 +168,10 @@ const calm = await p.js(quietLook);
 await p.mouse('mouseMoved', quietAt.x, quietAt.y, 'none'); await wait(300);
 const hovered = await p.js(quietLook);
 await p.mouse('mouseMoved', 5, 5, 'none');
-ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.ink && calm.weight === '600' && calm.pad === '0px 0px' && calm.height,
-    'quiet button: accent words, 600, no ground, no inner space, one height with its row ' + JSON.stringify(calm));
-ok(hovered.line === 'underline' && hovered.ground === 'rgba(0, 0, 0, 0)', 'quiet button: under the pointer underlined, still no ground ' + JSON.stringify(hovered));
+ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.muted && calm.weight === '400' && calm.height
+    && calm.icon?.[1] && calm.icon[2] === 14,
+    'quiet button: its × (14) before muted words, 400, no ground, one height with its row ' + JSON.stringify(calm));
+ok(hovered.line === 'none' && hovered.hoverGround && hovered.full, 'quiet button: under the pointer the hover ground and full ink, no underline ' + JSON.stringify(hovered));
 
 // Alignment over the whole page
 const a = await p.js(alignAudit);

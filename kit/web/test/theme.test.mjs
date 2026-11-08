@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    paletteOf, parseHex, contrast, floors, shippedPresets, initialThemes, chosenPreset, choose,
+    paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, initialThemes, chosenPreset, choose,
     editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped,
 } from '../theme.js';
 
@@ -24,22 +24,48 @@ for (const row of table.rows) {
 console.log(`table: ${table.rows.length} cases`);
 
 // 2. The floors, on every background and accent of a grid over the colour cube.
+const css = readFileSync(join(here, '..', 'kit.css'), 'utf8');
+// A set chip's × under the pointer: its circle, the accent at this over the chip's tint.
+const clear = Number(/\.hk-filter-clear:hover \{ background: color-mix\(in srgb, var\(--accent\) (\d+)%, transparent\)/.exec(css)?.[1] ?? NaN) / 100;
+check(clear > 0, "kit.css gives the set chip's × a circle in the accent under the pointer");
 const levels = [0, 51, 102, 128, 153, 204, 255];
 let palettes = 0;
 for (const r of levels) for (const g of levels) for (const b of levels) for (const accent of ['#000000', '#6e9be8', '#808080', '#ffff00', '#ffffff']) {
     const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
     const p = paletteOf(hex, accent);
-    const bg = parseHex(p['--bg']);
     const need = { '--text': floors.text, '--text-muted': floors.muted, '--accent': floors.accent, '--text-faint': floors.faint,
         '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status };
-    for (const [k, ratio] of Object.entries(need)) {
-        const c = contrast(parseHex(p[k]), bg);
-        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${p['--bg']} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+    // On every surface text stands on, not the background alone (a light theme's accent fell to
+    // 4.29 on its highest surface, 2026-11-08).
+    // And on the hover shade over the highest surface, a menu's (kit.css --hover: ink at 7%), where
+    // a red item or a picked facet stands under the pointer (3.63 for Midnight Blue's, 2026-11-08).
+    const ink = p['--ink'] === '255 255 255' ? 255 : 0, high = parseHex(p['--surface-high']);
+    const grounds = Object.fromEntries(['--bg', '--surface-low', '--surface', '--surface-high', '--surface-variant'].map(s => [s, parseHex(p[s])]));
+    grounds['the hover over --surface-high'] = high.map(v => Math.round(ink * 0.07 + v * 0.93));
+    for (const [surface, ground] of Object.entries(grounds)) for (const [k, ratio] of Object.entries(need)) {
+        const c = contrast(parseHex(p[k]), ground);
+        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${surface} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+    }
+    // And on the accent's tint (kit.css --accent-soft): its own words over every surface to the
+    // highest, a set chip in a panel (16% read 4.24 in Midnight Blue's, 2026-11-08); the grey words
+    // over the lower three, a checked row's.
+    const a = parseHex(p['--accent']);
+    for (const [i, s] of ['--bg', '--surface-low', '--surface', '--surface-high'].entries()) {
+        const tint = parseHex(p[s]).map((v, j) => Math.round(v + (a[j] - v) * accentTint));
+        for (const [k, ratio] of i < 3 ? [['--accent', floors.accent], ['--text', floors.text], ['--text-muted', floors.muted], ['--text-faint', floors.faint]] : [['--accent', floors.accent]]) {
+            const c = contrast(parseHex(p[k]), tint);
+            check(c >= ratio - 1e-9, `on the accent's tint: background ${hex}, accent ${accent}: ${k} ${p[k]} over ${s} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+        }
+        // The × is a sign, an outline's floor (24% fell to 2.94 on #333333's highest surface, 2026-11-08).
+        const x = contrast(a, tint.map((v, j) => Math.round(v + (a[j] - v) * clear)));
+        check(x >= floors.outline - 1e-9, `the × under the pointer: background ${hex}, accent ${accent}: over ${s} is ${x.toFixed(2)}:1, under ${floors.outline}:1`);
     }
     check(contrast(parseHex(p['--on-accent']), parseHex(p['--accent'])) >= 4.5, `background ${hex}, accent ${accent}: text on the accent under 4.5:1`);
     palettes++;
 }
 console.log(`floors: ${palettes} palettes`);
+const declared = /--accent-soft:\s*color-mix\(in srgb, var\(--accent\) (\d+(?:\.\d+)?)%, transparent\)/.exec(css);
+check(declared && Number(declared[1]) === accentTint * 100, `kit.css paints the accent's tint at ${declared?.[1]}%, theme.js measures ${accentTint * 100}%`);
 
 // 3. The owner's presets.
 let s = initialThemes();

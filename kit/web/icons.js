@@ -28,20 +28,20 @@ const shapes = {
     'view-rows': '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
     'view-cards': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
     'view-covers': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    'highest-first': '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/>',
+    'lowest-first': '<path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/>',
     'opens-here': '<path d="m6 9 6 6 6-6"/>',
     'opens-screen': '<path d="m9 18 6-6-6-6"/>',
     'previous': '<path d="m15 18-6-6 6-6"/>',
     'next': '<path d="m9 18 6-6-6-6"/>',
     'some': '<path d="M5 12h14"/>',
-    'sorted': '<path d="m6 9 6 6 6-6"/>',
-    'sorted-reverse': '<path d="m18 15-6-6-6 6"/>',
 };
 
 /** The names of every icon the kit has. */
 export const iconNames = Object.keys(shapes);
 
 /** The Lucide icon drawn for each. */
-export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"list-filter","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus","sorted":"chevron-down","sorted-reverse":"chevron-up"};
+export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"list-filter","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
 
 /** An icon as SVG markup, for a framework that writes markup itself. */
 export function iconSvg(name) {
@@ -50,6 +50,9 @@ export function iconSvg(name) {
     return '<svg class="hk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
         + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + '</svg>';
 }
+
+/** The icon of a list's order, by its aria-sort: highest first for "descending", lowest first for "ascending". */
+export const orderIcon = order => (order === 'descending' ? 'highest-first' : 'lowest-first');
 
 /** Each <svg data-icon="<name>"> under root drawn as that icon, its classes kept: icons named in markup. */
 export function fillIcons(root = document) {

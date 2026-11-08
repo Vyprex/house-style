@@ -9,11 +9,18 @@ import { fileURLToPath } from 'node:url';
 import { launch, wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { expectedFit, wordsJs } from './order.mjs';
+import { readFileSync } from 'node:fs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { server, port } = await serveKit();
 const p = await launch({ width: 1400, height: 1000 });
 await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
+// Which of a list's two order arrows an <svg> draws, by its shape (icons.js, read as text: it defines
+// an element, so Node cannot import it): the name, or '?'.
+const iconsText = readFileSync(join(here, '..', 'icons.js'), 'utf8');
+const shapeOf = name => iconsText.match(new RegExp(`'${name}': '([^']+)'`))?.[1];
+await p.js(`window.iconOf = svg => { if (!svg) return null; for (const [n, shape] of Object.entries(${JSON.stringify({ 'highest-first': shapeOf('highest-first'), 'lowest-first': shapeOf('lowest-first') })})) {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.innerHTML = shape; if (t.innerHTML === svg.innerHTML) return n; } return '?'; }`);
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
@@ -138,12 +145,15 @@ const az = await titlesShown();
 ok(JSON.stringify(az) === JSON.stringify([...az].sort((a, b) => a.localeCompare(b))) && await sorts() === 'title:ascending chapter:none status:none updated:none',
     `sort: a click on a name sorts by it, in its own order, and that column alone (${await sorts()})`);
 ok(JSON.stringify(await picked()) === JSON.stringify(pickedBefore) && (await p.js(`[...document.querySelectorAll('#lib hk-sort svg')].map(s => s.innerHTML)`)).length === 1, 'sort: the picks kept; one sign, on the column sorted by');
+const signOf = n => p.js(`iconOf(document.querySelector('#lib hk-sort[value="${n}"] svg'))`);
+const ascending = await signOf('title');
 await p.click('#lib hk-sort[value="title"] > button'); await settle();
 ok(JSON.stringify(await titlesShown()) === JSON.stringify([...az].reverse()) && await sorts() === 'title:descending chapter:none status:none updated:none', 'sort: a second click turns it round');
-const signs = await p.js(`(() => { const svg = n => document.querySelector('#lib hk-sort[value="' + n + '"] svg').innerHTML; return svg('title'); })()`);
+const descending = await signOf('title');
 await p.click('#lib hk-sort[value="chapter"] > button'); await settle();
-ok(await sorts() === 'title:none chapter:descending status:none updated:none' && signs !== await p.js(`document.querySelector('#lib hk-sort[value="chapter"] svg').innerHTML`),
-    `sort: another column sorts in its own order (most read first), its sign ⌄, the one turned round showed ⌃ (${await sorts()})`);
+const chapterSign = await signOf('chapter');
+ok(await sorts() === 'title:none chapter:descending status:none updated:none' && ascending === 'lowest-first' && descending === 'highest-first' && chapterSign === 'highest-first',
+    `sort: another column sorts in its own order (most read first); the sign the order's arrow, not the column's own: A to Z lowest first, then highest first as Read's (${await sorts()}; ${ascending}, ${descending}, ${chapterSign})`);
 ok(JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'chapter:descending']), `sort: says sort for each click (${await p.js('sortSaid')})`);
 await p.js(`document.querySelector('#lib hk-sort[value="updated"]').order = 'descending'`); await settle();
 ok(await sorts() === 'title:none chapter:none status:none updated:descending' && (await p.js('sortSaid')).length === 3, 'sort: set by a script, quietly, the others cleared');
@@ -563,28 +573,51 @@ ok(pickedCard.edge === accent && pickedCard.ground === surfaceLow && pickedCard.
     `cards: the pick kept from the rows; a picked card's edge the accent, its ground as it was (${JSON.stringify(pickedCard)})`);
 const cardHead = await p.js(`(() => { const h = document.querySelector('#lib .hk-list-head'), m = h.querySelector('.hk-sort-menu'), hr = h.getBoundingClientRect(), mr = m.getBoundingClientRect();
     return { names: [...h.querySelectorAll('hk-sort')].filter(s => s.checkVisibility()).map(s => s.value).join(), menu: m.checkVisibility(), end: hr.right - 8 - mr.right,
-        says: m.querySelector('.hk-fit-shown')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign }; })()`);
-ok(cardHead.names === 'title' && cardHead.menu && Math.abs(cardHead.end) < 0.5 && cardHead.says === 'Updated' && cardHead.sign === 'sorted',
-    `cards: the head row keeps Title and the search, the column names give way to a sort menu at its end, naming the order (${JSON.stringify(cardHead)})`);
+        says: m.querySelector('[data-menu-value]')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign,
+        parts: [...m.children].map(c => c.matches('.hk-sort-sign') ? 'sign' : c.matches('[data-menu-value]') ? 'value' : c.localName).join() }; })()`);
+ok(cardHead.names === 'title' && cardHead.menu && Math.abs(cardHead.end) < 0.5 && cardHead.says === 'Updated' && cardHead.sign === 'highest-first' && cardHead.parts === 'sign,value,svg',
+    `cards: the head row keeps Title and the search, the column names give way to a sort menu at its end: the order's arrow, the sort, ⌄ (${JSON.stringify(cardHead)})`);
 
-// The sort menu: a pick sorts in that order's own direction; the order sorted by, picked again, turns round.
+// The sort menu: its sorts, then under a hairline the chosen one's two orders. A sort picked comes in
+// its own order; the current one picked again stays; an order picked turns the list.
 await p.js(`window.sortSaid = []; document.getElementById('lib-sort').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
-const sortTo = async v => { await p.click('#lib .hk-sort-menu'); await settle(); await p.click(`#lib-sort button[data-value="${v}"]`); await settle(); };
-const menuState = () => p.js(`(() => { const m = document.querySelector('#lib .hk-sort-menu'); return { says: m.querySelector('.hk-fit-shown')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign,
-    title: document.querySelector('#lib hk-sort[value="title"]').getAttribute('aria-sort'), current: document.querySelector('#lib-sort [aria-checked="true"]')?.dataset.value }; })()`);
+const openSort = async () => { await p.click('#lib .hk-sort-menu'); await settle(); };
+const sortTo = async v => { await openSort(); await p.click(`#lib-sort button[data-value="${v}"]`); await settle(); };
+// An order not drawn is closed on and left for the checks to find, not thrown on.
+const orderTo = async o => { await openSort(); const item = `#lib-sort button[data-order="${o}"]`; if (await p.js(`Boolean(document.querySelector('${item}'))`)) await p.click(item); else await openSort(); await settle(); };
+const menuState = () => p.js(`(() => { const m = document.querySelector('#lib .hk-sort-menu'), menu = document.getElementById('lib-sort');
+    return { says: m.querySelector('[data-menu-value]')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign, label: m.getAttribute('aria-label'),
+        end: (() => { const h = m.parentElement, at = () => Math.round((h.getBoundingClientRect().right - 8 - m.getBoundingClientRect().right) * 10) / 10;
+            // The fixture's last track is auto, as wide as the button; an app's may be wider, where
+            // the button still stands against the row's end, as wide as its words (not stretched).
+            const own = at(), w = m.getBoundingClientRect().width; h.style.gridTemplateColumns = '20px minmax(0, 1fr) 160px';
+            const wide = at(), stretched = m.getBoundingClientRect().width - w; h.style.gridTemplateColumns = ''; return Math.max(Math.abs(own), Math.abs(wide), Math.abs(stretched)); })(),
+        title: document.querySelector('#lib hk-sort[value="title"]').getAttribute('aria-sort'), current: menu.querySelector('[data-value][aria-checked="true"]')?.dataset.value,
+        orders: [...menu.querySelectorAll('.hk-sort-orders > button')].map(b => b.textContent + (b.getAttribute('aria-checked') === 'true' ? '*' : '') + (b.getAttribute('aria-disabled') === 'true' ? '-' : '')).join('|'),
+        last: menu.lastElementChild.matches('.hk-sort-orders') && menu.lastElementChild.previousElementSibling.matches('hr') }; })()`);
 const cardTitles = () => p.js(`document.getElementById('lib').rows().map(r => r.querySelector('.hk-row-text > span').textContent)`);
 await sortTo('title');
 const byTitle = await cardTitles(), m1 = await menuState();
-ok(JSON.stringify(byTitle) === JSON.stringify([...byTitle].sort((a, b) => a.localeCompare(b))) && m1.says === 'Title' && m1.sign === 'sorted' && m1.title === 'ascending' && m1.current === 'title',
-    `sort menu: a pick sorts by it in its own order, the button names it, the column name agrees (${JSON.stringify(m1)})`);
+ok(JSON.stringify(byTitle) === JSON.stringify([...byTitle].sort((a, b) => a.localeCompare(b))) && m1.says === 'Title' && m1.sign === 'lowest-first' && m1.title === 'ascending' && m1.current === 'title' && Math.abs(m1.end) < 0.5,
+    `sort menu: a pick sorts by it in its own order, the button names it with the order's arrow, still against the head row's end and as wide as its words, a wider track or not, the column name agrees (${JSON.stringify(m1)})`);
+ok(m1.orders === 'A to Z*|Z to A' && m1.last, `sort menu: under a hairline, last, the chosen sort's two orders, its own first, the current one shaded (${JSON.stringify(m1)})`);
 await sortTo('title');
 const m2 = await menuState();
-ok(JSON.stringify(await cardTitles()) === JSON.stringify([...byTitle].reverse()) && m2.sign === 'sorted-reverse' && m2.title === 'descending',
-    `sort menu: the order sorted by, picked again, turns round, its sign ⌃ (${JSON.stringify(m2)})`);
-await sortTo('updated');
+ok(JSON.stringify(await cardTitles()) === JSON.stringify(byTitle) && m2.sign === 'lowest-first' && m2.title === 'ascending' && (await p.js('sortSaid')).length === 1,
+    `sort menu: the current sort picked again stays as it is, saying nothing (${JSON.stringify(m2)} ${await p.js('sortSaid')})`);
+await orderTo('descending');
 const m3 = await menuState();
-ok(m3.sign === 'sorted' && m3.says === 'Updated' && m3.title === 'none' && JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'updated:descending']),
-    `sort menu: another order in its own direction (newest first); says sort for every pick (${JSON.stringify(m3)} ${await p.js('sortSaid')})`);
+ok(JSON.stringify(await cardTitles()) === JSON.stringify([...byTitle].reverse()) && m3.sign === 'highest-first' && m3.title === 'descending' && m3.current === 'title' && m3.orders === 'A to Z|Z to A*',
+    `sort menu: an order picked turns the list to it, the sort kept, its arrow highest first (${JSON.stringify(m3)})`);
+await sortTo('updated');
+const m4 = await menuState();
+ok(m4.sign === 'highest-first' && m4.says === 'Updated' && m4.title === 'none' && m4.orders === 'Newest first*|Oldest first' && m4.label === 'Sort: Updated, newest first'
+    && JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'updated:descending']),
+    `sort menu: another sort in its own order (newest first), its orders in the group; says sort for every pick that changes either (${JSON.stringify(m4)} ${await p.js('sortSaid')})`);
+await sortTo('status');
+const m5 = await menuState();
+ok(m5.orders === 'Ascending*|Descending' && m5.sign === 'lowest-first', `sort menu: a sort with no names for its orders, Ascending and Descending (${JSON.stringify(m5)})`);
+await sortTo('updated');
 const cardsAudit = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
 ok(cardsAudit.off.length === 0, `cards: aligned (${cardsAudit.compared} pairs, ${cardsAudit.off.length} off${cardsAudit.off.length ? '\n' + report(cardsAudit.off) : ''})`);
 

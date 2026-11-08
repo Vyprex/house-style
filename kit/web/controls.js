@@ -4,7 +4,7 @@
 // Parts that are markup only (buttons, chips' look, tick boxes, links, answer lines) need none of
 // this: a framework writes their classes and ARIA attributes itself (kit.html shows each).
 
-import { iconSvg } from './icons.js';
+import { iconSvg, orderIcon } from './icons.js';
 import { parseHex, toHex } from './theme.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
@@ -475,7 +475,7 @@ define('hk-reset', HkReset);
  * row, a button sorting the list by it. A click on a column not sorted by sorts by it in its own
  * order (`first`, ascending unless said), a click on the one sorted by turns it round; one column
  * of a head row is sorted by at a time. The state is aria-sort ("ascending", "descending" or
- * "none"); after the name, ⌄ while in the column's own order, ⌃ turned round (before it in a
+ * "none"); after the name, the order's arrow, highest first or lowest first (before it in a
  * column set to the right, .hk-end, so the name keeps its edge). Says `sort` (detail: { value,
  * order }) for the owner's click; `order` set by a script is quiet. The app sorts its rows.
  */
@@ -509,7 +509,7 @@ class HkSort extends HTMLElement {
     draw() {
         if (!this.button) return;
         this.button.querySelector('svg')?.remove();
-        if (this.order !== 'none') this.button.insertAdjacentHTML('beforeend', iconSvg(this.order === this.first ? 'sorted' : 'sorted-reverse'));
+        if (this.order !== 'none') this.button.insertAdjacentHTML('beforeend', iconSvg(orderIcon(this.order)));
     }
 }
 define('hk-sort', HkSort);
