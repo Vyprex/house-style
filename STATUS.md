@@ -70,8 +70,8 @@ quiet ground); (b) every suite, then the search page (`kind=large&filters=facets
 &picks=off`) and the cards' head row by eye; (c) part (5), `theme.js` floors on every surface
 text stands on, `theme-table.json`; (d) faults planted, align, merge into `main`; then
 Manhwara's house-kit branch, then the search's second pass. This session's suite run overlapped
-its edits and says nothing; at 18150b9 all passed. For the owner: the mockup's *Clear filters*
-had a × before its words; the recipe's has none yet.
+its edits and says nothing; at 18150b9 all passed. *Clear filters* takes the × (`close`, the
+kit's clear) before its words, the owner's word: in the recipe and the fixture, with (a).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
