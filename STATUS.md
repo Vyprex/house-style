@@ -57,21 +57,21 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
 - **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
-**The build, half-done on branch `sort-orders`** (3c15673, its message says what is written):
-parts (1)–(4) written and **never yet run**, so `main` keeps a kit whose suites pass.
-**Exact next step:** `git switch sort-orders`, then (a) bring to the new shape `fixture.html`
-(:332 the head row's sort button: `.hk-sort-sign`, `span[data-menu-value]`, ⌄; :198 grey links),
-`layers.test.mjs` :386 (`d.menu`), `list.test.mjs` :560–590 (sign names, the current sort
-picked again stays, the orders group), `list-options.test.mjs` :352–465 (`sort=menu-tools`; the
-group's checks re-aimed at the room, the button at the line's end, the menu staying put; the
-accent link; the direction-with-menu checks go), `controls.test.mjs` :155–170 (quiet button),
-`faults.mjs` :172–178, :187 (stale; new ones for the room, the end anchor, the orders, the
-quiet ground); (b) every suite, then the search page (`kind=large&filters=facets&sort=menu-tools
-&picks=off`) and the cards' head row by eye; (c) part (5), `theme.js` floors on every surface
-text stands on, `theme-table.json`; (d) faults planted, align, merge into `main`; then
-Manhwara's house-kit branch, then the search's second pass. This session's suite run overlapped
-its edits and says nothing; at 18150b9 all passed. *Clear filters* takes the × (`close`, the
-kit's clear) before its words, the owner's word: in the recipe and the fixture, with (a).
+**The build, on branch `sort-orders`** (to 7d4609b, its message says what changed): parts
+(1)–(5) written and run. Every kit suite passes there but `theme.test`, whose table rows wait
+on the owner (below); `kit.html` aligns 134 0 off, tokens 53 0; the search page at 1400 and
+1100 and the cards' head row looked at, menus open, right. `main` keeps the old kit.
+**Faults:** 29 new (13 stale replaced, all 173 plant); a run stopped at the handover ended three
+wrong, the rest unrun: *room beside the button* not caught (only the large results' align
+fails: aim it there); *end alignment ignored* did not run (the suite threw at a `p.js`: read
+it); *menu from the button* missed (the menu still ends on the group's end: find why).
+**Waiting on the owner — floors on every surface** (part 5, INTERFACE.md as written): it moves
+every preset: Midnight Blue's accent #6e9be8 → #75a0e9 (4.35:1 on `--surface-variant`, a
+hover ground), `--outline` #636363 → #848484, faint #7d7d7d → #848484, danger → #e4837d.
+Measured up to `--surface-high` only, the accent stays, outline #7c7c7c. Recommended: as
+written (danger text stands on a hovered button's `--surface-variant`); then `theme-table.mjs`.
+**Exact next step:** `git switch sort-orders`; the three faults; the rest of the new ones; the
+table on the owner's word; every suite; merge; Manhwara's house-kit branch; the second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
