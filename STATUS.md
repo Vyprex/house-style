@@ -6,14 +6,9 @@
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
 
-**The handover by relevance, built in house-style (fifth session, 2026-11-07), carried into all
-nine projects (sixth, one commit each, pushed, `check-shared.sh` all in sync):** shared rule 10 (one recommended plan; the better way unasked) and rule 11 (hand over
-at a point where the session returns to the owner, grown ~50k and a new subject, or from ~150k;
-`/compact` not used), `templates/claude/hooks/context.mjs` on `UserPromptSubmit`,
-`check-shared.sh` comparing it, `tools/statusline.js` yellow and red (copied to `~/.claude/` on
-the newer device), `COLLECT.md` step 4, `tools/sessions.mjs`; why in `LESSONS.md`, checks in
-8ba4b0d. `context-faults.sh` takes 30 minutes, each fault rerunning all of `tooling.sh`: let it
-run the context section alone.
+**The handover by relevance** (rules 10 and 11, `context.mjs`, `tools/sessions.mjs`): built and
+carried into all nine projects (8ba4b0d; why in `LESSONS.md`). `context-faults.sh` takes 30
+minutes, each fault rerunning all of `tooling.sh`: let it run the context section alone.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
@@ -35,22 +30,16 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 (8ba4b0d turned it down unmeasured: the handover waits for the owner anyway).
 Then this paragraph leaves § Now.
 
-**The kit, where it stands:** parts (1)–(4) built in `kit/web/`; `kit/kit.html` is the
-configurator over the catalogue `kit/web/options.js`; round 3 in flight — batch (1), Manhwara's
-library, built, the library rebuilt from it on Manhwara's `house-kit` branch, the owner's
-answers to its review built (1d789c5 and the branch). Batch (2), Downloads, done: built
-(d3cd095), rebuilt, reviewed, the answers built in the kit and on the branch, its plan out of
-§ Next (one line there says where everything went).
+**The kit, where it stands:** parts (1)–(4) built in `kit/web/`, `kit/kit.html` the
+configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
+done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
+rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
+fail (`LESSONS.md`, 2026-11-08). Nobody has checked other themes, tooltips showing, or the
+library after the focus change.
 
-**Build:** on the newer device, 2026-11-07 (thirteenth session), with `.hk-ink`: every kit suite
-one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
-`list-options`). `checks/align.mjs` on `kit.html` (served by `kit/web/tools/serve.mjs`; from
-`file://` it loads no module) 134 pairs 0 off, `checks/tokens.mjs` 53 0 again (2026-11-08,
-eighteenth session). `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged since);
-`check-device.mjs` passes; of the projects only Manhwara's `house-kit` built here.
-
-**Open from the twelfth session:** at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two
-lines, their grid taking no part in the narrowing (older than e239a81; for batch (4) or the owner).
+**Build:** on the newer device every kit suite one at a time passes (2026-11-07);
+`checks/align.mjs` on `kit.html` (served by `kit/web/tools/serve.mjs`) 134 pairs 0 off,
+`checks/tokens.mjs` 53 0 (2026-11-08); `tests/tooling.sh` last at 4b; `check-device.mjs` passes.
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -60,18 +49,29 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
-page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`. Every point and the
-owner's additions built in the kit (8ddc869 to 7af0c13), each check seen to fail, its faults
-caught. On the branch (eighteenth session): the kit at 7af0c13 (17f0781), the page taking
-`data-own` and `slide` for Length and Added, the guard of bug 26 gone (6b849c8); driven at 1400
-and 1100, each step as the kit says, no error; align 3172 0 off, tokens 53 0. Against the old
-Length menu only the kit's own change: no tick room in pick-one, the slider at the words, 6
-in. Nineteenth session: *pressed nothing beneath* was hollow (`LESSONS.md`, 2026-11-08), now
-pressed beside the open menu, its fault planted, five stale faults re-aimed, all seven caught
-one at a time; 51 at four at once ran the newer device out of memory after eight, all caught.
-Page built. **Exact next step:** the owner looks at it on the branch (`#screen=search&q=the`).
-Nobody has checked other themes, tooltips showing, or the library after the focus change.
+**Search, second pass — the owner's word (twentieth session, 2026-11-08),** after looking at the
+branch beside Atsumaru (atsu.moe/explore): the parts are mostly fine, the layout is not; done now,
+before batch (4), concept agreed, nothing built. Atsumaru, looked at 1536 wide: a line of labelled
+fields filling the width (its search field first, 212 × 38 each, radius 8), a sliders button at
+the end opening a panel of the rarer filters; under it set filters as chips with × and a muted
+*Clear filters* with a bin icon (16 px 400, no accent); its sort a plain select, no direction.
+- **First line, filling the width:** the search field first, holding the typed words, editable
+  in place (the results refine; the last ones faint while it runs). Then Genres, Type, Status at
+  one width; *More* (sliders icon) at the end, a panel holding Creator, Length, Added and *Hide
+  bookmarked*, showing how many of them are set. A set filter as now: its value in the button, ×
+  clearing it. No line of applied filters (things would move; most filters take one answer).
+- **Second line:** *Clear filters* in Atsumaru's look (quiet, muted, an icon), its room kept;
+  the sort at the end.
+- **Title:** *Search* and the count (the field holds the words, so no *“the”*).
+- **Results:** the library's view switch, banners (today's facts) and covers; the tall rows go.
+- **Links** (names, type, genres): too hard to tell from the words around them — accent at
+  rest, underlined under the pointer (recommended, not yet answered).
+- **The sort and its reverse button:** the gap between words, ⌄ and the arrow looks loose. The
+  owner is unsure: designs to be shown side by side (recommended: one pill split by a hairline,
+  name and ⌄ opening the menu, the arrow reversing), the owner picks.
+- Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
+  taking no part in the narrowing (older than e239a81).
+**Exact next step:** the sort designs, drawn in the kit's look, shown to the owner.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
