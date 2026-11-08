@@ -252,6 +252,49 @@ await p.click(chip('f-creator')); await settle();
 ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute('aria-checked')`) === 'true', 'facets with a field: reopened, the picked one first, ticked');
 await p.key('Escape'); await settle();
 await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settle();
+// A facet menu's insets (INTERFACE.md, the owner's word at the search review's pictures): what is
+// seen 12 from the panel's sides (the words, the ✓'s room, the count, a field, a slider) and as far
+// from its top as from its bottom, 18 where rows are (to the words' cap height and baseline), a
+// field at the head 12, as from the sides. Measured inside the panel's line, in whole pixels.
+const insetsOf = id => p.js(`(() => {
+    const m = document.getElementById(${q(id)}), pr = m.getBoundingClientRect(), c = document.createElement('canvas').getContext('2d');
+    const box = { l: pr.left + m.clientLeft, t: pr.top + m.clientTop, r: pr.left + m.clientLeft + m.clientWidth, b: pr.top + m.clientTop + m.clientHeight };
+    const words = e => { const n = [...e.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()) ?? e.querySelector('.hk-fit-shown')?.firstChild, r = document.createRange(); r.selectNodeContents(n);
+        const s = getComputedStyle(n.parentElement); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; const t = c.measureText('H'), w = r.getBoundingClientRect();
+        return { left: w.left, right: w.right, top: w.top + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent, bottom: w.top + t.fontBoundingBoxAscent }; };
+    const seen = [...m.querySelectorAll(':scope > *, :scope > .hk-menu-columns > *, :scope > .hk-menu-list > *')].filter(e => e.getClientRects().length && !e.matches('.hk-menu-columns, .hk-menu-list')).map(e => {
+        if (e.matches('label.hk-search')) return e.getBoundingClientRect();
+        if (e.matches('hk-slider')) return e.querySelector('input[type="range"]').getBoundingClientRect();
+        const w = words(e), tick = e.querySelector('.hk-facet-tick'), count = e.querySelector('.hk-count');
+        return { left: tick ? tick.getBoundingClientRect().left : w.left, right: count ? count.getBoundingClientRect().right : w.right, top: w.top, bottom: w.bottom };
+    });
+    const r = v => Math.round(v);
+    return JSON.stringify({ sides: [r(Math.min(...seen.map(s => s.left)) - box.l), r(box.r - Math.max(...seen.map(s => s.right)))], top: r(seen[0].top - box.t), bottom: r(box.b - seen.at(-1).bottom) }); })()`);
+const insets = {};
+for (const id of ['f-type', 'f-genres', 'f-creator', 'f-length']) {
+    await middle(chip(id)); await p.click(chip(id)); await settle();
+    if (id === 'f-creator') { for (const k of 'an') await p.key(k); await settle(); }
+    insets[id] = JSON.parse(await insetsOf(id));
+    if (id === 'f-type') {
+        // A facet under the pointer: shaded at the hairline's strength, rounded, 6 in from the panel's sides.
+        const b = await rect('#f-type [data-value="manga"]');
+        await p.mouse('mouseMoved', b.l + b.w / 2, b.t + b.h / 2); await settle();
+        insets.hover = JSON.parse(await p.js(`(() => { const m = document.getElementById('f-type'), b = m.querySelector('[data-value="manga"]'), s = getComputedStyle(b), probe = document.createElement('span'); probe.style.backgroundColor = 'var(--hairline-strong)'; document.body.append(probe);
+            const strong = getComputedStyle(probe).backgroundColor; probe.remove(); const r = b.getBoundingClientRect(), pr = m.getBoundingClientRect();
+            return JSON.stringify({ strong: s.backgroundColor === strong, rounded: parseFloat(s.borderTopLeftRadius) > 0, sides: [Math.round(r.left - pr.left - m.clientLeft), Math.round(pr.left + m.clientLeft + m.clientWidth - r.right)] }); })()`));
+        await p.mouse('mouseMoved', 5, 5);
+    }
+    await p.key('Escape'); await settle();
+}
+const rows = JSON.stringify({ sides: [12, 12], top: 18, bottom: 18 });
+ok(JSON.stringify(insets['f-type']) === rows && JSON.stringify(insets['f-length']) === rows,
+    `facet menu insets: picking one, 12 from the sides, 18 from top and bottom, the slider's too (Type ${JSON.stringify(insets['f-type'])}, Length ${JSON.stringify(insets['f-length'])})`);
+ok(JSON.stringify(insets['f-genres']) === rows, `facet menu insets: picking several, the ✓'s room 12 from the side, the grey head 18 from the top (${JSON.stringify(insets['f-genres'])})`);
+ok(JSON.stringify(insets['f-creator']) === JSON.stringify({ sides: [12, 12], top: 12, bottom: 18 }), `facet menu insets: the field 12 round at the head, its grey foot 18 from the bottom (${JSON.stringify(insets['f-creator'])})`);
+ok(JSON.stringify(insets.hover) === JSON.stringify({ strong: true, rounded: true, sides: [6, 6] }), `facet menu: a facet under the pointer at the hairline's strength, rounded, 6 in (${JSON.stringify(insets.hover)})`);
+await p.click('hk-filter[menu="f-creator"] > .hk-chip'); await settle();
+await p.js(`(() => { const i = document.querySelector('#f-creator input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+await p.key('Escape'); await settle();
 // A value of one's own under the facets: a facet whose words follow the slider under it, the
 // slider set in to the facets' words, ending with their counts, no value box, no reset.
 const own = '#f-length [data-own]', range = '#f-length hk-slider input[type="range"]';

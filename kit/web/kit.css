@@ -411,28 +411,33 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu-item[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hairline-strong); }
 .hk-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--hairline-strong); }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
-/* A filter's facets: each ticks, ✓ in a room of its own, its count at its end in one width; picked,
-   ✓ and the words in the accent, no shade (several can be). Several in columns. A search field at
-   the head of a menu too long to list: the menu one width whatever it holds, the facets 8 below. */
-.hk-facet { gap: 8px; padding: 0 8px; }
+/* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
+   its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at
+   the head of a menu too long to list: the menu one width whatever it holds, the facets 8 below.
+   What is seen 12 from the panel's sides (its 6 and a facet's 6), and as far from its top as from
+   its bottom: 18 where rows are (the panel's 6, a row's own 12 to the words), a grey line padded to
+   stand as a row does, a field at the head 12 round. Under the pointer a facet is shaded at the
+   hairline's strength, rounded, 6 in. */
+.hk-facet { gap: 8px; padding: 0 6px; }
 .hk-facet-tick { display: inline-flex; flex: none; width: 16px; }
 .hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }
+.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible) { background: var(--hairline-strong); }
 .hk-facet[aria-checked="true"] { background: transparent; color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
-.hk-facet[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hover); }
+.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }
 .hk-facet[aria-checked="true"] .hk-facet-tick > .hk-icon { visibility: visible; color: var(--accent); }
 .hk-menu-item > .hk-count { margin-inline-start: auto; padding-inline-start: var(--space-4); text-align: end; }
 .hk-menu-columns { display: grid; grid-template-columns: repeat(var(--hk-menu-columns, 2), max-content); gap: 2px 6px; }
-.hk-menu[facets] > .hk-search { margin-bottom: var(--space-2); }
+.hk-menu[facets] > .hk-search { margin: 6px 6px var(--space-2); }
 /* What the app writes the facets found into, under the field: a column of them, as the menu's own. */
 .hk-menu-list { display: flex; flex-direction: column; }
 .hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }
 .hk-menu[facets]:has(> .hk-search) .hk-menu-head { white-space: normal; }
 /* A value of one's own (data-own): the slider under its facet, set in to the facets' words (the
-   facet's 8, where several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts;
-   the facet says the value, so no value box, and picking it again or the chip's × clears it, so
-   no reset. */
-.hk-menu[facets] [data-own] + hk-slider { padding: 0 8px 6px 8px; }
-.hk-menu[facets="several"] [data-own] + hk-slider { padding-left: 32px; }
+   facet's 6, where several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts,
+   18 from the panel's foot as a row's words are; the facet says the value, so no value box, and
+   picking it again or the chip's × clears it, so no reset. */
+.hk-menu[facets] [data-own] + hk-slider { padding: 0 6px 12px 6px; }
+.hk-menu[facets="several"] [data-own] + hk-slider { padding-left: 30px; }
 .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-value) { display: none; }
 
 /* A filter's chip (hk-filter): the chip's look, naming its filter; set, the chip chosen, its × in
