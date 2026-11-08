@@ -1,7 +1,7 @@
 // The house themes (INTERFACE.md, *The look*). A preset is a name, a background and an accent;
 // every other colour is derived from those two, and contrast is enforced, not picked: a colour
-// too faint on any ground words stand on (the background, its four steps, and the hover shade
-// over the highest a menu takes) is moved toward white (black on a light background) in
+// too faint on any ground words stand on (the background, its four steps, the hover shade over
+// the highest a menu takes, and the accent's own tint) is moved toward white (black on a light background) in
 // twentieths until it clears its floor on all of them. The owner keeps the presets: any can be
 // chosen, edited, renamed, duplicated or deleted (all but the last), and Restore brings back the
 // shipped ones.
@@ -74,14 +74,26 @@ export function groundsOf(bg) {
 }
 
 /**
- * `fg` moved toward white on dark grounds (black on light ones), in twentieths, until it reaches
- * `ratio` on every one of them — the one nearest to it in lightness is the measure.
+ * The accent's tint (`--accent-soft` in kit.css): a set chip or filter, a checked row, a chosen
+ * answer, a pressed icon, a badge. 12% is the most `--surface-high` carries under the accent's
+ * words in the shipped themes (16% fell to 4.24 in Midnight Blue's, 2026-11-08).
  */
-function ensure(fg, surfaces, ratio) {
+export const accentTint = 0.12;
+/** The surfaces a tint stands on: up to the highest, a panel's; nothing tinted on the variant. */
+const tinted = ['--bg', '--surface-low', '--surface', '--surface-high'];
+/** The accent's tint over each of `grounds`. */
+const tintsOf = (accent, grounds) => grounds.map(s => mix(s, accent, accentTint));
+
+/**
+ * `fg` moved toward white on dark grounds (black on light ones), in twentieths, until it reaches
+ * `ratio` on every one of them — the one nearest to it in lightness is the measure. `more` gives
+ * grounds that depend on the colour itself (its own tint), measured too.
+ */
+function ensure(fg, surfaces, ratio, more = () => []) {
     const target = isDark(surfaces[0]) ? white : black;
     for (let i = 0; i <= 20; i++) {
         const c = mix(fg, target, i / 20);
-        if (surfaces.every(s => contrast(c, s) >= ratio)) return c;
+        if ([...surfaces, ...more(c)].every(s => contrast(c, s) >= ratio)) return c;
     }
     return target;
 }
@@ -90,15 +102,29 @@ function ensure(fg, surfaces, ratio) {
 export const floors = Object.freeze({ text: 8, muted: 4.5, accent: 4.5, status: 4.5, faint: 3, outline: 3 });
 
 /**
- * A background on whose every surface text can clear its floor: one too near the middle grey for
- * that — neither white nor black reaches 8:1 on all of them — is moved toward black if it is dark
- * (white if it is light), in twentieths, until white (or black) text does.
+ * The accent on a background: its words clear their floor on every ground, and on its own tint
+ * over every surface to the highest (a set chip in a panel).
  */
-function fitBackground(bg) {
+function accentOn(bg, accent) {
+    const surfaces = surfacesOf(bg);
+    return ensure(accent, groundsOf(bg), floors.accent, c => tintsOf(c, tinted.map(k => surfaces[k])));
+}
+/** Where grey words stand: every ground, and the accent's tint over the lower three surfaces (a checked row, a chosen answer). */
+function rowGroundsOf(bg, accent) {
+    const surfaces = surfacesOf(bg);
+    return [...groundsOf(bg), ...tintsOf(accent, tinted.slice(0, 3).map(k => surfaces[k]))];
+}
+
+/**
+ * A background on whose every surface text can clear its floor, its checked rows too: one too
+ * near the middle grey for that — neither white nor black reaches 8:1 on all of them — is moved
+ * toward black if it is dark (white if it is light), in twentieths, until white (or black) text does.
+ */
+function fitBackground(bg, accent) {
     const dark = isDark(bg), end = dark ? black : white, text = dark ? white : black;
     for (let i = 0; i <= 20; i++) {
         const c = mix(bg, end, i / 20);
-        if (groundsOf(c).every(s => contrast(text, s) >= floors.text)) return c;
+        if (rowGroundsOf(c, accentOn(c, accent)).every(s => contrast(text, s) >= floors.text)) return c;
     }
     return end;
 }
@@ -111,11 +137,12 @@ const statusColours = { good: [91, 181, 133], warn: [219, 162, 74], danger: [223
  * that is no colour gives the shared one; an accent that is none gives Midnight Blue's.
  */
 export function paletteOf(background, accent) {
-    const bg = fitBackground(parseHex(background) ?? parseHex(sharedBackground));
+    const given = parseHex(accent) ?? parseHex(shippedPresets[0].accent);
+    const bg = fitBackground(parseHex(background) ?? parseHex(sharedBackground), given);
     const dark = isDark(bg);
     const toward = dark ? white : black;
     const surfaces = surfacesOf(bg), on = groundsOf(bg);
-    const accentColour = ensure(parseHex(accent) ?? parseHex(shippedPresets[0].accent), on, floors.accent);
+    const accentColour = accentOn(bg, given), rows = rowGroundsOf(bg, accentColour);
     // On the accent: white, or the accent's own darkest shade, whichever reads better.
     const shade = accentColour.map(v => Math.round(v * 0.14));
     const onAccent = contrast(white, accentColour) >= contrast(shade, accentColour) ? white : shade;
@@ -124,9 +151,9 @@ export function paletteOf(background, accent) {
         ...Object.fromEntries(Object.entries(surfaces).map(([k, c]) => [k, toHex(c)])),
         '--accent': toHex(accentColour),
         '--on-accent': toHex(onAccent),
-        '--text': toHex(ensure(mix(bg, toward, 0.945), on, floors.text)),
-        '--text-muted': toHex(ensure(mix(bg, toward, 0.63), on, floors.muted)),
-        '--text-faint': toHex(ensure(mix(bg, toward, 0.447), on, floors.faint)),
+        '--text': toHex(ensure(mix(bg, toward, 0.945), rows, floors.text)),
+        '--text-muted': toHex(ensure(mix(bg, toward, 0.63), rows, floors.muted)),
+        '--text-faint': toHex(ensure(mix(bg, toward, 0.447), rows, floors.faint)),
         '--outline': toHex(ensure(mix(bg, toward, 0.3), on, floors.outline)),
         '--good': status('good'),
         '--warn': status('warn'),

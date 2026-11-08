@@ -25,7 +25,10 @@
     --hairline: rgb(var(--ink) / 0.07);
     --hairline-strong: rgb(var(--ink) / 0.12);
     --hover: rgb(var(--ink) / 0.07);
-    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    /* The accent's tint: theme.js measures every floor on it (accentTint), so it is never stronger. */
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+    /* A chosen chip under the pointer: its tint kept (a stronger one would fall below the floor), its edge the accent's. */
+    --accent-ring: color-mix(in srgb, var(--accent) 45%, transparent);
     --shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
 
     /* Type: the system font; figures of one width wherever they change (.hk-figures). */
@@ -221,7 +224,7 @@ hk-icon { display: inline-flex; flex: none; }
 }
 .hk-chip:not(:disabled, [aria-disabled="true"]):hover { color: var(--text); background: var(--hover); }
 .hk-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
-.hk-chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+.hk-chip[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):hover { background: var(--accent-soft); border-color: var(--accent-ring); color: var(--accent); }
 
 /* A custom element is inline unless told otherwise: on a line of text, what it holds would sit on
    that line's baseline instead of on the middle of the row it stands in. */
@@ -447,13 +450,13 @@ hk-filter > .hk-chip { flex: 1; min-width: 0; justify-content: space-between; ga
 hk-filter > .hk-chip > .hk-filter-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 hk-filter > .hk-chip > .hk-icon { flex: none; width: 14px; height: 14px; }
 hk-filter[set] > .hk-chip { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
-hk-filter[set] > .hk-chip:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+hk-filter[set] > .hk-chip:not(:disabled):hover { background: var(--accent-soft); border-color: var(--accent-ring); color: var(--accent); }
 hk-filter[set] > .hk-chip > .hk-icon { visibility: hidden; }
 .hk-filter-clear {
     position: absolute; top: 50%; right: 9px; translate: 0 -50%; display: inline-grid; place-items: center;
     width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent);
 }
-.hk-filter-clear:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.hk-filter-clear:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 .hk-filter-clear[hidden] { display: none; }
 .hk-filter-clear > .hk-icon { width: 13px; height: 13px; }
 /* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start. */

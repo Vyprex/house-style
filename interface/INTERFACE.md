@@ -64,7 +64,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
   surface, 2026-11-08): the surfaces, and the hover's shade over a menu, where a red item or a
   picked one stands under the pointer. Coloured words under the pointer take the hover's shade,
   never the stronger one (a picked facet on it read 3.63 in Midnight Blue; the owner chose this
-  over paler accents or fainter shades, 2026-11-08). A colour that falls short is moved toward
+  over paler accents or fainter shades, 2026-11-08). The accent's own tint is a ground too, at
+  12%: its words over every surface to the highest (a set chip in a panel), the grey words over
+  the lower three (a checked row); a chosen chip under the pointer keeps its tint and takes the
+  accent on its edge (16%, and 24% under the pointer, fell to 4.24 and 3.65 in Midnight Blue; the
+  owner chose this, 2026-11-08); its × under the pointer, a sign, holds 3:1 on a 20% circle over
+  the tint. A colour that falls short is moved toward
   white (black on a light background). A background too near the middle grey for any text to reach 8:1 is itself
   moved toward black (white, if it is light) until it can. No text colour is ever chosen by
   hand, so no theme can hide its own text.

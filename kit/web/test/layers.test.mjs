@@ -210,6 +210,14 @@ await p.mouse('mouseMoved', 5, 5); await settle();
 const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.color = 'var(--accent)'; s.style.backgroundColor = 'var(--accent-soft)'; document.body.append(s);
     const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
 ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
+{
+    const c = await rect(chip('f-type'));
+    await p.mouse('mouseMoved', c.l + 16, (c.t + c.b) / 2); await wait(400); // the edge fades in over --motion, 240 ms
+    const hovered = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.backgroundColor = 'var(--accent-soft)'; s.style.borderColor = 'var(--accent-ring)'; document.body.append(s);
+        const w = getComputedStyle(s), got = { tint: c.backgroundColor === w.backgroundColor, ring: c.borderTopColor === w.borderColor }; s.remove(); return got; })()`);
+    ok(hovered.tint && hovered.ring, `filter chip: set, under the pointer its tint kept, its edge the accent's (${JSON.stringify(hovered)})`);
+    await p.mouse('mouseMoved', 5, 5); await settle();
+}
 const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await rect(chip('f-type'));
 const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(chip('f-genres'));
 ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
