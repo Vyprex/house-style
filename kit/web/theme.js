@@ -1,8 +1,10 @@
 // The house themes (INTERFACE.md, *The look*). A preset is a name, a background and an accent;
 // every other colour is derived from those two, and contrast is enforced, not picked: a colour
-// too faint on any surface text stands on (the background and its four steps) is moved toward
-// white (black on a light background) in twentieths until it clears its floor on all of them. The owner keeps the presets: any can be chosen, edited,
-// renamed, duplicated or deleted (all but the last), and Restore brings back the shipped ones.
+// too faint on any ground words stand on (the background, its four steps, and the hover shade
+// over the highest a menu takes) is moved toward white (black on a light background) in
+// twentieths until it clears its floor on all of them. The owner keeps the presets: any can be
+// chosen, edited, renamed, duplicated or deleted (all but the last), and Restore brings back the
+// shipped ones.
 //
 // The Android kit implements the same rules; both pass kit/theme-table.json.
 
@@ -58,8 +60,21 @@ function surfacesOf(bg) {
     return Object.fromEntries(Object.entries(surfaceSteps).map(([k, t]) => [k, mix(bg, toward, dark ? t : t * 0.6)]));
 }
 
+/** The hover shade's strength (`--hover` in kit.css): ink at 7%. */
+export const hoverShade = 0.07;
+
 /**
- * `fg` moved toward white on dark surfaces (black on light ones), in twentieths, until it reaches
+ * Every ground words stand on: the surfaces, and the hover shade over the highest a menu takes
+ * (a red item or a picked one under the pointer, lighter than `--surface-variant`). The
+ * stronger shade (`--hairline-strong`) never lies under coloured words, so it is not measured.
+ */
+export function groundsOf(bg) {
+    const surfaces = surfacesOf(bg);
+    return [...Object.values(surfaces), mix(surfaces['--surface-high'], isDark(bg) ? white : black, hoverShade)];
+}
+
+/**
+ * `fg` moved toward white on dark grounds (black on light ones), in twentieths, until it reaches
  * `ratio` on every one of them — the one nearest to it in lightness is the measure.
  */
 function ensure(fg, surfaces, ratio) {
@@ -83,7 +98,7 @@ function fitBackground(bg) {
     const dark = isDark(bg), end = dark ? black : white, text = dark ? white : black;
     for (let i = 0; i <= 20; i++) {
         const c = mix(bg, end, i / 20);
-        if (Object.values(surfacesOf(c)).every(s => contrast(text, s) >= floors.text)) return c;
+        if (groundsOf(c).every(s => contrast(text, s) >= floors.text)) return c;
     }
     return end;
 }
@@ -99,7 +114,7 @@ export function paletteOf(background, accent) {
     const bg = fitBackground(parseHex(background) ?? parseHex(sharedBackground));
     const dark = isDark(bg);
     const toward = dark ? white : black;
-    const surfaces = surfacesOf(bg), on = Object.values(surfaces);
+    const surfaces = surfacesOf(bg), on = groundsOf(bg);
     const accentColour = ensure(parseHex(accent) ?? parseHex(shippedPresets[0].accent), on, floors.accent);
     // On the accent: white, or the accent's own darkest shade, whichever reads better.
     const shade = accentColour.map(v => Math.round(v * 0.14));

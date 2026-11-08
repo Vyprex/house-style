@@ -33,9 +33,14 @@ for (const r of levels) for (const g of levels) for (const b of levels) for (con
         '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status };
     // On every surface text stands on, not the background alone (a light theme's accent fell to
     // 4.29 on its highest surface, 2026-11-08).
-    for (const surface of ['--bg', '--surface-low', '--surface', '--surface-high', '--surface-variant']) for (const [k, ratio] of Object.entries(need)) {
-        const c = contrast(parseHex(p[k]), parseHex(p[surface]));
-        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${surface} ${p[surface]} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+    // And on the hover shade over the highest surface, a menu's (kit.css --hover: ink at 7%), where
+    // a red item or a picked facet stands under the pointer (3.63 for Midnight Blue's, 2026-11-08).
+    const ink = p['--ink'] === '255 255 255' ? 255 : 0, high = parseHex(p['--surface-high']);
+    const grounds = Object.fromEntries(['--bg', '--surface-low', '--surface', '--surface-high', '--surface-variant'].map(s => [s, parseHex(p[s])]));
+    grounds['the hover over --surface-high'] = high.map(v => Math.round(ink * 0.07 + v * 0.93));
+    for (const [surface, ground] of Object.entries(grounds)) for (const [k, ratio] of Object.entries(need)) {
+        const c = contrast(parseHex(p[k]), ground);
+        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${surface} is ${c.toFixed(2)}:1, under ${ratio}:1`);
     }
     check(contrast(parseHex(p['--on-accent']), parseHex(p['--accent'])) >= 4.5, `background ${hex}, accent ${accent}: text on the accent under 4.5:1`);
     palettes++;

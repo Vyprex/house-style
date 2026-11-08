@@ -220,6 +220,13 @@ const pickedOne = await p.js(`(() => { const b = document.querySelector('#f-type
     const accent = getComputedStyle(s).color; s.remove(); t.selectNodeContents([...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     return JSON.stringify({ checked: b.getAttribute('aria-checked'), accent: getComputedStyle(b).color === accent, words: Math.round(t.getBoundingClientRect().left - b.getBoundingClientRect().left - parseFloat(getComputedStyle(b).paddingLeft)) }); })()`);
 ok(pickedOne === JSON.stringify({ checked: 'true', accent: true, words: 0 }), `facets, one: the picked one in the accent, its words at the facet's padding (${pickedOne})`);
+// Under the pointer, the picked one takes the hover's shade, the one its accent is measured on; another the stronger.
+const shadeUnder = async sel => { const r = await rect(sel); await p.mouse('mouseMoved', (r.l + r.r) / 2, (r.t + r.b) / 2); await settle();
+    return p.js(`(() => { const s = document.createElement('span'); document.body.append(s); const of = v => { s.style.backgroundColor = v; return getComputedStyle(s).backgroundColor; };
+        const got = getComputedStyle(document.querySelector(${q(sel)})).backgroundColor, w = { hover: of('var(--hover)'), strong: of('var(--hairline-strong)') }; s.remove();
+        return Object.keys(w).find(k => w[k] === got) ?? got; })()`); };
+const pickedShade = await shadeUnder('#f-type [data-value="manhua"]'), otherShade = await shadeUnder('#f-type [data-value="manga"]');
+ok(pickedShade === 'hover' && otherShade === 'strong', `facets: under the pointer a picked one on the hover's shade, another on the stronger (${pickedShade}, ${otherShade})`);
 await p.click('#f-type [data-value="manhua"]'); await settle();
 ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');
 await p.click(chip('f-type')); await settle();

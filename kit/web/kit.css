@@ -11,15 +11,15 @@
     --surface: #222222;
     --surface-high: #2c2c2c;
     --surface-variant: #353535;
-    --accent: #75a0e9;
-    --on-accent: #101621;
+    --accent: #7da5ea;
+    --on-accent: #121721;
     --text: #f2f2f2;
     --text-muted: #a8a8a8;
-    --text-faint: #848484;
-    --outline: #848484;
-    --good: #5bb585;
+    --text-faint: #8a8a8a;
+    --outline: #8c8c8c;
+    --good: #63b98b;
     --warn: #dba24a;
-    --danger: #e4837d;
+    --danger: #e7928c;
     /* White on a dark theme, black on a light one: hairlines and faint fills are it at a low opacity. */
     --ink: 255 255 255;
     --hairline: rgb(var(--ink) / 0.07);
@@ -415,12 +415,14 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
    What is seen 12 from the panel's sides (its 6 and a facet's 6), and as far from its top as from
    its bottom: 18 where rows are (the panel's 6, a row's own 12 to the words), a grey line padded to
    stand as a row does, a field at the head 12 round. Under the pointer a facet is shaded at the
-   hairline's strength, rounded, 6 in. */
+   hairline's strength, rounded, 6 in; a picked one at the hover's, so its accent words keep their
+   floor (theme.js measures them on that shade, not the stronger). */
 .hk-facet { gap: 8px; padding: 0 6px; }
 .hk-facet-tick { display: inline-flex; flex: none; width: 16px; }
 .hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }
 .hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible) { background: var(--hairline-strong); }
 .hk-facet[aria-checked="true"] { background: transparent; color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+.hk-facet[aria-checked="true"]:not([aria-disabled="true"]):is(:hover, :focus-visible) { background: var(--hover); }
 .hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }
 .hk-facet[aria-checked="true"] .hk-facet-tick > .hk-icon { visibility: visible; color: var(--accent); }
 .hk-menu-item > .hk-count { margin-inline-start: auto; padding-inline-start: var(--space-4); text-align: end; }
