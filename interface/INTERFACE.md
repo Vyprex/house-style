@@ -102,7 +102,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 5. **Chips** for any number of a set at once (several statuses, several genres); a chosen chip
    is marked in the accent.
 6. **A menu**, opened from a button showing the current value, for one of many, or for the
-   actions on one thing. Its current item is shaded, with no tick. A sort menu holds the sorts,
+   actions on one thing. Its current item is shaded, more strongly than the pointer's shade
+   (never the accent: it orders or chooses, it does not narrow), with no tick. A sort menu holds the sorts,
    then, under a hairline, the two orders of the sort chosen, named for it (*Highest first*,
    *Lowest first*), the current one shaded; a sort picked comes in its own order, the current
    one picked again stays as it is; a sort with one order shows that one, greyed. Its button:

@@ -407,9 +407,10 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu-item[aria-disabled="true"] { opacity: 0.38; cursor: default; }
 .hk-menu-item > .hk-icon { width: 16px; height: 16px; color: var(--text-muted); }
 .hk-menu-item.danger, .hk-menu-item.danger > .hk-icon { color: var(--danger); }
-/* One of many: the current one shaded, a shade lighter than the hover's, with no tick. */
-.hk-menu-item[aria-checked="true"] { background: var(--hairline); text-shadow: 0 0 0.6px currentColor; }
-.hk-menu-item[aria-checked="true"]:is(:hover, :focus-visible) { background: var(--hairline-strong); }
+/* One of many: the current one shaded, stronger than the pointer's shade so the two never read
+   alike (they were one 7 % until 2026-11-08), stronger again under the pointer; with no tick. */
+.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong); text-shadow: 0 0 0.6px currentColor; }
+.hk-menu-item[aria-checked="true"]:is(:hover, :focus-visible) { background: rgb(var(--ink) / 0.16); }
 .hk-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--hairline-strong); }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of

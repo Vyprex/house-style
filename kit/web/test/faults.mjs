@@ -139,6 +139,7 @@ const faults = [
     { name: 'preset the window itself', file: 'kit/configurator/app.js', text: 'const roomAt = w => room() + (w - windowWidth())', with: 'const roomAt = w => w + (0 * windowWidth())', suite: 'configurator', check: 'width: "As at 1100"' },
     { name: 'preset forgets the side', file: 'kit/configurator/app.js', text: ' - ((w >= twoColumns) - (windowWidth() >= twoColumns)) * sideColumn;', with: ';', suite: 'configurator', check: 'width: from a 1000 window' },
     // The layer stack (fixture.html, layers): a press outside goes no further.
+    { name: 'current as the hover', file: css, text: '.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong);', with: '.hk-menu-item[aria-checked="true"] { background: var(--hover);', suite: 'layers', check: 'menu: the current item shaded stronger' },
     { name: 'outside press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: the click that closed it pressed nothing beneath' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },

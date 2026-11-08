@@ -37,10 +37,10 @@ ok(await shown('m-sort') && mRect.t >= bRect.b && Math.abs(mRect.l - bRect.l) < 
 ok(await focused() === 'm-sort' && await p.js(`document.querySelector(${q(sortButton)}).getAttribute('aria-expanded')`) === 'true', 'menu: opened by the pointer, focus on the menu, the button expanded');
 ok(await p.js(`!document.querySelector('#m-sort :focus-visible')`), 'menu: opened by the pointer, no item lit');
 const current = await p.js(`(() => { const items = [...document.querySelectorAll('#m-sort .hk-menu-item')], on = items.find(b => b.getAttribute('aria-checked') === 'true');
-    const s = document.createElement('span'); s.style.backgroundColor = 'var(--hairline)'; s.style.color = 'var(--text)'; document.body.append(s);
-    const v = getComputedStyle(s), c = getComputedStyle(on), starts = items.map(b => Math.round(b.firstChild.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().left; })() : b.firstElementChild.getBoundingClientRect().left));
-    const r = { shaded: c.backgroundColor === v.backgroundColor, ink: c.color === v.color, ticks: document.querySelectorAll('#m-sort svg').length, edges: new Set(starts).size }; s.remove(); return r; })()`);
-ok(current.shaded && current.ink && current.ticks === 0 && current.edges === 1, `menu: the current item shaded, in the text's colour, no tick; every label at one edge (${JSON.stringify(current)})`);
+    const s = document.createElement('span'), h = document.createElement('span'); s.style.backgroundColor = 'var(--hairline-strong)'; s.style.color = 'var(--text)'; h.style.backgroundColor = 'var(--hover)'; document.body.append(s, h);
+    const v = getComputedStyle(s), hover = getComputedStyle(h).backgroundColor, c = getComputedStyle(on), starts = items.map(b => Math.round(b.firstChild.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().left; })() : b.firstElementChild.getBoundingClientRect().left));
+    const r = { shaded: c.backgroundColor === v.backgroundColor && c.backgroundColor !== hover, ink: c.color === v.color, ticks: document.querySelectorAll('#m-sort svg').length, edges: new Set(starts).size }; s.remove(); h.remove(); return r; })()`);
+ok(current.shaded && current.ink && current.ticks === 0 && current.edges === 1, `menu: the current item shaded stronger than the pointer's shade, in the text's colour, no tick; every label at one edge (${JSON.stringify(current)})`);
 await p.key('ArrowDown');
 ok(await focused() === 'added', 'menu: the first arrow lights the current value');
 await p.key('ArrowDown'); await p.key('Enter'); await settle();
