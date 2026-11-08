@@ -56,23 +56,22 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 - **Results:** the library's view switch, banners (today's facts) and covers; the tall rows go.
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
-- **Links** and **the sort**: decided (the owner picked B and left the rest to the twenty-first
-  session), written in `INTERFACE.md` (menus 6, quiet button 7, links 9, signs, stillness,
-  contrast). No design system mirrors a menu's ⌄; Windows Explorer and GitHub put the orders in
-  the sort's menu. Holes closed: no ticks (rule 6); the current sort picked again stays; a
-  one-order sort's order greyed; an order is its arrow everywhere, column heads too; a quiet
-  button muted with its icon, so only links are accent; floors measured on surfaces (accent
-  links fell to 4.29 on a light theme's top one). `reviews/search-sort-2026-11-08/` is old.
-**Exact next step (a new session, the build):** (1) `icons.js`: Lucide `arrow-down-wide-narrow`
-and `arrow-up-narrow-wide` replace `sorted`/`sorted-reverse`, chosen by the order (aria-sort),
-in `hk-sort`, the menu's `.hk-sort-sign` and a lone `hk-sort-direction`; (2) `layers.js`: a
-sort menu draws its orders group (hr, `role=group`, from the item's `data-orders`, else
-Ascending|Descending), its button's aria-label the sort and order; `hk-sort-direction` only
-alone; (3) `kit.css`: `.hk-sort-group` unmirrored, its room a hidden copy at the longest name
-(the `hk-fit` out of the button), the menu anchored to the group's edge; `.hk-button.quiet`;
-`.hk-link.grey` goes; (4) `options.js` and `recipes/list.js`: `menu-direction` becomes the menu
-with orders; (5) `theme.js` floors on surfaces, `theme-table.json`; (6) suites, each fault
-planted, align; then Manhwara's house-kit branch, then the search's second pass.
+- **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
+**The build, half-done on branch `sort-orders`** (3c15673, its message says what is written):
+parts (1)–(4) written and **never yet run**, so `main` keeps a kit whose suites pass.
+**Exact next step:** `git switch sort-orders`, then (a) bring to the new shape `fixture.html`
+(:332 the head row's sort button: `.hk-sort-sign`, `span[data-menu-value]`, ⌄; :198 grey links),
+`layers.test.mjs` :386 (`d.menu`), `list.test.mjs` :560–590 (sign names, the current sort
+picked again stays, the orders group), `list-options.test.mjs` :352–465 (`sort=menu-tools`; the
+group's checks re-aimed at the room, the button at the line's end, the menu staying put; the
+accent link; the direction-with-menu checks go), `controls.test.mjs` :155–170 (quiet button),
+`faults.mjs` :172–178, :187 (stale; new ones for the room, the end anchor, the orders, the
+quiet ground); (b) every suite, then the search page (`kind=large&filters=facets&sort=menu-tools
+&picks=off`) and the cards' head row by eye; (c) part (5), `theme.js` floors on every surface
+text stands on, `theme-table.json`; (d) faults planted, align, merge into `main`; then
+Manhwara's house-kit branch, then the search's second pass. This session's suite run overlapped
+its edits and says nothing; at 18150b9 all passed. For the owner: the mockup's *Clear filters*
+had a × before its words; the recipe's has none yet.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
