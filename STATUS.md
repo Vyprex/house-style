@@ -41,36 +41,27 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
-**Search, second pass — built in the kit (twenty-first session, 2026-11-08), the branch next.**
-What: options `search=fill` (`.hk-search.hk-fill` first, filling; Clear filters and the sort in
-a second `.hk-list-tools` 8 below) and `more` (an `hk-filter` naming an
-`hk-popover.hk-filter-panel`: the filter icon, a badge counting the chips set in the panel, a
-MutationObserver following them; the panel opens end-aligned; menus open over it by the layer
-stack); the view switch at the heading line's end without `one-line` (its views the app's: no
-rows button where the list starts as cards); the rows faint 400 ms while typed words run (the
-recipe, `loading=faint`); `INTERFACE.md` *Sort* and *The tools' lines* rewritten (the *Sort*
-lines still described the direction button, a hole 18150b9 left). Found and fixed: banners in a
-list that does not pick lost their titles (the card's grid kept a 20 tick column). The sample is
-`list-options`' `second`: `kind=cards&views=on&search=fill&filters=facets&more=on&sort=menu-tools
-&picks=off&head=none&count=on&loading=faint`. 338093b (twenty-second session): the sub-row
-check on Downloads' options, now catching; the view switch centred with the heading (the
-configurator's audit found it 2 px high). Every kit suite passes but **list's wheel replay,
+**Search, second pass** (twenty-first to twenty-third sessions, 2026-11-08; how and why in their
+commits, 9bfc389 the owner's answers, b628f18 the large kind removed): options `search=fill` and
+`more`, the view switch beside the heading, the rows faint while typed words run; the concept in
+`INTERFACE.md` (*The tools' lines*). The sample is `list-options`' `second`:
+`kind=cards&views=on&search=fill&filters=facets&more=on&sort=menu-tools&picks=off&head=none
+&count=on&loading=faint`. 194 faults plant; every kit suite passes but **list's wheel replay,
 failing one run in two or three, on e64d168 too** (its sixth turn rests between rows): not yet
-looked into. **The owner's answers (2026-11-08), made in 9bfc389:** *filter* is
-`sliders-horizontal`; the field 32 beside chips, its floor 200; More the icon alone, 32 square,
-on the first line (as Atsumaru's: "there should not be an extra line for More"), its badge on
-the corner. **The large kind removed** (b628f18, twenty-third session; the owner left it to me):
-`list-options` section 3 runs over cards, a link written into a card's grey line for the
-link check, the marks' weight now the title's own; the cover row's growth past 64 checked on
-`picture=cover`. 40 faults of the moved checks caught; every kit suite passes (list's wheel
-replay too, this once); 194 faults plant. The concept is in
-`INTERFACE.md` (*The tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old.
-**Manhwara's `house-kit`** has the kit at 6291589 (35e8dba), the sort merged in e64d168.
+looked into. `reviews/search-sort-2026-11-08/` is old.
 **Then (the owner's word):** the sort unoutlined beside chips (0b4197b); a menu's current item
 12 % ink, 16 % hovered, not the accent (045c8c5); unseen in the light themes.
-**Exact next step:** the search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
-More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
-place of `LargeResult`), after `kit/copy-kit.sh`.
+**Manhwara's `house-kit`** has the kit at b628f18 (db3e203) and the search page on it (bab5040,
+twenty-fourth session): *Search*, its own field filling the first line, More over Creator,
+Length, Added, Hide bookmarked, banners and covers; `kit/measure/manhwara-search-page.mjs`
+passes every step at 1400 and 1000; align 4102 0 off, tokens 53 0. Unseen by the owner. To ask
+the owner: the top bar's field stays on that screen beside the page's own (hide it there?); the
+typed words are not written into the address (a reload opens on the words it came with).
+**Exact next step:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
+`button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
+(`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
+with a button title, seen to fail first; then `copy-kit.sh` again.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
