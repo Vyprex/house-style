@@ -61,19 +61,18 @@ only the two outside the house left alone. On the newer device the worktree
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
-**Batch (3)'s build** (1adf1cc, 503cbef, 65ca9fd, 76a1594) decided beyond the nine points: an
-item with one order stays in it when picked again; the outline only with the direction button
-and chips; `.hk-spring` removed; a large row is 92 and its line (93).
-
 **Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
 page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: points 2–10 (signs
 14, the lone chip's words left, the × at 8, a slider facet, `change` stopped in capture, a held
 control's buttons not items, setters, six facts into `use`) to build in the kit, checks seen to
 fail, then on the branch. The owner's look adds, in `INTERFACE.md`: the sort mirrored at a
-line's end (replaces point 3); grey links underlined faintly; a facet menu one inset, 12, to what
-is seen, no tick room in a pick-one menu, tick boxes in Genres (pictures for the owner first).
-The configurator's four steps built (eighteenth, its 8 faults caught). **Exact next step:**
-points 2 and 4–10 with these three, the facet-menu pictures first.
+line's end (replaces point 3); grey links underlined faintly; a facet menu with no tick room in a
+pick-one menu, tick boxes (the kit's 20) in Genres, picked words not recoloured there. The
+facet-menu pictures (nineteenth): the owner took Manhwara's hover (rounded, 6 in, `--hairline-strong`)
+over one inset all round, so `INTERFACE.md` says 12 at the sides, 18 top and bottom where rows are
+(panel 6, facet padding 0 6; Genres' head 7 down, the panel 11 under its boxes; the Creator field
+12 all round). The configurator's four steps built (eighteenth, its 8 faults caught). **Exact
+next step:** points 2 and 4–10 with these three, each check seen to fail.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
