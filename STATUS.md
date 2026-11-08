@@ -55,8 +55,15 @@ of 1100, Bookmark a 128 pill, the typed words in the address with no history ste
 seen to fail. **Proposed, for the owner when shown:** the joining, the column and the grey links
 stay Manhwara's (no other project has a search page; the kit takes them when a second wants
 them, as with the bar of fixed length); the kit's rule *a link is always the accent* then holds
-everywhere but there. **Exact next step:** show the owner the page at their 1536 (serve
-`web/dist` read-only, as the mocks were) and at 1000. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+everywhere but there. **The owner saw it (twenty-sixth session) and said:** (a) the sort has
+no border: the kit unoutlined it (0b4197b); on a tools line it takes the chips' border back
+unless the owner says otherwise (a kit change, `copy-kit.sh` after); (b) grey tags beside white
+names: answered *as the mock agreed*, theirs to change; (c) in covers the status picker under
+the title looks unclean: put it on the cover as Home does (measure Home's cover first); (d) **a
+bug:** the touchpad's Back swipe changes only `q` in the address, the search does not follow.
+Suspect 0666660's key by history step (`places.ts` `stepKey`). **Exact next step:** reproduce
+(d) in the driver (type, search again from the top bar, Back; and Back from a series), seen to
+fail, fix; then (a) and (c), each in the driver; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
