@@ -3,15 +3,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sort Designs</title>
-<!-- A review page: open it from the disk. The kit's own tokens and chip (kit/web/kit.css, Midnight
-     Blue, its default); each sort below drawn for this page only, nothing of it in the kit yet.
-     Hover each half; click an arrow to reverse the order. -->
+<!-- A review page: open it from the disk. The kit's own tokens (kit/web/kit.css, Midnight Blue,
+     its default); each sort below drawn for this page only, nothing of it in the kit yet.
+     Hover each part; click a name to try the next sort, an arrow to reverse the order. -->
 <link rel="stylesheet" href="../../kit/web/kit.css">
 <style>
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
 .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
-.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 70ch; line-height: 1.5; }
+.lede { color: var(--text-muted); margin: 0 0 16px; max-width: 70ch; line-height: 1.5; }
+.lede b { color: var(--text); font-weight: 600; }
+.show { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; color: var(--text-muted); cursor: pointer; }
 section { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 20px 20px 18px; margin-bottom: 18px; }
 h2 { font-size: 16px; font-weight: 650; margin: 0 0 4px; }
 h2 .rec { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; vertical-align: 2px; }
@@ -24,10 +26,19 @@ h2 .rec { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--acce
 .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ico.s14 { width: 14px; height: 14px; }
 .chev { color: var(--text-muted); }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
 [aria-disabled="true"] { opacity: .3; cursor: default; }
 
-/* The new Clear filters, the same in every design: quiet, muted, an icon. */
+/* The rule drawn here: every control sized to its own words, its signs where every platform puts
+   them (an action's icon before its words, a menu's ⌄ after them, the direction button last).
+   The line keeps the room of the longest name for the sort (a hidden copy, so the line wraps on
+   it), and the sort stands flush against the line's end inside that room. */
+.room { display: inline-grid; justify-items: end; align-items: center; }
+.room > * { grid-area: 1 / 1; }
+.room > .ghost { visibility: hidden; }
+body.rooms .room { outline: 1px dashed var(--text-faint); outline-offset: 3px; border-radius: 4px; }
+
+/* Clear filters, the same in every design: quiet, muted, its icon first. */
 .clear { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text-muted); }
 .clear:hover { background: var(--hover); color: var(--text); }
 
@@ -38,16 +49,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .split > .dir { width: 36px; justify-content: center; padding: 0 2px 0 0; border-left: 1px solid var(--hairline-strong); }
 .split > button:not([aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 
-/* B — one pill; the order chosen in the menu. */
+/* B — one pill; the order chosen in the menu, its arrow before the name. */
 .one { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
 .one:hover { background: var(--hover); color: var(--text); }
-.menuwrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-end; }
+.menuwrap { display: inline-flex; flex-direction: column; align-items: flex-end; }
 .menu { margin-top: 6px; width: 200px; padding: 6px; border-radius: 12px; background: var(--surface-high); border: 1px solid var(--hairline); box-shadow: var(--shadow); }
 .menu div { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px; color: var(--text); }
 .menu div.on { background: var(--hairline); }
 .menu div .tick { width: 14px; color: var(--accent); }
 .menu hr { border: 0; border-top: 1px solid var(--hairline); margin: 6px 4px; }
-.menu .grey { color: var(--text-faint); font-size: 12px; height: 24px; }
 
 /* C — quiet, as Atsumaru's: no outline, the name and the arrow side by side. */
 .quiet { display: inline-flex; align-items: center; gap: 2px; }
@@ -56,22 +66,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .quiet > .dir { width: 32px; justify-content: center; }
 .quiet > button:not([aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 
-/* Today, for comparison: an outlined pill, then a separate round button, both with chevrons. */
-.today { display: inline-flex; align-items: center; gap: 8px; }
-.today > .name { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
+/* Today, as the kit draws it, for comparison: mirrored at the line's end, the longest name's
+   width inside the button, the words against the end. */
+.today { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 8px; }
+.today > .name { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
 .today > .dir { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted); }
 .today > button:not([aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
-.note { color: var(--text-faint); font-size: 12px; margin: 10px 0 0; }
-/* As the kit's sort: one width, its longest name's, the words against the ⌄, so nothing moves. */
 .fit { display: inline-grid; }
 .fit > span { grid-area: 1 / 1; text-align: right; white-space: nowrap; }
 .fit > .longest { visibility: hidden; }
-/* Signs away from the edge a control stands against: at the line's end the sort mirrored (the
-   arrow first, then the name's ⌄, the words at the end); at its start Clear filters' × after it. */
-.clear, .split, .split > .name, .quiet, .quiet > .name, .today, .today > .name { flex-direction: row-reverse; }
-.split > .name { padding: 0 14px 0 10px; }
-.split > .dir { border-left: 0; border-right: 1px solid var(--hairline-strong); padding: 0 0 0 2px; }
-.quiet > .name { padding: 0 10px 0 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -85,34 +88,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 <div class="wrap">
   <h1>The sort and its direction</h1>
-  <p class="lede">Each design sits in the search page's new second line: <i>Clear filters</i> on the left in its new quiet look,
-    and the sort on the right. Hover each part. Click an arrow to reverse the order; click a name to try the next sort. As in the
-    kit, each sort keeps the width of its longest name (<i>Most bookmarked</i>), so nothing moves. Every sign stands away from the edge its control is against: at the line's end the
-    words touch the end and the ⌄ and the arrow sit inside; <i>Clear filters</i>, at the start, has its × after it. The second row of each card is
-    <i>Best match</i>, which has only one order, so its arrow is greyed out. A, B and C all swap today's chevron for Lucide's
-    sort arrows, so a direction no longer looks like a ⌄ that opens a menu.</p>
+  <p class="lede">Each design sits on the search page's new second line: <i>Clear filters</i> on the left, the sort on the right.
+    Redrawn under one rule: <b>each control is as wide as its own words, with its signs where every platform puts them</b>
+    (an action's icon before its words, a menu's ⌄ after them, the direction arrow last, at the line's end). <b>The line keeps
+    the room of the longest name</b> (<i>Most bookmarked</i>), so the line wraps the same whatever is picked, and the sort sits
+    flush at the end of that room. When the name changes, only the sort's left edge moves; the arrow and everything else stay put.
+    Click a name to try the next sort, an arrow to reverse. <i>Best match</i> has only one order, so its arrow is greyed out.</p>
+  <label class="show"><input type="checkbox" id="rooms"> Show the room kept for the longest name</label>
 
   <section>
     <h2>A · One pill, split in two <span class="rec">recommended</span></h2>
-    <p class="how">One outlined pill. <b>The name and ⌄ open the menu</b>, and <b>the arrow before the hairline reverses</b> the order
-      in one click. It reads as one control, and each half lights up on its own when you point at it.</p>
+    <p class="how">One outlined pill, matching the filter pills on the line above. <b>The name and ⌄ open the menu</b>,
+      and <b>the arrow after the hairline reverses</b> the order in one click, without moving, so you can click it again.</p>
     <div class="stage">
       <div class="line"><span class="tag">Highest rated</span>
         <button class="clear"><svg class="ico s14"><use href="#x"/></svg>Clear filters</button><span class="spring"></span>
-        <span class="split"><button class="name">Highest rated<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip" title="Highest first: press for lowest first"><svg class="ico"><use href="#down"/></svg></button></span></div>
+        <span class="split sort"><button class="name"><span class="now">Highest rated</span><svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip" title="Highest first: press for lowest first"><svg class="ico"><use href="#down"/></svg></button></span></div>
       <div class="line"><span class="tag">Best match</span><span class="spring"></span>
-        <span class="split"><button class="name">Best match<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir" aria-disabled="true" title="Best match has one order"><svg class="ico"><use href="#down"/></svg></button></span></div>
+        <span class="split sort"><button class="name"><span class="now">Best match</span><svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir" aria-disabled="true" title="Best match has one order"><svg class="ico"><use href="#down"/></svg></button></span></div>
     </div>
   </section>
 
   <section>
     <h2>B · One pill, order in the menu</h2>
-    <p class="how">A single pill whose arrow shows the order. <b>Everything is in its menu</b>: the sorts, then the two orders
-      named for the sort chosen. It's the cleanest to look at, but <b>reversing takes two clicks</b>. The menu is drawn open below.</p>
+    <p class="how">One pill: the arrow shows the order, then the name, then ⌄. <b>Everything is in its menu</b>: the sorts, then the
+      two orders named for the sort chosen, as in Windows Explorer's and GitHub's sort menus. It's the cleanest to look at, but
+      <b>reversing takes two clicks</b>. The menu is drawn open below.</p>
     <div class="stage">
       <div class="line" style="align-items:flex-start; padding-top:8px"><span class="tag" style="padding-top:8px">Highest rated</span>
         <button class="clear"><svg class="ico s14"><use href="#x"/></svg>Clear filters</button><span class="spring"></span>
-        <span class="menuwrap"><button class="one"><svg class="ico s14 chev"><use href="#chev"/></svg><svg class="ico"><use href="#down"/></svg>Highest rated</button>
+        <span class="menuwrap"><button class="one sort"><svg class="ico"><use href="#down"/></svg><span class="now">Highest rated</span><svg class="ico s14 chev"><use href="#chev"/></svg></button>
           <div class="menu">
             <div><span class="tick"></span>Best match</div>
             <div class="on"><svg class="ico s14 tick"><use href="#check"/></svg>Highest rated</div>
@@ -128,42 +133,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   <section>
     <h2>C · Quiet, like Atsumaru</h2>
-    <p class="how">No outline. The name with ⌄, and the arrow 2 px beside it, both plain words until you point at them. It
+    <p class="how">No outline. The name with ⌄, and the arrow 2 px after it, both plain words until you point at them. It
       matches <i>Clear filters</i> on the same line, but it <b>stands apart from the outlined filter pills</b> on the line above.</p>
     <div class="stage">
       <div class="line"><span class="tag">Highest rated</span>
         <button class="clear"><svg class="ico s14"><use href="#x"/></svg>Clear filters</button><span class="spring"></span>
-        <span class="quiet"><button class="name">Highest rated<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip" title="Highest first: press for lowest first"><svg class="ico"><use href="#down"/></svg></button></span></div>
+        <span class="quiet sort"><button class="name"><span class="now">Highest rated</span><svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip" title="Highest first: press for lowest first"><svg class="ico"><use href="#down"/></svg></button></span></div>
       <div class="line"><span class="tag">Best match</span><span class="spring"></span>
-        <span class="quiet"><button class="name">Best match<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir" aria-disabled="true"><svg class="ico"><use href="#down"/></svg></button></span></div>
+        <span class="quiet sort"><button class="name"><span class="now">Best match</span><svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir" aria-disabled="true"><svg class="ico"><use href="#down"/></svg></button></span></div>
     </div>
   </section>
 
   <section>
     <h2>Today, for comparison</h2>
-    <p class="how">A separate round button, then 8 px away an outlined pill, both with chevrons.</p>
+    <p class="how">As the kit draws it now: mirrored at the line's end, with the room of the longest name inside the button,
+      so a short name leaves a gap between ⌄ and its words.</p>
     <div class="stage">
       <div class="line"><span class="tag">Highest rated</span><span class="spring"></span>
-        <span class="today"><button class="name">Highest rated<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip-today"><svg class="ico"><use href="#chev"/></svg></button></span></div>
+        <span class="today"><button class="name"><span class="fit"><span class="longest">Most bookmarked</span><span class="now">Highest rated</span></span><svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip-today"><svg class="ico"><use href="#chev"/></svg></button></span></div>
     </div>
   </section>
 </div>
 
 <script>
-// Each sort's name in a room as wide as the longest; a click on the name tries the next sort.
 const sorts = ['Highest rated', 'Most bookmarked', 'Newest chapters', 'Title', 'Best match'];
-document.querySelectorAll('.split > .name, .quiet > .name, .today > .name, .one').forEach(b => {
-  const text = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-  const fit = document.createElement('span'); fit.className = 'fit';
-  fit.innerHTML = '<span class="longest">Most bookmarked</span><span class="now"></span>';
-  fit.querySelector('.now').textContent = text.textContent.trim();
-  b.replaceChild(fit, text);
-  if (!b.classList.contains('one')) b.addEventListener('click', () => {
-    const now = fit.querySelector('.now'); now.textContent = sorts[(sorts.indexOf(now.textContent) + 1) % sorts.length];
-  });
+// The room kept: a hidden copy of each sort showing the longest name, the sort itself over it at its end.
+document.querySelectorAll('.sort').forEach(ctrl => {
+  const room = document.createElement('span'); room.className = 'room';
+  ctrl.replaceWith(room);
+  const ghost = ctrl.cloneNode(true);
+  ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+  ghost.querySelector('.now').textContent = 'Most bookmarked';
+  room.append(ghost, ctrl);
 });
+// A click on a name tries the next sort (B's menu is drawn open, so its button stays as it is).
+document.querySelectorAll('.room > :not(.ghost) > .name, .today > .name').forEach(b => b.addEventListener('click', () => {
+  const now = b.querySelector('.now'); now.textContent = sorts[(sorts.indexOf(now.textContent) + 1) % sorts.length];
+}));
 // Reverse an arrow on click, as the real button would.
-document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.room > :not(.ghost) .flip').forEach(b => b.addEventListener('click', () => {
   const use = b.querySelector('use'), down = use.getAttribute('href') === '#down';
   use.setAttribute('href', down ? '#up' : '#down');
   b.title = down ? 'Lowest first: press for highest first' : 'Highest first: press for lowest first';
@@ -171,4 +179,5 @@ document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () =
 document.querySelectorAll('.flip-today').forEach(b => b.addEventListener('click', () => {
   const use = b.querySelector('use'); use.setAttribute('href', use.getAttribute('href') === '#chev' ? '#chev-up' : '#chev');
 }));
+document.getElementById('rooms').addEventListener('change', e => document.body.classList.toggle('rooms', e.target.checked));
 </script>

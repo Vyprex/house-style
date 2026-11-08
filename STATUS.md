@@ -59,18 +59,20 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
   rest, underlined under the pointer (recommended, not yet answered).
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
-- **The sort and its reverse button** look loose to the owner: designs in
-  `reviews/search-sort-2026-11-08/index.html` (from disk; A a pill split by a hairline, B the
-  order in the menu, C quiet, today's), as the kit draws it: the longest name's room kept,
-  mirrored at the line's end (5ee18a8), directions as Lucide's sort arrows. So drawn, a short
-  name's room falls between ⌄ and words, and the owner finds every design bad: deep thought and
-  research into a better way than that rule (2026-11-08). First thought, to test: nothing
-  stands inside the sort on the new second line, so sized to its name, at the end, its signs
-  trailing as on every platform, it would move nothing else.
-**Exact next step (a new session):** research how design systems place a menu button's sign and
-a direction toggle at a line's end, fixed or sized to content (Material 3, Fluent 2, Apple's HIG,
-Primer, Atlassian, Atsumaru); recommend one rule, saying where else the kit applies it
-(`.hk-sort-group` in `kit.css`); redraw A–C under it; the owner picks, and answers the links.
+- **The sort and its reverse button** looked loose to the owner, mirrored at the line's end with
+  the longest name's room (5ee18a8): "every design bad" (2026-11-08). Researched (twenty-first
+  session): no system mirrors a menu's ⌄; it trails in Primer, a native `<select>` (Atsumaru's),
+  Material, Apple; a button sizes to its words, only a framed field keeps its widest option's;
+  Windows Explorer and GitHub put the two orders in the sort's menu. The fault: `INTERFACE.md`'s
+  open-side rule (140, for words in a fixed room) meeting the longest-label rule (146).
+  **Recommended:** a control sized to its words, signs where platforms put them (an icon before,
+  ⌄ after, direction last); the line keeps the longest name's room, the sort flush at its end.
+  So `.hk-sort-group`/`.hk-start` drop the mirroring, the `hk-fit` moves to the group; facets,
+  segmented pills, cycle buttons keep the longest width. A–C redrawn so in
+  `reviews/search-sort-2026-11-08/index.html` (from disk); A recommended.
+**Exact next step:** the owner picks A, B or C under that rule, says yes or no to the rule
+(and to *Clear filters*' × moving before its words, which it brings), and answers the links;
+then `INTERFACE.md` lines 140 and 146 are rewritten and the kit follows.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
