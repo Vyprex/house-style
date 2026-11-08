@@ -308,10 +308,10 @@ define('hk-popover', HkPopover);
  * direction button (hk-sort-direction); one name, and it has one order: picked again, it stays in it.
  *
  * With `facets` ("one" or "several") it is a filter's menu of facets, opened from an hk-filter:
- * each item ticks (✓ in a room of its own), its count at its end (<span class="hk-count">), `value`
- * the picked ones joined by "|". "one": a pick ticks it alone, or unticks it, and closes the menu;
- * "several": a pick ticks or unticks it and the menu stays open, its items in columns by
- * --hk-menu-columns. Either says `change` (detail: { value: [the picked] }). A facet that would
+ * each item its count at its end (<span class="hk-count">), `value` the picked ones joined by "|".
+ * "one": each item one of the menu's, with no tick room, the picked in the accent; a pick picks it
+ * alone, or unpicks it, and closes the menu. "several": each item ticks (✓ in a room of its own); a
+ * pick ticks or unticks it and the menu stays open, its items in columns by --hk-menu-columns. Either says `change` (detail: { value: [the picked] }). A facet that would
  * leave nothing (a count of 0) is aria-disabled with the app's data-tip. A search field
  * (label.hk-search) at its head, for a set too long to list, takes focus on opening, ↓ leaving it
  * for the facets; the app writes the facets found, and the menu takes them as they come.
@@ -345,7 +345,7 @@ const slid = slider => { const v = parseFloat(slider.getAttribute('value')); ret
 const ownWords = (item, n) => item.dataset.own.replaceAll('{n}', String(n));
 
 class HkMenu extends HkPopover {
-    static observedAttributes = ['value', 'order'];
+    static observedAttributes = ['value', 'order', 'facets'];
     get kind() { return 'menu'; }
     connectedCallback() {
         upgrade(this, 'facets', 'values', 'value', 'order');
@@ -457,18 +457,23 @@ class HkMenu extends HkPopover {
         }
         for (const d of document.querySelectorAll(`hk-sort-direction[menu="${CSS.escape(this.id)}"]`)) d.sync?.();
     }
-    /** A facet menu: each item a tick box of the menu, its ✓ in a room of its own; the hk-filters opening it told. */
+    /**
+     * A facet menu: picking several, each item a tick box of the menu, its ✓ in a room of its own;
+     * picking one, each one of the menu's, with no tick room. The hk-filters opening it told.
+     */
     syncFacets() {
-        const picked = valuesOf(this);
+        const picked = valuesOf(this), several = this.facets === 'several';
         for (const b of this.items) {
             b.classList.add('hk-menu-item', 'hk-facet');
             b.tabIndex = -1;
-            b.setAttribute('role', 'menuitemcheckbox');
+            b.setAttribute('role', several ? 'menuitemcheckbox' : 'menuitemradio');
             const slider = sliderOf(b);
             if (slider) this.writeOwn(b, slider);
             const on = String(slider ? picked.some(ownValue) : picked.includes(b.dataset.value));
             if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
-            if (!b.querySelector(':scope > .hk-facet-tick')) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}</span>`);
+            const tick = b.querySelector(':scope > .hk-facet-tick');
+            if (!several) tick?.remove();
+            else if (!tick) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}</span>`);
         }
         for (const f of document.querySelectorAll(`hk-filter[menu="${CSS.escape(this.id)}"]`)) f.sync?.();
     }

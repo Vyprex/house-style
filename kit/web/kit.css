@@ -428,9 +428,11 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }
 .hk-menu[facets]:has(> .hk-search) .hk-menu-head { white-space: normal; }
 /* A value of one's own (data-own): the slider under its facet, set in to the facets' words (the
-   facet's 8, the ✓'s 16, the gap's 8) and ending with the counts; the facet says the value, so no
-   value box, and picking it again or the chip's × clears it, so no reset. */
-.hk-menu[facets] [data-own] + hk-slider { padding: 0 8px 6px 32px; }
+   facet's 8, where several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts;
+   the facet says the value, so no value box, and picking it again or the chip's × clears it, so
+   no reset. */
+.hk-menu[facets] [data-own] + hk-slider { padding: 0 8px 6px 8px; }
+.hk-menu[facets="several"] [data-own] + hk-slider { padding-left: 32px; }
 .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-value) { display: none; }
 
 /* A filter's chip (hk-filter): the chip's look, naming its filter; set, the chip chosen, its × in

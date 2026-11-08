@@ -189,8 +189,10 @@ await middle('#filters');
 const chipWidths = await p.js(`[...document.querySelectorAll('#filters hk-filter')].map(f => f.getBoundingClientRect().width)`);
 ok(chipWidths.every(w => Math.abs(w - 148) < 0.5), `facets: the chips one width, --hk-filter-width (${chipWidths.map(Math.round)})`);
 await p.click(chip('f-type')); await settle();
-ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.querySelector(':scope > .hk-facet-tick'))`),
-    'facets: each a tick box of the menu, ✓ in a room of its own');
+ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemradio' && !b.querySelector('.hk-facet-tick'))`),
+    'facets, one: each one of the menu\'s, no tick room');
+ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.querySelector(':scope > .hk-facet-tick'))`),
+    'facets, several: each a tick box of the menu, ✓ in a room of its own');
 const ends = await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].map(b => b.getBoundingClientRect().right - b.querySelector('.hk-count').getBoundingClientRect().right)`);
 ok(ends.every(e => Math.abs(e - ends[0]) < 0.5 && e < 12), `facets: the count at the item's end, one edge for all (${ends.map(Math.round)} px in)`);
 ok(await p.js(`document.querySelector('#f-type [data-value="novel"]').getAttribute('aria-disabled')`) === 'true', 'facets: a count of 0 greyed, saying why in its tip');
@@ -209,6 +211,11 @@ const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(ch
 ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
     && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × centred where an unset chip\'s ⌄ is, on its middle');
 await p.click(chip('f-type')); await settle();
+// Picked, in the accent, its words where the facet's padding ends: no room kept for a ✓.
+const pickedOne = await p.js(`(() => { const b = document.querySelector('#f-type [data-value="manhua"]'), t = document.createRange(), s = document.createElement('span'); s.style.color = 'var(--accent)'; document.body.append(s);
+    const accent = getComputedStyle(s).color; s.remove(); t.selectNodeContents([...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
+    return JSON.stringify({ checked: b.getAttribute('aria-checked'), accent: getComputedStyle(b).color === accent, words: Math.round(t.getBoundingClientRect().left - b.getBoundingClientRect().left - parseFloat(getComputedStyle(b).paddingLeft)) }); })()`);
+ok(pickedOne === JSON.stringify({ checked: 'true', accent: true, words: 0 }), `facets, one: the picked one in the accent, its words at the facet's padding (${pickedOne})`);
 await p.click('#f-type [data-value="manhua"]'); await settle();
 ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');
 await p.click(chip('f-type')); await settle();
@@ -254,12 +261,19 @@ const ownState = () => p.js(`(() => { const m = document.getElementById('f-lengt
 const st = (words, value, ticked, count, chipWords, open = true) => JSON.stringify({ words, value, ticked, count, chip: chipWords, tip: chipWords === 'Length' ? '' : 'Length: ' + chipWords, open });
 const leaving = n => String(Math.round(200 * (1 - n / 300) ** 1.5));
 await p.click(chip('f-length')); await settle();
-const ownLook = await p.js(`(() => { const m = document.getElementById('f-length'), b = m.querySelector('[data-own]'), s = m.querySelector('hk-slider');
-    const preset = m.querySelector('[data-value="50"]'), t = document.createRange(); t.selectNodeContents([...preset.childNodes].find(n => n.nodeType === 3));
+const lookOfOwn = `(() => { const m = document.getElementById('f-length'), b = m.querySelector('[data-own]'), s = m.querySelector('hk-slider');
+    const preset = m.querySelector('[data-value="50"]'), t = document.createRange(); t.selectNodeContents([...preset.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     const r = s.querySelector('input[type="range"]').getBoundingClientRect(), count = preset.querySelector('.hk-count').getBoundingClientRect();
     return JSON.stringify({ items: m.items.length, tick: !!b.querySelector(':scope > .hk-facet-tick'), from: Math.round(r.left - t.getBoundingClientRect().left), to: Math.round(r.right - count.right),
-        boxAndReset: [...s.querySelectorAll('hk-reset, .hk-slider-value')].filter(e => e.getClientRects().length).length }); })()`);
-ok(ownLook === JSON.stringify({ items: 4, tick: true, from: 0, to: 0, boxAndReset: 0 }), `own value: a facet with its ✓'s room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
+        boxAndReset: [...s.querySelectorAll('hk-reset, .hk-slider-value')].filter(e => e.getClientRects().length).length }); })()`;
+const ownLook = await p.js(lookOfOwn);
+ok(ownLook === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }), `own value: in a pick-one menu a facet with no tick room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
+// The menu's facets set to several from a script: the ✓'s room comes, the slider still set in to the words.
+await p.js(`document.getElementById('f-length').facets = 'several'`); await settle();
+const ownSeveral = await p.js(lookOfOwn);
+await p.js(`document.getElementById('f-length').facets = 'one'`); await settle();
+ok(ownSeveral === JSON.stringify({ items: 4, tick: true, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook,
+    `own value: picking several, the facets take the ✓'s room and the slider follows the words; set back to one, as it was (${ownSeveral})`);
 ok(await ownState() === st('75+ chapters', 'own:75', 'false', '130', 'Length'), `own value: the facet's words and value from the slider's (${await ownState()})`);
 // Dragged, the words and the count follow, nothing picked yet; let go, it is picked, the menu open.
 const said0 = await said(), track = await rect(range), y = track.t + track.h / 2, x0 = track.l + 8 + (track.w - 16) * 74 / 299;
