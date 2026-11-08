@@ -65,11 +65,12 @@ fails: aim it there); *end alignment ignored* did not run (the suite threw at a 
 it); *menu from the button* missed (the menu still ends on the group's end: find why).
 **Floors on every surface, and the menu's hover: applied** (5d59fac, 1df5758; the owner chose
 the middle way, tried live in Manhwara: coloured words under the pointer on the hover's 7%).
-**Still short, to show the owner — a set chip's accent words on its own tint:** hovered (24%)
-on `--surface` (4.13 in Midnight Blue), resting (16%) on `--surface-high` (12% would hold),
-which the *More* panel may bring. Not measured by `theme.test`; worked out, not yet weighed.
-**Exact next step:** (1) `git switch sort-orders`; (2) the chips, worked out and shown to the
-owner; (3) the three faults, the rest of the new ones; (4) every suite; (5) merge; (6)
+**A set chip's tint, the owner's to choose** (figures in this commit's message): recommended
+`--accent-soft` 12% everywhere, holding the accent's 4.5 to `--surface-high` in every table row;
+a set chip hovered keeps it, its border the accent at 45%. Weighed: the tint by its ground, paler
+accents. Shown beside today's; `theme.test` to measure the tints once chosen.
+**Exact next step:** (1) `git switch sort-orders`; (2) the owner's word on the chips, applied and
+measured; (3) the three faults, the rest of the new ones; (4) every suite; (5) merge; (6)
 Manhwara's house-kit branch; (7) the second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
