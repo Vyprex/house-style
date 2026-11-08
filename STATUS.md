@@ -75,6 +75,8 @@ Nobody has checked other themes, tooltips showing, or the library after the focu
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
+Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
+(recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 
 ---
 
