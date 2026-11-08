@@ -10,7 +10,7 @@ import { markWords } from '../../web/controls.js';
 const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid', large: 'hk-large' };
 const isRows = kind => kind === 'page' || kind === 'box';
 const sortNames = { title: 'Title', chapter: 'Read', status: 'Status', updated: 'Updated' };
-/** Each sort's two orders, its own first, for the direction button; Status has one, the statuses' own order. */
+/** Each sort's two orders, its own first, for the sort menu; Status has one, the statuses' own order. */
 const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', updated: 'Newest first|Oldest first' };
 /** The filters that open facets: one of them, or several in columns under a grey line, or names found by a field. */
 const facetFilters = [
@@ -28,23 +28,22 @@ const groupsOf = [['today', 'Today', s => s.hoursAgo < 24], ['yesterday', 'Yeste
 const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${esc(label)}"><svg class="hk-icon hk-tick" data-icon="done"></svg><svg class="hk-icon hk-some" data-icon="some"></svg></button>`;
 const statusOf = (s, rank = '') => `<span class="app-status hk-secondary"${rank}><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
 const searchField = pill => `<label class="hk-search${pill ? ' hk-pill' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
-const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button>`;
+/** The sort menu's button: the order's arrow, the sort's name, ⌄. */
+const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button>`;
 /** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
-const sortsByMenu = (o, kind) => o.sort === 'menu' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
+const sortsByMenu = (o, kind) => o.sort === 'menu' || o.sort === 'menu-tools' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
 /** Where it stands: at the head row's end over cards, covers and large results, else over the list, at the tools' end. */
-const menuInHead = (o, kind) => !isRows(kind) && o.head !== 'none';
+const menuInHead = (o, kind) => o.sort !== 'menu-tools' && !isRows(kind) && o.head !== 'none';
 /**
- * The sort group at the end of the tools' line, on whichever line they wrap to: the menu's button
- * alone, the button and the direction button after it (the button's ⌄ then only opens the menu), or
- * the direction button alone, ordering by when a series updated.
+ * The sort group at the end of the tools' line, on whichever line they wrap to: the menu's button,
+ * or the direction button alone, ordering by when a series updated.
  */
 function sortGroup(o, kind) {
-    if (o.sort === 'menu-direction') return `<span class="hk-sort-group"><button class="hk-sort-menu" data-menu="list-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button><hk-sort-direction menu="list-sort"></hk-sort-direction></span>`;
     if (o.sort === 'direction') return '<span class="hk-sort-group"><hk-sort-direction order="descending" first="descending" orders="Newest first|Oldest first"></hk-sort-direction></span>';
     return sortsByMenu(o, kind) && !menuInHead(o, kind) ? `<span class="hk-sort-group">${sortButton()}</span>` : '';
 }
 /** Whether the sort menu is written: wherever its button stands, and where a view switch may need it. */
-const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || o.sort === 'menu-direction' || (o.views === 'on' && o.sort === 'names');
+const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.sort === 'names');
 
 /**
  * The list's columns, as custom properties on it: the tick box, the title, Read, Status, Updated.
@@ -107,7 +106,7 @@ function itemOf(s, o, kind, print) {
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end">${statusOf(s)}</span></div>`;
     if (kind === 'large') {
-        const link = (filter, value, words) => `<a class="hk-link grey" href="#" data-filter="${filter}" data-value="${esc(value)}">${esc(words)}</a>`;
+        const link = (filter, value, words) => `<a class="hk-link" href="#" data-filter="${filter}" data-value="${esc(value)}">${esc(words)}</a>`;
         const facts = `<span class="hk-secondary hk-facts"><span>Rated ${s.rating}</span><span>${s.total} chapters</span><span>Updated ${ago(s.hoursAgo)}</span></span>`;
         const by = `By ${link('f-creator', s.author, s.author)}${s.artist !== s.author ? ` · art by ${link('f-creator', s.artist, s.artist)}` : ''}`;
         const tags = [link('f-type', s.type.toLowerCase(), s.type), ...s.genres.map(g => link('f-genres', g.toLowerCase(), g))].join('');

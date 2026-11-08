@@ -12,7 +12,7 @@
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
 
-import { iconSvg } from './icons.js';
+import { iconSvg, orderIcon } from './icons.js';
 
 const escapeAttr = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -190,18 +190,20 @@ addEventListener('resize', () => {
 /**
  * Places `el` (position: fixed) where there is room, never off the window. Beside an `anchor`: under
  * it, its start on the anchor's start — or its end on the anchor's end where there is no room to
- * the right, and above it where there is none below. At a `point` (a right-click): its corner
- * there, turned left or up where there is no room. With no room either way it takes the side with
- * more and scrolls inside.
+ * the right, and above it where there is none below; with `align: 'end'` (what stands at a line's
+ * end), its end on the anchor's end unless there is no room to the left. At a `point` (a
+ * right-click): its corner there, turned left or up where there is no room. With no room either
+ * way it takes the side with more and scrolls inside.
  */
-export function place(el, { anchor, point }) {
+export function place(el, { anchor, point, align = 'start' }) {
     el.style.maxHeight = '';
     el.style.left = '0px'; el.style.top = '0px';
     const w = el.offsetWidth, vw = document.documentElement.clientWidth, vh = innerHeight;
     let h = el.offsetHeight, x, y, side;
     if (anchor) {
         const a = anchor.getBoundingClientRect();
-        x = a.left + w <= vw - edge ? a.left : a.right - w;
+        if (align === 'end') x = a.right - w >= edge ? a.right - w : a.left;
+        else x = a.left + w <= vw - edge ? a.left : a.right - w;
         const below = vh - edge - (a.bottom + gap), above = a.top - gap - edge;
         side = h <= below || below >= above ? 'down' : 'up';
         h = Math.min(h, side === 'down' ? below : above);
@@ -222,12 +224,23 @@ export function place(el, { anchor, point }) {
 
 /** What opens a menu or panel: a button naming it in data-menu, or a row in data-context-menu. */
 const target = id => { const el = id && document.getElementById(id); return el instanceof HkPopover ? el : null; };
+/**
+ * Where a menu opens from its opener: beside the opener; a sort group's, beside the group, whose
+ * room is the longest name's, so the menu stays put as the name changes — its end on the group's
+ * end, or its start on its start where the group starts a line (.hk-start); a head row's sort
+ * menu, at the row's end, its end on the button's.
+ */
+const besideOpener = opener => {
+    const group = opener.closest('.hk-sort-group');
+    if (group) return { anchor: group, align: group.classList.contains('hk-start') ? 'start' : 'end' };
+    return { anchor: opener, align: opener.matches('.hk-list-head > .hk-sort-menu') ? 'end' : 'start' };
+};
 
 document.addEventListener('click', e => {
     const opener = e.target instanceof Element && e.target.closest('[data-menu]');
     const layer = opener && target(opener.dataset.menu);
     if (!layer) return;
-    if (isOpen(layer)) close(layer, 'cancel'); else layer.openAt({ anchor: opener }, opener);
+    if (isOpen(layer)) close(layer, 'cancel'); else layer.openAt(besideOpener(opener), opener);
 });
 document.addEventListener('contextmenu', e => {
     const row = e.target instanceof Element && e.target.closest('[data-context-menu]');
@@ -300,12 +313,16 @@ define('hk-popover', HkPopover);
  * data-tip saying why. Arrow keys, Home and End move through it, a letter to the next item
  * starting with it; Tab leaves it.
  *
- * With `order` too ("ascending" or "descending") it is a sort menu: a pick sorts by that item in
- * its own order (its data-first, ascending unless said), and picking the one sorted by again turns
- * it round. It says `sort` (detail: { value, order }) for every pick, as hk-sort does; a
- * .hk-sort-sign in the button shows ⌄ in the item's own order, ⌃ turned round. An item's
- * data-orders names its two orders, its own first ("Highest rated|Lowest rated"), for the
- * direction button (hk-sort-direction); one name, and it has one order: picked again, it stays in it.
+ * With `order` too ("ascending" or "descending") it is a sort menu: its items the sorts, then, under
+ * a hairline, a group of the two orders of the sort chosen, the menu's own (.hk-sort-orders, drawn
+ * by it), named from that item's data-orders, its own order first ("Newest first|Oldest first"),
+ * else Ascending and Descending; the current one shaded. A sort picked comes in its own order (its
+ * data-first, ascending unless said); the current one picked again stays as it is; an order picked
+ * turns the list to it. A sort whose data-orders names one shows that one, greyed. It says `sort`
+ * (detail: { value, order }) for each pick that changes either, as hk-sort does. Its button holds a
+ * .hk-sort-sign, where the menu draws the order's arrow, then the value ([data-menu-value]), then ⌄;
+ * its aria-label the sort and the order. In a .hk-sort-group the menu keeps, before the button, a
+ * hidden copy of it at the longest name (.hk-sort-room), the group's room, so the line wraps on that.
  *
  * With `facets` ("one" or "several") it is a filter's menu of facets, opened from an hk-filter:
  * each item its count at its end (<span class="hk-count">), `value` the picked ones joined by "|".
@@ -326,8 +343,18 @@ define('hk-popover', HkPopover);
  */
 /** A sort menu item's own order. */
 const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');
-/** Whether a sort menu item names one order alone in its data-orders: picked again, it stays in it. */
-const oneOrder = item => item.dataset.orders !== undefined && item.dataset.orders.split('|').filter(Boolean).length < 2;
+const otherOrder = o => (o === 'ascending' ? 'descending' : 'ascending');
+/**
+ * A sort's orders, its own first: [order, words] each, from its data-orders ("Newest first|Oldest
+ * first"), else Ascending and Descending; one name, one order.
+ */
+const ordersOf = item => {
+    const own = firstOf(item), names = (item.dataset.orders ?? '').split('|').filter(Boolean);
+    const words = { ascending: 'Ascending', descending: 'Descending' };
+    if (names.length === 1) return [[own, names[0]]];
+    return [[own, names[0] ?? words[own]], [otherOrder(own), names[1] ?? words[otherOrder(own)]]];
+};
+const lowerFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
 /** A facet menu's picked values, from its `value`. */
 const valuesOf = menu => (menu.getAttribute('value') ?? '').split('|').filter(Boolean);
 /** Whether a button in a menu is a control's the menu holds: inside a field, or inside an hk-* element. */
@@ -369,11 +396,13 @@ class HkMenu extends HkPopover {
                 }
                 close(this, 'pick');
                 if (this.hasAttribute('order')) {
-                    const v = item.dataset.value;
-                    const order = v !== this.value || oneOrder(item) ? firstOf(item) : this.order === 'ascending' ? 'descending' : 'ascending';
-                    this.value = v;
+                    // An order: the sort kept, turned to it. Another sort: in its own order. The current one: as it is.
+                    const order = item.dataset.order ?? (item.dataset.value !== this.value ? firstOf(item) : this.order);
+                    const value = item.dataset.order ? this.value : item.dataset.value;
+                    if (value === this.value && order === this.order) return;
+                    this.value = value;
                     this.order = order;
-                    this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: v, order } }));
+                    this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value, order } }));
                 } else if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
             }, true);
             this.addEventListener('keydown', e => this.key(e));
@@ -434,28 +463,77 @@ class HkMenu extends HkPopover {
     itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
     sync() {
         if (this.facets) return this.syncFacets();
-        const choosing = this.hasAttribute('value');
+        const choosing = this.hasAttribute('value'), sorting = choosing && this.hasAttribute('order');
+        if (sorting) this.drawOrders();
         for (const b of this.items) {
             b.classList.add('hk-menu-item');
             b.tabIndex = -1;
             b.setAttribute('role', choosing ? 'menuitemradio' : 'menuitem');
-            if (choosing) b.setAttribute('aria-checked', String(b.dataset.value === this.value));
+            if (choosing) b.setAttribute('aria-checked', String(b.dataset.order ? b.dataset.order === this.order : b.dataset.value === this.value));
         }
         for (const hr of this.querySelectorAll('hr')) hr.setAttribute('role', 'separator');
         if (!choosing) return;
-        const labels = this.items.map(b => b.textContent.trim());
-        const current = this.items.find(b => b.dataset.value === this.value)?.textContent.trim() ?? '';
-        for (const opener of this.openers) for (const fit of opener.querySelectorAll('hk-fit[data-menu-value]')) {
+        const choices = this.choices, labels = choices.map(wordsOf);
+        const item = choices.find(b => b.dataset.value === this.value), current = item ? wordsOf(item) : '';
+        for (const opener of this.openers) {
+            for (const v of opener.querySelectorAll('[data-menu-value]')) {
+                if (v.localName !== 'hk-fit') { if (v.textContent !== current) v.textContent = current; continue; }
+                v.setAttribute('values', labels.join('|'));
+                v.setAttribute('value', current);
+            }
+            if (sorting) this.syncSortOpener(opener, item, labels);
+        }
+    }
+    /** Its choices: a sort menu's sorts, without the orders it draws; any other menu's items. */
+    get choices() { return this.items.filter(b => !b.dataset.order); }
+    /** A sort menu's orders, under a hairline after the sorts: the two of the sort chosen, or its one, greyed. */
+    drawOrders() {
+        let group = this.querySelector(':scope > .hk-sort-orders');
+        if (!group) {
+            this.insertAdjacentHTML('beforeend', '<hr class="hk-sort-rule"><div class="hk-sort-orders" role="group" aria-label="Order"></div>');
+            group = this.querySelector(':scope > .hk-sort-orders');
+        }
+        // Last, after sorts written later (by the app, or by the parser after the menu was defined).
+        if (this.lastElementChild !== group) {
+            const rule = group.previousElementSibling?.matches('.hk-sort-rule') ? group.previousElementSibling : null;
+            this.append(...(rule ? [rule] : []), group);
+        }
+        const item = this.choices.find(b => b.dataset.value === this.value);
+        const orders = item ? ordersOf(item) : [['ascending', 'Ascending'], ['descending', 'Descending']];
+        const one = orders.length === 1 && item;
+        const html = orders.map(([o, words]) => `<button data-order="${o}"${one ? ` aria-disabled="true" data-tip="${escapeAttr(wordsOf(item))} has one order"` : ''}>${escapeAttr(words)}</button>`).join('');
+        if (group.dataset.drawn !== html) { group.dataset.drawn = html; group.innerHTML = html; }
+    }
+    /**
+     * A sort menu's button: the order's arrow in its .hk-sort-sign, its aria-label the sort and the
+     * order ("Sort: Updated, newest first"); in a .hk-sort-group, the room before it.
+     */
+    syncSortOpener(opener, item, labels) {
+        const sign = orderIcon(this.order);
+        for (const s of opener.querySelectorAll('.hk-sort-sign')) if (s.dataset.sign !== sign) { s.dataset.sign = sign; s.innerHTML = iconSvg(sign); }
+        const words = item && ordersOf(item).find(([o]) => o === this.order)?.[1];
+        const label = `${this.getAttribute('label') ?? 'Sort'}: ${item ? wordsOf(item) : ''}${words ? ', ' + lowerFirst(words) : ''}`;
+        if (opener.getAttribute('aria-label') !== label) opener.setAttribute('aria-label', label);
+        const group = opener.parentElement?.classList.contains('hk-sort-group') ? opener.parentElement : null;
+        if (!group) return;
+        // The room: a copy of the button, unseen and out of reach, its value as wide as the longest.
+        let room = group.querySelector(':scope > .hk-sort-room');
+        const key = labels.join('|');
+        if (room?.dataset.key === key) return;
+        room?.remove();
+        room = opener.cloneNode(true);
+        for (const a of [...room.attributes]) if (a.name !== 'class') room.removeAttribute(a.name);
+        room.classList.add('hk-sort-room');
+        room.setAttribute('aria-hidden', 'true');
+        room.inert = true;
+        room.dataset.key = key;
+        for (const v of room.querySelectorAll('[data-menu-value]')) {
+            const fit = document.createElement('hk-fit');
             fit.setAttribute('values', labels.join('|'));
-            fit.setAttribute('value', current);
+            fit.setAttribute('value', labels[0] ?? '');
+            v.replaceWith(fit);
         }
-        if (!this.hasAttribute('order')) return;
-        const item = this.items.find(b => b.dataset.value === this.value);
-        const sign = item && this.order !== firstOf(item) ? 'sorted-reverse' : 'sorted';
-        for (const opener of this.openers) for (const s of opener.querySelectorAll('.hk-sort-sign')) {
-            if (s.dataset.sign !== sign) { s.dataset.sign = sign; s.innerHTML = iconSvg(sign); }
-        }
-        for (const d of document.querySelectorAll(`hk-sort-direction[menu="${CSS.escape(this.id)}"]`)) d.sync?.();
+        group.insertBefore(room, opener);
     }
     /**
      * A facet menu: picking several, each item a tick box of the menu, its ✓ in a room of its own;
@@ -499,6 +577,8 @@ class HkMenu extends HkPopover {
     get stops() { return this.items.flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
     /** The item a key starts from: the current value, or the first that acts. */
     get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
+    /** A sort menu drawn again as it opens, its orders last whatever was written after it. */
+    openAt(where, opener) { if (this.hasAttribute('order')) this.sync(); super.openAt(where, opener); }
     /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. A field at its head takes focus either way. */
     opened() {
         if (this.field) { this.field.focus({ preventScroll: true }); return; }
@@ -571,59 +651,39 @@ class HkFilter extends HTMLElement {
 define('hk-filter', HkFilter);
 
 /**
- * <hk-sort-direction menu="list-sort"></hk-sort-direction>: the direction button after a sort menu,
- * ⌄ in the item's own order, ⌃ turned round, its tooltip the order and the other from the item's
- * data-orders ("Highest rated: press for lowest rated"); greyed on an item with one order. A press
- * turns the order round and says `sort` on the menu, as a pick there does. Alone, with no menu:
- * <hk-sort-direction order="descending" orders="Newest first|Oldest first">, saying `sort`
- * (detail: { order }) itself. It stands on the sort group's outer side (kit.css, .hk-sort-group).
+ * <hk-sort-direction order="descending" first="descending" orders="Newest first|Oldest first">:
+ * a list's one order, turned round by a press, where there is nothing else to sort by (with
+ * several sorts, the sort menu holds the orders). The order's arrow, highest first or lowest
+ * first; its tooltip the order and the other, from `orders`, its own (`first`) first ("Newest
+ * first: press for oldest first"). A press says `sort` (detail: { order }). It stands in a
+ * .hk-sort-group (kit.css).
  */
 class HkSortDirection extends HTMLElement {
-    static observedAttributes = ['order', 'orders', 'menu'];
+    static observedAttributes = ['order', 'orders', 'first'];
     connectedCallback() {
-        upgrade(this, 'menu', 'order');
+        upgrade(this, 'order');
         if (!this.button) {
             this.innerHTML = `<button class="hk-icon-button small"></button>`;
             this.button = this.querySelector('button');
             this.button.addEventListener('click', () => {
-                const menu = this.menu;
-                if (menu) {
-                    menu.order = menu.order === 'ascending' ? 'descending' : 'ascending';
-                    menu.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value: menu.value, order: menu.order } }));
-                } else {
-                    this.order = this.order === 'ascending' ? 'descending' : 'ascending';
-                    this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));
-                }
+                this.order = otherOrder(this.order);
+                this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));
             });
         }
         this.sync();
     }
     attributeChangedCallback() { this.sync(); }
-    get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
-    /** Set as its attribute, by the menu's id (or the menu itself). */
-    set menu(m) { this.setAttribute('menu', typeof m === 'string' ? m : m?.id ?? ''); }
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
     sync() {
         if (!this.button) return;
-        const menu = this.menu, item = menu?.items.find(b => b.dataset.value === menu.value);
-        // The two orders' words, its own order first; which is shown, from the order now against the item's own.
-        const orders = (menu ? item?.dataset.orders ?? '' : this.getAttribute('orders') ?? '').split('|').filter(Boolean);
-        const own = menu ? (item ? firstOf(item) : 'ascending') : this.getAttribute('first') === 'descending' ? 'descending' : 'ascending';
-        const turned = (menu ? menu.order : this.order) !== own;
-        const sign = turned ? 'sorted-reverse' : 'sorted';
+        const sign = orderIcon(this.order);
         if (this.button.dataset.sign !== sign) { this.button.dataset.sign = sign; this.button.innerHTML = iconSvg(sign); }
-        const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
-        if (orders.length < 2) {
-            this.button.setAttribute('aria-label', 'Sort direction');
-            this.button.setAttribute('aria-disabled', 'true');
-            this.button.dataset.tip = `${orders[0] ?? (item ? wordsOf(item) : 'This sort')} has one order`;
-        } else {
-            const [now, other] = turned ? [orders[1], orders[0]] : orders;
-            this.button.removeAttribute('aria-disabled');
-            delete this.button.dataset.tip;
-            this.button.setAttribute('aria-label', `${now}: press for ${lower(other)}`);
-        }
+        // The two orders' words, its own first; which is now, from the order against its own.
+        const names = (this.getAttribute('orders') ?? '').split('|').filter(Boolean);
+        const own = this.getAttribute('first') === 'descending' ? 'descending' : 'ascending';
+        const [now, other] = this.order === own ? names : [names[1], names[0]];
+        this.button.setAttribute('aria-label', now && other ? `${now}: press for ${lowerFirst(other)}` : 'Sort direction');
     }
 }
 define('hk-sort-direction', HkSortDirection);
