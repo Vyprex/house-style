@@ -67,10 +67,11 @@ caught. On the branch (eighteenth session): the kit at 7af0c13 (17f0781), the pa
 `data-own` and `slide` for Length and Added, the guard of bug 26 gone (6b849c8); driven at 1400
 and 1100, each step as the kit says, no error; align 3172 0 off, tokens 53 0. Against the old
 Length menu only the kit's own change: no tick room in pick-one, the slider at the words, 6
-in. **Exact next step:** `layers`' *the click that closed it pressed
-nothing beneath* fails under load: run its faults `--at-once 1`. Then the search page returns
-to the owner on the branch (`npm run build` in the worktree's `web/`, `#screen=search&q=the`);
-not checked by anyone yet: other themes, tooltips showing, the library after the focus change.
+in. Nineteenth session: *pressed nothing beneath* was hollow (`LESSONS.md`, 2026-11-08), now
+pressed beside the open menu, its fault planted, five stale faults re-aimed, all seven caught
+one at a time; 51 at four at once ran the newer device out of memory after eight, all caught.
+Page built. **Exact next step:** the owner looks at it on the branch (`#screen=search&q=the`).
+Nobody has checked other themes, tooltips showing, or the library after the focus change.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

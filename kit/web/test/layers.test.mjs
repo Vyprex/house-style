@@ -67,12 +67,16 @@ ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [
 await p.key('Escape'); await settle();
 ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: closed after a key, the button keeps the ring');
 
-// A press outside closes it and presses nothing beneath.
+// A press outside closes it and presses nothing beneath: the row's ⋮ beside it, which would open its
+// own menu. Pressed where it stands, in the window, the menu still open: a target scrolled to would
+// move the menu's button, and the menu would go before the press (as 'away').
+await middle(sortButton);
 await p.click(sortButton); await settle();
-const switchBefore = await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`);
-await p.click('#s-caught button'); await settle();
-ok(!await shown('m-sort'), 'menu: a click outside closes it');
-ok(await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`) === switchBefore, 'menu: the click that closed it pressed nothing beneath');
+const beneath = await p.centre('[data-menu="m-row"]');
+const openAtPress = await shown('m-sort');
+await p.clickAt(beneath.x, beneath.y); await settle();
+ok(openAtPress && !await shown('m-sort') && (await said()).includes('leave: "outside"'), 'menu: a click outside closes it');
+ok(!await shown('m-row'), 'menu: the click that closed it pressed nothing beneath');
 await p.click(sortButton); await settle();
 await p.click(sortButton); await settle();
 ok(!await shown('m-sort'), 'menu: its own button closes it again');

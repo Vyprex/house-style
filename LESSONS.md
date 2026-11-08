@@ -37,6 +37,22 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — A check of a press sees the state at the press.** `layers`' *the click that
+  closed it pressed nothing beneath* failed now and then, under load and once one at a time.
+  The test pressed a switch 1400 px from the sort menu; the browser tool's `click` scrolls its
+  target into view first, the scroll moved the menu's button, and the menu went as `away`
+  before the press. The press then met no layer at all: the check passed when the page had
+  jumped back by then, and failed when it had not. It never tested what it named, and no fault
+  planted its failure. It now presses the row's ⋮ beside the menu, in the window, after
+  checking the menu is still open, and expects `leave: "outside"`; the fault *outside press
+  goes through* is caught. A check that names what a press does reads the state just before
+  the press, and has a fault of its own.
+- **2026-11-08 — A fault goes stale with the line it plants in.** Run one at a time, 5 of the
+  50 `layers` faults ended wrong. Four were *not planted*, because c67648e, 8ddc869 and
+  48c90c6 rewrote their lines or check. One *did not run*: with the facet's `writeOwn` gone,
+  the suite threw instead of failing a check. Re-aimed, all are caught. A commit that rewrites
+  a line runs the faults that plant in that file, not only the ones it adds.
+
 - **2026-11-07 — An exact next step reads one way.** § Now ended its step with "After it, or
   when the owner says, … *The configurator for its one user*", meant after the kit's copy (its
   commit said so); the next session read *it* as the whole step, rebuild and review, and started
