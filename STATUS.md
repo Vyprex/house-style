@@ -67,6 +67,8 @@ kind, its links setting filters, `menuInHead`'s spacer), `catalogue.test.mjs` (t
 link-hover, chip-line and marked-words checks move to `kind=cards`, not go. The concept is in
 `INTERFACE.md` (*The tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old.
 **Manhwara's `house-kit`** has the kit at 6291589 (35e8dba), the sort merged in e64d168.
+**Then (the owner's word):** the sort unoutlined beside chips (0b4197b); a menu's current item
+12 % ink, 16 % hovered, not the accent (045c8c5); unseen in the light themes.
 **Exact next step:** remove the large kind as above, each moved check seen to fail; then the
 search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
 More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
