@@ -38,7 +38,6 @@
     --type-small: 12px;     /* the grey line under a row, a tooltip */
     --type-secondary: 13px; /* a row's second column, a menu */
     --type-body: 14px;
-    --type-lead: 16px;      /* a large result's title, as Manhwara's search */
     --type-heading: 18px;   /* a section's heading, as Manhwara's: 1.44 under the title, 1.29 over a row's 14 */
     --type-title: 26px;     /* a screen's title, as Manhwara's */
     --type-large: 26px;     /* a dialog's title on a page of steps */
@@ -165,8 +164,8 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-icon-button.small .hk-icon { width: 18px; height: 18px; }
 .hk-icon-button.danger:not(:disabled, [aria-disabled="true"]):hover { color: var(--danger); }
 
-/* 9. A link goes somewhere, in the accent among grey words too (a large result's names and
-   genres); one that leaves the app has the leaves-app sign after it. */
+/* 9. A link goes somewhere, in the accent among grey words too; one that leaves the app has the
+   leaves-app sign after it. */
 .hk-link { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); }
 .hk-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hk-link .hk-icon { width: 14px; height: 14px; }
@@ -678,18 +677,6 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    (EntriesScreen.kt): 38 across on the raised surface, its first letter grey, 14 px, weight 500,
    its capitals in the circle's middle, 12 px before the title. */
 .hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }
-/* Large results (.hk-large on what holds the rows): a cover 56 × 78 and several lines — the title
-   in the lead size, a grey line of facts 12 apart — then a second column of grey lines and links
-   (.hk-note, at most 340), then the row's end. */
-.hk-large { --hk-row-height: 92px; }
-.hk-large .hk-picture { width: 56px; height: 78px; border-radius: 7px; }
-.hk-large .hk-row-main { gap: 12px; padding-block: 7px; }
-.hk-large .hk-row-main > .hk-row-text { gap: 6px; }
-.hk-large .hk-row-main > .hk-row-text > :first-child { font-size: var(--type-lead); font-weight: var(--weight-strong); }
-.hk-facts { display: flex; gap: 12px; min-width: 0; overflow: hidden; white-space: nowrap; }
-.hk-large-more { display: grid; gap: 4px; min-width: 0; }
-.hk-large-more > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hk-large-more > .hk-tags { display: flex; gap: 10px; }
 /* The typed words marked in a title: the accent, no ground, the weight kept, so the title keeps its width. */
 .hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: inherit; }
 .hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; padding-block: 8px; }

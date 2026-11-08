@@ -7,7 +7,7 @@
 import { library, statusNames, statuses, swatches, ago, coverOf, fillIcons, esc, creators, genres, types } from '../common.js';
 import { markWords } from '../../web/controls.js';
 
-const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid', large: 'hk-large' };
+const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid' };
 const isRows = kind => kind === 'page' || kind === 'box';
 const sortNames = { title: 'Title', chapter: 'Read', status: 'Status', updated: 'Updated' };
 /** Each sort's two orders, its own first, for the sort menu; Status has one, the statuses' own order. */
@@ -39,7 +39,7 @@ const searchField = (pill, fill = false) => `<label class="hk-search${pill ? ' h
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button>`;
 /** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
 const sortsByMenu = (o, kind) => o.sort === 'menu' || o.sort === 'menu-tools' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
-/** Where it stands: at the head row's end over cards, covers and large results, else over the list, at the tools' end. */
+/** Where it stands: at the head row's end over cards and covers, else over the list, at the tools' end. */
 const menuInHead = (o, kind) => o.sort !== 'menu-tools' && !isRows(kind) && o.head !== 'none';
 /**
  * The sort group at the end of the tools' line, on whichever line they wrap to: the menu's button,
@@ -62,8 +62,6 @@ const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'm
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
-    // Large results: the title and its facts, the names and genres at most 340, the status at the end.
-    if (kind === 'large') return `--hk-columns: ${tick}minmax(0, 1fr) minmax(0, 340px) ${status}`;
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
     const lead = tick + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
     const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}`];
@@ -112,15 +110,6 @@ function itemOf(s, o, kind, print) {
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end">${statusOf(s)}</span></div>`;
-    if (kind === 'large') {
-        const link = (filter, value, words) => `<a class="hk-link" href="#" data-filter="${filter}" data-value="${esc(value)}">${esc(words)}</a>`;
-        const facts = `<span class="hk-secondary hk-facts"><span>Rated ${s.rating}</span><span>${s.total} chapters</span><span>Updated ${ago(s.hoursAgo)}</span></span>`;
-        const by = `By ${link('f-creator', s.author, s.author)}${s.artist !== s.author ? ` · art by ${link('f-creator', s.artist, s.artist)}` : ''}`;
-        const tags = [link('f-type', s.type.toLowerCase(), s.type), ...s.genres.map(g => link('f-genres', g.toLowerCase(), g))].join('');
-        return `<div class="hk-row" ${key}>${tick}
-        ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${facts}</span>`)}
-        <span class="hk-large-more hk-note"><span>${by}</span><span class="hk-tags">${tags}</span></span><span class="hk-end">${statusOf(s)}</span></div>`;
-    }
     if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
         ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
@@ -152,8 +141,7 @@ function headOf(o, kind) {
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
-    // Over large results the menu's button stands in the last column, past the names and genres'.
-    const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? (kind === 'large' ? '<span></span>' : '') + sortButton() : '';
+    const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
     return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}</div>`;
 }
 
@@ -357,16 +345,6 @@ function setup(root, o, { demo, said }) {
         show();
     });
     creator?.menu.querySelector('input').addEventListener('input', findCreators);
-    // A large result's names, type and genres: each sets its filter, where the list has it.
-    root.addEventListener('click', e => {
-        const a = e.target.closest('a[data-filter]');
-        if (!a) return;
-        e.preventDefault();
-        const f = facetMenus.find(x => x.id === a.dataset.filter);
-        if (!f) { said.textContent = `Searched for: ${a.textContent}`; return; }
-        f.menu.values = f.facets === 'several' ? [...new Set([...f.menu.values, a.dataset.value])] : [a.dataset.value];
-        show();
-    });
     // The direction button alone: the rows by when they updated, in the order it says.
     root.querySelector('.hk-list-tools hk-sort-direction:not([menu])')?.addEventListener('sort', e => { sortBy = { value: 'updated', order: e.detail.order }; show(); });
     root.querySelector('.hk-list-top .hk-search input')?.addEventListener('input', typed);

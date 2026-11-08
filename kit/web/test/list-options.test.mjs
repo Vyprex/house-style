@@ -347,24 +347,21 @@ ok(groupHead.cell > 100 && groupHead.note > 0 && Math.ceil(groupHead.note) >= gr
 const groupAudit = await p.js(alignAudit);
 ok(groupAudit.off.length === 0, `group heading without picking: ${groupAudit.compared} pairs aligned${groupAudit.off.length ? '\n' + report(groupAudit.off) : ''}`);
 
-// 3. From Manhwara's search page (round 3's batch 3). Large results: rows 92, the cover 56 × 78, the
-// title 16 in 600, the facts 12 apart; the second column at most 340 and in one place on every row.
-const searchPage = 'kind=large&filters=facets&sort=menu-tools&picks=off';
+// 3. From Manhwara's search page (round 3's batch 3). A row with a cover is as tall as what it
+// holds, the cover 50 and 8 above and below: 66, past its 64.
+await onStage('picture=cover&picks=off');
+const coverRow = await p.js(`(() => { const r = document.querySelector('#stage [data-rows] > .hk-row'); return r.getBoundingClientRect().height - parseFloat(getComputedStyle(r).borderTopWidth); })()`);
+ok(coverRow === 66, `a row with a cover: as tall as what it holds, 66 past its 64 (${coverRow})`);
+// Cards with facets and the sort group on the tools' line.
+const searchPage = 'kind=cards&filters=facets&sort=menu-tools&picks=off';
 await onStage(searchPage);
-const large = JSON.parse(await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')], r = rows[0], pic = r.querySelector('.hk-picture').getBoundingClientRect(), t = getComputedStyle(r.querySelector('.hk-row-text > :first-child'));
-    const facts = [...r.querySelectorAll('.hk-facts > span')].map(e => e.getBoundingClientRect()), more = rows.map(x => x.querySelector('.hk-large-more').getBoundingClientRect());
-    return { height: r.getBoundingClientRect().height - parseFloat(getComputedStyle(r).borderTopWidth), cover: [pic.width, pic.height], title: t.fontSize + '/' + t.fontWeight, gap: facts[1].left - facts[0].right,
-        moreLefts: new Set(more.map(m => Math.round(m.left))).size, moreWidth: Math.max(...more.map(m => m.width)) }; })())`));
-ok(large.height === 92 && large.cover.join() === '56,78' && large.title === '16px/600' && Math.abs(large.gap - 12) < 0.5,
-    `large results: rows 92, the cover 56 × 78, the title 16 in 600, the facts 12 apart (${JSON.stringify(large)})`);
-ok(large.moreLefts === 1 && large.moreWidth <= 340.5, `large results: the names and genres in one column on every row, at most 340 (${JSON.stringify(large)})`);
 const searchAudit = await p.js(alignAudit);
-ok(searchAudit.off.length === 0, `large results with facets and the sort group: ${searchAudit.compared} pairs aligned${searchAudit.off.length ? '\n' + report(searchAudit.off) : ''}`);
-// A name, a type or a genre in a result sets its filter.
-await p.click('#stage .hk-large-more a[data-filter="f-creator"]'); await wait(200);
-const byLink = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-creator"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-creator"]').hasAttribute('set'),
-    shown: [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden).length })`));
-ok(byLink.set && byLink.chip === 'Blue Lantern' && byLink.shown > 0 && byLink.shown < 24, `large results: a name's link sets the Creator filter (${JSON.stringify(byLink)})`);
+ok(searchAudit.off.length === 0, `cards with facets and the sort group: ${searchAudit.compared} pairs aligned${searchAudit.off.length ? '\n' + report(searchAudit.off) : ''}`);
+// A filter set by the app: its chip names the value.
+await p.js(`(() => { const m = document.getElementById('f-type'); m.values = ['manga']; m.dispatchEvent(new CustomEvent('change', { detail: { value: m.values } })); })()`); await wait(200);
+const bySet = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-type"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-type"]').hasAttribute('set'),
+    shown: [...document.querySelectorAll('#stage .hk-card-list > .hk-card')].filter(r => !r.hidden).length })`));
+ok(bySet.set && bySet.chip === 'Manga' && bySet.shown > 0 && bySet.shown < 24, `facets: a filter the app sets shows on its chip, the cards filtered (${JSON.stringify(bySet)})`);
 // The chips' line: every ⌄ 14, the sort's too; the lone chip's words at the chips' inset,
 // as a filter chip's; a set chip's × centred where an unset one's ⌄ is, so nothing moves sideways.
 const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e.getBoundingClientRect(), tools = document.querySelector('#stage .hk-list-tools');
@@ -376,8 +373,10 @@ const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e
 ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the sort (${chipLine.signs})`);
 ok(Math.abs(chipLine.words[0] - 13) < 0.5 && Math.abs(chipLine.words[1] - chipLine.words[0]) < 0.5, `chips: the lone chip's words at the chips' inset, 12 inside the border (${chipLine.words})`);
 ok(Math.abs(chipLine.cross) < 0.5, `chips: a set chip's × centred where the ⌄ was (${chipLine.cross} off)`);
-// A link among grey words: in the accent as everywhere, no underline at rest, underlined under the pointer.
-const resultLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-large-more a.hk-link'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
+// A link among grey words (a card's grey line given a name, as a search result's): in the accent as
+// everywhere, no underline at rest, underlined under the pointer.
+await p.js(`(() => { document.querySelector('#stage .hk-card:not([hidden]) .hk-row-text > .hk-secondary').insertAdjacentHTML('beforeend', ' · By <a class="hk-link" href="#">Blue Lantern</a>'); })()`);
+const resultLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-card .hk-secondary > a.hk-link'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
     const accent = getComputedStyle(probe).color; probe.remove();
     return { line: s.textDecorationLine, accent: s.color === accent, box: (b => [b.left + b.width / 2, b.top + b.height / 2])(a.getBoundingClientRect()) }; })())`;
 await p.mouse('mouseMoved', 5, 5); await wait(250);
@@ -386,22 +385,22 @@ await p.mouse('mouseMoved', atRest.box[0], atRest.box[1]); await wait(250);
 const pointed = JSON.parse(await p.js(resultLink));
 await p.mouse('mouseMoved', 5, 5); await wait(150);
 ok(atRest.line === 'none' && atRest.accent && pointed.line === 'underline' && pointed.accent,
-    `result link: in the accent among grey words, underlined under the pointer alone (${JSON.stringify({ atRest, pointed })})`);
+    `link among grey words: in the accent, underlined under the pointer alone (${JSON.stringify({ atRest, pointed })})`);
 
 // The typed words marked: every place a word stands, any case; the title keeps its width, the
 // marks in the accent on no ground.
 const marks = await p.js(`(async () => (await import('/web/controls.js')).markWords('The Other <Theme>', 'the r'))()`);
 ok(marks === '<mark>The</mark> O<mark>ther</mark> &lt;<mark>The</mark>me&gt;',
     `marked: every place a typed word stands, in any case, the rest escaped (${marks})`);
-await onStage('kind=large&marked=on&picks=off');
-const titleOf = `[...document.querySelectorAll('#stage .hk-large .hk-row-text > :first-child')].find(e => e.textContent === 'Under the Ninth Moon')`;
+await onStage('kind=cards&marked=on&picks=off');
+const titleOf = `[...document.querySelectorAll('#stage .hk-card-list .hk-row-text > :first-child')].find(e => e.textContent === 'Under the Ninth Moon')`;
 const plainWidth = await p.js(`${titleOf}.getBoundingClientRect().width`);
 await p.js(`(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'THE'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(200);
 const marked = JSON.parse(await p.js(`JSON.stringify((() => { const t = ${titleOf}, m = t.querySelector('mark'), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
     const accent = getComputedStyle(probe).color; probe.remove();
-    return { html: t.innerHTML, width: t.getBoundingClientRect().width, accent: getComputedStyle(m).color === accent, ground: getComputedStyle(m).backgroundColor, weight: getComputedStyle(m).fontWeight }; })())`));
-ok(Math.abs(marked.width - plainWidth) < 0.5 && marked.accent && marked.ground === 'rgba(0, 0, 0, 0)' && marked.weight === '600' && marked.html === 'Under <mark>the</mark> Ninth Moon',
-    `marked: the title keeps its width (${plainWidth} → ${marked.width}), the marks in the accent on no ground (${JSON.stringify(marked)})`);
+    return { html: t.innerHTML, width: t.getBoundingClientRect().width, accent: getComputedStyle(m).color === accent, ground: getComputedStyle(m).backgroundColor, weight: getComputedStyle(m).fontWeight + ' of ' + getComputedStyle(t).fontWeight }; })())`));
+ok(Math.abs(marked.width - plainWidth) < 0.5 && marked.accent && marked.ground === 'rgba(0, 0, 0, 0)' && /^(\d+) of \1$/.test(marked.weight) && marked.html === 'Under <mark>the</mark> Ninth Moon',
+    `marked: the title keeps its width (${plainWidth} → ${marked.width}), the marks in the accent on no ground, in the title's weight (${JSON.stringify(marked)})`);
 
 // The sort group: at the end of its line at 1400, on the second line and at its end at 1100, its
 // signs where they always are (nothing mirrored, INTERFACE.md): the order's arrow, the sort's name,
@@ -462,7 +461,7 @@ ok(outlined.border === '0px' && outlined.height === outlined.chip && outlined.ro
 // stays in it. The menu says sort only for a pick that changes something.
 await onStage(searchPage);
 await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);
-const orderState = `JSON.stringify((() => { const menu = document.getElementById('list-sort'), rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden);
+const orderState = `JSON.stringify((() => { const menu = document.getElementById('list-sort'), rows = [...document.querySelectorAll('#stage .hk-card-list > .hk-card')].filter(r => !r.hidden);
     return { orders: [...menu.querySelectorAll('.hk-sort-orders > button')].map(b => [b.textContent, b.getAttribute('aria-checked'), b.getAttribute('aria-disabled'), b.dataset.tip ?? '']),
         first: rows[0].querySelector('.hk-row-text > :first-child').textContent, order: menu.order, value: menu.value, sorts }; })())`;
 const pickStatus = async () => { await p.click(sortButtonSel); await wait(250); await p.click('#list-sort button[data-value="status"]'); await wait(250); };

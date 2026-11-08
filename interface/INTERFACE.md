@@ -114,7 +114,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
    it never looks like a link.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
-   underlined under the pointer. Among grey words too (a large result's names and genres): grey
+   underlined under the pointer. Among grey words too (a search result's names and genres): grey
    with a faint underline was too hard to tell from the words around it (2026-11-08).
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
@@ -287,10 +287,9 @@ the kit and shown on `kit.html` before a project uses it:
 - **A setting row:** the label and value stacked over the control.
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
-- **A list —** *its kind:* on the page, in a box, large results (a cover and several lines: the
-  title, a grey line of facts, a second column of links), cards (a card's picture may
-  glow, blurred, behind it), a cover grid (a badge or a sign on a cover's corner); several kinds
-  with a view switch of icons at the end of the heading's line, its head row the same over each,
+- **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
+  behind it), a cover grid (a badge or a sign on a cover's corner); several kinds with a view
+  switch of icons at the end of the heading's line, its head row the same over each,
   a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
@@ -364,8 +363,6 @@ screen, the page of figures, Settings.
   under a list, no help paragraph; a screen that would need one is changed.
 - At most one short grey line under a row, and only for what the screen cannot show by itself:
   a state, or a behaviour that would otherwise look like a fault. None that restates the label.
-  A list for browsing may take the *large result* kind instead, its rows several lines of facts
-  and links under the title (a search of a site).
 - A page of figures has exactly one large number, in the accent — or in its chart's colour where
   the figure has one; everything else is a tile.
 

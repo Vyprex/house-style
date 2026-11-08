@@ -20,14 +20,14 @@ export const types = ['Manhwa', 'Manhua', 'Manga', 'Novel'];
 
 /**
  * The library: 24 series, each with a status, the chapter read to, its chapters in all, when it last
- * updated, new chapters; its author and artist (one person for every third), genres, type and rating.
+ * updated, new chapters; its author and artist (one person for every third), genres and type.
  */
 export const library = () => titles.map((title, i) => {
     const read = (i * 37) % 180 + 4, fresh = i % 4 === 0 ? 1 + i % 3 : 0;
     const author = creators[(i * 5) % 13], artist = i % 3 === 0 ? author : creators[(i * 7 + 3) % 13];
     const own = [...new Set([genres[i % 6], genres[(i * 5 + 2) % 6], ...(i % 4 === 1 ? [genres[(i + 3) % 6]] : [])])];
     return { id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read, total: read + fresh + 12 + (i * 11) % 40, hoursAgo: (i * 13) % 70 + 1, fresh,
-        author, artist, genres: own, type: types[[0, 0, 0, 1, 2][i % 5]], rating: (3.5 + ((i * 29) % 15) / 10).toFixed(1) };
+        author, artist, genres: own, type: types[[0, 0, 0, 1, 2][i % 5]] };
 });
 
 export const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);

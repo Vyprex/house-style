@@ -126,9 +126,6 @@ const faults = [
     { name: 'state a sentence', file: 'kit/configurator/app.js', text: ": ['Built', 'Not yet configurable", with: ": ['Built · not yet configurable: the stage shows the checks\\' page as it is', 'Not yet configurable", suite: 'configurator', check: 'heading: the state a word' },
     { name: "search line the list's", file: 'kit/web/options.js', text: "line: 'What each part may vary, the search field',", with: "line: 'The parts every app has, a list of things',", suite: 'catalogue', check: "lines: no part's" },
     // Point 10 of the search review: what an app needs, in a part's use.
-    { name: 'large columns unsaid', file: 'kit/web/options.js', text: 'minmax(0, 340px) <the end', with: 'minmax(0, 320px) <the end', suite: 'catalogue', check: "use: list says the large kind's columns" },
-    { name: 'large end unsaid', file: 'kit/web/options.js', text: "then the row\\'s .hk-end, its status", with: "then the row\\'s end, its status", suite: 'catalogue', check: "use: list says the large kind's end" },
-    { name: 'facts unsaid', file: 'kit/web/options.js', text: 'The facts are a .hk-secondary.hk-facts of spans', with: 'The facts are a .hk-facts of spans', suite: 'catalogue', check: 'use: list says the facts' },
     { name: 'clear reason unsaid', file: 'kit/web/options.js', text: 'data-tip="No filter is on" as the filters change', with: 'data-tip as the filters change', suite: 'catalogue', check: "use: list says Clear filters' reason" },
     { name: 'count digits unsaid', file: 'kit/web/options.js', text: 'the menu sets --hk-count-digits (2 when not set)', with: 'the menu sets the digits (2 when not set)', suite: 'catalogue', check: "use: menu says a count's digits" },
     { name: 'grey lines unsaid', file: 'kit/web/options.js', text: 'is a p.hk-menu-head in that .hk-menu-list, after', with: 'is a p.hk-menu-head in the menu, after', suite: 'catalogue', check: "use: menu says a field's grey lines" },
@@ -169,10 +166,9 @@ const faults = [
     { name: 'down stays in the field', file: lay, text: "if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }", with: 'if (this.field && e.target === this.field) return;', suite: 'layers', check: 'facets with a field: ↓ leaves' },
     { name: "the field's change leaks", file: lay, text: 'e.stopImmediatePropagation();', with: '', suite: 'layers', check: 'facets with a field: ↓ leaves' },
     { name: 'up stays on the facets', file: lay, text: "if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }", with: '', suite: 'layers', check: 'facets with a field: ↑' },
-    // The search page: large results, the typed words marked, the sort group and its direction button.
-    // A row with a picture is as tall as what it holds (the cover and 7 above and below), not its --hk-row-height.
-    { name: 'large rows short', file: css, text: '.hk-large .hk-row-main { gap: 12px; padding-block: 7px; }', with: '.hk-large .hk-row-main { gap: 12px; padding-block: 4px; }', suite: lo, check: 'large results: rows 92' },
-    { name: 'large cover small', file: css, text: '.hk-large .hk-picture { width: 56px; height: 78px; border-radius: 7px; }', with: '', suite: lo, check: 'large results: rows 92' },
+    // The search page: the typed words marked, the sort group and its direction button.
+    // A row with a picture is as tall as what it holds (the cover and 8 above and below), not its --hk-row-height.
+    { name: 'cover rows clipped', file: css, text: '.hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }', with: '', suite: lo, check: 'a row with a cover' },
     { name: 'marks by case', file: 'kit/web/controls.js', text: 'for (const w of words) for (let i = low.indexOf(w); i >= 0; i = low.indexOf(w, i + 1))', with: 'for (const w of words) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + 1))', suite: lo, check: 'marked: every place' },
     { name: 'marks bold', file: css, text: '.hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: inherit; }', with: '.hk-row-text mark, .hk-cover-title mark { background: none; color: var(--accent); font-weight: 800; }', suite: lo, check: 'marked: the title keeps its width' },
     // The sort group: at the line's end, the button against the group's end, nothing mirrored; its
@@ -194,7 +190,7 @@ const faults = [
     { name: 'direction tooltip bare', file: lay, text: "this.button.setAttribute('aria-label', now && other ? `${now}: press for ${lowerFirst(other)}` : 'Sort direction');", with: "this.button.setAttribute('aria-label', 'Sort direction');", suite: lo, check: 'direction button alone' },
     { name: 'direction alone silent', file: lay, text: "this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));", with: '', suite: lo, check: 'direction button alone' },
     // A link in the accent among grey words, underlined under the pointer alone.
-    { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'result link' },
+    { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'link among grey words' },
     // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was.
     { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child {', with: '[aria-haspopup] > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
     { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }', with: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },

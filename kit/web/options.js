@@ -233,7 +233,6 @@ export const parts = [
             'A greyed action, a button or a menu item: aria-disabled="true" and its reason in data-tip. The kit stops its click before any listener of the app\'s, so a handler need not check it.',
             'The title\'s floor is 200 unless the list sets --hk-title-floor (px): raise it only where shorter titles would not read, since a column hides sooner for it.',
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
-            'Large results: --hk-columns: minmax(0, 1fr) minmax(0, 340px) <the end\'s width> on the list (20px first where it picks): the .hk-row-main (cover, title, facts), the .hk-large-more at most 340, then the row\'s .hk-end, its status or a figure. The facts are a .hk-secondary.hk-facts of spans, one fact each.',
             'Clear filters, a .hk-button.quiet among the tools, greyed while nothing is set: the app writes aria-disabled="true" and data-tip="No filter is on" as the filters change, and takes both off once one is set. The one in an empty list\'s .hk-empty is never greyed: a filter is set there.',
             'More: <hk-filter menu="<panel id>" label="More filters"> opening <hk-popover id="<panel id>" class="hk-filter-panel"> that holds the rarer filters\' <hk-filter> chips and a lone hk-chips.hk-filter-width, --hk-filter-width on the panel as on the tools. The kit draws More as the filter icon alone, 32 square, its label its name and tooltip, and counts the chips set in the panel (a set hk-filter, a pressed chip) into a badge on its corner and into its tooltip, following them as the app sets them; their menus open over the panel, and a press in the panel closes only the menu.',
         ],
@@ -242,8 +241,7 @@ export const parts = [
                 { id: 'page', name: 'On the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
                 { id: 'box', name: 'In a box', how: '.hk-scroll > .hk-scroll-area around it, hk-scrollbar: square rows, the faint-ink hover, 44 px' },
                 { id: 'cards', name: 'Cards', how: '.hk-card-list of .hk-card' },
-                { id: 'covers', name: 'A cover grid', how: '.hk-cover-grid of .hk-cover-card' },
-                { id: 'large', name: 'Large results', how: '.hk-large on what holds the rows: a cover 56 × 78, the title, .hk-facts, then .hk-large-more (.hk-note lines, .hk-tags of .hk-link)' }] },
+                { id: 'covers', name: 'A cover grid', how: '.hk-cover-grid of .hk-cover-card' }] },
             { id: 'views', name: 'A view switch', group: 'Kind', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end in .hk-list-top, at the end of the heading\'s line, whether its filters share that line or not; the views the app offers (here rows where the list starts as rows, then cards and covers)',
                 needs: { kind: ['page', 'cards', 'covers'] }, why: { kind: 'a list in a box keeps one kind' } },
             { id: 'count', name: 'The count beside the heading', group: 'Top', onoff: true, default: 'off', how: '.hk-list-count' },
@@ -292,7 +290,7 @@ export const parts = [
             { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
                 { id: 'none', name: 'None' },
                 { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },
-                { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards, covers and large results; over rows in a .hk-sort-group, last in .hk-list-tools' },
+                { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers; over rows in a .hk-sort-group, last in .hk-list-tools' },
                 { id: 'menu-tools', name: 'By a menu among the tools', how: 'hk-menu[order] from a .hk-sort-menu button in a .hk-sort-group, last in .hk-list-tools over any kind of list (the menu keeps the group\'s room, the longest name\'s); .hk-start where the group starts a line' },
                 { id: 'direction', name: 'The direction button alone', how: '<hk-sort-direction order first orders="Newest first|Oldest first"> in a .hk-sort-group' }] },
             { id: 'filters', name: 'Filters', group: 'Filters', default: 'none', values: [

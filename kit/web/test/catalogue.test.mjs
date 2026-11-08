@@ -69,9 +69,6 @@ for (const p of parts) {
 // 5. What an app needs and once found only in the configurator's recipe is in the part's use, where
 //    an app learns the kit (the search review, point 10: the rebuild dug for each of these).
 const inUse = [
-    ['list', "the large kind's columns", 'minmax(0, 340px)'],
-    ['list', "the large kind's end", '.hk-end'],
-    ['list', 'the facts', '.hk-secondary.hk-facts'],
     ['list', "Clear filters' reason", 'No filter is on'],
     ['menu', "a count's digits", '--hk-count-digits'],
     ['menu', "a field's grey lines", 'p.hk-menu-head in that .hk-menu-list'],
