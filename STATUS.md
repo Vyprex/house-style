@@ -55,23 +55,21 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
 - **Links** and **the sort**: decided, in `INTERFACE.md`; `reviews/search-sort-2026-11-08/` is old.
-**The build, on branch `sort-orders`** (to 5d59fac, its messages say what changed): parts
-(1)–(5) written and run. Every kit suite passes there, `theme.test` too since the table
-(below); `kit.html` aligns 134 0 off, tokens 53 0; the search page at 1400 and
-1100 and the cards' head row looked at, menus open, right. `main` keeps the old kit.
-**Faults:** 29 new (13 stale replaced, all 173 plant); a run stopped at the handover ended three
+**The build, on branch `sort-orders`** (to 29b2188, its messages say what changed): parts
+(1)–(5) written and run. Every kit suite passes there; `kit.html` aligns 134 0 off, tokens 54 0;
+the search page at 1400 and 1100 and the cards' head row looked at, menus open, right. `main`
+keeps the old kit.
+**Faults:** 34 new (13 stale replaced, all 178 plant; 29b2188's message says 182, wrongly); the
+five of the chips caught; a run stopped at the handover ended three
 wrong, the rest unrun: *room beside the button* not caught (only the large results' align
 fails: aim it there); *end alignment ignored* did not run (the suite threw at a `p.js`: read
 it); *menu from the button* missed (the menu still ends on the group's end: find why).
-**Floors on every surface, and the menu's hover: applied** (5d59fac, 1df5758; the owner chose
-the middle way, tried live in Manhwara: coloured words under the pointer on the hover's 7%).
-**A set chip's tint, the owner's to choose** (figures in this commit's message): recommended
-`--accent-soft` 12% everywhere, holding the accent's 4.5 to `--surface-high` in every table row;
-a set chip hovered keeps it, its border the accent at 45%. Weighed: the tint by its ground, paler
-accents. Shown beside today's; `theme.test` to measure the tints once chosen.
-**Exact next step:** (1) `git switch sort-orders`; (2) the owner's word on the chips, applied and
-measured; (3) the three faults, the rest of the new ones; (4) every suite; (5) merge; (6)
-Manhwara's house-kit branch; (7) the second pass.
+**Floors on every surface, the menu's hover, and a set chip's tint: applied** (5d59fac, 1df5758,
+29b2188; the owner's word each time: the hover's 7%, then the tint 12% everywhere, a set chip
+hovered keeping it with the accent on its edge). `theme.js` fits the accent and the grey words to
+the tint for any theme; no figure in the table moved.
+**Exact next step:** (1) `git switch sort-orders`; (2) the three faults, the rest of the new
+ones; (3) every suite; (4) merge; (5) Manhwara's house-kit branch; (6) the second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
