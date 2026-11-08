@@ -10,7 +10,8 @@
 // pickers; typed words refining the results, marked, the rows faint until the answer, and kept in
 // the address with no step of history; More's panel holding the rest, its badge counting those
 // set; covers, the title in the accent and the picture larger with the pointer on the chip over
-// it, no tooltip (the library's neither), the chapters and status a grey line under the title; the
+// it, no tooltip (the library's neither), the chapters and status a grey line under the title, a
+// one-line title starting at its top as a two-line one does (the library's too), none past two; the
 // sort; a genre link searching by it without opening the series. Prints one line
 // a step and every error. Run it at 1536, 1400, 1250 and 1000 to see each joining.
 // Usage: node kit/measure/manhwara-search-page.mjs <Manhwara folder> [width] [picture folder]
@@ -37,6 +38,13 @@ const colour = sel => page.js(`(() => { const e = document.querySelector(${JSON.
 const token = name => page.js(`(() => { const p = document.createElement('span'); p.style.color = 'var(${name})'; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; })()`);
 const hover = async sel => { const at = await page.centre(sel); if (at) await page.mouse('mouseMoved', at.x, at.y, 'none'); await wait(250); };
 const shot = async name => { if (shots) await page.shot(join(shots, `${name}-${width}.png`)); };
+/** The covers' titles under `sel`: where each one's words start below its top, and in how many lines. */
+const titles = sel => page.js(`(() => [...document.querySelectorAll(${JSON.stringify(sel + ' .hk-cover-title')})].map(t => {
+    const r = document.createRange(); r.selectNodeContents(document.createTreeWalker(t, NodeFilter.SHOW_TEXT).nextNode());
+    return { at: +(r.getClientRects()[0].top - t.getBoundingClientRect().top).toFixed(1), lines: Math.round((t.firstElementChild ?? t).getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)) }; }))()`);
+/** Every title's words at one height, whether it takes one line or two, and none past two. */
+const titlesAlike = (all) => { const at = all.map(t => t.at), lines = new Set(all.map(t => t.lines));
+    return { ok: all.length > 0 && lines.has(1) && lines.has(2) && Math.max(...at) - Math.min(...at) < 0.5 && Math.max(...lines) <= 2, got: { titles: all.length, at: [...new Set(at)], lines: [...lines] } }; };
 const type = async word => { for (const ch of word) { await page.key(ch); await wait(40); } };
 
 // The top bar: its contents in the screen's column once the window is wider than it, 20 in before.
@@ -255,6 +263,9 @@ const facts = await page.js(`(() => { const c = document.querySelector('.search-
     return { text: f.textContent.trim(), colour: s.color, size: s.fontSize, below: +(f.getBoundingClientRect().top - c.querySelector('.hk-cover-title').getBoundingClientRect().bottom).toFixed(1) }; })()`);
 say(facts && /^\d+ chapters · (Ongoing|Finished)$/.test(facts.text) && facts.colour === await token('--text-muted') && facts.size === '13px' && Math.abs(facts.below - 4) < 0.5,
     'a cover\'s chapters and status a grey line 4 under its title', facts);
+// A one-line title starts where a two-line one beside it does, at its top (a button centres it).
+const searchTitles = titlesAlike(await titles('.search-page .hk-cover-card'));
+say(searchTitles.ok, 'the covers\' titles start at their top, one line or two, none past two', searchTitles.got);
 await page.click(`${theirs} .tile-corner .popover-button`);
 await wait(300);
 say(await text(`${theirs} .popover-panel .menu-head`) === 'Bookmark as', 'Bookmark opens the statuses under Bookmark as', await text(`${theirs} .popover-panel .menu-head`));
@@ -287,6 +298,8 @@ await page.click('hk-segmented.hk-icons > button[data-value="covers"]');
 await wait(600);
 const libraryCovers = await count('.hk-cover-grid > .hk-cover-card'), libraryTipped = await count('.hk-cover-card :is(.hk-cover-picture, .hk-cover-title):is([data-tip], [title])');
 say(libraryCovers > 0 && libraryTipped === 0, 'the library\'s covers: no tooltip on a picture or title', { covers: libraryCovers, tipped: libraryTipped });
+const libraryTitles = titlesAlike(await titles('.hk-cover-grid > .hk-cover-card'));
+say(libraryTitles.ok, 'the library\'s titles start at their top, one line or two, none past two', libraryTitles.got);
 
 say(page.errors.length === 0, 'no error thrown', page.errors);
 await page.close();
