@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — A part that takes two elements is checked in both.** The kit lets a cover's
+  title be a link or a button (`:where(a, button).hk-cover-title`), and its recipe writes only
+  `<a>` or `<span>`. A button centres what it holds: in Manhwara's covers, the library's and the
+  search page's, a one-line title starts 8 px below a two-line one beside it, the 2.6em room
+  kept by `min-height`. `align-content: start` does not move it, and `display: grid` moves it but
+  loses the two-line clamp. Every check of the covers passed on markup no app with no address
+  writes. Where the kit names alternatives for one place, a check stands each one up.
 - **2026-11-08 — A check piped into `tail` gates nothing.** `faults.mjs --planted | tail -2 &&
   git commit` committed with a stale fault (045c8c5): the pipe's status is `tail`'s, always 0.
   The fault went stale in the commit before, which ran only the one fault it added, not
