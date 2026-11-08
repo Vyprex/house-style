@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-08 — A check piped into `tail` gates nothing.** `faults.mjs --planted | tail -2 &&
+  git commit` committed with a stale fault (045c8c5): the pipe's status is `tail`'s, always 0.
+  The fault went stale in the commit before, which ran only the one fault it added, not
+  `--planted`. A check that gates a step runs with `set -o pipefail` or unpiped; and a change
+  that deletes CSS runs `--planted` before its commit, since other faults may quote what went.
+
 - **2026-11-08 — A check is given room for the wrong answer.** Of the sort's 35 new faults, six
   ended wrong, and five of them were blind checks, not missing behaviour. The stage was as wide
   as the window, so a menu opening from the wrong anchor or edge had no room. `place()` pushed
