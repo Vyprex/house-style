@@ -44,14 +44,13 @@ answers to its review built (1d789c5 and the branch). Batch (2), Downloads, done
 
 **Build:** on the newer device, 2026-11-07 (thirteenth session), with `.hk-ink`: every kit suite
 one at a time all pass (`theme`, `catalogue`, `controls`, `layers`, `list`, `configurator`,
-`list-options`); `checks/align.mjs` on `kit.html` 32 pairs 0 off, `checks/tokens.mjs` 52 0
-again. `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged since); `check-device.mjs`
-passes; of the projects only Manhwara's `house-kit` built here.
+`list-options`). `checks/align.mjs` on `kit.html` (served by `kit/web/tools/serve.mjs`; from
+`file://` it loads no module) 134 pairs 0 off, `checks/tokens.mjs` 53 0 again (2026-11-08,
+eighteenth session). `tests/tooling.sh` last at 4b (`checks/`, hooks unchanged since);
+`check-device.mjs` passes; of the projects only Manhwara's `house-kit` built here.
 
-**Done (thirteenth session):** `.hk-ink` in the kit (f66cfcf) and on `house-kit` (e32287b), read
-by `kit/measure/house-kit-queue-words.mjs`. Still open from the twelfth: at 1100 (a 450 stage)
-the sub-rows' *Not read* wraps to two lines, their grid taking no part in the narrowing (older
-than e239a81; for batch (4) or the owner).
+**Open from the twelfth session:** at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two
+lines, their grid taking no part in the narrowing (older than e239a81; for batch (4) or the owner).
 
 **Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
 2026-11-06; the token is in the password manager). Every house memory folder there is empty,
@@ -63,16 +62,15 @@ started by the 2026-11-07 session, harmless, left for the owner to close.
 
 **Search rebuilt (seventeenth session):** the kit at 35c9f9a on `house-kit` (08c690b), the
 page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`. Every point and the
-owner's additions built in the kit, each check seen to fail, its faults caught, the suites
-passing: 2, 4, 5, 8, 9, 10's setters, grey links (8ddc869, 48c90c6); 7, `data-own` (c67648e);
-10's facts in `use` (2ddf40e); the sort mirrored (80cadf6); pick-one, no tick room (945831c);
-insets 12 / 18, hover `--hairline-strong` (7af0c13). **Exact next step:** the
-branch — copy `kit/web` into Manhwara's `web/house-kit` on `house-kit` (worktree
-`../Manhwara-house-kit`), drop the app-side guard of bug 26 if `change` is now stopped, let the
-search page take the slider facet (`data-own`, `slide`) in place of its own, the sort's markup
-unchanged; build, drive, compare against `reviews/search-2026-11-07/`. Then `checks/align.mjs`
-and `checks/tokens.mjs` on `kit.html`, not run since the thirteenth. `layers`' *the click that
-closed it pressed nothing beneath* fails under load: run its faults `--at-once 1`.
+owner's additions built in the kit (8ddc869 to 7af0c13), each check seen to fail, its faults
+caught. On the branch (eighteenth session): the kit at 7af0c13 (17f0781), the page taking
+`data-own` and `slide` for Length and Added, the guard of bug 26 gone (6b849c8); driven at 1400
+and 1100, each step as the kit says, no error; align 3172 0 off, tokens 53 0. Against the old
+Length menu only the kit's own change: no tick room in pick-one, the slider at the words, 6
+in. **Exact next step:** `layers`' *the click that closed it pressed
+nothing beneath* fails under load: run its faults `--at-once 1`. Then the search page returns
+to the owner on the branch (`npm run build` in the worktree's `web/`, `#screen=search&q=the`);
+not checked by anyone yet: other themes, tooltips showing, the library after the focus change.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
