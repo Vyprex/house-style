@@ -66,6 +66,22 @@ for (const p of parts) {
     if (c.length) ok(new Set(c).size === c.length, `${p.id}: its classes once each`);
 }
 
+// 5. What an app needs and once found only in the configurator's recipe is in the part's use, where
+//    an app learns the kit (the search review, point 10: the rebuild dug for each of these).
+const inUse = [
+    ['list', "the large kind's columns", 'minmax(0, 340px)'],
+    ['list', "the large kind's end", '.hk-end'],
+    ['list', 'the facts', '.hk-secondary.hk-facts'],
+    ['list', "Clear filters' reason", 'No filter is on'],
+    ['menu', "a count's digits", '--hk-count-digits'],
+    ['menu', "a field's grey lines", 'p.hk-menu-head in that .hk-menu-list'],
+    ['menu', 'the reason for a count of 0', 'aria-disabled="true" with its reason in data-tip'],
+];
+for (const [id, what, words] of inUse) {
+    const use = (parts.find(p => p.id === id)?.use ?? []).join(' ');
+    ok(use.includes(words), `use: ${id} says ${what} (${words})`);
+}
+
 // A part's INTERFACE.md line points to where that part is written: after its heading, never another
 // part's name (the search field once pointed to the list's).
 const names = new Map(parts.map(p => [p.name.toLowerCase(), p.id]));

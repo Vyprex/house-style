@@ -106,6 +106,10 @@ export const parts = [
         content: 'Its items, and the actions on a row.',
         fixed: ['Opened from a button showing the current value', 'The current item shaded, no tick', 'In a sort menu, the current sort picked again turns it round', 'Opens where there is room'],
         classes: ['hk-menu-head', 'hk-sort-sign', 'danger'],
+        use: [
+            'A facet\'s count: the .hk-count last in it, its figure the app\'s (what picking it would leave); the menu sets --hk-count-digits (2 when not set) to the most figures a count can have, so the facets\' words keep one room whatever the counts. A count of 0: the facet aria-disabled="true" with its reason in data-tip ("Picked, it would leave no series"), unless it is picked, so it can still be taken off.',
+            'A field over the facets: what it finds the app writes into the .hk-menu-list under it, the picked first, then as many as it gives; a grey line there (what to type, nothing found, how many more) is a p.hk-menu-head in that .hk-menu-list, after the facets.',
+        ],
         options: [
             { id: 'order', name: 'A sort menu', group: 'Menu', onoff: true, default: 'off', how: 'hk-menu[order], data-first on an item; data-orders its two orders\' words for the direction button' },
             { id: 'facets', name: 'A filter\'s facets', group: 'Menu', default: 'none', values: [
@@ -232,6 +236,8 @@ export const parts = [
             'A greyed action, a button or a menu item: aria-disabled="true" and its reason in data-tip. The kit stops its click before any listener of the app\'s, so a handler need not check it.',
             'The title\'s floor is 200 unless the list sets --hk-title-floor (px): raise it only where shorter titles would not read, since a column hides sooner for it.',
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
+            'Large results: --hk-columns: minmax(0, 1fr) minmax(0, 340px) <the end\'s width> on the list (20px first where it picks): the .hk-row-main (cover, title, facts), the .hk-large-more at most 340, then the row\'s .hk-end, its status or a figure. The facts are a .hk-secondary.hk-facts of spans, one fact each.',
+            'Clear filters, a .hk-button.quiet among the tools, greyed while nothing is set: the app writes aria-disabled="true" and data-tip="No filter is on" as the filters change, and takes both off once one is set. The one in an empty list\'s .hk-empty is never greyed: a filter is set there.',
         ],
         options: [
             { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
