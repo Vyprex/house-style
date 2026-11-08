@@ -295,13 +295,14 @@ the kit and shown on `kit.html` before a project uses it:
   outlined as they are and at their height. *Filters:* chips, or chips each opening a menu of facets — the
   chip naming its filter, or once set its value, with its own ×, the chips of one width (a value
   cut short whole in its tooltip); a facet with a count at its end (a count of 0 greyed, saying
-  why), several ticked in tick boxes in columns under a grey line, or one picked, in the accent
-  with no tick room, and the menu closed; the menu's content 12 from its sides, measured to what
-  is seen (the words, a tick box, the count), and as far from its top as from its bottom, 18 where
-  rows are (the panel's 6 round them; a field at the head 12, as from the sides); a facet under
-  the pointer shaded as in a menu, rounded and 6 in from the panel, at the hairline's strength
-  (the owner's word at the pictures, 2026-11-08: one inset on all four sides would take the shade
-  to the panel's edge, or squeeze it round a tick box); for a set
+  why), several ticked in columns under a grey line, each with a ✓ in a room of its own and,
+  ticked, the ✓ and its words in the accent (Manhwara's, on the owner's word, 2026-11-08, over
+  tick boxes), or one picked, in the accent with no tick room, and the menu closed; the menu's
+  content 12 from its sides, measured to what is seen (the words, the ✓'s room, the count), and
+  as far from its top as from its bottom, 18 where rows are (the panel's 6 round them; a field at
+  the head 12, as from the sides); a facet under the pointer shaded as in a menu, rounded and 6 in
+  from the panel, at the hairline's strength (the owner's word at the pictures, 2026-11-08: one
+  inset on all four sides would take the shade to the panel's edge); for a set
   too long to list, a search field at the menu's head over the facets, the picked ones first, as
   many as the app gives and a grey line for the rest; *Clear filters* greyed while nothing is
   set.

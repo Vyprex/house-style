@@ -67,11 +67,10 @@ page rebuilt (aed354e, pushed), reviewed in `reviews/search-2026-11-07/`: points
 control's buttons not items, setters, six facts into `use`) to build in the kit, checks seen to
 fail, then on the branch. The owner's look adds, in `INTERFACE.md`: the sort mirrored at a
 line's end (replaces point 3); grey links underlined faintly; a facet menu with no tick room in a
-pick-one menu, tick boxes (the kit's 20) in Genres, picked words not recoloured there. The
-facet-menu pictures (nineteenth): the owner took Manhwara's hover (rounded, 6 in, `--hairline-strong`)
-over one inset all round, so `INTERFACE.md` says 12 at the sides, 18 top and bottom where rows are
-(panel 6, facet padding 0 6; Genres' head 7 down, the panel 11 under its boxes; the Creator field
-12 all round). The configurator's four steps built (eighteenth, its 8 faults caught). **Exact
+pick-one menu; Genres keeps Manhwara's ✓ and accent words, as the kit has it (owner, 2026-11-08).
+Pictures (nineteenth): Manhwara's hover (rounded, 6 in, `--hairline-strong`), so `INTERFACE.md`
+says 12 at the sides (to the ✓'s room), 18 top and bottom where rows are (panel 6, facet padding
+0 6; Genres' head and foot measured anew, 7 and 11 were for boxes; the Creator field 12 round). The configurator's four steps built (eighteenth, its 8 faults caught). **Exact
 next step:** points 2 and 4–10 with these three, each check seen to fail.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
