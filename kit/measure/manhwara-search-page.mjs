@@ -9,7 +9,9 @@
 // below that, names and tags in full ink, accent and underlined under the pointer; Bookmark a pill as wide as the status
 // pickers; typed words refining the results, marked, the rows faint until the answer, and kept in
 // the address with no step of history; More's panel holding the rest, its badge counting those
-// set; covers; the sort; a genre link searching by it without opening the series. Prints one line
+// set; covers, the title in the accent and the picture larger with the pointer on the chip over
+// it, no tooltip (the library's neither), the chapters and status a grey line under the title; the
+// sort; a genre link searching by it without opening the series. Prints one line
 // a step and every error. Run it at 1536, 1400, 1250 and 1000 to see each joining.
 // Usage: node kit/measure/manhwara-search-page.mjs <Manhwara folder> [width] [picture folder]
 // (its web/dist built first: npm ci and npm run build in its web/.)
@@ -238,6 +240,21 @@ await hover(`${theirs} .cover-open, ${theirs} .hk-cover-picture`);
 await wait(300);
 const hoveredChip = await chipOf(theirs);
 say(hoveredChip?.shown === '1' && hoveredChip.text === 'Bookmark', 'under the pointer, a Bookmark chip', hoveredChip);
+// The pointer on the chip, over the picture: the cover still under it, its title in the accent and
+// its picture a little larger.
+await hover(`${theirs} .tile-corner .mark-chip`);
+await wait(300);
+const overChip = await page.js(`(() => { const c = document.querySelector(${JSON.stringify(theirs)});
+    return { title: getComputedStyle(c.querySelector('.hk-cover-title')).color, scale: new DOMMatrix(getComputedStyle(c.querySelector('.hk-cover-picture > img')).transform).a }; })()`);
+say(overChip.title === await token('--accent') && overChip.scale > 1.02, 'the pointer on the chip: the title still in the accent, the picture larger', overChip);
+// No tooltip on a cover: its title is under it already.
+const tipped = await count('.search-page .hk-cover-card :is(.hk-cover-picture, .hk-cover-title):is([data-tip], [title])');
+say(tipped === 0, 'no tooltip on a cover\'s picture or title', tipped);
+// Its chapters and release status a grey line under the title, 4 below it, as the banners say them.
+const facts = await page.js(`(() => { const c = document.querySelector('.search-page .hk-cover-card'), f = c.querySelector(':scope > .search-cover-facts'); if (!f) return null; const s = getComputedStyle(f);
+    return { text: f.textContent.trim(), colour: s.color, size: s.fontSize, below: +(f.getBoundingClientRect().top - c.querySelector('.hk-cover-title').getBoundingClientRect().bottom).toFixed(1) }; })()`);
+say(facts && /^\d+ chapters · (Ongoing|Finished)$/.test(facts.text) && facts.colour === await token('--text-muted') && facts.size === '13px' && Math.abs(facts.below - 4) < 0.5,
+    'a cover\'s chapters and status a grey line 4 under its title', facts);
 await page.click(`${theirs} .tile-corner .popover-button`);
 await wait(300);
 say(await text(`${theirs} .popover-panel .menu-head`) === 'Bookmark as', 'Bookmark opens the statuses under Bookmark as', await text(`${theirs} .popover-panel .menu-head`));
@@ -262,6 +279,14 @@ await wait(1200);
 const genreHash = await page.js('location.hash');
 say(/screen=search/.test(genreHash) && /genre=/.test(genreHash), 'a genre link searches by it', genreHash);
 say(await count('.search-page hk-filter[label="Genres"][set]') === 1, 'the Genres chip set', await text('.search-page hk-filter[label="Genres"] > .hk-chip'));
+
+// The library's covers: no tooltip there either.
+await page.js(`location.hash = '#screen=library'`);
+await wait(1200);
+await page.click('hk-segmented.hk-icons > button[data-value="covers"]');
+await wait(600);
+const libraryCovers = await count('.hk-cover-grid > .hk-cover-card'), libraryTipped = await count('.hk-cover-card :is(.hk-cover-picture, .hk-cover-title):is([data-tip], [title])');
+say(libraryCovers > 0 && libraryTipped === 0, 'the library\'s covers: no tooltip on a picture or title', { covers: libraryCovers, tipped: libraryTipped });
 
 say(page.errors.length === 0, 'no error thrown', page.errors);
 await page.close();

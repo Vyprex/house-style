@@ -42,11 +42,11 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
 **Search, second pass** (sessions 21–24, 2026-11-08; why in their commits): the concept in
-`INTERFACE.md` (*The tools' lines*), the sample `list-options`' `second`; 195 faults plant; every
+`INTERFACE.md` (*The tools' lines*), the sample `list-options`' `second`; 197 faults plant; every
 kit suite passes but **list's wheel replay, failing one run in two or three, on e64d168 too** (its
 sixth turn rests between rows): not yet looked into. The sort unoutlined, a menu's current item
 12 % ink (0b4197b, 045c8c5): unseen in the light themes. Manhwara's `house-kit` has the kit at
-cac88c3 and the search page on it. **The wide screen the owner agreed** is built (Manhwara
+1254445 and the search page on it. **The wide screen the owner agreed** is built (Manhwara
 0666660, what and why in its commit); `kit/measure/manhwara-search-page.mjs` drives it, passing
 at 1536, 1400, 1250 and 1000. **Proposed, for the owner:** the filters joining, the credits'
 column and the links in ink stay Manhwara's until a second project wants them (as with the bar
@@ -54,18 +54,14 @@ of fixed length); the kit's rule *a link is always the accent* then holds everyw
 `--text` (Manhwara cd8d86a), the covers' status on the cover (`CoverMark`, cd8d86a), the sort
 outlined (`.hk-outlined`, option `sort-outlined`, cac88c3; Manhwara f473400), Back dropped; the
 owner saw them (twenty-eighth session, `web/dist/index.html#screen=search&q=the` from file):
-*"looks mostly good"*, and three things in the covers view. **Exact next step**, in this order:
-(2) the kit: a cover's zoom (`kit.css` `.hk-cover-picture:hover > img`) and its title in the accent
-(the `:has(… .hk-cover-picture:hover)` rule) stop under the status picker, which sits on the
-picture, not in it: both follow `.hk-cover:hover` instead, so the picker and a tick box keep
-them; a `list-options` check (the pointer on something over the picture, the title still the
-accent, the image scaled) seen to fail first, a fault, `copy-kit.sh`. (1) Manhwara: the title shown
-again under a cover on hover is the tooltip: drop `data-tip` on the search's `.hk-cover-picture`
-and `.hk-cover-title` (`SearchPage.tsx` ~203, ~208), and `title=` on Library's (~346, ~353).
-(3) Manhwara, **decided** (mocks of both shown; the owner chose the grey line): a cover's chapters
-and release status as a grey line under its title, the banners' words (`33 chapters · Ongoing`),
-`--text-muted` at `--type-secondary`, 4 under the title; not on the picture. Driver steps for
-each seen to fail on f473400's build; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+*"looks mostly good"*, and three things in the covers view, **now done** (twenty-ninth session):
+a cover's zoom and accent title follow `.hk-cover:hover`, so the chip over the picture keeps them
+(kit 1254445, a `list-options` check and two faults, each seen to fail); no tooltip on the covers'
+picture or title, search's and library's; a grey line `33 chapters · Ongoing` 4 under a search
+cover's title (Manhwara c95ddf6 the kit copied, b95722a). Four driver steps, each seen to fail on
+f473400's build, pass at the four widths; every kit suite passes. **Exact next step:** show the
+owner (build is in `web/dist`; `#screen=search&q=the`, covers view; the library's covers too).
+**Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
