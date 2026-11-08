@@ -35,17 +35,12 @@ configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
 fail (`LESSONS.md`, 2026-11-08). Nobody has checked other themes, tooltips showing, or the
-library after the focus change.
+library after the focus change. **Build** (newer device): every kit suite passes; align on
+`kit.html` 134 0 off, tokens 53 0 (2026-11-08); `tests/tooling.sh` last at 4b.
 
-**Build:** on the newer device every kit suite one at a time passes (2026-11-07);
-`checks/align.mjs` on `kit.html` (served by `kit/web/tools/serve.mjs`) 134 pairs 0 off,
-`checks/tokens.mjs` 53 0 (2026-11-08); `tests/tooling.sh` last at 4b; `check-device.mjs` passes.
-
-**Left on disk:** on the newer device the worktree
-`../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
-(git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
-behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
-started by the 2026-11-07 session, harmless, left for the owner to close.
+**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist` (the old
+picture); an older `claude.exe` (2.1.303) in `~/.local/bin` behind WinGet's; two `serve.mjs` from
+2026-11-06 on ports 5391 and 5393, harmless, for the owner to close.
 
 **Search, second pass — the owner's word (twentieth session, 2026-11-08),** after looking at the
 branch beside Atsumaru (atsu.moe/explore: a line of fields filling the width, 212 × 38, a sliders
@@ -64,14 +59,18 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
   rest, underlined under the pointer (recommended, not yet answered).
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
-- **The sort and its reverse button** look loose to the owner, unsure what is better: designs in `reviews/search-sort-2026-11-08/index.html` (open from
-  disk; A a pill split by a hairline, recommended; B the order in the menu; C quiet as
-  Atsumaru's; today's), each as the kit draws it: the room of the longest name kept, mirrored at
-  the line's end (signs inside, words against the end, Clear filters' × after it: the owner's
-  correction, 5ee18a8); directions as Lucide's sort arrows, not a chevron. Seen: a short name's
-  room falls between the ⌄ and the words; the ⌄ kept against them instead is not drawn.
-**Exact next step:** the owner picks A, B or C (and where a short name's room goes), and answers
-the links; then the kit is built (a new session from here).
+- **The sort and its reverse button** look loose to the owner: designs in
+  `reviews/search-sort-2026-11-08/index.html` (from disk; A a pill split by a hairline, B the
+  order in the menu, C quiet, today's), as the kit draws it: the longest name's room kept,
+  mirrored at the line's end (5ee18a8), directions as Lucide's sort arrows. So drawn, a short
+  name's room falls between ⌄ and words, and the owner finds every design bad: deep thought and
+  research into a better way than that rule (2026-11-08). First thought, to test: nothing
+  stands inside the sort on the new second line, so sized to its name, at the end, its signs
+  trailing as on every platform, it would move nothing else.
+**Exact next step (a new session):** research how design systems place a menu button's sign and
+a direction toggle at a line's end, fixed or sized to content (Material 3, Fluent 2, Apple's HIG,
+Primer, Atlassian, Atsumaru); recommend one rule, saying where else the kit applies it
+(`.hk-sort-group` in `kit.css`); redraw A–C under it; the owner picks, and answers the links.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
