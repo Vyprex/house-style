@@ -41,20 +41,16 @@ library after the focus change.
 `checks/align.mjs` on `kit.html` (served by `kit/web/tools/serve.mjs`) 134 pairs 0 off,
 `checks/tokens.mjs` 53 0 (2026-11-08); `tests/tooling.sh` last at 4b; `check-device.mjs` passes.
 
-**Left on disk:** on the older device, nothing of Manhwara's `local/` (the owner deleted it,
-2026-11-06; the token is in the password manager). Every house memory folder there is empty,
-only the two outside the house left alone. On the newer device the worktree
+**Left on disk:** on the newer device the worktree
 `../Manhwara-house-kit` and Manhwara's `main` `web/dist`, built as the old picture
 (git-ignored; `npm run build` in its `web/`); an older `claude.exe` (2.1.303) in `~/.local/bin`,
 behind the WinGet one on `PATH`; two `serve.mjs` from 2026-11-06 on ports 5391 and 5393, not
 started by the 2026-11-07 session, harmless, left for the owner to close.
 
 **Search, second pass — the owner's word (twentieth session, 2026-11-08),** after looking at the
-branch beside Atsumaru (atsu.moe/explore): the parts are mostly fine, the layout is not; done now,
-before batch (4), concept agreed, nothing built. Atsumaru, looked at 1536 wide: a line of labelled
-fields filling the width (its search field first, 212 × 38 each, radius 8), a sliders button at
-the end opening a panel of the rarer filters; under it set filters as chips with × and a muted
-*Clear filters* with a bin icon (16 px 400, no accent); its sort a plain select, no direction.
+branch beside Atsumaru (atsu.moe/explore: a line of fields filling the width, 212 × 38, a sliders
+button opening the rarer filters, a muted *Clear filters*, its sort a plain select): the parts
+are mostly fine, the layout is not; done now, before batch (4), concept agreed, nothing built.
 - **First line, filling the width:** the search field first, holding the typed words, editable
   in place (the results refine; the last ones faint while it runs). Then Genres, Type, Status at
   one width; *More* (sliders icon) at the end, a panel holding Creator, Length, Added and *Hide
@@ -66,12 +62,16 @@ the end opening a panel of the rarer filters; under it set filters as chips with
 - **Results:** the library's view switch, banners (today's facts) and covers; the tall rows go.
 - **Links** (names, type, genres): too hard to tell from the words around them — accent at
   rest, underlined under the pointer (recommended, not yet answered).
-- **The sort and its reverse button:** the gap between words, ⌄ and the arrow looks loose. The
-  owner is unsure: designs to be shown side by side (recommended: one pill split by a hairline,
-  name and ⌄ opening the menu, the arrow reversing), the owner picks.
 - Folded in: at 1100 (a 450 stage) the sub-rows' *Not read* wraps to two lines, their grid
   taking no part in the narrowing (older than e239a81).
-**Exact next step:** the sort designs, drawn in the kit's look, shown to the owner.
+- **The sort and its reverse button** look loose to the owner, unsure what is better: designs in `reviews/search-sort-2026-11-08/index.html` (open from
+  disk; A a pill split by a hairline, recommended; B the order in the menu; C quiet as
+  Atsumaru's; today's), each as the kit draws it: the room of the longest name kept, mirrored at
+  the line's end (signs inside, words against the end, Clear filters' × after it: the owner's
+  correction, 5ee18a8); directions as Lucide's sort arrows, not a chevron. Seen: a short name's
+  room falls between the ⌄ and the words; the ⌄ kept against them instead is not drawn.
+**Exact next step:** the owner picks A, B or C (and where a short name's room goes), and answers
+the links; then the kit is built (a new session from here).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
