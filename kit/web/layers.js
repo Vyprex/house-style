@@ -619,10 +619,11 @@ define('hk-menu', HkMenu);
  * and its × in the ⌄'s place clears it, saying `change` on the menu as a pick does. The chips of
  * one row of tools are one width, --hk-filter-width on what holds them, a value cut with "…".
  *
- * Named for a panel (an hk-popover) in place of a menu, it is *More*: the filter icon before its
- * label, holding the rarer filters' chips (hk-filter, a lone hk-chips) in that panel, a badge after
- * its words counting those set, their values in its tooltip; no ×, the chips in the panel have
- * theirs. It stands at the end of its line, so the panel opens with its end on the chip's.
+ * Named for a panel (an hk-popover) in place of a menu, it is *More*: the filter icon alone, its
+ * label its name and tooltip, holding the rarer filters' chips (hk-filter, a lone hk-chips) in that
+ * panel, a badge on its corner counting those set, their values its tooltip then; no ×, the chips
+ * in the panel have theirs. It stands at the end of its line, so the panel opens with its end on
+ * the chip's.
  */
 class HkFilter extends HTMLElement {
     connectedCallback() {
@@ -651,8 +652,9 @@ class HkFilter extends HTMLElement {
     draw(panel) {
         if (this.chip.dataset.drawn === (panel ? 'panel' : 'menu')) return;
         this.chip.dataset.drawn = panel ? 'panel' : 'menu';
-        this.chip.innerHTML = panel ? `${iconSvg('filter')}<span class="hk-filter-text"></span><span class="hk-badge" hidden></span>${iconSvg('opens-here')}`
+        this.chip.innerHTML = panel ? `${iconSvg('filter')}<span class="hk-badge" hidden></span>`
             : `<span class="hk-filter-text"></span>${iconSvg('opens-here')}`;
+        if (!panel) this.chip.removeAttribute('aria-label');
         this.toggleAttribute('panel', panel);
     }
     sync() {
@@ -668,7 +670,7 @@ class HkFilter extends HTMLElement {
         this.querySelector('.hk-filter-clear').hidden = !words.length;
         if (words.length) this.chip.dataset.tip = `${label}: ${words.join(', ')}`; else delete this.chip.dataset.tip;
     }
-    /** More: its label, and how many of the panel's filters are set, followed as they change, by a script too. */
+    /** More: its name, and how many of the panel's filters are set, followed as they change, by a script too. */
     syncPanel(panel) {
         if (this.watched !== panel) {
             this.watched = panel;
@@ -677,13 +679,13 @@ class HkFilter extends HTMLElement {
             this.watcher.observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ['set', 'aria-pressed'] });
         }
         const set = [...panel.querySelectorAll('hk-filter[set] > .hk-chip, hk-chips > [aria-pressed="true"]')];
-        const badge = this.chip.querySelector('.hk-badge');
-        this.chip.querySelector('.hk-filter-text').textContent = this.getAttribute('label') ?? '';
+        const badge = this.chip.querySelector('.hk-badge'), label = this.getAttribute('label') ?? '';
         badge.textContent = String(set.length);
         badge.hidden = !set.length;
+        this.chip.setAttribute('aria-label', set.length ? `${label}, ${set.length} set` : label);
         this.removeAttribute('set');
         this.querySelector('.hk-filter-clear').hidden = true;
-        if (set.length) this.chip.dataset.tip = set.map(b => b.dataset.tip ?? b.textContent.trim()).join(' · '); else delete this.chip.dataset.tip;
+        this.chip.dataset.tip = set.length ? set.map(b => b.dataset.tip ?? b.textContent.trim()).join(' · ') : label;
     }
 }
 define('hk-filter', HkFilter);

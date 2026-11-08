@@ -235,7 +235,7 @@ export const parts = [
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
             'Large results: --hk-columns: minmax(0, 1fr) minmax(0, 340px) <the end\'s width> on the list (20px first where it picks): the .hk-row-main (cover, title, facts), the .hk-large-more at most 340, then the row\'s .hk-end, its status or a figure. The facts are a .hk-secondary.hk-facts of spans, one fact each.',
             'Clear filters, a .hk-button.quiet among the tools, greyed while nothing is set: the app writes aria-disabled="true" and data-tip="No filter is on" as the filters change, and takes both off once one is set. The one in an empty list\'s .hk-empty is never greyed: a filter is set there.',
-            'More: <hk-filter menu="<panel id>" label="More"> opening <hk-popover id="<panel id>" class="hk-filter-panel"> that holds the rarer filters\' <hk-filter> chips and a lone hk-chips.hk-filter-width, --hk-filter-width on the panel as on the tools. The kit counts the chips set in it (a set hk-filter, a pressed chip) into More\'s badge and tooltip, following them as the app sets them; their menus open over the panel, and a press in the panel closes only the menu.',
+            'More: <hk-filter menu="<panel id>" label="More filters"> opening <hk-popover id="<panel id>" class="hk-filter-panel"> that holds the rarer filters\' <hk-filter> chips and a lone hk-chips.hk-filter-width, --hk-filter-width on the panel as on the tools. The kit draws More as the filter icon alone, 32 square, its label its name and tooltip, and counts the chips set in the panel (a set hk-filter, a pressed chip) into a badge on its corner and into its tooltip, following them as the app sets them; their menus open over the panel, and a press in the panel closes only the menu.',
         ],
         options: [
             { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
@@ -252,7 +252,7 @@ export const parts = [
             { id: 'search', name: 'The search field', group: 'Top', default: 'top', values: [
                 { id: 'none', name: 'None' },
                 { id: 'top', name: 'Over the list', how: 'label.hk-search in .hk-list-tools' },
-                { id: 'fill', name: 'First over the list, filling its line', how: 'label.hk-search.hk-fill first in .hk-list-tools: it takes the room the filters leave, down to 240 before they wrap; Clear filters and the sort in a second .hk-list-tools under it, 8 below' },
+                { id: 'fill', name: 'First over the list, filling its line', how: 'label.hk-search.hk-fill first in .hk-list-tools: it takes the room the filters leave, down to 200 before they wrap; Clear filters and the sort in a second .hk-list-tools under it, 8 below' },
                 { id: 'head', name: 'In the head row, beside the first name', how: '.hk-head-cell holding the first name and label.hk-search' }] },
             { id: 'head', name: 'The head row', group: 'Head row', default: 'names', values: [
                 { id: 'names', name: 'The columns\' names', how: '.hk-list-head, its first cell the pick-all' },
@@ -301,7 +301,7 @@ export const parts = [
                 { id: 'chips', name: 'Chips, several', how: 'hk-chips in .hk-list-tools' },
                 { id: 'facets', name: 'Chips opening facets', how: 'an <hk-filter menu label> for each, opening its hk-menu[facets]; --hk-filter-width on .hk-list-tools (148), hk-chips.hk-filter-width for a lone chip among them' }] },
             { id: 'more', name: 'The rarer filters behind More', group: 'Filters', onoff: true, default: 'off',
-                how: '<hk-filter menu="<the panel\'s id>" label="More"> last among the chips, opening an hk-popover.hk-filter-panel that holds the rarer filters\' hk-filter chips and the lone chip; --hk-filter-width on the panel too. More counts those set in a badge',
+                how: '<hk-filter menu="<the panel\'s id>" label="More filters"> last among the chips, opening an hk-popover.hk-filter-panel that holds the rarer filters\' hk-filter chips and the lone chip; --hk-filter-width on the panel too. More counts those set in a badge',
                 needs: { filters: ['facets'] }, why: 'More holds chips opening facets' },
             { id: 'picks', name: 'Tick boxes to pick rows, with the selection bar', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
             { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off', ...agreed('3, batch (4)') },

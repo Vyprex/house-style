@@ -167,7 +167,7 @@ function topOf(o, kind) {
     // the rare ones and the lone chip in its panel, More last.
     const more = o.more === 'on';
     const facets = o.filters === 'facets' ? `${facetFilters.filter(f => !(more && f.rare)).map(f => `<hk-filter menu="${f.id}" label="${f.label}"></hk-filter>`).join('')}
-        ${more ? '<hk-filter menu="f-more" label="More"></hk-filter>' : freshChip}` : '';
+        ${more ? '<hk-filter menu="f-more" label="More filters"></hk-filter>' : freshChip}` : '';
     // Clear filters and the sort; where the field fills the first line, on a line of their own.
     const fill = o.search === 'fill';
     const rest = (chips || facets ? clearAll : '') + sortGroup(o, kind);

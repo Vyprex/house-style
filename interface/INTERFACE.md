@@ -142,7 +142,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | move to the front, do next | `chevron-up` | | |
   | what needs you | `bell` | information | `info` |
   | search | `search` | locked | `lock` |
-  | filter | `list-filter` | theme | `palette` |
+  | filter | `sliders-horizontal` | theme | `palette` |
   | more actions | `ellipsis-vertical` | leaves the app | `external-link` |
   | a list as rows (its view switch) | `list` | as wide cards | `image` |
   | as a grid of covers | `layout-grid` | | |
@@ -318,9 +318,10 @@ the kit and shown on `kit.html` before a project uses it:
   longest name, nothing mirrored; beside chips, the menu's button outlined as they are and at
   their height. *The tools' lines* (the search's second pass, the owner's word, 2026-11-08): the
   search field first, filling the line the filters leave, the typed words kept in it and the
-  results refining as they change; then the common filters, one width; then *More*, a chip at
-  that width with the filter icon, opening a panel of the rarer filters' chips (and a lone chip
-  such as *Hide bookmarked*), a badge on it counting those set. No line of the filters applied:
+  results refining as they change, as high as the chips on its line; then the common filters, one
+  width; then *More*, the filter icon alone in a chip, on that line, opening a panel of the
+  rarer filters' chips (and a lone chip such as *Hide bookmarked*), a badge on its corner
+  counting those set (Atsumaru's, the owner's word, 2026-11-08). No line of the filters applied:
   each set chip shows its value. Under them, a second line: *Clear filters* at its start, the
   sort at its end. A view switch stands at the end of the heading's line.
   *Filters:* chips, or chips each opening a menu of facets — the
