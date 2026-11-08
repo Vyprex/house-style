@@ -66,6 +66,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fit { display: inline-grid; }
 .fit > span { grid-area: 1 / 1; text-align: right; white-space: nowrap; }
 .fit > .longest { visibility: hidden; }
+/* Signs away from the edge a control stands against: at the line's end the sort mirrored (the
+   arrow first, then the name's ⌄, the words at the end); at its start Clear filters' × after it. */
+.clear, .split, .split > .name, .quiet, .quiet > .name, .today, .today > .name { flex-direction: row-reverse; }
+.split > .name { padding: 0 14px 0 10px; }
+.split > .dir { border-left: 0; border-right: 1px solid var(--hairline-strong); padding: 0 0 0 2px; }
+.quiet > .name { padding: 0 10px 0 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -81,13 +87,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <h1>The sort and its direction</h1>
   <p class="lede">Each design sits in the search page's new second line: <i>Clear filters</i> on the left in its new quiet look,
     and the sort on the right. Hover each part. Click an arrow to reverse the order; click a name to try the next sort. As in the
-    kit, each sort keeps the width of its longest name (<i>Most bookmarked</i>), its words against the ⌄, so nothing moves. The second row of each card is
+    kit, each sort keeps the width of its longest name (<i>Most bookmarked</i>), so nothing moves. Every sign stands away from the edge its control is against: at the line's end the
+    words touch the end and the ⌄ and the arrow sit inside; <i>Clear filters</i>, at the start, has its × after it. The second row of each card is
     <i>Best match</i>, which has only one order, so its arrow is greyed out. A, B and C all swap today's chevron for Lucide's
     sort arrows, so a direction no longer looks like a ⌄ that opens a menu.</p>
 
   <section>
     <h2>A · One pill, split in two <span class="rec">recommended</span></h2>
-    <p class="how">One outlined pill. <b>The name and ⌄ open the menu</b>, and <b>the arrow after the hairline reverses</b> the order
+    <p class="how">One outlined pill. <b>The name and ⌄ open the menu</b>, and <b>the arrow before the hairline reverses</b> the order
       in one click. It reads as one control, and each half lights up on its own when you point at it.</p>
     <div class="stage">
       <div class="line"><span class="tag">Highest rated</span>
@@ -105,7 +112,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <div class="stage">
       <div class="line" style="align-items:flex-start; padding-top:8px"><span class="tag" style="padding-top:8px">Highest rated</span>
         <button class="clear"><svg class="ico s14"><use href="#x"/></svg>Clear filters</button><span class="spring"></span>
-        <span class="menuwrap"><button class="one"><svg class="ico"><use href="#down"/></svg>Highest rated<svg class="ico s14 chev"><use href="#chev"/></svg></button>
+        <span class="menuwrap"><button class="one"><svg class="ico s14 chev"><use href="#chev"/></svg><svg class="ico"><use href="#down"/></svg>Highest rated</button>
           <div class="menu">
             <div><span class="tick"></span>Best match</div>
             <div class="on"><svg class="ico s14 tick"><use href="#check"/></svg>Highest rated</div>
@@ -134,12 +141,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   <section>
     <h2>Today, for comparison</h2>
-    <p class="how">An outlined pill, then a separate round button 8 px away, both with chevrons.</p>
+    <p class="how">A separate round button, then 8 px away an outlined pill, both with chevrons.</p>
     <div class="stage">
       <div class="line"><span class="tag">Highest rated</span><span class="spring"></span>
         <span class="today"><button class="name">Highest rated<svg class="ico s14 chev"><use href="#chev"/></svg></button><button class="dir flip-today"><svg class="ico"><use href="#chev"/></svg></button></span></div>
     </div>
-    <p class="note">On the branch the group is mirrored at a line's end (the arrow first, then the pill); drawn here in reading order.</p>
   </section>
 </div>
 
