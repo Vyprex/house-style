@@ -365,7 +365,7 @@ await p.click('#stage .hk-large-more a[data-filter="f-creator"]'); await wait(20
 const byLink = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-creator"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-creator"]').hasAttribute('set'),
     shown: [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden).length })`));
 ok(byLink.set && byLink.chip === 'Blue Lantern' && byLink.shown > 0 && byLink.shown < 24, `large results: a name's link sets the Creator filter (${JSON.stringify(byLink)})`);
-// The chips' line: every ⌄ 14, the outlined sort's too; the lone chip's words at the chips' inset,
+// The chips' line: every ⌄ 14, the sort's too; the lone chip's words at the chips' inset,
 // as a filter chip's; a set chip's × centred where an unset one's ⌄ is, so nothing moves sideways.
 const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e.getBoundingClientRect(), tools = document.querySelector('#stage .hk-list-tools');
     const unset = tools.querySelector('hk-filter:not([set])'), set = tools.querySelector('hk-filter[set]'), lone = tools.querySelector('hk-chips.hk-filter-width > button');
@@ -373,7 +373,7 @@ const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e
     const textLeft = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().left; };
     return { signs: [r(sign).width, r(sortSign).width], words: [textLeft(unset.querySelector('.hk-filter-text')) - r(unset).left, textLeft(lone) - r(lone).left],
         cross: (r(set).right - (r(x).left + r(x).right) / 2) - (r(unset).right - (r(sign).left + r(sign).right) / 2) }; })())`));
-ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the outlined sort (${chipLine.signs})`);
+ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the sort (${chipLine.signs})`);
 ok(Math.abs(chipLine.words[0] - 13) < 0.5 && Math.abs(chipLine.words[1] - chipLine.words[0]) < 0.5, `chips: the lone chip's words at the chips' inset, 12 inside the border (${chipLine.words})`);
 ok(Math.abs(chipLine.cross) < 0.5, `chips: a set chip's × centred where the ⌄ was (${chipLine.cross} off)`);
 // A link among grey words: in the accent as everywhere, no underline at rest, underlined under the pointer.
@@ -446,8 +446,8 @@ const startMenu = await p.js(`Math.round(document.getElementById('list-sort').ge
 await p.click(sortButtonSel); await wait(200);
 ok(started.start < 0.5 && started.inOrder && Math.abs(started.buttonStart) < 0.5 && Math.abs(started.line) < 0.5 && startMenu === 0,
     `sort group: .hk-start stands it at the line's start, the button against its start, its menu opening from there, nothing mirrored (${JSON.stringify({ started, startMenu })})`);
-// Beside chips, the menu's button outlined as a chip and at its height, its room too; with no chips
-// on its line, its own look.
+// Beside chips, the menu's button its own look, unoutlined, at their height, its room too; with no
+// chips on its line, the same.
 const outline = sel => `JSON.stringify((() => { const b = document.querySelector('${sortButtonSel}'), room = document.querySelector('#stage .hk-sort-room'), chip = document.querySelector('${sel}'), s = getComputedStyle(b), c = chip && getComputedStyle(chip);
     return { border: s.borderTopWidth, radius: c ? s.borderRadius === c.borderRadius : null, line: c ? s.borderTopColor === c.borderTopColor : null, height: b.getBoundingClientRect().height, chip: chip?.getBoundingClientRect().height,
         room: room ? getComputedStyle(room).borderTopWidth + ' ' + room.getBoundingClientRect().height : '' }; })())`;
@@ -455,8 +455,8 @@ await onStage(searchPage);
 const outlined = JSON.parse(await p.js(outline('#stage hk-filter .hk-chip')));
 await onStage('sort=menu-tools');
 const alone = JSON.parse(await p.js(outline('#stage hk-chips .hk-chip')));
-ok(outlined.border === '1px' && outlined.radius && outlined.line && outlined.height === outlined.chip && outlined.room === `1px ${outlined.height}` && alone.border === '0px',
-    `sort group: the menu's button outlined as a chip beside chips, its room alike; its own look with none (${JSON.stringify({ outlined, alone })})`);
+ok(outlined.border === '0px' && outlined.height === outlined.chip && outlined.room === `0px ${outlined.height}` && alone.border === '0px',
+    `sort group: the menu's button its own look beside chips, unoutlined, at their height, its room alike; the same with none (${JSON.stringify({ outlined, alone })})`);
 
 // The orders in the menu: a sort with one order shows it, greyed, saying so; picked again, the sort
 // stays in it. The menu says sort only for a pick that changes something.
@@ -518,8 +518,8 @@ const linesGood = l => l.first && l.last && Math.abs(l.fieldToChip - 8) < 0.5 &&
     && l.oneLine === 1 && l.field >= 200 && l.fieldHigh === 32 && l.more.join() === '32,32';
 ok([1400, 1100, 752].every(w => linesGood(lines[w])) && Math.abs(lines[1400].field - lines[1100].field - 300) < 0.5,
     `second pass: the field first, 32 high, filling what the filters leave (8 before them), Genres, Type and Status one width, More its icon 32 square at the line's end, one line at 1400, 1100 and 752 (${JSON.stringify(lines)})`);
-ok([1400, 1100].every(w => Math.abs(lines[w].apart - 8) < 0.5 && Math.abs(lines[w].clearStart) < 0.5 && Math.abs(lines[w].sortEnd) < 0.5 && lines[w].sortLook.join() === '1px,true'),
-    `second pass: Clear filters and the sort a line of their own 8 below, at its start and its end, the sort outlined at the chips' height (${JSON.stringify(lines)})`);
+ok([1400, 1100].every(w => Math.abs(lines[w].apart - 8) < 0.5 && Math.abs(lines[w].clearStart) < 0.5 && Math.abs(lines[w].sortEnd) < 0.5 && lines[w].sortLook.join() === '0px,true'),
+    `second pass: Clear filters and the sort a line of their own 8 below, at its start and its end, the sort unoutlined at the chips' height (${JSON.stringify(lines)})`);
 ok([1400, 1100].every(w => Math.abs(lines[w].switchEnd) < 0.5 && lines[w].switchMiddle < 1 && lines[w].views === 'cards,covers'),
     `second pass: the view switch at the end of the heading's line, on its middle, banners and covers (${JSON.stringify(lines)})`);
 // Banners with nothing to pick: the picture at the card's start, the title its room.

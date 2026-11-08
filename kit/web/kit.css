@@ -858,15 +858,14 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    first), its signs where they always are (nothing mirrored). Its room is the longest name's, a
    hidden copy of the button (.hk-sort-room, layers.js), so the line wraps on that; the button as
    wide as its words against the line's end, and its menu opens from the group's end. Where the
-   group starts a line (.hk-start), against the line's start. Beside chips, the menu's button is
-   outlined as they are and at their height, on their line or on the tools' second line under them. */
+   group starts a line (.hk-start), against the line's start. Beside chips, on their line or on the
+   tools' second line under them, the menu's button keeps its own look, unoutlined as Clear filters
+   is (it orders the list, the chips narrow it; 2026-11-08), at their height, its ground under the
+   pointer Clear filters'. */
 .hk-sort-group { display: inline-grid; justify-items: end; align-items: center; margin-left: auto; }
 .hk-sort-group > * { grid-area: 1 / 1; }
 .hk-sort-group > .hk-sort-room { visibility: hidden; }
 .hk-sort-group.hk-start { justify-items: start; margin-left: 0; margin-right: auto; }
-:is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu {
-    gap: var(--space-2); border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3);
-}
 :is(.hk-list-tools:has(> hk-filter, > hk-chips), .hk-list-tools:has(> hk-filter, > hk-chips) + .hk-list-tools) > .hk-sort-group > .hk-sort-menu:hover { background: var(--hover); }
 hk-sort-direction { display: inline-flex; flex: none; }
 /* The menu's orders, under its hairline: items as the sorts are. */
