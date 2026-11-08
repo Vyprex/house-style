@@ -816,11 +816,16 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-sort-sign { display: inline-flex; }
 /* The sort over a list — its menu's button, the direction button, or both — at the end of its line,
    whichever line the tools wrap to (its own margin, not a spring, which would stay on the first);
-   the direction button on the group's outer side: last at a line's end, first where the group
-   starts a line (.hk-start). Beside chips, the menu's button with the direction button after it is
-   outlined as they are and at their height, its ⌄ the opens-here sign. */
-.hk-sort-group { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; }
-.hk-sort-group.hk-start { flex-direction: row-reverse; margin-left: 0; margin-right: auto; }
+   mirrored there (the owner's word at the search review): the direction button first, then the
+   menu's button, its sign before its words and the words against the line's end. Where the group
+   starts a line (.hk-start), the reverse: the words first, against the line's start, the sign
+   after them, the direction button last. Beside chips, the menu's button with the direction button
+   after it is outlined as they are and at their height, its ⌄ the opens-here sign. */
+.hk-sort-group { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: var(--space-2); margin-left: auto; }
+.hk-sort-group > .hk-sort-menu { flex-direction: row-reverse; }
+.hk-sort-group.hk-start { flex-direction: row; margin-left: 0; margin-right: auto; }
+.hk-sort-group.hk-start > .hk-sort-menu { flex-direction: row; }
+.hk-sort-group.hk-start > .hk-sort-menu hk-fit[data-menu-value] { text-align: left; }
 .hk-list-tools:has(> hk-filter, > hk-chips) > .hk-sort-group > .hk-sort-menu:has(+ hk-sort-direction) {
     border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); padding: 0 var(--space-3);
 }

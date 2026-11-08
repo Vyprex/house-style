@@ -403,18 +403,28 @@ const marked = JSON.parse(await p.js(`JSON.stringify((() => { const t = ${titleO
 ok(Math.abs(marked.width - plainWidth) < 0.5 && marked.accent && marked.ground === 'rgba(0, 0, 0, 0)' && marked.weight === '600' && marked.html === 'Under <mark>the</mark> Ninth Moon',
     `marked: the title keeps its width (${plainWidth} → ${marked.width}), the marks in the accent on no ground (${JSON.stringify(marked)})`);
 
-// The sort group: at the end of its line at 1400, on the second line and at its end at 1100, the
-// direction button last; with .hk-start at the line's start, the direction button first.
+// The sort group: at the end of its line at 1400, on the second line and at its end at 1100, and
+// mirrored there (the owner's word at the search review): the direction button first, then the
+// menu's button, its sign before its words and the words against its end. With .hk-start at the
+// line's start the reverse: the words first, against the button's start, the sign after them, the
+// direction button last. Title, picked first, is shorter than the widest (Updated), so where the
+// words stand in their room shows.
 const groupAt = `JSON.stringify((() => { const tools = document.querySelector('#stage .hk-list-tools'), g = tools.querySelector('.hk-sort-group'), r = e => e.getBoundingClientRect(), first = tools.firstElementChild;
-    return { end: r(tools).right - r(g).right, start: r(g).left - r(tools).left, line: Math.round((r(g).top + r(g).bottom) / 2 - (r(first).top + r(first).bottom) / 2), directionLast: r(g.querySelector('hk-sort-direction')).left > r(g.querySelector('.hk-sort-menu')).left }; })())`;
-const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => p.js(groupAt))));
-const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => p.js(groupAt))));
-ok(at1400.end < 0.5 && Math.abs(at1400.line) < 0.5 && at1400.directionLast && at1100.end < 0.5 && at1100.line > 30 && at1100.directionLast,
-    `sort group: at the end of its line at 1400 and on the second line at 1100, the direction button last (${JSON.stringify({ at1400, at1100 })})`);
+    const menu = g.querySelector('.hk-sort-menu'), fit = menu.querySelector('hk-fit'), shown = fit.querySelector('.hk-fit-shown'), words = document.createRange(); words.selectNodeContents(shown);
+    return { end: r(tools).right - r(g).right, start: r(g).left - r(tools).left, line: Math.round((r(g).top + r(g).bottom) / 2 - (r(first).top + r(first).bottom) / 2),
+        directionLast: r(g.querySelector('hk-sort-direction')).left > r(menu).left, signFirst: r(menu.querySelector('.hk-icon')).left < r(fit).left,
+        wordsFromStart: Math.round(words.getBoundingClientRect().left - r(fit).left), wordsFromEnd: Math.round(r(fit).right - words.getBoundingClientRect().right) }; })())`;
+const mirrored = a => !a.directionLast && a.signFirst && a.wordsFromEnd === 0 && a.wordsFromStart > 0;
+const byTitle = `(() => { document.getElementById('list-sort').value = 'title'; })()`;
+const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => p.js(byTitle)).then(() => wait(100)).then(() => p.js(groupAt))));
+const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => p.js(byTitle)).then(() => wait(100)).then(() => p.js(groupAt))));
+ok(at1400.end < 0.5 && Math.abs(at1400.line) < 0.5 && mirrored(at1400) && at1100.end < 0.5 && at1100.line > 30 && mirrored(at1100),
+    `sort group: at the end of its line at 1400 and on the second line at 1100, mirrored: the direction button first, the sign before the words, the words at the end (${JSON.stringify({ at1400, at1100 })})`);
 // Where an app stands the group first on its line, before the search field.
 await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); })()`); await wait(100);
 const started = JSON.parse(await p.js(groupAt.replace('first = tools.firstElementChild', 'first = tools.querySelector(".hk-search")')));
-ok(started.start < 0.5 && !started.directionLast && Math.abs(started.line) < 0.5, `sort group: .hk-start stands it at the line's start, the direction button first (${JSON.stringify(started)})`);
+ok(started.start < 0.5 && started.directionLast && !started.signFirst && started.wordsFromStart === 0 && started.wordsFromEnd > 0 && Math.abs(started.line) < 0.5,
+    `sort group: .hk-start stands it at the line's start, the words first, the sign after them, the direction button last (${JSON.stringify(started)})`);
 // Beside chips, the menu's button with the direction button after it outlined as a chip and at its
 // height; the menu's button alone keeps its own look.
 const outline = sel => `JSON.stringify((() => { const b = document.querySelector('#stage .hk-sort-group > .hk-sort-menu'), chip = document.querySelector('${sel}'), s = getComputedStyle(b), c = getComputedStyle(chip);
