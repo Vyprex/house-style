@@ -61,9 +61,12 @@ in e64d168; the messages say what changed). The 35 new faults each seen caught; 
 wrong, five of them blind checks (a stage as wide as the window leaves a menu no room to open
 wrong; 6291589 says how each was fixed). Floors on every surface, the menu's hover (7%) and a
 set chip's tint (12%, its hover a ring) on the owner's word each time; no table figure moved.
-**Exact next step:** (1) Manhwara's house-kit branch takes the new kit (`../Manhwara-house-kit`,
-`kit/copy-kit.sh`; the sort menu's markup and `menu-tools` changed, `elements.d.ts` with them);
-(2) the search's second pass, above.
+**Manhwara's `house-kit` has the new kit** (35e8dba, at 6291589): the search's sort group the
+menu's button alone, the library's sort menu its orders' words (*Most recent*, *Longest ago*…);
+run headless, no error, align and tokens 0. At 1400 the search's sort group, holding the room of
+*Popular of all time*, takes a line of its own: the second pass's layout settles it.
+**Exact next step:** the search's second pass, above, in the kit first (`kit/web/`, its fixture
+and suites), then on `house-kit`; a fresh session, it being a new subject.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
