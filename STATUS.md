@@ -59,18 +59,16 @@ failing one run in two or three, on e64d168 too** (its sixth turn rests between 
 looked into. **The owner's answers (2026-11-08), made in 9bfc389:** *filter* is
 `sliders-horizontal`; the field 32 beside chips, its floor 200; More the icon alone, 32 square,
 on the first line (as Atsumaru's: "there should not be an extra line for More"), its badge on
-the corner. Suites pass; 198 faults plant, each of this pass caught. **The owner left the large
-kind to me: remove it** (unused; its facts cut at 752). It is in `kit.css` (`.hk-large*`,
-`--type-lead`), `options.js` (the kind, its use line, *menu*'s "large results"), the recipe (the
-kind, its links setting filters, `menuInHead`'s spacer), `catalogue.test.mjs` (three rows),
-`faults.mjs` (five), `INTERFACE.md` (lines 116, 289, 365), and `list-options` section 3, whose
-link-hover, chip-line and marked-words checks move to `kind=cards`, not go. The concept is in
+the corner. **The large kind removed** (b628f18, twenty-third session; the owner left it to me):
+`list-options` section 3 runs over cards, a link written into a card's grey line for the
+link check, the marks' weight now the title's own; the cover row's growth past 64 checked on
+`picture=cover`. 40 faults of the moved checks caught; every kit suite passes (list's wheel
+replay too, this once); 194 faults plant. The concept is in
 `INTERFACE.md` (*The tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old.
 **Manhwara's `house-kit`** has the kit at 6291589 (35e8dba), the sort merged in e64d168.
 **Then (the owner's word):** the sort unoutlined beside chips (0b4197b); a menu's current item
 12 % ink, 16 % hovered, not the accent (045c8c5); unseen in the light themes.
-**Exact next step:** remove the large kind as above, each moved check seen to fail; then the
-search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
+**Exact next step:** the search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
 More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
 place of `LargeResult`), after `kit/copy-kit.sh`.
 
