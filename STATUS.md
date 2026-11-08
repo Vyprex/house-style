@@ -67,9 +67,9 @@ it); *menu from the button* missed (the menu still ends on the group's end: find
 **Waiting on the owner — the shades over the surfaces:** coloured words on the see-through
 hover and picked shades, lighter than `--surface-variant`, are still short (a picked facet under
 the pointer 3.63 in Midnight Blue; the rest in `LESSONS.md`, 2026-11-08). (A) floors measured
-on the shades too: Midnight Blue's accent #98b8ef, paler presets; (B) those shades kept no
-lighter than the surfaces, the accents as now. Recommended: B (the shades are the kit's, the
-accent the owner's), its shades measured and shown on `kit.html` before they go in.
+on the shades too: Midnight Blue's accent #91b3ed, Deep Purple #c5a7f4; (B) those shades no
+lighter than `--surface-variant`: a menu's hover 7% → 4%, Deep Purple's set chip 15% hovered or
+not. B withdrawn once worked out; the owner judges by eye (Today / A / B shown 2026-11-08).
 **Exact next step:** (1) `git switch sort-orders`; (2) the owner's A or B; (3) the three
 faults, the rest of the new ones; (4) every suite; (5) merge; (6) Manhwara's house-kit branch; (7) the second pass.
 
