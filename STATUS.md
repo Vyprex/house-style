@@ -60,11 +60,13 @@ a cover's zoom and accent title follow `.hk-cover:hover`, so the chip over the p
 picture or title, search's and library's; a grey line `33 chapters · Ongoing` 4 under a search
 cover's title (Manhwara c95ddf6 the kit copied, b95722a). Four driver steps, each seen to fail on
 f473400's build, pass at the four widths; every kit suite passes. The owner saw them: *"looks
-good"*. **Exact next step:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
-elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
-`button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
-(`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
-with a button title, seen to fail first; then `copy-kit.sh` again.
+good"*. **The cover title as a button** (`LESSONS.md`, 2026-11-08, *two elements*) is done
+(thirtieth session): `button.hk-cover-title` a grid from its top, its words in a span taking the
+clamp (kit 88e3a7b, a `list-options` check and two faults, each seen to fail; 199 plant; every
+kit suite passes); Manhwara's two titles wrap their words (b469c0b, the kit copied in); two
+driver steps (7d17bf6), failing on b95722a's build, pass at the four widths. **Exact next
+step:** show the owner (`web/dist/index.html#screen=search&q=the`, and the library's covers),
+then the list's wheel replay above.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
