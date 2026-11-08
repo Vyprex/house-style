@@ -5,8 +5,8 @@
 // common filters, the rarer ones joining it as it widens (Length from a line of 1170, Added 1330,
 // Creator 1490, Hide bookmarked 1600, the field kept at 320 or more), More after them while any is
 // left in its panel, the sort at the line's end, no Clear filters; a banner's credits and tags in a
-// column of 380 before its end from a list of 1100, a third line below that, names in full ink and
-// tags grey, accent and underlined under the pointer; Bookmark a pill as wide as the status
+// column of 380 before its end from a list of 1100, a third line below that, names and
+// tags in full ink, accent and underlined under the pointer; Bookmark a pill as wide as the status
 // pickers; typed words refining the results, marked, the rows faint until the answer, and kept in
 // the address with no step of history; More's panel holding the rest, its badge counting those
 // set; covers; the sort; a genre link searching by it without opening the series. Prints one line
@@ -100,9 +100,9 @@ if (wide) {
 }
 const credits = '.search-page .hk-card .search-credits';
 say(!(await text(`${credits} .search-tags`))?.includes(','), 'the tags without commas', await text(`${credits} .search-tags`));
-const ink = await token('--text'), muted = await token('--text-muted'), accent = await token('--accent');
+const ink = await token('--text'), accent = await token('--accent');
 say(await colour(`${credits} .search-by .search-link`) === ink, 'the names in full ink', await colour(`${credits} .search-by .search-link`));
-say(await colour(`${credits} .search-tags .search-link`) === muted, 'the tags grey', await colour(`${credits} .search-tags .search-link`));
+say(await colour(`${credits} .search-tags .search-link`) === ink, 'the tags in full ink, as the names, so they show as links', await colour(`${credits} .search-tags .search-link`));
 await hover(`${credits} .search-tags .search-link`);
 const hovered = await page.js(`(() => { const e = document.querySelector(${JSON.stringify(credits + ' .search-tags .search-link')}); if (!e) return {}; const s = getComputedStyle(e); return { color: s.color, line: s.textDecorationLine }; })()`);
 say(hovered.color === accent && hovered.line === 'underline', 'a tag accent and underlined under the pointer', hovered);
@@ -215,9 +215,32 @@ await page.click('.search-page hk-segmented.hk-end > button[data-value="covers"]
 await wait(600);
 const covers = await count('.search-page .hk-cover-grid > .hk-cover-card');
 say(covers > 0 && await count('.search-page .hk-card') === 0, 'covers in place of banners', covers);
-const cover = await box('.search-page .hk-cover-card'), end = await box('.search-page .hk-cover-card > .result-end > *');
-say(cover && end && end.w === cover.w, 'a cover\'s control across its width', { cover: cover?.w, end: end?.w });
+// A cover's status on the cover as Home's: a chip 7 in from its top left, 20 high, in the status's
+// colour for a series in the library, a Bookmark chip on another only under the pointer; each
+// opens the statuses, under "Bookmark as" for one not in the library. Nothing under the title.
+say(await count('.search-page .hk-cover-card > .result-end') === 0, 'nothing under a cover\'s title', await count('.search-page .hk-cover-card > .result-end'));
+const chipOf = card => page.js(`(() => { const c = document.querySelector(${JSON.stringify(card)}); if (!c) return null;
+    const art = c.querySelector('.hk-cover').getBoundingClientRect(), k = c.querySelector('.hk-cover .tile-corner'), m = k?.querySelector('.mark-chip');
+    if (!m) return { none: true }; const r = m.getBoundingClientRect();
+    return { dx: Math.round(r.x - art.x), dy: Math.round(r.y - art.y), h: Math.round(r.height), font: getComputedStyle(m).fontSize, shown: getComputedStyle(k).opacity, text: m.textContent.trim() }; })()`);
+const mine = '.search-page .hk-cover-card:has(.tile-corner:not(.tile-hover))';
+const theirs = '.search-page .hk-cover-card:has(.tile-corner.tile-hover)';
+const mineChip = await chipOf(mine);
+say(mineChip && mineChip.dx === 7 && mineChip.dy === 7 && mineChip.h === 20 && mineChip.font === '11px' && mineChip.shown === '1' && !!mineChip.text,
+    'a series in the library: its status a chip on the cover, as Home\'s', mineChip);
+const theirChip = await chipOf(theirs);
+say(theirChip && theirChip.dx === 7 && theirChip.dy === 7 && theirChip.shown === '0', 'another: no chip until the pointer is over it', theirChip);
+await hover(`${theirs} .cover-open, ${theirs} .hk-cover-picture`);
+await wait(300);
+const hoveredChip = await chipOf(theirs);
+say(hoveredChip?.shown === '1' && hoveredChip.text === 'Bookmark', 'under the pointer, a Bookmark chip', hoveredChip);
+await page.click(`${theirs} .tile-corner .popover-button`);
+await wait(300);
+say(await text(`${theirs} .popover-panel .menu-head`) === 'Bookmark as', 'Bookmark opens the statuses under Bookmark as', await text(`${theirs} .popover-panel .menu-head`));
 await shot('4-covers');
+await page.key('Escape');
+await wait(200);
+await page.mouse('mouseMoved', 1, 1, 'none');
 await page.click('.search-page hk-segmented.hk-end > button[data-value="banners"]');
 await wait(600);
 

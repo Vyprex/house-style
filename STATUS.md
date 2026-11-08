@@ -52,19 +52,22 @@ tools line with the sort at its end and no Clear filters, More's filters joining
 Added 1330, Creator 1490, Hide bookmarked 1600), a banner's credits in a column of 380 from a list
 of 1100, Bookmark a 128 pill, the typed words in the address with no history step.
 `kit/measure/manhwara-search-page.mjs` passes at 1536, 1400, 1250 and 1000, its new steps each
-seen to fail. **Proposed, for the owner when shown:** the joining, the column and the grey links
-stay Manhwara's (no other project has a search page; the kit takes them when a second wants
+seen to fail. **Proposed, for the owner when shown:** the joining, the column and the links in
+ink stay Manhwara's (no other project has a search page; the kit takes them when a second wants
 them, as with the bar of fixed length); the kit's rule *a link is always the accent* then holds
-everywhere but there. **The owner saw it (twenty-sixth session) and said:** (a) the sort has
-no border (the kit unoutlined it, 0b4197b): **decided:** the kit offers both, outlined and not,
-an option in the catalogue and configurator; Manhwara's search takes the **outlined**, as
-everything else on its line (`copy-kit.sh` after); (b) **decided:** the tags in `--text` too, as the names, or one would not see they are
-links (Manhwara's `.search-link`; the driver's colour step changed to match); (c) in covers the status picker under
-the title looks unclean: put it on the cover as Home does (measure Home's cover first); (d) **a
-bug:** the touchpad's Back swipe changes only `q` in the address, the search does not follow.
-Suspect 0666660's key by history step (`places.ts` `stepKey`). **Exact next step:** reproduce
-(d) in the driver (type, search again from the top bar, Back; and Back from a series), seen to
-fail, fix; then (b), (c) and (a), each seen to fail first; show the owner. **Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
+everywhere but there. **The owner saw it (twenty-sixth session) and said** four things; in the
+twenty-seventh, (b) and (c) were built (Manhwara cd8d86a, what and why in its commit; the
+driver's steps for them each seen to fail on 0666660) and (d) dropped: (b) the tags in `--text`
+as the names, or they do not read as links: **done**; (c) the covers' status picker under the
+title looked unclean: **done**, on the cover as Home's (`CoverMark`, Manhwara's `kit/status.tsx`); (d) Back changing only `q`:
+not reproduced (page and results follow Back and Forward; only the top bar's field keeps its
+words), and the owner said *"now it works, ignore it"*; (a) the sort has no border (the
+kit unoutlined it, 0b4197b): **decided:** the kit offers both, outlined and not, an option in
+the catalogue and configurator; Manhwara's search takes the **outlined**, as everything else on
+its line. **Exact next step:** (a): a kit check (outlined sort bordered as the chips, plain
+none) seen to fail; the option in `options.js` and `kit.html`; `copy-kit.sh`, Manhwara's search
+outlined, a driver step; then show the owner (a), (b), (c) at 1536 (`web/dist` served read-only).
+**Then:** the kit's cover title as a button (`LESSONS.md`, 2026-11-08, *two
 elements*): a one-line title sits 8 px low in Manhwara's covers, library and search. Proposed:
 `button.hk-cover-title` a grid starting at its top, its words in a span taking the clamp
 (`options.js` `opens` says so; Library's `CoverCard` wraps its title); a `list-options` check
