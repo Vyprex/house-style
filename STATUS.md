@@ -63,15 +63,14 @@ are mostly fine, the layout is not; done now, before batch (4), concept agreed, 
 wrong, the rest unrun: *room beside the button* not caught (only the large results' align
 fails: aim it there); *end alignment ignored* did not run (the suite threw at a `p.js`: read
 it); *menu from the button* missed (the menu still ends on the group's end: find why).
-**Floors on every surface: applied** on the owner's word (5d59fac, its message says what).
-**Waiting on the owner — the shades over the surfaces:** coloured words on the see-through
-hover and picked shades, lighter than `--surface-variant`, are still short (a picked facet under
-the pointer 3.63 in Midnight Blue; the rest in `LESSONS.md`, 2026-11-08). (A) floors measured
-on the shades too: Midnight Blue's accent #91b3ed, Deep Purple #c5a7f4; (B) those shades no
-lighter than `--surface-variant`: a menu's hover 7% → 4%, Deep Purple's set chip 15% hovered or
-not. B withdrawn once worked out; the owner judges by eye (Today / A / B shown 2026-11-08).
-**Exact next step:** (1) `git switch sort-orders`; (2) the owner's A or B; (3) the three
-faults, the rest of the new ones; (4) every suite; (5) merge; (6) Manhwara's house-kit branch; (7) the second pass.
+**Floors on every surface, and the menu's hover: applied** (5d59fac, 1df5758; the owner chose
+the middle way, tried live in Manhwara: coloured words under the pointer on the hover's 7%).
+**Still short, to show the owner — a set chip's accent words on its own tint:** hovered (24%)
+on `--surface` (4.13 in Midnight Blue), resting (16%) on `--surface-high` (12% would hold),
+which the *More* panel may bring. Not measured by `theme.test`; worked out, not yet weighed.
+**Exact next step:** (1) `git switch sort-orders`; (2) the chips, worked out and shown to the
+owner; (3) the three faults, the rest of the new ones; (4) every suite; (5) merge; (6)
+Manhwara's house-kit branch; (7) the second pass.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
