@@ -21,6 +21,7 @@
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
 //   node kit/web/test/faults.mjs --list         what there is, nothing run
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known
+//   ... --planted                               nothing run: whether each would be planted, its check named (seconds)
 //   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
 // Exit status 1 unless every fault ended as it should.
 
@@ -243,6 +244,8 @@ const atOnceAt = args.indexOf('--at-once');
 const atOnce = atOnceAt < 0 ? Math.max(1, Math.floor(availableParallelism() / 2)) : Number(args[atOnceAt + 1]);
 if (!Number.isInteger(atOnce) || atOnce < 1) { console.log('--at-once takes a whole number, 1 or more'); process.exit(1); }
 if (atOnceAt >= 0) args.splice(atOnceAt, 2);
+const plantedAt = args.indexOf('--planted');
+if (plantedAt >= 0) args.splice(plantedAt, 1);
 const proving = args[0] === '--proof';
 const every = proving ? proof : faults;
 if (args[0] === '--list') {
@@ -256,6 +259,43 @@ for (const a of wanted) {
 }
 const chosen = wanted.length ? every.filter(f => wanted.some(a => f.name === a || f.check.startsWith(a))) : every;
 if (!chosen.length) { console.log('no faults to plant'); process.exit(0); }
+
+// What can be known without running anything, in seconds: each fault's text once in its file, on one
+// line, and its check's words in its suite's source or the shared one, as they read there. A commit
+// that rewrites a line finds here the faults it left stale (LESSONS.md, 2026-11-08).
+if (plantedAt >= 0) {
+    const source = suite => [inTests(suite), shared].map(p => readFileSync(join(repo, p), 'utf8')).join('\n').replace(/\\(['"`])/g, '$1');
+    /**
+     * Whether the source writes a string that begins with `check`, each `${…}` in it standing for any
+     * words. Exact for a name written whole; of a name built in a template, only the words before the
+     * check ends in a `${…}` are known, so a rename after them goes unseen (the run's clean pass sees it).
+     */
+    const writes = (text, check) => {
+        const end = i => { for (let j = i + 2, depth = 0; j < text.length; j++) { if (text[j] === '{') depth++; else if (text[j] === '}' && depth-- === 0) return j + 1; } return text.length; };
+        const from = (i, k) => {
+            for (; k < check.length; i++, k++) {
+                if (text.startsWith('${', i)) {
+                    const after = end(i);
+                    for (let m = k; m <= check.length; m++) if (m === check.length || from(after, m)) return true;
+                    return false;
+                }
+                if (text[i] !== check[k]) return false;
+            }
+            return true;
+        };
+        for (let i = text.indexOf(check[0]); i >= 0; i = text.indexOf(check[0], i + 1)) if (`'"\``.includes(text[i - 1]) && from(i, 0)) return true;
+        return false;
+    };
+    let stale = 0;
+    for (const f of chosen) {
+        const times = readFileSync(join(repo, f.file), 'utf8').split(f.text).length - 1;
+        const why = /[\r\n]/.test(f.text) ? 'its text spans lines' : times !== 1 ? `its text is in ${f.file} ${times} times`
+            : !writes(source(f.suite), f.check) ? `${f.suite}'s source has no check "${f.check}"` : '';
+        if (why) { stale++; console.log(`STALE  ${f.name}: ${why}`); }
+    }
+    console.log(stale ? `${stale} of ${chosen.length} stale` : `all ${chosen.length} would be planted`);
+    process.exit(stale ? 1 : 0);
+}
 
 /** A scratch copy for one run at a time: its folder, the mark its processes carry, its own temp. */
 function makeCopy() {

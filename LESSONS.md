@@ -51,7 +51,9 @@ A lesson is lifted only when all three hold:
   50 `layers` faults ended wrong. Four were *not planted*, because c67648e, 8ddc869 and
   48c90c6 rewrote their lines or check. One *did not run*: with the facet's `writeOwn` gone,
   the suite threw instead of failing a check. Re-aimed, all are caught. A commit that rewrites
-  a line runs the faults that plant in that file, not only the ones it adds.
+  a line runs `faults.mjs --planted` (nothing run, under a second). It finds a fault whose
+  text has gone, or whose check is not in its suite's source; given 2263caf's four, it named
+  them. Then the commit runs the faults planted in that file, not only the ones it adds.
 
 - **2026-11-07 — An exact next step reads one way.** § Now ended its step with "After it, or
   when the owner says, … *The configurator for its one user*", meant after the kit's copy (its
