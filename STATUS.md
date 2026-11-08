@@ -56,17 +56,21 @@ list that does not pick lost their titles (the card's grid kept a 20 tick column
 check on Downloads' options, now catching; the view switch centred with the heading (the
 configurator's audit found it 2 px high). Every kit suite passes but **list's wheel replay,
 failing one run in two or three, on e64d168 too** (its sixth turn rests between rows): not yet
-looked into. Faults: 194 plant, all 18 of this pass caught. **Asked of the owner (2026-11-08),
-with pictures:** (1) *filter* as `sliders-horizontal` everywhere, not `list-filter`, which reads
-as the sort's `arrow-down-wide-narrow` beside it (recommended); (2) the field at 32 on a line it
-shares with chips (recommended); (3) remove the large kind, unused and its facts cut at 752
-(recommended). The concept, agreed after Atsumaru's explore page, is in `INTERFACE.md` (*The
-tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old. **Manhwara's `house-kit`**
-has the kit at 6291589 (35e8dba), the sort merged in e64d168.
-**Exact next step:** the owner's three answers made in the kit, each check seen to fail; then
-the search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the
-tools, More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers
-in place of `LargeResult`), after `kit/copy-kit.sh`.
+looked into. **The owner's answers (2026-11-08), made in 9bfc389:** *filter* is
+`sliders-horizontal`; the field 32 beside chips, its floor 200; More the icon alone, 32 square,
+on the first line (as Atsumaru's: "there should not be an extra line for More"), its badge on
+the corner. Suites pass; 198 faults plant, each of this pass caught. **The owner left the large
+kind to me: remove it** (unused; its facts cut at 752). It is in `kit.css` (`.hk-large*`,
+`--type-lead`), `options.js` (the kind, its use line, *menu*'s "large results"), the recipe (the
+kind, its links setting filters, `menuInHead`'s spacer), `catalogue.test.mjs` (three rows),
+`faults.mjs` (five), `INTERFACE.md` (lines 116, 289, 365), and `list-options` section 3, whose
+link-hover, chip-line and marked-words checks move to `kind=cards`, not go. The concept is in
+`INTERFACE.md` (*The tools' lines*) and 84fc12a. `reviews/search-sort-2026-11-08/` is old.
+**Manhwara's `house-kit`** has the kit at 6291589 (35e8dba), the sort merged in e64d168.
+**Exact next step:** remove the large kind as above, each moved check seen to fail; then the
+search page on `house-kit` (`SearchPage.tsx`: the field from the global search into the tools,
+More over Creator, Length, Added, Hide bookmarked, the title *Search*, banners and covers in
+place of `LargeResult`), after `kit/copy-kit.sh`.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
