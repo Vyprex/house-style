@@ -29,12 +29,13 @@ let palettes = 0;
 for (const r of levels) for (const g of levels) for (const b of levels) for (const accent of ['#000000', '#6e9be8', '#808080', '#ffff00', '#ffffff']) {
     const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
     const p = paletteOf(hex, accent);
-    const bg = parseHex(p['--bg']);
     const need = { '--text': floors.text, '--text-muted': floors.muted, '--accent': floors.accent, '--text-faint': floors.faint,
         '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status };
-    for (const [k, ratio] of Object.entries(need)) {
-        const c = contrast(parseHex(p[k]), bg);
-        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${p['--bg']} is ${c.toFixed(2)}:1, under ${ratio}:1`);
+    // On every surface text stands on, not the background alone (a light theme's accent fell to
+    // 4.29 on its highest surface, 2026-11-08).
+    for (const surface of ['--bg', '--surface-low', '--surface', '--surface-high', '--surface-variant']) for (const [k, ratio] of Object.entries(need)) {
+        const c = contrast(parseHex(p[k]), parseHex(p[surface]));
+        check(c >= ratio - 1e-9, `background ${hex}, accent ${accent}: ${k} ${p[k]} on ${surface} ${p[surface]} is ${c.toFixed(2)}:1, under ${ratio}:1`);
     }
     check(contrast(parseHex(p['--on-accent']), parseHex(p['--accent'])) >= 4.5, `background ${hex}, accent ${accent}: text on the accent under 4.5:1`);
     palettes++;

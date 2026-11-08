@@ -183,7 +183,7 @@
                 <p class="hk-note">Notify for these statuses; the default is Reading alone.</p></div>
             <div class="kp-control"><h3>7 · Buttons with words</h3>
                 <div class="kp-row"><button class="hk-button primary">Download 5 chapters</button><button class="hk-button">Mark read</button>
-                    <button class="hk-button quiet">Clear filters</button><button class="hk-button danger"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
+                    <button class="hk-button quiet"><svg class="hk-icon" data-icon="close"></svg>Clear filters</button><button class="hk-button danger"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
                     <button class="hk-button" aria-disabled="true" data-tip="Nothing is picked">Move</button></div>
                 <p class="hk-note">One filled accent button on a screen. The greyed one says why under the pointer.</p></div>
             <div class="kp-control"><h3>8 · Icon buttons, with tooltips</h3>
@@ -195,7 +195,7 @@
                     <button class="hk-icon-button" aria-label="Sync" aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg></button></div></div>
             <div class="kp-control"><h3>9 · Links</h3>
                 <div class="kp-row"><a class="hk-link" href="#controls">Settings › Accounts</a><a class="hk-link" href="https://lucide.dev" target="_blank" rel="noopener">lucide.dev<svg class="hk-icon" data-icon="leaves-app"></svg></a></div>
-                <p class="hk-note">By <a class="hk-link grey" href="#controls">Blue Lantern</a> · art by <a class="hk-link grey" href="#controls">Jang Yun</a></p></div>
+                <p class="hk-note">By <a class="hk-link" href="#controls">Blue Lantern</a> · art by <a class="hk-link" href="#controls">Jang Yun</a></p></div>
             <div class="kp-control"><h3>10 · A slider</h3>
                 <hk-slider min="50" max="200" step="10" value="120" default="100" unit="%" label="Text size" data-say></hk-slider>
                 <p class="hk-note">Click the value to type one: 137 stays 137, 900 becomes 200. The arrow before the value resets to 100%.</p></div>
@@ -329,10 +329,10 @@
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
                             <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="hk-end kp-column" data-hk-hide="1" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
-                            <button class="hk-sort-menu" data-menu="lib-sort" hidden><hk-fit data-menu-value></hk-fit><span class="hk-sort-sign"></span></button></div>
+                            <button class="hk-sort-menu" data-menu="lib-sort" hidden><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
                         <div id="lib-rows"></div>
                         <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
-                            <button class="hk-button quiet" id="lib-empty-clear">Clear filters</button></div>
+                            <button class="hk-button quiet" id="lib-empty-clear"><svg class="hk-icon" data-icon="close"></svg>Clear filters</button></div>
                     </hk-picks>
                 <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
@@ -340,8 +340,8 @@
                     <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
                 <hk-menu id="lib-sort" label="Sort" value="updated" order="descending">
-                    <button data-value="title">Title</button><button data-value="chapter" data-first="descending">Read</button>
-                    <button data-value="status">Status</button><button data-value="updated" data-first="descending">Updated</button></hk-menu>
+                    <button data-value="title" data-orders="A to Z|Z to A">Title</button><button data-value="chapter" data-first="descending" data-orders="Most read|Least read">Read</button>
+                    <button data-value="status">Status</button><button data-value="updated" data-first="descending" data-orders="Newest first|Oldest first">Updated</button></hk-menu>
                 <p class="kp-said hk-note" id="list-said" aria-live="polite">&nbsp;</p>
             </div>
             <div class="kp-list" id="loading">

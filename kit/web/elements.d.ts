@@ -10,7 +10,7 @@
 export type Order = 'ascending' | 'descending';
 export type HkEvent<T> = CustomEvent<{ value: T }>;
 export type HkSortEvent = CustomEvent<{ value: string; order: Order }>;
-/** Said as sort by the direction button alone (no menu). */
+/** Said as sort by the direction button (it stands alone, with no menu). */
 export type HkDirectionEvent = CustomEvent<{ order: Order }>;
 /**
  * Said as change from a row's toggle (button.hk-row-toggle, picks.js), true when its row opened. A
@@ -49,8 +49,8 @@ export interface HkPopoverElement extends HTMLElement { close(reason?: string): 
 export interface HkMenuElement extends HkPopoverElement { value: string; order: Order; readonly facets: 'one' | 'several' | null; values: string[] }
 /** A filter's chip opening its menu of facets (menu its id): its name, or once set its value, with its own ×. */
 export interface HkFilterElement extends HTMLElement { readonly menu: HkMenuElement | null }
-/** The direction button: after a sort menu (menu its id; says sort on the menu), or alone (order; says sort with { order }). */
-export interface HkSortDirectionElement extends HTMLElement { readonly menu: HkMenuElement | null; order: Order }
+/** The direction button, a list's one order where there is nothing else to sort by (order; says sort with { order }); with several sorts the sort menu holds the orders. */
+export interface HkSortDirectionElement extends HTMLElement { order: Order }
 /** The list whose rows can be picked: value the keys picked (data-pick, as strings), in the rows' order. Says change. */
 export interface HkPicksElement extends HTMLElement { value: string[]; readonly keys: string[]; rows(): HTMLElement[] }
 /** What acts on the rows picked; an action with data-ask asks inside it, its answer saying confirm (detail.value its value) from that button. */
@@ -83,7 +83,7 @@ export interface HkAttributes {
     'hk-popover': { id: string; label?: string };
     'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' };
     'hk-filter': { menu: string; label: string };
-    'hk-sort-direction': { menu?: string; order?: Order; first?: Order; orders?: string };
+    'hk-sort-direction': { order?: Order; first?: Order; orders?: string };
     'hk-picks': { main?: boolean | '' };
     'hk-selection-bar': { for: string; hidden?: boolean };
     'hk-scrollbar': { arrows?: boolean | '' };

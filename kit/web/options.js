@@ -370,7 +370,7 @@ export const internal = {
     'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',
     'hk-color-square': 'controls.js', 'hk-color-hues': 'controls.js', 'hk-color-marker': 'controls.js',
     'hk-popover': 'layers.js', 'hk-menu-item': 'layers.js', 'hk-facet': 'layers.js', 'hk-facet-tick': 'layers.js',
-    'hk-filter-text': 'layers.js', 'hk-filter-clear': 'layers.js',
+    'hk-filter-text': 'layers.js', 'hk-filter-clear': 'layers.js', 'hk-sort-orders': 'layers.js', 'hk-sort-room': 'layers.js',
     'hk-picking': 'picks.js', 'hk-bar-question': 'picks.js', 'hk-bar-ask': 'picks.js',
     'hk-own-scroll': 'scrollbar.js', 'hk-scroll-track': 'scrollbar.js', 'hk-scroll-handle': 'scrollbar.js',
     'hk-scroll-arrow': 'scrollbar.js', 'down': 'scrollbar.js', 'dragging': 'scrollbar.js',

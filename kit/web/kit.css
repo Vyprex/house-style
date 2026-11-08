@@ -817,7 +817,11 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-sort-menu:hover { background: var(--hairline-strong); color: var(--text); }
 .hk-sort-menu .hk-icon { width: 14px; height: 14px; }
 .hk-sort-menu [data-menu-value] { white-space: nowrap; }
-.hk-sort-sign { display: inline-flex; }
+/* The arrow first, yet the button's baseline its words' (a flex box takes its first item's): a
+   letter of no width beside the arrow gives the sign the words' baseline, so the button sits on a
+   line of texts by its words. */
+.hk-sort-sign { display: inline-flex; align-items: center; }
+.hk-sort-sign::before { content: '\200b'; }
 /* At a head row's end, against it, so only its inner edge moves as the name changes. */
 .hk-list-head > .hk-sort-menu { justify-self: end; }
 /* The sort over a list — its menu's button, or the direction button alone — at the end of its

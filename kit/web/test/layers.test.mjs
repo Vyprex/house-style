@@ -383,11 +383,11 @@ const held = await p.js(`(async () => { const m = document.createElement('hk-men
 ok(held === JSON.stringify({ items: 2, resetItem: false, tickRoom: false, role: '' }), `menu: its items its own buttons, not a held slider's reset arrow (${held})`);
 // The properties a framework sets, taken as their attributes (one set before the element is in the page).
 const props = await p.js(`(() => { const f = document.createElement('hk-filter'); f.setAttribute('label', 'Type'); f.menu = 'f-type'; document.body.append(f);
-    const d = document.createElement('hk-sort-direction'); document.body.append(d); d.menu = 'f-type';
+    const d = document.createElement('hk-sort-direction'); d.order = 'descending'; document.body.append(d);
     const m = document.createElement('hk-menu'); m.facets = 'several'; m.values = ['x'];
-    const out = { filter: f.getAttribute('menu'), opens: f.querySelector('.hk-chip').dataset.menu, direction: d.getAttribute('menu'), facets: m.getAttribute('facets'), value: m.getAttribute('value') };
+    const out = { filter: f.getAttribute('menu'), opens: f.querySelector('.hk-chip').dataset.menu, direction: d.getAttribute('order'), facets: m.getAttribute('facets'), value: m.getAttribute('value') };
     f.remove(); d.remove(); return JSON.stringify(out); })()`);
-ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'f-type', facets: 'several', value: 'x' }), `properties: menu, facets and values set as their attributes (${props})`);
+ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'descending', facets: 'several', value: 'x' }), `properties: menu, order, facets and values set as their attributes (${props})`);
 
 // --- A field's focus: its accent border, not the ring as well -------------------------------------
 await p.click('#folder-field input'); await settle();

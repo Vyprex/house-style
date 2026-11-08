@@ -349,7 +349,7 @@ ok(groupAudit.off.length === 0, `group heading without picking: ${groupAudit.com
 
 // 3. From Manhwara's search page (round 3's batch 3). Large results: rows 92, the cover 56 × 78, the
 // title 16 in 600, the facts 12 apart; the second column at most 340 and in one place on every row.
-const searchPage = 'kind=large&filters=facets&sort=menu-direction&picks=off';
+const searchPage = 'kind=large&filters=facets&sort=menu-tools&picks=off';
 await onStage(searchPage);
 const large = JSON.parse(await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')], r = rows[0], pic = r.querySelector('.hk-picture').getBoundingClientRect(), t = getComputedStyle(r.querySelector('.hk-row-text > :first-child'));
     const facts = [...r.querySelectorAll('.hk-facts > span')].map(e => e.getBoundingClientRect()), more = rows.map(x => x.querySelector('.hk-large-more').getBoundingClientRect());
@@ -369,24 +369,24 @@ ok(byLink.set && byLink.chip === 'Blue Lantern' && byLink.shown > 0 && byLink.sh
 // as a filter chip's; a set chip's × centred where an unset one's ⌄ is, so nothing moves sideways.
 const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e.getBoundingClientRect(), tools = document.querySelector('#stage .hk-list-tools');
     const unset = tools.querySelector('hk-filter:not([set])'), set = tools.querySelector('hk-filter[set]'), lone = tools.querySelector('hk-chips.hk-filter-width > button');
-    const sign = unset.querySelector('.hk-chip > .hk-icon'), x = set.querySelector('.hk-filter-clear'), sortSign = tools.querySelector('.hk-sort-group > .hk-sort-menu > .hk-icon');
+    const sign = unset.querySelector('.hk-chip > .hk-icon'), x = set.querySelector('.hk-filter-clear'), sortSign = tools.querySelector('.hk-sort-group > .hk-sort-menu:not(.hk-sort-room) > .hk-icon:last-child');
     const textLeft = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().left; };
     return { signs: [r(sign).width, r(sortSign).width], words: [textLeft(unset.querySelector('.hk-filter-text')) - r(unset).left, textLeft(lone) - r(lone).left],
         cross: (r(set).right - (r(x).left + r(x).right) / 2) - (r(unset).right - (r(sign).left + r(sign).right) / 2) }; })())`));
 ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the outlined sort (${chipLine.signs})`);
 ok(Math.abs(chipLine.words[0] - 13) < 0.5 && Math.abs(chipLine.words[1] - chipLine.words[0]) < 0.5, `chips: the lone chip's words at the chips' inset, 12 inside the border (${chipLine.words})`);
 ok(Math.abs(chipLine.cross) < 0.5, `chips: a set chip's × centred where the ⌄ was (${chipLine.cross} off)`);
-// A grey link among grey words: a faint underline at rest, the accent under the pointer.
-const greyLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-large-more a.hk-link.grey'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
-    const accent = getComputedStyle(probe).color; probe.remove(); const c = s.textDecorationColor, alpha = /\\/\\s*([\\d.]+)\\)$/.exec(c)?.[1] ?? /^rgba\\([^)]*,\\s*([\\d.]+)\\)$/.exec(c)?.[1] ?? '1';
-    return { line: s.textDecorationLine, alpha: +alpha, accent: s.color === accent, box: (b => [b.left + b.width / 2, b.top + b.height / 2])(a.getBoundingClientRect()) }; })())`;
+// A link among grey words: in the accent as everywhere, no underline at rest, underlined under the pointer.
+const resultLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-large-more a.hk-link'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
+    const accent = getComputedStyle(probe).color; probe.remove();
+    return { line: s.textDecorationLine, accent: s.color === accent, box: (b => [b.left + b.width / 2, b.top + b.height / 2])(a.getBoundingClientRect()) }; })())`;
 await p.mouse('mouseMoved', 5, 5); await wait(250);
-const atRest = JSON.parse(await p.js(greyLink));
+const atRest = JSON.parse(await p.js(resultLink));
 await p.mouse('mouseMoved', atRest.box[0], atRest.box[1]); await wait(250);
-const pointed = JSON.parse(await p.js(greyLink));
+const pointed = JSON.parse(await p.js(resultLink));
 await p.mouse('mouseMoved', 5, 5); await wait(150);
-ok(atRest.line === 'underline' && atRest.alpha > 0 && atRest.alpha < 0.6 && !atRest.accent && pointed.accent,
-    `grey link: a faint underline at rest, the accent under the pointer (${JSON.stringify({ atRest, pointed })})`);
+ok(atRest.line === 'none' && atRest.accent && pointed.line === 'underline' && pointed.accent,
+    `result link: in the accent among grey words, underlined under the pointer alone (${JSON.stringify({ atRest, pointed })})`);
 
 // The typed words marked: every place a word stands, any case; the title keeps its width, the
 // marks in the accent on no ground.
@@ -403,57 +403,71 @@ const marked = JSON.parse(await p.js(`JSON.stringify((() => { const t = ${titleO
 ok(Math.abs(marked.width - plainWidth) < 0.5 && marked.accent && marked.ground === 'rgba(0, 0, 0, 0)' && marked.weight === '600' && marked.html === 'Under <mark>the</mark> Ninth Moon',
     `marked: the title keeps its width (${plainWidth} → ${marked.width}), the marks in the accent on no ground (${JSON.stringify(marked)})`);
 
-// The sort group: at the end of its line at 1400, on the second line and at its end at 1100, and
-// mirrored there (the owner's word at the search review): the direction button first, then the
-// menu's button, its sign before its words and the words against its end. With .hk-start at the
-// line's start the reverse: the words first, against the button's start, the sign after them, the
-// direction button last. Title, picked first, is shorter than the widest (Updated), so where the
-// words stand in their room shows.
+// The sort group: at the end of its line at 1400, on the second line and at its end at 1100, its
+// signs where they always are (nothing mirrored, INTERFACE.md): the order's arrow, the sort's name,
+// ⌄. Its room the longest name's (.hk-sort-room, a copy unseen and out of reach), the button as wide
+// as its words against the group's end, so the line wraps on the room and only the button's inner
+// edge moves as the name changes. Title, picked first, is shorter than the widest name.
+const sortButtonSel = '#stage .hk-sort-group > .hk-sort-menu:not(.hk-sort-room)';
 const groupAt = `JSON.stringify((() => { const tools = document.querySelector('#stage .hk-list-tools'), g = tools.querySelector('.hk-sort-group'), r = e => e.getBoundingClientRect(), first = tools.firstElementChild;
-    const menu = g.querySelector('.hk-sort-menu'), fit = menu.querySelector('hk-fit'), shown = fit.querySelector('.hk-fit-shown'), words = document.createRange(); words.selectNodeContents(shown);
+    const menu = g.querySelector('.hk-sort-menu:not(.hk-sort-room)'), room = g.querySelector('.hk-sort-room'), value = menu.querySelector('[data-menu-value]');
+    const parts = [menu.querySelector('.hk-sort-sign'), value, menu.querySelector(':scope > svg')].map(e => Math.round(r(e).left));
     return { end: r(tools).right - r(g).right, start: r(g).left - r(tools).left, line: Math.round((r(g).top + r(g).bottom) / 2 - (r(first).top + r(first).bottom) / 2),
-        directionLast: r(g.querySelector('hk-sort-direction')).left > r(menu).left, signFirst: r(menu.querySelector('.hk-icon')).left < r(fit).left,
-        wordsFromStart: Math.round(words.getBoundingClientRect().left - r(fit).left), wordsFromEnd: Math.round(r(fit).right - words.getBoundingClientRect().right) }; })())`;
-const mirrored = a => !a.directionLast && a.signFirst && a.wordsFromEnd === 0 && a.wordsFromStart > 0;
-const byTitle = `(() => { document.getElementById('list-sort').value = 'title'; })()`;
-const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => p.js(byTitle)).then(() => wait(100)).then(() => p.js(groupAt))));
-const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => p.js(byTitle)).then(() => wait(100)).then(() => p.js(groupAt))));
-ok(at1400.end < 0.5 && Math.abs(at1400.line) < 0.5 && mirrored(at1400) && at1100.end < 0.5 && at1100.line > 30 && mirrored(at1100),
-    `sort group: at the end of its line at 1400 and on the second line at 1100, mirrored: the direction button first, the sign before the words, the words at the end (${JSON.stringify({ at1400, at1100 })})`);
-// Where an app stands the group first on its line, before the search field.
-await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); })()`); await wait(100);
+        inOrder: parts[0] < parts[1] && parts[1] < parts[2], buttonEnd: r(g).right - r(menu).right, buttonStart: r(menu).left - r(g).left,
+        group: r(g).width, room: room ? r(room).width : 0, button: r(menu).width,
+        unseen: room ? [getComputedStyle(room).visibility, room.getAttribute('aria-hidden'), room.inert, room.hasAttribute('data-menu')].join() : '' }; })())`;
+const sortTo = v => p.js(`(() => { document.getElementById('list-sort').value = '${v}'; })()`);
+const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => sortTo('title')).then(() => wait(100)).then(() => p.js(groupAt))));
+const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => sortTo('title')).then(() => wait(100)).then(() => p.js(groupAt))));
+const atEnd = a => a.end < 0.5 && a.inOrder && Math.abs(a.buttonEnd) < 0.5;
+ok(atEnd(at1400) && Math.abs(at1400.line) < 0.5 && atEnd(at1100) && at1100.line > 30,
+    `sort group: at the end of its line at 1400 and on the second line at 1100, the button against its end; the arrow, the name, ⌄, nothing mirrored (${JSON.stringify({ at1400, at1100 })})`);
+ok(at1400.unseen === 'hidden,true,true,false' && Math.abs(at1400.group - at1400.room) < 0.5 && at1400.button < at1400.room - 1,
+    `sort group: its room a copy of the button at the longest name, unseen, out of reach, opening nothing; Title's button narrower than it (${JSON.stringify(at1400)})`);
+// Stillness: every sort chosen, the group keeps its width and the button its end; the menu opens
+// from the group's end, so it stays put as the name changes.
+const menuEnd = async () => { await p.click(sortButtonSel); await wait(250); const x = await p.js(`(() => { const m = document.getElementById('list-sort').getBoundingClientRect(), g = document.querySelector('#stage .hk-sort-group').getBoundingClientRect(); return [Math.round(m.right - g.right), document.getElementById('list-sort').matches(':popover-open')]; })()`); await p.click(sortButtonSel); await wait(200); return x; };
+await onStage(searchPage, 1400);
+const still = [];
+for (const v of ['title', 'chapter', 'status', 'updated']) { await sortTo(v); await wait(100); const a = JSON.parse(await p.js(groupAt)); still.push([v, Math.round(a.group * 10) / 10, Math.round(a.buttonEnd * 10) / 10, ...(await menuEnd())]); }
+ok(new Set(still.map(s => s[1])).size === 1 && still.every(s => Math.abs(s[2]) < 0.5 && s[3] === 0 && s[4]),
+    `sort group: whichever sort is chosen, one width, the button at its end, the menu's end on the group's end (${JSON.stringify(still)})`);
+// Where an app stands the group first on its line, before the search field: against the line's
+// start, the button against the group's start, its menu opening from there.
+await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); document.getElementById('list-sort').value = 'title'; })()`); await wait(100);
 const started = JSON.parse(await p.js(groupAt.replace('first = tools.firstElementChild', 'first = tools.querySelector(".hk-search")')));
-ok(started.start < 0.5 && started.directionLast && !started.signFirst && started.wordsFromStart === 0 && started.wordsFromEnd > 0 && Math.abs(started.line) < 0.5,
-    `sort group: .hk-start stands it at the line's start, the words first, the sign after them, the direction button last (${JSON.stringify(started)})`);
-// Beside chips, the menu's button with the direction button after it outlined as a chip and at its
-// height; the menu's button alone keeps its own look.
-const outline = sel => `JSON.stringify((() => { const b = document.querySelector('#stage .hk-sort-group > .hk-sort-menu'), chip = document.querySelector('${sel}'), s = getComputedStyle(b), c = getComputedStyle(chip);
-    return { border: s.borderTopWidth, radius: s.borderRadius === c.borderRadius, line: s.borderTopColor === c.borderTopColor, height: b.getBoundingClientRect().height, chip: chip.getBoundingClientRect().height }; })())`;
+await p.click(sortButtonSel); await wait(250);
+const startMenu = await p.js(`Math.round(document.getElementById('list-sort').getBoundingClientRect().left - document.querySelector('#stage .hk-sort-group').getBoundingClientRect().left)`);
+await p.click(sortButtonSel); await wait(200);
+ok(started.start < 0.5 && started.inOrder && Math.abs(started.buttonStart) < 0.5 && Math.abs(started.line) < 0.5 && startMenu === 0,
+    `sort group: .hk-start stands it at the line's start, the button against its start, its menu opening from there, nothing mirrored (${JSON.stringify({ started, startMenu })})`);
+// Beside chips, the menu's button outlined as a chip and at its height, its room too; with no chips
+// on its line, its own look.
+const outline = sel => `JSON.stringify((() => { const b = document.querySelector('${sortButtonSel}'), room = document.querySelector('#stage .hk-sort-room'), chip = document.querySelector('${sel}'), s = getComputedStyle(b), c = chip && getComputedStyle(chip);
+    return { border: s.borderTopWidth, radius: c ? s.borderRadius === c.borderRadius : null, line: c ? s.borderTopColor === c.borderTopColor : null, height: b.getBoundingClientRect().height, chip: chip?.getBoundingClientRect().height,
+        room: room ? getComputedStyle(room).borderTopWidth + ' ' + room.getBoundingClientRect().height : '' }; })())`;
 await onStage(searchPage);
 const outlined = JSON.parse(await p.js(outline('#stage hk-filter .hk-chip')));
-await onStage('filters=chips&sort=menu');
-const alone = JSON.parse(await p.js(outline('#stage hk-chips .hk-chip, #stage hk-chips button')));
-ok(outlined.border === '1px' && outlined.radius && outlined.line && outlined.height === outlined.chip && alone.border === '0px',
-    `sort group: the menu's button outlined as a chip beside chips with the direction button after it, its own look alone (${JSON.stringify({ outlined, alone })})`);
+await onStage('sort=menu-tools');
+const alone = JSON.parse(await p.js(outline('#stage hk-chips .hk-chip')));
+ok(outlined.border === '1px' && outlined.radius && outlined.line && outlined.height === outlined.chip && outlined.room === `1px ${outlined.height}` && alone.border === '0px',
+    `sort group: the menu's button outlined as a chip beside chips, its room alike; its own look with none (${JSON.stringify({ outlined, alone })})`);
 
-// The direction button after the menu: its tooltip the order and the other, a press turning the rows
-// round and saying sort on the menu; greyed on an item with one order, which picked again stays in it.
+// The orders in the menu: a sort with one order shows it, greyed, saying so; picked again, the sort
+// stays in it. The menu says sort only for a pick that changes something.
 await onStage(searchPage);
 await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);
-const direction = `JSON.stringify((() => { const b = document.querySelector('#stage hk-sort-direction button'), rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden);
-    return { label: b.getAttribute('aria-label'), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? '', first: rows[0].querySelector('.hk-row-text > :first-child').textContent, order: document.getElementById('list-sort').order, sorts }; })())`;
-const newest = JSON.parse(await p.js(direction));
-await p.click('#stage hk-sort-direction button'); await wait(200);
-const oldest = JSON.parse(await p.js(direction));
-ok(newest.label === 'Newest first: press for oldest first' && oldest.label === 'Oldest first: press for newest first' && newest.first !== oldest.first
-    && JSON.stringify(oldest.sorts) === '[{"value":"updated","order":"ascending"}]', `direction button: its tooltip the order and the other, a press turning the rows round, sort said (${JSON.stringify({ newest, oldest })})`);
-const pickStatus = async () => { await p.click('#stage .hk-sort-group .hk-sort-menu'); await wait(250); await p.click('#list-sort button[data-value="status"]'); await wait(250); };
+const orderState = `JSON.stringify((() => { const menu = document.getElementById('list-sort'), rows = [...document.querySelectorAll('#stage .hk-large > .hk-row')].filter(r => !r.hidden);
+    return { orders: [...menu.querySelectorAll('.hk-sort-orders > button')].map(b => [b.textContent, b.getAttribute('aria-checked'), b.getAttribute('aria-disabled'), b.dataset.tip ?? '']),
+        first: rows[0].querySelector('.hk-row-text > :first-child').textContent, order: menu.order, value: menu.value, sorts }; })())`;
+const pickStatus = async () => { await p.click(sortButtonSel); await wait(250); await p.click('#list-sort button[data-value="status"]'); await wait(250); };
 await pickStatus();
-const one = JSON.parse(await p.js(direction));
+const one = JSON.parse(await p.js(orderState));
 await pickStatus();
-const again = JSON.parse(await p.js(direction));
-ok(one.greyed === 'true' && one.tip === 'Status has one order' && again.order === one.order && again.first === one.first,
-    `direction button: greyed on an item with one order, saying so; picked again, it stays in it (${JSON.stringify({ one, again })})`);
+const again = JSON.parse(await p.js(orderState));
+ok(one.value === 'status' && one.orders.length === 1 && one.orders[0][0] === 'Status' && one.orders[0][2] === 'true' && one.orders[0][3] === 'Status has one order'
+    && again.order === one.order && again.first === one.first && again.sorts.length === 1,
+    `sort menu: a sort with one order shows it greyed, saying so; picked again it stays, saying nothing (${JSON.stringify({ one, again })})`);
 // The direction button alone: the rows by when they updated, turned round by a press.
 await onStage('sort=direction');
 await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);

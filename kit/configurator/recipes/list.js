@@ -154,7 +154,7 @@ function topOf(o, kind) {
     const count = o.count === 'on' ? '<span class="hk-list-count"></span>' : '';
     const pills = o.filters === 'pills' ? `<hk-segmented class="hk-apart" value="all" aria-label="Show"><button data-value="all">All<span class="hk-count"></span></button>${statuses.map(s =>
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
-    const clearAll = '<button class="hk-button quiet" data-clear-filters>Clear filters</button>';
+    const clearAll = '<button class="hk-button quiet" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button>';
     const chips = o.filters === 'chips' ? `<hk-chips aria-label="Show">${statuses.map(s => `<button data-value="${s}">${statusNames[s]}</button>`).join('')}</hk-chips>
         ${clearAll}` : '';
     // Chips opening facets, all of one width, and a lone chip among them taking it too.
@@ -172,7 +172,7 @@ function topOf(o, kind) {
 }
 
 const emptyLine = o => (o.search !== 'none' || o.filters !== 'none'
-    ? '<div class="hk-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p><button class="hk-button quiet" data-clear-filters>Clear filters</button></div>'
+    ? '<div class="hk-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p><button class="hk-button quiet" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button></div>'
     : '<div class="hk-empty" hidden><p>Nothing in the library: a series added from the search page waits here.</p></div>');
 
 /** The part's markup; `print` for the markup shown to copy (the covers named, the rows cut short). */
