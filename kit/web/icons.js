@@ -30,6 +30,7 @@ const shapes = {
     'view-covers': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
     'highest-first': '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/>',
     'lowest-first': '<path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/>',
+    'move-handle': '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
     'opens-here': '<path d="m6 9 6 6 6-6"/>',
     'opens-screen': '<path d="m9 18 6-6-6-6"/>',
     'previous': '<path d="m15 18-6-6 6-6"/>',
@@ -41,7 +42,7 @@ const shapes = {
 export const iconNames = Object.keys(shapes);
 
 /** The Lucide icon drawn for each. */
-export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
+export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","move-handle":"grip-vertical","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
 
 /** An icon as SVG markup, for a framework that writes markup itself. */
 export function iconSvg(name) {

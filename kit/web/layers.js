@@ -220,6 +220,25 @@ export function place(el, { anchor, point, align = 'start' }) {
     el.dataset.side = side;
 }
 
+// --- What scrolls around a list -------------------------------------------------------------------
+
+/** The part that scrolls around a list: the nearest box with its own scrolling, else the page. */
+export function scrollerOf(el) {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+        const y = getComputedStyle(p).overflowY;
+        if ((y === 'auto' || y === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return document.scrollingElement;
+}
+
+/** Where a list shows its rows: inside its scroller, below a head that stays at its top. */
+export function shownPartOf(list, scroller) {
+    const r = scroller === document.scrollingElement ? { top: 0, bottom: innerHeight } : scroller.getBoundingClientRect();
+    const head = list.querySelector('.hk-list-head');
+    const headBottom = head ? head.getBoundingClientRect().bottom : 0;
+    return { top: Math.max(0, r.top, headBottom), bottom: Math.min(innerHeight, r.bottom) };
+}
+
 // --- Menus and panels ----------------------------------------------------------------------------
 
 /** What opens a menu or panel: a button naming it in data-menu, or a row in data-context-menu. */

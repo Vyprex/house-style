@@ -40,7 +40,10 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js';
+const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder';
+const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
+const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
+const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
 const faintEnd = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }';
 const faintStart = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])),';
 const faults = [
@@ -291,6 +294,51 @@ const faults = [
     { name: 'click guard takes the row', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]')`, suite: lo, check: 'faint: what an unavailable row holds' },
     { name: 'held switch clicks through', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]:not(.hk-row, .hk-switch)')`, suite: lo, check: 'faint: a held-off switch: a click changes nothing' },
     { name: 'held reason off the button', file: ctl, text: 'if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;', with: '', suite: lo, check: 'faint: a held-off switch says why' },
+    // Batch (4), point 2: rows moved by hand.
+    { name: 'drag at once', file: ord, text: 'const dragAfter = 4;', with: 'const dragAfter = 1;', suite: ro, check: 'order: a press moved under 4 px' },
+    { name: 'drag late', file: ord, text: 'const dragAfter = 4;', with: 'const dragAfter = 9;', suite: ro, check: 'order: past 4 px the row lifts' },
+    { name: 'lifted row not raised', file: css, text: liftedRule, with: liftedRule.replace('background: var(--surface-high); ', ''), suite: ro, check: 'order: past 4 px the row lifts' },
+    { name: 'lifted row under the rest', file: css, text: liftedRule, with: liftedRule.replace('z-index: 1; ', ''), suite: ro, check: 'order: past 4 px the row lifts' },
+    { name: 'lifted row goes sideways', file: ord, text: 'row.style.translate = `0 ${dy}px`;', with: 'row.style.translate = `${dy}px ${dy}px`;', suite: ro, check: 'order: it follows the pointer up and down only' },
+    { name: 'makes way early', file: ord, text: yields, with: yields.replace('foot > s.top + s.height / 2', 'foot > s.top'), suite: ro, check: 'order: a row not yet passed' },
+    { name: 'makes way late', file: ord, text: yields, with: yields.replace('foot > s.top + s.height / 2', 'foot > s.top + s.height'), suite: ro, check: 'order: a row makes way' },
+    { name: 'no glide', file: css, text: 'html.hk-ordering .hk-row { transition: translate var(--motion-quick) var(--ease); }', with: '', suite: ro, check: 'order: the others glide' },
+    { name: 'row never returns', file: ord, text: "s.row.style.translate = passed ? `0 ${i > from ? -self.height : self.height}px` : '';", with: 'if (passed) s.row.style.translate = `0 ${i > from ? -self.height : self.height}px`;', suite: ro, check: 'order: back above its middle' },
+    { name: 'release says nothing', file: ord, text: 'if (to !== from) moveTo(handle, to, true);', with: '', suite: ro, check: 'order: change said once on release' },
+    { name: 'release says when nothing moved', file: ord, text: 'if (to === from || to < 0 || to >= rows.length) return;', with: '', suite: ro, check: 'order: ↑ on the first row does nothing' },
+    { name: 'left lifted', file: ord, text: "row.classList.remove('hk-lifted');", with: '', suite: ro, check: 'order: on release nothing is left lifted' },
+    { name: 'drag ends in a menu', file: ord, text: 'if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); return; }', with: '', suite: ro, check: 'order: the click that ends a drag' },
+    { name: 'focus not put back', file: ord, text: 'if (!now?.button || document.activeElement === now.button) return;', with: 'return;', suite: ro, check: 'order: focus stays on the handle after a drag' },
+    { name: 'Esc ignored', file: ord, text: "if (ev.key !== 'Escape' || state !== 'lifted') return;", with: 'return;', suite: ro, check: 'order: Esc puts the row back' },
+    { name: 'Esc then pointer moves', file: ord, text: "state = 'put back';", with: "state = 'pressed';", suite: ro, check: 'order: after Esc the pointer moves nothing' },
+    { name: 'Esc release opens the menu', file: ord, text: 'swallowClick = true;', with: "swallowClick = state === 'lifted';", suite: ro, check: 'order: after Esc the release opens no menu' },
+    { name: 'goes past the first', file: ord, text: 'const dy = Math.max(slots[0].top - self.top, Math.min(last.top + last.height - self.height - self.top, moved));', with: 'const dy = Math.min(last.top + last.height - self.height - self.top, moved);', suite: ro, check: 'order: the row goes no higher' },
+    { name: 'arrows taken by nothing', file: ord, text: "(e.key === 'ArrowUp' ? -1 : 1)", with: "(e.key === 'ArrowUp' ? 0 : 1)", suite: ro, check: 'order: ↑ moves the row up one' },
+    { name: 'said at once', file: ord, text: 'saying = setTimeout(() => { voice.textContent = words; }, sayAfter);', with: 'voice.textContent = words;', suite: ro, check: 'order: a run of moves is said once' },
+    { name: 'said only by keys', file: ord, text: "if (to !== from) moveTo(handle, to, true);", with: "if (to !== from) { const v = document.querySelector('.hk-order-said'); moveTo(handle, to, true); setTimeout(() => { if (v) v.textContent = ''; clearTimeout(saying); }); }", suite: ro, check: 'order: a drag is said aloud' },
+    { name: 'said loudly or not at all', file: ord, text: "voice.setAttribute('aria-live', 'polite');", with: '', suite: ro, check: 'order: said politely' },
+    { name: 'between the wrong rows', file: ord, text: '`Moved between ${nameOf(others[to - 1])} and ${nameOf(others[to])}`', with: '`Moved between ${nameOf(others[to])} and ${nameOf(others[to - 1])}`', suite: ro, check: 'order: between two, said' },
+    { name: 'menu not greyed at the ends', file: ord, text: 'item.dataset.tip = reasons[m.atEnd];', with: '', suite: ro, check: 'order: on the first row' },
+    { name: 'last row\'s reason wrong', file: ord, text: "last: 'Already last'", with: "last: 'Already first'", suite: ro, check: 'order: on the last row' },
+    { name: 'greyed item moves', file: ord, text: 'if (!item || isOff(item) || !forHandle) return;', with: 'if (!item || !forHandle) return;', suite: ro, check: 'order: a greyed item moves nothing' },
+    { name: 'to bottom stops short', file: ord, text: "to: (_, n) => n - 1, atEnd: 'last'", with: "to: (_, n) => n - 2, atEnd: 'last'", suite: ro, check: 'order: Move to bottom' },
+    { name: 'to top stops short', file: ord, text: "to: () => 0, atEnd: 'first'", with: "to: () => 1, atEnd: 'first'", suite: ro, check: 'order: Move to top' },
+    { name: 'the menu for another row', file: ord, text: 'if (!isOff(button)) fillMenu(button.parentElement);', with: 'if (!isOff(button) && !forHandle) fillMenu(button.parentElement);', suite: ro, check: 'order: on the last row' },
+    { name: 'greyed handle drags', file: ord, text: 'if (button && e.button === 0 && !isOff(button)) pressed(button.parentElement, e);', with: 'if (button && e.button === 0) pressed(button.parentElement, e);', suite: ro, check: 'order: a greyed handle does not drag' },
+    { name: 'greyed handle opens the menu', file: ord, text: 'else this.button.dataset.menu = menuId;', with: 'this.button.dataset.menu = menuId;', suite: ro, check: 'order: a handle greyed' },
+    { name: 'greyed handle takes keys', file: ord, text: 'e.shiftKey || isOff(button)) return;', with: 'e.shiftKey) return;', suite: ro, check: 'order: a greyed handle takes no key' },
+    { name: 'greyed handle\'s reason lost', file: ord, text: 'if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;', with: '', suite: ro, check: 'order: a handle greyed' },
+    { name: 'hidden row loses its place', file: ord, text: 'keys.indexOf(handleIn(others[to]).value)', with: 'to', suite: ro, check: 'order: a row moved past a hidden one' },
+    { name: 'moves across groups', file: ord, text: "const rowsBeside = handle => [...handle.closest('.hk-row').parentElement.children]", with: "const rowsBeside = handle => [...handle.closest('hk-picks, .hk-list').querySelectorAll('.hk-row')]", suite: ro, check: 'order: the last row of a group' },
+    { name: 'list does not scroll', file: ord, text: 'scroller.scrollTop = before + way * Math.max(1, Math.round(speed * seconds));', with: '', suite: ro, check: 'order: within 20 of its edge' },
+    { name: 'edge too deep', file: ord, text: 'const edge = 20;', with: 'const edge = 48;', suite: ro, check: 'order: more than 20 from the edge' },
+    { name: 'scroll not followed', file: ord, text: 'const moved = y - startY + scroller.scrollTop - startScroll;', with: 'const moved = y - startY;', suite: ro, check: 'order: the row stays under the pointer' },
+    { name: 'handle not faint', file: css, text: handleRule, with: handleRule.replace(' color: var(--text-faint);', ''), suite: ro, check: 'order: the handle faint at rest' },
+    { name: 'handle not full under the pointer', file: css, text: '.hk-order-handle.hk-order-handle:not([aria-disabled="true"]):hover { color: var(--text); }', with: '', suite: ro, check: 'order: the handle in full' },
+    { name: 'handle too wide', file: css, text: handleRule, with: handleRule.replace('width: 24px', 'width: 32px'), suite: ro, check: 'order: the handle in a room of 24' },
+    { name: 'handle apart from its title', file: css, text: ':is(.hk-list-head, .hk-row) > :is(hk-handle, .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }', with: '', suite: ro, check: 'order: 8 from the handle' },
+    { name: 'head row keeps no room', file: recipe, text: `\${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}`, with: '', suite: ro, check: 'order: the head row keeps the room' },
+    { name: 'handle unnamed', file: ord, text: "this.button.setAttribute('aria-label', `Move ${this.getAttribute('name') ?? ''}`.trim());", with: '', suite: ro, check: 'order: the handle named for its row' },
     { name: 'switch off the heading\'s middle', file: css, text: '.hk-list-title { grid-area: 1 / 1; align-self: center; }', with: '.hk-list-title { grid-area: 1 / 1; }', suite: 'configurator', check: 'list: views=on changes' },
 ];
 

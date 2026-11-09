@@ -6,9 +6,8 @@
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
 
-**The handover by relevance** (rules 10 and 11, `context.mjs`, `tools/sessions.mjs`): built and
-carried into all nine projects (8ba4b0d; why in `LESSONS.md`). `context-faults.sh` takes 30
-minutes, each fault rerunning all of `tooling.sh`: let it run the context section alone.
+`context-faults.sh` takes 30 minutes, each fault rerunning all of `tooling.sh`: let it run the
+context section alone.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
@@ -39,19 +38,12 @@ fail. **Build** (newer device): all 217 faults plant; `tests/tooling.sh` last at
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
-**Search, second pass and the wheel: done and seen** (what and why in the commits and `LESSONS.md`).
-Manhwara's `house-kit` has the kit at a5ef9ef and the search page on it;
-`kit/measure/manhwara-search-page.mjs` drives it. **Proposed, for the owner:** the filters joining,
+**Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
 the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
-**What the search's review left unlooked at: looked at** (a5ef9ef, its three fixes in its body;
-Manhwara 49052d1; `kit/measure/manhwara-themes-tips-focus.mjs` passes). **Not run:** `faults.mjs`
-whole (the three new ones only), `tests/tooling.sh`; a tooltip over a dialog. **Left:** on a custom
-background paler than `#141414` a current item under the pointer reaches 6.19 even in full ink;
-into `groundsOf`, it would move `--text` in every theme and Android's table, for one hover state.
 **Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
-until it's alright enough and then continue"*): judged so; no more time unless a light theme ships.
+until it's alright enough and then continue"*): no more time unless a light theme ships.
 
 **Batch (4)** (concept in § Next, agreed as revised, 2026-11-09 *"sounds good"*). **Point 1, the
 faint row: done**, in the kit (13ade70; `switch` and `unavailable` in `options.js`, 11 faults
@@ -60,17 +52,26 @@ kit at 6905449; `kit/measure/manhwara-downloads.mjs` drives *No folder*, 11 step
 1100, seen to fail on the build before). **For the owner, seen there:** a faint title in full ink
 at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, which stays
 as agreed; its weight 600 keeps it the title.
-**Exact next step: point 2, then 3**, the *Then* line there saying what each needs; `pick-menu` and
-`order` stand unbuilt in `kit/web/options.js`, *Order* in `interface/INTERFACE.md` wants the
-handle's menu.
-For 2: `grip-vertical` is not in `kit/web/icons.js` (`kit/web/tools/icons.mjs`, needing
-`lucide-static` at the version in `kit/web/VERSIONS`); a drag on `.hk-check` is `picks.js`'s, the
-handle apart; a row's menu is `hk-menu` with `data-menu` on the handle. In a check, a tooltip goes
-with any scroll: centre the row first.
+**Point 2, rows moved by a handle: built in the kit, its faults half-settled.** `kit/web/order.js`
+(`hk-handle`), option `order` in `options.js` and the recipe, *Order* and the icon table in
+`INTERFACE.md`, suite `kit/web/test/reorder.test.mjs`; the eight kit suites pass; seen at 1400 and
+1100 (lifted, menu). Its needs: Sort *None*, rows that do not open. No Manhwara screen uses it, so
+no rebuild and no copy-kit yet. 44 faults added (261 plant); `node kit/web/test/faults.mjs "order:"`
+ended 37 caught, 7 not. **Exact next step, those 7, then run that line again:** in `order.js`,
+`if (!item || isOff(item) || !forHandle)` is dead (`moveTo` already refuses those places): drop the
+`isOff(item)` and the fault *greyed item moves*. In `kit.css` the `.hk-order-handle…:hover` colour
+rule is redundant with the icon button's: drop it and *handle not full under the pointer*. In
+`reorder.test.mjs`, *greyed handle's reason lost* threw on `off.tip.startsWith`: `off.tip?.`. *Head
+row keeps no room* threw on `.hk-order-room + *` being null: guard `place` (`?.`) so the check
+fails instead. *Release says nothing* threw too, at a `p.js`, not yet looked at: read its line. In
+`faults.mjs`, *drag ends in a menu* names a check that cannot fail (the row has moved, the release
+is off the handle): name `order: dragged and let go where it began`. *Release says when nothing
+moved* is caught as a page error before anything is said: name `no page errors`. Not run:
+`tests/tooling.sh`, `faults.mjs` whole.
+**Then point 3**, the pick menu (`pick-menu` unbuilt in `options.js`; the *Then* line in § Next).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
-owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`). Turned
-down: 70 %, which clears the cube but fades less; a share derived for each theme.
+owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

@@ -13,9 +13,11 @@
 
 import { iconSvg } from './icons.js';
 import './controls.js';
-import { topLayer, quietFocus } from './layers.js';
-// Every list's columns fitted to its width, picking or not: loaded with picks.js, which every page with a list loads.
+import { topLayer, quietFocus, scrollerOf, shownPartOf } from './layers.js';
+// Every list's columns fitted to its width, and its rows moved by hand where they may be, picking or
+// not: loaded with picks.js, which every page with a list loads.
 import './columns.js';
+import './order.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
@@ -31,15 +33,6 @@ const atEdge = 600;
 const fastest = 2400;
 
 const typing = t => t instanceof Element && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
-
-/** The part that scrolls around a list: the nearest box with its own scrolling, else the page. */
-function scrollerOf(el) {
-    for (let p = el.parentElement; p; p = p.parentElement) {
-        const y = getComputedStyle(p).overflowY;
-        if ((y === 'auto' || y === 'scroll') && p.scrollHeight > p.clientHeight) return p;
-    }
-    return document.scrollingElement;
-}
 
 /**
  * <hk-picks main>…rows with data-pick…</hk-picks>: the list whose rows can be picked. `value` is the
@@ -183,13 +176,7 @@ class HkPicks extends HTMLElement {
         const on = !base.has(start);
         let moved = false, x = e.clientX, y = e.clientY, frame = 0, then = performance.now();
 
-        /** Where the list shows its rows: inside its scroller, below a head that stays at its top. */
-        const shownPart = () => {
-            const r = scroller === document.scrollingElement ? { top: 0, bottom: innerHeight } : scroller.getBoundingClientRect();
-            const head = this.querySelector('.hk-list-head');
-            const headBottom = head ? head.getBoundingClientRect().bottom : 0;
-            return { top: Math.max(0, r.top, headBottom), bottom: Math.min(innerHeight, r.bottom) };
-        };
+        const shownPart = () => shownPartOf(this, scroller);
         /** The row nearest the pointer, held within the part of the list on screen so a row out of sight is never reached. */
         const rowAt = () => {
             const part = shownPart();

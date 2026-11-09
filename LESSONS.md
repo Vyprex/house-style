@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-09 — A threshold in words is read in the code it came from.** The concept's *the rest
+  making way as it passes the middle of each* was built as middle against middle, a full row of
+  travel; MacroManager's `rowdrag.py` says what it meant, *only moves after half a slot*. The check,
+  written from how such a list feels, caught it. And a check that a release opens no menu could not
+  fail while the pointer was let go off the handle, where no click lands. So a figure carried over
+  in words is read at its source, and a check's last step puts the input where the fault would act.
+
 - **2026-11-09 — "Everywhere" names what was measured.** Batch (4)'s concept said a faint row's 60 %
   clears 4.5:1 "everywhere", from the shipped themes and one pale one; the owner agreed it so. The
   kit's other floors hold over the colour cube, where 60 % reads 3.68. Reading the guard the concept

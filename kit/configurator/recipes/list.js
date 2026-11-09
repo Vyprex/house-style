@@ -63,7 +63,7 @@ const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
-    const lead = tick + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
+    const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
     const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
@@ -127,7 +127,8 @@ function itemOf(s, o, kind, print) {
     const opensHere = opensRows(o, kind);
     const away = isAway(o, s);
     const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(s, hide(o, 'status'));
-    const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${opensHere ? toggleOf(s) : ''}
+    const handle = o.order === 'on' ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
+    const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
         ${readCell(o, s)}${state}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
     return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
@@ -152,7 +153,7 @@ function headOf(o, kind) {
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
-    return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
+    return `<div class="hk-list-head">${pickAll}${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
 }
 
 function topOf(o, kind) {
@@ -275,7 +276,8 @@ function setup(root, o, { demo, said }) {
         const turned = sortBy.order === firstOf(sortBy.value) ? 1 : -1;
         const matching = new Set(series.filter(s => s.title.toLowerCase().includes(typed)).map(s => s.id));
         let shown = 0;
-        for (const s of [...series].sort((a, b) => turned * sorts[sortBy.value](a, b))) {
+        // Rows moved by hand keep the order the owner gave them.
+        for (const s of o.order === 'on' ? series : [...series].sort((a, b) => turned * sorts[sortBy.value](a, b))) {
             const found = list.querySelector(`[data-${key}="${s.id}"]`), item = found.closest('.hk-row-group') ?? found;
             item.parentElement.append(item);
             item.hidden = !(matching.has(s.id) && passes(s));
@@ -369,6 +371,15 @@ function setup(root, o, { demo, said }) {
     // A row opened or closed: the sample has its chapters written already; an app may draw them now.
     root.addEventListener('change', e => { if (e.target.closest('.hk-row-toggle')) said.textContent = `The toggle said change: ${e.detail.value}`; });
     root.addEventListener('change', e => { if (e.target.matches('.hk-row hk-switch')) said.textContent = `${e.target.getAttribute('label')}: ${e.detail.value ? 'on' : 'off'}`; });
+    // A row moved: the app keeps the new order and writes the rows so. A group's keys take the places its rows had.
+    root.addEventListener('change', e => {
+        if (!e.target.matches('hk-handle')) return;
+        const keys = e.detail.value, byId = new Map(series.map(s => [s.id, s])), places = series.flatMap((s, i) => (keys.includes(s.id) ? [i] : []));
+        series = [...series];
+        keys.forEach((id, i) => { series[places[i]] = byId.get(id); });
+        show();
+        said.textContent = `The handle said change: ${byId.get(keys[0]).title} first`;
+    });
     root.querySelector('hk-segmented.hk-icons')?.addEventListener('change', e => { kind = e.detail.value === 'rows' ? o.kind : e.detail.value; write(); });
     wireHead();
 

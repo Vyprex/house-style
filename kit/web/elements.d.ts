@@ -24,6 +24,8 @@ export interface HkSegmentedElement extends HTMLElement { value: string }
 export interface HkChipsElement extends HTMLElement { value: string[] }
 /** A setting on or off. Says change (true or false). */
 export interface HkSwitchElement extends HTMLElement { checked: boolean; readonly value: 'on' | 'off' }
+/** A row's handle (order.js), its value the row's key. Says change: the keys beside it in their new order. */
+export interface HkHandleElement extends HTMLElement { value: string }
 /** A label as wide as the longest of its values. */
 export interface HkFitElement extends HTMLElement {}
 /** One button naming the mode on. Says change. */
@@ -63,7 +65,7 @@ export interface HkScrollbarElement extends HTMLElement {}
 
 declare global {
     interface HTMLElementTagNameMap {
-        'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-fit': HkFitElement;
+        'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
@@ -75,6 +77,7 @@ export interface HkAttributes {
     'hk-segmented': { value?: string; default?: string };
     'hk-chips': {};
     'hk-switch': { checked?: boolean; label?: string; disabled?: boolean };
+    'hk-handle': { value?: string; name?: string; disabled?: boolean };
     'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
     'hk-cycle': { modes?: string; value?: string; label?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string };

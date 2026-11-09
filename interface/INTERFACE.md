@@ -148,6 +148,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | a list as rows (its view switch) | `list` | as wide cards | `image` |
   | as a grid of covers | `layout-grid` | | |
   | a list's order, highest first | `arrow-down-wide-narrow` | lowest first | `arrow-up-narrow-wide` |
+  | a row moved by hand, its handle | `grip-vertical` | | |
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.
@@ -346,8 +347,12 @@ the kit and shown on `kit.html` before a project uses it:
   *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
   selection-bar action opening a menu upward or turning into a field. *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
-  or the last rows kept, faint, while a query runs again. *Order:* rows moved by a
-  handle dragged, or ↑ and ↓ on the keyboard. A list stays fast at thousands of rows.
+  or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
+  by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
+  the keyboard, one row each; or a click on it, opening a menu (*Move up, Move down, Move to top,
+  Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Each
+  move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
+  stays fast at thousands of rows.
 - **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 
 New for H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a

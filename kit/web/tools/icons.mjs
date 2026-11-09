@@ -26,6 +26,8 @@ export const names = {
     // A list's order, wherever it shows (a column's name, a sort menu's button, a direction
     // button): highest first (aria-sort descending), lowest first (ascending).
     'highest-first': 'arrow-down-wide-narrow', 'lowest-first': 'arrow-up-narrow-wide',
+    // A row moved by hand: its handle.
+    'move-handle': 'grip-vertical',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',
