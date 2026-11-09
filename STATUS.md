@@ -64,11 +64,9 @@ don't even have a default theme for it, I do not want to put too much time into 
 yourself until it's alright enough and then continue"*): judged alright enough from the rebuilt
 picture, the words reading over the art; the rating's amber, weak on pale art and Manhwara's own,
 left. No more time goes to them unless a light theme ships.
-**Exact next step:** Round 3's batch (4) (§ Next), its concept proposed in words first, as the
-batches before it were: a switch in a row with the row faint while off, reorder by a handle or
-↑ / ↓, the pick menu on the head row's tick box, a row faint while its thing is unavailable. Each
-measured where a project has it (S P Vc N; Manhwara's *No folder*, 45 %), then built on the owner's
-go.
+**Exact next step:** Round 3's batch (4): its concept is written in § Next and put to the owner
+(2026-11-09), nothing built. On the owner's word, build it as agreed; the *Then* line there says
+how.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
@@ -290,6 +288,52 @@ against the real one). Batch (1), the library, built.
   reorder by a handle or ↑ / ↓ (S P Vc), the pick menu on the head row's tick box (N). From the
   Downloads review (point 6): a row faint while its thing is unavailable (Manhwara's *No folder*:
   title, count and size at 45 %), with the row faint while off.
+  **The concept (2026-11-09), proposed to the owner, nothing built.** Figures read from each
+  project's source, none measured in a running app.
+  - **What the projects have.** *Switch in a row:* P `SwitchListRow` (`Kit.kt`): the title and a
+    trailing figure at `OFF_ALPHA` 0.5, the second line and the switch untouched, a tap on the row
+    opens it, the switch apart; `enabled = false` when something else holds it off. S
+    `TextRulesScreen` has the switch and no fading at all. *Unavailable:* Manhwara
+    `.dl-rows.unavailable` (`kit.css:1253`) 0.45 on title, count and size, the cover not; Delete
+    greyed with its reason. *Reorder:* P `ReorderableColumn`, ⋮⋮ in 32 at the row's start, the
+    lifted row on a higher surface, the rest making way as it passes the middle of each, the order
+    handed over once on release, cancel puts it back, within one group. S volumes the same by
+    `DragDropState`; S rules ↑ ↓ icon buttons at the row's end, beside the switch. Vc profiles ↑ ↓
+    icon buttons, greyed at the ends (`concept/app.js:624`; the order is the priority). M (not on
+    the batch's list) `rowdrag.py`, 4 px before a press is a drag, the model changed once on
+    release, the list scrolling itself within 20 of its edge, 5 a tick; the others do not. *Pick menu:* N has no menu: five buttons over the
+    table (*All, None, Invert, New since last export, Not yet cached*) and a separate tick-all.
+  - **A faint row's contrast, every theme and row ground** (the lowest of `--bg`, `--surface-low`,
+    `--surface` and the accent's tint over each). Ink `--text` at 0.38 / 0.45 / 0.5 / 0.6: shipped
+    themes at worst 2.98 / 3.57 / 4.04 / 5.09, a pale `#f4f4f4` 2.40 / 2.91 / 3.36 / 4.55. Muted
+    words faded at any of them stay under the 3:1 floor (at worst 1.98 to 2.87; pale 1.67 to 2.36).
+  - **Proposed.**
+    1. *One faint row, for off and for unavailable:* words in full ink at 50 % (P's, and the
+       kit's `aria-busy`; 45 % falls under 3:1 on a pale ground), grey words take `--text-faint`
+       rather than fading (3:1 by construction); the picture, switch, handle and buttons untouched,
+       hover as any row. Off follows the switch by itself (`:has(.hk-switch[aria-checked="false"])`,
+       no app code); unavailable is `aria-disabled="true"` on the row, its greyed controls each
+       with their reason. A switch held off by something else: `hk-switch` greyed with `data-tip`.
+    2. *Reorder, a handle only:* `grip-vertical` in a room 24 at the row's start, after a tick
+       box where there is one, seen at rest (faint ink, full under the pointer), the head row
+       keeping its room. Dragged after 4 px: the row lifted on `--surface-high`, following the
+       pointer up and down only, the others gliding out of the way at its middle (no glide with
+       Animations off), the list scrolling within 20 of its edge (M's; S and P do not, and a list
+       longer than the window needs it). Esc puts it back. `change` once on release, `detail.value` the keys in
+       order, not if nothing moved. On the keyboard the handle takes ↑ ↓, one row each, focus
+       staying on it; a polite *Moved to 3 of 8*. Only within a group; in a list sorted by another
+       order the handle is greyed saying why. S's and Vc's visible ↑ ↓ buttons go at their H2.
+       Weighed: ↑ ↓ buttons as a second option: 64 wide on every row for what the handle does.
+    3. *The pick menu:* the tick box keeps its click (every row or none); a ⌄ (14 in a room 16,
+       the head's 40 high) beside it opens an `hk-menu`: *All · None · Invert*, a line, the app's
+       own rules, one greyed with its reason where it would pick nothing. The list's first column
+       goes from 20 to 36, head and rows together, so names and titles stay on one line and nothing
+       moves; only a list with this option pays its 16. Weighed: the ⌄ in the 12 between box and
+       title (12 wide, too small to hit); right-click on the box alone (nothing shows it is there);
+       the first name moved right in the head only (the head off the rows' line).
+  - **Then, on the owner's go:** each built, in the catalogue and the configurator, its figures
+    held in `list-options` and `controls`, each check seen to fail. No Manhwara screen uses
+    reorder or the pick menu, so those have no rebuild; the faint row goes on Downloads.
 - **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
   hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (it failed now and then on timing, one rest at
