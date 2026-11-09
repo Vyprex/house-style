@@ -67,12 +67,11 @@ For 2: `grip-vertical` is not in `kit/web/icons.js` (`kit/web/tools/icons.mjs`, 
 handle apart; a row's menu is `hk-menu` with `data-menu` on the handle. In a check, a tooltip goes
 with any scroll: centre the row first.
 
-**Waiting on the owner:** whether the faint row stays at 60 %. Agreed on the shipped themes
-(5.09 at worst) and a pale one (4.55); on an owner's own mid-tone background it reads 3.68, below
-the 4.5 the kit's other floors hold over the whole cube; 70 % clears the cube but fades less
-(`node kit/measure/faint-row-contrast.mjs`). One number in `kit/web/kit.css`. Recommended: keep
-60 %, as light and mid-tone themes get no more time. Weighed: a share derived for each theme.
-Whether to make a Context7 account, the older device's figures to help;
+**The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
+owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`). Turned
+down: 70 %, which clears the cube but fades less; a share derived for each theme.
+
+**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
