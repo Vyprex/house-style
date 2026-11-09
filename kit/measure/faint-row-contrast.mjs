@@ -4,7 +4,7 @@
 import { shippedPresets, paletteOf, parseHex, contrast, accentTint } from '../web/theme.js';
 
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-const alphas = [0.38, 0.45, 0.5, 0.6, 1];
+const alphas = [0.38, 0.45, 0.5, 0.6, 0.7, 1];
 const inks = ['--text', '--text-muted', '--text-faint'];
 const presets = [...shippedPresets, { id: 'pale', background: '#f4f4f4', accent: '#3b6fd0' }];
 
@@ -13,6 +13,21 @@ function groundsOfRow(palette) {
     const plain = ['--bg', '--surface-low', '--surface'].map(k => parseHex(palette[k]));
     if (!accent || plain.some(g => !g)) throw new Error('a palette without its grounds');
     return [...plain, ...plain.map(g => mix(g, accent, accentTint))];
+}
+
+// Over the colour cube theme.test.mjs sweeps: a background of an owner's own, the floor being 4.5:1.
+const levels = [0, 51, 102, 128, 153, 204, 255];
+console.log('--text over the cube: the lowest, and how many of its palettes fall under 4.5:1');
+for (const alpha of alphas) {
+    let worst = Infinity, under = 0, all = 0;
+    for (const r of levels) for (const g of levels) for (const b of levels) for (const accent of ['#000000', '#6e9be8', '#808080', '#ffff00', '#ffffff']) {
+        const palette = paletteOf('#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join(''), accent);
+        const ink = parseHex(palette['--text']);
+        const lowest = Math.min(...groundsOfRow(palette).map(ground => contrast(mix(ground, ink, alpha), ground)));
+        worst = Math.min(worst, lowest); all++;
+        if (lowest < 4.5) under++;
+    }
+    console.log(`${String(alpha).padStart(5)}  ${worst.toFixed(2)}  ${under} of ${all}`);
 }
 
 for (const name of inks) {

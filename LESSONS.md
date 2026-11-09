@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-09 — "Everywhere" names what was measured.** Batch (4)'s concept said a faint row's 60 %
+  clears 4.5:1 "everywhere", from the shipped themes and one pale one; the owner agreed it so. The
+  kit's other floors hold over the colour cube, where 60 % reads 3.68. Reading the guard the concept
+  leaned on found a second gap: `aria-disabled` on a row would have swallowed every click inside it.
+  So a concept states the set its figure was taken over, and names the code its mechanism passes through.
+
 - **2026-11-09 — A look is seen in the state nobody built it for.** Three defects stood behind 203
   planted faults, all passing, because every check held the state its part was built in: the dark
   theme, a tooltip over the page, a shade added after the contrast floors were written. Driving the

@@ -34,45 +34,45 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail. **Build** (newer device, `main` at e64d168): every kit suite passes; all 178 faults
-plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
+fail. **Build** (newer device): all 217 faults plant; `tests/tooling.sh` last at 4b.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
 
-**Search, second pass** (sessions 21–24, 2026-11-08; why in their commits): the concept in
-`INTERFACE.md` (*The tools' lines*), the sample `list-options`' `second`; 203 faults plant; every
-kit suite passes, beside the others too. **The wheel** (thirty-first session; why in `LESSONS.md`,
-*Motion is checked by what happened*): a turn Chrome will not let be stopped is the browser's, a
-glide's first frame no step back, and list's wheel checks read a record kept in the page, not the
-box at fixed times; four faults, each caught by its check; list passed 8 of 8, four at once. Manhwara's `house-kit` has the kit at
-a5ef9ef and the search page on it. **The wide screen the owner agreed** is built (Manhwara
-0666660, what and why in its commit); `kit/measure/manhwara-search-page.mjs` drives it, passing
-at 1536, 1400, 1250 and 1000. **Proposed, for the owner:** the filters joining, the credits'
-column and the links in ink stay Manhwara's until a second project wants them (as with the bar
-of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there. **Done and seen** (sessions 26–30, *"looks good"*; what and why in the commits): the owner's
-four points, the covers view's three things, the cover title as a button (kit 88e3a7b) and the grey
-line following it (Manhwara 5fab149), each with driver steps passing at the four widths.
+**Search, second pass and the wheel: done and seen** (what and why in the commits and `LESSONS.md`).
+Manhwara's `house-kit` has the kit at a5ef9ef and the search page on it;
+`kit/measure/manhwara-search-page.mjs` drives it. **Proposed, for the owner:** the filters joining,
+the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
+the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
 **What the search's review left unlooked at: looked at** (a5ef9ef, its three fixes in its body;
 Manhwara 49052d1; `kit/measure/manhwara-themes-tips-focus.mjs` passes). **Not run:** `faults.mjs`
 whole (the three new ones only), `tests/tooling.sh`; a tooltip over a dialog. **Left:** on a custom
 background paler than `#141414` a current item under the pointer reaches 6.19 even in full ink;
 into `groundsOf`, it would move `--text` in every theme and Android's table, for one hover state.
-**Light themes are closed for now, on the owner's word** (2026-11-09: *"idrc about white mode, we
-don't even have a default theme for it, I do not want to put too much time into it, just judge it
-yourself until it's alright enough and then continue"*): judged alright enough from the rebuilt
-picture, the words reading over the art; the rating's amber, weak on pale art and Manhwara's own,
-left. No more time goes to them unless a light theme ships.
-**Exact next step:** build Round 3's batch (4). The concept in § Next (*Batch (4)*, the three
-numbered points *Revised after the owner's…*) is **agreed by the owner as revised** (2026-11-09,
-*"sounds good"*), nothing of it built; start with point 1, then 2, then 3, the *Then* line there
-saying what each needs. Its contrast figures come from `node kit/measure/faint-row-contrast.mjs`.
-The kit's options stand unbuilt in `kit/web/options.js` (`switch`, `pick-menu`, `order`), and
-`interface/INTERFACE.md` wants its *Its rows* and *Order* lines brought to the concept (the
-strength, the words on an unavailable row, the handle's menu).
+**Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
+until it's alright enough and then continue"*): judged so; no more time unless a light theme ships.
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
+**Batch (4)** (concept in § Next, agreed as revised, 2026-11-09 *"sounds good"*). **Point 1, the
+faint row: built in the kit** (13ade70): `switch` and `unavailable` in `options.js`, 11 faults
+caught, seen at 1100; every kit suite passes; not run: `tests/tooling.sh`, `faults.mjs` whole.
+**Exact next step:** finish point 1 on Downloads: `bash kit/copy-kit.sh
+../Manhwara-house-kit/web/house-kit`, then in `web/src/downloads/Downloads.tsx`, on the `.hk-row`
+after `key={e.id}`, `aria-disabled` while `unavailable` (its words and greyed Delete are there
+already); a step for *No folder* in `kit/measure/manhwara-downloads.mjs`; commit, push. **Then
+point 2, then 3**, the *Then* line there saying what each needs; `pick-menu` and `order` stand
+unbuilt in `kit/web/options.js`, *Order* in `interface/INTERFACE.md` wants the handle's menu.
+For 2: `grip-vertical` is not in `kit/web/icons.js` (`kit/web/tools/icons.mjs`, needing
+`lucide-static` at the version in `kit/web/VERSIONS`); a drag on `.hk-check` is `picks.js`'s, the
+handle apart; a row's menu is `hk-menu` with `data-menu` on the handle. In a check, a tooltip goes
+with any scroll: centre the row first.
+
+**Waiting on the owner:** whether the faint row stays at 60 %. Agreed on the shipped themes
+(5.09 at worst) and a pale one (4.55); on an owner's own mid-tone background it reads 3.68, below
+the 4.5 the kit's other floors hold over the whole cube; 70 % clears the cube but fades less
+(`node kit/measure/faint-row-contrast.mjs`). One number in `kit/web/kit.css`. Recommended: keep
+60 %, as light and mid-tone themes get no more time. Weighed: a share derived for each theme.
+Whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).

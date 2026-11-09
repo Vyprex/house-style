@@ -69,7 +69,7 @@ check(declared && Number(declared[1]) === accentTint * 100, `kit.css paints the 
 
 // A faint row's words (kit.css): 4.5:1 on every ground a row stands on, picked or not, in what was
 // measured when it was agreed: the shipped themes and a pale one. A mid-tone background of an owner's
-// own reads lower (3.67 at worst over the cube above; kit/measure/faint-row-contrast.mjs).
+// own reads lower (3.68 at worst over the cube above; kit/measure/faint-row-contrast.mjs).
 const faintRow = Number(/\.hk-ink \{ color: color-mix\(in srgb, var\(--text\) (\d+)%, transparent\)/.exec(css)?.[1] ?? NaN) / 100;
 check(faintRow > 0, 'kit.css gives a faint row its share of the ink');
 for (const { id, background, accent } of [...shippedPresets, { id: 'pale', background: '#f4f4f4', accent: '#3b6fd0' }]) {
