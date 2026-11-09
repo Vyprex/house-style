@@ -682,7 +682,6 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    is, the rest glide out of its way. On release nothing glides, so the app's writing shows no jump. */
 hk-handle { display: grid; place-items: center; width: 24px; }
 .hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }
-.hk-order-handle.hk-order-handle:not([aria-disabled="true"]):hover { color: var(--text); }
 .hk-order-handle[aria-disabled="true"].hk-order-handle { cursor: default; }
 :is(.hk-list-head, .hk-row) > :is(hk-handle, .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }
 html.hk-ordering, html.hk-ordering * { user-select: none !important; cursor: grabbing !important; }

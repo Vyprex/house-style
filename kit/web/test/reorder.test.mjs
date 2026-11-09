@@ -27,8 +27,8 @@ const rowLook = n => js(`(() => { const r = document.querySelector('#stage .hk-r
 // --- Its look and place -------------------------------------------------------------------------
 await stage();
 const place = await js(`(() => { const row = document.querySelector('#stage .hk-row'), head = document.querySelector('#stage .hk-list-head'), b = row.querySelector('.hk-order-handle'), r = b.getBoundingClientRect(), cell = row.querySelector('hk-handle').getBoundingClientRect();
-    const title = row.querySelector('hk-handle + *').getBoundingClientRect(), named = head.querySelector('.hk-order-room + *').getBoundingClientRect(), room = head.querySelector('.hk-order-room').getBoundingClientRect();
-    return { w: r.width, h: r.height, cell: cell.width, gap: title.left - cell.right, roomW: room.width, titleX: title.left, nameX: named.left, grip: !!b.querySelector('svg.hk-icon'), label: b.getAttribute('aria-label'), name: row.querySelector('hk-handle').getAttribute('name'), popup: b.getAttribute('aria-haspopup'), colour: getComputedStyle(b).color }; })()`);
+    const title = row.querySelector('hk-handle + *').getBoundingClientRect(), named = head.querySelector('.hk-order-room + *')?.getBoundingClientRect(), room = head.querySelector('.hk-order-room')?.getBoundingClientRect();
+    return { w: r.width, h: r.height, cell: cell.width, gap: title.left - cell.right, roomW: room?.width, titleX: title.left, nameX: named?.left, grip: !!b.querySelector('svg.hk-icon'), label: b.getAttribute('aria-label'), name: row.querySelector('hk-handle').getAttribute('name'), popup: b.getAttribute('aria-haspopup'), colour: getComputedStyle(b).color }; })()`);
 ok(place.w === 24 && place.cell === 24 && place.grip, `order: the handle in a room of 24, its grip drawn (${JSON.stringify(place)})`);
 ok(place.gap === 8, `order: 8 from the handle to what follows it (${place.gap})`);
 ok(place.roomW === 24 && Math.abs(place.titleX - place.nameX) < 0.5, `order: the head row keeps the room, its name over the titles (${place.titleX}, ${place.nameX})`);
@@ -73,7 +73,7 @@ ok(!await menuOpen(), 'order: the click that ends a drag opens no menu');
 ok(await focused() === start[1], `order: focus stays on the handle after a drag (${await focused()})`);
 await wait(150);
 ok(await said() === `Moved between ${await p.js(`document.querySelector('#stage .hk-row:nth-child(2) hk-handle').getAttribute('name')`)} and ${await p.js(`document.querySelector('#stage .hk-row:nth-child(4) hk-handle').getAttribute('name')`)}`, `order: a drag is said aloud (${await said()})`);
-ok(await p.js(`document.querySelector('.hk-order-said').getAttribute('aria-live')`) === 'polite', 'order: said politely');
+ok(await p.js(`document.querySelector('.hk-order-said')?.getAttribute('aria-live') ?? ''`) === 'polite', 'order: said politely');
 
 // Let go where it began: nothing said.
 await stage();
@@ -168,7 +168,7 @@ start = await keys();
 await p.js(`(() => { const h = document.querySelector('#stage .hk-row:nth-child(2) hk-handle'); h.setAttribute('disabled', ''); h.dataset.tip = 'Sorted by title: clear the sort to move rows'; })()`);
 await wait(350);
 const off = await js(`(() => { const b = document.querySelector('${handleOf(2)}'); return { off: b.getAttribute('aria-disabled'), tip: b.dataset.tip, menu: b.dataset.menu ?? null, popup: b.getAttribute('aria-haspopup'), opacity: getComputedStyle(b).opacity }; })()`);
-ok(off.off === 'true' && off.tip.startsWith('Sorted by') && off.opacity === '0.38' && off.menu === null && off.popup === null, `order: a handle greyed, saying why, no menu (${JSON.stringify(off)})`);
+ok(off.off === 'true' && off.tip?.startsWith('Sorted by') && off.opacity === '0.38' && off.menu === null && off.popup === null, `order: a handle greyed, saying why, no menu (${JSON.stringify(off)})`);
 at = await p.centre(handleOf(2));
 await press(at); await drag(at.x, at.y + h * 1.2);
 ok(!(await rowLook(2)).lifted, 'order: a greyed handle does not drag');

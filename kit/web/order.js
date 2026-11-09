@@ -97,7 +97,7 @@ function needMenu() {
     document.body.append(menu);
     menu.addEventListener('click', e => {
         const item = e.target instanceof Element && e.target.closest('[data-move]');
-        if (!item || isOff(item) || !forHandle) return;
+        if (!item || !forHandle) return;
         const rows = shown(rowsBeside(forHandle)), from = rows.indexOf(forHandle.closest('.hk-row'));
         moveTo(forHandle, moves[item.dataset.move].to(from, rows.length), e.detail > 0);
     });
