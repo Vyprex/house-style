@@ -42,9 +42,10 @@ function resettable(cls, { same = (el, d) => String(el.value) === d, apply, labe
 
 // --- Greyed actions ---------------------------------------------------------------------------
 // An action that would do nothing now is aria-disabled, not disabled: it stays focusable and
-// its tooltip can say why (data-tip), and a click on it reaches nothing.
+// its tooltip can say why (data-tip), and a click on it reaches nothing. A row so marked is not an
+// action: its thing is unavailable, and what it holds is greyed or not, each for itself.
 document.addEventListener('click', e => {
-    if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]:not(.hk-row)')) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 
 // --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
@@ -143,9 +144,13 @@ resettable(HkChips, {
 });
 define('hk-chips', HkChips);
 
-/** <hk-switch label="Only series I follow" checked>: a setting on or off; the label is for a screen reader. */
+/**
+ * <hk-switch label="Only series I follow" checked>: a setting on or off; the label is for a screen
+ * reader. Held off by something else: disabled, and data-tip saying what holds it (on the button
+ * within, where keyboard focus lands, so the reason shows from the keys too).
+ */
 class HkSwitch extends HTMLElement {
-    static observedAttributes = ['checked', 'label', 'disabled'];
+    static observedAttributes = ['checked', 'label', 'disabled', 'data-tip'];
     connectedCallback() {
         if (!this.button) {
             this.button = document.createElement('button');
@@ -166,6 +171,7 @@ class HkSwitch extends HTMLElement {
         this.button.setAttribute('aria-checked', String(this.checked));
         this.button.setAttribute('aria-label', this.getAttribute('label') ?? '');
         if (this.hasAttribute('disabled')) this.button.setAttribute('aria-disabled', 'true'); else this.button.removeAttribute('aria-disabled');
+        if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;
     }
 }
 resettable(HkSwitch, { apply: (el, d) => { el.checked = d === 'on'; say(el, 'change', el.checked); } });

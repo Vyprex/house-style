@@ -40,7 +40,9 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js';
+const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js';
+const faintEnd = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }';
+const faintStart = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])),';
 const faults = [
     // The bar in a row's cell.
     { name: 'bar gap', file: css, text: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-3)', with: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-2)', suite: lo, check: 'bar: progress 4 high' },
@@ -277,6 +279,18 @@ const faults = [
     { name: 'More unnamed', file: lay, text: "this.chip.setAttribute('aria-label', set.length ? `${label}, ${set.length} set` : label);", with: '', suite: lo, check: 'More: named' },
     { name: 'never faint while typing', file: recipe, text: "if (o.loading !== 'faint') return show();", with: 'return show();', suite: lo, check: 'second pass: the rows faint' },
     { name: 'sub-row words wrap', file: css, text: '.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', with: '', suite: lo, check: 'sub-rows: each word on one line' },
+    // Batch (4), point 1: the faint row.
+    { name: 'faint row too weak', file: css, text: faintEnd, with: faintEnd.replace('60%', '50%'), suite: 'theme', check: "a faint row's words:" },
+    { name: 'faint row too strong', file: css, text: faintEnd, with: faintEnd.replace('60%', '70%'), suite: lo, check: 'faint: a switched-off row: its words at 60 %' },
+    { name: 'off row not faint', file: css, text: faintStart, with: '.hk-row:is([aria-disabled="true"]),', suite: lo, check: 'faint: a switched-off row: its words at 60 %' },
+    { name: 'unavailable row not faint', file: css, text: faintStart, with: '.hk-row:has(.hk-switch[aria-checked="false"]),', suite: lo, check: 'faint: an unavailable row: its words at 60 %' },
+    { name: 'faint row fades grey words', file: css, text: faintEnd, with: faintEnd.replace('.hk-ink {', ':is(.hk-ink, .hk-secondary) {'), suite: lo, check: 'faint: a switched-off row: grey words stay' },
+    { name: 'faint row leaves full ink', file: css, text: faintEnd, with: faintEnd.replace('.hk-ink {', '.hk-never {'), suite: lo, check: 'faint: full ink set on a cell' },
+    { name: 'faint row fades whole', file: css, text: faintEnd, with: faintEnd.replace('transparent); }', 'transparent); opacity: 0.6; }'), suite: lo, check: 'faint: a switched-off row: the picture' },
+    { name: 'faint row loses hover', file: css, text: faintEnd, with: faintEnd.replace('transparent); }', 'transparent); background: none; }'), suite: lo, check: 'faint: hover as any row' },
+    { name: 'click guard takes the row', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]')`, suite: lo, check: 'faint: what an unavailable row holds' },
+    { name: 'held switch clicks through', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]:not(.hk-row, .hk-switch)')`, suite: lo, check: 'faint: a held-off switch: a click changes nothing' },
+    { name: 'held reason off the button', file: ctl, text: 'if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;', with: '', suite: lo, check: 'faint: a held-off switch says why' },
     { name: 'switch off the heading\'s middle', file: css, text: '.hk-list-title { grid-area: 1 / 1; align-self: center; }', with: '.hk-list-title { grid-area: 1 / 1; }', suite: 'configurator', check: 'list: views=on changes' },
 ];
 

@@ -67,6 +67,21 @@ console.log(`floors: ${palettes} palettes`);
 const declared = /--accent-soft:\s*color-mix\(in srgb, var\(--accent\) (\d+(?:\.\d+)?)%, transparent\)/.exec(css);
 check(declared && Number(declared[1]) === accentTint * 100, `kit.css paints the accent's tint at ${declared?.[1]}%, theme.js measures ${accentTint * 100}%`);
 
+// A faint row's words (kit.css): 4.5:1 on every ground a row stands on, picked or not, in what was
+// measured when it was agreed: the shipped themes and a pale one. A mid-tone background of an owner's
+// own reads lower (3.67 at worst over the cube above; kit/measure/faint-row-contrast.mjs).
+const faintRow = Number(/\.hk-ink \{ color: color-mix\(in srgb, var\(--text\) (\d+)%, transparent\)/.exec(css)?.[1] ?? NaN) / 100;
+check(faintRow > 0, 'kit.css gives a faint row its share of the ink');
+for (const { id, background, accent } of [...shippedPresets, { id: 'pale', background: '#f4f4f4', accent: '#3b6fd0' }]) {
+    const p = paletteOf(background, accent), ink = parseHex(p['--text']), a = parseHex(p['--accent']);
+    const mix = (from, to, t) => from.map((v, i) => Math.round(v + (to[i] - v) * t));
+    const plain = ['--bg', '--surface-low', '--surface'].map(k => parseHex(p[k]));
+    for (const ground of [...plain, ...plain.map(g => mix(g, a, accentTint))]) {
+        const c = contrast(mix(ground, ink, faintRow), ground);
+        check(c >= 4.5, `a faint row's words: ${id} on ${ground} is ${c.toFixed(2)}:1, under 4.5:1`);
+    }
+}
+
 // 3. The owner's presets.
 let s = initialThemes();
 check(s.presets.length === 8 && chosenPreset(s).name === 'Midnight Blue', 'the eight shipped presets, Midnight Blue chosen first');

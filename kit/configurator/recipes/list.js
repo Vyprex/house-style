@@ -57,14 +57,14 @@ const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.
  * The title var(--hk-title), each other minmax(its floor, its width): the kit's columns script
  * narrows them in the order INTERFACE.md gives.
  */
-const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', updated = 'minmax(84px, 88px)';
+const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', updated = 'minmax(84px, 88px)', switched = '40px';
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? '20px ' : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
     const lead = tick + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
-    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}`];
+    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
     return props.join('; ');
@@ -88,6 +88,14 @@ function readCell(o, s) {
     if (o.bar === 'share') return `<span class="hk-row-bar"${rank}><span class="hk-rank" style="--value: ${(s.read / mostRead).toFixed(3)}"></span><span class="hk-secondary hk-figures">${s.read}</span></span>`;
     return `<span class="hk-end hk-figures"${rank}>${s.read}</span>`;
 }
+
+/** Following a series, the row's switch: off for one dropped; held off for one completed, nothing new coming. */
+function switchOf(s) {
+    const held = s.status === 'completed';
+    return `<hk-switch label="Follow ${esc(s.title)}"${held || s.status === 'dropped' ? '' : ' checked'}${held ? ' disabled data-tip="A completed series has nothing new to follow"' : ''}></hk-switch>`;
+}
+/** A series whose folder is gone: every sixth, its row saying so in the Status column. */
+const isAway = (o, s) => o.unavailable === 'on' && Number(s.id.slice(1)) % 6 === 3;
 
 /** A series' last chapters, as sub-rows; a series planned, nothing read of it, has nothing to open. */
 const chaptersOf = s => (s.status === 'planning' ? [] : Array.from({ length: 12 }, (_, i) => s.total - i).filter(n => n > 0));
@@ -117,9 +125,11 @@ function itemOf(s, o, kind, print) {
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
         : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text;
     const opensHere = opensRows(o, kind);
-    const row = `<div class="hk-row" ${key}>${tick}${opensHere ? toggleOf(s) : ''}
+    const away = isAway(o, s);
+    const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(s, hide(o, 'status'));
+    const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${opensHere ? toggleOf(s) : ''}
         ${main}
-        ${readCell(o, s)}${statusOf(s, hide(o, 'status'))}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span></div>`;
+        ${readCell(o, s)}${state}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
     return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
 }
 
@@ -142,7 +152,7 @@ function headOf(o, kind) {
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
-    return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}</div>`;
+    return `<div class="hk-list-head">${pickAll}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
 }
 
 function topOf(o, kind) {
@@ -358,6 +368,7 @@ function setup(root, o, { demo, said }) {
     });
     // A row opened or closed: the sample has its chapters written already; an app may draw them now.
     root.addEventListener('change', e => { if (e.target.closest('.hk-row-toggle')) said.textContent = `The toggle said change: ${e.detail.value}`; });
+    root.addEventListener('change', e => { if (e.target.matches('.hk-row hk-switch')) said.textContent = `${e.target.getAttribute('label')}: ${e.detail.value ? 'on' : 'off'}`; });
     root.querySelector('hk-segmented.hk-icons')?.addEventListener('change', e => { kind = e.detail.value === 'rows' ? o.kind : e.detail.value; write(); });
     wireHead();
 

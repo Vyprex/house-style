@@ -297,7 +297,8 @@ the kit and shown on `kit.html` before a project uses it:
   *New chapters*) or one without picking, a sort menu then in place of the names; sticking below
   the app's own top bar. *Its rows:* a picture at the start (a
   cover; a letter in a circle where a thing has no picture); a bar (progress or a share, its figures in a room of their own so a count changing never changes its length); a switch, the row faint
-  while it is off; controls in columns; sub-rows opening in place (in a scrolling box of their own, their words under the title; built so far for a list on the page that does not pick); the typed words marked; the
+  while it is off or its thing is unavailable (its words at 60 % of full ink, grey words, picture
+  and controls as they are; the switch's knob, or the row's own words, say which); controls in columns; sub-rows opening in place (in a scrolling box of their own, their words under the title; built so far for a list on the page that does not pick); the typed words marked; the
   picture and title opening the thing (a link, or a button where it has no address; the title in
   the accent under the pointer; only they open it, the tick box still picks).
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all

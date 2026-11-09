@@ -602,4 +602,58 @@ await p.click('#stage .hk-row-toggle'); await wait(300);
 const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight)])))`));
 ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)), `sub-rows: each word on one line in a stage of 450 (${JSON.stringify(subLines)})`);
 
+// Batch (4), point 1. The faint row: off (its switch) or unavailable (aria-disabled on it).
+await onStage('switch=on&unavailable=on&secondary=on&picture=cover&opens=on');
+const rowOf = `const rows = [...document.querySelectorAll('#stage .hk-row')], plainRow = r => !r.hasAttribute('aria-disabled');
+    const on = rows.find(r => plainRow(r) && r.querySelector('hk-switch').checked),
+        off = rows.find(r => plainRow(r) && !r.querySelector('hk-switch').checked && !r.querySelector('hk-switch').hasAttribute('disabled')),
+        held = rows.find(r => plainRow(r) && r.querySelector('hk-switch').hasAttribute('disabled')),
+        away = rows.find(r => r.hasAttribute('aria-disabled') && r.querySelector('hk-switch').checked);`;
+const lookOf = `r => { const s = e => getComputedStyle(e); return { title: s(r.querySelector('.hk-row-text > :first-child')).color, grey: s(r.querySelector('.hk-row-text > .hk-secondary')).color,
+    figure: s(r.querySelector('.hk-figures')).color, state: s(r.querySelector('.app-status')).color, picture: s(r.querySelector('.hk-picture')).opacity, knob: s(r.querySelector('.hk-switch')).opacity, row: s(r).opacity }; }`;
+const faintLooks = JSON.parse(await p.js(`JSON.stringify((() => { ${rowOf}
+    const probe = document.createElement('span'); probe.style.color = 'color-mix(in srgb, var(--text) 60%, transparent)'; document.body.append(probe); const faint = getComputedStyle(probe).color; probe.style.color = 'var(--text)'; const full = getComputedStyle(probe).color; probe.remove();
+    const look = ${lookOf}; return { faint, full, on: look(on), off: look(off), held: look(held), away: look(away) }; })())`));
+const { faint: faintInk, full: fullInk, on: onLook } = faintLooks;
+ok(onLook.title === fullInk && onLook.row === '1', `faint: a row switched on, its words in full ink (${JSON.stringify(onLook)})`);
+for (const name of ['off', 'held', 'away']) {
+    const l = faintLooks[name];
+    const what = { off: 'a switched-off row', held: 'a row held off', away: 'an unavailable row' }[name];
+    ok(l.title === faintInk, `faint: ${what}: its words at 60 % of full ink (${l.title}, ${faintInk})`);
+    ok(l.grey === onLook.grey && l.figure === onLook.figure && l.state === onLook.state, `faint: ${what}: grey words stay as they are (${JSON.stringify(l)})`);
+    ok(l.picture === '1' && l.row === '1' && l.knob === (name === 'held' ? '0.38' : '1'), `faint: ${what}: the picture, the row and the switch not faded (${JSON.stringify(l)})`);
+}
+// Full ink set on a cell of its own fades with the row.
+const inkFaded = await p.js(`(() => { ${rowOf} const f = off.querySelector('.hk-figures'); f.classList.add('hk-ink'); const c = getComputedStyle(f).color; f.classList.remove('hk-ink'); return c; })()`);
+ok(inkFaded === faintInk, `faint: full ink set on a cell fades with its row (${inkFaded}, ${faintInk})`);
+// Under the pointer as any row.
+const hoverOf = async which => { const at = JSON.parse(await p.js(`JSON.stringify((() => { ${rowOf} const r = ${which}.getBoundingClientRect(); ${which}.scrollIntoView({ block: 'center' }); const b = ${which}.getBoundingClientRect(); return [b.left + b.width * 0.55, b.top + b.height / 2]; })())`));
+    await p.mouse('mouseMoved', at[0], at[1], 'none'); await wait(250); return p.js(`(() => { ${rowOf} return getComputedStyle(${which}).backgroundColor; })()`); };
+const hoverOn = await hoverOf('on'), hoverOff = await hoverOf('off'), hoverAway = await hoverOf('away');
+ok(hoverOn !== 'rgba(0, 0, 0, 0)' && hoverOff === hoverOn && hoverAway === hoverOn, `faint: hover as any row (${hoverOn}, ${hoverOff}, ${hoverAway})`);
+// The switch fades its row with no app code, and back.
+const titleAfter = async () => { await wait(350); return p.js(`(() => { const r = document.querySelector('#stage .hk-row[data-flip]'); return getComputedStyle(r.querySelector('.hk-row-text > :first-child')).color; })()`); };
+await p.js(`(() => { ${rowOf} on.dataset.flip = ''; on.scrollIntoView({ block: 'center' }); })()`); await wait(100);
+await p.click('#stage .hk-row[data-flip] .hk-switch');
+const wentFaint = await titleAfter();
+await p.click('#stage .hk-row[data-flip] .hk-switch');
+const cameBack = await titleAfter();
+ok(wentFaint === faintInk && cameBack === fullInk, `faint: a switched-off row: the switch alone turns the words faint and back (${wentFaint}, ${cameBack})`);
+// What an unavailable row holds works as ever: its link and its tick box. Only a greyed control does nothing.
+await onStage('switch=on&unavailable=on&opens=on&picks=on');
+await p.js(`(() => { const r = document.querySelector('#stage .hk-row[aria-disabled="true"]'); r.dataset.away = ''; r.scrollIntoView({ block: 'center' }); })()`); await wait(100);
+await p.click('#stage .hk-row[data-away] .hk-row-main'); await wait(100);
+const opensAway = await p.js(`document.getElementById('said').textContent`);
+await p.click('#stage .hk-row[data-away] .hk-check'); await wait(150);
+const pickedAway = await p.js(`document.querySelector('#stage .hk-row[data-away] .hk-check').getAttribute('aria-checked')`);
+ok(/Opened: /.test(opensAway) && pickedAway === 'true', `faint: what an unavailable row holds still works, its link and tick box (${pickedAway})`);
+// Held off: a click changes nothing, its reason shown from the pointer and from the keys.
+await onStage('switch=on&picks=off&opens=off');
+const heldKeyed = JSON.parse(await p.js(`JSON.stringify((() => { const all = [...document.querySelectorAll('#stage .hk-switch')], held = all.findIndex(b => b.getAttribute('aria-disabled') === 'true'); all[held].closest('.hk-row').dataset.held = ''; all[held].scrollIntoView({ block: 'center' }); all[held - 1].focus({ preventScroll: true }); return held; })())`));
+await wait(150); await p.key('Tab'); await wait(200);
+const heldTip = JSON.parse(await p.js(`JSON.stringify({ on: document.activeElement.matches('.hk-row[data-held] .hk-switch'), tip: document.querySelector('.hk-tooltip.shown')?.textContent ?? null })`));
+ok(heldKeyed > 0 && heldTip.on && heldTip.tip === 'A completed series has nothing new to follow', `faint: a held-off switch says why from the keys (${JSON.stringify(heldTip)})`);
+await p.click('#stage .hk-row[data-held] .hk-switch'); await wait(100);
+ok(await p.js(`document.querySelector('#stage .hk-row[data-held] .hk-switch').getAttribute('aria-checked')`) === 'false', 'faint: a held-off switch: a click changes nothing');
+
 await finish();

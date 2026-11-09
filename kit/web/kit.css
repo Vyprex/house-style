@@ -633,7 +633,7 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
 /* A row, or what it holds, scrolled into sight (Tab to its tick box, a script) stops below the head
    row, never under it. */
-.hk-row { scroll-margin-top: calc(var(--hk-head-top, 0px) + var(--hk-head-height)); transition: background var(--motion-quick), opacity var(--motion); }
+.hk-row { scroll-margin-top: calc(var(--hk-head-top, 0px) + var(--hk-head-height)); transition: background var(--motion-quick), color var(--motion-quick), opacity var(--motion); }
 .hk-row * { scroll-margin-top: calc(var(--hk-head-top, 0px) + var(--hk-head-height) + var(--hk-row-height, 64px) / 2); }
 /* A list in groups (each data-pick-group): a heading line over each group's rows — its tick box
    in the rows' box column picking that group alone, the heading with a grey line of facts on its
@@ -668,6 +668,14 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-scroll .hk-row { border-radius: 0; }
 .hk-scroll .hk-row:hover { background: var(--hover); }
 .hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
+/* A row faint: its switch off (by itself, no app code), or its thing unavailable (aria-disabled on
+   the row, its words saying so, each greyed control its reason). Its words in full ink at 60 %, the
+   lowest tried that keeps 4.5:1 on a row's every ground in the shipped themes and a pale one: such a
+   row still opens and switches back, so WCAG 1.4.3 does not excuse it (50 % is 4.04). Only the colour,
+   so the picture, the switch, the buttons and the hover stay as they are; grey words set their own
+   and stay too (faded, they fall under 3:1). */
+.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])),
+.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }
 /* The title and at most one grey line under it, cut short rather than wrapped. */
 .hk-row-text { display: grid; gap: 2px; min-width: 0; }
 .hk-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
