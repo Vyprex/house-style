@@ -54,23 +54,21 @@ of fixed length); the kit's rule *a link is always the accent* then holds everyw
 four points, the covers view's three things, the cover title as a button (kit 88e3a7b) and the grey
 line following it (Manhwara 5fab149), each with driver steps passing at the four widths.
 
-**What the search's review left unlooked at: looked at** (session of 2026-11-09, a5ef9ef, Manhwara
-49052d1; `node kit/measure/manhwara-themes-tips-focus.mjs <Manhwara folder> <picture folder>
-[themes|tips|focus]`, in the eight shipped themes and two light ones, passing; its pictures and
-planted faults seen). Three defects, all the kit's, fixed, each with a fault caught: a tooltip lay
-under an open menu (98 % hidden; now in the top layer); a current item under the pointer put
-`--text` at 7.46 on 16 % ink in the dark themes (floor 8; full ink there, 8.35); a card's art was
-dimmed whatever the theme, so on a light one dark words stood on dark art (Manhwara's `--art-dim`,
-`--art-fade` now in `paletteOf`). Every Tab stop of the library shows its focus, as on `main`. Every
-kit suite passes; the search page driver at the four widths. **Not done:** `faults.mjs` whole (the
-three new ones only), `tests/tooling.sh`; the kit's unoutlined sort in a light theme (Manhwara's is
-outlined, the owner's pick); a tooltip over a dialog. **Left as it is:** on a custom background
-paler than the shipped `#141414` the 16 % shade reaches 6.19 even in full ink (`#303030` to
-`#666666`, and 6.76 from `#808080`); bringing it into `groundsOf` would move `--text` in every
-theme and in the table Android shares, for one hover state.
-**Exact next step:** the owner looks at a light theme's banners (the art is Manhwara's figures, 34 %
-faded; the rating's amber, Manhwara's own, is weak on it). Then Round 3's batch (4) (§ Next),
-its concept proposed in words first, as the batches before it were.
+**What the search's review left unlooked at: looked at** (a5ef9ef, its three fixes in its body;
+Manhwara 49052d1; `kit/measure/manhwara-themes-tips-focus.mjs` passes). **Not run:** `faults.mjs`
+whole (the three new ones only), `tests/tooling.sh`; a tooltip over a dialog. **Left:** on a custom
+background paler than `#141414` a current item under the pointer reaches 6.19 even in full ink;
+into `groundsOf`, it would move `--text` in every theme and Android's table, for one hover state.
+**Light themes are closed for now, on the owner's word** (2026-11-09: *"idrc about white mode, we
+don't even have a default theme for it, I do not want to put too much time into it, just judge it
+yourself until it's alright enough and then continue"*): judged alright enough from the rebuilt
+picture, the words reading over the art; the rating's amber, weak on pale art and Manhwara's own,
+left. No more time goes to them unless a light theme ships.
+**Exact next step:** Round 3's batch (4) (§ Next), its concept proposed in words first, as the
+batches before it were: a switch in a row with the row faint while off, reorder by a handle or
+↑ / ↓, the pick menu on the head row's tick box, a row faint while its thing is unavailable. Each
+measured where a project has it (S P Vc N; Manhwara's *No folder*, 45 %), then built on the owner's
+go.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
