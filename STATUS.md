@@ -34,8 +34,7 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail. Nobody has checked other themes, tooltips showing, or the library after the focus
-change. **Build** (newer device, `main` at e64d168): every kit suite passes; all 178 faults
+fail. **Build** (newer device, `main` at e64d168): every kit suite passes; all 178 faults
 plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
@@ -46,18 +45,32 @@ plant; `kit.html` aligns 134 0 off, tokens 54 0; `tests/tooling.sh` last at 4b.
 kit suite passes, beside the others too. **The wheel** (thirty-first session; why in `LESSONS.md`,
 *Motion is checked by what happened*): a turn Chrome will not let be stopped is the browser's, a
 glide's first frame no step back, and list's wheel checks read a record kept in the page, not the
-box at fixed times; four faults, each caught by its check; list passed 8 of 8, four at once. The sort unoutlined, a menu's current item
-12 % ink (0b4197b, 045c8c5): unseen in the light themes. Manhwara's `house-kit` has the kit at
-1254445 and the search page on it. **The wide screen the owner agreed** is built (Manhwara
+box at fixed times; four faults, each caught by its check; list passed 8 of 8, four at once. Manhwara's `house-kit` has the kit at
+a5ef9ef and the search page on it. **The wide screen the owner agreed** is built (Manhwara
 0666660, what and why in its commit); `kit/measure/manhwara-search-page.mjs` drives it, passing
 at 1536, 1400, 1250 and 1000. **Proposed, for the owner:** the filters joining, the credits'
 column and the links in ink stay Manhwara's until a second project wants them (as with the bar
 of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there. **Done and seen** (sessions 26–30, *"looks good"*; what and why in the commits): the owner's
 four points, the covers view's three things, the cover title as a button (kit 88e3a7b) and the grey
 line following it (Manhwara 5fab149), each with driver steps passing at the four widths.
-**Exact next step:** what nobody has checked: the light themes (the sort unoutlined, a menu's
-current item at 12 % ink), tooltips showing, the library after the focus change; then Round 3's
-batch (4) (§ Next).
+
+**What the search's review left unlooked at: looked at** (session of 2026-11-09, a5ef9ef, Manhwara
+49052d1; `node kit/measure/manhwara-themes-tips-focus.mjs <Manhwara folder> <picture folder>
+[themes|tips|focus]`, in the eight shipped themes and two light ones, passing; its pictures and
+planted faults seen). Three defects, all the kit's, fixed, each with a fault caught: a tooltip lay
+under an open menu (98 % hidden; now in the top layer); a current item under the pointer put
+`--text` at 7.46 on 16 % ink in the dark themes (floor 8; full ink there, 8.35); a card's art was
+dimmed whatever the theme, so on a light one dark words stood on dark art (Manhwara's `--art-dim`,
+`--art-fade` now in `paletteOf`). Every Tab stop of the library shows its focus, as on `main`. Every
+kit suite passes; the search page driver at the four widths. **Not done:** `faults.mjs` whole (the
+three new ones only), `tests/tooling.sh`; the kit's unoutlined sort in a light theme (Manhwara's is
+outlined, the owner's pick); a tooltip over a dialog. **Left as it is:** on a custom background
+paler than the shipped `#141414` the 16 % shade reaches 6.19 even in full ink (`#303030` to
+`#666666`, and 6.76 from `#808080`); bringing it into `groundsOf` would move `--text` in every
+theme and in the table Android shares, for one hover state.
+**Exact next step:** the owner looks at a light theme's banners (the art is Manhwara's figures, 34 %
+faded; the rating's amber, Manhwara's own, is weak on it). Then Round 3's batch (4) (§ Next),
+its concept proposed in words first, as the batches before it were.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.

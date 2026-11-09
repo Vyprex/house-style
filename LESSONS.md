@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-09 — A look is seen in the state nobody built it for.** Three defects stood behind 203
+  planted faults, all passing, because every check held the state its part was built in: the dark
+  theme, a tooltip over the page, a shade added after the contrast floors were written. Driving the
+  real build once through each theme, with a real pointer, found them in one session; one of the
+  three, dark words on dark art, showed only in a picture, no figure having been asked about it.
+  So a new shade or layer is read against the floors already promised, and a review's *not checked*
+  list is worked through by driving the build and looking, before the next batch starts.
+
 - **2026-11-08 — Motion is checked by what happened, not where it is at a time.** `list`'s wheel
   checks read the box a fixed time after each turn. The replay failed one run in two or three in
   sessions 21–24, then passed 61 of 61 here, while *"it glides there"* failed once in 16 under
