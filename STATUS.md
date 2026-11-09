@@ -64,10 +64,13 @@ don't even have a default theme for it, I do not want to put too much time into 
 yourself until it's alright enough and then continue"*): judged alright enough from the rebuilt
 picture, the words reading over the art; the rating's amber, weak on pale art and Manhwara's own,
 left. No more time goes to them unless a light theme ships.
-**Exact next step:** Round 3's batch (4): its concept is written in § Next, revised after the
-owner asked whether it is how such things are usually done, and put to the owner (2026-11-09),
-nothing built. On the owner's word, build it as agreed; the *Then* line there says
-how.
+**Exact next step:** build Round 3's batch (4). The concept in § Next (*Batch (4)*, the three
+numbered points *Revised after the owner's…*) is **agreed by the owner as revised** (2026-11-09,
+*"sounds good"*), nothing of it built; start with point 1, then 2, then 3, the *Then* line there
+saying what each needs. Its contrast figures come from `node kit/measure/faint-row-contrast.mjs`.
+The kit's options stand unbuilt in `kit/web/options.js` (`switch`, `pick-menu`, `order`), and
+`interface/INTERFACE.md` wants its *Its rows* and *Order* lines brought to the concept (the
+strength, the words on an unavailable row, the handle's menu).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
