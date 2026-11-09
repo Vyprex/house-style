@@ -8,6 +8,9 @@ const tip = document.createElement('div');
 tip.className = 'hk-tooltip';
 tip.setAttribute('role', 'tooltip');
 tip.id = 'hk-tooltip';
+// In the top layer: an ordinary element, whatever its z-index, stands under an open menu or dialog,
+// and a greyed item's reason falls on the menu itself (98 % hidden, measured 2026-11-09).
+tip.popover = 'manual';
 let shownFor = null, timer = 0;
 
 const iconOnly = '.hk-icon-button, .hk-icons > button';
@@ -19,6 +22,9 @@ function show(el) {
     if (!text) return;
     if (!tip.isConnected) document.body.append(tip);
     tip.textContent = text;
+    // Shown anew each time, so it is the last in, over a menu opened since the last tooltip.
+    if (tip.matches(':popover-open')) tip.hidePopover();
+    tip.showPopover();
     tip.style.left = '0px'; tip.style.top = '0px';
     const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 6, edge = 8;
     const below = r.bottom + gap + t.height <= innerHeight - edge;

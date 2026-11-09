@@ -160,6 +160,10 @@ export function paletteOf(background, accent) {
         '--danger': status('danger'),
         // Hairlines and faint fills are this at a low opacity: white on dark, black on light.
         '--ink': dark ? '255 255 255' : '0 0 0',
+        // Cover art behind words: darkened on a dark theme; on a light one kept bright and faded
+        // into the background, so the dark words read over it (Manhwara's figures).
+        '--art-dim': dark ? '0.5' : '1.05',
+        '--art-fade': dark ? '1' : '0.4',
         '--scheme': dark ? 'dark' : 'light',
     };
 }

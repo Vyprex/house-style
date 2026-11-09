@@ -609,6 +609,10 @@ ok(card.tickIn === 17 && card.tickToPicture === 16 && card.picture === '64x90 9p
 ok(card.title === '16px/650/20px/2' && Math.abs(card.under - 6) < 0.5 && card.sub === `13px/${muted}`,
     `cards: the title 16 px, weight 650, up to two lines; a grey line of 13 px 6 under it (${JSON.stringify(card)})`);
 ok(card.art === 'blur(28px) saturate(1.4) brightness(0.5) 0.85', `cards: the cover blurred behind, dimmed (${card.art})`);
+const lightArt = await p.js(`(async () => { const { paletteOf, paint } = await import(new URL('../theme.js', location.href).href), root = document.documentElement, was = root.getAttribute('style');
+    paint(paletteOf('#f4f1ea', '#6e9be8')); const art = document.querySelector('#lib-rows .hk-card-art'); art.style.transition = 'none'; const c = getComputedStyle(art), got = c.filter + ' ' + c.opacity; art.style.transition = '';
+    root.setAttribute('style', was ?? ''); return got; })()`);
+ok(lightArt === 'blur(28px) saturate(1.4) brightness(1.05) 0.34', `cards: on a light theme the cover kept bright and faded, so dark words read over it (${lightArt})`);
 const pickedCard = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a); return { edge: c.borderTopColor, ground: c.backgroundColor, box: a.querySelector('.hk-check').getAttribute('aria-checked') }; })()`);
 const accent = await colourOf('var(--accent)');
 ok(pickedCard.edge === accent && pickedCard.ground === surfaceLow && pickedCard.box === 'true' && JSON.stringify(await picked()) === '["s2"]',

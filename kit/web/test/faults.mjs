@@ -141,6 +141,9 @@ const faults = [
     { name: 'preset forgets the side', file: 'kit/configurator/app.js', text: ' - ((w >= twoColumns) - (windowWidth() >= twoColumns)) * sideColumn;', with: ';', suite: 'configurator', check: 'width: from a 1000 window' },
     // The layer stack (fixture.html, layers): a press outside goes no further.
     { name: 'current as the hover', file: css, text: '.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong);', with: '.hk-menu-item[aria-checked="true"] { background: var(--hover);', suite: 'layers', check: 'menu: the current item shaded stronger' },
+    { name: 'current item words under floor', file: css, text: '.hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible) { color: rgb(var(--ink)); }', with: '', suite: 'layers', check: "menu: the current item's words under the pointer" },
+    { name: 'tooltip under its menu', file: 'kit/web/tooltip.js', text: "tip.popover = 'manual';", with: "tip.showPopover = () => {}; tip.hidePopover = () => {};", suite: 'layers', check: "tooltip: a greyed item's reason" },
+    { name: 'card art dark on light', file: css, text: 'brightness(var(--art-dim)); opacity: calc(0.85 * var(--art-fade));', with: 'brightness(0.5); opacity: 0.85;', suite: 'list', check: 'cards: on a light theme the cover kept bright' },
     { name: 'outside press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: the click that closed it pressed nothing beneath' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },

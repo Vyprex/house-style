@@ -41,6 +41,13 @@ const current = await p.js(`(() => { const items = [...document.querySelectorAll
     const v = getComputedStyle(s), hover = getComputedStyle(h).backgroundColor, c = getComputedStyle(on), starts = items.map(b => Math.round(b.firstChild.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().left; })() : b.firstElementChild.getBoundingClientRect().left));
     const r = { shaded: c.backgroundColor === v.backgroundColor && c.backgroundColor !== hover, ink: c.color === v.color, ticks: document.querySelectorAll('#m-sort svg').length, edges: new Set(starts).size }; s.remove(); h.remove(); return r; })()`);
 ok(current.shaded && current.ink && current.ticks === 0 && current.edges === 1, `menu: the current item shaded stronger than the pointer's shade, in the text's colour, no tick; every label at one edge (${JSON.stringify(current)})`);
+const currentAt = await p.centre('#m-sort [aria-checked="true"]');
+await p.mouse('mouseMoved', currentAt.x, currentAt.y, 'none'); await wait(350);
+const currentHovered = await p.js(`(() => { const on = document.querySelector('#m-sort [aria-checked="true"]'), n = c => c.match(/[\\d.]+/g).map(Number), lum = v => { const l = v.slice(0, 3).map(x => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
+    const panel = n(getComputedStyle(document.getElementById('m-sort')).backgroundColor), g = n(getComputedStyle(on).backgroundColor), ground = [0, 1, 2].map(i => g[i] * g[3] + panel[i] * (1 - g[3])), words = n(getComputedStyle(on).color), [h, l] = [lum(words), lum(ground)].sort((a, b) => b - a);
+    return +((h + 0.05) / (l + 0.05)).toFixed(2); })()`);
+ok(currentHovered >= 8, `menu: the current item's words under the pointer clear the text's floor of 8 (${currentHovered})`);
+await p.mouse('mouseMoved', 5, 5); await wait(100);
 await p.key('ArrowDown');
 ok(await focused() === 'added', 'menu: the first arrow lights the current value');
 await p.key('ArrowDown'); await p.key('Enter'); await settle();
@@ -207,6 +214,14 @@ ok(!await shown('f-type') && await said() === 'f-type said change: ["manhua"]', 
 ok(await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`) && await p.js(`document.querySelector(${q(chip('f-type'))}).textContent.trim()`) === 'Manhua'
     && await p.js(`document.querySelector(${q(chip('f-type'))}).dataset.tip`) === 'Type: Manhua', 'filter chip: set, it names the facet picked, the whole in its tooltip');
 await p.mouse('mouseMoved', 5, 5); await settle();
+// A greyed item's reason stands over its own menu: the tooltip in the top layer, the menu left open.
+await p.click(chip('f-type')); await settle();
+const greyAt = await p.centre('#f-type [aria-disabled="true"][data-tip]');
+await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await wait(800);
+const reason = await p.js(`(() => { const t = document.querySelector('.hk-tooltip.shown'); return t && { text: t.textContent, topLayer: t.matches(':popover-open'), opacity: getComputedStyle(t).opacity }; })()`);
+ok(reason?.text === 'No series found is a novel' && reason.topLayer && reason.opacity === '1' && await shown('f-type'), `tooltip: a greyed item's reason stands over its open menu, which stays open (${JSON.stringify(reason)})`);
+await p.mouse('mouseMoved', 5, 5); await wait(100);
+await p.key('Escape'); await settle();
 const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.color = 'var(--accent)'; s.style.backgroundColor = 'var(--accent-soft)'; document.body.append(s);
     const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
 ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
