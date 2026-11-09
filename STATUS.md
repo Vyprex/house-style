@@ -54,14 +54,15 @@ into `groundsOf`, it would move `--text` in every theme and Android's table, for
 until it's alright enough and then continue"*): judged so; no more time unless a light theme ships.
 
 **Batch (4)** (concept in § Next, agreed as revised, 2026-11-09 *"sounds good"*). **Point 1, the
-faint row: built in the kit** (13ade70): `switch` and `unavailable` in `options.js`, 11 faults
-caught, seen at 1100; every kit suite passes; not run: `tests/tooling.sh`, `faults.mjs` whole.
-**Exact next step:** finish point 1 on Downloads: `bash kit/copy-kit.sh
-../Manhwara-house-kit/web/house-kit`, then in `web/src/downloads/Downloads.tsx`, on the `.hk-row`
-after `key={e.id}`, `aria-disabled` while `unavailable` (its words and greyed Delete are there
-already); a step for *No folder* in `kit/measure/manhwara-downloads.mjs`; commit, push. **Then
-point 2, then 3**, the *Then* line there saying what each needs; `pick-menu` and `order` stand
-unbuilt in `kit/web/options.js`, *Order* in `interface/INTERFACE.md` wants the handle's menu.
+faint row: done**, in the kit (13ade70; `switch` and `unavailable` in `options.js`, 11 faults
+caught; not run: `tests/tooling.sh`, `faults.mjs` whole) and on Downloads (Manhwara 5a4eaf0, the
+kit at 6905449; `kit/measure/manhwara-downloads.mjs` drives *No folder*, 11 steps at 1400 and
+1100, seen to fail on the build before). **For the owner, seen there:** a faint title in full ink
+at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, which stays
+as agreed; its weight 600 keeps it the title.
+**Exact next step: point 2, then 3**, the *Then* line there saying what each needs; `pick-menu` and
+`order` stand unbuilt in `kit/web/options.js`, *Order* in `interface/INTERFACE.md` wants the
+handle's menu.
 For 2: `grip-vertical` is not in `kit/web/icons.js` (`kit/web/tools/icons.mjs`, needing
 `lucide-static` at the version in `kit/web/VERSIONS`); a drag on `.hk-check` is `picks.js`'s, the
 handle apart; a row's menu is `hk-menu` with `data-menu` on the handle. In a check, a tooltip goes
