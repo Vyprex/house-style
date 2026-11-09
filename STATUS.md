@@ -64,8 +64,9 @@ don't even have a default theme for it, I do not want to put too much time into 
 yourself until it's alright enough and then continue"*): judged alright enough from the rebuilt
 picture, the words reading over the art; the rating's amber, weak on pale art and Manhwara's own,
 left. No more time goes to them unless a light theme ships.
-**Exact next step:** Round 3's batch (4): its concept is written in § Next and put to the owner
-(2026-11-09), nothing built. On the owner's word, build it as agreed; the *Then* line there says
+**Exact next step:** Round 3's batch (4): its concept is written in § Next, revised after the
+owner asked whether it is how such things are usually done, and put to the owner (2026-11-09),
+nothing built. On the owner's word, build it as agreed; the *Then* line there says
 how.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
@@ -308,23 +309,44 @@ against the real one). Batch (1), the library, built.
     themes at worst 2.98 / 3.57 / 4.04 / 5.09, a pale `#f4f4f4` 2.40 / 2.91 / 3.36 / 4.55. Muted
     words faded at any of them stay under the 3:1 floor (at worst 1.98 to 2.87; pale 1.67 to 2.36).
   - **Proposed.**
-    1. *One faint row, for off and for unavailable:* words in full ink at 50 % (P's, and the
-       kit's `aria-busy`; 45 % falls under 3:1 on a pale ground), grey words take `--text-faint`
-       rather than fading (3:1 by construction); the picture, switch, handle and buttons untouched,
-       hover as any row. Off follows the switch by itself (`:has(.hk-switch[aria-checked="false"])`,
+    **Revised after the owner's *is this how it is usually done* (2026-11-09); 1 and 2 changed.**
+    1. *One faint row, for off and for unavailable:* words in full ink at 60 %, grey words left
+       as they are; the picture, switch, handle and buttons untouched, hover as any row. WCAG
+       1.4.3 excuses only what cannot be operated, and a row switched off still opens and switches
+       back, so its words need 4.5:1: 60 % is the one tried that clears it everywhere (5.09 shipped,
+       4.55 pale; 50 % is 4.04; Material's 38 % is for disabled controls, 2.98). `--text-faint`
+       is 3.59 at worst, so the first idea of moving grey words to it would have lowered them;
+       `--text-muted` stands at 5.21 untouched (P leaves its second line; GNOME's row fading a
+       grey line went unreadable). The look alone must not carry the state (1.4.1): off has the
+       switch's knob; an unavailable row must say so in words (Manhwara's *Unavailable until the
+       folder is back*). Off follows the switch by itself (`:has(.hk-switch[aria-checked="false"])`,
        no app code); unavailable is `aria-disabled="true"` on the row, its greyed controls each
        with their reason. A switch held off by something else: `hk-switch` greyed with `data-tip`.
-    2. *Reorder, a handle only:* `grip-vertical` in a room 24 at the row's start, after a tick
+       No source found on fading a row with a switch; Apple's page would not load.
+    2. *Reorder, a handle that drags and opens a menu:* WCAG 2.5.7 (AA) wants anything dragged
+       doable by clicks with no drag, and keyboard support does not count; P's and S's volumes,
+       drag only, fall short. A click on the handle opens an `hk-menu`: *Move up, Move down, Move
+       to top, Move to bottom*, greyed with the reason at the ends (2.5.7's own examples are controls
+       or a menu shown after a click; visible all the time is not required). The kit's row keeps
+       its room, and no stray click moves a row (WordPress's ↑ ↓ did). GitHub's sortable list has
+       the same three ways, its third a Move dialog with a position, for long lists: left until
+       a list needs it. GitHub's screen-reader users found arrow keys taken by the reader; they
+       needed `role=application`, which the menu spares us, the arrows staying a keyboard shortcut.
+       `grip-vertical` in a room 24 at the row's start, after a tick
        box where there is one, seen at rest (faint ink, full under the pointer), the head row
        keeping its room. Dragged after 4 px: the row lifted on `--surface-high`, following the
        pointer up and down only, the others gliding out of the way at its middle (no glide with
        Animations off), the list scrolling within 20 of its edge (M's; S and P do not, and a list
        longer than the window needs it). Esc puts it back. `change` once on release, `detail.value` the keys in
        order, not if nothing moved. On the keyboard the handle takes ↑ ↓, one row each, focus
-       staying on it; a polite *Moved to 3 of 8*. Only within a group; in a list sorted by another
-       order the handle is greyed saying why. S's and Vc's visible ↑ ↓ buttons go at their H2.
-       Weighed: ↑ ↓ buttons as a second option: 64 wide on every row for what the handle does.
-    3. *The pick menu:* the tick box keeps its click (every row or none); a ⌄ (14 in a room 16,
+       staying on it; each move said aloud, *Moved between X and Y*, debounced 100 ms (GitHub's,
+       tested with users: undebounced, the announcements lagged). Only within a group; in a list
+       sorted by another order the handle is greyed saying why. S's and Vc's visible ↑ ↓ buttons
+       go at their H2, into the menu; P's and S's volumes gain it.
+       Weighed: ↑ ↓ buttons on every row: 64 wide, and stray clicks reorder.
+    3. *The pick menu (the research confirms it: PatternFly's bulk selector is this, a tick box
+       and a caret, its menu holding rules like *Running VMs*; *Invert* it does not have, N's, kept):*
+       the tick box keeps its click (every row or none); a ⌄ (14 in a room 16,
        the head's 40 high) beside it opens an `hk-menu`: *All · None · Invert*, a line, the app's
        own rules, one greyed with its reason where it would pick nothing. The list's first column
        goes from 20 to 36, head and rows together, so names and titles stay on one line and nothing
