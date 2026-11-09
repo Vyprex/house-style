@@ -33,7 +33,7 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail. **Build** (newer device): all 217 faults plant; `tests/tooling.sh` last at 4b.
+fail. **Build** (newer device): all 259 faults plant (`faults.mjs --planted`); `tests/tooling.sh` last at 4b.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
@@ -52,23 +52,18 @@ kit at 6905449; `kit/measure/manhwara-downloads.mjs` drives *No folder*, 11 step
 1100, seen to fail on the build before). **For the owner, seen there:** a faint title in full ink
 at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, which stays
 as agreed; its weight 600 keeps it the title.
-**Point 2, rows moved by a handle: built in the kit, its faults half-settled.** `kit/web/order.js`
+**Point 2, rows moved by a handle: done** in the kit (1c0e516, 56e5d06). `kit/web/order.js`
 (`hk-handle`), option `order` in `options.js` and the recipe, *Order* and the icon table in
-`INTERFACE.md`, suite `kit/web/test/reorder.test.mjs`; the eight kit suites pass; seen at 1400 and
-1100 (lifted, menu). Its needs: Sort *None*, rows that do not open. No Manhwara screen uses it, so
-no rebuild and no copy-kit yet. 44 faults added (261 plant); `node kit/web/test/faults.mjs "order:"`
-ended 37 caught, 7 not. **Exact next step, those 7, then run that line again:** in `order.js`,
-`if (!item || isOff(item) || !forHandle)` is dead (`moveTo` already refuses those places): drop the
-`isOff(item)` and the fault *greyed item moves*. In `kit.css` the `.hk-order-handle…:hover` colour
-rule is redundant with the icon button's: drop it and *handle not full under the pointer*. In
-`reorder.test.mjs`, *greyed handle's reason lost* threw on `off.tip.startsWith`: `off.tip?.`. *Head
-row keeps no room* threw on `.hk-order-room + *` being null: guard `place` (`?.`) so the check
-fails instead. *Release says nothing* threw too, at a `p.js`, not yet looked at: read its line. In
-`faults.mjs`, *drag ends in a menu* names a check that cannot fail (the row has moved, the release
-is off the handle): name `order: dragged and let go where it began`. *Release says when nothing
-moved* is caught as a page error before anything is said: name `no page errors`. Not run:
+`INTERFACE.md`, suite `kit/web/test/reorder.test.mjs`; seen at 1400 and 1100 (lifted, menu). Its
+needs: Sort *None*, rows that do not open. No Manhwara screen uses it, so no rebuild and no
+copy-kit yet. All 42 of its faults caught: `node kit/web/test/faults.mjs "order:" "release says
+when nothing moved"` (that one names `no page errors`, so `"order:"` alone leaves it out). Not run:
 `tests/tooling.sh`, `faults.mjs` whole.
-**Then point 3**, the pick menu (`pick-menu` unbuilt in `options.js`; the *Then* line in § Next).
+**Exact next step, point 3, the pick menu** (agreed: *The concept*, item 3, and the *Then* line
+under it, in § Next; `pick-menu` in `options.js` unbuilt). Read, not tried: the ⌄ is the icon
+`opens-here`; `columnsOf` in `kit/configurator/recipes/list.js` holds the `20px`; `kit.css` :572
+and :711 hang the next column's margin on `.hk-check + *`, which the ⌄ between them breaks in the
+head; `picks.js` has `pickAll` and `pickNone`, *Invert* is new, each through `set` (it says `change`).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-09 — A check reads what its fault removes without throwing.** Of the seven faults of
+  the reorder suite not caught, three were the check's own: it read something the fault takes away
+  (`.hk-order-said`, made by the first thing said; `off.tip`; `.hk-order-room + *`), so the suite
+  threw and the fault *did not run*. A chain into what the behaviour under test creates is written
+  `?.`, so the check fails where it should. (Of the other four, two named a check that could not
+  see them, and two planted in code that did nothing, which went.)
+
 - **2026-11-09 — A threshold in words is read in the code it came from.** The concept's *the rest
   making way as it passes the middle of each* was built as middle against middle, a full row of
   travel; MacroManager's `rowdrag.py` says what it meant, *only moves after half a slot*. The check,
