@@ -344,7 +344,10 @@ the kit and shown on `kit.html` before a project uses it:
   as a last facet whose words follow a slider under it, the slider set in to the facets' words
   with no value box and no reset, picked where it is let go and the menu left open (Manhwara's,
   search review point 7, 2026-11-07); *Clear filters* greyed while nothing is set.
-  *Picks:* a menu on the head row's tick box (*All · None · Invert* and the app's own rules); a
+  *Picks:* a menu on the head row's tick box, opened from a ⌄ beside it, the box keeping its
+  click (*All · None · Invert*, a line, the app's own rules, each picking the rows shown that fit
+  it and only them; each greyed with its reason where it would change nothing; the box's column
+  36, head and rows alike, so names and titles keep one line); a
   selection-bar action opening a menu upward or turning into a field. *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group

@@ -34,6 +34,13 @@ const fastest = 2400;
 
 const typing = t => t instanceof Element && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
 
+/** Greyed while there is nothing to pick, saying so unless the app gave it words of its own. */
+function greyed(b, none) {
+    if (b.getAttribute('aria-disabled') !== String(none)) b.setAttribute('aria-disabled', String(none));
+    if (none && !b.dataset.tip) { b.dataset.tip = 'Nothing here to pick'; b.dataset.hkTipOwn = ''; }
+    else if (!none && 'hkTipOwn' in b.dataset) { delete b.dataset.tip; delete b.dataset.hkTipOwn; }
+}
+
 /**
  * <hk-picks main>…rows with data-pick…</hk-picks>: the list whose rows can be picked. `value` is the
  * keys picked, in the rows' order (set by a script, it says nothing); `change` says each change
@@ -41,7 +48,8 @@ const typing = t => t instanceof Element && t.closest('input, textarea, select, 
  * A head's tick box marked data-pick-all picks every row shown, or none once all are. In a list of
  * groups (each marked data-pick-group), the one in a group's heading line does so for that group's
  * rows alone; Shift, a drag and Ctrl+A still run over the whole list. With no row to pick it is
- * greyed, and says so unless the app gave it words of its own.
+ * greyed, and says so unless the app gave it words of its own. A row's data-rules names the app's
+ * rules it fits, for the pick menu (below).
  */
 class HkPicks extends HTMLElement {
     picked = new Set();
@@ -80,6 +88,10 @@ class HkPicks extends HTMLElement {
 
     /** Every row shown picked, as the owner's act (Ctrl+A). */
     pickAll() { this.set(this.keys); }
+    /** The rows shown not picked picked, and the others not, as the owner's act (the pick menu). */
+    pickInvert() { this.set(this.keys.filter(k => !this.picked.has(k))); }
+    /** The keys of the rows shown that a rule of the app's names (data-rules on a row, words apart). */
+    keysOf(rule) { return this.rows().filter(r => (r.dataset.rules ?? '').split(/\s+/).includes(rule)).map(r => r.dataset.pick); }
     /** None picked, as the owner's act (×, Esc); focus kept on the list, never lost to the page. */
     pickNone() {
         this.set([]);
@@ -121,10 +133,13 @@ class HkPicks extends HTMLElement {
             const n = these.filter(k => this.picked.has(k)).length;
             const state = n === 0 ? 'false' : n === these.length ? 'true' : 'mixed';
             if (all.getAttribute('aria-checked') !== state) all.setAttribute('aria-checked', state);
-            const none = String(these.length === 0);
-            if (all.getAttribute('aria-disabled') !== none) all.setAttribute('aria-disabled', none);
-            if (these.length === 0 && !all.dataset.tip) { all.dataset.tip = 'Nothing here to pick'; all.dataset.hkTipOwn = ''; }
-            else if (these.length > 0 && 'hkTipOwn' in all.dataset) { delete all.dataset.tip; delete all.dataset.hkTipOwn; }
+            greyed(all, these.length === 0);
+        }
+        // The pick menu's ⌄, its sign and name the kit's unless the app gave its own, greyed with the box.
+        for (const b of this.querySelectorAll('.hk-pick-menu')) {
+            if (!b.innerHTML.trim()) b.innerHTML = iconSvg('opens-here');
+            if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Ways to pick');
+            greyed(b, keys.length === 0);
         }
         if (this.id) for (const bar of document.querySelectorAll(`hk-selection-bar[for="${CSS.escape(this.id)}"]`)) bar.sync?.(this);
     }
@@ -273,6 +288,55 @@ addEventListener('keydown', e => {
     if (e.key === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.byPointer = false; list.pickAll(); }
     else if (e.key === 'Escape' && list.value.length) { e.preventDefault(); list.byPointer = false; list.pickNone(); }
 });
+
+// --- The pick menu: a ⌄ beside the head row's tick box (button.hk-pick-menu, data-menu naming an
+// hk-menu of the app's) opens All, None and Invert, which the kit writes first, then under a line
+// the app's own rules: each a button data-rule="word", picking the rows shown whose data-rules holds
+// that word, and only them. Each is greyed with its reason where it would change nothing: All with
+// every row picked, None with none, a rule naming no row shown (the app's words in data-none, if
+// any). The box beside it keeps its click. -------------------------------------------------------
+
+const ways = [
+    { id: 'all', words: 'All', act: l => l.pickAll(), idle: l => l.keys.every(k => l.picked.has(k)), why: 'Every row is picked' },
+    { id: 'none', words: 'None', act: l => l.pickNone(), idle: l => l.value.length === 0, why: 'No row is picked' },
+    { id: 'invert', words: 'Invert', act: l => l.pickInvert(), idle: () => false },
+];
+/** The list a pick menu was last opened for. */
+let pickingIn = null;
+
+/** The kit's three first in the app's menu, and the line under them while the app has rules. */
+function needWays(menu) {
+    if (!menu.querySelector(':scope > [data-picks]')) {
+        menu.insertAdjacentHTML('afterbegin', ways.map(w => `<button data-picks="${w.id}">${w.words}</button>`).join(''));
+        menu.addEventListener('click', e => {
+            const item = e.target instanceof Element && e.target.closest('button[data-picks], button[data-rule]');
+            if (!item || !pickingIn) return;
+            pickingIn.byPointer = e.detail > 0;
+            if (item.dataset.picks) ways.find(w => w.id === item.dataset.picks).act(pickingIn);
+            else pickingIn.set(pickingIn.keysOf(item.dataset.rule));
+        });
+    }
+    const line = menu.querySelector(':scope > hr[data-picks-line]'), rules = menu.querySelector('[data-rule]');
+    if (rules && !line) [...menu.querySelectorAll(':scope > [data-picks]')].at(-1).insertAdjacentHTML('afterend', '<hr data-picks-line>');
+    else if (!rules && line) line.remove();
+    menu.sync?.();
+}
+
+/** Each item greyed, or not, for the list as it stands. */
+function fillWays(menu, list) {
+    pickingIn = list;
+    needWays(menu);
+    const set = (b, why) => { if (why) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = why; } else { b.removeAttribute('aria-disabled'); delete b.dataset.tip; } };
+    for (const b of menu.querySelectorAll('[data-picks]')) { const w = ways.find(x => x.id === b.dataset.picks); set(b, w.idle(list) && w.why); }
+    for (const b of menu.querySelectorAll('[data-rule]')) set(b, !list.keysOf(b.dataset.rule).length && (b.dataset.none || 'No row shown is one'));
+}
+
+// In the capture phase: the menu is filled for this list before layers.js opens it.
+document.addEventListener('click', e => {
+    const opener = e.target instanceof Element && e.target.closest('.hk-pick-menu');
+    const list = opener?.closest('hk-picks'), menu = opener && document.getElementById(opener.dataset.menu ?? '');
+    if (list && menu) fillWays(menu, list);
+}, true);
 
 /**
  * <hk-selection-bar for="list-id">…</hk-selection-bar>: what acts on the rows picked, shown while

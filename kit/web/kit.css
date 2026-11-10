@@ -132,7 +132,7 @@ hk-icon { display: inline-flex; flex: none; }
     transition: background var(--motion) var(--ease), color var(--motion) var(--ease), border-color var(--motion) var(--ease), opacity var(--motion);
 }
 /* Greyed, never hidden: aria-disabled keeps it focusable and its tooltip says why (tooltip.js). */
-:is(.hk-button, .hk-icon-button, .hk-chip, .hk-answer, .hk-switch, .hk-check, .hk-segmented > button):is(:disabled, [aria-disabled="true"]) {
+:is(.hk-button, .hk-icon-button, .hk-chip, .hk-answer, .hk-switch, .hk-check, .hk-pick-menu, .hk-segmented > button):is(:disabled, [aria-disabled="true"]) {
     opacity: 0.38; cursor: default;
 }
 
@@ -477,9 +477,9 @@ hk-filter[panel] .hk-badge { position: absolute; top: -6px; right: -6px; min-wid
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }
 /* Clear filters, a quiet button, at the chips' height on their line. */
 .hk-list-tools > .hk-button.quiet { height: 32px; }
-/* The button that opens a menu: the value, then the opens-here sign; a chip's and the sort
-   button's are their own, 14. */
-[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
+/* The button that opens a menu: the value, then the opens-here sign; a chip's, the sort button's
+   and the pick menu's are their own, 14. */
+[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
 hk-fit[data-menu-value] { text-align: left; }
 
 /* A dialog: a question or a picker, over a dimmed screen. Its actions at the end, the main one last. */
@@ -569,7 +569,7 @@ hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px 
 :is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
 /* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library), --hk-gap the gap in use (below);
    the tick box keeps 12 to what follows it either way. */
-:is(.hk-list-head, .hk-row) > .hk-check + * { margin-left: calc(var(--space-3) - var(--hk-gap)); }
+:is(.hk-list-head, .hk-row) > :is(.hk-check, .hk-pick-menu) + * { margin-left: calc(var(--space-3) - var(--hk-gap)); }
 /* Where rows open, what follows the toggle's column keeps the written gap, so the cover and title
    never move while the gap narrows (the sub-rows' own lists are left alone). */
 .hk-row-group > .hk-row > :first-child + *,
@@ -687,6 +687,16 @@ hk-handle { display: grid; place-items: center; width: 24px; }
 html.hk-ordering, html.hk-ordering * { user-select: none !important; cursor: grabbing !important; }
 html.hk-ordering .hk-row { transition: translate var(--motion-quick) var(--ease); }
 html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }
+/* The pick menu (picks.js): a ⌄ beside the head row's tick box, 14 in a room 16 as high as the
+   head row's 40, in the box's own column, which is 36 where a list has it, head and rows alike, so
+   names and titles keep one line. Grey at rest, as the head's names; full under the pointer and open. */
+.hk-list-head:has(> .hk-pick-menu) > .hk-check { grid-area: 1 / 1; }
+.hk-pick-menu {
+    grid-area: 1 / 1; justify-self: end; align-self: center; display: inline-grid; place-items: center; width: 16px; height: 40px;
+    padding: 0; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-muted); cursor: pointer;
+}
+.hk-pick-menu .hk-icon { width: 14px; height: 14px; }
+.hk-pick-menu:not([aria-disabled="true"]):is(:hover, [aria-expanded="true"]) { color: var(--text); }
 /* Said to a screen reader, seen by no one. */
 .hk-order-said { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The title and at most one grey line under it, cut short rather than wrapped. */
@@ -708,7 +718,7 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
 .hk-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; padding-block: 8px; }
 .hk-row-main:has(> .hk-picture) > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
 .hk-row > .hk-check + .hk-row-main,
-:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture, .hk-cover) .hk-list-head > .hk-check + * {
+:is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture, .hk-cover) .hk-list-head > :is(.hk-check, .hk-pick-menu) + * {
     margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-gap));
 }
 :is(hk-picks, .hk-list):has(.hk-row-main > .hk-picture) .hk-group-head > .hk-check + * { margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--space-3)); }

@@ -311,7 +311,9 @@ export const parts = [
                 how: '<hk-filter menu="<the panel\'s id>" label="More filters"> last among the chips, opening an hk-popover.hk-filter-panel that holds the rarer filters\' hk-filter chips and the lone chip; --hk-filter-width on the panel too. More counts those set in a badge',
                 needs: { filters: ['facets'] }, why: 'More holds chips opening facets' },
             { id: 'picks', name: 'Tick boxes to pick rows, with the selection bar', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
-            { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off', ...agreed('3, batch (4)') },
+            { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off',
+                how: 'button.hk-pick-menu data-menu="<its id>" after the head row\'s tick box, opening an hk-menu of the app\'s: the kit writes All, None and Invert first; the app\'s own rules under a line, each a button data-rule="word" (data-none its reason where it picks nothing), picking the rows whose data-rules holds the word. The box\'s column 36, head and rows alike',
+                needs: { picks: ['on'], head: ['names'] }, why: { picks: 'it picks rows', head: 'it stands beside the head row\'s tick box' } },
             { id: 'bar-menu', name: 'A bar action opening a menu or a field', group: 'Picks', onoff: true, default: 'off', ...agreed('4') },
             { id: 'loading', name: 'While loading', group: 'Loading', default: 'none', values: [
                 { id: 'none', name: 'Nothing shown' },

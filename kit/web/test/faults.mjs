@@ -40,7 +40,7 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder';
+const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu';
 const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
 const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
 const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
@@ -211,7 +211,7 @@ const faults = [
     // A link in the accent among grey words, underlined under the pointer alone.
     { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'link among grey words' },
     // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was.
-    { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu) > .hk-icon:last-child {', with: '[aria-haspopup] > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
+    { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu) > .hk-icon:last-child {', with: '[aria-haspopup]:not(.hk-sort-menu, .hk-pick-menu) > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
     { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }', with: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },
     { name: 'cross off its place', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: lo, check: "chips: a set chip's ×" },
     { name: 'cross off, the menus', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: 'layers', check: "filter chip: its × centred" },
@@ -337,6 +337,38 @@ const faults = [
     { name: 'handle apart from its title', file: css, text: ':is(.hk-list-head, .hk-row) > :is(hk-handle, .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }', with: '', suite: ro, check: 'order: 8 from the handle' },
     { name: 'head row keeps no room', file: recipe, text: `\${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}`, with: '', suite: ro, check: 'order: the head row keeps the room' },
     { name: 'handle unnamed', file: ord, text: "this.button.setAttribute('aria-label', `Move ${this.getAttribute('name') ?? ''}`.trim());", with: '', suite: ro, check: 'order: the handle named for its row' },
+    // Batch (4), point 3: the pick menu.
+    { name: 'pick sign 16', file: css, text: '.hk-pick-menu .hk-icon { width: 14px; height: 14px; }', with: '', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
+    { name: 'pick sign an opener\'s', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu)', with: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu)', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
+    { name: 'pick room too wide', file: css, text: 'width: 16px; height: 40px;', with: 'width: 20px; height: 40px;', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
+    { name: 'pick sign at the start', file: css, text: 'grid-area: 1 / 1; justify-self: end; align-self: center; display: inline-grid;', with: 'grid-area: 1 / 1; align-self: center; display: inline-grid;', suite: pm, check: 'pick menu: the ⌄ straight after the box' },
+    { name: 'pick sign on a baseline', file: css, text: 'grid-area: 1 / 1; justify-self: end; align-self: center; display: inline-grid;', with: 'grid-area: 1 / 1; justify-self: end; display: inline-grid;', suite: pm, check: 'pick menu: search=head' },
+    { name: 'head box pushed along', file: css, text: '.hk-list-head:has(> .hk-pick-menu) > .hk-check { grid-area: 1 / 1; }', with: '', suite: pm, check: 'pick menu: the ⌄ straight after the box' },
+    { name: 'rows keep 20', file: recipe, text: "(o['pick-menu'] === 'on' ? '36px ' : '20px ')", with: "'20px '", suite: pm, check: 'pick menu: the rows\' box column 36' },
+    { name: 'name off the titles', file: css, text: ':is(.hk-list-head, .hk-row) > :is(.hk-check, .hk-pick-menu) + * {', with: ':is(.hk-list-head, .hk-row) > .hk-check + * {', suite: pm, check: 'pick menu: the first name over the titles' },
+    { name: 'name off the covers', file: css, text: '.hk-list-head > :is(.hk-check, .hk-pick-menu) + * {', with: '.hk-list-head > .hk-check + * {', suite: pm, check: 'pick menu: picture=cover' },
+    { name: 'pick sign faint', file: css, text: 'border-radius: var(--radius-small); background: none; color: var(--text-muted); cursor: pointer;', with: 'border-radius: var(--radius-small); background: none; color: var(--text-faint); cursor: pointer;', suite: pm, check: 'pick menu: the ⌄ grey at rest' },
+    { name: 'pick sign dim under the pointer', file: css, text: '.hk-pick-menu:not([aria-disabled="true"]):is(:hover, [aria-expanded="true"]) { color: var(--text); }', with: '', suite: pm, check: 'pick menu: the ⌄ in full under the pointer' },
+    { name: 'pick sign undrawn', file: picks, text: "if (!b.innerHTML.trim()) b.innerHTML = iconSvg('opens-here');", with: '', suite: pm, check: 'pick menu: the ⌄ drawn and named' },
+    { name: 'pick sign unnamed', file: picks, text: "if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Ways to pick');", with: '', suite: pm, check: 'pick menu: the ⌄ drawn and named' },
+    { name: 'pick sign never greyed', file: picks, text: 'greyed(b, keys.length === 0);', with: '', suite: pm, check: 'pick menu: with no row to pick the ⌄ greyed' },
+    { name: 'pick reason stays', file: picks, text: "else if (!none && 'hkTipOwn' in b.dataset) { delete b.dataset.tip; delete b.dataset.hkTipOwn; }", with: '', suite: pm, check: 'pick menu: rows back' },
+    { name: 'ways after the rules', file: picks, text: "menu.insertAdjacentHTML('afterbegin', ways", with: "menu.insertAdjacentHTML('beforeend', ways", suite: pm, check: 'pick menu: All, None, Invert, a line' },
+    { name: 'line never', file: picks, text: 'if (rules && !line)', with: 'if (false)', suite: pm, check: 'pick menu: All, None, Invert, a line' },
+    { name: 'line always', file: picks, text: 'if (rules && !line)', with: 'if (!line)', suite: pm, check: 'pick menu: no line without the app\'s rules' },
+    { name: 'line stays', file: picks, text: 'else if (!rules && line) line.remove();', with: '', suite: pm, check: 'pick menu: the line goes with the last rule' },
+    { name: 'ways not the menu\'s', file: picks, text: '    menu.sync?.();', with: '', suite: pm, check: 'pick menu: its items, the kit\'s' },
+    { name: 'All picks none', file: picks, text: "act: l => l.pickAll(),", with: "act: l => l.pickNone(),", suite: pm, check: 'pick menu: All picks every row shown' },
+    { name: 'All never greyed', file: picks, text: 'idle: l => l.keys.every(k => l.picked.has(k))', with: 'idle: () => false', suite: pm, check: 'pick menu: All greyed with every row picked' },
+    { name: 'None never greyed', file: picks, text: 'idle: l => l.value.length === 0', with: 'idle: () => false', suite: pm, check: 'pick menu: None greyed with nothing picked' },
+    { name: 'None\'s reason wrong', file: picks, text: "why: 'No row is picked'", with: "why: 'Every row is picked'", suite: pm, check: 'pick menu: None greyed with nothing picked' },
+    { name: 'ways stay greyed', file: picks, text: 'else { b.removeAttribute(\'aria-disabled\'); delete b.dataset.tip; } };', with: 'else {} };', suite: pm, check: 'pick menu: All greyed with every row picked' },
+    { name: 'Invert picks all', file: picks, text: 'pickInvert() { this.set(this.keys.filter(k => !this.picked.has(k))); }', with: 'pickInvert() { this.set(this.keys); }', suite: pm, check: 'pick menu: Invert picks the others alone' },
+    { name: 'rule adds', file: picks, text: 'else pickingIn.set(pickingIn.keysOf(item.dataset.rule));', with: 'else pickingIn.set([...pickingIn.value, ...pickingIn.keysOf(item.dataset.rule)]);', suite: pm, check: 'pick menu: a rule picks the rows that fit it' },
+    { name: 'rule reaches hidden rows', file: picks, text: 'keysOf(rule) { return this.rows().filter(', with: "keysOf(rule) { return [...this.querySelectorAll('[data-pick]')].filter(", suite: pm, check: 'pick menu: a rule no row shown fits greyed' },
+    { name: 'rule never greyed', file: picks, text: "set(b, !list.keysOf(b.dataset.rule).length && (b.dataset.none || 'No row shown is one'));", with: 'set(b, false);', suite: pm, check: 'pick menu: a rule no row shown fits greyed' },
+    { name: 'rule\'s reason the kit\'s', file: picks, text: '(b.dataset.none || ', with: "('' || ", suite: pm, check: 'pick menu: a rule no row shown fits greyed' },
+    { name: 'rule without a reason', file: picks, text: "|| 'No row shown is one')", with: "|| '')", suite: pm, check: 'pick menu: without the app\'s reason, the kit\'s' },
     { name: 'switch off the heading\'s middle', file: css, text: '.hk-list-title { grid-area: 1 / 1; align-self: center; }', with: '.hk-list-title { grid-area: 1 / 1; }', suite: 'configurator', check: 'list: views=on changes' },
 ];
 

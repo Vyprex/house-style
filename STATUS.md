@@ -46,24 +46,28 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 until it's alright enough and then continue"*): no more time unless a light theme ships.
 
 **Batch (4)** (concept in § Next, agreed as revised, 2026-11-09 *"sounds good"*). **Point 1, the
-faint row: done**, in the kit (13ade70; `switch` and `unavailable` in `options.js`, 11 faults
-caught; not run: `tests/tooling.sh`, `faults.mjs` whole) and on Downloads (Manhwara 5a4eaf0, the
-kit at 6905449; `kit/measure/manhwara-downloads.mjs` drives *No folder*, 11 steps at 1400 and
-1100, seen to fail on the build before). **For the owner, seen there:** a faint title in full ink
-at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, which stays
-as agreed; its weight 600 keeps it the title.
-**Point 2, rows moved by a handle: done** in the kit (1c0e516, 56e5d06). `kit/web/order.js`
-(`hk-handle`), option `order` in `options.js` and the recipe, *Order* and the icon table in
-`INTERFACE.md`, suite `kit/web/test/reorder.test.mjs`; seen at 1400 and 1100 (lifted, menu). Its
-needs: Sort *None*, rows that do not open. No Manhwara screen uses it, so no rebuild and no
-copy-kit yet. All 42 of its faults caught: `node kit/web/test/faults.mjs "order:" "release says
-when nothing moved"` (that one names `no page errors`, so `"order:"` alone leaves it out). Not run:
-`tests/tooling.sh`, `faults.mjs` whole.
-**Exact next step, point 3, the pick menu** (agreed: *The concept*, item 3, and the *Then* line
-under it, in § Next; `pick-menu` in `options.js` unbuilt). Read, not tried: the ⌄ is the icon
-`opens-here`; `columnsOf` in `kit/configurator/recipes/list.js` holds the `20px`; `kit.css` :572
-and :711 hang the next column's margin on `.hk-check + *`, which the ⌄ between them breaks in the
-head; `picks.js` has `pickAll` and `pickNone`, *Invert* is new, each through `set` (it says `change`).
+faint row: done** in the kit (13ade70) and on Downloads (Manhwara 5a4eaf0). **For the owner,
+seen there:** a faint title at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8`
+grey line under it, as agreed; its weight 600 keeps it the title. **Point 2, rows moved by a
+handle: done** in the kit (1c0e516, 56e5d06; no Manhwara screen uses it); all 42 faults caught
+by `faults.mjs "order:" "release says when nothing moved"` (that one names `no page errors`).
+**Point 3, the pick menu: built in the kit, half-checked** (the commit after 7da4bcb). The app
+writes `button.hk-pick-menu data-menu` after the head's box and an `hk-menu` with its rules
+(`data-rule`, its reason in `data-none`), the rows `data-rules`; `picks.js` draws and names the ⌄,
+greys it with no rows, writes *All · None · Invert* and the line first, greys each where it would
+change nothing, and acts through `set`. The ⌄ and box share the first track (`grid-area: 1 / 1`),
+36 head and rows alike (`columnsOf`); `.hk-pick-menu` joined the 16 px opener rule's exceptions.
+Option `pick-menu` built in `options.js` (needs picks, a head row of names), the recipe's two
+sample rules, `INTERFACE.md` *Picks*, `elements.d.ts`. Suite `kit/web/test/pick-menu.test.mjs`;
+31 faults (`pm`), all 290 would plant; seen at 1400 and 1100 (menu open, with covers and handles).
+Passed: pick-menu, list, list-options, reorder, catalogue, **before** the last two changes below.
+**Exact next step:** after the last pass, `kit.css` :572 and :721 became `:is(.hk-check,
+.hk-pick-menu) + *` (the `:not` was dead: the ⌄ is end-pinned at a fixed width) and the suite
+gained *its items … the menu's own* and *the line goes with the last rule*. So: run
+`pick-menu.test.mjs` again, then the configurator, controls and layers suites (their run was cut by
+the handover), then `node kit/web/test/faults.mjs "pick menu:"` and fix whatever is not caught as
+56e5d06 did. Then batch (4) is done: § Next's *Batch (4)* moves to § Done, and round 4 (or *Left
+of the configurator*) is the owner's choice. Not run: `tests/tooling.sh`, `faults.mjs` whole.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

@@ -56,7 +56,10 @@ export interface HkMenuElement extends HkPopoverElement { value: string; order: 
 export interface HkFilterElement extends HTMLElement { readonly menu: HkMenuElement | null; readonly panel: HkPopoverElement | null }
 /** The direction button, a list's one order where there is nothing else to sort by (order; says sort with { order }); with several sorts the sort menu holds the orders. */
 export interface HkSortDirectionElement extends HTMLElement { order: Order }
-/** The list whose rows can be picked: value the keys picked (data-pick, as strings), in the rows' order. Says change. */
+/**
+ * The list whose rows can be picked: value the keys picked (data-pick, as strings), in the rows' order. Says change.
+ * Its head's ⌄ (button.hk-pick-menu) opens All, None, Invert and the app's rules: an item's data-rule picks the rows whose data-rules holds it.
+ */
 export interface HkPicksElement extends HTMLElement { value: string[]; readonly keys: string[]; rows(): HTMLElement[] }
 /** What acts on the rows picked; an action with data-ask asks inside it, its answer saying confirm (detail.value its value) from that button. */
 export interface HkSelectionBarElement extends HTMLElement {}

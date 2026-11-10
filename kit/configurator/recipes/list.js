@@ -61,7 +61,7 @@ const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'm
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
-    const tick = o.picks === 'on' ? '20px ' : '';
+    const tick = o.picks === 'on' ? (o['pick-menu'] === 'on' ? '36px ' : '20px ') : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
     const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
     const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
@@ -94,6 +94,13 @@ function switchOf(s) {
     const held = s.status === 'completed';
     return `<hk-switch label="Follow ${esc(s.title)}"${held || s.status === 'dropped' ? '' : ' checked'}${held ? ' disabled data-tip="A completed series has nothing new to follow"' : ''}></hk-switch>`;
 }
+/** The pick menu's own rules, the app's: each its word, its item's words, its reason where it picks nothing, and the series it fits. */
+const pickRules = [
+    { rule: 'fresh', words: 'With new chapters', none: 'No series shown has new chapters', fits: s => s.fresh > 0 },
+    { rule: 'stopped', words: 'On hold or dropped', none: 'No series shown is on hold or dropped', fits: s => s.status === 'paused' || s.status === 'dropped' },
+];
+const rulesOf = s => pickRules.filter(r => r.fits(s)).map(r => r.rule).join(' ');
+
 /** A series whose folder is gone: every sixth, its row saying so in the Status column. */
 const isAway = (o, s) => o.unavailable === 'on' && Number(s.id.slice(1)) % 6 === 3;
 
@@ -111,7 +118,8 @@ function subRowsOf(s, print) {
 
 /** One series as a row, a card or a cover card; `print` names the cover's file instead of drawing it. */
 function itemOf(s, o, kind, print) {
-    const key = o.picks === 'on' ? `data-pick="${s.id}"` : `data-id="${s.id}"`;
+    const fits = o['pick-menu'] === 'on' ? rulesOf(s) : '';
+    const key = o.picks === 'on' ? `data-pick="${s.id}"${fits ? ` data-rules="${fits}"` : ''}` : `data-id="${s.id}"`;
     const tick = o.picks === 'on' ? tickBox('Pick ' + s.title) : '';
     const cover = print ? `covers/${s.id}.jpg` : coverOf(s.title);
     const secondary = `<span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span>`;
@@ -146,7 +154,8 @@ function itemsOf(series, o, kind, { print = false, rows = Infinity } = {}) {
 
 function headOf(o, kind) {
     if (o.head === 'none') return '';
-    const pickAll = o.picks === 'on' ? tickBox('Pick every row shown').replace('<button', '<button data-pick-all') : '';
+    const pickAll = o.picks === 'on' ? tickBox('Pick every row shown').replace('<button', '<button data-pick-all')
+        + (o['pick-menu'] === 'on' ? '<button class="hk-pick-menu" data-menu="list-picks"></button>' : '') : '';
     const name = (v, cls = '', rank = '') => o.sort === 'names' && isRows(kind)
         ? `<hk-sort${cls ? ` class="${cls}"` : ''}${rank} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
@@ -207,6 +216,9 @@ ${list}
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
     ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
+    // The pick menu: the app writes its own rules; the kit puts All, None and Invert before them.
+    const pickMenu = o.picks === 'on' && o['pick-menu'] === 'on' ? `
+<hk-menu id="list-picks" label="Pick">${pickRules.map(r => `<button data-rule="${r.rule}" data-none="${r.none}">${r.words}</button>`).join('')}</hk-menu>` : '';
     // More's panel: the rare filters' chips and the lone chip.
     const morePanel = o.filters === 'facets' && o.more === 'on' ? `
 <hk-popover id="f-more" class="hk-filter-panel" label="More filters" style="${filterWidth}">${facetFilters.filter(f => f.rare).map(f => `<hk-filter menu="${f.id}" label="${f.label}"></hk-filter>`).join('')}${freshChip}</hk-popover>` : '';
@@ -217,7 +229,7 @@ ${list}
         : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets === 'several' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets === 'several' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
-    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}${morePanel}${facetMenus}`;
+    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}${pickMenu}${morePanel}${facetMenus}`;
 }
 
 function setup(root, o, { demo, said }) {
