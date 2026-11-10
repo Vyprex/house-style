@@ -64,8 +64,8 @@ Passed: pick-menu, list, list-options, reorder, catalogue, **before** the last t
 **Exact next step:** after the last pass, `kit.css` :572 and :721 became `:is(.hk-check,
 .hk-pick-menu) + *` (the `:not` was dead: the ⌄ is end-pinned at a fixed width) and the suite
 gained *its items … the menu's own* and *the line goes with the last rule*. So: run
-`pick-menu.test.mjs` again, then the configurator, controls and layers suites (their run was cut by
-the handover), then `node kit/web/test/faults.mjs "pick menu:"` and fix whatever is not caught as
+`pick-menu.test.mjs` again (catalogue, configurator, controls and layers passed after both
+changes), then `node kit/web/test/faults.mjs "pick menu:"` and fix whatever is not caught as
 56e5d06 did. Then batch (4) is done: § Next's *Batch (4)* moves to § Done, and round 4 (or *Left
 of the configurator*) is the owner's choice. Not run: `tests/tooling.sh`, `faults.mjs` whole.
 
