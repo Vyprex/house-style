@@ -50,9 +50,12 @@ until it's alright enough and then continue"*): no more time unless a light them
 to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
 600 keeps it the title. **Next: *Left of the configurator*** (§ Next, round 3's end), then
 round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs every whole run;
-`align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** measure the wheel's flake before
-fixing it: run `list.test.mjs` until *wheel: the owner's recorded turns, replayed* fails a few
-times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`. Added to
+`align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** build the configurator's Options plan
+(§ Next, *Left of the configurator*; the owner trusts it, 2026-11-10). Then the wheel's flake:
+`list.test.mjs` alone, 20 runs one after another on a quiet machine (2026-11-10), passed every
+time (15 glides, 0 off their goal, at the end 704 px, 64 s a run), so it fails under load, as in
+`faults.mjs` at 4 at once: measure it so, 4 runs at once until *wheel: the owner's recorded
+turns, replayed* fails a few times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`. Added to
 *Left of the configurator* (2026-11-10): the Options on the right made clearer, its plan there,
 the owner trusting it; built in a session of its own.
 
