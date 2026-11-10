@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-10 — A plan is checked against the source before it goes to the owner.** Round 4's
+  first proposal was built from STATUS's list and `options.js` alone. It put the status picker on
+  one screen (it stands on three), missed Manhwara's chapter stepper and Downloads' state line,
+  and asked the owner four questions, three of which the code or an earlier decision answered.
+  The owner sent it back. The second pass tied each item to the file that shows it, and found a
+  model, or none, for each. Before a plan is proposed, every item in it names where it is seen,
+  and only what nothing settles is asked.
+
 - **2026-11-10 — A known fault carried forward is measured again before it is fixed.** STATUS
   said for two days that the wheel's replay *fails now and then on timing, one rest at 419 or 420*,
   and set fixing it before round 4. The rest was seen before b574f60 fixed the cause; 80 runs
