@@ -53,8 +53,8 @@ round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs e
 `align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** measure the wheel's flake before
 fixing it: run `list.test.mjs` until *wheel: the owner's recorded turns, replayed* fails a few
 times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`. Added to
-*Left of the configurator* (2026-11-10): the Options on the right made clearer (names, which
-options go together, the order).
+*Left of the configurator* (2026-11-10): the Options on the right made clearer, its plan there,
+the owner trusting it; built in a session of its own.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -281,8 +281,35 @@ against the real one). Batch (1), the library, built.
   419 or 420); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
   organization in general, sometimes the name of a option doesn't properly describe what it
   does, the compatibility of options in a element isn't shown well and things like that"*):
-  gone through part by part with the kit's server up, what is unclear listed, one plan to the
-  owner before any change.
+  gone through on the list's page (29 options; the side 4811 high, Options 2798 of it, the
+  markup notes 432); **the plan, the owner's to trust (2026-11-10, *"I'll trust you about it"*):**
+  1. *Names* say what changes on the stage, in everyday words, each value naming the result
+     (*Its kind* → *Layout*: Rows on the page · Rows in a scrolling box · Cards · Cover grid; *The
+     picture and title open the thing* → *Title opens the item*; *The typed words marked* →
+     *Highlight search matches*; *Columns apart* → *Space between columns*: 12 px · 24 px). The
+     ids, the address's keys, stay: links kept. No check reads an option's name.
+  2. *A sentence each:* a new field `says` on every option in `options.js`, one plain line of
+     what it does, shown under the control where the `how` is now; the `how` goes into a tooltip
+     on that line (the Markup section shows the code itself). A catalogue check: every option has
+     one. The side's length stays about the same (the notes are 432 of 2798): clarity, not length.
+  3. *What goes together, both ways:* a greyed option says what it needs, every unmet condition
+     (`whyNot` gives only the first today; a `needsOf` listing all), e.g. *Needs: Tick boxes off*,
+     with a quiet button setting it, focus then on that control; the house's reason (`why`) in its
+     tooltip. A greyed value in a menu says the same in its tooltip (a menu item holds no button).
+     A pick that puts other options back to their default (`pickedOf` does it silently now, e.g.
+     Tick boxes on resets Sub-rows) says so on a line over the options, *Turned off: Sub-rows
+     (needs Tick boxes off)*, with Undo restoring the whole state before it.
+  4. *Grouped as the list reads, top to bottom:* Layout (kind, views); Above the list (count,
+     state line, one line, search, filters, More, sort, sort outlined); Header row (head, sticking);
+     Selecting rows (picks, pick menu, bar menu); Rows (picture,
+     grey line, opens, bar, switch, unavailable, sub-rows, highlight, handle); Columns (gap, hide);
+     Groups and loading. The options not built yet last, under one heading, still greyed with
+     their round. Only `group` in `options.js` changes (nothing else reads it) and its comment;
+     `INTERFACE.md`'s prose stays as it is.
+  The same on every part's page (pills, menu, the read-only ones). Each new check seen to fail
+  (`faults.mjs`). Weighed and left: renaming alone (the owner's second complaint stays); a table
+  of what goes together (one more place, no help at the click); hiding what does not apply (moves
+  the panel under the pointer, and the kit greys, never hides).
 
 **Rounds 4–9:**
 4. **The smaller parts' options and the missing parts** (`INTERFACE.md`, *What each part may
