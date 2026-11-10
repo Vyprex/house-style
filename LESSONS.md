@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-10 — A known fault carried forward is measured again before it is fixed.** STATUS
+  said for two days that the wheel's replay *fails now and then on timing, one rest at 419 or 420*,
+  and set fixing it before round 4. The rest was seen before b574f60 fixed the cause; 80 runs
+  now, alone and four at once, all passed. What did fail, once each, were two other checks
+  reading an animation a fixed time after the act. A fault's line in STATUS carries the commit
+  it was last seen on, so a later fix is known to bear on it.
+
 - **2026-11-09 — A check reads what its fault removes without throwing.** Of the seven faults of
   the reorder suite not caught, three were the check's own: it read something the fault takes away
   (`.hk-order-said`, made by the first thing said; `off.tip`; `.hk-order-room + *`), so the suite
