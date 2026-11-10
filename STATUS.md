@@ -33,8 +33,9 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail; batch (4), from the other projects, done (§ Done). **Build** (newer device): all 289
-faults caught (`faults.mjs`, 4676 s at 4 at once, 2026-11-10); `tests/tooling.sh` last at 4b.
+fail; batch (4), from the other projects, done (§ Done). **Build** (newer device, 2026-11-10,
+at 4ed8c6b): all 304 faults caught, every suite clean (`faults.mjs`, 5934 s at 4 at once);
+`tests/tooling.sh` 141 ok (3 min).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
@@ -48,20 +49,21 @@ until it's alright enough and then continue"*): no more time unless a light them
 
 **Batch (4): done** (§ Done). **For the owner, seen on Downloads:** a faint title at 60 % comes
 to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
-600 keeps it the title. **Next: *Left of the configurator*** (§ Next, round 3's end), then
-round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs every whole run;
-`align.mjs`'s 63 on `#scrollbar` unread). **The Options plan: built** (§ Next, *Left of the
-configurator*), its 11 faults each caught (300 now). **For the owner, judged so:** after a need's
+600 keeps it the title. ***Left of the configurator*: done** (§ Next). `checks/align.mjs` now
+over every page of `kit.html` in `configurator` (4ed8c6b): its 470 off were the check's own
+misreading (code in a `<pre>`, a wrapping row of chips, a piece on the middle by chance), not
+fixed in the page; the *Turned off* line, two lines of words, is beyond the check (it judges
+one-line things), so it is not audited. The other parts' recipes go with their options in
+round 4 (the owner's word, 2026-11-10). **The Options plan: built**, its faults each caught. **For the owner, judged so:** after a need's
 **Set** the focus goes back to the greyed option, where the owner was (the plan said "that
 control"; the set one may be far off on the side); a pick keeps the clicked control under the
 pointer though lines come or go above it; the list's options were 28, not 29, and stand in
 `options.js` in the side's order (ids kept, links work); Options on the list's page 2798 → 3085
-(each line one line, the needs lines the rest). **The wheel's flake: gone since b574f60**
-(2026-11-10): 80 of 80, alone and under load (41cca45). Two other checks, failing on timing under
-load (`list`'s groups pick-all, `list-options`' faint hover), now wait for what they read, each
-seen to fail (303 faults); not measured under load again: the next whole `faults.mjs` run shows
-it. **Exact next step:** the rest of *Left of the configurator* (§ Next): `checks/align.mjs`
-over `kit.html` in a suite, then the other parts' recipes. Not run since 4b: `tests/tooling.sh`.
+(each line one line, the needs lines the rest). **Timing:** the wheel steady since b574f60;
+the two checks made to wait for what they read held in the whole run at 4 at once.
+**Exact next step:** round 4 (§ Next): propose its plan to the owner before building — its
+batches and their order, by Manhwara screen as round 3 did (the Sync questions page tests the
+answer lines, chips with pictures and the number field), each part's recipe with its options.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -136,8 +138,8 @@ Windows place); no `npm install`.
 
 **The configurator for its one user: built (2026-11-07),** the four steps in their commit.
 Left out, as weighed: a start page, a filter over the links, unbuilt parts hidden, plainer notes,
-narrow windows. Found: `checks/align.mjs` on `kit.html#scrollbar` 63 off, all in the markup's
-`<pre>`, as before the build (a check's false reading or a real fault: not yet looked at).
+narrow windows. `checks/align.mjs`'s 63 off on `kit.html#scrollbar`, all in the markup's
+`<pre>`, were the check's false reading, fixed in it (4ed8c6b).
 
 **Round 3 — the list's options, by Manhwara screen** (a batch shown as one screen judged
 against the real one). Batch (1), the library, built.
@@ -282,8 +284,9 @@ against the real one). Batch (1), the library, built.
   - **Then:** each option built, in the catalogue and the configurator, its figures held in
     `list-options` and `controls`, each check seen to fail (`faults.mjs`), the tools line read at
     1400 and 1100; the search screen rebuilt on `house-kit`; its review as Downloads'.
-- **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
-  hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
+- **Left of the configurator: done.** `checks/align.mjs` over every page of `kit.html` in
+  `configurator` (4ed8c6b); the other built parts' recipes go with their options in round 4 (the
+  owner's word, 2026-11-10), the parts without options keeping their checks' page section; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (steady since b574f60: 80 of 80 on 2026-11-10,
   alone and under load; *groups: a group's pick-all* and *faint: hover as any row*, which failed
   on timing instead, now wait for what they read, § Now); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
@@ -342,7 +345,9 @@ against the real one). Batch (1), the library, built.
    site*, 11 px; the kit has only the accent's); an icon at a grey line's size (the lock 15
    beside 13 px words, the kit's 20); an action in running text, with the state line (*Log in*
    as a quiet button makes its line 40 high, Manhwara's about 19). And, from point 5, a bar of
-   fixed length with words after it, set left, once a second project wants it.
+   fixed length with words after it, set left, once a second project wants it. Each part given
+   options here gets its recipe then (place picker, chips, field, slider, answer lines, button,
+   icon button, setting row, menu, dialog), written once.
 5. **The rail and navigation:** the narrow rail, Back / Forward and a reload keeping each place's
    scroll (Manhwara's `places.ts`), the global search, the bell. The bell's list (read from
    Manhwara's `web/src/kit/shell.tsx`, not measured) needs beyond today's kit: the bell with its
