@@ -2,12 +2,13 @@
 // option a configurable part offers as built changes what its stage shows (a dead option fails),
 // draws with no page error and passes the alignment check, one option at a time; the address holds
 // the state and comes back from it; an option not allowed with the others is greyed and at its
-// default; the side's controls move the address and the stage; the stage's width reaches the part.
+// default; the side's controls move the address and the stage; the stage's width reaches the part;
+// every part's page of kit.html itself passes the alignment check.
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
 import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
+import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
 import { p, base, ok, until, resize, opened, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
@@ -372,5 +373,20 @@ const undone = JSON.parse(await p.js(`JSON.stringify({ q: [...new URLSearchParam
 ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && turned.moved === 0 && undone.q === 'picks,off sub-rows,on' && !undone.said && undone.focus === 'picks' && !undone.picks
     && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
     `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
+
+// 13. kit.html itself aligned (the stages are checked in 1): every part's page, its navigation, side
+// and markup. The Turned off line is not: its words take two lines, and the check judges one-line things.
+await opened('#themes');
+const off = [];
+let pairs = 0;
+for (const { id } of parts) {
+    await p.js(`location.hash = '#${id}'`);
+    await until(`document.querySelector('.kc-stage iframe')?.contentDocument?.readyState === 'complete'`);
+    await wait(300);
+    const a = await p.js(alignAudit);
+    pairs += a.compared;
+    off.push(...a.off.map(f => ({ ...f, parent: id + ': ' + f.parent })));
+}
+ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, ${parts.length} pages, ${pairs} pairs` + (off.length ? '\n' + report(off) : ''));
 
 await finish();

@@ -76,7 +76,11 @@ export const alignAudit = `(() => {
         const pr = p.getBoundingClientRect(), ps = getComputedStyle(p);
         const left = pr.left + parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth);
         const right = pr.right - parseFloat(ps.paddingRight) - parseFloat(ps.borderRightWidth);
-        const centred = v => v.r - v.l < right - left - 2 && Math.abs((v.l + v.r) / 2 - (left + right) / 2) < 1;
+        // Preformatted text (code) is set by its characters, and a wrapping row starting its lines at the
+        // start fills them from there: a piece of either falling on the middle is chance.
+        const flowed = ps.whiteSpace.startsWith('pre') || (/flex/.test(ps.display) && ps.flexWrap !== 'nowrap' && !ps.flexDirection.startsWith('column')
+            && /^(normal|flex-start|start|left)$/.test(ps.justifyContent));
+        const centred = v => !flowed && v.r - v.l < right - left - 2 && Math.abs((v.l + v.r) / 2 - (left + right) / 2) < 1;
         const across = v => v.r - v.l > 0.75 * (right - left);
         // Something on the same line standing between two things: each is judged against what is beside
         // it (a box beside the smaller of two texts on one baseline is on that text's middle, not the larger's).
