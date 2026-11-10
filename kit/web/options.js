@@ -17,12 +17,16 @@
 // writes. Every class in kit.css is an option's (in its `how`), a part's or internal; one that is
 // none fails (web/test/catalogue.test.mjs).
 //
-// An option: `id` (its key in the address), `name`, `group` (as INTERFACE.md's *What each part may
-// vary* groups them), `values` (each `{ id, name, how }`, `how` the class, attribute or custom
-// property that switches it on) or `onoff: true` with its own `how`, `default`, `state` and `round`
-// as a part's (on the option or on one value), `needs` (`{ option: [values] }`: shown only with
-// those) and `why` (the house's reason when it is not shown; one per option needed, or one for all);
-// a value may have its own `needs` and `why` (whyNotValue).
+// An option: `id` (its key in the address, kept when its name changes, so links keep working),
+// `name` (what changes on the stage, in everyday words), `says` (one plain line of what it does,
+// shown under its control), `group` (the heading it stands under on the configurator's side, the
+// groups in the order the part reads, top to bottom, as are the options in a group; an option not
+// built yet stands last whatever its group), `values` (each `{ id, name, how }`, its name the
+// result, `how` the class, attribute or custom property that switches it on) or `onoff: true` with
+// its own `how`, `default`, `state` and `round` as a part's (on the option or on one value), `needs`
+// (`{ option: [values] }`: shown only with those) and `why` (the house's reason when it is not
+// shown; one per option needed, or one for all); a value may have its own `needs` and `why`
+// (whyNotValue). needsOf and needsOfValue list every condition unmet.
 
 export const groups = [
     { id: 'look', name: 'The look' },
@@ -76,19 +80,19 @@ export const parts = [
         content: 'The choices and their words, as many as fit one line at the narrowest width.',
         fixed: ['The chosen pill grey unless the project says why the accent', 'Nothing moves when another is chosen'],
         options: [
-            { id: 'look', name: 'Look', group: 'Pills', default: 'joined', values: [
-                { id: 'joined', name: 'Joined on one ground', how: 'hk-segmented' },
-                { id: 'apart', name: 'Apart, only the chosen with a ground', how: 'hk-segmented.hk-apart' }] },
-            { id: 'widths', name: 'Widths', group: 'Pills', default: 'one', values: [
-                { id: 'one', name: 'One width, the longest\'s', how: 'hk-segmented' },
-                { id: 'own', name: 'Each its own word\'s', how: '.hk-own-widths' }],
+            { id: 'look', name: 'Pill style', says: 'One shared grey bar, or apart with the chosen filled.', group: 'Shape', default: 'joined', values: [
+                { id: 'joined', name: 'Joined in one bar', how: 'hk-segmented' },
+                { id: 'apart', name: 'Separate pills', how: 'hk-segmented.hk-apart' }] },
+            { id: 'widths', name: 'Pill widths', says: 'All as wide as the longest word, or each its own.', group: 'Shape', default: 'one', values: [
+                { id: 'one', name: 'All as wide as the longest', how: 'hk-segmented' },
+                { id: 'own', name: 'Each fits its word', how: '.hk-own-widths' }],
                 needs: { look: ['joined'], icons: ['off'] }, why: { look: 'pills apart are each their own word\'s width', icons: 'icon pills are each 34 wide' } },
-            { id: 'count', name: 'A count', group: 'Pills', onoff: true, default: 'off', how: '.hk-count in each pill, --hk-count-digits on the row',
-                needs: { icons: ['off'] }, why: 'a count stands after a pill\'s word' },
-            { id: 'swatch', name: 'A swatch of colour', group: 'Pills', onoff: true, default: 'off', how: '.hk-swatch in each pill, --hk-swatch on it',
-                needs: { icons: ['off'] }, why: 'a swatch stands before a pill\'s word' },
-            { id: 'icons', name: 'Icons in place of words', group: 'Pills', onoff: true, default: 'off', how: 'hk-segmented.hk-icons, each button\'s aria-label its tooltip',
+            { id: 'icons', name: 'Icons instead of words', says: 'An icon in each pill, its word in a tooltip.', group: 'Shape', onoff: true, default: 'off', how: 'hk-segmented.hk-icons, each button\'s aria-label its tooltip',
                 needs: { look: ['joined'] }, why: 'built so far on the joined ground (a list\'s view switch)' },
+            { id: 'count', name: 'Count in each pill', says: 'A number after each pill\'s word: how many it shows.', group: 'In each pill', onoff: true, default: 'off', how: '.hk-count in each pill, --hk-count-digits on the row',
+                needs: { icons: ['off'] }, why: 'a count stands after a pill\'s word' },
+            { id: 'swatch', name: 'Colour dot in each pill', says: 'A dot of colour before each pill\'s word.', group: 'In each pill', onoff: true, default: 'off', how: '.hk-swatch in each pill, --hk-swatch on it',
+                needs: { icons: ['off'] }, why: 'a swatch stands before a pill\'s word' },
         ] },
     { id: 'cycle', name: 'A cycle button', group: 'controls', state: built, line: 'Which control for what, 4',
         content: 'Its two modes and its label.',
@@ -97,9 +101,9 @@ export const parts = [
         content: 'The set and its words.',
         fixed: ['A chosen chip marked in the accent'],
         options: [
-            { id: 'count', name: 'A count', group: 'Chips', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'swatch', name: 'A swatch of colour', group: 'Chips', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'picture', name: 'A picture and a tick', group: 'Chips', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'count', name: 'Count on each chip', says: 'A number after each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'swatch', name: 'Colour dot on each chip', says: 'A dot of colour before each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'picture', name: 'Picture and tick on each chip', says: 'A small picture on each chip, ticked while it is chosen.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['5 · Chips'] } },
     { id: 'menu', name: 'A menu', group: 'controls', state: built, line: 'Which control for what, 6',
@@ -111,19 +115,19 @@ export const parts = [
             'A field over the facets: what it finds the app writes into the .hk-menu-list under it, the picked first, then as many as it gives; a grey line there (what to type, nothing found, how many more) is a p.hk-menu-head in that .hk-menu-list, after the facets.',
         ],
         options: [
-            { id: 'order', name: 'A sort menu', group: 'Menu', onoff: true, default: 'off', how: 'hk-menu[order], data-first on an item; data-orders its two orders\' words, its own first (else Ascending and Descending; one word, one order); its button a .hk-sort-sign, the value, then ⌄' },
-            { id: 'facets', name: 'A filter\'s facets', group: 'Menu', default: 'none', values: [
-                { id: 'none', name: 'None' },
-                { id: 'one', name: 'One of them, the menu closing on a pick', how: 'hk-menu[facets="one"] opened from an hk-filter' },
-                { id: 'several', name: 'Several, the menu staying open', how: 'hk-menu[facets="several"] opened from an hk-filter' }] },
-            { id: 'columns', name: 'Facets in columns', group: 'Menu', onoff: true, default: 'off', how: '.hk-menu-columns around the facets, --hk-menu-columns its count (2)',
+            { id: 'order', name: 'Sort menu', says: 'Ways to sort, then the two directions of the chosen.', group: 'What it is for', onoff: true, default: 'off', how: 'hk-menu[order], data-first on an item; data-orders its two orders\' words, its own first (else Ascending and Descending; one word, one order); its button a .hk-sort-sign, the value, then ⌄' },
+            { id: 'facets', name: 'Filter choices', says: 'A filter\'s choices, opened from its chip over a list.', group: 'What it is for', default: 'none', values: [
+                { id: 'none', name: 'Not a filter' },
+                { id: 'one', name: 'Pick one, the menu closes', how: 'hk-menu[facets="one"] opened from an hk-filter' },
+                { id: 'several', name: 'Pick several, the menu stays open', how: 'hk-menu[facets="several"] opened from an hk-filter' }] },
+            { id: 'columns', name: 'Choices in columns', says: 'A long set of choices laid out in two columns.', group: 'The choices', onoff: true, default: 'off', how: '.hk-menu-columns around the facets, --hk-menu-columns its count (2)',
                 needs: { facets: ['several'] }, why: 'columns hold several picked at once' },
-            { id: 'field', name: 'A search field over the facets', group: 'Menu', onoff: true, default: 'off', how: 'label.hk-search first in the menu, the facets found in a .hk-menu-list under it; the menu --hk-menu-width (254)',
+            { id: 'field', name: 'Search box over the choices', says: 'A box at the top finds a choice in a long set.', group: 'The choices', onoff: true, default: 'off', how: 'label.hk-search first in the menu, the facets found in a .hk-menu-list under it; the menu --hk-menu-width (254)',
                 needs: { facets: ['one', 'several'] }, why: 'a field finds facets in a set too long to list' },
-            { id: 'own', name: 'A value of one\'s own under the facets', group: 'Menu', onoff: true, default: 'off',
+            { id: 'own', name: 'Slider for a value of one\'s own', says: 'A slider under the choices for a value of one\'s own.', group: 'The choices', onoff: true, default: 'off',
                 how: 'a facet button[data-own="{n}+ chapters"] holding only its .hk-count, then an hk-slider; the menu writes the facet\'s words and value ("own:{n}") as the slider moves and says slide (detail: { value: n }) for the app to write the count; let go, it is picked and the menu stays open; the menu\'s value set to "own:{n}" moves the slider there',
                 needs: { facets: ['one', 'several'] }, why: 'a value of one\'s own is a filter\'s, beside its facets' },
-            { id: 'detail', name: 'A count at an item\'s end', group: 'Menu item', onoff: true, default: 'off', how: '.hk-count last in the item' },
+            { id: 'detail', name: 'Count at an item\'s end', says: 'A number at an item\'s end: how many it would leave.', group: 'Each item', onoff: true, default: 'off', how: '.hk-count last in the item' },
         ],
         fixture: { section: 'layers', cards: ['6 · A menu, one of many', 'Actions on a row: its ⋮, or a right-click', 'Facets of a filter'] } },
     { id: 'button', name: 'A button with words', group: 'controls', state: built, line: 'Which control for what, 7',
@@ -131,14 +135,14 @@ export const parts = [
         fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why', 'A quiet button: its icon and words muted, no ground but under the pointer'],
         classes: ['hk-button', 'primary', 'quiet', 'danger'],
         options: [
-            { id: 'small', name: 'Small', group: 'Button', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'small', name: 'Smaller size', says: 'A smaller button, for the selection bar and tight places.', group: 'Size', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['7 · Buttons with words'] } },
     { id: 'icon-button', name: 'An icon button', group: 'controls', state: built, line: 'Which control for what, 8',
         fixed: ['A tooltip on the desktop'],
         options: [
-            { id: 'small', name: 'Small', group: 'Icon button', onoff: true, default: 'off', how: '.hk-icon-button.small' },
-            { id: 'busy', name: 'Busy, its icon turning', group: 'Icon button', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'small', name: 'Smaller size', says: 'A smaller icon button, for actions inside a row.', group: 'Size', onoff: true, default: 'off', how: '.hk-icon-button.small' },
+            { id: 'busy', name: 'Turning while busy', says: 'The icon turns while what it started is still running.', group: 'State', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['8 · Icon buttons, with tooltips'] } },
     { id: 'link', name: 'A link', group: 'controls', state: built, line: 'Which control for what, 9',
@@ -148,28 +152,28 @@ export const parts = [
     { id: 'slider', name: 'A slider', group: 'controls', state: built, line: 'Which control for what, 10',
         fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow on the value\'s open side'],
         options: [
-            { id: 'ends', name: 'Words at its two ends', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'word', name: 'Its value said as a word', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'mark', name: 'A mark at its default', group: 'Slider', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'ends', name: 'Words at both ends', says: 'A word at each end of the track, such as Slow and Fast.', group: 'Around the track', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'word', name: 'Value as a word', says: 'The value beside it said as a word, such as Medium, in place of a number.', group: 'Around the track', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'mark', name: 'Mark at the default', says: 'A small mark on the track where its default is.', group: 'Around the track', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['10 · A slider'] } },
     { id: 'answers', name: 'Answer lines', group: 'controls', state: built, line: 'Which control for what, 11',
         fixed: ['Full width, one height'],
         classes: ['hk-answers', 'hk-answer'],
         options: [
-            { id: 'detail', name: 'A grey line of detail', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'danger', name: 'One in danger red', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'own', name: 'An own answer typed in place', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'grid', name: 'A grid of candidates', group: 'Answer lines', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'detail', name: 'Grey line of detail', says: 'A smaller grey line under an answer\'s words.', group: 'The answers', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'danger', name: 'One answer in red', says: 'An answer that destroys something, in the danger red.', group: 'The answers', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'own', name: 'Typing one\'s own answer', says: 'A last answer that turns into a field, for an answer none of the others gives.', group: 'The answers', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'grid', name: 'Grid of pictures', says: 'The answers as a grid of pictures to choose among.', group: 'The answers', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['11 · Answer lines'] } },
     { id: 'field', name: 'A field', group: 'controls', state: built, line: 'Which control for what, 12',
         fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, its button greyed', 'Grey focus', 'Its caption does not take the caret'],
         classes: ['hk-field-row', 'hk-input'],
         options: [
-            { id: 'number', name: 'A number with its unit, stepped by ↑ and ↓', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'lines', name: 'Several lines', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'mono', name: 'Monospaced, for code', group: 'Field', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'number', name: 'Number with its unit', says: 'A number with its unit after it, stepped by the ↑ and ↓ keys.', group: 'What it takes', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'lines', name: 'Several lines', says: 'A taller field for text of several lines.', group: 'What it takes', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'mono', name: 'Code type', says: 'Letters of one width, for code or keys.', group: 'What it takes', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['12 · A field'] } },
     { id: 'search', name: 'The search field', group: 'controls', state: built, line: 'What each part may vary, the search field',
@@ -177,9 +181,9 @@ export const parts = [
         fixed: ['Its × empties it and changes nothing else', 'Esc leaves it, the text kept', 'Grey focus'],
         classes: ['hk-search-clear'],
         options: [
-            { id: 'shape', name: 'Shape', group: 'Search field', default: 'field', values: [
-                { id: 'field', name: 'A field', how: 'label.hk-search' },
-                { id: 'pill', name: 'A pill', how: 'label.hk-search.hk-pill' }] },
+            { id: 'shape', name: 'Shape', says: 'Rounded corners as other fields have, or round ends.', group: 'Shape', default: 'field', values: [
+                { id: 'field', name: 'Box', how: 'label.hk-search' },
+                { id: 'pill', name: 'Pill', how: 'label.hk-search.hk-pill' }] },
         ] },
     { id: 'colour', name: 'A colour', group: 'controls', state: built, line: 'The parts every app has, a setting',
         fixture: { section: 'controls', cards: ['A colour'] } },
@@ -200,8 +204,8 @@ export const parts = [
         fixed: ['Never OK', 'A layer over it closes first'],
         classes: ['hk-dialog', 'hk-dialog-body', 'hk-dialog-title', 'hk-dialog-actions'],
         options: [
-            { id: 'close', name: 'A title with ×', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'width', name: 'Its width', group: 'Dialog', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'close', name: 'Title with ×', says: 'A title line at the top, with a × that closes the dialog.', group: 'Its frame', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'width', name: 'Wider dialog', says: 'A dialog 560 wide in place of 440, for wide content such as a table of keys.', group: 'Its frame', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'layers', cards: ['A dialog, and a layer over it'] } },
     { id: 'scrollbar', name: 'The scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
@@ -237,92 +241,99 @@ export const parts = [
             'More: <hk-filter menu="<panel id>" label="More filters"> opening <hk-popover id="<panel id>" class="hk-filter-panel"> that holds the rarer filters\' <hk-filter> chips and a lone hk-chips.hk-filter-width, --hk-filter-width on the panel as on the tools. The kit draws More as the filter icon alone, 32 square, its label its name and tooltip, and counts the chips set in the panel (a set hk-filter, a pressed chip) into a badge on its corner and into its tooltip, following them as the app sets them; their menus open over the panel, and a press in the panel closes only the menu.',
         ],
         options: [
-            { id: 'kind', name: 'Its kind', group: 'Kind', default: 'page', values: [
-                { id: 'page', name: 'On the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
-                { id: 'box', name: 'In a box', how: '.hk-scroll > .hk-scroll-area around it, hk-scrollbar: square rows, the faint-ink hover, 44 px' },
+            // --- Layout
+            { id: 'kind', name: 'Layout', says: 'Rows, rows in a box of their own, cards or covers.', group: 'Layout', default: 'page', values: [
+                { id: 'page', name: 'Rows on the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
+                { id: 'box', name: 'Rows in a scrolling box', how: '.hk-scroll > .hk-scroll-area around it, hk-scrollbar: square rows, the faint-ink hover, 44 px' },
                 { id: 'cards', name: 'Cards', how: '.hk-card-list of .hk-card' },
-                { id: 'covers', name: 'A cover grid', how: '.hk-cover-grid of .hk-cover-card' }] },
-            { id: 'views', name: 'A view switch', group: 'Kind', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end in .hk-list-top, at the end of the heading\'s line, whether its filters share that line or not; the views the app offers (here rows where the list starts as rows, then cards and covers)',
+                { id: 'covers', name: 'Cover grid', how: '.hk-cover-grid of .hk-cover-card' }] },
+            { id: 'views', name: 'View switch', says: 'Icons by the heading switch rows, cards and covers.', group: 'Layout', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end in .hk-list-top, at the end of the heading\'s line, whether its filters share that line or not; the views the app offers (here rows where the list starts as rows, then cards and covers)',
                 needs: { kind: ['page', 'cards', 'covers'] }, why: { kind: 'a list in a box keeps one kind' } },
-            { id: 'count', name: 'The count beside the heading', group: 'Top', onoff: true, default: 'off', how: '.hk-list-count' },
-            { id: 'state-line', name: 'A state line beside the heading', group: 'Top', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'one-line', name: 'The heading and its filters on one line', group: 'Top', onoff: true, default: 'off', how: '.hk-list-top.hk-one-line' },
-            { id: 'search', name: 'The search field', group: 'Top', default: 'top', values: [
+            // --- Above the list
+            { id: 'count', name: 'Count by the heading', says: 'How many items the list holds, beside its heading.', group: 'Above the list', onoff: true, default: 'off', how: '.hk-list-count' },
+            { id: 'state-line', name: 'Status line by the heading', says: 'A grey line by the heading, such as when it synced.', group: 'Above the list', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'one-line', name: 'Filters on the heading\'s line', says: 'The filters share the heading\'s line, not one under it.', group: 'Above the list', onoff: true, default: 'off', how: '.hk-list-top.hk-one-line' },
+            { id: 'search', name: 'Search field', says: 'Where the field that searches the list stands.', group: 'Above the list', default: 'top', values: [
                 { id: 'none', name: 'None' },
-                { id: 'top', name: 'Over the list', how: 'label.hk-search in .hk-list-tools' },
-                { id: 'fill', name: 'First over the list, filling its line', how: 'label.hk-search.hk-fill first in .hk-list-tools: it takes the room the filters leave, down to 200 before they wrap; Clear filters and the sort in a second .hk-list-tools under it, 8 below' },
-                { id: 'head', name: 'In the head row, beside the first name', how: '.hk-head-cell holding the first name and label.hk-search' }] },
-            { id: 'head', name: 'The head row', group: 'Head row', default: 'names', values: [
-                { id: 'names', name: 'The columns\' names', how: '.hk-list-head, its first cell the pick-all' },
-                { id: 'toolbar', name: 'A toolbar in place of names', ...agreed('3') },
-                { id: 'none', name: 'None, the groups\' pick-alls', how: 'no .hk-list-head; the sort, if any, by the menu over the list',
-                    needs: [{ groups: ['on'], search: ['none', 'top', 'fill'] }, { picks: ['off'], search: ['none', 'top', 'fill'] }],
-                    why: 'with no head row the pick-all stands in each group\'s heading line, and the search field over the list: it needs groups (or no picking) and the search not in the head row' }] },
-            { id: 'head-top', name: 'Sticking below the app\'s own top bar', group: 'Head row', onoff: true, default: 'off', how: '--hk-head-top on the list: the height of the bar that stays at the window\'s top',
-                needs: { kind: ['page', 'cards', 'covers'], head: ['names'] }, why: { kind: 'a list in a box scrolls inside it, under no bar', head: 'there is no head row' } },
-            { id: 'picture', name: 'A picture at a row\'s start', group: 'Rows', default: 'none', values: [
+                { id: 'top', name: 'Above the list', how: 'label.hk-search in .hk-list-tools' },
+                { id: 'fill', name: 'Above the list, filling its line', how: 'label.hk-search.hk-fill first in .hk-list-tools: it takes the room the filters leave, down to 200 before they wrap; Clear filters and the sort in a second .hk-list-tools under it, 8 below' },
+                { id: 'head', name: 'In the header row', how: '.hk-head-cell holding the first name and label.hk-search' }] },
+            { id: 'filters', name: 'Filters', says: 'How the owner narrows what the list shows.', group: 'Above the list', default: 'none', values: [
                 { id: 'none', name: 'None' },
-                { id: 'cover', name: 'A cover', how: 'img.hk-picture in .hk-row-main; --hk-tick-to-picture on the list' },
-                { id: 'letter', name: 'A letter in a circle', how: '.hk-letter in .hk-row-main' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers are pictures already' },
-            { id: 'secondary', name: 'A grey line under the title', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
-            { id: 'opens', name: 'The picture and title open the thing', group: 'Rows', onoff: true, default: 'off',
-                how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each, a button title\'s words in a span' },
-            { id: 'bar', name: 'A bar', group: 'Rows', default: 'none', values: [
+                { id: 'pills', name: 'Pills, pick one', how: 'hk-segmented in .hk-list-top' },
+                { id: 'chips', name: 'Chips, pick several', how: 'hk-chips in .hk-list-tools' },
+                { id: 'facets', name: 'Chips that open a menu', how: 'an <hk-filter menu label> for each, opening its hk-menu[facets]; --hk-filter-width on .hk-list-tools (148), hk-chips.hk-filter-width for a lone chip among them' }] },
+            { id: 'more', name: 'More, for the rarer filters', says: 'A More button holding the filters used less often.', group: 'Above the list', onoff: true, default: 'off',
+                how: '<hk-filter menu="<the panel\'s id>" label="More filters"> last among the chips, opening an hk-popover.hk-filter-panel that holds the rarer filters\' hk-filter chips and the lone chip; --hk-filter-width on the panel too. More counts those set in a badge',
+                needs: { filters: ['facets'] }, why: 'More holds chips opening facets' },
+            { id: 'sort', name: 'Sorting', says: 'How the owner sorts the list.', group: 'Above the list', default: 'names', values: [
                 { id: 'none', name: 'None' },
-                { id: 'progress', name: 'Progress', how: '.hk-row-bar in a row\'s cell holding .hk-progress (.halted amber where it stopped), then its figures, .hk-secondary.hk-figures, in a room of --hk-bar-count (76px by default)' },
-                { id: 'share', name: 'A share', how: '.hk-row-bar in a row\'s cell holding .hk-rank, --value the share of the largest, then its figures, .hk-secondary.hk-figures' }],
-                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'switch', name: 'A switch, the row faint while off', group: 'Rows', onoff: true, default: 'off',
-                how: 'hk-switch in a cell of its own at the row\'s end, the column 40 wide, its head cell empty; the row goes faint by itself while it is off. Held off by something else: disabled and data-tip saying what holds it',
-                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no rows to go faint' },
-            { id: 'unavailable', name: 'A row faint while its thing is unavailable', group: 'Rows', onoff: true, default: 'off',
-                how: 'aria-disabled="true" on the .hk-row, the row saying so in words of its own (the look alone must not carry it); what it holds still works unless greyed, each greyed control with its data-tip',
-                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no rows to go faint' },
-            { id: 'sub-rows', name: 'Sub-rows opening in place', group: 'Rows', onoff: true, default: 'off',
-                how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default)',
-                needs: { kind: ['page'], picks: ['off'] }, why: { kind: 'built so far for a list on the page', picks: 'built so far for a list that does not pick: the toggle stands where the tick box would' } },
-            { id: 'marked', name: 'The typed words marked', group: 'Rows', onoff: true, default: 'off', how: 'markWords(title, query), from the controls module: <mark> in the title',
-                needs: { search: ['top', 'fill', 'head'] }, why: 'with no search field nothing is typed to mark' },
-            { id: 'groups', name: 'Groups under headings', group: 'Groups', onoff: true, default: 'off',
-                how: '.hk-group[data-pick-group] on one grid, each with .hk-group-head: its tick box first, data-pick-all, where the list picks; .hk-group-title holding .hk-heading and a .hk-note of facts on its baseline; the group\'s own actions (a .hk-button.quiet) after it, at the end. Without picking, groups still share one grid, the heading at the list\'s edge' },
-            { id: 'gap', name: 'Columns apart', group: 'Columns', default: '12', values: [
-                { id: '12', name: '12', how: '--hk-column-gap: 12px' },
-                { id: '24', name: '24', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'hide', name: 'The order they hide in when too narrow', group: 'Columns', default: 'updated', values: [
-                { id: 'updated', name: 'Updated, then Status, then Read', how: 'data-hk-hide="1" on Updated\'s name and cells, "2" on Status\', "3" on Read\'s; the title var(--hk-title) in --hk-columns, set on the list; the kit\'s script measures the width (the columns script, loaded with the picking one)' },
-                { id: 'status', name: 'Status, then Updated, then Read', how: 'data-hk-hide="1" on Status\' name and cells, "2" on Updated\'s, "3" on Read\'s' }],
-                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
-            { id: 'sort', name: 'Sort', group: 'Sort', default: 'names', values: [
-                { id: 'none', name: 'None' },
-                { id: 'names', name: 'By the column names', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },
-                { id: 'menu', name: 'By a menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers; over rows in a .hk-sort-group, last in .hk-list-tools' },
-                { id: 'menu-tools', name: 'By a menu among the tools', how: 'hk-menu[order] from a .hk-sort-menu button in a .hk-sort-group, last in .hk-list-tools over any kind of list (the menu keeps the group\'s room, the longest name\'s); .hk-start where the group starts a line' },
-                { id: 'direction', name: 'The direction button alone', how: '<hk-sort-direction order first orders="Newest first|Oldest first"> in a .hk-sort-group' }] },
-            { id: 'sort-outlined', name: 'The sort outlined beside chips', group: 'Sort', onoff: true, default: 'off',
+                { id: 'names', name: 'Click a column\'s name', how: 'hk-sort in .hk-list-head; over cards and covers, or with no head row, where no names stand, the menu' },
+                { id: 'menu', name: 'A sort menu', how: 'hk-menu[order] from a .hk-sort-menu button: at the head row\'s end over cards and covers; over rows in a .hk-sort-group, last in .hk-list-tools' },
+                { id: 'menu-tools', name: 'A sort menu after the filters', how: 'hk-menu[order] from a .hk-sort-menu button in a .hk-sort-group, last in .hk-list-tools over any kind of list (the menu keeps the group\'s room, the longest name\'s); .hk-start where the group starts a line' },
+                { id: 'direction', name: 'Only a direction button', how: '<hk-sort-direction order first orders="Newest first|Oldest first"> in a .hk-sort-group' }] },
+            { id: 'sort-outlined', name: 'Sort button outlined', says: 'The sort\'s button outlined as the chips beside it.', group: 'Above the list', onoff: true, default: 'off',
                 how: '.hk-outlined on the .hk-sort-group: its menu\'s button outlined as the chips are, at their height; without, its own look, unoutlined as Clear filters is (it orders the list, the chips narrow it)',
                 needs: { sort: ['menu-tools'], filters: ['chips', 'facets'] },
                 why: { sort: 'it is the menu\'s button among the tools that is outlined', filters: 'it is outlined as the chips beside it' } },
-            { id: 'filters', name: 'Filters', group: 'Filters', default: 'none', values: [
-                { id: 'none', name: 'None' },
-                { id: 'pills', name: 'Pills, one of them', how: 'hk-segmented in .hk-list-top' },
-                { id: 'chips', name: 'Chips, several', how: 'hk-chips in .hk-list-tools' },
-                { id: 'facets', name: 'Chips opening facets', how: 'an <hk-filter menu label> for each, opening its hk-menu[facets]; --hk-filter-width on .hk-list-tools (148), hk-chips.hk-filter-width for a lone chip among them' }] },
-            { id: 'more', name: 'The rarer filters behind More', group: 'Filters', onoff: true, default: 'off',
-                how: '<hk-filter menu="<the panel\'s id>" label="More filters"> last among the chips, opening an hk-popover.hk-filter-panel that holds the rarer filters\' hk-filter chips and the lone chip; --hk-filter-width on the panel too. More counts those set in a badge',
-                needs: { filters: ['facets'] }, why: 'More holds chips opening facets' },
-            { id: 'picks', name: 'Tick boxes to pick rows, with the selection bar', group: 'Picks', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
-            { id: 'pick-menu', name: 'A menu on the head row\'s tick box', group: 'Picks', onoff: true, default: 'off',
+            // --- Header row
+            { id: 'head', name: 'Header row', says: 'What the row over the items holds, if there is one.', group: 'Header row', default: 'names', values: [
+                { id: 'names', name: 'Column names', how: '.hk-list-head, its first cell the pick-all' },
+                { id: 'toolbar', name: 'A toolbar', ...agreed('3') },
+                { id: 'none', name: 'None', how: 'no .hk-list-head; the sort, if any, by the menu over the list',
+                    needs: [{ groups: ['on'], search: ['none', 'top', 'fill'] }, { picks: ['off'], search: ['none', 'top', 'fill'] }],
+                    why: 'with no head row the pick-all stands in each group\'s heading line, and the search field over the list: it needs groups (or no picking) and the search not in the head row' }] },
+            { id: 'head-top', name: 'Header sticks under the top bar', says: 'The header row stays in sight under the app\'s top bar.', group: 'Header row', onoff: true, default: 'off', how: '--hk-head-top on the list: the height of the bar that stays at the window\'s top',
+                needs: { kind: ['page', 'cards', 'covers'], head: ['names'] }, why: { kind: 'a list in a box scrolls inside it, under no bar', head: 'there is no head row' } },
+            // --- Selecting rows
+            { id: 'picks', name: 'Tick boxes', says: 'Tick boxes pick rows; a bar at the foot acts on them.', group: 'Selecting rows', onoff: true, default: 'on', how: 'hk-picks around the rows, hk-selection-bar for it; without, .hk-list' },
+            { id: 'pick-menu', name: 'Select menu in the header', says: 'A menu by the header\'s tick box: All, None, Invert.', group: 'Selecting rows', onoff: true, default: 'off',
                 how: 'button.hk-pick-menu data-menu="<its id>" after the head row\'s tick box, opening an hk-menu of the app\'s: the kit writes All, None and Invert first; the app\'s own rules under a line, each a button data-rule="word" (data-none its reason where it picks nothing), picking the rows whose data-rules holds the word. The box\'s column 36, head and rows alike',
                 needs: { picks: ['on'], head: ['names'] }, why: { picks: 'it picks rows', head: 'it stands beside the head row\'s tick box' } },
-            { id: 'bar-menu', name: 'A bar action opening a menu or a field', group: 'Picks', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'loading', name: 'While loading', group: 'Loading', default: 'none', values: [
-                { id: 'none', name: 'Nothing shown' },
-                { id: 'placeholders', name: 'Placeholders', how: '.hk-waiting on a row, card or cover card' },
-                { id: 'faint', name: 'The last rows kept, faint', how: 'aria-busy="true" on what holds the rows' }] },
-            { id: 'order', name: 'Rows moved by a handle', group: 'Order', onoff: true, default: 'off',
+            { id: 'bar-menu', name: 'Bar action with a menu', says: 'An action in the selection bar opening a menu or field.', group: 'Selecting rows', onoff: true, default: 'off', ...agreed('4') },
+            // --- Rows
+            { id: 'picture', name: 'Picture at a row\'s start', says: 'A small picture before each row\'s title.', group: 'Rows', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'cover', name: 'Cover', how: 'img.hk-picture in .hk-row-main; --hk-tick-to-picture on the list' },
+                { id: 'letter', name: 'Letter in a circle', how: '.hk-letter in .hk-row-main' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers are pictures already' },
+            { id: 'secondary', name: 'Grey line under the title', says: 'A second, grey line of detail under each title.', group: 'Rows', onoff: true, default: 'off', how: '.hk-secondary in .hk-row-text' },
+            { id: 'opens', name: 'Title opens the item', says: 'The picture and the title open the item.', group: 'Rows', onoff: true, default: 'off',
+                how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each, a button title\'s words in a span' },
+            { id: 'bar', name: 'Bar in a column', says: 'A bar in a column of its own, its figures after it.', group: 'Rows', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'progress', name: 'Progress', how: '.hk-row-bar in a row\'s cell holding .hk-progress (.halted amber where it stopped), then its figures, .hk-secondary.hk-figures, in a room of --hk-bar-count (76px by default)' },
+                { id: 'share', name: 'Share of the largest', how: '.hk-row-bar in a row\'s cell holding .hk-rank, --value the share of the largest, then its figures, .hk-secondary.hk-figures' }],
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'switch', name: 'Switch on each row', says: 'A switch at each row\'s end; off, the row goes faint.', group: 'Rows', onoff: true, default: 'off',
+                how: 'hk-switch in a cell of its own at the row\'s end, the column 40 wide, its head cell empty; the row goes faint by itself while it is off. Held off by something else: disabled and data-tip saying what holds it',
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no rows to go faint' },
+            { id: 'unavailable', name: 'Faint while unavailable', says: 'A row that cannot be used now goes faint, saying why.', group: 'Rows', onoff: true, default: 'off',
+                how: 'aria-disabled="true" on the .hk-row, the row saying so in words of its own (the look alone must not carry it); what it holds still works unless greyed, each greyed control with its data-tip',
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no rows to go faint' },
+            { id: 'sub-rows', name: 'Rows that open', says: 'An arrow opens a row in place, its own rows under it.', group: 'Rows', onoff: true, default: 'off',
+                how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default)',
+                needs: { kind: ['page'], picks: ['off'] }, why: { kind: 'built so far for a list on the page', picks: 'built so far for a list that does not pick: the toggle stands where the tick box would' } },
+            { id: 'marked', name: 'Highlight search matches', says: 'The words typed are highlighted in each title.', group: 'Rows', onoff: true, default: 'off', how: 'markWords(title, query), from the controls module: <mark> in the title',
+                needs: { search: ['top', 'fill', 'head'] }, why: 'with no search field nothing is typed to mark' },
+            { id: 'order', name: 'Drag to reorder', says: 'A handle at each row\'s start drags it to a new place.', group: 'Rows', onoff: true, default: 'off',
                 how: '<hk-handle value="key" name="What the row is"> in a column of 24 at the row\'s start, after the tick box where there is one, the head row keeping the room with a span.hk-order-room; each row a direct child of what holds the rows it moves among, so a group\'s stay in it. It says change from the hk-handle with the keys in their new order, and the app writes the rows so. Where the rows are in another order than their own: disabled and data-tip saying why',
                 needs: { kind: ['page', 'box'], sort: ['none'], 'sub-rows': ['off'] },
                 why: { kind: 'cards and covers have no rows to move', sort: 'a list sorted by something else has no order of its own to move', 'sub-rows': 'built so far for rows that do not open' } },
+            // --- Columns
+            { id: 'gap', name: 'Space between columns', says: 'The space between columns while the list has room.', group: 'Columns', default: '12', values: [
+                { id: '12', name: '12 px', how: '--hk-column-gap: 12px' },
+                { id: '24', name: '24 px', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            { id: 'hide', name: 'Which column hides first', says: 'The order columns hide in as the list gets narrower.', group: 'Columns', default: 'updated', values: [
+                { id: 'updated', name: 'Updated, Status, then Read', how: 'data-hk-hide="1" on Updated\'s name and cells, "2" on Status\', "3" on Read\'s; the title var(--hk-title) in --hk-columns, set on the list; the kit\'s script measures the width (the columns script, loaded with the picking one)' },
+                { id: 'status', name: 'Status, Updated, then Read', how: 'data-hk-hide="1" on Status\' name and cells, "2" on Updated\'s, "3" on Read\'s' }],
+                needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
+            // --- Groups and loading
+            { id: 'groups', name: 'Groups under headings', says: 'The items split into groups, each under a heading.', group: 'Groups and loading', onoff: true, default: 'off',
+                how: '.hk-group[data-pick-group] on one grid, each with .hk-group-head: its tick box first, data-pick-all, where the list picks; .hk-group-title holding .hk-heading and a .hk-note of facts on its baseline; the group\'s own actions (a .hk-button.quiet) after it, at the end. Without picking, groups still share one grid, the heading at the list\'s edge' },
+            { id: 'loading', name: 'While loading', says: 'What the list shows while its items are on their way.', group: 'Groups and loading', default: 'none', values: [
+                { id: 'none', name: 'Nothing' },
+                { id: 'placeholders', name: 'Placeholder rows', how: '.hk-waiting on a row, card or cover card' },
+                { id: 'faint', name: 'The last rows, faint', how: 'aria-busy="true" on what holds the rows' }] },
         ],
         fixture: { section: 'lists' } },
     { id: 'picker', name: 'A picker', group: 'parts', ...agreed('6'), line: 'The parts every app has, a picker is that list' },
@@ -335,14 +346,14 @@ export const parts = [
         fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow on the control\'s open side while off its default (before it set right, after it set left), its place kept'],
         classes: ['hk-setting-row', 'hk-setting-label'],
         options: [
-            { id: 'stacked', name: 'The label and value over the control', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'group-reset', name: 'A reset for a group with its own default', group: 'Setting row', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'stacked', name: 'Label above the control', says: 'The label and value stand over the control, not beside it.', group: 'The row', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'group-reset', name: 'Reset for a group', says: 'One reset arrow for a group of settings that has a default of its own.', group: 'The row', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button'] } },
     { id: 'presets', name: 'Presets', group: 'parts', ...agreed('4'), line: 'The parts every app has, presets',
         options: [
-            { id: 'keep', name: 'How a change is kept', group: 'Presets', default: 'undo', values: [
-                { id: 'undo', name: 'At once, with Undo' }, { id: 'save', name: 'With Save, a bar at the foot' }] },
+            { id: 'keep', name: 'How a change is kept', says: 'Whether a change to a preset holds at once, with Undo, or waits for Save.', group: 'Keeping changes', default: 'undo', values: [
+                { id: 'undo', name: 'At once, with Undo' }, { id: 'save', name: 'With Save, in a bar at the foot' }] },
         ] },
     { id: 'message', name: 'A message with Undo', group: 'parts', ...agreed('4'), line: 'The parts every app has, a change' },
     { id: 'notice', name: 'The notice bar', group: 'parts', ...agreed('4'), line: 'What each part may vary' },
@@ -356,7 +367,7 @@ export const parts = [
 
     // --- The rail and moving around ---------------------------------------------------------
     { id: 'rail', name: 'The rail', group: 'rail', ...agreed('5'), line: 'On the desktop',
-        options: [{ id: 'state', name: 'An app-wide state at its foot', group: 'Rail', onoff: true, default: 'off', ...agreed('5') }] },
+        options: [{ id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed('5') }] },
     { id: 'bell', name: 'The bell', group: 'rail', ...agreed('5'), line: 'The parts every app has, what needs the owner' },
     { id: 'global-search', name: 'The global search', group: 'rail', ...agreed('5'), line: 'Moving around' },
     { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed('5'), line: 'Moving around' },
@@ -427,6 +438,25 @@ export function whyNotValue(value, picked) {
     if (!value?.needs) return '';
     const met = set => Object.entries(set).every(([other, allowed]) => allowed.includes(picked[other]));
     return [value.needs].flat().some(met) ? '' : value.why ?? 'not with these';
+}
+
+/**
+ * Every condition of an option's `needs` the others picked do not meet, each `{ option, allowed,
+ * why }`: the other option's id, the values it would need, the house's reason. [] when shown.
+ */
+export function needsOf(option, picked) {
+    return Object.entries(option.needs ?? {}).filter(([other, allowed]) => !allowed.includes(picked[other]))
+        .map(([other, allowed]) => ({ option: other, allowed, why: (typeof option.why === 'object' ? option.why[other] : option.why) ?? '' }));
+}
+
+/**
+ * A value's unmet conditions, as needsOf's, one list for each of its sets (any one set will do,
+ * the value's `why` on each); [] when the value is shown.
+ */
+export function needsOfValue(value, picked) {
+    if (!value?.needs) return [];
+    const sets = [value.needs].flat().map(set => needsOf({ needs: set, why: value.why }, picked));
+    return sets.some(s => s.length === 0) ? [] : sets;
 }
 
 /** Why an option is not shown with the others picked, or '' when it is. */

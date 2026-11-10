@@ -123,8 +123,20 @@ const faults = [
     { name: 'group head centred', file: css, text: 'align-items: baseline; align-content: center; column-gap: var(--space-3);', with: 'align-items: center; column-gap: var(--space-3);', suite: 'list', check: 'alignment on the page' },
     // The printed markup.
     { name: 'markup keeps an empty line', file: recipe, text: 'emptyLine(o)].filter(s => s.trim());', with: 'emptyLine(o)];', suite: 'configurator', check: 'head row none: the printed markup' },
-    // The side's notes.
-    { name: 'note breaks at a hyphen', file: 'kit/kit.html', text: '.kc-whole { white-space: nowrap; }', with: '', suite: 'configurator', check: 'side at 1100: no piece of code' },
+    // A class kept whole in the printed markup (the side shows no code since the options were made clearer).
+    { name: 'note breaks at a hyphen', file: 'kit/kit.html', text: '.kc-whole { white-space: nowrap; }', with: '', suite: 'configurator', check: 'markup: no word' },
+    // The options made clearer (the owner, 2026-11-10): what each does, what it needs, what a pick put back.
+    { name: 'says missing', file: 'kit/web/options.js', text: "says: 'How the owner sorts the list.', ", with: '', suite: 'catalogue', check: 'says: every option' },
+    { name: 'says unshown', file: 'kit/configurator/app.js', text: '${saysHtml(o, picked)}${needsHtml(part, o, picked, true)}', with: '${needsHtml(part, o, picked, true)}', suite: 'configurator', check: 'side: each option says' },
+    { name: 'markup not in the tooltip', file: 'kit/configurator/app.js', text: 'const how = o.onoff ? o.how :', with: "const how = o.onoff ? '' :", suite: 'configurator', check: 'side: each option says' },
+    { name: 'unbuilt among the rest', file: 'kit/configurator/app.js', text: 'now = options.filter(o => isBuilt(o)), later = options.filter(o => !isBuilt(o));', with: 'now = options, later = [];', suite: 'configurator', check: 'side: each option says' },
+    { name: 'groups out of order', file: 'kit/web/options.js', text: "group: 'Selecting rows', onoff: true, default: 'on'", with: "group: 'Rows', onoff: true, default: 'on'", suite: 'configurator', check: 'side: each option says' },
+    { name: 'only the first need', file: 'kit/web/options.js', text: '.filter(([other, allowed]) => !allowed.includes(picked[other]))', with: '.filter(([other, allowed]) => !allowed.includes(picked[other])).slice(0, 1)', suite: 'configurator', check: 'needs: Sort button outlined' },
+    { name: 'focus on what was set', file: 'kit/configurator/app.js', text: 'controlOf(wanted), [fix.dataset.fix]);', with: 'controlOf(fix.dataset.fix), [fix.dataset.fix]);', suite: 'configurator', check: 'needs: Sort button outlined' },
+    { name: "a value's first way only", file: 'kit/configurator/app.js', text: 'data-tip="${esc(needsTip(part, sets))}"', with: 'data-tip="${esc(needsTip(part, sets.slice(0, 1)))}"', suite: 'configurator', check: "needs: a greyed value's tooltip" },
+    { name: 'put back unsaid', file: 'kit/configurator/app.js', text: 'const said = changed ? putBack(state.part, before, picked, changed) : [];', with: 'const said = [];', suite: 'configurator', check: 'turned off:' },
+    { name: 'undo restores one', file: 'kit/configurator/app.js', text: 'repick(state.undo.before, state.undo.focus);', with: "repick(pickedOf(state.part, id => (id === 'picks' ? state.undo.before[id] : state.picked[id])), state.undo.focus);", suite: 'configurator', check: 'turned off:' },
+    { name: 'control moves under the pointer', file: 'kit/configurator/app.js', text: 'if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;', with: '', suite: 'configurator', check: 'turned off:' },
     // The frame: opening a part, the navigation, Full width, the markup's lines.
     { name: 'link shown by the page\'s scroll', file: 'kit/configurator/app.js', text: 'showLink();', with: "nav.querySelector('a[aria-current]')?.scrollIntoView({ block: 'nearest' });", suite: 'configurator', check: 'frame at 1000' },
     { name: 'clicked link moves', file: 'kit/configurator/app.js', text: 'if (link.top >= n.top && link.bottom <= bottom) return;', with: '', suite: 'configurator', check: 'frame: a link clicked in the navigation' },

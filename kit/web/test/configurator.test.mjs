@@ -166,18 +166,6 @@ const clear = JSON.parse(await p.js(`JSON.stringify((() => { const bar = documen
     const over = [...document.querySelectorAll('#kc-side [data-option] *')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > bar + 0.5);
     return { bar, over: over.map(e => e.closest('[data-option]').dataset.option + ' ' + e.localName).slice(0, 5) }; })())`));
 ok(clear.over.length === 0, `side: no option reaches under the side's own scrollbar (${JSON.stringify(clear)})`);
-// At 1100 the side is narrow enough that the order's note reaches var(--hk-title) at a line's end.
-await resize(1100);
-await opened('#list?sub-rows=on&picks=off&head=none&search=none&sort=none&gap=24');
-const split = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#kc-side code')].flatMap(code => {
-    const texts = [], walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT); let at = 0;
-    while (walk.nextNode()) { texts.push({ node: walk.currentNode, at }); at += walk.currentNode.length; }
-    const point = i => { const t = texts.findLast(t => t.at <= i); return [t.node, i - t.at]; };
-    return [...code.textContent.matchAll(/\\S*-\\S*/g)].filter(m => { const r = document.createRange();
-        r.setStart(...point(m.index)); r.setEnd(...point(m.index + m[0].length - 1)); r.setEnd(r.endContainer, r.endOffset + 1);
-        return new Set([...r.getClientRects()].filter(q => q.width).map(q => Math.round(q.top))).size > 1; }).map(m => m[0]); }))`));
-ok(split.length === 0, `side at 1100: no piece of code in an option's note breaks at its hyphen (${split.join(' ') || 'none'})`);
-await resize(1400);
 
 // 7. The badge, in its two places: on a row in the accent's tint, in the middle of the row; on a
 // cover's corner in the accent itself, 8 in from its top right.
@@ -332,5 +320,57 @@ await until(`!/w=/.test(location.hash)`);
 const as1400 = await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent`);
 ok(as1100 === `#list?w=${real} | ${real} | ${real} px wide · as in a 1100 window` && /^#list \| \d+ px wide · as in a 1400 window · the full width$/.test(as1400) && wider === 'true',
     `width: "As at 1100" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As at 1400" is the full width; in a 1100 window "As at 1400" greyed (${as1100} ; ${as1400} ; ${wider})`);
+
+// 12. The options made clearer (the owner, 2026-11-10). Each says what it does in a line under its
+// control, the markup in that line's tooltip, no code on the side; grouped as the list reads, top
+// to bottom, the ones not built yet last under a heading of their own.
+await opened('#list');
+const told = JSON.parse(await p.js(`JSON.stringify((() => { const side = document.getElementById('kc-side'), rows = [...side.querySelectorAll('[data-option]')];
+    const under = r => { let e = r; while ((e = e.previousElementSibling) && e.localName !== 'h3'); return e?.textContent; };
+    return { rows: rows.length, silent: rows.filter(r => !r.querySelector('.kc-says')?.textContent.trim()).map(r => r.dataset.option),
+        tip: side.querySelector('[data-option="count"] .kc-says')?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
+        heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`));
+ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | Not built yet' && told.later === 'state-line bar-menu',
+    `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)})`);
+
+// A greyed option says every condition it needs, one line each with the house's reason in its
+// tooltip and a button setting it; the focus comes back to the option.
+const needsOn = `JSON.stringify({ hash: location.hash, focus: document.activeElement.closest('[data-option]')?.dataset.option ?? document.activeElement.localName,
+    greyed: document.getElementById('opt-sort-outlined').hasAttribute('disabled'),
+    lines: [...document.querySelectorAll('[data-option="sort-outlined"] .kc-needs')].map(l => [l.querySelector('span').textContent, l.querySelector('span').dataset.tip, l.querySelector('[data-fix]')?.dataset.tip ?? '']) })`;
+const both = JSON.parse(await p.js(needsOn));
+await p.click('[data-option="sort-outlined"] [data-fix="sort"]');
+await until(`/sort=menu-tools/.test(location.hash)`);
+const one = JSON.parse(await p.js(needsOn));
+await p.click('[data-option="sort-outlined"] [data-fix="filters"]');
+await until(`/filters=chips/.test(location.hash)`);
+const met = JSON.parse(await p.js(needsOn));
+ok(both.greyed && both.lines.length === 2 && both.lines[0].join(' | ') === "Needs Sorting: A sort menu after the filters | It is the menu's button among the tools that is outlined | Set Sorting to A sort menu after the filters"
+    && both.lines[1].join(' | ') === 'Needs Filters: Chips, pick several or Chips that open a menu | It is outlined as the chips beside it | Set Filters to Chips, pick several'
+    && one.hash === '#list?sort=menu-tools' && one.focus === 'sort-outlined' && one.greyed && one.lines.length === 1
+    && /^#list\?(?=.*filters=chips)(?=.*sort=menu-tools)/.test(met.hash) && met.focus === 'sort-outlined' && !met.greyed && met.lines.length === 0,
+    `needs: Sort button outlined says both its needs, each set by its button, the focus back on it, then it is free (${JSON.stringify([both, one, met])})`);
+// A greyed value says every set of conditions it could have in its tooltip.
+await opened('#list');
+const value = await p.js(`document.querySelector('#opt-head [data-value="none"]').dataset.tip`);
+ok(/^Needs Groups under headings on, or Tick boxes off: with no head row/.test(value), `needs: a greyed value's tooltip says each way to have it (${value})`);
+
+// A pick that puts others back to their default says which and why; Undo restores the state before.
+// The line comes in over the options, and the switch stays under the pointer.
+await opened('#list?picks=off&sub-rows=on');
+const switchAt = `Math.round(document.querySelector('#opt-picks button').getBoundingClientRect().top)`;
+await p.js(`document.querySelector('#opt-picks button').scrollIntoView({ block: 'center' })`);
+const atFirst = await p.js(switchAt);
+await p.click('#opt-picks button');
+await until(`location.hash === '#list'`);
+const turned = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, said: document.getElementById('kc-turned')?.textContent ?? '', moved: ${switchAt} - ${atFirst} })`));
+if (await p.js(`!!document.getElementById('kc-undo')`)) { await p.click('#kc-undo'); await until(`/sub-rows=on/.test(location.hash)`); }
+const undone = JSON.parse(await p.js(`JSON.stringify({ q: [...new URLSearchParams(location.hash.split('?')[1] ?? '')].sort().join(' '), said: !!document.getElementById('kc-turned'),
+    focus: document.activeElement.closest('[data-option]')?.dataset.option, picks: document.getElementById('opt-picks').hasAttribute('checked'),
+    frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`));
+ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && turned.moved === 0 && undone.q === 'picks,off sub-rows,on' && !undone.said && undone.focus === 'picks' && !undone.picks
+    && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
+    `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
 
 await finish();

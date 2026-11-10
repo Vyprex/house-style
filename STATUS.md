@@ -50,14 +50,17 @@ until it's alright enough and then continue"*): no more time unless a light them
 to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
 600 keeps it the title. **Next: *Left of the configurator*** (§ Next, round 3's end), then
 round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs every whole run;
-`align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** build the configurator's Options plan
-(§ Next, *Left of the configurator*; the owner trusts it, 2026-11-10). Then the wheel's flake:
+`align.mjs`'s 63 on `#scrollbar` unread). **The Options plan: built** (§ Next, *Left of the
+configurator*), its 11 faults each caught (300 now). **For the owner, judged so:** after a need's
+**Set** the focus goes back to the greyed option, where the owner was (the plan said "that
+control"; the set one may be far off on the side); a pick keeps the clicked control under the
+pointer though lines come or go above it; the list's options were 28, not 29, and stand in
+`options.js` in the side's order (ids kept, links work); Options on the list's page 2798 → 3085
+(each line one line, the needs lines the rest). **Exact next step:** the wheel's flake:
 `list.test.mjs` alone, 20 runs one after another on a quiet machine (2026-11-10), passed every
 time (15 glides, 0 off their goal, at the end 704 px, 64 s a run), so it fails under load, as in
 `faults.mjs` at 4 at once: measure it so, 4 runs at once until *wheel: the owner's recorded
-turns, replayed* fails a few times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`. Added to
-*Left of the configurator* (2026-11-10): the Options on the right made clearer, its plan there,
-the owner trusting it; built in a session of its own.
+turns, replayed* fails a few times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -284,8 +287,8 @@ against the real one). Batch (1), the library, built.
   419 or 420); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
   organization in general, sometimes the name of a option doesn't properly describe what it
   does, the compatibility of options in a element isn't shown well and things like that"*):
-  gone through on the list's page (29 options; the side 4811 high, Options 2798 of it, the
-  markup notes 432); **the plan, the owner's to trust (2026-11-10, *"I'll trust you about it"*):**
+  gone through on the list's page (28 options; the side 4811 high, Options 2798 of it, the
+  markup notes 432); **built** (see the commit), **the plan, the owner's to trust (2026-11-10, *"I'll trust you about it"*):**
   1. *Names* say what changes on the stage, in everyday words, each value naming the result
      (*Its kind* → *Layout*: Rows on the page · Rows in a scrolling box · Cards · Cover grid; *The
      picture and title open the thing* → *Title opens the item*; *The typed words marked* →

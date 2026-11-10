@@ -13,7 +13,7 @@ import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue, pickedOf, loading } from '../web/options.js';
+import { groups, parts, partOf, valuesOf, isBuilt, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
@@ -22,9 +22,6 @@ const configurable = new Set(Object.keys(recipes));
 const nav = document.getElementById('kc-nav');
 const page = document.getElementById('kc-page');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// An option's note as code, each piece with a hyphen kept whole: a line breaks only between pieces,
-// never inside var(--hk-title).
-const codeHtml = s => `<code>${esc(s).replace(/\S*-\S*/g, w => `<span class="kc-whole">${w}</span>`)}</code>`;
 
 // --- The state in the address -----------------------------------------------------------------
 
@@ -134,34 +131,77 @@ function stateHtml(part) {
     return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
 }
 
-/** One option: its name, its values (the default marked, the agreed ones dashed), how it is switched on. */
-function optionHtml(o, picked) {
-    const why = whyNot(o, picked);
-    const current = valuesOf(o).find(v => v.id === picked[o.id]);
+// --- What an option needs, in words ------------------------------------------------------------
+
+const optionOf = (part, id) => part.options.find(o => o.id === id);
+const valueName = (o, id) => valuesOf(o).find(v => v.id === id)?.name ?? id;
+const either = names => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`;
+const sentence = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+/** A condition as the side names it: "Tick boxes off", "Layout: Rows on the page, Cards or Cover grid". */
+function conditionText(part, c) {
+    const o = optionOf(part, c.option);
+    return o.onoff ? `${o.name} ${c.allowed[0]}` : `${o.name}: ${either(c.allowed.map(v => valueName(o, v)))}`;
+}
+/** needsOfValue's sets in words: each set's conditions joined by "and", the sets by "or". */
+const setsText = (part, sets) => sets.map(s => s.map(c => conditionText(part, c)).join(' and ')).join(', or ');
+/** A greyed control's tooltip: what it needs, then the house's reasons. */
+const needsTip = (part, sets) => `Needs ${setsText(part, sets)}: ${[...new Set(sets.flat().map(c => c.why).filter(Boolean))].join('; ')}`;
+
+/**
+ * The value a condition's button sets: the other option's default where that will do, else the first
+ * built value that will; none where the other option could not hold it with the rest picked.
+ */
+function fixOf(part, picked, c) {
+    const o = optionOf(part, c.option);
+    const to = c.allowed.includes(o.default) ? o.default : c.allowed.find(v => isBuilt(o, valuesOf(o).find(x => x.id === v)));
+    return to && pickedOf(part, id => (id === o.id ? to : picked[id]))[o.id] === to ? to : null;
+}
+
+/**
+ * Under a greyed option, every condition it needs, one line each, the house's reason in its tooltip;
+ * on a configurable part a quiet button beside it setting that condition. Under one not built yet,
+ * the round that builds it.
+ */
+function needsHtml(part, o, picked, live) {
+    if (!isBuilt(o)) return `<p class="kc-needs">Not built yet: round ${esc(o.round)} builds it.</p>`;
+    return needsOf(o, picked).map(c => {
+        const other = optionOf(part, c.option), to = live ? fixOf(part, picked, c) : null;
+        const sets = esc(other.onoff ? `Turn ${other.name} ${to}` : `Set ${other.name} to ${valueName(other, to)}`);
+        const button = to ? `<button class="hk-button quiet" data-fix="${c.option}" data-to="${esc(to)}" aria-label="${sets}" data-tip="${sets}">Set</button>` : '';
+        return `<p class="kc-needs"><span data-tip="${esc(sentence(c.why))}">Needs ${esc(conditionText(part, c))}</span>${button}</p>`;
+    }).join('');
+}
+
+/** What an option does, in one plain line; the markup that switches it on in its tooltip (the Markup section shows it whole). */
+function saysHtml(o, picked) {
+    const how = o.onoff ? o.how : valuesOf(o).find(v => v.id === picked[o.id])?.how;
+    return `<p class="kc-says"${how ? ` data-tip="${esc('In the markup: ' + how)}"` : ''}>${esc(o.says)}</p>`;
+}
+
+/** One option of a part without a recipe: its name, its values (the picked one marked, the agreed ones dashed), what it does and needs. */
+function optionHtml(part, o, picked) {
+    const needs = needsOf(o, picked);
     const values = valuesOf(o).map(v => {
         const cls = !isBuilt(o, v) ? 'kc-agreed' : v.id === picked[o.id] ? 'kc-default' : '';
         const tip = !isBuilt(o, v) ? ` data-tip="Agreed, not built yet: round ${esc(v.state ? v.round : o.round)}"` : '';
         return `<span class="kc-value ${cls}"${tip}>${esc(v.name)}</span>`;
     }).join('');
-    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.`
-        : current?.how ? codeHtml(current.how) : '';
-    return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
-        <div class="kc-values">${values}</div>${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
+    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
+        <div class="kc-values">${values}</div>${saysHtml(o, picked)}${needsHtml(part, o, picked, false)}</div>`;
 }
 
 /**
  * One option of a configurable part as the kit's own control: a switch for on or off, pills for a
- * few short values, else a menu; greyed with the reason where it is agreed but not built or not
- * here; the reset arrow while it is off its default, on its open side — before a switch set
- * right, after pills set left under their name (a menu has none, as in the kit).
+ * few short values, else a menu; greyed where it is agreed but not built or needs what is not picked,
+ * a greyed value saying what it needs in its tooltip; the reset arrow while it is off its default,
+ * on its open side — before a switch set right, after pills set left under their name (a menu has
+ * none, as in the kit).
  */
-function controlHtml(o, picked) {
+function controlHtml(part, o, picked) {
     const id = 'opt-' + o.id, name = esc(o.name);
-    const why = whyNot(o, picked);
-    const tip = why ? `Not here: ${esc(why)}` : !isBuilt(o) ? `Agreed, not built yet: round ${esc(o.round)}` : '';
+    const needs = needsOf(o, picked);
+    const tip = needs.length ? esc(needsTip(part, [needs])) : !isBuilt(o) ? `Agreed, not built yet: round ${esc(o.round)}` : '';
     const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
-    const current = valuesOf(o).find(v => v.id === picked[o.id]);
-    const how = why ? `Not here: ${esc(why)}.` : !isBuilt(o) ? `Agreed, not built yet — round ${esc(o.round)}.` : current?.how ? codeHtml(current.how) : '';
     let control;
     if (o.onoff) {
         control = `<div class="hk-setting-row"><span class="hk-setting-label">${name}</span><hk-reset for="${id}"></hk-reset>
@@ -169,9 +209,9 @@ function controlHtml(o, picked) {
     } else {
         const values = valuesOf(o);
         const items = values.map(v => {
-            const no = whyNotValue(v, picked);
+            const sets = needsOfValue(v, picked);
             const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="Agreed, not built yet: round ${esc(v.round)}"`
-                : no && !greyed ? ` aria-disabled="true" data-tip="Not here: ${esc(no)}"` : greyed;
+                : sets.length && !greyed ? ` aria-disabled="true" data-tip="${esc(needsTip(part, sets))}"` : greyed;
             return `<button data-value="${v.id}"${later}>${esc(v.name)}</button>`;
         }).join('');
         // Pills where every value fits one pill's width side by side in the column, else a menu.
@@ -181,23 +221,33 @@ function controlHtml(o, picked) {
             : `<button class="hk-button" data-menu="${id}" id="${id}-open" aria-labelledby="${id}-name ${id}-open"${greyed}><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
                 <hk-menu id="${id}" label="${name}" value="${picked[o.id]}">${items}</hk-menu>`) + '</div>';
     }
-    return `<div class="kc-option${why ? ' kc-off' : ''}" data-option="${o.id}">${control}${how ? `<span class="kc-how">${how}</span>` : ''}</div>`;
+    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}">${control}${saysHtml(o, picked)}${needsHtml(part, o, picked, true)}</div>`;
 }
 
-/** Over a configurable part's options: how many are off their default, Reset all, Copy link (the address is the state). */
+/**
+ * Over a configurable part's options: how many are off their default, Reset all, Copy link (the
+ * address is the state); and after a pick that put others back to their default, which and why,
+ * with Undo. It stays in sight as the options scroll under it.
+ */
 function changedHtml(part, picked) {
     const n = (part.options ?? []).filter(o => picked[o.id] !== o.default).length;
     const none = n ? '' : ' aria-disabled="true" data-tip="Every option is at its default"';
-    return `<div class="kc-changed"><span id="kc-changed">${n ? `${n} changed` : 'Nothing changed'}</span><span aria-hidden="true">·</span>
+    const undo = state.undo ? `<p class="kc-turned" id="kc-turned"><span>${esc(state.undo.said.join('; '))}</span><button class="hk-button quiet" id="kc-undo">Undo</button></p>` : '';
+    return `<div class="kc-options-head"><div class="kc-changed"><span id="kc-changed">${n ? `${n} changed` : 'Nothing changed'}</span><span aria-hidden="true">·</span>
         <button class="hk-button quiet" id="kc-reset-all"${none}>Reset all</button><span aria-hidden="true">·</span>
-        <button class="hk-button quiet" id="kc-copy-link">Copy link</button><span class="hk-note" id="kc-link-copied" role="status"></span></div>`;
+        <button class="hk-button quiet" id="kc-copy-link">Copy link</button><span class="hk-note" id="kc-link-copied" role="status"></span></div>${undo}</div>`;
+}
+
+/** The options under their groups' headings, in the order the part reads; those not built yet last, under one. */
+function optionsHtml(part, picked) {
+    const one = o => (configurable.has(part.id) ? controlHtml : optionHtml)(part, o, picked);
+    const options = part.options ?? [], now = options.filter(o => isBuilt(o)), later = options.filter(o => !isBuilt(o));
+    return [...new Set(now.map(o => o.group))].map(g => `<h3>${esc(g)}</h3>${now.filter(o => o.group === g).map(one).join('')}`).join('')
+        + (later.length ? `<h3>Not built yet</h3>${later.map(one).join('')}` : '');
 }
 
 function sideHtml(part, picked) {
-    const options = part.options ?? [];
-    const one = configurable.has(part.id) ? controlHtml : optionHtml;
-    const byGroup = [...new Set(options.map(o => o.group))].map(g =>
-        `<h3>${esc(g)}</h3>${options.filter(o => o.group === g).map(o => one(o, picked)).join('')}`).join('');
+    const byGroup = optionsHtml(part, picked);
     const later = part.state === 'built' ? '' : `Written when round ${esc(part.round)} builds it.`;
     const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
     return `<section><h2>Options</h2>${byGroup ? legend + byGroup :`<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
@@ -222,6 +272,7 @@ function renderPart() {
         <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
+    underHead();
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     showLink();
     if (part.state !== 'built') return;
@@ -351,14 +402,47 @@ function wireWidth() {
 
 // --- Going between states ---------------------------------------------------------------------
 
-/** New options picked: the address and the stage follow, the side is written again, `focus` the control focused after. */
-function repick(picked, focus) {
+/** What is brought into sight on the side (a control focused, a check's click) comes out from under the line that stays over the options. */
+function underHead() {
+    const side = document.getElementById('kc-side'), head = side?.querySelector('.kc-options-head');
+    if (side) side.style.scrollPaddingTop = head ? head.offsetHeight + 'px' : '';
+}
+
+/** The selector of an option's own control on the side. */
+const controlOf = id => `[data-option="${id}"] :is(hk-segmented button[aria-checked="true"], hk-switch button, [data-menu])`;
+
+/**
+ * What a pick of `changed` put back to its default beside it, each in words with what it needs:
+ * "Turned off: Rows that open (needs Tick boxes off)".
+ */
+function putBack(part, before, after, changed) {
+    return part.options.filter(o => !changed.includes(o.id) && before[o.id] !== o.default && after[o.id] === o.default).map(o => {
+        const own = needsOf(o, after);
+        const needs = setsText(part, own.length ? [own] : needsOfValue(valuesOf(o).find(v => v.id === before[o.id]), after));
+        return (o.onoff ? `Turned ${o.default}: ${o.name}` : `Set back: ${o.name} to ${valueName(o, o.default)}`) + ` (needs ${needs})`;
+    });
+}
+
+/**
+ * New options picked: the address and the stage follow, the side is written again, `focus` the
+ * control focused after. Where `changed` (the options the owner set) put others back to their
+ * default, the side says which, and Undo restores the whole state before.
+ */
+function repick(picked, focus, changed) {
+    const before = state.picked;
+    const said = changed ? putBack(state.part, before, picked, changed) : [];
+    state.undo = said.length ? { before, said, focus } : null;
     state.picked = picked;
     history.replaceState(null, '', addressOf(state));
     const side = document.getElementById('kc-side');
+    // The control focused after stays where it was on the screen, whatever lines came or went above it.
+    const was = side.querySelector(focus)?.getBoundingClientRect().top;
     side.innerHTML = sideHtml(state.part, state.picked);
     fillIcons(side);
-    side.querySelector(focus)?.focus({ preventScroll: true });
+    underHead();
+    const now = side.querySelector(focus);
+    if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;
+    now?.focus({ preventScroll: true });
     stageFrame().src = stageUrl(state);
 }
 
@@ -369,8 +453,17 @@ page.addEventListener('change', e => {
     const o = state.part.options.find(x => x.id === row.dataset.option);
     const v = o.onoff ? e.target.value : e.detail.value;
     const before = state.picked;
-    repick(pickedOf(state.part, id => (id === o.id ? v : before[id])),
-        `[data-option="${o.id}"] :is(hk-segmented button[aria-checked="true"], hk-switch button, [data-menu])`);
+    repick(pickedOf(state.part, id => (id === o.id ? v : before[id])), controlOf(o.id), [o.id]);
+});
+
+// A condition's button sets what a greyed option needs; the focus goes back to that option, where the
+// owner was. Undo restores the state before the last pick that put others back.
+page.addEventListener('click', e => {
+    const fix = e.target.closest?.('#kc-side [data-fix]');
+    if (fix) {
+        const wanted = fix.closest('[data-option]').dataset.option, before = state.picked;
+        repick(pickedOf(state.part, id => (id === fix.dataset.fix ? fix.dataset.to : before[id])), controlOf(wanted), [fix.dataset.fix]);
+    } else if (e.target.closest?.('#kc-undo')) repick(state.undo.before, state.undo.focus);
 });
 
 // Reset all puts every option at its default, the stage's width kept; Copy link copies the address.

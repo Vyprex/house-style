@@ -66,7 +66,12 @@ for (const p of parts) {
     if (c.length) ok(new Set(c).size === c.length, `${p.id}: its classes once each`);
 }
 
-// 5. What an app needs and once found only in the configurator's recipe is in the part's use, where
+// 5. Every option says what it does in one plain line, a sentence (the configurator shows it under
+//    the option's control).
+const silent = parts.flatMap(p => (p.options ?? []).filter(o => !/^[A-Z].*\.$/.test(o.says ?? '') || /\n/.test(o.says)).map(o => `${p.id}: ${o.id}`));
+ok(silent.length === 0, `says: every option says what it does, one sentence${silent.length ? ' — not: ' + silent.join(', ') : ''}`);
+
+// 6. What an app needs and once found only in the configurator's recipe is in the part's use, where
 //    an app learns the kit (the search review, point 10: the rebuild dug for each of these).
 const inUse = [
     ['list', "Clear filters' reason", 'No filter is on'],

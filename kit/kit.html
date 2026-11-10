@@ -74,9 +74,16 @@
     .kc-value.kc-default { color: var(--text); background: var(--surface-high); }
     .kc-value.kc-agreed { color: var(--text-faint); background: none; border: 1px dashed var(--hairline-strong); }
     .kc-how { font-size: var(--type-small); color: var(--text-faint); }
-    .kc-how code, .kc-side code { font-size: var(--type-small); }
     .kc-whole { white-space: nowrap; }
-    .kc-off { opacity: .5; }
+    /* A greyed option fades its control, never what it needs nor the buttons setting that. */
+    .kc-off > :is(.hk-setting-row, .kc-option-name, .kc-control, .kc-values) { opacity: .5; }
+    .kc-side .kc-says { font-size: var(--type-small); }
+    .kc-side .kc-says[data-tip] { cursor: help; }
+    .kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--type-small); }
+    .kc-side :is(.kc-needs, .kc-turned) { flex-wrap: nowrap; justify-content: space-between; min-height: 28px; color: var(--text); }
+    .kc-side .kc-needs > span { min-width: 0; }
+    .kc-options-head { position: sticky; top: 0; z-index: 1; background: var(--bg); padding-bottom: var(--space-1); }
+    .kc-side .kc-turned { margin-bottom: var(--space-2); }
 
     .kc-markup { margin-top: var(--space-5); }
     .kc-markup summary { cursor: pointer; color: var(--text-muted); }
