@@ -692,7 +692,7 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
    names and titles keep one line. Grey at rest, as the head's names; full under the pointer and open. */
 .hk-list-head:has(> .hk-pick-menu) > .hk-check { grid-area: 1 / 1; }
 .hk-pick-menu {
-    grid-area: 1 / 1; justify-self: end; align-self: center; display: inline-grid; place-items: center; width: 16px; height: 40px;
+    grid-area: 1 / 1; justify-self: end; display: inline-grid; place-items: center; width: 16px; height: 40px;
     padding: 0; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-muted); cursor: pointer;
 }
 .hk-pick-menu .hk-icon { width: 14px; height: 14px; }
