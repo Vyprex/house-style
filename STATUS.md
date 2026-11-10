@@ -33,7 +33,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`. Round 3: batches (1), the library, and (2), Downloads,
 done (§ Next says where everything went); batch (3), search, built in the kit (to 7af0c13),
 rebuilt on `house-kit` (6b849c8), reviewed (`reviews/search-2026-11-07/`), each check seen to
-fail. **Build** (newer device): all 259 faults plant (`faults.mjs --planted`); `tests/tooling.sh` last at 4b.
+fail; batch (4), from the other projects, done (§ Done). **Build** (newer device): all 289
+faults caught (`faults.mjs`, 4676 s at 4 at once, 2026-11-10); `tests/tooling.sh` last at 4b.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
@@ -45,29 +46,11 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
 until it's alright enough and then continue"*): no more time unless a light theme ships.
 
-**Batch (4)** (concept in § Next, agreed as revised, 2026-11-09 *"sounds good"*). **Point 1, the
-faint row: done** in the kit (13ade70) and on Downloads (Manhwara 5a4eaf0). **For the owner,
-seen there:** a faint title at 60 % comes to about `#999`, a little dimmer than the `#a8a8a8`
-grey line under it, as agreed; its weight 600 keeps it the title. **Point 2, rows moved by a
-handle: done** in the kit (1c0e516, 56e5d06; no Manhwara screen uses it); all 42 faults caught
-by `faults.mjs "order:" "release says when nothing moved"` (that one names `no page errors`).
-**Point 3, the pick menu: built in the kit, half-checked** (the commit after 7da4bcb). The app
-writes `button.hk-pick-menu data-menu` after the head's box and an `hk-menu` with its rules
-(`data-rule`, its reason in `data-none`), the rows `data-rules`; `picks.js` draws and names the ⌄,
-greys it with no rows, writes *All · None · Invert* and the line first, greys each where it would
-change nothing, and acts through `set`. The ⌄ and box share the first track (`grid-area: 1 / 1`),
-36 head and rows alike (`columnsOf`); `.hk-pick-menu` joined the 16 px opener rule's exceptions.
-Option `pick-menu` built in `options.js` (needs picks, a head row of names), the recipe's two
-sample rules, `INTERFACE.md` *Picks*, `elements.d.ts`. Suite `kit/web/test/pick-menu.test.mjs`;
-31 faults (`pm`), all 290 would plant; seen at 1400 and 1100 (menu open, with covers and handles).
-Passed: pick-menu, list, list-options, reorder, catalogue, **before** the last two changes below.
-**Exact next step:** after the last pass, `kit.css` :572 and :721 became `:is(.hk-check,
-.hk-pick-menu) + *` (the `:not` was dead: the ⌄ is end-pinned at a fixed width) and the suite
-gained *its items … the menu's own* and *the line goes with the last rule*. So: run
-`pick-menu.test.mjs` again (catalogue, configurator, controls and layers passed after both
-changes), then `node kit/web/test/faults.mjs "pick menu:"` and fix whatever is not caught as
-56e5d06 did. Then batch (4) is done: § Next's *Batch (4)* moves to § Done, and round 4 (or *Left
-of the configurator*) is the owner's choice. Not run: `tests/tooling.sh`, `faults.mjs` whole.
+**Batch (4): done** (§ Done). **For the owner, seen on Downloads:** a faint title at 60 % comes
+to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
+600 keeps it the title. **Exact next step: the owner's choice** of round 4 (the smaller parts'
+options and the missing parts, § Next) or *Left of the configurator* (§ Next, round 3's end).
+Not run since 4b: `tests/tooling.sh`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -135,7 +118,7 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
 under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
 at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background (107 since the configurator), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.
@@ -288,77 +271,6 @@ against the real one). Batch (1), the library, built.
   - **Then:** each option built, in the catalogue and the configurator, its figures held in
     `list-options` and `controls`, each check seen to fail (`faults.mjs`), the tools line read at
     1400 and 1100; the search screen rebuilt on `house-kit`; its review as Downloads'.
-- **Batch (4), from the other projects:** a switch in a row, the row faint while off (S P),
-  reorder by a handle or ↑ / ↓ (S P Vc), the pick menu on the head row's tick box (N). From the
-  Downloads review (point 6): a row faint while its thing is unavailable (Manhwara's *No folder*:
-  title, count and size at 45 %), with the row faint while off.
-  **The concept (2026-11-09), proposed to the owner, nothing built.** Figures read from each
-  project's source, none measured in a running app.
-  - **What the projects have.** *Switch in a row:* P `SwitchListRow` (`Kit.kt`): the title and a
-    trailing figure at `OFF_ALPHA` 0.5, the second line and the switch untouched, a tap on the row
-    opens it, the switch apart; `enabled = false` when something else holds it off. S
-    `TextRulesScreen` has the switch and no fading at all. *Unavailable:* Manhwara
-    `.dl-rows.unavailable` (`kit.css:1253`) 0.45 on title, count and size, the cover not; Delete
-    greyed with its reason. *Reorder:* P `ReorderableColumn`, ⋮⋮ in 32 at the row's start, the
-    lifted row on a higher surface, the rest making way as it passes the middle of each, the order
-    handed over once on release, cancel puts it back, within one group. S volumes the same by
-    `DragDropState`; S rules ↑ ↓ icon buttons at the row's end, beside the switch. Vc profiles ↑ ↓
-    icon buttons, greyed at the ends (`concept/app.js:624`; the order is the priority). M (not on
-    the batch's list) `rowdrag.py`, 4 px before a press is a drag, the model changed once on
-    release, the list scrolling itself within 20 of its edge, 5 a tick; the others do not. *Pick menu:* N has no menu: five buttons over the
-    table (*All, None, Invert, New since last export, Not yet cached*) and a separate tick-all.
-  - **A faint row's contrast, every theme and row ground** (the lowest of `--bg`, `--surface-low`,
-    `--surface` and the accent's tint over each). Ink `--text` at 0.38 / 0.45 / 0.5 / 0.6: shipped
-    themes at worst 2.98 / 3.57 / 4.04 / 5.09, a pale `#f4f4f4` 2.40 / 2.91 / 3.36 / 4.55. Muted
-    words faded at any of them stay under the 3:1 floor (at worst 1.98 to 2.87; pale 1.67 to 2.36).
-  - **Proposed.**
-    **Revised after the owner's *is this how it is usually done* (2026-11-09); 1 and 2 changed.**
-    1. *One faint row, for off and for unavailable:* words in full ink at 60 %, grey words left
-       as they are; the picture, switch, handle and buttons untouched, hover as any row. WCAG
-       1.4.3 excuses only what cannot be operated, and a row switched off still opens and switches
-       back, so its words need 4.5:1: 60 % is the one tried that clears it everywhere (5.09 shipped,
-       4.55 pale; 50 % is 4.04; Material's 38 % is for disabled controls, 2.98). `--text-faint`
-       is 3.59 at worst, so the first idea of moving grey words to it would have lowered them;
-       `--text-muted` stands at 5.21 untouched (P leaves its second line; GNOME's row fading a
-       grey line went unreadable). The look alone must not carry the state (1.4.1): off has the
-       switch's knob; an unavailable row must say so in words (Manhwara's *Unavailable until the
-       folder is back*). Off follows the switch by itself (`:has(.hk-switch[aria-checked="false"])`,
-       no app code); unavailable is `aria-disabled="true"` on the row, its greyed controls each
-       with their reason. A switch held off by something else: `hk-switch` greyed with `data-tip`.
-       No source found on fading a row with a switch; Apple's page would not load.
-    2. *Reorder, a handle that drags and opens a menu:* WCAG 2.5.7 (AA) wants anything dragged
-       doable by clicks with no drag, and keyboard support does not count; P's and S's volumes,
-       drag only, fall short. A click on the handle opens an `hk-menu`: *Move up, Move down, Move
-       to top, Move to bottom*, greyed with the reason at the ends (2.5.7's own examples are controls
-       or a menu shown after a click; visible all the time is not required). The kit's row keeps
-       its room, and no stray click moves a row (WordPress's ↑ ↓ did). GitHub's sortable list has
-       the same three ways, its third a Move dialog with a position, for long lists: left until
-       a list needs it. GitHub's screen-reader users found arrow keys taken by the reader; they
-       needed `role=application`, which the menu spares us, the arrows staying a keyboard shortcut.
-       `grip-vertical` in a room 24 at the row's start, after a tick
-       box where there is one, seen at rest (faint ink, full under the pointer), the head row
-       keeping its room. Dragged after 4 px: the row lifted on `--surface-high`, following the
-       pointer up and down only, the others gliding out of the way at its middle (no glide with
-       Animations off), the list scrolling within 20 of its edge (M's; S and P do not, and a list
-       longer than the window needs it). Esc puts it back. `change` once on release, `detail.value` the keys in
-       order, not if nothing moved. On the keyboard the handle takes ↑ ↓, one row each, focus
-       staying on it; each move said aloud, *Moved between X and Y*, debounced 100 ms (GitHub's,
-       tested with users: undebounced, the announcements lagged). Only within a group; in a list
-       sorted by another order the handle is greyed saying why. S's and Vc's visible ↑ ↓ buttons
-       go at their H2, into the menu; P's and S's volumes gain it.
-       Weighed: ↑ ↓ buttons on every row: 64 wide, and stray clicks reorder.
-    3. *The pick menu (the research confirms it: PatternFly's bulk selector is this, a tick box
-       and a caret, its menu holding rules like *Running VMs*; *Invert* it does not have, N's, kept):*
-       the tick box keeps its click (every row or none); a ⌄ (14 in a room 16,
-       the head's 40 high) beside it opens an `hk-menu`: *All · None · Invert*, a line, the app's
-       own rules, one greyed with its reason where it would pick nothing. The list's first column
-       goes from 20 to 36, head and rows together, so names and titles stay on one line and nothing
-       moves; only a list with this option pays its 16. Weighed: the ⌄ in the 12 between box and
-       title (12 wide, too small to hit); right-click on the box alone (nothing shows it is there);
-       the first name moved right in the head only (the head off the rows' line).
-  - **Then, on the owner's go:** each built, in the catalogue and the configurator, its figures
-    held in `list-options` and `controls`, each check seen to fail. No Manhwara screen uses
-    reorder or the pick menu, so those have no rebuild; the faint row goes on Downloads.
 - **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
   hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (it failed now and then on timing, one rest at
@@ -449,6 +361,10 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
   (N); no tick box for a row's own state (S's volumes); rows of one height (Vt P); the heading
   with count (Vc's section label). Manhwara: the pick-all greyed with a reason, not hidden; the
   empty page's paragraph and Previous / Next greyed with no reason (Sync questions) go.
+  From batch (4): a row faint while off, its words at 60 % and its grey line untouched (P's
+  `OFF_ALPHA` 0.5, S's text rules unfaded); rows moved by the handle, dragged, by keys or from
+  its menu (S's and Vc's ↑ ↓ buttons go into it; P's and S's volumes, drag only, gain it); the
+  pick menu on the head row's box (N's five buttons over the table).
 - **Navigation and screens:** the narrow rail (N's top tabs, M's top bar); Back, Forward and a
   reload keep tab and scroll (N loses the novel on reload, Vt its Journal's scroll); no help
   paragraphs or footnotes (N Vc Vt); every setting in Settings, no Save (N's build form behind a
@@ -490,6 +406,9 @@ Vocara, S Sonora, P Prospera, Vt Ventura; what the house already covers):
 
 ## Done
 
+- **2026-11-10 — Batch (4), from the other projects:** the faint row (13ade70, Manhwara
+  5a4eaf0), rows moved by a handle (1c0e516), the pick menu (98e8909); decided in
+  `INTERFACE.md`, reasoned in the commits, each project's share under *What … moves at H2*.
 - **2026-11-06 — Private repositories, trimmed documents, where knowledge lives:** rule 4 and
   the pre-commit hook on private repositories, STATUS to a budget, auto memory off, rule 15 and
   the start-of-session check, all carried into all nine, with the debug key.
