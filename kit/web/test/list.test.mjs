@@ -26,6 +26,8 @@ let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
 const q = s => JSON.stringify(s);
 const settle = () => wait(200);
+/** Waits until an expression in the page holds (a few seconds at most); whether it came to. */
+const until = async (expr, ms = 4000) => { for (let t = 0; t < ms; t += 100) { if (await p.js(expr)) return true; await wait(100); } return false; };
 const CTRL = 2, SHIFT = 8;
 const picked = () => p.js(`document.getElementById('lib').value`);
 const said = () => p.js(`document.getElementById('list-said').textContent`);
@@ -468,9 +470,17 @@ const newKeys = await groupKeys('up-new'), seenKeys = await groupKeys('up-seen')
 await p.js(`document.getElementById('updates').scrollIntoView({ block: 'center' })`); await settle();
 const headX = (await rect(allBox(1))).l, rowX = (await rect(upRowBox(newKeys[0]))).l, seenHeadX = (await rect(allBox(2))).l;
 ok(Math.abs(headX - rowX) < 0.5 && Math.abs(seenHeadX - rowX) < 0.5, `groups: each heading's tick box in the rows' box column (${headX}, ${seenHeadX}, rows ${rowX})`);
-await p.click(allBox(1)); await settle();
-ok(JSON.stringify(await ups()) === JSON.stringify(newKeys) && await boxState(allBox(1)) === 'true' && await boxState(allBox(2)) === 'false' && await visible('#bar-updates'),
-    `groups: a group's pick-all picks its rows alone (${newKeys.length} of ${newKeys.length + seenKeys.length}), the bar comes`);
+// Waited for, not read a fixed time after: the bar fades in from opacity 0, which a busy machine
+// can still be at 200 ms on (once in 60 runs, 2026-11-10).
+await p.click(allBox(1));
+const groupPicked = { value: `JSON.stringify(document.getElementById('updates').value) === ${q(JSON.stringify(newKeys))}`,
+    own: `document.querySelector(${q(allBox(1))}).getAttribute('aria-checked') === 'true'`,
+    other: `document.querySelector(${q(allBox(2))}).getAttribute('aria-checked') === 'false'`,
+    bar: `(() => { const e = document.getElementById('bar-updates'); return e.checkVisibility() && getComputedStyle(e).opacity !== '0'; })()` };
+await until(Object.values(groupPicked).join(' && '));
+const groupUps = await ups(), groupBar = await p.js(groupPicked.bar);
+ok(await p.js(groupPicked.value) && await p.js(groupPicked.own) && await p.js(groupPicked.other) && groupBar,
+    `groups: a group's pick-all picks its rows alone (${newKeys.length} of ${newKeys.length + seenKeys.length}), the bar comes (picked ${groupUps.length}, ${JSON.stringify(groupUps) === JSON.stringify(newKeys) ? 'its group\'s' : 'not its group\'s'}; boxes ${await boxState(allBox(1))}, ${await boxState(allBox(2))}; the bar ${groupBar ? 'shown' : 'not shown'})`);
 await p.click(upRowBox(seenKeys[1])); await settle();
 ok(await boxState(allBox(2)) === 'mixed' && await boxState(allBox(1)) === 'true', 'groups: one row picked in a group marks that group alone as partly picked');
 await p.click(allBox(1)); await settle();

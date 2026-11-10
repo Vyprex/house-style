@@ -57,17 +57,11 @@ control"; the set one may be far off on the side); a pick keeps the clicked cont
 pointer though lines come or go above it; the list's options were 28, not 29, and stand in
 `options.js` in the side's order (ids kept, links work); Options on the list's page 2798 → 3085
 (each line one line, the needs lines the rest). **The wheel's flake: gone since b574f60**
-(2026-11-10): the replay passed 20 of 20 alone, 40 of 40 four at once, 20 of 20 two at once beside
-`configurator` and `list-options` (every glide on its goal, none off an edge; at the end 704 px,
-twice 616, the turns after the top going to the page). The 419–420 rest was seen before b574f60;
-no failure since was written down. **Two other checks fail on timing under load**, each once in
-those runs, each reading an animation a fixed time after the act (`LESSONS.md`, 2026-11-08):
-`list`'s *groups: a group's pick-all picks its rows alone* (1 in 60; `settle()`, 200 ms, then four
-things at once, the message not saying which: likely the bar, fading in from `@starting-style`
-opacity 0) and `list-options`' *faint: hover as any row* (1 in 10; 250 ms, the first read still
-transparent, the row's background a `--motion-quick` transition). **Exact next step:** each made to
-wait for what it reads (`until`, `suite.mjs`) and say each part, each seen to fail on its fault
-(*faint row loses hover* is one). Not run since 4b: `tests/tooling.sh`.
+(2026-11-10): 80 of 80, alone and under load (41cca45). Two other checks, failing on timing under
+load (`list`'s groups pick-all, `list-options`' faint hover), now wait for what they read, each
+seen to fail (303 faults); not measured under load again: the next whole `faults.mjs` run shows
+it. **Exact next step:** the rest of *Left of the configurator* (§ Next): `checks/align.mjs`
+over `kit.html` in a suite, then the other parts' recipes. Not run since 4b: `tests/tooling.sh`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -291,8 +285,8 @@ against the real one). Batch (1), the library, built.
 - **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
   hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (steady since b574f60: 80 of 80 on 2026-11-10,
-  alone and under load; *groups: a group's pick-all* and *faint: hover as any row* fail on
-  timing instead, § Now); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
+  alone and under load; *groups: a group's pick-all* and *faint: hover as any row*, which failed
+  on timing instead, now wait for what they read, § Now); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
   organization in general, sometimes the name of a option doesn't properly describe what it
   does, the compatibility of options in a element isn't shown well and things like that"*):
   gone through on the list's page (28 options; the side 4811 high, Options 2798 of it, the

@@ -5,7 +5,7 @@
 
 import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { p, ok, opened, onStage, resize, finish } from './suite.mjs';
+import { p, ok, opened, onStage, resize, finish, until } from './suite.mjs';
 import { expectedFit, wordsJs } from './order.mjs';
 
 // 1. From Manhwara's library rebuilt from the kit (2026-11-06).
@@ -626,9 +626,13 @@ for (const name of ['off', 'held', 'away']) {
 // Full ink set on a cell of its own fades with the row.
 const inkFaded = await p.js(`(() => { ${rowOf} const f = off.querySelector('.hk-figures'); f.classList.add('hk-ink'); const c = getComputedStyle(f).color; f.classList.remove('hk-ink'); return c; })()`);
 ok(inkFaded === faintInk, `faint: full ink set on a cell fades with its row (${inkFaded}, ${faintInk})`);
-// Under the pointer as any row.
+// Under the pointer as any row. Read once the row is hovered and its background done changing, not
+// a fixed time after: the background eases in, and a busy machine read it still clear at 250 ms
+// (once in 10 runs, 2026-11-10).
 const hoverOf = async which => { const at = JSON.parse(await p.js(`JSON.stringify((() => { ${rowOf} const r = ${which}.getBoundingClientRect(); ${which}.scrollIntoView({ block: 'center' }); const b = ${which}.getBoundingClientRect(); return [b.left + b.width * 0.55, b.top + b.height / 2]; })())`));
-    await p.mouse('mouseMoved', at[0], at[1], 'none'); await wait(250); return p.js(`(() => { ${rowOf} return getComputedStyle(${which}).backgroundColor; })()`); };
+    await p.mouse('mouseMoved', at[0], at[1], 'none');
+    await until(`(() => { ${rowOf} getComputedStyle(${which}).backgroundColor; return ${which}.matches(':hover') && !${which}.getAnimations().length; })()`);
+    return p.js(`(() => { ${rowOf} return getComputedStyle(${which}).backgroundColor; })()`); };
 const hoverOn = await hoverOf('on'), hoverOff = await hoverOf('off'), hoverAway = await hoverOf('away');
 ok(hoverOn !== 'rgba(0, 0, 0, 0)' && hoverOff === hoverOn && hoverAway === hoverOn, `faint: hover as any row (${hoverOn}, ${hoverOff}, ${hoverAway})`);
 // The switch fades its row with no app code, and back.
