@@ -52,7 +52,9 @@ to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agree
 round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs every whole run;
 `align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** measure the wheel's flake before
 fixing it: run `list.test.mjs` until *wheel: the owner's recorded turns, replayed* fails a few
-times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`.
+times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`. Added to
+*Left of the configurator* (2026-11-10): the Options on the right made clearer (names, which
+options go together, the order).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -276,7 +278,11 @@ against the real one). Batch (1), the library, built.
 - **Left of the configurator:** `checks/align.mjs` over `kit.html` itself in a suite (0 off by
   hand on #list, #pills, #place-picker); recipes for the other built parts; `list`'s *wheel: the
   owner's recorded turns, replayed* made steady (it failed now and then on timing, one rest at
-  419 or 420).
+  419 or 420); the Options on the right made clearer, on the owner's word (2026-11-10: *"the
+  organization in general, sometimes the name of a option doesn't properly describe what it
+  does, the compatibility of options in a element isn't shown well and things like that"*):
+  gone through part by part with the kit's server up, what is unclear listed, one plan to the
+  owner before any change.
 
 **Rounds 4–9:**
 4. **The smaller parts' options and the missing parts** (`INTERFACE.md`, *What each part may
