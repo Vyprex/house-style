@@ -61,9 +61,10 @@ pointer though lines come or go above it; the list's options were 28, not 29, an
 `options.js` in the side's order (ids kept, links work); Options on the list's page 2798 → 3085
 (each line one line, the needs lines the rest). **Timing:** the wheel steady since b574f60;
 the two checks made to wait for what they read held in the whole run at 4 at once.
-**Exact next step:** round 4 (§ Next): propose its plan to the owner before building — its
-batches and their order, by Manhwara screen as round 3 did (the Sync questions page tests the
-answer lines, chips with pictures and the number field), each part's recipe with its options.
+**Round 4's plan: agreed** (2026-11-10, § Next, round 4). **Exact next step:** in
+`options.js`, the six options left until a project wants them marked so (a waiting state in
+place of their round, the configurator saying it; the catalogue checks kept passing, a planted
+fault seen), then batch (0), the icons.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -348,6 +349,40 @@ against the real one). Batch (1), the library, built.
    fixed length with words after it, set left, once a second project wants it. Each part given
    options here gets its recipe then (place picker, chips, field, slider, answer lines, button,
    icon button, setting row, menu, dialog), written once.
+   **The plan, agreed (2026-11-10, the owner trusting it; read from Manhwara's source and the
+   other projects').** Each batch as round 3's: concept measured in the running app and shown,
+   built, each fault seen caught, the screen rebuilt on `house-kit`, a review in `reviews/`; a
+   part's recipe in the batch that first gives it options.
+   - **(0) Icons:** every meaning above, each a Lucide name, at the kit's Lucide version.
+   - **(1) The rebuilt screens finished — library, search, Downloads:** the small button; the
+     selection bar's action opening a menu upward or turning into a field (`Library.tsx` *Set
+     status*, the rating); the number field (`kit/score.tsx`'s box: ↑ ↓ by ½, 1–10; `kit.html`'s
+     *stepped by keys alone*); the status picker (`kit/status.tsx`: a coloured pill opening the
+     statuses, *Remove from library* under them; rows, cards, search results), the continue
+     button with its bar (`.continue` in `kit.css`), the rating box — each sorted at the concept
+     into a kit part as it is, a new option, or Manhwara's own; the message with Undo
+     (`App.tsx`'s toast); the sync mark on a cover; Downloads' state line beside its heading,
+     the warning badge, the icon at a grey line's size, *Log in* in running text (`.dl-foot`);
+     the pill search field's grey focus. Recipes: button, icon button, menu, field.
+   - **(2) Sync questions** (`sync/answers.tsx`, `SyncPage.tsx`, `proto/SyncSwitcher.tsx` for its
+     states): answer lines' detail, danger, own answer typed, grid of pictures; chips with a
+     picture and a tick; the number field in a sentence; the notice bar. Recipes: answer lines,
+     chips, notice bar.
+   - **(3) The reader and its panel** (`reader/SettingsPanel.tsx`, `KeyEditor.tsx`): the stacked
+     setting row (Manhwara's `Setting`) and the place picker; the slider's value as a word
+     (*The end*, the cache's sizes in Settings) and its mark at the default; the stepper (the
+     chapter switcher ‹ *Chapter 12* ⌄ ›, its middle opening a list with a search); the key
+     editor in a dialog with a title and ×, 560. Recipes: setting row, place picker, slider,
+     stepper, dialog.
+   - **(4) From the other projects,** measured where they run, no rebuild: the several-lines and
+     code fields (Novara, `novara/web`), the slider's words at its ends and presets (Vocara,
+     `concept/looks.html`, `app.js`), the theme picker (Manhwara's Settings `ThemeCard`; its
+     screen in round 6).
+   - **Left until a project wants them (the owner's word, 2026-11-10, as the chips' count in
+     round 3):** no web project shows them, so nothing to measure — chips with a count, chips
+     with a swatch, the reset for a group, the busy icon button, the tile (Sonora, Ventura: round
+     8), the head row's toolbar (still marked round 3 in `options.js`, never built). They stay
+     greyed in the catalogue, waiting for their project.
 5. **The rail and navigation:** the narrow rail, Back / Forward and a reload keeping each place's
    scroll (Manhwara's `places.ts`), the global search, the bell. The bell's list (read from
    Manhwara's `web/src/kit/shell.tsx`, not measured) needs beyond today's kit: the bell with its
