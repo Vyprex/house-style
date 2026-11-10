@@ -48,9 +48,11 @@ until it's alright enough and then continue"*): no more time unless a light them
 
 **Batch (4): done** (§ Done). **For the owner, seen on Downloads:** a faint title at 60 % comes
 to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
-600 keeps it the title. **Exact next step: the owner's choice** of round 4 (the smaller parts'
-options and the missing parts, § Next) or *Left of the configurator* (§ Next, round 3's end).
-Not run since 4b: `tests/tooling.sh`.
+600 keeps it the title. **Next: *Left of the configurator*** (§ Next, round 3's end), then
+round 4 (recommended and taken, 2026-11-10: a check that fails on timing costs every whole run;
+`align.mjs`'s 63 on `#scrollbar` unread). **Exact next step:** measure the wheel's flake before
+fixing it: run `list.test.mjs` until *wheel: the owner's recorded turns, replayed* fails a few
+times, see which rest (419 or 420) and why. Not run since 4b: `tests/tooling.sh`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
