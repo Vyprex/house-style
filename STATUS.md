@@ -49,13 +49,13 @@ configurator's *Turned off* line, two lines of words, is beyond `checks/align.mj
 one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
-no fault goes. Step 1 is done (b5e3e22). **Step 2 begun:** `list-options` waits for its page to
-rest (3127a90, its message the method and figures), 39 s to 23, its 118 faults caught, the waits
-in `kit/web/test/waits.mjs`; repeats come with step 4. **Exact next step:**
-2. `layers` (31 of 37 s slept), `list` (54 of 65), then the rest, as 3127a90 did: `waits(p)` and
-   *no wait ran out* in a suite with its own Chrome; every wait `settled()`, `eased()` where the
-   run then fails and after a layer opens, a timer's by name (77aba1a, also on `layers`' `back()`);
-   `bash tools/suite-faults.sh <suite>` in the background. A wait pacing input as a person's stays.
+no fault goes. Step 1 done (b5e3e22). **Step 2:** `list-options` (3127a90, the method; 39 s to 23)
+and `layers` (91c7c50; 37 s to 11) wait for their page to rest (`kit/web/test/waits.mjs`). **Owed,
+on the owner's word only** (layers' fault run was stopped for memory): the 7 faults 91c7c50 names;
+`suite-faults.sh list-options --at-once 2` (`waits.mjs` changed); `tooling.sh`. **Exact next step:**
+2. `list` (54 of 65 s slept), then the rest, as 91c7c50: `waits(p)` before the page loads, *no wait
+   ran out* last; `settled()` everywhere, `eased()` where an eased value or the place of a layer
+   just opened is read, a timer's by name; its faults after. A wait pacing input as a person stays.
 3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
    PowerShell kept open says what is left (a new one each fault now, 0.6 s). Seen: 21 processes
    left by *a wait nothing reads runs out*; a configurator fault run 110 to 173 s, 44 clean.
