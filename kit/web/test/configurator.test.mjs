@@ -6,10 +6,9 @@
 // every part's page of kit.html itself passes the alignment check.
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
-import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-import { p, ok, until, resize, opened, onStage, finish } from './suite.mjs';
+import { p, ok, until, settled, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
@@ -24,7 +23,7 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
 
 async function stage(part, picked, { width = 1400, act } = {}) {
     await onStage(String(new URLSearchParams(picked)), width, part);
-    if (act) { await p.js(act); await wait(150); }
+    if (act) { await p.js(act); await settled(); }
     return p.js(seen);
 }
 
@@ -97,9 +96,12 @@ ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').
 
 // 5. The top bar and the frame around a stage.
 const inStage = expr => p.js(`(() => { const d = document.querySelector('.kc-stage iframe').contentDocument; return ${expr}; })()`);
+// The stage is a document of its own, with its own transitions: after an act in it, what a check
+// reads of a place that eases (the moving box, a panel just opened) is where it ends.
+const stageEased = async () => { await p.drawn(); await until(`document.querySelector('.kc-stage iframe').contentDocument.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity)`); };
 await opened('#themes');
 ok(await p.js(`document.querySelector('[data-menu="kc-theme"] svg.hk-icon')?.childElementCount > 0`), 'top bar: the theme\'s button shows the opens-here sign');
-await p.click('[data-menu="kc-theme"]'); await wait(300);
+await p.click('[data-menu="kc-theme"]'); await settled();
 await p.js(`document.querySelector('#kc-theme [data-value]:nth-of-type(3)').click()`);
 ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-theme[aria-checked="true"] b')?.textContent === 'Deep Purple'`),
     'top bar: a theme chosen there is the one chosen on the Themes stage');
@@ -115,7 +117,7 @@ await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`)
 const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot'), d.getElementById('motion-levels')].map(e => e.getBoundingClientRect()))`));
 ok(Math.abs((track[0].top + track[0].bottom) - (track[1].top + track[1].bottom)) < 1 && track[0].top >= track[2].bottom,
     `motion stage: the moving box in the middle of its track, the track under the pills (${track.map(r => Math.round(r.top) + '–' + Math.round(r.bottom)).join(', ')})`);
-await inStage(`d.getElementById('motion-track').click()`); await wait(1200);
+await inStage(`d.getElementById('motion-track').click()`); await stageEased();
 const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot')].map(e => e.getBoundingClientRect()))`));
 ok(moved[0].width > 200 && moved[1].left > moved[0].left + moved[0].width / 2 && moved[1].right <= moved[0].right,
     `motion stage: the box moves to the track's far end, inside it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
@@ -123,7 +125,7 @@ await opened('#chips');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
 ok(card[0] > card[1] - 40, `chips stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
-await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await wait(400);
+await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
 ok(room.frame >= 560 && room.bottom <= room.frame, `panel stage: tall enough for the panel it opens, which stands whole inside it (${JSON.stringify(room)})`);
 await opened('#list');
@@ -131,7 +133,7 @@ await opened('#list');
 // one gap under the top bar and end inside the window.
 const held = [];
 for (const y of [0, 150, 99999]) {
-    await p.js(`scrollTo(0, ${y})`); await wait(200);
+    await p.js(`scrollTo(0, ${y})`); await settled();
     held.push(JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side');
         return { y: scrollY, top: Math.round(b.top - document.querySelector('.kc-top').offsetHeight), bottom: Math.round(innerHeight - b.bottom), own: s.scrollHeight > s.clientHeight }; })())`)));
 }
@@ -206,7 +208,7 @@ for (const query of ['', 'look=apart&count=on&swatch=on', 'widths=own&count=on']
     await onStage(query, 1400, 'pills');
     const places = `JSON.stringify([...document.querySelectorAll('#stage hk-segmented > button')].map(b => { const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(n => Math.round(n * 10)); }))`;
     const was = await p.js(places);
-    await p.click('#stage [data-value="planning"]'); await wait(200);
+    await p.click('#stage [data-value="planning"]'); await settled();
     const now = await p.js(places);
     const told = await p.js(`[document.querySelector('#stage [data-value="planning"]').getAttribute('aria-checked'), document.getElementById('said').textContent].join(' · ')`);
     ok(was === now && told === 'true · The row said change: planning', `pills ${query || 'at the defaults'}: Plan to read chosen, no pill moves, the change said (${told})`);
@@ -217,7 +219,7 @@ await onStage('shape=pill', 1400, 'search');
 await p.click('#stage input');
 for (const k of 'moon') await p.key(k);
 const typed = await p.js(`document.getElementById('said').textContent`);
-await p.click('#stage .hk-search-clear'); await wait(150);
+await p.click('#stage .hk-search-clear'); await settled();
 const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#stage input').value, said: document.getElementById('said').textContent, focused: document.activeElement === document.querySelector('#stage input') })`);
 ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
     `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
@@ -242,7 +244,9 @@ const target = await p.js(`(() => { const nav = document.getElementById('kc-nav'
     return [...nav.querySelectorAll('a')].find(a => a.getBoundingClientRect().top > middle).getAttribute('href'); })()`);
 const under = `Math.round(document.querySelector('#kc-nav a[href="${target}"]').getBoundingClientRect().top)`;
 const was = await p.js(under);
-await p.click(`#kc-nav a[href="${target}"]`); await wait(500);
+// The link's page is whole once the page says so of that part, not of the one before; then drawn.
+await p.click(`#kc-nav a[href="${target}"]`);
+await until(`document.documentElement.dataset.ready === 'true' && document.querySelector('#kc-nav a[aria-current]')?.getAttribute('href') === '${target}'`); await settled();
 ok(await p.js(under) === was, `frame: a link clicked in the navigation, ${target}, stays where it was (${was} → ${await p.js(under)})`);
 await resize(1400);
 await opened('#list?w=500');
@@ -288,7 +292,7 @@ ok(clean.said === 'Nothing changed' && clean.reset === 'true' && two.said === '2
     && await p.js(`document.activeElement?.id === 'kc-reset-all'`),
     `side: the changed line counts what is off its default; Reset all, greyed with none, puts each back, the width kept and the focus on it (${JSON.stringify([clean.said, two.said, reset])})`);
 await p.js(`navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }`);
-await p.click('#kc-copy-link'); await wait(150);
+await p.click('#kc-copy-link'); await settled();
 ok(await p.js(`window.copied === location.href && /#list\\?w=500$/.test(window.copied) && document.getElementById('kc-link-copied').textContent === 'Copied'`),
     `side: Copy link copies the address, which holds the state (${await p.js(`String(window.copied)`)})`);
 

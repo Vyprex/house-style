@@ -405,6 +405,9 @@ const faults = [
     // The controls suite's waits: a pill's ground read while it eases, and a wait of its own, its answer read by nothing, running out.
     { name: 'an eased ground read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'controls', check: 'pills: the chosen one grey' },
     { name: 'a wait of the controls suite runs out', file: inTests('controls'), text: "await p.mouse('mouseMoved', 5, 5, 'none'); await eased();", with: "await p.mouse('mouseMoved', 5, 5, 'none'); await until('false', 200);", suite: 'controls', check: 'no wait ran out' },
+    // The configurator suite's wait for its stage's own transitions: the moving box read on its way. A wait
+    // of its own running out is "a page with no stage never whole", above.
+    { name: 'a place eased on the stage read at rest alone', file: inTests('configurator'), text: 'const stageEased = async () => { await p.drawn(); await until(`document', with: 'const stageEased = async () => { await p.drawn(); await until(`true || document', suite: 'configurator', check: 'motion stage: the box moves' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
