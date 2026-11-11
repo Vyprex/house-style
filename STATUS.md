@@ -6,9 +6,6 @@
 where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
 `C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
 
-`context-faults.sh` takes 30 minutes, each fault rerunning all of `tooling.sh`: let it run the
-context section alone.
-
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
 and the check was only ever run on the newer device. What fails is set up as `README.md`, *A new
@@ -47,24 +44,30 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
 until it's alright enough and then continue"*): no more time unless a light theme ships.
 
-**Batch (4): done** (§ Done). **For the owner, seen on Downloads:** a faint title at 60 % comes
-to about `#999`, a little dimmer than the `#a8a8a8` grey line under it, as agreed; its weight
-600 keeps it the title. ***Left of the configurator*: done** (§ Next). `checks/align.mjs` now
-over every page of `kit.html` in `configurator` (4ed8c6b): its 470 off were the check's own
-misreading (code in a `<pre>`, a wrapping row of chips, a piece on the middle by chance), not
-fixed in the page; the *Turned off* line, two lines of words, is beyond the check (it judges
-one-line things), so it is not audited. The other parts' recipes go with their options in
-round 4 (the owner's word, 2026-11-10). **The Options plan: built**, its faults each caught. **For the owner, judged so:** after a need's
-**Set** the focus goes back to the greyed option, where the owner was (the plan said "that
-control"; the set one may be far off on the side); a pick keeps the clicked control under the
-pointer though lines come or go above it; the list's options were 28, not 29, and stand in
-`options.js` in the side's order (ids kept, links work); Options on the list's page 2798 → 3085
-(each line one line, the needs lines the rest). **Timing:** the wheel steady since b574f60;
-the two checks made to wait for what they read held in the whole run at 4 at once.
-**Round 4's plan: agreed** (2026-11-10, § Next, round 4). **Exact next step:** in
-`options.js`, the six options left until a project wants them marked so (a waiting state in
-place of their round, the configurator saying it; the catalogue checks kept passing, a planted
-fault seen), then batch (0), the icons.
+**The Options plan: built** (8b0bd41, what was judged on the way in its message). The
+configurator's *Turned off* line, two lines of words, is beyond `checks/align.mjs` (it judges
+one-line things): not audited.
+
+**Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** Of 42 h of
+sessions on the newer device (`node tools/session-time.mjs 2026-11-06 2026-11-10`) fault runs
+took 9.8 h (5.5 h of it a session idle until a background run reported), suites and checks
+5.2 h, the model 10.6 h, the owner 12.7 h. The suites sleep 89 % of their length (`bash
+tools/suite-sleep.sh`: all nine 442 s, 395 s of it in 2,057 fixed waits; `configurator` 207 of
+225 s). Every check, every fault and what makes an option done stay. Expected, not measured:
+a fault run 5 to 8 times faster, the 304 in 12 to 25 minutes. **Exact next step, in order:**
+1. Give `tools/suite-sleep.sh`'s patched `wait` the caller's line and sum the sleeping by it.
+2. The shared helpers holding most of it wait for what they read (`suite.mjs`'s `opened` and
+   `onStage`, the settles); a wait pacing input as a person's, or an animation's time, stays.
+3. Prove it: each suite 20 times alone and 20 at 4 at once, none failing; then every fault
+   caught, the whole run once in the background.
+4. `faults.mjs` ends a run once its named check has failed (*caught*); the other endings as now.
+5. A whole fault run is a session's last act, its result in a file the next session reads at
+   its start: no session waits on one.
+6. One command running every suite, 4 at once.
+7. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
+8. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
+   project wants them marked so (a waiting state in place of their round, the configurator
+   saying it; the catalogue checks kept passing, a planted fault seen), then batch (0), the icons.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

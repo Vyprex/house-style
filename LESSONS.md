@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-11 — Slow work is timed before its cause is named, and the timing itself is checked.**
+  The owner found the kit's progress slow. The first reading of the transcripts blamed short
+  sessions and the owner's many messages, and proposed longer sessions at more tokens. It had
+  counted a background run's report as a message of the owner's (both arrive as user messages),
+  so 5.5 hours of sessions sitting idle on fault runs stood as the owner's time. The owner said
+  it felt like the checks and faults. Counted apart (`tools/session-time.mjs`), checks and
+  faults were 15 of 42 hours, more than the model's own 10.6. Timing the suites
+  (`tools/suite-sleep.sh`) then found 89 % of their length in fixed waits. So a complaint about
+  speed gets every stretch of the time put in one bucket, the buckets summing to the whole, and
+  the owner's own sense of where it goes is a reading to test first. And a wait written as a
+  time is paid on every run and every planted fault after it.
+
 - **2026-11-10 — A plan is checked against the source before it goes to the owner.** Round 4's
   first proposal was built from STATUS's list and `options.js` alone. It put the status picker on
   one screen (it stands on three), missed Manhwara's chapter stepper and Downloads' state line,
