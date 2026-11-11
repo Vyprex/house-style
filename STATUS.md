@@ -49,13 +49,13 @@ configurator's *Turned off* line, two lines of words, is beyond `checks/align.mj
 one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
-no fault goes. **Step 1 is done** (b5e3e22, its message holds the figures): the suites wait for
-a page to say it is whole, 446 s to 211; a wait that runs out fails its suite as *no wait ran
-out*. Not yet proved: each suite run once since, 5 of the 306 faults; step 4 is the proof.
-**Exact next step:**
-2. The single waits, by suite: `list-options` (24 of 39 s slept), `layers` (31 of 37, its own
-   `settle` of 200 ms), `list` (54 of 65), then the rest; a wait pacing input as a person's
-   stays. Read and measured 2026-11-11, no suite changed; the shape meant: 77aba1a's message.
+no fault goes. Step 1 is done (b5e3e22). **Step 2 begun:** `list-options` waits for its page to
+rest (3127a90, its message the method and figures), 39 s to 23, its 118 faults caught, the waits
+in `kit/web/test/waits.mjs`; repeats come with step 4. **Exact next step:**
+2. `layers` (31 of 37 s slept), `list` (54 of 65), then the rest, as 3127a90 did: `waits(p)` and
+   *no wait ran out* in a suite with its own Chrome; every wait `settled()`, `eased()` where the
+   run then fails and after a layer opens, a timer's by name (77aba1a, also on `layers`' `back()`);
+   `bash tools/suite-faults.sh <suite>` in the background. A wait pacing input as a person's stays.
 3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
    PowerShell kept open says what is left (a new one each fault now, 0.6 s). Seen: 21 processes
    left by *a wait nothing reads runs out*; a configurator fault run 110 to 173 s, 44 clean.
@@ -136,7 +136,7 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
 under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
 at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`), a change to how a suite waits or reads every fault of that suite (`bash tools/suite-faults.sh <suite>`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.
