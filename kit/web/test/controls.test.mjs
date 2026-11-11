@@ -3,11 +3,14 @@
 // Usage: node kit/web/test/controls.test.mjs. Exit status 1 when any check fails.
 
 import { serveKit } from './server.mjs';
-import { launch, wait } from '../../../checks/browser.mjs';
+import { launch } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
+import { waits } from './waits.mjs';
 
 const { server, port } = await serveKit();
 const p = await launch();
+// Made before the page loads, so the page counts its Backs (waits.mjs).
+const { until, settled, eased, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 
@@ -20,15 +23,17 @@ const said = () => p.js(`document.getElementById('said').textContent`);
 const attr = (sel, a) => p.js(`document.querySelector(${JSON.stringify(sel)}).getAttribute(${JSON.stringify(a)})`);
 const resetShown = sel => p.js(`!document.querySelector(${JSON.stringify(sel)}).classList.contains('away')`);
 const type = async text => { for (const k of text) await p.key(k); };
+// The tooltip comes on its own timer (500 ms under the pointer): waited for by what it describes.
+const tipOver = sel => until(`document.querySelector(${JSON.stringify(sel)}).getAttribute('aria-describedby') === document.querySelector('.hk-tooltip.shown')?.id`);
 
 // 3. Pills
 const seg = '#s-day';
 const segBox = await box(seg);
 ok(!await resetShown('hk-reset[for="s-day"] button'), 'pills: no reset arrow at the default');
-await p.click(seg + ' [data-value="day"]'); await wait(150);
+await p.click(seg + ' [data-value="day"]'); await settled();
 ok(await attr(seg + ' [data-value="day"]', 'aria-checked') === 'true' && (await said()).includes('"day"'), 'pills: a click chooses and says change');
 ok(await resetShown('hk-reset[for="s-day"] button'), 'pills: the reset arrow shows off the default');
-await p.key('ArrowRight'); await wait(100);
+await p.key('ArrowRight'); await settled();
 ok(await attr(seg, 'value') === 'night', 'pills: an arrow key moves the choice');
 ok(await box(seg) === segBox, 'pills: nothing moves on a pick or with the arrow shown');
 const widths = await p.js(`[...document.querySelectorAll('${seg} button')].map(b => Math.round(b.getBoundingClientRect().width))`);
@@ -37,9 +42,9 @@ ok(new Set(widths).size === 1, 'pills: every pill one width');
 const squeezed = await p.js(`[...document.querySelectorAll('#controls hk-segmented:not(.hk-apart)')].flatMap(s => [...s.querySelectorAll('button')]
     .filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent.trim()))`);
 ok(squeezed.length === 0, `pills: every pill as wide as its words, however narrow its place (${squeezed.join(', ') || 'none squeezed'})`);
-await p.click('hk-reset[for="s-day"] button'); await wait(150);
+await p.click('hk-reset[for="s-day"] button'); await settled();
 ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
-await wait(400);
+await eased();
 const chosenLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector('${seg} [aria-checked="true"]'));
     const s = document.createElement('span'); s.style.color = 'var(--text)'; s.style.backgroundColor = 'var(--surface-variant)'; document.body.append(s);
     const v = getComputedStyle(s), r = { grey: c.backgroundColor === v.backgroundColor, ink: c.color === v.color }; s.remove(); return r; })()`);
@@ -50,7 +55,7 @@ ok(new Set(ownWidths).size > 1, `pills: with hk-own-widths, each its own word's 
 // 4. Cycle
 const cyc = '#s-key';
 const cBox = await box(cyc + ' button');
-await p.click(cyc + ' button'); await wait(150);
+await p.click(cyc + ' button'); await settled();
 ok(await attr(cyc, 'value') === 'Toggle' && (await said()).includes('Toggle'), 'cycle: a press switches the mode');
 ok(await box(cyc + ' button') === cBox, 'cycle: as wide, and in one place, in each mode');
 ok(await resetShown('hk-reset[for="s-key"] button'), 'cycle: the reset arrow shows off the default');
@@ -58,16 +63,16 @@ ok(await p.js(`document.querySelectorAll('.kp-control')[3].querySelectorAll('hk-
 
 // 2. Switch
 ok(await resetShown('hk-reset[for="s-caught"] button'), 'switch: on, off its default, shows the arrow');
-await p.click('#s-caught button'); await wait(150);
+await p.click('#s-caught button'); await settled();
 ok(await attr('#s-caught button', 'aria-checked') === 'false' && (await said()).includes('false'), 'switch: a press turns it off and says so');
 ok(!await resetShown('hk-reset[for="s-caught"] button'), 'switch: at its default the arrow goes');
 
 // 5. Chips
 const chipBox = await box('#s-notify');
-await p.click('#s-notify [data-value="paused"]'); await wait(150);
+await p.click('#s-notify [data-value="paused"]'); await settled();
 ok((await said()).includes('["reading","paused","completed"]'), 'chips: values in the order shown');
 ok(await box('#s-notify') === chipBox, 'chips: nothing moves on a pick');
-await p.click('hk-reset[for="s-notify"] button'); await wait(150);
+await p.click('hk-reset[for="s-notify"] button'); await settled();
 ok(JSON.stringify(await p.js(`document.querySelector('#s-notify').value`)) === '["reading"]', 'chips: the arrow puts the default set back');
 
 // 10. Slider
@@ -75,14 +80,14 @@ const sl = '#controls hk-slider';
 const slBox = await box(sl);
 ok(await resetShown(sl + ' hk-reset button'), 'slider: the arrow shows while the value differs');
 ok(await attr(sl + ' hk-reset button', 'aria-label') === 'Reset to 100%', 'slider: the arrow names the default as the slider writes it');
-await p.click(sl + ' hk-reset button'); await wait(150);
+await p.click(sl + ' hk-reset button'); await settled();
 ok(await attr(sl, 'value') === '100' && !await resetShown(sl + ' hk-reset button'), 'slider: the arrow sets the default and goes');
 ok(await box(sl) === slBox, 'slider: its place is kept with the arrow away');
-await p.click(sl + ' .hk-slider-value'); await wait(100); await type('137'); await p.key('Enter'); await wait(150);
+await p.click(sl + ' .hk-slider-value'); await settled(); await type('137'); await p.key('Enter'); await settled();
 ok(await attr(sl, 'value') === '137', 'slider: a typed value is not snapped (137)');
-await p.click(sl + ' .hk-slider-value'); await wait(100); await type('900'); await p.key('Enter'); await wait(150);
+await p.click(sl + ' .hk-slider-value'); await settled(); await type('900'); await p.key('Enter'); await settled();
 ok(await attr(sl, 'value') === '200', 'slider: a typed value is clamped (900 to 200)');
-await p.click(sl + ' .hk-slider-value'); await wait(100); await type('60'); await p.key('Escape'); await wait(150);
+await p.click(sl + ' .hk-slider-value'); await settled(); await type('60'); await p.key('Escape'); await settled();
 ok(await attr(sl, 'value') === '200' && await p.js(`document.querySelector('${sl} .hk-slider-value').value`) === '200%', 'slider: Esc keeps the old value');
 
 // 12. Field
@@ -90,46 +95,46 @@ const fd = '#folder-field';
 const fBox = await box(fd);
 ok(await attr(fd + ' [data-confirm]', 'aria-disabled') === null, 'field: a right value leaves Rename on');
 ok(await resetShown(fd + ' hk-reset button'), 'field: off its default it shows the arrow');
-await p.click(fd + ' input'); await wait(50);
-await p.js(`document.querySelector('${fd} input').select()`); await p.key('Backspace'); await wait(100);
+await p.click(fd + ' input'); await settled();
+await p.js(`document.querySelector('${fd} input').select()`); await p.key('Backspace'); await settled();
 ok(await p.js(`document.querySelector('${fd} .hk-field-error').textContent`) === 'A preset needs a name' && await attr(fd + ' [data-confirm]', 'aria-disabled') === 'true', 'field: an empty name says why and greys Rename');
 ok(await box(fd) === fBox, 'field: the reason has its room kept');
-await p.key('Enter'); await wait(100);
+await p.key('Enter'); await settled();
 ok(!(await said()).includes('confirm'), 'field: Enter on a wrong value confirms nothing');
-await p.click(fd + ' [data-confirm]'); await wait(100);
+await p.click(fd + ' [data-confirm]'); await settled();
 ok(!(await said()).includes('confirm'), 'field: the greyed button does nothing');
-await p.click(fd + ' input'); await wait(50); await type('Ocean'); await p.key('Enter'); await wait(100);
+await p.click(fd + ' input'); await settled(); await type('Ocean'); await p.key('Enter'); await settled();
 ok((await said()).includes('confirm: "Ocean"'), 'field: Enter on a right value confirms');
-await p.click(fd + ' hk-reset button'); await wait(100);
+await p.click(fd + ' hk-reset button'); await settled();
 ok(await p.js(`document.querySelector('${fd} input').value`) === 'Midnight Blue' && (await said()).includes('confirm: "Midnight Blue"'), 'field: the arrow puts the default back');
-await p.click(fd + ' input'); await wait(50); await p.key('Escape'); await wait(100);
+await p.click(fd + ' input'); await settled(); await p.key('Escape'); await settled();
 ok((await said()).includes('leave: "Midnight Blue"') && await p.js(`!document.activeElement.closest('hk-field')`), 'field: Esc says leave and leaves the field, its text kept');
 
 // Greyed actions and tooltips
-await p.click('#controls .hk-button[aria-disabled="true"]'); await wait(100);
+await p.click('#controls .hk-button[aria-disabled="true"]'); await settled();
 const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');
-await p.mouse('mouseMoved', editAt.x, editAt.y, 'none'); await wait(700);
+await p.mouse('mouseMoved', editAt.x, editAt.y, 'none'); await tipOver('#controls .hk-icon-button[aria-label="Edit"]');
 const tip = await p.js(`(() => { const t = document.querySelector('.hk-tooltip.shown'); if (!t) return null; return { text: t.textContent, below: t.getBoundingClientRect().top > ${editAt.y} }; })()`);
 ok(tip?.text === 'Edit' && tip.below, 'tooltip: an icon button names itself, below it');
 const greyAt = await p.centre('#controls .hk-button[aria-disabled="true"]');
-await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await wait(700);
+await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await tipOver('#controls .hk-button[aria-disabled="true"]');
 ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'Nothing is picked', 'tooltip: a greyed action says why');
 
 // Search
-await p.click('#controls .hk-search input'); await wait(300);
+await p.click('#controls .hk-search input'); await eased();
 const focusLook = await p.js(`(() => { const s = document.createElement('span'); s.style.color = 'var(--text-muted)'; document.body.append(s);
     const muted = getComputedStyle(s).color; s.remove();
     return [...document.querySelectorAll('#controls .hk-search input, #folder-field input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
 ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border, not the accent (${focusLook})`);
-await p.click('#controls .hk-search input'); await wait(50); await p.key('Escape'); await wait(100);
+await p.click('#controls .hk-search input'); await settled(); await p.key('Escape'); await settled();
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
-await p.click('#controls .hk-search-clear'); await wait(100);
+await p.click('#controls .hk-search-clear'); await settled();
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × on a field without focus empties it, the field still without focus');
-await p.click('#controls .hk-search input'); for (const k of 'solo') await p.key(k); await wait(50);
-await p.click('#controls .hk-search-clear'); await wait(100);
+await p.click('#controls .hk-search input'); for (const k of 'solo') await p.key(k); await settled();
+await p.click('#controls .hk-search-clear'); await settled();
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × on a field with focus empties it, the field still focused');
-await p.js(`(() => { const i = document.querySelector('#controls .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#controls .hk-search-clear').focus(); })()`); await wait(50);
-await p.key('Enter'); await wait(100);
+await p.js(`(() => { const i = document.querySelector('#controls .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#controls .hk-search-clear').focus(); })()`); await settled();
+await p.key('Enter'); await settled();
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
 const pillShape = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
 ok(pillShape.length === 2 && pillShape[0] === 12 && pillShape[1] > 20, `search: a field's shape, or a pill's (${pillShape})`);
@@ -139,18 +144,18 @@ ok(room.some(r => r === 'text 36px') && room.some(r => r === 'empty 12px'), `sea
 // A field's caption names it but takes no caret: only the field answers the pointer.
 await p.js(`document.activeElement.blur()`);
 const caption = await p.centre('#folder-field label');
-await p.clickAt(caption.x, caption.y); await wait(100);
+await p.clickAt(caption.x, caption.y); await settled();
 ok(await p.js(`!document.activeElement.closest('#folder-field') && document.querySelector('#folder-field input').getAttribute('aria-labelledby') === document.querySelector('#folder-field label').id`),
     'field: a click on its caption takes no caret; the caption still names the field');
 
 // Colour
 await p.centre('#s-accent .hk-color-square');
 const sq = await p.js(`(() => { const r = document.querySelector('#s-accent .hk-color-square').getBoundingClientRect(); return { x: r.x + r.width * 0.9, y: r.y + r.height * 0.1 }; })()`);
-await p.clickAt(sq.x, sq.y); await wait(150);
+await p.clickAt(sq.x, sq.y); await settled();
 const col = await attr('#s-accent', 'value');
 ok(/^#[0-9a-f]{6}$/.test(col) && col !== '#6e9be8' && (await said()).includes(col), 'colour: a press on the square picks a colour');
 ok(await resetShown('hk-reset[for="s-accent"] button'), 'colour: off its default it shows the arrow');
-await p.click('hk-reset[for="s-accent"] button'); await wait(150);
+await p.click('hk-reset[for="s-accent"] button'); await settled();
 ok(await attr('#s-accent', 'value') === '#6e9be8' && await p.js(`document.querySelector('#s-accent input').value`) === '#6e9be8', 'colour: the arrow brings the default back, hex and all');
 
 // A quiet button: Manhwara's Clear filters (Atsumaru's) — its × and words muted, in the regular
@@ -164,9 +169,9 @@ const quietLook = `(() => { const b = document.querySelector('.hk-button.quiet')
         weight: s.fontWeight, icon: icon ? [icon.localName, first, icon.getBoundingClientRect().width] : null,
         height: b.offsetHeight === b.parentElement.querySelector('.hk-button.primary').offsetHeight }; })()`;
 const quietAt = await p.centre('.hk-button.quiet');
-await p.mouse('mouseMoved', 5, 5, 'none'); await wait(300);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
 const calm = await p.js(quietLook);
-await p.mouse('mouseMoved', quietAt.x, quietAt.y, 'none'); await wait(300);
+await p.mouse('mouseMoved', quietAt.x, quietAt.y, 'none'); await eased();
 const hovered = await p.js(quietLook);
 await p.mouse('mouseMoved', 5, 5, 'none');
 ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.muted && calm.weight === '400' && calm.height
@@ -178,6 +183,7 @@ ok(hovered.line === 'none' && hovered.hoverGround && hovered.full, 'quiet button
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
 ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+ok(!late(), `no wait ran out${late()}`);
 
 await p.close();
 server.kill();

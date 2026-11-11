@@ -402,6 +402,9 @@ const faults = [
     // The reorder suite's waits: the handle's colour read while it eases, and its wait for a move said aloud running out.
     { name: 'an eased colour read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: ro, check: 'order: the handle in full under the pointer' },
     { name: 'a wait of the reorder suite runs out', file: inTests(ro), text: "const spoken = () => until(`!!document.querySelector('.hk-order-said')?.textContent`);", with: "const spoken = () => until('false', 200);", suite: ro, check: 'no wait ran out' },
+    // The controls suite's waits: a pill's ground read while it eases, and a wait of its own, its answer read by nothing, running out.
+    { name: 'an eased ground read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'controls', check: 'pills: the chosen one grey' },
+    { name: 'a wait of the controls suite runs out', file: inTests('controls'), text: "await p.mouse('mouseMoved', 5, 5, 'none'); await eased();", with: "await p.mouse('mouseMoved', 5, 5, 'none'); await until('false', 200);", suite: 'controls', check: 'no wait ran out' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
