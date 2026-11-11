@@ -4,12 +4,15 @@
 // Usage: node kit/web/test/layers.test.mjs. Exit status 1 when any check fails.
 
 import { serveKit } from './server.mjs';
-import { launch, wait } from '../../../checks/browser.mjs';
+import { launch } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
+import { waits } from './waits.mjs';
 
 const { server, port } = await serveKit();
 // With the browser's scrollbars, so one taking room is seen.
 const p = await launch({ width: 1400, height: 900, scrollbars: true });
+// Made before the page loads, so the page counts its Backs (waits.mjs).
+const { until, settled, eased, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 
@@ -22,17 +25,22 @@ const said = () => p.js(`document.getElementById('layer-said').textContent`);
 const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
 const depth = () => p.js(`history.state?.hkLayer ?? 0`);
 const inWindow = r => p.js(`${r.l} >= 0 && ${r.t} >= 0 && ${r.r} <= document.documentElement.clientWidth && ${r.b} <= innerHeight`);
-const back = async () => { await p.js('history.back()'); await wait(250); };
-const settle = () => wait(200);
+/** The browser's Back: at rest once its popstate has come and the layer it closed is gone. */
+const back = async () => { await p.js('history.back()'); await settled(); };
+/** The window at a new size, once the page has it and has placed what stands open again. */
+const resize = async (width, height) => {
+    await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await until(`innerWidth === ${width}`); await settled();
+};
 /** Scrolls `sel` to the middle of the window, so what it opens has room below it. */
-const middle = async sel => { await p.js(`document.querySelector(${q(sel)}).scrollIntoView({ block: 'center' })`); await wait(150); };
+const middle = async sel => { await p.js(`document.querySelector(${q(sel)}).scrollIntoView({ block: 'center' })`); await settled(); };
 
 // --- A menu, one of many --------------------------------------------------------------------------
 const sortButton = '[data-menu="m-sort"]';
 const width0 = (await rect(sortButton)).w;
 ok(await p.js(`document.querySelector('${sortButton} hk-fit').textContent.includes('Recently added')`), 'menu: its button shows the current value');
 await middle(sortButton);
-await p.click(sortButton); await settle();
+await p.click(sortButton); await eased();
 const bRect = await rect(sortButton), mRect = await rect('#m-sort');
 ok(await shown('m-sort') && mRect.t >= bRect.b && Math.abs(mRect.l - bRect.l) < 1, 'menu: opens under its button, from its start');
 ok(await focused() === 'm-sort' && await p.js(`document.querySelector(${q(sortButton)}).getAttribute('aria-expanded')`) === 'true', 'menu: opened by the pointer, focus on the menu, the button expanded');
@@ -43,67 +51,67 @@ const current = await p.js(`(() => { const items = [...document.querySelectorAll
     const r = { shaded: c.backgroundColor === v.backgroundColor && c.backgroundColor !== hover, ink: c.color === v.color, ticks: document.querySelectorAll('#m-sort svg').length, edges: new Set(starts).size }; s.remove(); h.remove(); return r; })()`);
 ok(current.shaded && current.ink && current.ticks === 0 && current.edges === 1, `menu: the current item shaded stronger than the pointer's shade, in the text's colour, no tick; every label at one edge (${JSON.stringify(current)})`);
 const currentAt = await p.centre('#m-sort [aria-checked="true"]');
-await p.mouse('mouseMoved', currentAt.x, currentAt.y, 'none'); await wait(350);
+await p.mouse('mouseMoved', currentAt.x, currentAt.y, 'none'); await settled();
 const currentHovered = await p.js(`(() => { const on = document.querySelector('#m-sort [aria-checked="true"]'), n = c => c.match(/[\\d.]+/g).map(Number), lum = v => { const l = v.slice(0, 3).map(x => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
     const panel = n(getComputedStyle(document.getElementById('m-sort')).backgroundColor), g = n(getComputedStyle(on).backgroundColor), ground = [0, 1, 2].map(i => g[i] * g[3] + panel[i] * (1 - g[3])), words = n(getComputedStyle(on).color), [h, l] = [lum(words), lum(ground)].sort((a, b) => b - a);
     return +((h + 0.05) / (l + 0.05)).toFixed(2); })()`);
 ok(currentHovered >= 8, `menu: the current item's words under the pointer clear the text's floor of 8 (${currentHovered})`);
-await p.mouse('mouseMoved', 5, 5); await wait(100);
+await p.mouse('mouseMoved', 5, 5); await settled();
 await p.key('ArrowDown');
 ok(await focused() === 'added', 'menu: the first arrow lights the current value');
-await p.key('ArrowDown'); await p.key('Enter'); await settle();
+await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('m-sort') && (await said()) === 'm-sort said change: "title"', 'menu: a pick closes it and says change');
 ok(await focused() === 'm-sort' && (await rect(sortButton)).w === width0, 'menu: focus back on the button, which keeps its width');
 ok(await p.js(`document.querySelector('${sortButton} .hk-fit-shown').textContent`) === 'Title', 'menu: the button shows the new value');
 ok(await depth() === 0, 'menu: its history entry goes with it');
 // An opener the app draws after the menu (a view written again) is filled in as it appears.
 await p.js(`(() => { const b = document.createElement('button'); b.id = 'late-opener'; b.dataset.menu = 'm-sort'; b.innerHTML = '<hk-fit data-menu-value></hk-fit>'; document.querySelector(${q(sortButton)}).after(b); })()`);
-await settle();
-const late = await p.js(`(() => { const b = document.getElementById('late-opener'); return JSON.stringify({ shown: b.querySelector('.hk-fit-shown')?.textContent ?? '', popup: b.getAttribute('aria-haspopup'), controls: b.getAttribute('aria-controls') }); })()`);
+await settled();
+const drawnLate = await p.js(`(() => { const b = document.getElementById('late-opener'); return JSON.stringify({ shown: b.querySelector('.hk-fit-shown')?.textContent ?? '', popup: b.getAttribute('aria-haspopup'), controls: b.getAttribute('aria-controls') }); })()`);
 await p.js(`document.getElementById('late-opener').remove()`);
-ok(late === '{"shown":"Title","popup":"menu","controls":"m-sort"}', `menu: an opener drawn after it shows the current value and says what it opens (${late})`);
+ok(drawnLate === '{"shown":"Title","popup":"menu","controls":"m-sort"}', `menu: an opener drawn after it shows the current value and says what it opens (${drawnLate})`);
 
-await p.click(sortButton); await settle();
-await p.key('Escape'); await settle();
+await p.click(sortButton); await settled();
+await p.key('Escape'); await settled();
 ok(!await shown('m-sort') && (await said()).includes('leave: "escape"') && await focused() === 'm-sort', 'menu: Esc closes it, says leave, focus back on the button');
 const ring = sel => p.js(`getComputedStyle(document.querySelector(${q(sel)})).outlineStyle`);
 ok(await ring(sortButton) === 'none', 'menu: opened by the pointer, the button gets focus back without the ring');
-await p.key('Tab'); await p.key('Tab', 8); await settle();
+await p.key('Tab'); await p.key('Tab', 8); await settled();
 ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: a key on it brings the ring back');
-await p.key('Enter'); await settle();
+await p.key('Enter'); await settled();
 ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [data-value="title"]') === 'none' && await p.js(`document.querySelector('#m-sort [data-value="title"]').matches(':focus-visible')`), 'menu: opened by a key, the current value has the focus');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: closed after a key, the button keeps the ring');
 
 // A press outside closes it and presses nothing beneath: the row's ⋮ beside it, which would open its
 // own menu. Pressed where it stands, in the window, the menu still open: a target scrolled to would
 // move the menu's button, and the menu would go before the press (as 'away').
 await middle(sortButton);
-await p.click(sortButton); await settle();
+await p.click(sortButton); await settled();
 const beneath = await p.centre('[data-menu="m-row"]');
 const openAtPress = await shown('m-sort');
-await p.clickAt(beneath.x, beneath.y); await settle();
+await p.clickAt(beneath.x, beneath.y); await settled();
 ok(openAtPress && !await shown('m-sort') && (await said()).includes('leave: "outside"'), 'menu: a click outside closes it');
 ok(!await shown('m-row'), 'menu: the click that closed it pressed nothing beneath');
-await p.click(sortButton); await settle();
-await p.click(sortButton); await settle();
+await p.click(sortButton); await settled();
+await p.click(sortButton); await settled();
 ok(!await shown('m-sort'), 'menu: its own button closes it again');
 
 // It goes when its button moves, not on a scroll event that moved nothing.
-await p.click(sortButton); await settle();
-await p.js(`document.dispatchEvent(new Event('scroll'))`); await settle();
+await p.click(sortButton); await settled();
+await p.js(`document.dispatchEvent(new Event('scroll'))`); await settled();
 ok(await shown('m-sort'), 'menu: a scroll event that moved nothing leaves it open');
-await p.js(`scrollBy(0, 60)`); await settle();
+await p.js(`scrollBy(0, 60)`); await settled();
 ok(!await shown('m-sort') && (await said()).includes('leave: "away"'), 'menu: the page scrolled under it, it goes');
 await middle(sortButton);
 
 // Back closes it, and only it.
-await p.click(sortButton); await settle();
+await p.click(sortButton); await settled();
 const url = await p.js('location.href');
 await back();
 ok(!await shown('m-sort') && await p.js('location.href') === url, 'menu: Back closes it and leaves the page where it is');
 // Closed and opened again at once: the entry closed is not mistaken for the new one.
-await p.click(sortButton); await settle(); await p.key('Escape'); await p.click(sortButton); await settle();
+await p.click(sortButton); await settled(); await p.key('Escape'); await p.click(sortButton); await settled();
 ok(await shown('m-sort') && await depth() === 1, 'menu: opened again straight after closing, it has its own entry');
 await back();
 ok(!await shown('m-sort'), 'menu: and Back closes that one');
@@ -111,73 +119,73 @@ ok(!await shown('m-sort'), 'menu: and Back closes that one');
 // --- Actions on a row -----------------------------------------------------------------------------
 await middle('.kp-layer-row');
 const rowAt = await p.centre('.kp-layer-row .kp-row-text');
-await p.clickAt(rowAt.x, rowAt.y, 'right'); await settle();
+await p.clickAt(rowAt.x, rowAt.y, 'right'); await eased();
 const ctx = await rect('#m-row');
 ok(await shown('m-row') && Math.abs(ctx.l - rowAt.x) < 1 && Math.abs(ctx.t - rowAt.y) < 1, 'row: a right-click opens its menu at the pointer');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(!await shown('m-row') && await p.js(`document.activeElement.classList.contains('kp-layer-row')`), 'row: Esc gives focus back to the row');
 
-await p.click('[data-menu="m-row"]'); await settle();
+await p.click('[data-menu="m-row"]'); await eased();
 const dots = await rect('[data-menu="m-row"]'), rowMenu = await rect('#m-row');
 ok(await shown('m-row') && rowMenu.t >= dots.b, 'row: its ⋮ opens the same menu under it');
-await p.click('#m-row [aria-disabled="true"]'); await settle();
+await p.click('#m-row [aria-disabled="true"]'); await settled();
 ok(await shown('m-row'), 'row: a greyed item does nothing, and the menu stays');
-await p.click('#m-row [data-act="Edit"]'); await settle();
+await p.click('#m-row [data-act="Edit"]'); await settled();
 ok(!await shown('m-row') && (await said()) === 'Edit: Solo Leveling' && await focused() === 'm-row', 'row: an item acts, the menu closes, focus back on ⋮');
 
 // An item that opens a dialog: the dialog stands alone, and returns focus to ⋮.
-await p.click('[data-menu="m-row"]'); await settle();
-await p.click('#m-row .danger'); await settle();
+await p.click('[data-menu="m-row"]'); await settled();
+await p.click('#m-row .danger'); await settled();
 ok(await shown('d-delete') && !await shown('m-row') && await depth() === 1, 'row: Delete closes the menu and asks in a dialog');
 ok(await focused() === 'Cancel', 'dialog: focus on its autofocus, Cancel');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(!await shown('d-delete') && await focused() === 'm-row' && await depth() === 0, 'dialog: Esc closes it, focus back on ⋮');
-await p.click('[data-menu="m-row"]'); await settle(); await p.click('#m-row .danger'); await settle();
-await p.click('#delete-do'); await settle();
+await p.click('[data-menu="m-row"]'); await settled(); await p.click('#m-row .danger'); await settled();
+await p.click('#delete-do'); await settled();
 ok(!await shown('d-delete') && (await said()) === 'Deleted 5 chapters of Solo Leveling', 'dialog: its own button acts and closes it');
 
 // --- A layer over a layer -------------------------------------------------------------------------
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 ok(await shown('d-rename') && await p.js(`document.activeElement.closest('#rename-field') !== null`), 'dialog: opens with focus in its field');
 const caretAtEnd = () => p.js(`(() => { const i = document.activeElement; return i instanceof HTMLInputElement && i.value.length > 0 && i.selectionStart === i.value.length && i.selectionEnd === i.value.length; })()`);
 ok(await caretAtEnd(), 'dialog: its field opens with the caret after its text, nothing selected');
-await p.click('[data-menu="m-folder"]'); await settle();
+await p.click('[data-menu="m-folder"]'); await settled();
 ok(await shown('m-folder') && await depth() === 2, 'stack: a menu opens over the dialog');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(!await shown('m-folder') && await shown('d-rename') && await focused() === 'm-folder', 'stack: Esc closes the menu alone, focus back on its button in the dialog');
-await p.click('[data-menu="m-folder"]'); await settle();
-await p.click('#d-rename-title'); await settle();
+await p.click('[data-menu="m-folder"]'); await settled();
+await p.click('#d-rename-title'); await settled();
 ok(!await shown('m-folder') && await shown('d-rename'), 'stack: a click outside the menu, in the dialog, closes the menu alone');
-await p.click('[data-menu="m-folder"]'); await settle();
+await p.click('[data-menu="m-folder"]'); await settled();
 await back();
 ok(!await shown('m-folder') && await shown('d-rename'), 'stack: Back closes the menu alone');
 await back();
 ok(!await shown('d-rename') && await focused() === 'd-rename', 'stack: Back again closes the dialog, focus back on what opened it');
 
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 const caught = await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`);
-await p.clickAt(12, 450); await settle();
+await p.clickAt(12, 450); await settled();
 ok(!await shown('d-rename') && (await said()).includes('leave: "outside"'), 'dialog: a click on the dimmed screen closes it and says leave');
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 const sw = await p.centre('#s-caught button');
 ok(await p.js(`document.querySelector('#s-caught button').matches(':modal *') === false && document.getElementById('d-rename').matches(':modal')`), 'dialog: opened modal, the screen beneath out of reach');
-await p.clickAt(sw.x, sw.y); await settle();
+await p.clickAt(sw.x, sw.y); await settled();
 ok(await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`) === caught, 'dialog: a click on the screen beneath presses nothing there');
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 await p.key('Tab'); await p.key('Tab'); await p.key('Tab'); await p.key('Tab'); await p.key('Tab');
 ok(await p.js(`document.getElementById('d-rename').contains(document.activeElement)`), 'dialog: Tab stays inside it');
 await p.click('#rename-field input'); await p.js(`document.querySelector('#rename-field input').select()`);
 for (const k of 'Ore') await p.key(k);
-await p.key('Enter'); await settle();
+await p.key('Enter'); await settled();
 ok(!await shown('d-rename') && (await said()) === 'Renamed to Ore', 'dialog: Enter in its field confirms and closes it');
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 ok(await caretAtEnd(), 'dialog: opened again, the caret after the whole new text');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
 
 // --- A panel --------------------------------------------------------------------------------------
-await p.click('[data-menu="p-filter"]'); await settle();
-await p.click('#p-filter [data-value="planning"]'); await settle();
+await p.click('[data-menu="p-filter"]'); await eased();
+await p.click('#p-filter [data-value="planning"]'); await settled();
 ok(await shown('p-filter') && await p.js(`document.querySelector('#p-filter [data-value="planning"]').getAttribute('aria-pressed')`) === 'true', 'panel: a press inside it acts and leaves it open');
 ok(await p.js(`!document.querySelector('#p-filter [data-close], #p-filter .hk-button')`), 'panel: no Done: what it holds applies at once');
 const room = await p.js(`(() => { const box = document.getElementById('p-filter').getBoundingClientRect();
@@ -186,13 +194,13 @@ const room = await p.js(`(() => { const box = document.getElementById('p-filter'
     const held = [...document.querySelectorAll('#p-filter button')].map(e => e.getBoundingClientRect()).concat(words);
     return { left: Math.min(...held.map(r => r.left)) - box.left, right: box.right - Math.max(...held.map(r => r.right)) }; })()`);
 ok(Math.abs(room.left - room.right) < 1, `panel: as much room at the right of what it holds as at the left (${Math.round(room.left)}, ${Math.round(room.right)} px)`);
-await p.js(`dispatchEvent(new Event('blur'))`); await settle();
+await p.js(`dispatchEvent(new Event('blur'))`); await settled();
 ok(await shown('p-filter'), 'panel: the window losing focus closes nothing');
-await p.send('Emulation.setDeviceMetricsOverride', { width: 1300, height: 860, deviceScaleFactor: 1, mobile: false }); await wait(300);
+await resize(1300, 860);
 const fb = await rect('[data-menu="p-filter"]'), fp = await rect('#p-filter');
 ok(await shown('p-filter') && fp.t >= fb.b && Math.abs(fp.l - fb.l) < 1, 'panel: the window resized, it stands beside its button again');
-await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(300);
-await p.click('[data-menu="p-filter"]'); await settle();
+await resize(1400, 900);
+await p.click('[data-menu="p-filter"]'); await settled();
 ok(!await shown('p-filter') && await focused() === 'p-filter', 'panel: its button closes it, focus back on the button');
 
 // --- A filter's facets ----------------------------------------------------------------------------
@@ -200,7 +208,7 @@ const chip = id => `hk-filter[menu="${id}"] > .hk-chip`;
 await middle('#filters');
 const chipWidths = await p.js(`[...document.querySelectorAll('#filters hk-filter')].map(f => f.getBoundingClientRect().width)`);
 ok(chipWidths.every(w => Math.abs(w - 148) < 0.5), `facets: the chips one width, --hk-filter-width (${chipWidths.map(Math.round)})`);
-await p.click(chip('f-type')); await settle();
+await p.click(chip('f-type')); await settled();
 ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemradio' && !b.querySelector('.hk-facet-tick'))`),
     'facets, one: each one of the menu\'s, no tick room');
 ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.querySelector(':scope > .hk-facet-tick'))`),
@@ -208,85 +216,86 @@ ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b
 const ends = await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].map(b => b.getBoundingClientRect().right - b.querySelector('.hk-count').getBoundingClientRect().right)`);
 ok(ends.every(e => Math.abs(e - ends[0]) < 0.5 && e < 12), `facets: the count at the item's end, one edge for all (${ends.map(Math.round)} px in)`);
 ok(await p.js(`document.querySelector('#f-type [data-value="novel"]').getAttribute('aria-disabled')`) === 'true', 'facets: a count of 0 greyed, saying why in its tip');
-await p.click('#f-type [data-value="novel"]'); await settle();
+await p.click('#f-type [data-value="novel"]'); await settled();
 ok(await shown('f-type') && await p.js(`document.getElementById('f-type').values.length`) === 0, 'facets: a greyed facet picks nothing');
-await p.click('#f-type [data-value="manhua"]'); await settle();
+await p.click('#f-type [data-value="manhua"]'); await settled();
 ok(!await shown('f-type') && await said() === 'f-type said change: ["manhua"]', 'facets, one: a pick closes the menu and says change with the picked');
 ok(await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`) && await p.js(`document.querySelector(${q(chip('f-type'))}).textContent.trim()`) === 'Manhua'
     && await p.js(`document.querySelector(${q(chip('f-type'))}).dataset.tip`) === 'Type: Manhua', 'filter chip: set, it names the facet picked, the whole in its tooltip');
-await p.mouse('mouseMoved', 5, 5); await settle();
+await p.mouse('mouseMoved', 5, 5); await settled();
 // A greyed item's reason stands over its own menu: the tooltip in the top layer, the menu left open.
-await p.click(chip('f-type')); await settle();
+await p.click(chip('f-type')); await settled();
 const greyAt = await p.centre('#f-type [aria-disabled="true"][data-tip]');
-await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await wait(800);
+// The tooltip comes on its own timer (500 ms under the pointer), then fades in.
+await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await until(`document.querySelector('.hk-tooltip.shown') !== null`); await eased();
 const reason = await p.js(`(() => { const t = document.querySelector('.hk-tooltip.shown'); return t && { text: t.textContent, topLayer: t.matches(':popover-open'), opacity: getComputedStyle(t).opacity }; })()`);
 ok(reason?.text === 'No series found is a novel' && reason.topLayer && reason.opacity === '1' && await shown('f-type'), `tooltip: a greyed item's reason stands over its open menu, which stays open (${JSON.stringify(reason)})`);
-await p.mouse('mouseMoved', 5, 5); await wait(100);
-await p.key('Escape'); await settle();
+await p.mouse('mouseMoved', 5, 5); await settled();
+await p.key('Escape'); await eased();
 const setLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.color = 'var(--accent)'; s.style.backgroundColor = 'var(--accent-soft)'; document.body.append(s);
     const w = getComputedStyle(s), same = c.color === w.color && c.backgroundColor === w.backgroundColor; s.remove(); return same; })()`);
 ok(setLook, 'filter chip: set, the chip chosen: accent words on the accent\'s tint');
 {
     const c = await rect(chip('f-type'));
-    await p.mouse('mouseMoved', c.l + 16, (c.t + c.b) / 2); await wait(400); // the edge fades in over --motion, 240 ms
+    await p.mouse('mouseMoved', c.l + 16, (c.t + c.b) / 2); await eased(); // the edge fades in over --motion, 240 ms
     const hovered = await p.js(`(() => { const c = getComputedStyle(document.querySelector(${q(chip('f-type'))})), s = document.createElement('span'); s.style.backgroundColor = 'var(--accent-soft)'; s.style.borderColor = 'var(--accent-ring)'; document.body.append(s);
         const w = getComputedStyle(s), got = { tint: c.backgroundColor === w.backgroundColor, ring: c.borderTopColor === w.borderColor }; s.remove(); return got; })()`);
     ok(hovered.tint && hovered.ring, `filter chip: set, under the pointer its tint kept, its edge the accent's (${JSON.stringify(hovered)})`);
-    await p.mouse('mouseMoved', 5, 5); await settle();
+    await p.mouse('mouseMoved', 5, 5); await settled();
 }
 const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await rect(chip('f-type'));
 const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(chip('f-genres'));
 ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
     && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × centred where an unset chip\'s ⌄ is, on its middle');
-await p.click(chip('f-type')); await settle();
+await p.click(chip('f-type')); await settled();
 // Picked, in the accent, its words where the facet's padding ends: no room kept for a ✓.
 const pickedOne = await p.js(`(() => { const b = document.querySelector('#f-type [data-value="manhua"]'), t = document.createRange(), s = document.createElement('span'); s.style.color = 'var(--accent)'; document.body.append(s);
     const accent = getComputedStyle(s).color; s.remove(); t.selectNodeContents([...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     return JSON.stringify({ checked: b.getAttribute('aria-checked'), accent: getComputedStyle(b).color === accent, words: Math.round(t.getBoundingClientRect().left - b.getBoundingClientRect().left - parseFloat(getComputedStyle(b).paddingLeft)) }); })()`);
 ok(pickedOne === JSON.stringify({ checked: 'true', accent: true, words: 0 }), `facets, one: the picked one in the accent, its words at the facet's padding (${pickedOne})`);
 // Under the pointer, the picked one takes the hover's shade, the one its accent is measured on; another the stronger.
-const shadeUnder = async sel => { const r = await rect(sel); await p.mouse('mouseMoved', (r.l + r.r) / 2, (r.t + r.b) / 2); await settle();
+const shadeUnder = async sel => { const r = await rect(sel); await p.mouse('mouseMoved', (r.l + r.r) / 2, (r.t + r.b) / 2); await settled();
     return p.js(`(() => { const s = document.createElement('span'); document.body.append(s); const of = v => { s.style.backgroundColor = v; return getComputedStyle(s).backgroundColor; };
         const got = getComputedStyle(document.querySelector(${q(sel)})).backgroundColor, w = { hover: of('var(--hover)'), strong: of('var(--hairline-strong)') }; s.remove();
         return Object.keys(w).find(k => w[k] === got) ?? got; })()`); };
 const pickedShade = await shadeUnder('#f-type [data-value="manhua"]'), otherShade = await shadeUnder('#f-type [data-value="manga"]');
 ok(pickedShade === 'hover' && otherShade === 'strong', `facets: under the pointer a picked one on the hover's shade, another on the stronger (${pickedShade}, ${otherShade})`);
-await p.click('#f-type [data-value="manhua"]'); await settle();
+await p.click('#f-type [data-value="manhua"]'); await settled();
 ok(await p.js(`document.getElementById('f-type').values.length`) === 0 && !await p.js(`document.querySelector('hk-filter[menu="f-type"]').hasAttribute('set')`), 'facets, one: the picked one picked again is unpicked');
-await p.click(chip('f-type')); await settle();
-await p.click('#f-type [data-value="manga"]'); await settle();
-await p.click('hk-filter[menu="f-type"] .hk-filter-clear'); await settle();
+await p.click(chip('f-type')); await settled();
+await p.click('#f-type [data-value="manga"]'); await settled();
+await p.click('hk-filter[menu="f-type"] .hk-filter-clear'); await settled();
 ok(await said() === 'f-type said change: []' && await focused() === 'f-type' && await p.js(`document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`),
     'filter chip: its × clears it, says change on the menu, focus on the chip');
-await p.click(chip('f-genres')); await settle();
-await p.click('#f-genres [data-value="fantasy"]'); await settle();
-await p.click('#f-genres [data-value="drama"]'); await settle();
+await p.click(chip('f-genres')); await settled();
+await p.click('#f-genres [data-value="fantasy"]'); await settled();
+await p.click('#f-genres [data-value="drama"]'); await settled();
 ok(await shown('f-genres') && await said() === 'f-genres said change: ["fantasy","drama"]', 'facets, several: each pick leaves the menu open and says all picked');
 const cols = await p.js(`new Set([...document.querySelectorAll('#f-genres .hk-menu-item')].map(b => Math.round(b.getBoundingClientRect().left))).size`);
 ok(cols === 2, `facets, several: in columns, --hk-menu-columns (${cols})`);
 const ticked = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="drama"]'), t = b.querySelector('.hk-facet-tick .hk-icon');
     return getComputedStyle(t).visibility === 'visible' && getComputedStyle(document.querySelector('#f-genres [data-value="action"] .hk-facet-tick .hk-icon')).visibility === 'hidden'; })()`);
 ok(ticked, 'facets: picked, its ✓ shows; not picked, its room kept empty');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(await p.js(`document.querySelector(${q(chip('f-genres'))}).textContent.trim()`) === 'Genres · 2' && await p.js(`document.querySelector(${q(chip('f-genres'))}).dataset.tip`) === 'Genres: Fantasy, Drama',
     'filter chip, several: the filter and how many, the picked in its tooltip');
-await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settle();
-await p.click(chip('f-creator')); await settle();
+await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settled();
+await p.click(chip('f-creator')); await settled();
 ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: opened by the pointer, the field takes focus');
 const w0 = (await rect('#f-creator')).w;
 for (const k of 'an') await p.key(k);
-await settle();
+await settled();
 ok(Math.abs((await rect('#f-creator')).w - w0) < 0.5 && await p.js(`document.querySelectorAll('#f-creator .hk-menu-item').length`) === 8, 'facets with a field: the facets found taken as they come, the menu one width');
-await p.key('ArrowDown'); await settle();
+await p.key('ArrowDown'); await settled();
 ok(await focused() === 'Blue Lantern' && await shown('f-creator'), 'facets with a field: ↓ leaves the field for the first facet; the field\'s own change reaches nothing');
-await p.key('ArrowUp'); await settle();
+await p.key('ArrowUp'); await settled();
 ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: ↑ from the first facet back to the field');
-await p.key('ArrowDown'); await p.key('Enter'); await settle();
+await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('f-creator') && await p.js(`document.querySelector(${q(chip('f-creator'))}).textContent.trim()`) === 'Blue Lantern', 'facets with a field: a facet picked from the keyboard sets the chip');
-await p.click(chip('f-creator')); await settle();
+await p.click(chip('f-creator')); await settled();
 ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute('aria-checked')`) === 'true', 'facets with a field: reopened, the picked one first, ticked');
-await p.key('Escape'); await settle();
-await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settle();
+await p.key('Escape'); await settled();
+await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settled();
 // A facet menu's insets (INTERFACE.md, the owner's word at the search review's pictures): what is
 // seen 12 from the panel's sides (the words, the ✓'s room, the count, a field, a slider) and as far
 // from its top as from its bottom, 18 where rows are (to the words' cap height and baseline), a
@@ -307,19 +316,19 @@ const insetsOf = id => p.js(`(() => {
     return JSON.stringify({ sides: [r(Math.min(...seen.map(s => s.left)) - box.l), r(box.r - Math.max(...seen.map(s => s.right)))], top: r(seen[0].top - box.t), bottom: r(box.b - seen.at(-1).bottom) }); })()`);
 const insets = {};
 for (const id of ['f-type', 'f-genres', 'f-creator', 'f-length']) {
-    await middle(chip(id)); await p.click(chip(id)); await settle();
-    if (id === 'f-creator') { for (const k of 'an') await p.key(k); await settle(); }
+    await middle(chip(id)); await p.click(chip(id)); await settled();
+    if (id === 'f-creator') { for (const k of 'an') await p.key(k); await settled(); }
     insets[id] = JSON.parse(await insetsOf(id));
     if (id === 'f-type') {
         // A facet under the pointer: shaded at the hairline's strength, rounded, 6 in from the panel's sides.
         const b = await rect('#f-type [data-value="manga"]');
-        await p.mouse('mouseMoved', b.l + b.w / 2, b.t + b.h / 2); await settle();
+        await p.mouse('mouseMoved', b.l + b.w / 2, b.t + b.h / 2); await settled();
         insets.hover = JSON.parse(await p.js(`(() => { const m = document.getElementById('f-type'), b = m.querySelector('[data-value="manga"]'), s = getComputedStyle(b), probe = document.createElement('span'); probe.style.backgroundColor = 'var(--hairline-strong)'; document.body.append(probe);
             const strong = getComputedStyle(probe).backgroundColor; probe.remove(); const r = b.getBoundingClientRect(), pr = m.getBoundingClientRect();
             return JSON.stringify({ strong: s.backgroundColor === strong, rounded: parseFloat(s.borderTopLeftRadius) > 0, sides: [Math.round(r.left - pr.left - m.clientLeft), Math.round(pr.left + m.clientLeft + m.clientWidth - r.right)] }); })()`));
         await p.mouse('mouseMoved', 5, 5);
     }
-    await p.key('Escape'); await settle();
+    await p.key('Escape'); await settled();
 }
 const rows = JSON.stringify({ sides: [12, 12], top: 18, bottom: 18 });
 ok(JSON.stringify(insets['f-type']) === rows && JSON.stringify(insets['f-length']) === rows,
@@ -327,9 +336,9 @@ ok(JSON.stringify(insets['f-type']) === rows && JSON.stringify(insets['f-length'
 ok(JSON.stringify(insets['f-genres']) === rows, `facet menu insets: picking several, the ✓'s room 12 from the side, the grey head 18 from the top (${JSON.stringify(insets['f-genres'])})`);
 ok(JSON.stringify(insets['f-creator']) === JSON.stringify({ sides: [12, 12], top: 12, bottom: 18 }), `facet menu insets: the field 12 round at the head, its grey foot 18 from the bottom (${JSON.stringify(insets['f-creator'])})`);
 ok(JSON.stringify(insets.hover) === JSON.stringify({ strong: true, rounded: true, sides: [6, 6] }), `facet menu: a facet under the pointer at the hairline's strength, rounded, 6 in (${JSON.stringify(insets.hover)})`);
-await p.click('hk-filter[menu="f-creator"] > .hk-chip'); await settle();
+await p.click('hk-filter[menu="f-creator"] > .hk-chip'); await settled();
 await p.js(`(() => { const i = document.querySelector('#f-creator input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 // A value of one's own under the facets: a facet whose words follow the slider under it, the
 // slider set in to the facets' words, ending with their counts, no value box, no reset.
 const own = '#f-length [data-own]', range = '#f-length hk-slider input[type="range"]';
@@ -338,7 +347,7 @@ const ownState = () => p.js(`(() => { const m = document.getElementById('f-lengt
         chip: document.querySelector(${q(chip('f-length'))}).textContent.trim(), tip: document.querySelector(${q(chip('f-length'))}).dataset.tip ?? '', open: m.matches(':popover-open') }); })()`);
 const st = (words, value, ticked, count, chipWords, open = true) => JSON.stringify({ words, value, ticked, count, chip: chipWords, tip: chipWords === 'Length' ? '' : 'Length: ' + chipWords, open });
 const leaving = n => String(Math.round(200 * (1 - n / 300) ** 1.5));
-await p.click(chip('f-length')); await settle();
+await p.click(chip('f-length')); await eased();
 const lookOfOwn = `(() => { const m = document.getElementById('f-length'), b = m.querySelector('[data-own]'), s = m.querySelector('hk-slider');
     const preset = m.querySelector('[data-value="50"]'), t = document.createRange(); t.selectNodeContents([...preset.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()));
     const r = s.querySelector('input[type="range"]').getBoundingClientRect(), count = preset.querySelector('.hk-count').getBoundingClientRect();
@@ -347,56 +356,56 @@ const lookOfOwn = `(() => { const m = document.getElementById('f-length'), b = m
 const ownLook = await p.js(lookOfOwn);
 ok(ownLook === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }), `own value: in a pick-one menu a facet with no tick room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
 // The menu's facets set to several from a script: the ✓'s room comes, the slider still set in to the words.
-await p.js(`document.getElementById('f-length').facets = 'several'`); await settle();
+await p.js(`document.getElementById('f-length').facets = 'several'`); await settled();
 const ownSeveral = await p.js(lookOfOwn);
-await p.js(`document.getElementById('f-length').facets = 'one'`); await settle();
+await p.js(`document.getElementById('f-length').facets = 'one'`); await settled();
 ok(ownSeveral === JSON.stringify({ items: 4, tick: true, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook,
     `own value: picking several, the facets take the ✓'s room and the slider follows the words; set back to one, as it was (${ownSeveral})`);
 ok(await ownState() === st('75+ chapters', 'own:75', 'false', '130', 'Length'), `own value: the facet's words and value from the slider's (${await ownState()})`);
 // Dragged, the words and the count follow, nothing picked yet; let go, it is picked, the menu open.
 const said0 = await said(), track = await rect(range), y = track.t + track.h / 2, x0 = track.l + 8 + (track.w - 16) * 74 / 299;
 await p.mouse('mouseMoved', x0, y, 'none'); await p.mouse('mousePressed', x0, y);
-await p.mouse('mouseMoved', x0 + 60, y, 'left', { buttons: 1 }); await wait(150);
+await p.mouse('mouseMoved', x0 + 60, y, 'left', { buttons: 1 }); await settled();
 const sliding = JSON.parse(await ownState()), n1 = Number((sliding.words ?? '').split('+')[0]);
 ok(n1 > 75 && sliding.value === 'own:' + n1 && sliding.count === leaving(n1) && sliding.chip === 'Length' && await said() === said0,
     `own value: dragged, the words and count follow (slide), nothing said yet (${JSON.stringify(sliding)})`);
-await p.mouse('mouseReleased', x0 + 60, y); await settle();
+await p.mouse('mouseReleased', x0 + 60, y); await settled();
 ok(await ownState() === st(`${n1}+ chapters`, 'own:' + n1, 'true', leaving(n1), `${n1}+ chapters`) && await said() === `f-length said change: ["own:${n1}"]`,
     `own value: let go, it is picked, the menu left open, the chip naming it (${await ownState()})`);
 // Set, and moved again: the facet stays ticked, the chip names what is picked until it is let go.
-await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 250; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settle();
+await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 250; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
 ok(await ownState() === st('250+ chapters', 'own:250', 'true', leaving(250), `${n1}+ chapters`), `own value: moved after it is set, still ticked, the chip as picked (${await ownState()})`);
-await p.js(`document.querySelector(${q(range)}).dispatchEvent(new Event('change', { bubbles: true }))`); await settle();
+await p.js(`document.querySelector(${q(range)}).dispatchEvent(new Event('change', { bubbles: true }))`); await settled();
 ok(await said() === 'f-length said change: ["own:250"]', 'own value: the move picked once it ends');
 // Keys: ←→ move it and pick; ↑↓ step off it; Home and End on it move it.
-await p.key('ArrowRight'); await settle();
+await p.key('ArrowRight'); await settled();
 ok(await said() === 'f-length said change: ["own:251"]' && await focused() === 'At least this many chapters', 'own value: → moves the slider and picks, focus kept on it');
-await p.key('ArrowUp'); await settle();
+await p.key('ArrowUp'); await settled();
 ok(await focused() === 'own:251', 'own value: ↑ from the slider to its facet');
-await p.key('ArrowDown'); await settle();
+await p.key('ArrowDown'); await settled();
 const onSlider = await focused();
-await p.key('ArrowDown'); await settle();
+await p.key('ArrowDown'); await settled();
 ok(onSlider === 'At least this many chapters' && await focused() === '50', `own value: ↓ from its facet to the slider, ↓ again round to the first facet (${onSlider})`);
-await p.key('End'); await settle(); await p.key('Home'); await settle();
+await p.key('End'); await settled(); await p.key('Home'); await settled();
 ok(await said() === 'f-length said change: ["own:1"]' && (await ownState()).includes('"words":"1+ chapters"'), 'own value: End reaches the slider, Home on it moves it to its start');
 // Picked again it is cleared; picked unset, it picks the value slid, as a facet does.
-await p.key('ArrowUp'); await settle(); await p.key('Enter'); await settle();
+await p.key('ArrowUp'); await settled(); await p.key('Enter'); await settled();
 ok(await ownState() === st('1+ chapters', 'own:1', 'false', leaving(1), 'Length', false) && await said() === 'f-length said change: []', `own value: picked again, it is cleared (${await ownState()})`);
-await p.click(chip('f-length')); await settle();
-await p.click(own); await settle();
+await p.click(chip('f-length')); await settled();
+await p.click(own); await settled();
 ok(await ownState() === st('1+ chapters', 'own:1', 'true', leaving(1), '1+ chapters', false), `own value: picked, the value slid, the menu closed as a pick does (${await ownState()})`);
-await p.click('hk-filter[menu="f-length"] .hk-filter-clear'); await settle();
+await p.click('hk-filter[menu="f-length"] .hk-filter-clear'); await settled();
 ok(await said() === 'f-length said change: []' && (await ownState()).includes('"ticked":"false"'), 'own value: the chip\'s × clears it');
 // Set by the app: the slider moved there, nothing said; the menu one width whatever the value.
-await p.click(chip('f-length')); await settle();
+await p.click(chip('f-length')); await settled();
 const said1 = await said(), widths = [];
-for (const n of [1, 120, 288, 300]) { await p.js(`document.getElementById('f-length').values = ['own:${n}']`); await settle(); widths.push(await p.js(`document.querySelector('#f-length [data-own] > hk-fit')?.getBoundingClientRect().width ?? -1`)); }
+for (const n of [1, 120, 288, 300]) { await p.js(`document.getElementById('f-length').values = ['own:${n}']`); await settled(); widths.push(await p.js(`document.querySelector('#f-length [data-own] > hk-fit')?.getBoundingClientRect().width ?? -1`)); }
 ok(await p.js(`document.querySelector('#f-length hk-slider').getAttribute('value')`) === '300' && (await ownState()).includes('"words":"300+ chapters"') && await said() === said1,
     'own value: the menu\'s value set to own:300 moves the slider there, saying nothing');
 ok(widths[0] > 0 && widths.every(w => Math.abs(w - widths[0]) < 0.5), `own value: its words one width at 1, 120, 288 and 300, so the menu keeps its own (${widths.map(w => Number(w).toFixed(1))})`);
 // Picked while its slider stands away from the value picked (moved, not let go): cleared, as ticked.
-await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 200; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settle();
-await p.click(own); await settle();
+await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 200; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
+await p.click(own); await settled();
 ok(await p.js(`document.getElementById('f-length').values.length`) === 0 && !await shown('f-length'), 'own value: picked while moved off the value set, it is cleared, as its tick says');
 // What a facet menu holds says change of its own: no listener on the menu hears it, even one added
 // before the menu's own (as a framework adds its listener before the element is in the page).
@@ -421,11 +430,11 @@ const props = await p.js(`(() => { const f = document.createElement('hk-filter')
 ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'descending', facets: 'several', value: 'x' }), `properties: menu, order, facets and values set as their attributes (${props})`);
 
 // --- A field's focus: its accent border, not the ring as well -------------------------------------
-await p.click('#folder-field input'); await settle();
+await p.click('#folder-field input'); await settled();
 ok(await p.js(`getComputedStyle(document.querySelector('#folder-field input')).outlineStyle`) === 'none', 'field: focused, its border alone, no ring');
-await p.click('[data-dialog="d-rename"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
 ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'field: in a dialog too');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(await focused() === 'd-rename' && await ring('[data-dialog="d-rename"]') === 'none', 'dialog: opened by the pointer, its button gets focus back without the ring');
 
 // --- Where there is room --------------------------------------------------------------------------
@@ -433,15 +442,15 @@ await p.js(`(() => { const b = document.createElement('button'); b.id = 'corner'
     Object.assign(b.style, { position: 'fixed', right: '30px', bottom: '10px', zIndex: 900 }); document.body.append(b);
     const r = document.createElement('div'); r.id = 'corner-row'; r.dataset.contextMenu = 'm-row';
     Object.assign(r.style, { position: 'fixed', right: '0', bottom: '0', width: '60px', height: '60px', zIndex: 900 }); document.body.append(r); })()`);
-await p.click('#corner'); await settle();
+await p.click('#corner'); await eased();
 const up = await rect('#m-row'), corner = await rect('#corner');
 ok(up.b <= corner.t && Math.abs(up.r - corner.r) < 1 && await inWindow(up), 'room: near the bottom right it opens upwards, its end on the button\'s end');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 const vw = await p.js('document.documentElement.clientWidth'), vh = await p.js('innerHeight');
-await p.clickAt(vw - 40, vh - 40, "right"); await settle();
+await p.clickAt(vw - 40, vh - 40, "right"); await eased();
 const turned = await rect('#m-row');
 ok(await shown('m-row') && await inWindow(turned) && Math.abs(turned.r - (vw - 40)) < 1 && Math.abs(turned.b - (vh - 40)) < 1, 'room: a right-click in the corner turns the menu left and up, inside the window');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 await p.js(`document.getElementById('corner').remove(); document.getElementById('corner-row').remove()`);
 
 // --- The scrollbar --------------------------------------------------------------------------------
@@ -453,36 +462,39 @@ const hRect = await rect(bar + ' .hk-scroll-handle'), tRect = await rect(bar + '
 const expect = await p.js(`(() => { const a = document.querySelector(${q(area)}); return Math.max(36, a.clientHeight / a.scrollHeight * ${tRect.h}); })()`);
 ok(Math.abs(hRect.h - expect) < 1, 'scrollbar: the handle as long as the part in sight');
 const down = await p.centre(bar + ' .hk-scroll-arrow.down');
-await p.mouse('mouseMoved', down.x, down.y, 'none'); await p.mouse('mousePressed', down.x, down.y); await p.mouse('mouseReleased', down.x, down.y); await settle();
+await p.mouse('mouseMoved', down.x, down.y, 'none'); await p.mouse('mousePressed', down.x, down.y); await p.mouse('mouseReleased', down.x, down.y); await settled();
 ok(await p.js(`document.querySelector(${q(area)}).scrollTop`) === 48, 'scrollbar: an arrow steps 48 px');
 const h0 = await rect(bar + ' .hk-scroll-handle');
 const from = { x: h0.l + h0.w / 2, y: h0.t + h0.h / 2 };
 await p.mouse('mouseMoved', from.x, from.y, 'none'); await p.mouse('mousePressed', from.x, from.y);
-await p.mouse('mouseMoved', from.x, from.y + 40); await p.mouse('mouseReleased', from.x, from.y + 40); await settle();
+await p.mouse('mouseMoved', from.x, from.y + 40); await p.mouse('mouseReleased', from.x, from.y + 40); await settled();
 const dragged = await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollTop; })()`);
 const wantDrag = await p.js(`(() => { const a = document.querySelector(${q(area)}); const t = document.querySelector(${q(bar + ' .hk-scroll-track')}).clientHeight;
     const h = Math.max(36, a.clientHeight / a.scrollHeight * t); return 48 + 40 / (t - h) * (a.scrollHeight - a.clientHeight); })()`);
 ok(Math.abs(dragged - wantDrag) < 2, `scrollbar: dragging the handle moves the box with it (${Math.round(dragged)} for ${Math.round(wantDrag)})`);
 const before = dragged, client = await p.js(`document.querySelector(${q(area)}).clientHeight`);
 const t1 = await rect(bar + ' .hk-scroll-track');
-await p.clickAt(t1.l + t1.w / 2, t1.b - 4); await wait(600);
+// The box glides there frame by frame, with nothing in the page to say it has ended: waited for by its place.
+const pagedTo = Math.min(before + client * 0.9, await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`));
+await p.clickAt(t1.l + t1.w / 2, t1.b - 4); await until(`Math.abs(document.querySelector(${q(area)}).scrollTop - ${pagedTo}) < 2`); await settled();
 const paged = await p.js(`document.querySelector(${q(area)}).scrollTop`);
-ok(Math.abs(paged - Math.min(before + client * 0.9, await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`))) < 2, 'scrollbar: a click on the track moves a screen towards it');
+ok(Math.abs(paged - pagedTo) < 2, 'scrollbar: a click on the track moves a screen towards it');
 ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
 
 // --- The page as a whole --------------------------------------------------------------------------
-await p.click('[data-dialog="d-rename"]'); await settle();
-await p.click('[data-menu="m-folder"]'); await settle();
+await p.click('[data-dialog="d-rename"]'); await settled();
+await p.click('[data-menu="m-folder"]'); await eased();
 const a = await p.js(alignAudit.replace(`'body *'`, `'#d-rename *'`));
-await p.key('Escape'); await p.key('Escape'); await settle();
-await p.click('[data-menu="m-row"]'); await settle();
-const m = await p.js(alignAudit.replace(`'body *'`, `'#m-row *'`));
-await p.key('Escape'); await settle();
+await p.key('Escape'); await p.key('Escape'); await settled();
+await p.click('[data-menu="m-row"]'); await eased();
+const m =await p.js(alignAudit.replace(`'body *'`, `'#m-row *'`));
+await p.key('Escape'); await settled();
 ok(a.compared > 0 && a.off.length === 0, `alignment in the dialog and its menu: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
 ok(m.compared > 0 && m.off.length === 0, `alignment in a menu of actions: ${m.compared} pairs, ${m.off.length} off${m.off.length ? '\n' + report(m.off) : ''}`);
 const all = await p.js(alignAudit);
 ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
 ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+ok(!late(), `no wait ran out${late()}`);
 
 await p.close();
 server.kill();
