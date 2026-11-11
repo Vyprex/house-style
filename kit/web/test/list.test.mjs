@@ -10,10 +10,13 @@ import { launch, wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { expectedFit, wordsJs } from './order.mjs';
 import { readFileSync } from 'node:fs';
+import { waits } from './waits.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { server, port } = await serveKit();
 const p = await launch({ width: 1400, height: 1000 });
+// Made before the page loads, so the page counts its Backs (waits.mjs).
+const { until, settled, eased, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 // Which of a list's two order arrows an <svg> draws, by its shape (icons.js, read as text: it defines
@@ -26,9 +29,6 @@ await p.js(`window.iconOf = svg => { if (!svg) return null; for (const [n, shape
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
 const q = s => JSON.stringify(s);
-const settle = () => wait(200);
-/** Waits until an expression in the page holds (a few seconds at most); whether it came to. */
-const until = async (expr, ms = 4000) => { for (let t = 0; t < ms; t += 100) { if (await p.js(expr)) return true; await wait(100); } return false; };
 const CTRL = 2, SHIFT = 8;
 const picked = () => p.js(`document.getElementById('lib').value`);
 const said = () => p.js(`document.getElementById('list-said').textContent`);
@@ -52,19 +52,27 @@ const press = async (at, modifiers = 0) => {
     await p.mouse('mousePressed', at.x, at.y, 'left', { modifiers });
     await p.mouse('mouseReleased', at.x, at.y, 'left', { modifiers });
 };
-const tick = async n => { await press(await boxAt(n)); await wait(60); };
-/** Presses at `from`, moves through `path` with the button held, and lets go there (unless `hold`). */
+const tick = async n => { await press(await boxAt(n)); await settled(); };
+/**
+ * Presses at `from`, moves through `path` with the button held, and lets go there (unless `hold`).
+ * The moves come 40 ms apart, as a hand's do: a pace, not a wait for the page.
+ */
 const drag = async (from, path, hold = false) => {
     await p.mouse('mouseMoved', from.x, from.y, 'none');
     await p.mouse('mousePressed', from.x, from.y, 'left', { buttons: 1 });
     for (const at of path) { await p.mouse('mouseMoved', at.x, at.y, 'left', { buttons: 1 }); await wait(40); }
     const end = path.at(-1) ?? from;
-    if (!hold) { await p.mouse('mouseReleased', end.x, end.y, 'left'); await wait(60); }
+    if (!hold) { await p.mouse('mouseReleased', end.x, end.y, 'left'); await settled(); }
+};
+/** The window at a new width, once the page has it and the lists have fitted their columns to it. */
+const resize = async width => {
+    await p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await until(`innerWidth === ${width}`); await settled();
 };
 const area = '#lists .hk-scroll-area';
 const top = async () => {
     await p.js(`document.querySelector(${q(area)}).scrollTop = 0; document.getElementById('lists').scrollIntoView(); scrollBy(0, 160)`);
-    await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+    await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 };
 const reset = async () => { await p.js(`document.getElementById('lib').value = []`); await top(); };
 
@@ -111,16 +119,16 @@ const emptyLine = await p.js(`(() => { const e = document.querySelector('.kp-dow
 ok(emptyLine.off < 1 && emptyLine.lines === 1, `empty: one line, centred in its list (${JSON.stringify(emptyLine)})`);
 ok(await faint('#lib .hk-row:nth-child(3) .hk-check') && await full('#lib [data-pick-all]'), 'ticks: a row\'s box faint at rest, the head\'s in full');
 const third = await rect('#lib .hk-row:nth-child(3)');
-await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await settle();
+await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await eased();
 ok(await full('#lib .hk-row:nth-child(3) .hk-check') && await faint('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box in full, it alone');
 // The two kinds of list: on the page (the library, its third row hovered), and in its own scrolling box (the chapters).
 const surfaceLow = await colourOf('var(--surface-low)'), hoverInk = await colourOf('var(--hover)');
 const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderTopWidth }; })()`);
 ok(pageRow.radius === '8px' && pageRow.bg === surfaceLow && pageRow.line === '1px', `page list: rows rounded, their line curving down at its ends, the hover a surface, rounded (${JSON.stringify(pageRow)})`);
 ok(!await p.js(`Boolean(document.querySelector('#lib').closest('.hk-scroll'))`), 'page list: in no scrolling box of its own');
-await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settled();
 const boxThird = await rect('#chapters .hk-row:nth-child(3)');
-await p.mouse('mouseMoved', boxThird.l + 300, boxThird.t + boxThird.h / 2, 'none'); await settle();
+await p.mouse('mouseMoved', boxThird.l + 300, boxThird.t + boxThird.h / 2, 'none'); await eased();
 const boxRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#chapters .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor }; })()`);
 const ground = await p.js(`(() => { const b = getComputedStyle(document.querySelector('#chapters').closest('.hk-scroll')), h = getComputedStyle(document.querySelector('#chapters .hk-list-head')); return { bg: b.backgroundColor, radius: b.borderTopLeftRadius, head: h.backgroundColor }; })()`);
 ok(ground.bg === surfaceLow && ground.radius === '12px' && ground.head === surfaceLow, `box list: on a ground of its own, the head row on it (${JSON.stringify(ground)})`);
@@ -141,32 +149,33 @@ await top();
 const titlesShown = () => p.js(`document.getElementById('lib').rows().map(r => r.querySelector('.hk-row-text > span').textContent)`);
 const sorts = () => p.js(`[...document.querySelectorAll('#lib hk-sort')].map(s => s.value + ':' + s.getAttribute('aria-sort')).join(' ')`);
 await p.js(`window.sortSaid = []; document.getElementById('lib').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
-await tick(0); await settle();
+await tick(0); await settled();
 const pickedBefore = await picked();
-await p.click('#lib hk-sort[value="title"] > button'); await settle();
+await p.click('#lib hk-sort[value="title"] > button'); await settled();
 const az = await titlesShown();
 ok(JSON.stringify(az) === JSON.stringify([...az].sort((a, b) => a.localeCompare(b))) && await sorts() === 'title:ascending chapter:none status:none updated:none',
     `sort: a click on a name sorts by it, in its own order, and that column alone (${await sorts()})`);
 ok(JSON.stringify(await picked()) === JSON.stringify(pickedBefore) && (await p.js(`[...document.querySelectorAll('#lib hk-sort svg')].map(s => s.innerHTML)`)).length === 1, 'sort: the picks kept; one sign, on the column sorted by');
 const signOf = n => p.js(`iconOf(document.querySelector('#lib hk-sort[value="${n}"] svg'))`);
 const ascending = await signOf('title');
-await p.click('#lib hk-sort[value="title"] > button'); await settle();
+await p.click('#lib hk-sort[value="title"] > button'); await settled();
 ok(JSON.stringify(await titlesShown()) === JSON.stringify([...az].reverse()) && await sorts() === 'title:descending chapter:none status:none updated:none', 'sort: a second click turns it round');
 const descending = await signOf('title');
-await p.click('#lib hk-sort[value="chapter"] > button'); await settle();
+await p.click('#lib hk-sort[value="chapter"] > button'); await settled();
 const chapterSign = await signOf('chapter');
 ok(await sorts() === 'title:none chapter:descending status:none updated:none' && ascending === 'lowest-first' && descending === 'highest-first' && chapterSign === 'highest-first',
     `sort: another column sorts in its own order (most read first); the sign the order's arrow, not the column's own: A to Z lowest first, then highest first as Read's (${await sorts()}; ${ascending}, ${descending}, ${chapterSign})`);
 ok(JSON.stringify(await p.js('sortSaid')) === JSON.stringify(['title:ascending', 'title:descending', 'chapter:descending']), `sort: says sort for each click (${await p.js('sortSaid')})`);
-await p.js(`document.querySelector('#lib hk-sort[value="updated"]').order = 'descending'`); await settle();
+await p.js(`document.querySelector('#lib hk-sort[value="updated"]').order = 'descending'`); await settled();
 ok(await sorts() === 'title:none chapter:none status:none updated:descending' && (await p.js('sortSaid')).length === 3, 'sort: set by a script, quietly, the others cleared');
 // The page sorts its rows again, as an app does after setting the order itself.
-await p.js(`document.getElementById('lib').dispatchEvent(new CustomEvent('sort', { detail: {} }))`); await settle();
+await p.js(`document.getElementById('lib').dispatchEvent(new CustomEvent('sort', { detail: {} }))`); await settled();
 await reset();
 
 // --- One, then a run ------------------------------------------------------------------------------
 const rowTop0 = (await rect('#lib .hk-row')).t;
-await tick(1); await settle();
+// The row's mark, the boxes' opacity and the bar, which fades in from 8 px lower, are read where they end.
+await tick(1); await eased();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: a click on a box picks its row');
 ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(2)').matches(':has(.hk-check[aria-checked="true"])')`) && await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor !== getComputedStyle(document.querySelector('#lib .hk-row:nth-child(5)')).backgroundColor`), 'pick: a picked row is marked');
 ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box in full');
@@ -176,51 +185,51 @@ const deleteText = () => p.js(`document.querySelector('#bar-foot [value="delete"
 ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await deleteText() === 'Delete', 'bar: shown, "1 picked"; its Delete names no count');
 ok((await rect('#lib .hk-row')).t === rowTop0, 'bar: nothing in the list moves as it comes');
 const bar1 = await rect('#bar-foot'), x1 = await rect('#bar-foot [data-pick-none]');
-await press(await boxAt(5), SHIFT); await settle();
+await press(await boxAt(5), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click picks the run from the last one ticked');
 ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await deleteText() === 'Delete', 'bar: "5 picked", the count once: Delete still names none');
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
 ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
-await press(await boxAt(3), SHIFT); await settle();
+await press(await boxAt(3), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2], keys[4], keys[5]]), 'pick: a Shift-click straight after a Shift-click is a plain click: its row alone');
-await press(await boxAt(7), SHIFT); await settle();
+await press(await boxAt(7), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2]]), 'pick: after an untick, Shift-click gives the run back, over rows picked or not');
-await press(await boxAt(0), SHIFT); await settle();
+await press(await boxAt(0), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(0, 3)), 'pick: and the Shift-click after it is a plain click again');
 ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(1)').contains(document.activeElement)`) && await nothingSelected(), 'pick: Shift-click selects no text');
-await p.key('Shift', SHIFT); await settle();
+await p.key('Shift', SHIFT); await settled();
 ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'pick: Shift pressed and let go on the box clicked draws no focus ring');
-await p.key('Tab'); await p.key('Tab', SHIFT); await settle();
+await p.key('Tab'); await p.key('Tab', SHIFT); await settled();
 ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) !== 'none', 'pick: Tab back to it, the ring shows');
 await reset();
 const twice = await boxAt(2);
 await press(twice);
 await p.mouse('mousePressed', twice.x, twice.y, 'left', { clickCount: 2 });
-await p.mouse('mouseReleased', twice.x, twice.y, 'left', { clickCount: 2 }); await settle();
+await p.mouse('mouseReleased', twice.x, twice.y, 'left', { clickCount: 2 }); await settled();
 ok((await picked()).length === 0 && await nothingSelected(), 'pick: a tick and an untick in quick succession select no text');
-await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
 ok(await faint('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: a box ticked and unticked by the pointer goes faint again once the pointer leaves its row');
-await p.key('Tab', SHIFT); await p.key('Tab'); await settle();
+await p.key('Tab', SHIFT); await p.key('Tab'); await eased();
 ok(await full('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: reached by the keys, the box shows in full');
 
 // --- All and none -------------------------------------------------------------------------------
-await p.click('#lib [data-pick-all]'); await settle();
+await p.click('#lib [data-pick-all]'); await settled();
 ok((await picked()).length === 24 && await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'true', 'all: the head\'s box picks every row shown');
 ok(!await p.js(`Boolean(document.querySelector('hk-selection-bar [data-pick-all], hk-selection-bar[place]'))`), 'bar: no Pick all in it (the head\'s box does that), and one place for it');
-await p.click('#lib [data-pick-all]'); await settle();
+await p.click('#lib [data-pick-all]'); await settled();
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'all: the head\'s box again picks none, and the bar goes');
 await p.js(`document.activeElement.blur()`);
-await p.key('a', CTRL); await settle();
+await p.key('a', CTRL); await settled();
 ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');
-await p.click('#bar-foot [data-act="Marked read"]'); await settle();
+await p.click('#bar-foot [data-act="Marked read"]'); await settled();
 ok((await said()) === 'Marked read: 24 series', 'bar: an action acts on the rows picked');
-await p.click('[data-menu="m-sort"]'); await settle();
-await p.key('Escape'); await settle();
+await p.click('[data-menu="m-sort"]'); await settled();
+await p.key('Escape'); await settled();
 ok(!await p.js(`document.getElementById('m-sort').matches(':popover-open')`) && (await picked()).length === 24, 'keys: Esc closes an open menu first, the picks kept');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok((await picked()).length === 0, 'keys: Esc then picks none');
 await p.click('#lib-search');
-await p.key('a', CTRL); await settle();
+await p.key('a', CTRL); await settled();
 ok((await picked()).length === 0, 'keys: Ctrl+A in the search field picks nothing');
 await p.js(`document.activeElement.blur()`);
 
@@ -229,47 +238,48 @@ await reset();
 const b2 = await boxAt(2), b5 = await boxAt(5), b4 = await boxAt(4);
 await drag(b2, [{ x: b2.x, y: b2.y + 30 }, { x: b2.x + 40, y: b5.y }], true);
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 6)), 'drag: down over four boxes picks those four');
-await p.mouse('mouseMoved', b4.x, b4.y, 'left', { buttons: 1 }); await wait(60);
+await p.mouse('mouseMoved', b4.x, b4.y, 'left', { buttons: 1 }); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 5)), 'drag: moving back gives the last row up');
-await p.mouse('mouseReleased', b4.x, b4.y, 'left'); await settle();
+await p.mouse('mouseReleased', b4.x, b4.y, 'left'); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(2, 5)), 'drag: letting go over a box ticks nothing more');
 await reset();
 const c2 = await boxAt(2), c4 = await boxAt(4);
-await drag(c2, [{ x: c2.x, y: c4.y }, { x: c2.x, y: c2.y }]); await settle();
+await drag(c2, [{ x: c2.x, y: c4.y }, { x: c2.x, y: c2.y }]); await settled();
 ok((await picked()).length === 0, 'drag: back to the box it began on and let go there, every row is as it was — that one too');
 ok(await nothingSelected(), 'drag: selects no text');
-await p.js(`document.getElementById('lib').value = ${q(keys.slice(2, 5))}`); await settle();
+await p.js(`document.getElementById('lib').value = ${q(keys.slice(2, 5))}`); await settled();
 const b3 = await boxAt(3), b8 = await boxAt(8);
 // An untick and a tick in quick succession, then a press held on the same box and dragged: the browser's triple click.
 await press(b3);
 await p.mouse('mousePressed', b3.x, b3.y, 'left', { clickCount: 2 });
 await p.mouse('mouseReleased', b3.x, b3.y, 'left', { clickCount: 2 });
 await p.mouse('mousePressed', b3.x, b3.y, 'left', { buttons: 1, clickCount: 3 });
-await p.mouse('mouseMoved', b3.x, b8.y, 'left', { buttons: 1 }); await wait(60);
+await p.mouse('mouseMoved', b3.x, b8.y, 'left', { buttons: 1 }); await settled();
 const midDrag = await nothingSelected();
-await p.mouse('mouseReleased', b3.x, b8.y, 'left', { clickCount: 3 }); await settle();
+await p.mouse('mouseReleased', b3.x, b8.y, 'left', { clickCount: 3 }); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[2]]), 'drag: from a picked box gives up the run');
 ok(midDrag && await nothingSelected(), 'drag: giving up a run straight after a tick and an untick selects no text');
 await reset();
-await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settled();
 const box = await rect('#lists .hk-scroll');
 const ch6 = await chapterBoxAt(6);
 await drag(ch6, [{ x: ch6.x, y: box.b - 10 }, { x: ch6.x, y: box.b + 30 }], true);
-await wait(700);
+// The list rolls on frame by frame while the button is held: waited for until it has picked on.
+await until(`document.querySelector(${q(area)}).scrollTop > 0 && document.getElementById('chapters').value.length > 8`);
 const scrolled = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 const during = (await p.js(`document.getElementById('chapters').value`)).length;
-await p.mouse('mouseReleased', ch6.x, box.b + 30, 'left'); await settle();
+await p.mouse('mouseReleased', ch6.x, box.b + 30, 'left'); await settled();
 ok(scrolled > 0 && during > 8, `drag: held past the list's foot, the list scrolls and picks on (${Math.round(scrolled)} px, ${during} picked)`);
 await p.js(`document.getElementById('chapters').value = []`);
 
 // --- Leaving, and quiet sets ----------------------------------------------------------------------
 await reset();
-await tick(2); await tick(4); await settle();
-await p.click('#bar-foot [data-pick-none]'); await settle();
+await tick(2); await tick(4); await settled();
+await p.click('#bar-foot [data-pick-none]'); await settled();
 ok((await picked()).length === 0 && await p.js(`document.activeElement?.matches('.hk-check') && document.activeElement.closest('.hk-row')?.dataset.pick === document.getElementById('lib').rows()[4].dataset.pick`),
     'leave: × picks none, focus kept on the list, on the last box ticked');
 const before = await said();
-await p.js(`document.getElementById('lib').value = ['s1', 's2']`); await settle();
+await p.js(`document.getElementById('lib').value = ['s1', 's2']`); await eased();
 ok((await said()) === before && (await picked()).length === 2 && await visible('#bar-foot'), 'quiet: a value set by a script says nothing, and shows the bar');
 
 // --- Filters, and the empty list ----------------------------------------------------------------
@@ -293,10 +303,10 @@ const apart = await p.js(`(() => { const row = document.getElementById('lib-stat
         chosen: chosen.backgroundColor === look('var(--surface-high)') && chosen.borderTopColor === look('var(--hairline-strong)'), other: other.backgroundColor === 'rgba(0, 0, 0, 0)' }; })()`);
 ok(apart.noGround && apart.apart && apart.chosen && apart.other, `pills apart: no ground under the row, each pill on its own, only the chosen one with a ground and an edge (${JSON.stringify(apart)})`);
 const widthAtRest = await pillsWidth();
-await tick(0); await tick(1); await settle();
+await tick(0); await tick(1); await settled();
 const gone = (await picked())[0];
 const goneTitle = await p.js(`document.querySelector('[data-pick="${gone}"] .hk-row-text > span').textContent`);
-await p.click('#lib-search'); for (const k of 'or') await p.key(k); await settle();
+await p.click('#lib-search'); for (const k of 'or') await p.key(k); await settled();
 const left = await shownKeys();
 const searched = await counts();
 ok(left.length < 24 && searched.all === left.length && Object.entries(searched).filter(([v]) => v !== 'all').reduce((n, [, c]) => n + c, 0) === left.length,
@@ -305,41 +315,41 @@ ok(Math.abs(await pillsWidth() - widthAtRest) < 0.5, 'filters: the pills keep th
 const saidBefore = await said();
 ok(!left.includes(gone) && !(await picked()).includes(gone) && (await picked()).every(k => left.includes(k)), `filters: a picked row the filter hides is no longer picked (${goneTitle})`);
 ok((await said()) === saidBefore, 'filters: rows leaving the pick that way say nothing: the app hid them');
-for (const k of 'zzq') await p.key(k); await settle();
+for (const k of 'zzq') await p.key(k); await settled();
 ok((await shownKeys()).length === 0 && await visible('#lib-empty') && await visible('#lib .hk-list-head') && await visible('#lists .hk-list-title'), 'empty: no rows, the empty line, the heading and head row kept');
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'empty: nothing picked, no bar');
 ok(await p.js(`(() => { const b = document.querySelector('#lib [data-pick-all]'); return b.getAttribute('aria-disabled') === 'true' && b.dataset.tip === 'Nothing here to pick'; })()`), 'empty: the head row\'s tick box greyed, saying why');
-await p.click('#lib-empty-clear'); await settle();
+await p.click('#lib-empty-clear'); await settled();
 ok((await shownKeys()).length === 24 && await p.js(`document.getElementById('lib-search').value`) === '' && !await visible('#lib-empty'), 'empty: its Clear filters brings every row back');
-await p.click('#lib-status button[data-value="paused"]'); await settle();
+await p.click('#lib-status button[data-value="paused"]'); await settled();
 const paused = (await shownKeys()).length;
-await p.click('#lib-status button[data-value="reading"]'); await settle();
+await p.click('#lib-status button[data-value="reading"]'); await settled();
 const reading = (await shownKeys()).length;
 const rowsOf = status => p.js(`document.getElementById('lib').rows().filter(r => !r.hidden).every(r => r.dataset.status === ${q(status)})`);
 ok(paused > 0 && paused === atRest.paused && reading === atRest.reading && await rowsOf('reading') && await p.js(`document.querySelector('#lib-status [aria-checked="true"]').dataset.value`) === 'reading',
     `filters: a pill shows its status alone, one at a time (${paused} on hold, then ${reading} reading)`);
-await p.click('#lib-status button[data-value="all"]'); await settle();
+await p.click('#lib-status button[data-value="all"]'); await settled();
 ok((await shownKeys()).length === 24, 'filters: All shows every row again');
 
 // --- The search field ------------------------------------------------------------------------------
 await reset();
 const clearShown = () => visible('#lists .hk-search-clear');
 ok(!await clearShown(), 'search: no × while it is empty');
-await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settle();
+await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settled();
 ok(await clearShown() && (await shownKeys()).length === 1, 'search: with text, its × at the right');
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(await p.js(`document.getElementById('lib-search').value`) === 'salt' && await p.js(`document.activeElement !== document.getElementById('lib-search')`), 'search: Esc leaves the field, its text kept');
-await p.click('#lists .hk-search-clear'); await settle();
+await p.click('#lists .hk-search-clear'); await settled();
 ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement !== document.getElementById('lib-search')`) && !await clearShown(),
     'search: its × on the field left empties it, every row back, the field still without focus, the × gone');
-await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settle();
-await p.click('#lists .hk-search-clear'); await settle();
+await p.click('#lib-search'); for (const k of 'salt') await p.key(k); await settled();
+await p.click('#lists .hk-search-clear'); await settled();
 ok(await p.js(`document.getElementById('lib-search').value`) === '' && (await shownKeys()).length === 24 && await p.js(`document.activeElement === document.getElementById('lib-search')`),
     'search: its × on the field being typed in empties it, the field still focused');
 
 // --- The scrolling box -------------------------------------------------------------------------------
 await top();
-await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settle();
+await p.js(`document.querySelector('#chapters').closest('.hk-scroll').scrollIntoView({ block: 'center' })`); await settled();
 const barBox = await rect('#lists hk-scrollbar'), headBox = await rect('#chapters .hk-list-head');
 ok(barBox.t >= headBox.b - 0.5, `scrollbar: starts below the head row (bar ${Math.round(barBox.t)}, head's foot ${Math.round(headBox.b)})`);
 // The bar seen at its widest (hovered): 8 px, 3 px from the box's edge.
@@ -353,11 +363,23 @@ ok(barSeen - lastColumn >= 12, `scrollbar: at least 12 px between the last colum
 // wheel's first edge is the next one. The owner's wheel sends 80 px a turn, six or seven turns
 // within 70 ms on a quick spin (measured in Chrome on Windows).
 const scrollTop = () => p.js(`document.querySelector(${q(area)}).scrollTop`);
-const setTop = async t => { await p.js(`document.querySelector(${q(area)}).scrollTop = ${t}`); await settle(); };
+const setTop = async t => { await p.js(`document.querySelector(${q(area)}).scrollTop = ${t}`); await settled(); };
 const cleanTop = () => p.js(`(() => { const head = document.querySelector('#chapters .hk-list-head').getBoundingClientRect().bottom;
     return [...document.querySelectorAll('#chapters .hk-row')].some(r => Math.abs(r.getBoundingClientRect().top - head) < 0.5); })()`);
 const inBox = { x: barBox.l - 300, y: barBox.t + 150 };
-const turn = async (d, ms = 700, at = inBox) => { await p.mouse('mouseWheel', at.x, at.y, 'none', { deltaX: 0, deltaY: d }); await wait(ms); return scrollTop(); };
+const noGlide = `!document.querySelector('#lists hk-scrollbar').glide`;
+/**
+ * A turn of the wheel, and where the box is once it is `over`: when the box's glide has ended, or,
+ * for a turn the box leaves to the browser, when what is given holds; null where the next act
+ * follows at once. No pause is owed between turns: measured in this Chrome, a turn is one the page
+ * may stop however soon it follows another, whoever took that one (0 to 800 ms apart), and the
+ * browser's own scroll of the page is there in one step, not eased.
+ */
+const turn = async (d, over = noGlide, at = inBox) => {
+    await p.mouse('mouseWheel', at.x, at.y, 'none', { deltaX: 0, deltaY: d });
+    if (over) { await p.drawn(); await until(over); }
+    return scrollTop();
+};
 // The glide watched from inside the page, so a check reads what happened, not where the box is at
 // a moment a busy machine may reach late: each glide's end (where the box is, and its goal), each
 // position it passes on the way, whether each turn over the box could be stopped, and wherever the
@@ -380,19 +402,17 @@ await p.js(`(() => {
 })()`);
 const glides = () => p.js('window.glides');
 const freshGlides = () => p.js(`(() => { for (const k of ['ends', 'path', 'steps', 'strays', 'turns']) window.glides[k] = []; })()`);
-/** Waits until no glide runs (a few seconds at most); whether it came to rest. */
-const resting = async () => { for (let t = 0; t < 4000; t += 50) { if (await p.js(`!document.querySelector('#lists hk-scrollbar').glide`)) return true; await wait(50); } return false; };
 await setTop(0);
 const stops = [await turn(100), await turn(53), await turn(400)];
 ok(stops.join() === '88,132,528' && await cleanTop(), `wheel: a turn moves whole rows, 2 for 100 px, 1 for 53, 9 for 400, each ending on a row's edge (${stops.join(', ')} px)`);
 // From a row's edge mid-box, as the first frame's time can be before the turn's.
 await setTop(88); await freshGlides();
-await turn(100, 0); await resting(); await wait(100);
+await turn(100);
 const glided = await glides(), between = glided.steps.filter(t => t > 88 && t < 176);
 ok(between.length >= 3 && glided.steps.every((t, i) => t >= 88 && t < 176 && (i === 0 || t >= glided.steps[i - 1])) && glided.ends.length === 1 && glided.ends[0].top === 176 && await scrollTop() === 176,
     `wheel: it glides there, never a step back (from 88 by ${glided.steps.map(t => Math.round(t * 10) / 10).join(' ')} to ${glided.ends.map(e => e.top).join()})`);
 await setTop(0);
-await turn(100, 0);
+await turn(100, null);
 ok(await turn(100) === 176, 'wheel: two turns in quick succession add up');
 await setTop(20);
 ok(await turn(100) === 88, 'wheel: from between two rows, the next edge counts as the first (20 → 88 px)');
@@ -402,7 +422,10 @@ ok(await turn(100) === 88, 'wheel: from between two rows, the next edge counts a
 let pair;
 for (let i = 0; i < 3 && !pair?.uncancelable; i++) {
     await setTop(0); await freshGlides();
-    await turn(-100, 0); await turn(100, 800);
+    // Still a time: waited for by name (both turns seen, no glide, the page back where it was, or
+    // 100 px up when the box took the second turn) it ran out in 1 run of 12 at 4 at once, the
+    // pair never sent so; why is not known yet.
+    await turn(-100, null); await turn(100, null); await wait(800);
     const seen = await glides();
     pair = { uncancelable: seen.turns.length === 2 && seen.turns[1] === false, box: await scrollTop(), glides: seen.ends.length };
 }
@@ -421,34 +444,36 @@ for (const [gap, d] of recorded) {
     await wait(gap);
     await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d });
 }
-const replayRested = await resting(); await wait(100);
+await p.drawn();
+const replayRested = await until(noGlide);
 const replay = await glides(), replayEnd = await scrollTop();
 const offGoal = replay.ends.filter(e => Math.abs(e.top - e.goal) > 0.5 || Math.abs(e.top / 44 - Math.round(e.top / 44)) > 0.02);
 ok(replayRested && replay.ends.length > 10 && offGoal.length === 0 && replay.strays.length === 0 && replayEnd % 44 === 0,
     `wheel: the owner's recorded turns, replayed, glide on to rows' edges (${replay.ends.length} glides, ${offGoal.length} off their goal ${offGoal.map(e => `${e.top}/${e.goal}`).join(' ')}; ${replay.strays.length} stops off an edge without one ${replay.strays.slice(0, 8).join(' ')}; at the end ${replayEnd} px)`);
 await setTop(0); await freshGlides();
-await turn(100, 0);
-await setTop(300); await resting(); await wait(300);
+await turn(100, null);
+await setTop(300); await until(noGlide);
 const yielded = await glides();
 ok(await scrollTop() === 300 && yielded.ends.length === 1 && yielded.ends[0].top === 300 && yielded.ends[0].goal === 88,
     `wheel: its glide gives way when the bar or a key moves the box (${yielded.ends.map(e => `ended at ${e.top} on its way to ${e.goal}`).join()}; box ${await scrollTop()} px)`);
 await setTop(0);
-ok(await turn(10) === 10, 'wheel: a touchpad\'s glide (10 px) is the browser\'s own');
+ok(await turn(10, `${noGlide} && document.querySelector(${q(area)}).scrollTop > 0`) === 10, 'wheel: a touchpad\'s glide (10 px) is the browser\'s own');
 await p.js(`document.documentElement.dataset.motion = 'off'`);
 await setTop(0);
-const noMotion = await turn(100, 0);
+const noMotion = await turn(100, null);
 await p.js(`document.documentElement.dataset.motion = 'normal'`);
 ok(noMotion === 88, `wheel: with motion off, it is there at once (${noMotion} px)`);
 await setTop(0);
 const handle = await rect('#lists hk-scrollbar .hk-scroll-handle');
 const grab = { x: handle.l + handle.w / 2, y: handle.t + 10 };
-await drag(grab, [{ x: grab.x, y: grab.y + 7 }, { x: grab.x, y: grab.y + 13 }], true); await wait(300);
+await drag(grab, [{ x: grab.x, y: grab.y + 7 }, { x: grab.x, y: grab.y + 13 }], true); await settled();
 const held = await scrollTop();
-await p.mouse('mouseReleased', grab.x, grab.y + 13, 'left'); await wait(700);
+// Let go, the box at rest with no glide running: a glide begun on letting go would be waited out, and seen.
+await p.mouse('mouseReleased', grab.x, grab.y + 13, 'left'); await settled(noGlide);
 ok(held % 44 !== 0 && await scrollTop() === held, `bar: its handle lets go between two rows, and the box stays there (${Math.round(held)} px)`);
-const endTop = await turn(20000, 900);
+const endTop = await turn(20000);
 const pageBefore = await p.js('scrollY');
-const stillEnd = await turn(100);
+const stillEnd = await turn(100, `scrollY > ${pageBefore}`);
 const pageAfter = await p.js('scrollY');
 ok(endTop === await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.scrollHeight - a.clientHeight; })()`) && stillEnd === endTop && pageAfter > pageBefore,
     `wheel: at its end, a turn goes on to the page (${endTop} px; page ${Math.round(pageBefore)} → ${Math.round(pageAfter)})`);
@@ -456,7 +481,7 @@ await setTop(0);
 await top();
 const libRow = await rect('#lib .hk-row:nth-child(4)');
 const pageFrom = await p.js('scrollY');
-await turn(100, 700, { x: libRow.l + 300, y: libRow.t + 10 });
+await turn(100, `scrollY !== ${pageFrom}`, { x: libRow.l + 300, y: libRow.t + 10 });
 const pageMoved = await p.js('scrollY') - pageFrom;
 ok(pageMoved === 100, `wheel: on a page list, the browser's own turn (${Math.round(pageMoved)} px)`);
 
@@ -468,7 +493,7 @@ const allBox = n => `#updates .hk-group:nth-of-type(${n}) [data-pick-all]`;
 const boxState = sel => p.js(`document.querySelector(${q(sel)}).getAttribute('aria-checked')`);
 const upRowBox = key => `#updates [data-pick="${key}"] .hk-check`;
 const newKeys = await groupKeys('up-new'), seenKeys = await groupKeys('up-seen');
-await p.js(`document.getElementById('updates').scrollIntoView({ block: 'center' })`); await settle();
+await p.js(`document.getElementById('updates').scrollIntoView({ block: 'center' })`); await settled();
 const headX = (await rect(allBox(1))).l, rowX = (await rect(upRowBox(newKeys[0]))).l, seenHeadX = (await rect(allBox(2))).l;
 ok(Math.abs(headX - rowX) < 0.5 && Math.abs(seenHeadX - rowX) < 0.5, `groups: each heading's tick box in the rows' box column (${headX}, ${seenHeadX}, rows ${rowX})`);
 // Waited for, not read a fixed time after: the bar fades in from opacity 0, which a busy machine
@@ -482,21 +507,21 @@ await until(Object.values(groupPicked).join(' && '));
 const groupUps = await ups(), groupBar = await p.js(groupPicked.bar);
 ok(await p.js(groupPicked.value) && await p.js(groupPicked.own) && await p.js(groupPicked.other) && groupBar,
     `groups: a group's pick-all picks its rows alone (${newKeys.length} of ${newKeys.length + seenKeys.length}), the bar comes (picked ${groupUps.length}, ${JSON.stringify(groupUps) === JSON.stringify(newKeys) ? 'its group\'s' : 'not its group\'s'}; boxes ${await boxState(allBox(1))}, ${await boxState(allBox(2))}; the bar ${groupBar ? 'shown' : 'not shown'})`);
-await p.click(upRowBox(seenKeys[1])); await settle();
+await p.click(upRowBox(seenKeys[1])); await settled();
 ok(await boxState(allBox(2)) === 'mixed' && await boxState(allBox(1)) === 'true', 'groups: one row picked in a group marks that group alone as partly picked');
-await p.click(allBox(1)); await settle();
+await p.click(allBox(1)); await settled();
 ok(JSON.stringify(await ups()) === JSON.stringify([seenKeys[1]]) && await boxState(allBox(1)) === 'false', 'groups: pressed again, it gives back its group\'s rows, the other group\'s picks kept');
-await p.js(`document.getElementById('updates').value = []`); await settle();
-await p.click(upRowBox(newKeys[3])); await settle();
-await press(await p.centre(upRowBox(seenKeys[1])), SHIFT); await settle();
+await p.js(`document.getElementById('updates').value = []`); await settled();
+await p.click(upRowBox(newKeys[3])); await settled();
+await press(await p.centre(upRowBox(seenKeys[1])), SHIFT); await settled();
 ok(JSON.stringify(await ups()) === JSON.stringify([newKeys[3], newKeys[4], seenKeys[0], seenKeys[1]]), `groups: Shift-click runs over the groups' line (${JSON.stringify(await ups())})`);
-await p.click('#up-read'); await settle();
+await p.click('#up-read'); await settled();
 ok((await groupKeys('up-new')).length === newKeys.length - 2 && (await groupKeys('up-seen')).length === seenKeys.length + 2, 'groups: Mark read moves the picked new rows to Seen');
-await p.click('#up-clear'); await settle();
+await p.click('#up-clear'); await settled();
 const seenEmpty = await p.js(`(() => { const b = document.querySelector(${q(allBox(2))}); return { rows: document.querySelectorAll('#up-seen [data-pick]').length, empty: Boolean(document.querySelector('#up-seen .hk-empty')), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? null }; })()`);
 ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.greyed === 'true' && seenEmpty.tip === 'Nothing here to pick' && await p.js(`document.querySelector(${q(allBox(1))}).getAttribute('aria-disabled')`) === 'false',
     `groups: a group with nothing to pick keeps its heading, its box greyed, saying why (${JSON.stringify(seenEmpty)})`);
-await p.js(`document.getElementById('updates').value = []`); await settle();
+await p.js(`document.getElementById('updates').value = []`); await settled();
 
 // --- A picture at a row's start ------------------------------------------------------------------------
 // Each figure as measured in Manhwara's own app (its built web app, the library and New chapters,
@@ -570,7 +595,7 @@ for (const [width, stage, what] of [
     [570, 'floor', 'the title at its floor (its titles all shorter), the gap narrowed to keep it there'],
     [545, 'widths after a hide', 'Updated hidden, its name and cells and its track, the gap and the title back first'],
     [440, 'squeezed after a hide', 'nothing left to hide, the title alone below its floor']]) {
-    await p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+    await resize(width);
     const d = await laidOut();
     const want = expectedFit({ room: d.room, columns: [{ floor: 20 }, { floor: 44 }, { floor: 100 }, { floor: 84, rank: 1 }], words: d.words, lead: d.lead, most: 24 });
     const others = d.tracks.slice(2), at = list => others.every((t, i) => Math.abs(t - list[i]) < 0.5);
@@ -587,17 +612,18 @@ for (const [width, stage, what] of [
         ok(narrowAudit.off.length === 0, `columns: narrow, the rows still line up (${narrowAudit.off.length} off${narrowAudit.off.length ? '\n' + report(narrowAudit.off) : ''})`);
     }
 }
-await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false }); await settle();
+await resize(1400);
 ok((await tracks()).n === 5, 'columns: wide again, Updated is back');
 
 // --- Other views: cards and a grid of covers -----------------------------------------------------------
 // Each figure as measured in Manhwara's library, its Banners and Covers views (2026-11-06).
-const view = async v => { await p.click(`#lib-view button[data-value="${v}"]`); await settle(); await top(); };
+// A view's look is read where it ends: a card's edge and art and the tick boxes ease.
+const view = async v => { await p.click(`#lib-view button[data-value="${v}"]`); await settled(); await top(); await eased(); };
 const switchLook = await p.js(`[...document.querySelectorAll('#lib-view button')].map(b => { const r = b.getBoundingClientRect(), i = b.querySelector('svg').getBoundingClientRect();
     return r.width + 'x' + r.height + ' ' + i.width + ' ' + b.getAttribute('role') + ' ' + b.getAttribute('aria-checked'); })`);
 ok(switchLook.join() === '34x30 18 radio true,34x30 18 radio false,34x30 18 radio false', `view: the switch, three icons 34 × 30, the icon 18, one of them chosen (${switchLook})`);
 const atCards = await p.centre('#lib-view button[data-value="cards"]');
-await p.mouse('mouseMoved', atCards.x, atCards.y, 'none'); await wait(800);
+await p.mouse('mouseMoved', atCards.x, atCards.y, 'none'); await until(`document.querySelector('.hk-tooltip.shown') !== null`);
 ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'As cards', 'view: each icon names its view in a tooltip');
 await p.js(`document.getElementById('lib').value = ['s2']`);
 await view('cards');
@@ -638,10 +664,10 @@ ok(cardHead.names === 'title' && cardHead.menu && Math.abs(cardHead.end) < 0.5 &
 // The sort menu: its sorts, then under a hairline the chosen one's two orders. A sort picked comes in
 // its own order; the current one picked again stays; an order picked turns the list.
 await p.js(`window.sortSaid = []; document.getElementById('lib-sort').addEventListener('sort', e => sortSaid.push(e.detail.value + ':' + e.detail.order))`);
-const openSort = async () => { await p.click('#lib .hk-sort-menu'); await settle(); };
-const sortTo = async v => { await openSort(); await p.click(`#lib-sort button[data-value="${v}"]`); await settle(); };
+const openSort = async () => { await p.click('#lib .hk-sort-menu'); await settled(); };
+const sortTo = async v => { await openSort(); await p.click(`#lib-sort button[data-value="${v}"]`); await settled(); };
 // An order not drawn is closed on and left for the checks to find, not thrown on.
-const orderTo = async o => { await openSort(); const item = `#lib-sort button[data-order="${o}"]`; if (await p.js(`Boolean(document.querySelector('${item}'))`)) await p.click(item); else await openSort(); await settle(); };
+const orderTo = async o => { await openSort(); const item = `#lib-sort button[data-order="${o}"]`; if (await p.js(`Boolean(document.querySelector('${item}'))`)) await p.click(item); else await openSort(); await settled(); };
 const menuState = () => p.js(`(() => { const m = document.querySelector('#lib .hk-sort-menu'), menu = document.getElementById('lib-sort');
     return { says: m.querySelector('[data-menu-value]')?.textContent, sign: m.querySelector('.hk-sort-sign').dataset.sign, label: m.getAttribute('aria-label'),
         end: (() => { const h = m.parentElement, at = () => Math.round((h.getBoundingClientRect().right - 8 - m.getBoundingClientRect().right) * 10) / 10;
@@ -674,12 +700,13 @@ ok(m4.sign === 'highest-first' && m4.says === 'Updated' && m4.title === 'none' &
 await sortTo('status');
 const m5 = await menuState();
 ok(m5.orders === 'Ascending*|Descending' && m5.sign === 'lowest-first', `sort menu: a sort with no names for its orders, Ascending and Descending (${JSON.stringify(m5)})`);
-await sortTo('updated');
+// The audit reads places: the sort's button, just pressed, stood 1.5 px off its line in 2 runs of 12 at 4 at once.
+await sortTo('updated'); await eased();
 const cardsAudit = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
 ok(cardsAudit.off.length === 0, `cards: aligned (${cardsAudit.compared} pairs, ${cardsAudit.off.length} off${cardsAudit.off.length ? '\n' + report(cardsAudit.off) : ''})`);
 
-await p.js(`document.getElementById('lib').value = []`); await settle();
-await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
+await p.js(`document.getElementById('lib').value = []`); await settled();
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
 ok(await opacity('#lib-rows > :first-child .hk-check') === 0.5, 'cards: with nothing picked, the tick boxes half seen at rest');
 await view('covers');
 const coverLook2 = () => p.js(`(() => { const grid = document.getElementById('lib-rows'), g = getComputedStyle(grid), shown = [...grid.children].filter(c => c.checkVisibility());
@@ -701,20 +728,20 @@ const onAccent = await colourOf('var(--on-accent)');
 ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
     `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
 const firstCover = await p.centre('#lib-rows > :first-child .hk-cover-picture');
-await p.mouse('mouseMoved', firstCover.x, firstCover.y, 'none'); await settle();
+await p.mouse('mouseMoved', firstCover.x, firstCover.y, 'none'); await eased();
 ok(await opacity('#lib-rows > :first-child .hk-check') === 1 && await opacity('#lib-rows > :nth-child(2) .hk-check') === 0, 'covers: the pointer over a cover shows its tick box alone');
-await p.mouse('mouseMoved', 5, 5, 'none'); await settle();
-await p.js(`document.getElementById('lib').value = ['s2']`); await settle();
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+await p.js(`document.getElementById('lib').value = ['s2']`); await eased();
 const picked1 = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a.querySelector('.hk-cover-picture'));
     return { ring: c.outlineWidth + ' ' + c.outlineStyle + ' ' + c.outlineColor + ' ' + c.outlineOffset, seen: [...document.querySelectorAll('#lib-rows .hk-check')].every(b => getComputedStyle(b).opacity === '1') }; })()`);
 ok(picked1.ring === `2px solid ${accent} 2px` && picked1.seen, `covers: a picked cover ringed in the accent 2 outside it; every tick box seen while one is picked (${JSON.stringify(picked1)})`);
-await p.js(`document.getElementById('lib').value = []`); await settle();
+await p.js(`document.getElementById('lib').value = []`); await settled();
 const coverBox = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
 const firstBox = await coverBox(0), thirdBox = await coverBox(2), coverKeys = await shownKeys();
-await p.mouse('mouseMoved', firstBox.x, firstBox.y, 'none'); await settle();
+await p.mouse('mouseMoved', firstBox.x, firstBox.y, 'none'); await settled();
 await drag(firstBox, [{ x: (firstBox.x + thirdBox.x) / 2, y: firstBox.y }, thirdBox]);
 ok(JSON.stringify(await picked()) === JSON.stringify(coverKeys.slice(0, 3)), `covers: a drag along a line of covers picks the run (${await picked()})`);
-await p.js(`document.getElementById('lib').value = []`); await settle();
+await p.js(`document.getElementById('lib').value = []`); await settled();
 const coversAudit = await p.js(alignAudit.replace(`'body *'`, `'#lists *'`));
 ok(coversAudit.off.length === 0, `covers: aligned (${coversAudit.compared} pairs, ${coversAudit.off.length} off${coversAudit.off.length ? '\n' + report(coversAudit.off) : ''})`);
 await view('rows');
@@ -725,54 +752,57 @@ ok(await p.js(`document.querySelector('#lib-rows > .hk-row') !== null && documen
 // below moves when they come; asked again, the covers shown stay, faint, until the answer.
 await p.js(`document.getElementById('loading').scrollIntoView()`);
 const noteTop = () => p.js(`document.querySelector('#loading > .hk-note').getBoundingClientRect().top`);
-await p.click('#load-anew'); await settle();
+await p.click('#load-anew'); await settled();
 const waiting = await p.js(`(() => { const w = [...document.querySelectorAll('#popular > .hk-waiting')]; return { n: w.length, hidden: w.every(e => e.getAttribute('aria-hidden') === 'true'),
     h: w[0]?.getBoundingClientRect().height, ground: getComputedStyle(w[0]).backgroundColor, inside: [...w[0].children].every(c => getComputedStyle(c).visibility === 'hidden') }; })()`);
 const noteBefore = await noteTop();
-await wait(1400);
+// The page's answer comes on its timer: waited for by what it brings, the busy mark gone.
+const answeredYet = `!document.getElementById('popular').hasAttribute('aria-busy')`;
+await until(answeredYet); await settled();
 const came = await p.js(`(() => { const c = document.querySelector('#popular > .hk-cover-card:not(.hk-waiting)'); return { n: document.querySelectorAll('#popular > .hk-waiting').length, h: c?.getBoundingClientRect().height }; })()`);
 ok(waiting.n === 6 && waiting.hidden && waiting.inside && waiting.ground === surfaceLow, `loading: a placeholder in each place, one block on the low surface, saying nothing (${JSON.stringify(waiting)})`);
 ok(came.n === 0 && Math.abs(came.h - waiting.h) < 0.5 && Math.abs(await noteTop() - noteBefore) < 0.5, `loading: each placeholder the size of the cover that replaces it: nothing below moves (${waiting.h} → ${came.h})`);
-await p.click('#load-again'); await wait(500);
+await p.click('#load-again'); await eased();
 const busy = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), n: g.children.length, faint: [...g.children].every(c => getComputedStyle(c).opacity === '0.5') }; })()`);
-await wait(1200);
+await until(answeredYet); await eased();
 const answered = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), faint: [...g.children].some(c => getComputedStyle(c).opacity !== '1') }; })()`);
 ok(busy.busy === 'true' && busy.n === 6 && busy.faint && answered.busy === null && !answered.faint, `loading: asked again, the covers shown stay, faint, until the answer comes (${JSON.stringify(busy)} → ${JSON.stringify(answered)})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();
-await tick(1); await tick(2); await settle();
+await tick(1); await tick(2); await settled();
 // Delete asks first, inside the bar: the question, Cancel, then Delete again; the bar no narrower.
 const asking = () => p.js(`(() => { const b = document.getElementById('bar-foot'), q = b.querySelector('.hk-bar-question');
     return q && q.checkVisibility() ? { ask: q.querySelector('.hk-bar-ask').textContent, buttons: [...q.querySelectorAll('button')].map(x => x.textContent.trim()),
         own: [...b.children].filter(c => c !== q && c.checkVisibility()).length, focus: document.activeElement?.textContent.trim() } : null; })()`);
 const barWide = (await rect('#bar-foot')).w;
-await p.click('#bar-foot [value="delete"]'); await settle();
+await p.click('#bar-foot [value="delete"]'); await settled();
 const q1 = await asking();
 ok(q1?.ask === 'Delete 2 series?' && q1.buttons.join() === 'Cancel,Delete' && q1.own === 0 && q1.focus === 'Cancel' && (await shownKeys()).length === 24,
     `ask: Delete asks inside the bar, the bar's own content away, focus on Cancel, nothing deleted (${JSON.stringify(q1)})`);
 ok((await rect('#bar-foot')).w >= barWide, `ask: the bar no narrower while it asks (${barWide} → ${(await rect('#bar-foot')).w})`);
-await p.key('Escape'); await settle();
+await p.key('Escape'); await settled();
 ok(!await asking() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'delete', 'ask: Esc leaves the question, the picks kept, focus back on Delete');
-await p.click('#bar-foot [value="delete"]'); await settle();
-await p.click('#bar-foot [data-hk-cancel]'); await settle();
+await p.click('#bar-foot [value="delete"]'); await settled();
+await p.click('#bar-foot [data-hk-cancel]'); await settled();
 ok(!await asking() && (await picked()).length === 2 && (await shownKeys()).length === 24, 'ask: Cancel leaves it unanswered');
-await p.click('#bar-foot [value="delete"]'); await settle();
-await tick(3); await settle();
+await p.click('#bar-foot [value="delete"]'); await settled();
+await tick(3); await settled();
 ok(!await asking() && (await picked()).length === 3, 'ask: the picks changing leave the question unanswered');
-await tick(3); await settle();
-await p.click('#bar-foot [value="delete"]'); await settle();
-await p.click('#bar-foot [data-hk-answer]'); await settle();
+await tick(3); await settled();
+await p.click('#bar-foot [value="delete"]'); await settled();
+await p.click('#bar-foot [data-hk-answer]'); await settled();
 const afterAnswer = { rows: (await shownKeys()).length, picked: (await picked()).length, bar: await visible('#bar-foot'), said: await said(),
     focus: await p.js(`document.activeElement?.matches('#lib .hk-check') || document.activeElement?.outerHTML.slice(0, 50)`) };
 ok(afterAnswer.rows === 22 && afterAnswer.picked === 0 && !afterAnswer.bar && afterAnswer.said === 'Deleted: 2 series (said confirm: "delete")' && afterAnswer.focus === true,
     `ask: its answer acts — the rows gone, the picks with them, focus kept on the list's tick boxes (${JSON.stringify(afterAnswer)})`);
-await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await settle();
+await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await eased();
 const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));
 ok(aA.compared > 0 && aA.off.length === 0, `alignment with the bar: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);
 const page = await p.js(alignAudit);
 ok(page.off.length === 0, `alignment on the page: ${page.compared} pairs, ${page.off.length} off${page.off.length ? '\n' + report(page.off) : ''}`);
 ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
+ok(!late(), `no wait ran out${late()}`);
 
 await p.close();
 server.kill();
