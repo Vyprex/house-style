@@ -4,7 +4,7 @@
 // Usage: node kit/web/test/reorder.test.mjs. Exit status 1 when any check fails.
 
 import { wait } from '../../../checks/browser.mjs';
-import { p, ok, onStage, finish } from './suite.mjs';
+import { p, ok, onStage, finish, until, settled, eased } from './suite.mjs';
 
 const plain = 'order=on&sort=none&picks=off';
 const stage = async (query = plain, width) => {
@@ -19,9 +19,14 @@ const token = name => p.js(`(() => { const s = document.createElement('span'); s
 const menuOpen = () => p.js(`!!document.querySelector('#hk-order-menu:popover-open')`);
 const focused = () => p.js(`document.activeElement.closest('hk-handle')?.value ?? null`);
 const said = () => p.js(`document.querySelector('.hk-order-said')?.textContent ?? ''`);
+// A move is said 100 ms after it, by a timer of the page: hush() empties what was said before an
+// act, and spoken() waits for the words that act brings.
+const hush = () => p.js(`(() => { const v = document.querySelector('.hk-order-said'); if (v) v.textContent = ''; })()`);
+const spoken = () => until(`!!document.querySelector('.hk-order-said')?.textContent`);
 const press = async at => { await p.mouse('mouseMoved', at.x, at.y, 'none'); await p.mouse('mousePressed', at.x, at.y, 'left', { buttons: 1 }); };
+// 40 ms between a drag's moves: a person's pace, kept.
 const drag = async (x, y) => { await p.mouse('mouseMoved', x, y, 'left', { buttons: 1 }); await wait(40); };
-const release = async (x, y) => { await p.mouse('mouseReleased', x, y); await wait(120); };
+const release = async (x, y) => { await p.mouse('mouseReleased', x, y); await settled(); };
 const rowLook = n => js(`(() => { const r = document.querySelector('#stage .hk-row:nth-child(${n})'), s = getComputedStyle(r), b = r.getBoundingClientRect(); return { lifted: r.classList.contains('hk-lifted'), bg: s.backgroundColor, shadow: s.boxShadow, z: s.zIndex, translate: r.style.translate, transition: s.transitionProperty + ' ' + s.transitionDuration, top: b.top, left: b.left, height: b.height }; })()`);
 
 // --- Its look and place -------------------------------------------------------------------------
@@ -34,7 +39,7 @@ ok(place.gap === 8, `order: 8 from the handle to what follows it (${place.gap})`
 ok(place.roomW === 24 && Math.abs(place.titleX - place.nameX) < 0.5, `order: the head row keeps the room, its name over the titles (${place.titleX}, ${place.nameX})`);
 ok(place.label === `Move ${place.name}` && place.popup === 'menu', `order: the handle named for its row and says it opens a menu (${place.label}, ${place.popup})`);
 ok(place.colour === await token('--text-faint'), `order: the handle faint at rest (${place.colour})`);
-await p.mouse('mouseMoved', ...Object.values(await p.centre(handleOf(2))), 'none'); await wait(250);
+await p.mouse('mouseMoved', ...Object.values(await p.centre(handleOf(2))), 'none'); await eased();
 ok(await p.js(`getComputedStyle(document.querySelector('${handleOf(2)}')).color`) === await token('--text'), 'order: the handle in full under the pointer');
 
 // --- The drag -----------------------------------------------------------------------------------
@@ -71,7 +76,7 @@ look = await rowLook(3);
 ok(!look.lifted && look.translate === '' && await p.js(`!document.documentElement.classList.contains('hk-ordering')`), 'order: on release nothing is left lifted');
 ok(!await menuOpen(), 'order: the click that ends a drag opens no menu');
 ok(await focused() === start[1], `order: focus stays on the handle after a drag (${await focused()})`);
-await wait(150);
+await spoken();
 ok(await said() === `Moved between ${await p.js(`document.querySelector('#stage .hk-row:nth-child(2) hk-handle').getAttribute('name')`)} and ${await p.js(`document.querySelector('#stage .hk-row:nth-child(4) hk-handle').getAttribute('name')`)}`, `order: a drag is said aloud (${await said()})`);
 ok(await p.js(`document.querySelector('.hk-order-said')?.getAttribute('aria-live') ?? ''`) === 'polite', 'order: said politely');
 
@@ -85,7 +90,7 @@ ok((await moves()).length === 0 && !await menuOpen(), 'order: dragged and let go
 await stage();
 start = await keys();
 at = await p.centre(handleOf(2));
-await press(at); await drag(at.x, at.y + h * 1.2); await p.key('Escape'); await wait(80);
+await press(at); await drag(at.x, at.y + h * 1.2); await p.key('Escape'); await settled();
 look = await rowLook(2);
 ok(!look.lifted && look.translate === '' && (await rowLook(3)).translate === '', `order: Esc puts the row back (${JSON.stringify(look)})`);
 await drag(at.x, at.y + h * 2);
@@ -107,16 +112,19 @@ await release(at.x, at.y - h * 4);
 await stage();
 start = await keys();
 await p.js(`document.querySelector('${handleOf(2)}').focus()`);
-await p.key('ArrowUp'); await wait(180);
+await p.key('ArrowUp'); await settled();
 after = await keys();
 ok(after[0] === start[1] && after[1] === start[0], `order: ↑ moves the row up one (${after.slice(0, 2)})`);
 ok(await focused() === start[1] && await p.js(`document.activeElement.matches(':focus-visible')`), `order: focus stays on the handle, its ring shown (${await focused()})`);
+await spoken();
 ok(await said() === 'Moved to the top', `order: to the top, said (${await said()})`);
-await p.key('ArrowUp'); await wait(60);
+await p.key('ArrowUp'); await settled();
 ok((await moves()).length === 1, 'order: ↑ on the first row does nothing');
-await p.key('ArrowDown'); await wait(180);
+await hush();
+await p.key('ArrowDown'); await settled();
 ok(JSON.stringify(await keys()) === JSON.stringify(start) && (await moves()).length === 2, 'order: ↓ moves it back, one change for each key');
 const names = await js(`[...document.querySelectorAll('#stage .hk-row hk-handle')].slice(0, 4).map(h => h.getAttribute('name'))`);
+await spoken();
 ok(await said() === `Moved between ${names[0]} and ${names[2]}`, `order: between two, said (${await said()})`);
 const quick = JSON.parse(await p.js(`(async () => {
     const h = document.querySelector('${handleOf(2)}'), press = () => h.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })), voice = document.querySelector('.hk-order-said');
@@ -126,57 +134,57 @@ ok(quick[0] === '' && quick[1] === '' && quick[2] !== '', `order: a run of moves
 // --- The menu -----------------------------------------------------------------------------------
 await stage();
 start = await keys();
-await p.click(handleOf(1)); await wait(150);
-const items = () => js(`[...document.querySelectorAll('#hk-order-menu [data-move]')].map(b => [b.textContent, b.getAttribute('aria-disabled'), b.dataset.tip ?? null])`);
+await p.click(handleOf(1)); await settled();
+const items =() => js(`[...document.querySelectorAll('#hk-order-menu [data-move]')].map(b => [b.textContent, b.getAttribute('aria-disabled'), b.dataset.tip ?? null])`);
 let list = await items();
 ok(await menuOpen(), 'order: a click on the handle opens the menu');
 ok(JSON.stringify(list.map(i => i[0])) === JSON.stringify(['Move up', 'Move down', 'Move to top', 'Move to bottom']), `order: the menu holds the four moves (${list.map(i => i[0])})`);
 ok(list[0][1] === 'true' && list[0][2] === 'Already first' && list[2][1] === 'true' && list[2][2] === 'Already first' && list[1][1] === null && list[3][1] === null, `order: on the first row, up and to top greyed with the reason (${JSON.stringify(list)})`);
-await p.click('#hk-order-menu [data-move="0"]'); await wait(100);
+await p.click('#hk-order-menu [data-move="0"]'); await settled();
 ok((await moves()).length === 0, 'order: a greyed item moves nothing');
-if (await menuOpen()) { await p.key('Escape'); await wait(100); }
+if (await menuOpen()) { await p.key('Escape'); await settled(); }
 const lastRow = (await keys()).length;
-await p.click(handleOf(lastRow)); await wait(150);
+await p.click(handleOf(lastRow)); await settled();
 list = await items();
 ok(list[1][1] === 'true' && list[1][2] === 'Already last' && list[3][1] === 'true' && list[0][1] === null, `order: on the last row, down and to bottom greyed with the reason (${JSON.stringify(list)})`);
-await p.key('Escape'); await wait(100);
-await p.click(handleOf(1)); await wait(150);
-await p.click('#hk-order-menu [data-move="3"]'); await wait(200);
+await p.key('Escape'); await settled();
+await p.click(handleOf(1)); await settled();
+await p.click('#hk-order-menu [data-move="3"]'); await settled();
 after = await keys();
 ok(after.at(-1) === start[0] && !await menuOpen() && (await moves()).length === 1, `order: Move to bottom sends the row to the end and the menu closes (${after.at(-1)})`);
 ok(await focused() === start[0], `order: focus back on the handle after the menu (${await focused()})`);
 await stage();
 start = await keys();
-await p.click(handleOf(3)); await wait(150);
-await p.click('#hk-order-menu [data-move="2"]'); await wait(200);
+await p.click(handleOf(3)); await settled();
+await p.click('#hk-order-menu [data-move="2"]'); await settled();
 ok((await keys())[0] === start[2], 'order: Move to top');
-await p.click(handleOf(2)); await wait(150);
-await p.click('#hk-order-menu [data-move="1"]'); await wait(200);
+await p.click(handleOf(2)); await settled();
+await p.click('#hk-order-menu [data-move="1"]'); await settled();
 ok((await keys())[2] === start[0], 'order: Move down');
-await p.click(handleOf(3)); await wait(150);
-await p.click('#hk-order-menu [data-move="0"]'); await wait(200);
+await p.click(handleOf(3)); await settled();
+await p.click('#hk-order-menu [data-move="0"]'); await settled();
 ok((await keys())[1] === start[0], 'order: Move up');
 // Enter on the handle opens it from the keys.
 await p.js(`document.querySelector('${handleOf(2)}').focus()`);
-await p.key('Enter'); await wait(150);
+await p.key('Enter'); await settled();
 ok(await menuOpen() && await p.js(`document.activeElement.matches('#hk-order-menu [data-move]')`), 'order: Enter opens the menu, focus on its first item');
-await p.key('Escape'); await wait(120);
+await p.key('Escape'); await settled();
 
 // --- A handle greyed ----------------------------------------------------------------------------
 await stage();
 start = await keys();
 await p.js(`(() => { const h = document.querySelector('#stage .hk-row:nth-child(2) hk-handle'); h.setAttribute('disabled', ''); h.dataset.tip = 'Sorted by title: clear the sort to move rows'; })()`);
-await wait(350);
-const off = await js(`(() => { const b = document.querySelector('${handleOf(2)}'); return { off: b.getAttribute('aria-disabled'), tip: b.dataset.tip, menu: b.dataset.menu ?? null, popup: b.getAttribute('aria-haspopup'), opacity: getComputedStyle(b).opacity }; })()`);
+await eased();
+const off =await js(`(() => { const b = document.querySelector('${handleOf(2)}'); return { off: b.getAttribute('aria-disabled'), tip: b.dataset.tip, menu: b.dataset.menu ?? null, popup: b.getAttribute('aria-haspopup'), opacity: getComputedStyle(b).opacity }; })()`);
 ok(off.off === 'true' && off.tip?.startsWith('Sorted by') && off.opacity === '0.38' && off.menu === null && off.popup === null, `order: a handle greyed, saying why, no menu (${JSON.stringify(off)})`);
 at = await p.centre(handleOf(2));
 await press(at); await drag(at.x, at.y + h * 1.2);
 ok(!(await rowLook(2)).lifted, 'order: a greyed handle does not drag');
 await release(at.x, at.y + h * 1.2);
-await p.click(handleOf(2)); await wait(120);
+await p.click(handleOf(2)); await settled();
 ok(!await menuOpen(), 'order: a greyed handle opens no menu');
 await p.js(`document.querySelector('${handleOf(2)}').focus()`);
-await p.key('ArrowUp'); await wait(60);
+await p.key('ArrowUp'); await settled();
 ok((await moves()).length === 0 && JSON.stringify(await keys()) === JSON.stringify(start), 'order: a greyed handle takes no key');
 await p.js(`document.querySelector('#stage .hk-row:nth-child(2) hk-handle').removeAttribute('disabled')`);
 ok(await p.js(`document.querySelector('${handleOf(2)}').dataset.menu`) === 'hk-order-menu', 'order: no longer greyed, it opens the menu again');
@@ -186,8 +194,8 @@ await stage();
 start = await keys();
 await p.js(`document.querySelector('#stage .hk-row:nth-child(2)').hidden = true`);
 await p.js(`document.querySelector('${handleOf(1)}').focus()`);
-await p.key('ArrowDown'); await wait(120);
-const hidden = (await moves())[0];
+await p.key('ArrowDown'); await settled();
+const hidden =(await moves())[0];
 ok(hidden && hidden.indexOf(start[1]) === 0 && hidden.indexOf(start[0]) === 2 && hidden.indexOf(start[2]) === 1, `order: a row moved past a hidden one, the hidden row keeps its place (${hidden?.slice(0, 4)})`);
 
 // --- A group's rows stay in it ------------------------------------------------------------------
@@ -195,12 +203,12 @@ await stage('order=on&sort=none&picks=off&groups=on');
 const group = await js(`(() => { const g = [...document.querySelectorAll('#stage [data-rows]')].find(h => h.querySelectorAll('.hk-row').length >= 2), i = [...document.querySelectorAll('#stage [data-rows]')].indexOf(g); return { n: g.querySelectorAll('.hk-row').length, i, keys: [...g.querySelectorAll('hk-handle')].map(h => h.value), all: document.querySelectorAll('#stage .hk-row').length }; })()`);
 await p.js(`document.querySelectorAll('#stage [data-rows]')[${group.i}].dataset.here = ''`);
 const here = n => `#stage [data-here] .hk-row:nth-child(${n}) .hk-order-handle`;
-await p.click(here(group.n)); await wait(150);
+await p.click(here(group.n)); await settled();
 list = await items();
 ok(group.n < group.all && list[1][1] === 'true' && list[1][2] === 'Already last', `order: the last row of a group goes no further, though rows follow (${JSON.stringify(list[1])})`);
-await p.key('Escape'); await wait(100);
+await p.key('Escape'); await settled();
 await p.js(`document.querySelector('${here(group.n)}').focus()`);
-await p.key('ArrowUp'); await wait(150);
+await p.key('ArrowUp'); await settled();
 const groupMove = (await moves())[0];
 ok(groupMove?.length === group.n && [...groupMove].sort().join() === [...group.keys].sort().join() && groupMove[group.n - 2] === group.keys[group.n - 1], `order: a move in a group says that group's keys (${groupMove?.length} of ${group.all})`);
 
@@ -210,17 +218,19 @@ const box = await js(`(() => { const a = document.querySelector('#stage .hk-scro
 start = await keys();
 at = await p.centre(handleOf(2));
 const scrolledNow = () => p.js(`document.querySelector('#stage .hk-scroll-area').scrollTop`);
-await press(at); await drag(at.x, box.bottom - 40); await wait(300);
+// A list that scrolls under a held drag moves at least 1 px in each frame drawn: where it must
+// stay, it is read after frames in which it would have moved.
+await press(at); await drag(at.x, box.bottom - 40); await p.drawn(6);
 ok(box.can && await scrolledNow() === box.scrolled, `order: more than 20 from the edge the list stays (${await scrolledNow()})`);
-await drag(at.x, box.bottom - 10); await wait(500);
+await drag(at.x, box.bottom - 10); await until(`document.querySelector('#stage .hk-scroll-area').scrollTop > ${box.scrolled + 40}`);
 const rolled = await scrolledNow();
 ok(rolled > box.scrolled + 40, `order: within 20 of its edge the list scrolls (${rolled})`);
 const dragged = await rowLook(2);
 ok(Math.abs(dragged.top + dragged.height / 2 - (box.bottom - 10)) < dragged.height, `order: the row stays under the pointer as the list scrolls (${dragged.top + dragged.height / 2}, ${box.bottom - 10})`);
-await drag(at.x, box.bottom - 40); await wait(80);
-const settled = await scrolledNow();
-await wait(200);
-ok(await scrolledNow() === settled, 'order: back from the edge it stops scrolling');
+await drag(at.x, box.bottom - 40); await p.drawn();
+const stopped = await scrolledNow();
+await p.drawn(6);
+ok(await scrolledNow() === stopped, 'order: back from the edge it stops scrolling');
 await release(at.x, box.bottom - 40);
 ok((await keys()).indexOf(start[1]) > 3, `order: let go after a scroll, the row lands past those it scrolled by (${(await keys()).indexOf(start[1])})`);
 
@@ -229,7 +239,7 @@ await stage('order=on&sort=none&picks=on');
 const beside = await js(`(() => { const row = document.querySelector('#stage .hk-row'), c = row.querySelector('.hk-check').getBoundingClientRect(), h = row.querySelector('hk-handle').getBoundingClientRect(); return { gap: h.left - c.right, first: row.firstElementChild.matches('.hk-check') }; })()`);
 ok(beside.first && beside.gap === 12, `order: the handle after the tick box, 12 from it (${JSON.stringify(beside)})`);
 start = await keys();
-await p.click('#stage .hk-row:nth-child(2) .hk-check'); await wait(100);
+await p.click('#stage .hk-row:nth-child(2) .hk-check'); await settled();
 at = await p.centre(handleOf(2));
 await press(at); await drag(at.x, at.y + h * 1.2);
 ok(await p.js(`document.getElementById('list').value.length`) === 1, 'order: a drag on the handle ticks nothing');

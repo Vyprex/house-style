@@ -399,6 +399,9 @@ const faults = [
     // The list suite's waits: a tick box's opacity read while it eases, and a wait of its own, its answer read by nothing, running out.
     { name: 'an eased opacity read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'list', check: 'ticks: hovering a row shows its box in full' },
     { name: 'a wait of the list suite runs out', file: inTests('list'), text: 'await setTop(300); await until(noGlide);', with: "await setTop(300); await until('false', 200);", suite: 'list', check: 'no wait ran out' },
+    // The reorder suite's waits: the handle's colour read while it eases, and its wait for a move said aloud running out.
+    { name: 'an eased colour read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: ro, check: 'order: the handle in full under the pointer' },
+    { name: 'a wait of the reorder suite runs out', file: inTests(ro), text: "const spoken = () => until(`!!document.querySelector('.hk-order-said')?.textContent`);", with: "const spoken = () => until('false', 200);", suite: ro, check: 'no wait ran out' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
