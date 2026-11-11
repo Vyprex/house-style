@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-11 — What a plan expects to gain is measured first where the measurement is one run.**
+  The speed plan put most of the suites' sleeping in two shared helpers and expected fault runs
+  5 to 8 times faster. Summed by call site (`tools/suite-sleep.sh`), the helpers held 28 %, 794
+  single waits in the suites 39 %, and 20 % was a wait for a frame that 19 pages do not have,
+  running out unseen at 4 s each since the commit that wrote it. So the step that says where the
+  time is comes before the plan's figures, and a wait that can run out says so when it does.
+
 - **2026-11-11 — Slow work is timed before its cause is named, and the timing itself is checked.**
   The owner found the kit's progress slow. The first reading of the transcripts blamed short
   sessions and the owner's many messages, and proposed longer sessions at more tokens. It had

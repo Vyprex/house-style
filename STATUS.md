@@ -49,23 +49,24 @@ configurator's *Turned off* line, two lines of words, is beyond `checks/align.mj
 one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** Of 42 h of
-sessions on the newer device (`node tools/session-time.mjs 2026-11-06 2026-11-10`) fault runs
-took 9.8 h (5.5 h of it a session idle until a background run reported), suites and checks
-5.2 h, the model 10.6 h, the owner 12.7 h. The suites sleep 89 % of their length (`bash
-tools/suite-sleep.sh`: all nine 442 s, 395 s of it in 2,057 fixed waits; `configurator` 207 of
-225 s). Every check, every fault and what makes an option done stay. Expected, not measured:
-a fault run 5 to 8 times faster, the 304 in 12 to 25 minutes. **Exact next step, in order:**
-1. Give `tools/suite-sleep.sh`'s patched `wait` the caller's line and sum the sleeping by it.
-2. The shared helpers holding most of it wait for what they read (`suite.mjs`'s `opened` and
-   `onStage`, the settles); a wait pacing input as a person's, or an animation's time, stays.
-3. Prove it: each suite 20 times alone and 20 at 4 at once, none failing; then every fault
-   caught, the whole run once in the background.
-4. `faults.mjs` ends a run once its named check has failed (*caught*); the other endings as now.
-5. A whole fault run is a session's last act, its result in a file the next session reads at
-   its start: no session waits on one.
-6. One command running every suite, 4 at once.
-7. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
-8. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
+sessions (`node tools/session-time.mjs 2026-11-06 2026-11-10`) fault runs took 9.8 h, suites and
+checks 5.2 h. The nine suites take 444 s and sleep 394 (`bash tools/suite-sleep.sh`, by call
+site): 154 s in 794 single waits in the suites, 109 s in `opened` and `onStage`, 80 s in waits
+that never come true (`configurator.test.mjs:384`, 4 s on each of 19 pages with no stage frame),
+45 s in the suites' own open settles. `list-options` (116 faults) and `configurator` (25) are
+three quarters of a fault run. Calculated, not measured: the 304 in about 50 minutes after
+step 1, 25 after step 3, 12 to 25 with step 2. No check and no fault goes. **Exact next step:**
+1. `suite.mjs`: `opened` and `onStage` wait for what they read, `kit.html` saying it is ready as
+   `stage.html` does, no frame waited for on a page without one; the suites' open settles too. A
+   wait that runs out is named at the suite's end. A wait pacing input as a person's stays.
+2. The single waits, by suite: `list-options`, `layers`, `list`, then the rest.
+3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
+   PowerShell kept open says what is left (a new one each fault now, 0.6 s).
+4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
+   times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
+   then every fault, the whole run a session's last act, its result in a file the next reads.
+5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
+6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
    project wants them marked so (a waiting state in place of their round, the configurator
    saying it; the catalogue checks kept passing, a planted fault seen), then batch (0), the icons.
 
