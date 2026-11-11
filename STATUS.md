@@ -50,16 +50,16 @@ one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** Of 42 h of
 sessions (`node tools/session-time.mjs 2026-11-06 2026-11-10`) fault runs took 9.8 h, suites and
-checks 5.2 h. The nine suites take 444 s and sleep 394 (`bash tools/suite-sleep.sh`, by call
-site): 154 s in 794 single waits in the suites, 109 s in `opened` and `onStage`, 80 s in waits
-that never come true (`configurator.test.mjs:384`, 4 s on each of 19 pages with no stage frame),
-45 s in the suites' own open settles. `list-options` (116 faults) and `configurator` (25) are
-three quarters of a fault run. Calculated, not measured: the 304 in about 50 minutes after
-step 1, 25 after step 3, 12 to 25 with step 2. No check and no fault goes. **Exact next step:**
-1. `suite.mjs`: `opened` and `onStage` wait for what they read, `kit.html` saying it is ready as
-   `stage.html` does, no frame waited for on a page without one; the suites' open settles too. A
-   wait that runs out is named at the suite's end. A wait pacing input as a person's stays.
-2. The single waits, by suite: `list-options`, `layers`, `list`, then the rest.
+checks 5.2 h. No check and no fault goes. **Step 1 is done** (2026-11-11): the nine suites took
+446 s and take 211 (`bash tools/suite-sleep.sh`: configurator 226 to 42, list-options 77 to
+39), 734 checks, 0 failed. A wait that runs out now fails its suite as the last check, *no wait
+ran out*, with its line. Two faults added, 306. Not yet proved: each suite was run once after
+the change, and 5 of the 306 faults (all caught); step 4 is the proof. For step 3: the fault *a
+wait nothing reads runs out* ended with 21 processes left running (seen once, pick-menu, 3 runs
+beside it); a configurator run with a fault took 110 to 173 s at 4 at once, 44 clean.
+**Exact next step:**
+2. The single waits, by suite: `list-options`, `layers`, `list`, then the rest. A wait pacing
+   input as a person's stays.
 3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
    PowerShell kept open says what is left (a new one each fault now, 0.6 s).
 4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20

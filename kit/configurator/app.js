@@ -257,9 +257,16 @@ function sideHtml(part, picked) {
         <section><details><summary>Loading the kit</summary><ol>${loading.map(l => `<li>${esc(l)}</li>`).join('')}</ol></details></section>`;
 }
 
+/**
+ * The page says when a part's page is whole, as the stage's own page does: data-ready on its root,
+ * taken away while a part or its stage is being drawn. A check waits for it and no longer.
+ */
+const whole = is => { if (is) document.documentElement.dataset.ready = 'true'; else delete document.documentElement.dataset.ready; };
+
 function renderPart() {
     const { part, picked } = state;
     shownPart = part;
+    whole(false);
     const stage = part.state === 'built'
         ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
            <button class="hk-button quiet" id="kc-full">Full width</button></div>
@@ -275,12 +282,20 @@ function renderPart() {
     underHead();
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     showLink();
-    if (part.state !== 'built') return;
+    if (part.state !== 'built') { whole(true); return; }
 
     const frame = stageFrame();
     frame.addEventListener('load', () => {
         paintStage();
         const doc = frame.contentDocument;
+        // Whole once the stage is: a recipe's stage says so itself, after this load where its recipe
+        // came late; a section of the checks' page is drawn by the time it has loaded. The frame's
+        // first load, of nothing, before its address is set, says nothing.
+        const stage = doc.documentElement;
+        if (doc.URL !== 'about:blank') {
+            if (!configurable.has(part.id) || stage.dataset.ready === 'true') whole(true);
+            else new MutationObserver((_, o) => { o.disconnect(); whole(true); }).observe(stage, { attributeFilter: ['data-ready'] });
+        }
         // The stage as tall as what it holds, and where it holds a menu, a panel or a dialog, tall
         // enough for that to open in: a layer stays inside the stage's frame.
         const content = doc.querySelector('.kp') ?? doc.body;
@@ -443,6 +458,7 @@ function repick(picked, focus, changed) {
     const now = side.querySelector(focus);
     if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;
     now?.focus({ preventScroll: true });
+    whole(false);
     stageFrame().src = stageUrl(state);
 }
 

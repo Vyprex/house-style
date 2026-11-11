@@ -14,7 +14,8 @@ import { readFileSync } from 'node:fs';
 const here = dirname(fileURLToPath(import.meta.url));
 const { server, port } = await serveKit();
 const p = await launch({ width: 1400, height: 1000 });
-await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
+await p.load(`http://localhost:${port}/web/test/fixture.html`);
+await p.drawn();
 // Which of a list's two order arrows an <svg> draws, by its shape (icons.js, read as text: it defines
 // an element, so Node cannot import it): the name, or '?'.
 const iconsText = readFileSync(join(here, '..', 'icons.js'), 'utf8');

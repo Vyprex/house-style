@@ -384,7 +384,11 @@ const faults = [
     { name: 'rule\'s reason the kit\'s', file: picks, text: '(b.dataset.none || ', with: "('' || ", suite: pm, check: 'pick menu: a rule no row shown fits greyed' },
     { name: 'rule without a reason', file: picks, text: "|| 'No row shown is one')", with: "|| '')", suite: pm, check: 'pick menu: without the app\'s reason, the kit\'s' },
     { name: 'switch off the heading\'s middle', file: css, text: '.hk-list-title { grid-area: 1 / 1; align-self: center; }', with: '.hk-list-title { grid-area: 1 / 1; }', suite: 'configurator', check: 'list: views=on changes' },
-    { name: 'needs line at its top', file: 'kit/kit.html', text: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center;', with: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: flex-start;', suite: 'configurator', check: "alignment on kit.html: every part's page" },];
+    { name: 'needs line at its top', file: 'kit/kit.html', text: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center;', with: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: flex-start;', suite: 'configurator', check: "alignment on kit.html: every part's page" },
+    // The waits: one that runs out with nothing reading its answer, and kit.html never saying a page with no stage is whole.
+    { name: 'a wait nothing reads runs out', file: shared, text: 'export async function finish() {', with: "export async function finish() { await until('false', 200);", suite: pm, check: 'no wait ran out' },
+    { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { whole(true); return; }", with: "if (part.state !== 'built') return;", suite: 'configurator', check: 'no wait ran out' },
+];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
 const proof = [

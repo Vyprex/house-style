@@ -9,7 +9,7 @@
 import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-import { p, base, ok, until, resize, opened, finish } from './suite.mjs';
+import { p, ok, until, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
@@ -23,10 +23,7 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
-    await resize(width);
-    await p.open(`${base}/configurator/stage.html?` + new URLSearchParams({ part, ...picked }), 300);
-    await until(`document.documentElement.dataset.ready === 'true'`);
-    await wait(150);
+    await onStage(String(new URLSearchParams(picked)), width, part);
     if (act) { await p.js(act); await wait(150); }
     return p.js(seen);
 }
@@ -60,19 +57,17 @@ await resize(1400);
 const side = `(() => { const s = id => document.getElementById('opt-' + id);
     return JSON.stringify({ kind: s('kind').getAttribute('value'), views: s('views').hasAttribute('checked'), viewsGreyed: s('views').hasAttribute('disabled'),
         frame: document.querySelector('.kc-stage iframe').getAttribute('src'), tip: s('views').dataset.tip ?? '' }); })()`;
-await p.open(`${base}/kit.html#list?kind=cards&views=on&one-line=on`, 1500);
+await opened('#list?kind=cards&views=on&one-line=on');
 const shown = JSON.parse(await p.js(side));
 ok(shown.kind === 'cards' && shown.views && !shown.viewsGreyed && /kind=cards/.test(shown.frame) && /views=on/.test(shown.frame),
     `address: kit.html#list?kind=cards&views=on&one-line=on opens with those picked, on the side and the stage (${JSON.stringify(shown)})`);
-await p.open(`${base}/kit.html#list?kind=box&views=on&one-line=on`, 300);
-await p.reload(1500);
+await opened('#list?kind=box&views=on&one-line=on');
 const boxed = JSON.parse(await p.js(side));
 ok(boxed.kind === 'box' && !boxed.views && boxed.viewsGreyed && /views=off/.test(boxed.frame) && /keeps one kind/.test(boxed.tip),
     `address: a view switch on a list in a box is not here — off, greyed, saying why (${JSON.stringify(boxed)})`);
 
 // 3. A control on the side moves the address and the stage; its reset arrow puts the default back.
-await p.open(`${base}/kit.html#list`, 300);
-await p.reload(1500);
+await opened('#list');
 await p.click('#opt-count button');
 await until(`/count=on/.test(location.hash) && document.querySelector('.kc-stage iframe').contentDocument?.querySelector('#stage .hk-list-count')?.textContent === '24'`);
 const counted = await p.js(`JSON.stringify({ hash: location.hash, count: document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-list-count')?.textContent,
@@ -85,15 +80,13 @@ ok(await p.js(`location.hash === '#list' && !document.getElementById('opt-count'
 
 // 4. The stage's width reaches the part: at 440 the list is too narrow for every column at its
 // floor, 12 apart, beside its longest title, and the first to hide, Updated, has gone, Status not.
-await p.open(`${base}/kit.html#list?w=440`, 300);
-await p.reload(1800);
+await opened('#list?w=440');
 const narrow = await p.js(`(() => { const f = document.querySelector('.kc-stage iframe'), d = f.contentDocument, shown = r => [...d.querySelectorAll('#stage [data-hk-hide="' + r + '"]')].map(e => e.checkVisibility());
     return JSON.stringify({ frame: Math.round(f.getBoundingClientRect().width), label: document.getElementById('kc-width').textContent,
         hidden: shown(1).length > 0 && shown(1).every(v => !v), kept: shown(2).length > 0 && shown(2).every(v => v) }); })()`);
 ok(/"frame":438.*"label":"440 px wide".*"hidden":true,"kept":true/.test(narrow), `width: #list?w=440 draws the stage 440 wide, Updated hidden and Status kept (${narrow})`);
 // The handle, from 500.
-await p.open(`${base}/kit.html#list?w=500`, 300);
-await p.reload(1800);
+await opened('#list?w=500');
 await p.js(`document.querySelector('.kc-handle').focus()`);
 await p.key('ArrowLeft', 8);
 await until(`/w=400/.test(location.hash)`);
@@ -196,7 +189,7 @@ const more = JSON.parse(await inStage(`JSON.stringify((() => {
 })())`));
 ok(more.shown && more.seen && more.height === 18 && more.size === '11px' && more.off < 1 && more.button === more.plain,
     `badge stage: once seen, grey; in a button 18 high and 11 px, in its middle, the button as high as one without (${JSON.stringify(more)})`);
-await p.open(`${base}/configurator/stage.html?part=badge`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+await onStage('', 1400, 'badge');
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);
 
@@ -210,7 +203,7 @@ const apart = JSON.parse(await p.js(`JSON.stringify({ row: document.querySelecto
 ok(apart.rows === 1 && /\bhk-apart\b/.test(apart.row) && !/hk-own-widths/.test(apart.row) && apart.value === 'one' && apart.greyed === 'true' && /own word's width/.test(apart.tip),
     `pills: apart, one row on the stage; their widths are not here — at the default, greyed, saying why (${JSON.stringify(apart)})`);
 for (const query of ['', 'look=apart&count=on&swatch=on', 'widths=own&count=on']) {
-    await p.open(`${base}/configurator/stage.html?part=pills&${query}`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+    await onStage(query, 1400, 'pills');
     const places = `JSON.stringify([...document.querySelectorAll('#stage hk-segmented > button')].map(b => { const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(n => Math.round(n * 10)); }))`;
     const was = await p.js(places);
     await p.click('#stage [data-value="planning"]'); await wait(200);
@@ -220,7 +213,7 @@ for (const query of ['', 'look=apart&count=on&swatch=on', 'widths=own&count=on']
 }
 
 // 9. The search field: what the app does with the words is said under it; its × empties it.
-await p.open(`${base}/configurator/stage.html?part=search&shape=pill`, 300); await until(`document.documentElement.dataset.ready === 'true'`);
+await onStage('shape=pill', 1400, 'search');
 await p.click('#stage input');
 for (const k of 'moon') await p.key(k);
 const typed = await p.js(`document.getElementById('said').textContent`);
@@ -238,8 +231,7 @@ const frame = `JSON.stringify((() => { const nav = document.getElementById('kc-n
         link: a.top >= n.top && a.bottom <= bottom, group: h.top >= n.top && h.bottom <= bottom, full: document.getElementById('kc-full').checkVisibility() }; })())`;
 for (const [width, hash] of [[1000, '#badge'], [1000, '#list'], [1400, '#scrollbar']]) {
     await resize(width);
-    await p.open('about:blank', 100);
-    await p.open(`${base}/kit.html${hash}`, 1500);
+    await opened(hash);
     const at = JSON.parse(await p.js(frame));
     ok(at.y === 0 && at.head > 0 && at.link && at.group && !at.full,
         `frame at ${width}, ${hash} opened: the page at its top, the heading under the bar, the part's link and its group's heading in the nav, no Full width at the full width (${JSON.stringify(at)})`);
@@ -380,9 +372,10 @@ await opened('#themes');
 const off = [];
 let pairs = 0;
 for (const { id } of parts) {
+    // Reached within the page, as by its link: whole once the page says so of this part, not of the one before.
     await p.js(`location.hash = '#${id}'`);
-    await until(`document.querySelector('.kc-stage iframe')?.contentDocument?.readyState === 'complete'`);
-    await wait(300);
+    await until(`document.documentElement.dataset.ready === 'true' && document.querySelector('#kc-nav a[aria-current]')?.hash === '#${id}'`);
+    await p.drawn();
     const a = await p.js(alignAudit);
     pairs += a.compared;
     off.push(...a.off.map(f => ({ ...f, parent: id + ': ' + f.parent })));

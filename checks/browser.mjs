@@ -33,9 +33,13 @@ export async function launch({ width = 1600, height = 1000, scrollbars = false }
     let id = 0;
     const pending = new Map();
     const errors = [];
+    // The loads that have ended, each by the loader the browser names in answering Page.navigate:
+    // load() waits for its own, whichever of that answer and the load's end comes first.
+    const loaded = new Set(), awaited = new Map();
     ws.addEventListener('message', m => {
         const d = JSON.parse(m.data);
         if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+        if (d.method === 'Page.lifecycleEvent' && d.params.name === 'load') { loaded.add(d.params.loaderId); awaited.get(d.params.loaderId)?.(); }
         if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
         if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errors.push(d.params.args.map(a => a.value ?? a.description).join(' '));
         if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') errors.push(d.params.entry.text + ' ' + (d.params.entry.url ?? ''));
@@ -44,6 +48,7 @@ export async function launch({ width = 1600, height = 1000, scrollbars = false }
     await send('Runtime.enable');
     await send('Page.enable');
     await send('Log.enable');
+    await send('Page.setLifecycleEventsEnabled', { enabled: true });
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
 
     const page = {
@@ -56,6 +61,28 @@ export async function launch({ width = 1600, height = 1000, scrollbars = false }
         },
         async open(url, settle = 600) { await send('Page.navigate', { url }); await wait(settle); },
         async reload(settle = 600) { await send('Page.reload'); await wait(settle); },
+        /**
+         * Opens `url` and returns once it has loaded, as its load event says, with no time waited
+         * after. An address that differs from the page's own only after its # is reached within the
+         * page: nothing loads, and this returns at once.
+         */
+        async load(url) {
+            const r = await send('Page.navigate', { url });
+            if (r.result.errorText) throw new Error(`${url}: ${r.result.errorText}`);
+            const loader = r.result.loaderId;
+            if (!loader || loaded.has(loader)) return;
+            await new Promise((done, late) => {
+                const timer = setTimeout(() => late(new Error(`${url} did not load in 30 s`)), 30000);
+                awaited.set(loader, () => { clearTimeout(timer); awaited.delete(loader); done(); });
+            });
+        },
+        /**
+         * Returns once the page has drawn `frames` more frames: what a ResizeObserver or an element's
+         * own measuring puts in place after a change is there by then, however busy the machine is.
+         */
+        async drawn(frames = 2) {
+            await page.js(`new Promise(done => { let left = ${frames}; const next = () => (left-- ? requestAnimationFrame(next) : done()); next(); })`);
+        },
         async shot(file) {
             const r = await send('Page.captureScreenshot', { format: 'png' });
             writeFileSync(file, Buffer.from(r.result.data, 'base64'));

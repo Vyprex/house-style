@@ -10,7 +10,8 @@ import { alignAudit, report } from '../../../checks/align.mjs';
 const { server, port } = await serveKit();
 // With the browser's scrollbars, so one taking room is seen.
 const p = await launch({ width: 1400, height: 900, scrollbars: true });
-await p.open(`http://localhost:${port}/web/test/fixture.html`, 1000);
+await p.load(`http://localhost:${port}/web/test/fixture.html`);
+await p.drawn();
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
