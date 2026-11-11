@@ -396,6 +396,9 @@ const faults = [
     // commands taking longer than the popstate; one counted and never answered shows the count is read.
     { name: 'a Back never answered', file: 'kit/web/test/waits.mjs', text: "addEventListener('popstate', () => { answered++; }, true);", with: '', suite: 'layers', check: 'no wait ran out' },
     { name: 'an eased place read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'layers', check: 'row: a right-click opens its menu at the pointer' },
+    // The list suite's waits: a tick box's opacity read while it eases, and a wait of its own, its answer read by nothing, running out.
+    { name: 'an eased opacity read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'list', check: 'ticks: hovering a row shows its box in full' },
+    { name: 'a wait of the list suite runs out', file: inTests('list'), text: 'await setTop(300); await until(noGlide);', with: "await setTop(300); await until('false', 200);", suite: 'list', check: 'no wait ran out' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */

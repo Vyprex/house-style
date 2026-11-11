@@ -382,8 +382,9 @@ const turn = async (d, over = noGlide, at = inBox) => {
 };
 // The glide watched from inside the page, so a check reads what happened, not where the box is at
 // a moment a busy machine may reach late: each glide's end (where the box is, and its goal), each
-// position it passes on the way, whether each turn over the box could be stopped, and wherever the
-// box moves with no glide running and is off a row's edge (the browser's own scroll).
+// position it passes on the way, each turn of the wheel (whether it could be stopped, and whether it
+// came to the box), and wherever the box moves with no glide running and is off a row's edge (the
+// browser's own scroll).
 await p.js(`(() => {
     const el = document.querySelector(${q(area)}), bar = document.querySelector('#lists hk-scrollbar');
     const w = window.glides = { ends: [], path: [], steps: [], strays: [], turns: [] };
@@ -398,7 +399,7 @@ await p.js(`(() => {
     } });
     const onEdge = t => Math.abs(t / 44 - Math.round(t / 44)) < 0.02 || t >= el.scrollHeight - el.clientHeight - 0.5;
     el.addEventListener('scroll', () => { if (glide) w.path.push(el.scrollTop); else if (!onEdge(el.scrollTop)) w.strays.push(el.scrollTop); });
-    addEventListener('wheel', e => { if (el.contains(e.target)) w.turns.push(e.cancelable); }, { passive: true });
+    addEventListener('wheel', e => { w.turns.push({ stoppable: e.cancelable, toBox: el.contains(e.target) }); }, { passive: true });
 })()`);
 const glides = () => p.js('window.glides');
 const freshGlides = () => p.js(`(() => { for (const k of ['ends', 'path', 'steps', 'strays', 'turns']) window.glides[k] = []; })()`);
@@ -416,21 +417,27 @@ await turn(100, null);
 ok(await turn(100) === 176, 'wheel: two turns in quick succession add up');
 await setTop(20);
 ok(await turn(100) === 88, 'wheel: from between two rows, the next edge counts as the first (20 → 88 px)');
-// At the box's top a turn up goes on to the page, and Chrome sends the turn down straight after it
-// as one that cannot be stopped, scrolling the page back with it: the box must not move as well.
-// (Chrome sends it so from the second such pair on a page; up to three are tried.)
-let pair;
-for (let i = 0; i < 3 && !pair?.uncancelable; i++) {
-    await setTop(0); await freshGlides();
-    // Still a time: waited for by name (both turns seen, no glide, the page back where it was, or
-    // 100 px up when the box took the second turn) it ran out in 1 run of 12 at 4 at once, the
-    // pair never sent so; why is not known yet.
-    await turn(-100, null); await turn(100, null); await wait(800);
-    const seen = await glides();
-    pair = { uncancelable: seen.turns.length === 2 && seen.turns[1] === false, box: await scrollTop(), glides: seen.ends.length };
-}
-ok(pair.uncancelable && pair.box === 0 && pair.glides === 0,
-    `wheel: a turn the browser will not let be stopped is the browser's, the box still (${pair.uncancelable ? 'sent so' : 'never sent so'}; box ${pair.box} px, ${pair.glides} glides)`);
+// At the box's top a turn up goes on to the page, which carries the box 100 px down: from under a
+// pointer less than 100 px into it. Chrome then sends the turn down straight after as one that
+// cannot be stopped, scrolling the page back with it, and that turn still comes to the box while
+// the page's script has not heard of the page's move: the box must not move as well. Once it has
+// heard, the turn goes to what is under the pointer and says nothing of the box (1 pair in 10
+// beside three other suites, none in 72 alone), so the pair is tried again, six times at most.
+// (Measured: with the pointer 150 px into the box, which stays under it, the turn down can be
+// stopped every time and the box takes it, whichever pair on the page it is.)
+const pageWas = await p.js('scrollY'), nearTop = { x: inBox.x, y: (await rect(area)).t + 60 };
+let pair, pairs = 0;
+do {
+    await p.js(`scrollTo(0, ${pageWas})`); await setTop(0); await freshGlides();
+    await turn(-100, null, nearTop);
+    // Over: both turns seen, no glide, and the page back where it was, or 100 px up when the box took the turn down.
+    await turn(100, `window.glides.turns.length === 2 && ${noGlide} && scrollY === ${pageWas} - (window.glides.turns[1].stoppable && window.glides.turns[1].toBox ? 100 : 0)`, nearTop);
+    const seen = await glides(), down = seen.turns[1];
+    pair = { sentSo: seen.turns.length === 2 && down.toBox && !down.stoppable, box: await scrollTop(), glides: seen.ends.length };
+} while (++pairs < 6 && !pair.sentSo);
+await p.js(`scrollTo(0, ${pageWas})`); await settled();
+ok(pair.sentSo && pair.box === 0 && pair.glides === 0,
+    `wheel: a turn the browser will not let be stopped is the browser's, the box still (${pair.sentSo ? 'sent so' : `never sent so to the box in ${pairs} pairs`}; box ${pair.box} px, ${pair.glides} glides)`);
 // The owner's wheel as recorded in Chrome on Windows over this box: [ms since the last turn, px].
 // Replayed with its timing, every glide must end on its goal, a row's edge, none giving way; the
 // box must never move off a row's edge without one; and it must rest on an edge at the end. (The

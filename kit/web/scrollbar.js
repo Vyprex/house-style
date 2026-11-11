@@ -88,8 +88,9 @@ class HkScrollbar extends HTMLElement {
      * leave it) the first edge is the next one. Turns in quick succession move the one goal on. A
      * touchpad, Ctrl (zoom) and Shift (sideways) are the browser's; a box already at its end and not
      * gliding lets the turn go on to what is around it. So is a turn the browser will not let be
-     * stopped: once a spin's first turn has gone on to the page, Chrome sends the rest of it so and
-     * scrolls the page with them, and a glide as well would move the box and the page together.
+     * stopped: when a turn gone on to the page has carried the box from under the pointer, Chrome
+     * sends the next so and scrolls the page with it, yet it still comes to the box until the page's
+     * script hears of the move, and a glide as well would move the box and the page together.
      */
     wheelByRows(e) {
         const el = this.watched;
