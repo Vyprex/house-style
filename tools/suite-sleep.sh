@@ -5,7 +5,7 @@
 # the repository is not touched. A measurement to read: it decides nothing.
 #   bash tools/suite-sleep.sh [suite ...]      without names, every suite, one after another
 #   SITES=<n> bash tools/suite-sleep.sh ...    the n longest call sites of each (8; 0 for none)
-# A site at suite.mjs's until is a wait for something in the page, asked every 25 ms; one that
+# A site at waits.mjs's until is a wait for something in the page, asked every 25 ms; one that
 # never came true the suite names itself, as its check "no wait ran out". The patch keeps wait()
 # on its one line, so the line numbers are the repository's.
 # A suite that never imports checks/browser.mjs (catalogue, theme) prints no timing line.

@@ -388,6 +388,9 @@ const faults = [
     // The waits: one that runs out with nothing reading its answer, and kit.html never saying a page with no stage is whole.
     { name: 'a wait nothing reads runs out', file: shared, text: 'export async function finish() {', with: "export async function finish() { await until('false', 200);", suite: pm, check: 'no wait ran out' },
     { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { whole(true); return; }", with: "if (part.state !== 'built') return;", suite: 'configurator', check: 'no wait ran out' },
+    // The settle: an eased value read before its transition is over, and a page whose history never comes to rest.
+    { name: 'an eased value read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: lo, check: 'sub-rows: the toggle opens the row' },
+    { name: 'a layer opened leaves the history as it was', file: lay, text: 'pushEntry(stack.length);', with: '', suite: lo, check: 'no wait ran out' },
 ];
 
 /** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */

@@ -3,9 +3,8 @@
 // a planted fault here does not wait for that sweep.
 // Usage: node kit/web/test/list-options.test.mjs. Exit status 1 when any check fails.
 
-import { wait } from '../../../checks/browser.mjs';
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { p, ok, opened, onStage, resize, finish, until } from './suite.mjs';
+import { p, ok, opened, onStage, resize, finish, until, settled, eased } from './suite.mjs';
 import { expectedFit, wordsJs } from './order.mjs';
 
 // 1. From Manhwara's library rebuilt from the kit (2026-11-06).
@@ -18,7 +17,7 @@ for (const query of ['', 'one-line=on&filters=pills']) {
 // Under the app's own top bar, the head row sticks below it, its names never covered.
 for (const [query, top] of [['head-top=on', 56], ['', 0]]) {
     await onStage(query);
-    await p.js(`scrollTo(0, 500)`); await wait(200);
+    await p.js(`scrollTo(0, 500)`); await settled();
     const stuck = JSON.parse(await p.js(`JSON.stringify((() => { const h = document.querySelector('#stage .hk-list-head'), r = h.getBoundingClientRect(), hit = document.elementFromPoint(r.left + 60, r.top + r.height / 2);
         return { top: r.top, inHead: h.contains(hit), scrolled: scrollY }; })())`));
     ok(stuck.scrolled === 500 && Math.abs(stuck.top - top) < 0.5 && stuck.inHead, `head row: after a scroll of 500 it sticks at ${top}${query ? ', under the app\'s 56-high bar' : ''}, its names on top (${JSON.stringify(stuck)})`);
@@ -72,7 +71,7 @@ const cutOnly = await judged('updated', 24);
 await retitle(1, 'The Quiet Archivist of the Northern Tower');
 const middle = await judged('updated', 24), w2 = [...middle.d.words].sort((a, b) => b - a)[1];
 // The room where that title is whole at a gap of 18: floors 248, four gaps, its margin lead − gap.
-await resize(Math.round(248 + w2 + middle.d.lead + 3 * 18 + 900 - middle.d.room)); await wait(300);
+await resize(Math.round(248 + w2 + middle.d.lead + 3 * 18 + 900 - middle.d.room)); await settled();
 const brought = await judged('updated', 24);
 ok(cutOnly.good && cutOnly.want.stage === 'title' && cutOnly.d.gap === 24,
     `narrowing: a title no gap brings whole keeps the written 24 (${JSON.stringify({ stage: cutOnly.want.stage, gap: cutOnly.d.gap, tracks: cutOnly.d.tracks, good: cutOnly.good })})`);
@@ -109,7 +108,7 @@ const fontStyled = await p.js(fitNow);
 await p.js(`(async () => { document.fonts.dispatchEvent(new Event('loadingdone')); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
 const fontDone = await p.js(fitNow), fontFit = [await judged('updated', 24)];
 // Wider again, with no rows written: what was measured holds.
-for (const width of [800, 900, 1000]) { await resize(width); await wait(200); fontFit.push(await judged('updated', 24)); }
+for (const width of [800, 900, 1000]) { await resize(width); await settled(); fontFit.push(await judged('updated', 24)); }
 ok(fontStyled === fontBefore && fontDone !== fontStyled && fontFit.every(f => f.good) && Math.max(...fontFit[0].d.words) > 200,
     `fonts loaded: the titles measured again, the columns fitted to them, at 700 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
 // A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
@@ -121,12 +120,12 @@ const opens = JSON.parse(await p.js(`JSON.stringify((() => { const a = document.
     return { cursor: getComputedStyle(a).cursor, width: a.getBoundingClientRect().width, toText: a.getBoundingClientRect().right - textRight, weight: getComputedStyle(t).fontWeight, deco: getComputedStyle(a).textDecorationLine,
         accent: getComputedStyle(document.body).getPropertyValue('--accent') }; })())`));
 const titleAt = await p.centre('#stage .hk-row a.hk-row-main .hk-row-text > :first-child');
-await p.mouse('mouseMoved', titleAt.x, titleAt.y, 'none'); await wait(250);
+await p.mouse('mouseMoved', titleAt.x, titleAt.y, 'none'); await eased();
 const hovered = await p.js(`(() => { const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe); const a = getComputedStyle(probe).color; probe.remove();
     return getComputedStyle(document.querySelector('#stage .hk-row a.hk-row-main .hk-row-text > :first-child')).color === a; })()`);
-await p.click('#stage .hk-row a.hk-row-main .hk-row-text > :first-child'); await wait(150);
+await p.click('#stage .hk-row a.hk-row-main .hk-row-text > :first-child'); await settled();
 const openedSaid = await p.js(`document.getElementById('said').textContent`);
-await p.click('#stage .hk-row .hk-check'); await wait(150);
+await p.click('#stage .hk-row .hk-check'); await settled();
 const tickSaid = await p.js(`JSON.stringify({ said: document.getElementById('said').textContent, picked: document.getElementById('list').value.length })`);
 ok(opens.cursor === 'pointer' && Math.abs(opens.toText) < 1 && opens.weight === '600' && opens.deco === 'none' && hovered && /^Opened: /.test(openedSaid) && /"picked":1/.test(tickSaid) && !/Opened/.test(tickSaid),
     `opens: the picture and title a link as wide as they are, the pointer, the title in the accent under it; a click opens (${openedSaid}), the tick box picks alone (${tickSaid}) ${JSON.stringify(opens)}`);
@@ -140,11 +139,11 @@ ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight 
 // The pointer on what stands over the picture (a tick box here; Manhwara's status picker): the cover
 // is still under it, so its title is in the accent and its picture a little larger.
 const overAt = await p.centre('#stage .hk-cover-card .hk-check');
-await p.mouse('mouseMoved', overAt.x, overAt.y, 'none'); await wait(400);
+await p.mouse('mouseMoved', overAt.x, overAt.y, 'none'); await eased();
 const overCover = JSON.parse(await p.js(`JSON.stringify((() => { const on = document.elementFromPoint(${overAt.x}, ${overAt.y}), card = on.closest('.hk-cover-card'), probe = document.createElement('span');
     probe.style.color = 'var(--accent)'; document.body.append(probe); const accent = getComputedStyle(probe).color; probe.remove();
     return { on: on.className, accent: getComputedStyle(card.querySelector('.hk-cover-title')).color === accent, scale: new DOMMatrix(getComputedStyle(card.querySelector('.hk-cover-picture > img')).transform).a }; })())`));
-await p.mouse('mouseMoved', 1, 1, 'none'); await wait(300);
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
 ok(/hk-check/.test(overCover.on) && overCover.accent && overCover.scale > 1.02,
     `opens on covers: the pointer on a tick box over the picture, the title still in the accent and the picture larger (${JSON.stringify(overCover)})`);
 // A title that is a button (no address, as in Manhwara), its words in a span: a one-line title
@@ -159,7 +158,7 @@ ok(Math.abs(buttonTitles.short - buttonTitles.link) < 0.5 && buttonTitles.room.e
     `opens on covers: a button title, its words in a span, starts where a link's does and keeps two lines' room, a long one clamped (${JSON.stringify(buttonTitles)})`);
 // On a picked cover the tick box and the badge share a middle.
 await onStage('kind=covers');
-await p.js(`document.getElementById('list').value = ['s1']`); await wait(200);
+await p.js(`document.getElementById('list').value = ['s1']`); await settled();
 const mids = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.querySelector('#stage [data-pick="s1"] .hk-cover'), m = e => { const r = c.querySelector(e).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
     return { tick: m('.hk-check'), badge: m('.hk-badge') }; })())`));
 const coverAudit = await p.js(alignAudit);
@@ -168,7 +167,7 @@ ok(Math.abs(mids.tick - mids.badge) < 0.5 && coverAudit.off.length === 0, `cover
 const emptyAt = [];
 for (const kind of ['page', 'cards', 'covers']) {
     await onStage(`kind=${kind}`);
-    await p.js(`(() => { const i = document.querySelector('#stage .hk-search input'); i.value = 'no such words'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(150);
+    await p.js(`(() => { const i = document.querySelector('#stage .hk-search input'); i.value = 'no such words'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
     emptyAt.push(await p.js(`document.querySelector('#stage .hk-empty > p').getBoundingClientRect().top - document.querySelector('#stage .hk-list-head').getBoundingClientRect().bottom`));
 }
 ok(emptyAt.every(d => Math.abs(d - emptyAt[0]) < 0.5), `empty: the line at one distance under the head row over rows, cards and covers (${emptyAt.map(Math.round)})`);
@@ -201,10 +200,10 @@ const lowGround = `(() => { const probe = document.createElement('span'); probe.
 const surfaceLow = await p.js(lowGround);
 // The pointer away from the rows: a row under it is on the same ground as an opened one.
 const park = () => p.mouse('mouseMoved', 1, 1, 'none');
-await park(); await wait(300);
+await park(); await eased();
 const closedAt = JSON.parse(await p.js(toggleState)), topAt = await p.js(rowTop);
 await p.click('#stage .hk-row-toggle');
-await park(); await wait(300);
+await park(); await eased();
 const openedAt = JSON.parse(await p.js(toggleState));
 ok(closedAt.expanded === 'false' && !closedAt.shown && closedAt.label === 'Show its chapters' && closedAt.controls
     && openedAt.expanded === 'true' && openedAt.shown && openedAt.label === 'Hide its chapters' && openedAt.other === 'Show its chapters' && openedAt.turned === '90deg'
@@ -232,26 +231,26 @@ const after = JSON.parse(await p.js(`JSON.stringify((() => { const g = document.
     return { gap: parseFloat(getComputedStyle(row).columnGap), row: afterColumn(row), head: afterColumn(head) }; })())`));
 ok(after.gap > 12 && after.gap < 24 && Math.abs(after.row - 24) < 0.5 && Math.abs(after.head - 24) < 0.5,
     `sub-rows: with the gap narrowed, the cover and title keep 24 after the toggle (${JSON.stringify(after)})`);
-await p.click('#stage .hk-row-toggle'); await wait(300);
+await p.click('#stage .hk-row-toggle'); await settled();
 const narrowBox = JSON.parse(await p.js(`JSON.stringify((() => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)');
     return { gap: parseFloat(getComputedStyle(g.querySelector('.hk-row')).columnGap), wordsOff: g.querySelector('.hk-sub-rows .hk-row').firstElementChild.getBoundingClientRect().left - g.querySelector('.hk-row-main').getBoundingClientRect().left }; })())`));
 ok(narrowBox.gap > 12 && narrowBox.gap < 24 && Math.abs(narrowBox.wordsOff) < 0.5, `sub-rows: with the gap narrowed, their words still at the title's start (${JSON.stringify(narrowBox)})`);
 await onStage('sub-rows=on&picks=off&picture=cover&gap=24');
-await p.click('#stage .hk-row-toggle'); await park(); await wait(300);
+await p.click('#stage .hk-row-toggle'); await park(); await eased();
 ok(openAudit.off.length === 0, `sub-rows opened: ${openAudit.compared} pairs aligned${openAudit.off.length ? '\n' + report(openAudit.off) : ''}`);
 await p.click('#stage .hk-row-toggle');
-await wait(300);
+await eased();
 const shutAt = JSON.parse(await p.js(toggleState));
 ok(shutAt.expanded === 'false' && !shutAt.shown && shutAt.label === 'Show its chapters' && shutAt.turned === 'none', `sub-rows: the toggle closes it again (${JSON.stringify(shutAt)})`);
 ok(shutAt.said === 'The toggle said change: false' && Math.abs(shutAt.nextTop - closedAt.nextTop) < 0.5, `sub-rows: change said with false, the rows below back (${shutAt.said})`);
 // A row partly scrolled off the window's top, where the browser's scroll anchoring would hold what is
 // below it instead: opening, and closing, still moves that row by 0.
-await p.js(`(() => { const groups = [...document.querySelectorAll('#stage .hk-row-group:has(.hk-row-toggle)')]; window.g = groups[4]; scrollTo(0, scrollY + g.getBoundingClientRect().top + 20); })()`); await wait(150);
+await p.js(`(() => { const groups = [...document.querySelectorAll('#stage .hk-row-group:has(.hk-row-toggle)')]; window.g = groups[4]; scrollTo(0, scrollY + g.getBoundingClientRect().top + 20); })()`); await settled();
 const partTop = `g.querySelector('.hk-row').getBoundingClientRect().top`;
 const partBefore = await p.js(partTop);
-await p.js(`g.querySelector('.hk-row-toggle').click()`); await wait(300);
+await p.js(`g.querySelector('.hk-row-toggle').click()`); await settled();
 const partOpen = await p.js(partTop);
-await p.js(`g.querySelector('.hk-row-toggle').click()`); await wait(300);
+await p.js(`g.querySelector('.hk-row-toggle').click()`); await settled();
 const partShut = await p.js(partTop);
 ok(partBefore < 0 && Math.abs(partOpen - partBefore) < 0.5 && Math.abs(partShut - partBefore) < 0.5, `sub-rows: a row partly off the top moves by 0, opened and closed (${partBefore} → ${partOpen} → ${partShut})`);
 // A row with nothing to open keeps the column: its title stands under the others'.
@@ -260,8 +259,8 @@ const noOpen = JSON.parse(await p.js(`JSON.stringify((() => { const main = g => 
 ok(noOpen.bare > 0 && noOpen.full > 0 && Math.abs(noOpen.off) < 0.5, `sub-rows: a row with nothing to open keeps the column (${JSON.stringify(noOpen)})`);
 // Sorting moves a row with its box; both options together stay aligned, opened or not.
 await onStage('sub-rows=on&bar=progress&picks=off&picture=cover&gap=24');
-await p.click('#stage .hk-row-toggle'); await wait(200);
-await p.click('#stage hk-sort[value="title"] button'); await wait(200);
+await p.click('#stage .hk-row-toggle'); await settled();
+await p.click('#stage hk-sort[value="title"] button'); await settled();
 const moved2 = JSON.parse(await p.js(`JSON.stringify((() => { const all = [...document.querySelectorAll('#stage [data-rows] > *')]; return { kinds: [...new Set(all.map(e => e.className))], count: all.length, titles: all.slice(0, 2).map(g => g.querySelector('.hk-row-text').textContent), open: all.filter(g => g.querySelector('[aria-expanded="true"]')).map(g => g.querySelector('.hk-sub-rows').checkVisibility()) }; })())`));
 const bothAudit = await p.js(alignAudit);
 ok(moved2.kinds.length === 1 && moved2.kinds[0] === 'hk-row-group' && moved2.count === 24 && moved2.titles[0] === 'A Crown of Moths' && moved2.open.length === 1 && moved2.open[0], `sub-rows: a sort moves each row with its box, the opened one still open (${JSON.stringify(moved2)})`);
@@ -275,9 +274,9 @@ ok(refusedSub.greyed && /does not pick/.test(refusedSub.tip) && !/sub-rows=on/.t
 await onStage('sub-rows=on&picks=off');
 await p.js(`(() => { window.t = document.querySelector('#stage .hk-row-toggle'); let open = false; t.addEventListener('click', () => { open = !open; queueMicrotask(() => t.setAttribute('aria-expanded', String(open))); }); })()`);
 const framed = () => p.js(`[t.getAttribute('aria-expanded'), t.getAttribute('aria-label'), document.getElementById('said').textContent].join(' · ')`);
-await p.click('#stage .hk-row-toggle'); await wait(200);
+await p.click('#stage .hk-row-toggle'); await settled();
 const framedOpen = await framed();
-await p.click('#stage .hk-row-toggle'); await wait(200);
+await p.click('#stage .hk-row-toggle'); await settled();
 const framedShut = await framed();
 ok(framedOpen === 'true · Hide its chapters · The toggle said change: true' && framedShut === 'false · Show its chapters · The toggle said change: false',
     `sub-rows: a framework's render between a real click's listeners, one turn each click (${framedOpen}; ${framedShut})`);
@@ -285,33 +284,34 @@ ok(framedOpen === 'true · Hide its chapters · The toggle said change: true' &&
 await onStage('sub-rows=on&picks=off');
 await p.js(`window.t = document.querySelector('#stage .hk-row-toggle'); t.focus()`);
 const keyed = () => p.js(`[t.getAttribute('aria-expanded'), document.activeElement === t].join(' ')`);
-await p.key('Enter'); await wait(150);
+await p.key('Enter'); await settled();
 const byEnter = await keyed();
-await p.key(' '); await wait(150);
+await p.key(' '); await settled();
 const bySpace = await keyed();
 ok(byEnter === 'true true' && bySpace === 'false true', `sub-rows: Enter and Space turn the toggle, the focus staying on it (${byEnter}; ${bySpace})`);
 // The box started hidden, and its scrollbar still finds its size once it opens. The wheel moves the
 // box by whole rows, and from its end goes on to the page.
 await onStage('sub-rows=on&picks=off');
 await p.js(`window.g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'); window.area = g.querySelector('.hk-scroll-area')`);
-await p.click('#stage .hk-row-toggle'); await wait(300);
+await p.click('#stage .hk-row-toggle'); await settled();
 const scrollbar = JSON.parse(await p.js(`JSON.stringify((() => { const b = g.querySelector('.hk-sub-rows hk-scrollbar'); return { shown: b.checkVisibility() && !b.hidden, handle: b.querySelector('.hk-scroll-handle').getBoundingClientRect().height, track: b.querySelector('.hk-scroll-track').clientHeight, part: area.clientHeight / area.scrollHeight }; })())`));
 ok(scrollbar.shown && scrollbar.part < 1 && Math.abs(scrollbar.handle - scrollbar.part * scrollbar.track) < 1, `sub-rows: once opened, the box's scrollbar shows, its handle in proportion (${JSON.stringify(scrollbar)})`);
 const inBox = await p.js(`(() => { const r = g.querySelector('.hk-sub-rows').getBoundingClientRect(); return { x: r.left + 200, y: r.top + 150 }; })()`);
-const wheel = async d => { await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d }); await wait(700); };
+// A turn is over when the box's glide has ended; one the box leaves to the page, when the page has moved.
+const wheel = async (d, moved = `!g.querySelector('.hk-sub-rows hk-scrollbar').glide`) => { await p.mouse('mouseWheel', inBox.x, inBox.y, 'none', { deltaX: 0, deltaY: d }); await p.drawn(); await until(moved); };
 const atEdge = `[...area.querySelectorAll('.hk-row')].some(r => Math.abs(r.getBoundingClientRect().top - area.getBoundingClientRect().top) < 0.5)`;
 await wheel(100);
 const oneTurn = await p.js(`JSON.stringify({ top: area.scrollTop, edge: ${atEdge} })`);
 ok(/"edge":true/.test(oneTurn) && JSON.parse(oneTurn).top === 88, `sub-rows: the wheel moves the box by whole rows (${oneTurn})`);
 await wheel(1000);
 const boxEnd = await p.js(`JSON.stringify({ top: area.scrollTop, end: area.scrollHeight - area.clientHeight, page: scrollY })`);
-await wheel(100);
-const pageOn = await p.js(`JSON.stringify({ top: area.scrollTop, page: scrollY })`);
+await wheel(100, `scrollY > ${JSON.parse(boxEnd).page}`);
+const pageOn =await p.js(`JSON.stringify({ top: area.scrollTop, page: scrollY })`);
 ok(JSON.parse(boxEnd).top === JSON.parse(boxEnd).end && JSON.parse(pageOn).top === JSON.parse(boxEnd).top && JSON.parse(pageOn).page > JSON.parse(boxEnd).page,
     `sub-rows: from the box's end the wheel goes on to the page (${boxEnd} → ${pageOn})`);
 // What the outer list sets for itself stops at the box: the columns it shows and its head row's place.
 await onStage('sub-rows=on&picks=off&head-top=on', 500);
-await p.click('#stage .hk-row-toggle'); await wait(300);
+await p.click('#stage .hk-row-toggle'); await settled();
 const reset = JSON.parse(await p.js(`JSON.stringify((() => { const outer = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) > .hk-row'), inner = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) .hk-sub-rows .hk-row'), s = e => getComputedStyle(e);
     return { outer: s(outer).gridTemplateColumns.split(' ').length, inner: s(inner).gridTemplateColumns.split(' ').length, margins: parseFloat(s(outer).scrollMarginTop) - parseFloat(s(inner).scrollMarginTop) }; })())`));
 ok(reset.outer === 4 && reset.inner === 3, `sub-rows: the outer list's columns shown stop at the box (${JSON.stringify(reset)})`);
@@ -319,7 +319,7 @@ ok(reset.margins === 56, `sub-rows: the outer list's head row's place stops at t
 // The sub-rows' own list keeps the gap it writes, whatever gap the outer list has narrowed to (the
 // rebuild wrote 24 and 30 there, and it stayed the outer's 12).
 await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 600);
-await p.click('#stage .hk-row-toggle'); await wait(300);
+await p.click('#stage .hk-row-toggle'); await settled();
 const ownGap = JSON.parse(await p.js(`(async () => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), inner = g.querySelector('.hk-sub-rows .hk-list');
     inner.style.setProperty('--hk-column-gap', '30px'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     return JSON.stringify({ outer: getComputedStyle(g.querySelector('.hk-row')).columnGap, inner: getComputedStyle(inner.querySelector('.hk-row')).columnGap }); })()`));
@@ -337,7 +337,7 @@ const inkFigure = JSON.parse(await p.js(`(() => { const s = document.createEleme
 ok(inkFigure.color === inkFigure.ink && inkFigure.size === inkFigure.secondary, `a row's figures may be in full ink, in the secondary size (${JSON.stringify(inkFigure)})`);
 // While loading: a row with its box fades as a row does.
 await onStage('sub-rows=on&picks=off&loading=faint');
-await p.js(`document.getElementById('load').click()`); await wait(100);
+await p.js(`document.getElementById('load').click()`); await p.drawn();
 const fading = await p.js(`getComputedStyle(document.querySelector('#stage .hk-row-group')).opacity`);
 ok(fading === '0.5', `sub-rows: a row with its box fades while loading (${fading})`);
 // Manhwara's queue: no head row and no search, sort or picking; and the search field in the head row.
@@ -346,7 +346,7 @@ for (const [what, query, shape] of [
     ['the search field in the head row', 'search=head&bar=progress', `!!document.querySelector('#stage .hk-list-head .hk-search')`]]) {
     await onStage(`sub-rows=on&picks=off&picture=cover&${query}`);
     const right = await p.js(shape), shut = await p.js(alignAudit);
-    await p.click('#stage .hk-row-toggle'); await wait(300);
+    await p.click('#stage .hk-row-toggle'); await settled();
     const open = await p.js(alignAudit);
     ok(right && shut.off.length === 0 && open.off.length === 0, `sub-rows, ${what}: as asked, ${shut.compared} pairs aligned closed, ${open.compared} opened${shut.off.length ? '\n' + report(shut.off) : ''}${open.off.length ? '\n' + report(open.off) : ''}`);
     // The audit reads middles, not columns: the rows' columns, and the head row's name over its own.
@@ -378,7 +378,7 @@ await onStage(searchPage);
 const searchAudit = await p.js(alignAudit);
 ok(searchAudit.off.length === 0, `cards with facets and the sort group: ${searchAudit.compared} pairs aligned${searchAudit.off.length ? '\n' + report(searchAudit.off) : ''}`);
 // A filter set by the app: its chip names the value.
-await p.js(`(() => { const m = document.getElementById('f-type'); m.values = ['manga']; m.dispatchEvent(new CustomEvent('change', { detail: { value: m.values } })); })()`); await wait(200);
+await p.js(`(() => { const m = document.getElementById('f-type'); m.values = ['manga']; m.dispatchEvent(new CustomEvent('change', { detail: { value: m.values } })); })()`); await settled();
 const bySet = JSON.parse(await p.js(`JSON.stringify({ chip: document.querySelector('#stage hk-filter[menu="f-type"]').textContent, set: document.querySelector('#stage hk-filter[menu="f-type"]').hasAttribute('set'),
     shown: [...document.querySelectorAll('#stage .hk-card-list > .hk-card')].filter(r => !r.hidden).length })`));
 ok(bySet.set && bySet.chip === 'Manga' && bySet.shown > 0 && bySet.shown < 24, `facets: a filter the app sets shows on its chip, the cards filtered (${JSON.stringify(bySet)})`);
@@ -399,11 +399,11 @@ await p.js(`(() => { document.querySelector('#stage .hk-card:not([hidden]) .hk-r
 const resultLink = `JSON.stringify((() => { const a = document.querySelector('#stage .hk-card .hk-secondary > a.hk-link'), s = getComputedStyle(a), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
     const accent = getComputedStyle(probe).color; probe.remove();
     return { line: s.textDecorationLine, accent: s.color === accent, box: (b => [b.left + b.width / 2, b.top + b.height / 2])(a.getBoundingClientRect()) }; })())`;
-await p.mouse('mouseMoved', 5, 5); await wait(250);
+await p.mouse('mouseMoved', 5, 5); await eased();
 const atRest = JSON.parse(await p.js(resultLink));
-await p.mouse('mouseMoved', atRest.box[0], atRest.box[1]); await wait(250);
+await p.mouse('mouseMoved', atRest.box[0], atRest.box[1]); await eased();
 const pointed = JSON.parse(await p.js(resultLink));
-await p.mouse('mouseMoved', 5, 5); await wait(150);
+await p.mouse('mouseMoved', 5, 5); await settled();
 ok(atRest.line === 'none' && atRest.accent && pointed.line === 'underline' && pointed.accent,
     `link among grey words: in the accent, underlined under the pointer alone (${JSON.stringify({ atRest, pointed })})`);
 
@@ -415,7 +415,7 @@ ok(marks === '<mark>The</mark> O<mark>ther</mark> &lt;<mark>The</mark>me&gt;',
 await onStage('kind=cards&marked=on&picks=off');
 const titleOf = `[...document.querySelectorAll('#stage .hk-card-list .hk-row-text > :first-child')].find(e => e.textContent === 'Under the Ninth Moon')`;
 const plainWidth = await p.js(`${titleOf}.getBoundingClientRect().width`);
-await p.js(`(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'THE'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(200);
+await p.js(`(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'THE'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
 const marked = JSON.parse(await p.js(`JSON.stringify((() => { const t = ${titleOf}, m = t.querySelector('mark'), probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe);
     const accent = getComputedStyle(probe).color; probe.remove();
     return { html: t.innerHTML, width: t.getBoundingClientRect().width, accent: getComputedStyle(m).color === accent, ground: getComputedStyle(m).backgroundColor, weight: getComputedStyle(m).fontWeight + ' of ' + getComputedStyle(t).fontWeight }; })())`));
@@ -436,8 +436,8 @@ const groupAt = `JSON.stringify((() => { const tools = document.querySelector('#
         group: r(g).width, room: room ? r(room).width : 0, button: r(menu).width, under: room ? Math.round(r(room).top - r(menu).top) : null,
         unseen: room ? [getComputedStyle(room).visibility, room.getAttribute('aria-hidden'), room.inert, room.hasAttribute('data-menu')].join() : '' }; })())`;
 const sortTo = v => p.js(`(() => { document.getElementById('list-sort').value = '${v}'; })()`);
-const at1400 = JSON.parse(await (onStage(searchPage, 1400).then(() => sortTo('title')).then(() => wait(100)).then(() => p.js(groupAt))));
-const at1100 = JSON.parse(await (onStage(searchPage, 1100).then(() => sortTo('title')).then(() => wait(100)).then(() => p.js(groupAt))));
+const groupAtWidth = async width => { await onStage(searchPage, width); await sortTo('title'); await settled(); return JSON.parse(await p.js(groupAt)); };
+const at1400 = await groupAtWidth(1400), at1100 = await groupAtWidth(1100);
 const atEnd = a => a.end < 0.5 && a.inOrder && Math.abs(a.buttonEnd) < 0.5;
 ok(atEnd(at1400) && Math.abs(at1400.line) < 0.5 && atEnd(at1100) && at1100.line > 30,
     `sort group: at the end of its line at 1400 and on the second line at 1100, the button against its end; the arrow, the name, ⌄, nothing mirrored (${JSON.stringify({ at1400, at1100 })})`);
@@ -447,22 +447,22 @@ ok(at1400.unseen === 'hidden,true,true,false' && Math.abs(at1400.group - at1400.
 // from the group's end, so it stays put as the name changes. The list is 1400 in a window 600
 // wider (an app's panel beside it): in a list as wide as the window, a menu opening from the
 // button's start would have no room to the right and end on the group's end all the same.
-const menuEnd = async () => { await p.click(sortButtonSel); await wait(250); const x = await p.js(`(() => { const m = document.getElementById('list-sort').getBoundingClientRect(), g = document.querySelector('#stage .hk-sort-group').getBoundingClientRect(); return [Math.round(m.right - g.right), document.getElementById('list-sort').matches(':popover-open')]; })()`); await p.click(sortButtonSel); await wait(200); return x; };
+const menuEnd = async () => { await p.click(sortButtonSel); await eased(); const x = await p.js(`(() => { const m = document.getElementById('list-sort').getBoundingClientRect(), g = document.querySelector('#stage .hk-sort-group').getBoundingClientRect(); return [Math.round(m.right - g.right), document.getElementById('list-sort').matches(':popover-open')]; })()`); await p.click(sortButtonSel); await settled(); return x; };
 await onStage(searchPage, 1400);
-await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await wait(200);
+await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await settled();
 const still = [];
-for (const v of ['title', 'chapter', 'status', 'updated']) { await sortTo(v); await wait(100); const a = JSON.parse(await p.js(groupAt)); still.push([v, Math.round(a.group * 10) / 10, Math.round(a.buttonEnd * 10) / 10, ...(await menuEnd())]); }
+for (const v of ['title', 'chapter', 'status', 'updated']) { await sortTo(v); await settled(); const a = JSON.parse(await p.js(groupAt)); still.push([v, Math.round(a.group * 10) / 10, Math.round(a.buttonEnd * 10) / 10, ...(await menuEnd())]); }
 ok(new Set(still.map(s => s[1])).size === 1 && still.every(s => Math.abs(s[2]) < 0.5 && s[3] === 0 && s[4]),
     `sort group: whichever sort is chosen, one width, the button at its end, the menu's end on the group's end (${JSON.stringify(still)})`);
 // Where an app stands the group first on its line, before the search field: against the line's
 // start, the button against the group's start, its menu opening from there. The window's 600 to
 // spare now on the list's left, so a menu opening from the group's end would have room there.
-await p.js(`(() => { const s = document.getElementById('stage'); s.style.marginRight = '0'; s.style.marginLeft = '600px'; })()`); await wait(200);
-await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); document.getElementById('list-sort').value = 'title'; })()`); await wait(100);
+await p.js(`(() => { const s = document.getElementById('stage'); s.style.marginRight = '0'; s.style.marginLeft = '600px'; })()`); await settled();
+await p.js(`(() => { const g = document.querySelector('#stage .hk-sort-group'); g.classList.add('hk-start'); g.parentElement.prepend(g); document.getElementById('list-sort').value = 'title'; })()`); await settled();
 const started = JSON.parse(await p.js(groupAt.replace('first = tools.firstElementChild', 'first = tools.querySelector(".hk-search")')));
-await p.click(sortButtonSel); await wait(250);
+await p.click(sortButtonSel); await eased();
 const startMenu = await p.js(`Math.round(document.getElementById('list-sort').getBoundingClientRect().left - document.querySelector('#stage .hk-sort-group').getBoundingClientRect().left)`);
-await p.click(sortButtonSel); await wait(200);
+await p.click(sortButtonSel); await settled();
 ok(started.start < 0.5 && started.inOrder && Math.abs(started.buttonStart) < 0.5 && Math.abs(started.line) < 0.5 && startMenu === 0,
     `sort group: .hk-start stands it at the line's start, the button against its start, its menu opening from there, nothing mirrored (${JSON.stringify({ started, startMenu })})`);
 // Beside chips, the menu's button its own look, unoutlined, at their height, its room too; with no
@@ -490,7 +490,7 @@ await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push
 const orderState = `JSON.stringify((() => { const menu = document.getElementById('list-sort'), rows = [...document.querySelectorAll('#stage .hk-card-list > .hk-card')].filter(r => !r.hidden);
     return { orders: [...menu.querySelectorAll('.hk-sort-orders > button')].map(b => [b.textContent, b.getAttribute('aria-checked'), b.getAttribute('aria-disabled'), b.dataset.tip ?? '']),
         first: rows[0].querySelector('.hk-row-text > :first-child').textContent, order: menu.order, value: menu.value, sorts }; })())`;
-const pickStatus = async () => { await p.click(sortButtonSel); await wait(250); await p.click('#list-sort button[data-value="status"]'); await wait(250); };
+const pickStatus = async () => { await p.click(sortButtonSel); await eased(); await p.click('#list-sort button[data-value="status"]'); await settled(); };
 await pickStatus();
 const one = JSON.parse(await p.js(orderState));
 await pickStatus();
@@ -503,7 +503,7 @@ await onStage('sort=direction');
 await p.js(`window.sorts = []; document.addEventListener('sort', e => sorts.push(e.detail))`);
 const aloneOrder = `JSON.stringify({ label: document.querySelector('#stage hk-sort-direction button').getAttribute('aria-label'), first: document.querySelector('#stage [data-rows] > [data-pick]:not([hidden]) .hk-row-text').textContent, sorts })`;
 const aloneBefore = JSON.parse(await p.js(aloneOrder));
-await p.click('#stage hk-sort-direction button'); await wait(200);
+await p.click('#stage hk-sort-direction button'); await settled();
 const aloneAfter = JSON.parse(await p.js(aloneOrder));
 ok(aloneBefore.label === 'Newest first: press for oldest first' && aloneAfter.label === 'Oldest first: press for newest first' && aloneBefore.first !== aloneAfter.first
     && JSON.stringify(aloneAfter.sorts) === '[{"order":"ascending"}]', `direction button alone: a press turns the rows round, sort said with the order (${JSON.stringify({ aloneBefore, aloneAfter })})`);
@@ -514,10 +514,10 @@ await onStage(searchPage);
 const clearState = `JSON.stringify((() => { const c = document.querySelector('#stage .hk-list-tools [data-clear-filters]'), novel = document.querySelector('#f-type [data-value="novel"]');
     return { greyed: c.getAttribute('aria-disabled'), tip: c.dataset.tip ?? '', type: document.getElementById('f-type').values, novel: [novel.getAttribute('aria-disabled'), novel.dataset.tip, novel.querySelector('.hk-count').textContent] }; })())`;
 const nothingSet = JSON.parse(await p.js(clearState));
-await p.click('#stage hk-filter[menu="f-type"] .hk-chip'); await wait(250);
-await p.click('#f-type [data-value="manhwa"]'); await wait(250);
+await p.click('#stage hk-filter[menu="f-type"] .hk-chip'); await eased();
+await p.click('#f-type [data-value="manhwa"]'); await settled();
 const typeSet = JSON.parse(await p.js(clearState));
-await p.click('#stage .hk-list-tools [data-clear-filters]'); await wait(200);
+await p.click('#stage .hk-list-tools [data-clear-filters]'); await settled();
 const cleared = JSON.parse(await p.js(clearState));
 ok(nothingSet.greyed === 'true' && nothingSet.tip === 'No filter is on' && typeSet.greyed === 'false' && typeSet.type.join() === 'manhwa' && cleared.greyed === 'true' && !cleared.type.length,
     `facets: Clear filters greyed while nothing is set, saying so; a facet set, it clears it (${JSON.stringify({ nothingSet, typeSet, cleared })})`);
@@ -564,20 +564,20 @@ const moreState = `JSON.stringify((() => { const r = e => e.getBoundingClientRec
         icon: [Math.round(r(m.querySelector('svg')).left - r(m).left), Math.round(r(m.querySelector('svg')).top - r(m).top)], box: [r(m).width, r(m).height] }; })())`;
 // The list 1400 in a window 600 wider, so a panel opening from More's start would have room to.
 await onStage(second, 1400);
-await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await wait(200);
-await p.click(moreChip); await wait(300);
+await resize(2000); await p.js(`(() => { document.getElementById('stage').style.marginRight = '600px'; })()`); await settled();
+await p.click(moreChip); await eased();
 const panelOpen = JSON.parse(await p.js(moreState));
 ok(panelOpen.open && panelOpen.end === 0 && panelOpen.chips.length === 2 && panelOpen.chips.every(c => c[2] === 148) && panelOpen.chips[0][1] === panelOpen.chips[1][1] && panelOpen.chips[1][0] - panelOpen.chips[0][0] === 156,
     `More: its panel ends on its end, the rarer filters' chips at 148, two to a line 8 apart (${JSON.stringify(panelOpen)})`);
-await p.click('#f-more hk-filter[menu="f-creator"] .hk-chip'); await wait(300);
+await p.click('#f-more hk-filter[menu="f-creator"] .hk-chip'); await eased();
 const overPanel = JSON.parse(await p.js(moreState));
-await p.clickAt(...JSON.parse(await p.js(`JSON.stringify((b => [b.left + 6, b.bottom - 6])(document.getElementById('f-more').getBoundingClientRect()))`))); await wait(300);
+await p.clickAt(...JSON.parse(await p.js(`JSON.stringify((b => [b.left + 6, b.bottom - 6])(document.getElementById('f-more').getBoundingClientRect()))`))); await settled();
 const pressedInPanel = JSON.parse(await p.js(moreState));
 ok(overPanel.open && overPanel.creator && pressedInPanel.open && !pressedInPanel.creator,
     `More: a filter's menu opens over the panel, and a press in the panel closes the menu alone (${JSON.stringify({ overPanel, pressedInPanel })})`);
-await p.click('#f-more hk-chips > button'); await wait(300);
+await p.click('#f-more hk-chips > button'); await settled();
 const pressed = JSON.parse(await p.js(moreState));
-await p.js(`(() => { const c = document.getElementById('f-creator'); c.values = ['Blue Lantern']; c.dispatchEvent(new CustomEvent('change', { detail: { value: c.values } })); })()`); await wait(300);
+await p.js(`(() => { const c = document.getElementById('f-creator'); c.values = ['Blue Lantern']; c.dispatchEvent(new CustomEvent('change', { detail: { value: c.values } })); })()`); await settled();
 const byApp = JSON.parse(await p.js(moreState));
 ok(panelOpen.badge === '' && panelOpen.tip === 'More filters' && panelOpen.name === 'More filters' && pressed.badge === '1' && pressed.tip === 'New chapters'
     && byApp.badge === '2' && byApp.tip === 'Creator: Blue Lantern · New chapters' && byApp.name === 'More filters, 2 set' && !byApp.set,
@@ -588,9 +588,9 @@ ok(byApp.icon.join() === panelOpen.icon.join() && byApp.box.join() === panelOpen
 // The rows faint while the typed words run, then the answer: the rows refined, faint no longer.
 await onStage(second, 1400);
 const busy = `JSON.stringify([document.querySelector('#stage [data-rows]').getAttribute('aria-busy'), document.querySelector('#stage .hk-list-count').textContent])`;
-await p.js(`(() => { const i = document.querySelector('#stage .hk-search.hk-fill input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await wait(100);
+await p.js(`(() => { const i = document.querySelector('#stage .hk-search.hk-fill input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await p.drawn();
 const running = JSON.parse(await p.js(busy));
-await wait(600);
+await until(`!document.querySelector('#stage [data-rows]').hasAttribute('aria-busy')`); await settled();
 const answered = JSON.parse(await p.js(busy));
 ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Number(answered[1]) < 24,
     `second pass: the rows faint while the typed words run, then refined (${JSON.stringify({ running, answered })})`);
@@ -598,7 +598,7 @@ ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Numbe
 // Folded in: at 1100 (a stage of 450) a sub-row's words stay on one line. Downloads' options, the
 // bar and the gap of 24 taking the room: with the list's defaults nothing wraps even unfixed.
 await onStage('bar=progress&gap=24&sub-rows=on&picks=off', 450);
-await p.click('#stage .hk-row-toggle'); await wait(300);
+await p.click('#stage .hk-row-toggle'); await settled();
 const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight)])))`));
 ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)), `sub-rows: each word on one line in a stage of 450 (${JSON.stringify(subLines)})`);
 
@@ -636,8 +636,8 @@ const hoverOf = async which => { const at = JSON.parse(await p.js(`JSON.stringif
 const hoverOn = await hoverOf('on'), hoverOff = await hoverOf('off'), hoverAway = await hoverOf('away');
 ok(hoverOn !== 'rgba(0, 0, 0, 0)' && hoverOff === hoverOn && hoverAway === hoverOn, `faint: hover as any row (${hoverOn}, ${hoverOff}, ${hoverAway})`);
 // The switch fades its row with no app code, and back.
-const titleAfter = async () => { await wait(350); return p.js(`(() => { const r = document.querySelector('#stage .hk-row[data-flip]'); return getComputedStyle(r.querySelector('.hk-row-text > :first-child')).color; })()`); };
-await p.js(`(() => { ${rowOf} on.dataset.flip = ''; on.scrollIntoView({ block: 'center' }); })()`); await wait(100);
+const titleAfter = async () => { await eased(); return p.js(`(() => { const r = document.querySelector('#stage .hk-row[data-flip]'); return getComputedStyle(r.querySelector('.hk-row-text > :first-child')).color; })()`); };
+await p.js(`(() => { ${rowOf} on.dataset.flip = ''; on.scrollIntoView({ block: 'center' }); })()`); await settled();
 await p.click('#stage .hk-row[data-flip] .hk-switch');
 const wentFaint = await titleAfter();
 await p.click('#stage .hk-row[data-flip] .hk-switch');
@@ -645,19 +645,19 @@ const cameBack = await titleAfter();
 ok(wentFaint === faintInk && cameBack === fullInk, `faint: a switched-off row: the switch alone turns the words faint and back (${wentFaint}, ${cameBack})`);
 // What an unavailable row holds works as ever: its link and its tick box. Only a greyed control does nothing.
 await onStage('switch=on&unavailable=on&opens=on&picks=on');
-await p.js(`(() => { const r = document.querySelector('#stage .hk-row[aria-disabled="true"]'); r.dataset.away = ''; r.scrollIntoView({ block: 'center' }); })()`); await wait(100);
-await p.click('#stage .hk-row[data-away] .hk-row-main'); await wait(100);
+await p.js(`(() => { const r = document.querySelector('#stage .hk-row[aria-disabled="true"]'); r.dataset.away = ''; r.scrollIntoView({ block: 'center' }); })()`); await settled();
+await p.click('#stage .hk-row[data-away] .hk-row-main'); await settled();
 const opensAway = await p.js(`document.getElementById('said').textContent`);
-await p.click('#stage .hk-row[data-away] .hk-check'); await wait(150);
+await p.click('#stage .hk-row[data-away] .hk-check'); await settled();
 const pickedAway = await p.js(`document.querySelector('#stage .hk-row[data-away] .hk-check').getAttribute('aria-checked')`);
 ok(/Opened: /.test(opensAway) && pickedAway === 'true', `faint: what an unavailable row holds still works, its link and tick box (${pickedAway})`);
 // Held off: a click changes nothing, its reason shown from the pointer and from the keys.
 await onStage('switch=on&picks=off&opens=off');
 const heldKeyed = JSON.parse(await p.js(`JSON.stringify((() => { const all = [...document.querySelectorAll('#stage .hk-switch')], held = all.findIndex(b => b.getAttribute('aria-disabled') === 'true'); all[held].closest('.hk-row').dataset.held = ''; all[held].scrollIntoView({ block: 'center' }); all[held - 1].focus({ preventScroll: true }); return held; })())`));
-await wait(150); await p.key('Tab'); await wait(200);
+await settled(); await p.key('Tab'); await settled();
 const heldTip = JSON.parse(await p.js(`JSON.stringify({ on: document.activeElement.matches('.hk-row[data-held] .hk-switch'), tip: document.querySelector('.hk-tooltip.shown')?.textContent ?? null })`));
 ok(heldKeyed > 0 && heldTip.on && heldTip.tip === 'A completed series has nothing new to follow', `faint: a held-off switch says why from the keys (${JSON.stringify(heldTip)})`);
-await p.click('#stage .hk-row[data-held] .hk-switch'); await wait(100);
+await p.click('#stage .hk-row[data-held] .hk-switch'); await settled();
 ok(await p.js(`document.querySelector('#stage .hk-row[data-held] .hk-switch').getAttribute('aria-checked')`) === 'false', 'faint: a held-off switch: a click changes nothing');
 
 await finish();
