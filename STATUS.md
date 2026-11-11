@@ -55,12 +55,13 @@ out*. Not yet proved: each suite run once since, 5 of the 306 faults; step 4 is 
 **Exact next step:**
 2. The single waits, by suite: `list-options` (24 of 39 s slept), `layers` (31 of 37, its own
    `settle` of 200 ms), `list` (54 of 65), then the rest; a wait pacing input as a person's
-   stays. Read and measured 2026-11-11, no suite changed: the shape meant is in the message of
-   that day's commit *STATUS: step 2 measured*. Asked by the owner, to decide with step 3 (same
-   message): whether `faults.mjs` also chooses a change's faults; the plan only shortens a run.
+   stays. Read and measured 2026-11-11, no suite changed; the shape meant: 77aba1a's message.
 3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
    PowerShell kept open says what is left (a new one each fault now, 0.6 s). Seen: 21 processes
    left by *a wait nothing reads runs out*; a configurator fault run 110 to 173 s, 44 clean.
+   Agreed 2026-11-11 (*"I'll trust your recommendation"*; 77aba1a's message): `--changed` runs
+   the faults planted in the files a change touches and those of a suite it touches; a clean
+   pass is kept by the content of `kit/` and `checks/`, not run again over the same files.
 4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
    times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
    then every fault, the whole run a session's last act, its result in a file the next reads.
