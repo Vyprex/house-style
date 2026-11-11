@@ -48,20 +48,19 @@ until it's alright enough and then continue"*): no more time unless a light them
 configurator's *Turned off* line, two lines of words, is beyond `checks/align.mjs` (it judges
 one-line things): not audited.
 
-**Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** Of 42 h of
-sessions (`node tools/session-time.mjs 2026-11-06 2026-11-10`) fault runs took 9.8 h, suites and
-checks 5.2 h. No check and no fault goes. **Step 1 is done** (2026-11-11): the nine suites took
-446 s and take 211 (`bash tools/suite-sleep.sh`: configurator 226 to 42, list-options 77 to
-39), 734 checks, 0 failed. A wait that runs out now fails its suite as the last check, *no wait
-ran out*, with its line. Two faults added, 306. Not yet proved: each suite was run once after
-the change, and 5 of the 306 faults (all caught); step 4 is the proof. For step 3: the fault *a
-wait nothing reads runs out* ended with 21 processes left running (seen once, pick-menu, 3 runs
-beside it); a configurator run with a fault took 110 to 173 s at 4 at once, 44 clean.
+**Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
+no fault goes. **Step 1 is done** (b5e3e22, its message holds the figures): the suites wait for
+a page to say it is whole, 446 s to 211; a wait that runs out fails its suite as *no wait ran
+out*. Not yet proved: each suite run once since, 5 of the 306 faults; step 4 is the proof.
 **Exact next step:**
-2. The single waits, by suite: `list-options`, `layers`, `list`, then the rest. A wait pacing
-   input as a person's stays.
+2. The single waits, by suite: `list-options` (24 of 39 s slept), `layers` (31 of 37, its own
+   `settle` of 200 ms), `list` (54 of 65), then the rest; a wait pacing input as a person's
+   stays. Read and measured 2026-11-11, no suite changed: the shape meant is in the message of
+   that day's commit *STATUS: step 2 measured*. Asked by the owner, to decide with step 3 (same
+   message): whether `faults.mjs` also chooses a change's faults; the plan only shortens a run.
 3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
-   PowerShell kept open says what is left (a new one each fault now, 0.6 s).
+   PowerShell kept open says what is left (a new one each fault now, 0.6 s). Seen: 21 processes
+   left by *a wait nothing reads runs out*; a configurator fault run 110 to 173 s, 44 clean.
 4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
    times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
    then every fault, the whole run a session's last act, its result in a file the next reads.
