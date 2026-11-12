@@ -52,16 +52,15 @@ one-line things): not audited.
 no fault goes. Steps 1 (b5e3e22) and 2 done: every suite with a browser waits for its page to rest
 (`kit/web/test/waits.mjs`), each its commit with its figures; `configurator` 40 s to 37, 30 s of
 it Chrome loading and auditing its pages, not looked into. **Owed, on the owner's word only**
-(memory): the 7 faults 91c7c50 names; `suite-faults.sh list-options --at-once 2`; `tooling.sh`.
-Step 3 built (2026-11-12, its commit's message): `faults.mjs` ends a run at its check's failure,
-`--changed`, clean passes kept (`--fresh` runs them again); `--proof` passes, 15 of 15.
+(memory): the 7 faults 91c7c50 names; `suite-faults.sh list-options --at-once 2`.
+Step 3 done (2026-11-12, its two commits' messages): `faults.mjs` ends a run at its check's
+failure, `--changed`, clean passes kept (`--fresh` runs them again), and a suite still there
+10 s after it was ended is said so, no longer waited for without end. `--proof` 15 of 15, five
+times at 4 at once; `bash tests/faults-tool-faults.sh` plants nine faults in the tool, its
+proof finding each (192 s); `tests/tooling.sh` 141 ok (189 s). The proof cannot ask that a
+suite ended with its browser open leaves nothing: so it was 10 of 10 alone and 0 of 6 at 4 at
+once, Chrome still closing (`endTree`'s comment).
 **Exact next step:**
-3. Left of it, in this order: (a) `tests/faults-tool-faults.sh`, as `tests/context-faults.sh`:
-   each fault planted in a copy of `kit/` and `checks/` with `faults.mjs` changed, `--proof
-   <name>` seen WRONG — the run not ended at its check, the tree not ended (`endTree` doing
-   nothing), a kept pass read under another content, a failed pass kept, a suite's shared file
-   not followed (`madeOf`), untracked files left out (`changedFiles`); (b) `STATUS.md`'s *To
-   run* and `tools/suite-faults.sh`'s header say `--changed`; (c) `tests/tooling.sh`.
 4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
    times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
    then every fault, the whole run a session's last act, its result in a file the next reads.
@@ -136,7 +135,7 @@ file back; `controls.js` has CRLF ends). A complaint about feel is measured befo
 browser), `list`, `configurator`, `list-options` (the first four and `list` check `fixture.html`);
 under two minutes a suite. `node kit/web/test/faults.mjs` plants every fault, half the logical cores
 at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a fix reruns only its own faults by name (`faults.mjs <name> …`; the method in `LESSONS.md`), a change to how a suite waits or reads every fault of that suite (`bash tools/suite-faults.sh <suite>`). Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a change reruns only the faults it bears on: before its commit `faults.mjs --changed` (those planted in a file that differs from the last commit, and every fault of a suite such a file is part of, as a change to how a suite waits or reads), or by name (`faults.mjs <name> …`; the method in `LESSONS.md`; a suite's, `bash tools/suite-faults.sh <suite>`). A clean pass that passed is kept by the content of `kit/` and `checks/` and not run again (`--fresh` runs it). After a change to `faults.mjs` itself: `faults.mjs --proof`, then `bash tests/faults-tool-faults.sh`, which plants faults in the tool for its proof to find. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.

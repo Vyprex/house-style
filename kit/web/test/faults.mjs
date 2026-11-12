@@ -13,7 +13,8 @@
 //   did not run  the suite gave no closing summary line: it threw, or ran out of time
 //   not planted  its text is not in its file exactly once; nothing was run
 // A run ended here, at its check or out of time, is ended with its server and Chrome in one act
-// (endTree). What was started detached, or on another system anything, would stay and take a port
+// (endTree); a suite still there 10 s after is said so, and in the proof is WRONG. What was started
+// detached, what was still closing, or on another system anything, would stay and take a port
 // or a file of the next run. So each suite's temporary folder is inside the scratch folder, and
 // whatever still names that folder on its command line is ended after every run.
 //
@@ -25,7 +26,8 @@
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
 //   node kit/web/test/faults.mjs --changed      the faults a change bears on: those planted in a file that differs
 //                                               from the last commit, and those of a suite such a file is part of
-//   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones)
+//   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
+//                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
 //   ... --planted                               nothing run: whether each would be planted, its check named (seconds)
 //   ... --fresh                                 every clean pass run again, kept or not
@@ -670,8 +672,10 @@ async function clearUp(copy) {
 }
 
 /**
- * Ends a suite with all it started, its server and its Chrome with theirs, in one act; done once
- * they are gone. Elsewhere than Windows only the suite itself, the rest left to clearUp.
+ * Ends a suite with what it started, its server and its Chrome with theirs, in one act; done once
+ * taskkill is. Alone nothing is left then (10 runs of 10); with 4 runs at once 6 to 26 of
+ * Chrome's processes still were, in each of 6 runs, asked 45 ms after: clearUp ends those.
+ * Elsewhere than Windows only the suite itself, the rest left to clearUp.
  */
 function endTree(child) {
     if (process.platform !== 'win32') { child.kill('SIGKILL'); return Promise.resolve(); }
@@ -687,15 +691,17 @@ async function run(copy, suite, limit, check) {
     const started = Date.now();
     const child = spawn(process.execPath, [join(scratch, inTests(suite))], { cwd: scratch, stdio: ['ignore', 'pipe', 'pipe'],
         env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp } });
-    let out = '', timedOut = false, ending;
+    let out = '', timedOut = false, ending, closed = false, stuck = false, giveUp;
+    const ended = new Promise(r => { giveUp = r; child.on('close', () => { closed = true; r(); }); });
+    // A suite still there 10 s after it was ended is waited for no longer: clearUp ends it, as all that names the copy.
+    const end = () => endTree(child).then(() => setTimeout(() => { if (!closed) { stuck = true; giveUp(); } }, 10000));
     const hear = d => {
         out += d;
-        if (check !== undefined && !ending && out.split(/\r?\n/).some(l => l.startsWith('FAIL  ' + check))) { clearTimeout(timer); ending = endTree(child); }
+        if (check !== undefined && !ending && out.split(/\r?\n/).some(l => l.startsWith('FAIL  ' + check))) { clearTimeout(timer); ending = end(); }
     };
     child.stdout.on('data', hear);
     child.stderr.on('data', hear);
-    const ended = new Promise(r => child.on('close', r));
-    const timer = setTimeout(() => { timedOut = true; ending ??= endTree(child); }, limit);
+    const timer = setTimeout(() => { timedOut = true; ending ??= end(); }, limit);
     await ended;
     clearTimeout(timer);
     await ending;
@@ -703,7 +709,7 @@ async function run(copy, suite, limit, check) {
     const finished = !timedOut && closing.test(lines.at(-1) ?? '');
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
     const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
-    return { finished, failed, passed, lines, timedOut, took: Date.now() - started, left: await clearUp(copy) };
+    return { finished, failed, passed, lines, timedOut, stuck, took: Date.now() - started, left: await clearUp(copy) };
 }
 
 /** What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and content, and this Node. */
@@ -748,9 +754,9 @@ async function plant(copy, f, limit) {
         const r = await run(copy, f.suite, f.timeout ?? limit, f.check);
         const verdict = r.failed.some(l => l.startsWith(f.check)) ? 'caught' : !r.finished ? 'did not run' : !r.failed.length ? 'missed' : 'not caught';
         const others = r.failed.filter(l => !l.startsWith(f.check)).map(l => l.slice(0, 70));
-        const said = verdict === 'did not run' ? (r.timedOut ? 'out of time' : r.lines.find(l => /Error/.test(l)) ?? r.lines.at(-1) ?? 'nothing printed')
-            : others.length ? `also failed: ${others.join(' · ')}` : '';
-        return { verdict, said, took: r.took, left: r.left };
+        const said = [verdict === 'did not run' ? (r.timedOut ? 'out of time' : r.lines.find(l => /Error/.test(l)) ?? r.lines.at(-1) ?? 'nothing printed')
+            : others.length ? `also failed: ${others.join(' · ')}` : '', r.stuck ? 'its suite was still there 10 s after it was ended' : ''].filter(Boolean).join('; ');
+        return { verdict, said, took: r.took, left: r.left, stuck: r.stuck };
     } finally {
         writeFileSync(path, was);
     }
@@ -801,7 +807,7 @@ try {
         // Runs at once share the machine, so each has longer before it is out of time.
         const r = named ? await plant(copy, f, Math.max(60000, 3 * c.took * copies.length)) : { verdict: 'not planted', said: `${f.suite} has no check starting "${f.check}"` };
         const right = !proving ? r.verdict === 'caught'
-            : r.verdict === f.expect && (f.left === undefined || f.left === r.left > 0) && (f.within === undefined || r.took <= f.within);
+            : r.verdict === f.expect && !r.stuck && (f.left === undefined || f.left === r.left > 0) && (f.within === undefined || r.took <= f.within);
         const left = proving && r.left ? `, ended ${r.left} left running` : '';
         say(right, r.verdict, f.name, `${r.took === undefined ? '' : ` (${seconds(r.took)}${left})`}${r.said ? ': ' + r.said : ''}`);
     });

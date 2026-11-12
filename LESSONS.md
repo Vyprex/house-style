@@ -43,7 +43,11 @@ A lesson is lifted only when all three hold:
   12 processes at 4 at once and none alone: Chrome was still closing, and the 0.7 s had hidden
   it. The comment *takes its server and Chrome with it (measured)* was true only of that delay.
   So when a measurement is made faster, what it held before is measured again under load, and a
-  figure is written with the wait it was taken after.
+  figure is written with the wait it was taken after. It held again the same day: a proof asked
+  that a suite ended with all it started leaves nothing, which was so 10 times of 10 alone and
+  not once of 6 at 4 at once; and the planted fault the plan named for it (the ending doing
+  nothing) would have made the tool wait for ever, which no proof can call wrong, so the tool
+  was first given an end to its wait (`tests/faults-tool-faults.sh`).
 
 - **2026-11-11 — What a plan expects to gain is measured first where the measurement is one run.**
   The speed plan put most of the suites' sleeping in two shared helpers and expected fault runs
