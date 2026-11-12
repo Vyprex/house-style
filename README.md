@@ -37,8 +37,9 @@ like `DEVELOPMENT.android.md`, not into the templates themselves.
 [`interface/INTERFACE.md`](interface/INTERFACE.md) is how every project that takes part looks,
 behaves and feels: the look and the themes, which control is for what, the icons and signs, the
 parts every app has, moving between screens, the layers over a screen, and what differs on
-Android and on the desktop. The house kit beside it (still to be built) holds the same as code —
-look, parts, behaviour, screen patterns and checks, for Android and for the web — and every
+Android and on the desktop. The house kit beside it holds the same as code — look, parts,
+behaviour, screen patterns and checks, for Android and for the web, each part built when a
+project's screen first needs it (what H2 holds: *Changes* there) — and every
 project copies it word for word, at the numbered change its manifest names (rule 14). A
 project asks for what the kit lacks in its § Next; a kit session (`KIT.md`) answers the requests
 of all projects together, changes the kit and carries it into every project, built and tested

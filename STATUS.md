@@ -62,9 +62,10 @@ web kit as built; Manhwara merged onto it and back at its own Round 2; from then
 built when a project's screen needs it, designed for every project, and asked for by the request
 rule. Rounds 4–9 in § Next are superseded (why: `LESSONS.md`, 2026-11-12); round 4's `waiting()`
 marks stay. The plan, its steps and the rule's draft: § Next, *Built when a project needs it*.
-Steps 1(a), the request rule, and 1(b), `check-shared.sh` comparing kit copies, are done.
-**Exact next step:** step 1(c) — `INTERFACE.md`: H2 the web kit alone, *Agreed for H2* as built
-when a project needs it, *Changes* gaining H2.
+Steps 1(a), the request rule, 1(b), `check-shared.sh` comparing kit copies, and 1(c),
+`INTERFACE.md` at H2, are done (`check-shared.sh` now shows every project *H0 of H2*).
+**Exact next step:** step 1(d) — KIT.md step 5 and *How it changes* 3 (a new `H<n>` carried
+only into the project that asked), § Next shortened, and the catalogue's stale marks.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -87,16 +88,19 @@ the plan to H2* and *Rounds 4–9* below, which step 1(d) shortens. Why: `LESSON
    b. *Done:* `check-shared.sh` compares each project's kit copy (found by its committed
       `.from` stamp) with `kit/web/` at its tag from H2 on, its six faults seen to fail in
       `tests/tooling.sh` against a house-style of the tests' own.
-   c. `INTERFACE.md`: *The kits are still to be built … until then this file is the house
-      interface* goes; H2 is the web kit alone, the reason said (no Android project in work;
-      `kit/android/` starts with the first Android screen a project needs, likely Manhwara's
-      Android reader in its Round 2); *Agreed for H2* becomes *agreed, built when a project
-      needs it*; *Changes* gains H2.
+   c. *Done:* `INTERFACE.md` *What is built* (H2 the web kit alone, desktop form, the reason
+      said), the options and parts *agreed, built when a project needs it*, *Changes* H2;
+      `README.md` drops *still to be built*.
    d. KIT.md step 5 and `INTERFACE.md` *How it changes* 3: a new `H<n>` is carried only into the
       project whose request it answers; every other takes the latest at its next interface
       Round. § Next shortened: each batch's concept into `reviews/<batch>/concept.md`, rounds
       4–9 into one list of what waits for a project; *What each project moves at H2* kept (each
-      kit session designs for every project from it).
+      kit session designs for every project from it). In the kit, so the catalogue says the
+      same: `options.js`'s `agreed('4'|'5'|'6')` marks name superseded rounds (*built when a
+      project needs it* instead), and `kit.html`'s greyed *Android* form says *comes with kit
+      session 2* (the first Android screen a project needs); its suite and `faults.mjs
+      --changed` before the commit. KIT.md step 4 asks for `kit/android/` in the same commit:
+      only once it exists. *Changes* H2 gains the carry's new rule.
    e. Tag H2, push it with the tag; the whole fault run detached (`tools/faults-detached.mjs`).
 2. **In Manhwara, its own session:** the kit at H2 copied into `house-kit` (`kit/copy-kit.sh`),
    its build and checks run, the branch merged into `main` (it merged clean on 2026-11-12: 32

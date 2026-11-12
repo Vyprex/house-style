@@ -31,8 +31,15 @@ of expected colours. `kit.html` shows every part of the web kit live, in both fo
 copies the kit word for word and never edits its copy; `check-shared.sh` compares the copy with
 the kit at the change the project records. What stays the project's: its screens' content and
 arrangement, its sections in the shell, and the parts only it has, built from the kit's look and
-smaller parts. The kits are still to be built (`LESSONS.md`, *Open*); until then this file is the
-house interface.
+smaller parts.
+
+**What is built.** A part is built when a project's screen first needs it, designed for every
+project that shows the same kind of thing; a part built ahead of the screen that needs it serves
+no one (`LESSONS.md`, 2026-11-12). `kit.html` says of each part and option whether it is built
+or waits. H2 is the web kit alone, in its desktop form: no Android project is in work, so the web
+kit's Android form and `kit/android/` start with the first Android screen a project needs (likely
+Manhwara's Android reader, in its Round 2). Where no kit holds a part, this file is the house
+interface for it, and a screen uses the closest kit part (rule 14).
 
 Reason, to keep with it: each project and each screen that designs its parts from nothing ends
 up with its own way of doing the same thing — a picker of entries without the search and
@@ -270,8 +277,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 Each part names its options; a project picks among them freely, and asks only as *How it
 changes* 1 says: for a gain named on a screen that no part or option gives. A project's own way
 of doing what a part does moves to the part; an option is added only where some apps need it and
-others do not, as a better default beats an option. Agreed for H2 — each is built in
-the kit and shown on `kit.html` before a project uses it:
+others do not, as a better default beats an option. Agreed, each built when a project needs it
+(most are at H2; `kit.html` says which wait) and shown on `kit.html` before a project uses it:
 
 - **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
   pill keeps its width as the count changes; with a swatch of colour; joined on one ground, or
@@ -359,12 +366,12 @@ the kit and shown on `kit.html` before a project uses it:
   stays fast at thousands of rows.
 - **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 
-New for H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
+New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
-which the app says). Agreed and still to be built: the notice bar (with progress for a
+which the app says). Agreed, built when a project needs it: the notice bar (with progress for a
 running job, at a place kept for it so the page never moves down); the message with Undo; the
 key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
-theme picker of small cards. The screen patterns to be built: the editor (× and *Save*, *Delete*
+theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail
 screen, the page of figures, Settings.
@@ -493,3 +500,13 @@ None yet.
 
 - **H1** — 2026-11-05 — The first version, from Sonora, Ventura, Prospera, Vocara, Manhwara and
   Novara, in words only: the kits follow.
+- **H2** — 2026-11-12 — The web kit, in its desktop form, in `kit/web/`, with `kit.html` its
+  catalogue and configurator: the look (themes, colours, type, space, motion, icons), the
+  controls, the layers (menus, panels, dialogs, tooltips, the scrollbar), the list of things
+  (its kinds, search, filters, sort, picks, order and the selection bar), the empty list, the
+  setting row and the badge, each with its checks seen to fail. In this file since H1: each
+  part's options (*What each part may vary*), the search's second pass, the badge, and how a
+  project asks and how it is answered (*How it changes* 1 and 2). From H2 a part is built when a
+  project's screen needs it (*What is built*): the rail, moving around, the other parts and the
+  screen patterns wait for theirs, as do the Android form and `kit/android/`. A project copies the
+  kit from H2 on, and `check-shared.sh` compares the copy with the kit at its tag.
