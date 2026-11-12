@@ -267,9 +267,10 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 
 ### What each part may vary
 
-Each part names its options; a project picks among them freely, and asks (*How it changes*) only
-for what no option covers. Before an option is asked for, the parts already here are tried: a
-project's own way of doing what a part does moves to the part. Agreed for H2 — each is built in
+Each part names its options; a project picks among them freely, and asks only as *How it
+changes* 1 says: for a gain named on a screen that no part or option gives. A project's own way
+of doing what a part does moves to the part; an option is added only where some apps need it and
+others do not, as a better default beats an option. Agreed for H2 — each is built in
 the kit and shown on `kit.html` before a project uses it:
 
 - **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
@@ -451,15 +452,29 @@ screen, the page of figures, Settings.
 Only in house-style, in a kit session (`KIT.md`) or a collection (`COLLECT.md`); a project
 never edits this file, the kit or its copy of it.
 
-1. **A request, in a project.** What the kit lacks or does not fit, and any interface decision
-   the owner agrees there that would hold in another app, is written in that project's
-   `STATUS.md § Next` as an entry starting `**For the house interface:**` — what is needed, on
-   which screen, and why. The screen meanwhile uses the closest kit part. `check-shared.sh`
-   counts each project's open requests.
-2. **Decided, in house-style.** A kit session reads every project's open requests together and
-   designs one answer that fits all of them, or the owner asks for a change directly. The change
-   goes into this file and the kit in one commit, becomes the next numbered change below, and is
-   tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
+1. **A request, in a project.** For each thing a screen shows, the part is found — in the
+   catalogue (`kit.html`), then on the screens that show the same kind of thing — and used as it
+   is, with its options, whenever it does the job: looking unlike the project's old screen is no
+   reason to ask, the kit's look leads. A request is made only for a gain named on that screen:
+   with the closest part a frequent task takes a step more, something the owner needs to read or
+   find cannot be shown, it invites a mistake, it breaks a rule of this file, or it does not fit
+   the room. It is written in that project's `STATUS.md § Next` as an entry starting `**For the
+   house interface:**` — what is needed, which of those gains, on which screen, and the closest
+   kit part the screen uses meanwhile. So is any interface decision the owner agrees there that
+   would hold in another app. A kind of thing no other app would show asks for nothing: it is the
+   project's own part, built from the kit's look and smaller parts and named in its manifest.
+   `check-shared.sh` counts each project's open requests.
+2. **Decided, in house-style.** A kit session reads every project's open requests together, or
+   the owner asks for a change directly. Each request is answered by the first of these that
+   holds: (1) the kit does it already — declined, pointing to where; (2) no gain is named (taste,
+   the old look) — declined; (3) the part as it is serves every app worse — the part changes for
+   all, with no option; (4) some apps need it and others do not — an option, the defaults kept,
+   said in one line without naming the project; (5) other apps show the same kind of thing (their
+   screens and code say so) — a new part, designed for all of them; (6) only this app has it —
+   back to the project as its own part. Throughout, a better default beats an option: each option
+   is built, catalogued, in the configurator and checked, and every project must pick it or not.
+   The change goes into this file and the kit in one commit, becomes the next numbered change
+   below, and is tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
    so it is not asked again; a request answered leaves the project's § Next in the carry.
 3. **Carried.** The kit at `H<n>` is copied into every project that takes part, its build and
    test command run there; a project that is green is committed at `H<n>`, its manifest line

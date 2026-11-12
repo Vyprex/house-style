@@ -17,7 +17,8 @@ open requests.
 `**For the house interface:**` in its `STATUS.md § Next`, and look at the screen it names. Put
 them beside the owner's own ask and group what asks for the same part.
 
-**Step 3 — Propose.** For each group: what each project needs, one answer that fits all of
+**Step 3 — Propose.** Answer each request by the first case that holds in *How it changes* 2 of
+`interface/INTERFACE.md`. For each group: what each project needs, one answer that fits all of
 them — in the kit's look, parts, behaviour, screen patterns or checks — and what it changes in
 every project that takes part, the ones that did not ask included. Or decline it, with the
 reason. A change to how a screen calls a part says so: the carry then adapts the screens. Wait

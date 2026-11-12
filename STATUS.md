@@ -62,8 +62,9 @@ web kit as built; Manhwara merged onto it and back at its own Round 2; from then
 built when a project's screen needs it, designed for every project, and asked for by the request
 rule. Rounds 4–9 in § Next are superseded (why: `LESSONS.md`, 2026-11-12); round 4's `waiting()`
 marks stay. The plan, its steps and the rule's draft: § Next, *Built when a project needs it*.
-**Exact next step:** step 1(a) there — the request rule into `INTERFACE.md` and KIT.md step 3,
-in one commit.
+Step 1(a), the request rule, is in `INTERFACE.md` *How it changes* 1 and 2. **Exact next step:**
+step 1(b) — `check-shared.sh` compares each project's kit copy with the kit at its tag, the check
+seen to fail in `tests/tooling.sh`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -81,8 +82,8 @@ Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `k
 **Built when a project needs it — the plan (agreed 2026-11-12).** It replaces *The kit session —
 the plan to H2* and *Rounds 4–9* below, which step 1(d) shortens. Why: `LESSONS.md`, 2026-11-12.
 1. **In house-style:**
-   a. *The request rule* (draft below) into `INTERFACE.md` (*How it changes*, *What each part may
-      vary*), KIT.md step 3 pointing at it. Every project reads it through rule 14: no carry.
+   a. *Done:* the request rule into `INTERFACE.md` (*How it changes* 1 and 2, *What each part
+      may vary*), KIT.md step 3 pointing at it. Every project reads it through rule 14: no carry.
    b. `check-shared.sh` compares each project's kit copy with the kit at its tag (today it reads
       only the manifest line; no `H<n>` tag exists yet), its check seen to fail in
       `tests/tooling.sh`.
@@ -110,25 +111,6 @@ the plan to H2* and *Rounds 4–9* below, which step 1(d) shortens. Why: `LESSON
    Known risks: the first Android screen starts `kit/android/` from nothing; the other projects'
    needs are read from the audit and their code, not seen running; a Manhwara screen may show a
    stand-in part between kit sessions.
-
-*The request rule — draft, agreed in substance (2026-11-12):*
-- **In a project, for each thing a screen shows:** (1) find the part — the catalogue
-  (`kit.html`), then the screens showing the same kind of thing; (2) use it as it is, with its
-  options, whenever it does the job: looking unlike the project's old screen is no reason to
-  ask, the kit's look leads; (3) ask only for a gain named on that screen — with the closest part
-  a frequent task takes a step more, something the owner needs to read or find cannot be shown,
-  it invites a mistake, it breaks a rule of `INTERFACE.md`, or it does not fit the room — the
-  request saying which, the screen, and the closest part used meanwhile; (4) a kind of thing no
-  other app would show is the project's own part, from the kit's look and smaller parts, named
-  in its manifest, with no request.
-- **In a kit session, for each request, the first that holds:** (1) the kit does it already —
-  point to it, *Declined* with that reason; (2) no gain named (taste, the old look) — declined;
-  (3) the part as it is serves every app worse — the part changes for all, no option; (4) some
-  apps need it and others not — an option, the defaults kept, said in one line without naming
-  the project; (5) a kind of thing other apps have too (the audit, their code) — a new part
-  designed for all of them; (6) only this app has it — back to the project as its own part.
-  Throughout, a better default beats an option: each option is built, catalogued, in the
-  configurator and checked, and every project picks it or not.
 
 **The kit session — the plan to H2 (`KIT.md`; agreed in shape 2026-11-05, the configurator
 2026-11-06).** The decisions and each part's options stand in `interface/INTERFACE.md`, which
