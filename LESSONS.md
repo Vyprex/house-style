@@ -37,6 +37,19 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A shared part is built when a project's screen needs it, not ahead of every
+  project.** The kit was planned in nine rounds from every project's needs before any project
+  took it, its value arriving at the last. After a week Manhwara, the project the owner works on
+  next, stood paused in its own concept round; the kit's code commits had fallen from 22 a day
+  to one, 138 of 279 commits were STATUS or LESSONS alone, and checks and fault runs took 17 of
+  69 session hours against the model's 13. Each step had been sound on its own; the owner had
+  to ask whether the whole was. The session asked first proposed before reading Manhwara's own
+  state, and let a screen draw a part of its own while a kit part was missing, which would have
+  undone the kit's purpose (the 2026-11-10 lesson again): rule 14 already says the closest kit
+  part. So a plan for shared work names when its first user gains from it, and a part is built
+  at the first screen that needs it, designed for every project, by a rule saying when a project
+  asks (STATUS § Next, *Built when a project needs it*).
+
 - **2026-11-12 — Work on the tools is weighed against the work they serve, at every step.** A plan
   to speed up the kit's checks ran a day and a half with no change to the kit: each step had its
   proof, the proofs had faults planted in them, and those took runs measured for memory and time.

@@ -56,11 +56,14 @@ caught at 4 at once, the 317th caught alone in 13 s: unsteady under load), every
 (not shown: Claude Code closing). `tests/context-faults.sh` runs `tests/context.sh` alone, 4
 minutes against 30. Dropped, not owed: the rest of step 4, 91c7c50's 7 faults.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
---changed`; a whole fault run only at a round's end, detached, waited on by no one.
-**Round 4 begun (2026-11-12):** the six left until a project wants them wait (`waiting()` in
-`options.js`, `laterOf` the words the configurator says; held by `catalogue` and
-`configurator`, three new faults caught). **Exact next step:** batch (0), the icons (§ Next,
-round 4): every meaning listed there, each a Lucide name at the kit's Lucide version.
+--changed`; a whole fault run only at an `H<n>` tag, detached, waited on by no one.
+**The kit's way changed (2026-11-12, the owner's word, *"you can go with it"*):** H2 now, on the
+web kit as built; Manhwara merged onto it and back at its own Round 2; from then on a part is
+built when a project's screen needs it, designed for every project, and asked for by the request
+rule. Rounds 4–9 in § Next are superseded (why: `LESSONS.md`, 2026-11-12); round 4's `waiting()`
+marks stay. The plan, its steps and the rule's draft: § Next, *Built when a project needs it*.
+**Exact next step:** step 1(a) there — the request rule into `INTERFACE.md` and KIT.md step 3,
+in one commit.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -74,6 +77,58 @@ Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `k
 ---
 
 ## Next
+
+**Built when a project needs it — the plan (agreed 2026-11-12).** It replaces *The kit session —
+the plan to H2* and *Rounds 4–9* below, which step 1(d) shortens. Why: `LESSONS.md`, 2026-11-12.
+1. **In house-style:**
+   a. *The request rule* (draft below) into `INTERFACE.md` (*How it changes*, *What each part may
+      vary*), KIT.md step 3 pointing at it. Every project reads it through rule 14: no carry.
+   b. `check-shared.sh` compares each project's kit copy with the kit at its tag (today it reads
+      only the manifest line; no `H<n>` tag exists yet), its check seen to fail in
+      `tests/tooling.sh`.
+   c. `INTERFACE.md`: *The kits are still to be built … until then this file is the house
+      interface* goes; H2 is the web kit alone, the reason said (no Android project in work;
+      `kit/android/` starts with the first Android screen a project needs, likely Manhwara's
+      Android reader in its Round 2); *Agreed for H2* becomes *agreed, built when a project
+      needs it*; *Changes* gains H2.
+   d. KIT.md step 5 and `INTERFACE.md` *How it changes* 3: a new `H<n>` is carried only into the
+      project whose request it answers; every other takes the latest at its next interface
+      Round. § Next shortened: each batch's concept into `reviews/<batch>/concept.md`, rounds
+      4–9 into one list of what waits for a project; *What each project moves at H2* kept (each
+      kit session designs for every project from it).
+   e. Tag H2, push it with the tag; the whole fault run detached (`tools/faults-detached.mjs`).
+2. **In Manhwara, its own session:** the kit at H2 copied into `house-kit` (`kit/copy-kit.sh`),
+   its build and checks run, the branch merged into `main` (it merged clean on 2026-11-12: 32
+   commits, `main` 7 ahead with house-rule carries only), the manifest line at H2. Its Round 2
+   goes on from its own § Now, whose rules step now meets most of them in `INTERFACE.md`.
+3. **From then on:** each Manhwara screen moves onto the kit when its session works on it, shown
+   to the owner with before-and-after pictures at 1400 and 1100 (`kit/measure/`); a missing part
+   is asked for by the rule, the screen using the closest kit part meanwhile (rule 14) and agreed
+   once the part is in; a KIT.md session builds the requested parts for every project. First:
+   round 4's batch (1), the controls Manhwara still draws on its three rebuilt screens. The
+   rebuild on a side branch, its agent and its overlay page go.
+   Known risks: the first Android screen starts `kit/android/` from nothing; the other projects'
+   needs are read from the audit and their code, not seen running; a Manhwara screen may show a
+   stand-in part between kit sessions.
+
+*The request rule — draft, agreed in substance (2026-11-12):*
+- **In a project, for each thing a screen shows:** (1) find the part — the catalogue
+  (`kit.html`), then the screens showing the same kind of thing; (2) use it as it is, with its
+  options, whenever it does the job: looking unlike the project's old screen is no reason to
+  ask, the kit's look leads; (3) ask only for a gain named on that screen — with the closest part
+  a frequent task takes a step more, something the owner needs to read or find cannot be shown,
+  it invites a mistake, it breaks a rule of `INTERFACE.md`, or it does not fit the room — the
+  request saying which, the screen, and the closest part used meanwhile; (4) a kind of thing no
+  other app would show is the project's own part, from the kit's look and smaller parts, named
+  in its manifest, with no request.
+- **In a kit session, for each request, the first that holds:** (1) the kit does it already —
+  point to it, *Declined* with that reason; (2) no gain named (taste, the old look) — declined;
+  (3) the part as it is serves every app worse — the part changes for all, no option; (4) some
+  apps need it and others not — an option, the defaults kept, said in one line without naming
+  the project; (5) a kind of thing other apps have too (the audit, their code) — a new part
+  designed for all of them; (6) only this app has it — back to the project as its own part.
+  Throughout, a better default beats an option: each option is built, catalogued, in the
+  configurator and checked, and every project picks it or not.
 
 **The kit session — the plan to H2 (`KIT.md`; agreed in shape 2026-11-05, the configurator
 2026-11-06).** The decisions and each part's options stand in `interface/INTERFACE.md`, which
