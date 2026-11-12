@@ -55,15 +55,15 @@ no fault goes. Steps 1 (b5e3e22), 2 and 3 (7334960) done. **Owed, on the owner's
 **Step 4, half done (2026-11-12).** Built (1ba8cdd, *To run* in § Next): `all.mjs`, every suite
 in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; and
 `tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
-(not yet seen to outlive its session). (a) done (660d3c3): `clearUp` waits 60 s, as measured by
-`tools/clear-times.mjs` (one taskkill for all may be faster, not measured), `share` waits for
-runs in flight after a throw. (b) done (2026-11-12, 2.5 GB free, 3.3 as the owner closed
-programs, times unchanged; started outside Claude Code, `LESSONS.md`): every suite passed every
-time, 180 of 180 at 4 at once (1563 s) and at 1 (2497 s, a suite alone about twice as fast);
-`--times 3`, 27 runs, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed, for the owner:** on the
+(not yet seen to outlive its session). (a) done (660d3c3; one taskkill for all may be faster, not
+measured). (b) done (2.5 GB free, 3.3 as the owner closed programs, times unchanged; started
+outside Claude Code, `LESSONS.md`): every suite passed every time, 180 of 180 at 4 at once
+(1563 s) and at 1 (2497 s); `--times 3`, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed:** on the
 newer device `all.mjs` at 2 at once, as fast as 4 on half the memory; each figure is one run.
 **Exact next step:**
-4. (c) `node tools/faults-detached.mjs`, a session's last act.
+4. (c) `node tools/faults-detached.mjs` started 2026-11-12 ~16:45 at 4 at once, the session's
+   last act (5934 s last time). Read `faults-run.txt`: its last line the count, or none if the
+   run did not outlive the session; record both answers here and in § Next, then delete it.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
 6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
    project wants them marked so (a waiting state in place of their round, the configurator
