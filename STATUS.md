@@ -55,19 +55,19 @@ at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
 into § Now or `LESSONS.md` and deletes the file. Then step 2, in Manhwara's own session.
 
 **Proposed, for the owner (2026-11-12, asked *"find a better concept for when to run which
-faults"*): a fault reruns when what its answer rests on changed.** Replayed over the 91 kit
-commits: `--changed` reruns a median 151 of 322 a commit (`kit.css` holds 114, 54 commits touch
-it); standing faults rerun never found anything, new faults and the harness did (the port,
-2026-11-07). (1) Every kit commit `--planted` (seconds). (2) Before it: faults new or edited in
-`faults.mjs` (missed today), those within 15 lines of a changed kit line (a trade: a far change
-making a fault dead is then found at the tag), of a changed test file the faults of every check
-from the first changed line on (a suite is one script, the page's state carried check to check;
-a shared function changed, the whole suite), every fault of a suite whose harness changed. (3)
-The whole run, detached, the backstop: at each `H<n>`, when Chrome or Node moves a major
-version, at a device's first run; a fault it finds that (2) skipped widens (2). (4) Chrome's
-version (its folder beside `chrome.exe`) in the clean pass's key. **Next:** measure (2) again
-with *from the first changed line on* (a first draft's *per check* gave 22, unsound), then the
-owner decides; (1), (2)'s new faults, (3) and (4) are sure.
+faults"*): a fault reruns when what its answer rests on changed.** Standing faults rerun never
+found anything; new faults and the harness did (the port, 2026-11-07). (1) Every kit commit
+`--planted` (seconds). (2) Before it: faults new or edited in `faults.mjs` (`--changed` misses
+them today); a kit fault whose own CSS rule or function the diff touches (a far change making a
+fault dead is found at the tag); every fault of a suite whose test file or harness changed. (3)
+The whole run, detached, the backstop: at each `H<n>`, when Chrome or Node moves a major version,
+at a device's first run; a fault it finds that (2) skipped widens (2). (4) Chrome's version (its
+folder beside `chrome.exe`) in the clean pass's key. **Measured** (64 kit commits with faults,
+those then existing, H2's times; minutes at 4 at once): `--changed` median 9.6, p90 26, 754 in
+all; (2) 4.4, p90 21, 567. A test file's checks only from its first changed line on: 3.8, 470,
+but it rests on finding each check's line (240 misses in the history): not proposed. The kit
+rule barely counts (none 463, 15 lines 496); the tail is the harness, rerun whole by any rule.
+The first estimates (22 faults, 17 minutes saved) were wrong. **Next:** the owner decides.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
