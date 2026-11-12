@@ -35,7 +35,8 @@ at 4ed8c6b): all 304 faults caught, every suite clean (`faults.mjs`, 5934 s at 4
 `tests/tooling.sh` 141 ok (3 min).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close.
+`claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close;
+ten `house-faults-*` scratch folders of runs from 11-08 to 11-12 in the system's temporary folder.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -49,21 +50,21 @@ configurator's *Turned off* line, two lines of words, is beyond `checks/align.mj
 one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
-no fault goes. Steps 1 (b5e3e22) and 2 done: every suite with a browser waits for its page to rest
-(`kit/web/test/waits.mjs`), each its commit with its figures; `configurator` 40 s to 37, 30 s of
-it Chrome loading and auditing its pages, not looked into. **Owed, on the owner's word only**
+no fault goes. Steps 1 (b5e3e22), 2 and 3 (7334960) done. **Owed, on the owner's word only**
 (memory): the 7 faults 91c7c50 names; `suite-faults.sh list-options --at-once 2`.
-Step 3 done (2026-11-12, its two commits' messages): `faults.mjs` ends a run at its check's
-failure, `--changed`, clean passes kept (`--fresh` runs them again), and a suite still there
-10 s after it was ended is said so, no longer waited for without end. `--proof` 15 of 15, five
-times at 4 at once; `bash tests/faults-tool-faults.sh` plants nine faults in the tool, its
-proof finding each (192 s); `tests/tooling.sh` 141 ok (189 s). The proof cannot ask that a
-suite ended with its browser open leaves nothing: so it was 10 of 10 alone and 0 of 6 at 4 at
-once, Chrome still closing (`endTree`'s comment).
+**Step 4, half done (2026-11-12).** Built (1ba8cdd, *To run* in § Next): `all.mjs`, every suite
+in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; and
+`tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
+(that it outlives its session is not yet seen). **The proof's first run failed, by the tools,
+not a suite** (the commit after 1ba8cdd): `all.mjs --times 20 --at-once 4` ended after 9 passing
+runs; `clearUp` gives an ended process 3 s to go and threw, and the tool then discarded its
+copies under the three runs still going. `faults.mjs` is built the same.
 **Exact next step:**
-4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
-   times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
-   then every fault, the whole run a session's last act, its result in a file the next reads.
+4. (a) In `runs.mjs`: `clearUp` waits as long as an ended process takes to go at 4 at once
+   (measured first); `share` gives out no job once one threw and waits for the runs in flight
+   before `discard`; a proof and a planted fault for each. (b) The proof: `all.mjs --times 20
+   --at-once 4`, then `--at-once 1` (about 50 minutes), `--times 3` at 2, 3 and 4 at once timed
+   (1.8 of 7.8 GB was free). (c) `node tools/faults-detached.mjs`, a session's last act.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
 6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
    project wants them marked so (a waiting state in place of their round, the configurator

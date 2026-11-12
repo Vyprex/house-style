@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A tool's way out on an error is tried with its other work in flight.** The fault
+  tool's proofs each ran one thing going wrong at a time. The first long run at 4 at once met an
+  ended process that took more than the 3 s it was given, which stops the run by design; the
+  stopping then cleared up under the three runs still going, ended them and deleted their
+  folders, and they filled the output with failures of its own making. The limit had been set
+  alone, and the stop had never been taken with runs at once. So what a tool does when it gives
+  up is proved while its other runs are going, and a limit is set under the load it will meet.
+
 - **2026-11-12 — A reading made faster sees what the slow one never met.** `faults.mjs` asked what
   a run had left by starting a PowerShell, 0.7 s each time, and its proof held that a suite thrown
   with its browser open leaves nothing. Asked of one kept open, in 45 ms, the same run left 11 or
