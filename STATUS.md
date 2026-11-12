@@ -65,8 +65,9 @@ version is in the clean pass's key. Replayed (`node kit/measure/fault-selection.
 commits): minutes a commit, median 9.6 → 4.4, in all 754 → 567. Turned down: a test file's
 checks from its first changed line on (470, but finding each check's line failed 240 times); the
 `--planted` in the pre-commit hook, which every project shares word for word. Its own
-`--changed` (308 faults: `checks/browser.mjs` changed) was started detached after the commit,
-into `changed-run.txt`: read its last line, note a WRONG here, delete the file.
+`--changed` would have taken 308 (`checks/browser.mjs` changed), so a whole run was started
+detached after 7471e59, into `faults-run.txt` (about 47 minutes): read its last line (none: cut
+short), note a WRONG here, delete the file. It records itself for `wholeRunDue`.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
