@@ -30,18 +30,15 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close;
-ten `house-faults-*` scratch folders of runs from 11-08 to 11-12 in the system's temporary folder.
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); ten `house-faults-*` in temp.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
 the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
-**Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
-until it's alright enough and then continue"*): no more time unless a light theme ships.
+**Light themes are closed for now, on the owner's word** (2026-11-09): no more time unless one ships.
 
-**The Options plan: built** (8b0bd41). The configurator's *Turned off* line, two lines of
-words, is beyond `checks/align.mjs` (it judges one-line things): not audited.
+**The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
 
 **The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
@@ -62,13 +59,15 @@ faults"*): a fault reruns when what its answer rests on changed.** Replayed over
 commits: `--changed` reruns a median 151 of 322 a commit (`kit.css` holds 114, 54 commits touch
 it); standing faults rerun never found anything, new faults and the harness did (the port,
 2026-11-07). (1) Every kit commit `--planted` (seconds). (2) Before it: faults new or edited in
-`faults.mjs` (missed today), those within 15 lines of a changed kit line, of a changed test file
-the faults of checks whose code changed, every fault of a suite whose harness changed — median
-22 a commit. (3) The whole run, detached, the backstop for what (2) cannot see: at each `H<n>`,
-when Chrome or Node moves a major version, at a device's first run; a fault it finds that (2)
-skipped widens (2). (4) Chrome's version in the clean pass's key. About two hours in
-`touchedBy` and its proof; saves about 17 minutes a kit commit. Alternative: (2)'s first part
-and (4) now, the rest when kit commits are frequent.
+`faults.mjs` (missed today), those within 15 lines of a changed kit line (a trade: a far change
+making a fault dead is then found at the tag), of a changed test file the faults of every check
+from the first changed line on (a suite is one script, the page's state carried check to check;
+a shared function changed, the whole suite), every fault of a suite whose harness changed. (3)
+The whole run, detached, the backstop: at each `H<n>`, when Chrome or Node moves a major
+version, at a device's first run; a fault it finds that (2) skipped widens (2). (4) Chrome's
+version (its folder beside `chrome.exe`) in the clean pass's key. **Next:** measure (2) again
+with *from the first changed line on* (a first draft's *per check* gave 22, unsound), then the
+owner decides; (1), (2)'s new faults, (3) and (4) are sure.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
