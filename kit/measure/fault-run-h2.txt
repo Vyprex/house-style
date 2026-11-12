@@ -1,0 +1,333 @@
+clean     configurator (kept from 2026-11-12 19:56, 38 s then)
+clean     catalogue (kept from 2026-11-12 19:56, 0 s then)
+clean     theme (12 s)
+clean     layers (19 s)
+clean     controls (9 s)
+clean     reorder (24 s)
+clean     pick-menu (18 s)
+clean     list (57 s)
+clean     list-options (57 s)
+as it should caught       share length (42 s)
+as it should caught       count room (42 s): also failed: bar: a share's length in proportion, the largest 12 from its figures (
+as it should caught       bar gap (39 s)
+as it should caught       sign not turned (42 s)
+as it should caught       change not said (34 s)
+as it should caught       change says the old (37 s)
+as it should caught       labels not swapped (37 s)
+as it should caught       closing says nothing (40 s)
+as it should caught       top not kept (32 s): also failed: sub-rows: the row's top unchanged, the rows below moved (223.5 → 555.5 · sub-rows: change said with false, the rows below back (The toggle said
+as it should caught       turned after the framework (36 s)
+as it should caught       keys not heard (36 s)
+as it should caught       focus lost (37 s)
+as it should caught       opened ground (34 s)
+as it should caught       box always shown (36 s): also failed: sub-rows: the row's top unchanged, the rows below moved (595.5 → 595.5
+as it should caught       box height (36 s)
+as it should caught       box 4 below the row (31 s)
+as it should caught       box start follows the gap (32 s)
+as it should caught       box start (32 s)
+as it should caught       box 8 above the next (31 s)
+as it should caught       title follows the gap after the toggle (33 s): also failed: sub-rows: with the gap narrowed, their words still at the title's star
+as it should caught       head row follows the gap after the toggle (33 s)
+as it should caught       line over first (37 s)
+as it should caught       rows end 8 in (33 s)
+as it should caught       order turned round (14 s)
+as it should caught       never hides (15 s)
+as it should caught       hides too soon (7 s)
+as it should caught       gap not counted (11 s)
+as it should caught       track kept (12 s)
+as it should caught       first cell weight (32 s)
+as it should caught       a cut title hides a column (18 s)
+as it should caught       columns give way before the title (10 s)
+as it should caught       gap never narrows for the floor (17 s)
+as it should caught       gap never narrows for a title (28 s): also failed: narrowing, status first, 24 apart, covers: 388 of room, gap: chapter, 
+as it should caught       titles not longest first (7 s)
+as it should caught       only the longest title brought whole (28 s)
+as it should caught       gap not back after a hide (13 s)
+as it should caught       gap narrows for a title no gap brings whole (27 s): also failed: narrowing: a shorter title cut at 24 brings the gap to 18 and no furth
+as it should caught       first row measured alone (9 s)
+as it should caught       title floor 150 (20 s)
+as it should caught       title margin not counted (20 s)
+as it should caught       cut words measured as shown (26 s): also failed: narrowing: a title no gap brings whole keeps the written 24 ({"stage":
+as it should caught       rows written unseen (19 s): also failed: narrowing: a title no gap brings whole keeps the written 24 ({"stage": · narrowing: a shorter title cut at 24 brings the gap to 18 and no furth
+as it should caught       rows written not measured (22 s): also failed: narrowing: a title no gap brings whole keeps the written 24 ({"stage": · narrowing: a shorter title cut at 24 brings the gap to 18 and no furth
+as it should caught       fonts not heard (23 s)
+as it should caught       second rank shown (15 s): also failed: narrowing, status first, 12 apart: 288 of room, widths: chapter shown, · narrowing, status first, 12 apart: 228 of room, widths: only the title · narrowing, status first, 12 apart: 168 of room, squeezed: only the tit
+as it should caught       columns shown come down (38 s): also failed: sub-rows: the rows, the head row and the sub-rows end 24 in, their las
+as it should caught       tick box keeps the written gap (43 s): also failed: columns: at 532, the columns at their floors, the gap narrower than 24 · columns: at 522, the title at its floor (its titles all shorter), the 
+as it should caught       gap shown comes down (40 s)
+as it should caught       figures never faint (43 s)
+as it should caught       ink under the secondary (44 s)
+as it should caught       figures never in ink (44 s)
+as it should caught       box does not fade (44 s)
+as it should caught       head top comes down (38 s)
+as it should caught       wheel glides on an uncancelable turn (17 s)
+as it should caught       scrollbar not drawn (38 s)
+as it should caught       wheel the browser's (41 s)
+as it should caught       glide steps back first (19 s)
+as it should caught       wheel stops at the end (44 s)
+as it should caught       a group's box reads the whole list (40 s): also failed: groups: one row picked in a group marks that group alone as partly pic · groups: pressed again, it gives back its group's rows, the other group
+as it should caught       a group's pick-all picks all (41 s): also failed: groups: pressed again, it gives back its group's rows, the other group
+as it should caught       wheel turn not stopped (28 s): also failed: wheel: a turn moves whole rows, 2 for 100 px, 1 for 53, 9 for 400, eac · wheel: it glides there, never a step back (from 88 by 88 88 to 188) · wheel: two turns in quick succession add up · wheel: from between two rows, the next edge counts as the first (20 →  · wheel: its glide gives way when the bar or a key moves the box (ended  · wheel: with motion off, it is there at once (100 px)
+as it should caught       the bar never fades in (43 s): also failed: bar: shown, "1 picked"; its Delete names no count · quiet: a value set by a script says nothing, and shows the bar
+as it should caught       glide never gives way (36 s)
+as it should caught       no empty cell for a row with nothing to open (46 s): also failed: sub-rows: a row with nothing to open keeps the column ({"bare":5,"full · sub-rows, the search field in the head row: every row's title and bar 
+as it should caught       no empty cell in the head row (45 s): also failed: sub-rows: with the gap narrowed, the cover and title keep 24 after the
+as it should caught       group heading squeezed (47 s)
+as it should caught       group heading where a row's content starts (41 s)
+as it should caught       section heading 16 (40 s)
+as it should caught       card title the heading's size (41 s)
+as it should caught       group tick box centred (52 s): also failed: cards: aligned (143 pairs, 1 off · covers: aligned (118 pairs, 1 off · alignment with the bar: 228 pairs, 1 off
+as it should caught       says missing (2 s)
+as it should caught       markup keeps an empty line (48 s)
+as it should caught       group head centred (51 s): also failed: cards: aligned (143 pairs, 3 off · covers: aligned (118 pairs, 3 off · alignment with the bar: 228 pairs, 3 off
+as it should caught       note breaks at a hyphen (58 s)
+as it should caught       markup not in the tooltip (77 s)
+as it should caught       says unshown (86 s)
+as it should caught       unbuilt among the rest (80 s)
+as it should caught       groups out of order (90 s)
+as it should caught       focus on what was set (85 s)
+as it should caught       only the first need (85 s)
+as it should caught       a value's first way only (79 s)
+as it should caught       undo restores one (86 s)
+as it should caught       put back unsaid (86 s)
+as it should caught       control moves under the pointer (73 s)
+as it should caught       link shown by the page's scroll (60 s)
+as it should caught       full width always offered (56 s): also failed: frame at 1000, #list opened: the page at its top, the heading under th
+as it should caught       options unmarked (70 s)
+as it should caught       markup breaks words (67 s)
+as it should caught       search line the list's (0 s)
+as it should caught       clicked link moves (68 s)
+as it should caught       clear reason unsaid (0 s)
+as it should caught       count digits unsaid (0 s)
+as it should caught       grey lines unsaid (0 s)
+as it should caught       zero reason unsaid (1 s)
+as it should caught       every option changed (75 s)
+as it should caught       state a sentence (85 s)
+as it should caught       copy link copies the part (75 s)
+as it should caught       reset all drops the width (85 s): also failed: side: Copy link copies the address, which holds the state (http://loca
+as it should caught       current as the hover (6 s)
+as it should caught       current item words under floor (8 s)
+as it should caught       tooltip under its menu (15 s)
+as it should caught       outside press goes through (5 s): also failed: menu: its own button closes it again
+as it should caught       one stays open (13 s)
+as it should caught       card art dark on light (44 s)
+as it should caught       preset forgets the side (65 s)
+as it should caught       picked again stays (27 s): also failed: own value: picked again, it is cleared ({"words":"1+ chapters","value" · own value: picked while moved off the value set, it is cleared, as its
+as it should caught       preset the window itself (76 s): also failed: width: from a 1000 window, the side under the stage, "As at 1100" is t
+as it should caught       facets not tick boxes (26 s)
+as it should caught       several closes (27 s): also failed: facets, several: in columns, --hk-menu-columns (1) · facets: picked, its ✓ shows; not picked, its room kept empty · filter chip, several: the filter and how many, the picked in its toolt
+as it should caught       one picked not accent (13 s)
+as it should caught       count beside the words (27 s)
+as it should caught       one keeps a tick room (23 s)
+as it should caught       one facets tick boxes (24 s)
+as it should caught       tick always shown (31 s)
+as it should caught       set chip keeps its name (31 s): also failed: filter chip, several: the filter and how many, the picked in its toolt · facets with a field: a facet picked from the keyboard sets the chip
+as it should caught       no columns (31 s)
+as it should caught       chips their own widths (25 s)
+as it should caught       accent not fitted to its tint (1 s)
+as it should caught       clear sign deepens (1 s)
+as it should caught       rows not fitted to the tint (1 s)
+as it should caught       tint stronger than measured (7 s)
+as it should caught       set chip not chosen (16 s)
+as it should caught       x says nothing (22 s)
+as it should caught       set chip deepens (28 s)
+as it should caught       x after the chip (24 s)
+as it should caught       menu width jumps (25 s)
+as it should caught       field not focused (26 s): also failed: facets with a field: the facets found taken as they come, the menu one · facets with a field: ↓ leaves the field for the first facet; the field · facets with a field: ↑ from the first facet back to the field · facets with a field: a facet picked from the keyboard sets the chip · facets with a field: reopened, the picked one first, ticked
+as it should caught       found not taken (17 s): also failed: facets with a field: reopened, the picked one first, ticked · facet menu insets: the field 12 round at the head, its grey foot 18 fr
+as it should caught       down stays in the field (25 s): also failed: facets with a field: a facet picked from the keyboard sets the chip · facets with a field: reopened, the picked one first, ticked
+as it should caught       the field's change leaks (29 s): also failed: facets with a field: ↑ from the first facet back to the field · facets with a field: a facet picked from the keyboard sets the chip · facets with a field: reopened, the picked one first, ticked
+as it should caught       up stays on the facets (26 s)
+as it should caught       cover rows clipped (53 s)
+as it should caught       marks by case (57 s)
+as it should caught       group by the spring (46 s)
+as it should caught       marks bold (51 s)
+as it should caught       mirrored again (52 s)
+as it should caught       button at the group's start (56 s): also failed: sort group: whichever sort is chosen, one width, the button at its end
+as it should caught       room seen (50 s)
+as it should caught       room not under the button (58 s): also failed: cards with facets and the sort group: 38 pairs aligned
+as it should caught       no room (54 s)
+as it should caught       room in reach (58 s)
+as it should caught       room the first name's (55 s): also failed: sort group: its room a copy of the button at the longest name, under i
+as it should caught       menu from the button (61 s)
+as it should caught       start opens from the end (58 s)
+as it should caught       end alignment ignored (62 s)
+as it should caught       cover title follows the picture (34 s)
+as it should caught       outlined beside chips (51 s)
+as it should caught       button title centred (23 s)
+as it should caught       button title unclamped (29 s)
+as it should caught       cover zoom follows the picture (26 s)
+as it should caught       outlined not drawn (45 s)
+as it should caught       direction tooltip bare (47 s)
+as it should caught       one order turns (54 s)
+as it should caught       direction alone silent (41 s)
+as it should caught       link underlined at rest (44 s)
+as it should caught       cross off, the menus (13 s)
+as it should caught       cross off its place (43 s)
+as it should caught       chip sign 16 (47 s): also failed: chips: a set chip's × centred where the ⌄ was (-1 off)
+as it should caught       lone chip centred (44 s)
+as it should caught       repick turns (41 s)
+as it should caught       repick says sort (41 s): also failed: sort menu: another sort in its own order (newest first), its orders in
+as it should caught       order pick ignored (41 s): also failed: sort menu: another sort in its own order (newest first), its orders in
+as it should caught       orders not drawn (41 s): also failed: sort menu: an order picked turns the list to it, the sort kept, its ar
+as it should caught       arrow by the column's own order (10 s)
+as it should caught       orders unnamed (42 s)
+as it should caught       menu label bare (45 s)
+as it should caught       menu arrow not drawn (43 s): also failed: sort menu: a pick sorts by it in its own order, the button names it wi
+as it should caught       quiet in the accent (15 s)
+as it should caught       menu off the head row's end (37 s)
+as it should caught       quiet icon full size (15 s)
+as it should caught       quiet underlined, no ground (11 s)
+as it should caught       held change on the way up (20 s)
+as it should caught       held change heard (20 s): also failed: facets with a field: ↓ leaves the field for the first facet; the field · facets with a field: ↑ from the first facet back to the field · facets with a field: a facet picked from the keyboard sets the chip · facets with a field: reopened, the picked one first, ticked · own value: let go, it is picked, the menu left open, the chip naming i · own value: moved after it is set, still ticked, the chip as picked ({" · own value: the move picked once it ends · own value: → moves the slider and picks, focus kept on it · own value: End reaches the slider, Home on it moves it to its start · own value: picked again, it is cleared ({"words":"1+ chapters","value" · own value: picked, the value slid, the menu closed as a pick does ({"w
+as it should caught       baseline from the arrow (46 s): also failed: covers: aligned (118 pairs, 1 off
+as it should caught       facets read-only (30 s): also failed: own value: picking several, the facets take the ✓'s room and the slide
+as it should caught       own words not written (27 s): also failed: own value: dragged, the words and count follow (slide), nothing said y · own value: let go, it is picked, the menu left open, the chip naming i · own value: moved after it is set, still ticked, the chip as picked ({"
+as it should caught       filter menu read-only (33 s)
+as it should caught       held buttons items (30 s): also failed: own value: in a pick-one menu a facet with no tick room, the slider no · own value: picking several, the facets take the ✓'s room and the slide · own value: ↓ from its facet to the slider, ↓ again round to the first 
+as it should caught       own value bare (17 s): also failed: own value: dragged, the words and count follow (slide), nothing said y · own value: let go, it is picked, the menu left open, the chip naming i · own value: moved after it is set, still ticked, the chip as picked ({" · own value: the move picked once it ends · own value: → moves the slider and picks, focus kept on it · own value: ↑ from the slider to its facet
+as it should caught       own slider past the words (19 s)
+as it should caught       own slider short of a tick (19 s)
+as it should caught       own slider at the edge (19 s): also failed: facet menu insets: picking one, 12 from the sides, 18 from top and bot · own value: picking several, the facets take the ✓'s room and the slide
+as it should caught       facets 8 in (24 s): also failed: facet menu insets: picking several, the ✓'s room 12 from the side, the · own value: in a pick-one menu a facet with no tick room, the slider no
+as it should caught       grey head low (29 s): also failed: facet menu insets: the field 12 round at the head, its grey foot 18 fr
+as it should caught       grey foot low (28 s)
+as it should caught       slider low (29 s)
+as it should caught       field 6 round (24 s)
+as it should caught       facet hover faint (24 s): also failed: facets: under the pointer a picked one on the hover's shade, another o
+as it should caught       facets set unseen (24 s)
+as it should caught       own box and reset shown (18 s): also failed: facet menu insets: picking one, 12 from the sides, 18 from top and bot · own value: picking several, the facets take the ✓'s room and the slide
+as it should caught       let go picks nothing (22 s): also failed: own value: moved after it is set, still ticked, the chip as picked ({" · own value: the move picked once it ends · own value: → moves the slider and picks, focus kept on it · own value: End reaches the slider, Home on it moves it to its start · own value: picked again, it is cleared ({"words":"1+ chapters","value" · own value: picked, the value slid, the menu closed as a pick does ({"w
+as it should caught       no slide (18 s): also failed: own value: let go, it is picked, the menu left open, the chip naming i · own value: moved after it is set, still ticked, the chip as picked ({"
+as it should caught       chip follows the slide (22 s)
+as it should caught       let go closes (22 s): also failed: own value: moved after it is set, still ticked, the chip as picked ({" · own value: → moves the slider and picks, focus kept on it · own value: ↑ from the slider to its facet · own value: ↓ from its facet to the slider, ↓ again round to the first  · own value: End reaches the slider, Home on it moves it to its start · own value: picked again, it is cleared ({"words":"250+ chapters","valu · own value: picked, the value slid, the menu closed as a pick does ({"w
+as it should caught       slider no stop (16 s): also failed: own value: End reaches the slider, Home on it moves it to its start · own value: picked again, it is cleared ({"words":"251+ chapters","valu · own value: picked, the value slid, the menu closed as a pick does ({"w
+as it should caught       arrows move the slider (24 s): also failed: own value: ↓ from its facet to the slider, ↓ again round to the first  · own value: picked again, it is cleared ({"words":"2+ chapters","value" · own value: picked, the value slid, the menu closed as a pick does ({"w
+as it should caught       app value not followed (27 s)
+as it should caught       own tick only exact (24 s)
+as it should caught       own width follows (23 s)
+as it should caught       own picked while moved (25 s)
+as it should caught       clear never greyed (48 s)
+as it should caught       field not filling (48 s)
+as it should caught       field floor too wide (44 s)
+as it should caught       field 40 beside chips (45 s)
+as it should caught       second line 12 below (45 s)
+as it should caught       More at the filters' width (45 s)
+as it should caught       switch on a line of its own (44 s)
+as it should caught       switch offers rows (46 s)
+as it should caught       panel from More's start (43 s)
+as it should caught       banner keeps the tick column (45 s): also failed: link among grey words: in the accent, underlined under the pointer alo
+as it should caught       panel one chip a line (46 s)
+as it should caught       lone chip narrow in the panel (46 s)
+as it should caught       badge not following (47 s): also failed: More: the badge on its corner, 6 out, its coming moving neither the ic
+as it should caught       badge counts menus alone (47 s)
+as it should caught       More set itself (46 s)
+as it should caught       badge in the chip (48 s)
+as it should caught       faint row too weak (7 s)
+as it should caught       More unnamed (46 s)
+as it should caught       never faint while typing (47 s)
+as it should caught       sub-row words wrap (45 s)
+as it should caught       faint row too strong (46 s): also failed: faint: a row held off: its words at 60 % of full ink (color(srgb 0.949 · faint: an unavailable row: its words at 60 % of full ink (color(srgb 0 · faint: full ink set on a cell fades with its row (color(srgb 0.94902 0
+as it should caught       off row not faint (47 s): also failed: faint: a row held off: its words at 60 % of full ink (rgb(242, 242, 24
+as it should caught       unavailable row not faint (45 s)
+as it should caught       faint row fades grey words (46 s): also failed: faint: a row held off: grey words stay as they are ({"title":"color(sr · faint: an unavailable row: grey words stay as they are ({"title":"colo
+as it should caught       faint row leaves full ink (47 s)
+as it should caught       faint row fades whole (46 s): also failed: faint: a row held off: the picture, the row and the switch not faded ( · faint: an unavailable row: the picture, the row and the switch not fad
+as it should caught       faint row loses hover (48 s)
+as it should caught       drag at once (4 s)
+as it should caught       drag late (4 s)
+as it should caught       click guard takes the row (47 s)
+as it should caught       lifted row under the rest (5 s)
+as it should caught       lifted row not raised (4 s)
+as it should caught       makes way early (6 s): also failed: order: back above its middle, the row returns · order: the row lands where it was let go (s1,s3,s4,s2)
+as it should caught       lifted row goes sideways (4 s)
+as it should caught       held switch clicks through (51 s)
+as it should caught       makes way late (4 s)
+as it should caught       row never returns (7 s)
+as it should caught       release says nothing (7 s): also failed: order: the row lands where it was let go (s1,s2,s3,s4)
+as it should caught       no glide (7 s): also failed: order: no glide with Animations off (background, color, opacity 0s)
+as it should caught       held reason off the button (50 s)
+as it should caught       drag ends in a menu (7 s): also failed: order: after Esc the release opens no menu
+as it should caught       left lifted (8 s): also failed: order: Esc puts the row back ({"lifted":true,"bg":"rgba(44, 44, 44, 0.
+as it should caught       Esc then pointer moves (8 s)
+as it should caught       Esc ignored (8 s): also failed: order: after Esc the pointer moves nothing
+as it should caught       focus not put back (9 s): also failed: order: focus stays on the handle, its ring shown (null) · order: ↓ moves it back, one change for each key
+as it should caught       release says when nothing moved (12 s)
+as it should caught       goes past the first (9 s)
+as it should caught       arrows taken by nothing (9 s)
+as it should caught       Esc release opens the menu (7 s)
+as it should caught       said at once (9 s)
+as it should caught       said only by keys (12 s)
+as it should caught       said loudly or not at all (5 s)
+as it should caught       menu not greyed at the ends (11 s): also failed: order: on the last row, down and to bottom greyed with the reason ([["
+as it should caught       between the wrong rows (11 s): also failed: order: a drag is said aloud (Moved between A Crown of Moths and North 
+as it should caught       to top stops short (18 s): also failed: order: on the first row, up and to top greyed with the reason ([["Move · order: Move down
+as it should caught       last row's reason wrong (15 s)
+as it should caught       the menu for another row (15 s)
+as it should caught       to bottom stops short (16 s): also failed: order: on the last row, down and to bottom greyed with the reason ([["
+as it should caught       greyed handle takes keys (14 s)
+as it should caught       greyed handle opens the menu (14 s)
+as it should caught       greyed handle's reason lost (10 s)
+as it should caught       greyed handle drags (15 s): also failed: order: a greyed handle opens no menu · order: a greyed handle takes no key
+as it should caught       edge too deep (13 s): also failed: order: back from the edge it stops scrolling
+as it should caught       moves across groups (16 s): also failed: order: a move in a group says that group's keys (24 of 24)
+as it should caught       hidden row loses its place (13 s)
+as it should caught       list does not scroll (20 s)
+as it should caught       handle too wide (9 s)
+as it should caught       handle not faint (3 s)
+as it should caught       scroll not followed (10 s)
+as it should caught       handle apart from its title (2 s)
+as it should caught       handle unnamed (6 s)
+as it should caught       pick sign 16 (6 s)
+as it should caught       head row keeps no room (2 s)
+as it should caught       pick sign an opener's (6 s)
+as it should caught       pick sign at the start (6 s)
+as it should caught       pick room too wide (4 s): also failed: pick menu: the ⌄ straight after the box, ending its column of 36 (16, 
+as it should caught       head box pushed along (6 s): also failed: pick menu: the rows' box column 36 too, 12 to the title (48) · pick menu: the first name over the titles (1080, 76)
+as it should caught       name off the titles (10 s)
+as it should caught       name off the covers (9 s)
+as it should caught       rows keep 20 (4 s): also failed: pick menu: the ⌄ straight after the box, ending its column of 36 (4, 2
+as it should caught       pick sign faint (8 s)
+as it should caught       pick sign undrawn (4 s): also failed: pick menu: the ⌄ 14 in a room 16, 40 high ({"left":48,"right":64,"w":1
+as it should caught       pick sign dim under the pointer (4 s)
+as it should caught       pick sign never greyed (8 s): also failed: pick menu: a greyed ⌄ opens nothing · pick menu: rows back, the ⌄ back, its reason gone
+as it should caught       pick sign unnamed (4 s)
+as it should caught       line always (10 s)
+as it should caught       pick reason stays (10 s)
+as it should caught       ways after the rules (7 s): also failed: pick menu: None greyed with nothing picked, saying why ([{"words":"Wit · pick menu: All greyed with every row picked, saying why ([{"words":"Wi
+as it should caught       line never (10 s)
+as it should caught       All never greyed (7 s): also failed: pick menu: a greyed item does nothing, the menu left open · pick menu: None picks none (24)
+as it should caught       ways not the menu's (11 s)
+as it should caught       line stays (12 s)
+as it should caught       All picks none (7 s): also failed: pick menu: All says change once (0) · pick menu: All greyed with every row picked, saying why ([{"words":"Al · pick menu: a greyed item does nothing, the menu left open · pick menu: None picks none (0)
+as it should caught       None never greyed (7 s)
+as it should caught       None's reason wrong (7 s)
+as it should caught       Invert picks all (11 s)
+as it should caught       ways stay greyed (7 s): also failed: pick menu: None picks none (24)
+as it should caught       rule reaches hidden rows (10 s): also failed: pick menu: without the app's reason, the kit's
+as it should caught       rule never greyed (10 s): also failed: pick menu: without the app's reason, the kit's
+as it should caught       rule's reason the kit's (10 s)
+as it should caught       rule adds (8 s)
+as it should caught       rule without a reason (17 s)
+as it should caught       a wait nothing reads runs out (11 s)
+as it should caught       switch off the heading's middle (12 s)
+as it should caught       waiting as agreed (0 s): also failed: state: the six left until a project wants them wait ()
+as it should caught       one waits no more (0 s)
+as it should caught       agreed with a round (1 s)
+as it should caught       needs line at its top (122 s)
+as it should caught       agreed said as a round (112 s)
+as it should caught       waiting said as agreed (113 s)
+as it should caught       an eased value read at rest alone (30 s): also failed: opens on covers: the pointer on a tick box over the picture, the title
+WRONG        not caught   an eased place read at rest alone (20 s): also failed: tooltip: a greyed item's reason stands over its open menu, which stays · filter chip: set, under the pointer its tint kept, its edge the accent · room: a right-click in the corner turns the menu left and up, inside t
+as it should caught       a layer opened leaves the history as it was (67 s)
+as it should caught       an eased opacity read at rest alone (4 s): also failed: page list: rows rounded, their line curving down at its ends, the hove · box list: rows square, the hover the faint ink ({"radius":"0px","bg":"
+as it should caught       a Back never answered (76 s)
+as it should caught       an eased colour read at rest alone (3 s)
+as it should caught       an eased ground read at rest alone (4 s)
+as it should caught       a wait of the reorder suite runs out (11 s)
+as it should caught       a wait of the controls suite runs out (7 s)
+as it should caught       a place eased on the stage read at rest alone (21 s)
+as it should caught       a wait of the list suite runs out (40 s)
+as it should caught       a page with no stage never whole (230 s)
+
+321 caught, 1 not caught; 1 not as they should be (2831 s, 4 at once)

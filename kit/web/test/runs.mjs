@@ -12,6 +12,7 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, stat
 import { availableParallelism, tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chromePath } from '../../../checks/browser.mjs';
 
 export const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const inTests = name => `kit/web/test/${name}.test.mjs`;
@@ -157,9 +158,19 @@ export async function run(copy, suite, limit, check, clearing = clearLimit) {
     return { finished, failed, passed, lines, timedOut, stuck, took, left: cleared.found, cleared: cleared.took };
 }
 
-/** What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and content, and this Node. */
-function contentKey(scratch) {
-    const hash = createHash('sha256').update(process.version);
+/** The Chrome the suites drive: the newest version folder beside its chrome.exe, '' when there is none. */
+export function chromeVersion() {
+    try {
+        return readdirSync(dirname(chromePath)).filter(n => /^\d+(\.\d+){3}$/.test(n)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).at(-1) ?? '';
+    } catch { return ''; }
+}
+
+/**
+ * What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and
+ * content, and this Node and Chrome: a pass under another Chrome is not the same pass.
+ */
+export function contentKey(scratch, chrome = chromeVersion()) {
+    const hash = createHash('sha256').update(process.version).update(`\0${chrome}`);
     for (const top of ['kit', 'checks']) {
         for (const e of readdirSync(join(scratch, top), { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name)).sort()) {
             hash.update(`\0${relative(scratch, e)}\0`).update(readFileSync(e));

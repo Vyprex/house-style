@@ -42,32 +42,31 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 
 **The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
---changed`; a whole fault run only at an `H<n>` tag, detached, waited on by no one.
+--changed`; a whole fault run detached, waited on by no one, at an `H<n>` tag and when
+`--changed` says one is due (Chrome or Node a major version on, or none on the device yet).
 **The kit's way changed (2026-11-12, the owner's word, *"you can go with it"*):** H2 now, on the
 web kit as built; Manhwara merged onto it and back at its own Round 2; from then on a part is
 built when a project's screen needs it, designed for every project, and asked for by the request
 rule (why: `LESSONS.md`, 2026-11-12). The plan and its steps: § Next, *Built when a project
 needs it*; what the rounds held, § Next, *What waits for a project*. Step 1 done, **H2 tagged
 at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
-**Exact next step:** the whole fault run at H2 was started detached on the newer device
-(2026-11-12, `faults.mjs` at 4 at once, about 45 minutes): the next session there reads
-`faults-run.txt` (its last line the count; none, the run was cut short), writes what it found
-into § Now or `LESSONS.md` and deletes the file. Then step 2, in Manhwara's own session.
+**The whole fault run at H2** (2026-11-12, 47 min at 4 at once; its log
+`kit/measure/fault-run-h2.txt`): 321 of 322 caught. **WRONG:** *an eased place read at rest
+alone* (layers) is found by other checks (tooltip, filter chip, room) but not its own, *row: a
+right-click opens its menu at the pointer*. **Exact next step:** find why (run that one fault;
+its check may no longer read the menu's place while it eases), fix the fault or the check, then
+step 2, in Manhwara's own session.
 
-**Proposed, for the owner (2026-11-12, asked *"find a better concept for when to run which
-faults"*): a fault reruns when what its answer rests on changed.** Standing faults rerun never
-found anything; new faults and the harness did (the port, 2026-11-07). (1) Every kit commit
-`--planted` (seconds). (2) Before it: faults new or edited in `faults.mjs` (`--changed` misses
-them today); a kit fault whose own CSS rule or function the diff touches (a far change making a
-fault dead is found at the tag); every fault of a suite whose test file or harness changed. (3)
-The whole run, detached, the backstop: at each `H<n>`, when Chrome or Node moves a major version,
-at a device's first run; a fault it finds that (2) skipped widens (2). (4) Chrome's version (its
-folder beside `chrome.exe`) in the clean pass's key. **Measured** (64 kit commits with faults,
-those then existing, H2's times; minutes at 4 at once): `--changed` median 9.6, p90 26, 754 in
-all; (2) 4.4, p90 21, 567. A test file's checks only from its first changed line on: 3.8, 470,
-but it rests on finding each check's line (240 misses in the history): not proposed. The kit
-rule barely counts (none 463, 15 lines 496); the tail is the harness, rerun whole by any rule.
-The first estimates (22 faults, 17 minutes saved) were wrong. **Next:** the owner decides.
+**When which faults run: built (2026-11-12, the owner's *"think deeply … and go with it"*).**
+`--changed` asks every fault's `--planted` first, then reruns a fault new or edited in
+`faults.mjs`, every fault of a suite whose test file or harness changed, and a kit fault only when
+a changed line is in its own CSS rule or function; it says when a whole run is due. Chrome's
+version is in the clean pass's key. Replayed (`node kit/measure/fault-selection.mjs`, 64 kit
+commits): minutes a commit, median 9.6 → 4.4, in all 754 → 567. Turned down: a test file's
+checks from its first changed line on (470, but finding each check's line failed 240 times); the
+`--planted` in the pre-commit hook, which every project shares word for word. Its own
+`--changed` (308 faults: `checks/browser.mjs` changed) was started detached after the commit,
+into `changed-run.txt`: read its last line, note a WRONG here, delete the file.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

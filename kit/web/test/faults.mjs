@@ -25,8 +25,9 @@
 // Usage, from anywhere:
 //   node kit/web/test/faults.mjs                every fault
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
-//   node kit/web/test/faults.mjs --changed      the faults a change bears on: those planted in a file that differs
-//                                               from the last commit, and those of a suite such a file is part of
+//   node kit/web/test/faults.mjs --changed      before a kit commit: every fault's --planted first, then the faults a
+//                                               change from the last commit bears on (touchedBy), and whether a whole
+//                                               run is due on this device (wholeRunDue)
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
 //                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
@@ -36,9 +37,11 @@
 // Exit status 1 unless every fault ended as it should.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
-import { atOnceOf, cleanPass, clearUp, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
+import { pathToFileURL } from 'node:url';
+import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -468,11 +471,108 @@ function madeOf(suite, top) {
     return files;
 }
 
-/** The faults a change to `files` bears on: those planted in one of them, and every fault of a suite one of them is part of. */
-function touchedBy(files, list, top) {
+/**
+ * The lines of `file`, from the repository's top, that differ from the last commit, numbered as they
+ * are now (a line taken out marks those either side); null for a file git does not have.
+ */
+function changedLines(top, file) {
+    const r = spawnSync('git', ['-C', top, 'diff', '-U0', '--no-color', '--no-ext-diff', 'HEAD', '--', file], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    if (r.status !== 0) throw new Error(`git diff did not run: ${(r.stderr ?? '').trim() || r.error?.message}`);
+    if (!r.stdout) return spawnSync('git', ['-C', top, 'ls-files', '--error-unmatch', '--', file]).status === 0 ? new Set() : null;
+    const lines = new Set();
+    for (const m of r.stdout.matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+        const start = +m[1], n = m[2] === undefined ? 1 : +m[2];
+        if (n === 0) { lines.add(start); lines.add(start + 1); } else for (let i = start; i < start + n; i++) lines.add(i);
+    }
+    return lines;
+}
+
+/** Brace pairs of a script, [open, close] by index, past its strings, template text and comments. */
+function bracePairs(t) {
+    const pairs = [], open = [];
+    for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (ch === '/' && t[i + 1] === '/') { i = t.indexOf('\n', i); if (i < 0) break; continue; }
+        if (ch === '/' && t[i + 1] === '*') { i = t.indexOf('*/', i + 2) + 1; if (i <= 0) break; continue; }
+        if (ch === "'" || ch === '"') { for (i++; i < t.length && t[i] !== ch && t[i] !== '\n'; i++) if (t[i] === '\\') i++; continue; }
+        if (ch === '`') { for (i++; i < t.length && t[i] !== '`'; i++) if (t[i] === '\\') i++; continue; }
+        if (ch === '{') open.push(i);
+        else if (ch === '}' && open.length) pairs.push([open.pop(), i]);
+    }
+    return pairs;
+}
+
+/**
+ * The first and last line of what a fault's text, at `at` in a kit file, stands in: in CSS its rule,
+ * from the end of the one before; in a script the innermost function, else the outermost block, else
+ * its own lines.
+ */
+function blockOf(text, file, at, length) {
+    const lineAt = i => text.slice(0, i).split('\n').length;
+    if (file.endsWith('.css')) {
+        const end = text.indexOf('}', at + length - 1);
+        let start = text.lastIndexOf('}', at - 1) + 1;
+        while (start < at && /\s/.test(text[start])) start++;
+        return [lineAt(start), lineAt(end < 0 ? text.length : end)];
+    }
+    const around = bracePairs(text).filter(([o, c]) => o < at && c >= at + length).sort((a, b) => (a[1] - a[0]) - (b[1] - b[0]));
+    const fn = around.find(([o]) => /function\b|=>\s*$|^\s*(async\s+)?[\w$]+\s*\([^)]*\)\s*$/.test(text.slice(text.lastIndexOf('\n', o) + 1, o))) ?? around.at(-1);
+    return fn ? [lineAt(fn[0]), lineAt(fn[1])] : [lineAt(at), lineAt(at + length)];
+}
+
+/**
+ * The faults of `list` new or edited since `head`, the last commit's faults.mjs: each compared whole,
+ * by its name, with the faults `head` makes. When `head` cannot be read so, every one.
+ */
+async function editedOf(head, list) {
+    const end = head.indexOf('\nconst args = process.argv');
+    if (end < 0) return list;
+    const dir = mkdtempSync(join(tmpdir(), 'house-faults-head-'));
+    try {
+        const file = join(dir, 'head.mjs');
+        writeFileSync(file, head.slice(0, end).replace("from './runs.mjs'", `from '${pathToFileURL(join(repo, 'kit/web/test/runs.mjs')).href}'`) + '\nexport { faults };\n');
+        const was = new Map((await import(pathToFileURL(file).href)).faults.map(f => [f.name, JSON.stringify(f)]));
+        return list.filter(f => was.get(f.name) !== JSON.stringify(f));
+    } catch { return list; } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/**
+ * The faults a change to `files` bears on: each new or edited in faults.mjs (`edited`); every fault
+ * of a suite one of them is part of; and a fault planted in one of them: in the tests' folder or
+ * checks/ always, in a kit file when a changed line (`linesOf`, null for every line) is in what its
+ * text stands in (blockOf). Replayed over the kit's history, a fault rerun for a change elsewhere in
+ * its file never found anything, and was half the time spent; a far change leaving a fault dead is
+ * found by the whole run at each H<n>.
+ */
+function touchedBy(files, list, top, linesOf = () => null, edited = []) {
     const changed = new Set(files);
     const suites = new Set([...new Set(list.map(f => f.suite))].filter(s => [...madeOf(s, top)].some(f => changed.has(f))));
-    return list.filter(f => changed.has(f.file) || suites.has(f.suite));
+    const near = f => {
+        if (!changed.has(f.file)) return false;
+        const lines = /^(kit\/web\/test|checks)\//.test(f.file) ? null : linesOf(f.file);
+        if (!lines) return true;
+        let text;
+        try { text = readFileSync(join(top, f.file), 'utf8'); } catch { return true; }
+        const at = text.indexOf(f.text);
+        if (at < 0) return true;
+        const [from, to] = blockOf(text, f.file, at, f.text.length);
+        return [...lines].some(l => l >= from && l <= to);
+    };
+    return list.filter(f => edited.includes(f) || suites.has(f.suite) || near(f));
+}
+
+/**
+ * Whether a whole run is due on this device: none recorded yet, or Chrome or Node a major version on
+ * since the last (wholeRun, written at its end). Said, not started: it runs detached.
+ */
+const wholeRun = join(tmpdir(), 'house-whole-run.json');
+function wholeRunDue() {
+    let last;
+    try { last = JSON.parse(readFileSync(wholeRun, 'utf8')); } catch { return 'no whole run on this device yet: start one, detached'; }
+    const major = v => String(v).replace(/^v/, '').split('.')[0];
+    const now = { Chrome: chromeVersion(), Node: process.version };
+    const moved = Object.keys(now).filter(k => major(last[k]) !== major(now[k])).map(k => `${k} ${last[k]} to ${now[k]}`);
+    return moved.length ? `a whole run is due: since the last, ${last.on}, ${moved.join(', ')}; start one, detached` : `the last whole run: ${last.on}, ${last.result}`;
 }
 
 const args = process.argv.slice(2);
@@ -546,7 +646,30 @@ const toolProof = [
             const want = faults.filter(f => files.includes(f.file) || suites.includes(f.suite));
             if (got.length !== want.length || got.some(f => !want.includes(f))) return `${what}: ${got.length} faults, not the ${want.length} of ${suites.join(', ') || 'no suite'}`;
         }
-        return cases[0][1][1].length ? '' : 'a kit file: none of its faults';
+        if (!cases[0][1][1].length) return 'a kit file: none of its faults';
+        // A changed line in a kit file: the faults of the rule or function it is in, not all of the file's.
+        const lineOf = (file, f) => readFileSync(join(copy.scratch, file), 'utf8').split(f.text)[0].split('\n').length;
+        for (const [file, name] of [[css, 'line over first'], [cols, 'fonts not heard']]) {
+            const one = faults.find(f => f.name === name), all = faults.filter(f => f.file === file);
+            const got = touchedBy([file], faults, copy.scratch, () => new Set([lineOf(file, one)]));
+            if (!got.includes(one)) return `a changed line in ${file}: not the fault planted on it`;
+            if (got.length >= all.length) return `a changed line in ${file}: all ${all.length} of the file's faults`;
+            if (file === css && got.some(f => lineOf(css, f) !== lineOf(css, one))) return 'a changed line in a one-line rule: a fault of another rule';
+        }
+        const edited = touchedBy([], faults, copy.scratch, undefined, [faults[0]]);
+        return edited.length === 1 && edited[0] === faults[0] ? '' : `an edited fault, no file changed: ${edited.length} faults`;
+    } },
+    { name: 'faults edited since the last commit', async run(copy) {
+        const src = readFileSync(join(copy.scratch, 'kit/web/test/faults.mjs'), 'utf8');
+        const [a, b] = faults;
+        const head = src.replace(`{ name: '${a.name}', `, `{ name: '${a.name}', timeout: 1, `).replace(`{ name: '${b.name}', `, `{ name: '${b.name} as it was', `);
+        if (head === src || head.includes(`{ name: '${b.name}', `)) return 'the proof could not write its last commit';
+        const same = await editedOf(src, faults), got = await editedOf(head, faults);
+        return same.length ? `${same.length} edited against itself`
+            : got.length !== 2 || !got.includes(a) || !got.includes(b) ? `found ${got.map(f => f.name).join(', ') || 'none'}, not the edited and the new` : '';
+    } },
+    { name: 'a pass under another Chrome is not kept', async run(copy) {
+        return contentKey(copy.scratch, '1.0.0.0') === contentKey(copy.scratch, '2.0.0.0') ? 'the same key under two Chromes' : '';
     } },
     { name: "a change's files, as git says", async run(copy) {
         const top = join(copy.temp, 'changed');
@@ -575,8 +698,15 @@ const called = a => f => f.name === a || f.check?.startsWith(a);
 for (const a of args) {
     if (![...every, ...(proving ? toolProof : [])].some(called(a))) { console.log(`no fault and no check called "${a}"; --list says what there is`); process.exit(1); }
 }
-const touched = byChange && !proving ? touchedBy(changedFiles(repo), faults, repo) : [];
-if (byChange && !proving) console.log(`--changed: ${touched.length} faults are planted in a file that differs from the last commit, or are of a suite one is part of`);
+let touched = [];
+if (byChange && !proving) {
+    const files = changedFiles(repo);
+    const head = spawnSync('git', ['-C', repo, 'show', 'HEAD:kit/web/test/faults.mjs'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head.status === 0 ? await editedOf(head.stdout, faults) : faults;
+    touched = touchedBy(files, faults, repo, f => changedLines(repo, f), edited);
+    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited; the others of a suite a changed file is part of, or planted where a line changed`);
+    console.log(wholeRunDue());
+}
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
 const tools = !proving ? [] : args.length ? toolProof.filter(t => args.some(a => called(a)(t))) : toolProof;
 if (listed) {
@@ -584,12 +714,11 @@ if (listed) {
     console.log(`${chosen.length} faults`);
     process.exit(0);
 }
-if (!chosen.length && !tools.length) { console.log('no faults to plant'); process.exit(0); }
-
 // What can be known without running anything, in seconds: each fault's text once in its file, on one
 // line, and its check's words in its suite's source or the shared one, as they read there. A commit
-// that rewrites a line finds here the faults it left stale (LESSONS.md, 2026-11-08).
-if (onlyPlanted) {
+// that rewrites a line finds here the faults it left stale (LESSONS.md, 2026-11-08); --changed asks it
+// of every fault, as a change far from a fault can still make its text twice.
+if (onlyPlanted || (byChange && !proving)) {
     const source = suite => [inTests(suite), shared].map(p => readFileSync(join(repo, p), 'utf8')).join('\n').replace(/\\(['"`])/g, '$1');
     /**
      * Whether the source writes a string that begins with `check`, each `${…}` in it standing for any
@@ -614,15 +743,17 @@ if (onlyPlanted) {
         return false;
     };
     let stale = 0;
-    for (const f of chosen) {
+    const asked = onlyPlanted ? chosen : faults;
+    for (const f of asked) {
         const times = readFileSync(join(repo, f.file), 'utf8').split(f.text).length - 1;
         const why = /[\r\n]/.test(f.text) ? 'its text spans lines' : times !== 1 ? `its text is in ${f.file} ${times} times`
             : !writes(source(f.suite), f.check) ? `${f.suite}'s source has no check "${f.check}"` : '';
         if (why) { stale++; console.log(`STALE  ${f.name}: ${why}`); }
     }
-    console.log(stale ? `${stale} of ${chosen.length} stale` : `all ${chosen.length} would be planted`);
-    process.exit(stale ? 1 : 0);
+    console.log(stale ? `${stale} of ${asked.length} stale${onlyPlanted ? '' : ': nothing run'}` : `all ${asked.length} would be planted`);
+    if (onlyPlanted || stale) process.exit(stale ? 1 : 0);
 }
+if (!chosen.length && !tools.length) { console.log('no faults to plant'); process.exit(0); }
 
 /** Plants the fault, runs its suite until its check has failed, puts the file back. */
 async function plant(copy, f, limit) {
@@ -690,7 +821,11 @@ try {
         const wrong = await t.run(copies[0], join(copies[0].scratch, `kept-${i}`));
         say(!wrong, wrong ? 'not proved' : 'proved', t.name, wrong ? ': ' + wrong : '');
     }
-    console.log(`\n${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}; ${bad ? `${bad} not as they should be` : 'all as they should be'} (${seconds(Date.now() - began)}, ${copies.length} at once)`);
+    const result = `${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}; ${bad ? `${bad} not as they should be` : 'all as they should be'}`;
+    console.log(`\n${result} (${seconds(Date.now() - began)}, ${copies.length} at once)`);
+    if (!args.length && !byChange && !proving) {
+        writeFileSync(wholeRun, JSON.stringify({ on: new Date().toLocaleString('sv-SE').slice(0, 16), Chrome: chromeVersion(), Node: process.version, result }));
+    }
 } catch (e) {
     if (e.message !== 'not clean') { console.log(String(e.stack ?? e)); bad++; }
 } finally {

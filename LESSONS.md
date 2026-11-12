@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A saving is measured in what it saves, on what existed then.** Asked when to
+  run which faults, a first replay counted faults, with today's 322 against every old commit, and
+  said a rule saved 17 minutes a kit commit. Timed by a whole run's log and counting only the
+  faults each commit had, it saves about 5 (median 9.6 → 4.4 minutes), and the rule that looked
+  best by count was the one resting on a guess (finding each check's line, which failed 240
+  times). Counts stand in for time only where every item costs the same; a replay of history
+  uses the history's own state.
+
 - **2026-11-12 — A commit message goes to git from a file.** In Windows PowerShell 5.1 a
   message passed in a here-string to `git commit -F -` was split at its double quotes into
   pathspecs, and nothing was committed. Written to a file in the scratchpad and given as

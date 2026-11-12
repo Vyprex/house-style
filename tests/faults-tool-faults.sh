@@ -28,6 +28,8 @@ other='a clean pass over other files is run again'
 failed='a clean pass that fails is not kept'
 bears="a change's faults"
 git="a change's files, as git says"
+edited='faults edited since the last commit'
+chrome='a pass under another Chrome is not kept'
 throws='a job that throws ends the sharing, after the jobs going'
 slow='what a run left is waited for as long as the slowest measured'
 
@@ -43,7 +45,15 @@ fault "no pass kept"                         "$kept"   "$runs" 'again ? undefine
 fault "a kept pass read under other content" "$other"  "$runs" '.update(readFileSync(e));' ';'
 fault "a failed pass kept"                   "$failed" "$runs" 'if (r.finished && !r.failed.length) {' 'if (r.finished) {'
 # The faults a change bears on.
-fault "the file a fault is planted in not counted" "$bears" "$tool" 'changed.has(f.file) || ' ''
+fault "the file a fault is planted in not counted" "$bears" "$tool" 'if (!changed.has(f.file)) return false;' 'return false;'
+fault "a kit fault rerun for any line of its file" "$bears" "$tool" 'return [...lines].some(l => l >= from && l <= to);' 'return true;'
+fault "a kit fault's own line not counted"    "$bears"  "$tool" 'const [from, to] = blockOf(text, f.file, at, f.text.length);' 'const [from, to] = [0, 0];'
+fault "a CSS rule taken as the whole file"    "$bears"  "$tool" 'return [lineAt(start), lineAt(end < 0 ? text.length : end)];' 'return [1, lineAt(text.length)];'
+fault "a CSS rule begun on the rule before"   "$bears"  "$tool" 'while (start < at && /\s/.test(text[start])) start++;' ''
+fault "an edited fault not rerun"             "$bears"  "$tool" 'edited.includes(f) || ' ''
+fault "an edited fault not found"             "$edited" "$tool" 'return list.filter(f => was.get(f.name) !== JSON.stringify(f));' 'return list.filter(f => !was.has(f.name));'
+fault "every fault taken as edited"           "$edited" "$tool" 'const was = new Map(' 'const was = new Map([]) ?? new Map('
+fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${chrome}`)' ''
 fault "a suite's shared file not followed"   "$bears"  "$tool" 'files.add(h);' ';'
 fault "a shared file's own files not followed" "$bears" "$tool" 'for (const f of files) {' 'for (const f of [...files]) {'
 fault "untracked files left out"             "$git"    "$tool" ", ...git('ls-files', '--others', '--exclude-standard', '-z')" ''
