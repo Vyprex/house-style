@@ -51,11 +51,9 @@ rule (why: `LESSONS.md`, 2026-11-12). The plan and its steps: § Next, *Built wh
 needs it*; what the rounds held, § Next, *What waits for a project*. Step 1 done, **H2 tagged
 at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
 **The whole fault run at H2** (2026-11-12, 47 min at 4 at once; its log
-`kit/measure/fault-run-h2.txt`): 321 of 322 caught. **WRONG:** *an eased place read at rest
-alone* (layers) is found by other checks (tooltip, filter chip, room) but not its own, *row: a
-right-click opens its menu at the pointer*. **Exact next step:** find why (run that one fault;
-its check may no longer read the menu's place while it eases), fix the fault or the check, then
-step 2, in Manhwara's own session.
+`kit/measure/fault-run-h2.txt`): 321 of 322; *an eased place read at rest alone* slipped
+through its check's pixel of room as the timing fell, and the check now asks the menu exactly
+where `layers.js` placed it (caught in 3 s). **Exact next step:** step 2, in Manhwara's session.
 
 **When which faults run: built (2026-11-12, the owner's *"think deeply … and go with it"*).**
 `--changed` asks every fault's `--planted` first, then reruns a fault new or edited in
@@ -64,10 +62,8 @@ a changed line is in its own CSS rule or function; it says when a whole run is d
 version is in the clean pass's key. Replayed (`node kit/measure/fault-selection.mjs`, 64 kit
 commits): minutes a commit, median 9.6 → 4.4, in all 754 → 567. Turned down: a test file's
 checks from its first changed line on (470, but finding each check's line failed 240 times); the
-`--planted` in the pre-commit hook, which every project shares word for word. Its own
-`--changed` would have taken 308 (`checks/browser.mjs` changed), so a whole run was started
-detached after 7471e59, into `faults-run.txt` (about 47 minutes): read its last line (none: cut
-short), note a WRONG here, delete the file. It records itself for `wholeRunDue`.
+`--planted` in the pre-commit hook, which every project shares word for word. The whole run
+after 7471e59 (detached, 41 min at 4 at once): 322 of 322 caught, all as they should be.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

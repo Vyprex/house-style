@@ -120,8 +120,11 @@ ok(!await shown('m-sort'), 'menu: and Back closes that one');
 await middle('.kp-layer-row');
 const rowAt = await p.centre('.kp-layer-row .kp-row-text');
 await p.clickAt(rowAt.x, rowAt.y, 'right'); await eased();
-const ctx = await rect('#m-row');
-ok(await shown('m-row') && Math.abs(ctx.l - rowAt.x) < 1 && Math.abs(ctx.t - rowAt.y) < 1, 'row: a right-click opens its menu at the pointer');
+// At the pointer within a pixel (layers.js rounds the place), and exactly where it placed it: the menu
+// comes in 4 px over 120 ms on an ease that does most of it in the first 40, so one read before it is
+// over is off by less than a pixel, which the pointer's pixel alone lets through.
+const ctx = await rect('#m-row'), placed = await p.js(`(() => { const s = document.getElementById('m-row').style; return { l: parseFloat(s.left), t: parseFloat(s.top) }; })()`);
+ok(await shown('m-row') && Math.abs(ctx.l - rowAt.x) < 1 && Math.abs(ctx.t - rowAt.y) < 1 && ctx.l === placed.l && ctx.t === placed.t, 'row: a right-click opens its menu at the pointer');
 await p.key('Escape'); await settled();
 ok(!await shown('m-row') && await p.js(`document.activeElement.classList.contains('kp-layer-row')`), 'row: Esc gives focus back to the row');
 
