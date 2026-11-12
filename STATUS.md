@@ -27,9 +27,7 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 Then this paragraph leaves § Now.
 
 **The kit, where it stands:** what H2 holds, `INTERFACE.md` *Changes*; `kit/kit.html` the
-configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done). **Build** (newer device, 2026-11-10,
-at 4ed8c6b): all 304 faults caught, every suite clean (`faults.mjs`, 5934 s at 4 at once);
-`tests/tooling.sh` 141 ok (3 min).
+configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303) behind WinGet's; `serve.mjs` on 5391 and 5393 (11-06), the owner's to close;
@@ -42,38 +40,41 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes are closed for now, on the owner's word** (2026-11-09, *"just judge it yourself
 until it's alright enough and then continue"*): no more time unless a light theme ships.
 
-**The Options plan: built** (8b0bd41, what was judged on the way in its message). The
-configurator's *Turned off* line, two lines of words, is beyond `checks/align.mjs` (it judges
-one-line things): not audited.
+**The Options plan: built** (8b0bd41). The configurator's *Turned off* line, two lines of
+words, is beyond `checks/align.mjs` (it judges one-line things): not audited.
 
-**The speed plan: stopped, on the owner's word (2026-11-12, *"go with that"*)**, after a day
-and a half with no kit work (`LESSONS.md`). Its gain: every fault 5934 → 2646 s (316 of 317
-caught at 4 at once, the 317th caught alone in 13 s: unsteady under load), every suite 83 s
-(`all.mjs`), a change's faults by `--changed`. `faults-detached.mjs`'s run outlived `/clear`
-(not shown: Claude Code closing). `tests/context-faults.sh` runs `tests/context.sh` alone, 4
-minutes against 30. Dropped, not owed: the rest of step 4, 91c7c50's 7 faults.
+**The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
 --changed`; a whole fault run only at an `H<n>` tag, detached, waited on by no one.
 **The kit's way changed (2026-11-12, the owner's word, *"you can go with it"*):** H2 now, on the
 web kit as built; Manhwara merged onto it and back at its own Round 2; from then on a part is
 built when a project's screen needs it, designed for every project, and asked for by the request
 rule (why: `LESSONS.md`, 2026-11-12). The plan and its steps: § Next, *Built when a project
-needs it*; what the rounds held, § Next, *What waits for a project*. Steps 1(a)–(d) done: the
-request rule, `check-shared.sh` comparing kit copies, `INTERFACE.md` at H2 (every project now
-*H0 of H2*), and a change carried only into the project that asked, § Next shortened, the
-catalogue saying *agreed* without rounds.
-Step 1(e) done too: **H2 tagged at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
+needs it*; what the rounds held, § Next, *What waits for a project*. Step 1 done, **H2 tagged
+at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
 **Exact next step:** the whole fault run at H2 was started detached on the newer device
 (2026-11-12, `faults.mjs` at 4 at once, about 45 minutes): the next session there reads
 `faults-run.txt` (its last line the count; none, the run was cut short), writes what it found
 into § Now or `LESSONS.md` and deletes the file. Then step 2, in Manhwara's own session.
 
+**Proposed, for the owner (2026-11-12, asked *"find a better concept for when to run which
+faults"*): a fault reruns when what its answer rests on changed.** Replayed over the 91 kit
+commits: `--changed` reruns a median 151 of 322 a commit (`kit.css` holds 114, 54 commits touch
+it); standing faults rerun never found anything, new faults and the harness did (the port,
+2026-11-07). (1) Every kit commit `--planted` (seconds). (2) Before it: faults new or edited in
+`faults.mjs` (missed today), those within 15 lines of a changed kit line, of a changed test file
+the faults of checks whose code changed, every fault of a suite whose harness changed — median
+22 a commit. (3) The whole run, detached, the backstop for what (2) cannot see: at each `H<n>`,
+when Chrome or Node moves a major version, at a device's first run; a fault it finds that (2)
+skipped widens (2). (4) Chrome's version in the clean pass's key. About two hours in
+`touchedBy` and its proof; saves about 17 minutes a kit commit. Alternative: (2)'s first part
+and (4) now, the rest when kit commits are frequent.
+
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
-**Waiting on the owner:** whether to make a Context7 account, the older
-device's figures to help;
-until then the newer device stays signed out, and its one message at a start is harmless.
+**Waiting on the owner:** whether to make a Context7 account, the older device's figures to
+help; until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 
