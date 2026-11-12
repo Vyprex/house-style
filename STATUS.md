@@ -55,14 +55,13 @@ no fault goes. Steps 1 (b5e3e22), 2 and 3 (7334960) done. **Owed, on the owner's
 **Step 4, half done (2026-11-12).** Built (1ba8cdd, *To run* in § Next): `all.mjs`, every suite
 in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; and
 `tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
-(that it outlives its session is not yet seen). The proof's first run was stopped by the tools
-(8080901); (a) fixed (its commit): `clearUp` waits 60 s, measured by `tools/clear-times.mjs`
-(up to 25.7 s at 4 at once, a taskkill a process: one taskkill for all may be faster, not
-measured), `share` waits for the runs in flight after a throw; proofs and faults for both.
+(not yet seen to outlive its session). (a) done (660d3c3): `clearUp` waits 60 s, as measured by
+`tools/clear-times.mjs` (one taskkill for all may be faster, not measured), `share` waits for
+runs in flight after a throw. (b) was stopped by Claude Code, memory low (2.3 of 7.8 GB free),
+before a run ended: no result, nothing left running; restarted only on the owner's word.
 **Exact next step:**
-4. (b) The proof: `all.mjs --times 20
-   --at-once 4`, then `--at-once 1` (about 50 minutes), `--times 3` at 2, 3 and 4 at once timed
-   (1.8 of 7.8 GB was free). (c) `node tools/faults-detached.mjs`, a session's last act.
+4. (b) `all.mjs --times 20 --at-once 4`, then `--at-once 1` (about 50 minutes), `--times 3` at
+   2, 3 and 4 at once timed. (c) `node tools/faults-detached.mjs`, a session's last act.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
 6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
    project wants them marked so (a waiting state in place of their round, the configurator
@@ -71,7 +70,10 @@ measured), `share` waits for the runs in flight after a throw; proofs and faults
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to help;
+**Waiting on the owner:** how step 4(b) is run again, given the memory: recommended, the owner
+closes what is open beside it and it runs as before; if stopped again, Claude Code started with
+`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`. Whether to make a Context7 account, the older
+device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
