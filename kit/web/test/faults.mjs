@@ -395,6 +395,9 @@ const faults = [
     { name: 'needs line at its top', file: 'kit/kit.html', text: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center;', with: '.kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: flex-start;', suite: 'configurator', check: "alignment on kit.html: every part's page" },
     // The waits: one that runs out with nothing reading its answer, and kit.html never saying a page with no stage is whole.
     { name: 'a wait nothing reads runs out', file: shared, text: 'export async function finish() {', with: "export async function finish() { await until('false', 200);", suite: pm, check: 'no wait ran out' },
+    { name: 'waiting said as a round', file: 'kit/web/options.js', text: "says: `Not built: waiting until ${when}.`", with: "says: 'Not built yet: round 4 builds it.'", suite: 'configurator', check: 'waiting: the tile says' },
+    { name: 'waiting as agreed', file: 'kit/web/options.js', text: "const waiting = wants => ({ state: 'waiting',", with: "const waiting = wants => ({ state: 'agreed',", suite: 'catalogue', check: 'state: what is not built' },
+    { name: 'one waits no more', file: 'kit/web/options.js', text: "group: 'State', onoff: true, default: 'off', ...waiting() },", with: "group: 'State', onoff: true, default: 'off', ...agreed('4') },", suite: 'catalogue', check: 'state: the six' },
     { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { whole(true); return; }", with: "if (part.state !== 'built') return;", suite: 'configurator', check: 'no wait ran out' },
     // The settle: an eased value read before its transition is over, and a page whose history never comes to rest.
     { name: 'an eased value read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: lo, check: 'sub-rows: the toggle opens the row' },

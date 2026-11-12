@@ -4,7 +4,8 @@
 // kit.css that no option names, fails).
 //
 // A part: `id` (its page, kit.html#<id>), `name`, `group`, `line` (where INTERFACE.md says it),
-// `state` — 'built', or 'agreed' with the `round` of STATUS § Next that builds it — `options`,
+// `state` — 'built'; 'agreed' with the `round` of STATUS § Next that builds it; or 'waiting', left
+// until a project wants it, `wants` naming that project where one is known — `options`,
 // `content` (what a project fills in freely: words, how many, which), `fixed` (what no project
 // changes), `classes` (the classes of its markup that no option names: what a project writes for
 // the part itself, its pieces and the marks it sets on one of them, as .primary on a button), and,
@@ -39,6 +40,8 @@ export const groups = [
 
 const built = 'built';
 const agreed = round => ({ state: 'agreed', round });
+/** Left until a project wants it (the owner's word, 2026-11-10): no project shows it, so nothing to measure. */
+const waiting = wants => ({ state: 'waiting', ...(wants ? { wants } : {}) });
 
 export const parts = [
     // --- The look ---------------------------------------------------------------------------
@@ -101,8 +104,8 @@ export const parts = [
         content: 'The set and its words.',
         fixed: ['A chosen chip marked in the accent'],
         options: [
-            { id: 'count', name: 'Count on each chip', says: 'A number after each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'swatch', name: 'Colour dot on each chip', says: 'A dot of colour before each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'count', name: 'Count on each chip', says: 'A number after each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...waiting() },
+            { id: 'swatch', name: 'Colour dot on each chip', says: 'A dot of colour before each chip\'s word.', group: 'In each chip', onoff: true, default: 'off', ...waiting() },
             { id: 'picture', name: 'Picture and tick on each chip', says: 'A small picture on each chip, ticked while it is chosen.', group: 'In each chip', onoff: true, default: 'off', ...agreed('4') },
         ],
         fixture: { section: 'controls', cards: ['5 · Chips'] } },
@@ -142,7 +145,7 @@ export const parts = [
         fixed: ['A tooltip on the desktop'],
         options: [
             { id: 'small', name: 'Smaller size', says: 'A smaller icon button, for actions inside a row.', group: 'Size', onoff: true, default: 'off', how: '.hk-icon-button.small' },
-            { id: 'busy', name: 'Turning while busy', says: 'The icon turns while what it started is still running.', group: 'State', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'busy', name: 'Turning while busy', says: 'The icon turns while what it started is still running.', group: 'State', onoff: true, default: 'off', ...waiting() },
         ],
         fixture: { section: 'controls', cards: ['8 · Icon buttons, with tooltips'] } },
     { id: 'link', name: 'A link', group: 'controls', state: built, line: 'Which control for what, 9',
@@ -193,7 +196,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['Progress'] } },
     { id: 'place-picker', name: 'A place picker', group: 'controls', ...agreed('4'), line: 'What each part may vary, a place picker' },
     { id: 'stepper', name: 'A stepper', group: 'controls', ...agreed('4'), line: 'What each part may vary' },
-    { id: 'tile', name: 'The tile', group: 'controls', ...agreed('4'), line: 'What each part may vary' },
+    { id: 'tile', name: 'The tile', group: 'controls', ...waiting('Sonora and Ventura, round 8'), line: 'What each part may vary' },
 
     // --- Menus, panels and dialogs ----------------------------------------------------------
     { id: 'panel', name: 'A panel', group: 'layers', state: built, line: 'Stillness and layout',
@@ -279,7 +282,7 @@ export const parts = [
             // --- Header row
             { id: 'head', name: 'Header row', says: 'What the row over the items holds, if there is one.', group: 'Header row', default: 'names', values: [
                 { id: 'names', name: 'Column names', how: '.hk-list-head, its first cell the pick-all' },
-                { id: 'toolbar', name: 'A toolbar', ...agreed('3') },
+                { id: 'toolbar', name: 'A toolbar', ...waiting() },
                 { id: 'none', name: 'None', how: 'no .hk-list-head; the sort, if any, by the menu over the list',
                     needs: [{ groups: ['on'], search: ['none', 'top', 'fill'] }, { picks: ['off'], search: ['none', 'top', 'fill'] }],
                     why: 'with no head row the pick-all stands in each group\'s heading line, and the search field over the list: it needs groups (or no picking) and the search not in the head row' }] },
@@ -347,7 +350,7 @@ export const parts = [
         classes: ['hk-setting-row', 'hk-setting-label'],
         options: [
             { id: 'stacked', name: 'Label above the control', says: 'The label and value stand over the control, not beside it.', group: 'The row', onoff: true, default: 'off', ...agreed('4') },
-            { id: 'group-reset', name: 'Reset for a group', says: 'One reset arrow for a group of settings that has a default of its own.', group: 'The row', onoff: true, default: 'off', ...agreed('4') },
+            { id: 'group-reset', name: 'Reset for a group', says: 'One reset arrow for a group of settings that has a default of its own.', group: 'The row', onoff: true, default: 'off', ...waiting() },
         ],
         fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button'] } },
     { id: 'presets', name: 'Presets', group: 'parts', ...agreed('4'), line: 'The parts every app has, presets',
@@ -414,6 +417,21 @@ export const valuesOf = option => option.values ?? [{ id: 'off', name: 'Off' }, 
 
 /** Whether an option, or one of its values, is in the kit now. */
 export const isBuilt = (option, value) => (value?.state ?? option.state ?? 'built') === 'built';
+
+/**
+ * When a part, an option or one of its values not built yet comes: `word` beside its name ("round
+ * 4", "waiting"), `when` ending a sentence ("round 4 builds it", "a project wants it"), `says` a
+ * sentence of its own, `tip` its tooltip.
+ */
+export function laterOf(thing, value) {
+    const t = value?.state ? value : thing;
+    if (t.state === 'waiting') {
+        const when = `a project wants it${t.wants ? ` (${t.wants})` : ''}`;
+        return { word: 'waiting', when, says: `Not built: waiting until ${when}.`, tip: `Waiting, not built: built when ${when}` };
+    }
+    const when = `round ${t.round} builds it`;
+    return { word: `round ${t.round.split(',')[0]}`, when, says: `Not built yet: ${when}.`, tip: `Agreed, not built yet: ${when}` };
+}
 
 /**
  * Each option of a part as `get(optionId)` names it, where that value is built, else its default;

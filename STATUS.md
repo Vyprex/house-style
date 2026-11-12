@@ -57,9 +57,10 @@ caught at 4 at once, the 317th caught alone in 13 s: unsteady under load), every
 minutes against 30. Dropped, not owed: the rest of step 4, 91c7c50's 7 faults.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
 --changed`; a whole fault run only at a round's end, detached, waited on by no one.
-**Exact next step:** round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left
-until a project wants them marked so (a waiting state in place of their round, the configurator
-saying it; the catalogue checks kept passing, a planted fault seen), then batch (0), the icons.
+**Round 4 begun (2026-11-12):** the six left until a project wants them wait (`waiting()` in
+`options.js`, `laterOf` the words the configurator says; held by `catalogue` and
+`configurator`, three new faults caught). **Exact next step:** batch (0), the icons (§ Next,
+round 4): every meaning listed there, each a Lucide name at the kit's Lucide version.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -380,8 +381,8 @@ against the real one). Batch (1), the library, built.
    - **Left until a project wants them (the owner's word, 2026-11-10, as the chips' count in
      round 3):** no web project shows them, so nothing to measure — chips with a count, chips
      with a swatch, the reset for a group, the busy icon button, the tile (Sonora, Ventura: round
-     8), the head row's toolbar (still marked round 3 in `options.js`, never built). They stay
-     greyed in the catalogue, waiting for their project.
+     8), the head row's toolbar (once marked round 3, never built). They stay greyed in the
+     catalogue, marked *waiting* there (2026-11-12), the tile naming its projects.
 5. **The rail and navigation:** the narrow rail, Back / Forward and a reload keeping each place's
    scroll (Manhwara's `places.ts`), the global search, the bell. The bell's list (read from
    Manhwara's `web/src/kit/shell.tsx`, not measured) needs beyond today's kit: the bell with its

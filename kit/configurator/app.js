@@ -13,7 +13,7 @@ import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
+import { groups, parts, partOf, valuesOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
@@ -99,7 +99,7 @@ new ResizeObserver(underTop).observe(top);
 // A part with options says so where the others are only built, so the few worth opening for their
 // options are found among the many.
 nav.innerHTML = groups.map(g => `<h2>${esc(g.name)}</h2><ul>${parts.filter(p => p.group === g.id).map(p => p.state !== 'built'
-    ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>round ${esc(p.round.split(',')[0])}</small></a></li>`
+    ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>${esc(laterOf(p).word)}</small></a></li>`
     : configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
     : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>`).join('');
 
@@ -125,7 +125,7 @@ function stageUrl({ part, picked }) {
 
 /** The part's state in a word beside its heading, the sentence behind it in its tooltip. */
 function stateHtml(part) {
-    const [label, tip] = part.state !== 'built' ? [`Round ${part.round.split(',')[0]}`, `Agreed, not built yet: round ${part.round} builds it`]
+    const [label, tip] = part.state !== 'built' ? [sentence(laterOf(part).word), laterOf(part).tip]
         : configurable.has(part.id) ? ['Options', 'Built, with its options beside: each one changes the stage']
         : ['Built', 'Not yet configurable: the stage shows its section of the checks\' page as it is'];
     return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
@@ -163,7 +163,7 @@ function fixOf(part, picked, c) {
  * the round that builds it.
  */
 function needsHtml(part, o, picked, live) {
-    if (!isBuilt(o)) return `<p class="kc-needs">Not built yet: round ${esc(o.round)} builds it.</p>`;
+    if (!isBuilt(o)) return `<p class="kc-needs">${esc(laterOf(o).says)}</p>`;
     return needsOf(o, picked).map(c => {
         const other = optionOf(part, c.option), to = live ? fixOf(part, picked, c) : null;
         const sets = esc(other.onoff ? `Turn ${other.name} ${to}` : `Set ${other.name} to ${valueName(other, to)}`);
@@ -183,7 +183,7 @@ function optionHtml(part, o, picked) {
     const needs = needsOf(o, picked);
     const values = valuesOf(o).map(v => {
         const cls = !isBuilt(o, v) ? 'kc-agreed' : v.id === picked[o.id] ? 'kc-default' : '';
-        const tip = !isBuilt(o, v) ? ` data-tip="Agreed, not built yet: round ${esc(v.state ? v.round : o.round)}"` : '';
+        const tip = !isBuilt(o, v) ? ` data-tip="${esc(laterOf(o, v).tip)}"` : '';
         return `<span class="kc-value ${cls}"${tip}>${esc(v.name)}</span>`;
     }).join('');
     return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
@@ -200,7 +200,7 @@ function optionHtml(part, o, picked) {
 function controlHtml(part, o, picked) {
     const id = 'opt-' + o.id, name = esc(o.name);
     const needs = needsOf(o, picked);
-    const tip = needs.length ? esc(needsTip(part, [needs])) : !isBuilt(o) ? `Agreed, not built yet: round ${esc(o.round)}` : '';
+    const tip = needs.length ? esc(needsTip(part, [needs])) : !isBuilt(o) ? esc(laterOf(o).tip) : '';
     const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
     let control;
     if (o.onoff) {
@@ -210,7 +210,7 @@ function controlHtml(part, o, picked) {
         const values = valuesOf(o);
         const items = values.map(v => {
             const sets = needsOfValue(v, picked);
-            const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="Agreed, not built yet: round ${esc(v.round)}"`
+            const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="${esc(laterOf(o, v).tip)}"`
                 : sets.length && !greyed ? ` aria-disabled="true" data-tip="${esc(needsTip(part, sets))}"` : greyed;
             return `<button data-value="${v.id}"${later}>${esc(v.name)}</button>`;
         }).join('');
@@ -248,8 +248,8 @@ function optionsHtml(part, picked) {
 
 function sideHtml(part, picked) {
     const byGroup = optionsHtml(part, picked);
-    const later = part.state === 'built' ? '' : `Written when round ${esc(part.round)} builds it.`;
-    const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: agreed, not built yet</p>';
+    const later = part.state === 'built' ? '' : `Written when ${esc(laterOf(part).when)}.`;
+    const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: not built yet</p>';
     return `<section><h2>Options</h2>${byGroup ? legend + byGroup :`<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
         <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
         <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>
@@ -274,7 +274,7 @@ function renderPart() {
            <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
            <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
-        : `<div class="kc-unbuilt">Not in the kit yet: round ${esc(part.round)} builds it.${part.options ? ' Its options beside are agreed.' : ''}</div>`;
+        : `<div class="kc-unbuilt">${esc(laterOf(part).says)}${part.options ? ' Its options beside are agreed.' : ''}</div>`;
     page.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
         <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
