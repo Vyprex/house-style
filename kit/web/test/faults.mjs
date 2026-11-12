@@ -12,8 +12,9 @@
 //   missed       every check passed
 //   did not run  the suite gave no closing summary line: it threw, or ran out of time
 //   not planted  its text is not in its file exactly once; nothing was run
-// A run ended here, at its check or out of time, is ended with its server and Chrome in one act
-// (endTree); a suite still there 10 s after is said so, and in the proof is WRONG. What was started
+// How a suite is run, ended and cleared up after is in runs.mjs, which all.mjs shares. A run ended
+// here, at its check or out of time, is ended with its server and Chrome in one act (endTree); a
+// suite still there 10 s after is said so, and in the proof is WRONG. What was started
 // detached, what was still closing, or on another system anything, would stay and take a port
 // or a file of the next run. So each suite's temporary folder is inside the scratch folder, and
 // whatever still names that folder on its command line is ended after every run.
@@ -34,14 +35,11 @@
 //   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
 // Exit status 1 unless every fault ended as it should.
 
-import { spawn, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { availableParallelism, tmpdir } from 'node:os';
-import { basename, dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { atOnceOf, cleanPass, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share } from './runs.mjs';
 
-const inTests = name => `kit/web/test/${name}.test.mjs`;
 const shared = 'kit/web/test/suite.mjs';
 
 /**
@@ -439,10 +437,6 @@ const proof = [
     { name: 'a suite that goes on after its check failed', file: shared, text: 'let failures = 0;', with: "let failures = 0; console.log('FAIL  no page errors'); await new Promise(() => {});", suite: 'list-options', check: 'no page errors', expect: 'caught', timeout: 90000, within: 30000 },
 ];
 
-const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const closing = /^(all (checks )?passed|\d+ (check\(s\) )?failed)$/;
-const seconds = ms => `${Math.round(ms / 1000)} s`;
-
 /** The files that differ from the last commit, new ones too, from the repository's top: a moved file under both its names. */
 function changedFiles(top) {
     const git = (...a) => {
@@ -477,13 +471,7 @@ function touchedBy(files, list, top) {
 }
 
 const args = process.argv.slice(2);
-const atOnceAt = args.indexOf('--at-once');
-// Half the logical cores by default: 4 on a device of 4 cores and 8 threads, where the 29 faults of
-// 2026-11-07 ended as they did one at a time, in 288 s for about 14 minutes. Beyond it, slower and
-// less sure: 6 at once 323 s and 8 at once 348 s, each with one suite thrown under the load.
-const atOnce = atOnceAt < 0 ? Math.max(1, Math.floor(availableParallelism() / 2)) : Number(args[atOnceAt + 1]);
-if (!Number.isInteger(atOnce) || atOnce < 1) { console.log('--at-once takes a whole number, 1 or more'); process.exit(1); }
-if (atOnceAt >= 0) args.splice(atOnceAt, 2);
+const atOnce = atOnceOf(args);
 const flag = name => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
 const onlyPlanted = flag('--planted'), byChange = flag('--changed'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
 
@@ -604,145 +592,6 @@ if (onlyPlanted) {
     process.exit(stale ? 1 : 0);
 }
 
-/** A scratch copy for one run at a time: its folder, the mark its processes carry, its own temp. */
-function makeCopy() {
-    const scratch = mkdtempSync(join(tmpdir(), 'house-faults-'));
-    const temp = join(scratch, 'tmp');
-    mkdirSync(temp);
-    cpSync(join(repo, 'kit'), join(scratch, 'kit'), { recursive: true });
-    cpSync(join(repo, 'checks'), join(scratch, 'checks'), { recursive: true });
-    return { scratch, mark: basename(scratch), temp };
-}
-
-/**
- * On Windows, one PowerShell kept open for the whole run, saying which processes name a mark on
- * their command line: a new one for every run took 0.7 s, this one answers in 45 ms. It reads a
- * mark a line and answers its processes' ids on one line, in the order asked, and ends with its
- * input. Its own command line names no mark.
- */
-const lister = (() => {
-    const loop = `$ErrorActionPreference = 'Stop'; while ($null -ne ($m = [Console]::In.ReadLine())) { [Console]::Out.WriteLine('ids ' + (@(Get-CimInstance Win32_Process -Filter "CommandLine LIKE '%$m%'" | ForEach-Object { $_.ProcessId }) -join ' ')) }`;
-    const asked = [];
-    let ps, gone;
-    const start = () => {
-        ps = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', loop], { stdio: ['pipe', 'pipe', 'pipe'] });
-        let heard = '', errors = '';
-        ps.stderr.on('data', d => { errors += d; });
-        ps.stdout.on('data', d => {
-            heard += d;
-            for (let at; (at = heard.indexOf('\n')) >= 0; heard = heard.slice(at + 1)) {
-                const line = heard.slice(0, at).trim();
-                if (line.startsWith('ids')) asked.shift()?.good(line.split(/\s+/).slice(1));
-            }
-        });
-        ps.on('error', e => { errors += e.message; });
-        ps.on('close', () => {
-            gone = new Error('could not list the processes: ' + (errors.trim() || 'PowerShell ended'));
-            for (const a of asked.splice(0)) a.bad(gone);
-        });
-    };
-    return {
-        ask(mark) {
-            if (!ps) start();
-            return gone ? Promise.reject(gone) : new Promise((good, bad) => { asked.push({ good, bad }); ps.stdin.write(mark + '\n'); });
-        },
-        close() { ps?.stdin.end(); },
-    };
-})();
-
-/** The processes naming the copy's folder on their command line. */
-async function running({ mark }) {
-    if (process.platform === 'win32') return lister.ask(mark);
-    return spawnSync('pgrep', ['-f', mark], { encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
-}
-
-/** Ends what a run left; returns how many it found. A process that outlives this stops the whole run. */
-async function clearUp(copy) {
-    // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
-    const left = await running(copy);
-    for (let tries = 0, now = left; now.length; tries++, now = await running(copy)) {
-        if (tries === 10) throw new Error(`still running after a run: ${now.join(', ')}`);
-        for (const pid of now) {
-            if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', pid], { stdio: 'ignore' });
-            else spawnSync('kill', ['-9', pid], { stdio: 'ignore' });
-        }
-        await new Promise(r => setTimeout(r, 300));
-    }
-    return left.length;
-}
-
-/**
- * Ends a suite with what it started, its server and its Chrome with theirs, in one act; done once
- * taskkill is. Alone nothing is left then (10 runs of 10); with 4 runs at once 6 to 26 of
- * Chrome's processes still were, in each of 6 runs, asked 45 ms after: clearUp ends those.
- * Elsewhere than Windows only the suite itself, the rest left to clearUp.
- */
-function endTree(child) {
-    if (process.platform !== 'win32') { child.kill('SIGKILL'); return Promise.resolve(); }
-    return new Promise(done => spawn('taskkill', ['/T', '/F', '/PID', String(child.pid)], { stdio: 'ignore' }).on('close', done).on('error', done));
-}
-
-/**
- * Runs a suite from the copy, as far as `limit` lets it and, given a `check`, only until that check
- * has failed: what it printed, how long it took, and what it left.
- */
-async function run(copy, suite, limit, check) {
-    const { scratch, temp } = copy;
-    const started = Date.now();
-    const child = spawn(process.execPath, [join(scratch, inTests(suite))], { cwd: scratch, stdio: ['ignore', 'pipe', 'pipe'],
-        env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp } });
-    let out = '', timedOut = false, ending, closed = false, stuck = false, giveUp;
-    const ended = new Promise(r => { giveUp = r; child.on('close', () => { closed = true; r(); }); });
-    // A suite still there 10 s after it was ended is waited for no longer: clearUp ends it, as all that names the copy.
-    const end = () => endTree(child).then(() => setTimeout(() => { if (!closed) { stuck = true; giveUp(); } }, 10000));
-    const hear = d => {
-        out += d;
-        if (check !== undefined && !ending && out.split(/\r?\n/).some(l => l.startsWith('FAIL  ' + check))) { clearTimeout(timer); ending = end(); }
-    };
-    child.stdout.on('data', hear);
-    child.stderr.on('data', hear);
-    const timer = setTimeout(() => { timedOut = true; ending ??= end(); }, limit);
-    await ended;
-    clearTimeout(timer);
-    await ending;
-    const lines = out.split(/\r?\n/).filter(l => l.trim());
-    const finished = !timedOut && closing.test(lines.at(-1) ?? '');
-    const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
-    const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
-    return { finished, failed, passed, lines, timedOut, stuck, took: Date.now() - started, left: await clearUp(copy) };
-}
-
-/** What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and content, and this Node. */
-function contentKey(scratch) {
-    const hash = createHash('sha256').update(process.version);
-    for (const top of ['kit', 'checks']) {
-        for (const e of readdirSync(join(scratch, top), { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name)).sort()) {
-            hash.update(`\0${relative(scratch, e)}\0`).update(readFileSync(e));
-        }
-    }
-    return hash.digest('hex').slice(0, 32);
-}
-
-/**
- * A suite's clean pass in this copy. One that passed is kept in `store` under the content of kit/
- * and checks/, and over the same files it is not run again (`again` runs it): what passed and how
- * long it took are read from there. A pass that failed is never kept. The store is outside the
- * repository, on this device alone, and a pass kept over a month is dropped.
- */
-async function cleanPass(copy, suite, store, again = false) {
-    const file = join(store, contentKey(copy.scratch) + '.json');
-    const read = () => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } };
-    const kept = again ? undefined : read()[suite];
-    if (kept) return { ...kept, finished: true, failed: [], kept: true };
-    const r = await run(copy, suite, 600000);
-    if (r.finished && !r.failed.length) {
-        mkdirSync(store, { recursive: true });
-        for (const old of readdirSync(store)) if (Date.now() - statSync(join(store, old)).mtimeMs > 30 * 24 * 3600 * 1000) rmSync(join(store, old), { force: true });
-        writeFileSync(file, JSON.stringify({ ...read(), [suite]: { took: r.took, passed: r.passed, on: new Date().toLocaleString('sv-SE').slice(0, 16) } }));
-    }
-    return r;
-}
-
 /** Plants the fault, runs its suite until its check has failed, puts the file back. */
 async function plant(copy, f, limit) {
     const path = join(copy.scratch, f.file);
@@ -762,19 +611,13 @@ async function plant(copy, f, limit) {
     }
 }
 
-/** Gives each copy the next of `jobs` until none are left; `job(copy, item)` runs alone in its copy. */
-async function share(copies, jobs, job) {
-    let next = 0;
-    await Promise.all(copies.map(async copy => { while (next < jobs.length) await job(copy, jobs[next++]); }));
-}
-
 let bad = 0;
 const copies = [];
 const began = Date.now();
 try {
     for (let i = 0; i < Math.max(1, Math.min(atOnce, chosen.length)); i++) copies.push(makeCopy());
     // The proof keeps its passes in its own scratch folder: it neither reads nor leaves one of a real run.
-    const store = proving ? join(copies[0].scratch, 'kept') : join(tmpdir(), 'house-clean-passes');
+    const store = proving ? join(copies[0].scratch, 'kept') : keptPasses();
 
     // The clean passes, as many at once as the faults will be. Anything found here is no fault's doing,
     // and every ending after it would mean nothing.
@@ -819,11 +662,6 @@ try {
 } catch (e) {
     if (e.message !== 'not clean') { console.log(String(e.stack ?? e)); bad++; }
 } finally {
-    for (const copy of copies) {
-        await clearUp(copy).catch(e => console.log(e.message));
-        try { rmSync(copy.scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
-        catch { console.log(`could not delete ${copy.scratch}; delete it by hand`); }
-    }
-    lister.close();
+    await discard(copies);
 }
 process.exit(bad ? 1 : 0);
