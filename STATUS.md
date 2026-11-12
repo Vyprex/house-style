@@ -55,14 +55,12 @@ no fault goes. Steps 1 (b5e3e22), 2 and 3 (7334960) done. **Owed, on the owner's
 **Step 4, half done (2026-11-12).** Built (1ba8cdd, *To run* in § Next): `all.mjs`, every suite
 in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; and
 `tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
-(that it outlives its session is not yet seen). **The proof's first run failed, by the tools,
-not a suite** (the commit after 1ba8cdd): `all.mjs --times 20 --at-once 4` ended after 9 passing
-runs; `clearUp` gives an ended process 3 s to go and threw, and the tool then discarded its
-copies under the three runs still going. `faults.mjs` is built the same.
+(that it outlives its session is not yet seen). The proof's first run was stopped by the tools
+(8080901); (a) fixed (its commit): `clearUp` waits 60 s, measured by `tools/clear-times.mjs`
+(up to 25.7 s at 4 at once, a taskkill a process: one taskkill for all may be faster, not
+measured), `share` waits for the runs in flight after a throw; proofs and faults for both.
 **Exact next step:**
-4. (a) In `runs.mjs`: `clearUp` waits as long as an ended process takes to go at 4 at once
-   (measured first); `share` gives out no job once one threw and waits for the runs in flight
-   before `discard`; a proof and a planted fault for each. (b) The proof: `all.mjs --times 20
+4. (b) The proof: `all.mjs --times 20
    --at-once 4`, then `--at-once 1` (about 50 minutes), `--times 3` at 2, 3 and 4 at once timed
    (1.8 of 7.8 GB was free). (c) `node tools/faults-detached.mjs`, a session's last act.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).

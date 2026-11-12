@@ -34,6 +34,16 @@ export function atOnceOf(args) {
     return n;
 }
 
+/**
+ * How long what a run left took to go, at the slowest, as clearUp ends it, with every suite run 8
+ * times at 4 at once (`node tools/clear-times.mjs --times 8 --at-once 4`): 43 of 72 runs left
+ * something, gone in 1.1 to 25.7 s, the middle 5.4 s, nine in ten within 15 s. The time includes
+ * the taskkills, one a process. 3 s, the limit before, stopped a whole run after nine runs.
+ */
+export const slowestGone = 25700;
+/** How long clearUp waits for what a run left to go before it stops the whole run: past twice the slowest measured. */
+export const clearLimit = 60000;
+
 /** A scratch copy for one run at a time: its folder, the mark its processes carry, its own temp. */
 export function makeCopy() {
     const scratch = mkdtempSync(join(tmpdir(), 'house-faults-'));
@@ -86,19 +96,23 @@ async function running({ mark }) {
     return spawnSync('pgrep', ['-f', mark], { encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
 }
 
-/** Ends what a run left; returns how many it found. A process that outlives this stops the whole run. */
-export async function clearUp(copy) {
+/**
+ * Ends what a run left: how many it found and how long they took to go. One still listed `limit` ms
+ * after the first was found stops the whole run.
+ */
+export async function clearUp(copy, limit = clearLimit) {
     // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
+    const began = Date.now();
     const left = await running(copy);
-    for (let tries = 0, now = left; now.length; tries++, now = await running(copy)) {
-        if (tries === 10) throw new Error(`still running after a run: ${now.join(', ')}`);
+    for (let now = left; now.length; now = await running(copy)) {
+        if (Date.now() - began > limit) throw new Error(`still running ${seconds(Date.now() - began)} after a run: ${now.join(', ')}`);
         for (const pid of now) {
             if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', pid], { stdio: 'ignore' });
             else spawnSync('kill', ['-9', pid], { stdio: 'ignore' });
         }
         await new Promise(r => setTimeout(r, 300));
     }
-    return left.length;
+    return { found: left.length, took: left.length ? Date.now() - began : 0 };
 }
 
 /**
@@ -116,7 +130,7 @@ function endTree(child) {
  * Runs a suite from the copy, as far as `limit` lets it and, given a `check`, only until that check
  * has failed: what it printed, how long it took, and what it left.
  */
-export async function run(copy, suite, limit, check) {
+export async function run(copy, suite, limit, check, clearing = clearLimit) {
     const { scratch, temp } = copy;
     const started = Date.now();
     const child = spawn(process.execPath, [join(scratch, inTests(suite))], { cwd: scratch, stdio: ['ignore', 'pipe', 'pipe'],
@@ -139,7 +153,8 @@ export async function run(copy, suite, limit, check) {
     const finished = !timedOut && closing.test(lines.at(-1) ?? '');
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
     const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
-    return { finished, failed, passed, lines, timedOut, stuck, took: Date.now() - started, left: await clearUp(copy) };
+    const took = Date.now() - started, cleared = await clearUp(copy, clearing);
+    return { finished, failed, passed, lines, timedOut, stuck, took, left: cleared.found, cleared: cleared.took };
 }
 
 /** What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and content, and this Node. */
@@ -173,10 +188,17 @@ export async function cleanPass(copy, suite, store, again = false) {
     return r;
 }
 
-/** Gives each copy the next of `jobs` until none are left; `job(copy, item)` runs alone in its copy. */
+/**
+ * Gives each copy the next of `jobs` until none are left; `job(copy, item)` runs alone in its copy.
+ * Once a job has thrown no other is given out, and the jobs still going are waited for before the
+ * first throw is passed on: the tool's way out (discard) never clears up under a run in flight.
+ */
 export async function share(copies, jobs, job) {
-    let next = 0;
-    await Promise.all(copies.map(async copy => { while (next < jobs.length) await job(copy, jobs[next++]); }));
+    let next = 0, threw;
+    await Promise.all(copies.map(async copy => {
+        try { while (!threw && next < jobs.length) await job(copy, jobs[next++]); } catch (e) { threw ??= { e }; }
+    }));
+    if (threw) throw threw.e;
 }
 
 /** A tool's last act, whatever went before: what the copies left is ended, and they are deleted. */

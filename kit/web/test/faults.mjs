@@ -35,10 +35,10 @@
 //   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
 // Exit status 1 unless every fault ended as it should.
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { atOnceOf, cleanPass, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share } from './runs.mjs';
+import { atOnceOf, cleanPass, clearUp, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -498,6 +498,33 @@ const toolProof = [
             const first = await cleanPass(copy, 'catalogue', store), second = await cleanPass(copy, 'catalogue', store);
             return !first.failed.length ? 'the planted pass did not fail' : second.kept ? 'a failed pass was kept' : '';
         } finally { writeFileSync(path, was); }
+    } },
+    { name: 'a job that throws ends the sharing, after the jobs going', async run() {
+        // Two at once: job 0 throws at 50 ms while job 1 runs on to 400 ms; jobs 2 to 5 are never given out.
+        const started = [], ended = [];
+        let caught;
+        await share([{}, {}], [0, 1, 2, 3, 4, 5], async (_, j) => {
+            started.push(j);
+            await new Promise(r => setTimeout(r, j === 0 ? 50 : 400));
+            if (j === 0) throw new Error('planted');
+            ended.push(j);
+        }).catch(e => { caught = e; });
+        return caught?.message !== 'planted' ? `the throw was not passed on${caught ? `, but: ${caught.message}` : ''}`
+            : !ended.includes(1) ? 'passed on before the job going had ended'
+            : started.length > 2 ? `jobs given out after the throw: ${started.slice(2).join(', ')}` : '';
+    } },
+    { name: 'what a run left is waited for as long as the slowest measured', async run(copy) {
+        // A process naming no mark starts one that names the copy's, again every 200 ms for as long as the
+        // slowest measured took to go: to clearUp, one process still there all that time.
+        const keep = `const { spawn } = require('node:child_process'); const until = Date.now() + ${slowestGone};
+            const one = () => { spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', process.env.MARK], { stdio: 'ignore' }); };
+            one(); console.log('started'); const t = setInterval(() => { if (Date.now() > until) clearInterval(t); else one(); }, 200);`;
+        const keeper = spawn(process.execPath, ['-e', keep], { env: { ...process.env, MARK: copy.mark }, stdio: ['ignore', 'pipe', 'ignore'] });
+        await new Promise(r => keeper.stdout.once('data', r));
+        try {
+            const { found, took } = await clearUp(copy);
+            return !found ? 'found nothing' : took < slowestGone / 2 ? `gone in ${took} ms, before the keeper stopped` : '';
+        } catch (e) { return e.message; } finally { keeper.kill(); }
     } },
     { name: "a change's faults", async run(copy) {
         const of = (...files) => [files, touchedBy(files, faults, copy.scratch)];

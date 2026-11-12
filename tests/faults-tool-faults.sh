@@ -28,10 +28,16 @@ other='a clean pass over other files is run again'
 failed='a clean pass that fails is not kept'
 bears="a change's faults"
 git="a change's files, as git says"
+throws='a job that throws ends the sharing, after the jobs going'
+slow='what a run left is waited for as long as the slowest measured'
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
 fault "a suite not ended at all"             "$goes"   "$runs" 'function endTree(child) {' 'function endTree(child) { return Promise.resolve();'
+# The runs shared out, and what they left cleared up.
+fault "jobs given out after a throw"         "$throws" "$runs" 'while (!threw && next < jobs.length)' 'while (next < jobs.length)'
+fault "a throw passed on under the jobs going" "$throws" "$runs" 'catch (e) { threw ??= { e }; }' 'catch (e) { threw ??= { e }; throw e; }'
+fault "what a run left given 3 s to go"      "$slow"   "$runs" 'export const clearLimit = ' 'export const clearLimit = 3000; const was = '
 # The clean passes kept.
 fault "no pass kept"                         "$kept"   "$runs" 'again ? undefined : read()[suite]' 'undefined'
 fault "a kept pass read under other content" "$other"  "$runs" '.update(readFileSync(e));' ';'
