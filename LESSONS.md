@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A long run is started where the session's own tools cannot stop it.** Claude
+  Code ends the background commands it started when the system's memory runs low, and a run of
+  every suite was ended so, with no result. Started instead by a command that returns at once
+  (PowerShell's `Start-Process`, output to a file) and watched from the file, the same runs went
+  for 26, 42 and 13 minutes at the same free memory and none was stopped. So a run longer than a
+  few minutes is started apart from the session and read from its file, as
+  `tools/faults-detached.mjs` already does for a fault run.
+
 - **2026-11-12 — A tool's way out on an error is tried with its other work in flight.** The fault
   tool's proofs each ran one thing going wrong at a time. The first long run at 4 at once met an
   ended process that took more than the 3 s it was given, which stops the run by design; the

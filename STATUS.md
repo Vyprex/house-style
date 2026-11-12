@@ -57,11 +57,13 @@ in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; an
 `tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
 (not yet seen to outlive its session). (a) done (660d3c3): `clearUp` waits 60 s, as measured by
 `tools/clear-times.mjs` (one taskkill for all may be faster, not measured), `share` waits for
-runs in flight after a throw. (b) was stopped by Claude Code, memory low (2.3 of 7.8 GB free),
-before a run ended: no result, nothing left running; restarted only on the owner's word.
+runs in flight after a throw. (b) done (2026-11-12, 2.5 of 7.8 GB free, each run started outside
+Claude Code, `LESSONS.md`): every suite passed every time, 180 of 180 at 4 at once (1563 s) and
+at 1 (2497 s; a suite alone about twice as fast, the configurator's middle 38 s against 90 s);
+`--times 3`, 27 runs, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed, for the owner:** on the
+newer device `all.mjs` at 2 at once, as fast as 4 on half the memory; each figure is one run.
 **Exact next step:**
-4. (b) `all.mjs --times 20 --at-once 4`, then `--at-once 1` (about 50 minutes), `--times 3` at
-   2, 3 and 4 at once timed. (c) `node tools/faults-detached.mjs`, a session's last act.
+4. (c) `node tools/faults-detached.mjs`, a session's last act.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
 6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
    project wants them marked so (a waiting state in place of their round, the configurator
@@ -70,9 +72,7 @@ before a run ended: no result, nothing left running; restarted only on the owner
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
-**Waiting on the owner:** how step 4(b) is run again, given the memory: recommended, the owner
-closes what is open beside it and it runs as before; if stopped again, Claude Code started with
-`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`. Whether to make a Context7 account, the older
+**Waiting on the owner:** whether to make a Context7 account, the older
 device's figures to help;
 until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
