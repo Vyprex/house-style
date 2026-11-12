@@ -61,7 +61,7 @@ outside Claude Code, `LESSONS.md`): every suite passed every time, 180 of 180 at
 (1563 s) and at 1 (2497 s); `--times 3`, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed:** on the
 newer device `all.mjs` at 2 at once, as fast as 4 on half the memory; each figure is one run.
 **Exact next step:**
-4. (c) `node tools/faults-detached.mjs` started 2026-11-12 ~16:55 at 4 at once, the session's
+4. (c) `node tools/faults-detached.mjs` started 2026-11-12 17:11 at 4 at once, the session's
    last act (5934 s last time; windows fixed). Read `faults-run.txt`: the count last, or none if the
    run did not outlive the session; record both answers here and in § Next, then delete it.
 5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
