@@ -62,7 +62,11 @@ needs it*; what the rounds held, § Next, *What waits for a project*. Steps 1(a)
 request rule, `check-shared.sh` comparing kit copies, `INTERFACE.md` at H2 (every project now
 *H0 of H2*), and a change carried only into the project that asked, § Next shortened, the
 catalogue saying *agreed* without rounds.
-**Exact next step:** step 1(e) — tag H2, push it with the tag, the whole fault run detached.
+Step 1(e) done too: **H2 tagged at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
+**Exact next step:** the whole fault run at H2 was started detached on the newer device
+(2026-11-12, `faults.mjs` at 4 at once, about 45 minutes): the next session there reads
+`faults-run.txt` (its last line the count; none, the run was cut short), writes what it found
+into § Now or `LESSONS.md` and deletes the file. Then step 2, in Manhwara's own session.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -96,7 +100,7 @@ below). Why: `LESSONS.md`, 2026-11-12.
       `reviews/search-2026-11-07/`); the catalogue's *agreed* without a round, `kit.html`'s
       Android form *built with the first Android screen a project needs*. Rule 14's *until the
       kit exists* stays for the next collection (a template change is carried everywhere).
-   e. Tag H2, push it with the tag; the whole fault run detached (`tools/faults-detached.mjs`).
+   e. *Done:* H2 tagged at 9e7f17a and pushed; the whole fault run started detached.
 2. **In Manhwara, its own session:** the kit at H2 copied into `house-kit` (`kit/copy-kit.sh`),
    its build and checks run, the branch merged into `main` (it merged clean on 2026-11-12: 32
    commits, `main` 7 ahead with house-rule carries only), the manifest line at H2. Its Round 2
