@@ -5,16 +5,35 @@
 // where it belongs and deletes the file.
 //   node tools/faults-detached.mjs [what faults.mjs takes: names, --changed, --fresh, --at-once <n>]
 // It will not start over a faults-run.txt that is still there.
+//
+// On Windows the run is given a hidden console of its own (Start-Process -WindowStyle Hidden, through
+// cmd for the one file), which everything it starts shares. Started detached by Node instead, it had
+// no console at all, and every node, git, taskkill and powershell it started opened a window of its
+// own (2026-11-12), any of which, closed, would have ended a run.
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(repo, 'faults-run.txt');
+const faults = join(repo, 'kit', 'web', 'test', 'faults.mjs');
+const args = process.argv.slice(2);
 if (existsSync(out)) { console.log('faults-run.txt is there: read it and delete it, or a run is still writing it'); process.exit(1); }
-const to = openSync(out, 'w');
-const run = spawn(process.execPath, [join(repo, 'kit', 'web', 'test', 'faults.mjs'), ...process.argv.slice(2)], { cwd: repo, detached: true, windowsHide: true, stdio: ['ignore', to, to] });
-run.unref();
-console.log(`started as process ${run.pid}; its lines go to faults-run.txt`);
+
+if (process.platform === 'win32') {
+    if (args.some(a => /["%^&|<>]/.test(a))) { console.log('an argument holds a character cmd would read: " % ^ & | < >'); process.exit(1); }
+    const line = `/d /s /c ""${process.execPath}" "${faults}" ${args.map(a => `"${a}"`).join(' ')} > "${out}" 2>&1"`;
+    const r = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
+        'Start-Process -FilePath $env:ComSpec -ArgumentList $env:HK_LINE -WorkingDirectory $env:HK_REPO -WindowStyle Hidden -PassThru | ForEach-Object Id'],
+        { env: { ...process.env, HK_LINE: line, HK_REPO: repo }, encoding: 'utf8', windowsHide: true });
+    const pid = r.stdout.trim();
+    if (r.status !== 0 || !/^\d+$/.test(pid)) { console.log(`not started: ${(r.stderr || r.stdout || String(r.error)).trim()}`); process.exit(1); }
+    console.log(`started as process ${pid} (cmd, the run under it); its lines go to faults-run.txt`);
+} else {
+    const to = openSync(out, 'w');
+    const run = spawn(process.execPath, [faults, ...args], { cwd: repo, detached: true, stdio: ['ignore', to, to] });
+    run.unref();
+    console.log(`started as process ${run.pid}; its lines go to faults-run.txt`);
+}
