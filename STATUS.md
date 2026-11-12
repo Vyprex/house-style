@@ -49,25 +49,17 @@ until it's alright enough and then continue"*): no more time unless a light them
 configurator's *Turned off* line, two lines of words, is beyond `checks/align.mjs` (it judges
 one-line things): not audited.
 
-**Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
-no fault goes. Steps 1 (b5e3e22), 2 and 3 (7334960) done. **Owed, on the owner's word only**
-(memory): the 7 faults 91c7c50 names; `suite-faults.sh list-options --at-once 2`.
-**Step 4, half done (2026-11-12).** Built (1ba8cdd, *To run* in § Next): `all.mjs`, every suite
-in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; and
-`tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
-(not yet seen to outlive its session). (a) done (660d3c3; one taskkill for all may be faster, not
-measured). (b) done (2.5 GB free, 3.3 as the owner closed programs, times unchanged; started
-outside Claude Code, `LESSONS.md`): every suite passed every time, 180 of 180 at 4 at once
-(1563 s) and at 1 (2497 s); `--times 3`, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed:** on the
-newer device `all.mjs` at 2 at once, as fast as 4 on half the memory; each figure is one run.
-**Exact next step:**
-4. (c) `node tools/faults-detached.mjs` started 2026-11-12 17:11 at 4 at once, the session's
-   last act (5934 s last time; windows fixed). Read `faults-run.txt`: the count last, or none if the
-   run did not outlive the session; record both answers here and in § Next, then delete it.
-5. `tests/context-faults.sh` runs the context section alone (30 minutes now: all of `tooling.sh`).
-6. Then round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left until a
-   project wants them marked so (a waiting state in place of their round, the configurator
-   saying it; the catalogue checks kept passing, a planted fault seen), then batch (0), the icons.
+**The speed plan: stopped, on the owner's word (2026-11-12, *"go with that"*)**, after a day
+and a half with no kit work (`LESSONS.md`). Its gain: every fault 5934 → 2646 s (316 of 317
+caught at 4 at once, the 317th caught alone in 13 s: unsteady under load), every suite 83 s
+(`all.mjs`), a change's faults by `--changed`. `faults-detached.mjs`'s run outlived `/clear`
+(not shown: Claude Code closing). `tests/context-faults.sh` runs `tests/context.sh` alone, 4
+minutes against 30. Dropped, not owed: the rest of step 4, 91c7c50's 7 faults.
+**Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
+--changed`; a whole fault run only at a round's end, detached, waited on by no one.
+**Exact next step:** round 4, agreed 2026-11-10 (§ Next): in `options.js`, the six options left
+until a project wants them marked so (a waiting state in place of their round, the configurator
+saying it; the catalogue checks kept passing, a planted fault seen), then batch (0), the icons.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

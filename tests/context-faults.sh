@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Plants each fault in a copy of the context hook and runs tests/tooling.sh on it
-# (CONTEXT_HOOK), to see that its context checks catch every one: a fault no check fails on is
+# Plants each fault in a copy of the context hook and runs its checks, tests/context.sh, on it
+# (CONTEXT_HOOK), to see that they catch every one: a fault no check fails on is
 # printed as MISSED. Stops at a plant that does not apply, so a fault is never counted caught
 # on an unchanged copy.
 # Usage: bash tests/context-faults.sh. Exit status 1 when any fault is missed.
@@ -16,10 +16,10 @@ plant() {   # plant <name> <sed expression>
   local copy="$tmp/$1.mjs"
   sed "$2" "$hook" > "$copy"
   if cmp -s "$hook" "$copy"; then echo "plant did not apply: $1" >&2; exit 2; fi
-  # The run's output kept first: tooling.sh exits 1 on the fault, which in a pipe under pipefail
+  # The run's output kept first: context.sh exits 1 on the fault, which in a pipe under pipefail
   # would read as nothing caught.
   local out
-  out="$(CONTEXT_HOOK="$copy" bash "$here/tests/tooling.sh" 2>&1 || true)"
+  out="$(CONTEXT_HOOK="$copy" bash "$here/tests/context.sh" 2>&1 || true)"
   if printf '%s\n' "$out" | grep -q '^FAIL  context:'; then
     echo "caught  $1"
   else

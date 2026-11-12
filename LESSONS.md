@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — Work on the tools is weighed against the work they serve, at every step.** A plan
+  to speed up the kit's checks ran a day and a half with no change to the kit: each step had its
+  proof, the proofs had faults planted in them, and those took runs measured for memory and time.
+  Each step was sound on its own; the owner had to ask what the work was for. Its gain, measured
+  at the end: every fault from 99 to 44 minutes, every suite from 7.5 minutes to 83 s, no session
+  idle on a run, against 42 hours of which checks and faults were 15. So a plan for the tools
+  says how many hours of the real work it saves and what it costs, a session checks both at each
+  step and stops where the next step costs more than it saves, and a check of a tool is held to
+  the risk that tool carries, not to the standard of the product.
+
 - **2026-11-12 — A long run is started where the session's own tools cannot stop it.** Claude
   Code ends the background commands it started when the system's memory runs low, and a run of
   every suite was ended so, with no result. Started instead by a command that returns at once
