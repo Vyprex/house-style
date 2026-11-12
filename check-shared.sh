@@ -10,7 +10,10 @@
 #     templates/githooks/, each committed with mode 100755, and core.hooksPath set to
 #     .githooks in that clone. A project's .githooks/accepted is its own and not compared;
 #   - .claude/settings.json, .claude/hooks/session-start.sh and .claude/hooks/context.mjs
-#     against templates/claude/.
+#     against templates/claude/;
+#   - from H2 on, for a project whose manifest has a "**House interface:** up to H<n>" line,
+#     its copy of the house kit, found by the stamp kit/copy-kit.sh committed beside it, against
+#     kit/web/ at the tag H<n> without its tests.
 #
 # Beside that it names, for a project whose manifest has a "**House interface:** up to H<n>"
 # line, how far it is against the last change in interface/INTERFACE.md, and how many requests
@@ -46,6 +49,51 @@ shared() {
 add() {
   problems="${problems:+$problems
 }$1"
+}
+
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+
+# kit_at <n> — the folder holding the web kit at the tag H<n>, without its tests, as
+# kit/copy-kit.sh copies it; fails when house-style has no such tag.
+kit_at() {
+  local at="$scratch/H$1"
+  if [ ! -d "$at" ]; then
+    git -C "$here" rev-parse -q --verify "refs/tags/H$1" > /dev/null || return 1
+    mkdir -p "$at"
+    git -C "$here" archive "H$1" kit/web | tar -x -C "$at" || return 1
+    rm -rf "$at/kit/web/test"
+  fi
+  echo "$at/kit/web"
+}
+
+# kit_copies <dir> <n> — every kit copy the project has committed (a stamp <folder>.from naming
+# a house-style commit, which kit/copy-kit.sh writes beside it) against the kit at H<n>, line
+# endings aside: the files that differ, are missing or are added are named.
+kit_copies() {
+  local dir="$1" have="$2" kit stamp copy f off found=""
+  if ! kit="$(kit_at "$have")"; then
+    add "house-style has no tag H$have to compare the kit copy with (git fetch --tags there)"
+    return
+  fi
+  while IFS= read -r stamp; do
+    [ -f "$dir/$stamp" ] && tr -d '\r' < "$dir/$stamp" | head -n 1 | grep -qE '^house-style [0-9a-f]{40}$' || continue
+    found=1
+    copy="${stamp%.from}"
+    if [ ! -d "$dir/$copy" ]; then
+      add "$stamp names a kit copy that is not there"
+      continue
+    fi
+    off=""
+    while IFS= read -r f; do
+      if [ ! -f "$kit/$f" ] || [ ! -f "$dir/$copy/$f" ] ||
+         ! cmp -s <(tr -d '\r' < "$kit/$f") <(tr -d '\r' < "$dir/$copy/$f"); then
+        off="${off:+$off, }$f"
+      fi
+    done < <({ (cd "$kit" && find . -type f); (cd "$dir/$copy" && find . -type f); } | sed 's|^\./||' | sort -u)
+    [ -n "$off" ] && add "$copy differs from the house kit at H$have: $off"
+  done < <(git -C "$dir" ls-files -- '*.from')
+  [ -z "$found" ] && add "no copy of the house kit, at H$have (bash kit/copy-kit.sh in house-style)"
 }
 
 status=0
@@ -91,6 +139,10 @@ for dir in "$projects"/*/; do
   fi
   note=""
   have="$(tr -d '\r' 2> /dev/null < "$dir/PROJECT_MANIFEST.md" | sed -n 's/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p' | head -n 1)"
+  # H1 was the interface in words only; the kit is copied from H2 on.
+  if [ -n "$have" ] && [ "$have" -ge 2 ] && [ -e "$dir/.git" ]; then
+    kit_copies "$dir" "$have"
+  fi
   if [ -n "$have" ] && [ -n "$latest" ]; then
     if [ "$have" -lt "$latest" ]; then
       note=" (house interface: H$have of H$latest, behind"

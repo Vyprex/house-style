@@ -17,7 +17,9 @@
 #   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
 #     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook missing, changed,
 #     untracked or committed without the executable bit, the settings or the start-of-session
-#     check missing, changed or never committed, and the entries for the house rules counted;
+#     check missing, changed or never committed, the entries for the house rules counted, and
+#     a kit copy edited, with a file gone or added, missing, later than its tag, or at a number
+#     with no tag, against a house-style of its own;
 #   - the house checks align.mjs and tokens.mjs on their planted pages.
 #
 # Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
@@ -357,16 +359,12 @@ printf '%s\n' '# One' '' '## Next' '' '- **For the house rules:** a correction.'
 
 project "$all/behind"
 printf '%s\n' '# Behind' '' '**House interface:** up to H0' > "$all/behind/PROJECT_MANIFEST.md"
-latest="$(sed -n 's/^- \*\*H\([0-9][0-9]*\)\*\*.*/\1/p' "$here/interface/INTERFACE.md" | tail -n 1)"
 printf '%s\n' '# Behind' '' '## Next' '' '- **For the house interface:** a picker of folders.' \
   '- **For the house interface:** a date field.' > "$all/behind/STATUS.md"
-project "$all/current"
-printf '%s\n' '# Current' '' "**House interface:** up to H$latest" > "$all/current/PROJECT_MANIFEST.md"
 
 out="$(bash "$here/check-shared.sh" "$all")"; code=$?
 expect "check-shared: a project behind the house interface is named, and in sync" '^behind: in sync \(house interface: H0 of H[0-9]+, behind'
 expect "check-shared: open requests for the house interface are counted" '^behind: .*; 2 open request\(s\) for KIT\.md\)'
-expect "check-shared: a project at the last house change is current"  '^current: in sync \(house interface: H[0-9]+, current\)'
 expect "check-shared: a project with no house interface line has no note" '^good: in sync$'
 expect "check-shared: a project with graduated rows is in sync"   '^good: in sync'
 expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
@@ -397,6 +395,60 @@ project "$clean/good"
 git -C "$clean/good" worktree add -q "$clean/wt" 2> /dev/null
 out="$(bash "$here/check-shared.sh" "$clean")"; code=$?
 [ "$code" = 0 ] && pass "check-shared: exit 0 when all are in sync" || fail "check-shared: exit 0 when all are in sync (got $code)"
+
+# The kit copies, against a house-style of the tests' own: H2 tagged on a kit with a test of its
+# own, then a later kit. Each copy made by kit/copy-kit.sh, as a project's would be.
+house="$tmp/house"
+mkdir -p "$house/interface" "$house/kit/web/test"
+git init -q -b main "$house"
+git -C "$house" config user.name test
+git -C "$house" config user.email test@example.invalid
+git -C "$house" config core.autocrlf false
+cp "$here/check-shared.sh" "$house/"
+cp "$here/kit/copy-kit.sh" "$house/kit/"
+cp -r "$here/templates" "$house/templates"
+printf '%s\n' '# The house interface' '' '## Changes' '' '- **H1** — words.' '- **H2** — the web kit.' > "$house/interface/INTERFACE.md"
+printf '%s\n' ':root { --space-4: 16px; }' > "$house/kit/web/kit.css"
+printf '%s\n' 'export const order = [];' > "$house/kit/web/order.js"
+printf '%s\n' '// the kit test' > "$house/kit/web/test/kit.test.mjs"
+housecommit() { git -C "$house" add -A && git -C "$house" -c core.hooksPath=/dev/null commit -q -m "$1" -m "Made by tests/tooling.sh." > /dev/null; }
+housecommit "The kit at H2"
+git -C "$house" tag H2
+
+kits="$tmp/kits"
+kitproject() {   # kitproject <name> <manifest number> [copy] — with the kit at the house's HEAD copied in
+  project "$kits/$1"
+  printf '%s\n' "# $1" '' "**House interface:** up to H$2" > "$kits/$1/PROJECT_MANIFEST.md"
+  [ "$3" = copy ] && bash "$house/kit/copy-kit.sh" "$kits/$1/web/house-kit" > /dev/null
+  git -C "$kits/$1" add -A
+  git -C "$kits/$1" -c core.hooksPath=/dev/null commit -q -m "Kit: the house kit" -m "Made by tests/tooling.sh." > /dev/null
+}
+kitproject kitgood 2 copy
+kitproject kitcrlf 2 copy
+for f in "$kits/kitcrlf/web/house-kit/"*; do sed 's/$/\r/' "$f" > "$f.crlf" && mv "$f.crlf" "$f"; done
+kitproject kitedited 2 copy
+printf '%s\n' ':root { --space-4: 15px; }' > "$kits/kitedited/web/house-kit/kit.css"
+kitproject kitmissing 2 copy
+rm "$kits/kitmissing/web/house-kit/order.js"
+kitproject kitextra 2 copy
+printf '%s\n' '.mine {}' > "$kits/kitextra/web/house-kit/mine.css"
+kitproject kitnone 2
+kitproject kitold 1
+kitproject kitnotag 3
+printf '%s\n' ':root { --space-4: 18px; }' > "$house/kit/web/kit.css"
+housecommit "A later kit"
+kitproject kitlater 2 copy
+
+out="$(bash "$house/check-shared.sh" "$kits")"; code=$?
+expect "check-shared: a copy of the kit at its tag, without the kit's tests, is current" '^kitgood: in sync \(house interface: H2, current\)$'
+expect "check-shared: ... in CRLF too"                             '^kitcrlf: in sync \(house interface: H2, current\)$'
+within "check-shared: a kit copy edited in a project differs" kitedited 'web/house-kit differs from the house kit at H2: kit\.css$'
+within "check-shared: a kit copy with a file gone differs" kitmissing 'web/house-kit differs from the house kit at H2: order\.js$'
+within "check-shared: a kit copy with a file added differs" kitextra 'web/house-kit differs from the house kit at H2: mine\.css$'
+within "check-shared: a project at H2 with no kit copy differs" kitnone 'no copy of the house kit'
+within "check-shared: a kit copy later than its tag differs" kitlater 'web/house-kit differs from the house kit at H2: kit\.css$'
+within "check-shared: a number house-style has no tag for differs" kitnotag 'house-style has no tag H3'
+expect "check-shared: before H2 no kit copy is asked for"          '^kitold: in sync \(house interface: H1 of H2, behind\)$'
 
 # --- The house checks --------------------------------------------------------------------
 # checks/align.mjs on tests/align-faults.html, in headless Chrome: its four planted faults are

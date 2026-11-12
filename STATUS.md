@@ -62,9 +62,9 @@ web kit as built; Manhwara merged onto it and back at its own Round 2; from then
 built when a project's screen needs it, designed for every project, and asked for by the request
 rule. Rounds 4–9 in § Next are superseded (why: `LESSONS.md`, 2026-11-12); round 4's `waiting()`
 marks stay. The plan, its steps and the rule's draft: § Next, *Built when a project needs it*.
-Step 1(a), the request rule, is in `INTERFACE.md` *How it changes* 1 and 2. **Exact next step:**
-step 1(b) — `check-shared.sh` compares each project's kit copy with the kit at its tag, the check
-seen to fail in `tests/tooling.sh`.
+Steps 1(a), the request rule, and 1(b), `check-shared.sh` comparing kit copies, are done.
+**Exact next step:** step 1(c) — `INTERFACE.md`: H2 the web kit alone, *Agreed for H2* as built
+when a project needs it, *Changes* gaining H2.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -84,9 +84,9 @@ the plan to H2* and *Rounds 4–9* below, which step 1(d) shortens. Why: `LESSON
 1. **In house-style:**
    a. *Done:* the request rule into `INTERFACE.md` (*How it changes* 1 and 2, *What each part
       may vary*), KIT.md step 3 pointing at it. Every project reads it through rule 14: no carry.
-   b. `check-shared.sh` compares each project's kit copy with the kit at its tag (today it reads
-      only the manifest line; no `H<n>` tag exists yet), its check seen to fail in
-      `tests/tooling.sh`.
+   b. *Done:* `check-shared.sh` compares each project's kit copy (found by its committed
+      `.from` stamp) with `kit/web/` at its tag from H2 on, its six faults seen to fail in
+      `tests/tooling.sh` against a house-style of the tests' own.
    c. `INTERFACE.md`: *The kits are still to be built … until then this file is the house
       interface* goes; H2 is the web kit alone, the reason said (no Android project in work;
       `kit/android/` starts with the first Android screen a project needs, likely Manhwara's
