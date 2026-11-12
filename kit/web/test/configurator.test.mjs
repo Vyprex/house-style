@@ -275,8 +275,8 @@ for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);
     states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
 }
-ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Round 6 \| .*round 6/.test(states[2]),
-    `heading: the state a word, Options, Built or Round 6, its sentence in the tooltip (${states.join(' ; ')})`);
+ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Agreed \| .*built when a project needs it/.test(states[2]),
+    `heading: the state a word, Options, Built or Agreed, its sentence in the tooltip (${states.join(' ; ')})`);
 // A part left until a project wants it says so, and which project, in place of a round.
 const waits = await p.js(`document.querySelector('#kc-nav a[href="#tile"] small').textContent + ' | ' + document.querySelector('.kc-unbuilt').textContent`);
 ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[3]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),

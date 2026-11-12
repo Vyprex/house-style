@@ -483,14 +483,18 @@ never edits this file, the kit or its copy of it.
    The change goes into this file and the kit in one commit, becomes the next numbered change
    below, and is tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
    so it is not asked again; a request answered leaves the project's § Next in the carry.
-3. **Carried.** The kit at `H<n>` is copied into every project that takes part, its build and
-   test command run there; a project that is green is committed at `H<n>`, its manifest line
-   moved, and its § Next gains the named check *H<n> on the real target: <what changed>*, closed
-   by the owner's word (rule 9). A change that alters how a screen calls a part comes with the
-   screens adapted in the same carry where that is mechanical; otherwise — and in a project whose
-   build fails or whose § Now has something in flight — the project stays at its number and gets
-   the entry *Bring the interface up to H<n>* in § Next, done as a Round when the owner chooses.
-   `bash check-shared.sh` shows each project's number against the latest.
+3. **Carried.** The kit at `H<n>` is copied into the project whose request it answers (for a
+   change the owner asked for directly, the project that uses it first), its build and test
+   command run there; green, it is committed at `H<n>`, its manifest line moved, and its § Next
+   gains the named check *H<n> on the real target: <what changed>*, closed by the owner's word
+   (rule 9). A change that alters how a screen calls a part comes with that project's screens
+   adapted in the same carry where that is mechanical; otherwise — or where its build fails or
+   its § Now has something in flight — it stays at its number and gets the entry *Bring the
+   interface up to H<n>* in § Next, done as a Round when the owner chooses. Every other project
+   takes the latest `H<n>` at its next Round that works on its interface, its screens adapted
+   then; nothing is carried into it before, so a change costs one project's carry and a project
+   no one works on is not touched. `bash check-shared.sh` shows each project's number against
+   the latest.
 
 ## Declined
 
@@ -509,4 +513,6 @@ None yet.
   project asks and how it is answered (*How it changes* 1 and 2). From H2 a part is built when a
   project's screen needs it (*What is built*): the rail, moving around, the other parts and the
   screen patterns wait for theirs, as do the Android form and `kit/android/`. A project copies the
-  kit from H2 on, and `check-shared.sh` compares the copy with the kit at its tag.
+  kit from H2 on, and `check-shared.sh` compares the copy with the kit at its tag. A new change is
+  carried only into the project that asked; every other takes the latest at its next interface
+  Round (*How it changes* 3).

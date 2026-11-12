@@ -84,11 +84,12 @@ for (const [id, what, words] of inUse) {
     ok(use.includes(words), `use: ${id} says ${what} (${words})`);
 }
 
-// 7. What is not built says when it comes: 'agreed' with the round that builds it, or 'waiting' for
-//    a project that wants it — never a round for what no round builds.
+// 7. What is not built says when it comes: 'agreed', built when a project's screen needs it, or
+//    'waiting' for a project that wants it — never a round (the rounds were given up, 2026-11-12),
+//    and only what waits names a project.
 const things = parts.flatMap(p => [[p.id, p], ...(p.options ?? []).flatMap(o => [[`${p.id}: ${o.id}`, o], ...(o.values ?? []).map(v => [`${p.id}: ${o.id}=${v.id}`, v])])]);
-const unsaid = things.filter(([, t]) => t.state && !(t.state === 'built' || (t.state === 'agreed' && /^\d/.test(t.round ?? '')) || (t.state === 'waiting' && !t.round))).map(([w]) => w);
-ok(unsaid.length === 0, `state: what is not built is agreed with its round or waiting for a project${unsaid.length ? ' — not: ' + unsaid.join(', ') : ''}`);
+const unsaid = things.filter(([, t]) => t.state && !(t.state === 'built' || (t.state === 'agreed' && !t.round && !t.wants) || (t.state === 'waiting' && !t.round))).map(([w]) => w);
+ok(unsaid.length === 0, `state: what is not built is agreed or waiting for a project, with no round${unsaid.length ? ' — not: ' + unsaid.join(', ') : ''}`);
 const waitingNow = things.filter(([, t]) => t.state === 'waiting').map(([w]) => w);
 ok(waitingNow.length === 6, `state: the six left until a project wants them wait (${waitingNow.join(', ')})`);
 

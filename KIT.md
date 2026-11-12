@@ -1,5 +1,5 @@
-> Changing the house interface and its kit, and carrying the change into every project that
-> takes part. Start a session in `C:\Coding\house-style` and paste this, after what to change
+> Changing the house interface and its kit, and carrying the change into the project that asked
+> for it. Start a session in `C:\Coding\house-style` and paste this, after what to change
 > ("the search field's cross is too small") or nothing, to answer the projects' requests.
 
 ---
@@ -25,15 +25,18 @@ reason. A change to how a screen calls a part says so: the carry then adapts the
 for the owner's word on each.
 
 **Step 4 — Apply in house-style.** Change `interface/INTERFACE.md` and the kit in one commit: the
-rule and its reason in the file, the code in `kit/web/` and, for anything Android has,
-`kit/android/` in the same commit, or the reason one form does not need it. Show the result on
-`kit.html` and, for Android, on the emulator beside it; the owner agrees it there. Run the
+rule and its reason in the file, the code in `kit/web/` and, once `kit/android/` exists (it
+starts with the first Android screen a project needs), for anything Android has, there too in
+the same commit, or the reason one form does not need it. Show the result on `kit.html` and,
+for Android, on the emulator beside it; the owner agrees it there. Run the
 kits' own tests and the house checks on `kit.html`. Add the change to *Changes* as the next
 `H<n>` and each declined request to *Declined*. Commit in the house commit style, tag `H<n>`,
 push with the tag.
 
-**Step 5 — Carry.** For every project that takes part, unless its `STATUS.md § Now` has
-something *In flight* or it has uncommitted changes to the kit's folder:
+**Step 5 — Carry** (*How it changes* 3). Into the project whose request the change answers (for
+the owner's own ask, the project that uses it first), unless its `STATUS.md § Now` has something
+*In flight* or it has uncommitted changes to the kit's folder; every other project takes the
+latest at its next Round that works on its interface, and nothing is carried into it now:
 
 1. Copy the kit at `H<n>` into its folder, word for word; adapt the screens where the change
    altered how a part is called and the adaptation is mechanical.
@@ -45,7 +48,7 @@ something *In flight* or it has uncommitted changes to the kit's folder:
    Commit only those files, in the project's own style, closing with the build and test run,
    through its hooks; then push.
 
-Run `bash check-shared.sh` again: every carried project shows `H<n>`, every copy unedited.
+Run `bash check-shared.sh` again: the carried project shows `H<n>`, every copy unedited.
 
-**Step 6 — Report.** In a few lines: what changed and why, what was declined, which projects
-are at `H<n>`, which are behind and why, and what the owner checks on each real target.
+**Step 6 — Report.** In a few lines: what changed and why, what was declined, which project is
+at `H<n>` or why it is not, and what the owner checks on its real target.
