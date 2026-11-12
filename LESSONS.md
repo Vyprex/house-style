@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A reading made faster sees what the slow one never met.** `faults.mjs` asked what
+  a run had left by starting a PowerShell, 0.7 s each time, and its proof held that a suite thrown
+  with its browser open leaves nothing. Asked of one kept open, in 45 ms, the same run left 11 or
+  12 processes at 4 at once and none alone: Chrome was still closing, and the 0.7 s had hidden
+  it. The comment *takes its server and Chrome with it (measured)* was true only of that delay.
+  So when a measurement is made faster, what it held before is measured again under load, and a
+  figure is written with the wait it was taken after.
+
 - **2026-11-11 — What a plan expects to gain is measured first where the measurement is one run.**
   The speed plan put most of the suites' sleeping in two shared helpers and expected fault runs
   5 to 8 times faster. Summed by call site (`tools/suite-sleep.sh`), the helpers held 28 %, 794

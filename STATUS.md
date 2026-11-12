@@ -50,18 +50,18 @@ one-line things): not audited.
 
 **Speed first, on the owner's word (2026-11-11, *"I will trust you about it"*).** No check and
 no fault goes. Steps 1 (b5e3e22) and 2 done: every suite with a browser waits for its page to rest
-(`kit/web/test/waits.mjs`), each its commit: `list-options` 39 s to 23, `layers` 37 to 11, `list` 65
-to 31, `reorder` 11.9 to 6.5, `controls` 10.0 to 5.3, `pick-menu` 9.1 to 4, `configurator` 40 to 37
-(30 s of it Chrome loading and auditing its pages, not looked into); the last four 12 of 12 at 4 at
-once (`tools/suite-repeat.sh`), each one's faults caught. **Owed, on the owner's word only**
+(`kit/web/test/waits.mjs`), each its commit with its figures; `configurator` 40 s to 37, 30 s of
+it Chrome loading and auditing its pages, not looked into. **Owed, on the owner's word only**
 (memory): the 7 faults 91c7c50 names; `suite-faults.sh list-options --at-once 2`; `tooling.sh`.
+Step 3 built (2026-11-12, its commit's message): `faults.mjs` ends a run at its check's failure,
+`--changed`, clean passes kept (`--fresh` runs them again); `--proof` passes, 15 of 15.
 **Exact next step:**
-3. `faults.mjs` ends a run once its named check has failed, the run's tree ended in one act; one
-   PowerShell kept open says what is left (a new one each fault now, 0.6 s). Seen: 21 processes
-   left by *a wait nothing reads runs out*; a configurator fault run 110 to 173 s, 44 clean.
-   Agreed 2026-11-11 (*"I'll trust your recommendation"*; 77aba1a's message): `--changed` runs
-   the faults planted in the files a change touches and those of a suite it touches; a clean
-   pass is kept by the content of `kit/` and `checks/`, not run again over the same files.
+3. Left of it, in this order: (a) `tests/faults-tool-faults.sh`, as `tests/context-faults.sh`:
+   each fault planted in a copy of `kit/` and `checks/` with `faults.mjs` changed, `--proof
+   <name>` seen WRONG — the run not ended at its check, the tree not ended (`endTree` doing
+   nothing), a kept pass read under another content, a failed pass kept, a suite's shared file
+   not followed (`madeOf`), untracked files left out (`changedFiles`); (b) `STATUS.md`'s *To
+   run* and `tools/suite-faults.sh`'s header say `--changed`; (c) `tests/tooling.sh`.
 4. One command running every suite, 4 at once, `--times <n>`; with it the proof: each suite 20
    times alone and 20 at once, none failing; 2, 3 and 4 at once timed (0.8 of 8 GB was free);
    then every fault, the whole run a session's last act, its result in a file the next reads.

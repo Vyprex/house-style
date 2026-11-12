@@ -2,16 +2,20 @@
 // should find it. It works in a scratch copy of kit/ and checks/, so the working files are never
 // changed and stay usable meanwhile; the suites run from the copy unchanged.
 //
-// A clean pass of each suite comes first, and must find nothing. Then each fault ends as one of:
-//   caught       the check it names failed; another check failing as well is said beside it
+// A clean pass of each suite comes first, and must find nothing; one that passed is kept by the
+// content of kit/ and checks/ and not run again over the same files (cleanPass). Then each fault
+// ends as one of:
+//   caught       the check it names failed. The run is ended there, so a check after it is not
+//                run: only one that failed before it is said beside it, and a suite that would
+//                have thrown after it is caught all the same
 //   not caught   other checks failed, not the one it names
 //   missed       every check passed
 //   did not run  the suite gave no closing summary line: it threw, or ran out of time
 //   not planted  its text is not in its file exactly once; nothing was run
-// On Windows a suite thrown or killed takes its server and Chrome with it (measured 2026-11-07);
-// what was started detached, or on another system anything, would stay and take a port or a file of
-// the next run. So each suite's temporary folder is inside the scratch folder, and whatever names
-// that folder on its command line is ended after every run.
+// A run ended here, at its check or out of time, is ended with its server and Chrome in one act
+// (endTree). What was started detached, or on another system anything, would stay and take a port
+// or a file of the next run. So each suite's temporary folder is inside the scratch folder, and
+// whatever still names that folder on its command line is ended after every run.
 //
 // Runs at once (`--at-once`) each have a scratch copy of their own, so a plant never reaches
 // another run and what one leaves running is ended by it alone.
@@ -19,16 +23,20 @@
 // Usage, from anywhere:
 //   node kit/web/test/faults.mjs                every fault
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
-//   node kit/web/test/faults.mjs --list         what there is, nothing run
-//   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known
+//   node kit/web/test/faults.mjs --changed      the faults a change bears on: those planted in a file that differs
+//                                               from the last commit, and those of a suite such a file is part of
+//   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones)
+//   ... --list                                  those faults named, nothing run
 //   ... --planted                               nothing run: whether each would be planted, its check named (seconds)
+//   ... --fresh                                 every clean pass run again, kept or not
 //   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
 // Exit status 1 unless every fault ended as it should.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const inTests = name => `kit/web/test/${name}.test.mjs`;
@@ -410,9 +418,13 @@ const faults = [
     { name: 'a place eased on the stage read at rest alone', file: inTests('configurator'), text: 'const stageEased = async () => { await p.drawn(); await until(`document', with: 'const stageEased = async () => { await p.drawn(); await until(`true || document', suite: 'configurator', check: 'motion stage: the box moves' },
 ];
 
-/** The tool's own proof: each ends as `expect` says; `left` means the run must leave processes to end. */
+/**
+ * The tool's own proof: each ends as `expect` says; `left` says whether the run must leave processes
+ * to end (in a suite with no browser: Chrome may still be closing when it is asked), `within` that it
+ * took no longer.
+ */
 const proof = [
-    { name: 'a fault its check finds', file: inTests('catalogue'), text: 'styled.size > 90', with: 'styled.size > 99999', suite: 'catalogue', check: 'kit.css read', expect: 'caught' },
+    { name: 'a fault its check finds', file: inTests('catalogue'), text: 'styled.size > 90', with: 'styled.size > 99999', suite: 'catalogue', check: 'kit.css read', expect: 'caught', left: false },
     { name: 'a fault tripping only another check', file: inTests('catalogue'), text: 'styled.size > 90', with: 'styled.size > 99999', suite: 'catalogue', check: 'every class in kit.css', expect: 'not caught' },
     { name: 'a fault that breaks nothing', file: inTests('catalogue'), text: "// 4. A part's classes once each.", with: '// 4. Planted, and it breaks nothing.', suite: 'catalogue', check: 'every class in kit.css', expect: 'missed' },
     { name: 'a text found twice', file: inTests('catalogue'), text: 'join(web,', with: 'join(web ,', suite: 'catalogue', check: 'every class in kit.css', expect: 'not planted' },
@@ -420,12 +432,47 @@ const proof = [
     { name: 'a check no suite has', file: inTests('catalogue'), text: 'styled.size > 90', with: 'styled.size > 99999', suite: 'catalogue', check: 'no such check', expect: 'not planted' },
     { name: 'a suite that throws, its browser open', file: shared, text: 'export const base =', with: "throw new Error('planted'); export const base =", suite: 'list-options', check: 'no page errors', expect: 'did not run' },
     { name: 'a suite that never ends', file: shared, text: 'export const base =', with: 'await new Promise(() => {}); export const base =', suite: 'list-options', check: 'no page errors', expect: 'did not run', timeout: 15000 },
-    { name: 'a suite that throws, something left running', file: shared, text: 'export const base =', with: "(await import('node:child_process')).spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', process.argv[1]], { detached: true, stdio: 'ignore' }).unref(); throw new Error('planted'); export const base =", suite: 'list-options', check: 'no page errors', expect: 'did not run', left: true },
+    { name: 'a suite that throws, something left running', file: inTests('catalogue'), text: 'let failures = 0;', with: "(await import('node:child_process')).spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', process.argv[1]], { detached: true, stdio: 'ignore' }).unref(); throw new Error('planted'); let failures = 0;", suite: 'catalogue', check: 'kit.css read', expect: 'did not run', left: true },
+    // Its check failed with the browser open, and the suite would never end: ended there, nothing left.
+    { name: 'a suite that goes on after its check failed', file: shared, text: 'let failures = 0;', with: "let failures = 0; console.log('FAIL  no page errors'); await new Promise(() => {});", suite: 'list-options', check: 'no page errors', expect: 'caught', timeout: 90000, within: 30000 },
 ];
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const closing = /^(all (checks )?passed|\d+ (check\(s\) )?failed)$/;
 const seconds = ms => `${Math.round(ms / 1000)} s`;
+
+/** The files that differ from the last commit, new ones too, from the repository's top: a moved file under both its names. */
+function changedFiles(top) {
+    const git = (...a) => {
+        const r = spawnSync('git', ['-C', top, ...a], { encoding: 'utf8' });
+        if (r.status !== 0) throw new Error(`git ${a[0]} did not run: ${(r.stderr ?? '').trim() || r.error?.message}`);
+        return r.stdout.split('\0').filter(Boolean);
+    };
+    return [...new Set([...git('diff', '--name-only', '--no-renames', '-z', 'HEAD'), ...git('ls-files', '--others', '--exclude-standard', '-z')])];
+}
+
+/**
+ * A suite's files: its own and, followed on from it, each file of the tests' folder and of checks/
+ * that one of them names (an import, the checks' page in an address). The kit's files it reads are
+ * not its own: they are what it checks.
+ */
+function madeOf(suite, top) {
+    const filesIn = folder => readdirSync(join(top, folder), { withFileTypes: true }).filter(e => e.isFile()).map(e => `${folder}/${e.name}`);
+    const helpers = [...filesIn('kit/web/test').filter(f => !f.endsWith('.test.mjs') && !f.endsWith('/faults.mjs')), ...filesIn('checks')];
+    const files = new Set([inTests(suite)]);
+    for (const f of files) {
+        const text = readFileSync(join(top, f), 'utf8');
+        for (const h of helpers) if (text.includes('/' + basename(h))) files.add(h);
+    }
+    return files;
+}
+
+/** The faults a change to `files` bears on: those planted in one of them, and every fault of a suite one of them is part of. */
+function touchedBy(files, list, top) {
+    const changed = new Set(files);
+    const suites = new Set([...new Set(list.map(f => f.suite))].filter(s => [...madeOf(s, top)].some(f => changed.has(f))));
+    return list.filter(f => changed.has(f.file) || suites.has(f.suite));
+}
 
 const args = process.argv.slice(2);
 const atOnceAt = args.indexOf('--at-once');
@@ -435,26 +482,92 @@ const atOnceAt = args.indexOf('--at-once');
 const atOnce = atOnceAt < 0 ? Math.max(1, Math.floor(availableParallelism() / 2)) : Number(args[atOnceAt + 1]);
 if (!Number.isInteger(atOnce) || atOnce < 1) { console.log('--at-once takes a whole number, 1 or more'); process.exit(1); }
 if (atOnceAt >= 0) args.splice(atOnceAt, 2);
-const plantedAt = args.indexOf('--planted');
-if (plantedAt >= 0) args.splice(plantedAt, 1);
-const proving = args[0] === '--proof';
+const flag = name => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
+const onlyPlanted = flag('--planted'), byChange = flag('--changed'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
+
+/**
+ * What the tool does beyond planting, proved with `--proof` as the faults are: each has a store for
+ * kept passes of its own and says what went wrong, or nothing.
+ */
+const toolProof = [
+    { name: 'a clean pass over the same files is kept', async run(copy, store) {
+        const first = await cleanPass(copy, 'catalogue', store), second = await cleanPass(copy, 'catalogue', store);
+        return first.kept ? 'the first pass was not run' : !second.kept ? 'the second pass was run again' : String(second.passed) !== String(first.passed) ? 'the kept pass names other checks' : '';
+    } },
+    { name: 'a clean pass over other files is run again', async run(copy, store) {
+        await cleanPass(copy, 'catalogue', store);
+        const path = join(copy.scratch, 'checks', 'tokens.mjs'), was = readFileSync(path, 'utf8');
+        writeFileSync(path, was + '// changed\n');
+        try { if ((await cleanPass(copy, 'catalogue', store)).kept) return 'kept though a file of checks/ had changed'; } finally { writeFileSync(path, was); }
+        return (await cleanPass(copy, 'catalogue', store)).kept ? '' : 'not kept once the file read as before';
+    } },
+    { name: 'a clean pass that fails is not kept', async run(copy, store) {
+        const path = join(copy.scratch, inTests('catalogue')), was = readFileSync(path, 'utf8');
+        writeFileSync(path, was.replace('styled.size > 90', 'styled.size > 99999'));
+        try {
+            const first = await cleanPass(copy, 'catalogue', store), second = await cleanPass(copy, 'catalogue', store);
+            return !first.failed.length ? 'the planted pass did not fail' : second.kept ? 'a failed pass was kept' : '';
+        } finally { writeFileSync(path, was); }
+    } },
+    { name: "a change's faults", async run(copy) {
+        const of = (...files) => [files, touchedBy(files, faults, copy.scratch)];
+        const all = [...new Set(faults.map(f => f.suite))];
+        const cases = [
+            ['a kit file', of(cols), []],
+            ["a suite's own file", of(inTests(ro)), [ro]],
+            ['what the suites over the stages share', of(shared), ['configurator', lo, pm, ro]],
+            ["the checks' page", of('kit/web/test/fixture.html'), ['controls', 'layers', 'list']],
+            ['the browser', of('checks/browser.mjs'), all.filter(s => s !== 'catalogue' && s !== 'theme')],
+            ['a file of neither', of('README.md', 'kit/web/test/faults.mjs'), []],
+        ];
+        for (const [what, [files, got], suites] of cases) {
+            const want = faults.filter(f => files.includes(f.file) || suites.includes(f.suite));
+            if (got.length !== want.length || got.some(f => !want.includes(f))) return `${what}: ${got.length} faults, not the ${want.length} of ${suites.join(', ') || 'no suite'}`;
+        }
+        return cases[0][1][1].length ? '' : 'a kit file: none of its faults';
+    } },
+    { name: "a change's files, as git says", async run(copy) {
+        const top = join(copy.temp, 'changed');
+        rmSync(top, { recursive: true, force: true });
+        mkdirSync(top);
+        const git = (...a) => {
+            const r = spawnSync('git', ['-C', top, '-c', 'user.name=proof', '-c', 'user.email=', '-c', 'commit.gpgsign=false', '-c', `core.hooksPath=${join(top, 'none')}`, ...a], { encoding: 'utf8' });
+            if (r.status !== 0) throw new Error(`git ${a[0]}: ${r.stderr}`);
+        };
+        const write = (name, text) => writeFileSync(join(top, name), text);
+        git('init', '-q');
+        for (const n of ['edited', 'staged', 'moved', 'deleted', 'same']) write(n, n + '\n');
+        git('add', '.');
+        git('commit', '-q', '-m', 'proof');
+        write('edited', 'now\n'); write('staged', 'now\n'); write('new', 'new\n'); write('.gitignore', 'ignored\n'); write('ignored', '');
+        git('add', 'staged');
+        git('mv', 'moved', 'named anew');
+        rmSync(join(top, 'deleted'));
+        const got = changedFiles(top).sort().join(', '), want = ['.gitignore', 'deleted', 'edited', 'moved', 'named anew', 'new', 'staged'].sort().join(', ');
+        return got === want ? '' : `git said: ${got}`;
+    } },
+];
+
 const every = proving ? proof : faults;
-if (args[0] === '--list') {
-    for (const f of faults) console.log(`${f.name}  [${f.suite}]  ${f.check}`);
-    console.log(`${faults.length} faults`);
+const called = a => f => f.name === a || f.check?.startsWith(a);
+for (const a of args) {
+    if (![...every, ...(proving ? toolProof : [])].some(called(a))) { console.log(`no fault and no check called "${a}"; --list says what there is`); process.exit(1); }
+}
+const touched = byChange && !proving ? touchedBy(changedFiles(repo), faults, repo) : [];
+if (byChange && !proving) console.log(`--changed: ${touched.length} faults are planted in a file that differs from the last commit, or are of a suite one is part of`);
+const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
+const tools = !proving ? [] : args.length ? toolProof.filter(t => args.some(a => called(a)(t))) : toolProof;
+if (listed) {
+    for (const f of chosen) console.log(`${f.name}  [${f.suite}]  ${f.check}`);
+    console.log(`${chosen.length} faults`);
     process.exit(0);
 }
-const wanted = proving ? [] : args;
-for (const a of wanted) {
-    if (!every.some(f => f.name === a || f.check.startsWith(a))) { console.log(`no fault and no check called "${a}"; --list says what there is`); process.exit(1); }
-}
-const chosen = wanted.length ? every.filter(f => wanted.some(a => f.name === a || f.check.startsWith(a))) : every;
-if (!chosen.length) { console.log('no faults to plant'); process.exit(0); }
+if (!chosen.length && !tools.length) { console.log('no faults to plant'); process.exit(0); }
 
 // What can be known without running anything, in seconds: each fault's text once in its file, on one
 // line, and its check's words in its suite's source or the shared one, as they read there. A commit
 // that rewrites a line finds here the faults it left stale (LESSONS.md, 2026-11-08).
-if (plantedAt >= 0) {
+if (onlyPlanted) {
     const source = suite => [inTests(suite), shared].map(p => readFileSync(join(repo, p), 'utf8')).join('\n').replace(/\\(['"`])/g, '$1');
     /**
      * Whether the source writes a string that begins with `check`, each `${…}` in it standing for any
@@ -499,21 +612,53 @@ function makeCopy() {
     return { scratch, mark: basename(scratch), temp };
 }
 
+/**
+ * On Windows, one PowerShell kept open for the whole run, saying which processes name a mark on
+ * their command line: a new one for every run took 0.7 s, this one answers in 45 ms. It reads a
+ * mark a line and answers its processes' ids on one line, in the order asked, and ends with its
+ * input. Its own command line names no mark.
+ */
+const lister = (() => {
+    const loop = `$ErrorActionPreference = 'Stop'; while ($null -ne ($m = [Console]::In.ReadLine())) { [Console]::Out.WriteLine('ids ' + (@(Get-CimInstance Win32_Process -Filter "CommandLine LIKE '%$m%'" | ForEach-Object { $_.ProcessId }) -join ' ')) }`;
+    const asked = [];
+    let ps, gone;
+    const start = () => {
+        ps = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', loop], { stdio: ['pipe', 'pipe', 'pipe'] });
+        let heard = '', errors = '';
+        ps.stderr.on('data', d => { errors += d; });
+        ps.stdout.on('data', d => {
+            heard += d;
+            for (let at; (at = heard.indexOf('\n')) >= 0; heard = heard.slice(at + 1)) {
+                const line = heard.slice(0, at).trim();
+                if (line.startsWith('ids')) asked.shift()?.good(line.split(/\s+/).slice(1));
+            }
+        });
+        ps.on('error', e => { errors += e.message; });
+        ps.on('close', () => {
+            gone = new Error('could not list the processes: ' + (errors.trim() || 'PowerShell ended'));
+            for (const a of asked.splice(0)) a.bad(gone);
+        });
+    };
+    return {
+        ask(mark) {
+            if (!ps) start();
+            return gone ? Promise.reject(gone) : new Promise((good, bad) => { asked.push({ good, bad }); ps.stdin.write(mark + '\n'); });
+        },
+        close() { ps?.stdin.end(); },
+    };
+})();
+
 /** The processes naming the copy's folder on their command line. */
-function running({ mark }) {
-    if (process.platform === 'win32') {
-        const found = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
-            `Get-CimInstance Win32_Process -Filter "CommandLine LIKE '%${mark}%'" | Where-Object { $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId }`], { encoding: 'utf8' });
-        if (found.status !== 0) throw new Error('could not list the processes: ' + found.stderr);
-        return found.stdout.split(/\s+/).filter(Boolean);
-    }
+async function running({ mark }) {
+    if (process.platform === 'win32') return lister.ask(mark);
     return spawnSync('pgrep', ['-f', mark], { encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
 }
 
 /** Ends what a run left; returns how many it found. A process that outlives this stops the whole run. */
 async function clearUp(copy) {
-    const left = running(copy);
-    for (let tries = 0, now = left; now.length; tries++, now = running(copy)) {
+    // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
+    const left = await running(copy);
+    for (let tries = 0, now = left; now.length; tries++, now = await running(copy)) {
         if (tries === 10) throw new Error(`still running after a run: ${now.join(', ')}`);
         for (const pid of now) {
             if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', pid], { stdio: 'ignore' });
@@ -524,19 +669,36 @@ async function clearUp(copy) {
     return left.length;
 }
 
-/** Runs a suite from the copy, as far as `limit` lets it; what it printed, how long it took, and what it left. */
-async function run(copy, suite, limit) {
+/**
+ * Ends a suite with all it started, its server and its Chrome with theirs, in one act; done once
+ * they are gone. Elsewhere than Windows only the suite itself, the rest left to clearUp.
+ */
+function endTree(child) {
+    if (process.platform !== 'win32') { child.kill('SIGKILL'); return Promise.resolve(); }
+    return new Promise(done => spawn('taskkill', ['/T', '/F', '/PID', String(child.pid)], { stdio: 'ignore' }).on('close', done).on('error', done));
+}
+
+/**
+ * Runs a suite from the copy, as far as `limit` lets it and, given a `check`, only until that check
+ * has failed: what it printed, how long it took, and what it left.
+ */
+async function run(copy, suite, limit, check) {
     const { scratch, temp } = copy;
     const started = Date.now();
     const child = spawn(process.execPath, [join(scratch, inTests(suite))], { cwd: scratch, stdio: ['ignore', 'pipe', 'pipe'],
         env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp } });
-    let out = '', timedOut = false;
-    child.stdout.on('data', d => { out += d; });
-    child.stderr.on('data', d => { out += d; });
+    let out = '', timedOut = false, ending;
+    const hear = d => {
+        out += d;
+        if (check !== undefined && !ending && out.split(/\r?\n/).some(l => l.startsWith('FAIL  ' + check))) { clearTimeout(timer); ending = endTree(child); }
+    };
+    child.stdout.on('data', hear);
+    child.stderr.on('data', hear);
     const ended = new Promise(r => child.on('close', r));
-    const timer = setTimeout(() => { timedOut = true; child.kill(); }, limit);
+    const timer = setTimeout(() => { timedOut = true; ending ??= endTree(child); }, limit);
     await ended;
     clearTimeout(timer);
+    await ending;
     const lines = out.split(/\r?\n/).filter(l => l.trim());
     const finished = !timedOut && closing.test(lines.at(-1) ?? '');
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
@@ -544,7 +706,38 @@ async function run(copy, suite, limit) {
     return { finished, failed, passed, lines, timedOut, took: Date.now() - started, left: await clearUp(copy) };
 }
 
-/** Plants the fault, runs its suite, puts the file back. */
+/** What names the files a pass ran over: every file of the copy's kit/ and checks/, by its path and content, and this Node. */
+function contentKey(scratch) {
+    const hash = createHash('sha256').update(process.version);
+    for (const top of ['kit', 'checks']) {
+        for (const e of readdirSync(join(scratch, top), { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name)).sort()) {
+            hash.update(`\0${relative(scratch, e)}\0`).update(readFileSync(e));
+        }
+    }
+    return hash.digest('hex').slice(0, 32);
+}
+
+/**
+ * A suite's clean pass in this copy. One that passed is kept in `store` under the content of kit/
+ * and checks/, and over the same files it is not run again (`again` runs it): what passed and how
+ * long it took are read from there. A pass that failed is never kept. The store is outside the
+ * repository, on this device alone, and a pass kept over a month is dropped.
+ */
+async function cleanPass(copy, suite, store, again = false) {
+    const file = join(store, contentKey(copy.scratch) + '.json');
+    const read = () => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } };
+    const kept = again ? undefined : read()[suite];
+    if (kept) return { ...kept, finished: true, failed: [], kept: true };
+    const r = await run(copy, suite, 600000);
+    if (r.finished && !r.failed.length) {
+        mkdirSync(store, { recursive: true });
+        for (const old of readdirSync(store)) if (Date.now() - statSync(join(store, old)).mtimeMs > 30 * 24 * 3600 * 1000) rmSync(join(store, old), { force: true });
+        writeFileSync(file, JSON.stringify({ ...read(), [suite]: { took: r.took, passed: r.passed, on: new Date().toLocaleString('sv-SE').slice(0, 16) } }));
+    }
+    return r;
+}
+
+/** Plants the fault, runs its suite until its check has failed, puts the file back. */
 async function plant(copy, f, limit) {
     const path = join(copy.scratch, f.file);
     const was = readFileSync(path, 'utf8');
@@ -552,8 +745,8 @@ async function plant(copy, f, limit) {
     if (/[\r\n]/.test(f.text) || times !== 1) return { verdict: 'not planted', said: `its text is in ${f.file} ${times} times` };
     writeFileSync(path, was.replace(f.text, () => f.with));
     try {
-        const r = await run(copy, f.suite, f.timeout ?? limit);
-        const verdict = !r.finished ? 'did not run' : !r.failed.length ? 'missed' : r.failed.some(l => l.startsWith(f.check)) ? 'caught' : 'not caught';
+        const r = await run(copy, f.suite, f.timeout ?? limit, f.check);
+        const verdict = r.failed.some(l => l.startsWith(f.check)) ? 'caught' : !r.finished ? 'did not run' : !r.failed.length ? 'missed' : 'not caught';
         const others = r.failed.filter(l => !l.startsWith(f.check)).map(l => l.slice(0, 70));
         const said = verdict === 'did not run' ? (r.timedOut ? 'out of time' : r.lines.find(l => /Error/.test(l)) ?? r.lines.at(-1) ?? 'nothing printed')
             : others.length ? `also failed: ${others.join(' · ')}` : '';
@@ -573,7 +766,9 @@ let bad = 0;
 const copies = [];
 const began = Date.now();
 try {
-    for (let i = 0; i < Math.min(atOnce, chosen.length); i++) copies.push(makeCopy());
+    for (let i = 0; i < Math.max(1, Math.min(atOnce, chosen.length)); i++) copies.push(makeCopy());
+    // The proof keeps its passes in its own scratch folder: it neither reads nor leaves one of a real run.
+    const store = proving ? join(copies[0].scratch, 'kept') : join(tmpdir(), 'house-clean-passes');
 
     // The clean passes, as many at once as the faults will be. Anything found here is no fault's doing,
     // and every ending after it would mean nothing.
@@ -581,31 +776,39 @@ try {
     let dirty = false;
     await share(copies, [...new Set(chosen.map(f => f.suite))], async (copy, suite) => {
         if (dirty) return;
-        const r = await run(copy, suite, 600000);
+        const r = await cleanPass(copy, suite, store, fresh);
         if (!r.finished || r.failed.length) {
             console.log(`the clean pass of ${suite} did not pass, so no fault was planted:\n` + (r.failed.length ? r.failed.join('\n') : r.lines.slice(-8).join('\n')));
             dirty = true;
             return;
         }
         clean.set(suite, r);
-        console.log(`clean     ${suite} (${seconds(r.took)})`);
+        console.log(`clean     ${suite} (${r.kept ? `kept from ${r.on}, ${seconds(r.took)} then` : seconds(r.took)})`);
     });
     if (dirty) { bad++; throw new Error('not clean'); }
 
     // Said as each ends: with runs at once, not in the list's order.
     const counts = {};
+    const say = (right, verdict, name, rest) => {
+        counts[verdict] = (counts[verdict] ?? 0) + 1;
+        if (!right) bad++;
+        console.log(`${right ? 'as it should ' : 'WRONG        '}${verdict.padEnd(12)} ${name}${rest}`);
+    };
     await share(copies, chosen, async (copy, f) => {
         const c = clean.get(f.suite);
         // A suite that prints what passed can say at once that a named check is not among them.
         const named = !c.passed.length || c.passed.some(l => l.startsWith(f.check));
         // Runs at once share the machine, so each has longer before it is out of time.
         const r = named ? await plant(copy, f, Math.max(60000, 3 * c.took * copies.length)) : { verdict: 'not planted', said: `${f.suite} has no check starting "${f.check}"` };
-        counts[r.verdict] = (counts[r.verdict] ?? 0) + 1;
-        const right = proving ? r.verdict === f.expect && (r.verdict === 'not planted' || Boolean(f.left) === r.left > 0) : r.verdict === 'caught';
-        if (!right) bad++;
-        const left = r.left ? `, ended ${r.left} left running` : '';
-        console.log(`${right ? 'as it should ' : 'WRONG        '}${r.verdict.padEnd(12)} ${f.name}${r.took === undefined ? '' : ` (${seconds(r.took)}${left})`}${r.said ? ': ' + r.said : ''}`);
+        const right = !proving ? r.verdict === 'caught'
+            : r.verdict === f.expect && (f.left === undefined || f.left === r.left > 0) && (f.within === undefined || r.took <= f.within);
+        const left = proving && r.left ? `, ended ${r.left} left running` : '';
+        say(right, r.verdict, f.name, `${r.took === undefined ? '' : ` (${seconds(r.took)}${left})`}${r.said ? ': ' + r.said : ''}`);
     });
+    for (const [i, t] of tools.entries()) {
+        const wrong = await t.run(copies[0], join(copies[0].scratch, `kept-${i}`));
+        say(!wrong, wrong ? 'not proved' : 'proved', t.name, wrong ? ': ' + wrong : '');
+    }
     console.log(`\n${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}; ${bad ? `${bad} not as they should be` : 'all as they should be'} (${seconds(Date.now() - began)}, ${copies.length} at once)`);
 } catch (e) {
     if (e.message !== 'not clean') { console.log(String(e.stack ?? e)); bad++; }
@@ -615,5 +818,6 @@ try {
         try { rmSync(copy.scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
         catch { console.log(`could not delete ${copy.scratch}; delete it by hand`); }
     }
+    lister.close();
 }
 process.exit(bad ? 1 : 0);
