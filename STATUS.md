@@ -57,9 +57,9 @@ in one command (83 s at 4 at once), `runs.mjs`, `tests/all-suites-faults.sh`; an
 `tools/faults-detached.mjs`, a fault run no session waits for, its lines in `faults-run.txt`
 (not yet seen to outlive its session). (a) done (660d3c3): `clearUp` waits 60 s, as measured by
 `tools/clear-times.mjs` (one taskkill for all may be faster, not measured), `share` waits for
-runs in flight after a throw. (b) done (2026-11-12, 2.5 of 7.8 GB free, each run started outside
-Claude Code, `LESSONS.md`): every suite passed every time, 180 of 180 at 4 at once (1563 s) and
-at 1 (2497 s; a suite alone about twice as fast, the configurator's middle 38 s against 90 s);
+runs in flight after a throw. (b) done (2026-11-12, 2.5 GB free, 3.3 as the owner closed
+programs, times unchanged; started outside Claude Code, `LESSONS.md`): every suite passed every
+time, 180 of 180 at 4 at once (1563 s) and at 1 (2497 s, a suite alone about twice as fast);
 `--times 3`, 27 runs, 229 s at 2, 279 s at 3, 237 s at 4. **Proposed, for the owner:** on the
 newer device `all.mjs` at 2 at once, as fast as 4 on half the memory; each figure is one run.
 **Exact next step:**
