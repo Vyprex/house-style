@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-12 — A commit message goes to git from a file.** In Windows PowerShell 5.1 a
+  message passed in a here-string to `git commit -F -` was split at its double quotes into
+  pathspecs, and nothing was committed. Written to a file in the scratchpad and given as
+  `git commit -F <file>`, it went through whole, and the hook's refusals (a trailer, a subject
+  over 72) were mended in the file. For `templates/DEVELOPMENT.windows.md` at the next collection.
+
 - **2026-11-12 — A shared part is built when a project's screen needs it, not ahead of every
   project.** The kit was planned in nine rounds from every project's needs before any project
   took it, its value arriving at the last. After a week Manhwara, the project the owner works on
