@@ -12,8 +12,8 @@ export const base = `http://localhost:${port}`;
 let failures = 0;
 export const ok = (good, what) => { console.log((good ? 'ok    ' : 'FAIL  ') + what); if (!good) failures++; };
 
-const { until, settled, eased, late } = waits(p);
-export { until, settled, eased };
+const { until, settled, eased, slowed, late } = waits(p);
+export { until, settled, eased, slowed };
 /** The window at a new width, once the page has it. */
 export const resize = async width => {
     await p.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });

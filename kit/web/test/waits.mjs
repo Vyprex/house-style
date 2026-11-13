@@ -20,7 +20,7 @@ const counting = `(() => { let asked = 0, answered = 0; const back = history.bac
 const atRest = `(window.hkBacksAnswered?.() ?? true) && (history.state?.hkLayer ?? 0) === document.querySelectorAll(':popover-open:not(#hk-tooltip), dialog[open]').length`;
 const noEasing = `document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity)`;
 
-/** The waits of one page `p` (checks/browser.mjs): { until, settled, eased, late }. */
+/** The waits of one page `p` (checks/browser.mjs): { until, settled, eased, slowed, late }. */
 export function waits(p) {
     // Not awaited: the browser takes its commands in order, so every page loaded after this counts.
     p.send('Page.addScriptToEvaluateOnNewDocument', { source: counting });
@@ -56,7 +56,22 @@ export function waits(p) {
     };
     /** At rest, and every transition over: what a check reads of an eased value is where it ends. */
     const eased = () => settled(noEasing);
+    /**
+     * For the read that proves eased() is needed: gives the element `el` (an expression in the page)
+     * and what is in it eases of 2 s, and returns what takes them away. At the kit's 120 to 400 ms a
+     * device under load settled after the ease had ended, so a read at rest alone (eased() made
+     * settled(), the fault) found the end and passed; the house curve reaches an exact end at about
+     * four fifths of its time, so 2 s leaves 1.6 s for that read, and eased() waits it out within its 4.
+     */
+    const slowed = async el => {
+        const set = how => p.js(`(() => { const s = (${el}).style; for (const m of ['--motion-quick', '--motion', '--motion-slow']) ${how}; })()`);
+        await set(`s.setProperty(m, '2s')`);
+        // Read back: a slowing that no longer took hold would fail nothing, only let the faults slip again.
+        const took = await p.js(`getComputedStyle(${el}).getPropertyValue('--motion-quick').trim()`);
+        if (took !== '2s') throw new Error(`slowed(): the eases of ${el} are not 2 s but "${took}"`);
+        return () => set('s.removeProperty(m)');
+    };
     /** For the check "no wait ran out": nothing when none did, or each wait that did, with its line. */
     const late = () => (ranOut.size ? ':\n' + [...ranOut].map(([what, times]) => `${times > 1 ? times + ' times ' : ''}at ${what}`).join('\n') : '');
-    return { until, settled, eased, late };
+    return { until, settled, eased, slowed, late };
 }

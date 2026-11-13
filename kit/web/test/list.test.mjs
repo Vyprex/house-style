@@ -16,7 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const { server, port } = await serveKit();
 const p = await launch({ width: 1400, height: 1000 });
 // Made before the page loads, so the page counts its Backs (waits.mjs).
-const { until, settled, eased, late } = waits(p);
+const { until, settled, eased, slowed, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 // Which of a list's two order arrows an <svg> draws, by its shape (icons.js, read as text: it defines
@@ -119,8 +119,10 @@ const emptyLine = await p.js(`(() => { const e = document.querySelector('.kp-dow
 ok(emptyLine.off < 1 && emptyLine.lines === 1, `empty: one line, centred in its list (${JSON.stringify(emptyLine)})`);
 ok(await faint('#lib .hk-row:nth-child(3) .hk-check') && await full('#lib [data-pick-all]'), 'ticks: a row\'s box faint at rest, the head\'s in full');
 const third = await rect('#lib .hk-row:nth-child(3)');
+const unslow = await slowed(`document.querySelector('#lib .hk-row:nth-child(3)')`); // the read that needs eased() (waits.mjs)
 await p.mouse('mouseMoved', third.l + 300, third.t + third.h / 2, 'none'); await eased();
 ok(await full('#lib .hk-row:nth-child(3) .hk-check') && await faint('#lib .hk-row:nth-child(4) .hk-check'), 'ticks: hovering a row shows its box in full, it alone');
+await unslow();
 // The two kinds of list: on the page (the library, its third row hovered), and in its own scrolling box (the chapters).
 const surfaceLow = await colourOf('var(--surface-low)'), hoverInk = await colourOf('var(--hover)');
 const pageRow = await p.js(`(() => { const r = getComputedStyle(document.querySelector('#lib .hk-row:nth-child(3)')); return { radius: r.borderTopLeftRadius, bg: r.backgroundColor, line: r.borderTopWidth }; })()`);

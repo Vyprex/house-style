@@ -8,7 +8,7 @@
 
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-import { p, ok, until, settled, resize, opened, onStage, finish } from './suite.mjs';
+import { p, ok, until, settled, slowed, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
@@ -117,10 +117,14 @@ await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`)
 const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot'), d.getElementById('motion-levels')].map(e => e.getBoundingClientRect()))`));
 ok(Math.abs((track[0].top + track[0].bottom) - (track[1].top + track[1].bottom)) < 1 && track[0].top >= track[2].bottom,
     `motion stage: the moving box in the middle of its track, the track under the pills (${track.map(r => Math.round(r.top) + '–' + Math.round(r.bottom)).join(', ')})`);
+// At its end, 8 from the track's edge as at its start: past the middle alone was true a fifth of the
+// way into the ease, so a read that did not wait for the stage could still pass.
+const unslow = await slowed(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-motion-dot')`); // the read that needs stageEased() (waits.mjs)
 await inStage(`d.getElementById('motion-track').click()`); await stageEased();
 const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot')].map(e => e.getBoundingClientRect()))`));
-ok(moved[0].width > 200 && moved[1].left > moved[0].left + moved[0].width / 2 && moved[1].right <= moved[0].right,
-    `motion stage: the box moves to the track's far end, inside it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
+await unslow();
+ok(moved[0].width > 200 && Math.abs(moved[0].right - 8 - moved[1].right) < 0.5,
+    `motion stage: the box moves to the track's far end, 8 from it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
 await opened('#chips');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
 ok(card[0] > card[1] - 40, `chips stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);

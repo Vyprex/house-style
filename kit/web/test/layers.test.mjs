@@ -12,7 +12,7 @@ const { server, port } = await serveKit();
 // With the browser's scrollbars, so one taking room is seen.
 const p = await launch({ width: 1400, height: 900, scrollbars: true });
 // Made before the page loads, so the page counts its Backs (waits.mjs).
-const { until, settled, eased, late } = waits(p);
+const { until, settled, eased, slowed, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 
@@ -119,11 +119,13 @@ ok(!await shown('m-sort'), 'menu: and Back closes that one');
 // --- Actions on a row -----------------------------------------------------------------------------
 await middle('.kp-layer-row');
 const rowAt = await p.centre('.kp-layer-row .kp-row-text');
+const unslow = await slowed(`document.getElementById('m-row')`); // the read that needs eased() (waits.mjs)
 await p.clickAt(rowAt.x, rowAt.y, 'right'); await eased();
 // At the pointer within a pixel (layers.js rounds the place), and exactly where it placed it: the menu
-// comes in 4 px over 120 ms on an ease that does most of it in the first 40, so one read before it is
-// over is off by less than a pixel, which the pointer's pixel alone lets through.
+// comes in 4 px on an ease that does most of it at once, so one read before it is over is off by
+// less than a pixel, which the pointer's pixel alone lets through.
 const ctx = await rect('#m-row'), placed = await p.js(`(() => { const s = document.getElementById('m-row').style; return { l: parseFloat(s.left), t: parseFloat(s.top) }; })()`);
+await unslow();
 ok(await shown('m-row') && Math.abs(ctx.l - rowAt.x) < 1 && Math.abs(ctx.t - rowAt.y) < 1 && ctx.l === placed.l && ctx.t === placed.t, 'row: a right-click opens its menu at the pointer');
 await p.key('Escape'); await settled();
 ok(!await shown('m-row') && await p.js(`document.activeElement.classList.contains('kp-layer-row')`), 'row: Esc gives focus back to the row');

@@ -10,7 +10,7 @@ import { waits } from './waits.mjs';
 const { server, port } = await serveKit();
 const p = await launch();
 // Made before the page loads, so the page counts its Backs (waits.mjs).
-const { until, settled, eased, late } = waits(p);
+const { until, settled, eased, slowed, late } = waits(p);
 await p.load(`http://localhost:${port}/web/test/fixture.html`);
 await p.drawn();
 
@@ -42,16 +42,14 @@ ok(new Set(widths).size === 1, 'pills: every pill one width');
 const squeezed = await p.js(`[...document.querySelectorAll('#controls hk-segmented:not(.hk-apart)')].flatMap(s => [...s.querySelectorAll('button')]
     .filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent.trim()))`);
 ok(squeezed.length === 0, `pills: every pill as wide as its words, however narrow its place (${squeezed.join(', ') || 'none squeezed'})`);
-// The pills' ease made 2 s for this read: at 240 ms a settle under load outlasted it, so a read at
-// rest alone (eased() made settled()) found the end and the fault slipped through.
-await p.js(`document.querySelector('${seg}').style.setProperty('--motion', '2s')`);
+const unslow = await slowed(`document.querySelector('${seg}')`); // the read that needs eased() (waits.mjs)
 await p.click('hk-reset[for="s-day"] button'); await settled();
 ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
 await eased();
 const chosenLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector('${seg} [aria-checked="true"]'));
     const s = document.createElement('span'); s.style.color = 'var(--text)'; s.style.backgroundColor = 'var(--surface-variant)'; document.body.append(s);
     const v = getComputedStyle(s), r = { grey: c.backgroundColor === v.backgroundColor, ink: c.color === v.color }; s.remove(); return r; })()`);
-await p.js(`document.querySelector('${seg}').style.removeProperty('--motion')`);
+await unslow();
 ok(chosenLook.grey && chosenLook.ink, `pills: the chosen one grey, a lighter surface in the text's colour, not the accent (${JSON.stringify(chosenLook)})`);
 const ownWidths = await p.js(`[...document.querySelectorAll('hk-segmented.hk-own-widths button')].map(b => Math.round(b.getBoundingClientRect().width))`);
 ok(new Set(ownWidths).size > 1, `pills: with hk-own-widths, each its own word's width (${ownWidths})`);

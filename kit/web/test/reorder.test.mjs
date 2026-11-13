@@ -4,7 +4,7 @@
 // Usage: node kit/web/test/reorder.test.mjs. Exit status 1 when any check fails.
 
 import { wait } from '../../../checks/browser.mjs';
-import { p, ok, onStage, finish, until, settled, eased } from './suite.mjs';
+import { p, ok, onStage, finish, until, settled, eased, slowed } from './suite.mjs';
 
 const plain = 'order=on&sort=none&picks=off';
 const stage = async (query = plain, width) => {
@@ -39,8 +39,10 @@ ok(place.gap === 8, `order: 8 from the handle to what follows it (${place.gap})`
 ok(place.roomW === 24 && Math.abs(place.titleX - place.nameX) < 0.5, `order: the head row keeps the room, its name over the titles (${place.titleX}, ${place.nameX})`);
 ok(place.label === `Move ${place.name}` && place.popup === 'menu', `order: the handle named for its row and says it opens a menu (${place.label}, ${place.popup})`);
 ok(place.colour === await token('--text-faint'), `order: the handle faint at rest (${place.colour})`);
+const unslow = await slowed(`document.querySelector('${handleOf(2)}')`); // the read that needs eased() (waits.mjs)
 await p.mouse('mouseMoved', ...Object.values(await p.centre(handleOf(2))), 'none'); await eased();
 ok(await p.js(`getComputedStyle(document.querySelector('${handleOf(2)}')).color`) === await token('--text'), 'order: the handle in full under the pointer');
+await unslow();
 
 // --- The drag -----------------------------------------------------------------------------------
 await stage();

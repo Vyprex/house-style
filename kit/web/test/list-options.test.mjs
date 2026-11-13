@@ -4,7 +4,7 @@
 // Usage: node kit/web/test/list-options.test.mjs. Exit status 1 when any check fails.
 
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { p, ok, opened, onStage, resize, finish, until, settled, eased } from './suite.mjs';
+import { p, ok, opened, onStage, resize, finish, until, settled, eased, slowed } from './suite.mjs';
 import { expectedFit, wordsJs } from './order.mjs';
 
 // 1. From Manhwara's library rebuilt from the kit (2026-11-06).
@@ -202,9 +202,11 @@ const surfaceLow = await p.js(lowGround);
 const park = () => p.mouse('mouseMoved', 1, 1, 'none');
 await park(); await eased();
 const closedAt = JSON.parse(await p.js(toggleState)), topAt = await p.js(rowTop);
+const unslow = await slowed(`document.querySelector('#stage .hk-row-toggle')`); // the read that needs eased() (waits.mjs)
 await p.click('#stage .hk-row-toggle');
 await park(); await eased();
 const openedAt = JSON.parse(await p.js(toggleState));
+await unslow();
 ok(closedAt.expanded === 'false' && !closedAt.shown && closedAt.label === 'Show its chapters' && closedAt.controls
     && openedAt.expanded === 'true' && openedAt.shown && openedAt.label === 'Hide its chapters' && openedAt.other === 'Show its chapters' && openedAt.turned === '90deg'
     && openedAt.said === 'The toggle said change: true' && openedAt.size[0] === 32 && openedAt.size[1] === 18,
