@@ -30,7 +30,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); ten `house-faults-*` in temp.
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); eleven `house-faults-*` in temp
+(one more from the crashed `--changed` runs, which may show what outlived the kill).
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
