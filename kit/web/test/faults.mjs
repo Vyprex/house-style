@@ -18,7 +18,7 @@
 // detached, what was still closing, or on another system anything, would stay and take a port
 // or a file of the next run. So each suite's temporary folder is inside the scratch folder, and
 // whatever still names that folder on its command line is ended after every run; one its kill can
-// no longer end, already ending, is said and not waited on (runs.mjs, clearUp).
+// no longer end, already ending, is set aside at the limit and said (runs.mjs, clearUp).
 //
 // Runs at once (`--at-once`) each have a scratch copy of their own, so a plant never reaches
 // another run and what one leaves running is ended by it alone.
@@ -42,7 +42,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { atOnceOf, chromeVersion, cleanPass, clearLimit, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
+import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -639,15 +639,16 @@ const toolProof = [
             return !found ? 'found nothing' : took < slowestGone / 2 ? `gone in ${took} ms, before the keeper stopped` : '';
         } catch (e) { return e.message; } finally { keeper.kill(); }
     } },
-    { name: 'what its kill cannot end is not waited on', async run(copy) {
+    { name: 'what its kill cannot end is set aside at the limit', async run(copy) {
         // A process naming the copy's mark, and a kill that fails and leaves it: as one whose ending is stuck.
         const one = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', copy.mark], { stdio: 'ignore' });
         await new Promise(r => one.once('spawn', r));
-        const failing = () => ({ failed: true, said: 'planted' }), began = Date.now();
+        // Waited on to the limit as any, as one ending the usual way gives its memory back meanwhile; then set aside.
+        const failing = () => ({ failed: true, said: 'planted' }), limit = 2000;
         try {
-            const first = await clearUp(copy, clearLimit, failing), second = await clearUp(copy, clearLimit, failing);
+            const first = await clearUp(copy, limit, failing), began = Date.now(), second = await clearUp(copy, limit, failing);
             return first.ending.length !== 1 || first.ending[0] !== String(one.pid) ? `set aside: ${first.ending.join(', ') || 'none'}, not ${one.pid}`
-                : Date.now() - began > 5000 ? `waited on, ${seconds(Date.now() - began)}` : second.found ? 'waited on again by the next clearing' : '';
+                : first.took < limit ? `set aside after ${first.took} ms, before the limit` : second.found || Date.now() - began > limit ? 'waited on again by the next clearing' : '';
         } catch (e) { return e.message.split('\n')[0]; } finally { one.kill(); }
     } },
     { name: "a change's faults", async run(copy) {
@@ -787,7 +788,7 @@ async function plant(copy, f, limit) {
         const others = r.failed.filter(l => !l.startsWith(f.check)).map(l => l.slice(0, 70));
         const said = [verdict === 'did not run' ? (r.timedOut ? 'out of time' : r.lines.find(l => /Error/.test(l)) ?? r.lines.at(-1) ?? 'nothing printed')
             : others.length ? `also failed: ${others.join(' · ')}` : '', r.stuck ? 'its suite was still there 10 s after it was ended' : '',
-            r.ending ? `${r.ending} left still ending, past its kill: not waited on` : ''].filter(Boolean).join('; ');
+            r.ending ? `${r.ending} left still ending past its kill at the limit, set aside` : ''].filter(Boolean).join('; ');
         return { verdict, said, took: r.took, left: r.left, stuck: r.stuck };
     } finally {
         writeFileSync(path, was);

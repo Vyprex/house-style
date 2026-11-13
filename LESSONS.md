@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A rule made for a rare case is checked to leave the usual one as it was, before
+  the session calls itself sure.** To stop whole fault runs dying on a Chrome stuck ending past its
+  kill, the session proposed setting aside at once a process still listed after its kill failed;
+  the owner let it go ahead *if sure*, and it said it was. The first whole run said in 42 of 80
+  faults that something was set aside: Chromes ending the usual way fail their second kill too, so
+  the next run started before their memory was given back, and Claude Code stopped the run with
+  the device short of memory. The rule now acts only at the 60 s limit, where the run used to stop.
+  Before a rule for the rare case is called sure, what it does to the common case is looked at,
+  and the first run's counts are read for it.
+
 - **2026-11-13 — A prototype is the house's, built on the kit, and a change goes into it
   first.** Each project made its own: Manhwara its interface itself on invented data, on a kit
   of its own, then 32 commits moving three screens onto the house kit (`house-kit`); Prospera a

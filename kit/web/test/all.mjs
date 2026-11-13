@@ -44,7 +44,7 @@ try {
         took.get(suite).push(r.took);
         if (passed) good.set(suite, good.get(suite) + 1); else bad++;
         const said = [seconds(r.took).padStart(5), times > 1 ? `run ${t} of ${times}` : '', passed && r.passed.length ? `${r.passed.length} checks` : '',
-            r.stuck ? 'still there 10 s after it was ended' : '', r.ending ? `${r.ending} left still ending, past its kill` : ''].filter(Boolean).join(', ');
+            r.stuck ? 'still there 10 s after it was ended' : '', r.ending ? `${r.ending} left still ending past its kill, set aside` : ''].filter(Boolean).join(', ');
         const under = passed ? [] : r.finished ? r.failed.map(l => 'FAIL  ' + l.slice(0, 300))
             : [`it gave no closing line${r.timedOut ? ', out of time' : ''}; its last lines:`, ...r.lines.slice(-6).map(l => l.slice(0, 300))];
         console.log([`${passed ? 'ok     ' : 'FAILED '} ${suite.padEnd(wide)} ${said}`, ...under.map(l => '        ' + l)].join('\n'));

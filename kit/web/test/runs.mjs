@@ -129,12 +129,14 @@ function describe(pids, answered) {
  * as ending. One still listed `limit` ms after the first was found stops the whole run, saying what
  * each one still there is.
  *
- * One still listed after its kill failed is ending: killed, its last thread not yet gone, and nothing
- * ends it sooner. It is not waited on, and the copy remembers it while it is listed, so the next
- * clearing does not wait on it either. It can take nothing a next run needs: every port is one the
- * system picks and every Chrome has a profile of its own; only that profile stays held. Found
- * 2026-11-13, a whole run stopped by Chrome's browser process: 1 thread, 102 s old, the kill
- * answering *no running instance*, gone later. `killer` is for the proof.
+ * One still listed at the limit after its kill failed is ending: killed, its last thread not yet
+ * gone, and nothing ends it sooner. It is set aside instead of stopping the run, and the copy
+ * remembers it while it is listed, so the next clearing does not wait on it again. It can take
+ * nothing a next run needs: every port is one the system picks and every Chrome has a profile of
+ * its own; only that profile stays held. Found 2026-11-13, a whole run stopped by Chrome's browser
+ * process: 1 thread, 102 s old, the kill answering *no running instance*, gone later. Set aside at
+ * once instead, the Chromes ending as they usually do were too, in 42 of 80 faults: the next run
+ * started before their memory was given back, and the device ran short. `killer` is for the proof.
  */
 export async function clearUp(copy, limit = clearLimit, killer = kill) {
     // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
@@ -144,11 +146,13 @@ export async function clearUp(copy, limit = clearLimit, killer = kill) {
     const waited = async () => (await running(copy)).filter(pid => !ending.has(pid));
     const left = listed.filter(pid => !ending.has(pid));
     for (let now = left; now.length; now = await waited()) {
-        if (Date.now() - began > limit) throw new Error(`still running ${seconds(Date.now() - began)} after a run:\n${describe(now, answered)}`);
-        for (const pid of now) {
-            if (answered.get(pid)?.failed) { ending.set(pid, answered.get(pid).said); aside.push(pid); }
-            else answered.set(pid, killer(pid));
+        if (Date.now() - began > limit) {
+            const live = now.filter(pid => !answered.get(pid)?.failed);
+            if (live.length) throw new Error(`still running ${seconds(Date.now() - began)} after a run:\n${describe(now, answered)}`);
+            for (const pid of now) { ending.set(pid, answered.get(pid).said); aside.push(pid); }
+            continue;
         }
+        for (const pid of now) answered.set(pid, killer(pid));
         await new Promise(r => setTimeout(r, 300));
     }
     return { found: left.length, took: left.length ? Date.now() - began : 0, ending: aside };

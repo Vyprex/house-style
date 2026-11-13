@@ -57,14 +57,14 @@ Step 4: **item 1 built** (`.hk-button.small`, the bar's buttons small by the bar
 recipe, checks, six faults caught; `INTERFACE.md`, with a category's own hues). Its `--changed`
 threw twice in `runs.mjs` `clearUp` (*still running 60 s after a run*: a process outlived
 `taskkill /T /F`), after 20 and 32 faults all as they should, the device under load; committed on
-the owner's word (*"Commit now"*). **Why, found (2026-11-13):** the throw now says what is left
-(af3da00); a whole run threw after 31 faults: Chrome's browser process, 1 thread, 102 s old,
-`taskkill` answering *no running instance*: killed, its ending stuck on a thread (why, not known);
-gone later. Ports are the system's pick and each Chrome's profile its own: it holds nothing a next
-run takes, only its profile (the `house-chrome-*` left in temp). **Proposed, for the owner:** a
-process whose kill failed, still listed, is *ending*: not waited on, said, remembered by the copy;
-proved with a kill made to fail. **Next:** that, as decided, until a whole run gets through; then
-item 3, the number field
+the owner's word (*"Commit now"*). **Why, found (2026-11-13):** Chrome's browser process, killed, its
+ending stuck on a thread (why, not known), `taskkill` answering *no running instance* (af3da00
+says what is left). **Built** on the owner's word (*"if you are sure"*): one still listed at the
+60 s limit after its kill failed is set aside, said, remembered by the copy; set aside at once
+first, it took the usual endings too (`LESSONS.md`). A whole run with that first form went ~80
+faults, all as they should, then Claude Code stopped it, the device at 0.7 of 7.8 GB free (Brave
+2.2 GB); the limit form is proved, its whole run not yet. **Next:** that whole run when the
+device has the memory (the owner's go); then item 3, the number field
 (`hk-number` in `controls.js`; read `HkSlider`'s typed box and `HkField` first), item 2 (the
 bar's *Rate* is that field), then 4–12. The guard: 1 commit to parts, 1 to tools.
 
