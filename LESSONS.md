@@ -37,6 +37,19 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A check reached only through an earlier one is joined to it, or it is never seen
+  to fail.** The status picker's keys were three checks in a row (Enter opens on the current
+  status, ↓ and Enter pick, Esc changes nothing): every fault that broke the second or third broke
+  the first, and a fault run ends at the first check that fails, so the later two could not be
+  seen failing on a fault of their own. They are one check now, which a late value (the menu
+  valued a task after it opens) fails. A microtask was planted first and missed: queued in a
+  listener of a real click it runs before the next listener, so it delayed nothing; a planted
+  fault is first a fault. So too *status option dead*, planted on the pills alone, missed: the
+  option also widens the column and draws the menu, so the three now ask one `pickers(o)`, the
+  place to plant it. In the same work an edit made by an inline script
+  wrote `\'` as `'` into `options.js` and broke it; the house rule (edits by the editor tools) is
+  what would have kept it out.
+
 - **2026-11-13 — A check comparing two states reads them with nothing easing.** The
   configurator's *bar-menu=on changes what the stage shows* compares the stage read after a row is
   picked; with the option planted dead it still differed, first under load, then alone: the bar

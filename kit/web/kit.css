@@ -428,6 +428,23 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 /* The words full ink on that shade: --text falls to 7.46 on it in the dark themes, under its floor of 8. A facet's stay the accent. */
 .hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible) { color: rgb(var(--ink)); }
 .hk-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--hairline-strong); }
+/* A status's dot before its words in a menu, the gap the item's own. */
+.hk-menu-item > .hk-swatch { flex: none; margin: 0; }
+/* The status picker (hk-status): a pill 32 high in the status's own colour (--hk-swatch, from its
+   menu item) on 16 % of it, 26 % under the pointer; a dot 8, the name, ⌄ at 70 %; grey with no
+   colour. As wide as its words, or as its cell (.hk-fill), the ⌄ then at its end. */
+hk-status { display: inline-flex; flex: none; max-width: 100%; }
+hk-status.hk-fill { display: flex; width: 100%; }
+.hk-status-pill {
+    display: inline-flex; align-items: center; gap: 6px; width: 100%; min-width: 0; height: var(--control-small);
+    padding: 0 var(--space-2) 0 var(--space-3); border: 0; border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--hk-swatch, var(--text-muted)) 16%, transparent); color: var(--hk-swatch, var(--text-muted));
+    font-size: var(--type-secondary); font-weight: var(--weight-strong); white-space: nowrap;
+}
+.hk-status-pill:hover { background: color-mix(in srgb, var(--hk-swatch, var(--text-muted)) 26%, transparent); }
+.hk-status-pill > .hk-swatch { flex: none; margin: 0; background: currentColor; }
+.hk-status-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
+.hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; opacity: 0.7; }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
    its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at

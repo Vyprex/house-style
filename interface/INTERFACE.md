@@ -122,7 +122,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
    then, under a hairline, the two orders of the sort chosen, named for it (*Highest first*,
    *Lowest first*), the current one shaded; a sort picked comes in its own order, the current
    one picked again stays as it is; a sort with one order shows that one, greyed. Its button:
-   the order's arrow, the sort's name, ⌄ (the owner's pick, 2026-11-08).
+   the order's arrow, the sort's name, ⌄ (the owner's pick, 2026-11-08). A thing's status (a
+   series' reading status) is a status picker: a pill 32 high in the status's own colour on a
+   tint of it, a dot, the name and ⌄, opening the statuses, each with its dot; under a hairline
+   the action that takes the thing away, in red (Manhwara's, H3).
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so

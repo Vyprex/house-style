@@ -251,6 +251,21 @@
                     <button aria-disabled="true" data-tip="Sync: waiting for the connection"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button>
                     <hr><button class="danger" data-dialog="d-delete"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters…</button></hk-menu>
                 <p class="hk-note">The same menu both ways. Delete asks first: Undo cannot reach files.</p></div>
+            <div class="kp-control"><h3>A status picker</h3>
+                <div class="kp-row" id="statuses"><span style="width: 136px; display: flex"><hk-status id="st-solo" class="hk-fill" menu="m-status" value="reading"></hk-status></span>
+                    <hk-status id="st-tower" menu="m-status" value="planning"></hk-status><hk-status id="st-draft" menu="m-state" value="ready"></hk-status><hk-status id="st-plain" menu="m-state" value="draft"></hk-status></div>
+                <hk-menu id="m-status" label="Status" value="">
+                    <button data-value="reading" style="--hk-swatch: #5b9be6"><span class="hk-swatch"></span>Reading</button>
+                    <button data-value="planning" style="--hk-swatch: #9a8cf0"><span class="hk-swatch"></span>Plan to read</button>
+                    <button data-value="paused" style="--hk-swatch: #dba24a"><span class="hk-swatch"></span>On hold</button>
+                    <button data-value="completed" style="--hk-swatch: #5bb585"><span class="hk-swatch"></span>Completed</button>
+                    <button data-value="dropped" style="--hk-swatch: #df6d66"><span class="hk-swatch"></span>Dropped</button>
+                    <hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>
+                <hk-menu id="m-state" label="State" value="">
+                    <button data-value="ready" style="--hk-swatch: var(--good)"><span class="hk-swatch"></span>Ready</button>
+                    <button data-value="waiting" style="--hk-swatch: var(--warn)"><span class="hk-swatch"></span>Waiting</button>
+                    <button data-value="draft"><span class="hk-swatch"></span>Draft</button></hk-menu>
+                <p class="hk-note">Each status in the app's own colour, or the kit's green and amber, or none; one menu for every picker.</p></div>
             <div class="kp-control"><h3>A panel</h3>
                 <div class="kp-row"><button class="hk-button" data-menu="p-filter"><svg class="hk-icon" data-icon="filter"></svg>Filters<svg class="hk-icon" data-icon="opens-here"></svg></button></div>
                 <hk-popover id="p-filter" label="Filters" data-say>
@@ -439,8 +454,8 @@
     for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
     // The layers: what each did, on its own line.
     const layerSaid = document.getElementById('layer-said');
-    for (const type of ['change', 'leave']) document.addEventListener(type, e => {
-        if (e.target.closest?.('#layers') && e.target.matches('hk-menu, hk-popover, dialog')) layerSaid.textContent = `${e.target.id} said ${type}: ${JSON.stringify(e.detail?.value)}`;
+    for (const type of ['change', 'leave', 'confirm']) document.addEventListener(type, e => {
+        if (e.target.closest?.('#layers') && e.target.matches('hk-menu, hk-popover, dialog, hk-status')) layerSaid.textContent = `${e.target.id} said ${type}: ${JSON.stringify(e.detail?.value)}`;
     });
     for (const b of document.querySelectorAll('#m-row [data-act]')) b.addEventListener('click', () => { layerSaid.textContent = `${b.dataset.act}: Solo Leveling`; });
     // The Creator filter, as an app writes it: the picked name first, then at most eight found, most series first, and a line for the rest.

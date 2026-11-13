@@ -486,6 +486,69 @@ const paged = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 ok(Math.abs(paged - pagedTo) < 2, 'scrollbar: a click on the track moves a screen towards it');
 ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
 
+// --- A status picker ------------------------------------------------------------------------------
+// Two pickers sharing Manhwara's five statuses and Remove from library; two sharing the kit's colours.
+{
+const pill = id => `#${id} > .hk-status-pill`;
+const onPill = id => p.js(`document.activeElement === document.querySelector(${q(pill(id))})`);
+const colourIn = (value, mix) => p.js(`(() => { const s = document.createElement('span'); s.style.color = ${q(value)}; s.style.backgroundColor = ${q(mix ?? 'transparent')}; document.body.append(s); const c = getComputedStyle(s); const r = [c.color, c.backgroundColor]; s.remove(); return r; })()`);
+await middle('#statuses');
+const look = await p.js(`(() => { const b = document.querySelector(${q(pill('st-tower'))}), c = getComputedStyle(b), dot = b.querySelector('.hk-swatch'), d = getComputedStyle(dot), icon = b.querySelector('.hk-icon'), i = getComputedStyle(icon);
+    return { h: b.getBoundingClientRect().height, radius: parseFloat(c.borderTopLeftRadius), pad: [c.paddingLeft, c.paddingRight].join(' '), gap: c.columnGap, size: c.fontSize, weight: c.fontWeight, color: c.color, bg: c.backgroundColor,
+        dot: [dot.getBoundingClientRect().width, dot.getBoundingClientRect().height, d.backgroundColor], icon: [icon.getBoundingClientRect().width, i.opacity, icon.innerHTML.includes('m6 9 6 6 6-6')],
+        name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'), menu: b.dataset.menu }; })()`);
+const [violet, violetTint] = await colourIn('#9a8cf0', 'color-mix(in srgb, #9a8cf0 16%, transparent)');
+ok(look.h === 32 && look.radius >= 16 && look.pad === '12px 8px' && look.gap === '6px' && look.size === '13px' && look.weight === '600',
+    `status picker: a pill 32 high, padding 12 and 8, gap 6, 13 px 600 (${JSON.stringify(look)})`);
+ok(look.color === violet && look.bg === violetTint, `status picker: in its status's colour on 16 % of it (${look.color}, ${look.bg})`);
+ok(look.dot[0] === 8 && look.dot[1] === 8 && look.dot[2] === violet && look.icon[0] === 14 && look.icon[1] === '0.7' && look.icon[2],
+    `status picker: a dot 8 in the colour, then ⌄ 14 at 70 % (${JSON.stringify([look.dot, look.icon])})`);
+ok(look.name === 'Plan to read' && look.label === 'Status: Plan to read' && look.menu === 'm-status', `status picker: named from its menu's item, its label the menu's and the name (${look.name}; ${look.label})`);
+const kitColours = await p.js(`[getComputedStyle(document.querySelector(${q(pill('st-draft'))})).color, getComputedStyle(document.querySelector(${q(pill('st-plain'))})).color, document.getElementById('st-draft').style.getPropertyValue('--hk-swatch')]`);
+ok(kitColours[0] === (await colourIn('var(--good)'))[0] && kitColours[1] === (await colourIn('var(--text-muted)'))[0] && kitColours[2].trim() === 'var(--good)',
+    `status picker: the kit's green kept as var(--good), so it follows the theme; no colour, grey (${JSON.stringify(kitColours)})`);
+const fillW = (await rect(pill('st-solo'))).w, ownW = await p.js(`(() => { const b = document.querySelector(${q(pill('st-tower'))}), n = b.querySelector('.hk-status-name'); return { w: b.getBoundingClientRect().width, end: b.getBoundingClientRect().right - b.querySelector('.hk-icon').getBoundingClientRect().right, nameEnd: b.querySelector('.hk-icon').getBoundingClientRect().left - n.getBoundingClientRect().right }; })()`);
+ok(fillW === 136 && Math.abs(ownW.end - 8) < 0.5 && Math.abs(ownW.nameEnd - 6) < 0.5, `status picker: .hk-fill as wide as its cell (${fillW}); else as its words (${JSON.stringify(ownW)})`);
+const towerAt = await p.centre(pill('st-tower'));
+await p.mouse('mouseMoved', towerAt.x, towerAt.y, 'none'); await eased();
+ok(await p.js(`getComputedStyle(document.querySelector(${q(pill('st-tower'))})).backgroundColor`) === (await colourIn('transparent', 'color-mix(in srgb, #9a8cf0 26%, transparent)'))[1], 'status picker: 26 % of its colour under the pointer');
+await p.js(`window.menuSaid = 0; document.getElementById('m-status').addEventListener('change', () => menuSaid++)`);
+await p.click(pill('st-tower')); await eased();
+const tRect = await rect(pill('st-tower')), smRect = await rect('#m-status');
+const opened = await p.js(`(() => { const items = [...document.querySelectorAll('#m-status .hk-menu-item')];
+    return { checked: items.filter(b => b.getAttribute('aria-checked') === 'true').map(b => b.dataset.value), remove: [items.at(-1).getAttribute('role'), items.at(-1).hasAttribute('aria-checked')],
+        expanded: [...document.querySelectorAll('[data-menu="m-status"]')].map(b => b.parentElement.id + ':' + b.getAttribute('aria-expanded')),
+        dot: (() => { const b = items[2], d = b.querySelector('.hk-swatch'), r = d.getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(b.lastChild);
+            return [r.width, getComputedStyle(d).backgroundColor, Math.round(r.left - b.getBoundingClientRect().left), Math.round(t.getBoundingClientRect().left - b.getBoundingClientRect().left)]; })() }; })()`);
+ok(await shown('m-status') && smRect.t >= tRect.b && Math.abs(smRect.l - tRect.l) < 1 && opened.checked.join() === 'planning' && opened.remove[0] === 'menuitem' && !opened.remove[1],
+    `status picker: its menu opens under it, from its start, holding its value; Remove an action, not a choice (${JSON.stringify(opened)})`);
+ok(opened.expanded.join() === 'st-solo:false,st-tower:true', `status picker: only the picker it opened from expanded (${opened.expanded})`);
+ok(opened.dot[0] === 8 && opened.dot[1] === (await colourIn('#dba24a'))[0] && opened.dot[2] === 10 && opened.dot[3] === 28, `status picker: each status's dot 8 in its colour, 10 in, its words 10 after it (${JSON.stringify(opened.dot)})`);
+await p.click('#m-status [data-value="completed"]'); await eased();
+const picked = await p.js(`(() => { const t = document.getElementById('st-tower'); return { value: t.value, name: t.querySelector('.hk-status-name').textContent, color: getComputedStyle(t.firstElementChild).color, said: document.getElementById('layer-said').textContent, menu: menuSaid }; })()`);
+ok(!(await shown('m-status')) && picked.value === 'completed' && picked.name === 'Completed' && picked.color === (await colourIn('#5bb585'))[0], `status picker: a status picked closes the menu, the picker takes it (${JSON.stringify(picked)})`);
+ok(picked.said === 'st-tower said change: "completed"' && picked.menu === 0, `status picker: change said by the picker, never by the shared menu (${picked.said}; the menu ${picked.menu})`);
+ok(await onPill('st-tower'), 'status picker: focus back on the picker');
+await p.click(pill('st-solo')); await eased();
+ok(await p.js(`document.querySelector('#m-status [aria-checked="true"]')?.dataset.value`) === 'reading', 'status picker: the shared menu opens with each picker\'s own value');
+await p.click('#m-status [value="remove"]'); await eased();
+const removed = await p.js(`({ value: document.getElementById('st-solo').value, said: document.getElementById('layer-said').textContent, menu: menuSaid })`);
+ok(!(await shown('m-status')) && removed.value === 'reading' && removed.said === 'st-solo said confirm: "remove"' && removed.menu === 0, `status picker: Remove says confirm from the picker, which keeps its status (${JSON.stringify(removed)})`);
+await p.js(`document.querySelector(${q(pill('st-tower'))}).focus()`);
+await p.key('Enter'); await eased();
+const byKeys = [await shown('m-status') && await focused() === 'completed'];
+await p.key('ArrowDown'); await p.key('Enter'); await eased();
+byKeys.push(await p.js(`document.getElementById('st-tower').value`) === 'dropped' && await onPill('st-tower'));
+await p.key('Enter'); await eased(); await p.key('Escape'); await settled();
+byKeys.push(!(await shown('m-status')) && await p.js(`document.getElementById('st-tower').value`) === 'dropped' && await onPill('st-tower'));
+ok(byKeys.every(Boolean), `status picker: by keys, Enter opens it on its current status, ↓ and Enter pick the next, Esc changes nothing, focus back on the picker each time (${byKeys})`);
+const saidBefore = await said();
+await p.js(`document.getElementById('st-tower').value = 'paused'`);
+ok(await p.js(`document.querySelector(${q(pill('st-tower'))}).getAttribute('aria-label')`) === 'Status: On hold' && await said() === saidBefore && await p.js('menuSaid') === 0,
+    'status picker: a value set by a script shows, said by no one');
+await p.mouse('mouseMoved', 5, 5); await settled();
+}
+
 // --- The page as a whole --------------------------------------------------------------------------
 await p.click('[data-dialog="d-rename"]'); await settled();
 await p.click('[data-menu="m-folder"]'); await eased();

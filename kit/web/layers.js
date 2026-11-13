@@ -308,7 +308,10 @@ class HkPopover extends HTMLElement {
     openAt(where, opener = document.activeElement) {
         open(this, { kind: this.kind, opener, anchor: where.anchor ?? where.row, reposition: where.anchor ? () => place(this, where) : null, onClose: reason => { this.syncOpeners(false); this.closed(reason); } });
         place(this, where);
-        this.syncOpeners(Boolean(where.anchor));
+        // Expanded: the button it opened from, where one menu serves many (a row's ⋮, each status picker).
+        const openers = this.openers, from = openers.includes(opener) ? [opener] : openers;
+        this.syncOpeners(false);
+        if (where.anchor) for (const b of from) b.setAttribute('aria-expanded', 'true');
         this.opened();
     }
     close(reason = 'done') { close(this, reason); }
@@ -425,7 +428,7 @@ class HkMenu extends HkPopover {
                     this.value = value;
                     this.order = order;
                     this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { value, order } }));
-                } else if (this.hasAttribute('value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
+                } else if (this.hasAttribute('value') && item.hasAttribute('data-value') && item.dataset.value !== this.value) { this.value = item.dataset.value; say(this, 'change', this.value); }
             }, true);
             this.addEventListener('keydown', e => this.key(e));
             // Facets the app writes as they are found (a field's names) are taken as they come, and
@@ -450,6 +453,8 @@ class HkMenu extends HkPopover {
         }
         this.followOwn();
         this.sync();
+        // Status pickers drawn before their menu learn now what their value is called.
+        if (this.id) for (const p of document.querySelectorAll(`hk-status[menu="${CSS.escape(this.id)}"]`)) p.sync?.();
     }
     /** The facet of one's own whose slider `node` is, or null. */
     ownOf(node) { return node instanceof Element && node.localName === 'hk-slider' ? this.items.find(b => sliderOf(b) === node) ?? null : null; }
@@ -490,8 +495,11 @@ class HkMenu extends HkPopover {
         for (const b of this.items) {
             b.classList.add('hk-menu-item');
             b.tabIndex = -1;
-            b.setAttribute('role', choosing ? 'menuitemradio' : 'menuitem');
-            if (choosing) b.setAttribute('aria-checked', String(b.dataset.order ? b.dataset.order === this.order : b.dataset.value === this.value));
+            // In a menu of one of many, an item with no value of its own is an action beside them (Remove from library).
+            const radio = choosing && (b.hasAttribute('data-value') || b.hasAttribute('data-order'));
+            b.setAttribute('role', radio ? 'menuitemradio' : 'menuitem');
+            if (radio) b.setAttribute('aria-checked', String(b.dataset.order ? b.dataset.order === this.order : b.dataset.value === this.value));
+            else b.removeAttribute('aria-checked');
         }
         for (const hr of this.querySelectorAll('hr')) hr.setAttribute('role', 'separator');
         if (!choosing) return;
@@ -506,8 +514,8 @@ class HkMenu extends HkPopover {
             if (sorting) this.syncSortOpener(opener, item, labels);
         }
     }
-    /** Its choices: a sort menu's sorts, without the orders it draws; any other menu's items. */
-    get choices() { return this.items.filter(b => !b.dataset.order); }
+    /** Its choices: a sort menu's sorts, without the orders it draws; any other menu's items with a value. */
+    get choices() { return this.items.filter(b => b.hasAttribute('data-value')); }
     /** A sort menu's orders, under a hairline after the sorts: the two of the sort chosen, or its one, greyed. */
     drawOrders() {
         let group = this.querySelector(':scope > .hk-sort-orders');
@@ -630,6 +638,75 @@ class HkMenu extends HkPopover {
     }
 }
 define('hk-menu', HkMenu);
+
+/**
+ * <hk-status menu="statuses" value="reading"></hk-status>: a thing's status, a pill in the status's
+ * own colour (a dot, its name, ⌄) opening the statuses. One hk-menu with a value serves every picker
+ * of a screen: each item a status, <button data-value="reading" style="--hk-swatch: #5b9be6"><span
+ * class="hk-swatch"></span>Reading</button>, its colour the app's (the kit's named ones var(--good),
+ * var(--warn), var(--danger); none, grey); under an <hr> an action on the thing, a button with a
+ * `value` and no data-value (class="danger", its icon, for Remove from library). The menu opens with
+ * the picker's value as its own; a status picked says `change` from the picker (detail.value, the
+ * status), the menu saying nothing; an action says `confirm` from the picker (detail.value, the
+ * action's value), the picker keeping its status. 32 high; as wide as its cell with .hk-fill.
+ */
+/** Each status menu's picker it was last opened from. */
+const pickerOf = new WeakMap();
+class HkStatus extends HTMLElement {
+    static observedAttributes = ['menu', 'value'];
+    connectedCallback() {
+        upgrade(this, 'value');
+        if (!this.button) {
+            this.innerHTML = `<button class="hk-status-pill"><span class="hk-swatch"></span><span class="hk-status-name"></span>${iconSvg('opens-here')}</button>`;
+            this.button = this.firstElementChild;
+        }
+        this.sync();
+    }
+    attributeChangedCallback() { this.sync(); }
+    get menu() { const m = document.getElementById(this.getAttribute('menu') ?? ''); return m instanceof HkMenu ? m : null; }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', String(v)); }
+    sync() {
+        if (!this.button) return;
+        const id = this.getAttribute('menu') ?? '', menu = this.menu;
+        if (this.button.dataset.menu !== id) this.button.dataset.menu = id;
+        const item = menu?.choices.find(b => b.dataset.value === this.value), name = item ? wordsOf(item) : this.value;
+        const words = this.button.querySelector('.hk-status-name');
+        if (words.textContent !== name) words.textContent = name;
+        // The status's colour as the app wrote it on the item, so a colour of the theme's follows the theme.
+        const hue = item?.style.getPropertyValue('--hk-swatch').trim();
+        if (hue) this.style.setProperty('--hk-swatch', hue); else this.style.removeProperty('--hk-swatch');
+        this.button.setAttribute('aria-label', `${menu?.getAttribute('label') ?? 'Status'}: ${name}`);
+    }
+}
+define('hk-status', HkStatus);
+// Before the kit opens a menu (on the document, later): from a picker, the menu takes its value and
+// remembers it; from any other button, it is no picker's.
+document.addEventListener('click', e => {
+    const opener = e.target instanceof Element && e.target.closest('[data-menu]');
+    const menu = opener && target(opener.dataset.menu);
+    if (!(menu instanceof HkMenu)) return;
+    const picker = opener.matches('hk-status > .hk-status-pill') ? opener.parentElement : null;
+    if (!picker) return void pickerOf.delete(menu);
+    pickerOf.set(menu, picker);
+    if (menu.value !== picker.value) menu.value = picker.value;
+}, true);
+// A status picked: said by its picker, not the menu all pickers share.
+document.addEventListener('change', e => {
+    const picker = e.target instanceof HkMenu && pickerOf.get(e.target);
+    if (!picker) return;
+    e.stopImmediatePropagation(); // no listener hears the menu's change, whenever it was added
+    if (!picker.isConnected) return;
+    picker.value = e.detail.value;
+    say(picker, 'change', picker.value);
+}, true);
+// An action under the statuses: said by the picker, after the app's own click on the item.
+document.addEventListener('click', e => {
+    const item = e.target instanceof Element && e.target.closest('.hk-menu-item');
+    const menu = item?.closest('hk-menu'), picker = menu && pickerOf.get(menu);
+    if (!picker || !menu.items.includes(item) || item.hasAttribute('data-value') || !item.hasAttribute('value') || !picker.isConnected) return;
+    say(picker, 'confirm', item.getAttribute('value'));
+});
 
 /**
  * <hk-filter menu="f-type" label="Type"></hk-filter>: a filter's chip, opening its menu of facets

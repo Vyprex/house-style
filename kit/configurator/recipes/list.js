@@ -33,7 +33,11 @@ const firstOf = v => (v === 'updated' || v === 'chapter' ? 'descending' : 'ascen
 const groupsOf = [['today', 'Today', s => s.hoursAgo < 24], ['yesterday', 'Yesterday', s => s.hoursAgo >= 24 && s.hoursAgo < 48], ['earlier', 'Earlier', s => s.hoursAgo >= 48]];
 
 const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${esc(label)}"><svg class="hk-icon hk-tick" data-icon="done"></svg><svg class="hk-icon hk-some" data-icon="some"></svg></button>`;
-const statusOf = (s, rank = '') => `<span class="app-status hk-secondary"${rank}><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
+const statusWords = (s, rank = '') => `<span class="app-status hk-secondary"${rank}><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
+/** Whether each series' status is a picker: its pill, its column's width and the pickers' menu. */
+const pickers = o => o.status === 'on';
+/** A series' status: its words, or with the option, its picker (in a cell of its own, which hides). */
+const statusOf = (o, s, rank = '') => (pickers(o) ? `<hk-status class="hk-fill"${rank} menu="list-status" value="${s.status}"></hk-status>` : statusWords(s, rank));
 const searchField = (pill, fill = false) => `<label class="hk-search${pill ? ' hk-pill' : ''}${fill ? ' hk-fill' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 /** The sort menu's button: the order's arrow, the sort's name, ⌄. */
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button>`;
@@ -57,14 +61,14 @@ const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.
  * The title var(--hk-title), each other minmax(its floor, its width): the kit's columns script
  * narrows them in the order INTERFACE.md gives.
  */
-const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', updated = 'minmax(84px, 88px)', switched = '40px';
+const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', picker = 'minmax(128px, 136px)', updated = 'minmax(84px, 88px)', switched = '40px';
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? (o['pick-menu'] === 'on' ? '36px ' : '20px ') : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
     const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
-    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
+    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${pickers(o) ? picker : status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
     return props.join('; ');
@@ -125,16 +129,16 @@ function itemOf(s, o, kind, print) {
     const secondary = `<span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span>`;
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
-        <span class="app-card-end">${statusOf(s)}</span></div>`;
+        <span class="app-card-end">${statusOf(o, s)}</span></div>`;
     if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
-        ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(s)}</div>`;
+        ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(o, s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
         : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text;
     const opensHere = opensRows(o, kind);
     const away = isAway(o, s);
-    const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(s, hide(o, 'status'));
+    const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(o, s, hide(o, 'status'));
     const handle = o.order === 'on' ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
     const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
@@ -223,6 +227,9 @@ ${list}
     const barAsks = o.picks === 'on' && o['bar-menu'] === 'on' ? `
 <hk-menu id="list-set-status" label="Set status">${['Reading', 'Plan to read', 'On hold', 'Completed', 'Dropped'].map(s => `<button data-status="${s}">${s}</button>`).join('')}</hk-menu>
 <template id="list-rate"><hk-number min="1" max="10" step="0.5" placeholder="1–10"></hk-number></template>` : '';
+    // The status pickers' one menu: the statuses in their colours, then the way out of the library.
+    const statusMenu = pickers(o) ? `
+<hk-menu id="list-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}<hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>` : '';
     const pickMenu = o.picks === 'on' && o['pick-menu'] === 'on' ? `
 <hk-menu id="list-picks" label="Pick">${pickRules.map(r => `<button data-rule="${r.rule}" data-none="${r.none}">${r.words}</button>`).join('')}</hk-menu>` : '';
     // More's panel: the rare filters' chips and the lone chip.
@@ -235,7 +242,7 @@ ${list}
         : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets === 'several' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets === 'several' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
-    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${barAsks}${menu}${pickMenu}${morePanel}${facetMenus}`;
+    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${barAsks}${menu}${statusMenu}${pickMenu}${morePanel}${facetMenus}`;
 }
 
 function setup(root, o, { demo, said }) {
@@ -389,6 +396,26 @@ function setup(root, o, { demo, said }) {
     // A row opened or closed: the sample has its chapters written already; an app may draw them now.
     root.addEventListener('change', e => { if (e.target.closest('.hk-row-toggle')) said.textContent = `The toggle said change: ${e.detail.value}`; });
     root.addEventListener('change', e => { if (e.target.matches('.hk-row hk-switch')) said.textContent = `${e.target.getAttribute('label')}: ${e.detail.value ? 'on' : 'off'}`; });
+    // A status picked: the app keeps it on its series; Remove from library takes the series away.
+    // (Not shown again on a change: the rows would move and the picker lose focus; an app filtering by status would.)
+    const seriesOf = el => series.find(s => s.id === el.closest(`[data-${key}]`)?.dataset[key]);
+    root.addEventListener('change', e => {
+        if (!e.target.matches('hk-status')) return;
+        const s = seriesOf(e.target);
+        if (!s) return;
+        series = series.map(x => (x === s ? { ...x, status: e.detail.value } : x));
+        said.textContent = `The picker said change: ${s.title}, ${statusNames[e.detail.value]}`;
+    });
+    root.addEventListener('confirm', e => {
+        if (!e.target.matches('hk-status') || e.detail.value !== 'remove') return;
+        const s = seriesOf(e.target);
+        if (!s) return;
+        series = series.filter(x => x !== s);
+        const item = e.target.closest(`[data-${key}]`);
+        (item.closest('.hk-row-group') ?? item).remove();
+        show();
+        said.textContent = `The picker said confirm: ${s.title} removed from the library`;
+    });
     // A row moved: the app keeps the new order and writes the rows so. A group's keys take the places its rows had.
     root.addEventListener('change', e => {
         if (!e.target.matches('hk-handle')) return;

@@ -56,6 +56,12 @@ export interface HkMenuElement extends HkPopoverElement { value: string; order: 
  * Its menu an hk-popover holding the rarer filters' chips, it is More: a badge counting those set.
  */
 export interface HkFilterElement extends HTMLElement { readonly menu: HkMenuElement | null; readonly panel: HkPopoverElement | null }
+/**
+ * A thing's status as a pill in its colour, opening the statuses (menu: the id of an hk-menu with a
+ * value, shared by every picker). Says change (detail.value, the status picked) and confirm (detail.value,
+ * the value of the action under the statuses); the menu says neither.
+ */
+export interface HkStatusElement extends HTMLElement { value: string; readonly menu: HkMenuElement | null }
 /** The direction button, a list's one order where there is nothing else to sort by (order; says sort with { order }); with several sorts the sort menu holds the orders. */
 export interface HkSortDirectionElement extends HTMLElement { order: Order }
 /**
@@ -73,7 +79,7 @@ declare global {
         'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
-        'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
+        'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-status': HkStatusElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
     }
 }
 
@@ -95,6 +101,7 @@ export interface HkAttributes {
     'hk-popover': { id: string; label?: string };
     'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' };
     'hk-filter': { menu: string; label: string };
+    'hk-status': { menu: string; value?: string };
     'hk-sort-direction': { order?: Order; first?: Order; orders?: string };
     'hk-picks': { main?: boolean | '' };
     'hk-selection-bar': { for: string; hidden?: boolean };
