@@ -311,6 +311,13 @@ hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
 /* A field with focus: its border in the muted text's grey, never the accent; the caret says where. */
 :is(.hk-input, hk-field input):focus { border-color: var(--text-muted); background: var(--surface); }
 hk-field[aria-invalid="true"] input { border-color: var(--danger); }
+/* A number field (hk-number): a field, its figures centred and of one width, no spinner arrows (↑ and
+   ↓ step it). 40 high and 80 wide; small, 32 × 56 in 13 px, in a row and in the selection bar by the
+   bar itself. Its width is the app's where its figures want more (--hk-number-width). */
+hk-number { display: inline-flex; flex: none; width: var(--hk-number-width, 80px); }
+hk-number .hk-input { width: 100%; padding: 0 var(--space-2); text-align: center; font-variant-numeric: tabular-nums; }
+:is(hk-number.small, hk-selection-bar hk-number) { width: var(--hk-number-width, 56px); }
+:is(hk-number.small, hk-selection-bar hk-number) .hk-input { height: var(--control-small); border-radius: var(--radius-small); font-size: var(--type-secondary); }
 .hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); }
 ::placeholder { color: var(--text-faint); }
 

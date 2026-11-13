@@ -110,6 +110,64 @@ ok(await p.js(`document.querySelector('${fd} input').value`) === 'Midnight Blue'
 await p.click(fd + ' input'); await settled(); await p.key('Escape'); await settled();
 ok((await said()).includes('leave: "Midnight Blue"') && await p.js(`!document.activeElement.closest('hk-field')`), 'field: Esc says leave and leaves the field, its text kept');
 
+// The number field (H3, item 3): Manhwara's rating box, 1–10 by ½, small in a row; and a wait in ms,
+// 40 high, never empty. What it holds, its text and what it last said, after each act.
+const nr = '#n-rating', nw = '#n-wait';
+const num = sel => p.js(`(() => { const n = document.querySelector('${sel}'); return JSON.stringify([n.value, n.querySelector('input').value]); })()`);
+const pick = async sel => { await p.click(sel + ' input'); await settled(); };
+const hush = () => p.js(`document.getElementById('said').textContent = ''`);
+/** Leaving the field by a click beside it. */
+const away = () => p.click('#small-number + .hk-note');
+const numLook = JSON.parse(await p.js(`JSON.stringify((() => { const look = sel => { const i = document.querySelector(sel + ' input'), s = getComputedStyle(i), r = i.getBoundingClientRect();
+        return { w: r.width, h: r.height, size: s.fontSize, align: s.textAlign, figures: s.fontVariantNumeric, radius: s.borderTopLeftRadius, type: i.type, role: i.getAttribute('role') }; };
+    const b = document.querySelector('#small-number .hk-icon-button').getBoundingClientRect(), i = document.querySelector('${nr} input').getBoundingClientRect();
+    return { small: look('${nr}'), full: look('${nw}'), middles: Math.abs((b.top + b.bottom) / 2 - (i.top + i.bottom) / 2) }; })())`));
+ok(numLook.small.w === 56 && numLook.small.h === 32 && numLook.small.size === '13px' && numLook.small.radius === '8px' && numLook.middles < 0.5,
+    'number field: small, 32 × 56 in 13 px, radius 8, its middle on the small icon button\'s ' + JSON.stringify(numLook));
+ok(numLook.full.h === 40 && numLook.full.w === 96 && numLook.full.size === '14px' && numLook.full.radius === '12px', 'number field: 40 high elsewhere, 14 px, its width the app\'s (96)');
+ok([numLook.small, numLook.full].every(l => l.align === 'center' && l.figures === 'tabular-nums' && l.type === 'text' && l.role === 'spinbutton'),
+    'number field: figures centred and of one width, no spinner arrows, a spin button to a screen reader');
+ok(await attr(nr + ' input', 'aria-valuenow') === '8' && await attr(nr + ' input', 'aria-valuemin') === '1' && await attr(nr + ' input', 'aria-valuemax') === '10',
+    'number field: its value and range in its ARIA');
+const nBox = await box(nr);
+await pick(nr);
+const picked = await p.js(`(() => { const i = document.querySelector('${nr} input'); return [i.selectionStart, i.selectionEnd, i.value.length].join(); })()`);
+ok(picked === '0,1,1', `number field: a click selects what it holds (${picked})`);
+await p.key('ArrowUp'); await settled();
+ok(await num(nr) === '[8.5,"8.5"]' && (await said()).includes('change: 8.5'), 'number field: ↑ steps by its step and says change (8 → 8.5)');
+await p.key('ArrowDown'); await p.key('ArrowDown'); await settled();
+ok(await num(nr) === '[7.5,"7.5"]', 'number field: ↓ steps down');
+await p.js(`document.querySelector('${nr} input').select()`); await type('12'); await p.key('Enter'); await settled();
+ok(await num(nr) === '[10,"10"]' && (await said()).includes('confirm: 10') && await p.js(`!document.activeElement.closest('hk-number')`), 'number field: Enter keeps what was typed, clamped (12 → 10), says confirm and leaves it');
+await pick(nr); await hush(); await p.key('ArrowUp'); await settled();
+ok(await num(nr) === '[10,"10"]' && await said() === '', 'number field: ↑ at its top changes nothing and says nothing');
+// A full stop typed by p.key is the Delete key's code: the box given its words as typing would.
+await p.js(`document.querySelector('${nr} input').value = '7.26'`); await away(); await settled();
+{ const n = await num(nr); ok(n === '[7.3,"7.3"]', `number field: leaving keeps what was typed, rounded to its decimals, not snapped (7.26 → 7.3: ${n})`); }
+await pick(nr); await type('abc'); await away(); await settled();
+ok(await num(nr) === '[7.3,"7.3"]', 'number field: what is no number puts the old value back');
+await pick(nr); await type('8,5'); await p.key('Enter'); await settled();
+ok(await num(nr) === '[8.5,"8.5"]', 'number field: a comma read as the decimal point (8,5)');
+await pick(nr); await type('9'); await p.key('Escape'); await settled();
+ok(await num(nr) === '[8.5,"8.5"]' && (await said()).includes('leave: 8.5') && await p.js(`!document.activeElement.closest('hk-number')`), 'number field: Esc puts the old value back, says leave and leaves it');
+await pick(nr); await p.key('Backspace'); await p.key('Enter'); await settled();
+ok(await num(nr) === '[null,""]' && await attr(nr, 'value') === null && await attr(nr + ' input', 'aria-valuenow') === null && await attr(nr + ' input', 'placeholder') === 'Rate',
+    'number field: empty clears it, its placeholder shown');
+await pick(nr); await p.key('ArrowDown'); await settled();
+ok(await num(nr) === '[1,"1"]', 'number field: from empty an arrow gives its lowest');
+await hush(); await away(); await p.js(`document.querySelector('${nr}').value = 6`); await settled();
+ok(await num(nr) === '[6,"6"]' && await said() === '', 'number field: a value set by a script shows and says nothing');
+ok(await box(nr) === nBox, 'number field: nothing moves as it is used');
+ok(await p.js(`document.querySelector('${nw} input').value`) === '1,500 ms', 'number field: in English form, with its unit');
+await pick(nw); await away(); await settled();
+ok(await num(nw) === '[1500,"1,500 ms"]', 'number field: left as it was, a comma between thousands is read as one (1,500 stays 1500)');
+await pick(nw); await p.key('Backspace'); await p.key('Enter'); await settled();
+ok(await num(nw) === '[1500,"1,500 ms"]', 'number field: one that needs a value is not emptied');
+await pick(nw); await type('−20'); await p.key('Enter'); await settled();
+ok(await num(nw) === '[0,"0 ms"]', 'number field: the true minus sign read, clamped to its lowest (−20 → 0)');
+await p.click(`hk-reset[for="n-wait"] button`); await settled();
+ok(await num(nw) === '[500,"500 ms"]' && (await said()).includes('change: 500'), 'number field: its reset arrow puts the default back and says change');
+
 // Greyed actions and tooltips
 await p.click('#controls .hk-button[aria-disabled="true"]'); await settled();
 const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');
@@ -124,7 +182,7 @@ ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'N
 await p.click('#controls .hk-search input'); await eased();
 const focusLook = await p.js(`(() => { const s = document.createElement('span'); s.style.color = 'var(--text-muted)'; document.body.append(s);
     const muted = getComputedStyle(s).color; s.remove();
-    return [...document.querySelectorAll('#controls .hk-search input, #folder-field input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
+    return [...document.querySelectorAll('#controls .hk-search input, #folder-field input, #controls hk-number input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
 ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border, not the accent (${focusLook})`);
 await p.click('#controls .hk-search input'); await settled(); await p.key('Escape'); await settled();
 ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');

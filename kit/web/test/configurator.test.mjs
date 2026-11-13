@@ -28,7 +28,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -269,7 +269,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#badge #button #list #pills #search', `nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#badge #button #field #list #pills #search', `nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

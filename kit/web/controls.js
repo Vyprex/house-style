@@ -289,6 +289,110 @@ resettable(HkSlider, {
 define('hk-slider', HkSlider);
 
 /**
+ * What typed words read as, for a number field: a number, null for nothing, undefined for what is no
+ * number. The unit after it is read past; a comma is a decimal point (8,5) unless it parts thousands
+ * (1,500, as the field writes them); the true minus sign is a minus.
+ */
+export function readNumber(text, unit = '') {
+    let t = String(text ?? '').trim();
+    if (unit.trim() && t.endsWith(unit.trim())) t = t.slice(0, -unit.trim().length).trim();
+    t = t.replace(/^[−–]/, '-');
+    if (t === '') return null;
+    t = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replaceAll(',', '') : t.replace(',', '.');
+    return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : undefined;
+}
+
+/**
+ * <hk-number min="1" max="10" step="0.5" value="8" placeholder="Rate" label="Rating">: a number typed,
+ * or stepped by ↑ and ↓ (by `step`, 1 unless said, clamped to `min` and `max`); no spinner arrows.
+ * A click selects what it holds, so typing replaces it. Enter or leaving keeps what was typed,
+ * clamped and rounded to `decimals` (the step's unless said) but not snapped to the step; empty
+ * clears it (value null) unless `required`; what is no number puts the old value back, as Esc does.
+ * From empty an arrow gives its lowest (`min`, or 0). Its figures centred and of one width, in
+ * English form (1,500, −3), `unit` after them as the slider's; `format` (a property) writes the value
+ * otherwise. 40 high; .small, 32, in a row, and so in the selection bar by the bar itself. `change`
+ * (detail.value: a number or null) for each typed value kept and each step, `confirm` on Enter,
+ * `leave` on Esc (which in a menu, panel or dialog leaves that too, as from any field).
+ */
+class HkNumber extends HTMLElement {
+    static observedAttributes = ['min', 'max', 'step', 'decimals', 'value', 'unit', 'placeholder', 'label', 'required'];
+    connectedCallback() {
+        if (!this.box) {
+            this.box = document.createElement('input');
+            this.box.className = 'hk-input';
+            Object.assign(this.box, { inputMode: 'decimal', spellcheck: false, autocomplete: 'off' });
+            this.box.setAttribute('role', 'spinbutton');
+            this.box.addEventListener('focus', () => this.box.select()); // what it holds, so typing replaces it
+            this.box.addEventListener('input', e => e.stopPropagation());
+            this.box.addEventListener('change', e => e.stopPropagation());
+            this.box.addEventListener('keydown', e => {
+                const dir = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+                if (dir) { e.preventDefault(); this.stepBy(dir); }
+                if (e.key === 'Enter') { e.preventDefault(); this.typed(); say(this, 'confirm', this.value); this.box.blur(); }
+                if (e.key === 'Escape') {
+                    this.box.value = this.show(this.value); // the old value back first: leaving keeps what the box holds
+                    if (!this.closest('dialog, hk-popover, hk-menu')) { e.preventDefault(); e.stopPropagation(); this.box.blur(); }
+                    say(this, 'leave', this.value);
+                }
+            });
+            this.box.addEventListener('blur', () => this.typed());
+            this.append(this.box);
+        }
+        this.sync();
+    }
+    num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+    get min() { return this.num('min', -Infinity); }
+    get max() { return this.num('max', Infinity); }
+    get step() { return this.num('step', 1); }
+    get decimals() { return this.num('decimals', (String(this.getAttribute('step') ?? '1').split('.')[1] ?? '').length); }
+    /** The number, or null while empty. */
+    get value() { return this.num('value', null); }
+    set value(v) { if (v === null || v === undefined || v === '') this.removeAttribute('value'); else this.setAttribute('value', String(v)); }
+    /** A number clamped to the range and rounded to the decimals kept. */
+    fit(v) { const f = 10 ** this.decimals; return Math.round(Math.min(this.max, Math.max(this.min, v)) * f) / f; }
+    keep(v) {
+        if (v === this.value) return;
+        this.value = v;
+        say(this, 'change', this.value);
+    }
+    typed() {
+        const read = readNumber(this.box.value, this.getAttribute('unit') ?? '');
+        if (read !== undefined && !(read === null && this.hasAttribute('required'))) this.keep(read === null ? null : this.fit(read));
+        this.box.value = this.show(this.value);
+    }
+    stepBy(dir) {
+        const read = readNumber(this.box.value, this.getAttribute('unit') ?? '');
+        const from = typeof read === 'number' ? read : this.value;
+        this.keep(this.fit(from === null ? (Number.isFinite(this.min) ? this.min : 0) : from + dir * this.step));
+        this.box.value = this.show(this.value);
+    }
+    show(v) {
+        if (v === null) return '';
+        if (this.format) return this.format(v);
+        return (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en', { maximumFractionDigits: this.decimals }) + (this.getAttribute('unit') ?? '');
+    }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.box) return;
+        this.box.placeholder = this.getAttribute('placeholder') ?? '';
+        this.box.setAttribute('aria-label', this.getAttribute('label') ?? '');
+        const aria = (name, v) => { if (v === null || !Number.isFinite(v)) this.box.removeAttribute(name); else this.box.setAttribute(name, String(v)); };
+        aria('aria-valuemin', this.min);
+        aria('aria-valuemax', this.max);
+        aria('aria-valuenow', this.value);
+        if (this.value === null) this.box.removeAttribute('aria-valuetext'); else this.box.setAttribute('aria-valuetext', this.show(this.value));
+        if (this.hasAttribute('required')) this.box.setAttribute('aria-required', 'true'); else this.box.removeAttribute('aria-required');
+        if (document.activeElement !== this.box) this.box.value = this.show(this.value);
+    }
+}
+resettable(HkNumber, {
+    same: (el, d) => el.show(el.value) === el.show(readNumber(d) ?? null),
+    apply: (el, d) => { el.keep(readNumber(d) ?? null); el.sync(); },
+    label: (el, d) => el.show(readNumber(d) ?? null) || 'empty',
+});
+define('hk-number', HkNumber);
+
+/**
  * <hk-field><label>…</label><div class="hk-field-row"><input>[<button data-confirm>…</button>]</div></hk-field>:
  * typing. `check` (a property) gives why a value is wrong, or '' when it is right; the reason shows
  * on the line below, whose room is always kept, and the confirm button stays greyed until the value

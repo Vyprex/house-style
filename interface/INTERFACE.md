@@ -138,7 +138,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
    its default*).
 11. **Answer lines**, full width and one height, for choosing one answer of a question.
 12. **A field** for typing: Enter confirms, Esc (or Back) leaves; a wrong value says why on its
-    own line, and its button stays greyed until the value is right.
+    own line, and its button stays greyed until the value is right. A number is typed in a
+    number field, its figures centred, stepped by ↑ and ↓ within its range and no spinner arrows;
+    a click selects what it holds, Enter or leaving keeps it, what is no number puts the old value
+    back (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar.
 
 ### Icons and signs
 

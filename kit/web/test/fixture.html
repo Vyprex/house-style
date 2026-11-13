@@ -209,6 +209,12 @@
             <div class="kp-control"><h3>12 · A field</h3>
                 <hk-field id="folder-field" default="Midnight Blue"><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"><hk-reset for="folder-field"></hk-reset><button class="hk-button" data-confirm>Rename</button></div></hk-field>
                 <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
+            <div class="kp-control"><h3>A number field</h3>
+                <div class="hk-setting-row"><span class="hk-setting-label">Wait between pages</span>
+                    <hk-reset for="n-wait"></hk-reset><hk-number id="n-wait" min="0" max="5000" step="50" value="1500" default="500" unit=" ms" label="Wait between pages" required data-say style="--hk-number-width: 96px"></hk-number></div>
+                <div class="kp-row" id="small-number"><hk-number id="n-rating" class="small" min="1" max="10" step="0.5" value="8" placeholder="Rate" label="Rating" data-say></hk-number>
+                    <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button></div>
+                <p class="hk-note">↑ and ↓ step it within its range; typed, it is clamped, not snapped. Empty clears the rating; the wait needs one.</p></div>
             <div class="kp-control"><h3>The search field</h3>
                 <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                 <label class="hk-search hk-pill" style="margin-top: var(--space-3)"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>

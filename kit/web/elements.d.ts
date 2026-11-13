@@ -34,6 +34,8 @@ export interface HkCycleElement extends HTMLElement { readonly modes: string[]; 
 export interface HkSliderElement extends HTMLElement { readonly min: number; readonly max: number; value: number }
 /** A field round an input. Says confirm (Enter, or its [data-confirm] button) and leave (Esc). */
 export interface HkFieldElement extends HTMLElement { value: string }
+/** A number typed or stepped by ↑ and ↓, null while empty. Says change for each value kept or step, confirm (Enter), leave (Esc). */
+export interface HkNumberElement extends HTMLElement { readonly min: number; readonly max: number; readonly step: number; readonly decimals: number; value: number | null; format?: (v: number) => string }
 /** Progress round an icon, 0 to 1. */
 export interface HkRingElement extends HTMLElement {}
 /** A colour, picked by eye or typed. Says input while it moves, change once set. */
@@ -69,7 +71,7 @@ export interface HkScrollbarElement extends HTMLElement {}
 declare global {
     interface HTMLElementTagNameMap {
         'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
-        'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-ring': HkRingElement;
+        'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
     }
@@ -85,6 +87,7 @@ export interface HkAttributes {
     'hk-cycle': { modes?: string; value?: string; label?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string };
     'hk-field': {};
+    'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean };
     'hk-ring': { value?: number | string; halted?: boolean };
     'hk-color': { value?: string; label?: string };
     'hk-reset': { for?: string };
