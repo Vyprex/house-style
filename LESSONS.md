@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A prototype is the house's, built on the kit, and a change goes into it
+  first.** Each project made its own: Manhwara its interface itself on invented data, on a kit
+  of its own, then 32 commits moving three screens onto the house kit (`house-kit`); Prospera a
+  3,300-line page apart from its Compose app, a week outside git, and behind the app since a
+  change real data forced was made in the app alone (28f8199); Vocara plain pages with its own
+  `kit.css`; Sonora, Ventura and Novara none, though their documents say *in the prototype
+  first*. The session proposed showing a moved screen before and after in place of drawing it;
+  the owner answered that every screen changes on the kit and a prototype is there so changes
+  are decided before they are built. **Lifted** into `templates/SPEC.md` *Interface*,
+  `templates/DEVELOPMENT.md` *Checking the concept* and `interface/INTERFACE.md`; carried with
+  the plan's carry (STATUS § Now).
+
 - **2026-11-13 — A plan's figures and facts are checked before they are given, and the whole is
   weighed, not only the next step.** Asked how to go on, the session first explained the agreed
   plan's next step alone. Asked again, it called building the kit "weeks" unmeasured (its own

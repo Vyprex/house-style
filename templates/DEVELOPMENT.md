@@ -63,7 +63,13 @@
 
 ## Checking the concept
 
-<!-- Only for a project with screens whose concept is a page in a browser; delete otherwise. -->
+<!-- Only for a project with screens; delete otherwise. -->
+
+The prototype is opened by one command: <the command>. A page that loads the kit is served by
+the kit copy's own `tools/serve.mjs` (which serves the folder holding the copy; a browser
+refuses the kit's modules from a file), given port `0` for a free one, and opened at the
+address it prints, `/index.html`, in the desktop browser; a prototype that is built first is
+built and opened from its built page.
 
 The prototype is checked in a real browser, in real time: start Chrome with
 `--headless=new --remote-debugging-port=<port>` and drive it from a short Node script over the

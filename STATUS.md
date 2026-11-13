@@ -51,23 +51,23 @@ the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13)
 tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
-**Exact next step, before H3 (agreed 2026-11-13):** 1. **How prototypes are made**, the owner's
-subject: each project decides it on its own today (Manhwara a clickable React prototype in
-`web/src/proto` on invented data, Prospera `concept/prototype.html` tried on the phone, Vocara
-`concept/looks.html`; the others to be read). Read how each does it and what its commits and
-`LESSONS.md` show it cost; what the house says now (`templates/SPEC.md`, `CLAUDE.md`,
-`DEVELOPMENT.md`, `interface/INTERFACE.md`); whether a web prototype is built on the kit (an
-Android project's HTML prototype too); then talk it through with the owner, one recommended way.
-2. **The carry**, after it, so each project gets one entry: no project knows the plan (each last
-commit the 11-07 carry, each manifest *up to H0*, so rule 14 does not reach this week's
-`INTERFACE.md`). One entry in each `STATUS.md`, each committed through its own hooks and pushed —
-Manhwara: Part 3 now, at H3 merge `house-kit` and take each tag; H4's agreement settles its sync
-screens' parts; its step of moving the design rules into the manifest shrinks to what
-`INTERFACE.md` does not say. Prospera: Round 40's prototype is agreed as now, its Compose build
-waits for the Android form. Sonora, Ventura: interface work waits, fixes go on. Vocara, Novara:
-an interface round asks for its parts (`**For the house interface:**`), which join the next
-batch. And whatever step 1 decides. A project the owner opens before the carry is told in its
-opening message. 3. Batch H3, in a session of its own (§ Next, its steps 1–6).
+**How prototypes are made: decided** (2026-11-13, § Done): `templates/SPEC.md` *Interface*,
+`templates/DEVELOPMENT.md` *Checking the concept*, `INTERFACE.md` *What is built*.
+**Exact next step, before H3:** 1. **The carry**, a session of its own, so each project gets
+one entry: no project knows the plan (each last commit the 11-07 carry, each manifest *up to
+H0*, so rule 14 does not reach this week's `INTERFACE.md`). One entry in each `STATUS.md`, each
+committed through its own hooks and pushed — Manhwara: Part 3 now, at H3 merge `house-kit` and
+take each tag; H4's agreement settles its sync screens' parts; its step of moving the design
+rules into the manifest shrinks to what `INTERFACE.md` does not say. Prospera: Round 40's
+prototype is agreed as now, its Compose build waits for the Android form; the owner opens the
+prototype on the desktop, never on the phone or a published page, so its *on the phone* lines
+are corrected. Sonora, Ventura: interface work waits, fixes go on. Vocara, Novara: an interface
+round asks for its parts (`**For the house interface:**`), which join the next batch. Every
+project with screens: the prototype's new lines of `SPEC.md` *Interface* into its manifest's
+interface section, *Checking the concept* into its `DEVELOPMENT.md` (Sonora and Ventura: their
+*made in the prototype first* holds from their move, which begins with the prototype). A
+project the owner opens before the carry is told in its opening message. 2. Batch H3, in a
+session of its own (§ Next, its steps 1–6).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -94,7 +94,9 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   screen patterns those show. Then each part Manhwara's Round 2 asks for as it draws its screens
   still to come (login, the GitHub export, the request log, the download folder, the errors),
   one batch each time, until its web concept stands agreed on the kit. Only then the Android
-  form, `kit/android/` in Compose from what Sonora, Prospera and Ventura already have: first its
+  forms: first the web kit's Android form with the prototype bar (variants and states) and its
+  phone frame, which the Android prototypes are drawn on (Manhwara's `Switcher` moves onto the
+  bar); then `kit/android/` in Compose from what Sonora, Prospera and Ventura already have: first its
   base (theme engine, setting rows, sheets, slider) with the first Android screen waiting
   (likely Prospera's Round 40 page or Manhwara's reader), then the patterns only the Android apps
   show (the editor, the page of figures, the page of steps), built there and not first on the
@@ -115,8 +117,10 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   then merges `house-kit` (32 commits, clean on 2026-11-12) and its Round 2 goes on with the
   three screens whole on the kit; its agent and overlay page for the rebuild go. Sonora,
   Prospera, Ventura and Novara move when the owner says so in their session: the latest
-  `H<n>` copied, each screen rebuilt, shown before and after (1400 and 1100; Android on the
-  emulator) and agreed. A part a project finds missing is asked for by the request rule and
+  `H<n>` copied; the whole app's prototype on the kit agreed screen by screen before the app
+  changes (Prospera's moved into `prototype/`, Sonora's and Ventura's drawn, Novara's its page
+  rebuilt on invented data; `templates/SPEC.md`, *Interface*); then each screen built to match,
+  shown before and after (1400 and 1100; Android on the emulator) against the prototype. A part a project finds missing is asked for by the request rule and
   joins the next batch.
 - **The guard:** each batch names the screens it serves; a session that spends more on tools
   than on parts stops and tells the owner (`LESSONS.md`, 2026-11-12). Counted, not judged: each
@@ -276,8 +280,6 @@ session designs for every project from it, each project moves its share at its i
   paragraphs or footnotes (N Vc Vt); every setting in Settings, no Save (N's build form behind a
   profile's Save); tabs or segmented, not chips, for a screen's sections (S's Stats and reader
   sheets, Vt's Journal).
-- **Open, Prospera:** its `STATUS.md` says the owner tried its prototype on the phone "from the
-  published page"; the owner used no artifact — Prospera's next session checks that line.
 
 **Named checks the closed round left, each waiting for its first real use:**
 - Rule 15 in use: a project session writing a `**For the house rules:**` entry.
@@ -311,6 +313,10 @@ session designs for every project from it, each project moves its share at its i
 ---
 
 ## Done
+
+- **2026-11-13 — How prototypes are made:** on the kit, the whole app, invented data, committed
+  and opened on the desktop; a web app's is its interface, an Android app's a page in
+  `prototype/`; a project's move onto the kit begins with it (`templates/SPEC.md` *Interface*).
 
 - **2026-11-12 — When which faults run:** `faults.mjs --changed` (7471e59), minutes a commit
   median 9.6 → 4.4 on 64 kit commits (`kit/measure/fault-selection.mjs`); what it reruns and what

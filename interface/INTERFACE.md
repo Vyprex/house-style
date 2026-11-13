@@ -36,10 +36,13 @@ smaller parts.
 **What is built.** What the existing projects' screens show is built in batches, each an `H<n>`,
 each part designed for every project that shows the same kind of thing: first the web form,
 Manhwara's desktop whole (the screens it has and those its concept still draws), then the
-Android form, `kit/android/` in Compose, from what the Android projects already have; Vocara's
-and Novara's web parts when one of them opens an interface round (`LESSONS.md`, 2026-11-13;
-the order, the owner's word). The Android projects wait for it in their interface work. A
-project moves onto the kit when the owner chooses; a part a project needs later is asked for
+Android forms: first the web kit's Android form with the prototype bar and its phone frame,
+which the Android apps' prototypes are drawn on, then `kit/android/` in Compose, from what the
+Android projects already have; Vocara's and Novara's web parts when one of them opens an
+interface round (`LESSONS.md`, 2026-11-13; the order, the owner's word). The Android projects
+wait for it in their interface work. A project moves onto the kit when the owner chooses, and
+its move begins with a prototype of the whole app on the kit, agreed screen by screen before
+the app changes (`templates/SPEC.md`, *Interface*); a part a project needs later is asked for
 (*How it changes* 1). `kit.html` says of each part and option whether it is built or waits.
 Where no kit holds a part, this file is the house interface for it, and a screen uses the
 closest kit part (rule 14).

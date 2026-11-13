@@ -127,12 +127,25 @@ which control is for what, the parts every app has. This section names only what
 adds to it, and any departure with its reason.
 Before any interface is built, a clickable prototype covers the whole app: <every screen,
 dialog, notification, overlay>. It uses invented data in realistic amounts (<the large and
-awkward cases: many entries, long names, several at once>). It is agreed with the owner screen
-by screen, and the agreed prototype is the specification the interface Rounds build. It is
-built in the interface's own technology where that is possible, so its parts carry over.
+awkward cases: many entries, long names, several at once>), kept in one place and never the
+owner's own, so it is committed like code. It is made of the house kit's parts, from the
+project's copy of the kit, and what the kit lacks is asked for as rule 14 says. It is agreed
+with the owner screen by screen, and the agreed prototype is the specification the interface
+Rounds build.
+Where the interface is a web page (in a browser or a desktop window), the prototype is that
+interface, in its own technology: its invented data and its switches in one `proto/` folder
+beside the screens, and one place choosing invented or real data, so nothing is built twice.
+Where the interface is Android, the prototype is a page in `prototype/` at the repository's
+top — the page, its scripts, its invented data and its kit copy `prototype/house-kit/` — on
+the web kit's Android form, and each screen is then built in Compose to match it.
+Every change to it is committed and pushed as it is made, so any version the owner saw can be
+got back, and a screen the owner agrees gets its § Done line; it is never in the git-ignored
+folder and never a published page (rule 4). The owner opens it in the desktop browser, by the
+one command in `DEVELOPMENT.md`, *Checking the concept*.
 Where a screen's look or arrangement is a matter of taste, two or three variants are built
-side by side behind a switch in the prototype; once the owner chooses, the others are removed,
-so the kit holds only what the agreed screens use.
+side by side, switched in the prototype bar outside the app (a kit part; the project's own
+until the kit has it) beside the screen's states — empty, full, an error; once the owner
+chooses, the others are removed, so the kit holds only what the agreed screens use.
 
 ### The screen kit
 Built from the agreed prototype before the first real screen: the design tokens and the
@@ -146,10 +159,14 @@ components. It is the only place styling lives.
   interface.
 - What the kit lacks is added to the kit first, as a reusable part, then used.
 - A screen is done when it matches the agreed prototype; nothing ships as "good enough".
-- A change to a screen — including one real data forces — is made in the prototype first.
+- A change to a screen — including one real data forces — is made in the prototype first and
+  agreed by the owner there, then in the app. A difference found between the prototype and the
+  app is mended in the Round that finds it, never left standing.
 
 Reason, to keep with it: screens built each as the smallest thing that shows their feature
-end up with as many ways of editing as features, and get rebuilt in a clean-up at the end. -->
+end up with as many ways of editing as features, and get rebuilt in a clean-up at the end. A
+prototype drawn with parts of its own is rebuilt once the kit comes, and one change made in the
+app alone leaves the prototype behind for good. -->
 
 ## <N>. Extensibility
 
