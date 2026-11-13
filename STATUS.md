@@ -51,23 +51,16 @@ the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13)
 tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
-**How prototypes are made: decided** (2026-11-13, § Done): `templates/SPEC.md` *Interface*,
-`templates/DEVELOPMENT.md` *Checking the concept*, `INTERFACE.md` *What is built*.
-**The carry of the plan: done** (2026-11-13; § Done). **Batch H3** (§ Next, *One batch*),
-Manhwara's library, search and Downloads: steps 1–2 done (2026-11-13, measured by
-`kit/measure/manhwara-h3.mjs`); step 3 **agreed** (2026-11-13,
-`reviews/h3-2026-11-13/concept.md`): every part with the kit's figures, the owner minding no small
-changes from Manhwara's; *On hold* amber and *Dropped* red stay. Item 1 **picked** (2026-11-13,
-by eye from `reviews/h3-2026-11-13/sizes.html`, *"go with the recommended for both"*): one small
-size, 32, in the selection bar (the bar 50 high) and for a row's controls. Step 4 is not begun.
-**Exact next step:** step 4 in the concept's order, starting with item 1: `.hk-button.small`
-(32 high, padding 0 12, radius 8, gap 6, icon 16, 14 px), the selection bar's buttons and × on
-it, its option in `options.js` from *agreed* to built, recipe, catalogue, checks (each seen to
-fail on a planted fault), its suite and `faults.mjs --changed` before the commit; then
-`INTERFACE.md`'s line on a category's own hues, and items 2–12. `sizes.html` uses the kit's
-classes and may be redrawn by later commits; it shows the pick as it was made. The guard so far:
-0 commits to parts, 1 to tools (the measure script); this session's two commits were a review
-page and its record.
+**Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`, with item 1's pick).
+Step 4: **item 1 built** (`.hk-button.small`, the bar's buttons small by the bar, 50 high;
+recipe, checks, six faults caught; `INTERFACE.md`, with a category's own hues). Its `--changed`
+threw twice in `runs.mjs` `clearUp` (*still running 60 s after a run*: a process outlived
+`taskkill /T /F`), after 20 and 32 faults all as they should, the device under load; committed on
+the owner's word (*"Commit now"*). **Exact next step:** in a fresh session, why that process
+outlives the kill, until a whole `--changed` gets through; then item 3, the number field
+(`hk-number` in `controls.js`; read `HkSlider`'s typed box and `HkField` first), item 2 (the
+bar's *Rate* is that field), then 4–12. The guard: 1 commit to parts, 1 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

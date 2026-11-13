@@ -190,6 +190,14 @@ ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: S
 ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await deleteText() === 'Delete', 'bar: "5 picked", the count once: Delete still names none');
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
 ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
+// Its buttons are small by the bar itself, none marked so: each 32 high at radius 8, its × 32 square;
+// the bar 50 high round them (H3, item 1).
+const barSizes = await p.js(`(() => { const bar = document.getElementById('bar-foot');
+    const size = b => { const r = b.getBoundingClientRect(); return [r.width, r.height, getComputedStyle(b).borderTopLeftRadius]; };
+    return { bar: bar.getBoundingClientRect().height, marked: bar.querySelectorAll('.small').length,
+        buttons: [...bar.querySelectorAll('.hk-button')].map(b => size(b).slice(1).join(' ')), x: size(bar.querySelector('[data-pick-none]')).join(' ') }; })()`);
+ok(barSizes.bar === 50 && barSizes.marked === 0 && barSizes.buttons.length === 3 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px',
+    `bar: its buttons small without the class, 32 at radius 8, its × 32 square, the bar 50 high ${JSON.stringify(barSizes)}`);
 await press(await boxAt(3), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2], keys[4], keys[5]]), 'pick: a Shift-click straight after a Shift-click is a plain click: its row alone');
 await press(await boxAt(7), SHIFT); await settled();
@@ -788,6 +796,8 @@ const q1 = await asking();
 ok(q1?.ask === 'Delete 2 series?' && q1.buttons.join() === 'Cancel,Delete' && q1.own === 0 && q1.focus === 'Cancel' && (await shownKeys()).length === 24,
     `ask: Delete asks inside the bar, the bar's own content away, focus on Cancel, nothing deleted (${JSON.stringify(q1)})`);
 ok((await rect('#bar-foot')).w >= barWide, `ask: the bar no narrower while it asks (${barWide} → ${(await rect('#bar-foot')).w})`);
+const askedHeights = await p.js(`[...document.querySelectorAll('#bar-foot .hk-bar-question button')].map(b => b.getBoundingClientRect().height).join() + ' in ' + document.getElementById('bar-foot').getBoundingClientRect().height`);
+ok(askedHeights === '32,32 in 50', `ask: Cancel and the action again small as the bar's own, the bar still 50 high (${askedHeights})`);
 await p.key('Escape'); await settled();
 ok(!await asking() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'delete', 'ask: Esc leaves the question, the picks kept, focus back on Delete');
 await p.click('#bar-foot [value="delete"]'); await settled();

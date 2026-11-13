@@ -139,9 +139,10 @@ export const parts = [
         fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why', 'A quiet button: its icon and words muted, no ground but under the pointer'],
         classes: ['hk-button', 'primary', 'quiet', 'danger'],
         options: [
-            { id: 'small', name: 'Smaller size', says: 'A smaller button, for the selection bar and tight places.', group: 'Size', onoff: true, default: 'off', ...agreed() },
+            { id: 'small', name: 'Smaller size', says: 'A button 32 high, for the selection bar and beside a row\'s small controls.', group: 'Size', onoff: true, default: 'off',
+                how: '.hk-button.small; a button in an hk-selection-bar is small without it' },
         ],
-        fixture: { section: 'controls', cards: ['7 · Buttons with words'] } },
+        use: ['The kit has one small size, 32 high: the small button, the small icon button and every control set in a row. In the selection bar every button and its × are small by the bar itself; elsewhere .small is for a button on one line with small controls, never to fit more in.'] },
     { id: 'icon-button', name: 'An icon button', group: 'controls', state: built, line: 'Which control for what, 8',
         fixed: ['A tooltip on the desktop'],
         options: [

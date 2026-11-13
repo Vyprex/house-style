@@ -87,7 +87,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
   moved toward black (white, if it is light) until it can. No text colour is ever chosen by
   hand, so no theme can hide its own text.
 - **Status colours** for statuses only: **green** for done and well, **amber** for a fault or a
-  wait the owner did not choose, **red** for what destroys something.
+  wait the owner did not choose, **red** for what destroys something. A category's own hues (a
+  series' reading status, a chart's series) are the app's, chosen by it; one may be near amber
+  or red without meaning a fault or destroying (Manhwara's *On hold* and *Dropped*, H3).
 - The theme is painted before the first frame; nothing shows in another colour first.
 - The system font, figures of one width wherever they change.
 - Grey words for what is read beside the title (a row's figures, a line under it); the one
@@ -125,6 +127,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
    it never looks like a link.
+   A button may be small, 32 high, the kit's one small size: in the selection bar (its buttons
+   are small by the bar itself) and on one line with a row's small controls.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey
@@ -456,7 +460,8 @@ screen, the page of figures, Settings.
 - **The message after a change:** a toast at the top of the window, with Undo, gone after a few
   seconds; a fault's message stays until it is closed.
 - **Settings:** its sections as tabs on one screen.
-- Controls 40 px high, small icon buttons 32 px; the scrollbar drawn in the theme.
+- Controls 40 px high; the one small size 32 px (a small button, a small icon button, a control
+  set in a row); the scrollbar drawn in the theme.
 
 ---
 

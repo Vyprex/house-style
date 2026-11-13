@@ -179,6 +179,17 @@ ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.muted && c
     'quiet button: its × (14) before muted words, 400, no ground, one height with its row ' + JSON.stringify(calm));
 ok(hovered.line === 'none' && hovered.hoverGround && hovered.full, 'quiet button: under the pointer the hover ground and full ink, no underline ' + JSON.stringify(hovered));
 
+// The small button, the kit's one small size (H3, item 1): 32 high, padding 0 12, radius 8, gap 6,
+// its icon 16, the body's 14 px; as high as the small icon button beside it, their middles on one line.
+const small = JSON.parse(await p.js(`JSON.stringify((() => { const row = document.getElementById('small-buttons');
+    const b = row.querySelector('.hk-button.small:has(.hk-icon)'), s = getComputedStyle(b), r = b.getBoundingClientRect();
+    const i = row.querySelector('.hk-icon-button.small').getBoundingClientRect(), icon = b.querySelector('.hk-icon').getBoundingClientRect();
+    return { height: r.height, padding: s.padding, radius: s.borderTopLeftRadius, gap: s.columnGap, icon: [icon.width, icon.height], size: s.fontSize,
+        beside: i.height, middles: Math.abs((r.top + r.bottom) / 2 - (i.top + i.bottom) / 2) }; })())`));
+ok(small.height === 32 && small.padding === '0px 12px' && small.radius === '8px' && small.gap === '6px' && small.icon.join() === '16,16'
+    && small.size === '14px' && small.beside === 32 && small.middles < 0.5,
+    'small button: 32 high, padding 0 12, radius 8, gap 6, icon 16, 14 px, one height and middle with the small icon button ' + JSON.stringify(small));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
