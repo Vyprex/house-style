@@ -1,6 +1,10 @@
 # Batch H3, Manhwara's library, search and Downloads — the concept
 
-**Proposed 2026-11-13, for the owner to agree once** (STATUS § Next, *One batch*, step 3). The
+**Agreed 2026-11-13** (STATUS § Next, *One batch*, step 3): the owner's *"I don't mind small
+changes, feel free to go with the kit's figures"*, so every part as below with the kit's figures,
+Manhwara's *On hold* amber and *Dropped* red staying (item 4, `INTERFACE.md` to say a category's
+own hues are the app's). Still by eye: 32 everywhere or 36 in the bar (item 1), side by side on
+`kit.html` before item 1 is built. The
 parts are those under *What waits for a project*, H3. Measured in Manhwara's built app (`main`,
 `web/dist`, its prototype data, read-only) by `node kit/measure/manhwara-h3.mjs <Manhwara folder>
 [width] [picture folder]`, at 1400 on the dark base; px throughout. Where the kit has a rule of its
