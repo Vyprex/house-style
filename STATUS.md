@@ -49,22 +49,25 @@ existing project needs is built first, in batches from H3, and each project move
 the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). It replaces
 *built when a project needs it* (2026-11-12), whose request rule stays for later needs. H2 is
 tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
-**The order, the owner's word (2026-11-13):** Manhwara first, over the Android apps and
-Prospera: its whole web, including the parts its screens still to be drawn ask for, before any
-Android part (the kit follows Manhwara's look closely). The Android apps and Manhwara's Android
-part wait for the kit in their interface work; fixes and work without an interface go on.
-**Exact next step:** batch H3, in a session of its own here (§ Next, its steps 1–6). Manhwara
-works on Part 3 (the core) until H3 and then merges `house-kit`: the owner says so in its session.
-
-**When which faults run: built (2026-11-12, the owner's *"think deeply … and go with it"*).**
-`--changed` asks every fault's `--planted` first, then reruns a fault new or edited in
-`faults.mjs`, every fault of a suite whose test file or harness changed, and a kit fault only when
-a changed line is in its own CSS rule or function; it says when a whole run is due. Chrome's
-version is in the clean pass's key. Replayed (`node kit/measure/fault-selection.mjs`, 64 kit
-commits): minutes a commit, median 9.6 → 4.4, in all 754 → 567. Turned down: a test file's
-checks from its first changed line on (470, but finding each check's line failed 240 times); the
-`--planted` in the pre-commit hook, which every project shares word for word. The whole run
-after 7471e59 (detached, 41 min at 4 at once): 322 of 322 caught, all as they should be.
+**The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
+Android apps wait for the kit in their interface work (§ Next, *The batches*).
+**Exact next step, before H3 (agreed 2026-11-13):** 1. **How prototypes are made**, the owner's
+subject: each project decides it on its own today (Manhwara a clickable React prototype in
+`web/src/proto` on invented data, Prospera `concept/prototype.html` tried on the phone, Vocara
+`concept/looks.html`; the others to be read). Read how each does it and what its commits and
+`LESSONS.md` show it cost; what the house says now (`templates/SPEC.md`, `CLAUDE.md`,
+`DEVELOPMENT.md`, `interface/INTERFACE.md`); whether a web prototype is built on the kit (an
+Android project's HTML prototype too); then talk it through with the owner, one recommended way.
+2. **The carry**, after it, so each project gets one entry: no project knows the plan (each last
+commit the 11-07 carry, each manifest *up to H0*, so rule 14 does not reach this week's
+`INTERFACE.md`). One entry in each `STATUS.md`, each committed through its own hooks and pushed —
+Manhwara: Part 3 now, at H3 merge `house-kit` and take each tag; H4's agreement settles its sync
+screens' parts; its step of moving the design rules into the manifest shrinks to what
+`INTERFACE.md` does not say. Prospera: Round 40's prototype is agreed as now, its Compose build
+waits for the Android form. Sonora, Ventura: interface work waits, fixes go on. Vocara, Novara:
+an interface round asks for its parts (`**For the house interface:**`), which join the next
+batch. And whatever step 1 decides. A project the owner opens before the carry is told in its
+opening message. 3. Batch H3, in a session of its own (§ Next, its steps 1–6).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -308,6 +311,10 @@ session designs for every project from it, each project moves its share at its i
 ---
 
 ## Done
+
+- **2026-11-12 — When which faults run:** `faults.mjs --changed` (7471e59), minutes a commit
+  median 9.6 → 4.4 on 64 kit commits (`kit/measure/fault-selection.mjs`); what it reruns and what
+  was turned down in its commit; the whole run after it 322 of 322 (41 min at 4 at once).
 
 - **2026-11-10 — Batch (4), from the other projects:** the faint row (13ade70, Manhwara
   5a4eaf0), rows moved by a handle (1c0e516), the pick menu (98e8909); decided in
