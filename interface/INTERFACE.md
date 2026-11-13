@@ -34,12 +34,15 @@ arrangement, its sections in the shell, and the parts only it has, built from th
 smaller parts.
 
 **What is built.** What the existing projects' screens show is built in batches, each an `H<n>`,
-each part designed for every project that shows the same kind of thing: first the web form
-(Manhwara's desktop, Vocara, Novara), then the Android form, `kit/android/` in Compose, from what
-the Android projects already have (`LESSONS.md`, 2026-11-13). A project moves onto the kit when
-the owner chooses; a part a project needs later is asked for (*How it changes* 1). `kit.html`
-says of each part and option whether it is built or waits. Where no kit holds a part, this file
-is the house interface for it, and a screen uses the closest kit part (rule 14).
+each part designed for every project that shows the same kind of thing: first the web form,
+Manhwara's desktop whole (the screens it has and those its concept still draws), then the
+Android form, `kit/android/` in Compose, from what the Android projects already have; Vocara's
+and Novara's web parts when one of them opens an interface round (`LESSONS.md`, 2026-11-13;
+the order, the owner's word). The Android projects wait for it in their interface work. A
+project moves onto the kit when the owner chooses; a part a project needs later is asked for
+(*How it changes* 1). `kit.html` says of each part and option whether it is built or waits.
+Where no kit holds a part, this file is the house interface for it, and a screen uses the
+closest kit part (rule 14).
 
 Reason, to keep with it: each project and each screen that designs its parts from nothing ends
 up with its own way of doing the same thing — a picker of entries without the search and

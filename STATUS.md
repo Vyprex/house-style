@@ -45,10 +45,14 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 --changed`; a whole fault run detached, waited on by no one, at an `H<n>` tag and when
 `--changed` says one is due (Chrome or Node a major version on, or none on the device yet).
 **The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
-existing project needs is built first, in batches H3 to H7+, and each project moves onto it when
+existing project needs is built first, in batches from H3, and each project moves onto it when
 the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). It replaces
 *built when a project needs it* (2026-11-12), whose request rule stays for later needs. H2 is
 tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
+**The order, the owner's word (2026-11-13):** Manhwara first, over the Android apps and
+Prospera: its whole web, including the parts its screens still to be drawn ask for, before any
+Android part (the kit follows Manhwara's look closely). The Android apps and Manhwara's Android
+part wait for the kit in their interface work; fixes and work without an interface go on.
 **Exact next step:** batch H3, in a session of its own here (§ Next, its steps 1–6). Manhwara
 works on Part 3 (the core) until H3 and then merges `house-kit`: the owner says so in its session.
 
@@ -79,18 +83,27 @@ project needs is built first; the projects that work lose nothing meanwhile, and
 the kit when the owner chooses. It replaced *built when a project needs it* (2026-11-12), whose
 house-style steps stand done (the request rule, `check-shared.sh` against a tag, H2 tagged);
 why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a project* below.
-- **The batches,** each one `H<n>`, web before Android (the web parts settle a design, Android
-  translates it; `INTERFACE.md` holds the decisions of both forms):
+- **The batches,** each one `H<n>`, Manhwara's web first (the owner's word, 2026-11-13; the
+  kit follows its look closely; `INTERFACE.md` holds the decisions of both forms):
   H3 Manhwara's three rebuilt screens (library, search, Downloads); H4 its Sync questions,
-  reader and panel; H5 moving around (Back / Forward, global search, the bell, *See all*) and
-  the screen patterns; H6 Vocara and Novara (several-line and code fields, the slider's words
-  and presets); H7 on, the Android form, `kit/android/` in Compose from what Sonora, Prospera and
-  Ventura already have. Icons go with the batch whose screen first shows them; the narrow rail
-  stays out (`INTERFACE.md`).
+  reader and panel; H5 the rest of its built screens (Home, the series page, Settings, the bell
+  and New chapters) and moving around (Back / Forward, global search, *See all*), with only the
+  screen patterns those show. Then each part Manhwara's Round 2 asks for as it draws its screens
+  still to come (login, the GitHub export, the request log, the download folder, the errors),
+  one batch each time, until its web concept stands agreed on the kit. Only then the Android
+  form, `kit/android/` in Compose from what Sonora, Prospera and Ventura already have: first its
+  base (theme engine, setting rows, sheets, slider) with the first Android screen waiting
+  (likely Prospera's Round 40 page or Manhwara's reader), then the patterns only the Android apps
+  show (the editor, the page of figures, the page of steps), built there and not first on the
+  web. Vocara's and Novara's parts (several-line and code fields, the slider's words and presets)
+  join the batch after one of them opens an interface round. Icons go with the batch whose screen
+  first shows them; the narrow rail stays out (`INTERFACE.md`).
 - **One batch:** 1. The owner opens a session here and says "go": § Now names the batch.
   2. Each part measured where a project shows it, in its running app (*Kit work* below).
   3. Proposed: the projects that show it and one design for all, variants side by side on
-  `kit.html` where it is taste; **the owner agrees it once.** 4. Built: `kit/web/`, catalogue,
+  `kit.html` where it is taste; **the owner agrees it once.** Where a Manhwara screen it comes
+  from is not yet agreed there (H4: the sync screens), that agreement settles the screen's parts
+  too, and Manhwara's session is told so. 4. Built: `kit/web/`, catalogue,
   configurator, its checks; each commit its own suite and `--changed`, pushed. 5. The owner sees
   the batch on `kit.html`; a change goes back to 4. 6. Tagged `H<n>`, pushed; the whole fault
   run detached, waited on by no one.
@@ -103,7 +116,9 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   emulator) and agreed. A part a project finds missing is asked for by the request rule and
   joins the next batch.
 - **The guard:** each batch names the screens it serves; a session that spends more on tools
-  than on parts stops and tells the owner (`LESSONS.md`, 2026-11-12).
+  than on parts stops and tells the owner (`LESSONS.md`, 2026-11-12). Counted, not judged: each
+  handover writes in § Now the session's commits to parts (`kit/web` but its `test/` and
+  `tools/`) against those to tests and tools (11-09 to 11-12, in the speed plan: 10 to 33).
 
 **Kit work — what holds from the kit session's plan (2026-11-05 to 11-12).** The decisions and
 each part's options stand in `interface/INTERFACE.md`; what is built is in `kit/` and its checks.
@@ -165,18 +180,18 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   high, Manhwara's about 19); the pill search field's grey focus; a dialog's width (Manhwara's
   measured 440, the kit's default, and 560 for the keys). Recipes: button, icon button, menu,
   field.
-- **Manhwara's Sync questions** (`sync/answers.tsx`, `SyncPage.tsx`, `proto/SyncSwitcher.tsx` for
+- **H4, Manhwara's Sync questions** (`sync/answers.tsx`, `SyncPage.tsx`, `proto/SyncSwitcher.tsx` for
   its states): answer lines' detail, danger, own answer typed, grid of pictures (its candidates);
   chips with a picture and a tick; the number field in a sentence; the notice bar. Its strip of
   covers stays its own until a second project shows a queue of pictures. Recipes: answer lines,
   chips, notice bar.
-- **Manhwara's reader and its panel** (`reader/SettingsPanel.tsx`, `KeyEditor.tsx`): the stacked
+- **H4, Manhwara's reader and its panel** (`reader/SettingsPanel.tsx`, `KeyEditor.tsx`): the stacked
   setting row (Manhwara's `Setting`) and the place picker (*Label position*, `PlacePicker` in its
   `kit/controls.tsx`); the slider's value as a word (*The end*, the cache's sizes in Settings)
   and its mark at the default; the stepper (the chapter switcher ‹ *Chapter 12* ⌄ ›, its middle
   opening a list with a search); the key editor in a dialog with a title and ×, 560. Recipes:
   setting row, place picker, slider, stepper, dialog.
-- **Manhwara's shell — the rail and moving around:** the narrow rail, Back / Forward and a reload
+- **H5, Manhwara's shell — the rail and moving around:** the narrow rail (it stays out), Back / Forward and a reload
   keeping each place's scroll (Manhwara's `places.ts`), the global search, the bell. The bell's
   list (read from Manhwara's `web/src/kit/shell.tsx`, not measured) needs beyond today's kit: the
   bell with its count on the icon's corner, a panel's heading line with its count, a row whose
@@ -185,11 +200,12 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   *See all* goes somewhere, so it is no quiet button: at a home shelf's end (`.shelf-all`, muted
   with ›, 32 high), in the site search's section line (`.search-section-action`, 12 px, 24 high),
   at the bell list's foot (`.notices-all`, full width, accent, 13 px 600, a hairline above).
-- **The screen patterns:** tabs, settings (the theme picker: Manhwara's Settings `ThemeCard`), a
-  detail screen (Manhwara's large cover beside a question goes there), a page of steps, the
-  editor, the page of figures (the tile, the ranked bar), the library and its views as the
-  pattern the other lists follow.
-- **The other projects', at their interface Rounds,** measured where they run: the several-lines
+- **H5, the screen patterns Manhwara's web shows:** tabs, settings (the theme picker: Manhwara's
+  Settings `ThemeCard`), a detail screen (the series page; Manhwara's large cover beside a
+  question goes there), the library and its views as the pattern the other lists follow. Those
+  only the Android apps show (a page of steps, the editor, the page of figures with the tile and
+  the ranked bar) go with the Android form, built there first.
+- **Vocara's and Novara's, at their interface Rounds,** measured where they run: the several-lines
   and code fields (Novara, `novara/web`), the slider's words at its ends and presets (Vocara,
   `concept/looks.html`, `app.js`); each project's share under *What each project moves at H2*.
 - **Icons,** each a Lucide name at the kit's Lucide version, with the screen that first shows it:
@@ -202,8 +218,8 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   with a swatch, the reset for a group, the busy icon button, the tile (Sonora, Ventura), the
   head row's toolbar; and a bar of fixed length with words after it, set left, once a second
   project wants it.
-- **The Android form and `kit/android/`, with the first Android screen a project needs** (likely
-  Manhwara's reader): towards Manhwara's design, compared side by side on the emulator and
+- **The Android form and `kit/android/`, after Manhwara's web, with the first Android screen
+  waiting** (likely Prospera's Round 40 page or Manhwara's reader): towards Manhwara's design, compared side by side on the emulator and
   `kit.html`, `kit/theme-table.json` matched. Candidates: the theme engine (S
   `domain/theme/AppTheme.kt`, P `paletteOf` / `ensureContrast`, Vt `AppPalette`), the slider (S
   and Vt `SettingSlider`), animations (S Vt `LocalAnimations`), the colour field and sheet (S P
