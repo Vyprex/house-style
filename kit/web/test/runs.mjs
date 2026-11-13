@@ -1,7 +1,8 @@
 // How a kit suite is run by a tool, faults.mjs with a fault planted or all.mjs as it stands: from a
 // scratch copy of kit/ and checks/, so the working files are never changed and stay usable
 // meanwhile; ended with its server and Chrome when it must be; and whatever it left running ended
-// after it. Runs at once each have a copy of their own, so what one leaves is ended by it alone.
+// after it, or said when its kill can no longer end it (clearUp). Runs at once each have a copy of
+// their own, so what one leaves is ended by it alone.
 //
 // After a change here: `node kit/web/test/faults.mjs --proof`, then `bash tests/faults-tool-faults.sh`
 // and `bash tests/all-suites-faults.sh`, which plant faults in these tools for their proofs to find.
@@ -97,10 +98,10 @@ async function running({ mark }) {
     return spawnSync('pgrep', ['-f', mark], { encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
 }
 
-/** Ends one process, and on Windows what it started: what the kill answered. */
+/** Ends one process, and on Windows what it started: whether the kill failed, and what it answered. */
 function kill(pid) {
     const r = process.platform === 'win32' ? spawnSync('taskkill', ['/T', '/F', '/PID', pid], { encoding: 'utf8' }) : spawnSync('kill', ['-9', pid], { encoding: 'utf8' });
-    return `${r.stdout ?? ''}${r.stderr ?? ''}`.replace(/\s+/g, ' ').trim() || `exit ${r.status}`;
+    return { failed: r.status !== 0, said: `${r.stdout ?? ''}${r.stderr ?? ''}`.replace(/\s+/g, ' ').trim() || `exit ${r.status}` };
 }
 
 /**
@@ -109,7 +110,7 @@ function kill(pid) {
  * the last kill answered.
  */
 function describe(pids, answered) {
-    const said = pid => `    killed: ${answered.get(pid) ?? 'not tried'}`;
+    const said = pid => `    killed: ${answered.get(pid)?.said ?? 'not tried'}`;
     if (process.platform !== 'win32') {
         return pids.map(pid => `  ${pid}: ${spawnSync('ps', ['-o', 'pid=,ppid=,stat=,etime=,args=', '-p', pid], { encoding: 'utf8' }).stdout.trim() || 'gone'}\n${said(pid)}`).join('\n');
     }
@@ -124,19 +125,33 @@ function describe(pids, answered) {
 }
 
 /**
- * Ends what a run left: how many it found and how long they took to go. One still listed `limit` ms
- * after the first was found stops the whole run, saying what each one still there is.
+ * Ends what a run left: how many it found, how long they took to go, and the ids of those set aside
+ * as ending. One still listed `limit` ms after the first was found stops the whole run, saying what
+ * each one still there is.
+ *
+ * One still listed after its kill failed is ending: killed, its last thread not yet gone, and nothing
+ * ends it sooner. It is not waited on, and the copy remembers it while it is listed, so the next
+ * clearing does not wait on it either. It can take nothing a next run needs: every port is one the
+ * system picks and every Chrome has a profile of its own; only that profile stays held. Found
+ * 2026-11-13, a whole run stopped by Chrome's browser process: 1 thread, 102 s old, the kill
+ * answering *no running instance*, gone later. `killer` is for the proof.
  */
-export async function clearUp(copy, limit = clearLimit) {
+export async function clearUp(copy, limit = clearLimit, killer = kill) {
     // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
-    const began = Date.now(), answered = new Map();
-    const left = await running(copy);
-    for (let now = left; now.length; now = await running(copy)) {
+    const began = Date.now(), answered = new Map(), ending = copy.ending ??= new Map(), aside = [];
+    const listed = await running(copy);
+    for (const pid of ending.keys()) if (!listed.includes(pid)) ending.delete(pid);
+    const waited = async () => (await running(copy)).filter(pid => !ending.has(pid));
+    const left = listed.filter(pid => !ending.has(pid));
+    for (let now = left; now.length; now = await waited()) {
         if (Date.now() - began > limit) throw new Error(`still running ${seconds(Date.now() - began)} after a run:\n${describe(now, answered)}`);
-        for (const pid of now) answered.set(pid, kill(pid));
+        for (const pid of now) {
+            if (answered.get(pid)?.failed) { ending.set(pid, answered.get(pid).said); aside.push(pid); }
+            else answered.set(pid, killer(pid));
+        }
         await new Promise(r => setTimeout(r, 300));
     }
-    return { found: left.length, took: left.length ? Date.now() - began : 0 };
+    return { found: left.length, took: left.length ? Date.now() - began : 0, ending: aside };
 }
 
 /**
@@ -178,7 +193,7 @@ export async function run(copy, suite, limit, check, clearing = clearLimit) {
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
     const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
     const took = Date.now() - started, cleared = await clearUp(copy, clearing);
-    return { finished, failed, passed, lines, timedOut, stuck, took, left: cleared.found, cleared: cleared.took };
+    return { finished, failed, passed, lines, timedOut, stuck, took, left: cleared.found, cleared: cleared.took, ending: cleared.ending.length };
 }
 
 /** The Chrome the suites drive: the newest version folder beside its chrome.exe, '' when there is none. */
@@ -240,7 +255,7 @@ export async function discard(copies) {
     for (const copy of copies) {
         await clearUp(copy).catch(e => console.log(e.message));
         try { rmSync(copy.scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
-        catch { console.log(`could not delete ${copy.scratch}; delete it by hand`); }
+        catch { console.log(`could not delete ${copy.scratch}${copy.ending?.size ? `, held by ${copy.ending.size} still ending` : ''}; delete it by hand`); }
     }
     lister.close();
 }

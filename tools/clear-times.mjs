@@ -25,7 +25,8 @@ try {
         const r = await run(copy, suite, 600000, undefined, 300000);
         if (!r.finished || r.failed.length) bad++;
         if (r.left) cleared.push(r.cleared);
-        console.log(`${suite.padEnd(14)} ${r.finished && !r.failed.length ? 'passed' : 'FAILED'}  left ${String(r.left).padStart(2)}, gone in ${r.cleared} ms`);
+        // The time is until only those still ending, past their kill, were left (runs.mjs, clearUp).
+        console.log(`${suite.padEnd(14)} ${r.finished && !r.failed.length ? 'passed' : 'FAILED'}  left ${String(r.left).padStart(2)}, gone in ${r.cleared} ms${r.ending ? `, ${r.ending} still ending` : ''}`);
     });
     cleared.sort((a, b) => a - b);
     const at = q => cleared[Math.min(cleared.length - 1, Math.floor(q * cleared.length))];
