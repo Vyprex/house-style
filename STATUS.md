@@ -57,11 +57,13 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 Manhwara's library, search and Downloads: steps 1–2 done (2026-11-13, measured by
 `kit/measure/manhwara-h3.mjs`); step 3 **agreed** (2026-11-13,
 `reviews/h3-2026-11-13/concept.md`): every part with the kit's figures, the owner minding no small
-changes from Manhwara's; *On hold* amber and *Dropped* red stay. **Exact next step:** step 4 in
-the concept's order, starting with item 1's two variants (32 everywhere, 36 in the bar) side by
-side on `kit.html` for the owner to pick by eye; then `INTERFACE.md`'s line on a category's own
-hues, and the parts. The
-guard so far: 0 commits to parts, 1 to tools (the measure script).
+changes from Manhwara's; *On hold* amber and *Dropped* red stay. Item 1's two picks are drawn
+side by side in `reviews/h3-2026-11-13/sizes.html` (open from the disk; the kit's list, bar and
+icon button, the new parts with the agreed figures), as the sort's were, not in the configurator,
+which has no page for an unbuilt part: the bar's buttons 32 or 36, a row's controls 32 or 30,
+32 recommended in both. **Waiting on the owner's pick. Exact next step after it:** item 1 built
+at the size picked, then `INTERFACE.md`'s line on a category's own hues, and the parts in the
+concept's order. The guard so far: 0 commits to parts, 1 to tools (the measure script).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

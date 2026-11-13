@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 Small Sizes</title>
+<!-- A review page for batch H3, item 1 of concept.md: open it from the disk. The kit's own tokens
+     and its list, tick box, icon button and selection bar (kit/web/kit.css, Midnight Blue, its
+     default); the small button, the status pill, the rating box and the continue button drawn for
+     this page only, with the concept's figures, nothing of them in the kit yet. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 16px 64px; box-sizing: border-box; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 24px; max-width: 80ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 32px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 80ch; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (width < 1100px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.screen { border-radius: 8px; background: var(--bg); padding: 4px 0 20px; overflow: hidden; }
+.foot { display: flex; justify-content: center; padding-top: 16px; }
+label.lines { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--text-muted); cursor: pointer; }
+
+/* The library's rows, as Manhwara's: the cover 28 after the tick box, columns 24 apart. */
+.lib { --hk-columns: 20px minmax(0, 1fr) 124px 56px 124px 32px; --hk-column-gap: 16px; --hk-tick-to-picture: 28px; --hk-title-floor: 120px; }
+.cover { width: 36px; height: 50px; border-radius: 6px; flex: none; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); }
+.c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); }
+
+/* The small size: --h is 32 or 36 in the bar, 32 or 30 in a row. */
+.small-button { height: var(--h); padding: 0 12px; gap: 6px; border-radius: var(--radius-small); font-size: var(--type-body); }
+.small-button .hk-icon { width: 16px; height: 16px; }
+.small-button.up .hk-icon:last-child { rotate: 180deg; }
+.bar-close { width: var(--h); height: var(--h); border-radius: var(--radius-small); }
+.bar-close .hk-icon { width: 18px; height: 18px; }
+hk-selection-bar.here { position: static; transform: none; }
+hk-selection-bar .hk-button.danger:not(.primary) { color: var(--danger); }
+
+/* The status pill: the status's own hue on 16 % of it, 26 % under the pointer. */
+.status { display: inline-flex; align-items: center; gap: 7px; width: 100%; height: var(--h); padding: 0 8px 0 10px; box-sizing: border-box;
+    border: 0; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-secondary); font-weight: 600; cursor: pointer;
+    color: var(--hue); background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.status:hover { background: color-mix(in srgb, var(--hue) 26%, transparent); }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hue); flex: none; }
+.status .name { flex: 1; text-align: left; white-space: nowrap; }
+.status .hk-icon { width: 13px; height: 13px; opacity: .7; }
+.reading { --hue: #5b9be6; } .hold { --hue: #dba24a; } .done { --hue: #5bb585; }
+
+/* The rating box: a number field, figures of one width, the kit's grey border on focus. */
+.rating { width: 56px; height: var(--h); box-sizing: border-box; padding: 0 4px; border: 1px solid transparent; border-radius: var(--radius-small);
+    background: var(--surface-high); color: var(--text); font: inherit; font-size: var(--type-secondary); text-align: center; font-variant-numeric: tabular-nums; outline: 0; }
+.rating::placeholder { color: var(--text-faint); }
+.rating:focus { border-color: var(--hairline-strong); }
+
+/* The continue button: the words at its left, a badge, ▶ at its end, how far along its foot. */
+.continue { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; width: 100%; height: var(--h); padding: 0 6px 0 10px;
+    box-sizing: border-box; border: 0; border-radius: var(--radius-small); background: var(--surface-high); color: var(--text); font: inherit;
+    font-size: var(--type-secondary); font-variant-numeric: tabular-nums; cursor: pointer; }
+.continue:hover { background: var(--surface-variant); }
+.continue .words { flex: 1; text-align: left; white-space: nowrap; }
+.continue .hk-badge { height: 18px; min-width: 0; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; font-weight: 700; }
+.continue .play { width: 14px; height: 14px; color: var(--text-faint); fill: currentColor; stroke: none; }
+.continue::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--value);
+    background: color-mix(in srgb, var(--text-faint) 60%, transparent); }
+.continue.new::after { background: var(--accent); }
+
+/* Lines through the middles, to see what shares one. */
+body.mid .hk-row > *, body.mid hk-selection-bar > * { box-shadow: inset 0 0 0 1px rgb(255 80 80 / .45); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="opens-here" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="delete" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9v16.2a1 1 0 0 0 1.5.86l13.6-8.1a1 1 0 0 0 0-1.72L7.5 3.04A1 1 0 0 0 6 3.9z"/></symbol>
+</svg>
+
+<template id="rows">
+  <div class="hk-list lib">
+    <div class="hk-row"><button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#done"/></svg></button>
+      <span class="hk-row-main"><span class="hk-picture cover c1"></span><span class="hk-row-text"><span>Tower of Ash</span><span class="hk-secondary">2 hours ago</span></span></span>
+      <button class="status reading"><span class="dot"></span><span class="name">Reading</span><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#opens-here"/></svg></button>
+      <input class="rating" inputmode="decimal" value="8.5" aria-label="Rating">
+      <button class="continue new" style="--value: 98%"><span class="words">141 / 144</span><span class="hk-badge">+3</span><svg class="hk-icon play"><use href="#play"/></svg></button>
+      <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#more"/></svg></button></div>
+    <div class="hk-row"><button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#done"/></svg></button>
+      <span class="hk-row-main"><span class="hk-picture cover c2"></span><span class="hk-row-text"><span>Ashen Crown</span><span class="hk-secondary">3 days ago</span></span></span>
+      <button class="status hold"><span class="dot"></span><span class="name">On hold</span><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#opens-here"/></svg></button>
+      <input class="rating" inputmode="decimal" placeholder="Rate" aria-label="Rating">
+      <button class="continue" style="--value: 34%"><span class="words">27 / 80</span><svg class="hk-icon play"><use href="#play"/></svg></button>
+      <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#more"/></svg></button></div>
+    <div class="hk-row"><button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#done"/></svg></button>
+      <span class="hk-row-main"><span class="hk-picture cover c3"></span><span class="hk-row-text"><span>Quiet Swords</span><span class="hk-secondary">Finished</span></span></span>
+      <button class="status done"><span class="dot"></span><span class="name">Completed</span><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#opens-here"/></svg></button>
+      <input class="rating" inputmode="decimal" value="9" aria-label="Rating">
+      <button class="continue" style="--value: 0%"><span class="words">Start</span><svg class="hk-icon play"><use href="#play"/></svg></button>
+      <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#more"/></svg></button></div>
+  </div>
+</template>
+
+<template id="bar">
+  <div class="foot"><hk-selection-bar class="here" aria-label="The picked series"><span class="hk-selection-count">3 selected</span><span class="hk-bar-gap"></span>
+    <button class="hk-button small-button up">Set status<svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#opens-here"/></svg></button>
+    <button class="hk-button small-button">Rate</button>
+    <button class="hk-button small-button"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#download"/></svg>Download</button>
+    <button class="hk-button small-button danger"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#delete"/></svg>Remove</button>
+    <button class="hk-icon-button bar-close" aria-label="Pick none"><svg class="hk-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#close"/></svg></button>
+  </hk-selection-bar></div>
+</template>
+
+<div class="wrap">
+  <h1>One small size, or two</h1>
+  <p class="lede">Batch H3, item 1: everything else in the concept is agreed. Manhwara uses three small heights: <b>36 in the selection
+    bar, 34 in Downloads' state line, 30 for the controls in a row</b>. The concept gives the kit one: <b>32</b>, the height its
+    small icon buttons already have. Drawn with the kit's own list, tick box, icon button and selection bar; the status pill,
+    the rating box and the continue button with the agreed figures. Two picks below; hover and type as in the app.</p>
+  <label class="lines"><input type="checkbox" id="mid"> Outline each control, to compare heights</label>
+
+  <section>
+    <h2>1 · The selection bar</h2>
+    <p class="how">The bar's buttons at 32, the same as everything else in a row, or at 36 as in Manhwara, which keeps its look
+      but adds a fourth height beside 40, 32 and 30. The rows above the bar are at 32 in both.</p>
+    <div class="pair">
+      <div class="pane"><h3>A · 32 <span class="rec">recommended</span></h3><p class="figs">bar 50 high · buttons 32 · × 32</p>
+        <div class="screen" style="--h: 32px" data-rows data-bar></div></div>
+      <div class="pane"><h3>B · 36, as Manhwara</h3><p class="figs">bar 54 high · buttons 36 · × 36</p>
+        <div class="screen" style="--h: 32px" data-rows data-bar="36px"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · The controls in a row</h2>
+    <p class="how">The status pill, the rating box and the continue button at 32, the height of the row's <i>More</i> button at its
+      end (⋮), or at 30 as in Manhwara, 2 lower than it.</p>
+    <div class="pair">
+      <div class="pane"><h3>A · 32 <span class="rec">recommended</span></h3><p class="figs">pill, rating, continue 32 · ⋮ 32</p>
+        <div class="screen" style="--h: 32px" data-rows></div></div>
+      <div class="pane"><h3>B · 30, as Manhwara</h3><p class="figs">pill, rating, continue 30 · ⋮ 32</p>
+        <div class="screen" style="--h: 30px" data-rows></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+for (const s of document.querySelectorAll('[data-rows]')) {
+  s.append(document.getElementById('rows').content.cloneNode(true));
+  if (s.dataset.bar === undefined) continue;
+  const bar = document.getElementById('bar').content.cloneNode(true);
+  if (s.dataset.bar) bar.querySelector('hk-selection-bar').style.setProperty('--h', s.dataset.bar);
+  s.append(bar);
+}
+// The rating box as the agreed number field: ↑ ↓ by ½ within 1–10, Enter keeps it, what is no number puts back the old.
+for (const r of document.querySelectorAll('.rating')) {
+  let kept = r.value;
+  r.addEventListener('focus', () => r.select());
+  r.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const n = Number(r.value || (e.key === 'ArrowUp' ? 0.5 : 10.5)) + (e.key === 'ArrowUp' ? 0.5 : -0.5);
+      r.value = String(Math.min(10, Math.max(1, n)));
+    } else if (e.key === 'Enter') r.blur();
+    else if (e.key === 'Escape') { r.value = kept; r.blur(); }
+  });
+  r.addEventListener('change', () => {
+    if (r.value.trim() === '') { kept = ''; return; }
+    const n = Number(r.value.replace(',', '.'));
+    r.value = Number.isFinite(n) ? String(Math.min(10, Math.max(1, Math.round(n * 2) / 2))) : kept;
+    kept = r.value;
+  });
+}
+document.getElementById('mid').addEventListener('change', e => document.body.classList.toggle('mid', e.target.checked));
+</script>
