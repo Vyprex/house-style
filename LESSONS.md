@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A fault caught only while a read lands inside a time is slowed until it surely
+  does.** Twice a planted *eased … read at rest alone* fault slipped through a run at 4 at once
+  (a menu's 120 ms at H2, 8891cfe; the pills' 240 ms here, 807d6fb): the read at rest alone, the
+  fault, came after the ease had ended, so the value it read was right. Caught alone each time, so
+  rerunning would have hidden it. The check now gives that ease 2 s for its read; the family's
+  other faults (value, place, opacity, colour, place on the stage) rest on the same timing;
+  proposed, the same for each whose check reads an ease a loaded device can outrun.
+
 - **2026-11-13 — A rule made for a rare case is checked to leave the usual one as it was, before
   the session calls itself sure.** To stop whole fault runs dying on a Chrome stuck ending past its
   kill, the session proposed setting aside at once a process still listed after its kill failed;

@@ -55,13 +55,11 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 (2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **item 1 built**
 (`.hk-button.small`; 586515d). `clearUp`'s throw during its `--changed` is fixed (a6ef913,
 `LESSONS.md`); its whole run waits for H3's tag, on the owner's word. **Item 3, the number field,
-built, not committed** (newer device, working tree): `hk-number` and `readNumber` in
-`controls.js`, its CSS beside the field's (40 × 80; `.small` 32 × 56, 13 px, small in the bar), a
-card in `fixture.html`, 25 checks in `controls`, the `field` recipe (option *number* built),
-`elements.d.ts`, `INTERFACE.md` item 12; three suites pass, its 22 faults as they should. **Exact
-next step:** `node kit/web/test/faults.mjs --changed` (142 faults), commit *H3 item 3: the number
-field*, push; then item 2 (the bar's *Rate* gives way to a small `hk-number`: `leave` on Esc,
-`confirm` on Enter), then 4–12. The guard: 1 commit to parts, 1 to tools (item 3 makes it 2).
+done** (e6c2098). Its `--changed` missed one fault under load, *an eased ground read at rest
+alone*: fixed by a 2 s ease for that read (807d6fb), as 8891cfe was; the other *eased … read at
+rest alone* faults rest on the same timing (`LESSONS.md`, 2026-11-13). **Exact next step:** item 2
+(the bar's *Rate* gives way to a small `hk-number`: `leave` on Esc, `confirm` on Enter), then
+4–12. The guard: 1 commit to parts, 2 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
