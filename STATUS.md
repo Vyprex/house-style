@@ -55,10 +55,15 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 `templates/DEVELOPMENT.md` *Checking the concept*, `INTERFACE.md` *What is built*.
 **The carry of the plan: done** (2026-11-13; § Done). **Batch H3** (§ Next, *One batch*),
 Manhwara's library, search and Downloads: steps 1–2 done (2026-11-13, measured by
-`kit/measure/manhwara-h3.mjs`); step 3 proposed in `reviews/h3-2026-11-13/concept.md`, **waiting
-on the owner's agreement**: its taste question (one small size 32, or 36 in the bar) shown side
-by side on `kit.html` first, and whether Manhwara's *On hold* amber and *Dropped* red stay (its
-item 4). **Exact next step:** the owner's answers, then step 4, built in the concept's order. The
+`kit/measure/manhwara-h3.mjs`); step 3 proposed in `reviews/h3-2026-11-13/concept.md`. The owner
+agreed *"if it allows for Manhwara to build itself as it was originally"*; the session asked
+whether that means every part and behaviour with the kit's figures (the differences: 30 / 34 / 36
+→ 32, the focus grey not the accent, search fields 40 with icon 16, Undo 600, the message held
+under the pointer, icons 16 / 18 for 15 / 17, the state line's 4 / 12 for 3 / 10) or Manhwara's
+figures exactly (those then the kit's options, the accent focus against the kit's rule).
+Recommended: the first. Still open: 32 everywhere or 36 in the bar, side by side on `kit.html`;
+Manhwara's *On hold* amber and *Dropped* red (item 4, recommended: they stay). **Exact next step:**
+the owner's answer, written into the concept as agreed, then step 4, built in its order. The
 guard so far: 0 commits to parts, 1 to tools (the measure script).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
