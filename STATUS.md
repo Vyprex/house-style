@@ -30,8 +30,7 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); eleven `house-faults-*` in temp
-(one more from the crashed `--changed` runs, which may show what outlived the kill).
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); eleven `house-faults-*` in temp.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -58,8 +57,14 @@ Step 4: **item 1 built** (`.hk-button.small`, the bar's buttons small by the bar
 recipe, checks, six faults caught; `INTERFACE.md`, with a category's own hues). Its `--changed`
 threw twice in `runs.mjs` `clearUp` (*still running 60 s after a run*: a process outlived
 `taskkill /T /F`), after 20 and 32 faults all as they should, the device under load; committed on
-the owner's word (*"Commit now"*). **Exact next step:** in a fresh session, why that process
-outlives the kill, until a whole `--changed` gets through; then item 3, the number field
+the owner's word (*"Commit now"*). **Why, found (2026-11-13):** the throw now says what is left
+(af3da00); a whole run threw after 31 faults: Chrome's browser process, 1 thread, 102 s old,
+`taskkill` answering *no running instance*: killed, its ending stuck on a thread (why, not known);
+gone later. Ports are the system's pick and each Chrome's profile its own: it holds nothing a next
+run takes, only its profile (the `house-chrome-*` left in temp). **Proposed, for the owner:** a
+process whose kill failed, still listed, is *ending*: not waited on, said, remembered by the copy;
+proved with a kill made to fail. **Next:** that, as decided, until a whole run gets through; then
+item 3, the number field
 (`hk-number` in `controls.js`; read `HkSlider`'s typed box and `HkField` first), item 2 (the
 bar's *Rate* is that field), then 4–12. The guard: 1 commit to parts, 1 to tools.
 
