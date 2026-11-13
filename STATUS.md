@@ -53,21 +53,8 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **How prototypes are made: decided** (2026-11-13, § Done): `templates/SPEC.md` *Interface*,
 `templates/DEVELOPMENT.md` *Checking the concept*, `INTERFACE.md` *What is built*.
-**Exact next step, before H3:** 1. **The carry**, a session of its own, so each project gets
-one entry: no project knows the plan (each last commit the 11-07 carry, each manifest *up to
-H0*, so rule 14 does not reach this week's `INTERFACE.md`). One entry in each `STATUS.md`, each
-committed through its own hooks and pushed — Manhwara: Part 3 now, at H3 merge `house-kit` and
-take each tag; H4's agreement settles its sync screens' parts; its step of moving the design
-rules into the manifest shrinks to what `INTERFACE.md` does not say. Prospera: Round 40's
-prototype is agreed as now, its Compose build waits for the Android form; the owner opens the
-prototype on the desktop, never on the phone or a published page, so its *on the phone* lines
-are corrected. Sonora, Ventura: interface work waits, fixes go on. Vocara, Novara: an interface
-round asks for its parts (`**For the house interface:**`), which join the next batch. Every
-project with screens: the prototype's new lines of `SPEC.md` *Interface* into its manifest's
-interface section, *Checking the concept* into its `DEVELOPMENT.md` (Sonora and Ventura: their
-*made in the prototype first* holds from their move, which begins with the prototype). A
-project the owner opens before the carry is told in its opening message. 2. Batch H3, in a
-session of its own (§ Next, its steps 1–6).
+**The carry of the plan: done** (2026-11-13; § Done). **Exact next step:** batch H3, in a
+session of its own (§ Next, *One batch*, steps 1–6): Manhwara's library, search and Downloads.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -317,6 +304,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-11-13 — The plan carried into the six projects:** each § Next's *The house interface*
+  now the batches and its move, the prototype rules in each manifest, *Checking the concept* in
+  each `DEVELOPMENT.md` (M f02bb57, P af8c149, S fd3a02f, Vt 4a8f29a, Vc 3919209, N 0e4bfcc).
 - **2026-11-13 — How prototypes are made:** on the kit, the whole app, invented data, committed
   and opened on the desktop; a web app's is its interface, an Android app's a page in
   `prototype/`; a project's move onto the kit begins with it (`templates/SPEC.md` *Interface*).
