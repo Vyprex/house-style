@@ -3,8 +3,8 @@
 **Agreed 2026-11-13** (STATUS § Next, *One batch*, step 3): the owner's *"I don't mind small
 changes, feel free to go with the kit's figures"*, so every part as below with the kit's figures,
 Manhwara's *On hold* amber and *Dropped* red staying (item 4, `INTERFACE.md` to say a category's
-own hues are the app's). Still by eye: 32 everywhere or 36 in the bar (item 1), side by side on
-`kit.html` before item 1 is built. The
+own hues are the app's). Item 1, picked by eye from `sizes.html` the same day: 32 in the bar
+and in a row, the owner's *"go with the recommended for both"*. The
 parts are those under *What waits for a project*, H3. Measured in Manhwara's built app (`main`,
 `web/dist`, its prototype data, read-only) by `node kit/measure/manhwara-h3.mjs <Manhwara folder>
 [width] [picture folder]`, at 1400 on the dark base; px throughout. Where the kit has a rule of its
@@ -73,8 +73,8 @@ field — Novara's (`index.html`: series index by ½, delay by 50, chapter), Pro
    and the continue button at 32 (Manhwara's 30), on the line of the row's small icon buttons,
    which are 32 already. *Weighed:* Manhwara's three heights (30 in a row, 34 in the state line,
    36 in the bar) are one design with three figures; 36 for the bar alone keeps its look but
-   brings a fourth height beside 40, 32 and 30. **Taste:** shown side by side on `kit.html`
-   (the bar at 32 and at 36; a row at 32 and at 30) before it is built.
+   brings a fourth height beside 40, 32 and 30. **Taste, picked:** shown side by side in
+   `sizes.html` (the bar at 32 and at 36; a row at 32 and at 30); 32 for both.
 2. **The selection bar's action that asks for more.** A menu from a bar button needs nothing
    new: the kit's menu opens above where there is no room below; the button carries ⌃. New: a
    bar action giving way to a field and its button (*Rate*): the field focused, Enter does it,
