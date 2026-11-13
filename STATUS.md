@@ -63,8 +63,8 @@ says what is left). **Built** on the owner's word (*"if you are sure"*): one sti
 60 s limit after its kill failed is set aside, said, remembered by the copy; set aside at once
 first, it took the usual endings too (`LESSONS.md`). A whole run with that first form went ~80
 faults, all as they should, then Claude Code stopped it, the device at 0.7 of 7.8 GB free (Brave
-2.2 GB); the limit form is proved, its whole run not yet. **Next:** that whole run when the
-device has the memory (the owner's go); then item 3, the number field
+2.2 GB); the limit form is proved, and its whole run waits for H3's tag, on the owner's word (a
+run's line says what was set aside). **Exact next step:** item 3, the number field
 (`hk-number` in `controls.js`; read `HkSlider`'s typed box and `HkField` first), item 2 (the
 bar's *Rate* is that field), then 4–12. The guard: 1 commit to parts, 1 to tools.
 
