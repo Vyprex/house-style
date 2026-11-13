@@ -33,13 +33,13 @@ the kit at the change the project records. What stays the project's: its screens
 arrangement, its sections in the shell, and the parts only it has, built from the kit's look and
 smaller parts.
 
-**What is built.** A part is built when a project's screen first needs it, designed for every
-project that shows the same kind of thing; a part built ahead of the screen that needs it serves
-no one (`LESSONS.md`, 2026-11-12). `kit.html` says of each part and option whether it is built
-or waits. H2 is the web kit alone, in its desktop form: no Android project is in work, so the web
-kit's Android form and `kit/android/` start with the first Android screen a project needs (likely
-Manhwara's Android reader, in its Round 2). Where no kit holds a part, this file is the house
-interface for it, and a screen uses the closest kit part (rule 14).
+**What is built.** What the existing projects' screens show is built in batches, each an `H<n>`,
+each part designed for every project that shows the same kind of thing: first the web form
+(Manhwara's desktop, Vocara, Novara), then the Android form, `kit/android/` in Compose, from what
+the Android projects already have (`LESSONS.md`, 2026-11-13). A project moves onto the kit when
+the owner chooses; a part a project needs later is asked for (*How it changes* 1). `kit.html`
+says of each part and option whether it is built or waits. Where no kit holds a part, this file
+is the house interface for it, and a screen uses the closest kit part (rule 14).
 
 Reason, to keep with it: each project and each screen that designs its parts from nothing ends
 up with its own way of doing the same thing — a picker of entries without the search and
@@ -277,7 +277,7 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 Each part names its options; a project picks among them freely, and asks only as *How it
 changes* 1 says: for a gain named on a screen that no part or option gives. A project's own way
 of doing what a part does moves to the part; an option is added only where some apps need it and
-others do not, as a better default beats an option. Agreed, each built when a project needs it
+others do not, as a better default beats an option. Agreed, each built in its batch
 (most are at H2; `kit.html` says which wait) and shown on `kit.html` before a project uses it:
 
 - **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
@@ -368,7 +368,7 @@ others do not, as a better default beats an option. Agreed, each built when a pr
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
-which the app says). Agreed, built when a project needs it: the notice bar (with progress for a
+which the app says). Agreed, built in its batch: the notice bar (with progress for a
 running job, at a place kept for it so the page never moves down); the message with Undo; the
 key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*

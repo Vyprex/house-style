@@ -44,16 +44,13 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
 --changed`; a whole fault run detached, waited on by no one, at an `H<n>` tag and when
 `--changed` says one is due (Chrome or Node a major version on, or none on the device yet).
-**The kit's way changed (2026-11-12, the owner's word, *"you can go with it"*):** H2 now, on the
-web kit as built; Manhwara merged onto it and back at its own Round 2; from then on a part is
-built when a project's screen needs it, designed for every project, and asked for by the request
-rule (why: `LESSONS.md`, 2026-11-12). The plan and its steps: § Next, *Built when a project
-needs it*; what the rounds held, § Next, *What waits for a project*. Step 1 done, **H2 tagged
-at 9e7f17a and pushed** (2026-11-12, house-style's first tag).
-**The whole fault run at H2** (2026-11-12, 47 min at 4 at once; its log
-`kit/measure/fault-run-h2.txt`): 321 of 322; *an eased place read at rest alone* slipped
-through its check's pixel of room as the timing fell, and the check now asks the menu exactly
-where `layers.js` placed it (caught in 3 s). **Exact next step:** step 2, in Manhwara's session.
+**The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
+existing project needs is built first, in batches H3 to H7+, and each project moves onto it when
+the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). It replaces
+*built when a project needs it* (2026-11-12), whose request rule stays for later needs. H2 is
+tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
+**Exact next step:** batch H3, in a session of its own here (§ Next, its steps 1–6). Manhwara
+works on Part 3 (the core) until H3 and then merges `house-kit`: the owner says so in its session.
 
 **When which faults run: built (2026-11-12, the owner's *"think deeply … and go with it"*).**
 `--changed` asks every fault's `--planted` first, then reruns a fault new or edited in
@@ -77,39 +74,36 @@ Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `k
 
 ## Next
 
-**Built when a project needs it — the plan (agreed 2026-11-12).** It replaced the kit session's
-plan to H2 and its rounds 4–9 (what holds of them: *Kit work* and *What waits for a project*
-below). Why: `LESSONS.md`, 2026-11-12.
-1. **In house-style:**
-   a. *Done:* the request rule into `INTERFACE.md` (*How it changes* 1 and 2, *What each part
-      may vary*), KIT.md step 3 pointing at it. Every project reads it through rule 14: no carry.
-   b. *Done:* `check-shared.sh` compares each project's kit copy (found by its committed
-      `.from` stamp) with `kit/web/` at its tag from H2 on, its six faults seen to fail in
-      `tests/tooling.sh` against a house-style of the tests' own.
-   c. *Done:* `INTERFACE.md` *What is built* (H2 the web kit alone, desktop form, the reason
-      said), the options and parts *agreed, built when a project needs it*, *Changes* H2;
-      `README.md` drops *still to be built*.
-   d. *Done:* a new `H<n>` carried only into the project that asked, every other taking the
-      latest at its next interface Round (`INTERFACE.md` *How it changes* 3 and *Changes* H2,
-      KIT.md steps 5 and 6, `README.md`); KIT.md step 4's `kit/android/` once it exists; § Next
-      shortened (the batches' concepts in `reviews/downloads-2026-11-07/` and
-      `reviews/search-2026-11-07/`); the catalogue's *agreed* without a round, `kit.html`'s
-      Android form *built with the first Android screen a project needs*. Rule 14's *until the
-      kit exists* stays for the next collection (a template change is carried everywhere).
-   e. *Done:* H2 tagged at 9e7f17a and pushed; the whole fault run started detached.
-2. **In Manhwara, its own session:** the kit at H2 copied into `house-kit` (`kit/copy-kit.sh`),
-   its build and checks run, the branch merged into `main` (it merged clean on 2026-11-12: 32
-   commits, `main` 7 ahead with house-rule carries only), the manifest line at H2. Its Round 2
-   goes on from its own § Now, whose rules step now meets most of them in `INTERFACE.md`.
-3. **From then on:** each Manhwara screen moves onto the kit when its session works on it, shown
-   to the owner with before-and-after pictures at 1400 and 1100 (`kit/measure/`); a missing part
-   is asked for by the rule, the screen using the closest kit part meanwhile (rule 14) and agreed
-   once the part is in; a KIT.md session builds the requested parts for every project. First:
-   the controls Manhwara still draws on its three rebuilt screens (*What waits for a project*).
-   The rebuild on a side branch, its agent and its overlay page go.
-   Known risks: the first Android screen starts `kit/android/` from nothing; the other projects'
-   needs are read from the audit and their code, not seen running; a Manhwara screen may show a
-   stand-in part between kit sessions.
+**The kit in batches — the plan (agreed 2026-11-13).** The house interface every existing
+project needs is built first; the projects that work lose nothing meanwhile, and each moves onto
+the kit when the owner chooses. It replaced *built when a project needs it* (2026-11-12), whose
+house-style steps stand done (the request rule, `check-shared.sh` against a tag, H2 tagged);
+why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a project* below.
+- **The batches,** each one `H<n>`, web before Android (the web parts settle a design, Android
+  translates it; `INTERFACE.md` holds the decisions of both forms):
+  H3 Manhwara's three rebuilt screens (library, search, Downloads); H4 its Sync questions,
+  reader and panel; H5 moving around (Back / Forward, global search, the bell, *See all*) and
+  the screen patterns; H6 Vocara and Novara (several-line and code fields, the slider's words
+  and presets); H7 on, the Android form, `kit/android/` in Compose from what Sonora, Prospera and
+  Ventura already have. Icons go with the batch whose screen first shows them; the narrow rail
+  stays out (`INTERFACE.md`).
+- **One batch:** 1. The owner opens a session here and says "go": § Now names the batch.
+  2. Each part measured where a project shows it, in its running app (*Kit work* below).
+  3. Proposed: the projects that show it and one design for all, variants side by side on
+  `kit.html` where it is taste; **the owner agrees it once.** 4. Built: `kit/web/`, catalogue,
+  configurator, its checks; each commit its own suite and `--changed`, pushed. 5. The owner sees
+  the batch on `kit.html`; a change goes back to 4. 6. Tagged `H<n>`, pushed; the whole fault
+  run detached, waited on by no one.
+- **A project onto the kit:** Manhwara and Vocara, in work, take each `H<n>` as it is tagged, in
+  their own session (copy, build, manifest line). Manhwara works on Part 3 (the core) until H3,
+  then merges `house-kit` (32 commits, clean on 2026-11-12) and its Round 2 goes on with the
+  three screens whole on the kit; its agent and overlay page for the rebuild go. Sonora,
+  Prospera, Ventura and Novara move when the owner says so in their session: the latest
+  `H<n>` copied, each screen rebuilt, shown before and after (1400 and 1100; Android on the
+  emulator) and agreed. A part a project finds missing is asked for by the request rule and
+  joins the next batch.
+- **The guard:** each batch names the screens it serves; a session that spends more on tools
+  than on parts stops and tells the owner (`LESSONS.md`, 2026-11-12).
 
 **Kit work — what holds from the kit session's plan (2026-11-05 to 11-12).** The decisions and
 each part's options stand in `interface/INTERFACE.md`; what is built is in `kit/` and its checks.
@@ -129,7 +123,7 @@ each part's options stand in `interface/INTERFACE.md`; what is built is in `kit/
   sessions, which copy only `kit/web/`.
 - **Part-by-part checks prove the parts, not a whole screen** (by eye the owner saw "bigger
   banners" where the cards measured the same, while the screen title's real gap had no check):
-  hence each screen moved onto the kit is shown before and after (plan step 3). The reviews of
+  hence each screen moved onto the kit is shown before and after (*A project onto the kit*). The reviews of
   the three rebuilt screens, with each batch's concept, are in `reviews/`.
 
 **How a part is built:** a control's state is in its ARIA attributes and the styles read only
@@ -155,10 +149,9 @@ http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it i
 Windows place); no `npm install`.
 
 **What waits for a project** (rounds 4–9 as they stood on 2026-11-12, read from Manhwara's
-source and the other projects'; each built when a screen asks for it by the request rule,
-designed for every project, its recipe written with its first options; the catalogue marks each
-*agreed* or *waiting*). Under the screen likely to ask first:
-- **Manhwara's three rebuilt screens — library, search, Downloads (plan step 3's first):** the
+source and the other projects'; each built in its batch, designed for every project, its recipe
+written with its first options; the catalogue marks each *agreed* or *waiting*). By batch:
+- **H3, Manhwara's three rebuilt screens — library, search, Downloads:** the
   small button (the selection bar's buttons wait for it); the selection bar's action opening a
   menu upward or turning into a field (`Library.tsx` *Set status*, the rating); the number field
   (`kit/score.tsx`'s box: ↑ ↓ by ½, 1–10; on `kit.html` stepped by keys alone); the status picker

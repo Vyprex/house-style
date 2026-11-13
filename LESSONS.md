@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A plan's figures and facts are checked before they are given, and the whole is
+  weighed, not only the next step.** Asked how to go on, the session first explained the agreed
+  plan's next step alone. Asked again, it called building the kit "weeks" unmeasured (its own
+  history showed four days for most of it), said one project used the web kit (the needs list in
+  STATUS named three) and proposed letting a project draw its own parts, which the lesson of the
+  day before had turned down. The owner corrected each; the plan changed to the kit in batches
+  for every existing project, each project moving onto it when the owner chooses. Before a plan
+  goes to the owner, each figure and each claim about a project is looked up, and the plan is
+  checked against its purpose as well as against the plan it extends.
+
 - **2026-11-12 — A saving is measured in what it saves, on what existed then.** Asked when to
   run which faults, a first replay counted faults, with today's 322 against every old commit, and
   said a rule saved 17 minutes a kit commit. Timed by a whole run's log and counting only the
