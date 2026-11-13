@@ -936,5 +936,9 @@ hk-selection-bar .hk-bar-gap { width: var(--space-3); }
 hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
 .hk-bar-question { display: flex; flex: 1; align-items: center; gap: var(--space-1); }
 .hk-bar-question > .hk-bar-ask { margin-right: auto; padding-right: var(--space-3); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+/* An action asking for a value: its field after the words, a step before Cancel. */
+.hk-bar-question > hk-number { margin-right: var(--space-2); }
+/* A menu from the bar opens above it, so its ⌄ (opens-here, known by its shape once drawn) turns up. */
+hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }
 hk-selection-bar .hk-button:not(.primary) { background: transparent; }
 hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }

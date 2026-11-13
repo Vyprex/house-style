@@ -210,13 +210,19 @@ ${list}
 </div><hk-scrollbar></hk-scrollbar></div>` : list;
     const bar = o.picks === 'on' ? `
 <hk-selection-bar for="list" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>${o['bar-menu'] === 'on' ? `
+    <button class="hk-button" data-menu="list-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
+    <button class="hk-button" value="rate" data-field="list-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>` : ''}
     <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>` : '';
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
     ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
     // The pick menu: the app writes its own rules; the kit puts All, None and Invert before them.
+    // An action opening a menu and one asking for a value: the statuses, and the field's template.
+    const barAsks = o.picks === 'on' && o['bar-menu'] === 'on' ? `
+<hk-menu id="list-set-status" label="Set status">${['Reading', 'Plan to read', 'On hold', 'Completed', 'Dropped'].map(s => `<button data-status="${s}">${s}</button>`).join('')}</hk-menu>
+<template id="list-rate"><hk-number min="1" max="10" step="0.5" placeholder="1–10"></hk-number></template>` : '';
     const pickMenu = o.picks === 'on' && o['pick-menu'] === 'on' ? `
 <hk-menu id="list-picks" label="Pick">${pickRules.map(r => `<button data-rule="${r.rule}" data-none="${r.none}">${r.words}</button>`).join('')}</hk-menu>` : '';
     // More's panel: the rare filters' chips and the lone chip.
@@ -229,7 +235,7 @@ ${list}
         : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets === 'several' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets === 'several' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
-    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${menu}${pickMenu}${morePanel}${facetMenus}`;
+    return `${appBar}${topOf(o, kind)}\n${placed}${bar}${barAsks}${menu}${pickMenu}${morePanel}${facetMenus}`;
 }
 
 function setup(root, o, { demo, said }) {
@@ -399,7 +405,10 @@ function setup(root, o, { demo, said }) {
     if (o.picks === 'on') {
         const bar = root.querySelector('hk-selection-bar');
         for (const b of bar.querySelectorAll('[data-act]')) b.addEventListener('click', () => { said.textContent = `${b.dataset.act}: ${list.value.length} series`; });
-        bar.addEventListener('confirm', () => {
+        for (const b of root.querySelectorAll('#list-set-status [data-status]')) b.addEventListener('click', () => { said.textContent = `Set to ${b.dataset.status}: ${list.value.length} series`; });
+        // One listener on the bar, the actions told apart by the button's value.
+        bar.addEventListener('confirm', e => {
+            if (e.detail.value === 'rate') { said.textContent = `Rated ${e.detail.answer}: ${list.value.length} series`; return; }
             const gone = new Set(list.value);
             series = series.filter(s => !gone.has(s.id));
             for (const id of gone) list.querySelector(`[data-pick="${id}"]`).remove();

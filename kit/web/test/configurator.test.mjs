@@ -19,6 +19,10 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
 const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 480 },
+    // A row picked with no ease on the stage: the bar coming and the picked row's tint would otherwise
+    // be read at two points of their eases, and two states that are the same would differ.
+    'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
+        document.querySelector('#stage hk-picks').value = [document.querySelector('#stage [data-pick]').dataset.pick]; })()` },
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
@@ -336,7 +340,7 @@ const told = JSON.parse(await p.js(`JSON.stringify((() => { const side = documen
         tip: side.querySelector('[data-option="count"] .kc-says')?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
         heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`));
 ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
-    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | Not built yet' && told.later === 'state-line bar-menu',
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | Not built yet' && told.later === 'state-line',
     `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)})`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its

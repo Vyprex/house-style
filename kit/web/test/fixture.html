@@ -345,8 +345,13 @@
                 <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
                     <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
+                    <button class="hk-button" data-menu="lib-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
+                    <button class="hk-button" value="rate" data-field="lib-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>
                     <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
+                <hk-menu id="lib-set-status" label="Set status"><button data-status="Reading">Reading</button><button data-status="Plan to read">Plan to read</button>
+                    <button data-status="On hold">On hold</button><button data-status="Completed">Completed</button><button data-status="Dropped">Dropped</button></hk-menu>
+                <template id="lib-rate"><hk-number min="1" max="10" step="0.5" placeholder="1–10"></hk-number></template>
                 <hk-menu id="lib-sort" label="Sort" value="updated" order="descending">
                     <button data-value="title" data-orders="A to Z|Z to A">Title</button><button data-value="chapter" data-first="descending" data-orders="Most read|Least read">Read</button>
                     <button data-value="status">Status</button><button data-value="updated" data-first="descending" data-orders="Newest first|Oldest first">Updated</button></hk-menu>
@@ -557,8 +562,12 @@
         const n = lib.value.length;
         listSaid.textContent = `${b.dataset.act}: ${n} series`;
     });
-    // Delete asks inside the bar; only its answer acts.
+    for (const b of document.querySelectorAll('#lib-set-status [data-status]')) b.addEventListener('click', () => {
+        listSaid.textContent = `Set to ${b.dataset.status}: ${lib.value.length} series`;
+    });
+    // Delete asks inside the bar, Rate for its value; only the answer acts, told apart by the button's value.
     document.getElementById('bar-foot').addEventListener('confirm', e => {
+        if (e.detail.value === 'rate') { listSaid.textContent = `Rated ${e.detail.answer}: ${lib.value.length} series`; return; }
         const picked = lib.value, n = picked.length;
         series = series.filter(s => !picked.includes(s.id));
         for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove();

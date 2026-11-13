@@ -349,6 +349,13 @@ document.addEventListener('click', e => {
  * puts the question in the bar's place — the question, *Cancel*, then the action again, the bar no
  * narrower — and only the second press acts: the button says `confirm` with its `value`. Cancel,
  * Esc, or the picks changing meanwhile leave the question unanswered.
+ *
+ * An action that asks for a value carries data-field naming a <template> that holds its field (an
+ * hk-number) beside data-ask: its press puts in the bar's place its words, the field, focused,
+ * *Cancel* and the action again, greyed while the field is empty. Enter in the field, or the
+ * action, says `confirm` from the button, `detail.answer` the field's value; Esc in the field leaves
+ * as Cancel does. The field's own change, confirm and leave stay in the bar. An action opening a
+ * menu is the kit's menu (data-menu), which opens above the bar; its ⌄ turns up there.
  */
 class HkSelectionBar extends HTMLElement {
     static observedAttributes = ['for'];
@@ -374,12 +381,15 @@ class HkSelectionBar extends HTMLElement {
         this.sync();
     }
 
-    /** Asks before `b` acts, in the bar's own place. */
+    /** Asks before `b` acts, or for its value, in the bar's own place. */
     ask(b, byPointer) {
         const n = this.list()?.value.length ?? 0;
         const question = (n === 1 && b.dataset.askOne ? b.dataset.askOne : b.dataset.ask).replaceAll('{n}', n.toLocaleString('en'));
+        const template = b.dataset.field ? document.getElementById(b.dataset.field) : null;
+        const field = template instanceof HTMLTemplateElement ? template.content.firstElementChild?.cloneNode(true) : null;
+        if (b.dataset.field && !field) return;
         this.style.minWidth = `${this.getBoundingClientRect().width}px`;
-        this.asking = { button: b, n };
+        this.asking = { button: b, n, field };
         const box = document.createElement('span');
         box.className = 'hk-bar-question';
         box.innerHTML = '<span class="hk-bar-ask"></span><button class="hk-button" data-hk-cancel>Cancel</button><button class="hk-button primary" data-hk-answer></button>';
@@ -387,10 +397,29 @@ class HkSelectionBar extends HTMLElement {
         const yes = box.lastElementChild;
         yes.innerHTML = b.innerHTML;
         if (b.classList.contains('danger')) yes.classList.add('danger');
+        if (field) {
+            if (!field.hasAttribute('label')) field.setAttribute('label', question);
+            box.firstElementChild.after(field);
+            // Greyed while the field is empty: what is typed counts before it is kept.
+            const empty = () => !field.querySelector('input')?.value.trim() && field.value == null;
+            const grey = () => { if (empty()) { yes.setAttribute('aria-disabled', 'true'); yes.dataset.tip = 'Nothing typed yet'; } else { yes.removeAttribute('aria-disabled'); delete yes.dataset.tip; } };
+            box.addEventListener('input', grey, true);
+            field.addEventListener('change', e => { e.stopPropagation(); grey(); });
+            field.addEventListener('confirm', e => {
+                e.stopPropagation();
+                // Enter on nothing, or on what is no number: still asking, back in the field once it
+                // has left itself (it leaves after saying confirm).
+                if (e.detail.value == null) queueMicrotask(() => { grey(); field.querySelector('input')?.focus(); });
+                else this.answer(false);
+            });
+            field.addEventListener('leave', e => { e.stopPropagation(); this.stopAsking(true); });
+            grey();
+        }
         this.append(box);
         this.setAttribute('data-asking', '');
         const cancel = box.querySelector('[data-hk-cancel]');
-        if (byPointer) quietFocus(cancel); else cancel.focus();
+        if (field) field.querySelector('input')?.focus();
+        else if (byPointer) quietFocus(cancel); else cancel.focus();
     }
     /** Leaves the question unanswered; focus back on the action that asked, if the bar is still there. */
     stopAsking(focusBack, byPointer = false) {
@@ -403,10 +432,13 @@ class HkSelectionBar extends HTMLElement {
         if (focusBack && button.isConnected && !this.hidden) { if (byPointer) quietFocus(button); else button.focus(); }
     }
     answer(byPointer) {
-        const button = this.asking?.button;
+        const { button, field } = this.asking ?? {};
         if (!button) return;
+        const answer = field?.value ?? null;
+        if (field && answer === null) return;
         this.stopAsking(true, byPointer);
-        say(button, 'confirm', button.value);
+        if (field) button.dispatchEvent(new CustomEvent('confirm', { bubbles: true, detail: { value: button.value, answer } }));
+        else say(button, 'confirm', button.value);
     }
     attributeChangedCallback() { if (this.ready) this.sync(); }
     list() { const l = document.getElementById(this.getAttribute('for') ?? ''); return l instanceof HkPicks ? l : null; }

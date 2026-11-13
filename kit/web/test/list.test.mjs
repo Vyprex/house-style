@@ -198,7 +198,7 @@ const barSizes = await p.js(`(() => { const bar = document.getElementById('bar-f
     const size = b => { const r = b.getBoundingClientRect(); return [r.width, r.height, getComputedStyle(b).borderTopLeftRadius]; };
     return { bar: bar.getBoundingClientRect().height, marked: bar.querySelectorAll('.small').length,
         buttons: [...bar.querySelectorAll('.hk-button')].map(b => size(b).slice(1).join(' ')), x: size(bar.querySelector('[data-pick-none]')).join(' ') }; })()`);
-ok(barSizes.bar === 50 && barSizes.marked === 0 && barSizes.buttons.length === 3 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px',
+ok(barSizes.bar === 50 && barSizes.marked === 0 && barSizes.buttons.length === 5 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px',
     `bar: its buttons small without the class, 32 at radius 8, its × 32 square, the bar 50 high ${JSON.stringify(barSizes)}`);
 await press(await boxAt(3), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2], keys[4], keys[5]]), 'pick: a Shift-click straight after a Shift-click is a plain click: its row alone');
@@ -815,6 +815,50 @@ const afterAnswer = { rows: (await shownKeys()).length, picked: (await picked())
     focus: await p.js(`document.activeElement?.matches('#lib .hk-check') || document.activeElement?.outerHTML.slice(0, 50)`) };
 ok(afterAnswer.rows === 22 && afterAnswer.picked === 0 && !afterAnswer.bar && afterAnswer.said === 'Deleted: 2 series (said confirm: "delete")' && afterAnswer.focus === true,
     `ask: its answer acts — the rows gone, the picks with them, focus kept on the list's tick boxes (${JSON.stringify(afterAnswer)})`);
+
+// A bar action opening a menu (H3, item 2): the kit's menu, above the bar, its ⌄ turned up.
+await tick(1); await tick(2); await settled();
+await p.click('#bar-foot [data-menu="lib-set-status"]'); await eased();
+const statusMenu = await p.js(`(() => { const m = document.getElementById('lib-set-status'), b = document.querySelector('#bar-foot [data-menu="lib-set-status"]');
+    return { open: m.matches(':popover-open'), side: m.dataset.side, above: m.getBoundingClientRect().bottom <= b.getBoundingClientRect().top,
+        turned: getComputedStyle(b.querySelector('.hk-icon')).rotate, h: b.getBoundingClientRect().height }; })()`);
+ok(statusMenu.open && statusMenu.side === 'up' && statusMenu.above && statusMenu.turned === '180deg' && statusMenu.h === 32,
+    `bar menu: Set status opens the kit's menu above the bar, its ⌄ turned up, the button small (${JSON.stringify(statusMenu)})`);
+await p.click('#lib-set-status [data-status="On hold"]'); await settled();
+ok(await said() === 'Set to On hold: 2 series' && (await picked()).length === 2 && !await p.js(`document.getElementById('lib-set-status').matches(':popover-open')`),
+    `bar menu: an item acts on the picked, the menu closed, the picks kept (${await said()})`);
+
+// A bar action asking for a value: Rate gives way to its words, a small number field focused, Cancel and Rate.
+const rating = () => p.js(`(() => { const q = document.querySelector('#bar-foot .hk-bar-question'); if (!q || !q.checkVisibility()) return null;
+    const f = q.querySelector('hk-number'), yes = q.querySelector('[data-hk-answer]'), r = f?.querySelector('input').getBoundingClientRect();
+    return { ask: q.querySelector('.hk-bar-ask').textContent, order: [...q.children].map(c => c.localName === 'button' ? c.textContent.trim() : c.localName).join(),
+        focus: document.activeElement?.closest('hk-number') === f, w: r?.width, h: r?.height, label: f?.querySelector('input').getAttribute('aria-label'),
+        greyed: yes.getAttribute('aria-disabled') === 'true' && yes.dataset.tip === 'Nothing typed yet' }; })()`);
+const rateWide = (await rect('#bar-foot')).w;
+await p.click('#bar-foot [value="rate"]'); await settled();
+const r1 = await rating();
+ok(r1?.ask === 'Rate 2 series' && r1.order === 'span,hk-number,Cancel,Rate' && r1.focus && r1.w === 56 && r1.h === 32 && r1.label === 'Rate 2 series' && r1.greyed,
+    `bar field: Rate gives way to its words, a small number field focused, Cancel and Rate greyed while it is empty (${JSON.stringify(r1)})`);
+ok((await rect('#bar-foot')).w >= rateWide && (await rect('#bar-foot')).h === 50, `bar field: the bar no narrower and still 50 high (${rateWide} → ${JSON.stringify(await rect('#bar-foot'))})`);
+await p.key('Enter'); await settled();
+ok((await rating())?.focus === true && await said() === 'Set to On hold: 2 series', 'bar field: Enter on nothing does nothing, the field kept');
+await p.key('8'); await settled();
+ok((await rating())?.greyed === false, 'bar field: Rate no longer greyed once something is typed');
+await p.key('ArrowUp'); await p.key('Enter'); await settled();
+ok(await said() === 'Rated 8.5: 2 series' && !await rating() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',
+    `bar field: Enter says confirm from Rate with the answer, the bar back, the picks kept, focus on Rate (${await said()})`);
+await p.click('#bar-foot [value="rate"]'); await settled();
+await p.key('7'); await p.key('Escape'); await settled();
+ok(!await rating() && await said() === 'Rated 8.5: 2 series' && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',
+    'bar field: Esc in the field leaves it unanswered, the picks kept, focus back on Rate');
+await p.click('#bar-foot [value="rate"]'); await settled();
+ok((await rating())?.ask === 'Rate 2 series' && await p.js(`document.querySelector('#bar-foot hk-number input').value`) === '', 'bar field: asked again, the field empty');
+await p.key('7'); await p.click('#bar-foot [data-hk-answer]'); await settled();
+ok(await said() === 'Rated 7: 2 series' && !await rating(), `bar field: Rate pressed keeps what was typed and answers with it (${await said()})`);
+await p.click('#bar-foot [value="rate"]'); await settled();
+await p.click('#bar-foot [data-hk-cancel]'); await settled();
+ok(!await rating() && await said() === 'Rated 7: 2 series', 'bar field: Cancel leaves it unanswered');
+await p.js(`document.getElementById('lib').value = []`); await settled();
 await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await eased();
 const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));
 ok(aA.compared > 0 && aA.off.length === 0, `alignment with the bar: ${aA.compared} pairs, ${aA.off.length} off${aA.off.length ? '\n' + report(aA.off) : ''}`);

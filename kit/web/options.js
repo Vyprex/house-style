@@ -228,7 +228,7 @@ export const parts = [
             'The head row lower than a row, its names small, capital, faint',
             'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
             'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: the count, the actions, × last',
-            'An action that must ask asks inside the bar', 'In a box, the wheel moves by whole rows; nothing snaps',
+            'An action that must ask asks inside the bar, one asking for a value too', 'A menu from the bar opens above it', 'In a box, the wheel moves by whole rows; nothing snaps',
         ],
         classes: ['hk-list-title', 'hk-row', 'hk-group-title', 'hk-card-art',
             'hk-cover', 'hk-cover-picture', 'hk-cover-title', 'hk-corner', 'hk-bottom', 'hk-selection-count', 'hk-bar-gap'],
@@ -238,6 +238,7 @@ export const parts = [
             'hk-picks says change (detail.value) only for the owner\'s own acts, as an input does: a value set from a script says nothing, the app that set it knows.',
             'The bar: <hk-selection-bar for="<the list\'s id>" hidden>; .hk-selection-count with data-count="{n} picked"; the actions; [data-pick-none], the ×, last (its icon and label filled in).',
             'An action that asks first: data-ask="Delete {n} series?", data-ask-one for one, and a value; the bar asks inside itself, and its answer — the action pressed again — says confirm from that button, bubbling through the bar, detail.value the button\'s value: one listener on the bar tells the actions apart by it.',
+            'An action that asks for a value: data-field="<a template\'s id>", the template holding its field (an hk-number, small by the bar), data-ask its words (data-ask-one for one) and a value; the field comes focused, the action greyed while it is empty, and Enter or the action says confirm from that button, detail.value the button\'s value and detail.answer the field\'s; Esc or Cancel leaves it unanswered. An action opening a menu: data-menu, the opens-here icon last, which the bar turns up as its menu opens above.',
             'Sorting: hk-sort in the head row and hk-menu[order] both say sort (detail { value, order }); first="descending" (data-first on a menu item) where a sort starts newest or largest first.',
             'Sub-rows: the toggle carries aria-expanded, aria-controls naming its box, its aria-label for the state it is in and data-other-label for the other; a row with nothing to open keeps the column with an empty cell. The box holds .hk-scroll-area > .hk-list with its own --hk-columns, then hk-scrollbar. A click is the kit\'s: it turns aria-expanded, swaps the labels and says change from the toggle, detail.value true when opened. The app answers change, not the click: one that draws the sub-rows only when open draws them then, and a framework setting aria-expanded after its render sets the same value.',
             'A greyed action, a button or a menu item: aria-disabled="true" and its reason in data-tip. The kit stops its click before any listener of the app\'s, so a handler need not check it.',
@@ -296,7 +297,8 @@ export const parts = [
             { id: 'pick-menu', name: 'Select menu in the header', says: 'A menu by the header\'s tick box: All, None, Invert.', group: 'Selecting rows', onoff: true, default: 'off',
                 how: 'button.hk-pick-menu data-menu="<its id>" after the head row\'s tick box, opening an hk-menu of the app\'s: the kit writes All, None and Invert first; the app\'s own rules under a line, each a button data-rule="word" (data-none its reason where it picks nothing), picking the rows whose data-rules holds the word. The box\'s column 36, head and rows alike',
                 needs: { picks: ['on'], head: ['names'] }, why: { picks: 'it picks rows', head: 'it stands beside the head row\'s tick box' } },
-            { id: 'bar-menu', name: 'Bar action with a menu', says: 'An action in the selection bar opening a menu or field.', group: 'Selecting rows', onoff: true, default: 'off', ...agreed() },
+            { id: 'bar-menu', name: 'Bar action with a menu', says: 'An action in the selection bar opening a menu or field.', group: 'Selecting rows', onoff: true, default: 'off',
+                how: 'a bar button with data-menu and the opens-here icon last (turned up in the bar), opening an hk-menu of the app\'s above the bar; or one with data-field naming a <template> that holds its field (an hk-number), data-ask its words and a value', needs: { picks: ['on'] }, why: 'it acts on the picked rows' },
             // --- Rows
             { id: 'picture', name: 'Picture at a row\'s start', says: 'A small picture before each row\'s title.', group: 'Rows', default: 'none', values: [
                 { id: 'none', name: 'None' },

@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-13 — A check comparing two states reads them with nothing easing.** The
+  configurator's *bar-menu=on changes what the stage shows* compares the stage read after a row is
+  picked; with the option planted dead it still differed, first under load, then alone: the bar
+  sliding in and the picked row's tint were read at two points of their eases (a tint's alpha
+  0.00638 against 0.00657). Seen only because the fault was planted; the passing check would have
+  passed on nothing. Its act now turns every ease on the stage off first.
+
 - **2026-11-13 — A fault caught only while a read lands inside a time is slowed until it surely
   does.** Twice a planted *eased … read at rest alone* fault slipped through a run at 4 at once
   (a menu's 120 ms at H2, 8891cfe; the pills' 240 ms here, 807d6fb): the read at rest alone, the

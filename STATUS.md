@@ -57,9 +57,13 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 `LESSONS.md`); its whole run waits for H3's tag, on the owner's word. **Item 3, the number field,
 done** (e6c2098). Its `--changed` missed one fault under load, *an eased ground read at rest
 alone*: all six such faults now read inside a 2 s ease (8894b79, on the owner's go; `LESSONS.md`,
-2026-11-13). **Exact next step:** item 2
-(the bar's *Rate* gives way to a small `hk-number`: `leave` on Esc, `confirm` on Enter), then
-4–12. The guard: 1 commit to parts, 2 to tools.
+2026-11-13). **Item 2, the bar's action with a menu or a field, done** (see `git log`): a
+`data-menu` button opens the kit's menu above the bar, its ⌄ turned up; `data-field` (with
+`data-ask`) names a `<template>` holding its field, which takes the bar's place with its words,
+Cancel and the action, `confirm` carrying `detail.answer`; the option built in the configurator.
+Its `--changed`: 154 of 155, the one missed (*bar-menu option dead*) a check of mine reading eases,
+fixed and caught (`LESSONS.md`, 2026-11-13). **Exact next step:** item 4, the status picker
+(`hk-status`), then 5–12. The guard: 2 commits to parts, 2 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
