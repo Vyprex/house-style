@@ -53,8 +53,13 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **How prototypes are made: decided** (2026-11-13, § Done): `templates/SPEC.md` *Interface*,
 `templates/DEVELOPMENT.md` *Checking the concept*, `INTERFACE.md` *What is built*.
-**The carry of the plan: done** (2026-11-13; § Done). **Exact next step:** batch H3, in a
-session of its own (§ Next, *One batch*, steps 1–6): Manhwara's library, search and Downloads.
+**The carry of the plan: done** (2026-11-13; § Done). **Batch H3** (§ Next, *One batch*),
+Manhwara's library, search and Downloads: steps 1–2 done (2026-11-13, measured by
+`kit/measure/manhwara-h3.mjs`); step 3 proposed in `reviews/h3-2026-11-13/concept.md`, **waiting
+on the owner's agreement**: its taste question (one small size 32, or 36 in the bar) shown side
+by side on `kit.html` first, and whether Manhwara's *On hold* amber and *Dropped* red stay (its
+item 4). **Exact next step:** the owner's answers, then step 4, built in the concept's order. The
+guard so far: 0 commits to parts, 1 to tools (the measure script).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
