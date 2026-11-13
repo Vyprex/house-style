@@ -234,7 +234,10 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   stack), settings rows (S Vt P `SwitchRow`, `HubRow`), P `EditorScreen`,
   `ReorderableColumn`, `CalendarSheet`, `keepsSwipe`, S `ProgressBar` and `RankBar`, Vt and S
   `StatTile`, S `OnboardingOverlay`. To decide there: Android's way to pick every row, the
-  slider's typed value in a dialog (S Vt) or in place, the add button (S P). Android Studio and
+  slider's typed value in a dialog (S Vt) or in place, the add button (S P). Sonora's request
+  (its `STATUS.md` § Next, 2026-11-06): a dialog asking for one value (*Go to page*, a volume's
+  page progress) opens ready to type, its value selected; one editing a filled form raises no
+  keyboard. Android Studio and
   its SDK are on the newer device, adb runs and an emulator image is there, not yet started.
 - **When an app needs a screen reader:** ARIA table roles for lists with columns (`hk-sort`
   carries `columnheader` and `aria-sort`).
