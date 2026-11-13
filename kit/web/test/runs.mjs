@@ -97,20 +97,43 @@ async function running({ mark }) {
     return spawnSync('pgrep', ['-f', mark], { encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
 }
 
+/** Ends one process, and on Windows what it started: what the kill answered. */
+function kill(pid) {
+    const r = process.platform === 'win32' ? spawnSync('taskkill', ['/T', '/F', '/PID', pid], { encoding: 'utf8' }) : spawnSync('kill', ['-9', pid], { encoding: 'utf8' });
+    return `${r.stdout ?? ''}${r.stderr ?? ''}`.replace(/\s+/g, ' ').trim() || `exit ${r.status}`;
+}
+
+/**
+ * What each process still there is, for the throw that stops a run: its name and parent, its threads
+ * (none: the process has ended and is only waited on), its age, its command line's start, and what
+ * the last kill answered.
+ */
+function describe(pids, answered) {
+    const said = pid => `    killed: ${answered.get(pid) ?? 'not tried'}`;
+    if (process.platform !== 'win32') {
+        return pids.map(pid => `  ${pid}: ${spawnSync('ps', ['-o', 'pid=,ppid=,stat=,etime=,args=', '-p', pid], { encoding: 'utf8' }).stdout.trim() || 'gone'}\n${said(pid)}`).join('\n');
+    }
+    const ask = `Get-CimInstance Win32_Process -Filter "ProcessId=${pids.join(' OR ProcessId=')}" | ForEach-Object { $p = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.ParentProcessId)";
+        '{0}|{1}|{2} {3}|{4}|{5}|{6}' -f $_.ProcessId, $_.Name, $_.ParentProcessId, ($(if ($p) { $p.Name } else { '(gone)' })), $_.ThreadCount, ([int]((Get-Date) - $_.CreationDate).TotalSeconds), $_.CommandLine }`;
+    const lines = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ask], { encoding: 'utf8' }).stdout.split(/\r?\n/).filter(Boolean);
+    return pids.map(pid => {
+        const [, name, parent, threads, age, cmd = ''] = lines.find(l => l.startsWith(pid + '|'))?.split('|') ?? [];
+        const what = name ? `${name}, parent ${parent}, ${threads} threads, ${age} s old: ${cmd.length > 160 ? cmd.slice(0, 160) + '…' : cmd}` : 'gone by now';
+        return `  ${pid}: ${what}\n${said(pid)}`;
+    }).join('\n');
+}
+
 /**
  * Ends what a run left: how many it found and how long they took to go. One still listed `limit` ms
- * after the first was found stops the whole run.
+ * after the first was found stops the whole run, saying what each one still there is.
  */
 export async function clearUp(copy, limit = clearLimit) {
     // Chrome may still be closing after its suite ended, by itself or here: it is ended too, at once.
-    const began = Date.now();
+    const began = Date.now(), answered = new Map();
     const left = await running(copy);
     for (let now = left; now.length; now = await running(copy)) {
-        if (Date.now() - began > limit) throw new Error(`still running ${seconds(Date.now() - began)} after a run: ${now.join(', ')}`);
-        for (const pid of now) {
-            if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', pid], { stdio: 'ignore' });
-            else spawnSync('kill', ['-9', pid], { stdio: 'ignore' });
-        }
+        if (Date.now() - began > limit) throw new Error(`still running ${seconds(Date.now() - began)} after a run:\n${describe(now, answered)}`);
+        for (const pid of now) answered.set(pid, kill(pid));
         await new Promise(r => setTimeout(r, 300));
     }
     return { found: left.length, took: left.length ? Date.now() - began : 0 };
