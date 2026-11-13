@@ -52,21 +52,16 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`, with item 1's pick).
-Step 4: **item 1 built** (`.hk-button.small`, the bar's buttons small by the bar, 50 high;
-recipe, checks, six faults caught; `INTERFACE.md`, with a category's own hues). Its `--changed`
-threw twice in `runs.mjs` `clearUp` (*still running 60 s after a run*: a process outlived
-`taskkill /T /F`), after 20 and 32 faults all as they should, the device under load; committed on
-the owner's word (*"Commit now"*). **Why, found (2026-11-13):** Chrome's browser process, killed, its
-ending stuck on a thread (why, not known), `taskkill` answering *no running instance* (af3da00
-says what is left). **Built** on the owner's word (*"if you are sure"*): one still listed at the
-60 s limit after its kill failed is set aside, said, remembered by the copy; set aside at once
-first, it took the usual endings too (`LESSONS.md`). A whole run with that first form went ~80
-faults, all as they should, then Claude Code stopped it, the device at 0.7 of 7.8 GB free (Brave
-2.2 GB); the limit form is proved, and its whole run waits for H3's tag, on the owner's word (a
-run's line says what was set aside). **Exact next step:** item 3, the number field
-(`hk-number` in `controls.js`; read `HkSlider`'s typed box and `HkField` first), item 2 (the
-bar's *Rate* is that field), then 4–12. The guard: 1 commit to parts, 1 to tools.
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **item 1 built**
+(`.hk-button.small`; 586515d). `clearUp`'s throw during its `--changed` is fixed (a6ef913,
+`LESSONS.md`); its whole run waits for H3's tag, on the owner's word. **Item 3, the number field,
+built, not committed** (newer device, working tree): `hk-number` and `readNumber` in
+`controls.js`, its CSS beside the field's (40 × 80; `.small` 32 × 56, 13 px, small in the bar), a
+card in `fixture.html`, 25 checks in `controls`, the `field` recipe (option *number* built),
+`elements.d.ts`, `INTERFACE.md` item 12; three suites pass, its 22 faults as they should. **Exact
+next step:** `node kit/web/test/faults.mjs --changed` (142 faults), commit *H3 item 3: the number
+field*, push; then item 2 (the bar's *Rate* gives way to a small `hk-number`: `leave` on Esc,
+`confirm` on Enter), then 4–12. The guard: 1 commit to parts, 1 to tools (item 3 makes it 2).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
