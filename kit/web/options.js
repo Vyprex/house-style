@@ -142,8 +142,11 @@ export const parts = [
         options: [
             { id: 'small', name: 'Smaller size', says: 'A button 32 high, for the selection bar and beside a row\'s small controls.', group: 'Size', onoff: true, default: 'off',
                 how: '.hk-button.small; a button in an hk-selection-bar is small without it' },
+            { id: 'progress', name: 'Saying how far', says: 'A button that also says how far: a line along its foot, its words at its start, a count of what is new.', group: 'How far', onoff: true, default: 'off',
+                how: '.hk-button.hk-progress-button (.small in a row, .hk-fill as wide as its cell) with style="--value: <0–1>": its words in a span first, then an .hk-badge where something is new, then an icon; .new puts the line in the accent' },
         ],
-        use: ['The kit has one small size, 32 high: the small button, the small icon button and every control set in a row. In the selection bar every button and its × are small by the bar itself; elsewhere .small is for a button on one line with small controls, never to fit more in.'] },
+        use: ['The kit has one small size, 32 high: the small button, the small icon button and every control set in a row. In the selection bar every button and its × are small by the bar itself; elsewhere .small is for a button on one line with small controls, never to fit more in.',
+            'A progress button names what it does in its aria-label (Read chapter 142, 3 new), its words being only figures; its --value is what is done, 0 to 1, the app\'s to set.'] },
     { id: 'icon-button', name: 'An icon button', group: 'controls', state: built, line: 'Which control for what, 8',
         fixed: ['A tooltip on the desktop'],
         options: [

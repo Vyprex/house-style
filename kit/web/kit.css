@@ -151,6 +151,20 @@ hk-icon { display: inline-flex; flex: none; }
    without the class) and where it stands with them on one line; the kit's one small size (H3). */
 :is(.hk-button.small, hk-selection-bar .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
 :is(.hk-button.small, hk-selection-bar .hk-button) .hk-icon { width: 16px; height: 16px; }
+/* The progress button, a button that also says how far (Manhwara's continue button: a volume read,
+   a course done; H3): its words at its start, a badge and an icon at its end, the icon faint; along
+   its foot a line 2 high as long as --value (0–1), the faint grey at 60 %, the accent with .new.
+   As wide as its cell with .hk-fill; at the small size its ends 12 and 8, as the status pill's. */
+.hk-button.hk-progress-button { position: relative; overflow: hidden; justify-content: flex-start; font-variant-numeric: tabular-nums; }
+.hk-button.hk-progress-button.small { padding: 0 var(--space-2) 0 var(--space-3); }
+.hk-button.hk-progress-button.hk-fill { display: flex; width: 100%; }
+.hk-progress-button > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
+.hk-progress-button > .hk-icon { color: var(--text-faint); }
+.hk-progress-button::after {
+    content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 2px;
+    width: calc(clamp(0, var(--value, 0), 1) * 100%); background: var(--text-faint); opacity: 0.6;
+}
+.hk-progress-button.new::after { background: var(--accent); opacity: 1; }
 /* A quiet button, for a minor action beside others (Manhwara's Clear filters): its icon and words
    muted, no ground but under the pointer (Atsumaru's), so it never looks like a link. */
 .hk-button.quiet { gap: 6px; padding: 0 10px; border-radius: var(--radius-small); background: none; color: var(--text-muted); }

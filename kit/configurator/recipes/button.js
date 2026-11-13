@@ -1,6 +1,7 @@
 // Buttons with words, from the options picked (web/options.js, part `button`): the main action, a
 // plain one, a quiet one, one that destroys and a greyed one saying why, at the kit's size or its one
-// small size, 32 high, beside a small icon button as they stand in a row. What was pressed is said
+// small size, 32 high, beside a small icon button as they stand in a row; with the option, buttons
+// that also say how far, each as wide as a row's cell. What was pressed is said
 // under them. The selection bar's buttons are small by the bar itself: the list's stage shows them.
 
 /** The part's markup; nothing differs for the markup shown to copy. */
@@ -13,8 +14,16 @@ function markup(o) {
     <button class="hk-button danger${c}"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
     <button class="hk-button${c}" aria-disabled="true" data-tip="Nothing is picked">Move</button>
     <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button>
-</div>`;
+</div>${o.progress === 'on' ? progress(c) : ''}`;
 }
+
+/** Buttons that also say how far, each as wide as its cell: three new chapters, one half read, one not begun. */
+const progress = c => `
+<div class="app-buttons app-progress">
+    <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill new" style="--value: 0.979" aria-label="Read chapter 142, 3 new"><span>141 / 144</span><span class="hk-badge">+3</span><svg class="hk-icon" data-icon="next"></svg></button></span>
+    <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill" style="--value: 0.4" aria-label="Read chapter 25"><span>24 / 60</span><svg class="hk-icon" data-icon="next"></svg></button></span>
+    <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill" style="--value: 0" aria-label="Start reading"><span>Start</span><svg class="hk-icon" data-icon="next"></svg></button></span>
+</div>`;
 
 function setup(root, o, { said }) {
     root.addEventListener('click', e => {

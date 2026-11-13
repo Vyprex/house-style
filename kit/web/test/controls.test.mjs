@@ -250,6 +250,26 @@ ok(small.height === 32 && small.padding === '0px 12px' && small.radius === '8px'
     && small.size === '14px' && small.beside === 32 && small.middles < 0.5,
     'small button: 32 high, padding 0 12, radius 8, gap 6, icon 16, 14 px, one height and middle with the small icon button ' + JSON.stringify(small));
 
+// The progress button (H3, item 5): small, as wide as its cell, its words at its start (12 in), the
+// badge (18 high) just before the icon (16, faint) at its end (8 in), figures of one width; along its
+// foot a line 2 high as long as --value: the faint grey at 60 %, the accent with .new.
+const progress = JSON.parse(await p.js(`JSON.stringify((() => {
+    const colour = (el, v) => { const probe = document.createElement('i'); probe.style.color = 'var(' + v + ')'; el.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+    const look = id => { const b = document.getElementById(id), s = getComputedStyle(b), r = b.getBoundingClientRect(), line = getComputedStyle(b, '::after');
+        const words = b.firstElementChild.getBoundingClientRect(), icon = b.querySelector('.hk-icon'), i = icon.getBoundingClientRect(), badge = b.querySelector('.hk-badge')?.getBoundingClientRect();
+        return { height: r.height, fills: Math.abs(r.width - b.parentElement.getBoundingClientRect().width) < 0.5, width: r.width, size: s.fontSize, figures: s.fontVariantNumeric,
+            start: Math.round(words.left - r.left), end: Math.round(r.right - i.right), icon: [i.width, i.height], faint: getComputedStyle(icon).color === colour(b, '--text-faint'),
+            badge: badge ? [badge.height, Math.round(i.left - badge.right)] : null,
+            line: { height: line.height, length: parseFloat(line.width), foot: line.bottom, accent: line.backgroundColor === colour(b, '--accent'), faint: line.backgroundColor === colour(b, '--text-faint'), opacity: line.opacity } }; };
+    return { fresh: look('pb-new'), half: look('pb-half') }; })())`));
+const { fresh, half } = progress;
+ok([fresh, half].every(b => b.height === 32 && b.fills && b.size === '14px' && b.figures === 'tabular-nums' && b.start === 12 && b.end === 8 && b.icon.join() === '16,16' && b.faint)
+    && fresh.badge?.[0] === 18 && fresh.badge[1] === 6,
+    'progress button: 32 high, its cell\'s width, words 12 in, the badge (18) 6 before the faint icon (16) 8 in, figures of one width ' + JSON.stringify(progress));
+ok([fresh, half].every(b => b.line.height === '2px' && b.line.foot === '0px') && Math.abs(fresh.line.length - fresh.width * 0.979) < 0.5 && Math.abs(half.line.length - half.width * 0.4) < 0.5
+    && half.line.faint && half.line.opacity === '0.6' && fresh.line.accent && fresh.line.opacity === '1',
+    'progress button: a line 2 high along its foot as long as --value, faint at 60 %, the accent with .new ' + JSON.stringify([fresh.line, half.line]));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

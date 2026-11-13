@@ -131,7 +131,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
    it never looks like a link.
    A button may be small, 32 high, the kit's one small size: in the selection bar (its buttons
-   are small by the bar itself) and on one line with a row's small controls.
+   are small by the bar itself) and on one line with a row's small controls. A button that also
+   says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
+   words at its start, a count of what is new and an icon at its end, and along its foot a line
+   2 high as long as what is done, grey, in the accent while something is new (H3).
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey

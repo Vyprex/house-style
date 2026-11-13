@@ -63,8 +63,11 @@ picker (`hk-status`), done** (see `git log`). Its `--changed` was stopped twice 
 want of memory (1.3 of 8 GB free); **on the owner's word** only the faults it bears on were
 planted instead (22: the picker's, the option's, the one older fault whose text changed), two
 missed and fixed (`LESSONS.md`, 2026-11-13); the rest of its `--changed` waits for H3's whole
-run. **Exact next step:** item 5, the continue button (`.hk-button.hk-progress-button`), then
-6–12. The guard: 3 commits to parts, 2 to tools.
+run. **Item 5, the progress button (`.hk-button.hk-progress-button`), done** (see `git log`):
+the small button with `--value` drawn as a line along its foot by `::after`, the button
+recipe's option *Saying how far*; 8 faults, each caught by name; its `--changed` (150) run 2 at
+once for memory (2.2 GB free). **Exact next step:** item 6, the message with Undo (`say()` in
+`layers.js`), then 7–12. The guard, this session: 1 commit to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
