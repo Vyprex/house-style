@@ -41,9 +41,9 @@ A lesson is lifted only when all three hold:
   does.** Twice a planted *eased … read at rest alone* fault slipped through a run at 4 at once
   (a menu's 120 ms at H2, 8891cfe; the pills' 240 ms here, 807d6fb): the read at rest alone, the
   fault, came after the ease had ended, so the value it read was right. Caught alone each time, so
-  rerunning would have hidden it. The check now gives that ease 2 s for its read; the family's
-  other faults (value, place, opacity, colour, place on the stage) rest on the same timing;
-  proposed, the same for each whose check reads an ease a loaded device can outrun.
+  rerunning would have hidden it, and 8891cfe's stricter read had not ended it (once the ease is
+  over, any read passes). All six such faults' checks now read inside an ease of 2 s
+  (`slowed()`, `waits.mjs`; 8894b79): 48 of 48 caught at 4 at once, for about 2 s a suite.
 
 - **2026-11-13 — A rule made for a rare case is checked to leave the usual one as it was, before
   the session calls itself sure.** To stop whole fault runs dying on a Chrome stuck ending past its

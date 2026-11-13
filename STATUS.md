@@ -56,8 +56,8 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 (`.hk-button.small`; 586515d). `clearUp`'s throw during its `--changed` is fixed (a6ef913,
 `LESSONS.md`); its whole run waits for H3's tag, on the owner's word. **Item 3, the number field,
 done** (e6c2098). Its `--changed` missed one fault under load, *an eased ground read at rest
-alone*: fixed by a 2 s ease for that read (807d6fb), as 8891cfe was; the other *eased … read at
-rest alone* faults rest on the same timing (`LESSONS.md`, 2026-11-13). **Exact next step:** item 2
+alone*: all six such faults now read inside a 2 s ease (8894b79, on the owner's go; `LESSONS.md`,
+2026-11-13). **Exact next step:** item 2
 (the bar's *Rate* gives way to a small `hk-number`: `leave` on Esc, `confirm` on Enter), then
 4–12. The guard: 1 commit to parts, 2 to tools.
 
