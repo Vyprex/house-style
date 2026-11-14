@@ -175,7 +175,14 @@ const faults = [
     { name: 'current as the hover', file: css, text: '.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong);', with: '.hk-menu-item[aria-checked="true"] { background: var(--hover);', suite: 'layers', check: 'menu: the current item shaded stronger' },
     { name: 'current item words under floor', file: css, text: '.hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible) { color: rgb(var(--ink)); }', with: '', suite: 'layers', check: "menu: the current item's words under the pointer" },
     { name: 'tooltip under its menu', file: 'kit/web/tooltip.js', text: "tip.popover = 'manual';", with: "tip.showPopover = () => {}; tip.hidePopover = () => {};", suite: 'layers', check: "tooltip: a greyed item's reason" },
-    { name: 'card art dark on light', file: css, text: 'brightness(var(--art-dim)); opacity: calc(0.85 * var(--art-fade));', with: 'brightness(0.5); opacity: 0.85;', suite: 'list', check: 'cards: on a light theme the cover kept bright' },
+    // The sign on a picture: 26 round, black at 60 %, a white icon 15, 7 in from the bottom right; its label its tooltip.
+    { name: 'sign square', file: css, text: 'width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6);', with: 'width: 26px; height: 26px; background: rgb(0 0 0 / 0.6);', suite: 'list', check: 'covers: a sign 7 in' },
+    { name: 'sign in the theme\'s ink', file: css, text: 'background: rgb(0 0 0 / 0.6); color: #fff; }', with: 'background: rgb(0 0 0 / 0.6); color: var(--text); }', suite: 'list', check: 'covers: a sign 7 in' },
+    { name: 'sign icon 16', file: css, text: '.hk-sign > .hk-icon { width: 15px; height: 15px; }', with: '', suite: 'list', check: 'covers: a sign 7 in' },
+    { name: 'sign icon at its top', file: css, text: '.hk-sign { display: inline-grid; place-items: center;', with: '.hk-sign { display: inline-grid;', suite: 'list', check: 'covers: a sign 7 in' },
+    { name: 'sign in a badge\'s corner', file: css, text: '.hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }', with: '.hk-corner.hk-bottom { top: auto; bottom: 7px; }', suite: 'list', check: 'covers: a sign 7 in' },
+    { name: 'sign without its tooltip', file: 'kit/web/tooltip.js', text: ", .hk-icons > button[aria-label], .hk-sign[aria-label]') : null);", with: ", .hk-icons > button[aria-label]') : null);", suite: 'list', check: 'covers: the sign\'s words in a tooltip' },
+    { name: 'card art dark on light',file: css, text: 'brightness(var(--art-dim)); opacity: calc(0.85 * var(--art-fade));', with: 'brightness(0.5); opacity: 0.85;', suite: 'list', check: 'cards: on a light theme the cover kept bright' },
     { name: 'outside press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: the click that closed it pressed nothing beneath' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },

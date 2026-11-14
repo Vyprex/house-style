@@ -58,8 +58,10 @@ fault run waits for its tag, on the owner's word; item 4's `--changed`, stopped 
 memory, was its own 22 faults on the owner's word, the rest waiting for that run. Under 2.5 GB
 free a `--changed` runs detached, 2 at once (item 6: 165 of 165, 1.3 GB free). Item 6's fault
 message: its sign in `--danger`, the words in ink as the state line's `.warn` (Novara's toast
-puts them in red). **Exact next step:** item 7, the sign on a picture (`.hk-sign` in
-`.hk-corner.hk-bottom`), then 8–12. The guard, this session: 1 commit to parts, 0 to tools.
+puts them in red). Item 7, the sign on a picture: `.hk-sign`, its aria-label its tooltip as an
+icon button's (`tooltip.js`); on the library's covers in the fixture; in a grey line it waits for
+item 10; its `--changed` 174 of 174, detached 2 at once (1.8 GB free). **Exact next step:** item 8, a state line beside a heading (`.hk-state`), then 9–12.
+The guard, this session: 1 commit to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

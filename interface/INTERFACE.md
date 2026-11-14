@@ -316,7 +316,7 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
-  behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge or a sign on a cover's corner); several kinds with a view
+  behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge on a cover's top corner; a sign on its bottom one, 26 round on black at 60 %, a white icon, its words a tooltip: Manhwara's change waiting to sync, H3); several kinds with a view
   switch of icons at the end of the heading's line, its head row the same over each,
   a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading; the heading and its
   filters on one line. *Its

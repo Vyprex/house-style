@@ -887,8 +887,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    20 across; each cover 5 : 7 with 12 px corners and a shadow under it, the title under it in at
    most two lines (their room kept), then the card's own. The tick box stands on the cover at its
    top left, on a dark ground, 9 down so its middle (20 high) is a badge's (22 high, 8 down); a
-   corner (.hk-corner) holds a badge at its top right, or with .hk-bottom a sign at its bottom
-   right. Picked, an accent ring 2 outside the cover. */
+   corner (.hk-corner) holds a badge at its top right, or with .hk-bottom a sign (.hk-sign) at its
+   bottom right. Picked, an accent ring 2 outside the cover. */
 .hk-cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hk-cover-width, 176px), 1fr)); gap: 26px 20px; }
 .hk-cover-card { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; transition: opacity var(--motion); }
 .hk-cover { position: relative; }
@@ -903,6 +903,11 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover > .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
 .hk-corner { position: absolute; top: var(--space-2); right: var(--space-2); }
 .hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }
+/* A sign on a picture (Manhwara's sync mark, a change waiting to sync; H3): 26 round, black at 60 %,
+   a white icon 15, the same on every theme as the picture under it is; its words its aria-label,
+   shown as a tooltip, as an icon button's. On a cover in .hk-corner.hk-bottom. */
+.hk-sign { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6); color: #fff; }
+.hk-sign > .hk-icon { width: 15px; height: 15px; }
 .hk-cover-title { overflow: hidden; min-height: 2.6em; font-weight: var(--weight-strong); line-height: 1.3; }
 .hk-cover-title:not(button), button.hk-cover-title > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* A button centres what it holds, and a grid loses the clamp: a button title is a grid from its

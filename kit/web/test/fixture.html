@@ -502,7 +502,7 @@
         'Bramble Court', 'A Debt of Ravens', 'Low Country', 'The Weaver’s Gate', 'Cinder Path', 'Moonwell'];
     const statuses = Object.keys(statusNames);
     const swatches = Object.fromEntries([...document.querySelectorAll('#lib-status button[data-value]')].map(b => [b.dataset.value, b.style.getPropertyValue('--hk-swatch')]));
-    let series = titles.map((title, i) => ({ id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1, fresh: i % 4 === 0 ? 1 + i % 3 : 0 }));
+    let series = titles.map((title, i) => ({ id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read: (i * 37) % 180 + 4, hoursAgo: (i * 13) % 70 + 1, fresh: i % 4 === 0 ? 1 + i % 3 : 0, waiting: i % 6 === 1 }));
     const libRows = document.getElementById('lib-rows');
     const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);
     // Covers drawn here, so the page needs nothing from outside: a sky in two hues, a moon, a hill.
@@ -515,6 +515,8 @@
         return 'data:image/svg+xml,' + encodeURIComponent(svg);
     };
     const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
+    // A change waiting to sync, as Manhwara's sync mark: a sign in the cover's bottom corner.
+    const sign = `<span class="hk-sign hk-corner hk-bottom" role="img" aria-label="Waits to sync with AniList">${iconSvg('syncing')}</span>`;
     const statusOf = s => `<span class="kp-status hk-secondary"><span class="hk-swatch" style="--hk-swatch: ${swatches[s.status]}"></span>${statusNames[s.status]}</span>`;
     // The same series in each of the list's three views, as Manhwara's library: rows, cards, covers.
     const views = {
@@ -524,7 +526,7 @@
         cards: s => `<div class="hk-card" data-pick="${s.id}" data-status="${s.status}"><span class="hk-card-art" style="--hk-art: url('${coverOf(s.title)}')"></span>${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span></span></span>
             <span class="kp-card-end">${statusOf(s)}</span></div>`,
-        covers: s => `<div class="hk-cover-card" data-pick="${s.id}" data-status="${s.status}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(s.title)}" alt=""></span>${tickBox('Pick ' + s.title)}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
+        covers: s => `<div class="hk-cover-card" data-pick="${s.id}" data-status="${s.status}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(s.title)}" alt=""></span>${tickBox('Pick ' + s.title)}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? sign : ''}</div>
             <span class="hk-cover-title">${s.title}</span>${statusOf(s)}</div>`,
     };
     const libView = document.getElementById('lib-view');

@@ -744,6 +744,21 @@ ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35
 const onAccent = await colourOf('var(--on-accent)');
 ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
     `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
+// The sign on a picture (H3, item 7; Manhwara's sync mark): 7 in from the cover's bottom right, 26 round,
+// black at 60 %, a white icon 15; an image to a screen reader, its words its label and, under the pointer, its tooltip.
+const sign = await p.js(`(() => { const s = document.querySelector('#lib-rows .hk-sign'), r = s.getBoundingClientRect(), c = getComputedStyle(s), pr = s.closest('.hk-cover').querySelector('.hk-cover-picture').getBoundingClientRect();
+    const i = s.querySelector('.hk-icon').getBoundingClientRect();
+    return { at: [Math.round(pr.right - r.right), Math.round(pr.bottom - r.bottom)], size: [r.width, r.height], round: c.borderRadius, ground: c.backgroundColor, ink: c.color,
+        icon: [i.width, i.height, Math.round((i.left + i.width / 2 - r.left - r.width / 2) * 10) / 10, Math.round((i.top + i.height / 2 - r.top - r.height / 2) * 10) / 10], role: s.getAttribute('role'), label: s.getAttribute('aria-label') }; })()`);
+ok(sign.at.join() === '7,7' && sign.size.join() === '26,26' && sign.round === '50%' && sign.ground === 'rgba(0, 0, 0, 0.6)' && sign.ink === 'rgb(255, 255, 255)'
+    && sign.icon.join() === '15,15,0,0' && sign.role === 'img' && sign.label === 'Waits to sync with AniList',
+    `covers: a sign 7 in from the cover's bottom right, 26 round, black at 60 %, a white icon 15 in its middle, an image named by its label (${JSON.stringify(sign)})`);
+// Brought into view first: the scroll, landing after the pointer, would take the tooltip away.
+const signAt = await p.centre('#lib-rows .hk-sign'); await settled();
+await p.mouse('mouseMoved', signAt.x, signAt.y, 'none');
+ok(await until(`document.querySelector('#lib-rows .hk-sign').getAttribute('aria-describedby') === document.querySelector('.hk-tooltip.shown')?.id && document.querySelector('.hk-tooltip.shown').textContent === 'Waits to sync with AniList'`),
+    'covers: the sign\'s words in a tooltip under the pointer');
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 const firstCover = await p.centre('#lib-rows > :first-child .hk-cover-picture');
 await p.mouse('mouseMoved', firstCover.x, firstCover.y, 'none'); await eased();
 ok(await opacity('#lib-rows > :first-child .hk-check') === 1 && await opacity('#lib-rows > :nth-child(2) .hk-check') === 0, 'covers: the pointer over a cover shows its tick box alone');

@@ -1,5 +1,5 @@
-// One tooltip for the whole page. Anything with `data-tip` shows it, and an icon button its
-// aria-label: after a moment under the pointer, at once on keyboard focus. It stands below what
+// One tooltip for the whole page. Anything with `data-tip` shows it, and an icon button or a sign
+// on a picture its aria-label: after a moment under the pointer, at once on keyboard focus. It stands below what
 // it names, above it where there is no room, and never off the window; a press, a scroll, Esc or
 // the pointer leaving takes it away. A greyed action says why in its data-tip.
 
@@ -13,9 +13,10 @@ tip.id = 'hk-tooltip';
 tip.popover = 'manual';
 let shownFor = null, timer = 0;
 
-const iconOnly = '.hk-icon-button, .hk-icons > button';
+// An icon alone, its words its aria-label: an icon button, and a sign on a picture (.hk-sign).
+const iconOnly = '.hk-icon-button, .hk-icons > button, .hk-sign';
 const textOf = el => el.getAttribute('data-tip') || (el.matches(iconOnly) ? el.getAttribute('aria-label') : '') || '';
-const target = node => (node instanceof Element ? node.closest('[data-tip], .hk-icon-button[aria-label], .hk-icons > button[aria-label]') : null);
+const target = node => (node instanceof Element ? node.closest('[data-tip], .hk-icon-button[aria-label], .hk-icons > button[aria-label], .hk-sign[aria-label]') : null);
 
 function show(el) {
     const text = textOf(el);
