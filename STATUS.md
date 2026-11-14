@@ -52,21 +52,21 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–11
-built**, each its own commit (`git log`; the lessons met, `LESSONS.md`, 2026-11-13). H3's whole
-fault run waits for its tag, on the owner's word; item 4's `--changed` ran its own 22 faults
-alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in the background,
-**1 at once** (2026-11-14: 2 at once at 1.6 GB was stopped by Claude Code at 178 of 188, the 10
-left then run by name; 1 at once at 1.5 GB, 38 of 38). Item 10 puts an icon before the words,
-as every sign: Manhwara's sync mark after a banner's words moves before them when it takes the
-kit. Items 10–12's `--changed`, stopped for low memory or not run, gave way on the owner's word
-to their own faults by name (all caught; the commits say which), the rest left to H3's whole run.
-Step 4 done; at step 5 the list's page of `kit.html` was made to draw the state line and the
-sign, till then only on the checks' page. Then the stage no taller than the window (the owner
-saw the selection bar below the fold; its fault caught by name, `--changed` left to H3's run).
-**Exact next step:** step 5 goes on, the owner seeing H3 on `kit.html` (`node
-kit/web/tools/serve.mjs 5391`, `localhost:5391/kit.html`), told which option shows each part; a
-change goes back to 4; once seen, tagged H3 and its whole fault run. The guard: 4 to parts, 0 to tools.
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`); step 4, items 1–12 built.
+The whole fault run waits for H3's tag (the owner's word); items 10–12's and the stage's
+`--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
+2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
+**Step 5, seen (2026-11-14):** 1, 3–5, 7, 9–12 good; the stage no taller than the window
+(ffc0cb5). **Back to step 4, agreed (*"sounds good"*):** (a) focus put back (Esc or Enter in the bar's field, a menu, a dialog, asking first) is always
+quiet, `quietFocus`, the ring at the next key; a rule in `INTERFACE.md`. (b) The state line as
+wide as what it holds, its words then its buttons 12 apart, grey and amber alike (`.hk-state`'s
+`flex: 1` and `.hk-state-text`'s), cut short only when the room runs out. (c) Two list options:
+*Continue button on each item* (rows a column, a card's end, a cover under its title, full
+width) and *Rating on each item* (rows a column, beside the status on cards, on the status's
+line on covers, as Manhwara's); the cover's empty look was the title's two lines kept and the
+status alone. (d) *A message with Undo* renamed *A message* (options.js, INTERFACE.md, catalogue).
+**Exact next step:** build (a)–(d), each its own commit; the owner sees them, told which option
+shows each; then tagged H3 and its whole run. The guard: 4 to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
