@@ -52,19 +52,14 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–6
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–9
 built**, each its own commit (`git log`; the lessons met, `LESSONS.md`, 2026-11-13). H3's whole
-fault run waits for its tag, on the owner's word; item 4's `--changed`, stopped for want of
-memory, was its own 22 faults on the owner's word, the rest waiting for that run. Under 2.5 GB
-free a `--changed` runs detached, 2 at once (item 6: 165 of 165, 1.3 GB free). Item 6's fault
-message: its sign in `--danger`, the words in ink as the state line's `.warn` (Novara's toast
-puts them in red). Item 7, the sign on a picture: `.hk-sign`, its aria-label its tooltip as an
-icon button's (`tooltip.js`); on the library's covers in the fixture; in a grey line it waits for
-item 10; its `--changed` 174 of 174, detached 2 at once (1.8 GB free). Item 8, `.hk-state`: icons `pause`, `resume`; 4 checks in `list`; the heading on the words'
-baseline, on `.warn`'s middle (a 1.5 px nudge). Its `--changed` (2026-11-14, 188 faults, 1.6 GB
-free) was stopped by Claude Code for low memory at 178, all as they should; the 10 not reached run
-by name, one at a time, on the owner's word: 10 of 10. **Exact next step:** item 9, the amber
-badge (`concept.md`); then 10–12. The guard, this session: 0 to parts yet, 0 to tools.
+fault run waits for its tag, on the owner's word; item 4's `--changed` ran its own 22 faults
+alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in the background,
+**1 at once** (2026-11-14: 2 at once at 1.6 GB was stopped by Claude Code at 178 of 188, the 10
+left then run by name; 1 at once at 1.5 GB, 38 of 38). The sign on a picture (item 7) waits for
+item 10 in a grey line. **Exact next step:** item 10, an icon in a line of words (`concept.md`);
+then 11–12. The guard, this session: 0 to parts yet, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

@@ -199,6 +199,18 @@ const more = JSON.parse(await inStage(`JSON.stringify((() => {
 })())`));
 ok(more.shown && more.seen && more.height === 18 && more.size === '11px' && more.off < 1 && more.button === more.plain,
     `badge stage: once seen, grey; in a button 18 high and 11 px, in its middle, the button as high as one without (${JSON.stringify(more)})`);
+// Amber (.warn): the amber on its tint; in a row's grey line 18 high and 11 px, the line as high as
+// a grey line without one.
+const amber = JSON.parse(await inStage(`JSON.stringify((() => {
+    const probe = d.createElement('span'); probe.style.cssText = 'background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn)'; d.body.append(probe);
+    const want = getComputedStyle(probe), warn = d.querySelector('#stage .hk-secondary .hk-badge.warn'), plain = d.querySelector('#stage .hk-secondary:not(:has(.hk-badge))');
+    if (!warn?.checkVisibility() || !plain) return { shown: false };
+    const s = getComputedStyle(warn), out = { shown: true, tint: s.backgroundColor === want.backgroundColor, ink: s.color === want.color,
+        height: warn.getBoundingClientRect().height, size: s.fontSize, line: warn.parentElement.getBoundingClientRect().height, plain: plain.getBoundingClientRect().height };
+    probe.remove(); return out;
+})())`));
+ok(amber.shown && amber.tint && amber.ink && amber.height === 18 && amber.size === '11px' && amber.line === amber.plain,
+    `badge stage: amber on its tint; in a grey line 18 high and 11 px, the line as high as one without (${JSON.stringify(amber)})`);
 await onStage('', 1400, 'badge');
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);

@@ -1,6 +1,7 @@
 // The badge, in the places Manhwara puts it: on a thing, a row's column of its own (its New
 // chapters), in the accent's tint, grey once the app says it is seen; in a button (its Continue),
-// smaller; on a picture, a cover's corner (its library's covers), the accent itself. No options:
+// smaller; on a picture, a cover's corner (its library's covers), the accent itself; amber (.warn) in
+// a row's grey line, small there, for a change the owner did not make (its Downloads). No options:
 // what a project gives a badge is its count or word, and whether it is seen.
 
 import { library, ago, coverOf, esc } from '../common.js';
@@ -15,11 +16,12 @@ function markup(o, { print = false } = {}) {
     const series = library();
     const fresh = series.filter(s => s.fresh);
     const cover = s => (print ? `covers/${s.id}.jpg` : coverOf(s.title));
-    const row = (s, seen) => `<div class="hk-row" data-id="${s.id}">
-        <span class="hk-row-main"><img class="hk-picture" src="${cover(s)}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span><span class="hk-secondary">Read to chapter ${s.read}</span></span></span>
+    const changed = s => ` <span class="hk-badge warn" aria-label="Chapter ${s.read} updated on the site">Updated</span>`;
+    const row = (s, seen, warn) => `<div class="hk-row" data-id="${s.id}">
+        <span class="hk-row-main"><img class="hk-picture" src="${cover(s)}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span><span class="hk-secondary">Read to chapter ${s.read}${warn ? changed(s) : ''}</span></span></span>
         <span class="app-count">${badge(s, seen)}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo)}</span></div>`;
-    const rows = (list, seen) => `<div class="hk-list" style="--hk-columns: minmax(0, 1fr) 64px 84px">
-${list.map(s => row(s, seen)).join('\n')}
+    const rows = (list, seen, warn) => `<div class="hk-list" style="--hk-columns: minmax(0, 1fr) 64px 84px">
+${list.map(s => row(s, seen, warn)).join('\n')}
 </div>`;
     const buttons = `<div class="app-buttons">${fresh.slice(0, 2).map(s => `<button class="hk-button">Continue at chapter ${s.read + 1}${badge(s)}</button>`).join('')}</div>`;
     const covers = `<div class="hk-cover-grid">
@@ -27,6 +29,7 @@ ${series.slice(0, 3).map(s => `<div class="hk-cover-card" data-id="${s.id}"><div
         <span class="hk-cover-title">${esc(s.title)}</span></div>`).join('\n')}
 </div>`;
     return [place('on-a-row', 'On a thing', rows(fresh.slice(0, 3))), place('seen', 'Once seen', rows(fresh.slice(3, 4), true)),
+        place('in-a-grey-line', 'Amber, in a grey line', rows(fresh.slice(4, 5), false, true)),
         place('in-a-button', 'In a button', buttons), place('on-a-cover', 'On a picture', covers)].join('\n');
 }
 

@@ -951,9 +951,15 @@ button.hk-cover-title { display: grid; align-content: start; }
     background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title); line-height: 22px;
     text-align: center; font-variant-numeric: tabular-nums;
 }
+/* The amber badge (.warn), a change the owner did not make that asks a look (Manhwara's chapter
+   updated on the site; H3): the amber on its tint, as the accent is on its own. Not on a picture. */
+.hk-badge.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
 .hk-cover .hk-badge { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
 .hk-badge[hidden] { display: none; }
-:is(.hk-button, .hk-chip) .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
+/* In a button, a chip or a grey line (a row's .hk-secondary) smaller, so it keeps its height. */
+:is(.hk-button, .hk-chip, .hk-secondary) .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
+/* On the words' baseline, its margin box 16 high, under the line's own, so it never makes it higher. */
+.hk-secondary .hk-badge { margin-block: -1px; }
 .hk-badge.seen { background: var(--hairline); color: var(--text-faint); }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's arrow,

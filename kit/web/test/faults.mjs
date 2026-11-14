@@ -197,6 +197,10 @@ const faults = [
     { name: 'warn words grey', file: css, text: 'var(--surface-low)); color: var(--text); }', with: 'var(--surface-low)); }', suite: 'list', check: 'state line .warn' },
     { name: 'warn icon grey', file: css, text: '.hk-state.warn > .hk-icon { color: var(--warn); }', with: '', suite: 'list', check: 'state line .warn' },
     { name: 'warn heading on the baseline', file: css, text: '.hk-list-title:has(> .hk-state.warn) { align-items: center; }', with: '', suite: 'list', check: 'state line .warn' },
+    { name: 'amber badge on the accent\'s tint', file: css, text: '.hk-badge.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); color', with: '.hk-badge.warn { color', suite: 'configurator', check: 'badge stage: amber' },
+    { name: 'amber badge in the accent', file: css, text: '12%, transparent); color: var(--warn); }', with: '12%, transparent); }', suite: 'configurator', check: 'badge stage: amber' },
+    { name: 'badge full size in a grey line', file: css, text: ':is(.hk-button, .hk-chip, .hk-secondary) .hk-badge { min-width', with: ':is(.hk-button, .hk-chip) .hk-badge { min-width', suite: 'configurator', check: 'badge stage: amber' },
+    { name: 'badge makes a grey line higher', file: css, text: '.hk-secondary .hk-badge { margin-block: -1px; }', with: '', suite: 'configurator', check: 'badge stage: amber' },
     { name: 'card art dark on light', file: css, text: 'brightness(var(--art-dim)); opacity: calc(0.85 * var(--art-fade));', with: 'brightness(0.5); opacity: 0.85;', suite: 'list', check: 'cards: on a light theme the cover kept bright' },
     { name: 'outside press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: the click that closed it pressed nothing beneath' },
     // A filter's facets and its chip (fixture.html, layers).
