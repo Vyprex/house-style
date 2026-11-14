@@ -46,9 +46,8 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 `--changed` says one is due (Chrome or Node a major version on, or none on the device yet).
 **The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
 existing project needs is built first, in batches from H3, and each project moves onto it when
-the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). It replaces
-*built when a project needs it* (2026-11-12), whose request rule stays for later needs. H2 is
-tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
+the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). H2 is tagged
+at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
@@ -57,16 +56,18 @@ The whole fault run waits for H3's tag (the owner's word); items 10–12's and t
 `--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
 **Step 5, seen (2026-11-14):** 1, 3–5, 7, 9–12 good; the stage no taller than the window
-(ffc0cb5). **Back to step 4, agreed (*"sounds good"*):** (a) focus put back (Esc or Enter in the bar's field, a menu, a dialog, asking first) is always
-quiet, `quietFocus`, the ring at the next key; a rule in `INTERFACE.md`. (b) The state line as
-wide as what it holds, its words then its buttons 12 apart, grey and amber alike (`.hk-state`'s
-`flex: 1` and `.hk-state-text`'s), cut short only when the room runs out. (c) Two list options:
-*Continue button on each item* (rows a column, a card's end, a cover under its title, full
-width) and *Rating on each item* (rows a column, beside the status on cards, on the status's
-line on covers, as Manhwara's); the cover's empty look was the title's two lines kept and the
-status alone. (d) *A message with Undo* renamed *A message* (options.js, INTERFACE.md, catalogue).
-**Exact next step:** build (a)–(d), each its own commit; the owner sees them, told which option
-shows each; then tagged H3 and its whole run. The guard: 4 to parts, 0 to tools.
+(ffc0cb5). **Back to step 4, agreed (*"sounds good"*):** (d) *A message*: done (cb2ecaa).
+**Written, uncommitted on the newer device, no suite run yet:** (a) focus put back always quiet
+(`layers.js` close; `picks.js` keepFocus, stopAsking, answer; `INTERFACE.md` *Keyboard*). (b) The
+state line as wide as what it holds (`.hk-state` and `.hk-state-text` without `flex: 1`). (c) List
+options *Continue button on each item* and *Rating on each item* (`options.js`, the list recipe,
+`stage.html`; *Bar in a column* needs continue off). Each with checks (layers, list,
+list-options' end) and faults; all 462 plant.
+**Exact next step:** run `layers`, `list`, `list-options`, `configurator`, `catalogue`, one at a
+time (under 2.5 GB free), and fix what fails (the continue column's 144 is a guess); the new
+faults by name; (a), (b), (c) each its own commit, staged by hunk, pushed; the owner sees them on
+the list's page (those two options, *Status line by the heading*); then tagged H3 and its whole
+run. The guard: 5 to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
