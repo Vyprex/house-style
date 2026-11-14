@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-14 — A rule written in a comment and a lesson is still undone by the next change; the
+  check that guards it is what holds.** Change (b) (the state line as wide as what it holds)
+  took `width: 0` off the state line's words, though the comment above them said why it was
+  there and the lesson below says it again: their length then widened the grid, past the card,
+  and the library's column checks failed with it. Only the suite caught it. A text both as wide
+  as its words and never widening its column needs words that may wrap: one line shown
+  (`-webkit-line-clamp: 1`), `overflow-wrap: anywhere`, so its min-content is a letter. Where
+  that cut is measured, it is the hidden lines (`scrollHeight`), not the width. The session
+  that found it edited two test files from an inline `node -e` script, against the rule
+  again: what an edit is, the editor tools do.
+
 - **2026-11-14 — What the owner is asked to see names the options that show it, and the stage
   is the app's window.** At H3's step 5 the owner found no status picker on the list's page: it,
   the bar's menu and field, the cover's sign and the state line are all off by default, and the

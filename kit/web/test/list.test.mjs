@@ -894,16 +894,19 @@ const stateOf = sel => p.js(`(() => { const s = document.querySelector(${q(sel)}
     const wr = w.getBoundingClientRect();
     return { h: r.height, after: Math.round(r.left - h.right), baselines: Math.round((base(w) - base(s.parentElement.querySelector('.hk-heading'))) * 10) / 10,
         centred: Math.round((wr.top + wr.bottom - r.top - r.bottom) / 2 * 10) / 10, headingOnMiddle: Math.round((h.top + h.bottom - r.top - r.bottom) / 2 * 10) / 10, end: Math.round(s.parentElement.getBoundingClientRect().right - r.right),
+        whole: w.scrollWidth <= w.clientWidth && w.scrollHeight <= w.clientHeight, toButton: b.length ? Math.round(b[0].getBoundingClientRect().left - wr.right) : null, snug: b.length ? Math.round(r.right - b.at(-1).getBoundingClientRect().right) : null,
         pad: c.padding, round: c.borderRadius, gap: c.columnGap, ground: c.backgroundColor, words: [wc.fontSize, wc.color, w.textContent, w.getAttribute('role')],
         icon: i && [i.getBoundingClientRect().width, i.getBoundingClientRect().height, getComputedStyle(i).color, Math.round(w.getBoundingClientRect().left - i.getBoundingClientRect().right)],
         buttons: b.map(x => { const br = x.getBoundingClientRect(); return [br.height, getComputedStyle(x).fontSize, Math.round(br.width), Math.round(r.bottom - br.bottom)]; }) }; })()`);
 const [ink, warn] = [await colourOf('var(--text)'), await colourOf('var(--warn)')];
 const warnTint = await p.js(`(() => { const s = document.createElement('span'); s.style.background = 'color-mix(in srgb, var(--warn) 14%, var(--surface-low))'; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; })()`);
 const below = () => p.js(`Math.round(document.querySelector('#states .hk-note').getBoundingClientRect().top + scrollY)`);
-const run = await stateOf('#state-run .hk-state'), belowBefore = await below();
-ok(run.h === 40 && run.after === 12 && run.baselines === 0 && run.centred === 0 && run.end === 0 && run.pad === '4px 4px 4px 12px' && run.round === '12px' && run.gap === '12px' && run.ground === 'rgba(0, 0, 0, 0)'
+const run = await stateOf('#state-run .hk-state'), stopWide = await stateOf('#state-stop .hk-state'), belowBefore = await below();
+ok(run.h === 40 && run.after === 12 && run.baselines === 0 && run.centred === 0 && run.pad === '4px 4px 4px 12px' && run.round === '12px' && run.gap === '12px' && run.ground === 'rgba(0, 0, 0, 0)'
     && run.words.join() === `13px,${muted},173 chapters · 3.3 GB to go,status` && run.icon === null && run.buttons.join() === '32,14px,99,4',
-    `state line: 12 after the heading, its words on the heading's baseline and in the line's middle, to the line's end; 40 high, padding 4 4 4 12, radius 12, no ground; grey words 13 px said as a status; a small button at its end (${JSON.stringify(run)})`);
+    `state line: 12 after the heading, its words on the heading's baseline and in the line's middle; 40 high, padding 4 4 4 12, radius 12, no ground; grey words 13 px said as a status; a small button at its end (${JSON.stringify(run)})`);
+ok(run.end > 0 && run.whole && run.toButton === 12 && run.snug === 4 && stopWide.end > 0 && stopWide.whole && stopWide.toButton === 12 && stopWide.snug === 4,
+    `state line: as wide as what it holds, grey and amber alike: its words whole, its buttons 12 after them, short of the title's end (${JSON.stringify([run, stopWide].map(s => [s.end, s.whole, s.toButton, s.snug]))})`);
 await p.click('#state-pause'); await settled();
 const held = await stateOf('#state-run .hk-state');
 ok(held.h === 40 && held.baselines === 0 && held.icon?.join() === `18,18,${muted},12` && held.words[2] === 'Paused · 173 chapters · 3.3 GB to go' && held.buttons.join() === run.buttons.join() && await below() === belowBefore,
@@ -915,7 +918,7 @@ ok(stop.h === 40 && Math.abs(stop.headingOnMiddle) < 0.5 && stop.centred === 0 &
 // Narrowed in a grid, the words are cut short: their length never widens the column the line stands in.
 await p.js(`document.getElementById('states').style.maxWidth = '420px'`); await settled();
 const narrow = await p.js(`(() => { const c = document.getElementById('states').getBoundingClientRect(), s = document.querySelector('#state-stop .hk-state'), w = s.querySelector('.hk-state-text');
-    return { inside: Math.round(c.right - s.getBoundingClientRect().right), cut: w.scrollWidth > w.clientWidth, h: s.getBoundingClientRect().height }; })()`);
+    return { inside: Math.round(c.right - s.getBoundingClientRect().right), cut: w.scrollWidth > w.clientWidth || w.scrollHeight > w.clientHeight, h: s.getBoundingClientRect().height }; })()`);
 await p.js(`document.getElementById('states').style.maxWidth = '760px'`); await settled();
 ok(narrow.inside === 17 && narrow.cut && narrow.h === 40, `state line: in a narrow grid its words cut short, the line inside its card (${JSON.stringify(narrow)})`);
 }
