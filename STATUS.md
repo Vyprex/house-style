@@ -56,18 +56,15 @@ The whole fault run waits for H3's tag (the owner's word); items 10–12's and t
 `--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
 **Step 5, seen (2026-11-14):** 1, 3–5, 7, 9–12 good; the stage no taller than the window
-(ffc0cb5). **Back to step 4, agreed (*"sounds good"*):** (d) *A message*: done (cb2ecaa).
-**Written, uncommitted on the newer device, no suite run yet:** (a) focus put back always quiet
-(`layers.js` close; `picks.js` keepFocus, stopAsking, answer; `INTERFACE.md` *Keyboard*). (b) The
-state line as wide as what it holds (`.hk-state` and `.hk-state-text` without `flex: 1`). (c) List
-options *Continue button on each item* and *Rating on each item* (`options.js`, the list recipe,
-`stage.html`; *Bar in a column* needs continue off). Each with checks (layers, list,
-list-options' end) and faults; all 462 plant.
-**Exact next step:** run `layers`, `list`, `list-options`, `configurator`, `catalogue`, one at a
-time (under 2.5 GB free), and fix what fails (the continue column's 144 is a guess); the new
-faults by name; (a), (b), (c) each its own commit, staged by hunk, pushed; the owner sees them on
-the list's page (those two options, *Status line by the heading*); then tagged H3 and its whole
-run. The guard: 5 to parts, 0 to tools.
+(ffc0cb5). **Back to step 4, agreed (*"sounds good"*): all four built and pushed:** (d) *A
+message* (cb2ecaa); (a) focus put back always quiet (152b207); (b) the state line as wide as
+what it holds, its words one clamped line that may wrap, so a grid is never widened (0537f1e;
+`LESSONS.md`); (c) list options *Continue button on each item* and *Rating on each item*
+(2dfe9a8). The five suites pass; their 18 new faults caught by name; all 463 plant.
+**Exact next step:** the owner sees (a)–(c) on `kit.html`'s list page (those two options; *Status
+line by the heading*, its amber one narrowed); on their word, H3 tagged and its whole fault run
+started detached (it stands in for the `--changed` runs skipped for low memory). The guard: 5 to
+parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
