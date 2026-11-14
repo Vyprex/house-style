@@ -52,14 +52,19 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–9
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–10
 built**, each its own commit (`git log`; the lessons met, `LESSONS.md`, 2026-11-13). H3's whole
 fault run waits for its tag, on the owner's word; item 4's `--changed` ran its own 22 faults
 alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in the background,
 **1 at once** (2026-11-14: 2 at once at 1.6 GB was stopped by Claude Code at 178 of 188, the 10
-left then run by name; 1 at once at 1.5 GB, 38 of 38). The sign on a picture (item 7) waits for
-item 10 in a grey line. **Exact next step:** item 10, an icon in a line of words (`concept.md`);
-then 11–12. The guard, this session: 0 to parts yet, 0 to tools.
+left then run by name; 1 at once at 1.5 GB, 38 of 38). Item 10 puts an icon before the words,
+as every sign: Manhwara's sync mark after a banner's words moves before them when it takes the
+kit. Item 10 is built in the working tree, not committed: `.hk-secondary`/`.hk-note > .hk-icon`
+in `kit.css`, the fixture's *An icon in a line of words*, 1 check in `controls` (its 5 faults
+caught by name), `INTERFACE.md` and `options.js`; controls, catalogue and configurator pass. Its
+`--changed` (193 faults, 1.7 GB free, 1 at once) was stopped by Claude Code for low memory at 66,
+all as they should. **Exact next step:** on the owner's word, the rest of that `--changed`, then
+item 10's commit; then item 11, an action in running text (`concept.md`), and 12. The guard, this session: 0 to parts yet, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
