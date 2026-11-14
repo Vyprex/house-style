@@ -676,8 +676,10 @@ hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px 
 /* A list whose rows open ends its rows 24 in from its end, the room its sub-rows' box keeps for
    its bar, so the last column of both ends at one line. */
 :is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
-/* Columns 12 apart, or 24 (--hk-column-gap, Manhwara's library), --hk-gap the gap in use (below);
-   the tick box keeps 12 to what follows it either way. */
+/* Columns 24 apart where the list says so (--hk-column-gap: the configurator's default since the
+   columns hold no more than their words, which left 12 the only room between them beside the
+   title's wide one), else 12, a dense list's; --hk-gap the gap in use (below); the tick box keeps 12
+   to what follows it either way. */
 :is(.hk-list-head, .hk-row) > :is(.hk-check, .hk-pick-menu) + * { margin-left: calc(var(--space-3) - var(--hk-gap)); }
 /* Where rows open, what follows the toggle's column keeps the written gap, so the cover and title
    never move while the gap narrows (the sub-rows' own lists are left alone). */

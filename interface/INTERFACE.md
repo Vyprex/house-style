@@ -346,8 +346,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   where the list picks; without picking, groups still share one grid (Manhwara's queue,
   *Finished*, *On this PC*), and a heading with no tick box before it starts at the list's
   edge, on the line of the screen's title and the rows' own.
-  *Columns:* 12 or 24 apart (24 narrowing to 12 only to bring a title whole, or to keep the
-  title at its floor, *A list of things* above). Where the list is
+  *Columns:* 24 apart, or 12 in a dense list (24 narrowing to 12 only to bring a title whole,
+  or to keep the title at its floor, *A list of things* above): the columns are as wide as their
+  words, so the gap is the only room between them beside the title's wide one. Where the list is
   too narrow for every column at its floor, 12 apart, beside the title at its floor, they
   hide in the order of importance the app gives them, the least important first, the next only
   while the rest still do not fit; the title never hides, and is the one column that goes below

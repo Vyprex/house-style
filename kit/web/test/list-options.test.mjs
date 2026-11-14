@@ -47,7 +47,7 @@ async function judged(order, most) {
         && d.tracks[1] >= want.title - 0.5 && (want.stage === 'widths' ? d.tracks[1] <= want.title + 0.5 || at(widthsOf) : at(floors));
     return { good, want, kept, d };
 }
-for (const [look, most] of [['', 12], ['gap=24&picture=cover', 24]]) for (const order of ['updated', 'status']) {
+for (const [look, most] of [['gap=12', 12], ['gap=24&picture=cover', 24]]) for (const order of ['updated', 'status']) {
     for (const width of [1000, 700, 640, 600, 560, 520, 480, 440, 400, 340, 280, 220]) {
         await onStage(`hide=${order}&${look}`, width);
         const { good, want, kept, d } = await judged(order, most);
@@ -81,7 +81,7 @@ ok(brought.good && brought.want.stage === 'gap' && Math.abs(brought.want.whole -
 // A list measured before its rows are written, as a framework writes them: fitted again when they
 // come. Its height set, as a list in a box of its own may have it: rows that change the list's
 // height are seen by that change alone (measured: with nothing watching the rows, this passed).
-await onStage('', 420);
+await onStage('gap=12', 420);
 const late = JSON.parse(await p.js(`(async () => { const frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const from = document.getElementById('list'), l = document.createElement('div');
     l.className = 'hk-list'; l.style.cssText = from.getAttribute('style') + '; height: 300px; overflow: hidden'; from.after(l); await frames();

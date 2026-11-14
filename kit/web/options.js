@@ -347,7 +347,7 @@ export const parts = [
                 needs: { kind: ['page', 'box'], sort: ['none'], 'sub-rows': ['off'] },
                 why: { kind: 'cards and covers have no rows to move', sort: 'a list sorted by something else has no order of its own to move', 'sub-rows': 'built so far for rows that do not open' } },
             // --- Columns
-            { id: 'gap', name: 'Space between columns', says: 'The space between columns while the list has room.', group: 'Columns', default: '12', values: [
+            { id: 'gap', name: 'Space between columns', says: 'The space between columns while the list has room.', group: 'Columns', default: '24', values: [
                 { id: '12', name: '12 px', how: '--hk-column-gap: 12px' },
                 { id: '24', name: '24 px', how: '--hk-column-gap: 24px' }], needs: { kind: ['page', 'box'] }, why: 'cards and covers have no columns' },
             { id: 'hide', name: 'Which column hides first', says: 'The order columns hide in as the list gets narrower.', group: 'Columns', default: 'updated', values: [

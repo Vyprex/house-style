@@ -171,7 +171,7 @@ const refused = JSON.parse(await p.js(`JSON.stringify({ head: !!document.querySe
     greyed: document.querySelector('#opt-head [data-value="none"]')?.getAttribute('aria-disabled'), tip: document.querySelector('#opt-head [data-value="none"]')?.dataset.tip ?? '' })`));
 ok(refused.head && refused.greyed === 'true' && /needs groups/.test(refused.tip),
     `head row none: in a list of one run with picking, it is not here — the head row kept, the value greyed saying why (${JSON.stringify(refused)})`);
-await opened('#list?gap=24');
+await opened('#list?gap=12');
 const arrow = JSON.parse(await p.js(`JSON.stringify((() => { const o = document.querySelector('[data-option="gap"]'), r = s => o.querySelector(s).getBoundingClientRect();
     return { name: r('.kc-option-name').left, pills: r('hk-segmented').left, pillsEnd: r('hk-segmented').right, arrow: r('hk-reset').left }; })())`));
 ok(Math.abs(arrow.pills - arrow.name) < 1 && arrow.arrow >= arrow.pillsEnd,
@@ -327,13 +327,13 @@ const line = `JSON.stringify({ said: document.getElementById('kc-changed').textC
     frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`;
 await opened('#list');
 const clean = JSON.parse(await p.js(line));
-await opened('#list?count=on&gap=24&w=500');
+await opened('#list?count=on&gap=12&w=500');
 const two = JSON.parse(await p.js(line));
 await p.click('#kc-reset-all');
 await until(`location.hash === '#list?w=500'`);
 const reset = JSON.parse(await p.js(line));
 ok(clean.said === 'Nothing changed' && clean.reset === 'true' && two.said === '2 changed' && two.reset === null
-    && reset.said === 'Nothing changed' && reset.hash === '#list?w=500' && !/count=on|gap=24/.test(reset.frame)
+    && reset.said === 'Nothing changed' && reset.hash === '#list?w=500' && !/count=on|gap=12/.test(reset.frame)
     && await p.js(`document.activeElement?.id === 'kc-reset-all'`),
     `side: the changed line counts what is off its default; Reset all, greyed with none, puts each back, the width kept and the focus on it (${JSON.stringify([clean.said, two.said, reset])})`);
 await p.js(`navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }`);

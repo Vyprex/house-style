@@ -56,18 +56,17 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 The whole fault run waits for H3's tag (the owner's word); items 10–12's and the stage's
 `--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
-**Step 5 (2026-11-14):** 1, 3–5, 7, 9–12 good; (a)–(d) built for 2, 6, 8 and the rating
-(152b207 0537f1e 2dfe9a8 cb2ecaa), (a) and (d) seen good; (b) and (c) seen, giving (e)–(g),
-built (*"go with that plan"*, commit *H3 (e)-(g)*): the amber line's buttons, Status 88 and
-Updated 76, a cover's foot. **`button title centred` is now missed**: with no two-line room a
-button title is as tall as its words, so `button.hk-cover-title { display: grid; align-content:
-start; }` may be dead, or still matter sideways (a button centres its words across too).
+**Step 5 (2026-11-14):** everything seen good: 1–12, (a)–(g) (to c850c86); then *H3 (h)*, the
+configurator's gap 24 by default (*"go with that"*: columns as wide as their words left 12 the
+only room between them); a list that says nothing keeps 12. Its suites pass; its `--changed` was
+stopped for low memory (0.8 GB free), all caught so far. **`button title centred` is missed**:
+with no two-line room a button title is as tall as its words, so `button.hk-cover-title
+{ display: grid; align-content: start; }` may be dead, or still matter sideways.
 **Exact next step:** measure a short button title's words with and without that rule. If
-nothing moves, the rule, its fault and the check's words go (and `LESSONS.md` 2026-11-08 says
-why it went); if they move across, the check measures across. Then the owner sees (e)–(g) on
-`kit.html` (Status line *Amber, stopped*; rows with Continue and Rating, the status picker off;
-Cover grid); on their word, H3 tagged and its whole fault run started detached (it stands in for the
-`--changed` runs skipped for low memory). The guard: 5 to parts, 0 to tools.
+nothing moves, the rule, its fault and the check's words go (`LESSONS.md` 2026-11-08 says why);
+if they move across, the check measures across. Then, on the owner's word, H3 tagged and its
+whole fault run started detached (it stands in for every `--changed` skipped for low memory).
+The guard: 5 to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
