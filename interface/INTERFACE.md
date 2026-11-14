@@ -188,6 +188,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
   open side: after words set to the left, before words set to the right, so the words keep
   their edge. Nothing is mirrored to suit the end of a line (designs, the search's sort,
   2026-11-08: no design system does it).
+- An icon in a line of words (a lock before *Early access*, a sign of a state in a grey line) is
+  their size a step up, 15 beside 13 px and 14 beside 12, in their colour, before them, its
+  middle on their capitals', so the line keeps its height (H3).
 
 ### Stillness and layout
 

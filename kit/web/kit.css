@@ -119,6 +119,12 @@ hk-icon { display: inline-flex; flex: none; }
 /* Full ink for the one line that moves among grey ones (the chapter downloading among those
    waiting): after .hk-secondary and .hk-note, so it takes their colour and keeps their size. */
 .hk-ink { color: var(--text); }
+/* An icon in a line of words (Manhwara's lock before Early access; a sign in a grey line; H3) is
+   their size a step up, 15 beside 13 px and 14 beside 12, in their colour, 6 before them as in a
+   small button; its middle on their capitals' middle, so the line keeps its height. */
+:is(.hk-secondary, .hk-note) > .hk-icon { --hk-word-icon: 15px; display: inline-block; width: var(--hk-word-icon); height: var(--hk-word-icon);
+    margin-inline-end: 6px; vertical-align: calc(0.5cap - var(--hk-word-icon) / 2); }
+.hk-note > .hk-icon { --hk-word-icon: 14px; }
 .hk-figure { font: var(--weight-title) var(--type-figure)/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .hk-card { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); }

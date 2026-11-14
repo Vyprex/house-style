@@ -284,7 +284,12 @@ const faults = [
     { name: 'quiet in the accent', file: css, text: 'background: none; color: var(--text-muted); }', with: 'background: none; color: var(--accent); }', suite: 'controls', check: 'quiet button: its ×' },
     { name: 'quiet icon full size', file: css, text: '.hk-button.quiet .hk-icon { width: 14px; height: 14px; }', with: '', suite: 'controls', check: 'quiet button: its ×' },
     // The small button, the kit's one small size: 32 in a row and in the selection bar, by the bar itself.
-    { name: 'small button not small', file: css, text: ':is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }', with: '', suite: 'controls', check: 'small button:' },
+    { name: 'icon in words full size', file: css, text: ':is(.hk-secondary, .hk-note) > .hk-icon { --hk-word-icon: 15px;', with: ':is(.hk-secondary, .hk-note) > .hk-icon { --hk-word-icon: 20px;', suite: 'controls', check: 'icon in words:' },
+    { name: 'icon in a note as in a grey line', file: css, text: '.hk-note > .hk-icon { --hk-word-icon: 14px; }', with: '', suite: 'controls', check: 'icon in words:' },
+    { name: 'icon in words against them', file: css, text: 'margin-inline-end: 6px; vertical-align', with: 'vertical-align', suite: 'controls', check: 'icon in words:' },
+    { name: 'icon in words on their baseline', file: css, text: 'vertical-align: calc(0.5cap - var(--hk-word-icon) / 2); }', with: '}', suite: 'controls', check: 'icon in words:' },
+    { name: 'icon in words faint', file: css, text: 'margin-inline-end: 6px; vertical-align', with: 'color: var(--text-faint); margin-inline-end: 6px; vertical-align', suite: 'controls', check: 'icon in words:' },
+    { name: 'small button not small',file: css, text: ':is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }', with: '', suite: 'controls', check: 'small button:' },
     { name: 'small button icon 18', file: css, text: ':is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) .hk-icon { width: 16px; height: 16px; }', with: '', suite: 'controls', check: 'small button:' },
     { name: 'bar buttons need the class', file: css, text: ':is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) { gap', with: ':is(.hk-button.small, .hk-state > .hk-button) { gap', suite: 'list', check: 'bar: its buttons small' },
     { name: 'bar × at 40', file: css, text: ':is(.hk-icon-button.small, hk-selection-bar .hk-icon-button) { width', with: '.hk-icon-button.small { width', suite: 'list', check: 'bar: its buttons small' },

@@ -59,12 +59,10 @@ alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in th
 **1 at once** (2026-11-14: 2 at once at 1.6 GB was stopped by Claude Code at 178 of 188, the 10
 left then run by name; 1 at once at 1.5 GB, 38 of 38). Item 10 puts an icon before the words,
 as every sign: Manhwara's sync mark after a banner's words moves before them when it takes the
-kit. Item 10 is built in the working tree, not committed: `.hk-secondary`/`.hk-note > .hk-icon`
-in `kit.css`, the fixture's *An icon in a line of words*, 1 check in `controls` (its 5 faults
-caught by name), `INTERFACE.md` and `options.js`; controls, catalogue and configurator pass. Its
-`--changed` (193 faults, 1.7 GB free, 1 at once) was stopped by Claude Code for low memory at 66,
-all as they should. **Exact next step:** on the owner's word, the rest of that `--changed`, then
-item 10's commit; then item 11, an action in running text (`concept.md`), and 12. The guard, this session: 0 to parts yet, 0 to tools.
+kit. Item 10's `--changed` (193) was stopped by Claude Code for low memory at 66; on the owner's
+word only `controls`' 34 left were run (all caught), its other `layers` and `list` faults left to
+H3's whole run, being there only for the fixture's new block. **Exact next step:** item 11, an
+action in running text (`concept.md`); then 12. The guard, this session: 0 to parts yet, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

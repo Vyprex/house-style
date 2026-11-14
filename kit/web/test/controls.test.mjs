@@ -270,6 +270,19 @@ ok([fresh, half].every(b => b.line.height === '2px' && b.line.foot === '0px') &&
     && half.line.faint && half.line.opacity === '0.6' && fresh.line.accent && fresh.line.opacity === '1',
     'progress button: a line 2 high along its foot as long as --value, faint at 60 %, the accent with .new ' + JSON.stringify([fresh.line, half.line]));
 
+// An icon in a line of words (H3, item 10): the words' size a step up, 15 beside 13 px, 14 beside 12;
+// in their colour, 6 before them, its middle on their capitals' middle, the line as high as one without.
+const inWords = (sel, plain) => p.js(`(() => { const l = document.querySelector(${JSON.stringify(sel)}), i = l.querySelector(':scope > .hk-icon'), ir = i.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(i.nextSibling); const w = rg.getBoundingClientRect(), s = getComputedStyle(l);
+    const c = document.createElement('canvas').getContext('2d'); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; const m = c.measureText('H');
+    const capsMiddle = w.top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2;
+    return { size: s.fontSize, icon: [ir.width, ir.height].join('x'), ink: getComputedStyle(i).color === s.color, gap: Math.round((w.left - ir.right) * 10) / 10,
+        off: Math.round(((ir.top + ir.bottom) / 2 - capsMiddle) * 10) / 10, line: l.getBoundingClientRect().height === document.querySelector(${JSON.stringify(plain)}).getBoundingClientRect().height }; })()`);
+const wordIcons = [await inWords('#words-secondary', '#words-secondary-plain'), await inWords('#words-note', '#words-note-plain')];
+ok(wordIcons[0].size === '13px' && wordIcons[0].icon === '15x15' && wordIcons[1].size === '12px' && wordIcons[1].icon === '14x14'
+    && wordIcons.every(w => w.ink && w.gap === 6 && Math.abs(w.off) < 0.5 && w.line),
+    'icon in words: 15 beside 13 px, 14 beside 12, in their colour, 6 before them, on their capitals\' middle, the line no higher ' + JSON.stringify(wordIcons));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
