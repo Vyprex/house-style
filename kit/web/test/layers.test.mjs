@@ -434,7 +434,7 @@ const props = await p.js(`(() => { const f = document.createElement('hk-filter')
     f.remove(); d.remove(); return JSON.stringify(out); })()`);
 ok(props === JSON.stringify({ filter: 'f-type', opens: 'f-type', direction: 'descending', facets: 'several', value: 'x' }), `properties: menu, order, facets and values set as their attributes (${props})`);
 
-// --- A field's focus: its accent border, not the ring as well -------------------------------------
+// --- A field's focus: its grey border, not the ring as well ---------------------------------------
 await p.click('#folder-field input'); await settled();
 ok(await p.js(`getComputedStyle(document.querySelector('#folder-field input')).outlineStyle`) === 'none', 'field: focused, its border alone, no ring');
 await p.click('[data-dialog="d-rename"]'); await settled();

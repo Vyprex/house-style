@@ -151,7 +151,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
     own line, and its button stays greyed until the value is right. A number is typed in a
     number field, its figures centred, stepped by ↑ and ↓ within its range and no spinner arrows;
     a click selects what it holds, Enter or leaving keeps it, what is no number puts the old value
-    back (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar.
+    back (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar. A field
+    with focus, the search field too, has its border in the muted grey, never the accent: the
+    caret says where (Manhwara's accent focus gives way, and its search fields' 38 and 36 and
+    icon 18 the kit's 40 and 16; H3).
 
 ### Icons and signs
 

@@ -63,10 +63,10 @@ kit. Item 10's `--changed` (193) was stopped by Claude Code for low memory at 66
 word only `controls`' 34 left were run (all caught), its other `layers` and `list` faults left to
 H3's whole run, being there only for the fixture's new block. Item 11's `--changed` (200) was
 stopped the same way at 47 (all caught); on the owner's word its 9 new and edited faults were run
-by name (all caught), the rest left to H3's whole run. **Exact next step:** item 12, the
-search field's focus staying the kit's grey (`concept.md`: nothing new to build; say so where
-Manhwara's accent focus is met, and see a check holds the grey); then step 5, the owner sees H3
-on `kit.html`. The guard, this session: 1 to parts (item 11), 0 to tools.
+by name (all caught), the rest left to H3's whole run. Item 12 (the search field's focus the
+kit's grey) is said in INTERFACE's field and proved by a planted fault. **Step 4 is done.
+Exact next step:** step 5, the owner sees H3 on `kit.html`; a change goes back to 4. The guard,
+this session: 2 to parts (items 11, 12), 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

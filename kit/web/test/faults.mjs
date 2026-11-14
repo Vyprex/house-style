@@ -307,6 +307,8 @@ const faults = [
     { name: 'number width not the app\'s', file: css, text: 'hk-number { display: inline-flex; flex: none; width: var(--hk-number-width, 80px); }', with: 'hk-number { display: inline-flex; flex: none; width: 80px; }', suite: 'controls', check: 'number field: 40 high elsewhere' },
     { name: 'number figures at the left', file: css, text: 'padding: 0 var(--space-2); text-align: center; font-variant-numeric: tabular-nums; }', with: 'padding: 0 var(--space-2); }', suite: 'controls', check: 'number field: figures centred' },
     { name: 'number focus in the accent', file: css, text: 'hk-number .hk-input { width: 100%;', with: 'hk-number .hk-input:focus { border-color: var(--accent); } hk-number .hk-input { width: 100%;', suite: 'controls', check: 'fields: one with focus' },
+    // The search field's focus stays the kit's grey (H3, item 12): Manhwara's accent gives way.
+    { name: 'search focus in the accent', file: css, text: '.hk-search > input:focus { border-color: var(--text-muted);', with: '.hk-search > input:focus { border-color: var(--accent);', suite: 'controls', check: 'fields: one with focus' },
     { name: 'number value not in its ARIA', file: ctl, text: "aria('aria-valuenow', this.value);", with: '', suite: 'controls', check: 'number field: its value and range in its ARIA' },
     { name: 'number click selects nothing', file: ctl, text: "this.box.addEventListener('focus', () => this.box.select()); // what it holds, so typing replaces it", with: '', suite: 'controls', check: 'number field: a click selects' },
     { name: 'number arrows dead', file: ctl, text: 'if (dir) { e.preventDefault(); this.stepBy(dir); }', with: '', suite: 'controls', check: 'number field: ↑ steps' },
