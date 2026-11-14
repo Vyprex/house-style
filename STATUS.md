@@ -52,7 +52,7 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–10
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–11
 built**, each its own commit (`git log`; the lessons met, `LESSONS.md`, 2026-11-13). H3's whole
 fault run waits for its tag, on the owner's word; item 4's `--changed` ran its own 22 faults
 alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in the background,
@@ -61,8 +61,12 @@ left then run by name; 1 at once at 1.5 GB, 38 of 38). Item 10 puts an icon befo
 as every sign: Manhwara's sync mark after a banner's words moves before them when it takes the
 kit. Item 10's `--changed` (193) was stopped by Claude Code for low memory at 66; on the owner's
 word only `controls`' 34 left were run (all caught), its other `layers` and `list` faults left to
-H3's whole run, being there only for the fixture's new block. **Exact next step:** item 11, an
-action in running text (`concept.md`); then 12. The guard, this session: 0 to parts yet, 0 to tools.
+H3's whole run, being there only for the fixture's new block. Item 11's `--changed` (200) was
+stopped the same way at 47 (all caught); on the owner's word its 9 new and edited faults were run
+by name (all caught), the rest left to H3's whole run. **Exact next step:** item 12, the
+search field's focus staying the kit's grey (`concept.md`: nothing new to build; say so where
+Manhwara's accent focus is met, and see a check holds the grey); then step 5, the owner sees H3
+on `kit.html`. The guard, this session: 1 to parts (item 11), 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

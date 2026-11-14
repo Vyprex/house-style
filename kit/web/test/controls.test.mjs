@@ -283,6 +283,29 @@ ok(wordIcons[0].size === '13px' && wordIcons[0].icon === '15x15' && wordIcons[1]
     && wordIcons.every(w => w.ink && w.gap === 6 && Math.abs(w.off) < 0.5 && w.line),
     'icon in words: 15 beside 13 px, 14 beside 12, in their colour, 6 before them, on their capitals\' middle, the line no higher ' + JSON.stringify(wordIcons));
 
+// An action in running text (H3, item 11, Manhwara's Log in): the accent, 600, the sentence's size,
+// no ground, padding or corners; its words on the sentence's line, the line no higher than without
+// it; under the pointer underlined as a link is, still no ground.
+const inlineLook = `(() => { const l = document.getElementById('inline-action'), b = l.querySelector('.hk-button.inline'), s = getComputedStyle(b), t = document.documentElement;
+    const colour = v => { const probe = document.createElement('i'); probe.style.color = getComputedStyle(t).getPropertyValue(v).trim(); t.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+    const box = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
+    const words = box(l.firstChild), own = box(b.firstChild), bare = l.cloneNode(true); bare.removeAttribute('id'); bare.querySelector('button').remove(); l.after(bare);
+    const without = bare.getBoundingClientRect().height; bare.remove();
+    return { accent: s.color === colour('--accent'), weight: s.fontWeight, size: s.fontSize === getComputedStyle(l).fontSize, ground: s.backgroundColor, padding: s.padding, radius: s.borderRadius,
+        line: s.textDecorationLine, offset: Math.round(Math.abs(own.top - words.top) * 10) / 10, height: Math.round((b.getBoundingClientRect().height - parseFloat(getComputedStyle(l).lineHeight)) * 10) / 10,
+        same: l.getBoundingClientRect().height === without }; })()`;
+const inlineAt = await p.centre('#inline-action .hk-button.inline');
+await p.mouse('mouseMoved', 5, 5, 'none');
+await eased();
+const inlineCalm = await p.js(inlineLook);
+await p.mouse('mouseMoved', inlineAt.x, inlineAt.y, 'none'); await eased();
+const inlineOver = await p.js(inlineLook);
+await p.mouse('mouseMoved', 5, 5, 'none');
+ok(inlineCalm.accent && inlineCalm.weight === '600' && inlineCalm.size && inlineCalm.ground === 'rgba(0, 0, 0, 0)' && inlineCalm.padding === '0px' && inlineCalm.radius === '0px'
+    && inlineCalm.line === 'none' && inlineCalm.offset < 0.5 && Math.abs(inlineCalm.height) < 0.5 && inlineCalm.same,
+    'inline action: the accent, 600, the sentence\'s size, no ground, padding or corners, on its line, the line no higher ' + JSON.stringify(inlineCalm));
+ok(inlineOver.line === 'underline' && inlineOver.ground === 'rgba(0, 0, 0, 0)', 'inline action: under the pointer underlined, no ground ' + JSON.stringify(inlineOver));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

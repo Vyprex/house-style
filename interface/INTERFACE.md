@@ -134,7 +134,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
    are small by the bar itself) and on one line with a row's small controls. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
    words at its start, a count of what is new and an icon at its end, and along its foot a line
-   2 high as long as what is done, grey, in the accent while something is new (H3).
+   2 high as long as what is done, grey, in the accent while something is new (H3). An action
+   in running text (Manhwara's *Log in* at the foot of its Downloads) is an inline button: the
+   accent and 600, no ground or padding, the line's own height, underlined under the pointer;
+   the accent makes it read as a link, the weight says it acts here rather than going somewhere
+   (H3).
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey
