@@ -9,9 +9,11 @@ import { markWords } from '../../web/controls.js';
 
 const kinds = { page: '', box: '', cards: 'hk-card-list', covers: 'hk-cover-grid' };
 const isRows = kind => kind === 'page' || kind === 'box';
-const sortNames = { title: 'Title', chapter: 'Read', status: 'Status', updated: 'Updated' };
+const sortNames = { title: 'Title', chapter: 'Read', status: 'Status', rating: 'Rating', updated: 'Updated' };
+/** The sorts a list offers: by rating only where each item shows its rating. */
+const sortsOf = o => Object.entries(sortNames).filter(([v]) => v !== 'rating' || o.rating === 'on');
 /** Each sort's two orders, its own first, for the sort menu; Status has one, the statuses' own order. */
-const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', updated: 'Newest first|Oldest first' };
+const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', rating: 'Highest first|Lowest first', updated: 'Newest first|Oldest first' };
 /**
  * The filters that open facets: one of them, or several in columns under a grey line, or names found
  * by a field. The rare ones stand behind More where the list has it.
@@ -29,7 +31,7 @@ const freshChip = '<hk-chips class="hk-filter-width" aria-label="Show"><button d
 const filterWidth = '--hk-filter-width: 148px';
 /** How many names the Creator filter's field shows at most, most series first. */
 const namesShown = 8;
-const firstOf = v => (v === 'updated' || v === 'chapter' ? 'descending' : 'ascending');
+const firstOf = v => (v === 'updated' || v === 'chapter' || v === 'rating' ? 'descending' : 'ascending');
 const groupsOf = [['today', 'Today', s => s.hoursAgo < 24], ['yesterday', 'Yesterday', s => s.hoursAgo >= 24 && s.hoursAgo < 48], ['earlier', 'Earlier', s => s.hoursAgo >= 48]];
 
 const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${esc(label)}"><svg class="hk-icon hk-tick" data-icon="done"></svg><svg class="hk-icon hk-some" data-icon="some"></svg></button>`;
@@ -38,6 +40,14 @@ const statusWords = (s, rank = '') => `<span class="app-status hk-secondary"${ra
 const pickers = o => o.status === 'on';
 /** A series' status: its words, or with the option, its picker (in a cell of its own, which hides). */
 const statusOf = (o, s, rank = '') => (pickers(o) ? `<hk-status class="hk-fill"${rank} menu="list-status" value="${s.status}"></hk-status>` : statusWords(s, rank));
+/**
+ * Going on where the owner left off (Manhwara's continue button): how far read on its line, the accent
+ * where chapters are new, their count in a badge — not on a cover, whose corner has it already.
+ */
+const continueOf = (s, rank = '', badge = true) => `<button class="hk-button small hk-progress-button hk-fill${s.fresh ? ' new' : ''}"${rank} style="--value: ${(s.read / s.total).toFixed(3)}" aria-label="${s.fresh ? `${s.fresh} new: read` : 'Read'} chapter ${s.read + 1} of ${esc(s.title)}"><span>${s.read} / ${s.total}</span>${s.fresh && badge ? `<span class="hk-badge">+${s.fresh}</span>` : ''}<svg class="hk-icon" data-icon="next"></svg></button>`;
+/** The owner's rating of a series, 1–10 by ½; one in four not rated yet. */
+const ratingOf = s => { const n = Number(s.id.slice(1)); return n % 4 === 2 ? null : 5 + ((n * 7) % 11) / 2; };
+const ratingBox = s => { const r = ratingOf(s); return `<hk-number class="small" min="1" max="10" step="0.5"${r == null ? '' : ` value="${r}"`} placeholder="Rate" label="Rating of ${esc(s.title)}"></hk-number>`; };
 const searchField = (pill, fill = false) => `<label class="hk-search${pill ? ' hk-pill' : ''}${fill ? ' hk-fill' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 /** The sort menu's button: the order's arrow, the sort's name, ⌄. */
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button>`;
@@ -62,13 +72,14 @@ const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.
  * narrows them in the order INTERFACE.md gives.
  */
 const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', picker = 'minmax(128px, 136px)', updated = 'minmax(84px, 88px)', switched = '40px';
+const continued = 'minmax(136px, 144px)', rated = '56px';
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? (o['pick-menu'] === 'on' ? '36px ' : '20px ') : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
-    const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.bar === 'none' ? read : barCell;
-    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${pickers(o) ? picker : status} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
+    const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.continue === 'on' ? continued : o.bar === 'none' ? read : barCell;
+    const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${pickers(o) ? picker : status}${o.rating === 'on' ? ' ' + rated : ''} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
     return props.join('; ');
@@ -88,6 +99,7 @@ const opener = (o, s, cls, inner) => (o.opens === 'on' ? `<a class="${cls}" href
 const mostRead = Math.max(...library().map(s => s.read));
 function readCell(o, s) {
     const rank = hide(o, 'chapter');
+    if (o.continue === 'on') return continueOf(s, rank);
     if (o.bar === 'progress') return `<span class="hk-row-bar"${rank}><span class="hk-progress${s.status === 'paused' ? ' halted' : ''}" style="--value: ${(s.read / s.total).toFixed(3)}"><span></span></span><span class="hk-secondary hk-figures">${s.read} of ${s.total}</span></span>`;
     if (o.bar === 'share') return `<span class="hk-row-bar"${rank}><span class="hk-rank" style="--value: ${(s.read / mostRead).toFixed(3)}"></span><span class="hk-secondary hk-figures">${s.read}</span></span>`;
     return `<span class="hk-end hk-figures"${rank}>${s.read}</span>`;
@@ -130,11 +142,14 @@ function itemOf(s, o, kind, print) {
     const tick = o.picks === 'on' ? tickBox('Pick ' + s.title) : '';
     const cover = print ? `covers/${s.id}.jpg` : coverOf(s.title);
     const secondary = `<span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span>`;
+    // A card's own controls at its end, in columns of their own: continue, the status, the rating.
+    const ends = [o.continue === 'on' && ['144px', continueOf(s)], ['120px', statusOf(o, s)], o.rating === 'on' && [rated, ratingBox(s)]].filter(Boolean);
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
-        <span class="app-card-end">${statusOf(o, s)}</span></div>`;
+        <span class="app-card-end" style="grid-template-columns: ${ends.map(e => e[0]).join(' ')}">${ends.map(e => e[1]).join('')}</span></div>`;
+    // Under a cover's title, continue across the card, then the status with the rating on its line.
     if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
-        ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(o, s)}</div>`;
+        ${opener(o, s, 'hk-cover-title', esc(s.title))}${o.continue === 'on' ? continueOf(s, '', false) : ''}${o.rating === 'on' ? `<span class="app-cover-line">${statusOf(o, s)}${ratingBox(s)}</span>` : statusOf(o, s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
@@ -145,7 +160,7 @@ function itemOf(s, o, kind, print) {
     const handle = o.order === 'on' ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
     const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
-        ${readCell(o, s)}${state}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
+        ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
     return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
 }
 
@@ -167,7 +182,8 @@ function headOf(o, kind) {
         ? `<hk-sort${cls ? ` class="${cls}"` : ''}${rank} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
-    const rest = isRows(kind) ? name('chapter', o.bar === 'none' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status')) + name('updated', 'hk-end', hide(o, 'updated')) : '';
+    const rest = isRows(kind) ? name('chapter', o.bar === 'none' && o.continue !== 'on' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status'))
+        + (o.rating === 'on' ? name('rating') : '') + name('updated', 'hk-end', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
     return `<div class="hk-list-head">${pickAll}${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
 }
@@ -229,7 +245,7 @@ ${list}
     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>` : '';
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
-    ${Object.entries(sortNames).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
+    ${sortsOf(o).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
     // The pick menu: the app writes its own rules; the kit puts All, None and Invert before them.
     // An action opening a menu and one asking for a value: the statuses, and the field's template.
     const barAsks = o.picks === 'on' && o['bar-menu'] === 'on' ? `
@@ -269,7 +285,8 @@ function setup(root, o, { demo, said }) {
     const menu = root.querySelector('#list-sort');
     const key = o.picks === 'on' ? 'pick' : 'id';
     const sorts = { updated: (a, b) => a.hoursAgo - b.hoursAgo, title: (a, b) => a.title.localeCompare(b.title), chapter: (a, b) => b.read - a.read,
-        status: (a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.title.localeCompare(b.title) };
+        status: (a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) || a.title.localeCompare(b.title),
+        rating: (a, b) => (ratingOf(b) ?? 0) - (ratingOf(a) ?? 0) || a.title.localeCompare(b.title) };
     const words = () => (search()?.value ?? '').trim().toLowerCase();
     /** Whether a series passes the facets picked, one filter's taken as `instead` where it is `skip`: what picking there would leave. */
     const facetsPass = (s, skip, instead) => facetMenus.every(f => { const v = f === skip ? instead : f.menu.values; return !v.length || f.test(s, v); })
@@ -413,6 +430,15 @@ function setup(root, o, { demo, said }) {
         if (!s) return;
         series = series.map(x => (x === s ? { ...x, status: e.detail.value } : x));
         said.textContent = `The picker said change: ${s.title}, ${statusNames[e.detail.value]}`;
+    });
+    // A rating set on an item, and its continue button pressed: what the app would keep, or open.
+    root.addEventListener('change', e => {
+        const s = e.target.matches('hk-number') && seriesOf(e.target);
+        if (s) said.textContent = `The rating said change: ${s.title}, ${e.detail.value ?? 'none'}`;
+    });
+    root.addEventListener('click', e => {
+        const b = e.target instanceof Element && e.target.closest('.hk-progress-button'), s = b && seriesOf(b);
+        if (s) said.textContent = `Continue: ${s.title}, chapter ${s.read + 1}`;
     });
     root.addEventListener('confirm', e => {
         if (!e.target.matches('hk-status') || e.detail.value !== 'remove') return;

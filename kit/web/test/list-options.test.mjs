@@ -662,4 +662,38 @@ ok(heldKeyed > 0 && heldTip.on && heldTip.tip === 'A completed series has nothin
 await p.click('#stage .hk-row[data-held] .hk-switch'); await settled();
 ok(await p.js(`document.querySelector('#stage .hk-row[data-held] .hk-switch').getAttribute('aria-checked')`) === 'false', 'faint: a held-off switch: a click changes nothing');
 
+// H3, step 5: the continue button and the rating on each item, as Manhwara's library has them. In rows each
+// a column: continue in place of the figures, as wide as its cell, its figures whole; the rating 56 after
+// the status. On a card's end: continue, the status, the rating, 12 apart on one line. Under a cover's
+// title: continue across the card, without the badge its corner has; the status and the rating on one line.
+const box = `const box = el => { const r = el.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), mid: Math.round(r.top + r.height / 2) }; };`;
+await onStage('continue=on&rating=on&status=on');
+const inRows = JSON.parse(await p.js(`JSON.stringify((() => { ${box}
+    const head = n => [...document.querySelectorAll('#stage .hk-list-head > *')].find(c => c.textContent.trim() === n);
+    const rows = [...document.querySelectorAll('#stage .hk-row')], first = rows[0], go = first.querySelector('.hk-progress-button'), rate = first.querySelector('hk-number');
+    return { go: box(go), read: box(head('Read')), whole: rows.every(r => { const s = r.querySelector('.hk-progress-button > span'); return s.scrollWidth <= s.clientWidth; }),
+        rate: box(rate), rating: box(head('Rating')), afterStatus: rate.previousElementSibling?.localName }; })())`));
+ok(inRows.go.l === inRows.read.l && inRows.go.w === inRows.read.w && inRows.go.h === 32 && inRows.whole && inRows.rate.l === inRows.rating.l && inRows.rate.w === 56 && inRows.rating.w === 56 && inRows.rate.h === 32 && inRows.afterStatus === 'hk-status',
+    `continue and rating: in rows, continue as wide as the Read column, its figures whole on every row, 32 high; the rating 56 × 32 in a column of 56 after the status (${JSON.stringify(inRows)})`);
+await p.click('#stage .hk-row .hk-progress-button'); await settled();
+const went = await p.js(`document.getElementById('said').textContent`);
+await p.click('#stage .hk-row hk-number input'); await p.key('7'); await p.key('Enter'); await settled();
+const rated = await p.js(`document.getElementById('said').textContent`);
+ok(/^Continue: .+, chapter \d+$/.test(went) && /^The rating said change: .+, 7$/.test(rated), `continue and rating: each says what the owner did (${went}; ${rated})`);
+await onStage('continue=on&rating=on&status=on&kind=cards');
+const onCard = JSON.parse(await p.js(`JSON.stringify((() => { ${box}
+    const end = document.querySelector('#stage .hk-card .app-card-end'), [a, b, c] = [...end.children];
+    return { order: [...end.children].map(x => x.localName + (x.classList.contains('hk-progress-button') ? '.continue' : '')).join(), gaps: [box(b).l - box(a).r, box(c).l - box(b).r],
+        mids: new Set([a, b, c].map(x => box(x).mid)).size, h: [a, b, c].map(x => box(x).h).join(), rate: box(c).w }; })())`));
+ok(onCard.order === 'button.continue,hk-status,hk-number' && onCard.gaps.join() === '12,12' && onCard.mids === 1 && onCard.h === '32,32,32' && onCard.rate === 56,
+    `continue and rating: on a card, continue, the status and the rating 12 apart on one line, 32 high (${JSON.stringify(onCard)})`);
+await onStage('continue=on&rating=on&status=on&kind=covers');
+const onCover = JSON.parse(await p.js(`JSON.stringify((() => { ${box}
+    const card = [...document.querySelectorAll('#stage .hk-cover-card')].find(c => c.querySelector('.hk-cover > .hk-badge')), go = card.querySelector('.hk-progress-button');
+    const title = card.querySelector('.hk-cover-title'), status = card.querySelector('hk-status'), rate = card.querySelector('hk-number');
+    return { across: box(go).l === box(card).l && box(go).r === box(card).r, under: go.getBoundingClientRect().top >= title.getBoundingClientRect().bottom, badge: !!go.querySelector('.hk-badge'), isNew: go.classList.contains('new'),
+        line: box(status).mid === box(rate).mid && box(status).l === box(card).l && box(rate).r === box(card).r, below: status.getBoundingClientRect().top >= go.getBoundingClientRect().bottom, rate: box(rate).w }; })())`));
+ok(onCover.across && onCover.under && !onCover.badge && onCover.isNew && onCover.line && onCover.below && onCover.rate === 56,
+    `continue and rating: on a cover, continue across the card under its title, its line the accent but no badge; the status, the rating 56 at its end, on one line under it (${JSON.stringify(onCover)})`);
+
 await finish();

@@ -194,6 +194,14 @@ const faults = [
     { name: 'state words wrap', file: css, text: '-webkit-line-clamp: 1; overflow-wrap', with: 'overflow-wrap', suite: 'list', check: 'state line: in a narrow grid' },
     // As wide as what it holds (H3, step 5): the line does not fill the heading's line.
     { name: 'state line fills the title', file: css, text: 'display: flex; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);', with: 'display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);', suite: 'list', check: 'state line: as wide as what it holds' },
+    // The continue button and the rating on each item (H3, step 5).
+    { name: 'continue column narrow', file: recipe, text: "continued = 'minmax(136px, 144px)'", with: "continued = 'minmax(96px, 104px)'", suite: lo, check: 'continue and rating: in rows' },
+    { name: 'rating column wide', file: recipe, text: "rated = '56px'", with: "rated = '80px'", suite: lo, check: 'continue and rating: in rows' },
+    { name: 'rating before the status', file: recipe, text: "${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}", with: "${readCell(o, s)}${o.rating === 'on' ? ratingBox(s) : ''}${state}", suite: lo, check: 'continue and rating: in rows' },
+    { name: 'rating says nothing', file: recipe, text: 'if (s) said.textContent = `The rating said change:', with: 'if (false) said.textContent = `The rating said change:', suite: lo, check: 'continue and rating: each says' },
+    { name: 'card controls touching', file: 'kit/configurator/stage.html', text: '.app-card-end { display: grid; align-items: center; gap: var(--space-3); }', with: '.app-card-end { display: grid; align-items: center; }', suite: lo, check: 'continue and rating: on a card' },
+    { name: 'cover rating under the status', file: 'kit/configurator/stage.html', text: 'grid-template-columns: minmax(0, 1fr) 56px; align-items: center;', with: 'grid-template-columns: minmax(0, 1fr); align-items: center;', suite: lo, check: 'continue and rating: on a cover' },
+    { name: 'continue badge on a cover', file: recipe, text: "continueOf(s, '', false)", with: 'continueOf(s)', suite: lo, check: 'continue and rating: on a cover' },
     { name: 'state icon 20', file: css, text: '.hk-state > .hk-icon { flex: none; width: 18px; height: 18px; }', with: '', suite: 'list', check: 'state line: paused' },
     { name: 'state buttons full size', file: css, text: ':is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) { gap', with: ':is(.hk-button.small, hk-selection-bar .hk-button) { gap', suite: 'list', check: 'state line: 12 after the heading' },
     { name: 'state buttons 13 px', file: css, text: '.hk-state > .hk-button { font-size: var(--type-body); }', with: '', suite: 'list', check: 'state line: 12 after the heading' },
