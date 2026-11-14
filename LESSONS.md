@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-14 — New checks in a long suite go in a block of their own, and the editor tools
+  edit.** Item 8's checks, added at the top level of `list.test.mjs` (900 lines), clashed twice
+  with names declared hundreds of lines above (`muted`, `paused`); wrapped in `{ … }` they share
+  the suite's helpers and declare what they like. The same session edited `options.js` from an
+  inline Python script, against the rule (*How the work is done here*): one escape was lost and
+  the file stopped parsing, caught only by importing it. And a line of nowrap words in a grid
+  widened its column past its card: a text cut short takes `width: 0` with its `flex: 1`, or
+  its min-content length still counts.
+
 - **2026-11-13 — A check reached only through an earlier one is joined to it, or it is never seen
   to fail.** The status picker's keys were three checks in a row (Enter opens on the current
   status, ↓ and Enter pick, Esc changes nothing): every fault that broke the second or third broke
