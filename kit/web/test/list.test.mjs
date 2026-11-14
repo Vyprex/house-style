@@ -739,8 +739,8 @@ const coverLook2 = () => p.js(`(() => { const grid = document.getElementById('li
 const cv = await coverLook2();
 ok(cv.cols === cv.fits && cv.narrowest >= 176 && cv.down === 26 && cv.across === 20,
     `covers: as many a line as fit at 176 px or more, 26 apart down, 20 across (${JSON.stringify(cv)})`);
-ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35) 0px 6px 18px 0px' && cv.toTitle === 8 && cv.title.startsWith('600/18.2px/2/') && Math.abs(parseFloat(cv.title.split('/')[3]) - 36.4) < 0.1,
-    `covers: each 5 : 7 with 12 px corners and a shadow; the title 8 under it, weight 600, the room of two lines kept (${JSON.stringify(cv)})`);
+ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35) 0px 6px 18px 0px' && cv.toTitle === 8 && cv.title.startsWith('600/18.2px/2/') && Math.abs(parseFloat(cv.title.split('/')[3]) - 18.2) < 0.1,
+    `covers: each 5 : 7 with 12 px corners and a shadow; the title 8 under it, weight 600, up to two lines, as tall as its one (${JSON.stringify(cv)})`);
 const onAccent = await colourOf('var(--on-accent)');
 ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
     `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
@@ -915,6 +915,16 @@ await p.click('#state-pause'); await settled();
 const stop = await stateOf('#state-stop .hk-state');
 ok(stop.h === 40 && Math.abs(stop.headingOnMiddle) < 0.5 && stop.centred === 0 && stop.ground === warnTint && stop.words[1] === ink && stop.icon?.join() === `18,18,${warn},12` && stop.buttons.length === 2 && stop.buttons.every(b => b[0] === 32 && b[1] === '14px'),
     `state line .warn: the heading on its middle, as beside a box; the amber's tint under it (${warnTint}), the words in ink, the icon amber, its buttons small (${JSON.stringify(stop)})`);
+// Its buttons stand from the amber as a button stands from the page: lighter or darker the same way,
+// at least as far (the grey alone stood darker than the line, at 1.04:1).
+const standing = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const lum = css => { c.clearRect(0, 0, 1, 1); c.fillStyle = css; c.fillRect(0, 0, 1, 1); const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(f); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ground = e => { for (let x = e.parentElement; x; x = x.parentElement) { const bg = getComputedStyle(x).backgroundColor; if (bg !== 'rgba(0, 0, 0, 0)') return bg; } return getComputedStyle(document.body).backgroundColor; };
+    const from = b => { const [a, g] = [lum(getComputedStyle(b).backgroundColor), lum(ground(b))]; return Math.round((a + 0.05) / (g + 0.05) * 100) / 100; };
+    return { page: from(document.querySelector('#state-run .hk-state > .hk-button')), amber: [...document.querySelectorAll('#state-stop .hk-state > .hk-button')].map(from) }; })())`));
+ok(standing.page > 1 && standing.amber.every(r => r >= standing.page - 0.02),
+    `state line .warn: its buttons stand from the amber as a button from the page, the same way and as far (${JSON.stringify(standing)})`);
 // Narrowed in a grid, the words are cut short: their length never widens the column the line stands in.
 await p.js(`document.getElementById('states').style.maxWidth = '420px'`); await settled();
 const narrow = await p.js(`(() => { const c = document.getElementById('states').getBoundingClientRect(), s = document.querySelector('#state-stop .hk-state'), w = s.querySelector('.hk-state-text');

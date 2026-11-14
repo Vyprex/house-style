@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-14 — What the rules measure is all they hold; the owner's eye found two things
+  nothing measured.** A grey button on the amber state line passed every check while standing
+  darker than the line at 1.04:1: contrast is enforced for text and outlines, not for a filled
+  control's ground against the ground under it. Now checked for the state line (the same way and
+  as far as a button from the page); other tinted grounds are not yet. The list's Status and
+  Updated columns were 35 and 14 wider than anything they hold, from widths picked before the
+  rows were written. Narrowing them moved every narrowing stage, and seven checks over fixed
+  window widths failed: they had reached the *gap* stage by luck, and now rest on widths found by
+  measuring (`faults.mjs` names the two widths as faults). A third session in a row edited test
+  files from inline `sed` and Python before turning to the editor tools: the rule holds only when
+  the first edit of a session is made with them.
+
 - **2026-11-14 — A rule written in a comment and a lesson is still undone by the next change; the
   check that guards it is what holds.** Change (b) (the state line as wide as what it holds)
   took `width: 0` off the state line's words, though the comment above them said why it was

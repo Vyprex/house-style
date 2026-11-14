@@ -327,9 +327,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
-  behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge on a cover's top corner; a sign on its bottom one, 26 round on black at 60 %, a white icon, its words a tooltip: Manhwara's change waiting to sync, H3); several kinds with a view
+  behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge on a cover's top corner; a sign on its bottom one, 26 round on black at 60 %, a white icon, its words a tooltip: Manhwara's change waiting to sync, H3; the title as tall as its lines, two at most, what follows it at the card's foot, level across a line of covers); several kinds with a view
   switch of icons at the end of the heading's line, its head row the same over each,
-  a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading (the state of the work the list holds, as wide as what it holds, 40 high whatever it says, grey words, its buttons small 12 after them; a stop the owner did not ask for on the amber's tint: Manhwara's Downloads, H3); the heading and its
+  a sort menu in place of the column names where none stand. *Its top:* the count or none; a state line beside the heading (the state of the work the list holds, as wide as what it holds, 40 high whatever it says, grey words, its buttons small 12 after them; a stop the owner did not ask for on the amber's tint, its buttons the same tint over their own ground, so they stand from it as from the page: Manhwara's Downloads, H3); the heading and its
   filters on one line. *Its
   head row:* names that sort; the search field in it beside the first name; a toolbar in place
   of names; none, in a list of groups (each group's heading line its pick-all, as Manhwara's

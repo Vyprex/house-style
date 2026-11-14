@@ -71,7 +71,7 @@ const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.
  * The title var(--hk-title), each other minmax(its floor, its width): the kit's columns script
  * narrows them in the order INTERFACE.md gives.
  */
-const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(100px, 120px)', picker = 'minmax(128px, 136px)', updated = 'minmax(84px, 88px)', switched = '40px';
+const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(88px, 88px)', picker = 'minmax(128px, 136px)', updated = 'minmax(76px, 76px)', switched = '40px';
 const continued = 'minmax(136px, 144px)', rated = '56px';
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';

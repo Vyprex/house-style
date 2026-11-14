@@ -40,9 +40,7 @@ the credits' column and the links in ink stay Manhwara's until a second project 
 the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
 **Light themes are closed for now, on the owner's word** (2026-11-09): no more time unless one ships.
-
 **The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
-
 **The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
 --changed`; a whole fault run detached, waited on by no one, at an `H<n>` tag and when
@@ -58,16 +56,18 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 The whole fault run waits for H3's tag (the owner's word); items 10–12's and the stage's
 `--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
-**Step 5, seen (2026-11-14):** 1, 3–5, 7, 9–12 good; the stage no taller than the window
-(ffc0cb5). **Back to step 4, agreed (*"sounds good"*): all four built and pushed:** (d) *A
-message* (cb2ecaa); (a) focus put back always quiet (152b207); (b) the state line as wide as
-what it holds, its words one clamped line that may wrap, so a grid is never widened (0537f1e;
-`LESSONS.md`); (c) list options *Continue button on each item* and *Rating on each item*
-(2dfe9a8). The five suites pass; their 18 new faults caught by name; all 463 plant.
-**Exact next step:** the owner sees (a)–(c) on `kit.html`'s list page (those two options; *Status
-line by the heading*, its amber one narrowed); on their word, H3 tagged and its whole fault run
-started detached (it stands in for the `--changed` runs skipped for low memory). The guard: 5 to
-parts, 0 to tools.
+**Step 5 (2026-11-14):** 1, 3–5, 7, 9–12 good; (a)–(d) built for 2, 6, 8 and the rating
+(152b207 0537f1e 2dfe9a8 cb2ecaa), (a) and (d) seen good; (b) and (c) seen, giving (e)–(g),
+built (*"go with that plan"*, commit *H3 (e)-(g)*): the amber line's buttons, Status 88 and
+Updated 76, a cover's foot. **`button title centred` is now missed**: with no two-line room a
+button title is as tall as its words, so `button.hk-cover-title { display: grid; align-content:
+start; }` may be dead, or still matter sideways (a button centres its words across too).
+**Exact next step:** measure a short button title's words with and without that rule. If
+nothing moves, the rule, its fault and the check's words go (and `LESSONS.md` 2026-11-08 says
+why it went); if they move across, the check measures across. Then the owner sees (e)–(g) on
+`kit.html` (Status line *Amber, stopped*; rows with Continue and Rating, the status picker off;
+Cover grid); on their word, H3 tagged and its whole fault run started detached (it stands in for the
+`--changed` runs skipped for low memory). The guard: 5 to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

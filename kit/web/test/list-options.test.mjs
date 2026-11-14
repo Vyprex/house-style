@@ -26,10 +26,10 @@ for (const [query, top] of [['head-top=on', 56], ['', 0]]) {
 // title, the columns to their floors, the gap to 12, the title to its floor (200, or its longest
 // title), then the next column hides, in the order picked, and the order starts again on the
 // columns left; the title below its floor only with every other column hidden. What should be is
-// worked out from the floors (order.mjs: the tick box 20, Read 44 to 64, Status 100 to 120,
-// Updated 84 to 88; the tick box's lead to the title, its cell's margin with the gap), the titles
+// worked out from the floors (order.mjs: the tick box 20, Read 44 to 64, Status 88, Updated 76,
+// as wide as what they hold; the tick box's lead to the title, its cell's margin with the gap), the titles
 // measured there apart from columns.js, rounded up there; at widths reaching each stage.
-const floors = { chapter: 44, status: 100, updated: 84 }, widthsOf = { chapter: 64, status: 120, updated: 88 };
+const floors = { chapter: 44, status: 88, updated: 76 }, widthsOf = { chapter: 64, status: 88, updated: 76 };
 const ordersOf = { updated: ['updated', 'status', 'chapter'], status: ['status', 'updated', 'chapter'] };
 const stagesSeen = new Set();
 /** The stage's list as laid out, and what the order says it should be: { good, want, kept, d }. */
@@ -57,8 +57,9 @@ for (const [look, most] of [['', 12], ['gap=24&picture=cover', 24]]) for (const 
 }
 // Each stage reached, and after a hide the gap and the title back first (12 apart, the titles
 // shorter than 200, there is no stage of the title's own). The sample's titles are short, so none
-// is cut at the written gap with room above the floor: that stage, *title*, is the next check's.
-const everyStage = ['widths', 'gap', 'floor', 'squeezed', 'widths after a hide'];
+// is cut at the written gap with room above the floor: that stage, *title*, is the next check's, and
+// so is *gap* since Status and Updated are as wide as what they hold (no width reaches it by luck).
+const everyStage = ['widths', 'floor', 'squeezed', 'widths after a hide'];
 ok(everyStage.every(st => [...stagesSeen].some(seen => seen.slice(3).startsWith(st))) && stagesSeen.has('24 widths after a hide'), `narrowing: the widths reach every stage of the order (${[...stagesSeen].join('; ')})`);
 // A title no gap brings whole (the longest in Manhwara's queue) keeps the written gap: narrowing
 // would only cost the columns their air. A shorter title cut at 24 that a narrower gap brings whole
@@ -70,8 +71,8 @@ await retitle(0, 'The Sword Saint Who Read Every Manual Twice Before Breakfast a
 const cutOnly = await judged('updated', 24);
 await retitle(1, 'The Quiet Archivist of the Northern Tower');
 const middle = await judged('updated', 24), w2 = [...middle.d.words].sort((a, b) => b - a)[1];
-// The room where that title is whole at a gap of 18: floors 248, four gaps, its margin lead − gap.
-await resize(Math.round(248 + w2 + middle.d.lead + 3 * 18 + 900 - middle.d.room)); await settled();
+// The room where that title is whole at a gap of 18: floors 228, four gaps, its margin lead − gap.
+await resize(Math.round(228 + w2 + middle.d.lead + 3 * 18 + 900 - middle.d.room)); await settled();
 const brought = await judged('updated', 24);
 ok(cutOnly.good && cutOnly.want.stage === 'title' && cutOnly.d.gap === 24,
     `narrowing: a title no gap brings whole keeps the written 24 (${JSON.stringify({ stage: cutOnly.want.stage, gap: cutOnly.d.gap, tracks: cutOnly.d.tracks, good: cutOnly.good })})`);
@@ -92,14 +93,14 @@ const late = JSON.parse(await p.js(`(async () => { const frames = () => new Prom
     const d = { room: r.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), words: ${wordsJs}(l, 1), lead: parseFloat(getComputedStyle(r.children[1]).marginLeft) + parseFloat(s.columnGap),
         before, after: l.dataset.hkHiding ?? null, over: r.scrollWidth > r.clientWidth, tracks: s.gridTemplateColumns.split(' ').length };
     l.remove(); return JSON.stringify(d); })()`));
-const lateWant = expectedFit({ room: late.room, columns: [{ floor: 20 }, { floor: 44, rank: 3 }, { floor: 100, rank: 2 }, { floor: 84, rank: 1 }], words: late.words, lead: late.lead });
+const lateWant = expectedFit({ room: late.room, columns: [{ floor: 20 }, { floor: 44, rank: 3 }, { floor: 88, rank: 2 }, { floor: 76, rank: 1 }], words: late.words, lead: late.lead });
 ok(lateWant.hidden > 0 && late.before === null && late.after === ['1', '2', '3'].slice(0, lateWant.hidden).join(' ') && !late.over && late.tracks === 5 - lateWant.hidden,
     `hide: a list whose rows come after it is measured is fitted, its titles measured, when they come (${JSON.stringify({ late, lateWant })})`);
 // Fonts loaded: the titles measured again in the font they are drawn in, longer than the floor and
 // cut as they are measured, so their whole words count. Here the titles grow by a style alone,
 // which no resize or row written tells; then the fonts say they are done, and the list stands as
 // the order says.
-await onStage('gap=24&picture=cover', 700);
+await onStage('gap=24&picture=cover', 656);
 const fitNow = `JSON.stringify((() => { const l = document.getElementById('list'), s = getComputedStyle(l.querySelector('.hk-row')); return { gap: s.columnGap, tracks: s.gridTemplateColumns, hiding: l.dataset.hkHiding ?? '' }; })())`;
 const fontBefore = await p.js(fitNow);
 await p.js(`(async () => { const st = document.createElement('style'); st.textContent = '.hk-row-text > :first-child { font-size: 22px }'; document.head.append(st);
@@ -110,7 +111,7 @@ const fontDone = await p.js(fitNow), fontFit = [await judged('updated', 24)];
 // Wider again, with no rows written: what was measured holds.
 for (const width of [800, 900, 1000]) { await resize(width); await settled(); fontFit.push(await judged('updated', 24)); }
 ok(fontStyled === fontBefore && fontDone !== fontStyled && fontFit.every(f => f.good) && Math.max(...fontFit[0].d.words) > 200,
-    `fonts loaded: the titles measured again, the columns fitted to them, at 700 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
+    `fonts loaded: the titles measured again, the columns fitted to them, at 656 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
 // A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
 // the title in the accent under it; a click opens, the tick box still only picks; on a cover the
 // picture keeps its ground and the title its weight.
@@ -134,8 +135,8 @@ const coverOpens = JSON.parse(await p.js(`JSON.stringify((() => { const pic = do
     probe.style.background = 'var(--surface-high)'; document.body.append(probe); const ground = getComputedStyle(probe).backgroundColor; probe.remove();
     return { ground: getComputedStyle(pic).backgroundColor === ground, picCursor: getComputedStyle(pic).cursor, weight: getComputedStyle(t).fontWeight, line: getComputedStyle(t).lineHeight,
         clamp: getComputedStyle(t).webkitLineClamp, room: t.getBoundingClientRect().height, wide: t.getBoundingClientRect().width < t.closest('.hk-cover-card').getBoundingClientRect().width - 1 || t.scrollWidth >= t.clientWidth }; })())`));
-ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 36.4) < 0.2,
-    `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, two lines' room (${JSON.stringify(coverOpens)})`);
+ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 18.2) < 0.2,
+    `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, as tall as its one line (${JSON.stringify(coverOpens)})`);
 // The pointer on what stands over the picture (a tick box here; Manhwara's status picker): the cover
 // is still under it, so its title is in the accent and its picture a little larger.
 const overAt = await p.centre('#stage .hk-cover-card .hk-check');
@@ -147,15 +148,15 @@ await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
 ok(/hk-check/.test(overCover.on) && overCover.accent && overCover.scale > 1.02,
     `opens on covers: the pointer on a tick box over the picture, the title still in the accent and the picture larger (${JSON.stringify(overCover)})`);
 // A title that is a button (no address, as in Manhwara), its words in a span: a one-line title
-// starts where a link's does, at the top of its two lines' room, and a long one is still clamped.
+// starts where a link's does, as tall as its one line, and a long one is still clamped at two.
 const buttonTitles = JSON.parse(await p.js(`JSON.stringify((() => { const at = t => { const r = document.createRange(); r.selectNodeContents(document.createTreeWalker(t, NodeFilter.SHOW_TEXT).nextNode()); return r.getClientRects()[0].top - t.getBoundingClientRect().top; };
     const [one, two] = document.querySelectorAll('#stage a.hk-cover-title'); one.textContent = 'Solo'; const link = at(one);
     const button = (a, words) => { const b = document.createElement('button'); b.type = 'button'; b.className = a.className; b.innerHTML = '<span>' + words + '</span>'; a.replaceWith(b); return b; };
     const short = button(one, 'Solo'), long = button(two, 'A title long enough to take far more than the two lines a cover keeps for it, every time');
     const words = long.firstElementChild;
     return { link, short: at(short), room: [short.getBoundingClientRect().height, long.getBoundingClientRect().height], lines: words.getBoundingClientRect().height, clipped: words.scrollHeight > words.clientHeight + 1 }; })())`));
-ok(Math.abs(buttonTitles.short - buttonTitles.link) < 0.5 && buttonTitles.room.every(h => Math.abs(h - 36.4) < 0.2) && buttonTitles.lines < 37 && buttonTitles.clipped,
-    `opens on covers: a button title, its words in a span, starts where a link's does and keeps two lines' room, a long one clamped (${JSON.stringify(buttonTitles)})`);
+ok(Math.abs(buttonTitles.short - buttonTitles.link) < 0.5 && Math.abs(buttonTitles.room[0] - 18.2) < 0.2 && Math.abs(buttonTitles.room[1] - 36.4) < 0.2 && buttonTitles.lines < 37 && buttonTitles.clipped,
+    `opens on covers: a button title, its words in a span, starts where a link's does, as tall as its one line, a long one clamped at two (${JSON.stringify(buttonTitles)})`);
 // On a picked cover the tick box and the badge share a middle.
 await onStage('kind=covers');
 await p.js(`document.getElementById('list').value = ['s1']`); await settled();
@@ -227,7 +228,7 @@ const openAudit = await p.js(alignAudit);
 // With the gap narrowed, the cover and title keep the written 24 after the toggle's column, in the
 // rows and the head row (sub-rows are built only without picking); the box still starts where the
 // title does.
-await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 600);
+await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 580);
 const after = JSON.parse(await p.js(`JSON.stringify((() => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), row = g.querySelector('.hk-row'), head = document.querySelector('#stage .hk-list-head'), left = e => e.getBoundingClientRect().left;
     const afterColumn = r => left(r.children[1]) - (left(r) + parseFloat(getComputedStyle(r).paddingLeft) + 32);
     return { gap: parseFloat(getComputedStyle(row).columnGap), row: afterColumn(row), head: afterColumn(head) }; })())`));
@@ -312,7 +313,7 @@ const pageOn =await p.js(`JSON.stringify({ top: area.scrollTop, page: scrollY })
 ok(JSON.parse(boxEnd).top === JSON.parse(boxEnd).end && JSON.parse(pageOn).top === JSON.parse(boxEnd).top && JSON.parse(pageOn).page > JSON.parse(boxEnd).page,
     `sub-rows: from the box's end the wheel goes on to the page (${boxEnd} → ${pageOn})`);
 // What the outer list sets for itself stops at the box: the columns it shows and its head row's place.
-await onStage('sub-rows=on&picks=off&head-top=on', 500);
+await onStage('sub-rows=on&picks=off&head-top=on', 460);
 await p.click('#stage .hk-row-toggle'); await settled();
 const reset = JSON.parse(await p.js(`JSON.stringify((() => { const outer = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) > .hk-row'), inner = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) .hk-sub-rows .hk-row'), s = e => getComputedStyle(e);
     return { outer: s(outer).gridTemplateColumns.split(' ').length, inner: s(inner).gridTemplateColumns.split(' ').length, margins: parseFloat(s(outer).scrollMarginTop) - parseFloat(s(inner).scrollMarginTop) }; })())`));
@@ -320,7 +321,7 @@ ok(reset.outer === 4 && reset.inner === 3, `sub-rows: the outer list's columns s
 ok(reset.margins === 56, `sub-rows: the outer list's head row's place stops at the box (${JSON.stringify(reset)})`);
 // The sub-rows' own list keeps the gap it writes, whatever gap the outer list has narrowed to (the
 // rebuild wrote 24 and 30 there, and it stayed the outer's 12).
-await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 600);
+await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 580);
 await p.click('#stage .hk-row-toggle'); await settled();
 const ownGap = JSON.parse(await p.js(`(async () => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), inner = g.querySelector('.hk-sub-rows .hk-list');
     inner.style.setProperty('--hk-column-gap', '30px'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -695,5 +696,15 @@ const onCover = JSON.parse(await p.js(`JSON.stringify((() => { ${box}
         line: box(status).mid === box(rate).mid && box(status).l === box(card).l && box(rate).r === box(card).r, below: status.getBoundingClientRect().top >= go.getBoundingClientRect().bottom, rate: box(rate).w }; })())`));
 ok(onCover.across && onCover.under && !onCover.badge && onCover.isNew && onCover.line && onCover.below && onCover.rate === 56,
     `continue and rating: on a cover, continue across the card under its title, its line the accent but no badge; the status, the rating 56 at its end, on one line under it (${JSON.stringify(onCover)})`);
+// What follows a cover's title stands at the card's foot: 8 under a title of one line where none on its
+// line takes two; where one does, its own 8 under it and the line's others level with it.
+const footOf = () => p.js(`(() => { const cards = [...document.querySelectorAll('#stage .hk-cover-card')], top = cards[0].getBoundingClientRect().top;
+    return cards.filter(c => c.getBoundingClientRect().top === top).map(c => { const t = c.querySelector('.hk-cover-title').getBoundingClientRect(), go = c.querySelector('.hk-progress-button').getBoundingClientRect();
+        return [Math.round(go.top - t.bottom), Math.round(go.top)]; }); })()`);
+const footOne = await footOf();
+await p.js(`document.querySelectorAll('#stage .hk-cover-card .hk-cover-title')[1].textContent = 'A title long enough to take the two lines a cover gives it'`); await settled();
+const footTwo = await footOf();
+ok(footOne.length > 2 && footOne.every(([gap]) => gap === 8) && footTwo[1][0] === 8 && footTwo.every(([, top]) => top === footTwo[1][1]) && footTwo[0][0] > 20,
+    `covers: what follows the title at the card's foot, 8 under it with no title of two lines beside it; with one, level across the line (${JSON.stringify({ footOne, footTwo })})`);
 
 await finish();
