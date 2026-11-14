@@ -12,7 +12,7 @@ twice in two ways:
 
 1. *The look* — colours and the themes, type, spacing, radii, motion.
 2. *The parts* — every control, the list row, the search field, the selection bar, tabs, the
-   message with Undo, the empty state.
+   message, the empty state.
 3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
    (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
    itself.
