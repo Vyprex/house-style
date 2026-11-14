@@ -817,6 +817,7 @@ const askedHeights = await p.js(`[...document.querySelectorAll('#bar-foot .hk-ba
 ok(askedHeights === '32,32 in 50', `ask: Cancel and the action again small as the bar's own, the bar still 50 high (${askedHeights})`);
 await p.key('Escape'); await settled();
 ok(!await asking() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'delete', 'ask: Esc leaves the question, the picks kept, focus back on Delete');
+ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'ask: focus put back on Delete without the ring');
 await p.click('#bar-foot [value="delete"]'); await settled();
 await p.click('#bar-foot [data-hk-cancel]'); await settled();
 ok(!await asking() && (await picked()).length === 2 && (await shownKeys()).length === 24, 'ask: Cancel leaves it unanswered');
@@ -830,6 +831,12 @@ const afterAnswer = { rows: (await shownKeys()).length, picked: (await picked())
     focus: await p.js(`document.activeElement?.matches('#lib .hk-check') || document.activeElement?.outerHTML.slice(0, 50)`) };
 ok(afterAnswer.rows === 22 && afterAnswer.picked === 0 && !afterAnswer.bar && afterAnswer.said === 'Deleted: 2 series (said confirm: "delete")' && afterAnswer.focus === true,
     `ask: its answer acts — the rows gone, the picks with them, focus kept on the list's tick boxes (${JSON.stringify(afterAnswer)})`);
+// Esc with focus in the bar: the bar goes, focus back on the list without the ring.
+await tick(1); await settled();
+await p.js(`document.querySelector('#bar-foot [data-act="Marked read"]').focus()`);
+await p.key('Escape'); await settled();
+const barGone = await p.js(`JSON.stringify({ box: document.activeElement?.matches('#lib .hk-check') ?? false, ring: getComputedStyle(document.activeElement).outlineStyle })`);
+ok(barGone === '{"box":true,"ring":"none"}' && (await picked()).length === 0, `keys: Esc in the bar picks none, focus put back on the list's tick boxes without the ring (${barGone})`);
 
 // A bar action opening a menu (H3, item 2): the kit's menu, above the bar, its ⌄ turned up.
 await tick(1); await tick(2); await settled();
@@ -862,6 +869,7 @@ ok((await rating())?.greyed === false, 'bar field: Rate no longer greyed once so
 await p.key('ArrowUp'); await p.key('Enter'); await settled();
 ok(await said() === 'Rated 8.5: 2 series' && !await rating() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',
     `bar field: Enter says confirm from Rate with the answer, the bar back, the picks kept, focus on Rate (${await said()})`);
+ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'bar field: focus put back on Rate without the ring');
 await p.click('#bar-foot [value="rate"]'); await settled();
 await p.key('7'); await p.key('Escape'); await settled();
 ok(!await rating() && await said() === 'Rated 8.5: 2 series' && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',

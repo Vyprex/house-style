@@ -35,10 +35,11 @@ export const isOpen = el => stack.some(l => l.el === el);
 /** Whether the layer `el` was opened with the pointer rather than a key. */
 export const openedByPointer = el => stack.find(l => l.el === el)?.byPointer ?? false;
 
-// --- Focus without its ring, after the pointer -------------------------------------------------
-// A layer opened with the pointer gives focus back to its opener without the keyboard's ring:
-// the browser would draw it, since the Esc that closed it was a key. The first key pressed on it
-// (Tab, an arrow) brings the ring back. Opened by a key, the ring shows throughout.
+// --- Focus without its ring --------------------------------------------------------------------
+// Focus put back (a layer closed, a question in the selection bar left or answered, the bar gone)
+// is quiet: no keyboard ring, though the browser would draw one after the Esc or Enter that put it
+// there, opened by the pointer or by a key alike. The first key pressed on it (Tab, an arrow)
+// brings the ring back. A layer opened with the pointer also takes focus quietly into itself.
 let lastInput = 'key';
 addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
 addEventListener('keydown', e => { if (e.key !== 'Escape') lastInput = 'key'; }, true);
@@ -117,9 +118,7 @@ export function close(el, reason = 'done', { fromHistory = false } = {}) {
         if (!fromHistory) popEntry();
         const focusIn = document.activeElement;
         // A closed <dialog> has given focus back to its opener itself, with the ring after an Esc.
-        if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) {
-            if (layer.byPointer) quietFocus(layer.opener); else layer.opener.focus({ preventScroll: true });
-        }
+        if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) quietFocus(layer.opener);
         layer.onClose?.(reason);
     }
 }

@@ -81,7 +81,7 @@ ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: a k
 await p.key('Enter'); await settled();
 ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [data-value="title"]') === 'none' && await p.js(`document.querySelector('#m-sort [data-value="title"]').matches(':focus-visible')`), 'menu: opened by a key, the current value has the focus');
 await p.key('Escape'); await settled();
-ok(await focused() === 'm-sort' && await ring(sortButton) !== 'none', 'menu: closed after a key, the button keeps the ring');
+ok(await focused() === 'm-sort' && await ring(sortButton) === 'none', 'menu: closed after a key, the button gets focus back without the ring too');
 
 // A press outside closes it and presses nothing beneath: the row's ⋮ beside it, which would open its
 // own menu. Pressed where it stands, in the window, the menu still open: a target scrolled to would
@@ -441,6 +441,10 @@ await p.click('[data-dialog="d-rename"]'); await settled();
 ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'field: in a dialog too');
 await p.key('Escape'); await settled();
 ok(await focused() === 'd-rename' && await ring('[data-dialog="d-rename"]') === 'none', 'dialog: opened by the pointer, its button gets focus back without the ring');
+await p.key('Enter'); await settled();
+ok(await p.js(`document.getElementById('d-rename').open`), 'dialog: Enter on its button opens it');
+await p.key('Escape'); await settled();
+ok(await focused() === 'd-rename' && await ring('[data-dialog="d-rename"]') === 'none', 'dialog: opened by a key, its button gets focus back without the ring too');
 
 // --- Where there is room --------------------------------------------------------------------------
 await p.js(`(() => { const b = document.createElement('button'); b.id = 'corner'; b.className = 'hk-button'; b.dataset.menu = 'm-row'; b.textContent = 'Corner';

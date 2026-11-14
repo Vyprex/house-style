@@ -470,7 +470,9 @@ screen, the page of figures, Settings.
   are not used for the main sections. The window keeps its size and place between starts.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
-  the focus is always visible.
+  the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
+  question in the selection bar closed, by Esc, Enter or the pointer alike) is quiet: no ring
+  until the next key, which brings it.
 - **Everything that leads somewhere is a real link**, so a middle-click opens it in a new tab
   (in a browser-drawn interface).
 - **Picking several:** a tick box on each row, shown on hover or once one is ticked; Shift-click

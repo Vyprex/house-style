@@ -98,10 +98,10 @@ class HkPicks extends HTMLElement {
         const focusIn = document.activeElement;
         if (!focusIn || focusIn === document.body || !focusIn.checkVisibility?.()) this.keepFocus();
     }
-    /** Focus back on the list, the bar that had it gone: the last row ticked, else the head's box. */
+    /** Focus back on the list, the bar that had it gone: the last row ticked, else the head's box; quiet. */
     keepFocus() {
         const box = this.boxOf(this.rows().find(r => r.dataset.pick === this.anchor)) ?? this.querySelector('[data-pick-all]');
-        if (box) { if (this.byPointer) quietFocus(box); else box.focus({ preventScroll: true }); }
+        if (box) quietFocus(box);
     }
 
     set(keys) {
@@ -147,7 +147,6 @@ class HkPicks extends HTMLElement {
     clicked(e) {
         const box = e.target instanceof Element && e.target.closest('.hk-check');
         if (!box || !this.contains(box) || box.getAttribute('aria-disabled') === 'true') return;
-        this.byPointer = e.detail > 0;
         if (box.hasAttribute('data-pick-all')) {
             const these = this.keysIn(this.scopeOf(box));
             const all = these.every(k => this.picked.has(k));
@@ -285,8 +284,8 @@ document.addEventListener('keydown', e => {
 addEventListener('keydown', e => {
     const list = mainList();
     if (!list || typing(e.target) || topLayer() || e.defaultPrevented) return;
-    if (e.key === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.byPointer = false; list.pickAll(); }
-    else if (e.key === 'Escape' && list.value.length) { e.preventDefault(); list.byPointer = false; list.pickNone(); }
+    if (e.key === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.pickAll(); }
+    else if (e.key === 'Escape' && list.value.length) { e.preventDefault(); list.pickNone(); }
 });
 
 // --- The pick menu: a ⌄ beside the head row's tick box (button.hk-pick-menu, data-menu naming an
@@ -311,7 +310,6 @@ function needWays(menu) {
         menu.addEventListener('click', e => {
             const item = e.target instanceof Element && e.target.closest('button[data-picks], button[data-rule]');
             if (!item || !pickingIn) return;
-            pickingIn.byPointer = e.detail > 0;
             if (item.dataset.picks) ways.find(w => w.id === item.dataset.picks).act(pickingIn);
             else pickingIn.set(pickingIn.keysOf(item.dataset.rule));
         });
@@ -371,11 +369,10 @@ class HkSelectionBar extends HTMLElement {
                 const list = this.list();
                 const b = e.target instanceof Element && e.target.closest('button');
                 if (!list || !b || b.getAttribute('aria-disabled') === 'true') return;
-                list.byPointer = e.detail > 0;
                 if (b.hasAttribute('data-pick-none')) list.pickNone();
                 else if (b.hasAttribute('data-ask')) this.ask(b, e.detail > 0);
-                else if (b.hasAttribute('data-hk-answer')) this.answer(e.detail > 0);
-                else if (b.hasAttribute('data-hk-cancel')) this.stopAsking(true, e.detail > 0);
+                else if (b.hasAttribute('data-hk-answer')) this.answer();
+                else if (b.hasAttribute('data-hk-cancel')) this.stopAsking(true);
             });
         }
         this.sync();
@@ -410,7 +407,7 @@ class HkSelectionBar extends HTMLElement {
                 // Enter on nothing, or on what is no number: still asking, back in the field once it
                 // has left itself (it leaves after saying confirm).
                 if (e.detail.value == null) queueMicrotask(() => { grey(); field.querySelector('input')?.focus(); });
-                else this.answer(false);
+                else this.answer();
             });
             field.addEventListener('leave', e => { e.stopPropagation(); this.stopAsking(true); });
             grey();
@@ -421,22 +418,25 @@ class HkSelectionBar extends HTMLElement {
         if (field) field.querySelector('input')?.focus();
         else if (byPointer) quietFocus(cancel); else cancel.focus();
     }
-    /** Leaves the question unanswered; focus back on the action that asked, if the bar is still there. */
-    stopAsking(focusBack, byPointer = false) {
+    /**
+     * Leaves the question unanswered; focus back on the action that asked, if the bar is still there:
+     * quiet, as focus put back always is, its ring at the next key.
+     */
+    stopAsking(focusBack) {
         if (!this.asking) return;
         const { button } = this.asking;
         this.asking = null;
         this.querySelector(':scope > .hk-bar-question')?.remove();
         this.removeAttribute('data-asking');
         this.style.minWidth = '';
-        if (focusBack && button.isConnected && !this.hidden) { if (byPointer) quietFocus(button); else button.focus(); }
+        if (focusBack && button.isConnected && !this.hidden) quietFocus(button);
     }
-    answer(byPointer) {
+    answer() {
         const { button, field } = this.asking ?? {};
         if (!button) return;
         const answer = field?.value ?? null;
         if (field && answer === null) return;
-        this.stopAsking(true, byPointer);
+        this.stopAsking(true);
         if (field) button.dispatchEvent(new CustomEvent('confirm', { bubbles: true, detail: { value: button.value, answer } }));
         else say(button, 'confirm', button.value);
     }
