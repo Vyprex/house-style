@@ -549,6 +549,76 @@ ok(await p.js(`document.querySelector(${q(pill('st-tower'))}).getAttribute('aria
 await p.mouse('mouseMoved', 5, 5); await settled();
 }
 
+// --- The message after a change -------------------------------------------------------------------
+{
+const box = '.hk-messages > .hk-message';
+const region = await p.js(`(() => { const r = document.querySelector('.hk-messages'); return r ? [r.getAttribute('role'), r.children.length] : null; })()`);
+ok(region?.[0] === 'status' && region[1] === 0, `message: its live region there from the start, empty, so its first words are heard (${JSON.stringify(region)})`);
+// When each was said and when it went, by the page's own clock.
+await p.js(`(() => { window.msg = { said: 0, gone: 0 }; for (const b of document.querySelectorAll('#messages button')) b.addEventListener('click', () => { msg.said = performance.now(); msg.gone = 0; });
+    new MutationObserver(rs => { if (rs.some(r => r.removedNodes.length) && !document.querySelector(${q(box)})) msg.gone = performance.now(); }).observe(document.querySelector('.hk-messages'), { childList: true }); })()`);
+const lasted = () => p.js('Math.round(msg.gone - msg.said)');
+const gone = (ms = 4000) => until(`!document.querySelector(${q(box)})`, ms);
+await middle('#messages');
+await p.click('#say-undo'); await eased();
+const look = await p.js(`(() => { const b = document.querySelector(${q(box)}), c = getComputedStyle(b), r = b.getBoundingClientRect(), u = b.querySelector('.hk-message-undo'), t = b.querySelector('.hk-message-text');
+    const s = document.createElement('span'); s.style.backgroundColor = 'var(--surface-variant)'; s.style.color = 'var(--accent)'; s.style.boxShadow = 'var(--shadow)'; document.body.append(s); const v = getComputedStyle(s);
+    const out = { top: r.top, centre: Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2), pad: c.padding, round: parseFloat(c.borderRadius) >= r.height / 2, ground: c.backgroundColor === v.backgroundColor, shadow: c.boxShadow === v.boxShadow,
+        size: c.fontSize, undo: [getComputedStyle(u).color === v.color, getComputedStyle(u).fontWeight, getComputedStyle(u).fontSize, Math.round(u.getBoundingClientRect().left - t.getBoundingClientRect().right)],
+        words: t.textContent, focus: document.activeElement.id };
+    s.remove(); return out; })()`);
+ok(look.top === 16 && look.centre < 1, `message: at the top, 16 down by default, centred (${look.top}, ${look.centre} off)`);
+ok(look.pad === '8px 16px' && look.round && look.ground && look.shadow && look.size === '14px', `message: a pill, padding 8 16, the raised grey, the shadow, 14 px (${JSON.stringify(look)})`);
+ok(look.undo[0] && look.undo[1] === '600' && look.undo[2] === '14px' && look.undo[3] === 16, `message: Undo in the accent, 600, 16 after the words (${JSON.stringify(look.undo)})`);
+ok(look.words === 'Marked read: Solo Leveling, chapter 56' && look.focus === 'say-undo', `message: its words, focus left where it was (${look.words}; ${look.focus})`);
+await p.js(`document.documentElement.style.setProperty('--hk-message-top', '60px')`); await settled();
+ok((await rect(box)).t === 60, 'message: --hk-message-top puts it under an app\'s own bar');
+await p.js(`document.documentElement.style.removeProperty('--hk-message-top')`);
+await p.click('#say-plain'); await settled();
+const one = await p.js(`[...document.querySelectorAll('.hk-message')].map(b => b.textContent)`);
+ok(one.length === 1 && one[0] === 'Link copied', `message: one at a time, a new one in the place of the one shown (${JSON.stringify(one)})`);
+await gone();
+ok(Math.abs(await lasted() - 2400) < 250, `message: without Undo, gone after 2.4 s (${await lasted()} ms)`);
+await p.click('#say-undo'); await settled();
+await gone(9000);
+ok(Math.abs(await lasted() - 6000) < 250, `message: with Undo, gone after 6 s (${await lasted()} ms)`);
+// Held under the pointer, the whole time again once it has left.
+await p.click('#say-plain'); await settled();
+const at = await p.centre(box);
+await p.mouse('mouseMoved', at.x, at.y, 'none');
+await until('performance.now() - msg.said > 3000', 5000);
+const held = await p.js(`Boolean(document.querySelector(${q(box)}))`);
+await p.mouse('mouseMoved', 5, 5); const left = await p.js('performance.now()');
+await gone();
+const after = await p.js(`Math.round(msg.gone - ${left})`);
+ok(held && Math.abs(after - 2400) < 250, `message: held while the pointer is on it, then 2.4 s once it has left (held ${held}; ${after} ms after)`);
+// Held while focus is on it; Undo by a key, focus back where it was before it came in.
+await p.click('#say-undo'); await settled();
+await p.js(`document.querySelector('.hk-message-undo').focus()`);
+await until('performance.now() - msg.said > 6400', 8000);
+const kept = await p.js(`Boolean(document.querySelector(${q(box)}))`);
+await p.key('Enter'); await settled();
+ok(kept && !await p.js(`Boolean(document.querySelector(${q(box)}))`) && await said() === 'Undone: Solo Leveling, chapter 56' && await focused() === 'say-undo',
+    `message: held while focus is on it; Undo takes it away and undoes, focus back where it was (${kept}; ${await said()}; ${await focused()})`);
+await p.click('#say-undo'); await settled();
+await p.click('.hk-message-undo'); await settled();
+ok(!await p.js(`Boolean(document.querySelector(${q(box)}))`) && await said() === 'Undone: Solo Leveling, chapter 56', 'message: Undo by the pointer');
+// A fault: its sign in the danger colour, the words in ink, staying until its ×.
+await p.click('#say-fault'); await settled();
+const fault = await p.js(`(() => { const b = document.querySelector(${q(box)}), i = b.querySelector(':scope > .hk-icon'), t = b.querySelector('.hk-message-text'), x = b.querySelector('.hk-message-close');
+    const s = document.createElement('span'); s.style.color = 'var(--danger)'; s.style.backgroundColor = 'var(--text)'; document.body.append(s); const v = getComputedStyle(s);
+    const out = { sign: i && [getComputedStyle(i).color === v.color, i.getBoundingClientRect().width, Math.round(t.getBoundingClientRect().left - i.getBoundingClientRect().right)], ink: getComputedStyle(t).color === v.backgroundColor,
+        close: x && [x.getAttribute('aria-label'), Math.round(x.getBoundingClientRect().left - t.getBoundingClientRect().right)], undo: Boolean(b.querySelector('.hk-message-undo')) };
+    s.remove(); return out; })()`);
+ok(fault.sign?.[0] && fault.sign[1] === 16 && fault.sign[2] === 8 && fault.ink && fault.close?.[0] === 'Close' && fault.close[1] === 16 && !fault.undo,
+    `message: a fault, its sign 16 in the danger colour 8 before the words in ink, its × 16 after (${JSON.stringify(fault)})`);
+await until('performance.now() - msg.said > 3000', 5000);
+const stays = await p.js(`Boolean(document.querySelector(${q(box)}))`);
+if (stays) { await p.click('.hk-message-close'); await settled(); }
+ok(stays && !await p.js(`Boolean(document.querySelector(${q(box)}))`), `message: a fault stays past its time, until its × (${stays})`);
+await p.mouse('mouseMoved', 5, 5); await settled();
+}
+
 // --- The page as a whole --------------------------------------------------------------------------
 await p.click('[data-dialog="d-rename"]'); await settled();
 await p.click('[data-menu="m-folder"]'); await eased();

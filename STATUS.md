@@ -52,22 +52,14 @@ tagged at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **item 1 built**
-(`.hk-button.small`; 586515d). `clearUp`'s throw during its `--changed` is fixed (a6ef913,
-`LESSONS.md`); its whole run waits for H3's tag, on the owner's word. **Item 3, the number field,
-done** (e6c2098). Its `--changed` missed one fault under load, *an eased ground read at rest
-alone*: all six such faults now read inside a 2 s ease (8894b79, on the owner's go; `LESSONS.md`,
-2026-11-13). **Item 2, the bar's action with a menu or a field, done** (aba4161); its
-`--changed` 154 of 155, the one missed fixed (`LESSONS.md`, 2026-11-13). **Item 4, the status
-picker (`hk-status`), done** (see `git log`). Its `--changed` was stopped twice by the system for
-want of memory (1.3 of 8 GB free); **on the owner's word** only the faults it bears on were
-planted instead (22: the picker's, the option's, the one older fault whose text changed), two
-missed and fixed (`LESSONS.md`, 2026-11-13); the rest of its `--changed` waits for H3's whole
-run. **Item 5, the progress button (`.hk-button.hk-progress-button`), done** (see `git log`):
-the small button with `--value` drawn as a line along its foot by `::after`, the button
-recipe's option *Saying how far*; 8 faults, each caught by name; its `--changed` (150) run 2 at
-once for memory (2.2 GB free). **Exact next step:** item 6, the message with Undo (`say()` in
-`layers.js`), then 7–12. The guard, this session: 1 commit to parts, 0 to tools.
+(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`). Step 4: **items 1–6
+built**, each its own commit (`git log`; the lessons met, `LESSONS.md`, 2026-11-13). H3's whole
+fault run waits for its tag, on the owner's word; item 4's `--changed`, stopped for want of
+memory, was its own 22 faults on the owner's word, the rest waiting for that run. Under 2.5 GB
+free a `--changed` runs detached, 2 at once (item 6: 165 of 165, 1.3 GB free). Item 6's fault
+message: its sign in `--danger`, the words in ink as the state line's `.warn` (Novara's toast
+puts them in red). **Exact next step:** item 7, the sign on a picture (`.hk-sign` in
+`.hk-corner.hk-bottom`), then 8–12. The guard, this session: 1 commit to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

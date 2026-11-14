@@ -11,6 +11,9 @@
 //
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
+//
+// The message after a change (say) is no layer: it stands over the screen, takes no history entry
+// and closes on nothing but its own time, its Undo or its ×.
 
 import { iconSvg, orderIcon } from './icons.js';
 
@@ -837,6 +840,64 @@ new MutationObserver(records => {
     }
     for (const layer of layers) { layer.syncOpeners(isOpen(layer)); layer.sync?.(); }
 }).observe(document.documentElement, { childList: true, subtree: true });
+
+// --- The message after a change ------------------------------------------------------------------
+
+/**
+ * say(text, { undo, fault }): the message after a change, at the top of the window, centred, one at
+ * a time — a new one takes the place of the one shown. `undo`, a function: the message offers Undo,
+ * which takes the message away and calls it. Gone after 6 s with Undo, 2.4 s without, held while the
+ * pointer or focus is on it. `fault: true`: something went wrong; the fault's sign before the words,
+ * and it stays until its ×. Said aloud as it comes (role="status"), never taking focus. Returns a
+ * function that takes it away, if it is still the one shown. Its distance from the top is
+ * --hk-message-top on the root (under an app's own bar).
+ */
+const shownFor = { withUndo: 6000, alone: 2400 };
+let region = null, current = null;
+/** The live region, there before its first words, so a reader hears them. */
+const regionOf = () => {
+    if (region?.isConnected) return region;
+    region = document.createElement('div');
+    region.className = 'hk-messages';
+    region.setAttribute('role', 'status');
+    document.body.append(region);
+    return region;
+};
+if (document.body) regionOf(); else addEventListener('DOMContentLoaded', regionOf, { once: true });
+
+function message(text, { undo = null, fault = false } = {}) {
+    current?.go();
+    const box = document.createElement('div');
+    box.className = 'hk-message' + (fault ? ' fault' : '');
+    box.innerHTML = (fault ? iconSvg('fault') : '') + '<span class="hk-message-text"></span>'
+        + (undo ? '<button class="hk-message-undo">Undo</button>' : '')
+        + (fault ? `<button class="hk-message-close" aria-label="Close">${iconSvg('close')}</button>` : '');
+    box.querySelector('.hk-message-text').textContent = text;
+    let timer = 0, pointer = false, focus = false, cameFrom = null;
+    const wait = () => { clearTimeout(timer); if (!fault && !pointer && !focus) timer = setTimeout(go, undo ? shownFor.withUndo : shownFor.alone); };
+    const me = { go };
+    function go() {
+        clearTimeout(timer);
+        if (current !== me) return;
+        current = null;
+        // Focus inside it goes back to where it was before it came in, not to the page's start.
+        const hadFocus = box.contains(document.activeElement);
+        box.remove();
+        if (hadFocus && cameFrom?.isConnected) cameFrom.focus({ preventScroll: true });
+    }
+    // Held while the pointer or focus is on it; the whole time again once both have left.
+    box.addEventListener('pointerenter', () => { pointer = true; wait(); });
+    box.addEventListener('pointerleave', () => { pointer = false; wait(); });
+    box.addEventListener('focusin', e => { if (!box.contains(e.relatedTarget)) { cameFrom = e.relatedTarget instanceof HTMLElement ? e.relatedTarget : null; focus = true; wait(); } });
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) { focus = false; wait(); } });
+    box.querySelector('.hk-message-undo')?.addEventListener('click', () => { go(); undo(); });
+    box.querySelector('.hk-message-close')?.addEventListener('click', go);
+    current = me;
+    regionOf().append(box);
+    wait();
+    return go;
+}
+export { message as say };
 
 // --- Dialogs -------------------------------------------------------------------------------------
 

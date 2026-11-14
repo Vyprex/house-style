@@ -388,8 +388,7 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
 which the app says). Agreed, built in its batch: the notice bar (with progress for a
-running job, at a place kept for it so the page never moves down); the message with Undo; the
-key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
+running job, at a place kept for it so the page never moves down); the key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail
@@ -466,8 +465,9 @@ screen, the page of figures, Settings.
   picks a run.
 - **A picker, a question:** a dialog over the screen; actions on a row: a menu from its ⋮, and
   the same menu on a right-click.
-- **The message after a change:** a toast at the top of the window, with Undo, gone after a few
-  seconds; a fault's message stays until it is closed.
+- **The message after a change:** a toast at the top of the window, centred, one at a time,
+  with Undo, gone after 6 s (2.4 s without Undo) and held while the pointer or focus is on it; a
+  fault's message, its sign in red before the words, stays until its × (Manhwara's, H3).
 - **Settings:** its sections as tabs on one screen.
 - Controls 40 px high; the one small size 32 px (a small button, a small icon button, a control
   set in a row); the scrollbar drawn in the theme.

@@ -294,6 +294,9 @@
             <div class="kp-control"><h3>A dialog, and a layer over it</h3>
                 <div class="kp-row"><button class="hk-button" data-dialog="d-rename">Rename…</button></div>
                 <p class="hk-note">Its folder menu opens over it: Esc closes the menu first, then the dialog.</p></div>
+            <div class="kp-control"><h3>A message with Undo</h3>
+                <div class="kp-row" id="messages"><button class="hk-button" id="say-undo">Mark read</button><button class="hk-button" id="say-plain">Copy link</button><button class="hk-button" id="say-fault">Sync now</button></div>
+                <p class="hk-note">At the top of the window, one at a time. With Undo it stays 6 s, without 2.4 s, held while the pointer or focus is on it; a fault stays until its ×.</p></div>
         </div>
         <dialog class="hk-dialog" id="d-rename" aria-labelledby="d-rename-title" data-say>
             <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-rename-title">Rename the series</h3>
@@ -438,7 +441,7 @@
     import { iconNames, iconSvg, lucideNames } from '../icons.js';
     import '../controls.js';
     import '../tooltip.js';
-    import { closeDialog } from '../layers.js';
+    import { closeDialog, say } from '../layers.js';
     import '../scrollbar.js';
     import '../picks.js';
 
@@ -461,6 +464,10 @@
         if (e.target.closest?.('#layers') && e.target.matches('hk-menu, hk-popover, dialog, hk-status')) layerSaid.textContent = `${e.target.id} said ${type}: ${JSON.stringify(e.detail?.value)}`;
     });
     for (const b of document.querySelectorAll('#m-row [data-act]')) b.addEventListener('click', () => { layerSaid.textContent = `${b.dataset.act}: Solo Leveling`; });
+    // The message after a change, as an app says it; Undo said on the layers' line.
+    document.getElementById('say-undo').onclick = () => say('Marked read: Solo Leveling, chapter 56', { undo: () => { layerSaid.textContent = 'Undone: Solo Leveling, chapter 56'; } });
+    document.getElementById('say-plain').onclick = () => say('Link copied');
+    document.getElementById('say-fault').onclick = () => say('Sync failed: the server did not answer', { fault: true });
     // The Creator filter, as an app writes it: the picked name first, then at most eight found, most series first, and a line for the rest.
     const creators = [['Blue Lantern', 11], ['Jang Se-young', 3], ['Jang Yun', 3], ['Kang Bo-ra', 3], ['Kang Ji-hoon', 3], ['Studio Haneul', 3], ['Han Seo-jin', 2],
         ['Hwang Do-yun', 2], ['Seo Anna', 2], ['Lee Dan', 1], ['Moon Hana', 1], ['Park Minjun', 1], ['Oh Seyoung', 1]];
