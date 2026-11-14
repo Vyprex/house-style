@@ -268,7 +268,10 @@ export const parts = [
                 needs: { kind: ['page', 'cards', 'covers'] }, why: { kind: 'a list in a box keeps one kind' } },
             // --- Above the list
             { id: 'count', name: 'Count by the heading', says: 'How many items the list holds, beside its heading.', group: 'Above the list', onoff: true, default: 'off', how: '.hk-list-count' },
-            { id: 'state-line', name: 'Status line by the heading', says: 'A grey line by the heading, such as when it synced.', group: 'Above the list', onoff: true, default: 'off', ...agreed() },
+            { id: 'state-line', name: 'Status line by the heading', says: 'A line by the heading saying how the list\'s work goes, such as when it synced; amber where it stopped.', group: 'Above the list', default: 'off', values: [
+                { id: 'off', name: 'None' },
+                { id: 'on', name: 'Grey', how: 'div.hk-state after the heading in its .hk-list-title: its words in span.hk-state-text role="status", an icon before them where there is one, its buttons at its end (small by the line)' },
+                { id: 'warn', name: 'Amber, stopped', how: 'div.hk-state.warn, for a stop the owner did not ask for: its sign first' }] },
             { id: 'one-line', name: 'Filters on the heading\'s line', says: 'The filters share the heading\'s line, not one under it.', group: 'Above the list', onoff: true, default: 'off', how: '.hk-list-top.hk-one-line' },
             { id: 'search', name: 'Search field', says: 'Where the field that searches the list stands.', group: 'Above the list', default: 'top', values: [
                 { id: 'none', name: 'None' },

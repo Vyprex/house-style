@@ -59,14 +59,14 @@ alone, the rest waiting for that run. Under 2.5 GB free a `--changed` runs in th
 **1 at once** (2026-11-14: 2 at once at 1.6 GB was stopped by Claude Code at 178 of 188, the 10
 left then run by name; 1 at once at 1.5 GB, 38 of 38). Item 10 puts an icon before the words,
 as every sign: Manhwara's sync mark after a banner's words moves before them when it takes the
-kit. Item 10's `--changed` (193) was stopped by Claude Code for low memory at 66; on the owner's
-word only `controls`' 34 left were run (all caught), its other `layers` and `list` faults left to
-H3's whole run, being there only for the fixture's new block. Item 11's `--changed` (200) was
-stopped the same way at 47 (all caught); on the owner's word its 9 new and edited faults were run
-by name (all caught), the rest left to H3's whole run. Item 12 (the search field's focus the
-kit's grey) is said in INTERFACE's field and proved by a planted fault. **Step 4 is done.
-Exact next step:** step 5, the owner sees H3 on `kit.html`; a change goes back to 4. The guard,
-this session: 2 to parts (items 11, 12), 0 to tools.
+kit. Items 10–12's `--changed`, stopped for low memory or not run, gave way on the owner's word
+to their own faults by name (all caught; the commits say which), the rest left to H3's whole run.
+Step 4 done; at step 5 the list's page of `kit.html` was made to draw the state line and the
+sign, till then only on the checks' page (*Status line by the heading* built).
+**Exact next step:** step 5 goes on, the owner seeing H3 on `kit.html` (`node
+kit/web/tools/serve.mjs 5391`, then `localhost:5391/kit.html`); a change goes back to 4; once
+seen, tagged H3 and its whole fault run. The guard, this session: 3 to parts (items 11, 12, the
+list's page), 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

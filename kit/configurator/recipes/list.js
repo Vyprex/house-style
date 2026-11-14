@@ -121,6 +121,9 @@ function subRowsOf(s, print) {
 }
 
 /** One series as a row, a card or a cover card; `print` names the cover's file instead of drawing it. */
+/** A change waiting to sync, as Manhwara's sync mark: a sign in the cover's bottom corner, its words its tooltip (H3). */
+const waitSign = '<span class="hk-sign hk-corner hk-bottom" role="img" aria-label="Waits to sync with AniList"><svg class="hk-icon" data-icon="syncing"></svg></span>';
+
 function itemOf(s, o, kind, print) {
     const fits = o['pick-menu'] === 'on' ? rulesOf(s) : '';
     const key = o.picks === 'on' ? `data-pick="${s.id}"${fits ? ` data-rules="${fits}"` : ''}` : `data-id="${s.id}"`;
@@ -130,7 +133,7 @@ function itemOf(s, o, kind, print) {
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end">${statusOf(o, s)}</span></div>`;
-    if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}</div>
+    if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
         ${opener(o, s, 'hk-cover-title', esc(s.title))}${statusOf(o, s)}</div>`;
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
@@ -171,6 +174,11 @@ function headOf(o, kind) {
 
 function topOf(o, kind) {
     const count = o.count === 'on' ? '<span class="hk-list-count"></span>' : '';
+    // The state of the work the list holds, beside its heading (Manhwara's sync, as its Downloads'
+    // queue; H3): grey while it goes as it should, amber where it stopped without the owner asking.
+    const state = { off: '',
+        on: '<div class="hk-state"><span class="hk-state-text" role="status">Synced with AniList 12 min ago</span><button class="hk-button"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button></div>',
+        warn: '<div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">AniList refused the sync: its login has run out.</span><button class="hk-button">Log in</button></div>' }[o['state-line']];
     const pills = o.filters === 'pills' ? `<hk-segmented class="hk-apart" value="all" aria-label="Show"><button data-value="all">All<span class="hk-count"></span></button>${statuses.map(s =>
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
     const clearAll = '<button class="hk-button quiet" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button>';
@@ -193,7 +201,7 @@ function topOf(o, kind) {
         <button data-value="cards" aria-label="As cards"><svg class="hk-icon" data-icon="view-cards"></svg></button>
         <button data-value="covers" aria-label="As covers"><svg class="hk-icon" data-icon="view-covers"></svg></button></hk-segmented>` : '';
     return `<div class="hk-list-top${o['one-line'] === 'on' ? ' hk-one-line' : ''}">
-    <div class="hk-list-title"><h3 class="hk-title">Library</h3>${count}</div>${pills}${tools}${views}</div>`;
+    <div class="hk-list-title"><h3 class="hk-title">Library</h3>${count}${state}</div>${pills}${tools}${views}</div>`;
 }
 
 const emptyLine = o => (o.search !== 'none' || o.filters !== 'none'

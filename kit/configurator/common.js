@@ -27,7 +27,7 @@ export const library = () => titles.map((title, i) => {
     const author = creators[(i * 5) % 13], artist = i % 3 === 0 ? author : creators[(i * 7 + 3) % 13];
     const own = [...new Set([genres[i % 6], genres[(i * 5 + 2) % 6], ...(i % 4 === 1 ? [genres[(i + 3) % 6]] : [])])];
     return { id: 's' + (i + 1), title, status: statuses[(i * 3) % 5], read, total: read + fresh + 12 + (i * 11) % 40, hoursAgo: (i * 13) % 70 + 1, fresh,
-        author, artist, genres: own, type: types[[0, 0, 0, 1, 2][i % 5]] };
+        author, artist, genres: own, type: types[[0, 0, 0, 1, 2][i % 5]], waiting: i % 6 === 1 };
 });
 
 export const ago = h => (h < 24 ? `${h} h ago` : `${Math.floor(h / 24)} d ago`);

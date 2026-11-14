@@ -387,6 +387,11 @@ const faults = [
     { name: 'progress line full length', file: css, text: 'width: calc(clamp(0, var(--value, 0), 1) * 100%);', with: 'width: 100%;', suite: 'controls', check: 'progress button: a line' },
     { name: 'progress line grey when new', file: css, text: '.hk-progress-button.new::after { background: var(--accent); opacity: 1; }', with: '', suite: 'controls', check: 'progress button: a line' },
     { name: 'progress option dead', file: 'kit/configurator/recipes/button.js', text: "</p>${o.progress === 'on' ? progress(c) : ''}`;", with: '</p>`;', suite: 'configurator', check: 'button: progress=on changes' },
+    // H3's state line and sign on the list's page of kit.html, where the owner sees them.
+    { name: 'state line option dead', file: 'kit/configurator/recipes/list.js', text: '<h3 class="hk-title">Library</h3>${count}${state}</div>', with: '<h3 class="hk-title">Library</h3>${count}</div>', suite: 'configurator', check: 'list: state-line=on changes' },
+    { name: 'state line never amber', file: 'kit/configurator/recipes/list.js', text: '<div class="hk-state warn">', with: '<div class="hk-state">', suite: 'configurator', check: 'list stage: the state line' },
+    { name: 'no sign on the covers', file: 'kit/configurator/recipes/list.js', text: "${s.waiting ? waitSign : ''}", with: '', suite: 'configurator', check: 'list stage: the state line' },
+    { name: 'every cover waits', file: 'kit/configurator/recipes/list.js', text: '${s.waiting ? waitSign', with: '${true ? waitSign', suite: 'configurator', check: 'list stage: the state line' },
     { name: 'small option dead', file: 'kit/configurator/recipes/button.js', text: "const c = o.small === 'on' ? ' small' : '';", with: "const c = '';", suite: 'configurator', check: 'button: small=on changes' },
     { name: 'quiet underlined, no ground',file: css, text: '.hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }', with: '.hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: none; text-decoration: underline; }', suite: 'controls', check: 'quiet button: under the pointer' },
     // A facet menu's held controls: their change stopped on its way down, their buttons not items; properties settable.

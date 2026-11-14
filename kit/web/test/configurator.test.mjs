@@ -244,6 +244,17 @@ const cleared = await p.js(`JSON.stringify({ value: document.querySelector('#sta
 ok(/^2 of 24 titles have “moon”$/.test(typed) && cleared === '{"value":"","said":"The whole library: 24 titles","focused":true}',
     `search stage: typing "moon" is said (${typed}); the × empties the field, the focus kept, the whole library said (${cleared})`);
 
+// 9b. H3's state line and sign, where the owner sees them: the list's heading with its line, amber
+// when stopped, its sign, words and button; as covers, the sign on the covers that wait to sync alone.
+await onStage('state-line=warn&kind=covers', 1400, 'list');
+const h3Seen = await p.js(`JSON.stringify((() => { const s = document.querySelector('#stage .hk-list-title > .hk-state');
+    const waits = ['s2', 's8', 's14', 's20']; // the library's series that wait to sync (common.js: i % 6 === 1)
+    const signed = [...document.querySelectorAll('#stage .hk-cover-card')].filter(c => c.querySelector('.hk-cover > .hk-sign.hk-bottom[aria-label]')).map(c => c.dataset.pick ?? c.dataset.id);
+    return { warn: s?.classList.contains('warn'), high: s?.getBoundingClientRect().height, sign: !!s?.querySelector(':scope > .hk-icon'), words: s?.querySelector('.hk-state-text')?.textContent,
+        button: s?.querySelector(':scope > .hk-button')?.textContent, signs: signed.join(' ') === waits.join(' ') && waits.length > 0 }; })())`);
+ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'AniList refused the sync: its login has run out.', button: 'Log in', signs: true }),
+    `list stage: the state line by the heading, amber, 40 high, its sign, words and button; the sync sign on the waiting covers alone (${h3Seen})`);
+
 // 10. Opening a part: at a window whose top bar takes two rows, the page stays at its top, the part's
 // heading under the bar; the side navigation shows the part's own link whole, its group's heading
 // with it. Full width is offered only while the stage is narrower than its room.
@@ -352,7 +363,7 @@ const told = JSON.parse(await p.js(`JSON.stringify((() => { const side = documen
         tip: side.querySelector('[data-option="count"] .kc-says')?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
         heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`));
 ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
-    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | Not built yet' && told.later === 'state-line',
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading' && told.later === '',
     `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)})`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its
