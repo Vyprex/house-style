@@ -147,10 +147,11 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); }
 .hk-button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong); }
 .hk-button.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 88%, rgb(var(--ink))); }
-/* The small button, 32 high as a small icon button is, for the selection bar (its buttons are small
-   without the class) and where it stands with them on one line; the kit's one small size (H3). */
-:is(.hk-button.small, hk-selection-bar .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
-:is(.hk-button.small, hk-selection-bar .hk-button) .hk-icon { width: 16px; height: 16px; }
+/* The small button, 32 high as a small icon button is, for the selection bar and a state line (their
+   buttons are small without the class) and where it stands with them on one line; the kit's one
+   small size (H3). */
+:is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
+:is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button) .hk-icon { width: 16px; height: 16px; }
 /* The progress button, a button that also says how far (Manhwara's continue button: a volume read,
    a course done; H3): its words at its start, a badge and an icon at its end, the icon faint; along
    its foot a line 2 high as long as --value (0–1), the faint grey at 60 %, the accent with .new.
@@ -622,6 +623,26 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-top.hk-one-line .hk-title { text-box: trim-both cap alphabetic; }
 /* Pills apart have no ground of their own: their words and the heading share a baseline. */
 .hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) { align-items: baseline; }
+/* A state line beside the heading (Manhwara's Downloads: its queue running, paused or stopped; H3),
+   filling the heading's line 12 after it, 40 high whatever it says, so a pause or a stop moves
+   nothing below: grey words, an icon 18 before them where there is one, small buttons at its end.
+   .warn, a stop the owner did not ask for: the amber's tint under it, the words in ink, the icon
+   amber. The notice bar (H4) is this line at full width. The heading shares the words' baseline, as
+   two texts side by side; beside .warn's ground it stands on the line's middle, as beside a box. */
+.hk-list-title:has(> .hk-state.warn) { align-items: center; }
+.hk-state {
+    display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);
+    margin-left: calc(var(--space-3) - var(--space-2)); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+    border-radius: var(--radius); font-size: var(--type-secondary); color: var(--text-muted); font-variant-numeric: tabular-nums;
+}
+.hk-state > .hk-icon { flex: none; width: 18px; height: 18px; }
+/* Its words take the room the buttons leave and are cut short there: width 0, so that, in a grid,
+   their length never widens the column the line stands in. Their line 32 high, centred in the line
+   and its baseline the line's, so the heading beside it shares their baseline. */
+.hk-state-text { flex: 1; align-self: baseline; width: 0; line-height: var(--control-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-state > .hk-button { font-size: var(--type-body); }
+.hk-state.warn { background: color-mix(in srgb, var(--warn) 14%, var(--surface-low)); color: var(--text); }
+.hk-state.warn > .hk-icon { color: var(--warn); }
 
 /* A row is 64 px high on the page and 44 in a box of its own, unless the list sets its own
    --hk-row-height; the head row is 40. */

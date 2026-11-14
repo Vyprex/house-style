@@ -28,6 +28,8 @@ export const names = {
     'highest-first': 'arrow-down-wide-narrow', 'lowest-first': 'arrow-up-narrow-wide',
     // A row moved by hand: its handle.
     'move-handle': 'grip-vertical',
+    // Work the owner holds and lets go on again (a download queue): paused, and its Resume.
+    pause: 'pause', resume: 'play',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',

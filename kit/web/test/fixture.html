@@ -420,6 +420,12 @@
             <div class="kp-control" id="pictures"><h3>A letter at a row's start</h3>
                 <div class="hk-list kp-plain" id="pic-letters"><div class="hk-list-head"><span>Payee</span><span class="hk-end">Amount</span></div></div>
                 <p class="hk-note">Where a thing has no picture of its own, its first letter in a circle, as Prospera's entries. A cover, as Manhwara's library and New chapters, is in those lists above.</p></div>
+            <div class="kp-control" id="states" style="max-width: 760px"><h3>A state line beside a heading</h3>
+                <div class="hk-list-title" id="state-run"><h4 class="hk-heading">Queue</h4><div class="hk-state"><span class="hk-state-text" role="status">173 chapters · 3.3 GB to go</span>
+                    <button class="hk-button" id="state-pause"><svg class="hk-icon" data-icon="pause"></svg><hk-fit values="Pause all|Resume" value="Pause all"></hk-fit></button></div></div>
+                <div class="hk-list-title" id="state-stop" style="margin-top: var(--space-4)"><h4 class="hk-heading">Queue</h4><div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">The disk is full: the queue needs 2.1 GB more, drive D has 0.4 GB.</span>
+                    <button class="hk-button">Try again</button><button class="hk-button"><svg class="hk-icon" data-icon="pause"></svg>Pause all</button></div></div>
+                <p class="hk-note">The queue's state, the same height whatever it says: running, the grey words alone; paused by the owner, its sign before them (Pause all above); stopped by something the owner did not ask for, on the amber's tint.</p></div>
             <div class="kp-control"><h3>An empty list</h3>
                 <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
@@ -656,6 +662,15 @@
         writeUpdates();
     });
     writeUpdates();
+
+    // A state line (Manhwara's Downloads queue): Pause all and Resume swap the line's words and its sign.
+    document.getElementById('state-pause').addEventListener('click', e => {
+        const line = e.currentTarget.parentElement, paused = !line.querySelector(':scope > .hk-icon');
+        if (paused) line.insertAdjacentHTML('afterbegin', iconSvg('pause')); else line.querySelector(':scope > .hk-icon').remove();
+        line.querySelector('.hk-state-text').textContent = (paused ? 'Paused · ' : '') + '173 chapters · 3.3 GB to go';
+        e.currentTarget.querySelector('.hk-icon').outerHTML = iconSvg(paused ? 'resume' : 'pause');
+        e.currentTarget.querySelector('hk-fit').setAttribute('value', paused ? 'Resume' : 'Pause all');
+    });
 
     // While loading, as Manhwara's home: placeholders until the list comes; asked again, the old list faint until the new one replaces it.
     const popular = document.getElementById('popular');

@@ -235,7 +235,7 @@ export const parts = [
             'An action that must ask asks inside the bar, one asking for a value too', 'A menu from the bar opens above it', 'In a box, the wheel moves by whole rows; nothing snaps',
         ],
         classes: ['hk-list-title', 'hk-row', 'hk-group-title', 'hk-card-art',
-            'hk-cover', 'hk-cover-picture', 'hk-cover-title', 'hk-corner', 'hk-bottom', 'hk-sign', 'hk-selection-count', 'hk-bar-gap'],
+            'hk-cover', 'hk-cover-picture', 'hk-cover-title', 'hk-corner', 'hk-bottom', 'hk-sign', 'hk-state', 'hk-state-text', 'warn', 'hk-selection-count', 'hk-bar-gap'],
         use: [
             'The rows are the app\'s: it writes them from its data, and hides or removes them to filter; picks of rows hidden or removed go quietly.',
             'Each row (card, cover card) carries its key in data-pick; hk-picks\' value is the picked keys, as strings — an app with numeric ids turns them back.',
@@ -250,6 +250,7 @@ export const parts = [
             'The title\'s floor is 200 unless the list sets --hk-title-floor (px): raise it only where shorter titles would not read, since a column hides sooner for it.',
             'value, order and aria-checked are the kit\'s to write once the element is drawn; a framework sets them as properties after its render, and an opener, a sign or an hk-fit it draws later the kit fills in itself.',
             'A sign on a cover, for a state of the thing that has no column on a cover (Manhwara\'s change waiting to sync): <span class="hk-sign hk-corner hk-bottom" role="img" aria-label="<its words>"> in the .hk-cover, holding its svg.hk-icon; the kit shows the label as its tooltip. Its icon means the state, by the icons\' table.',
+            'A state line beside the heading, for the state of the work the list holds (Manhwara\'s download queue): <div class="hk-state"> after the heading in its .hk-list-title, then its words in <span class="hk-state-text" role="status">, its sign before them where the state has one (paused, a fault), its buttons after them, small by the line. .warn for a stop the owner did not ask for (a full disk, no connection). The app rewrites the words, sign and buttons as the state changes; the line keeps its height, so nothing below moves. Its words cut short rather than wrap: they say the state in one line.',
             'Clear filters, a .hk-button.quiet among the tools, greyed while nothing is set: the app writes aria-disabled="true" and data-tip="No filter is on" as the filters change, and takes both off once one is set. The one in an empty list\'s .hk-empty is never greyed: a filter is set there.',
             'More: <hk-filter menu="<panel id>" label="More filters"> opening <hk-popover id="<panel id>" class="hk-filter-panel"> that holds the rarer filters\' <hk-filter> chips and a lone hk-chips.hk-filter-width, --hk-filter-width on the panel as on the tools. The kit draws More as the filter icon alone, 32 square, its label its name and tooltip, and counts the chips set in the panel (a set hk-filter, a pressed chip) into a badge on its corner and into its tooltip, following them as the app sets them; their menus open over the panel, and a press in the panel closes only the menu.',
         ],
