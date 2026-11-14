@@ -62,11 +62,11 @@ as every sign: Manhwara's sync mark after a banner's words moves before them whe
 kit. Items 10–12's `--changed`, stopped for low memory or not run, gave way on the owner's word
 to their own faults by name (all caught; the commits say which), the rest left to H3's whole run.
 Step 4 done; at step 5 the list's page of `kit.html` was made to draw the state line and the
-sign, till then only on the checks' page (*Status line by the heading* built).
+sign, till then only on the checks' page. Then the stage no taller than the window (the owner
+saw the selection bar below the fold; its fault caught by name, `--changed` left to H3's run).
 **Exact next step:** step 5 goes on, the owner seeing H3 on `kit.html` (`node
-kit/web/tools/serve.mjs 5391`, then `localhost:5391/kit.html`); a change goes back to 4; once
-seen, tagged H3 and its whole fault run. The guard, this session: 3 to parts (items 11, 12, the
-list's page), 0 to tools.
+kit/web/tools/serve.mjs 5391`, `localhost:5391/kit.html`), told which option shows each part; a
+change goes back to 4; once seen, tagged H3 and its whole fault run. The guard: 4 to parts, 0 to tools.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).

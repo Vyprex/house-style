@@ -111,6 +111,13 @@ let shownPart = null;
 const stageFrame = () => page.querySelector('.kc-stage iframe');
 /** A stage holding a layer is at least this tall, in px: the tallest layer on any stage opens whole in it. */
 const roomForLayers = 560;
+/** A stage is never taller than the window shows it, from its top at the page's top to a gap above
+ *  the window's foot (and never under 320): it is the app's window, what it holds scrolling inside
+ *  it, so what floats at a window's foot (the selection bar) stands at the foot of the stage in sight. */
+const stageRoom = frame => Math.max(320, Math.floor(innerHeight - (frame.getBoundingClientRect().top + scrollY) - 24));
+/** Fits the shown stage to what it holds and the window's room; set as each stage loads. */
+let fitStage = () => {};
+addEventListener('resize', () => fitStage());
 
 /** Where the stage's page is: the part's recipe, or its section of the checks' page. */
 function stageUrl({ part, picked }) {
@@ -296,12 +303,13 @@ function renderPart() {
             if (!configurable.has(part.id) || stage.dataset.ready === 'true') whole(true);
             else new MutationObserver((_, o) => { o.disconnect(); whole(true); }).observe(stage, { attributeFilter: ['data-ready'] });
         }
-        // The stage as tall as what it holds, and where it holds a menu, a panel or a dialog, tall
-        // enough for that to open in: a layer stays inside the stage's frame.
+        // The stage as tall as what it holds, up to the window's room (stageRoom), and where it holds a
+        // menu, a panel or a dialog, tall enough for that to open in: a layer stays inside the stage's frame.
         const content = doc.querySelector('.kp') ?? doc.body;
         const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
         frame.style.minHeight = layered ? roomForLayers + 'px' : '';
-        new ResizeObserver(() => { frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'; }).observe(content);
+        fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
+        new ResizeObserver(fitStage).observe(content);
         showMarkup();
     });
     frame.src = stageUrl(state);

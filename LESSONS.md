@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-14 — What the owner is asked to see names the options that show it, and the stage
+  is the app's window.** At H3's step 5 the owner found no status picker on the list's page: it,
+  the bar's menu and field, the cover's sign and the state line are all off by default, and the
+  list given named them only in a column beside each part. A list to check says first, for each
+  part, what to turn on. The same look found the selection bar at the list's foot, not the
+  window's: `kit.html` grew its stage to what it holds, so a part fixed to a window's foot stood
+  where the stage ended, below the fold. The kit was right; the catalogue showed it wrong, and
+  part-by-part checks could not see that. The stage is now never taller than the window's room,
+  what it holds scrolling inside it.
+
 - **2026-11-14 — New checks in a long suite go in a block of their own, and the editor tools
   edit.** Item 8's checks, added at the top level of `list.test.mjs` (900 lines), clashed twice
   with names declared hundreds of lines above (`muted`, `paused`); wrapped in `{ … }` they share

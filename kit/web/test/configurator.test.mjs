@@ -147,6 +147,16 @@ for (const y of [0, 150, 99999]) {
 }
 ok(held.every(h => h.top === 24 && h.bottom >= 0 && h.own) && held.at(-1).y > 0,
     `side: the options stay one gap under the top bar however far the page is scrolled, and scroll on their own (${JSON.stringify(held)})`);
+// The stage is the app's window: no taller than the window shows it, a long list scrolling inside
+// it, so the selection bar, at a window's foot, stands in sight with the page at its top.
+await p.js(`scrollTo(0, 0)`); await settled();
+await inStage(`d.querySelector('#stage [data-pick] .hk-check').click()`); await stageEased();
+const pinned = JSON.parse(await p.js(`JSON.stringify((() => { const f = document.querySelector('.kc-stage iframe'), r = f.getBoundingClientRect(), d = f.contentDocument,
+    b = d.querySelector('hk-selection-bar:not([hidden])')?.getBoundingClientRect();
+    return { frame: Math.round(r.bottom), window: innerHeight, scrolls: d.scrollingElement.scrollHeight > d.scrollingElement.clientHeight, bar: b ? Math.round(r.top + b.bottom) : null }; })())`));
+await inStage(`d.querySelector('#stage [data-pick] .hk-check').click()`); await stageEased();
+ok(pinned.frame <= pinned.window && pinned.scrolls && pinned.bar !== null && pinned.bar <= pinned.window,
+    `list stage: no taller than the window, the list scrolling inside it, the selection bar in sight once a row is picked (${JSON.stringify(pinned)})`);
 
 // 6. A list with no head row, and the reset arrow on its control's open side.
 await opened('#list?groups=on&head=none');
