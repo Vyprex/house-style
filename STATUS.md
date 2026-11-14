@@ -30,10 +30,10 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 29 `house-faults-*` in temp, and
-191 `house-chrome-*` profiles from 2026-11-14 alone (about 28 MB each, no Chrome holding them):
-`checks/browser.mjs` close() gives up on a profile Chrome still holds after 300 ms, and a suite
-ended early never calls it. Not yet fixed; the owner asked whether to clear them.
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 29 `house-faults-*` in temp.
+The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14), but their
+cause is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome still holds after
+300 ms, and a suite ended early never calls it.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
