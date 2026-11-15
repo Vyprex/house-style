@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Every fault of one kit suite, planted and run by kit/web/test/faults.mjs, the suite named by
-# hand. A change not yet committed needs no name: `faults.mjs --changed` takes the faults planted
-# in a file that differs from the last commit and every fault of a suite such a file is part of,
-# so a change to how a suite waits or reads runs all of that suite's. This is for a suite whose
-# files are as the last commit has them.
+# hand. The gate before a commit, `faults.mjs --changed`, takes only the faults planted where the
+# change is and the new or edited, and leaves a suite's other faults to a whole run. This is for a
+# suite to be run whole: its test file or page changed, and no whole run waited for.
 #   bash tools/suite-faults.sh <suite> [faults.mjs options, e.g. --at-once 2]
 # Its output and exit status are faults.mjs's. The faults are chosen by name, so one of another
 # suite whose check starts with such a name runs too.

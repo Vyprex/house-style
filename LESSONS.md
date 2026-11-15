@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A gate before every commit reruns what the change can break where it is; the
+  rest goes to a run that holds up nothing.** Before each kit commit, `faults.mjs --changed`
+  reran every fault of a suite whose test file, page or harness had changed: 269 faults for
+  422270a, about 70 minutes one at a time, and nine tenths of the time over the kit's history.
+  The gate the owner agreed reruns the new or edited faults, those planted in a changed file (in a
+  kit file, only in the changed rule or function), and `--planted`; a suite's other faults wait
+  for the whole run at each batch, and a harness change, which can leave any of them uncaught,
+  says that run is due, started detached. Replayed over 96 kit commits
+  (`kit/measure/fault-selection.mjs`, ways `simpleBlock` and `gate`): median 9.6 → 0.8 minutes a
+  commit, 1208 → 130 in all; 399 with the whole runs the harness changes would have started.
+
 - **2026-11-15 — A device is told by what cannot move to another.** The older device was "the
   one with `C:\Coding\Specs`" until Specs was cloned on the newer too, and a session then could
   not say where it ran. A folder, a clone or a setting can appear on any device; a device's name

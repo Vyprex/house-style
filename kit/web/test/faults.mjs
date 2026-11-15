@@ -26,9 +26,10 @@
 // Usage, from anywhere:
 //   node kit/web/test/faults.mjs                every fault
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
-//   node kit/web/test/faults.mjs --changed      before a kit commit: every fault's --planted first, then the faults a
-//                                               change from the last commit bears on (touchedBy), and whether a whole
-//                                               run is due on this device (wholeRunDue)
+//   node kit/web/test/faults.mjs --changed      the gate before a kit commit: every fault's --planted first, then the
+//                                               faults a change from the last commit bears on (touchedBy), and whether a
+//                                               whole run is due: the harness changed (harnessIn), or on this device
+//                                               (wholeRunDue)
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
 //                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
@@ -718,16 +719,17 @@ async function editedOf(head, list) {
 }
 
 /**
- * The faults a change to `files` bears on: each new or edited in faults.mjs (`edited`); every fault
- * of a suite one of them is part of; and a fault planted in one of them: in the tests' folder or
- * checks/ always, in a kit file when a changed line (`linesOf`, null for every line) is in what its
- * text stands in (blockOf). Replayed over the kit's history, a fault rerun for a change elsewhere in
- * its file never found anything, and was half the time spent; a far change leaving a fault dead is
- * found by the whole run at each H<n>.
+ * The faults a change to `files` bears on, the gate before a kit commit:
+ * each new or edited in faults.mjs (`edited`), and each planted in one of them: in the tests' folder
+ * or checks/ always, in a kit file when a changed line (`linesOf`, null for every line) is in what
+ * its text stands in (blockOf). A suite's other faults are not rerun for its changed test file or
+ * page: that is left to the whole run at each H<n>, and a changed harness starts one (harnessIn).
+ * Replayed over the kit's history (kit/measure/fault-selection.mjs), a fault rerun for a change
+ * elsewhere in its file never found anything, and a suite's faults rerun whole for a file it is
+ * made of were nine tenths of the time.
  */
 function touchedBy(files, list, top, linesOf = () => null, edited = []) {
     const changed = new Set(files);
-    const suites = new Set([...new Set(list.map(f => f.suite))].filter(s => [...madeOf(s, top)].some(f => changed.has(f))));
     const near = f => {
         if (!changed.has(f.file)) return false;
         const lines = /^(kit\/web\/test|checks)\//.test(f.file) ? null : linesOf(f.file);
@@ -739,7 +741,20 @@ function touchedBy(files, list, top, linesOf = () => null, edited = []) {
         const [from, to] = blockOf(text, f.file, at, f.text.length);
         return [...lines].some(l => l >= from && l <= to);
     };
-    return list.filter(f => edited.includes(f) || suites.has(f.suite) || near(f));
+    return list.filter(f => edited.includes(f) || near(f));
+}
+
+/** What says what is right in a suite's own files, beside its test file: its page, and the order its columns should take. */
+const rightBy = new Set(['kit/web/test/fixture.html', 'kit/web/test/order.mjs']);
+
+/**
+ * Which of `files` are a suite's harness: part of a suite (madeOf), and neither a suite's test file
+ * nor what says what is right (rightBy), so how a suite runs, waits or reads. A change to one can
+ * leave any fault of the suites over it uncaught, so a whole run is due, detached.
+ */
+function harnessIn(files, list, top) {
+    const made = new Set([...new Set(list.map(f => f.suite))].flatMap(s => [...madeOf(s, top)]));
+    return files.filter(f => made.has(f) && !f.endsWith('.test.mjs') && !rightBy.has(f));
 }
 
 /**
@@ -825,21 +840,27 @@ const toolProof = [
         } catch (e) { return e.message.split('\n')[0]; } finally { one.kill(); }
     } },
     { name: "a change's faults", async run(copy) {
-        const of = (...files) => [files, touchedBy(files, faults, copy.scratch)];
+        // Each case: the files changed, the suites made of them (madeOf), and whether they are a harness.
         const all = [...new Set(faults.map(f => f.suite))];
         const cases = [
-            ['a kit file', of(cols), []],
-            ["a suite's own file", of(inTests(ro)), [ro]],
-            ['what the suites over the stages share', of(shared), ['configurator', lo, pm, ro]],
-            ["the checks' page", of('kit/web/test/fixture.html'), ['controls', 'layers', 'list']],
-            ['the browser', of('checks/browser.mjs'), all.filter(s => s !== 'catalogue' && s !== 'theme')],
-            ['a file of neither', of('README.md', 'kit/web/test/faults.mjs'), []],
+            ['a kit file', [cols], [], false],
+            ["a suite's own file", [inTests(ro)], [ro], false],
+            ['what the suites over the stages share', [shared], ['configurator', lo, pm, ro], true],
+            ["the checks' page", ['kit/web/test/fixture.html'], ['controls', 'layers', 'list'], false],
+            ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
+            ['the browser', ['checks/browser.mjs'], all.filter(s => s !== 'catalogue' && s !== 'theme'), true],
+            ['a file of neither', ['README.md', 'kit/web/test/faults.mjs'], [], false],
         ];
-        for (const [what, [files, got], suites] of cases) {
-            const want = faults.filter(f => files.includes(f.file) || suites.includes(f.suite));
-            if (got.length !== want.length || got.some(f => !want.includes(f))) return `${what}: ${got.length} faults, not the ${want.length} of ${suites.join(', ') || 'no suite'}`;
+        for (const [what, files, suites, isHarness] of cases) {
+            // Only the faults planted in the files: a suite's others are left to the whole run.
+            const got = touchedBy(files, faults, copy.scratch), want = faults.filter(f => files.includes(f.file));
+            if (got.length !== want.length || got.some(f => !want.includes(f))) return `${what}: ${got.length} faults, not the ${want.length} planted in it`;
+            const made = all.filter(s => files.some(f => madeOf(s, copy.scratch).has(f)));
+            if (made.sort().join() !== [...suites].sort().join()) return `${what}: part of ${made.join(', ') || 'no suite'}, not ${suites.join(', ') || 'none'}`;
+            const harness = harnessIn(files, faults, copy.scratch);
+            if (!!harness.length !== isHarness) return `${what}: ${harness.length ? 'taken as a harness' : 'not taken as a harness'}`;
         }
-        if (!cases[0][1][1].length) return 'a kit file: none of its faults';
+        if (!touchedBy([cols], faults, copy.scratch).length) return 'a kit file: none of its faults';
         // A changed line in a kit file: the faults of the rule or function it is in, not all of the file's.
         const lineOf = (file, f) => readFileSync(join(copy.scratch, file), 'utf8').split(f.text)[0].split('\n').length;
         for (const [file, name] of [[css, 'line over first'], [cols, 'fonts not heard']]) {
@@ -897,7 +918,9 @@ if (byChange && !proving) {
     const head = spawnSync('git', ['-C', repo, 'show', 'HEAD:kit/web/test/faults.mjs'], { encoding: 'utf8', maxBuffer: 1 << 26 });
     const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head.status === 0 ? await editedOf(head.stdout, faults) : faults;
     touched = touchedBy(files, faults, repo, f => changedLines(repo, f), edited);
-    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited; the others of a suite a changed file is part of, or planted where a line changed`);
+    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited; the others planted in a changed test file, or in the rule or function of a changed kit line`);
+    const harness = harnessIn(files, faults, repo);
+    if (harness.length) console.log(`a whole run is due: the harness changed (${harness.join(', ')}); start one, detached, before this commit`);
     console.log(wholeRunDue());
 }
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;

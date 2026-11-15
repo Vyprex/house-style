@@ -56,6 +56,12 @@ fault "a kit fault's own line not counted"    "$bears"  "$tool" 'const [from, to
 fault "a CSS rule taken as the whole file"    "$bears"  "$tool" 'return [lineAt(start), lineAt(end < 0 ? text.length : end)];' 'return [1, lineAt(text.length)];'
 fault "a CSS rule begun on the rule before"   "$bears"  "$tool" 'while (start < at && /\s/.test(text[start])) start++;' ''
 fault "an edited fault not rerun"             "$bears"  "$tool" 'edited.includes(f) || ' ''
+fault "a suite's faults all rerun for its file" "$bears" "$tool" 'return list.filter(f => edited.includes(f) || near(f));' 'return list.filter(f => edited.includes(f) || near(f) || [...madeOf(f.suite, top)].some(x => changed.has(x)));'
+fault "a harness change not found"            "$bears"  "$tool" "return files.filter(f => made.has(f) && !f.endsWith('.test.mjs') && !rightBy.has(f));" 'return [];'
+fault "a test file taken as a harness"        "$bears"  "$tool" "!f.endsWith('.test.mjs') && !rightBy" '!rightBy'
+fault "the checks' page taken as a harness"   "$bears"  "$tool" "new Set(['kit/web/test/fixture.html', " "new Set(["
+fault "the columns' order taken as a harness" "$bears"  "$tool" ", 'kit/web/test/order.mjs'" ''
+fault "a file of no suite taken as a harness" "$bears"  "$tool" 'made.has(f) && ' ''
 fault "an edited fault not found"             "$edited" "$tool" 'return list.filter(f => was.get(f.name) !== JSON.stringify(f));' 'return list.filter(f => !was.has(f.name));'
 fault "every fault taken as edited"           "$edited" "$tool" 'const was = new Map(' 'const was = new Map([]) ?? new Map('
 fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${chrome}`)' ''

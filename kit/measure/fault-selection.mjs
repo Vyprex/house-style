@@ -4,7 +4,10 @@
 // file and of a suite one is part of (the selection before touchedBy's lines); w15, block and none,
 // new or edited faults, a changed test file's checks from its first changed line on and a changed
 // harness's suites, with a kit fault rerun when a changed line is within 15 lines, in its rule or
-// function, or never; simple and simpleBlock, a changed test file's suite whole (touchedBy as built).
+// function, or never; simple and simpleBlock, a changed test file's suite whole (touchedBy before the
+// gate); gate, new or edited faults, a kit fault in a changed rule or function and those planted in a
+// changed test file (touchedBy as built); gateHarness, gate and every fault when a harness changed
+// (harnessIn), as the whole run that starts, detached.
 // Approximate: today's madeOf and check names stand for the old ones; a check not found, the whole suite.
 // Usage: node kit/measure/fault-selection.mjs [<a whole run's log>]   (about 3 minutes)
 import { spawnSync } from 'node:child_process';
@@ -21,8 +24,8 @@ const cut = src.slice(0, src.indexOf('\nconst args = process.argv'))
     .replace("from './runs.mjs'", `from '${pathToFileURL(join(top, 'kit/web/test/runs.mjs')).href}'`);
 const scratch = mkdtempSync(join(tmpdir(), 'house-fault-selection-'));
 const defs = join(scratch, 'faults-defs.mjs');
-writeFileSync(defs, cut + '\nexport { faults, madeOf };\n');
-const { faults, madeOf } = await import(pathToFileURL(defs).href);
+writeFileSync(defs, cut + '\nexport { faults, madeOf, harnessIn };\n');
+const { faults, madeOf, harnessIn } = await import(pathToFileURL(defs).href);
 rmSync(scratch, { recursive: true, force: true });
 const inTests = s => `kit/web/test/${s}.test.mjs`;
 const shared = 'kit/web/test/suite.mjs';
@@ -183,6 +186,8 @@ for (const [c, p] of commits) {
     const set = (...parts) => [...new Set(parts.flat())];
     const sum = list => list.reduce((t, f) => t + secs(f), 0) + [...new Set(list.map(f => f.suite))].reduce((t, s) => t + (clean.get(s) ?? 0), 0);
     const pick = { now, w15: set(a, b15, c2, d), block: set(a, bBlock, c2, d), none: set(a, c2, d), simple: set(a, faults.filter(f => changed.has(inTests(f.suite))), d), simpleBlock: set(a, bBlock, faults.filter(f => changed.has(inTests(f.suite))), d) };
+    pick.gate = set(a, bBlock, faults.filter(f => changed.has(f.file) && /^(kit\/web\/test|checks)\//.test(f.file)));
+    pick.gateHarness = harnessIn(files, faults, top).length ? faults : pick.gate;
     rows.push({ c: c.slice(0, 7), files: files.length, existed: faults.length, unknownNew, parts: { a: a.length, b15: b15.length, block: bBlock.length, c: c2.length, d: d.length, dFiles: files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs')) }, ...Object.fromEntries(Object.entries(pick).map(([k, v]) => [k, { n: v.length, s: sum(v) }])) });
 }
 
@@ -192,7 +197,7 @@ const q = (k, field) => { const v = had.map(r => r[k][field]).sort((x, y) => x -
 console.log(`${had.length} of ${rows.length} commits touching kit/ or checks/ had faults; ${faults.length} faults, ${missing.length} without a time (median ${median} s used)`);
 console.log(`wall/serial factor of the run: ${factor.toFixed(3)}; checks not found in an old test file (counted whole): ${unfoundChecks}`);
 console.log('way          faults: median p75 p90 max | minutes, as the run went: median p75 p90 max total | commits with none');
-for (const k of ['now', 'w15', 'block', 'none', 'simple', 'simpleBlock']) {
+for (const k of ['now', 'w15', 'block', 'none', 'simple', 'simpleBlock', 'gate', 'gateHarness']) {
     const n = q(k, 'n'), s = q(k, 's'), m = x => (x * factor / 60).toFixed(1);
     console.log(`${k.padEnd(11)}  ${[n.med, n.p75, n.p90, n.max].map(x => String(x).padStart(4)).join(' ')}  |  ${[s.med, s.p75, s.p90, s.max, s.total].map(m).map(x => x.padStart(6)).join(' ')}  |  ${n.zero}`);
 }
