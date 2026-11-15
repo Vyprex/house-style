@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A figure says what it is of, and a session reads a rule's source before
+  explaining it.** § Now said *"under 2.5 GB free a fault run goes 1 at once"*, not of what. A
+  session saw 46 GB free on the disk, dropped the `--at-once 1` the handover had written, ran two
+  gates 4 at once with about 1 GB of free memory, and told the owner the disk had let it. The
+  figure was memory (2026-11-12 below); the 4 was `atOnceOf`'s default, half the cores. It then
+  corrected the disk to the disk again before the owner pointed at memory. Both gates caught
+  every fault, which shows nothing about the risk. So a figure in STATUS names its unit's thing
+  (memory, disk), and a step a handover wrote is not dropped on a reason not traced to its source.
+
 - **2026-11-15 — A gate before every commit reruns what the change can break where it is; the
   rest goes to a run that holds up nothing.** Before each kit commit, `faults.mjs --changed`
   reran every fault of a suite whose test file, page or harness had changed: 269 faults for
