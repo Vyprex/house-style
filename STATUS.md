@@ -55,19 +55,17 @@ at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891c
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
-tagged at dd8653c (2026-11-15). Under 2.5 GB of free memory a fault run goes **1 at once**. Its
-whole fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
-Manhwara takes H3 in its own session (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed (*The proposal*, `concept.md`), Manhwara
-told; step 4 item by item, items 1–4 in 422270a (~250 older faults left to H4's whole run),
-5 and 7 in 305cfe0, 6 in dd84d36, which mends H3's picker too (its ⌄ grew grey after a first
-open): Manhwara takes H3's kit from dd84d36 on, or is told (§ Next, *One batch*). Item 8 (chips
-with a picture and a tick; `hk-chips.danger` the red's tint) in c8d01e0, with the chips' recipe.
-**Exact next step:** H4's item 9 (the notice bar, `.hk-notice`), as `concept.md` says, committed
-after `faults.mjs --changed`; then the items left of 10–16.
-**kotlin-lsp gains: on in the block** (2026-11-15; figures in its commit, `tools/lsp-trial.mjs`).
-The older device installs 271.2085.0 or later. Unbuilt, `R` reads unresolved: the Android
-projects take `DEVELOPMENT.android.md` *Gradle*'s new line at their next migration.
+tagged at dd8653c. Under 2.5 GB free a fault run goes **1 at once**. Its whole run (467, *"wayy
+too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
+**Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–8 committed (to c8d01e0; ~250 older
+faults left to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next).
+**Item 9, the notice bar: built, uncommitted** (newer device's tree): `.hk-notice` sharing the
+state line's small buttons and `.warn`, its buttons on the accent's tint (grey stood at 1.01:1);
+fixture, checks, `recipes/notice.js`, `options.js`, INTERFACE.md, 17 faults; suites pass.
+**Exact next step:** `node kit/web/test/faults.mjs --changed --at-once 1`, mend what is missed,
+commit item 9 with the gate's figures; then items 10 (the stacked setting row) to 16.
+**kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
+271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
@@ -76,6 +74,8 @@ owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast
 help; until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
+On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge
+or state line differs only by its sign. A warn of its own there (recommended, an orange) or not.
 
 ---
 
