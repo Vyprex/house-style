@@ -700,6 +700,14 @@ hk-fit[data-menu-value] { text-align: left; }
 .hk-dialog-title { font: var(--weight-strong) var(--type-heading)/1.3 var(--font); }
 .hk-dialog-body > p { margin: 0; color: var(--text-muted); }
 .hk-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+/* A dialog 560 wide where what it holds is wide (a table of keys); 440 otherwise. */
+.hk-dialog.hk-wide { width: min(560px, calc(100vw - 32px)); }
+/* Its head, where it has one: the title, at its end the small × that closes it (data-close), the
+   line 32 high; a hint under it, 8 down, 13 px in the faint grey; 14 above what follows. */
+.hk-dialog-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3); margin-bottom: -2px; }
+.hk-dialog-hint { grid-column: 1 / -1; margin: var(--space-2) 0 0; font-size: var(--type-secondary); color: var(--text-faint); }
+/* An action that resets stands at the foot's start, the quiet button, away from the main one. */
+.hk-dialog-actions > .hk-button.quiet:first-child { margin-right: auto; }
 
 /* The house scrollbar (scrollbar.js), over the edge of what scrolls; no browser bar where it is used. */
 html.hk-own-scroll { scrollbar-width: none; }

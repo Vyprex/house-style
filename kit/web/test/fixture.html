@@ -353,6 +353,9 @@
             <div class="kp-control"><h3>A dialog, and a layer over it</h3>
                 <div class="kp-row"><button class="hk-button" data-dialog="d-rename">Rename…</button></div>
                 <p class="hk-note">Its folder menu opens over it: Esc closes the menu first, then the dialog.</p></div>
+            <div class="kp-control"><h3>A dialog with a title and ×, wide</h3>
+                <div class="kp-row"><button class="hk-button" data-dialog="d-keys">Shortcuts…</button></div>
+                <p class="hk-note">560 wide; its × closes it as Cancel does; Reset all to default at its foot's start.</p></div>
             <div class="kp-control"><h3>A message</h3>
                 <div class="kp-row" id="messages"><button class="hk-button" id="say-undo">Mark read</button><button class="hk-button" id="say-plain">Copy link</button><button class="hk-button" id="say-fault">Sync now</button></div>
                 <p class="hk-note">At the top of the window, one at a time. With Undo it stays 6 s, without 2.4 s, held while the pointer or focus is on it; a fault stays until its ×.</p></div>
@@ -370,6 +373,16 @@
             <div class="hk-dialog-body"><h3 class="hk-dialog-title" id="d-delete-title">Delete 5 chapters of Solo Leveling?</h3>
                 <p>Their files leave this device; Undo cannot bring them back.</p>
                 <div class="hk-dialog-actions"><button class="hk-button" data-close autofocus>Cancel</button><button class="hk-button danger primary" id="delete-do">Delete 5 chapters</button></div></div>
+        </dialog>
+        <dialog class="hk-dialog hk-wide" id="d-keys" aria-labelledby="d-keys-title" aria-describedby="d-keys-hint" data-say>
+            <div class="hk-dialog-body">
+                <div class="hk-dialog-head"><h3 class="hk-dialog-title" id="d-keys-title">Keyboard shortcuts</h3>
+                    <button class="hk-icon-button small" data-close aria-label="Close"><svg class="hk-icon" data-icon="close"></svg></button>
+                    <p class="hk-dialog-hint" id="d-keys-hint">Click a key to change it.</p></div>
+                <div class="hk-setting-row" id="keys-first"><span class="hk-setting-label">Next page</span><span class="kp-row"><button class="hk-button small">→</button><button class="hk-button small">Space</button></span></div>
+                <div class="hk-setting-row"><span class="hk-setting-label">Previous page</span><span class="kp-row"><button class="hk-button small">←</button><button class="hk-button small">Shift Space</button></span></div>
+                <div class="hk-setting-row"><span class="hk-setting-label">Show or hide the controls</span><span class="kp-row"><button class="hk-button small">H</button></span></div>
+                <div class="hk-dialog-actions"><button class="hk-button quiet" id="keys-reset">Reset all to default</button><button class="hk-button primary" id="keys-done">Done</button></div></div>
         </dialog>
         <p class="kp-said hk-note" id="layer-said" aria-live="polite">&nbsp;</p>
     </section>
@@ -598,6 +611,8 @@
     const lengthMenu = document.getElementById('f-length'), leaving = n => Math.round(200 * (1 - n / 300) ** 1.5);
     lengthMenu.addEventListener('slide', e => { lengthMenu.querySelector('[data-own] .hk-count').textContent = leaving(e.detail.value); });
     document.getElementById('delete-do').onclick = () => { closeDialog(document.getElementById('d-delete')); layerSaid.textContent = 'Deleted 5 chapters of Solo Leveling'; };
+    document.getElementById('keys-done').onclick = () => { closeDialog(document.getElementById('d-keys')); layerSaid.textContent = 'Shortcuts done'; };
+    document.getElementById('keys-reset').onclick = () => { layerSaid.textContent = 'Shortcuts reset to default'; };
     const rename = document.getElementById('rename-field');
     rename.check = v => (v.trim() ? '' : 'A series needs a name');
     const doRename = () => { if (!rename.validate(true)) return; closeDialog(document.getElementById('d-rename')); layerSaid.textContent = `Renamed to ${rename.value}`; };

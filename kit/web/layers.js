@@ -92,9 +92,19 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     if (isOpen(el)) return;
     const at = anchor?.getBoundingClientRect();
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
-    if (kind === 'dialog') { el.showModal(); caretAtEnd(el); }
+    if (kind === 'dialog') { el.showModal(); pastTheHead(el); caretAtEnd(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
     pushEntry(stack.length);
+}
+
+/**
+ * A dialog's head is its frame: the browser puts focus on its × as the first control, where Enter
+ * would close what was just opened. Focus goes to the first control past the head instead.
+ */
+function pastTheHead(dialog) {
+    if (!document.activeElement?.closest('.hk-dialog-head')) return;
+    [...dialog.querySelectorAll('input, select, textarea, button, a[href], [tabindex]:not([tabindex="-1"])')]
+        .find(c => !c.closest('.hk-dialog-head') && !c.disabled && c.checkVisibility())?.focus({ preventScroll: true });
 }
 
 /**

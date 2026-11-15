@@ -351,7 +351,10 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **A setting row:** the label and value stacked over the control (the value in words at the
   label line's end, the control 8 under them at the whole width; H4).
 - **Text cut short** shows whole in a tooltip.
-- **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
+- **A menu item:** with a detail or a count at its end. **A dialog:** a title with × at its end,
+  a hint under it in the faint grey; the × closes it as Cancel does and is never where focus
+  starts, as Enter there would close what was just opened; 560 wide for what is wide, as a table
+  of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4).
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
   behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge on a cover's top corner; a sign on its bottom one, 26 round on black at 60 %, a white icon, its words a tooltip: Manhwara's change waiting to sync, H3; the title as tall as its lines, two at most, what follows it at the card's foot, level across a line of covers); several kinds with a view
   switch of icons at the end of the heading's line, its head row the same over each,

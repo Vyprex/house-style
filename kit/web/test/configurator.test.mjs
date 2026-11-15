@@ -23,6 +23,9 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
     // be read at two points of their eases, and two states that are the same would differ.
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
         document.querySelector('#stage hk-picks').value = [document.querySelector('#stage [data-pick]').dataset.pick]; })()` },
+    // The dialog opened by its button, with no ease, so both states are read at rest.
+    ...Object.fromEntries(['close', 'width'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
+        document.querySelector('#stage [data-dialog]').click(); })()` }])),
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
 async function stage(part, picked, { width = 1400, act } = {}) {
@@ -32,7 +35,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -286,6 +289,23 @@ await opened('#slider?mark=on');
 const markedStage = await marksAt();
 ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider stage: the mark on each track at its default with it, none without (${JSON.stringify({ unmarkedStage, markedStage })})`);
 
+// 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
+// the × at the title line's end closing it as Cancel does, said, and focus past it on opening.
+const dialogAt = () => inStage(`JSON.stringify((() => { const g = d.getElementById('app-keys'), x = g.querySelector('[data-close]'), r = g.getBoundingClientRect(), t = g.querySelector('.hk-dialog-title').getBoundingClientRect();
+    return { open: g.open, width: Math.round(r.width), x: x ? Math.round(r.right - x.getBoundingClientRect().right - (t.left - r.left)) : null, focus: d.activeElement.textContent.trim(), said: d.getElementById('said').textContent }; })())`).then(JSON.parse);
+const openStageDialog = async () => { await inStage(`d.querySelector('#stage [data-dialog]').click()`); await until(`document.querySelector('.kc-stage iframe').contentDocument.getElementById('app-keys').getAnimations({ subtree: true }).length === 0`); };
+await opened('#dialog');
+await openStageDialog();
+const plainDialog = await dialogAt();
+ok(plainDialog.open && plainDialog.width === 440 && plainDialog.x === null, `dialog stage: 440 wide, the title alone (${JSON.stringify(plainDialog)})`);
+await opened('#dialog?close=on&width=on');
+await openStageDialog();
+const headDialog = await dialogAt();
+ok(headDialog.open && headDialog.width === 560 && headDialog.x === 0 && headDialog.focus === '→', `dialog stage: 560 wide, the × at the title line's end, focus past it (${JSON.stringify(headDialog)})`);
+await inStage(`d.querySelector('#app-keys [data-close]').click()`); await settled();
+const closedDialog = await dialogAt();
+ok(!closedDialog.open && closedDialog.said === 'The dialog said leave: cancel', `dialog stage: its × closes it, said (${JSON.stringify(closedDialog)})`);
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');
@@ -371,7 +391,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search #setting #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #dialog #field #list #notice #pills #search #setting #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

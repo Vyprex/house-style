@@ -188,6 +188,33 @@ ok(await caretAtEnd(), 'dialog: opened again, the caret after the whole new text
 await p.key('Escape'); await settled();
 ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
 
+// A dialog with a title and ×, wide (H4, item 15): the title 18 px 600 with the small × at its end
+// on its line, the hint 8 under them, 13 px faint, 14 above what follows; 560 wide where the
+// rename is 440; padded 24; Reset all to default at the foot's start, Done at its end; no blur.
+const headAt = () => p.js(`JSON.stringify((() => { const r = s => document.querySelector(s).getBoundingClientRect(), d = r('#d-keys'), t = r('#d-keys-title'), x = r('#d-keys [data-close]'), h = r('#d-keys-hint'), head = r('#d-keys .hk-dialog-head');
+    const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }, hs = getComputedStyle(document.getElementById('d-keys-hint')), ts = getComputedStyle(document.getElementById('d-keys-title'));
+    const re = r('#keys-reset'), dn = r('#keys-done'), body = getComputedStyle(document.querySelector('#d-keys .hk-dialog-body'));
+    return { width: Math.round(d.width), padding: body.padding, title: ts.fontSize + ' ' + ts.fontWeight, x: Math.round(x.width) + '×' + Math.round(x.height), xEnd: Math.round(d.right - x.right - (t.left - d.left)),
+        xLine: Math.round(Math.abs(t.top + t.bottom - x.top - x.bottom) / 2), hint: Math.round(h.top - x.bottom), hintLook: hs.fontSize + (hs.color === probe('var(--text-faint)') ? ' faint' : ' ' + hs.color),
+        follows: Math.round(r('#keys-first').top - head.bottom), reset: Math.round(re.left - t.left), done: Math.round(d.right - dn.right - (t.left - d.left)),
+        blur: getComputedStyle(document.getElementById('d-keys'), '::backdrop').backdropFilter }; })())`).then(JSON.parse);
+await p.click('[data-dialog="d-keys"]'); await eased();
+const head = await headAt();
+ok(head.width === 560 && head.padding === '24px', `dialog, wide: 560 wide, padded 24 (${head.width}, ${head.padding})`);
+ok(head.title === '18px 600' && head.x === '32×32' && head.xEnd === 0 && head.xLine === 0, `dialog head: the title 18 px 600, the × 32 at its end on the title's line (${JSON.stringify(head)})`);
+ok(head.hint === 8 && head.hintLook === '13px faint' && head.follows === 14, `dialog head: the hint 8 under, 13 px faint; 14 above what follows (${JSON.stringify(head)})`);
+ok(head.reset === 0 && head.done === 0 && head.blur === 'none', `dialog foot: the reset at its start, Done at its end; the screen dimmed, not blurred (${JSON.stringify(head)})`);
+ok(await p.js(`document.activeElement.textContent`) === '→', `dialog head: opened, focus past the × on the first control (${await focused()})`);
+await p.click('#d-keys [data-close]'); await settled();
+ok(!await shown('d-keys') && (await said()).includes('leave: "cancel"') && await focused() === 'd-keys', 'dialog head: its × closes it as Cancel does, says leave, focus back on what opened it');
+await p.js(`document.querySelector('[data-dialog="d-keys"]').focus()`); await p.key('Enter'); await eased();
+ok(await p.js(`document.activeElement.textContent`) === '→', 'dialog head: opened by a key, focus past the × too');
+await p.click('#keys-done'); await settled();
+ok(!await shown('d-keys') && (await said()) === 'Shortcuts done', 'dialog: Done acts and closes it');
+await p.click('[data-dialog="d-rename"]'); await eased();
+ok(Math.round((await rect('#d-rename')).w) === 440, 'dialog: 440 wide unless wide');
+await p.key('Escape'); await settled();
+
 // --- A panel --------------------------------------------------------------------------------------
 await p.click('[data-menu="p-filter"]'); await eased();
 await p.click('#p-filter [data-value="planning"]'); await settled();
@@ -633,7 +660,11 @@ await p.key('Escape'); await p.key('Escape'); await settled();
 await p.click('[data-menu="m-row"]'); await eased();
 const m =await p.js(alignAudit.replace(`'body *'`, `'#m-row *'`));
 await p.key('Escape'); await settled();
+await p.click('[data-dialog="d-keys"]'); await eased();
+const k = await p.js(alignAudit.replace(`'body *'`, `'#d-keys *'`));
+await p.key('Escape'); await settled();
 ok(a.compared > 0 && a.off.length === 0, `alignment in the dialog and its menu: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
+ok(k.compared > 0 && k.off.length === 0, `alignment in a dialog with a title and ×: ${k.compared} pairs, ${k.off.length} off${k.off.length ? '\n' + report(k.off) : ''}`);
 ok(m.compared > 0 && m.off.length === 0, `alignment in a menu of actions: ${m.compared} pairs, ${m.off.length} off${m.off.length ? '\n' + report(m.off) : ''}`);
 const all = await p.js(alignAudit);
 ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
