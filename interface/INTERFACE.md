@@ -553,3 +553,12 @@ None yet.
   kit from H2 on, and `check-shared.sh` compares the copy with the kit at its tag. A new change is
   carried only into the project that asked; every other takes the latest at its next interface
   Round (*How it changes* 3).
+- **H3** — 2026-11-15 — The first batch: what Manhwara's library, search and Downloads need,
+  measured in its app (`reviews/h3-2026-11-13/concept.md`). New parts: the small button (32),
+  a bar action that opens a menu or asks for a value, the number field, the status picker, the
+  progress button, the message (with Undo when there is one), the sign on a picture, the state
+  line beside a heading (its amber for a stop not asked for), the amber badge, an icon in a line
+  of words, and an action in running text. The list gains *continue* and *rating* as options,
+  its columns 24 apart by default (12 for a list that says nothing), and a cover's title only as
+  tall as its lines, with what follows it at the card's foot. Focus put back is always quiet, and
+  the search field's focus stays the kit's grey. Carried into Manhwara when the owner chooses.

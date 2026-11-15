@@ -59,9 +59,10 @@ the configurator's gap 24 by default (*"go with that"*), a list that says nothin
 (2026-11-15) *H3 (i)*, the button title's dead grid rule and its fault gone (`LESSONS.md`).
 Every `--changed` H3 skipped for low memory was made up for by its own faults by name, all caught
 (10–12's, the stage's; (h)'s 23, 263 s, 1 at once, the checks the gap fed).
-**Exact next step:** the owner finds a whole run of 467 *"wayy too long"*. Ask whether H3 is
-tagged now, the whole run left for when the device is free, or only after one has passed.
-The guard: 5 to parts, 0 to tools.
+**H3 is tagged** (2026-11-15, the owner's word, `INTERFACE.md` *Changes*). Its whole fault run
+(467, *"wayy too long"* now) waits for a time the device is free.
+**Exact next step:** when the owner says the device is free, start the whole fault run detached;
+then Manhwara's carry at H3, when the owner chooses. The guard: 5 to parts, 0 to tools.
 **Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
 `house-faults-*`. The cause is still `checks/browser.mjs` close().
 
