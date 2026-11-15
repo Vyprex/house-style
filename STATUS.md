@@ -59,11 +59,10 @@ tagged at dd8653c. Under 2.5 GB free a fault run goes **1 at once**. Its whole r
 too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
 **Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–10 committed (to 7b1231e; ~250 older
 faults left to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next).
-Item 10's `.hk-stacked` is what the configurator's own option rows (`app.js` `controlHtml`, its
-`kc-option-name` over pills) hand-build; moving them onto it is left, as nothing asks it yet.
-**Exact next step:** item 11, the slider's value as a word (`words`, `stops`; concept § *The
-reader's panel*), then 12 to 16; each built, its suites, the gate (`faults.mjs --changed`, 4 at
-once with 46 GB free), committed with its figures.
+**Exact next step:** item 11, the slider's value as a word, then 12 to 16; each built, its
+suites, the gate (`faults.mjs --changed`: half the cores at once by default, 4 here; `--at-once
+1` only under 2.5 GB free), committed with its figures. (The configurator's option rows, `app.js`
+`controlHtml`, hand-build what `.hk-stacked` now is: left until something asks.)
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
