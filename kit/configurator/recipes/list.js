@@ -160,7 +160,7 @@ function itemOf(s, o, kind, print) {
     const handle = o.order === 'on' ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
     const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
-        ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
+        ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
     return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
 }
 
@@ -183,7 +183,7 @@ function headOf(o, kind) {
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
     const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' && o.continue !== 'on' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status'))
-        + (o.rating === 'on' ? name('rating') : '') + name('updated', 'hk-end', hide(o, 'updated')) : '';
+        + (o.rating === 'on' ? name('rating') : '') + name('updated', '', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
     return `<div class="hk-list-head">${pickAll}${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
 }

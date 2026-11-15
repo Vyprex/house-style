@@ -348,7 +348,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   edge, on the line of the screen's title and the rows' own.
   *Columns:* 24 apart, or 12 in a dense list (24 narrowing to 12 only to bring a title whole,
   or to keep the title at its floor, *A list of things* above): the columns are as wide as their
-  words, so the gap is the only room between them beside the title's wide one. Where the list is
+  words, so the gap is the only room between them beside the title's wide one. Figures are set
+  to a column's end, so their digits line up. Words and times (a status, *1 h ago*) are set to
+  its start, so a column's spare room never meets the next one's in a single gap. Where the list is
   too narrow for every column at its floor, 12 apart, beside the title at its floor, they
   hide in the order of importance the app gives them, the least important first, the next only
   while the rest still do not fit; the title never hides, and is the one column that goes below

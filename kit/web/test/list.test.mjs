@@ -103,9 +103,11 @@ const headLook = await p.js(`(() => { const c = getComputedStyle(document.queryS
 const faintText = await colourOf('var(--text-faint)'), fullText = await colourOf('var(--text)');
 ok(headLook.size === '12px' && headLook.caps === 'uppercase' && headLook.spacing !== 'normal' && headLook.colour === faintText, `head: names small, in capitals, spaced, faint (${JSON.stringify(headLook)})`);
 const sortedBy = await p.js(`(() => { const s = document.querySelector('#lib hk-sort[aria-sort="descending"]'), b = s.querySelector('button');
-    const icon = b.querySelector('svg').getBoundingClientRect(), name = b.querySelector('span').getBoundingClientRect();
-    return { value: s.value, colour: getComputedStyle(b).color, signBefore: icon.right <= name.left, others: s.parentElement.querySelectorAll('hk-sort svg').length }; })()`);
-ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.signBefore && sortedBy.others === 1, `head: the column sorted by in full, its sign before its name at the right, no other sign (${JSON.stringify(sortedBy)})`);
+    const icon = b.querySelector('svg').getBoundingClientRect(), name = b.querySelector('span').getBoundingClientRect(), words = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0].left; };
+    const times = [...document.querySelectorAll('#lib .hk-row > .hk-secondary[data-hk-hide]')].slice(0, 4).map(words);
+    return { value: s.value, colour: getComputedStyle(b).color, signAfter: icon.left >= name.right, name: name.left, times, others: s.parentElement.querySelectorAll('hk-sort svg').length }; })()`);
+ok(sortedBy.value === 'updated' && sortedBy.colour === fullText && sortedBy.signAfter && sortedBy.times.length === 4 && sortedBy.times.every(t => Math.abs(t - sortedBy.name) < 0.5) && sortedBy.others === 1,
+    `head: the column sorted by in full, Updated's name where its times start, its sign after it, no other sign (${JSON.stringify(sortedBy)})`);
 const insets = await p.js(`[...document.querySelectorAll('.hk-row .hk-check, .hk-list-head .hk-check')].map(c => {
     const list = c.closest('hk-picks, .hk-list').getBoundingClientRect(); return Math.round((c.getBoundingClientRect().left - list.left) * 10) / 10; })`);
 ok(new Set(insets).size === 1 && insets[0] === 12, `rows: every tick box 12 px in from its list's edge (${[...new Set(insets)].join(', ')})`);

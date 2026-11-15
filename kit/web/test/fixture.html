@@ -358,7 +358,7 @@
                 </div>
                     <hk-picks id="lib" main class="kp-lib">
                         <div class="hk-list-head"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick every row shown" data-pick-all><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
-                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="hk-end kp-column" data-hk-hide="1" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
+                            <span class="hk-head-cell"><hk-sort value="title">Title</hk-sort><label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" id="lib-search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label></span><hk-sort class="hk-end kp-column" value="chapter" first="descending">Read</hk-sort><hk-sort class="kp-column" value="status">Status</hk-sort><hk-sort class="kp-column" data-hk-hide="1" value="updated" first="descending" aria-sort="descending">Updated</hk-sort>
                             <button class="hk-sort-menu" data-menu="lib-sort" hidden><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
                         <div id="lib-rows"></div>
                         <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
@@ -535,7 +535,7 @@
     const views = {
         rows: s => `<div class="hk-row" data-pick="${s.id}" data-status="${s.status}">${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span></span></span>
-            <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-end hk-secondary" data-hk-hide="1">${ago(s.hoursAgo)}</span></div>`,
+            <span class="hk-end hk-figures">${s.read}</span>${statusOf(s)}<span class="hk-secondary" data-hk-hide="1">${ago(s.hoursAgo)}</span></div>`,
         cards: s => `<div class="hk-card" data-pick="${s.id}" data-status="${s.status}"><span class="hk-card-art" style="--hk-art: url('${coverOf(s.title)}')"></span>${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span></span></span>
             <span class="kp-card-end">${statusOf(s)}</span></div>`,

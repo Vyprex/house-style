@@ -14,6 +14,14 @@ for (const query of ['', 'one-line=on&filters=pills']) {
     const gap = await p.js(`document.querySelector('#stage .hk-list-head').getBoundingClientRect().top - document.querySelector('#stage .hk-list-top').getBoundingClientRect().bottom`);
     ok(Math.abs(gap - 16) < 0.5, `list top: 16 above the head row${query ? ' (' + query + ')' : ''} (${gap})`);
 }
+// Updated at its column's start, as Status: its spare room goes to the row's end, not into the gap
+// after Status (2026-11-15); its name where its times start, the sort's sign after it.
+await onStage('');
+const updatedAt = JSON.parse(await p.js(`JSON.stringify((() => { const l = document.getElementById('list'), s = l.querySelector('.hk-list-head hk-sort[value="updated"]'), b = s.querySelector('button');
+    const words = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0].left; };
+    return { sorted: s.getAttribute('aria-sort'), name: b.querySelector('span').getBoundingClientRect().left, signAfter: b.querySelector('svg').getBoundingClientRect().left >= b.querySelector('span').getBoundingClientRect().right,
+        times: [...l.querySelectorAll('.hk-row')].slice(0, 4).map(r => words(r.lastElementChild)) }; })())`));
+ok(updatedAt.sorted === 'descending' && updatedAt.signAfter && updatedAt.times.every(t => Math.abs(t - updatedAt.name) < 0.5), `columns: Updated's name where its times start, the sort's sign after it (${JSON.stringify(updatedAt)})`);
 // Under the app's own top bar, the head row sticks below it, its names never covered.
 for (const [query, top] of [['head-top=on', 56], ['', 0]]) {
     await onStage(query);
