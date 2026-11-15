@@ -57,12 +57,12 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
 tagged at dd8653c. Under 2.5 GB free memory a fault run goes **1 at once**. Its whole run (467, *"wayy
 too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–10 committed (to 7b1231e; ~250 older
-faults left to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next).
-**Exact next step:** item 11, the slider's value as a word, then 12 to 16; each built, its
-suites, the gate (`faults.mjs --changed`: half the cores at once by default, 4 here; `--at-once
-1` under 2.5 GB free memory), committed with its figures. (The configurator's option rows, `app.js`
-`controlHtml`, hand-build what `.hk-stacked` now is: left until something asks.)
+**Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–11 committed (to 07c2d88; ~250 older
+faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next), and
+with H4 that `stops` keep the stop's value, not its index. **Exact next step:** item 12, the
+mark at the default (taste (a); `recipes/slider.js` takes it as `mark`), then 13 to 16; each
+built, its suites, the gate (`--at-once 1` under 2.5 GB free memory), committed with its
+figures. (`app.js` `controlHtml` hand-builds what `.hk-stacked` is: left until something asks.)
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
