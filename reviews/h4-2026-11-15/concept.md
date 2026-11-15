@@ -268,7 +268,9 @@ with its words `.hk-note`.
 
 **Recipes:** answer lines (detail, danger, own answer, grid), chips (picture and tick), the
 notice bar, setting row (stacked), place picker, slider (word, stops, mark), stepper, dialog
-(title with ×, wide), the key editor. **In the catalogue:** each built option *built*; the
+(title with ×, wide), the key editor. (The place picker and the stepper, which have no options,
+take none, on the owner's word, 2026-11-15: their fixture cards are their configurator pages, as
+the panel's and the message's are; a recipe draws a part's options.) **In the catalogue:** each built option *built*; the
 chips' *colour dot* stays *waiting* if (a) is picked at item 6. **Checks:** each part's figures
 above in its suite, every new check seen to fail on a planted fault. **Told to Manhwara**, once
 agreed: these settle its sync screens' parts and its reader panel's controls.

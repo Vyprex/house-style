@@ -50,8 +50,7 @@ test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs
 Replayed over 95 kit commits: median 8.3 → 0.7 min, total 1167 → 121; 422270a's 269 faults → 21.
 **The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
 existing project needs is built first, in batches from H3, and each project moves onto it when
-the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). H2 is tagged
-at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
+the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
@@ -60,9 +59,9 @@ too long"*) starts detached when the owner says the device is free; Manhwara tak
 **Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items committed (to a5d06aa; ~250 older
 faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4
 that `stops` keep the stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised
-card, `hk-keys` takes `keyOf`'s keys (exported). **Exact next step:** the concept's *Recipes* left
-(place picker, stepper: none yet, their stage the fixture's; is one needed without options?), then
-H4's whole run (detached, when the owner says the device is free), the tag, *Changes*.
+card, `hk-keys` takes `keyOf`'s keys (exported). *Recipes* done (none for the place picker and stepper,
+the owner's word). **Exact next step:** H4's whole run, detached, when the owner says the device
+is free (*not now*, 2026-11-15; 0.7 GB free, so 1 at once, 2–3 h), then the tag, *Changes*.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
