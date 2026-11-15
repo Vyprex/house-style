@@ -463,6 +463,12 @@
                 <div class="hk-list-title" id="state-stop" style="margin-top: var(--space-4)"><h4 class="hk-heading">Queue</h4><div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">The disk is full: the queue needs 2.1 GB more, drive D has 0.4 GB.</span>
                     <button class="hk-button">Try again</button><button class="hk-button"><svg class="hk-icon" data-icon="pause"></svg>Pause all</button></div></div>
                 <p class="hk-note">The queue's state, the same height whatever it says: running, the grey words alone; paused by the owner, its sign before them (Pause all above); stopped by something the owner did not ask for, on the amber's tint.</p></div>
+            <div class="kp-control" id="notices" style="max-width: 760px"><h3>A notice bar</h3>
+                <div id="notice-stack"><div class="hk-notice" id="notice-plain"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Sync has 17 questions about your library.</span><button class="hk-button" id="notice-answer">Answer</button></div>
+                <div class="hk-notice warn" id="notice-warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-notice-text" role="status">Your Asura login expired: its series are not synced until you log in again.</span><button class="hk-button">Log in</button></div>
+                <div class="hk-notice" id="notice-run"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Syncing with AniList · 12 of 40 series</span><span class="hk-progress" role="progressbar" aria-label="Sync" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><span style="--value: 0.3"></span></span><button class="hk-button"><svg class="hk-icon" data-icon="pause"></svg>Pause</button></div></div>
+                <h4 class="hk-heading" id="notice-below">Library</h4>
+                <p class="hk-note">Above a screen's heading, read on arriving: plain on the accent's tint, a stop the owner did not ask for in amber, a running job with its progress; stacked 8 apart. Answer says it is answered in place, so nothing below moves.</p></div>
             <div class="kp-control"><h3>An empty list</h3>
                 <div class="hk-list-title"><span class="hk-heading">Downloads</span><span class="hk-list-count" style="font-size: var(--type-secondary)">0</span></div>
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
@@ -736,6 +742,13 @@
         line.querySelector('.hk-state-text').textContent = (paused ? 'Paused · ' : '') + '173 chapters · 3.3 GB to go';
         e.currentTarget.querySelector('.hk-icon').outerHTML = iconSvg(paused ? 'resume' : 'pause');
         e.currentTarget.querySelector('hk-fit').setAttribute('value', paused ? 'Resume' : 'Pause all');
+    });
+    // A notice bar answered says so in place, its button gone (Manhwara's sync questions, all answered).
+    document.getElementById('notice-answer').addEventListener('click', e => {
+        const bar = e.currentTarget.parentElement;
+        bar.querySelector(':scope > .hk-icon').outerHTML = iconSvg('done');
+        bar.querySelector('.hk-notice-text').textContent = 'Every sync question is answered.';
+        e.currentTarget.remove();
     });
 
     // While loading, as Manhwara's home: placeholders until the list comes; asked again, the old list faint until the new one replaces it.

@@ -225,6 +225,28 @@ await onStage('', 1400, 'badge');
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);
 
+// 7b. The notice bar: three stacked at the stage's whole width, plain on the accent's tint and one
+// amber; Answer says it is answered in place, the heading under them unmoved; another button is said.
+await opened('#notice');
+const notices = () => inStage(`JSON.stringify((() => { const stage = d.querySelector('#stage .hk-heading').getBoundingClientRect(), bars = [...d.querySelectorAll('#stage .hk-notice')];
+    const probe = d.createElement('span'); probe.style.background = 'var(--accent-soft)'; d.body.append(probe); const soft = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { n: bars.length, full: bars.every(b => Math.round(b.getBoundingClientRect().width) === Math.round(stage.width)), heights: bars.map(b => b.getBoundingClientRect().height).join(),
+        soft: getComputedStyle(bars[0]).backgroundColor === soft, warn: bars[1]?.classList.contains('warn') && getComputedStyle(bars[1]).backgroundColor !== soft,
+        words: bars[0]?.querySelector('.hk-notice-text').textContent, buttons: bars[0]?.querySelectorAll('.hk-button').length,
+        heading: Math.round(d.querySelector('#stage .hk-heading').getBoundingClientRect().top), said: d.getElementById('said').textContent }; })())`).then(JSON.parse);
+const noticed = await notices();
+ok(noticed.n === 3 && noticed.full && noticed.heights === '40,40,40' && noticed.soft && noticed.warn && noticed.buttons === 1,
+    `notice stage: three bars, 40 high at the stage's whole width, plain on the accent's tint and one amber (${JSON.stringify(noticed)})`);
+await inStage(`d.getElementById('answer').click()`); await stageEased();
+await inStage(`d.querySelector('#stage .hk-notice.warn .hk-button').click()`); await stageEased();
+const answeredNotice = await notices();
+ok(answeredNotice.words === 'Every sync question is answered.' && answeredNotice.buttons === 0 && answeredNotice.heights === noticed.heights && answeredNotice.heading === noticed.heading
+    && answeredNotice.said === "The notice's Log in pressed",
+    `notice stage: answered in place, its button gone, the heading under the bars unmoved; Log in said (${JSON.stringify(answeredNotice)})`);
+await onStage('', 1400, 'notice');
+const noticeAudit = await p.js(alignAudit);
+ok(noticeAudit.off.length === 0, `notice stage: ${noticeAudit.compared} pairs aligned${noticeAudit.off.length ? '\n' + report(noticeAudit.off) : ''}`);
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');
@@ -310,7 +332,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #field #list #pills #search',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

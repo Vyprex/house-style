@@ -424,8 +424,11 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
 which the app says); amber on its tint for a change the owner did not make that asks a look, and
-in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3). Agreed, built in its batch: the notice bar (with progress for a
-running job, at a place kept for it so the page never moves down); the key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
+in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3). Built
+at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
+on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
+running job; answered, it says so in place, kept where it is so the page never moves.
+Agreed, built in its batch: the key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail
