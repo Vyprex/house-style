@@ -235,6 +235,27 @@ hk-icon { display: inline-flex; flex: none; }
    line's height than they do (34 of its 38), so the line is theirs and it is centred in it. */
 .hk-list-top.hk-one-line > .hk-end { margin-left: auto; align-self: center; }
 .hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) > .hk-segmented.hk-end { margin-block: -2px; }
+
+/* A place picker (hk-place, H4; Manhwara's reader panel): where a thing stands on the screen, one of
+   six small screens in a grid of three, 6 apart, each 40 high, radius 8, the strong hairline; a mark
+   14 × 5 in the faint grey at its place, 7 from the top or bottom, 8 from the sides, the centred ones
+   in the middle. Under the pointer the grey shade; the chosen one the accent's edge over its tint,
+   its mark in the accent: the mark is what is being placed. */
+hk-place { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-width: 0; }
+hk-place > button {
+    position: relative; height: 40px; padding: 0;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius-small); background: transparent;
+    transition: background var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+hk-place > button:hover { background: var(--hover); }
+hk-place > button > span { position: absolute; width: 14px; height: 5px; border-radius: 3px; background: var(--text-faint); transition: background var(--motion) var(--ease); }
+hk-place > button[data-value^="t"] > span { top: 7px; }
+hk-place > button[data-value^="b"] > span { bottom: 7px; }
+hk-place > button[data-value$="l"] > span { left: 8px; }
+hk-place > button[data-value$="c"] > span { left: calc(50% - 7px); }
+hk-place > button[data-value$="r"] > span { right: 8px; }
+hk-place > button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+hk-place > button[aria-checked="true"] > span { background: var(--accent); }
 /* A pill may carry a swatch of colour before its word (--hk-swatch, set on the pill) and a count
    after it, faint, on the word's baseline. The count keeps room for --hk-count-digits figures (two
    unless the list says more), so a pill keeps its width while its count changes. */
@@ -345,7 +366,8 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-setting-row > .hk-setting-label { flex: 1; min-width: 0; display: grid; gap: 2px; }
 /* Stacked (.hk-stacked, H4; Manhwara's reader panel): the name 13 px in the muted grey, at its line's
    end the value in words in the faint grey (.hk-setting-value, where there is one: 1.2 GB kept now)
-   and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips).
+   and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips,
+   the place picker).
    The control is set left, so the arrow comes after it, on the line above, as nothing fits beside a
    control at the whole width. The arrow takes no more of its line than the name does, so the control
    stands 8 under the words. */

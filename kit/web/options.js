@@ -211,7 +211,10 @@ export const parts = [
         fixed: ['A bar with no mark at its end', 'A ranked bar has nothing behind it'],
         classes: ['hk-progress', 'hk-rank', 'halted'],
         fixture: { section: 'controls', cards: ['Progress'] } },
-    { id: 'place-picker', name: 'A place picker', group: 'controls', ...agreed(), line: 'What each part may vary, a place picker' },
+    { id: 'place-picker', name: 'A place picker', group: 'controls', state: built, line: 'What each part may vary, a place picker',
+        fixed: ['Six places, top and bottom, each left, centre or right', 'The chosen one\'s mark in the accent: it is what is being placed'],
+        use: ['hk-place value="bc" (tl tc tr bl bc br) with label or aria-labelledby, and default for its reset arrow; it builds its own six buttons, each named in its tooltip. A radio group: ← → move through the six, ↑ ↓ between top and bottom, each move choosing; change with detail.value. In a .hk-setting-row.hk-stacked its name (Bottom centre, also el.name) is written into the row\'s .hk-setting-value'],
+        fixture: { section: 'controls', cards: ['A place picker'] } },
     { id: 'stepper', name: 'A stepper', group: 'controls', ...agreed(), line: 'What each part may vary' },
     { id: 'tile', name: 'The tile', group: 'controls', ...waiting('Sonora and Ventura'), line: 'What each part may vary' },
 

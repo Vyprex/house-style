@@ -335,7 +335,8 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   pill keeps its width as the count changes; with a swatch of colour; joined on one ground, or
   apart, only the chosen one with a ground (Manhwara's library).
 - **A place picker:** one of several places on a screen (where a label goes), each a small
-  screen with a mark where the thing would stand, its name in the setting's label line.
+  screen with a mark where the thing would stand, the chosen one's mark in the accent; its name
+  in the setting's label line; the arrow keys move between them (H4).
 - **Chips:** with a count; with a swatch of colour; with a picture and a tick.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
   a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.

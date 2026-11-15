@@ -278,6 +278,10 @@
                 <div class="hk-setting-row hk-stacked" style="margin-top: var(--space-2)"><span class="hk-setting-label">Cache up to</span>
                     <hk-slider id="sw-cache" stops="256:256 MB|512:512 MB|1024:1 GB|2048:2 GB|3072:3 GB|5120:5 GB|10240:10 GB" value="2048" default="1024" label="Cache up to" mark data-say></hk-slider></div>
                 <p class="hk-note">100 is <i>The end</i>; the cache has seven stops, stepped by ← and →, not typed. The line on each track is its default.</p></div>
+            <div class="kp-control"><h3>A place picker</h3>
+                <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="pp-name">Label position</span><span class="hk-setting-value"></span><hk-reset for="pp"></hk-reset>
+                    <hk-place id="pp" value="br" default="bc" aria-labelledby="pp-name" data-say></hk-place></div>
+                <p class="hk-note">Six small screens, the mark where the label goes; ← → move through them, ↑ ↓ between top and bottom.</p></div>
         </div>
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>

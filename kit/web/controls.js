@@ -118,6 +118,74 @@ resettable(HkSegmented, {
 define('hk-segmented', HkSegmented);
 
 /**
+ * <hk-place value="bc" default="bc" label="Label position">: where on the screen a thing stands, one
+ * of six, drawn as six small screens (three across, top then bottom), a mark at each one's place;
+ * the chosen one's mark in the accent, as it is what is being placed. It builds its own buttons, each
+ * named in its tooltip. A radio group: ← → move through the six, ↑ ↓ between top and bottom; each
+ * move chooses. In a stacked setting row its name is said as the row's value (.hk-setting-value).
+ */
+const placeNames = { tl: 'Top left', tc: 'Top centre', tr: 'Top right', bl: 'Bottom left', bc: 'Bottom centre', br: 'Bottom right' };
+const places = Object.keys(placeNames);
+class HkPlace extends HTMLElement {
+    static observedAttributes = ['value', 'label'];
+    connectedCallback() {
+        this.setAttribute('role', 'radiogroup');
+        if (this.wired) return;
+        this.wired = true;
+        this.replaceChildren(...places.map(p => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.value = p;
+            b.dataset.tip = placeNames[p];
+            b.setAttribute('aria-label', placeNames[p]);
+            b.append(document.createElement('span'));
+            return b;
+        }));
+        this.addEventListener('click', e => {
+            const b = e.target.closest('button[data-value]');
+            if (b && b.dataset.value !== this.value) this.choose(b.dataset.value, false);
+        });
+        this.addEventListener('keydown', e => {
+            const i = places.indexOf(this.value), at = i < 0 ? 0 : i;
+            const next = { ArrowRight: (at + 1) % 6, ArrowLeft: (at + 5) % 6, ArrowDown: (at + 3) % 6, ArrowUp: (at + 3) % 6 }[e.key];
+            if (next === undefined) return;
+            e.preventDefault();
+            this.choose(places[next], true);
+        });
+        this.sync();
+    }
+    choose(v, focus) {
+        this.value = v;
+        if (focus) this.querySelector(`button[data-value="${v}"]`).focus();
+        say(this, 'change', v);
+    }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', v); }
+    /** The chosen place in words (Bottom centre); empty with none. */
+    get name() { return placeNames[this.value] ?? ''; }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.wired) return;
+        const label = this.getAttribute('label');
+        if (label) this.setAttribute('aria-label', label);
+        const chosen = places.includes(this.value) ? this.value : null;
+        for (const b of this.querySelectorAll('button[data-value]')) {
+            const on = b.dataset.value === this.value;
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', String(on));
+            b.tabIndex = on || (!chosen && b.dataset.value === 'tl') ? 0 : -1;
+        }
+        const said = this.closest('.hk-setting-row.hk-stacked')?.querySelector(':scope > .hk-setting-value');
+        if (said) said.textContent = this.name;
+    }
+}
+resettable(HkPlace, {
+    apply: (el, d) => { el.value = d; say(el, 'change', d); },
+    label: (el, d) => placeNames[d] ?? d,
+});
+define('hk-place', HkPlace);
+
+/**
  * <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number
  * at once. A chip with a picture (<img class="hk-picture" alt=""><span>its title</span>) gets its tick
  * box drawn before the picture, ticked while the chip is chosen: the chip is the control, so a press

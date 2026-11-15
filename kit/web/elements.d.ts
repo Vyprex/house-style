@@ -20,6 +20,7 @@ export type HkToggleEvent = HkEvent<boolean>;
 
 /** One of several: its value the chosen button's data-value. Says change. */
 export interface HkSegmentedElement extends HTMLElement { value: string }
+export interface HkPlaceElement extends HTMLElement { value: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br' | ''; readonly name: string }
 /** Any number at once: its value the pressed buttons' data-value. Says change. */
 export interface HkChipsElement extends HTMLElement { value: string[] }
 /** A setting on or off. Says change (true or false). */
@@ -76,7 +77,7 @@ export interface HkScrollbarElement extends HTMLElement {}
 
 declare global {
     interface HTMLElementTagNameMap {
-        'hk-segmented': HkSegmentedElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
+        'hk-segmented': HkSegmentedElement; 'hk-place': HkPlaceElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-status': HkStatusElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
@@ -86,6 +87,7 @@ declare global {
 /** What the app writes on each element, beyond the HTML attributes every element takes. */
 export interface HkAttributes {
     'hk-segmented': { value?: string; default?: string };
+    'hk-place': { value?: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br'; default?: string; label?: string };
     'hk-chips': {};
     'hk-switch': { checked?: boolean; label?: string; disabled?: boolean };
     'hk-handle': { value?: string; name?: string; disabled?: boolean };

@@ -252,6 +252,62 @@ for (const [id, away, home] of [['#sw-read', 70, 100], ['#sw-cache', 5120, 1024]
 const unmarked = await marked('#controls hk-slider', 130);
 ok(unmarked.wide === 0, `slider mark: none without mark (${JSON.stringify(unmarked)})`);
 
+// The place picker (H4, item 13): six small screens in a grid of three, 6 apart, each 40 high and a
+// third wide, radius 8, the strong hairline; a mark 14 × 5 radius 3 in the faint grey, 7 from the top
+// or bottom and 8 from the sides inside the edge, the centred ones in the middle. The chosen one the
+// accent's edge over its tint, its mark the accent; under the pointer the grey shade. A radio group:
+// ← → through the six, ↑ ↓ between top and bottom; its name the stacked row's value.
+const pp = '#pp';
+const ppLook = () => p.js(`JSON.stringify((() => { const probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
+    const el = document.querySelector('${pp}'), bs = [...el.querySelectorAll(':scope > button')], r = e => e.getBoundingClientRect(), g = el.getBoundingClientRect();
+    const out = { n: bs.length, role: el.getAttribute('role'), named: el.getAttribute('aria-labelledby'), places: {}, value: el.closest('.hk-setting-row').querySelector('.hk-setting-value').textContent };
+    for (const b of bs) { const a = r(b), m = r(b.firstElementChild), cb = getComputedStyle(b), cm = getComputedStyle(b.firstElementChild);
+        out.places[b.dataset.value] = { x: Math.round(a.x - g.x), y: Math.round(a.y - g.y), w: Math.round(a.width * 10) / 10, h: a.height, radius: cb.borderRadius, edge: cb.borderTopWidth,
+            top: Math.round(m.top - a.top), bottom: Math.round(a.bottom - m.bottom), left: Math.round(m.left - a.left), right: Math.round(a.right - m.right), mark: [m.width, m.height, cm.borderRadius].join(),
+            checked: b.getAttribute('aria-checked'), role: b.getAttribute('role'), tab: b.tabIndex, tip: b.dataset.tip,
+            look: [cb.borderTopColor === probe('color', 'var(--accent)') ? 'accent' : cb.borderTopColor === probe('color', 'var(--hairline-strong)') ? 'strong' : cb.borderTopColor,
+                cb.backgroundColor === probe('backgroundColor', 'var(--accent-soft)') ? 'tint' : cb.backgroundColor === probe('backgroundColor', 'var(--hover)') ? 'hover' : cb.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'none' : cb.backgroundColor,
+                cm.backgroundColor === probe('backgroundColor', 'var(--accent)') ? 'accent' : cm.backgroundColor === probe('backgroundColor', 'var(--text-faint)') ? 'faint' : cm.backgroundColor].join() }; }
+    return out; })())`).then(JSON.parse);
+const ppBox = await box(pp);
+const pl = await ppLook(), P = pl.places;
+ok(pl.n === 6 && pl.role === 'radiogroup' && pl.named === 'pp-name' && Object.values(P).every(b => b.role === 'radio'),
+    `place picker: six radios in a group, named by the row (${JSON.stringify({ n: pl.n, role: pl.role, named: pl.named })})`);
+ok(['tl', 'tc', 'tr'].every((k, i) => P[k].y === 0 && P[['bl', 'bc', 'br'][i]].y === 46 && P[['bl', 'bc', 'br'][i]].x === P[k].x) && Math.abs(P.tc.x - P.tl.x - P.tl.w - 6) <= 0.5 && Math.abs(P.tr.x - P.tc.x - P.tc.w - 6) <= 0.5
+    && new Set(Object.values(P).map(b => b.w)).size === 1 && Object.values(P).every(b => b.h === 40 && b.radius === '8px' && b.edge === '1px'),
+    `place picker: three across and two down, 6 apart, each 40 high, a third wide, radius 8, an edge of 1 (${JSON.stringify(P)})`);
+ok(Object.values(P).every(b => b.mark === '14,5,3px') && ['tl', 'tc', 'tr'].every(k => P[k].top === 8) && ['bl', 'bc', 'br'].every(k => P[k].bottom === 8)
+    && ['tl', 'bl'].every(k => P[k].left === 9) && ['tr', 'br'].every(k => P[k].right === 9) && ['tc', 'bc'].every(k => Math.abs(P[k].left - P[k].right) <= 1),
+    `place picker: the mark 14 × 5 radius 3 at its place, 7 from the top or bottom and 8 from the sides inside the edge, the centred in the middle (${JSON.stringify(Object.fromEntries(Object.entries(P).map(([k, b]) => [k, [b.mark, b.top, b.bottom, b.left, b.right]])))})`);
+await eased();
+const pl1 = await ppLook();
+ok(pl1.places.br.look === 'accent,tint,accent' && ['tl', 'tc', 'tr', 'bl', 'bc'].every(k => pl1.places[k].look === 'strong,none,faint') && pl1.places.br.checked === 'true' && pl1.places.br.tab === 0
+    && ['tl', 'tc', 'tr', 'bl', 'bc'].every(k => pl1.places[k].checked === 'false' && pl1.places[k].tab === -1),
+    `place picker: the chosen one the accent's edge over its tint, its mark the accent; the others the strong hairline, the faint mark; only it in the tab order (${JSON.stringify(Object.fromEntries(Object.entries(pl1.places).map(([k, b]) => [k, b.look])))})`);
+ok(pl1.value === 'Bottom right' && await resetShown('hk-reset[for="pp"] button') && await attr('hk-reset[for="pp"] button', 'aria-label') === 'Reset to Bottom centre',
+    `place picker: its name the row's value, off its default the arrow naming the default (${pl1.value})`);
+const ppAt = await p.centre(pp + ' [data-value="tl"]');
+await p.drawn(); // the scroll to it said first, as a scroll takes a tooltip away
+await p.mouse('mouseMoved', ppAt.x, ppAt.y, 'none'); await eased();
+const hoverLook = (await ppLook()).places.tl.look;
+const ppTip = await tipOver(pp + ' [data-value="tl"]') && await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+ok(hoverLook === 'strong,hover,faint' && ppTip === 'Top left', `place picker: under the pointer the grey shade, its name in a tooltip (${hoverLook}, ${ppTip})`);
+await p.click(pp + ' [data-value="bc"]'); await settled();
+const pl2 = await ppLook();
+ok(await attr(pp, 'value') === 'bc' && (await said()).includes('"bc"') && pl2.value === 'Bottom centre' && !await resetShown('hk-reset[for="pp"] button'),
+    `place picker: a click chooses, says change, names it in the row; at the default the arrow goes (${await said()}, ${pl2.value})`);
+const moves = [];
+for (const k of ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowRight']) {
+    await p.key(k); await settled();
+    moves.push(await p.js(`[document.querySelector('${pp}').value, document.activeElement.dataset.value].join('/')`));
+}
+ok(moves.join() === 'br/br,tr/tr,tc/tc,bc/bc,br/br,tl/tl' && (await said()).includes('"tl"'),
+    `place picker: → and ← move through the six, ↑ and ↓ between top and bottom, each choosing, the focus with it (${moves.join()})`);
+ok((await ppLook()).value === 'Top left' && await box(pp) === ppBox, 'place picker: the row says the new name; nothing moves');
+await p.click('hk-reset[for="pp"] button'); await settled();
+ok(await attr(pp, 'value') === 'bc' && (await ppLook()).value === 'Bottom centre' && (await said()).includes('"bc"'), 'place picker: the arrow puts the default back and says change');
+
 // 12. Field
 const fd = '#folder-field';
 const fBox = await box(fd);
