@@ -43,7 +43,7 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
 **The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
-(the owner's, 2026-11-15; not yet in `faults.mjs`, by name till then): `--planted`, new or edited
+(the owner's, 2026-11-15; `faults.mjs --changed` since 828f459): `--planted`, new or edited
 faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
 test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
 `browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
@@ -60,9 +60,8 @@ whole fault run (467, *"wayy too long"*) starts detached when the owner says the
 Manhwara takes H3 in its own session (§ Next).
 **Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed (*The proposal*, `concept.md`), Manhwara
 told; step 4 item by item, items 1–4 in 422270a (~250 older faults left to H4's whole run).
-**Exact next steps:** the gate in `faults.mjs` (`touchedBy`, its
-summary, the selection proofs; `--proof`, the two `tests/*faults*.sh`; ways `gate`, `gateHarness`
-into `kit/measure/fault-selection.mjs`; `LESSONS.md`); then items 5 (`.hk-own`) and 7 (`.hk-grid`).
+**Exact next step:** H4's items 5 (`.hk-own`) and 7 (`.hk-grid`), as `concept.md` says, each
+committed after `faults.mjs --changed`.
 **kotlin-lsp gains: on in the block** (2026-11-15; figures in its commit, `tools/lsp-trial.mjs`).
 The older device installs 271.2085.0 or later. Unbuilt, `R` reads unresolved: the Android
 projects take `DEVELOPMENT.android.md` *Gradle*'s new line at their next migration.
