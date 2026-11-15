@@ -3,14 +3,14 @@
 ## Now
 
 **Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
-where knowledge lives) is closed (§ Done). Two devices: the **older** (the one with
-`C:\Coding\Specs`) and the **newer** (first used 2026-11-06).
+where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Specs`, told apart
+by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
+device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
-and every clone), then `node tools/check-device.mjs`. The owner is not sure it has everything,
-and the check was only ever run on the newer device. What fails is set up as `README.md`, *A new
-device*, says, and the owner has said anything needed may be installed; a value that differs from
-the block is asked of the owner. The settings the newer device sets beyond the block
+and every clone), then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new
+device*, says (anything needed may be installed); a value that differs from the block is asked of
+the owner. The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
 word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
 only `authenticate` and `complete_authentication`, so no lookup can happen, and not being used
@@ -32,8 +32,8 @@ configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 30 `house-faults-*` in temp.
 The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14); 7 back by
-2026-11-15, as their cause is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome still holds after
-300 ms, and a suite ended early never calls it.
+2026-11-15, as their cause is not fixed: `checks/browser.mjs` close() gives up on a profile
+Chrome still holds after 300 ms, and a suite ended early never calls it.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -62,16 +62,18 @@ step 2 measured in Manhwara's app by `kit/measure/manhwara-h4.mjs`; step 3 **agr
 **Exact next step:** H4 step 4, building *The proposal* item by item in `kit/web/` (recipes,
 catalogue, configurator, checks), each commit its suite and `--changed`, pushed; the answer
 lines (items 1–5, 7) first. The guard so far: 5 to parts, 0 to tools.
-**Asked of the owner, not answered (2026-11-15):** which device this is. `C:\Coding\Specs` is
-here (the older), but the newer's own settings are too and no project's transcripts but
-Manhwara's; `check-device.mjs` failed on `kotlin-lsp` (on here, off in the block; it exits 7).
-The older device's paragraph above waits on the answer.
+**The newer device's check (2026-11-15):** two fails, both `kotlin-lsp`: on here, off in the
+block (copied from the older device in c1c4f55, no reason kept); and its server, `ILS-263.7084.0`,
+exits at once with *"This build of kotlin-server has expired"*, so it never ran here.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
+Whether `kotlin-lsp` is on in the block (recommended: on, as the Android projects are Kotlin and
+step 5 installs its server anyway; the newer device then takes the latest release, the older the
+same at its check), or off on the newer device too.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 

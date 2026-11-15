@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A device is told by what cannot move to another.** The older device was "the
+  one with `C:\Coding\Specs`" until Specs was cloned on the newer too, and a session then could
+  not say where it ran. A folder, a clone or a setting can appear on any device; a device's name
+  may not be written down. What stays is the device's own past: transcripts never leave it, so
+  the date of its first house-style session tells the two apart for good.
+
 - **2026-11-15 — A rule goes with what it answered.** `button.hk-cover-title { display: grid;
   align-content: start; }` was there because a button centres what it holds, inside the 2.6em
   room that `min-height` kept. c850c86 removed that room but kept the rule. Measured with the rule
