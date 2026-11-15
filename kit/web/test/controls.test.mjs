@@ -306,6 +306,52 @@ ok(inlineCalm.accent && inlineCalm.weight === '600' && inlineCalm.size && inline
     'inline action: the accent, 600, the sentence\'s size, no ground, padding or corners, on its line, the line no higher ' + JSON.stringify(inlineCalm));
 ok(inlineOver.line === 'underline' && inlineOver.ground === 'rgba(0, 0, 0, 0)', 'inline action: under the pointer underlined, no ground ' + JSON.stringify(inlineOver));
 
+// 11. Answer lines (H4, items 1-4): the box 52 high at least, padding 0 16, radius 12, the strong
+// hairline on --surface-low, every one the same height; a press answers with no checked state left.
+// The detail 13 px faint, on the words' baseline 12 after them, cut with … where the line is short;
+// the baseline within 0.2, as centring the two puts them ~0.35 apart (0 when they share it).
+// The danger answer's words red at rest, its box as any other's; under the pointer an answer's
+// ground the grey shade, the border as it was, and the danger one's the red over 14 % of it.
+const answerLook = sel => p.js(`(() => { const t = document.documentElement;
+    const as = (prop, v) => { const probe = document.createElement('i'); probe.style.cssText = prop + ': ' + v; t.append(probe); const c = getComputedStyle(probe)[prop === 'color' ? 'color' : 'backgroundColor']; probe.remove(); return c; };
+    const b = document.querySelector(${JSON.stringify(sel)}), s = getComputedStyle(b), r = b.getBoundingClientRect(), note = b.querySelector('.hk-note');
+    const out = { height: Math.round(r.height * 10) / 10, padding: s.padding, radius: s.borderRadius, border: s.borderTopWidth, edge: s.borderTopColor === as('color', 'var(--hairline-strong)'),
+        ground: s.backgroundColor === as('background-color', 'var(--surface-low)') ? 'low' : s.backgroundColor === as('background-color', 'var(--surface)') ? 'surface'
+            : s.backgroundColor === as('background-color', 'color-mix(in srgb, var(--danger) 14%, transparent)') ? 'red' : s.backgroundColor,
+        red: s.color === as('color', 'var(--danger)'), redEdge: s.borderTopColor === as('color', 'var(--danger)'), opacity: s.opacity, checked: b.getAttribute('aria-checked') };
+    if (note) {
+        const n = getComputedStyle(note), range = document.createRange(); range.selectNodeContents(b.firstChild); const w = range.getBoundingClientRect();
+        range.selectNodeContents(note); const d = range.getBoundingClientRect();
+        // Each baseline read off a probe of no height standing on it: the words wrapped in a span
+        // in a copy, which lays out as the bare words do (a span is the grid item in their place).
+        const copy = b.cloneNode(true), words = document.createElement('span'); copy.firstChild.replaceWith(words); words.append(b.firstChild.cloneNode());
+        copy.style.cssText = 'position: absolute; left: 0; top: 0; width: ' + r.width + 'px'; b.parentElement.append(copy);
+        const line = e => { const probe = document.createElement('i'); probe.style.cssText = 'display: inline-block; width: 0; height: 0'; e.prepend(probe); return probe.getBoundingClientRect().top; };
+        const baseline = Math.round((line(words) - line(copy.querySelector('.hk-note'))) * 10) / 10; copy.remove();
+        Object.assign(out, { size: n.fontSize, faint: n.color === as('color', 'var(--text-faint)'), gap: Math.round((d.left - w.right) * 10) / 10,
+            baseline, cut: note.scrollWidth > note.clientWidth && n.textOverflow === 'ellipsis', inside: note.getBoundingClientRect().right <= r.right - 16 });
+    }
+    return out; })()`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+const answers = [];
+for (let i = 1; i <= 5; i++) answers.push(await answerLook(`#answers .hk-answer:nth-child(${i})`));
+const [keep, long, , danger, greyed] = answers;
+ok(answers.every(a => a.height === 52 && a.padding === '0px 16px' && a.radius === '12px' && a.border === '1px' && a.edge && a.ground === 'low'),
+    'answer lines: 52 high, padding 0 16, radius 12, the strong hairline on --surface-low ' + JSON.stringify(answers.map(({ height, padding, radius, edge, ground }) => ({ height, padding, radius, edge, ground }))));
+ok(keep.size === '13px' && keep.faint && keep.gap === 12 && Math.abs(keep.baseline) < 0.2 && !keep.cut,
+    'answer lines: the detail 13 px faint, 12 after the words, on their baseline ' + JSON.stringify(keep));
+ok(long.cut && long.inside && long.height === 52, 'answer lines: a long detail cut with …, inside its line, the line one height ' + JSON.stringify(long));
+ok(danger.red && danger.edge && danger.ground === 'low' && !keep.red, 'answer lines: the danger answer\'s words red at rest, its box as any other\'s ' + JSON.stringify(danger));
+ok(greyed.opacity === '0.38', 'answer lines: greyed at 38 % ' + JSON.stringify(greyed));
+const overAnswer = async sel => { const at = await p.centre(sel); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased(); const l = await answerLook(sel); await p.mouse('mouseMoved', 5, 5, 'none'); await eased(); return l; };
+const keepOver = await overAnswer('#answers .hk-answer:nth-child(1)'), dangerOver = await overAnswer('#answers .hk-answer:nth-child(4)'), greyedOver = await overAnswer('#answers .hk-answer:nth-child(5)');
+ok(keepOver.ground === 'surface' && keepOver.edge, 'answer lines: under the pointer the grey shade, the border as it was ' + JSON.stringify(keepOver));
+ok(dangerOver.ground === 'red' && dangerOver.redEdge, 'answer lines: the danger one under the pointer the red border over 14 % of it ' + JSON.stringify(dangerOver));
+ok(greyedOver.ground === 'low', 'answer lines: a greyed one has no pointer shade ' + JSON.stringify(greyedOver));
+await p.js(`document.getElementById('said').textContent = ''`);
+await p.click('#answers .hk-answer:nth-child(1)'); await settled();
+ok(await said() === 'Answered: Keep 56' && await attr('#answers .hk-answer:nth-child(1)', 'aria-checked') === null, `answer lines: a press answers, no checked state left (${await said()})`);
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

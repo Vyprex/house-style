@@ -316,15 +316,26 @@ hk-slider .hk-slider-value:focus { border-color: var(--accent); background: var(
 .hk-setting-row { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; }
 .hk-setting-row > .hk-setting-label { flex: 1; min-width: 0; display: grid; gap: 2px; }
 
-/* 11. Answer lines: one answer of a question, full width, one height. */
+/* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
+   applies at once, and the message says what was done, with Undo: no checked state. Where answers
+   are picked and then confirmed they are a radio group, aria-checked. Under the pointer the grey
+   shade, as every control's: the accent there would say *chosen* before anything is (H4). A grid,
+   so its words and their grey line of detail share a baseline while the line stays centred; the
+   detail 12 after the words, cut with … where the line is short. */
 .hk-answers { display: grid; gap: var(--space-2); }
 .hk-answer {
-    display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 52px; padding: 0 var(--space-4); text-align: left;
+    display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; align-content: center; align-items: baseline; column-gap: var(--space-3);
     border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text);
+    width: 100%; min-height: 52px; padding: 0 var(--space-4); text-align: left; white-space: nowrap;
 }
 .hk-answer:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface); }
 .hk-answer[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.hk-answer .hk-note { margin-left: auto; }
+.hk-answer:has(> .hk-note) { grid-template-columns: max-content minmax(0, 1fr); }
+.hk-answer > .hk-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-secondary); color: var(--text-faint); }
+/* The answer that destroys: its words in the danger red at rest, so it is told apart before the
+   pointer is on it; the red border over 14 % of the red kept for the moment of pressing (H4). */
+.hk-answer.danger { color: var(--danger); }
+.hk-answer.danger:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 
 /* 12. A field: Enter confirms, Esc leaves; a wrong value says why on its own line, whose room is kept. */
 hk-field { display: grid; gap: 6px; min-width: 0; }

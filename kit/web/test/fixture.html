@@ -206,7 +206,15 @@
                 <hk-slider min="50" max="200" step="10" value="120" default="100" unit="%" label="Text size" data-say></hk-slider>
                 <p class="hk-note">Click the value to type one: 137 stays 137, 900 becomes 200. The arrow before the value resets to 100%.</p></div>
             <div class="kp-control"><h3>11 · Answer lines</h3>
-                <div class="hk-answers" role="radiogroup" id="answers">
+                <div class="hk-answers" id="answers">
+                    <button class="hk-answer">Keep 56<span class="hk-note">This PC · read up to chapter 56</span></button>
+                    <button class="hk-answer">Keep 61<span class="hk-note">AniList · read up to chapter 61 on 12 November, two days after this PC last synced</span></button>
+                    <button class="hk-answer">Leave it for now</button>
+                    <button class="hk-answer danger">Delete 7 chapters<span class="hk-note">1.2 GB on this PC</span></button>
+                    <button class="hk-answer" aria-disabled="true" data-tip="Nothing is ticked">Remove 0, keep 6</button>
+                </div>
+                <p class="hk-note">A press answers at once; picked, then confirmed, they are a radio group:</p>
+                <div class="hk-answers" role="radiogroup" id="answers-radio">
                     <button class="hk-answer" role="radio" aria-checked="true">Keep the one on this device<span class="hk-note">read to 56</span></button>
                     <button class="hk-answer" role="radio" aria-checked="false">Keep the one on AniList<span class="hk-note">read to 61</span></button>
                 </div></div>
@@ -470,7 +478,8 @@
     });
     // Markup-only parts: the page sets their state, as a framework would.
     for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
+    for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { if (a.getAttribute('aria-disabled') !== 'true') document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
+    for (const a of document.querySelectorAll('#answers-radio .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers-radio .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
     // The layers: what each did, on its own line.
     const layerSaid = document.getElementById('layer-said');
     for (const type of ['change', 'leave', 'confirm']) document.addEventListener(type, e => {

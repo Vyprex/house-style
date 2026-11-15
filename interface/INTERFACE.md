@@ -146,7 +146,16 @@ pills there — and every one of them is rebuilt once the owner sees it.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
-11. **Answer lines**, full width and one height, for choosing one answer of a question.
+11. **Answer lines**, full width and one height, for choosing one answer of a question. Where the
+    answer applies at once a press acts, and the message says what was done, with Undo: no
+    checked state is left. Where answers are picked and then confirmed (a page of steps) they are
+    a radio group, the picked one in the accent. Under the pointer the grey shade, as every
+    control's: the accent there would say *chosen* before anything is (Manhwara's accent border
+    gives way). A grey line of detail stands beside the words on their baseline, 12 after them,
+    cut with … where the line is short: it reads as part of the answer, where at the line's end
+    it read as a second column. The answer that destroys has its words in the danger red at rest,
+    so it is told apart before the pointer is on it, and names what it does (*Delete 7
+    chapters*); the red border over a tint of it comes only under the pointer (H4).
 12. **A field** for typing: Enter confirms, Esc (or Back) leaves; a wrong value says why on its
     own line, and its button stays greyed until the value is right. A number is typed in a
     number field, its figures centred, stepped by ↑ and ↓ within its range and no spinner arrows;
