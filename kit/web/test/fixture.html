@@ -57,6 +57,8 @@
     .kp-control { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
     .kp-control > h3 { font-size: var(--type-secondary); font-weight: var(--weight-strong); color: var(--text-muted); }
     .kp-control > .hk-note { margin: 0; }
+    /* A card as a reader panel's (Manhwara's setting card), raised on the panel. */
+    .kp-raised { background: var(--surface-high); border-radius: var(--radius); padding: var(--space-4); }
     .kp-said { margin: var(--space-3) 0 0; min-height: 1.45em; }
 
     .kp-icons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -282,6 +284,10 @@
                 <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="pp-name">Label position</span><span class="hk-setting-value"></span><hk-reset for="pp"></hk-reset>
                     <hk-place id="pp" value="br" default="bc" aria-labelledby="pp-name" data-say></hk-place></div>
                 <p class="hk-note">Six small screens, the mark where the label goes; ← → move through them, ↑ ↓ between top and bottom.</p></div>
+            <div class="kp-control"><h3>A stepper</h3>
+                <div class="kp-raised"><hk-stepper id="st" step="chapter" value="56" data-say></hk-stepper></div>
+                <div class="kp-raised"><hk-stepper id="st-week" step="week" heading="This week" first data-say></hk-stepper></div>
+                <p class="hk-note">On a raised card, as in a reader's panel. 300 chapters: the middle opens them all with a search; the week's place is the page's, and there is no week before this one.</p></div>
         </div>
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>
@@ -523,7 +529,19 @@
 
     // What each live control just said.
     const said = document.getElementById('said');
-    for (const type of ['change', 'confirm', 'leave']) document.addEventListener(type, e => {
+    // The stepper's 300 chapters, the 56th current; and the week's, whose place the page keeps.
+    {
+        const names = ['The Lantern Keeper', 'Ashes in the Rain', 'A Door Left Open', 'Night Market', 'What the River Took'];
+        document.getElementById('st').items = Array.from({ length: 300 }, (_, i) => ({ value: String(i + 1), number: String(i + 1),
+            name: i === 55 ? 'The long way round the mountain, where the old road ends and the snow begins' : names[i % 5] }));
+        let week = 0;
+        document.getElementById('st-week').addEventListener('step', e => {
+            week += e.detail.value;
+            e.target.setAttribute('heading', week === 0 ? 'This week' : week === 1 ? 'Next week' : `In ${week} weeks`);
+            e.target.toggleAttribute('first', week === 0);
+        });
+    }
+    for (const type of ['change', 'confirm', 'leave', 'step']) document.addEventListener(type, e => {
         if (e.target.closest?.('[data-say], hk-field')) said.textContent = `${e.target.localName} said ${type}: ${JSON.stringify(e.detail?.value)}`;
     });
     // Markup-only parts: the page sets their state, as a framework would.

@@ -49,12 +49,12 @@ document.addEventListener('click', e => {
 }, true);
 
 // --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
-// too, as from any field); its × empties it and changes nothing else: the field focused before is
+// too, as from any field; in a stepper's list it closes the list); its × empties it and changes nothing else: the field focused before is
 // focused after, one that was not stays so (a press on the × takes no focus). Pressed from the
 // keyboard, the × going with the text, focus moves to the field rather than nowhere ----------------
 document.addEventListener('keydown', e => {
     const input = e.target;
-    if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || input.closest('dialog, [popover]')) return;
+    if (e.key !== 'Escape' || !(input instanceof HTMLInputElement) || !input.closest('.hk-search') || input.closest('dialog, [popover], hk-stepper')) return;
     input.blur();
     e.preventDefault();
     e.stopPropagation();
@@ -184,6 +184,132 @@ resettable(HkPlace, {
     label: (el, d) => placeNames[d] ?? d,
 });
 define('hk-place', HkPlace);
+
+/**
+ * <hk-stepper step="chapter" value="56" placeholder="Find a chapter" empty="No chapter matches">: ‹ and ›
+ * step one way or the other, the middle says where one is: two lines (Chapter 56 over its name) or one.
+ * With el.items, [{ value, number, name, heading }] in their order (heading by default the step and the
+ * number: Chapter 56), the arrows move through them, greyed at an end, their tooltip then saying why;
+ * the middle opens the whole list under it: a pill search field, focused at once, over the rows,
+ * scrolled to the current one. A row picked, or Enter in the field on the first one found, chooses and
+ * closes it; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
+ * items the app keeps the place: heading and line say it, first and last grey an arrow, each arrow says
+ * step (detail.value -1 or 1), and a click on the middle is the app's. The rows are made when the list
+ * first opens and found by hiding the rest, so a list of thousands stays quick.
+ */
+let steppers = 0;
+const stepperRow = (item, current) => `<button type="button" data-value="${escapeHtml(item.value)}"${current ? ' aria-current="true"' : ''}>`
+    + `<span class="hk-stepper-number hk-figures">${escapeHtml(item.number ?? item.value)}</span><span class="hk-stepper-name">${escapeHtml(item.name ?? '')}</span></button>`;
+class HkStepper extends HTMLElement {
+    static observedAttributes = ['value', 'step', 'heading', 'line', 'first', 'last', 'placeholder', 'empty'];
+    #items = null;
+    connectedCallback() {
+        if (this.wired) return this.sync();
+        this.wired = true;
+        const id = 'hk-stepper-' + ++steppers;
+        this.innerHTML = `<div class="hk-stepper-row"><button type="button" class="hk-icon-button hk-stepper-previous">${iconSvg('previous')}</button>`
+            + `<button type="button" class="hk-stepper-middle"><span class="hk-stepper-words"><span class="hk-stepper-heading"></span><span class="hk-stepper-line"></span></span>${iconSvg('opens-here')}</button>`
+            + `<button type="button" class="hk-icon-button hk-stepper-next">${iconSvg('next')}</button></div>`
+            + `<div class="hk-stepper-box" id="${id}" hidden><label class="hk-search hk-pill">${iconSvg('search')}<input type="search"><button type="button" class="hk-search-clear" tabindex="-1">${iconSvg('close')}</button></label>`
+            + `<div class="hk-scroll"><div class="hk-scroll-area hk-stepper-list"></div><hk-scrollbar></hk-scrollbar></div><p class="hk-stepper-empty" hidden></p></div>`;
+        [this.previous, this.middle, this.next] = this.querySelectorAll('.hk-stepper-row > button');
+        this.box = this.querySelector('.hk-stepper-box');
+        this.field = this.box.querySelector('input');
+        this.list = this.box.querySelector('.hk-stepper-list');
+        this.middle.setAttribute('aria-controls', id);
+        this.previous.addEventListener('click', () => this.move(-1));
+        this.next.addEventListener('click', () => this.move(1));
+        this.middle.addEventListener('click', () => { if (this.#items) this.open = this.box.hidden; });
+        this.field.addEventListener('input', () => this.find());
+        this.list.addEventListener('click', e => { const b = e.target.closest('button[data-value]'); if (b) this.pick(b.dataset.value); });
+        this.box.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); return; }
+            const shown = [...this.list.querySelectorAll(':scope > button:not([hidden])')];
+            if (e.key === 'Enter' && e.target === this.field) { e.preventDefault(); if (shown[0]) this.pick(shown[0].dataset.value); return; }
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            e.preventDefault();
+            const at = shown.indexOf(e.target), to = e.key === 'ArrowDown' ? (at < 0 ? 0 : at + 1) : at - 1;
+            if (to < 0) this.field.focus(); else shown[Math.min(to, shown.length - 1)]?.focus();
+        });
+        this.sync();
+    }
+    /** The steps, in their order: [{ value, number, name, heading }]; null for a stepper whose place the app keeps. */
+    get items() { return this.#items; }
+    set items(list) { this.#items = list ? [...list] : null; this.made = false;
+        if (this.open) { if (this.#items) this.make(); else this.box.hidden = true; }
+        this.sync();
+    }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', v); }
+    get open() { return this.box ? !this.box.hidden : false; }
+    set open(on) {
+        if (!this.wired || !this.#items || on === this.open) return;
+        this.box.hidden = !on;
+        this.middle.setAttribute('aria-expanded', String(on));
+        if (!on) return;
+        this.field.value = '';
+        if (!this.made) this.make(); else this.find();
+        this.field.focus();
+        this.list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'center' });
+    }
+    #at() { return this.#items ? this.#items.findIndex(i => String(i.value) === this.value) : -1; }
+    move(by) {
+        if (!this.#items) return say(this, 'step', by);
+        const to = this.#items[this.#at() + by];
+        if (to) { this.value = to.value; say(this, 'change', this.value); }
+    }
+    pick(v) {
+        this.open = false;
+        this.middle.focus();
+        if (v !== this.value) { this.value = v; say(this, 'change', v); }
+    }
+    make() {
+        this.list.innerHTML = this.#items.map(item => stepperRow(item, String(item.value) === this.value)).join('');
+        this.made = true;
+        this.find();
+    }
+    find() {
+        const words = this.field.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let found = 0;
+        this.#items.forEach((item, i) => {
+            const text = `${item.number ?? item.value} ${item.name ?? ''}`.toLowerCase();
+            const hit = words.every(w => text.includes(w));
+            this.list.children[i].hidden = !hit;
+            if (hit) found++;
+        });
+        this.box.querySelector('.hk-stepper-empty').hidden = found > 0;
+    }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.wired) return;
+        const step = this.getAttribute('step') || 'step', Step = step[0].toUpperCase() + step.slice(1);
+        const items = this.#items, at = this.#at(), item = items?.[at];
+        const heading = item ? item.heading ?? `${Step} ${item.number ?? item.value}` : this.getAttribute('heading') ?? '';
+        const line = item ? item.name ?? '' : this.getAttribute('line') ?? '';
+        this.querySelector('.hk-stepper-heading').textContent = heading;
+        const lineEl = this.querySelector('.hk-stepper-line');
+        lineEl.textContent = line;
+        lineEl.hidden = !line;
+        this.middle.classList.toggle('hk-two-lines', !!line);
+        this.middle.classList.toggle('hk-opens', !!items);
+        if (items) this.middle.setAttribute('aria-expanded', String(this.open)); else this.middle.removeAttribute('aria-expanded');
+        this.middle.setAttribute('aria-label', [heading, line].filter(Boolean).join(', '));
+        const first = items ? at <= 0 : this.hasAttribute('first'), last = items ? at < 0 || at === items.length - 1 : this.hasAttribute('last');
+        for (const [b, end, way, why] of [[this.previous, first, 'Previous', 'first'], [this.next, last, 'Next', 'last']]) {
+            b.setAttribute('aria-label', `${way} ${step}`);
+            b.setAttribute('aria-disabled', String(end));
+            if (end) b.dataset.tip = `This is the ${why} ${step}`; else delete b.dataset.tip;
+        }
+        this.field.placeholder = this.getAttribute('placeholder') || `Find a ${step}`;
+        this.field.setAttribute('aria-label', this.field.placeholder);
+        this.box.querySelector('.hk-search-clear').setAttribute('aria-label', 'Clear the search');
+        this.box.querySelector('.hk-stepper-empty').textContent = this.getAttribute('empty') || `No ${step} matches`;
+        if (this.made) for (const b of this.list.children) {
+            if (b.dataset.value === this.value) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        }
+    }
+}
+define('hk-stepper', HkStepper);
 
 /**
  * <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number

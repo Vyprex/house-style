@@ -433,8 +433,11 @@ which the app says); amber on its tint for a change the owner did not make that 
 in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3). Built
 at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
 on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
-running job; answered, it says so in place, kept where it is so the page never moves.
-Agreed, built in its batch: the key editor; presets; the tile and the ranked bar; a stepper, *‹ Week ›* or *‹ 3 of 12 ›*; the
+running job; answered, it says so in place, kept where it is so the page never moves. And the
+stepper, *‹ Week ›* or *‹ Chapter 56 ›*: an arrow with no step that way greyed, its tooltip
+saying why; where the steps can be listed, its middle opens them all under it with a search, the
+current one shaded as in a menu, and a long list opens as fast as a short one.
+Agreed, built in its batch: the key editor; presets; the tile and the ranked bar; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail

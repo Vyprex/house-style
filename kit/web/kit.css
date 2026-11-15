@@ -256,6 +256,51 @@ hk-place > button[data-value$="c"] > span { left: calc(50% - 7px); }
 hk-place > button[data-value$="r"] > span { right: 8px; }
 hk-place > button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
 hk-place > button[aria-checked="true"] > span { background: var(--accent); }
+
+/* A stepper (hk-stepper, H4; Manhwara's chapter card): ‹ and › the icon buttons, 40, greyed at the
+   kit's 38 % with no step that way; 6 between them and the middle, a button the whole width, 52 high
+   with two lines (the heading 14 px 600 over its line 12 px in the muted grey) or 40 with one, radius
+   12, padding 0 12 0 14, on --surface (Manhwara's black at 28 % over its card comes to the same),
+   --surface-low under the pointer and while open, so it stands on a raised card (--surface-high, as
+   the reader panel's): on a .hk-card that shade is the card's own; where it opens a list ⌄ 18 at its
+   end, turning ⌃.
+   Open: 10 under it the pill search field, 8 under that the list, 260 high at most in its own scroll
+   (the bar's 14 kept clear); rows 36, padding 6 10, radius 8, the number 14 px 600 in 42 at least, 12
+   after it the name in the muted grey; the current row shaded by the menu's rule; nothing found,
+   centred in the faint grey. A row off screen is not laid out (content-visibility), so thousands of
+   rows open as fast as a few. */
+/* Its width is its place's, never its words': a long name is cut, not widening a column (contain). */
+hk-stepper { display: block; min-width: 0; contain: inline-size; }
+.hk-stepper-row { display: flex; align-items: center; gap: 6px; }
+.hk-stepper-middle {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); height: var(--control-height); padding: 0 var(--space-3) 0 14px;
+    border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: left;
+    transition: background var(--motion) var(--ease);
+}
+.hk-stepper-middle.hk-two-lines { height: 52px; }
+.hk-stepper-middle:is(:hover, [aria-expanded="true"]) { background: var(--surface-low); }
+.hk-stepper-words { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hk-stepper-words > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-stepper-heading { font-size: var(--type-body); font-weight: var(--weight-strong); }
+.hk-stepper-line { font-size: var(--type-small); color: var(--text-muted); }
+.hk-stepper-middle > .hk-icon { width: 18px; height: 18px; color: var(--text-muted); transition: transform var(--motion) var(--ease); }
+.hk-stepper-middle:not(.hk-opens) > .hk-icon { display: none; }
+.hk-stepper-middle[aria-expanded="true"] > .hk-icon { transform: rotate(180deg); }
+.hk-stepper-box { display: flex; flex-direction: column; gap: var(--space-2); margin-top: 10px; }
+.hk-stepper-box > .hk-scroll { max-height: 260px; }
+.hk-stepper-list { display: flex; flex-direction: column; padding-right: 14px; }
+.hk-stepper-list > button {
+    display: flex; align-items: baseline; gap: var(--space-3); flex: none; min-height: 36px; padding: 6px 10px;
+    border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text); text-align: left; outline: 0;
+    content-visibility: auto; contain-intrinsic-size: auto 36px;
+}
+.hk-stepper-list > button:is(:hover, :focus-visible) { background: var(--hover); }
+.hk-stepper-list > button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.hk-stepper-list > button[aria-current="true"] { background: var(--hairline-strong); text-shadow: 0 0 0.6px currentColor; }
+.hk-stepper-list > button[aria-current="true"]:is(:hover, :focus-visible) { background: rgb(var(--ink) / 0.16); color: rgb(var(--ink)); }
+.hk-stepper-number { flex: none; min-width: 42px; font-weight: var(--weight-strong); }
+.hk-stepper-name { min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-stepper-empty { margin: 0; padding: var(--space-3); color: var(--text-faint); text-align: center; }
 /* A pill may carry a swatch of colour before its word (--hk-swatch, set on the pill) and a count
    after it, faint, on the word's baseline. The count keeps room for --hk-count-digits figures (two
    unless the list says more), so a pill keeps its width while its count changes. */

@@ -308,6 +308,119 @@ ok((await ppLook()).value === 'Top left' && await box(pp) === ppBox, 'place pick
 await p.click('hk-reset[for="pp"] button'); await settled();
 ok(await attr(pp, 'value') === 'bc' && (await ppLook()).value === 'Bottom centre' && (await said()).includes('"bc"'), 'place picker: the arrow puts the default back and says change');
 
+// The stepper (H4, item 14): ‹ and › the icon buttons, 40, 6 from the middle, greyed at 38 % with no
+// step that way and their tooltip saying why; the middle the whole width between, 52 high with two
+// lines (the heading 14 px 600 over its line 12 px muted) or 40 with one, radius 12, padding 0 12 0 14,
+// on --surface, --surface-low under the pointer and open; ⌄ 18 at its end where it opens a list,
+// turned when open. Open: 10 under it the pill search 40, focused; 8 under that the list, 260 at most,
+// the current row in view and shaded by the menu's rule; rows 36, padding 6 10, radius 8, the number
+// 600 in 42, the name 12 after it, muted; nothing found centred in the faint grey.
+const stp = '#st', stw = '#st-week';
+const stLook = sel => p.js(`JSON.stringify((() => { const probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
+    const el = document.querySelector('${sel}'), r = e => e.getBoundingClientRect(), cs = e => getComputedStyle(e);
+    const [pv, mid, nx] = el.querySelectorAll('.hk-stepper-row > button'), h = el.querySelector('.hk-stepper-heading'), l = el.querySelector('.hk-stepper-line'), ch = mid.querySelector('.hk-icon');
+    const grounds = { surface: probe('backgroundColor', 'var(--surface)'), low: probe('backgroundColor', 'var(--surface-low)') };
+    const ground = c => Object.keys(grounds).find(k => grounds[k] === c) ?? c;
+    return { prev: [r(pv).width, r(pv).height, pv.getAttribute('aria-label'), pv.getAttribute('aria-disabled'), cs(pv).opacity, pv.dataset.tip ?? ''],
+        next: [r(nx).width, r(nx).height, nx.getAttribute('aria-label'), nx.getAttribute('aria-disabled'), cs(nx).opacity, nx.dataset.tip ?? ''],
+        gaps: [Math.round(r(mid).left - r(pv).right), Math.round(r(nx).left - r(mid).right), Math.round(r(nx).right - r(pv).left) === Math.round(r(el).width)],
+        mid: [r(mid).height, cs(mid).borderRadius, cs(mid).paddingLeft, cs(mid).paddingRight, ground(cs(mid).backgroundColor), mid.getAttribute('aria-expanded')],
+        heading: [h.textContent, cs(h).fontSize, cs(h).fontWeight], line: [l.hidden ? null : l.textContent, cs(l).fontSize, cs(l).color === probe('color', 'var(--text-muted)')],
+        chevron: cs(ch).display === 'none' ? 'none' : [r(ch).width, cs(ch).transform, Math.round(r(mid).right - r(ch).right)] }; })())`).then(JSON.parse);
+const stOpenLook = () => p.js(`JSON.stringify((() => { const probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
+    const el = document.querySelector('${stp}'), r = e => e.getBoundingClientRect(), cs = e => getComputedStyle(e);
+    const mid = el.querySelector('.hk-stepper-middle'), box = el.querySelector('.hk-stepper-box'), field = box.querySelector('input'), area = box.querySelector('.hk-scroll-area');
+    const rows = [...area.children].filter(b => cs(b).display !== 'none'), cur = area.querySelector('[aria-current="true"]'), empty = box.querySelector('.hk-stepper-empty');
+    const row = cur ?? rows[0], n = row?.querySelector('.hk-stepper-number'), nm = row?.querySelector('.hk-stepper-name');
+    return { shown: cs(box).display !== 'none', under: Math.round(r(field).top - r(mid).bottom), field: [r(field).height, cs(field).borderRadius, document.activeElement === field, field.placeholder],
+        list: [Math.round(r(area).top - r(field).bottom), r(area).height], rows: rows.length, names: rows.slice(0, 3).map(b => b.textContent),
+        current: cur ? [cur.dataset.value, r(cur).top >= r(area).top && r(cur).bottom <= r(area).bottom, cs(cur).backgroundColor === probe('backgroundColor', 'var(--hairline-strong)')] : null,
+        row: row ? [r(row).height, cs(row).padding, cs(row).borderRadius, r(n).width >= 42 && Math.round(r(nm).left - r(n).right) === 12 && cs(n).width === '42px', cs(n).fontWeight, cs(nm).color === probe('color', 'var(--text-muted)')] : null,
+        empty: cs(empty).display === 'none' ? null : [empty.textContent, cs(empty).textAlign, cs(empty).color === probe('color', 'var(--text-faint)')] }; })())`).then(JSON.parse);
+await p.js(`document.querySelector('${stp}').scrollIntoView({ block: 'start' })`); await p.drawn();
+const stRow = await box(stp + ' .hk-stepper-row');
+const s0 = await stLook(stp), w0 = await stLook(stw);
+ok(JSON.stringify(s0.gaps) === '[6,6,true]' && s0.prev.slice(0, 4).join() === '40,40,Previous chapter,false' && s0.next.slice(0, 4).join() === '40,40,Next chapter,false',
+    `stepper: ‹ and › the icon buttons 40, 6 from the middle, which takes the rest; named (${JSON.stringify([s0.gaps, s0.prev, s0.next])})`);
+ok(s0.mid.join() === '52,12px,14px,12px,surface,false' && s0.heading.join() === 'Chapter 56,14px,600' && s0.line[0].startsWith('The long way') && s0.line[1] === '12px' && s0.line[2]
+    && s0.chevron[0] === 18 && s0.chevron[1] === 'none' && s0.chevron[2] === 12,
+    `stepper: the middle 52 with two lines, radius 12, padding 0 12 0 14 on --surface; Chapter 56 14 px 600 over its name 12 px muted; ⌄ 18 at its end (${JSON.stringify([s0.mid, s0.heading, s0.line, s0.chevron])})`);
+ok(w0.mid.slice(0, 5).join() === '40,12px,14px,12px,surface' && w0.mid[5] === null && w0.line[0] === null && w0.chevron === 'none' && w0.heading[0] === 'This week',
+    `stepper: one line 40 high, with no list no ⌄ (${JSON.stringify([w0.mid, w0.line, w0.chevron])})`);
+ok(w0.prev[3] === 'true' && w0.prev[4] === '0.38' && w0.prev[5] === 'This is the first week' && w0.next[3] === 'false' && w0.next[4] === '1',
+    `stepper: no step that way, the arrow greyed at 38 %, its tooltip saying why (${JSON.stringify([w0.prev, w0.next])})`);
+const stwPrev = await p.centre(stw + ' .hk-stepper-previous');
+await p.mouse('mouseMoved', stwPrev.x, stwPrev.y, 'none');
+const weekTip = await tipOver(stw + ' .hk-stepper-previous') && await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+await p.click(stw + ' .hk-stepper-previous'); await settled();
+ok(weekTip === 'This is the first week' && await attr(stw, 'heading') === 'This week', `stepper: the greyed arrow says why under the pointer and does nothing (${weekTip})`);
+await p.click(stw + ' .hk-stepper-next'); await settled();
+const w1 = await stLook(stw);
+ok((await said()) === 'hk-stepper said step: 1' && w1.heading[0] === 'Next week' && w1.prev[3] === 'false',
+    `stepper: without items an arrow says step, the page keeps the place (${await said()}, ${w1.heading[0]})`);
+await p.click(stw + ' .hk-stepper-middle'); await settled();
+ok(await p.js(`getComputedStyle(document.querySelector('${stw} .hk-stepper-box')).display === 'none'`), 'stepper: without items the middle opens nothing');
+await p.click(stp + ' .hk-stepper-next'); await settled();
+const s1 = await stLook(stp);
+ok(await attr(stp, 'value') === '57' && (await said()).includes('change: "57"') && s1.heading[0] === 'Chapter 57' && s1.line[0] === 'Ashes in the Rain',
+    `stepper: › steps to the next, says change, the middle says it (${await said()}, ${s1.heading[0]} / ${s1.line[0]})`);
+await p.click(stp + ' .hk-stepper-previous'); await settled();
+await p.js(`document.querySelector('${stp}').value = '1'`); await eased();
+const sFirst = await stLook(stp);
+ok(sFirst.prev.slice(3).join() === 'true,0.38,This is the first chapter' && sFirst.next[3] === 'false', `stepper: at the first chapter ‹ greyed (${JSON.stringify(sFirst.prev)})`);
+await p.js(`document.querySelector('${stp}').value = '300'`); await eased();
+ok((await stLook(stp)).next.slice(3).join() === 'true,0.38,This is the last chapter', 'stepper: at the last chapter › greyed');
+await p.js(`document.querySelector('${stp}').value = '56'`); await eased();
+const stMid = await p.centre(stp + ' .hk-stepper-middle');
+await p.mouse('mouseMoved', stMid.x, stMid.y, 'none'); await eased();
+const hoverGround = (await stLook(stp)).mid[4];
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+ok(hoverGround === 'low', `stepper: the middle --surface-low under the pointer (${hoverGround})`);
+await p.click(stp + ' .hk-stepper-middle'); await eased();
+const so = await stOpenLook(), s2 = await stLook(stp);
+ok(so.shown && s2.mid[5] === 'true' && s2.mid[4] === 'low' && /^matrix\(-1, .*-1, 0, 0\)$/.test(s2.chevron[1]),
+    `stepper: open, the middle --surface-low and ⌄ turned (${JSON.stringify([s2.mid, s2.chevron])})`);
+ok(so.under === 10 && so.field.join() === '40,999px,true,Find a chapter' && so.list[0] === 8 && so.list[1] <= 260 && so.list[1] > 200 && so.rows === 300,
+    `stepper: 10 under it the pill search 40, focused; 8 under that the list, 260 at most, all 300 rows (${JSON.stringify([so.under, so.field, so.list, so.rows])})`);
+ok(JSON.stringify(so.current) === '["56",true,true]' && JSON.stringify(so.row) === '[36,"6px 10px","8px",true,"600",true]',
+    `stepper: the current row in view, shaded by the menu's rule; rows 36, padding 6 10, radius 8, the number 600 in 42, the name 12 after it, muted (${JSON.stringify([so.current, so.row])})`);
+await type('night');
+const found = await stOpenLook();
+ok(found.rows === 60 && found.names.every(t => t.includes('Night Market')) && found.empty === null, `stepper: the words find the rows (${found.rows}, ${found.names})`);
+await type('z');
+const none = await stOpenLook();
+ok(none.rows === 0 && JSON.stringify(none.empty) === '["No chapter matches","center",true]', `stepper: nothing found, said centred in the faint grey (${JSON.stringify(none.empty)})`);
+await p.key('Backspace');
+await p.key('ArrowDown'); await p.key('ArrowDown'); await p.key('ArrowUp'); await p.key('ArrowDown');
+const rowKeyed = await p.js(`document.activeElement.dataset.value`);
+await p.key('Enter'); await settled();
+ok(rowKeyed === '9' && await attr(stp, 'value') === '9' && (await said()).includes('change: "9"') && !(await stOpenLook()).shown
+    && await p.js(`document.activeElement === document.querySelector('${stp} .hk-stepper-middle')`),
+    `stepper: ↓ and ↑ move through what is found, Enter picks, the list closes, the focus on the middle (${rowKeyed}, ${await said()})`);
+await p.key('Enter'); await settled();
+const reopened = await stOpenLook();
+for (const k of '300') await p.key(k);
+await p.key('Enter'); await settled();
+ok(reopened.shown && reopened.field[2] && reopened.rows === 300 && reopened.current[0] === '9' && await attr(stp, 'value') === '300' && !(await stOpenLook()).shown,
+    `stepper: opened again its search empty; Enter in the field picks the first found (${await attr(stp, 'value')})`);
+await p.click(stp + ' .hk-stepper-middle'); await settled();
+await p.key('Escape'); await settled();
+ok(!(await stOpenLook()).shown && await attr(stp, 'value') === '300' && await p.js(`document.activeElement === document.querySelector('${stp} .hk-stepper-middle')`),
+    'stepper: Esc closes the list, nothing chosen, the focus on the middle');
+await p.click(stp + ' .hk-stepper-middle'); await settled();
+await p.click(stp + ' .hk-stepper-middle'); await settled();
+ok(!(await stOpenLook()).shown && await box(stp + ' .hk-stepper-row') === stRow, 'stepper: the middle closes it again; the row never moves');
+const stMany = await p.js(`(() => { const el = document.querySelector('${stp}');
+    el.items = Array.from({ length: 5000 }, (_, i) => ({ value: String(i + 1), number: String(i + 1), name: 'Chapter name ' + (i + 1) })); el.value = '2500';
+    const t = performance.now(); el.open = true; document.body.getBoundingClientRect(); const opened = performance.now() - t;
+    const f = el.querySelector('.hk-stepper-box input'); f.value = '4'; const t2 = performance.now(); f.dispatchEvent(new Event('input')); document.body.getBoundingClientRect(); const searched = performance.now() - t2;
+    const row = getComputedStyle(el.querySelector('.hk-stepper-list > button'));
+    el.open = false; return JSON.stringify([Math.round(opened), Math.round(searched), row.contentVisibility, row.containIntrinsicSize]); })()`).then(JSON.parse);
+// Measured on a loaded device (0.9 GB free): 110 and 43 ms; 195 to open with every row laid out.
+ok(stMany[0] < 250 && stMany[1] < 150 && stMany[2] === 'auto' && stMany[3] === 'auto 36px',
+    `stepper: 5000 rows open and are searched quickly, a row off screen not laid out (${stMany})`);
+
 // 12. Field
 const fd = '#folder-field';
 const fBox = await box(fd);

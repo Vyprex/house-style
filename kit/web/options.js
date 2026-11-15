@@ -215,7 +215,11 @@ export const parts = [
         fixed: ['Six places, top and bottom, each left, centre or right', 'The chosen one\'s mark in the accent: it is what is being placed'],
         use: ['hk-place value="bc" (tl tc tr bl bc br) with label or aria-labelledby, and default for its reset arrow; it builds its own six buttons, each named in its tooltip. A radio group: ← → move through the six, ↑ ↓ between top and bottom, each move choosing; change with detail.value. In a .hk-setting-row.hk-stacked its name (Bottom centre, also el.name) is written into the row\'s .hk-setting-value'],
         fixture: { section: 'controls', cards: ['A place picker'] } },
-    { id: 'stepper', name: 'A stepper', group: 'controls', ...agreed(), line: 'What each part may vary' },
+    { id: 'stepper', name: 'A stepper', group: 'controls', state: built, line: 'What each part may vary',
+        fixed: ['An arrow with no step that way greyed, its tooltip saying why', 'The list under the middle, not over the screen: a pill search, the current row shaded as in a menu'],
+        use: ['hk-stepper step="chapter" value="56" with el.items = [{ value, number, name, heading }] (heading by default Chapter 56): the arrows step through them, the middle opens them all with a search (placeholder, empty for its words; Find a chapter, No chapter matches by default); change with detail.value. On a raised card (--surface-high), as its shade under the pointer is --surface-low',
+            'Without items the app keeps the place: heading, line, first and last; each arrow says step (detail.value -1 or 1), a click on the middle is the app\'s'],
+        fixture: { section: 'controls', cards: ['A stepper'] } },
     { id: 'tile', name: 'The tile', group: 'controls', ...waiting('Sonora and Ventura'), line: 'What each part may vary' },
 
     // --- Menus, panels and dialogs ----------------------------------------------------------
@@ -451,6 +455,9 @@ export const internal = {
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
     'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',
     'hk-color-square': 'controls.js', 'hk-color-hues': 'controls.js', 'hk-color-marker': 'controls.js',
+    'hk-stepper-row': 'controls.js', 'hk-stepper-middle': 'controls.js', 'hk-stepper-words': 'controls.js', 'hk-stepper-heading': 'controls.js',
+    'hk-stepper-line': 'controls.js', 'hk-two-lines': 'controls.js', 'hk-opens': 'controls.js', 'hk-stepper-box': 'controls.js',
+    'hk-stepper-list': 'controls.js', 'hk-stepper-number': 'controls.js', 'hk-stepper-name': 'controls.js', 'hk-stepper-empty': 'controls.js',
     'hk-popover': 'layers.js', 'hk-menu-item': 'layers.js', 'hk-facet': 'layers.js', 'hk-facet-tick': 'layers.js',
     'hk-filter-text': 'layers.js', 'hk-filter-clear': 'layers.js', 'hk-sort-orders': 'layers.js', 'hk-sort-room': 'layers.js',
     'hk-status-pill': 'layers.js', 'hk-status-name': 'layers.js',
