@@ -30,8 +30,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 30 `house-faults-*` in temp.
-The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14); 7 back by
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 31 `house-faults-*` in temp.
+The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14); 11 back by
 2026-11-15, as their cause is not fixed: `checks/browser.mjs` close() gives up on a profile
 Chrome still holds after 300 ms, and a suite ended early never calls it.
 
@@ -42,9 +42,12 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes are closed for now, on the owner's word** (2026-11-09): no more time unless one ships.
 **The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
 **The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
-**Kit work from here:** a change runs its own suite and, before its commit, `faults.mjs
---changed`; a whole fault run detached, waited on by no one, at an `H<n>` tag and when
-`--changed` says one is due (Chrome or Node a major version on, or none on the device yet).
+**Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
+(the owner's, 2026-11-15; not yet in `faults.mjs`, by name till then): `--planted`, new or edited
+faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
+test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
+`browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
+Replayed over 95 kit commits: median 8.3 → 0.7 min, total 1167 → 121; 422270a's 269 faults → 21.
 **The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
 existing project needs is built first, in batches from H3, and each project moves onto it when
 the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13). H2 is tagged
@@ -52,21 +55,18 @@ at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891c
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
-tagged at dd8653c (2026-11-15). Under 2.5 GB free a `--changed` runs **1 at once**. Its whole
-fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
+tagged at dd8653c (2026-11-15). Under 2.5 GB of free memory a fault run goes **1 at once**. Its
+whole fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
 Manhwara takes H3 in its own session (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed, *The proposal* in `concept.md` at each
-recommended pick; Manhwara told. Step 4 builds it item by item, each commit its suite and `--changed`.
-**H4 step 4, items 1–4 written, uncommitted on the newer device** (`git status`; the suites
-pass): of the faults, *answer detail off the baseline* is **missed** (centred, ~0.35 off, under
-the check's 0.5). **Exact next step:** tighten that check until the fault is caught, run the two
-option faults and `--changed` (1 at once), commit, push; then items 5 (an `hk-own-answer`) and 7.
-**The newer device's check (2026-11-15):** two fails, both `kotlin-lsp`: on here, off in the
-block (copied from the older device in c1c4f55, no reason kept); and its server, `ILS-263.7084.0`,
-exits at once: *"This build of kotlin-server has expired"*. **On if it gains, the owner's word**
-(2026-11-15; unmeasured). After H4's first commit: its latest release, then a type error planted
-in a scratch copy of Ventura (253 `.kt`): do diagnostics reach the session with no Gradle build,
-do references beat `grep`? Yes: `true` in the block, on both devices. No: off here too.
+**Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed (*The proposal*, `concept.md`), Manhwara
+told; step 4 item by item, items 1–4 in 422270a (~250 older faults left to H4's whole run).
+**Exact next steps:** the kotlin-lsp trial below; then the gate in `faults.mjs` (`touchedBy`, its
+summary, the selection proofs; `--proof`, the two `tests/*faults*.sh`; ways `gate`, `gateHarness`
+into `kit/measure/fault-selection.mjs`; `LESSONS.md`); then items 5 (`.hk-own`) and 7 (`.hk-grid`).
+**The newer device's check (2026-11-15):** `kotlin-lsp` on here, off in the block (c1c4f55, no
+reason kept), its server `ILS-263.7084.0` expired. **On if it gains, the owner's word.** Trial:
+the latest release, a type error planted in a scratch copy of Ventura (253 `.kt`): diagnostics
+with no Gradle build, references better than `grep`? Yes: `true` in the block, both devices; no: off.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
