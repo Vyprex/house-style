@@ -205,13 +205,27 @@
             <div class="kp-control"><h3>10 · A slider</h3>
                 <hk-slider min="50" max="200" step="10" value="120" default="100" unit="%" label="Text size" data-say></hk-slider>
                 <p class="hk-note">Click the value to type one: 137 stays 137, 900 becomes 200. The arrow before the value resets to 100%.</p></div>
-            <div class="kp-control"><h3>11 · Answer lines</h3>
+            <div class="kp-control" style="grid-column: span 2"><h3>11 · Answer lines</h3>
                 <div class="hk-answers" id="answers">
                     <button class="hk-answer">Keep 56<span class="hk-note">This PC · read up to chapter 56</span></button>
-                    <button class="hk-answer">Keep 61<span class="hk-note">AniList · read up to chapter 61 on 12 November, two days after this PC last synced</span></button>
+                    <button class="hk-answer">Keep 61<span class="hk-note">AniList · read up to chapter 61 on 12 November, two days after this PC last synced, and on the phone the same evening</span></button>
                     <button class="hk-answer">Leave it for now</button>
                     <button class="hk-answer danger">Delete 7 chapters<span class="hk-note">1.2 GB on this PC</span></button>
                     <button class="hk-answer" aria-disabled="true" data-tip="Nothing is ticked">Remove 0, keep 6</button>
+                    <div class="hk-answer hk-own" id="own-chapter" role="group" aria-labelledby="own-chapter-name"><span id="own-chapter-name">Another chapter<span class="hk-note">One neither device has</span></span>
+                        Read up to <hk-number class="small" min="0" max="91" placeholder="—" label="Chapter read up to"></hk-number> of 91 <button class="hk-button small" aria-disabled="true" data-tip="Nothing typed yet">Set</button></div>
+                </div>
+                <p class="hk-note">Candidates to choose among, in a grid, and one's own search under them:</p>
+                <div class="hk-answers" id="answers-match">
+                    <div class="hk-answers hk-grid">
+                        <button class="hk-answer"><img class="hk-picture" data-cover="The Lantern Keeper" alt=""><span class="hk-row-text"><span>The Lantern Keeper</span><span class="hk-note">Manhua · China · 2020 · 233 chapters</span></span></button>
+                        <button class="hk-answer"><img class="hk-picture" data-cover="Lantern Keeper: The Return of the Last Keeper of the Western Gate" alt=""><span class="hk-row-text"><span>Lantern Keeper: The Return of the Last Keeper of the Western Gate</span><span class="hk-note">Manhwa · Korea · 2022 · 91 chapters, still running every Saturday</span></span></button>
+                        <button class="hk-answer"><img class="hk-picture" data-cover="Keeper of Lanterns" alt=""><span class="hk-row-text"><span>Keeper of Lanterns</span><span class="hk-note">Novel · Japan · 2018</span></span></button>
+                    </div>
+                    <div class="hk-answer hk-own" id="own-find" role="group" aria-labelledby="own-find-name"><span id="own-find-name">Find it yourself</span>
+                        <div class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search AniList" aria-label="Search AniList" value="Lantern Keepr"><button class="hk-search-clear" aria-label="Clear"><svg class="hk-icon" data-icon="close"></svg></button></div>
+                        <div class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Or paste a link" aria-label="Or paste a link"><button class="hk-search-clear" aria-label="Clear"><svg class="hk-icon" data-icon="close"></svg></button></div></div>
+                    <p class="hk-note">Nothing found for “Lantern Keepr”.</p>
                 </div>
                 <p class="hk-note">A press answers at once; picked, then confirmed, they are a radio group:</p>
                 <div class="hk-answers" role="radiogroup" id="answers-radio">
@@ -227,7 +241,7 @@
                 <div class="kp-row" id="small-number"><hk-number id="n-rating" class="small" min="1" max="10" step="0.5" value="8" placeholder="Rate" label="Rating" data-say></hk-number>
                     <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button></div>
                 <p class="hk-note">↑ and ↓ step it within its range; typed, it is clamped, not snapped. Empty clears the rating; the wait needs one.</p></div>
-            <div class="kp-control"><h3>The search field</h3>
+            <div class="kp-control" id="search-card"><h3>The search field</h3>
                 <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" value="solo"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                 <label class="hk-search hk-pill" style="margin-top: var(--space-3)"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
                 <p class="hk-note">A field's shape or a pill's (<code>hk-pill</code>), one behaviour: its × empties it; Esc leaves it, the text kept.</p></div>
@@ -478,7 +492,25 @@
     });
     // Markup-only parts: the page sets their state, as a framework would.
     for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    for (const a of document.querySelectorAll('#answers .hk-answer')) a.onclick = () => { if (a.getAttribute('aria-disabled') !== 'true') document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
+    for (const a of document.querySelectorAll('#answers > button.hk-answer')) a.onclick = () => { if (a.getAttribute('aria-disabled') !== 'true') document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
+    for (const a of document.querySelectorAll('#answers-match .hk-grid > .hk-answer')) a.onclick = () => { document.getElementById('said').textContent = 'Answered: ' + a.querySelector('.hk-row-text > span').textContent; };
+    // One's own answer, as an app has it: Set greyed while what is typed is no chapter of the range,
+    // the detail saying why; Set or Enter answers, Enter on a wrong one doing nothing (the number field
+    // would clamp it). What is typed is read in capture, before the number field keeps it to itself.
+    {
+        const own = document.getElementById('own-chapter'), num = own.querySelector('hk-number'), set = own.querySelector('.hk-button'), detail = own.querySelector('.hk-note');
+        const typed = () => { const t = num.querySelector('input').value.trim(); return /^\d+$/.test(t) ? Number(t) : t === '' ? null : NaN; };
+        const check = () => {
+            const n = typed(), right = Number.isInteger(n) && n >= 0 && n <= 91;
+            detail.textContent = right || n === null ? 'One neither device has' : 'A chapter from 0 to 91';
+            if (right) { set.removeAttribute('aria-disabled'); delete set.dataset.tip; } else { set.setAttribute('aria-disabled', 'true'); set.dataset.tip = n === null ? 'Nothing typed yet' : 'A chapter from 0 to 91'; }
+            return right;
+        };
+        own.addEventListener('input', check, true);
+        own.addEventListener('keydown', e => { if (e.key === 'Enter' && !check()) { e.preventDefault(); e.stopPropagation(); } }, true);
+        num.addEventListener('confirm', () => { document.getElementById('said').textContent = 'Answered: read up to ' + num.value; });
+        set.onclick = () => { if (check()) { num.querySelector('input').blur(); document.getElementById('said').textContent = 'Answered: read up to ' + typed(); } };
+    }
     for (const a of document.querySelectorAll('#answers-radio .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers-radio .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
     // The layers: what each did, on its own line.
     const layerSaid = document.getElementById('layer-said');
@@ -536,6 +568,7 @@
             + `<path d="M0 38 Q12 ${28 + n % 8} 22 36 T36 33 V50 H0Z" fill="hsl(${h2} 35% 9%)" opacity=".85"/></svg>`;
         return 'data:image/svg+xml,' + encodeURIComponent(svg);
     };
+    for (const i of document.querySelectorAll('img[data-cover]')) i.src = coverOf(i.dataset.cover);
     const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
     // A change waiting to sync, as Manhwara's sync mark: a sign in the cover's bottom corner.
     const sign = `<span class="hk-sign hk-corner hk-bottom" role="img" aria-label="Waits to sync with AniList">${iconSvg('syncing')}</span>`;

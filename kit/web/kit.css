@@ -322,16 +322,42 @@ hk-slider .hk-slider-value:focus { border-color: var(--accent); background: var(
    shade, as every control's: the accent there would say *chosen* before anything is (H4). A grid,
    so its words and their grey line of detail share a baseline while the line stays centred; the
    detail 12 after the words, cut with … where the line is short. */
-.hk-answers { display: grid; gap: var(--space-2); }
+/* One column that never widens what holds the answers: a line too narrow cuts its words. */
+.hk-answers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .hk-answer {
     display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; align-content: center; align-items: baseline; column-gap: var(--space-3);
     border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text);
     width: 100%; min-height: 52px; padding: 0 var(--space-4); text-align: left; white-space: nowrap;
 }
-.hk-answer:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface); }
+.hk-answer:not(.hk-own, :disabled, [aria-disabled="true"]):hover { background: var(--surface); }
 .hk-answer[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .hk-answer:has(> .hk-note) { grid-template-columns: max-content minmax(0, 1fr); }
-.hk-answer > .hk-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-secondary); color: var(--text-faint); }
+.hk-answer .hk-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-secondary); color: var(--text-faint); }
+/* A note among the answers (nothing found, under one's own answer) inset to their words, past the border. */
+.hk-answers > .hk-note { margin: 0; padding: 0 calc(var(--space-4) + 1px); }
+/* One's own answer (.hk-own, always the last; H4): the same box, not a button but a group, so no
+   pointer shade of its own. Its first child its name, a .hk-note of detail inside it on its baseline
+   12 after the words, the two cut with … where the line is short; then its controls at the end, small
+   and 8 apart, their words 13 px in the muted grey: a number field (hk-number.small, --hk-number-width
+   where its figures want more) and the small button that sets it, greyed while what is typed is
+   wrong, the detail saying why; or two pill search fields at 32, 230 wide unless the app says.
+   While anything in it has focus its border is the muted grey, by the kit's focus rule. */
+.hk-answer.hk-own { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-4); font-size: var(--type-secondary); color: var(--text-muted); }
+.hk-own > :first-child { flex: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); color: var(--text); }
+.hk-own > :first-child > .hk-note { margin-left: var(--space-3); }
+.hk-own > :is(.hk-button, .hk-search) { font-size: var(--type-body); }
+.hk-own:focus-within { border-color: var(--text-muted); }
+.hk-own > .hk-search { flex: 0 1 230px; }
+.hk-own > .hk-search > input { height: var(--control-small); }
+/* A grid of answers with a picture (.hk-grid; H4): two columns 8 apart in a question, an app's own
+   columns elsewhere. Each an answer line, its picture 28 × 40 radius 4 and 12 after it the kit's row
+   text, the title 600 over its grey line, each cut with … at one line: 58 high, the picture and 8
+   round it. */
+.hk-answers.hk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hk-grid > .hk-answer { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); }
+.hk-grid > .hk-answer > .hk-picture { width: 28px; height: 40px; border-radius: 4px; }
+.hk-grid > .hk-answer > .hk-row-text { flex: 1; gap: 0; }
+.hk-grid > .hk-answer > .hk-row-text > :first-child { font-weight: var(--weight-strong); }
 /* The answer that destroys: its words in the danger red at rest, so it is told apart before the
    pointer is on it; the red border over 14 % of the red kept for the moment of pressing (H4). */
 .hk-answer.danger { color: var(--danger); }

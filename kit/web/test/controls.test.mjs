@@ -181,24 +181,24 @@ await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await tipOver('#control
 ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'Nothing is picked', 'tooltip: a greyed action says why');
 
 // Search
-await p.click('#controls .hk-search input'); await eased();
+await p.click('#search-card .hk-search input'); await eased();
 const focusLook = await p.js(`(() => { const s = document.createElement('span'); s.style.color = 'var(--text-muted)'; document.body.append(s);
     const muted = getComputedStyle(s).color; s.remove();
-    return [...document.querySelectorAll('#controls .hk-search input, #folder-field input, #controls hk-number input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
+    return [...document.querySelectorAll('#search-card .hk-search input, #folder-field input, #controls hk-number input')].map(i => { i.focus(); return getComputedStyle(i).borderTopColor === muted; }); })()`);
 ok(focusLook.every(Boolean), `fields: one with focus is marked by a grey border, not the accent (${focusLook})`);
-await p.click('#controls .hk-search input'); await settled(); await p.key('Escape'); await settled();
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
-await p.click('#controls .hk-search-clear'); await settled();
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × on a field without focus empties it, the field still without focus');
-await p.click('#controls .hk-search input'); for (const k of 'solo') await p.key(k); await settled();
-await p.click('#controls .hk-search-clear'); await settled();
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × on a field with focus empties it, the field still focused');
-await p.js(`(() => { const i = document.querySelector('#controls .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#controls .hk-search-clear').focus(); })()`); await settled();
+await p.click('#search-card .hk-search input'); await settled(); await p.key('Escape'); await settled();
+ok(await p.js(`document.querySelector('#search-card .hk-search input').value`) === 'solo' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: Esc leaves it, its text kept');
+await p.click('#search-card .hk-search-clear'); await settled();
+ok(await p.js(`document.querySelector('#search-card .hk-search input').value`) === '' && await p.js(`!document.activeElement.closest('.hk-search')`), 'search: its × on a field without focus empties it, the field still without focus');
+await p.click('#search-card .hk-search input'); for (const k of 'solo') await p.key(k); await settled();
+await p.click('#search-card .hk-search-clear'); await settled();
+ok(await p.js(`document.querySelector('#search-card .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#search-card .hk-search input')`), 'search: its × on a field with focus empties it, the field still focused');
+await p.js(`(() => { const i = document.querySelector('#search-card .hk-search input'); i.value = 'solo'; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#search-card .hk-search-clear').focus(); })()`); await settled();
 await p.key('Enter'); await settled();
-ok(await p.js(`document.querySelector('#controls .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#controls .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
-const pillShape = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
+ok(await p.js(`document.querySelector('#search-card .hk-search input').value`) === '' && await p.js(`document.activeElement === document.querySelector('#search-card .hk-search input')`), 'search: its × pressed from the keys empties it, focus in the field, not lost with the ×');
+const pillShape = await p.js(`[...document.querySelectorAll('#search-card .hk-search input')].map(i => parseFloat(getComputedStyle(i).borderTopLeftRadius))`);
 ok(pillShape.length === 2 && pillShape[0] === 12 && pillShape[1] > 20, `search: a field's shape, or a pill's (${pillShape})`);
-const room = await p.js(`[...document.querySelectorAll('#controls .hk-search input')].map((i, n) => { if (n === 0) i.value = 'solo'; return i; }).map(i => (i.value ? 'text ' : 'empty ') + getComputedStyle(i).paddingRight)`);
+const room = await p.js(`[...document.querySelectorAll('#search-card .hk-search input')].map((i, n) => { if (n === 0) i.value = 'solo'; return i; }).map(i => (i.value ? 'text ' : 'empty ') + getComputedStyle(i).paddingRight)`);
 ok(room.some(r => r === 'text 36px') && room.some(r => r === 'empty 12px'), `search: the ×'s room kept while it holds text, the placeholder's while it is empty (${room})`);
 
 // A field's caption names it but takes no caret: only the field answers the pointer.
@@ -351,6 +351,106 @@ ok(greyedOver.ground === 'low', 'answer lines: a greyed one has no pointer shade
 await p.js(`document.getElementById('said').textContent = ''`);
 await p.click('#answers .hk-answer:nth-child(1)'); await settled();
 ok(await said() === 'Answered: Keep 56' && await attr('#answers .hk-answer:nth-child(1)', 'aria-checked') === null, `answer lines: a press answers, no checked state left (${await said()})`);
+
+// One's own answer (H4, item 5): the answer's box, padding 0 8 0 16, a group and no button, so no
+// pointer shade; while anything in it has focus, its border the muted grey. Its name 14 px in ink, its
+// detail 13 px faint on the name's baseline 12 after it; its controls at the end, 8 apart, each on the
+// line's middle, their words 13 px muted: the number field 56 × 32, Set the small button, greyed while
+// what is typed is wrong and the detail saying why. Or two pill search fields 230 × 32; nothing found
+// a note under the line, its words where the line's are. Too narrow, the name is cut, the controls
+// stay whole and the answers no wider than what holds them.
+const ownLook = sel => p.js(`(() => { const t = document.documentElement, round = v => Math.round(v * 10) / 10;
+    const as = (prop, v) => { const probe = document.createElement('i'); probe.style.cssText = prop + ': ' + v; t.append(probe); const c = getComputedStyle(probe)[prop === 'color' ? 'color' : 'backgroundColor']; probe.remove(); return c; };
+    const b = document.querySelector(${JSON.stringify(sel)}), s = getComputedStyle(b), r = b.getBoundingClientRect(), name = b.firstElementChild, n = getComputedStyle(name), note = name.querySelector('.hk-note');
+    // What follows the name, in order: its words (each run of text) and its controls. Each on the line's
+    // middle, the words within 1: their glyphs' box sits 0.9 above their line's, by the font's ascent.
+    const after = [...b.childNodes].slice([...b.childNodes].indexOf(name) + 1).filter(c => c.nodeType === 1 || c.textContent.trim());
+    const parts = after.map(c => {
+        const range = document.createRange(); range.selectNodeContents(c); const e = c.nodeType === 1 ? c.getBoundingClientRect() : range.getBoundingClientRect();
+        const field = c.nodeType === 1 && c.querySelector('input');
+        return { what: c.nodeType === 1 ? c.localName + '.' + [...c.classList].join('.') : 'words', left: e.left, right: e.right, middle: e.top + e.height / 2, w: round(e.width), h: round(e.height),
+            size: c.nodeType === 1 ? getComputedStyle(field || c).fontSize : s.fontSize, pill: field ? getComputedStyle(field).borderTopLeftRadius === '999px' : undefined };
+    });
+    const out = { height: round(r.height), padding: s.padding, radius: s.borderRadius, edge: s.borderTopColor === as('color', 'var(--hairline-strong)'), focused: s.borderTopColor === as('color', 'var(--text-muted)'),
+        ground: s.backgroundColor === as('background-color', 'var(--surface-low)') ? 'low' : s.backgroundColor === as('background-color', 'var(--surface)') ? 'surface' : s.backgroundColor,
+        nameSize: n.fontSize, ink: n.color === as('color', 'var(--text)'), cut: name.scrollWidth > name.clientWidth && n.textOverflow === 'ellipsis',
+        words: s.color === as('color', 'var(--text-muted)') && s.fontSize === '13px', gaps: parts.slice(1).map((x, i) => round(x.left - parts[i].right)),
+        centred: parts.every(x => Math.abs(x.middle - (r.top + r.height / 2)) < (x.what === 'words' ? 1 : 0.6)), off: parts.map(x => round(x.middle - (r.top + r.height / 2))), end: round(r.right - 1 - parts.at(-1).right), parts: parts.map(({ what, w, h, size, pill }) => ({ what, w, h, size, pill })) };
+    if (note) {
+        const d = getComputedStyle(note), range = document.createRange(); range.selectNodeContents(name.firstChild); const w = range.getBoundingClientRect();
+        // Each baseline read off a probe of no height standing on it, taken away again.
+        const line = e => { const probe = document.createElement('i'); probe.style.cssText = 'display: inline-block; width: 0; height: 0'; e.prepend(probe); const y = probe.getBoundingClientRect().top; probe.remove(); return y; };
+        Object.assign(out, { noteSize: d.fontSize, faint: d.color === as('color', 'var(--text-faint)'), noteGap: round(note.getBoundingClientRect().left - w.right), baseline: round(line(name) - line(note)) });
+    }
+    return out; })()`);
+const own = await ownLook('#own-chapter'), find = await ownLook('#own-find');
+ok([own, find].every(o => o.height === 52 && o.padding === '0px 8px 0px 16px' && o.radius === '12px' && o.edge && o.ground === 'low'), 'own answer: the answer\'s box, padding 0 8 0 16 ' + JSON.stringify([own, find]));
+ok(own.nameSize === '14px' && own.ink && own.noteSize === '13px' && own.faint && own.noteGap === 12 && Math.abs(own.baseline) < 0.2 && !own.cut,
+    'own answer: its name 14 px in ink, the detail 13 px faint, 12 after it on its baseline ' + JSON.stringify(own));
+const [, ownNumber, , ownSet] = own.parts;
+ok(own.words && own.parts.map(x => x.what).join(' ') === 'words hk-number.small words button.hk-button.small' && ownNumber.w === 56 && ownNumber.h === 32 && ownNumber.size === '13px'
+    && ownSet.h === 32 && ownSet.size === '14px' && own.gaps.every(g => g === 8) && own.centred && own.end === 8,
+    'own answer: its controls at the end, 8 apart, on the line\'s middle, their words 13 px muted, the number 56 × 32, Set the small button ' + JSON.stringify(own));
+ok(find.parts.length === 2 && find.parts.every(x => x.what === 'div.hk-search.hk-pill' && x.w === 230 && x.h === 32 && x.size === '14px' && x.pill) && find.gaps[0] === 8 && find.centred && find.end === 8,
+    'own answer: two pill search fields 230 × 32, 8 apart, at the end ' + JSON.stringify(find));
+const nothing = await p.js(`(() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('#answers-match > .hk-note'));
+    const words = document.createRange(); words.selectNodeContents(document.getElementById('own-find-name'));
+    return { inset: Math.round((range.getBoundingClientRect().left - words.getBoundingClientRect().left) * 10) / 10, under: Math.round(range.getBoundingClientRect().top - document.getElementById('own-find').getBoundingClientRect().bottom) }; })()`);
+ok(nothing.inset === 0 && nothing.under >= 8, 'own answer: nothing found a note under the line, its words where the line\'s are ' + JSON.stringify(nothing));
+{
+    const at = await p.centre('#own-chapter-name'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const over = await ownLook('#own-chapter'); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(over.ground === 'low' && over.edge, 'own answer: no pointer shade of its own ' + JSON.stringify({ ground: over.ground, edge: over.edge }));
+}
+await p.js(`document.getElementById('said').textContent = ''`);
+await p.click('#own-chapter hk-number input'); await eased();
+const ownFocused = await ownLook('#own-chapter');
+for (const k of '120') await p.key(k);
+await p.key('Enter'); await settled();
+const wrong = await p.js(`(() => { const o = document.getElementById('own-chapter'); return { set: o.querySelector('.hk-button').getAttribute('aria-disabled'), why: o.querySelector('.hk-note').textContent, typed: o.querySelector('input').value }; })()`);
+for (let i = 0; i < 3; i++) await p.key('Backspace');
+for (const k of '70') await p.key(k);
+const right = await attr('#own-chapter .hk-button', 'aria-disabled');
+await p.key('Enter'); await settled();
+ok(ownFocused.focused && wrong.set === 'true' && wrong.why === 'A chapter from 0 to 91' && wrong.typed === '120' && right === null && await said() === 'Answered: read up to 70',
+    `own answer: its border the muted grey while it has focus; Set greyed while what is typed is wrong, the detail saying why; Enter sets a right one ${JSON.stringify({ focused: ownFocused.focused, wrong, right })} (${await said()})`);
+await p.js(`document.getElementById('answers').closest('.kp-control').style.width = '420px'`); await p.drawn();
+const narrow = await ownLook('#own-chapter'), narrowFind = await ownLook('#own-find');
+const held = await p.js(`(() => { const c = document.getElementById('answers').closest('.kp-control').getBoundingClientRect(); return ['#answers', '#answers-match'].every(s => document.querySelector(s).getBoundingClientRect().right <= c.right - 16); })()`);
+await p.js(`document.getElementById('answers').closest('.kp-control').style.width = ''`); await p.drawn();
+ok(narrow.cut && narrow.parts[1].w === 56 && narrow.parts[3].w === ownSet.w && narrow.end === 8 && narrowFind.end === 8 && held,
+    'own answer: too narrow, its name cut, its controls whole, the answers no wider than what holds them ' + JSON.stringify({ narrow, narrowFind, held }));
+
+// A grid of answers with a picture (H4, item 7): two columns 8 apart, rows 8 apart; each an answer
+// line 58 high, padding 8 12 8 8, its picture 28 × 40 radius 4 on the line's middle, and 12 after it
+// the title 14 px 600 in ink over its detail 13 px faint, each cut with … inside the line. Under the
+// pointer the grey shade; a press answers, no checked state left.
+const gridLook = () => p.js(`(() => { const t = document.documentElement, round = v => Math.round(v * 10) / 10;
+    const as = (prop, v) => { const probe = document.createElement('i'); probe.style.cssText = prop + ': ' + v; t.append(probe); const c = getComputedStyle(probe)[prop === 'color' ? 'color' : 'backgroundColor']; probe.remove(); return c; };
+    const g = document.querySelector('#answers-match .hk-grid').getBoundingClientRect();
+    return { left: g.left, right: g.right, answers: [...document.querySelectorAll('#answers-match .hk-grid > .hk-answer')].map(b => {
+        const s = getComputedStyle(b), r = b.getBoundingClientRect(), pic = b.querySelector('.hk-picture'), pr = pic.getBoundingClientRect(), text = b.querySelector('.hk-row-text');
+        const title = text.firstElementChild, note = text.querySelector('.hk-note'), ts = getComputedStyle(title), ns = getComputedStyle(note);
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: round(r.width), height: round(r.height), padding: s.padding, radius: s.borderRadius, edge: s.borderTopColor === as('color', 'var(--hairline-strong)'),
+            ground: s.backgroundColor === as('background-color', 'var(--surface-low)') ? 'low' : s.backgroundColor === as('background-color', 'var(--surface)') ? 'surface' : s.backgroundColor,
+            picture: [round(pr.width), round(pr.height), getComputedStyle(pic).borderRadius, round(pr.left - r.left - 1), round(pr.top - r.top - 1)],
+            toText: round(text.getBoundingClientRect().left - pr.right), title: [ts.fontSize, ts.fontWeight, ts.color === as('color', 'var(--text)')], note: [ns.fontSize, ns.color === as('color', 'var(--text-faint)')],
+            cut: [title, note].map(e => e.scrollWidth > e.clientWidth && getComputedStyle(e).textOverflow === 'ellipsis'), inside: Math.max(title.getBoundingClientRect().right, note.getBoundingClientRect().right) <= r.right - 1 - 12 };
+    }) }; })()`);
+const grid = await gridLook(), [g1, g2, g3] = grid.answers;
+ok(grid.answers.length === 3 && g1.left === grid.left && g2.right === grid.right && Math.round(g2.left - g1.right) === 8 && Math.round(g3.top - g1.bottom) === 8 && g3.left === g1.left && g1.w === g2.w,
+    'answer grid: two columns 8 apart, rows 8 apart ' + JSON.stringify(grid));
+ok(grid.answers.every(a => a.height === 58 && a.padding === '8px 12px 8px 8px' && a.radius === '12px' && a.edge && a.ground === 'low'), 'answer grid: each an answer line 58 high, padding 8 12 8 8 ' + JSON.stringify(grid.answers));
+ok(grid.answers.every(a => JSON.stringify(a.picture) === '[28,40,"4px",8,8]' && a.toText === 12 && JSON.stringify(a.title) === '["14px","600",true]' && JSON.stringify(a.note) === '["13px",true]' && a.inside)
+    && JSON.stringify(g1.cut) === '[false,false]' && JSON.stringify(g2.cut) === '[true,true]',
+    'answer grid: the picture 28 × 40 radius 4, 12 after it the title 14 px 600 over its detail 13 px faint, each cut with … inside the line ' + JSON.stringify(grid.answers));
+{
+    const at = await p.centre('#answers-match .hk-grid > .hk-answer'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const over = (await gridLook()).answers[0]; await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(over.ground === 'surface' && over.edge, 'answer grid: under the pointer the grey shade, the border as it was ' + JSON.stringify({ ground: over.ground, edge: over.edge }));
+}
+await p.click('#answers-match .hk-grid > .hk-answer'); await settled();
+ok(await said() === 'Answered: The Lantern Keeper' && await attr('#answers-match .hk-grid > .hk-answer', 'aria-checked') === null, `answer grid: a press answers, no checked state left (${await said()})`);
 
 // Alignment over the whole page
 const a = await p.js(alignAudit);
