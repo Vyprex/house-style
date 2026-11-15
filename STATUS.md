@@ -55,13 +55,12 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 tagged at dd8653c (2026-11-15). Under 2.5 GB free a `--changed` runs **1 at once**. Its whole
 fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
 Manhwara takes H3 in its own session (§ Next).
-**Batch H4** (Manhwara's Sync questions, reader and panel, § Next; `reviews/h4-2026-11-15/`):
-step 2 measured in Manhwara's app by `kit/measure/manhwara-h4.mjs`; step 3 **agreed**
-(2026-11-15, *"the recommended"*): *The proposal* in `concept.md`, 16 items, the six of taste
-(drawn in `taste.html`) at their recommended pick; Manhwara's `STATUS.md` told.
-**Exact next step:** H4 step 4, building *The proposal* item by item in `kit/web/` (recipes,
-catalogue, configurator, checks), each commit its suite and `--changed`, pushed; the answer
-lines (items 1–5, 7) first. The guard so far: 5 to parts, 0 to tools.
+**Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed, *The proposal* in `concept.md` at each
+recommended pick; Manhwara told. Step 4 builds it item by item, each commit its suite and `--changed`.
+**H4 step 4, items 1–4 written, uncommitted on the newer device** (`git status`; the suites
+pass): of the faults, *answer detail off the baseline* is **missed** (centred, ~0.35 off, under
+the check's 0.5). **Exact next step:** tighten that check until the fault is caught, run the two
+option faults and `--changed` (1 at once), commit, push; then items 5 (an `hk-own-answer`) and 7.
 **The newer device's check (2026-11-15):** two fails, both `kotlin-lsp`: on here, off in the
 block (copied from the older device in c1c4f55, no reason kept); and its server, `ILS-263.7084.0`,
 exits at once with *"This build of kotlin-server has expired"*, so it never ran here.
