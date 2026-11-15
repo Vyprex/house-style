@@ -195,6 +195,10 @@ tried elsewhere first.
 - **`assembleDebug` runs only `lintVitalDebug`, which checks fatal issues alone**: a real
   `MissingPermission` error can sit in the tree unseen. Run `.\gradlew.bat lintDebug` after adding
   any call a runtime permission guards; its errors are fixed, not carried (rule 5).
+- **The Kotlin language server reads `R` from a build's `R.jar`**: in a clone this device has
+  never built, every use of `R` is *Unresolved reference 'R'* (and what hangs on it), though the
+  code is right. `.\gradlew.bat :app:processDebugResources` writes it in under a minute; any
+  debug build does too. The server's other errors were real ones.
 
 ## The database (Room)
 

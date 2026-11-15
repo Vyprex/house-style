@@ -60,13 +60,12 @@ whole fault run (467, *"wayy too long"*) starts detached when the owner says the
 Manhwara takes H3 in its own session (§ Next).
 **Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed (*The proposal*, `concept.md`), Manhwara
 told; step 4 item by item, items 1–4 in 422270a (~250 older faults left to H4's whole run).
-**Exact next steps:** the kotlin-lsp trial below; then the gate in `faults.mjs` (`touchedBy`, its
+**Exact next steps:** the gate in `faults.mjs` (`touchedBy`, its
 summary, the selection proofs; `--proof`, the two `tests/*faults*.sh`; ways `gate`, `gateHarness`
 into `kit/measure/fault-selection.mjs`; `LESSONS.md`); then items 5 (`.hk-own`) and 7 (`.hk-grid`).
-**The newer device's check (2026-11-15):** `kotlin-lsp` on here, off in the block (c1c4f55, no
-reason kept), its server `ILS-263.7084.0` expired. **On if it gains, the owner's word.** Trial:
-the latest release, a type error planted in a scratch copy of Ventura (253 `.kt`): diagnostics
-with no Gradle build, references better than `grep`? Yes: `true` in the block, both devices; no: off.
+**kotlin-lsp gains: on in the block** (2026-11-15; figures in its commit, `tools/lsp-trial.mjs`).
+The older device installs 271.2085.0 or later. Unbuilt, `R` reads unresolved: the Android
+projects take `DEVELOPMENT.android.md` *Gradle*'s new line at their next migration.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
