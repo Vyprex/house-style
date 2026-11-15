@@ -1,8 +1,9 @@
 // Answer lines, from the options picked (web/options.js, part `answers`): one of Manhwara's sync
 // questions, a series read further on the other device, whose answers apply at once on a press;
 // with the options, each answer's grey line of detail beside its words, the answer that destroys in
-// the danger red, and one's own answer last, a chapter typed and set. Then, with the grid, a series
-// to match on AniList: its candidates two to a line, and with one's own answer a search under them.
+// the danger red, and one's own answer last, a chapter typed and set; with it, a status changed on
+// both sides, another status picked as one's own. Then, with the grid, a series to match on
+// AniList: its candidates two to a line, and with one's own answer a search under them.
 // Under them, the same answers picked and then confirmed, a radio group, as a page of steps has them.
 // What was answered is said under them.
 
@@ -16,6 +17,19 @@ function markup(o, { print = false } = {}) {
     const own = o.own === 'on' ? `
     <div class="hk-answer hk-own" id="own-chapter" role="group" aria-labelledby="own-chapter-name"><span id="own-chapter-name">Another chapter${detail('One neither device has')}</span>
         Read up to <hk-number class="small" min="0" max="91" placeholder="—" label="Chapter read up to"></hk-number> of 91 <button class="hk-button small" aria-disabled="true" data-tip="Nothing typed yet">Set</button></div>` : '';
+    const status = own ? `
+<p class="hk-note">Reading on this PC, Completed on AniList:</p>
+<div class="hk-answers" id="answer-status" aria-label="The Lantern Keeper: a status changed on both sides">
+    <button class="hk-answer">Keep Reading${detail('This PC')}</button>
+    <button class="hk-answer">Keep Completed${detail('AniList')}</button>
+    <div class="hk-answer hk-own" role="group" aria-labelledby="own-status-name"><span id="own-status-name">Another status${detail('One neither side has')}</span>
+        <hk-status menu="own-statuses" value="" placeholder="Pick a status"></hk-status></div>
+</div>
+<hk-menu id="own-statuses" label="Status" value="">
+    <button data-value="planning" style="--hk-swatch: #9a8cf0"><span class="hk-swatch"></span>Plan to read</button>
+    <button data-value="paused" style="--hk-swatch: #dba24a"><span class="hk-swatch"></span>On hold</button>
+    <button data-value="dropped" style="--hk-swatch: #df6d66"><span class="hk-swatch"></span>Dropped</button>
+</hk-menu>` : '';
     const candidates = [['The Lantern Keeper', 'Manhua · China · 2020 · 233 chapters', 'lantern-keeper'],
         ['Lantern Keeper: The Return of the Last Keeper of the Western Gate', 'Manhwa · Korea · 2022 · 91 chapters', 'lantern-keeper-return'],
         ['Keeper of Lanterns', 'Novel · Japan · 2018', 'keeper-of-lanterns']];
@@ -35,7 +49,7 @@ ${candidates.map(c => `        <button class="hk-answer"><img class="hk-picture"
     <button class="hk-answer">Keep 56${detail('This PC · read up to chapter 56')}</button>
     <button class="hk-answer">Keep 61${detail('AniList · read up to chapter 61 on 12 November')}</button>
     <button class="hk-answer">Leave it for now${detail('Asked again at the next sync')}</button>${danger}${own}
-</div>${grid}
+</div>${status}${grid}
 <p class="hk-note">Picked, then confirmed, as on a page of steps:</p>
 <div class="hk-answers" role="radiogroup" aria-label="Which reading to keep">
     <button class="hk-answer" role="radio" aria-checked="true">Keep 56${detail('This PC')}</button>
@@ -44,8 +58,10 @@ ${candidates.map(c => `        <button class="hk-answer"><img class="hk-picture"
 }
 
 function setup(root, o, { said }) {
-    for (const a of root.querySelectorAll('#answer-now > button.hk-answer')) a.addEventListener('click', () => { said.textContent = `Answered: ${a.firstChild.textContent}`; });
+    for (const a of root.querySelectorAll(':is(#answer-now, #answer-status) > button.hk-answer')) a.addEventListener('click', () => { said.textContent = `Answered: ${a.firstChild.textContent}`; });
     for (const a of root.querySelectorAll('.hk-grid > .hk-answer')) a.addEventListener('click', () => { said.textContent = `Answered: ${a.querySelector('.hk-row-text > span').textContent}`; });
+    // Another status: a pick answers at once, said by the picker.
+    root.querySelector('#answer-status hk-status')?.addEventListener('change', e => { said.textContent = `Answered: ${e.target.querySelector('.hk-status-name').textContent}`; });
     const radios = [...root.querySelectorAll('[role="radio"]')];
     for (const r of radios) r.addEventListener('click', () => { for (const s of radios) s.setAttribute('aria-checked', String(s === r)); });
     // One's own answer, as an app has it: Set greyed while what is typed is no chapter of the range,

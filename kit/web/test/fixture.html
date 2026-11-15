@@ -227,6 +227,17 @@
                         <div class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Or paste a link" aria-label="Or paste a link"><button class="hk-search-clear" aria-label="Clear"><svg class="hk-icon" data-icon="close"></svg></button></div></div>
                     <p class="hk-note">Nothing found for “Lantern Keepr”.</p>
                 </div>
+                <p class="hk-note">A status changed on both sides, and one's own status last:</p>
+                <div class="hk-answers" id="answers-status">
+                    <button class="hk-answer">Keep Reading<span class="hk-note">This PC</span></button>
+                    <button class="hk-answer">Keep Completed<span class="hk-note">AniList</span></button>
+                    <div class="hk-answer hk-own" id="own-status" role="group" aria-labelledby="own-status-name"><span id="own-status-name">Another status<span class="hk-note">One neither side has</span></span>
+                        <hk-status menu="m-own-status" value="" placeholder="Pick a status"></hk-status></div>
+                </div>
+                <hk-menu id="m-own-status" label="Status" value="">
+                    <button data-value="planning" style="--hk-swatch: #9a8cf0"><span class="hk-swatch"></span>Plan to read</button>
+                    <button data-value="paused" style="--hk-swatch: #dba24a"><span class="hk-swatch"></span>On hold</button>
+                    <button data-value="dropped" style="--hk-swatch: #df6d66"><span class="hk-swatch"></span>Dropped</button></hk-menu>
                 <p class="hk-note">A press answers at once; picked, then confirmed, they are a radio group:</p>
                 <div class="hk-answers" role="radiogroup" id="answers-radio">
                     <button class="hk-answer" role="radio" aria-checked="true">Keep the one on this device<span class="hk-note">read to 56</span></button>
@@ -493,6 +504,9 @@
     // Markup-only parts: the page sets their state, as a framework would.
     for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
     for (const a of document.querySelectorAll('#answers > button.hk-answer')) a.onclick = () => { if (a.getAttribute('aria-disabled') !== 'true') document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
+    for (const a of document.querySelectorAll('#answers-status > button.hk-answer')) a.onclick = () => { document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
+    // One's own status: a pick answers at once, said by the picker.
+    document.querySelector('#own-status hk-status').addEventListener('change', e => { document.getElementById('said').textContent = 'Answered: ' + e.target.querySelector('.hk-status-name').textContent; });
     for (const a of document.querySelectorAll('#answers-match .hk-grid > .hk-answer')) a.onclick = () => { document.getElementById('said').textContent = 'Answered: ' + a.querySelector('.hk-row-text > span').textContent; };
     // One's own answer, as an app has it: Set greyed while what is typed is no chapter of the range,
     // the detail saying why; Set or Enter answers, Enter on a wrong one doing nothing (the number field

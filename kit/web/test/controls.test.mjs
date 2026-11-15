@@ -421,6 +421,39 @@ await p.js(`document.getElementById('answers').closest('.kp-control').style.widt
 ok(narrow.cut && narrow.parts[1].w === 56 && narrow.parts[3].w === ownSet.w && narrow.end === 8 && narrowFind.end === 8 && held,
     'own answer: too narrow, its name cut, its controls whole, the answers no wider than what holds them ' + JSON.stringify({ narrow, narrowFind, held }));
 
+// Another status (H4, item 6): one's own answer holding H3's status picker at its end, 32 high, as
+// wide as its words; with no status yet it says its placeholder in the grey, its label that alone.
+// While its menu is open, which takes the focus out of the line, the line's border stays the muted
+// grey; a status picked answers at once, the picker taking it in its colour.
+{
+await p.js(`document.getElementById('own-status').scrollIntoView({ block: 'center' })`); await settled();
+const status = await ownLook('#own-status');
+const pick = await p.js(`(() => { const s = document.querySelector('#own-status hk-status'), b = s.firstElementChild, probe = document.createElement('i'); probe.style.color = 'var(--text-muted)'; document.body.append(probe);
+    const grey = getComputedStyle(probe).color; probe.remove();
+    return { name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'), grey: getComputedStyle(b).color === grey, hue: s.style.getPropertyValue('--hk-swatch'),
+        whole: b.querySelector('.hk-status-name').scrollWidth <= b.querySelector('.hk-status-name').clientWidth }; })()`);
+ok(status.height === 52 && status.padding === '0px 8px 0px 16px' && status.edge && status.noteGap === 12 && Math.abs(status.baseline) < 0.2
+    && status.parts.length === 1 && status.parts[0].what === 'hk-status.' && status.parts[0].h === 32 && status.centred && status.end === 8
+    && pick.name === 'Pick a status' && pick.label === 'Pick a status' && pick.grey && pick.hue === '' && pick.whole,
+    'own answer: another status, the status picker at the end, 32 high, saying its placeholder in the grey ' + JSON.stringify({ status, pick }));
+await p.js(`document.getElementById('said').textContent = ''`);
+await p.click('#own-status .hk-status-pill'); await eased();
+const opened = await ownLook('#own-status');
+const open = await p.js(`(() => { const m = document.getElementById('m-own-status'); return { open: m.matches(':popover-open') || m.open === true, inLine: document.getElementById('own-status').contains(document.activeElement) }; })()`);
+await p.click('#m-own-status [data-value="paused"]'); await eased();
+const taken = await p.js(`(() => { const s = document.querySelector('#own-status hk-status'), probe = document.createElement('i'); probe.style.color = '#dba24a'; document.body.append(probe);
+    const amber = getComputedStyle(probe).color; probe.remove();
+    return { value: s.value, label: s.firstElementChild.getAttribute('aria-label'), amber: getComputedStyle(s.firstElementChild).color === amber }; })()`);
+ok(open.open && !open.inLine && opened.focused && await said() === 'Answered: On hold' && taken.value === 'paused' && taken.label === 'Status: On hold' && taken.amber,
+    `own answer: another status, its border the muted grey while the picker's menu is open; a status picked answers at once, the picker taking it ${JSON.stringify({ open, focused: opened.focused, taken })} (${await said()})`);
+await p.js(`document.querySelector('#own-status hk-status').value = ''`);
+await p.js(`document.getElementById('answers').closest('.kp-control').style.width = '300px'`); await p.drawn();
+const narrowStatus = await ownLook('#own-status');
+await p.js(`document.getElementById('answers').closest('.kp-control').style.width = ''`); await p.drawn();
+ok(narrowStatus.cut && narrowStatus.parts[0].w === status.parts[0].w && narrowStatus.end === 8, 'own answer: another status, too narrow, the picker stays whole ' + JSON.stringify(narrowStatus));
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+}
+
 // A grid of answers with a picture (H4, item 7): two columns 8 apart, rows 8 apart; each an answer
 // line 58 high, padding 8 12 8 8, its picture 28 × 40 radius 4 on the line's middle, and 12 after it
 // the title 14 px 600 in ink over its detail 13 px faint, each cut with … inside the line. Under the

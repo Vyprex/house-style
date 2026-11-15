@@ -157,7 +157,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
     so it is told apart before the pointer is on it, and names what it does (*Delete 7
     chapters*); the red border over a tint of it comes only under the pointer (H4). One's own
     answer, for one none of the others gives, is the last line, the same box holding its name and
-    detail at the start and its own small controls at the end (a number and *Set*, or a search):
+    detail at the start and its own small controls at the end (a number and *Set*, a search, or
+    the status picker, *Pick a status* until one is, a pick answering at once: a status is picked
+    the one way everywhere, and chips pick any number of a set, not one):
     it is no button, so it has no pointer shade, and while anything in it has focus its border is
     the muted grey. *Set* stays greyed while what is typed is wrong, the detail saying why; nothing
     found says so under the line, where its words are. Answers with a picture stand in a grid, two

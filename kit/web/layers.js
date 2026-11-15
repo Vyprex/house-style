@@ -651,11 +651,13 @@ define('hk-menu', HkMenu);
  * the picker's value as its own; a status picked says `change` from the picker (detail.value, the
  * status), the menu saying nothing; an action says `confirm` from the picker (detail.value, the
  * action's value), the picker keeping its status. 32 high; as wide as its cell with .hk-fill.
+ * With no status yet (value="", as one's own answer has it, H4) it says its `placeholder` in grey
+ * (*Pick a status*), its label the placeholder alone.
  */
 /** Each status menu's picker it was last opened from. */
 const pickerOf = new WeakMap();
 class HkStatus extends HTMLElement {
-    static observedAttributes = ['menu', 'value'];
+    static observedAttributes = ['menu', 'value', 'placeholder'];
     connectedCallback() {
         upgrade(this, 'value');
         if (!this.button) {
@@ -672,13 +674,16 @@ class HkStatus extends HTMLElement {
         if (!this.button) return;
         const id = this.getAttribute('menu') ?? '', menu = this.menu;
         if (this.button.dataset.menu !== id) this.button.dataset.menu = id;
-        const item = menu?.choices.find(b => b.dataset.value === this.value), name = item ? wordsOf(item) : this.value;
+        // Its ARIA a menu's button's from the start: drawn after its menu, the menu never marked it.
+        if (menu && this.button.getAttribute('aria-controls') !== id) for (const [a, v] of [['aria-haspopup', 'menu'], ['aria-expanded', 'false'], ['aria-controls', id]]) this.button.setAttribute(a, v);
+        const item = menu?.choices.find(b => b.dataset.value === this.value), unset = !this.value && this.hasAttribute('placeholder');
+        const name = item ? wordsOf(item) : unset ? this.getAttribute('placeholder') : this.value;
         const words = this.button.querySelector('.hk-status-name');
         if (words.textContent !== name) words.textContent = name;
         // The status's colour as the app wrote it on the item, so a colour of the theme's follows the theme.
         const hue = item?.style.getPropertyValue('--hk-swatch').trim();
         if (hue) this.style.setProperty('--hk-swatch', hue); else this.style.removeProperty('--hk-swatch');
-        this.button.setAttribute('aria-label', `${menu?.getAttribute('label') ?? 'Status'}: ${name}`);
+        this.button.setAttribute('aria-label', unset ? name : `${menu?.getAttribute('label') ?? 'Status'}: ${name}`);
     }
 }
 define('hk-status', HkStatus);

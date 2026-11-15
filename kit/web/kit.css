@@ -340,13 +340,16 @@ hk-slider .hk-slider-value:focus { border-color: var(--accent); background: var(
    12 after the words, the two cut with … where the line is short; then its controls at the end, small
    and 8 apart, their words 13 px in the muted grey: a number field (hk-number.small, --hk-number-width
    where its figures want more) and the small button that sets it, greyed while what is typed is
-   wrong, the detail saying why; or two pill search fields at 32, 230 wide unless the app says.
-   While anything in it has focus its border is the muted grey, by the kit's focus rule. */
+   wrong, the detail saying why; or two pill search fields at 32, 230 wide unless the app says; or
+   a status picker (hk-status, *Pick a status* until one is), a pick answering at once.
+   While anything in it has focus its border is the muted grey, by the kit's focus rule, and while
+   its picker's menu is open, which takes the focus out of the line. */
 .hk-answer.hk-own { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-4); font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-own > :first-child { flex: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); color: var(--text); }
 .hk-own > :first-child > .hk-note { margin-left: var(--space-3); }
 .hk-own > :is(.hk-button, .hk-search) { font-size: var(--type-body); }
 .hk-own:focus-within { border-color: var(--text-muted); }
+.hk-own:has([aria-expanded="true"]) { border-color: var(--text-muted); }
 .hk-own > .hk-search { flex: 0 1 230px; }
 .hk-own > .hk-search > input { height: var(--control-small); }
 /* A grid of answers with a picture (.hk-grid; H4): two columns 8 apart in a question, an app's own
@@ -570,9 +573,9 @@ hk-filter[panel] .hk-badge { position: absolute; top: -6px; right: -6px; min-wid
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }
 /* Clear filters, a quiet button, at the chips' height on their line. */
 .hk-list-tools > .hk-button.quiet { height: 32px; }
-/* The button that opens a menu: the value, then the opens-here sign; a chip's, the sort button's
-   and the pick menu's are their own, 14. */
-[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
+/* The button that opens a menu: the value, then the opens-here sign; a chip's, the sort button's,
+   the pick menu's and the status picker's are their own, 14. */
+[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
 hk-fit[data-menu-value] { text-align: left; }
 
 /* A dialog: a question or a picker, over a dimmed screen. Its actions at the end, the main one last. */

@@ -500,7 +500,8 @@ await middle('#statuses');
 const look = await p.js(`(() => { const b = document.querySelector(${q(pill('st-tower'))}), c = getComputedStyle(b), dot = b.querySelector('.hk-swatch'), d = getComputedStyle(dot), icon = b.querySelector('.hk-icon'), i = getComputedStyle(icon);
     return { h: b.getBoundingClientRect().height, radius: parseFloat(c.borderTopLeftRadius), pad: [c.paddingLeft, c.paddingRight].join(' '), gap: c.columnGap, size: c.fontSize, weight: c.fontWeight, color: c.color, bg: c.backgroundColor,
         dot: [dot.getBoundingClientRect().width, dot.getBoundingClientRect().height, d.backgroundColor], icon: [icon.getBoundingClientRect().width, i.opacity, icon.innerHTML.includes('m6 9 6 6 6-6')],
-        name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'), menu: b.dataset.menu }; })()`);
+        name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'), menu: b.dataset.menu,
+        aria: ['aria-haspopup', 'aria-expanded', 'aria-controls'].map(a => b.getAttribute(a)).join() }; })()`);
 const [violet, violetTint] = await colourIn('#9a8cf0', 'color-mix(in srgb, #9a8cf0 16%, transparent)');
 ok(look.h === 32 && look.radius >= 16 && look.pad === '12px 8px' && look.gap === '6px' && look.size === '13px' && look.weight === '600',
     `status picker: a pill 32 high, padding 12 and 8, gap 6, 13 px 600 (${JSON.stringify(look)})`);
@@ -508,6 +509,7 @@ ok(look.color === violet && look.bg === violetTint, `status picker: in its statu
 ok(look.dot[0] === 8 && look.dot[1] === 8 && look.dot[2] === violet && look.icon[0] === 14 && look.icon[1] === '0.7' && look.icon[2],
     `status picker: a dot 8 in the colour, then ⌄ 14 at 70 % (${JSON.stringify([look.dot, look.icon])})`);
 ok(look.name === 'Plan to read' && look.label === 'Status: Plan to read' && look.menu === 'm-status', `status picker: named from its menu's item, its label the menu's and the name (${look.name}; ${look.label})`);
+ok(look.aria === 'menu,false,m-status', `status picker: a menu's button to assistive tech before its menu has ever opened (${look.aria})`);
 const kitColours = await p.js(`[getComputedStyle(document.querySelector(${q(pill('st-draft'))})).color, getComputedStyle(document.querySelector(${q(pill('st-plain'))})).color, document.getElementById('st-draft').style.getPropertyValue('--hk-swatch')]`);
 ok(kitColours[0] === (await colourIn('var(--good)'))[0] && kitColours[1] === (await colourIn('var(--text-muted)'))[0] && kitColours[2].trim() === 'var(--good)',
     `status picker: the kit's green kept as var(--good), so it follows the theme; no colour, grey (${JSON.stringify(kitColours)})`);
