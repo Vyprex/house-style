@@ -30,9 +30,9 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 29 `house-faults-*` in temp.
-The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14), but their
-cause is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome still holds after
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 30 `house-faults-*` in temp.
+The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14); 7 back by
+2026-11-15, as their cause is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome still holds after
 300 ms, and a suite ended early never calls it.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
@@ -51,20 +51,21 @@ the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13)
 at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891cfe).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
-**Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
-(2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`); step 4, items 1–12 built.
-Under 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's
-words. Step 5 seen good (2026-11-14); every `--changed` skipped for low memory made up for by
-its own faults by name, all caught. **H3 tagged** (2026-11-15) at dd8653c, moved there from
-0afb7fb on the owner's word (*"move H3 onto this commit"*; Manhwara had not taken it) to hold
-*"make updated left-aligned"*: Updated's times start where its name does, figures at the end
-(`INTERFACE.md` *Columns*); Status → Updated 55–84 became about 30–54; suites pass, 3 faults
-caught. Its whole fault run (467, *"wayy too long"*) starts detached when the owner says the
-device is free. Manhwara takes H3 in its own session (§ Next).
-**Exact next step:** batch H4 (Manhwara's Sync questions, reader and panel, § Next), step 2:
-each of its parts measured in Manhwara's running app. The guard: 5 to parts, 0 to tools.
-**Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
-`house-faults-*`. The cause is still `checks/browser.mjs` close().
+**Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
+tagged at dd8653c (2026-11-15), moved from 0afb7fb on the owner's word to hold the list's Updated
+set to its column's start. Under 2.5 GB free a `--changed` runs **1 at once**. Its whole fault run
+(467, *"wayy too long"*) starts detached when the owner says the device is free; Manhwara takes
+H3 in its own session (§ Next).
+**Batch H4** (Manhwara's Sync questions, reader and panel, § Next), started on the owner's
+*"yes"* (2026-11-15): step 2 done, every part measured in Manhwara's app (`main` 3c868b8,
+`web/dist` rebuilt) by `kit/measure/manhwara-h4.mjs`, written in
+`reviews/h4-2026-11-15/concept.md`; most join a kit part as an option (`hk-answer`,
+`hk-setting-row`, `hk-slider`, `hk-dialog`, `hk-number`, `hk-chip`). Noticed: Manhwara's danger
+answer looks like any other until the pointer is on it.
+**Exact next step:** H4 step 3: the proposal under *What Manhwara shows* in that concept, each
+part against its kit part, variants side by side on `kit.html` where it is taste; the owner
+agrees it once, and Manhwara's session is told it settles its sync screens' parts. The guard:
+5 to parts, 0 to tools (the measuring script is step 2 itself).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
