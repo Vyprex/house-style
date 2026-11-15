@@ -376,12 +376,13 @@ export const parts = [
         fixture: { section: 'lists', cards: ['An empty list'] } },
     { id: 'setting', name: 'A setting and its reset arrow', group: 'parts', state: built, line: 'The parts every app has, a setting',
         fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow on the control\'s open side while off its default (before it set right, after it set left), its place kept'],
-        classes: ['hk-setting-row', 'hk-setting-label'],
+        classes: ['hk-setting-row', 'hk-setting-label', 'hk-stacked', 'hk-setting-value'],
         options: [
-            { id: 'stacked', name: 'Label above the control', says: 'The label and value stand over the control, not beside it.', group: 'The row', onoff: true, default: 'off', ...agreed() },
+            { id: 'stacked', name: 'Label above the control', says: 'The label and value stand over the control, not beside it.', group: 'The row', onoff: true, default: 'off',
+                how: '.hk-stacked on the .hk-setting-row: the .hk-setting-label first, then where there is one the value in words (.hk-setting-value, 1.2 GB kept now), then the hk-reset, then the control, which takes the row\'s whole width 8 under them. The name 13 px muted, the value faint at the line\'s end, the arrow after it on that line; a slider keeps its own arrow beside its value' },
             { id: 'group-reset', name: 'Reset for a group', says: 'One reset arrow for a group of settings that has a default of its own.', group: 'The row', onoff: true, default: 'off', ...waiting() },
         ],
-        fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button'] } },
+        fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button', 'A setting, stacked'] } },
     { id: 'presets', name: 'Presets', group: 'parts', ...agreed(), line: 'The parts every app has, presets',
         options: [
             { id: 'keep', name: 'How a change is kept', says: 'Whether a change to a preset holds at once, with Undo, or waits for Save.', group: 'Keeping changes', default: 'undo', values: [

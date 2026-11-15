@@ -32,7 +32,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -247,6 +247,28 @@ await onStage('', 1400, 'notice');
 const noticeAudit = await p.js(alignAudit);
 ok(noticeAudit.off.length === 0, `notice stage: ${noticeAudit.compared} pairs aligned${noticeAudit.off.length ? '\n' + report(noticeAudit.off) : ''}`);
 
+// 7c. A setting: beside, the gap's arrow before its pills on the name's line; stacked, the pills 8
+// under the name at the row's width, the arrow at the name line's end and the value in words before
+// it on the slider's row; the arrow puts the default back, said, in either.
+const settingAt = () => inStage(`JSON.stringify((() => { const r = s => d.querySelector('#stage ' + s).getBoundingClientRect();
+    const row = d.getElementById('app-gap').parentElement.getBoundingClientRect(), name = r('#app-gap-name'), pills = r('#app-gap'), arrow = r('hk-reset[for="app-gap"] button');
+    return { arrowBefore: Math.round(pills.left - arrow.right), sameLine: Math.round(Math.abs(arrow.top + arrow.bottom - pills.top - pills.bottom) / 2), under: Math.round(pills.top - name.bottom),
+        full: Math.round(row.width - pills.width), arrowEnd: Math.round(row.right - arrow.right), value: d.querySelector('#stage .hk-setting-value')?.textContent ?? '',
+        shown: !d.querySelector('#stage hk-reset[for="app-gap"] button').classList.contains('away'), said: d.getElementById('said').textContent }; })())`).then(JSON.parse);
+await opened('#setting');
+const beside = await settingAt();
+ok(beside.shown && beside.arrowBefore === 8 && beside.sameLine === 0 && beside.value === '', `setting stage: beside, the arrow 8 before the pills on their line (${JSON.stringify(beside)})`);
+await opened('#setting?stacked=on');
+const stackedStage = await settingAt();
+ok(stackedStage.shown && stackedStage.under === 8 && stackedStage.full === 0 && stackedStage.arrowEnd === 0 && stackedStage.value === '1.2 GB kept now',
+    `setting stage: stacked, the pills 8 under the name at the row's width, the arrow at the name line's end, the value in words (${JSON.stringify(stackedStage)})`);
+await inStage(`d.querySelector('#stage hk-reset[for="app-gap"] button').click()`); await stageEased();
+const stackedReset = await settingAt();
+ok(!stackedReset.shown && stackedReset.said === 'Gap between pages said change: 8', `setting stage: the arrow puts the gap back and goes, said (${JSON.stringify(stackedReset)})`);
+await onStage('stacked=on', 1400, 'setting');
+const settingAudit = await p.js(alignAudit);
+ok(settingAudit.off.length === 0, `setting stage: ${settingAudit.compared} pairs aligned${settingAudit.off.length ? '\n' + report(settingAudit.off) : ''}`);
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');
@@ -332,7 +354,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search #setting',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

@@ -266,6 +266,12 @@
             <div class="kp-control"><h3>A colour</h3>
                 <div class="hk-setting-row" style="align-items: start"><hk-color id="s-accent" label="Accent" value="#6e9be8" default="#6e9be8" data-say style="flex: 1"></hk-color><hk-reset for="s-accent"></hk-reset></div>
                 <p class="hk-note">Drag in the square: the arrow brings back the shipped accent.</p></div>
+            <div class="kp-control"><h3>A setting, stacked</h3>
+                <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="st-gap-name">Gap between pages</span><hk-reset for="st-gap"></hk-reset>
+                    <hk-segmented id="st-gap" value="8" default="8" aria-labelledby="st-gap-name" data-say><button data-value="0">None</button><button data-value="8">Small</button><button data-value="24">Large</button></hk-segmented></div>
+                <div class="hk-setting-row hk-stacked" style="margin-top: var(--space-2)"><span class="hk-setting-label">Kept up to</span><span class="hk-setting-value">1.2 GB kept now</span>
+                    <hk-slider id="st-kept" min="1" max="10" step="1" value="2" default="2" unit=" GB" label="Kept up to" data-say></hk-slider></div>
+                <p class="hk-note">The name over the control, the value in words at its end; the arrow after them, as the control is set left.</p></div>
         </div>
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>

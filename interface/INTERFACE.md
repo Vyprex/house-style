@@ -304,7 +304,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   open side (for a slider, beside its value) while what it holds differs from the default, and
   puts that one setting back; its place is kept while it is away, so nothing beside it moves. The
   open side, as a sign's: before a control set to the right (a setting row's), after one set to
-  the left (under its label), so its kept place is never an empty indent. A setting
+  the left (under its label), so its kept place is never an empty indent; under its label at the
+  whole width (a stacked row), at the end of the label's line, as nothing fits beside it. A setting
   with no default worth returning to (a name the owner gave, a mode with no usual side) has no
   arrow. A whole group is reset by one button only where the group has a default of its own
   (*Reset to the calibrated values*); a screen's settings are otherwise put back one by one.
@@ -343,7 +344,8 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **Answer lines:** with a grey line of detail; one in danger red; an own answer typed in place;
   a grid of candidates.
 - **A button:** small. **An icon button:** busy, its icon turning while it works.
-- **A setting row:** the label and value stacked over the control.
+- **A setting row:** the label and value stacked over the control (the value in words at the
+  label line's end, the control 8 under them at the whole width; H4).
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with ×; its width.
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,

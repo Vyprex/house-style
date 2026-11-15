@@ -154,6 +154,31 @@ ok(await attr(sl, 'value') === '200', 'slider: a typed value is clamped (900 to 
 await p.click(sl + ' .hk-slider-value'); await settled(); await type('60'); await p.key('Escape'); await settled();
 ok(await attr(sl, 'value') === '200' && await p.js(`document.querySelector('${sl} .hk-slider-value').value`) === '200%', 'slider: Esc keeps the old value');
 
+// A setting, stacked (H4, item 10): the name 13 px muted, the value in words at its line's end in the
+// faint grey, the reset arrow after them on that line, taking no more of it than the words; 8 under
+// them the control at the row's whole width. The arrow keeps its place while away.
+const stacked = () => p.js(`JSON.stringify((() => { const grey = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+    const r = e => e?.getBoundingClientRect(), [a, b] = document.querySelectorAll('#controls .hk-stacked');
+    const row = r(a), name = r(a.querySelector('.hk-setting-label')), arrow = r(a.querySelector('hk-reset button')), pills = r(a.querySelector('hk-segmented'));
+    const row2 = r(b), name2 = r(b.querySelector('.hk-setting-label')), value = r(b.querySelector('.hk-setting-value')), slider = r(b.querySelector('hk-slider'));
+    const s = getComputedStyle(a.querySelector('.hk-setting-label')), v = getComputedStyle(b.querySelector('.hk-setting-value'));
+    return { size: s.fontSize, muted: s.color === grey('var(--text-muted)'), faint: v.color === grey('var(--text-faint)') && v.fontSize === '13px',
+        arrowEnd: Math.round(row.right - arrow.right), arrowMid: Math.round(Math.abs((arrow.top + arrow.bottom) - (name.top + name.bottom)) / 2), nameH: Math.round(name.height),
+        under: [Math.round(pills.top - name.bottom), Math.round(slider.top - name2.bottom)], full: [Math.round(pills.left - row.left), Math.round(row.right - pills.right), Math.round(slider.width - row2.width)],
+        valueEnd: Math.round(row2.right - value.right), valueMid: Math.round(Math.abs((value.top + value.bottom) - (name2.top + name2.bottom)) / 2), pillsSize: getComputedStyle(a.querySelector('hk-segmented > button')).fontSize }; })())`).then(JSON.parse);
+const st = await stacked();
+ok(st.size === '13px' && st.muted && st.faint && st.valueEnd === 0 && st.valueMid === 0,
+    `stacked setting: the name 13 px muted, the value 13 px faint at its line's end, on the name's middle (${JSON.stringify(st)})`);
+ok(st.under.join() === '8,8' && st.full.join() === '0,0,0' && st.pillsSize === '14px',
+    `stacked setting: the control 8 under the name at the row's whole width, its words 14 px (${JSON.stringify(st)})`);
+ok(st.arrowEnd === 0 && st.arrowMid === 0 && st.nameH < 20,
+    `stacked setting: the arrow at the name line's end, on its middle, the line the words' height (${JSON.stringify(st)})`);
+const stBox = await box('#st-gap');
+await p.click('#st-gap [data-value="24"]'); await settled();
+ok(await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') === stBox && (await said()).includes('"24"'), 'stacked setting: off its default the arrow shows, the pills unmoved');
+await p.click('hk-reset[for="st-gap"] button'); await settled();
+ok(await attr('#st-gap', 'value') === '8' && !await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') === stBox, 'stacked setting: the arrow puts the default back and goes, its place kept');
+
 // 12. Field
 const fd = '#folder-field';
 const fBox = await box(fd);

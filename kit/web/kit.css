@@ -329,6 +329,17 @@ hk-slider .hk-slider-value:focus { border-color: var(--accent); background: var(
 /* A setting's row: its label (and at most one grey line) at the start, its reset arrow and control at the end. */
 .hk-setting-row { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; }
 .hk-setting-row > .hk-setting-label { flex: 1; min-width: 0; display: grid; gap: 2px; }
+/* Stacked (.hk-stacked, H4; Manhwara's reader panel): the name 13 px in the muted grey, at its line's
+   end the value in words in the faint grey (.hk-setting-value, where there is one: 1.2 GB kept now)
+   and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips).
+   The control is set left, so the arrow comes after it, on the line above, as nothing fits beside a
+   control at the whole width. The arrow takes no more of its line than the name does, so the control
+   stands 8 under the words. */
+.hk-setting-row.hk-stacked { flex-wrap: wrap; min-height: 0; font-size: var(--type-secondary); }
+.hk-stacked > .hk-setting-label { display: block; color: var(--text-muted); }
+.hk-stacked > .hk-setting-value { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hk-stacked > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
+.hk-stacked > :not(.hk-setting-label, .hk-setting-value, hk-reset) { flex: 1 0 100%; min-width: 0; font-size: var(--type-body); }
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers
