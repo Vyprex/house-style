@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A run of hours starts outside Claude Code.** H4's whole run, started as a
+  background command at 0.7 GB free memory, was stopped by Claude Code after 97 of 695 faults:
+  it reaps its background commands when the system runs short of memory while the session is
+  idle, whatever their own use. The 598 left were started through WMI (`Win32_Process.Create`,
+  its parent `WmiPrvSE`), which Claude Code does not track, by a runner that gives
+  `faults.mjs` the names not yet run. So a whole run, or anything of hours, is started that way
+  from the first, or by the owner in a terminal of their own; a run that cannot finish in the
+  session's process tree costs the hours it ran.
+
 - **2026-11-15 — A fault that swaps one token for another first checks they differ.** H4 item
   13's fault set the place picker's hover from `--hover` to `--hairline`, Manhwara's; both are
   `rgb(var(--ink) / 0.07)` in `kit.css`, so nothing changed and the gate called it missed. It cost
