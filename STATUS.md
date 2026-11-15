@@ -53,19 +53,15 @@ at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891c
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (§ Next, *One batch*), Manhwara's library, search and Downloads: steps 1–3 done
 (2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`); step 4, items 1–12 built.
-The whole fault run waits for H3's tag (the owner's word); items 10–12's and the stage's
-`--changed`, not run for low memory, gave way to their own faults by name (all caught). Under
-2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's words.
-**Step 5 (2026-11-14):** everything seen good: 1–12, (a)–(g) (to c850c86); then *H3 (h)*, the
-configurator's gap 24 by default (*"go with that"*: columns as wide as their words left 12 the
-only room between them); a list that says nothing keeps 12. Its suites pass; its `--changed` was
-stopped for low memory (0.8 GB free), all caught so far. **(2026-11-15)** `button.hk-cover-title
-{ display: grid; align-content: start; }` was measured as dead: a button title, short or long,
-at 1400 and at 420, keeps the same box, words and clamp without it. The rule and its fault are
-gone. The check stays, since it stands up the button alternative (`LESSONS.md`, 2026-11-15).
-list-options passes; `--changed` (1 fault, 1 at once at 0.7 GB free) caught it.
-**Exact next step:** on the owner's word, H3 tagged and its whole fault run started detached (it
-stands in for every `--changed` skipped for low memory). The guard: 5 to parts, 0 to tools.
+Under 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's
+words. **Step 5 (2026-11-14):** everything seen good: 1–12, (a)–(g) (to c850c86); then *H3 (h)*,
+the configurator's gap 24 by default (*"go with that"*), a list that says nothing keeps 12; and
+(2026-11-15) *H3 (i)*, the button title's dead grid rule and its fault gone (`LESSONS.md`).
+Every `--changed` H3 skipped for low memory was made up for by its own faults by name, all caught
+(10–12's, the stage's; (h)'s 23, 263 s, 1 at once, the checks the gap fed).
+**Exact next step:** the owner finds a whole run of 467 *"wayy too long"*. Ask whether H3 is
+tagged now, the whole run left for when the device is free, or only after one has passed.
+The guard: 5 to parts, 0 to tools.
 **Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
 `house-faults-*`. The cause is still `checks/browser.mjs` close().
 
