@@ -60,10 +60,10 @@ whole fault run (467, *"wayy too long"*) starts detached when the owner says the
 Manhwara takes H3 in its own session (§ Next).
 **Batch H4** (`reviews/h4-2026-11-15/`): step 3 agreed (*The proposal*, `concept.md`), Manhwara
 told; step 4 item by item, items 1–4 in 422270a (~250 older faults left to H4's whole run),
-5 and 7 in 305cfe0 (`--changed` caught its 37; card 11 of the fixture now spans two columns).
-**Exact next step:** H4's item 6 (the status picker in the own answer's line, *Another status*;
-the chips' *colour dot* stays *waiting*), then 8 (chips with a picture and a tick), as
-`concept.md` says, each committed after `faults.mjs --changed`.
+5 and 7 in 305cfe0, 6 in dd84d36, which mends H3's picker too (its ⌄ grew grey after a first
+open): Manhwara takes H3's kit from dd84d36 on, or is told (§ Next, *One batch*).
+**Exact next step:** H4's item 8 (chips with a picture and a tick, ticked in the red's tint), as
+`concept.md` says, committed after `faults.mjs --changed`; then the items left of 9–16.
 **kotlin-lsp gains: on in the block** (2026-11-15; figures in its commit, `tools/lsp-trial.mjs`).
 The older device installs 271.2085.0 or later. Unbuilt, `R` reads unresolved: the Android
 projects take `DEVELOPMENT.android.md` *Gradle*'s new line at their next migration.
