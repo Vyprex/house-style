@@ -957,10 +957,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    tallest, so it lines up across the line, and leaves room under a title only where one beside it
    takes two lines (a room of two lines kept on every card left an empty line under most). */
 .hk-cover-card > .hk-cover-title + * { margin-top: auto; }
+/* A button title's words are in a span, which takes the clamp. */
 .hk-cover-title:not(button), button.hk-cover-title > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* A button centres what it holds, and a grid loses the clamp: a button title is a grid from its
-   top, its words in a span taking the clamp. */
-button.hk-cover-title { display: grid; align-content: start; }
 /* While loading: a placeholder in each place the list will fill, so nothing below moves when it
    comes — the row, card or cover card itself with its texts blank (.hk-waiting), seen as one
    block on a surface; and, while a query runs again, the rows it last showed kept, faint

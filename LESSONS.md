@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A rule goes with what it answered.** `button.hk-cover-title { display: grid;
+  align-content: start; }` was there because a button centres what it holds, inside the 2.6em
+  room that `min-height` kept. c850c86 removed that room but kept the rule. Measured with the rule
+  and without it, a button title, short or long, at 1400 and at 420, has the same box, words and
+  clamp. The only sign was its fault, which went *missed*. A change that removes a rule's cause
+  looks for the rules written in answer to it. A fault that newly goes missed is the first place
+  to look.
+
 - **2026-11-14 — What the rules measure is all they hold; the owner's eye found two things
   nothing measured.** A grey button on the amber state line passed every check while standing
   darker than the line at 1.04:1: contrast is enforced for text and outlines, not for a filled

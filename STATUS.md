@@ -59,14 +59,15 @@ The whole fault run waits for H3's tag (the owner's word); items 10–12's and t
 **Step 5 (2026-11-14):** everything seen good: 1–12, (a)–(g) (to c850c86); then *H3 (h)*, the
 configurator's gap 24 by default (*"go with that"*: columns as wide as their words left 12 the
 only room between them); a list that says nothing keeps 12. Its suites pass; its `--changed` was
-stopped for low memory (0.8 GB free), all caught so far. **`button title centred` is missed**:
-with no two-line room a button title is as tall as its words, so `button.hk-cover-title
-{ display: grid; align-content: start; }` may be dead, or still matter sideways.
-**Exact next step:** measure a short button title's words with and without that rule. If
-nothing moves, the rule, its fault and the check's words go (`LESSONS.md` 2026-11-08 says why);
-if they move across, the check measures across. Then, on the owner's word, H3 tagged and its
-whole fault run started detached (it stands in for every `--changed` skipped for low memory).
-The guard: 5 to parts, 0 to tools.
+stopped for low memory (0.8 GB free), all caught so far. **(2026-11-15)** `button.hk-cover-title
+{ display: grid; align-content: start; }` was measured as dead: a button title, short or long,
+at 1400 and at 420, keeps the same box, words and clamp without it. The rule and its fault are
+gone. The check stays, since it stands up the button alternative (`LESSONS.md`, 2026-11-15).
+list-options passes; `--changed` (1 fault, 1 at once at 0.7 GB free) caught it.
+**Exact next step:** on the owner's word, H3 tagged and its whole fault run started detached (it
+stands in for every `--changed` skipped for low memory). The guard: 5 to parts, 0 to tools.
+**Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
+`house-faults-*`. The cause is still `checks/browser.mjs` close().
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
