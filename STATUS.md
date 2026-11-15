@@ -57,12 +57,12 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
 tagged at dd8653c. Under 2.5 GB free memory a fault run goes **1 at once**. Its whole run (467, *"wayy
 too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–12 committed (to 8f524a7; ~250 older
-faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next), and
-with H4 that `stops` keep the stop's value, not its index. **Exact next step:** item 13, the
-place picker (`hk-place`, a radio group as `hk-segmented`; Manhwara's `.place-picker` sets its
-marks 7 from top or bottom, 8 from the sides: take those), then 14 to 16; each built, its suites,
-the gate (`--at-once 1` under 2.5 GB free), committed. (`app.js` hand-builds `.hk-stacked`.)
+**Batch H4** (`reviews/h4-2026-11-15/`, agreed): items 1–13 committed (to 3bb1f28; ~250 older
+faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4
+that `stops` keep the stop's value, and that
+`hk-place` builds its six buttons (names fixed in English) and fills the stacked row's value.
+**Exact next step:** item 14, `hk-stepper` (Manhwara's `.chapter-nav`, `reader/SettingsPanel.tsx`
+54), then 15, 16; each built, its suites, the gate (`--at-once 1` under 2.5 GB free memory).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

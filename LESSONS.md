@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-15 — A fault that swaps one token for another first checks they differ.** H4 item
+  13's fault set the place picker's hover from `--hover` to `--hairline`, Manhwara's; both are
+  `rgb(var(--ink) / 0.07)` in `kit.css`, so nothing changed and the gate called it missed. It cost
+  one gate's report and a rerun. A fault naming another token is checked against both values in
+  `:root` before it is planted; where they agree, the fault removes the rule instead.
+
 - **2026-11-15 — A figure says what it is of, and a session reads a rule's source before
   explaining it.** § Now said *"under 2.5 GB free a fault run goes 1 at once"*, not of what. A
   session saw 46 GB free on the disk, dropped the `--at-once 1` the handover had written, ran two
