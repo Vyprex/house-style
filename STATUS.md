@@ -56,11 +56,12 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
 tagged at dd8653c. Under 2.5 GB free memory a fault run goes **1 at once**. Its whole run (467, *"wayy
 too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items committed (to a5d06aa; ~250 older
-faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4
-that `stops` keep the stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised
-card, `hk-keys` takes `keyOf`'s keys (exported). *Recipes* done. **The whole run started**
-2026-11-15, the owner's word, 1 at once (H3's faults in it); **next:** its result, the tag, *Changes*.
+**Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items and *Recipes* done (to fda5fc5);
+Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the
+stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes
+`keyOf`'s keys (exported). **Whole run** (H3's in it): Claude Code stopped it (memory) at 97, 2
+WRONG (*hides too soon* did not run, *unbuilt among the rest* missed); the 598 left, those 2 too,
+run outside it via WMI, 1 at once (2026-11-15). **Next:** its result, the tag, *Changes*.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
