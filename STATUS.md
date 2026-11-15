@@ -61,8 +61,10 @@ Every `--changed` H3 skipped for low memory was made up for by its own faults by
 (10–12's, the stage's; (h)'s 23, 263 s, 1 at once, the checks the gap fed).
 **H3 is tagged** (2026-11-15, the owner's word, `INTERFACE.md` *Changes*). Its whole fault run
 (467, *"wayy too long"* now) waits for a time the device is free.
-**Exact next step:** when the owner says the device is free, start the whole fault run detached;
-then Manhwara's carry at H3, when the owner chooses. The guard: 5 to parts, 0 to tools.
+Manhwara takes H3 in its own session (§ Next, *A project onto the kit*). Whenever the owner
+says the device is free, the whole fault run is started detached.
+**Exact next step:** batch H4 (Manhwara's Sync questions, reader and panel, § Next), step 2:
+each of its parts measured in Manhwara's running app. The guard: 5 to parts, 0 to tools.
 **Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
 `house-faults-*`. The cause is still `checks/browser.mjs` close().
 
