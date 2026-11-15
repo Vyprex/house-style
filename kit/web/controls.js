@@ -255,6 +255,9 @@ define('hk-cycle', HkCycle);
  * stop's own, not its place, and is shown, not typed, as nothing between stops can be; ← and →
  * step it. The value's room (.hk-slider-room) is as wide as the longest it can show, 64 at least,
  * so moving it never moves the track.
+ *
+ * `mark` marks the default on the track: a line 2 × 10 in the faint grey across it, where the thumb
+ * stands at the default and under it then (kit.css draws it; --hk-mark is its place, 0 to 1).
  */
 class HkSlider extends HTMLElement {
     static observedAttributes = ['min', 'max', 'step', 'value', 'default', 'unit', 'label', 'words', 'stops'];
@@ -340,7 +343,11 @@ class HkSlider extends HTMLElement {
         const s = this.stops, at = s.length ? this.stopAt(this.value) : this.value;
         Object.assign(this.range, s.length ? { min: 0, max: s.length - 1, step: 1 } : { min: this.min, max: this.max, step: this.getAttribute('step') ?? 'any' });
         this.range.value = at;
-        this.range.style.setProperty('--fill', ((at - this.range.min) / ((this.range.max - this.range.min) || 1)) * 100 + '%');
+        const share = v => Math.min(1, Math.max(0, (v - this.range.min) / ((this.range.max - this.range.min) || 1)));
+        this.range.style.setProperty('--fill', share(at) * 100 + '%');
+        const d = this.num('default', NaN);
+        if (Number.isFinite(d)) this.range.style.setProperty('--hk-mark', String(share(s.length ? this.stopAt(d) : d)));
+        else this.range.style.removeProperty('--hk-mark');
         this.range.setAttribute('aria-label', this.getAttribute('label') ?? '');
         this.range.setAttribute('aria-valuetext', this.show(this.value));
         const room = this.shown(), key = room.join('|');

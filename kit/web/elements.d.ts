@@ -91,7 +91,7 @@ export interface HkAttributes {
     'hk-handle': { value?: string; name?: string; disabled?: boolean };
     'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
     'hk-cycle': { modes?: string; value?: string; label?: string };
-    'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string };
+    'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string; mark?: boolean };
     'hk-field': {};
     'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean };
     'hk-ring': { value?: number | string; halted?: boolean };

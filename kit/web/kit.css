@@ -316,6 +316,12 @@ hk-slider input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.1
 hk-slider input[type="range"]::-moz-range-track { height: 4px; border-radius: var(--radius-pill); background: var(--surface-variant); }
 hk-slider input[type="range"]::-moz-range-progress { height: 4px; border-radius: var(--radius-pill); background: var(--accent); }
 hk-slider input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); }
+/* The mark at the default (mark): a line 2 × 10 across the track, the track over its middle and the
+   thumb over it all at the default. On the range's own ground, where the thumb's middle runs from 8 to
+   the width less 8; a percentage here is of the width less the line's 2, hence 7 and 14. */
+hk-slider[mark][default] input[type="range"] {
+    background: linear-gradient(var(--text-faint), var(--text-faint)) no-repeat calc(7px + (100% - 14px) * var(--hk-mark, 0)) 50% / 2px 10px;
+}
 /* The value's room: as wide as the longest it can show (each a hidden line in the same cell), 64 at least. */
 hk-slider .hk-slider-room {
     flex: none; display: inline-grid; min-width: var(--value-width, 64px);

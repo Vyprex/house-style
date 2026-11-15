@@ -221,6 +221,37 @@ const valueRoom = await p.js(`(() => { const card = document.querySelector('#sw-
     s.remove(); t.remove(); return JSON.stringify(out); })()`).then(JSON.parse);
 ok(valueRoom.plain === 64 && valueRoom.long === valueRoom.words, `slider in words: the value's room 64, or its longest word's with the box's ends (${JSON.stringify(valueRoom)})`);
 
+// The mark at the default (H4, item 12): a line 2 × 10 in the faint grey across the track, the track
+// over its middle, where the thumb's middle stands at the default, and under the thumb there. It is
+// the range's own ground, so only the pixels say where it is: read from a screenshot, along a row 4
+// above the track's middle (in the line, clear of the track) and down the line's first column.
+const marked = async (id, value) => {
+    const at = await p.js(`(() => { const s = document.querySelector(${JSON.stringify(id)}); s.value = ${value};
+        const r = s.querySelector('input[type="range"]'); r.scrollIntoView({ block: 'center' });
+        const b = r.getBoundingClientRect(), probe = c => { const e = document.createElement('span'); e.style.color = c; document.body.append(e); const v = getComputedStyle(e).color; e.remove(); return v; };
+        return JSON.stringify({ x: Math.round(b.x), y: Math.round(b.y + b.height / 2), w: Math.round(b.width), faint: probe('var(--text-faint)'), ink: probe('var(--text)') }); })()`).then(JSON.parse);
+    await p.drawn();
+    const shot = await p.send('Page.captureScreenshot', { format: 'png' });
+    return p.js(`new Promise(done => { const i = new Image(); i.onload = () => {
+        const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+        const rgb = s => s.match(/\\d+/g).slice(0, 3).map(Number), faint = rgb('${at.faint}'), ink = rgb('${at.ink}');
+        const near = (d, k, e) => [0, 1, 2].every(n => Math.abs(d[k + n] - e[n]) <= 3), mid = a => a.length ? (a[0] + a.at(-1) + 1) / 2 : null;
+        const row = g.getImageData(${at.x}, ${at.y - 4}, ${at.w}, 1).data, xs = e => [...Array(${at.w}).keys()].filter(x => near(row, x * 4, e));
+        const line = xs(faint), thumb = xs(ink);
+        const col = line.length ? g.getImageData(${at.x} + line[0], ${at.y - 10}, 1, 20).data : null;
+        const ys = col ? [...Array(20).keys()].filter(y => near(col, y * 4, faint)) : [];
+        done(JSON.stringify({ wide: line.length, at: mid(line), thumb: mid(thumb), tall: ys.length ? ys.at(-1) - ys[0] + 1 : 0, seen: ys.length }));
+    }; i.src = 'data:image/png;base64,${shot.result.data}'; })`).then(JSON.parse);
+};
+for (const [id, away, home] of [['#sw-read', 70, 100], ['#sw-cache', 5120, 1024]]) {
+    const off = await marked(id, away), on = await marked(id, home);
+    ok(off.wide === 2 && off.tall === 10 && off.seen === 6 && on.thumb !== null && Math.abs(off.at - on.thumb) <= 0.5,
+        `slider mark: ${id} a line 2 × 10 in the faint grey, the track over its middle 4, where the thumb's middle stands at the default (${JSON.stringify({ off, on })})`);
+    ok(on.wide === 0, `slider mark: ${id} at the default, under the thumb (${JSON.stringify(on)})`);
+}
+const unmarked = await marked('#controls hk-slider', 130);
+ok(unmarked.wide === 0, `slider mark: none without mark (${JSON.stringify(unmarked)})`);
+
 // 12. Field
 const fd = '#folder-field';
 const fBox = await box(fd);

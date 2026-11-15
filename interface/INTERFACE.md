@@ -342,7 +342,8 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **A slider:** words at its two ends (*gentle · strong*); its value said as a word (*The end* at
   100, the other values their figures), still typed; or a few stops, each a word (*256 MB* … *10
   GB*), stepped and never typed, as nothing between them can be; the value's room its longest
-  word's, so the track never moves (H4); a mark on the track at its default.
+  word's, so the track never moves (H4); a mark at its default, a short line across the track in
+  the faint grey, where the thumb returns to and under it there (H4).
 - **Answer lines:** with a grey line of detail; one in danger red; an own answer typed in place;
   a grid of candidates.
 - **A button:** small. **An icon button:** busy, its icon turning while it works.

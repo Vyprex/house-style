@@ -11,11 +11,11 @@ import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../option
 import { p, ok, until, settled, slowed, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
-// and size, its corners, ground and edge, and the words of each leaf. Class names are left out, so
-// an option that only adds a class changes nothing here.
+// and size, its corners, ground (a drawn one too, as the slider's mark) and edge, and the words of
+// each leaf. Class names are left out, so an option that only adds a class changes nothing here.
 const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisibility({ visibilityProperty: true }))
     .map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-        return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.borderColor].join(',')
+        return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.backgroundImage, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
 const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 },
@@ -279,6 +279,12 @@ ok(figures.read === '100%' && figures.cache === 'typed 2 GB', `slider stage: wit
 await opened('#slider?word=on');
 const worded = await sliderAt();
 ok(worded.read === 'The end' && worded.cache === 'shown 2 GB', `slider stage: in words, The end, the cache a stop shown (${JSON.stringify(worded)})`);
+// The mark: on both sliders with it, its place the default's (the cache's 1 at 1 GB of 1 to 10).
+const marksAt = () => inStage(`JSON.stringify([...d.querySelectorAll('hk-slider')].map(s => s.hasAttribute('mark') ? s.querySelector('input[type="range"]').style.getPropertyValue('--hk-mark') : 'none'))`).then(JSON.parse);
+const unmarkedStage = await marksAt();
+await opened('#slider?mark=on');
+const markedStage = await marksAt();
+ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider stage: the mark on each track at its default with it, none without (${JSON.stringify({ unmarkedStage, markedStage })})`);
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
