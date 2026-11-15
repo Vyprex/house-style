@@ -196,7 +196,7 @@ const headAt = () => p.js(`JSON.stringify((() => { const r = s => document.query
     const re = r('#keys-reset'), dn = r('#keys-done'), body = getComputedStyle(document.querySelector('#d-keys .hk-dialog-body'));
     return { width: Math.round(d.width), padding: body.padding, title: ts.fontSize + ' ' + ts.fontWeight, x: Math.round(x.width) + '×' + Math.round(x.height), xEnd: Math.round(d.right - x.right - (t.left - d.left)),
         xLine: Math.round(Math.abs(t.top + t.bottom - x.top - x.bottom) / 2), hint: Math.round(h.top - x.bottom), hintLook: hs.fontSize + (hs.color === probe('var(--text-faint)') ? ' faint' : ' ' + hs.color),
-        follows: Math.round(r('#keys-first').top - head.bottom), reset: Math.round(re.left - t.left), done: Math.round(d.right - dn.right - (t.left - d.left)),
+        follows: Math.round(r('#keys').top - head.bottom), reset: Math.round(re.left - t.left), done: Math.round(d.right - dn.right - (t.left - d.left)),
         blur: getComputedStyle(document.getElementById('d-keys'), '::backdrop').backdropFilter }; })())`).then(JSON.parse);
 await p.click('[data-dialog="d-keys"]'); await eased();
 const head = await headAt();
@@ -211,6 +211,103 @@ await p.js(`document.querySelector('[data-dialog="d-keys"]').focus()`); await p.
 ok(await p.js(`document.activeElement.textContent`) === '→', 'dialog head: opened by a key, focus past the × too');
 await p.click('#keys-done'); await settled();
 ok(!await shown('d-keys') && (await said()) === 'Shortcuts done', 'dialog: Done acts and closes it');
+
+// The key editor (hk-keys, H4, item 16): the rows in a box on --surface-low, radius 12, 44 high, a
+// hairline between and none above the first; the action 14 px muted; a key a cap 32 high on
+// --surface-high, 1 px of the strong hairline with 2 at its foot, radius 8, its key 12 px 600 in 34
+// at least, padding 0 8; its × 22 wide behind a hairline, the icon 12 in the faint grey; under two
+// keys a + 32 × 32, dashed; the caps 6 apart, the last 8 from the row's end. Pressed, it listens.
+const keysAt = () => p.js(`JSON.stringify((() => {
+    const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+    const cs = s => getComputedStyle(document.querySelector(s)), r = s => document.querySelector(s).getBoundingClientRect();
+    const box = cs('#keys .hk-keys-list'), rows = [...document.querySelectorAll('#keys .hk-keys-row')], cap = cs('#keys .hk-key'), main = cs('#keys .hk-key-main'), x = cs('#keys .hk-key-remove');
+    const caps = [...rows[0].querySelectorAll('.hk-key')].map(c => c.getBoundingClientRect()), add = document.querySelector('#keys [data-action="controls"] .hk-key-add').getBoundingClientRect();
+    return { box: (box.backgroundColor === probe('var(--surface-low)') ? 'low' : box.backgroundColor) + ' ' + box.borderRadius,
+        rows: rows.map(e => Math.round(e.getBoundingClientRect().height)).join(' '), lines: rows.map(e => getComputedStyle(e).borderTopWidth).join(' '),
+        line: getComputedStyle(rows[1]).borderTopColor === probe('var(--hairline)'),
+        action: cs('#keys .hk-keys-action').fontSize + (cs('#keys .hk-keys-action').color === probe('var(--text-muted)') ? ' muted' : ''),
+        cap: Math.round(caps[0].height) + ' ' + (cap.backgroundColor === probe('var(--surface-high)') ? 'high' : cap.backgroundColor) + ' ' + cap.borderTopWidth + '/' + cap.borderBottomWidth + ' ' + cap.borderRadius + (cap.borderTopColor === probe('var(--hairline-strong)') ? ' strong' : ' ' + cap.borderTopColor),
+        key: main.fontSize + ' ' + main.fontWeight + ' ' + main.minWidth + ' ' + main.paddingLeft + ' ' + main.paddingRight,
+        x: Math.round(r('#keys .hk-key-remove').width) + ' ' + x.borderLeftWidth + (x.borderLeftColor === probe('var(--hairline)') ? ' hairline' : ' ' + x.borderLeftColor) + ' ' + Math.round(r('#keys .hk-key-remove .hk-icon').width) + (x.color === probe('var(--text-faint)') ? ' faint' : ' ' + x.color),
+        add: Math.round(add.width) + '×' + Math.round(add.height) + ' ' + getComputedStyle(document.querySelector('#keys .hk-key-add')).borderTopStyle,
+        apart: Math.round(caps[1].left - caps[0].right), end: Math.round(rows[0].getBoundingClientRect().right - caps[1].right) }; })())`).then(JSON.parse);
+const keysSaid = () => p.js(`(() => { const t = document.getElementById('layer-said').textContent; return t.startsWith('Keys: ') ? JSON.parse(t.slice(6)) : t; })()`);
+const listening = () => p.js(`JSON.stringify((() => { const l = document.querySelector('#keys .hk-listening'); if (!l) return null;
+    const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }, b = l.matches('button') ? l : l.querySelector('.hk-key-main');
+    return { action: l.closest('[data-action]').dataset.action, words: b.textContent, accent: getComputedStyle(b).color === probe('var(--accent)') && getComputedStyle(l).borderTopColor === probe('var(--accent)') }; })())`).then(JSON.parse);
+const hint = () => p.js(`document.getElementById('d-keys-hint').textContent`);
+const note = () => p.js(`(() => { const n = document.querySelector('#keys .hk-keys-note'); return n.hidden ? null : n.textContent; })()`);
+const capWords = action => p.js(`[...document.querySelectorAll('#keys [data-action="${action}"] .hk-key-main')].map(b => b.textContent).join(' ')`);
+const capOf = (action, slot) => `#keys [data-action="${action}"] .hk-key-main[data-slot="${slot}"]`;
+await p.click('[data-dialog="d-keys"]'); await eased();
+const kf = await keysAt();
+ok(kf.box === 'low 12px' && kf.rows === '44 44 44 44 44' && kf.lines === '0px 1px 1px 1px 1px' && kf.line && kf.action === '14px muted',
+    `key editor: the rows in a box on --surface-low, radius 12, 44 high, a hairline between; the action 14 px muted (${JSON.stringify(kf)})`);
+ok(kf.cap === '32 high 1px/2px 8px strong' && kf.key === '12px 600 34px 8px 8px' && kf.x === '22 1px hairline 12 faint',
+    `key editor: a cap 32 on --surface-high, 1 and 2 at its foot, radius 8; its key 12 px 600 in 34, padding 8; its × 22 behind a hairline, its icon 12 faint (${JSON.stringify(kf)})`);
+ok(kf.add === '32×32 dashed' && kf.apart === 6 && kf.end === 8, `key editor: under two keys a + 32 × 32, dashed; the caps 6 apart, 8 from the row's end (${JSON.stringify(kf)})`);
+const xLook = () => p.js(`(() => { const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+    const s = getComputedStyle(document.querySelector('#keys .hk-key-remove')); return (s.backgroundColor === probe('var(--hairline-strong)') ? 'strong' : s.backgroundColor) + ' ' + (s.color === probe('var(--text)') ? 'ink' : s.color === probe('var(--text-faint)') ? 'faint' : s.color); })()`);
+const xAt = await p.centre('#keys .hk-key-remove');
+await p.mouse('mouseMoved', xAt.x, xAt.y, 'none'); await eased();
+const xOver = await xLook();
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+ok(xOver === 'strong ink' && (await xLook()).endsWith(' faint'), `key editor: a key's × under the pointer full ink over the strong hairline, faint again after (${xOver})`);
+await p.click(capOf('next', 0)); await settled();
+const l1 = await listening();
+ok(l1?.action === 'next' && l1.words === 'Press a key…' && l1.accent && (await hint()) === 'Press the new key for “Next page”. Esc cancels.',
+    `key editor: a cap pressed says Press a key… in the accent, its border the accent, and the hint which action's (${JSON.stringify(l1)}, ${await hint()})`);
+await p.key('Escape'); await settled();
+ok(await shown('d-keys') && !await listening() && (await capWords('next')) === '→ Space' && (await hint()) === 'Click a key to change it.',
+    'key editor: Esc cancels the listening alone, the dialog open, the key and the hint as they were');
+await p.click(capOf('next', 0)); await settled();
+await p.key('h'); await settled();
+const v1 = await keysSaid();
+ok(JSON.stringify(v1?.next) === '["H","Space"]' && JSON.stringify(v1?.controls) === '[]' && !await listening() && (await hint()) === 'Click a key to change it.',
+    `key editor: the key pressed takes the cap's place, taken from the action that had it, the app's shortcuts never hearing it; change with the whole map (${JSON.stringify(v1)})`);
+ok((await note()) === 'H moved here from “Show or hide the controls”.' && (await capWords('controls')) === '', `key editor: a note says where the key moved from (${await note()})`);
+const nf = await p.js(`JSON.stringify((() => { const probe = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+    const n = document.querySelector('#keys .hk-keys-note'), s = getComputedStyle(n), rows = document.querySelector('#keys .hk-keys-list').getBoundingClientRect();
+    return s.fontSize + (s.color === probe('var(--accent)') ? ' accent' : ' ' + s.color) + (s.backgroundColor === probe('var(--accent-soft)') ? ' soft ' : ' ' + s.backgroundColor + ' ') + s.borderRadius + ' ' + s.padding + ' ' + Math.round(n.getBoundingClientRect().top - rows.bottom); })())`).then(JSON.parse);
+ok(nf === '13px accent soft 8px 8px 12px 12', `key editor: the note 13 px in the accent on its tint, radius 8, padding 8 12, 12 under the rows (${nf})`);
+ok(await p.js(`document.activeElement.matches('${capOf('next', 0)}') && document.activeElement.textContent === 'H'`), `key editor: focus on the new key's cap, the app's writing the map back keeping it (${await focused()})`);
+await p.click(`#keys [data-action="controls"] .hk-key-add`); await settled();
+const l2 = await listening();
+await p.key('c'); await settled();
+ok(l2?.action === 'controls' && l2.words === 'Press a key…' && (await capWords('controls')) === 'C' && (await note()) === null,
+    `key editor: the + listens too; a key no action had takes its place, and the note goes (${JSON.stringify(l2)})`);
+await p.click(`#keys [data-action="next"] .hk-key-remove[data-slot="1"]`); await settled();
+ok((await capWords('next')) === 'H' && JSON.stringify((await keysSaid())?.next) === '["H"]' && await p.js(`document.activeElement.matches('#keys [data-action="next"] .hk-key-add')`),
+    `key editor: a key's × removes it, says change, focus on the + that takes its place (${await focused()})`);
+await p.key('Enter'); await settled();
+const l3 = await listening(), l3Focus = await p.js(`!!document.activeElement.closest('#keys .hk-listening')`);
+await p.key(' ', 8); await settled();
+ok(l3?.action === 'next' && l3Focus && (await capWords('next')) === 'H Shift Space' && !await listening(),
+    `key editor: from the keyboard, Enter listens (focus on the cap that listens) and Shift Space is taken, written Shift Space; its key let go presses nothing (${JSON.stringify(l3)}, ${l3Focus}, ${await capWords('next')})`);
+await p.click(capOf('settings', 0)); await settled();
+await p.click('#d-keys-title'); await settled();
+ok(await shown('d-keys') && !await listening() && (await capWords('settings')) === 'S' && (await hint()) === 'Click a key to change it.', 'key editor: a press elsewhere stops the listening, the key kept');
+await p.click(capOf('settings', 0)); await settled();
+await p.click(capOf('next', 1)); await settled();
+ok((await listening())?.action === 'next' && (await hint()) === 'Press the new key for “Next page”. Esc cancels.', 'key editor: another cap pressed while listening listens there at once');
+await p.click(capOf('next', 1)); await settled();
+ok(!await listening() && (await hint()) === 'Click a key to change it.', 'key editor: the listening cap pressed again stops it');
+await p.click('#keys-reset'); await settled();
+ok((await capWords('next')) === '→ Space' && (await capWords('controls')) === 'H' && (await capWords('previous')) === '← Shift Space', 'key editor: the app writing the map (Reset all to default) redraws the keys');
+await p.click(capOf('fullscreen', 0).replace('.hk-key-main', '.hk-key-add')); await settled();
+await p.key('s'); await settled();
+ok((await note()) === 'S moved here from “Settings”.', `key editor: a key moved between rows says so (${await note()})`);
+await p.click('#keys-reset'); await settled();
+ok((await note()) === null && (await capWords('fullscreen')) === '', 'key editor: the app writing another map takes the note away');
+await p.click(capOf('fullscreen', 0).replace('.hk-key-main', '.hk-key-add')); await settled();
+await p.key('s'); await settled();
+await p.click(capOf('next', 0)); await settled();
+await p.click('#d-keys [data-close]'); await settled();
+ok(!await shown('d-keys') && (await hint()) === 'Click a key to change it.', 'key editor: the × pressed while listening closes the dialog, the hint as it was');
+await p.click('[data-dialog="d-keys"]'); await eased();
+ok(!await listening() && (await note()) === null && (await capWords('fullscreen')) === 'S', 'key editor: opened again, no listening and no note, the keys as left');
+await p.click('#keys-reset'); await settled();
+await p.click('#keys-done'); await settled();
 await p.click('[data-dialog="d-rename"]'); await eased();
 ok(Math.round((await rect('#d-rename')).w) === 440, 'dialog: 440 wide unless wide');
 await p.key('Escape'); await settled();

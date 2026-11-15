@@ -422,7 +422,12 @@ export const parts = [
             'In a button or a grey line 18 high, 11 px, the button or the line keeping its height', 'Seen: grey, the hairline\'s colour under the faint text\'s',
             'Amber: the amber on its tint, as the accent is on its own'],
         classes: ['hk-badge', 'seen', 'warn'] },
-    { id: 'key-editor', name: 'The key editor', group: 'parts', ...agreed(), line: 'What each part may vary' },
+    { id: 'key-editor', name: 'The key editor', group: 'parts', state: built, line: 'What each part may vary',
+        fixed: ['Up to two keys an action, each changed by pressing its cap and then the new key; Esc cancels', 'A key another action had moves, and a note under the rows says from where',
+            'While it listens the key pressed is taken, never acted on'],
+        use: ['<hk-keys> in a .hk-dialog.hk-wide with a title and × (its hint the editor\'s own while it listens), with el.actions = [{ value, name }] and el.value = { [action]: [key, …] }, the keys as keyOf(event) from controls.js writes them (ArrowRight, Space, Shift+Space, H); change with the whole map, which the app keeps and writes back. The foot\'s Reset all to default writes the defaults into el.value. most="1" for one key an action',
+            'The app\'s shortcuts compare keyOf(event) with the map, and keyName(key) says a key as its cap does (Shift Space, →)'],
+        fixture: { section: 'layers', cards: ['A dialog with a title and ×, wide'] } },
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed(), line: 'What each part may vary' },
 
     // --- The rail and moving around ---------------------------------------------------------
@@ -460,6 +465,8 @@ export const internal = {
     'hk-stepper-row': 'controls.js', 'hk-stepper-middle': 'controls.js', 'hk-stepper-words': 'controls.js', 'hk-stepper-heading': 'controls.js',
     'hk-stepper-line': 'controls.js', 'hk-two-lines': 'controls.js', 'hk-opens': 'controls.js', 'hk-stepper-box': 'controls.js',
     'hk-stepper-list': 'controls.js', 'hk-stepper-number': 'controls.js', 'hk-stepper-name': 'controls.js', 'hk-stepper-empty': 'controls.js',
+    'hk-keys-list': 'controls.js', 'hk-keys-row': 'controls.js', 'hk-keys-action': 'controls.js', 'hk-keys-caps': 'controls.js', 'hk-key': 'controls.js',
+    'hk-key-main': 'controls.js', 'hk-key-remove': 'controls.js', 'hk-key-add': 'controls.js', 'hk-listening': 'controls.js', 'hk-keys-note': 'controls.js',
     'hk-popover': 'layers.js', 'hk-menu-item': 'layers.js', 'hk-facet': 'layers.js', 'hk-facet-tick': 'layers.js',
     'hk-filter-text': 'layers.js', 'hk-filter-clear': 'layers.js', 'hk-sort-orders': 'layers.js', 'hk-sort-room': 'layers.js',
     'hk-status-pill': 'layers.js', 'hk-status-name': 'layers.js',

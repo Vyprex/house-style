@@ -439,8 +439,11 @@ on the accent's tint, or the amber for a stop the owner did not ask for; with pr
 running job; answered, it says so in place, kept where it is so the page never moves. And the
 stepper, *‹ Week ›* or *‹ Chapter 56 ›*: an arrow with no step that way greyed, its tooltip
 saying why; where the steps can be listed, its middle opens them all under it with a search, the
-current one shaded as in a menu, and a long list opens as fast as a short one.
-Agreed, built in its batch: the key editor; presets; the tile and the ranked bar; the
+current one shaded as in a menu, and a long list opens as fast as a short one. And the key
+editor, in a wide dialog with a title and ×: each action's keys as caps at its row's end, up to
+two; a cap pressed listens for the new key (Esc cancels), which is taken, never acted on; a key
+another action had moves, and a note under the rows says from where.
+Agreed, built in its batch: presets; the tile and the ranked bar; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail

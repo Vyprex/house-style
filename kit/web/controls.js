@@ -312,6 +312,156 @@ class HkStepper extends HTMLElement {
 define('hk-stepper', HkStepper);
 
 /**
+ * The key a keyboard event stands for, as the key editor writes it: the browser's name of the key,
+ * a letter in capitals, Space for the space bar, with Ctrl+, Alt+ and Shift+ in front (Shift only
+ * for a key that prints nothing, as "?" is Shift and / already: Shift+Space, but ?). Null for a
+ * modifier alone. An app compares an event's keyOf with the keys it keeps.
+ */
+export function keyOf(e) {
+    if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return null;
+    const base = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    const shift = e.shiftKey && (e.key.length > 1 || e.key === ' ') ? 'Shift+' : '';
+    return (e.ctrlKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + shift + base;
+}
+const keyWords = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', PageDown: 'Page Down', PageUp: 'Page Up', '-': '−' };
+/** How a key reads on its cap: Shift Space, Page Down, ←. */
+export function keyName(key) {
+    const [, mods, base] = /^((?:(?:Ctrl|Alt|Shift)\+)*)(.+)$/.exec(key);
+    return mods.split('+').filter(Boolean).concat(keyWords[base] ?? base).join(' ');
+}
+
+/**
+ * <hk-keys most="2">: the key editor, a row for each action (el.actions, [{ value, name }] in their
+ * order), its keys at the row's end (el.value, { [action]: ['ArrowRight', 'Space'] }, written as
+ * keyOf writes them). A key's cap pressed listens: it says Press a key…, the dialog's hint says which
+ * action's, and the next key pressed takes its place (Esc cancels, as does a press elsewhere); a key
+ * another action had moves here, and a note under the rows says from where. Its × removes it; under
+ * `most` keys (2) a + adds one. Each change says change with the whole map. Shortcuts never reach
+ * the app while it listens: it takes the key before anything else hears it.
+ */
+const listeningWords = 'Press a key…';
+class HkKeys extends HTMLElement {
+    static observedAttributes = ['most'];
+    #actions = [];
+    #value = {};
+    listening = null;
+    connectedCallback() {
+        if (this.wired) return this.draw();
+        this.wired = true;
+        this.innerHTML = '<div class="hk-keys-list"></div><p class="hk-keys-note" role="status" hidden></p>';
+        this.list = this.firstElementChild;
+        this.note = this.lastElementChild;
+        this.list.addEventListener('click', e => {
+            const b = e.target.closest('button[data-slot]');
+            if (!b) return;
+            const action = b.closest('[data-action]').dataset.action, slot = Number(b.dataset.slot);
+            if (b.classList.contains('hk-key-remove')) return this.#remove(action, slot);
+            if (this.listening?.action === action && this.listening.slot === slot) return this.stop();
+            this.listen(action, slot);
+        });
+        // Captured on the window before any other: the key pressed is taken, never acted on.
+        this.take = e => this.#take(e);
+        // A press elsewhere stops it; one on a key's cap is the click's to settle (the list is not
+        // written again under the pointer, or the click would land on nothing).
+        this.pressed = e => { if (!(this.list.contains(e.target) && e.target.closest('button[data-slot]'))) this.stop(); };
+        this.closed = () => { this.stop(); this.#say(''); };
+        this.draw();
+    }
+    disconnectedCallback() { this.stop(); this.dialog?.removeEventListener('close', this.closed); this.dialog = null; }
+    /** The actions, in their order: [{ value, name }]. */
+    get actions() { return this.#actions; }
+    set actions(list) { this.#actions = [...(list ?? [])]; this.draw(); }
+    /** The keys of each action: { [action]: [key, …] }; a copy, so changing it changes nothing here. */
+    get value() { return Object.fromEntries(Object.entries(this.#value).map(([a, keys]) => [a, [...keys]])); }
+    set value(map) {
+        const next = Object.fromEntries(Object.entries(map ?? {}).map(([a, keys]) => [a, [...keys]]));
+        if (JSON.stringify(next) === JSON.stringify(this.#value)) return;
+        this.#value = next;
+        this.#say(''); // what the note said of the keys before may hold no more
+        this.draw();
+    }
+    get most() { return Math.max(1, Number(this.getAttribute('most')) || 2); }
+    attributeChangedCallback() { this.draw(); }
+    /** Listens for the key of `action` at `slot` (its keys' count to add one). */
+    listen(action, slot) {
+        const name = this.#actions.find(a => a.value === action)?.name ?? action;
+        if (!this.listening) {
+            addEventListener('keydown', this.take, true);
+            addEventListener('pointerdown', this.pressed, true);
+            // The dialog's hint: what describes it (aria-describedby), else its .hk-dialog-hint.
+            const dialog = this.closest('.hk-dialog'), described = dialog?.getAttribute('aria-describedby');
+            this.hint = (described && document.getElementById(described)) || dialog?.querySelector('.hk-dialog-hint') || null;
+            this.hintWords = this.hint?.textContent;
+        }
+        this.listening = { action, slot };
+        if (this.hint) this.hint.textContent = `Press the new key for “${name}”. Esc cancels.`;
+        this.draw();
+    }
+    /** Stops listening, the keys as they were. */
+    stop() {
+        if (!this.listening) return;
+        this.listening = null;
+        removeEventListener('keydown', this.take, true);
+        removeEventListener('pointerdown', this.pressed, true);
+        if (this.hint) this.hint.textContent = this.hintWords;
+        this.draw();
+    }
+    #take(e) {
+        if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') return this.stop();
+        const key = keyOf(e), { action, slot } = this.listening;
+        const next = this.value, from = this.#actions.find(a => a.value !== action && next[a.value]?.includes(key));
+        if (from) next[from.value] = next[from.value].filter(k => k !== key);
+        const keys = [...(next[action] ?? [])];
+        keys[slot] = key;
+        next[action] = keys.filter((k, i) => k !== key || i === slot).slice(0, this.most);
+        this.#value = next;
+        this.stop();
+        this.#say(from ? `${keyName(key)} moved here from “${from.name}”.` : '');
+        say(this, 'change', this.value); // focus stays on the cap: stop() wrote the caps again, its slot kept
+    }
+    #remove(action, slot) {
+        this.stop();
+        const next = this.value;
+        next[action] = (next[action] ?? []).filter((k, i) => i !== slot);
+        this.#value = next;
+        this.#say('');
+        this.draw();
+        this.#changed(action, Math.min(slot, next[action].length));
+    }
+    /** Focus on the cap of `action` at `slot` (its + past its keys), and change said with the whole map. */
+    #changed(action, slot) { this.#focus(action, slot); say(this, 'change', this.value); }
+    #say(words) { if (!this.note) return; this.note.textContent = words; this.note.hidden = !words; }
+    #focus(action, slot) {
+        const row = [...this.list.children].find(r => r.dataset.action === action);
+        row?.querySelector(`.hk-key-main[data-slot="${slot}"], .hk-key-add[data-slot="${slot}"]`)?.focus();
+    }
+    draw() {
+        if (!this.wired) return;
+        const dialog = this.closest('dialog');
+        if (dialog !== this.dialog) { this.dialog?.removeEventListener('close', this.closed); dialog?.addEventListener('close', this.closed); this.dialog = dialog; }
+        // A key's cap focused before is focused after: the rows are written again on every change.
+        const had = this.list.contains(document.activeElement) ? document.activeElement : null;
+        const was = had && { action: had.closest('[data-action]')?.dataset.action, slot: had.dataset.slot, remove: had.classList.contains('hk-key-remove') };
+        const most = this.most, on = this.listening;
+        this.list.innerHTML = this.#actions.map(({ value, name }) => {
+            const keys = (this.#value[value] ?? []).slice(0, most), listens = slot => on?.action === value && on.slot === slot;
+            const caps = keys.map((k, i) => `<span class="hk-key${listens(i) ? ' hk-listening' : ''}">`
+                + `<button type="button" class="hk-key-main" data-slot="${i}" aria-label="${escapeHtml(listens(i) ? `Press a key for ${name}` : `Change ${keyName(k)} for ${name}`)}">${escapeHtml(listens(i) ? listeningWords : keyName(k))}</button>`
+                + `<button type="button" class="hk-key-remove" data-slot="${i}" aria-label="${escapeHtml(`Remove ${keyName(k)} from ${name}`)}">${iconSvg('close')}</button></span>`).join('');
+            const add = keys.length < most ? `<button type="button" class="hk-key-add${listens(keys.length) ? ' hk-listening' : ''}" data-slot="${keys.length}" aria-label="${escapeHtml(listens(keys.length) ? `Press a key for ${name}` : `Add a key for ${name}`)}">${listens(keys.length) ? listeningWords : iconSvg('add')}</button>` : '';
+            return `<div class="hk-keys-row" data-action="${escapeHtml(value)}"><span class="hk-keys-action">${escapeHtml(name)}</span><span class="hk-keys-caps">${caps}${add}</span></div>`;
+        }).join('');
+        if (!was) return;
+        const row = [...this.list.children].find(r => r.dataset.action === was.action);
+        (row?.querySelector(`[data-slot="${was.slot}"]${was.remove ? '.hk-key-remove' : ':not(.hk-key-remove)'}`) ?? row?.querySelector('button'))?.focus();
+    }
+}
+define('hk-keys', HkKeys);
+
+/**
  * <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number
  * at once. A chip with a picture (<img class="hk-picture" alt=""><span>its title</span>) gets its tick
  * box drawn before the picture, ticked while the chip is chosen: the chip is the control, so a press

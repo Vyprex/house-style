@@ -298,6 +298,45 @@ hk-stepper { display: block; min-width: 0; contain: inline-size; }
 .hk-stepper-list > button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .hk-stepper-list > button[aria-current="true"] { background: var(--hairline-strong); text-shadow: 0 0 0.6px currentColor; }
 .hk-stepper-list > button[aria-current="true"]:is(:hover, :focus-visible) { background: rgb(var(--ink) / 0.16); color: rgb(var(--ink)); }
+
+/* The key editor (hk-keys, H4; Manhwara's keyboard shortcuts, in a wide dialog with a title and ×):
+   the rows in a box, as the kit's list in a box (--surface-low, radius 12), 44 high with a hairline
+   between, the action 14 px in the muted grey at the start, its keys at the end, 6 apart. A key a
+   cap 32 high on --surface-high, a 1 px hairline with 2 at its foot, radius 8: its key 12 px 600 in
+   34 at least, padding 0 8, the hairline under the pointer; a × 22 wide behind a hairline, its icon
+   12 in the faint grey, full ink over the hairline under the pointer. Under `most` keys a + 32 × 32,
+   its border dashed. Listening, the cap says Press a key… in the accent with an accent border. The
+   note under the rows 13 px in the accent on its tint, radius 8, padding 8 12, 12 under them. */
+hk-keys { display: grid; gap: var(--space-3); }
+.hk-keys-list { border-radius: var(--radius); background: var(--surface-low); }
+.hk-keys-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; padding: 0 var(--space-2) 0 var(--space-3); }
+.hk-keys-row + .hk-keys-row { border-top: 1px solid var(--hairline); }
+.hk-keys-action { min-width: 0; font-size: var(--type-body); color: var(--text-muted); }
+.hk-keys-caps { display: flex; flex: none; align-items: center; gap: 6px; }
+.hk-key {
+    display: inline-flex; align-items: stretch; height: 32px; border: 1px solid var(--hairline-strong); border-bottom-width: 2px;
+    border-radius: var(--radius-small); background: var(--surface-high); transition: border-color var(--motion-quick);
+}
+.hk-key > button { border: 0; background: transparent; transition: background var(--motion-quick), color var(--motion-quick); }
+.hk-key-main {
+    min-width: 34px; padding: 0 var(--space-2); border-radius: 7px 0 0 7px; color: var(--text);
+    font-size: var(--type-small); font-weight: var(--weight-strong); white-space: nowrap;
+}
+.hk-key-remove { display: grid; place-items: center; width: 22px; padding: 0; border-left: 1px solid var(--hairline) !important; border-radius: 0 7px 7px 0; color: var(--text-faint); }
+.hk-key-remove > .hk-icon { width: 12px; height: 12px; }
+.hk-key > button:hover { background: var(--hairline-strong); }
+.hk-key-remove:hover { color: var(--text); }
+.hk-key-add {
+    display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0; border: 1px dashed var(--hairline-strong);
+    border-radius: var(--radius-small); background: transparent; color: var(--text-faint); font-size: var(--type-small); font-weight: var(--weight-strong);
+    transition: border-color var(--motion-quick), color var(--motion-quick);
+}
+.hk-key-add > .hk-icon { width: 14px; height: 14px; }
+.hk-key-add:hover { border-color: var(--text-faint); color: var(--text); }
+.hk-key.hk-listening, .hk-key-add.hk-listening { border-color: var(--accent); }
+.hk-key.hk-listening > .hk-key-main, .hk-key-add.hk-listening { color: var(--accent); }
+.hk-key-add.hk-listening { border-style: solid; padding: 0 var(--space-2); }
+.hk-keys-note { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-small); background: var(--accent-soft); color: var(--accent); font-size: var(--type-secondary); }
 .hk-stepper-number { flex: none; min-width: 42px; font-weight: var(--weight-strong); }
 .hk-stepper-name { min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hk-stepper-empty { margin: 0; padding: var(--space-3); color: var(--text-faint); text-align: center; }
