@@ -59,9 +59,8 @@ too long"*) starts detached when the owner says the device is free; Manhwara tak
 **Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items committed (to a5d06aa; ~250 older
 faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4
 that `stops` keep the stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised
-card, `hk-keys` takes `keyOf`'s keys (exported). *Recipes* done (none for the place picker and stepper,
-the owner's word). **Exact next step:** H4's whole run, detached, when the owner says the device
-is free (*not now*, 2026-11-15; 0.7 GB free, so 1 at once, 2–3 h), then the tag, *Changes*.
+card, `hk-keys` takes `keyOf`'s keys (exported). *Recipes* done. **The whole run started**
+2026-11-15, the owner's word, 1 at once (H3's faults in it); **next:** its result, the tag, *Changes*.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
