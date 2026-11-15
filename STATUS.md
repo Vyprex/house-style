@@ -63,16 +63,16 @@ the check's 0.5). **Exact next step:** tighten that check until the fault is cau
 option faults and `--changed` (1 at once), commit, push; then items 5 (an `hk-own-answer`) and 7.
 **The newer device's check (2026-11-15):** two fails, both `kotlin-lsp`: on here, off in the
 block (copied from the older device in c1c4f55, no reason kept); and its server, `ILS-263.7084.0`,
-exits at once with *"This build of kotlin-server has expired"*, so it never ran here.
+exits at once: *"This build of kotlin-server has expired"*. **On if it gains, the owner's word**
+(2026-11-15; unmeasured). After H4's first commit: its latest release, then a type error planted
+in a scratch copy of Ventura (253 `.kt`): do diagnostics reach the session with no Gradle build,
+do references beat `grep`? Yes: `true` in the block, on both devices. No: off here too.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
-Whether `kotlin-lsp` is on in the block (recommended: on, as the Android projects are Kotlin and
-step 5 installs its server anyway; the newer device then takes the latest release, the older the
-same at its check), or off on the newer device too.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 
