@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H4 Matters of Taste</title>
+<!-- A review page for batch H4, step 3 (concept.md, The proposal): open it from the disk. The kit's
+     own tokens, answer lines, chips, tick box, buttons and slider (kit/web/kit.css, Midnight Blue,
+     its default); what the kit does not have yet (the danger answer, one's own answer, the status
+     pill, a chip's picture, the slider's mark) drawn for this page only with the concept's figures,
+     nothing of it in the kit yet. Hover each: the pointer is half of what is being picked. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 16px 64px; box-sizing: border-box; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 80ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 36px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 80ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1100px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.screen { border-radius: 8px; background: var(--bg); padding: 16px; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Answer lines as the concept has them: press to act, no checked state. */
+.ans .hk-answer { gap: 0; }
+.ans .hk-answer .label { font-weight: 650; white-space: nowrap; }
+.ans .detail { font-size: var(--type-secondary); color: var(--text-faint); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ans.beside .hk-answer { align-items: baseline; padding-top: 15px; padding-bottom: 15px; }
+.ans.beside .detail { margin-left: 12px; }
+.ans.end .detail { margin-left: auto; padding-left: 12px; }
+/* Under the pointer: (a) the kit's grey shade; (b) Manhwara's accent. */
+.ans.accent .hk-answer:not(.danger, [aria-disabled="true"]):hover { border-color: var(--accent); background: var(--accent-soft); }
+/* The danger answer: under the pointer always its border over its tint; at rest by the variant. */
+.ans .hk-answer.danger:hover { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.ans.red-words .hk-answer.danger .label, .ans.red-both .hk-answer.danger .label { color: var(--danger); }
+.ans.red-both .hk-answer.danger { border-color: color-mix(in srgb, var(--danger) 55%, transparent); }
+
+/* One's own answer: the same box, its controls at the end, small. */
+.own { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px 0 16px; box-sizing: border-box;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); }
+.own:focus-within { border-color: var(--text-muted); }
+.own .name { font-weight: 650; white-space: nowrap; }
+.own .grow { flex: 1; }
+.own .hk-chips { gap: 8px; flex-wrap: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hue); flex: none; }
+.own .hk-chip { gap: 8px; }
+/* H3's status picker, as the H3 review drew it, at 32. */
+.status { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px 0 10px; box-sizing: border-box;
+    border: 0; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-secondary); font-weight: 600; cursor: pointer;
+    color: var(--hue); background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.status:hover { background: color-mix(in srgb, var(--hue) 26%, transparent); }
+.status .hk-icon { width: 13px; height: 13px; opacity: .7; }
+.reading { --hue: #5b9be6; } .hold { --hue: #dba24a; } .done { --hue: #5bb585; } .plan { --hue: #a98be0; } .drop { --hue: #d9655f; } .none { --hue: var(--text-muted); }
+
+/* Chips with a picture and a tick: the kit's chip, the tick box, the cover. */
+.pick .hk-chip { gap: 8px; max-width: 280px; padding: 0 12px 0 8px; color: var(--text); }
+.pick .hk-chip .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick .hk-check { pointer-events: none; }
+.pick .cover { width: 20px; height: 26px; border-radius: 4px; flex: none; }
+.pick.accent .hk-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: transparent; color: var(--text); }
+.pick.red .hk-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--danger) 22%, transparent); border-color: transparent; color: var(--text); }
+.pick .hk-chip[aria-pressed="true"]:hover { border-color: var(--hairline-strong); }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); } .c4 { background: linear-gradient(160deg, #8a6a3a, #2e2414); }
+.c5 { background: linear-gradient(160deg, #5a4f8a, #201c33); } .c6 { background: linear-gradient(160deg, #3a7a80, #142c2e); }
+.counts { margin: 12px 0 0; font-size: var(--type-secondary); color: var(--text-muted); }
+
+/* The slider and its mark at the default (here 100 %, The end; set to 75). */
+.slide .row { display: grid; gap: 8px; }
+.slide .top { display: flex; align-items: baseline; font-size: var(--type-secondary); color: var(--text-muted); }
+.slide .top .val { margin-left: auto; color: var(--text-faint); }
+.slide .track { position: relative; }
+.slide hk-slider { position: relative; }
+.slide .mark { position: absolute; pointer-events: none; left: calc(8px + (100% - 16px - 72px) * var(--at)); }
+.slide.line .mark { top: 7px; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--text-faint); }
+.slide.under .mark { top: 19px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--text-faint); }
+.slide input[type="range"] { position: relative; z-index: 1; }
+.slide .word { flex: none; width: 64px; text-align: right; font-size: var(--type-secondary); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="opens-here" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<template id="answers">
+  <div class="hk-answers">
+    <button class="hk-answer"><span class="label">Keep them</span><span class="detail">All 7 chapters stay on this PC</span></button>
+    <button class="hk-answer danger"><span class="label">Delete 7 chapters</span><span class="detail">Nothing of it stays on this PC</span></button>
+  </div>
+</template>
+<template id="answers-merge">
+  <div class="hk-answers">
+    <button class="hk-answer"><span class="label">Keep 56</span><span class="detail">This PC · read up to chapter 56</span></button>
+    <button class="hk-answer"><span class="label">Go back to 48</span><span class="detail">Elsewhere · set back to chapter 48</span></button>
+    <div class="own"><span class="name">Another chapter</span><span class="detail" style="margin-left:12px">Any chapter from 0 to 91</span><span class="grow"></span></div>
+  </div>
+</template>
+
+<div class="wrap">
+  <h1>Batch H4: the matters of taste</h1>
+  <p class="lede">Step 3 of batch H4 (<b>concept.md</b>, <i>The proposal</i>): everything else there is the kit's figures or
+    Manhwara's where the kit has nothing. These six are taste, each drawn both ways with the kit's own parts on the dark base,
+    the recommended one marked. <b>Hover them</b>: what an answer does under the pointer is half of each pick.</p>
+
+  <section>
+    <h2>Item 2 · An answer under the pointer</h2>
+    <p class="how">An answer acts on a press, with Undo after. The kit marks what is <b>chosen</b> in the accent; under the
+      pointer its controls take a grey shade.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The kit's grey <span class="rec">Recommended</span></h3><p class="figs">--surface under the pointer, the border as it is</p>
+        <div class="screen ans beside red-words" data-t="answers-merge"></div></div>
+      <div class="pane"><h3>(b) Manhwara's accent</h3><p class="figs">The accent border over --accent-soft under the pointer</p>
+        <div class="screen ans beside red-words accent" data-t="answers-merge"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 3 · Where the grey line of detail stands</h2>
+    <p class="how">Under the words would make every answer 60 high instead of 52, so it is beside them or at the end.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) Beside the words <span class="rec">Recommended</span></h3><p class="figs">On their baseline, 12 after them; Manhwara's</p>
+        <div class="screen ans beside red-words" data-t="answers-merge"></div></div>
+      <div class="pane"><h3>(b) At the line's end</h3><p class="figs">The kit's fixture now: a second column</p>
+        <div class="screen ans end red-words" data-t="answers-merge"></div></div>
+    </div>
+  </section>
+
+  <section style="--n: 3">
+    <h2>Item 4 · The danger answer, before the pointer is on it</h2>
+    <p class="how">Under the pointer all three are the same: the red border over 14 % of the red. In Manhwara now (c) nothing
+      tells <i>Delete 7 chapters</i> apart until then.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) Red words <span class="rec">Recommended</span></h3><p class="figs">--danger on the words, the box as any other's</p>
+        <div class="screen ans beside red-words" data-t="answers"></div></div>
+      <div class="pane"><h3>(b) Red words and border</h3><p class="figs">The border at 55 % of the red, at rest too</p>
+        <div class="screen ans beside red-both" data-t="answers"></div></div>
+      <div class="pane"><h3>(c) As Manhwara now</h3><p class="figs">Like any other until the pointer</p>
+        <div class="screen ans beside" data-t="answers"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 6 · Another status, as one's own answer</h2>
+    <p class="how">The question: <i>Reading on this PC, but changed to Completed on AniList too.</i> The last line answers with a
+      status neither side has. Chips in the kit pick <b>any number</b> of a set; this picks one.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) H3's status picker <span class="rec">Recommended</span></h3><p class="figs">The kit's one way to pick a status: opens the statuses, each with its dot</p>
+        <div class="screen"><div class="own"><span class="name">Another status</span><span class="grow"></span>
+          <button class="status none" aria-haspopup="menu"><span class="dot"></span>Pick a status<svg class="hk-icon"><use href="#opens-here"/></svg></button></div></div></div>
+      <div class="pane"><h3>(b) Manhwara's chips</h3><p class="figs">A chip per other status with its dot, 8 apart; a press answers</p>
+        <div class="screen"><div class="own"><span class="name">Another status</span><span class="grow"></span>
+          <div class="hk-chips"><button class="hk-chip plan"><span class="dot"></span>Plan to read</button><button class="hk-chip hold"><span class="dot"></span>On hold</button><button class="hk-chip drop"><span class="dot"></span>Dropped</button></div></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 8 · A vanished series ticked, to be removed</h2>
+    <p class="how">Six series left Asura's bookmarks at once. Each chip ticked is <b>removed</b> from the library and from
+      AniList by <i>Remove</i>. Press them.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The chips' rule, the accent</h3><p class="figs">A chosen chip in the accent's tint</p>
+        <div class="screen pick accent" data-t="chips"></div></div>
+      <div class="pane"><h3>(b) The red, as Manhwara <span class="rec">Recommended</span></h3><p class="figs">22 % of the red under it; the tick stays the accent</p>
+        <div class="screen pick red" data-t="chips"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 12 · The slider's mark at its default</h2>
+    <p class="how"><i>Counts as read at</i>, its default <i>The end</i> (100). Set here to 75: the mark shows where the reset arrow
+      would put it back. Drag the thumb onto it.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) A line across the track <span class="rec">Recommended</span></h3><p class="figs">2 × 10 in the faint grey, under the thumb</p>
+        <div class="screen slide line" data-t="slider"></div></div>
+      <div class="pane"><h3>(b) A dot under the track</h3><p class="figs">4 round in the faint grey</p>
+        <div class="screen slide under" data-t="slider"></div></div>
+    </div>
+  </section>
+</div>
+
+<template id="chips">
+  <div class="hk-chips">
+    <button class="hk-chip" aria-pressed="true"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c1"></span><span class="t">Tower of Ash</span></button>
+    <button class="hk-chip" aria-pressed="false"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c2"></span><span class="t">Ashen Crown</span></button>
+    <button class="hk-chip" aria-pressed="true"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c3"></span><span class="t">The Swordmaster's Second Life Begins at Dawn</span></button>
+    <button class="hk-chip" aria-pressed="false"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c4"></span><span class="t">Quiet Swords</span></button>
+    <button class="hk-chip" aria-pressed="false"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c5"></span><span class="t">Night Ledger</span></button>
+    <button class="hk-chip" aria-pressed="false"><span class="hk-check" role="presentation"><svg class="hk-icon hk-tick"><use href="#done"/></svg></span><span class="cover c6"></span><span class="t">Harbour of Glass</span></button>
+  </div>
+  <p class="counts"></p>
+</template>
+
+<template id="slider">
+  <div class="row">
+    <div class="top">Counts as read at</div>
+    <hk-slider><input type="range" min="50" max="100" step="5" value="75" aria-label="Counts as read at"><span class="word"></span></hk-slider>
+    <span class="mark" style="--at: 1"></span>
+  </div>
+</template>
+
+<script>
+// Each pane's content from its template; the chips tick on a press, the slider says its value as a word.
+for (const el of document.querySelectorAll('[data-t]')) el.append(document.getElementById(el.dataset.t).content.cloneNode(true));
+for (const chip of document.querySelectorAll('.pick .hk-chip')) {
+    const box = chip.querySelector('.hk-check');
+    const sync = () => { box.setAttribute('aria-checked', chip.getAttribute('aria-pressed'));
+        const list = chip.closest('.pick'); const n = list.querySelectorAll('[aria-pressed="true"]').length;
+        list.querySelector('.counts').textContent = `Remove ${n}, keep ${6 - n}`; };
+    chip.addEventListener('click', () => { chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')); sync(); });
+    sync();
+}
+for (const row of document.querySelectorAll('.slide .row')) {
+    const input = row.querySelector('input'), word = row.querySelector('.word'), mark = row.querySelector('.mark');
+    row.querySelector('hk-slider').append(mark);
+    const show = () => { const v = +input.value; word.textContent = v === 100 ? 'The end' : `${v} %`;
+        input.style.setProperty('--fill', `${(v - 50) * 2}%`); };
+    input.addEventListener('input', show); show();
+}
+</script>

@@ -52,21 +52,18 @@ at 9e7f17a; its whole fault run 321 of 322, the one slipped through fixed (8891c
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
 **Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
-tagged at dd8653c (2026-11-15), moved from 0afb7fb on the owner's word to hold the list's Updated
-set to its column's start. Under 2.5 GB free a `--changed` runs **1 at once**. Its whole fault run
-(467, *"wayy too long"*) starts detached when the owner says the device is free; Manhwara takes
-H3 in its own session (§ Next).
-**Batch H4** (Manhwara's Sync questions, reader and panel, § Next), started on the owner's
-*"yes"* (2026-11-15): step 2 done, every part measured in Manhwara's app (`main` 3c868b8,
-`web/dist` rebuilt) by `kit/measure/manhwara-h4.mjs`, written in
-`reviews/h4-2026-11-15/concept.md`; most join a kit part as an option (`hk-answer`,
-`hk-setting-row`, `hk-slider`, `hk-dialog`, `hk-number`, `hk-chip`). Noticed: Manhwara's danger
-answer looks like any other until the pointer is on it.
-**Exact next step**, the owner's *"sure"* (2026-11-15) to it, handed over at 183k before it began:
-H4 step 3: the proposal under *What Manhwara shows* in that concept, each
-part against its kit part, variants side by side on `kit.html` where it is taste; the owner
-agrees it once, and Manhwara's session is told it settles its sync screens' parts. The guard:
-5 to parts, 0 to tools (the measuring script is step 2 itself).
+tagged at dd8653c (2026-11-15). Under 2.5 GB free a `--changed` runs **1 at once**. Its whole
+fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
+Manhwara takes H3 in its own session (§ Next).
+**Batch H4** (Manhwara's Sync questions, reader and panel, § Next; `reviews/h4-2026-11-15/`):
+step 2 measured in Manhwara's app by `kit/measure/manhwara-h4.mjs`; step 3 proposed
+(2026-11-15), *The proposal* in `concept.md`, 16 items, the kit's figures where the two differ
+by a detail (as H3's agreement), six of them taste, drawn side by side in `taste.html` (open
+from the disk, as H3's `sizes.html`), the pick recommended in each.
+**Exact next step:** the owner agrees the proposal once, with a pick for items 2, 3, 4, 6, 8 and
+12 (or *the recommended*); the concept's head then says *Agreed* with the picks, Manhwara's
+session is told it settles its sync screens' parts and its reader panel's controls, and step 4
+builds. The guard: 5 to parts, 0 to tools (the measuring script is step 2 itself).
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
