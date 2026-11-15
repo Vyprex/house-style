@@ -61,8 +61,8 @@ too long"*) starts detached when the owner says the device is free; Manhwara tak
 faults to H4's whole run); Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4
 that `stops` keep the stop's value, `hk-place` builds its buttons (English names) and fills the
 stacked row's value, `hk-stepper` stands on a raised card (its hover is a `.hk-card`'s ground).
-**Exact next step:** item 15, a dialog's title with × and `.hk-wide`, then 16, `hk-keys`; each
-built, its suites, the gate (`--at-once 1` under 2.5 GB free memory).
+**Item 15 built, uncommitted, its suites passing. Exact next step:** its gate (`--changed
+--at-once 1`, 17 faults), commit it, then 16, `hk-keys`, in place of `d-keys`'s plain key buttons.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
