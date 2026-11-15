@@ -55,12 +55,12 @@ Android apps wait for the kit in their interface work (§ Next, *The batches*).
 (2026-11-13; the concept agreed, `reviews/h3-2026-11-13/concept.md`); step 4, items 1–12 built.
 Under 2.5 GB free a `--changed` runs **1 at once**. Manhwara's sync mark moves before a banner's
 words. Step 5 seen good (2026-11-14); every `--changed` skipped for low memory made up for by
-its own faults by name, all caught. **H3 tagged** (2026-11-15, 0afb7fb); its whole fault run
-(467, *"wayy too long"*) starts detached when the owner says the device is free.
-**After the tag** (*"make updated left-aligned"*): Updated's times start where its name does,
-figures at the end (`INTERFACE.md` *Columns*); Status → Updated 55–84 became about 30–54; suites
-pass, 3 faults caught. **Ask the owner:** move the H3 tag onto it (Manhwara has not taken H3
-yet), or leave it for H4. Manhwara takes H3 in its own session (§ Next).
+its own faults by name, all caught. **H3 tagged** (2026-11-15) at dd8653c, moved there from
+0afb7fb on the owner's word (*"move H3 onto this commit"*; Manhwara had not taken it) to hold
+*"make updated left-aligned"*: Updated's times start where its name does, figures at the end
+(`INTERFACE.md` *Columns*); Status → Updated 55–84 became about 30–54; suites pass, 3 faults
+caught. Its whole fault run (467, *"wayy too long"*) starts detached when the owner says the
+device is free. Manhwara takes H3 in its own session (§ Next).
 **Exact next step:** batch H4 (Manhwara's Sync questions, reader and panel, § Next), step 2:
 each of its parts measured in Manhwara's running app. The guard: 5 to parts, 0 to tools.
 **Noticed (2026-11-15):** 7 `house-chrome-*` profiles back in temp since the deletion, and 30
