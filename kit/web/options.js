@@ -166,10 +166,11 @@ export const parts = [
         fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow on the value\'s open side'],
         options: [
             { id: 'ends', name: 'Words at both ends', says: 'A word at each end of the track, such as Slow and Fast.', group: 'Around the track', onoff: true, default: 'off', ...agreed() },
-            { id: 'word', name: 'Value as a word', says: 'The value beside it said as a word, such as Medium, in place of a number.', group: 'Around the track', onoff: true, default: 'off', ...agreed() },
+            { id: 'word', name: 'Value as a word', says: 'The value beside it said as a word, such as Medium, in place of a number.', group: 'Around the track', onoff: true, default: 'off',
+                how: 'words="100:The end" names values (value:word, joined by |), the others their figures and unit, typed as before, a word too; stops="256:256 MB|512:512 MB|…" a slider of stops, its value the stop\'s own, shown not typed, stepped by ← and →. The value\'s room (.hk-slider-room) its longest word\'s, 64 at least' },
             { id: 'mark', name: 'Mark at the default', says: 'A small mark on the track where its default is.', group: 'Around the track', onoff: true, default: 'off', ...agreed() },
         ],
-        fixture: { section: 'controls', cards: ['10 · A slider'] } },
+        fixture: { section: 'controls', cards: ['10 · A slider', 'A slider in words'] } },
     { id: 'answers', name: 'Answer lines', group: 'controls', state: built, line: 'Which control for what, 11',
         content: 'The question\'s answers, their words and details; whether a press acts at once or picks one to confirm.',
         fixed: ['Full width, one height', 'A press acts at once and leaves no checked state; picked then confirmed, a radio group', 'The grey shade under the pointer, never the accent'],
@@ -441,7 +442,7 @@ export const loading = [
 
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */
 export const internal = {
-    'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js',
+    'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js',
     'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
     'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',

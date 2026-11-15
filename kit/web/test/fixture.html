@@ -272,6 +272,12 @@
                 <div class="hk-setting-row hk-stacked" style="margin-top: var(--space-2)"><span class="hk-setting-label">Kept up to</span><span class="hk-setting-value">1.2 GB kept now</span>
                     <hk-slider id="st-kept" min="1" max="10" step="1" value="2" default="2" unit=" GB" label="Kept up to" data-say></hk-slider></div>
                 <p class="hk-note">The name over the control, the value in words at its end; the arrow after them, as the control is set left.</p></div>
+            <div class="kp-control"><h3>A slider in words</h3>
+                <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Counts as read at</span>
+                    <hk-slider id="sw-read" min="50" max="100" step="5" value="95" default="100" unit="%" words="100:The end" label="Counts as read at" data-say></hk-slider></div>
+                <div class="hk-setting-row hk-stacked" style="margin-top: var(--space-2)"><span class="hk-setting-label">Cache up to</span>
+                    <hk-slider id="sw-cache" stops="256:256 MB|512:512 MB|1024:1 GB|2048:2 GB|3072:3 GB|5120:5 GB|10240:10 GB" value="2048" default="1024" label="Cache up to" data-say></hk-slider></div>
+                <p class="hk-note">100 is <i>The end</i>; the cache has seven stops, stepped by ← and →, not typed.</p></div>
         </div>
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>

@@ -32,7 +32,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -269,6 +269,17 @@ await onStage('stacked=on', 1400, 'setting');
 const settingAudit = await p.js(alignAudit);
 ok(settingAudit.off.length === 0, `setting stage: ${settingAudit.compared} pairs aligned${settingAudit.off.length ? '\n' + report(settingAudit.off) : ''}`);
 
+// 7d. A slider: without words its figures and the cache typed in GB; with them, The end at 100 and
+// the cache's stops, its value shown, not typed.
+const sliderAt = () => inStage(`JSON.stringify((() => { const v = id => d.querySelector('#' + id + ' .hk-slider-value');
+    return { read: v('app-read').value ?? v('app-read').textContent, cache: v('app-cache').localName === 'input' ? 'typed ' + v('app-cache').value : 'shown ' + v('app-cache').textContent }; })())`).then(JSON.parse);
+await opened('#slider');
+const figures = await sliderAt();
+ok(figures.read === '100%' && figures.cache === 'typed 2 GB', `slider stage: without words, figures, the cache typed (${JSON.stringify(figures)})`);
+await opened('#slider?word=on');
+const worded = await sliderAt();
+ok(worded.read === 'The end' && worded.cache === 'shown 2 GB', `slider stage: in words, The end, the cache a stop shown (${JSON.stringify(worded)})`);
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');
@@ -354,7 +365,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search #setting',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #field #list #notice #pills #search #setting #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

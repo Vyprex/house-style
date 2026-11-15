@@ -248,52 +248,112 @@ define('hk-cycle', HkCycle);
  * `default` would show, so a fraction too small to see never lights it. `input` while it is dragged,
  * `change` once it is let go or typed. `format` (a property) writes the value; by default it has
  * the step's decimals and the unit.
+ *
+ * Its value as a word: `words="100:The end"` names values (value:word, joined by |), a value with
+ * no word showing its figures and unit (95%). `stops="256:256 MB|512:512 MB|…"` makes it a slider
+ * of stops, each a value and its word (a stop with no word its figures and unit): the value is the
+ * stop's own, not its place, and is shown, not typed, as nothing between stops can be; ← and →
+ * step it. The value's room (.hk-slider-room) is as wide as the longest it can show, 64 at least,
+ * so moving it never moves the track.
  */
 class HkSlider extends HTMLElement {
-    static observedAttributes = ['min', 'max', 'step', 'value', 'default', 'unit', 'label'];
+    static observedAttributes = ['min', 'max', 'step', 'value', 'default', 'unit', 'label', 'words', 'stops'];
     connectedCallback() {
         if (!this.range) {
-            this.innerHTML = `<input type="range"><hk-reset></hk-reset><input class="hk-slider-value" inputmode="decimal" spellcheck="false">`;
-            [this.range, this.reset, this.box] = this.children;
+            // A format set before the element was defined is an own property hiding the setter below.
+            if (Object.hasOwn(this, 'format')) { const f = this.format; delete this.format; this.format = f; }
+            this.innerHTML = `<input type="range"><hk-reset></hk-reset><span class="hk-slider-room"></span>`;
+            [this.range, this.reset, this.room] = this.children;
             this.reset.target = this;
-            this.range.addEventListener('input', e => { e.stopPropagation(); this.set(+this.range.value); say(this, 'input', this.value); });
+            this.range.addEventListener('input', e => { e.stopPropagation(); this.fromRange(); say(this, 'input', this.value); });
             this.range.addEventListener('change', e => { e.stopPropagation(); say(this, 'change', this.value); });
-            this.box.addEventListener('focus', () => this.box.select());
-            this.box.addEventListener('input', e => e.stopPropagation());
-            this.box.addEventListener('change', e => e.stopPropagation());
-            this.box.addEventListener('keydown', e => {
-                if (e.key === 'Enter') { e.preventDefault(); this.typed(); this.box.blur(); }
-                // The old value back in the box first: leaving it applies what the box holds.
-                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.box.value = this.show(this.value); this.box.blur(); }
-            });
-            this.box.addEventListener('blur', () => this.typed());
         }
         this.sync();
     }
+    /** The box the value stands in: typed (an input), or for stops only shown. */
+    makeBox() {
+        const typed = !this.stops.length;
+        if (this.box && (this.box.localName === 'input') === typed) return;
+        const box = document.createElement(typed ? 'input' : 'span');
+        box.className = 'hk-slider-value';
+        if (typed) {
+            Object.assign(box, { inputMode: 'decimal', spellcheck: false, size: 1 });
+            box.addEventListener('focus', () => box.select());
+            box.addEventListener('input', e => e.stopPropagation());
+            box.addEventListener('change', e => e.stopPropagation());
+            box.addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); this.typed(); box.blur(); }
+                // The old value back in the box first: leaving it applies what the box holds.
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); box.value = this.show(this.value); box.blur(); }
+            });
+            box.addEventListener('blur', () => this.typed());
+        } else box.ariaHidden = 'true'; // the range says it, as its aria-valuetext
+        if (this.box) this.box.replaceWith(box); else this.room.prepend(box);
+        this.box = box;
+    }
     num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
-    get min() { return this.num('min', 0); }
-    get max() { return this.num('max', 100); }
+    /** value:word pairs, joined by |; a pair with no word has word null. */
+    pairs(name) {
+        return (this.getAttribute(name) ?? '').split('|').flatMap(s => {
+            const at = s.indexOf(':'), v = parseFloat(at < 0 ? s : s.slice(0, at));
+            return Number.isFinite(v) ? [{ v, word: at < 0 ? null : s.slice(at + 1).trim() || null }] : [];
+        });
+    }
+    get stops() { return this.pairs('stops'); }
+    get format() { return this.formatter; }
+    set format(f) { this.formatter = f; this.sync(); }
+    get min() { const s = this.stops; return s.length ? s[0].v : this.num('min', 0); }
+    get max() { const s = this.stops; return s.length ? s.at(-1).v : this.num('max', 100); }
     get value() { return this.num('value', this.min); }
     set value(v) { this.setAttribute('value', String(v)); }
-    set(v) { this.value = Math.min(this.max, Math.max(this.min, v)); }
+    /** The place of the stop nearest a value. */
+    stopAt(v) {
+        const s = this.stops;
+        return s.reduce((best, x, i) => (Math.abs(x.v - v) < Math.abs(s[best].v - v) ? i : best), 0);
+    }
+    set(v) {
+        const s = this.stops;
+        this.value = s.length ? s[this.stopAt(v)].v : Math.min(this.max, Math.max(this.min, v));
+    }
+    fromRange() { const s = this.stops; this.set(s.length ? s[+this.range.value].v : +this.range.value); }
     typed() {
-        const v = parseFloat(this.box.value.replace(',', '.'));
+        const typedIn = this.box.value.trim(), word = this.pairs('words').find(w => w.word?.toLowerCase() === typedIn.toLowerCase());
+        const v = word ? word.v : parseFloat(typedIn.replace(',', '.'));
         if (Number.isFinite(v) && v !== this.value) { this.set(v); say(this, 'change', this.value); } else this.sync();
     }
     show(v) {
         if (this.format) return this.format(v);
+        const named = [...this.stops, ...this.pairs('words')].find(w => w.v === v && w.word);
+        if (named) return named.word;
         const decimals = (String(this.getAttribute('step') ?? '1').split('.')[1] ?? '').length;
         return v.toLocaleString('en', { minimumFractionDigits: decimals, maximumFractionDigits: Math.max(decimals, 2) }) + (this.getAttribute('unit') ?? '');
+    }
+    /** All the value can show, for its room: each stop, or the ends and each word. */
+    shown() {
+        const s = this.stops;
+        return [...new Set((s.length ? s.map(x => x.v) : [this.min, this.max, ...this.pairs('words').map(w => w.v)]).map(v => this.show(v)))];
     }
     attributeChangedCallback() { this.sync(); }
     sync() {
         if (!this.range) return;
-        Object.assign(this.range, { min: this.min, max: this.max, step: this.getAttribute('step') ?? 'any' });
-        this.range.value = this.value;
-        this.range.style.setProperty('--fill', ((this.value - this.min) / ((this.max - this.min) || 1)) * 100 + '%');
+        this.makeBox();
+        const s = this.stops, at = s.length ? this.stopAt(this.value) : this.value;
+        Object.assign(this.range, s.length ? { min: 0, max: s.length - 1, step: 1 } : { min: this.min, max: this.max, step: this.getAttribute('step') ?? 'any' });
+        this.range.value = at;
+        this.range.style.setProperty('--fill', ((at - this.range.min) / ((this.range.max - this.range.min) || 1)) * 100 + '%');
         this.range.setAttribute('aria-label', this.getAttribute('label') ?? '');
-        this.box.setAttribute('aria-label', (this.getAttribute('label') ?? 'Value') + ', typed');
-        if (document.activeElement !== this.box) this.box.value = this.show(this.value);
+        this.range.setAttribute('aria-valuetext', this.show(this.value));
+        const room = this.shown(), key = room.join('|');
+        if (this.room.dataset.shown !== key) {
+            this.room.dataset.shown = key;
+            for (const e of [...this.room.children]) if (e !== this.box) e.remove();
+            this.room.append(...room.map(t => Object.assign(document.createElement('span'), { textContent: t, ariaHidden: 'true' })));
+        }
+        if (this.box.localName === 'span') this.box.textContent = this.show(this.value);
+        else {
+            this.box.setAttribute('aria-label', (this.getAttribute('label') ?? 'Value') + ', typed');
+            if (document.activeElement !== this.box) this.box.value = this.show(this.value);
+        }
     }
 }
 resettable(HkSlider, {

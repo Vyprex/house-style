@@ -339,8 +339,10 @@ others do not, as a better default beats an option. Agreed, each built in its ba
 - **Chips:** with a count; with a swatch of colour; with a picture and a tick.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
   a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.
-- **A slider:** words at its two ends (*gentle · strong*); its value said as a word (*centre*); a
-  mark on the track at its default.
+- **A slider:** words at its two ends (*gentle · strong*); its value said as a word (*The end* at
+  100, the other values their figures), still typed; or a few stops, each a word (*256 MB* … *10
+  GB*), stepped and never typed, as nothing between them can be; the value's room its longest
+  word's, so the track never moves (H4); a mark on the track at its default.
 - **Answer lines:** with a grey line of detail; one in danger red; an own answer typed in place;
   a grid of candidates.
 - **A button:** small. **An icon button:** busy, its icon turning while it works.

@@ -30,8 +30,8 @@ export interface HkHandleElement extends HTMLElement { value: string }
 export interface HkFitElement extends HTMLElement {}
 /** One button naming the mode on. Says change. */
 export interface HkCycleElement extends HTMLElement { readonly modes: string[]; value: string }
-/** A number on a track, its value beside it. Says input while dragged, change once set. */
-export interface HkSliderElement extends HTMLElement { readonly min: number; readonly max: number; value: number }
+/** A number on a track, its value beside it (a word where `words` or `stops` names it). Says input while dragged, change once set. */
+export interface HkSliderElement extends HTMLElement { readonly min: number; readonly max: number; value: number; readonly stops: { v: number; word: string | null }[]; format?: (v: number) => string }
 /** A field round an input. Says confirm (Enter, or its [data-confirm] button) and leave (Esc). */
 export interface HkFieldElement extends HTMLElement { value: string }
 /** A number typed or stepped by ↑ and ↓, null while empty. Says change for each value kept or step, confirm (Enter), leave (Esc). */
@@ -91,7 +91,7 @@ export interface HkAttributes {
     'hk-handle': { value?: string; name?: string; disabled?: boolean };
     'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
     'hk-cycle': { modes?: string; value?: string; label?: string };
-    'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string };
+    'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string };
     'hk-field': {};
     'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean };
     'hk-ring': { value?: number | string; halted?: boolean };

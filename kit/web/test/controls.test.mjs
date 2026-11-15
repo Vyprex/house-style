@@ -179,6 +179,48 @@ ok(await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') ===
 await p.click('hk-reset[for="st-gap"] button'); await settled();
 ok(await attr('#st-gap', 'value') === '8' && !await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') === stBox, 'stacked setting: the arrow puts the default back and goes, its place kept');
 
+// A slider's value as a word (H4, item 11): `words` names a value (100, The end), the others their
+// figures; typed as before, a word too. `stops` gives a slider of stops: the value the stop's own,
+// shown and not typed, stepped by ← and →. The value's room is its longest word's, 64 at least.
+const shownOf = id => p.js(`(() => { const s = document.getElementById('${id}'), b = s.querySelector('.hk-slider-value');
+    return JSON.stringify({ value: s.getAttribute('value'), shown: b.localName === 'input' ? b.value : b.textContent, said: s.querySelector('input[type="range"]').getAttribute('aria-valuetext'),
+        room: Math.round(s.querySelector('.hk-slider-room').getBoundingClientRect().width * 10) / 10, box: Math.round(b.getBoundingClientRect().width * 10) / 10 }); })()`).then(JSON.parse);
+const r95 = await shownOf('sw-read');
+ok(r95.shown === '95%' && r95.said === '95%' && await attr('#sw-read hk-reset button', 'aria-label') === 'Reset to The end',
+    `slider in words: a value with no word its figures, the arrow naming the default's word (${JSON.stringify(r95)})`);
+await p.click('#sw-read hk-reset button'); await settled();
+const rEnd = await shownOf('sw-read');
+ok(rEnd.value === '100' && rEnd.shown === 'The end' && rEnd.said === 'The end' && rEnd.room === r95.room && rEnd.box === rEnd.room,
+    `slider in words: at 100 it says The end, to a screen reader too, in the same room, the box filling it (${JSON.stringify({ r95, rEnd })})`);
+await p.click('#sw-read .hk-slider-value'); await settled(); await type('80'); await p.key('Enter'); await settled();
+await p.click('#sw-read .hk-slider-value'); await settled(); await type('the end'); await p.key('Enter'); await settled();
+ok((await shownOf('sw-read')).value === '100' && (await said()).includes('change: 100'), `slider in words: typed, a figure and then the word are taken (${await said()})`);
+const c2 = await shownOf('sw-cache');
+const cacheBox = await p.js(`(() => { const b = document.querySelector('#sw-cache .hk-slider-value'); return JSON.stringify({ tag: b.localName, tab: b.tabIndex, hidden: b.getAttribute('aria-hidden') }); })()`);
+ok(c2.shown === '2 GB' && c2.said === '2 GB' && cacheBox === JSON.stringify({ tag: 'span', tab: -1, hidden: 'true' }) && await attr('#sw-cache hk-reset button', 'aria-label') === 'Reset to 1 GB',
+    `slider of stops: the stop's word shown, not typed, said by the range (${JSON.stringify(c2)} ${cacheBox})`);
+await p.js(`document.querySelector('#sw-cache input[type="range"]').focus()`);
+await p.key('ArrowRight'); await settled();
+const c3 = await shownOf('sw-cache');
+ok(c3.value === '3072' && c3.shown === '3 GB' && (await said()).includes('change: 3072'), `slider of stops: → steps to the next stop, its value the stop's own (${JSON.stringify(c3)} ${await said()})`);
+for (let i = 0; i < 6; i++) await p.key('ArrowLeft');
+await settled();
+const cLow = await shownOf('sw-cache');
+await p.key('End'); await settled();
+const cTop = await shownOf('sw-cache');
+ok(cLow.shown === '256 MB' && cTop.shown === '10 GB' && cTop.value === '10240' && new Set([c2.room, cLow.room, cTop.room]).size === 1,
+    `slider of stops: from the first stop to the last, the room unmoved (${JSON.stringify({ cLow, cTop })})`);
+await p.click('#sw-cache hk-reset button'); await settled();
+ok((await shownOf('sw-cache')).value === '1024' && !await resetShown('#sw-cache hk-reset button'), 'slider of stops: the arrow puts the default stop back');
+const valueRoom = await p.js(`(() => { const card = document.querySelector('#sw-read').closest('.kp-control');
+    const s = Object.assign(document.createElement('hk-slider'), { id: 'sw-long' });
+    for (const [k, v] of Object.entries({ min: 50, max: 100, step: 5, value: 100, unit: '%', words: '100:Only at the very end', label: 'Long' })) s.setAttribute(k, v);
+    card.append(s);
+    const t = Object.assign(document.createElement('span'), { textContent: 'Only at the very end' }); t.style.cssText = 'position: absolute; white-space: nowrap; font-size: var(--type-secondary)'; card.append(t);
+    const w = r => Math.round(r.getBoundingClientRect().width), out = { plain: w(document.querySelector('#controls hk-slider .hk-slider-room')), long: w(s.querySelector('.hk-slider-room')), words: w(t) + 18 };
+    s.remove(); t.remove(); return JSON.stringify(out); })()`).then(JSON.parse);
+ok(valueRoom.plain === 64 && valueRoom.long === valueRoom.words, `slider in words: the value's room 64, or its longest word's with the box's ends (${JSON.stringify(valueRoom)})`);
+
 // 12. Field
 const fd = '#folder-field';
 const fBox = await box(fd);
