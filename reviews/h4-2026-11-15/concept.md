@@ -1,8 +1,10 @@
 # Batch H4, Manhwara's Sync questions, reader and panel — the concept
 
-**Step 2, measured 2026-11-15** (STATUS § Next, *One batch*); **step 3, proposed the same day**
-(*The proposal*, at the end), the matters of taste drawn side by side in `taste.html`; the owner
-agrees it once. The parts are those under *What waits for a project*,
+**Agreed 2026-11-15** (STATUS § Next, *One batch*, step 3): the owner's *"the recommended"*, so
+every item of *The proposal* (at the end) as written, and in the six matters of taste drawn in
+`taste.html` the recommended pick: 2 (a) the grey, 3 (a) beside, 4 (a) red words, 6 (a) the
+status picker, 8 (b) the red, 12 (a) the line. It settles Manhwara's sync screens' parts and its
+reader panel's controls. Measured (step 2) the same day. The parts are those under *What waits for a project*,
 H4. Measured in Manhwara's built app (`main` at 3c868b8, `web/dist` rebuilt the same day, its
 prototype data, read-only) by `node kit/measure/manhwara-h4.mjs <Manhwara folder> [width]
 [picture folder]`, at 1400 on the dark base; px throughout. Each state was brought up with the

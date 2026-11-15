@@ -56,14 +56,16 @@ tagged at dd8653c (2026-11-15). Under 2.5 GB free a `--changed` runs **1 at once
 fault run (467, *"wayy too long"*) starts detached when the owner says the device is free;
 Manhwara takes H3 in its own session (§ Next).
 **Batch H4** (Manhwara's Sync questions, reader and panel, § Next; `reviews/h4-2026-11-15/`):
-step 2 measured in Manhwara's app by `kit/measure/manhwara-h4.mjs`; step 3 proposed
-(2026-11-15), *The proposal* in `concept.md`, 16 items, the kit's figures where the two differ
-by a detail (as H3's agreement), six of them taste, drawn side by side in `taste.html` (open
-from the disk, as H3's `sizes.html`), the pick recommended in each.
-**Exact next step:** the owner agrees the proposal once, with a pick for items 2, 3, 4, 6, 8 and
-12 (or *the recommended*); the concept's head then says *Agreed* with the picks, Manhwara's
-session is told it settles its sync screens' parts and its reader panel's controls, and step 4
-builds. The guard: 5 to parts, 0 to tools (the measuring script is step 2 itself).
+step 2 measured in Manhwara's app by `kit/measure/manhwara-h4.mjs`; step 3 **agreed**
+(2026-11-15, *"the recommended"*): *The proposal* in `concept.md`, 16 items, the six of taste
+(drawn in `taste.html`) at their recommended pick; Manhwara's `STATUS.md` told.
+**Exact next step:** H4 step 4, building *The proposal* item by item in `kit/web/` (recipes,
+catalogue, configurator, checks), each commit its suite and `--changed`, pushed; the answer
+lines (items 1–5, 7) first. The guard so far: 5 to parts, 0 to tools.
+**Asked of the owner, not answered (2026-11-15):** which device this is. `C:\Coding\Specs` is
+here (the older), but the newer's own settings are too and no project's transcripts but
+Manhwara's; `check-device.mjs` failed on `kotlin-lsp` (on here, off in the block; it exits 7).
+The older device's paragraph above waits on the answer.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
