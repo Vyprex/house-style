@@ -62,7 +62,8 @@ H3 in its own session (§ Next).
 `reviews/h4-2026-11-15/concept.md`; most join a kit part as an option (`hk-answer`,
 `hk-setting-row`, `hk-slider`, `hk-dialog`, `hk-number`, `hk-chip`). Noticed: Manhwara's danger
 answer looks like any other until the pointer is on it.
-**Exact next step:** H4 step 3: the proposal under *What Manhwara shows* in that concept, each
+**Exact next step**, the owner's *"sure"* (2026-11-15) to it, handed over at 183k before it began:
+H4 step 3: the proposal under *What Manhwara shows* in that concept, each
 part against its kit part, variants side by side on `kit.html` where it is taste; the owner
 agrees it once, and Manhwara's session is told it settles its sync screens' parts. The guard:
 5 to parts, 0 to tools (the measuring script is step 2 itself).
