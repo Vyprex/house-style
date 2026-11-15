@@ -32,7 +32,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -129,9 +129,9 @@ const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion
 await unslow();
 ok(moved[0].width > 200 && Math.abs(moved[0].right - 8 - moved[1].right) < 0.5,
     `motion stage: the box moves to the track's far end, 8 from it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
-await opened('#chips');
+await opened('#cycle');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `chips stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+ok(card[0] > card[1] - 40, `cycle stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
@@ -310,7 +310,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #field #list #pills #search', `nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #field #list #pills #search',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

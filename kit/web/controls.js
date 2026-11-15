@@ -117,13 +117,28 @@ resettable(HkSegmented, {
 });
 define('hk-segmented', HkSegmented);
 
-/** <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number at once. */
+/**
+ * <hk-chips><button data-value="reading" aria-pressed="true">Reading</button>…</hk-chips>: any number
+ * at once. A chip with a picture (<img class="hk-picture" alt=""><span>its title</span>) gets its tick
+ * box drawn before the picture, ticked while the chip is chosen: the chip is the control, so a press
+ * anywhere on it ticks. hk-chips.danger where choosing removes the thing: chosen, the red's tint.
+ */
 class HkChips extends HTMLElement {
     connectedCallback() {
         this.classList.add('hk-chips');
         if (this.wired) return;
         this.wired = true;
-        for (const b of this.querySelectorAll('button[data-value]')) { b.classList.add('hk-chip'); if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); }
+        for (const b of this.querySelectorAll('button[data-value]')) {
+            b.classList.add('hk-chip');
+            if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
+            if (b.querySelector(':scope > .hk-picture') && !b.querySelector(':scope > .hk-check')) {
+                const box = document.createElement('span');
+                box.className = 'hk-check';
+                box.setAttribute('aria-hidden', 'true');
+                box.innerHTML = iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"');
+                b.prepend(box);
+            }
+        }
         this.addEventListener('click', e => {
             const b = e.target.closest('button[data-value]');
             if (!b || !this.contains(b)) return;

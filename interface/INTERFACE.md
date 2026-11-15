@@ -115,7 +115,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
    press — for two modes of one thing, where what matters is which one is on and the other is
    plain from it (*Hold* / *Toggle* for a key, *Simple* / *Expert*).
 5. **Chips** for any number of a set at once (several statuses, several genres); a chosen chip
-   is marked in the accent.
+   is marked in the accent, unless choosing it removes the thing: then the danger red's tint, as
+   what removes is red (H4). A chip may carry a small picture with a tick box before it (the
+   series to remove from a library): the chip is the control, so a press anywhere on it ticks,
+   and the tick stays the accent whatever the chip's tint.
 6. **A menu**, opened from a button showing the current value, for one of many, or for the
    actions on one thing. Its current item is shaded, more strongly than the pointer's shade
    (never the accent: it orders or chooses, it does not narrow), with no tick. A sort menu holds the sorts,

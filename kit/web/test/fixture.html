@@ -180,7 +180,10 @@
                 <div class="hk-setting-row" style="align-items: start"><hk-chips id="s-notify" default="reading" data-say style="flex: 1"><button data-value="reading" aria-pressed="true">Reading</button><button data-value="planning">Planning</button>
                     <button data-value="paused">Paused</button><button data-value="completed" aria-pressed="true">Completed</button><button data-value="dropped">Dropped</button></hk-chips>
                     <hk-reset for="s-notify"></hk-reset></div>
-                <p class="hk-note">Notify for these statuses; the default is Reading alone.</p></div>
+                <p class="hk-note">Notify for these statuses; the default is Reading alone.</p>
+                <hk-chips id="vanished" class="danger" data-say aria-label="Remove from the library"><button data-value="lantern" aria-pressed="true"><img class="hk-picture" data-cover="The Lantern Keeper" alt=""><span>The Lantern Keeper</span></button><button data-value="return"><img class="hk-picture" data-cover="Lantern Keeper: The Return of the Last Keeper of the Western Gate" alt=""><span>Lantern Keeper: The Return of the Last Keeper of the Western Gate</span></button>
+                    <button data-value="keeper"><img class="hk-picture" data-cover="Keeper of Lanterns" alt=""><span>Keeper of Lanterns</span></button></hk-chips>
+                <p class="hk-note">Series gone from their source, each with its picture and a tick: one ticked is removed from the library, so it takes the red's tint (<code>hk-chips.danger</code>).</p></div>
             <div class="kp-control"><h3>7 · Buttons with words</h3>
                 <div class="kp-row"><button class="hk-button primary">Download 5 chapters</button><button class="hk-button">Mark read</button>
                     <button class="hk-button quiet"><svg class="hk-icon" data-icon="close"></svg>Clear filters</button><button class="hk-button danger"><svg class="hk-icon" data-icon="delete"></svg>Delete 5 chapters</button>
@@ -502,7 +505,7 @@
         if (e.target.closest?.('[data-say], hk-field')) said.textContent = `${e.target.localName} said ${type}: ${JSON.stringify(e.detail?.value)}`;
     });
     // Markup-only parts: the page sets their state, as a framework would.
-    for (const c of document.querySelectorAll('#controls .hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    for (const c of document.querySelectorAll('#controls button.hk-check')) c.onclick = () => c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
     for (const a of document.querySelectorAll('#answers > button.hk-answer')) a.onclick = () => { if (a.getAttribute('aria-disabled') !== 'true') document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
     for (const a of document.querySelectorAll('#answers-status > button.hk-answer')) a.onclick = () => { document.getElementById('said').textContent = 'Answered: ' + a.firstChild.textContent; };
     // One's own status: a pick answers at once, said by the picker.

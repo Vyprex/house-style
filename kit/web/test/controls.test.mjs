@@ -77,6 +77,68 @@ ok(await box('#s-notify') === chipBox, 'chips: nothing moves on a pick');
 await p.click('hk-reset[for="s-notify"] button'); await settled();
 ok(JSON.stringify(await p.js(`document.querySelector('#s-notify').value`)) === '["reading"]', 'chips: the arrow puts the default set back');
 
+// Chips with a picture and a tick (H4, item 8): the kit's chip, 32 high, padding 0 12 0 8, 280 at
+// most, its hairline and no ground; the tick box 20 first, drawn by hk-chips and hidden from a screen
+// reader (the chip is the control), then 8 after it the picture 20 × 26 radius 4, then 8 after that
+// the title cut with … inside the chip; 6 apart. Ticked, the box the accent with its tick; in
+// hk-chips.danger the chip the red's tint and words, a plain chip chosen the accent's.
+const chipLook = sel => p.js(`(() => { const t = document.documentElement, round = v => Math.round(v * 10) / 10;
+    const as = (prop, v) => { const probe = document.createElement('i'); probe.style.cssText = prop + ': ' + v; t.append(probe); const c = getComputedStyle(probe)[prop === 'color' ? 'color' : 'backgroundColor']; probe.remove(); return c; };
+    const name = (c, prop, named) => Object.entries(named).find(([, v]) => c === as(prop, v))?.[0] ?? c;
+    const b = document.querySelector(${JSON.stringify(sel)}), s = getComputedStyle(b), r = b.getBoundingClientRect();
+    const out = { left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: round(r.height), w: round(r.width), padding: s.padding, radius: s.borderRadius, borderWidth: s.borderTopWidth,
+        border: name(s.borderTopColor, 'color', { hairline: 'var(--hairline-strong)', 'red ring': 'color-mix(in srgb, var(--danger) 45%, transparent)', 'accent ring': 'var(--accent-ring)', none: 'transparent' }),
+        ground: name(s.backgroundColor, 'background-color', { none: 'transparent', hover: 'var(--hover)', red: 'color-mix(in srgb, var(--danger) 14%, transparent)', accent: 'var(--accent-soft)' }),
+        words: name(s.color, 'color', { muted: 'var(--text-muted)', ink: 'var(--text)', red: 'var(--danger)', accent: 'var(--accent)' }) };
+    const box = b.querySelector(':scope > .hk-check'), pic = b.querySelector(':scope > .hk-picture');
+    out.hasBox = Boolean(box);
+    if (box && pic) {
+        const title = b.querySelector(':scope > .hk-picture ~ span'), bs = getComputedStyle(box), br = box.getBoundingClientRect(), pr = pic.getBoundingClientRect(), tr = title.getBoundingClientRect();
+        const tick = box.querySelector('.hk-tick'), middle = e => round((e.top + e.bottom) / 2 - (r.top + r.bottom) / 2);
+        Object.assign(out, { box: [round(br.width), round(br.height), round(br.left - r.left - 1), middle(br)], first: b.firstElementChild === box, hidden: box.getAttribute('aria-hidden'),
+            boxFill: name(bs.backgroundColor, 'background-color', { accent: 'var(--accent)', none: 'transparent' }), boxEdge: name(bs.borderTopColor, 'color', { accent: 'var(--accent)', ink: 'var(--text)', outline: 'var(--outline)' }),
+            ticked: Boolean(tick) && getComputedStyle(tick).display !== 'none',
+            picture: [round(pr.width), round(pr.height), getComputedStyle(pic).borderRadius, round(pr.left - br.right), middle(pr)],
+            toTitle: round(tr.left - pr.right), size: getComputedStyle(title).fontSize,
+            cut: title.scrollWidth > title.clientWidth && getComputedStyle(title).textOverflow === 'ellipsis', inside: tr.right <= r.right - 1 - 12 + 0.5 });
+    }
+    return out; })()`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+const pictureChips = [];
+for (const v of ['lantern', 'return', 'keeper']) pictureChips.push(await chipLook(`#vanished [data-value="${v}"]`));
+const [pc1, pc2, pc3] = pictureChips;
+ok(pictureChips.every(c => c.height === 32 && c.padding === '0px 12px 0px 8px' && c.radius === '999px' && c.borderWidth === '1px'),
+    'picture chips: the kit\'s chip, 32 high, padding 0 12 0 8 ' + JSON.stringify(pictureChips.map(({ height, padding, radius, borderWidth }) => ({ height, padding, radius, borderWidth }))));
+ok(pictureChips.every(c => JSON.stringify(c.box) === '[20,20,8,0]' && c.first && c.hidden === 'true' && JSON.stringify(c.picture) === '[20,26,"4px",8,0]' && c.toTitle === 8 && c.size === '14px' && c.inside),
+    'picture chips: the tick box 20 first, hidden from a screen reader, 8 after it the picture 20 × 26 radius 4, 8 after that the title 14 px, all on the chip\'s middle ' + JSON.stringify(pictureChips.map(({ box, first, hidden, picture, toTitle, size, inside }) => ({ box, first, hidden, picture, toTitle, size, inside }))));
+ok(pc2.w === 280 && pc2.cut && !pc1.cut && !pc3.cut, 'picture chips: 280 at most, a long title cut with … ' + JSON.stringify([pc1.w, pc2.w, pc3.w, pc2.cut]));
+// 6 apart along a line, or 6 between lines where they wrap (in the fixture's card, one to a line).
+const apart = (a, b) => Math.round(Math.abs(a.top - b.top) < 1 ? b.left - a.right : b.top - a.bottom);
+ok(apart(pc1, pc2) === 6 && apart(pc2, pc3) === 6, 'picture chips: 6 apart, along a line or between lines ' + JSON.stringify([apart(pc1, pc2), apart(pc2, pc3)]));
+ok(pc2.border === 'hairline' && pc2.ground === 'none' && pc2.words === 'muted' && pc2.boxEdge === 'outline' && pc2.boxFill === 'none' && !pc2.ticked,
+    'picture chips: unticked, the hairline, no ground, the words muted, the box empty ' + JSON.stringify(pc2));
+ok(pc1.ground === 'red' && pc1.border === 'none' && pc1.words === 'red' && pc1.boxFill === 'accent' && pc1.boxEdge === 'accent' && pc1.ticked,
+    'picture chips: ticked where it removes, the red\'s tint and words, the box the accent with its tick ' + JSON.stringify(pc1));
+{
+    const plain = await chipLook('#s-notify [data-value="reading"]');
+    ok(plain.ground === 'accent' && plain.words === 'accent' && !plain.hasBox, 'chips: a plain chip chosen the accent\'s tint and words, no tick box ' + JSON.stringify(plain));
+    const over = async sel => { const at = await p.centre(sel); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased(); const l = await chipLook(sel); await p.mouse('mouseMoved', 5, 5, 'none'); await eased(); return l; };
+    const off = await over('#vanished [data-value="keeper"]'), on = await over('#vanished [data-value="lantern"]');
+    ok(off.ground === 'hover' && off.words === 'ink' && off.boxEdge === 'ink', 'picture chips: unticked under the pointer, the grey shade, the words and the box\'s edge in ink ' + JSON.stringify(off));
+    ok(on.ground === 'red' && on.border === 'red ring' && on.words === 'red' && on.boxEdge === 'accent', 'picture chips: ticked under the pointer, the red\'s tint kept, its edge the red\'s, the box the accent ' + JSON.stringify(on));
+}
+{
+    const before = await box('#vanished');
+    await p.click('#vanished [data-value="keeper"] .hk-picture'); await settled(); await eased();
+    const after = await chipLook('#vanished [data-value="keeper"]'), moved = await box('#vanished');
+    ok((await said()).includes('["lantern","keeper"]') && after.ticked && after.ground === 'red' && moved === before,
+        `picture chips: a press on its picture ticks it, says the values, nothing moves (${await said()}) ` + JSON.stringify({ ticked: after.ticked, ground: after.ground, before, moved }));
+    await p.click('#vanished [data-value="keeper"] .hk-check'); await settled(); await eased();
+    const unticked = await chipLook('#vanished [data-value="keeper"]');
+    ok((await said()).includes('["lantern"]') && !unticked.ticked && unticked.boxFill === 'none',
+        `picture chips: a press on its tick box unticks it (${await said()}) ` + JSON.stringify({ ticked: unticked.ticked, boxFill: unticked.boxFill }));
+}
+
 // 10. Slider
 const sl = '#controls hk-slider';
 const slBox = await box(sl);
