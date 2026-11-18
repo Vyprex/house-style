@@ -55,8 +55,10 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 in its commit (KIT.md). **Item 1 built** (872c9ad, e277265, 59e5270, 3d65faf: the app's own,
 seen, *"works"*). ***Open as a window*: committed** (app.js, stage.html; a check, 4 faults new;
 the gate 9 run, 9 caught, 0 missed). **Next:** the owner opens `kit.html#shell` › Open as a
-window in their own Chrome (headless gives every popup one size, so its width is unseen); then
-item 2 (`concept.md`), a fresh session. See all's rule 9
+window in their own Chrome (headless gives every popup one size). **Items 2, 3 held** (the
+owner, 2026-11-18): the global search anew, a button opening a search popup. **Next, fresh:** the
+owner describes it; drawn beside Manhwara's, with what it changes in item 1 (the field slot, the way
+*search*, *a field is its first act*); agreed, it replaces 2 and 3 in `concept.md`. See all's rule 9
 exception with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
