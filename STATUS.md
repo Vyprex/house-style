@@ -55,10 +55,10 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `reviews/h5-2026-11-18/` rewritten to the answers (e9b212f; `taste.html`, `shell.html` beside).
 **Step 4, item by item as H4**, each item's INTERFACE.md rule in the commit with its code (KIT.md),
 not ahead of it. **Item 1 built** (872c9ad): the two shells, `kit.html#shell`, the icon
-`library`; the owner's look mended (e277265). The second look, proposed, waiting: the rail's
-places centred in the window's height, the shell's stage a window of its own, below the least a
-fixed order of giving way (the switch's words, the search to an icon), not per-app priorities.
-**Exact next step:** the owner's answer to that, then build it; then item 2 and on, in order.
+`library`; mended (e277265). Second look **agreed**: the rail's places centred in the window's
+height (a gap to the foot; `.hk-rail-places`), the stage *Open as a window*; **proposed** below
+the least: ways to give way, each whole, the app picking which and their order (the words, the
+icons into a More, the search to an icon). **Next:** build the two; the third's answer; item 2.
 See all's exception to rule 9 goes in with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
