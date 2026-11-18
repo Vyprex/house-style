@@ -1,0 +1,184 @@
+<title>chikari.moe, weighed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column 860 wide; a tally strip, then the decisions as cards, then the rest as compact grouped lists. The house kit's own look: dark only, by choice. */
+:root {
+  --base: #141414; --surface: #1b1b1b; --surface-high: #222222; --surface-variant: #2c2c2c;
+  --hairline: rgb(255 255 255 / 0.08); --hairline-strong: rgb(255 255 255 / 0.14);
+  --text: #ececec; --muted: #b4b4b4; --faint: #8a8a8a;
+  --accent: #6E9BE8; --accent-soft: rgb(110 155 232 / 0.12);
+  --green: #6cc28a; --amber: #dba24a; --grey-tag: #9a9a9a;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+body { background: var(--base); color: var(--text); font: 15px/1.55 var(--font); }
+.page { max-width: 860px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 650; margin: 44px 0 6px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 68ch; }
+.meta { color: var(--faint); font-size: 13px; margin: 0 0 18px; }
+.sub { color: var(--muted); margin: 0 0 16px; max-width: 68ch; }
+.tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 26px 0 0; }
+.tally div { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.tally b { display: block; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tally div:first-child b { color: var(--accent); }
+.tally span { color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) { .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ids { font: 600 12px/1 var(--mono); color: var(--faint); letter-spacing: 0.02em; white-space: nowrap; }
+.decision { background: var(--surface); border: 1px solid var(--hairline); border-radius: 18px; padding: 18px 20px; margin: 0 0 12px; }
+.decision header { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.decision h3 { font-size: 16px; font-weight: 650; margin: 0; flex: 1 1 280px; min-width: 0; }
+.dnum { font: 700 13px/1 var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 5px 7px; }
+.rec { margin: 0 0 10px; }
+.rec strong { color: var(--accent); font-weight: 600; }
+dl { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: 14px; }
+dt { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+dd { margin: 0; color: var(--muted); min-width: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 6px; } }
+.taste { display: inline-block; font-size: 11px; font-weight: 700; color: var(--amber); border: 1px solid rgb(219 162 74 / 0.45); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; letter-spacing: 0.04em; }
+
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.list li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 14px; padding: 12px 2px; border-bottom: 1px solid var(--hairline); }
+.list li > div { min-width: 0; }
+.list b { font-weight: 600; }
+.list p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) { .list li { grid-template-columns: 1fr; } }
+code { font: 13px var(--mono); color: var(--text); background: var(--surface-high); border-radius: 5px; padding: 1px 5px; }
+.foot { margin-top: 40px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--hairline); padding-top: 14px; }
+a { color: var(--accent); }
+</style>
+
+<div class="page">
+  <h1>chikari.moe, weighed</h1>
+  <p class="meta">Against Manhwara and the house kit · 2026-11-18 · from <code>reviews/chikari-2026-11-18/findings.md</code></p>
+  <p class="lede">Each of the 30 findings from both passes, set beside what Manhwara's manifest and the kit's <code>INTERFACE.md</code> already decided. Nothing is built until you decide. The cards below are the ones that need you. Each gives one recommendation, what it rests on, and what else was weighed.</p>
+
+  <div class="tally" role="list">
+    <div role="listitem"><b>11</b><span>to decide, in 9 cards</span></div>
+    <div role="listitem"><b>7</b><span>held for later work</span></div>
+    <div role="listitem"><b>11</b><span>already had, or better here</span></div>
+    <div role="listitem"><b>1</b><span>not Manhwara's</span></div>
+  </div>
+
+  <h2>For you to decide</h2>
+  <p class="sub">The order is what changes the most work first. <span class="taste">TASTE</span> marks a choice best made by eye: it gets drawn beside the current look first.</p>
+
+  <article class="decision">
+    <header><span class="dnum">D1</span><h3>The global search as a popup</h3><span class="ids">K1 · A10</span></header>
+    <p class="rec"><strong>Recommended: take it</strong>, in place of H5's items 2 and 3 (the panel under the field). The bar keeps a button that looks like the field, with <code>Ctrl K</code>. A press, Ctrl K or / opens a dialog about 576 wide near the top. Inside it goes Manhwara's panel as agreed: Recent with Clear, Trending with See all, the results with the typed letters in the accent, the foot line <em>199 results · open with filter</em>.</p>
+    <dl>
+      <dt>Rests on</dt><dd>You held items 2–3 for this. One popup works the same beside a rail (Vocara) and in a top bar (Manhwara, Novara). It also removes the top bar's hardest give-way step, the field folding to an icon that opens across the bar: a button can shrink to its icon with nothing to unfold. The same dialog can serve as a picker with one action per row (A10's <em>Download</em>).</dd>
+      <dt>The kit adds</dt><dd>What chikari's lacks: <code>role=dialog</code>, focus in the field on opening and back on the button on closing, motion under the Animations setting. Also from chikari: a ↵ sign at the end of the highlighted row.</dd>
+      <dt>Cost</dt><dd>It reverses a line in Manhwara's manifest: <em>"Not taken from another reader's search: a window over a dimmed page."</em> While you type, the page under it is hidden.</dd>
+      <dt>Weighed</dt><dd>Keep items 2–3 as agreed: the page stays in sight, but the give-way and the rail need their own forms. A popup with no scrim: still covers the page, and reads less clearly as a layer.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D2</span><h3>Home's shelves ordered and hidden by you</h3><span class="ids">S5 · K5</span></header>
+    <p class="rec"><strong>Recommended: take it.</strong> Settings › Home lists the shelves in the kit's <em>Order</em> list, each row with an eye button to hide it. A hidden shelf never loads.</p>
+    <dl>
+      <dt>Rests on</dt><dd>It settles Manhwara's open point 3 (the section order, proposed but never asked) by your hand, not a fixed order. Fewer shelves also means fewer requests: Home costs five now.</dd>
+      <dt>The kit gains</dt><dd>An option on <em>Order</em>: hide per row (<code>aria-pressed</code>; a hidden row faint, as a row switched off). Everything else is the kit's already, and better than chikari's. There a moved row jumps without motion, loses focus and announces nothing.</dd>
+      <dt>Weighed</dt><dd>A fixed order you confirm once. Simpler, but every new shelf reopens the question.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D3</span><h3>Leave a genre out: a facet with three states</h3><span class="ids">K2</span><span class="taste">TASTE</span></header>
+    <p class="rec"><strong>Recommended: take it</strong> as a facet option. One press includes, the next leaves out, the next clears; the filter's button counts both. Manhwara uses it for genres.</p>
+    <dl>
+      <dt>Rests on</dt><dd>"Not this genre" is the filter readers miss most, and AniList and MangaDex work the same way. The site's list only takes genres to include (<code>genres=</code>). Manhwara already keeps the whole catalogue (a few hundred series), so it can leave genres out itself.</dd>
+      <dt>The look</dt><dd>Recommended: a × in the ✓'s place and the name struck through, in the muted grey. The kit keeps red for what destroys something, and leaving a genre out destroys nothing. Alternative: chikari's red box with red struck-through words, the convention readers know.</dd>
+      <dt>Weighed</dt><dd>A separate <em>Without</em> menu: no hidden second press, but two menus for one set. Right-click to exclude: unseen, so nobody would find it.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D4</span><h3>See every change before a merge</h3><span class="ids">A9 · A11 · A7</span></header>
+    <p class="rec"><strong>Recommended: take it</strong> as a kit screen pattern, <em>a change list</em>. Manhwara puts it in <em>Later</em>, as a lighter form of the hand-decided merge you doubted. It lists one row per series that would change, the change shown as old → new (<em>Reading → Completed</em>, <em>Ch. 200 → 201</em>). A fold lists those left alone, each with why (<em>AniList has 8, you have 9</em>). The button counts what it will do (<em>Push 2 titles</em>).</p>
+    <dl>
+      <dt>Rests on</dt><dd>chikari's import and push both use it, and both read clearly: you see the whole effect, choose nothing per row, and confirm once. The moment it fits Manhwara is a merge with a list that already holds entries: a new device, or AniList after a long gap.</dd>
+      <dt>Weighed</dt><dd>As now: merge, then Undo and the sync's questions. Fine for small merges. A menu deciding each difference by hand: you already doubted it was worth it.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D5</span><h3>Menus that unfold</h3><span class="ids">K10 · K9</span><span class="taste">TASTE</span></header>
+    <p class="rec"><strong>Recommended: draw it on <code>kit.html</code> beside the current one, and you pick by eye.</strong> The popover is revealed from its trigger's side (a clip, 160 ms, ease <code>0.22, 1, 0.36, 1</code>). Its rows each rise 4 px and fade in, 12 ms apart, at most 60 ms in all. It folds away in 90 ms.</p>
+    <dl>
+      <dt>Rests on</dt><dd>It was the best-made motion on the site. The kit's menus now fade in and rise 4 px in 120 ms, then vanish at once on closing (no motion out). chikari's plain menus close in 110 ms. A short close may be worth taking whichever opening you pick.</dd>
+      <dt>Weighed</dt><dd>chikari's plain menu (fade and scale 0.94 → 1 from the trigger, 160 ms): close to the kit's, so no gain worth a change.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D6</span><h3>The selection bar says "of all"</h3><span class="ids">K8</span></header>
+    <p class="rec"><strong>Recommended: take the one detail.</strong> The count at the bar's start becomes <em>3 of 54</em>.</p>
+    <dl>
+      <dt>Rests on</dt><dd>Before a <em>Remove</em>, it says whether everything is picked, without scrolling. The rest of chikari's selection is weaker than the kit's: no Shift run, no Ctrl+A, no Esc, no asking inside the bar.</dd>
+      <dt>Not taken</dt><dd>The count repeated on every action (the kit's <em>Words</em> say it stands once). The two-step status (pick, then <em>Apply</em>): the kit's menu acts at once, with Undo.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D7</span><h3>Continue reading names the page</h3><span class="ids">S1</span></header>
+    <p class="rec"><strong>Recommended: take it for Manhwara.</strong> When a chapter was left partway, the card's grey line says where: <em>Chapter 142 · page 12 of 40</em>.</p>
+    <dl>
+      <dt>Rests on</dt><dd>Manhwara already keeps the place inside a chapter (<code>Place</code>, the core), so this is only the words. It tells "left in the middle" apart from "finished, next one waiting".</dd>
+      <dt>Weighed</dt><dd>A percentage (<em>34%</em>): shorter, but a page number is what the reader shows.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D8</span><h3>Similar series on the series page</h3><span class="ids">A5</span></header>
+    <p class="rec"><strong>Recommended: take it at the series page's Round (part 4).</strong> A shelf of series sharing this one's genres, ranked the way <em>More like yours</em> ranks.</p>
+    <dl>
+      <dt>Rests on</dt><dd>Manhwara has the ranking already (<code>likeness</code>, <code>genreWeights</code>) and the catalogue on hand: no new request. Today a series page leads nowhere but back.</dd>
+      <dt>Weighed</dt><dd>chikari's sticky side column: Manhwara's series page has no side column, and its left one is already sticky. It would go under the chapters, as a shelf.</dd>
+    </dl>
+  </article>
+
+  <article class="decision">
+    <header><span class="dnum">D9</span><h3>A "Hidden gems" order</h3><span class="ids">A3</span></header>
+    <p class="rec"><strong>Recommended: take it</strong> as a search order and a Home shelf (D2 can hide it). It means rated high but read by few, worked out from the kept catalogue and AniList's figures, as <em>Most bookmarked</em> is.</p>
+    <dl>
+      <dt>Rests on</dt><dd>It is the one chikari sort Manhwara cannot reproduce with its own. <em>Most bookmarked</em> it has. <em>Complete &amp; bingeable</em> is close to its <em>Completed series</em> shelf.</dd>
+      <dt>Not taken</dt><dd><em>Random</em>: a few hundred series and a good search leave little for chance.</dd>
+    </dl>
+  </article>
+
+  <h2>Held for later work</h2>
+  <p class="sub">Worth having, but only when the work they depend on comes. Each goes into Manhwara's <em>Later</em> unless you say otherwise.</p>
+  <ul class="list">
+    <li><span class="ids">A4 · K3</span><div><b>Tags beyond genres, grouped with "Show N more"</b><p>The site has no tags, AniList does. Fetching them adds to an AniList query that is already near its complexity limit. Weigh at part 4's browse. The grouped facet menu (K3) only pays with many tags, so it waits with them.</p></div></li>
+    <li><span class="ids">A6 · A2</span><div><b>Genres left out everywhere, by default</b><p>Settings holds standing exclusions applied to Home and search. Hold until D3 is in use and the same exclusion keeps getting set by hand. If taken, they show as set facets on the search page, never silent: chikari switches its preferences off without saying so on the page.</p></div></li>
+    <li><span class="ids">A1</span><div><b>"Because you read X" shelves</b><p><em>More like yours</em> already covers it. With D2, a shelf per recent series could be one more kind you switch on.</p></div></li>
+    <li><span class="ids">S6</span><div><b>The library's Statistics panel</b><p>Tiles, then stacked bars of status, type and genre. A note for Manhwara's <em>Statistics</em> plan (AniList's feed, part 6), where the kit's tile and ranked bar already fit. Import and Export are not taken: AniList is the list.</p></div></li>
+    <li><span class="ids">S7</span><div><b>A reading history page</b><p>Newest first, each with its chapter and when. AniList's activity feed gives it with the Statistics plan; Manhwara keeps no log of its own, by decision.</p></div></li>
+  </ul>
+
+  <h2>Already had, or better here</h2>
+  <ul class="list">
+    <li><span class="ids">K6</span><div><b>A reader settings panel you can pin open</b><p>Manhwara tried pinning and removed it as crowded (manifest, <em>The desktop reader</em>). The corner picker is the kit's <code>hk-place</code>; words at a slider's ends are a kit option.</p></div></li>
+    <li><span class="ids">K7</span><div><b>A reply thread folded by its line</b><p>Manhwara rejected "a bar or thread line beside replies" after trying it.</p></div></li>
+    <li><span class="ids">S9</span><div><b>The reader's frame: progress pill, end halves</b><p>Manhwara has a progress label in six places and an end-of-chapter block. A progress line along the top was rejected.</p></div></li>
+    <li><span class="ids">K9</span><div><b>Menus' keys and motion</b><p>The kit's menus wrap ↑ ↓, take Home, End and type-ahead; chikari's take none of the last three. Motion is D5.</p></div></li>
+    <li><span class="ids">K4</span><div><b>A dialog over a dialog, Esc closing only the top one</b><p>The kit's rule; seen working there.</p></div></li>
+    <li><span class="ids">S2 · S3</span><div><b>A shelf's own switch; a cover's corners</b><p>Manhwara's shelf heads carry Week · Month · All time and Spotlight's genre; its covers carry the status chip.</p></div></li>
+    <li><span class="ids">S8</span><div><b>The series page</b><p>Manhwara's chapter list does more (ticks, setting progress). Similar series is D8.</p></div></li>
+    <li><span class="ids">A7 · A8</span><div><b>The AniList connection; Reading set on starting</b><p>Manhwara's queued sync is finer, and it already sets Reading by reading. The preview is D4.</p></div></li>
+    <li><span class="ids">A10</span><div><b>Downloads' series picker</b><p>Comes free with D1.</p></div></li>
+    <li><span class="ids">2nd pass</span><div><b>Where chikari falls short of the kit</b><p>Search waits ~500 ms (Manhwara: the first letters go at once, then 250 ms). Bookmarks' filters live outside the address. Back loses the scroll. The focus ring is barely seen. The <em>Add to list</em> modal and <em>More filters</em> ignore Esc. Sheets never take focus. Every page load shows a spinner, where the kit keeps placeholders. Filter counts and column heads that sort are both the kit's already.</p></div></li>
+  </ul>
+
+  <h2>Not Manhwara's</h2>
+  <ul class="list">
+    <li><span class="ids">S10</span><div><b>Logged-out progress in the browser</b><p>A public site's need; Manhwara has one user. Also not taken: social pages, the <em>What's new</em> dialog.</p></div></li>
+  </ul>
+
+  <p class="foot">Answer by card number, e.g. "D1 yes, D3 grey, D5 draw it". The agreed ones go into H5's <code>concept.md</code> (D1 replaces items 2–3) and Manhwara's <code>STATUS.md</code>; nothing is built before then.</p>
+</div>

@@ -387,7 +387,12 @@ panel: its *last read* time is now this session's.
    by mistake and set back to *Settings*.
 4. ~~Logged out~~: S10, K1's *Recent*. **The session left chikari logged out**: the owner logs
    in again themselves.
-5. Then sort, weigh each against Manhwara and the kit, and write the page for the owner.
+5. ~~Weigh and the page~~: done 2026-11-18, `weighed.html` (published as an Artifact,
+   claude.ai/artifact/49B2ujhELpEetyo1hZkDsY): of 30 findings, 11 to decide in 9 cards (D1–D9),
+   7 held, 11 had already or better here, 1 not Manhwara's. Found while weighing: Manhwara's
+   manifest says *"Not taken from another reader's search: a window over a dimmed page"*, which
+   D1 (K1) would reverse; it rejected a pinnable reader panel (K6) and a thread line (K7) after
+   trying. The owner's answers wait.
 
 ## Not taken (worse or not Manhwara's)
 
