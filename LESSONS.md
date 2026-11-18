@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-18 — What follows a commit is chained to it on the heredoc's own line.** H4's tag
+  was written on the line after a `git commit -F - <<'EOF' … EOF`, so it stood alone: the
+  pre-commit hook refused the commit (§ Now over its 80 lines), and the tag was made and pushed
+  all the same, on 021c31a rather than on the commit with its *Changes*. Moving a pushed tag
+  takes a force push, the owner's to allow. A step that needs the commit goes on the heredoc's
+  opening line, `git commit -q -F - <<'EOF' && git tag … && git push …`, and § Now's length is
+  looked at before a commit that grows it.
+
 - **2026-11-15 — A run of hours starts outside Claude Code.** H4's whole run, started as a
   background command at 0.7 GB free memory, was stopped by Claude Code after 97 of 695 faults:
   it reaps its background commands when the system runs short of memory while the session is
