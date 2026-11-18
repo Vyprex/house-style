@@ -602,3 +602,13 @@ None yet.
   its columns 24 apart by default (12 for a list that says nothing), and a cover's title only as
   tall as its lines, with what follows it at the card's foot. Focus put back is always quiet, and
   the search field's focus stays the kit's grey. Carried into Manhwara when the owner chooses.
+- **H4** — 2026-11-18 — The second batch: what Manhwara's Sync questions, reader's panel and key
+  editor need, measured in its app (`reviews/h4-2026-11-15/concept.md`). Answer lines act on a
+  press where the answer applies at once, their grey detail beside the words, the danger answer
+  red before it is pressed; one's own answer as the last line (a number field, two search fields
+  or the status picker), answers with a picture in a grid of two; chips with a picture and a
+  tick, in red where choosing removes; the notice bar above a screen's heading. In the panel:
+  the stacked setting row, the slider's value as a word and its mark at the default, the place
+  picker (`hk-place`) and the stepper (`hk-stepper`); a dialog's title with ×, a wide dialog
+  (560), and the key editor in one (`hk-keys`). Recipes for the answer lines, chips, notice bar,
+  setting row, slider and dialog. Carried into Manhwara when the owner chooses.

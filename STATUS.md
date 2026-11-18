@@ -52,17 +52,12 @@ existing project needs is built first, in batches from H3, and each project move
 the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13).
 **The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
 Android apps wait for the kit in their interface work (§ Next, *The batches*).
-**Batch H3** (Manhwara's library, search and Downloads; `reviews/h3-2026-11-13/concept.md`):
-tagged at dd8653c. Under 2.5 GB free memory a fault run goes **1 at once**. Its whole run (467, *"wayy
-too long"*) starts detached when the owner says the device is free; Manhwara takes H3 (§ Next).
-**Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items and *Recipes* done (to fda5fc5);
-Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the
-stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes
-`keyOf`'s keys (exported). **The whole run** (H3's in it; 97, then 598 outside Claude Code by
-WMI, 1 at once): 692 of 695 right, 3 WRONG, each in both runs where it ran. **Exact next step:**
-fix them (each seen caught), then the tag, *Changes*. *Unbuilt among the rest* missed: `#list`
-has no unbuilt option now; check `#setting` (*group-reset*), rows from `isBuilt`. *Sub-row words
-wrap* missed at 450 without the rule: do columns hide first? *Hides too soon* throws first.
+**Batches H3 and H4** (`reviews/h3-2026-11-13/`, `reviews/h4-2026-11-15/`): tagged, in *Changes*.
+Their whole run: 692 of 695 right, the 3 WRONG fixed at 021c31a, each seen caught. Under 2.5 GB
+free a fault run goes **1 at once**. Manhwara takes H3's kit from dd84d36 on, or is told (§ Next);
+with H4 that `stops` keep the stop's value, `hk-place` builds its buttons, `hk-stepper` stands on
+a raised card, `hk-keys` takes `keyOf`'s keys (exported). **Exact next step:** batch H5
+(§ Next, *The batches*), its parts measured in Manhwara's app as H4's were, on the owner's word.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
@@ -75,6 +70,10 @@ Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `k
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge
 or state line differs only by its sign. A warn of its own there (recommended, an orange) or not.
+A list's sub-rows keep every column as the stage narrows while its main row hides them: in a
+stage of 400 (Downloads' options) a sub-row's middle column is 12 px, "…" alone, at 360 none.
+Whether a sub-row hides a column, as its main row does, once it is too narrow for its words
+(recommended: "…" alone says nothing) or keeps cutting.
 
 ---
 
