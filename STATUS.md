@@ -47,17 +47,15 @@ faults, kit faults in a changed rule or function, those planted in a changed tes
 test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
 `browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
 Replayed over 95 kit commits: median 8.3 → 0.7 min, total 1167 → 121; 422270a's 269 faults → 21.
-**The kit's way changed again (2026-11-13, the owner's *"go"*):** the house interface every
-existing project needs is built first, in batches from H3, and each project moves onto it when
-the owner chooses (§ Next, *The kit in batches*; why: `LESSONS.md`, 2026-11-13).
-**The order, the owner's word (2026-11-13):** Manhwara's whole web before any Android part; the
-Android apps wait for the kit in their interface work (§ Next, *The batches*).
-**Batches H3 and H4** (`reviews/h3-2026-11-13/`, `reviews/h4-2026-11-15/`): tagged, in *Changes*.
-Their whole run: 692 of 695 right, the 3 WRONG fixed at 021c31a, each seen caught. Under 2.5 GB
-free a fault run goes **1 at once**. Manhwara takes H3's kit from dd84d36 on, or is told (§ Next);
-with H4 that `stops` keep the stop's value, `hk-place` builds its buttons, `hk-stepper` stands on
-a raised card, `hk-keys` takes `keyOf`'s keys (exported). **Exact next step:** batch H5
-(§ Next, *The batches*), its parts measured in Manhwara's app as H4's were, on the owner's word.
+**Batches H3 and H4** (`reviews/h3-2026-11-13/`, `reviews/h4-2026-11-15/`): tagged, in *Changes*,
+their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once**. Manhwara takes
+H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
+`hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
+**Batch H5** (the owner's *"go"*, 2026-11-18): step 2 done, measured in Manhwara's app (66b3837),
+the figures in `reviews/h5-2026-11-18/concept.md`. **Exact next step:** step 3, the proposal at
+its end with a `taste.html`, as H4's. Among it: the top bar against INTERFACE.md's narrow rail;
+the search's focus in the accent (H3's turns grey); *See all*, not a quiet button; `+3` as
+`hk-badge` or not; a shelf as a one-row `hk-cover-grid`. Guard: 0 commits to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
