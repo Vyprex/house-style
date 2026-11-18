@@ -188,6 +188,98 @@ time out there. Each finding as K/S/A with *Against the kit* / *Against Manhwara
 
 Then item 5 below weighs the whole.
 
+### Seen in the second pass (logged in, 2026-11-18)
+
+Motion was read by script: `Element.prototype.animate` wrapped, `transitionrun` and
+`animationstart` listened for on the document, the style sheets' keyframes read. Every Tailwind
+`transition` there is 150 ms `cubic-bezier(0.4, 0, 0.2, 1)` on colour, background, border,
+opacity, transform; it is called *the plain fade* below.
+
+**1. Bookmarks, selecting.**
+- **K8. Selection only in List; a box per row, a bar at the foot.** Posters has no selection. In
+  List each row starts with a 20 px box (`button role=checkbox`, `aria-label` *Select <title>*);
+  the head's box is *Select all* and shows `aria-checked=mixed` (a −) while some are ticked. A
+  click on the row elsewhere does nothing; **Shift does not take a range** (row 1 then Shift on
+  row 3 gives 2); Ctrl+A selects the page's text; Esc and a click outside leave the selection.
+  *Select all* takes all 54 (the whole list, every row loaded), its second press clears.
+- **The bar**: from the first tick, a `sticky bottom-4` card the list's width (896), centred,
+  shown only from `md` up: *Selected **3** / 54* · **Clear** (a link in the accent) · *Set status
+  ⌄* (a menu: Planning, Reading, Rereading, Paused, Completed, Dropped; once chosen the button
+  says it) · **✓ Apply (3)** (accent, greyed until a status is chosen) · a number field *☆ 1–10*
+  (`aria-label` *Bulk rating 1 to 10*) · **Rate (3)** (amber, greyed until a number) · **🗑
+  Remove (3)** (red outline on a red tint). Each action carries its count. The bar comes and
+  goes **with no motion** (nothing animated; it is there at once). Greyed buttons say nothing of
+  why. *Remove* was not pressed: whether it asks first is unseen (it would remove from the owner's
+  account).
+- *Against the kit:* compare with the kit's list selection (`INTERFACE.md`): the count *n / of
+  all*, the action counts on the buttons and the two-step status (pick, then *Apply*) are what to
+  weigh; the absent range, Esc and motion are worse than a kit that has them.
+- Poster hover: the ⓘ *Series details* button fades in at the top right beside the bookmark
+  (opacity 0 → 1, the plain fade) and the title turns the accent; the cover neither lifts nor
+  scales.
+- **K9. A menu's motion** (Bits UI `dropdown-menu`, every ⌄ menu seen): in **160 ms
+  `cubic-bezier(0.16, 1, 0.3, 1)`, opacity 0 → 1, scale 0.94 → 1** from the side of its trigger
+  (Floating UI's transform origin); out **110 ms ease-in to opacity 0, scale 0.97**; none at all
+  under `prefers-reduced-motion`. 6 px from its trigger; near the bottom edge it opens upward
+  (`data-side=top`). Open, focus is on the menu itself; ↓ goes to the first item, ↑ from the
+  first wraps to the last; type-ahead (*c* for Completed) and End did nothing; Esc closes and
+  focus returns to the trigger. Its trigger's chevron turns 180° (the plain fade's timing).
+
+**2. Bookmarks' filters and sorts.** None of it is in the address; the view (`bookmarksView`)
+and `bookmarksFilters` (publication, genres in and out, *Hide caught up*) are kept in the
+browser's storage, the sort and Status/Type not seen kept.
+- **Status** ⌄: a menu that stays open, each row a box, the name and its **count** at the end
+  (*Planning 16 · Reading 12 · Rereading 0 · …*); none ticked means all shown. **Type** ⌄: the
+  same with counts (*Manga 19 · Manhwa 33 · Manhua 3 · OEL 0 · Novel 0*) but **all ticked means
+  all**; unticking one names the rest on the button (*Manga, Manhua*, up to 40 vw), none says
+  *None* and empties the list. The two menus thus read opposite ways: worse. The items are
+  `menuitem`, no `menuitemcheckbox` or `aria-checked`: the state is only drawn.
+- **Publication** ⌄ (*Releasing, Completed, Hiatus, Cancelled, Upcoming*, no counts) ticks; the
+  button then says *Publication · 1*. **Genres** ⌄: 481 wide, two columns, the three states of K2
+  (✓ in the accent, then a red box with × and the name **struck through in red**, then off),
+  *Genres · 1* counting both. Neither has a *Clear*; nor has the page (one clears each by hand).
+  Empty: one line *Nothing matches the current search and filters.*
+- **Hide caught up**, **Include adult series**: buttons with `aria-pressed`, drawn as a box and
+  its words, ticked in the accent. The search field filters at once (by 100 ms), with no clear of
+  its own.
+- **Sort**: a menu *Updated · Last read · Bookmarked · Title · Rating* (the current one not
+  marked in it; its name on the button), then two icon buttons **↑ ↓** (*Ascending*,
+  *Descending*, the current one shaded, no `aria-pressed`). In List the heads *Title, Last read,
+  Updated, Rating* sort too: the current shows ↑ or ↓, the others ⇅; a second press turns the
+  direction; all three controls stay in step. A new sort keeps the direction it had: *Title*
+  from *Updated ↓* gives Z → A first (worse: a name's natural start is A).
+- **Statistics ⌄** (`aria-expanded`, no `aria-controls`): the panel is there at once, no motion;
+  only the chevron turns.
+- *Against the kit:* the **count per option** in a filter menu and the **head of a column as its
+  sort** (in step with a sort menu) are what to weigh; K2 seen again. Filters kept out of the
+  address cannot be shared or kept by Back: worse than a page whose filters are in it.
+
+**3. Search's filters and sorts** (`/search`). Here **everything is in the address**:
+`?q=omni&type=manga&type=manhwa&…&prefs=0&sort=top_rated`, and the tab's title becomes the
+sort's name (*Top Rated · chikari.moe*).
+- The head: the search field, then *Genres*, *Tags*, *Types · 3*, *Statuses* (menus 229 wide,
+  their rows boxes, no counts), **More filters** (a funnel icon), and under them at the right
+  the sort *Popularity ⌄*. Types start as the preferences give them (*Manga, Manhwa, Manhua*
+  ticked, *Types · 3*); Types and Statuses tick or not (two states), Genres and Tags three (K2).
+- **Any change writes `prefs=0`**: touching a filter switches off *Use my preferences* for that
+  search without saying so on the page (it is said only inside *More filters*).
+- **More filters** (A2): a hand-made panel, not Bits UI: no role, the button has no
+  `aria-expanded`, focus stays on the page; 288 wide under the button's right end; *Use my
+  preferences* (a box), *Edit my preferences*, YEAR *Any year ⌄* (a menu: *Any year, 2026 …
+  1980*, 48 rows, 288 high, scrolling), MINIMUM CHAPTERS (a number field, 0). Its motion by Svelte
+  transitions, the same figures as K9: in 160 ms opacity 0 → 1, scale 0.94 → 1 from the top
+  right; out 110 ms to 0 and 0.97. **Esc does not close it** (a click outside does); Esc in its
+  year menu closes only that menu.
+- **The sort**: *Popularity · Top Rated · Complete + Bingeable · Hidden Gems · Trending ·
+  Recently Updated · Recently Added · Most Bookmarked · Random*, the current one marked with a
+  ✓; no direction (each sort has its own).
+- **Typing**: the address takes `q=` about 500 ms after the last key and replaces the history
+  entry (Back does not step through each word); the results are swapped at once when they come,
+  with no fade, skeleton or spinner, the old ones standing until then.
+- *Against the kit:* the debounce figure (~500 ms) and *replace, not push* for typing are worth
+  pinning in the kit's search field rules if it lacks them; the panel with no Esc and no focus is
+  worse than the kit's popover.
+
 ## Still to look at (the next session)
 
 1. ~~Import~~: seen, A9 (2026-11-18). Pressing *Sync 14 bookmarks* waits for the owner.
