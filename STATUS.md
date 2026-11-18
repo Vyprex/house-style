@@ -46,27 +46,24 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
 test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
 `browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
-Replayed over 95 kit commits: median 8.3 → 0.7 min, total 1167 → 121; 422270a's 269 faults → 21.
 **Batches H3 and H4** (`reviews/h3-2026-11-13/`, `reviews/h4-2026-11-15/`): tagged, in *Changes*,
 their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once**. Manhwara takes
 H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
-**Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed whole, `concept.md` in
-`reviews/h5-2026-11-18/` rewritten to the answers (e9b212f; `taste.html`, `shell.html` beside).
-**Step 4, item by item as H4**, each item's INTERFACE.md rule in the commit with its code (KIT.md),
-not ahead of it. **Item 1 built** (872c9ad): the two shells, `kit.html#shell`, the icon
-`library`; mended (e277265). **Second look built and committed** (the commit after b789d6a:
-what gives way below the bar's least, `topbar.js`; the rail's middle in the window's height), its
-gate 39 of 39 caught, one after its check was mended. **Next:** *Open as a window* (app.js);
-item 2. See all's rule 9 exception with item 6. Guard: 1 commit to
-parts, 1 to tools.
+**Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed, `concept.md` in
+`reviews/h5-2026-11-18/` (e9b212f). **Step 4, item by item as H4**, each item's INTERFACE.md rule
+in its commit (KIT.md). **Item 1 built** (872c9ad, e277265); its second look 59e5270, More's items
+mended. **Next:** the owner's answer on options (below); *Open as a window* (app.js); item 2. See
+all's rule 9 exception with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to
+**Waiting on the owner:** proposed (2026-11-18, the owner's question on free adjusting): the app's
+content (what gives first, folds first, stays) the project's, in its markup, a kit default; a
+look the kit's, by options; no pixel points. Whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).

@@ -84,6 +84,9 @@ function drawMenu(bar) {
         item.hkIcon = icon;
         return item;
     }));
+    // Drawn after the menu made its items theirs as it opened: made so again (a menu item's look,
+    // its role, out of the Tab order).
+    menu.sync();
 }
 
 /**

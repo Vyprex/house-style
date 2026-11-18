@@ -459,6 +459,10 @@ ok(across.open && across.field === '20,20' && across.hidden && across.focus === 
     `shell stage, top bar at 400: the search's icon opens the field across the bar, focused; Esc closes it, focus on the icon (${JSON.stringify({ across, closed })})`);
 await p.click('.hk-topbar-more'); await settled();
 const moreItems = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.localName + ':' + i.textContent.trim()))`).then(JSON.parse);
+// Each a menu's item, looking as one: a row 34 high, its icon 16 beside its word in the text's colour.
+const moreLook = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => { const r = i.getBoundingClientRect(), s = getComputedStyle(i), c = i.querySelector('svg').getBoundingClientRect();
+    return [i.className, i.getAttribute('role'), i.tabIndex, Math.round(r.height), Math.round(c.width), c.right < r.left + 40 && Math.abs(c.top + c.height / 2 - (r.top + r.height / 2)) < 1, s.color === getComputedStyle(document.body).color, s.textDecorationLine].join(); }))`).then(JSON.parse);
+ok(moreLook.every(l => l === 'hk-menu-item,menuitem,-1,34,16,true,true,none'), `shell stage, top bar at 400: More's items look as a menu's, a row 34 high, the icon 16 beside the word (${JSON.stringify(moreLook)})`);
 await p.click('.hk-topbar > hk-menu > :last-child'); await settled();
 const picked = await p.js(`JSON.stringify({ said: document.getElementById('said').textContent, current: document.querySelector('.hk-topbar-end [aria-current="page"]')?.getAttribute('aria-label'), menu: document.querySelector('.hk-topbar > hk-menu').matches(':popover-open') })`).then(JSON.parse);
 ok(moreItems.join() === 'a:Downloads,a:Settings' && picked.said === 'Settings shown' && picked.current === 'Settings' && !picked.menu,
