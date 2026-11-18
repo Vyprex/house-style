@@ -93,12 +93,40 @@ Inter, ground `rgb(21 24 29)`.
   already finer; the preview before a push is the one idea to weigh.
 - **A8. Status on reading** (Preferences › Bookmarks): *Never · When bookmarked · Always* set
   *Reading* on starting a series. Manhwara already sets Reading by reading: not taken.
+- **A9. The import shows what it will do before it does it** (the dialog's *Import*, a link to
+  `/profile/bookmarks/import?source=anilist`, seen 2026-11-18, not applied). One page, 896 wide:
+  the sources as cards (*Comick · Connect*, *AniList · CONNECTED · Import*), *or upload a file*
+  (a drop zone: MyAnimeList, AniList, Anime-Planet or a chikari export, .xml .csv .json .gz),
+  then **Duplicate handling**, three segments *Skip · Sync changes · Overwrite* (the chosen one
+  shaded), each with one grey line under it saying what it does (*Titles already in your library
+  are left as they are.* / *Takes statuses and ratings you changed on AniList since your last
+  push or import. Titles you also changed here keep yours.* / *AniList wins on every title already
+  in your library.*). Under it the results, recounted at once on a segment's change: *Format:
+  AniList list · Duplicates: sync · 64 of 65 matched · 1 not in our catalog (skipped)*, the one
+  button **Sync 14 bookmarks** (accent, its count in its words; *Import 9* under Skip, *Import 64*
+  under Overwrite) and *14 bookmarks will be added or updated*, then one card per title: its name,
+  an amber **update** tag when it is already there, and chips *STATUS Reading → Completed*,
+  *RATING 9 → 8*, *READ TO Ch. 174*, *AniList 127783*, *MAL 148454* — a change shown as old → new.
+  *Worse:* the unmatched title is not named; a new title has no tag of its own (only the
+  missing *update* says it); the segments carry no `aria-pressed`. *Against Manhwara:* its sync
+  queues and applies; a **preview with old → new per title and a count on the button** before an
+  import (and A7's *Preview push* before a push) is the idea to weigh — App, and the card a
+  Screen pattern (a change list). The screen after *Sync* was not seen: pressing it changes the
+  owner's account, theirs to say.
+
+- **A10. Downloads** (`/downloads`, the avatar menu): *Saved to this device for offline
+  reading.*; empty, *No downloads yet — Downloads live on this device only*, a *Search your
+  downloads* field and **Download a series**, which opens K1's popup again (same size and
+  place, the field *Search series to download…* focused, clear and close at its end) with each
+  result row ending in an outlined **⤓ Download** button instead of being a link. *Against the
+  kit:* the one popup serves search and a picker of things to act on — K1 taken with an action
+  per row costs nothing more. *Against Manhwara:* its downloads are its own; nothing new beyond
+  the picker. Pressing *Download* was not tried: it writes to the owner's Chrome storage.
 
 ## Still to look at (the next session)
 
-1. **First, the owner's ask (2026-11-18):** press *Import* in the AniList dialog
-   (`/profile/connections` › AniList › Manage) and note how the sync's screens look.
-2. The account menu's **Downloads** (`ref` in the avatar menu; chikari has downloads).
+1. ~~Import~~: seen, A9 (2026-11-18). Pressing *Sync 14 bookmarks* waits for the owner.
+2. ~~Downloads~~: seen, A10 (2026-11-18).
 3. The reader (logged out, so the owner's progress is untouched): its settings (Display,
    *Graphics* folded with a dot and Reset), paged and strip modes, keys, the progress bar,
    next chapter, comments (collapsing a thread by its line).
