@@ -28,6 +28,12 @@
 // (`{ option: [values] }`: shown only with those) and `why` (the house's reason when it is not
 // shown; one per option needed, or one for all); a value may have its own `needs` and `why`
 // (whyNotValue). needsOf and needsOfValue list every condition unmet.
+//
+// An option may instead be an order of the app's own content (INTERFACE.md, What each part may
+// vary: the project's, in its markup, a kit default where it writes none): `order` its items, each
+// `{ id, name }`, and `howOf(ids)` the markup for some of them in an order. Its values are every
+// choice of them in every order, each id its items' ids joined by "-" ("none" for none), so the
+// address names any of them; the configurator shows it as rows to drag and switch, not a list.
 
 export const groups = [
     { id: 'look', name: 'The look' },
@@ -43,6 +49,12 @@ const built = 'built';
 const agreed = () => ({ state: 'agreed' });
 /** Left until a project wants it (the owner's word, 2026-11-10): no project shows it, so nothing to measure. */
 const waiting = wants => ({ state: 'waiting', ...(wants ? { wants } : {}) });
+
+// The top bar's ways below its least, and the stage's icons at its end in the bar's order (the
+// shell's options; topbar.js).
+const shellWays = [{ id: 'words', name: 'The places\' words' }, { id: 'more', name: 'Icons into More' }, { id: 'search', name: 'The search into an icon' }];
+const shellIcons = [{ id: 'bell', name: 'New chapters' }, { id: 'downloads', name: 'Downloads' }, { id: 'settings', name: 'Settings' }];
+const withMore = orderIds(shellWays.map(w => w.id)).filter(id => id.split('-').includes('more'));
 
 export const parts = [
     // --- The look ---------------------------------------------------------------------------
@@ -432,29 +444,35 @@ export const parts = [
 
     // --- The rail and moving around ---------------------------------------------------------
     { id: 'shell', name: 'The shell', group: 'rail', state: built, line: 'On the desktop',
-        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot.',
+        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot; below a top bar\'s least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
         fixed: ['The project\'s pick, named in its manifest', 'The places are links; the place shown says so (aria-current)', 'The rail 80 wide, its places 64 × 56, the place shown with its icon in the accent',
             'The top bar 60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut',
             'The rail\'s places in the middle centred in the window\'s height, at least 24 above the foot', 'A wide sidebar and tabs across the top are not used for the main places'],
         classes: ['hk-shell', 'hk-rail', 'hk-rail-foot', 'hk-place', 'hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch', 'hk-rail-places'],
         use: ['<div class="hk-shell">: for a rail, first <nav class="hk-rail" aria-label="Places"> holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here), then the main column, a <div> whose first child, where the app has a search, is a <header class="hk-topbar"> holding only its .hk-topbar-field; for a top bar, the main column alone, its <header class="hk-topbar"> holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch"> of two <a> places at most), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label).',
             'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open.',
-            'Below the least: data-hk-give-way on the .hk-topbar naming the ways in order, of words, more and search; data-hk-stay on an icon at the end that never folds into More (the bell with its count). topbar.js, imported once, fits each such bar as its width changes; an app that changes what the bar holds calls fitTopBar(bar). An item picked in More acts as its icon pressed; one opening a list here (data-menu) opens it beside More.'],
+            'Below the least, the app\'s own order, the kit\'s where it writes none: data-hk-give-way on the .hk-topbar naming some of words, more and search in its order ("words more search" unwritten, "none" for nothing); data-hk-fold="1" on the icon at the end to fold first, "2" the next, those without one after them, the last first; data-hk-stay on an icon that never folds into More (the bell with its count). topbar.js, imported once, fits each top bar as its width changes; an app that changes what the bar holds calls fitTopBar(bar). An item picked in More acts as its icon pressed; one opening a list here (data-menu) opens it beside More.'],
         options: [
             { id: 'kind', name: 'The shell', says: 'A rail of places at the window\'s start, or a bar along its top.', group: 'Its kind', default: 'top', values: [
                 { id: 'top', name: 'A top bar', how: '<header class="hk-topbar"> first in the main column, holding the start, the field and the end' },
                 { id: 'rail', name: 'A narrow rail', how: '<nav class="hk-rail"> first in the .hk-shell, its places .hk-place blocks' }] },
             { id: 'field', name: 'An address in the field', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
                 how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
-            { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, in this order, each whole: the places\' words (their icons alone), the icons at the end into More (the bell staying), the search into an icon opening it across the bar.', group: 'Below its least', default: 'none', values: [
-                { id: 'none', name: 'Nothing', how: 'no data-hk-give-way: the window\'s least width is the whole bar\'s' },
-                { id: 'words-more-search', name: 'Words, More, Search', how: 'data-hk-give-way="words more search"' },
-                { id: 'words-search-more', name: 'Words, Search, More', how: 'data-hk-give-way="words search more"' },
-                { id: 'more-words-search', name: 'More, Words, Search', how: 'data-hk-give-way="more words search"' },
-                { id: 'more-search-words', name: 'More, Search, Words', how: 'data-hk-give-way="more search words"' },
-                { id: 'search-words-more', name: 'Search, Words, More', how: 'data-hk-give-way="search words more"' },
-                { id: 'search-more-words', name: 'Search, More, Words', how: 'data-hk-give-way="search more words"' }],
+            { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into an icon opening it across the bar. All off, the window\'s least is the whole bar\'s.',
+                group: 'Below its least', default: 'words-more-search', order: shellWays,
+                howOf: ids => (ids.join(' ') === 'words more search' ? 'no data-hk-give-way: the kit\'s order'
+                    : `data-hk-give-way="${ids.length ? ids.join(' ') : 'none'}"${ids.length ? '' : ': the window\'s least width is the whole bar\'s'}`),
                 needs: { kind: ['top'] }, why: 'only a top bar holds a switch and icons beside its field' },
+            { id: 'fold', name: 'Which icons fold first', says: 'The icons at the end that fold into More, top first, two at the first step; one switched off stays in sight, as the bell with its count.',
+                group: 'Below its least', default: 'settings-downloads', order: shellIcons,
+                howOf: ids => {
+                    const stay = shellIcons.filter(i => !ids.includes(i.id)).map(i => `data-hk-stay on ${i.name}`);
+                    // The kit's turn, where no icon has one: the last first, of those that fold.
+                    const kits = shellIcons.filter(i => ids.includes(i.id)).map(i => i.id).reverse().join();
+                    const turns = ids.join() === kits ? ['no data-hk-fold: the last folds first'] : ids.map((id, n) => `data-hk-fold="${n + 1}" on ${shellIcons.find(i => i.id === id).name}`);
+                    return [...turns, ...stay].join('; ');
+                },
+                needs: { kind: ['top'], gives: withMore }, why: { kind: 'only a top bar folds its icons into More', gives: 'the icons fold only where More gives way' } },
             { id: 'middle', name: 'Places in the middle', says: 'The rail\'s places centred in the window\'s height, its foot staying at the foot, at least 24 between.', group: 'Its places', onoff: true, default: 'off',
                 how: '.hk-middle on the .hk-rail', needs: { kind: ['rail'] }, why: 'only a rail stands the places in a column' },
             { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed(),
@@ -479,6 +497,7 @@ export const loading = [
     'kit.css before the app\'s own stylesheet. The app styles its own content and arrangement, never a kit part, and never defines a kit token (--motion, --accent …) again: checks/tokens.mjs finds one.',
     'The modules before the app\'s first render, each defining its elements: controls.js, tooltip.js, layers.js, scrollbar.js, picks.js; icons.js for iconSvg and fillIcons.',
     'elements.d.ts for TypeScript: each element\'s properties, its attributes for a framework\'s JSX (HkAttributes), its events.',
+    'topbar.js where the app has a top bar: it fits the bar to its width, what gives way below its least.',
     'theme.js for the theme: themeStore(app) keeps the chosen preset and paint() writes its palette — every colour the kit uses, the app\'s own included. The app keeps no theme code of its own.',
 ];
 
@@ -508,8 +527,37 @@ export const internal = {
 /** The part with that id, or undefined. */
 export const partOf = id => parts.find(p => p.id === id);
 
-/** An option's values, an on/off option's as two. */
-export const valuesOf = option => option.values ?? [{ id: 'off', name: 'Off' }, { id: 'on', name: 'On', how: option.how }];
+/** An option's values, an on/off option's as two, an order's as every choice of its items in every order. */
+export const valuesOf = option => option.values ?? (option.order ? orderValues(option) : [{ id: 'off', name: 'Off' }, { id: 'on', name: 'On', how: option.how }]);
+
+/** Every choice of some of `ids` in every order, as the ids of an order option's values: "none" first. */
+function orderIds(ids) {
+    const out = [];
+    const grow = (taken, left) => {
+        out.push(taken.length ? taken.join('-') : 'none');
+        left.forEach((id, i) => grow([...taken, id], left.filter((_, j) => j !== i)));
+    };
+    grow([], ids);
+    return out;
+}
+
+/** An order option's items, in the order a value names them, then those it leaves out: [{ ...item, on }]. */
+export function orderOf(option, value) {
+    const on = value === 'none' ? [] : String(value).split('-');
+    return [...on.map(id => option.order.find(i => i.id === id)), ...option.order.filter(i => !on.includes(i.id))]
+        .filter(Boolean).map(i => ({ ...i, on: on.includes(i.id) }));
+}
+
+const ordered = new WeakMap();
+function orderValues(option) {
+    if (!ordered.has(option)) {
+        ordered.set(option, orderIds(option.order.map(i => i.id)).map(id => {
+            const items = orderOf(option, id).filter(i => i.on);
+            return { id, name: items.length ? items.map(i => i.name).join(', ') : 'Nothing', how: option.howOf(items.map(i => i.id)) };
+        }));
+    }
+    return ordered.get(option);
+}
 
 /** Whether an option, or one of its values, is in the kit now. */
 export const isBuilt = (option, value) => (value?.state ?? option.state ?? 'built') === 'built';

@@ -329,7 +329,18 @@ Each part names its options; a project picks among them freely, and asks only as
 changes* 1 says: for a gain named on a screen that no part or option gives. A project's own way
 of doing what a part does moves to the part; an option is added only where some apps need it and
 others do not, as a better default beats an option. Agreed, each built in its batch
-(most are at H2; `kit.html` says which wait) and shown on `kit.html` before a project uses it:
+(most are at H2; `kit.html` says which wait) and shown on `kit.html` before a project uses it.
+
+**The app's own, and the kit's** (the owner's word, 2026-11-18). What a part holds of the app's
+own content — which of its things gives way first and which stays, how many there are, their
+words — is the project's, written in its markup, with the kit's default where it writes none: only
+the app knows what matters most in it, and nothing drifts, as how the part looks and behaves
+stays the kit's. The kit checks the mechanism once, never each project's choice, and a project
+asks nothing to set it. How a part looks — its sizes, gaps, radii, colours, a field's least and
+most — is the kit's, varied only by the options below, so the apps never drift into looks of
+their own. No part changes at a width written in pixels: where it changes with its room, it
+measures what fits, so it holds as the words change (a rename, a translation). The top bar is
+the first built so (H5); a part built before follows when it is next changed.
 
 - **Pills:** one width, the longest's, or each its own word's; with a count, its room kept so the
   pill keeps its width as the count changes; with a swatch of colour; joined on one ground, or
@@ -429,8 +440,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
 - **The shell:** a top bar or a narrow rail (*On the desktop*), built (H5); a top bar's field
-  an address, wider than a search; what gives way below a top bar's least, and in what order;
-  the rail's places at its top or in the middle. The rail: an app-wide state at its foot (*Mic
+  an address, wider than a search; the rail's places at its top or in the middle. The app's
+  own, in its markup: below a top bar's least, which ways give way and in what order, and which
+  icons fold first or stay (*On the desktop*). The rail: an app-wide state at its foot (*Mic
   on · Muted*); away on a page of steps.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
@@ -522,11 +534,14 @@ screen, the page of figures, Settings.
   an address), the rest as icon buttons at its end — where the app has at most two places and a
   field is its first act. The field keeps 24 from each side's content and never covers it: as
   the window narrows it leaves the middle toward the lighter side, then narrows to its least (a
-  search 240, an address 320). Below that, what the app names gives way, in the order it names,
-  each way whole, nothing ever partly cut: the switch's words (its icons alone, each word its
-  tooltip), the icons at the end into one More (⋮, last at the end; the last icon first, an icon
-  that must stay in sight, as a count, never), the field into an icon first at the end that opens
-  it across the bar. Past the last of them is the window's least: the app sets its window's
+  search 240, an address 320). Below that, what the app names gives way, in the order it names
+  (the kit's, where it names none: the words, the icons, the field, its first act, last), each
+  way whole, nothing ever partly cut: the switch's words (its icons alone, each word its
+  tooltip), the icons at the end into one More (⋮, last at the end; two at its first step, then
+  one more at each, in the turns the app gives them, the last first where it gives none; an icon
+  that must stay in sight, as a count, never; its menu names them in the bar's order), the field
+  into an icon first at the end that opens it across the bar. An app may name only some ways, or
+  none, its window's least then the whole bar's. Past the last of them is the window's least: the app sets its window's
   minimum width to it. Each app's places were compared
   in both (`reviews/h5-2026-11-18/shell.html`): a rail keeps a state in sight and holds more
   places, a top bar centres a field and costs no width. A wide sidebar and tabs across the top
@@ -559,7 +574,9 @@ never edits this file, the kit or its copy of it.
 1. **A request, in a project.** For each thing a screen shows, the part is found — in the
    catalogue (`kit.html`), then on the screens that show the same kind of thing — and used as it
    is, with its options, whenever it does the job: looking unlike the project's old screen is no
-   reason to ask, the kit's look leads. A request is made only for a gain named on that screen:
+   reason to ask, the kit's look leads. What a part leaves to the app's markup (*What each part
+   may vary*, the app's own) is set there, never asked. A request is made only for a gain named
+   on that screen:
    with the closest part a frequent task takes a step more, something the owner needs to read or
    find cannot be shown, it invites a mistake, it breaks a rule of this file, or it does not fit
    the room. It is written in that project's `STATUS.md § Next` as an entry starting `**For the
@@ -573,7 +590,9 @@ never edits this file, the kit or its copy of it.
    holds: (1) the kit does it already — declined, pointing to where; (2) no gain is named (taste,
    the old look) — declined; (3) the part as it is serves every app worse — the part changes for
    all, with no option; (4) some apps need it and others do not — an option, the defaults kept,
-   said in one line without naming the project; (5) other apps show the same kind of thing (their
+   said in one line without naming the project, or, where it is the app's own content (which
+   comes first, which stays, how many, its words), the part takes it from the app's markup with a
+   default; (5) other apps show the same kind of thing (their
    screens and code say so) — a new part, designed for all of them; (6) only this app has it —
    back to the project as its own part. Throughout, a better default beats an option: each option
    is built, catalogued, in the configurator and checked, and every project must pick it or not.

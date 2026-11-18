@@ -76,7 +76,10 @@
     .kc-how { font-size: var(--type-small); color: var(--text-faint); }
     .kc-whole { white-space: nowrap; }
     /* A greyed option fades its control, never what it needs nor the buttons setting that. */
-    .kc-off > :is(.hk-setting-row, .kc-option-name, .kc-control, .kc-values) { opacity: .5; }
+    .kc-off > :is(.hk-setting-row, .kc-option-name, .kc-control, .kc-values, .kc-order) { opacity: .5; }
+    /* An order of the app's own (an option with `order`): the kit's list moved by hand, a row each. */
+    .kc-side .kc-order { --hk-columns: 24px minmax(0, 1fr) auto; --hk-row-height: 44px; --hk-list-bg: transparent; }
+    .kc-order > .hk-row { font-size: var(--type-secondary); }
     .kc-side .kc-says { font-size: var(--type-small); }
     .kc-side .kc-says[data-tip] { cursor: help; }
     .kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--type-small); }

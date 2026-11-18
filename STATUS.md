@@ -53,11 +53,10 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 **Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed, `concept.md` in
 `reviews/h5-2026-11-18/` (e9b212f). **Step 4, item by item as H4**, each item's INTERFACE.md rule
 in its commit (KIT.md). **Item 1 built** (872c9ad, e277265); its second look 59e5270, More's items
-mended. **The app's own, and the kit's** (agreed): **built, uncommitted on the newer device** (the
-rule in INTERFACE.md and KIT.md; `data-hk-fold`, the kit's order unwritten; `order` options as
-rows on the configurator; checks, 7 faults new), its suites passing; the gate (`--changed
---at-once 1`, 19) unread at the handover. **Next:** the gate again; all caught → one commit, push;
-show the owner `kit.html#shell`. Then *Open as a window* (app.js); item 2. See all's rule 9
+mended. **The app's own, and the kit's** (agreed): **built, committed** (the rule in INTERFACE.md
+and KIT.md; `data-hk-fold`, the kit's order unwritten; `order` options as rows on the
+configurator; checks, 7 faults new); the gate 19 run, 19 caught, 0 missed. **Next:** show the
+owner `kit.html#shell`. Then *Open as a window* (app.js); item 2. See all's rule 9
 exception with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.

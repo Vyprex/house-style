@@ -3,7 +3,8 @@
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
 // beside it. With an address in the field, Novara's kind of field and Load in place of the search.
-// Below the top bar's least, what gives way in the order picked (topbar.js), the bell staying.
+// Below the top bar's least, what gives way in the order picked and the icons folding in theirs
+// (topbar.js), the bell staying unless picked to fold.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
@@ -48,7 +49,11 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
     </div>
 </div>`;
     }
-    const gives = o.gives === 'none' ? '' : ` data-hk-give-way="${o.gives.replaceAll('-', ' ')}"`;
+    // What gives way and each icon's turn, the app's: written only where they differ from the kit's.
+    const gives = o.gives === 'words-more-search' ? '' : ` data-hk-give-way="${o.gives === 'none' ? 'none' : o.gives.replaceAll('-', ' ')}"`;
+    const folding = o.fold === 'none' ? [] : o.fold.split('-');
+    const kits = icons.map(([id]) => id).filter(id => folding.includes(id)).reverse().join('-');
+    const turn = id => (!folding.includes(id) ? ' data-hk-stay' : o.fold === kits ? '' : ` data-hk-fold="${folding.indexOf(id) + 1}"`);
     return `<div class="hk-shell">
     <div>
         <header class="hk-topbar${wide}"${gives}>
@@ -56,8 +61,8 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
                 <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
             <div class="hk-topbar-field">${field(o)}</div>
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
-        ? `<button class="hk-icon-button" data-list="${id}" data-hk-stay aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
-        : `<a class="hk-icon-button" href="#${id}" data-place="${id}" aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
+        ? `<button class="hk-icon-button" data-list="${id}"${turn(id)} aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
+        : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
         </header>
         ${page()}
     </div>

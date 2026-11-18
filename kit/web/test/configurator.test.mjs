@@ -7,7 +7,7 @@
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { parts, partOf, valuesOf, isBuilt, whyNot, whyNotValue } from '../options.js';
+import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue } from '../options.js';
 import { p, ok, until, settled, slowed, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
@@ -18,7 +18,7 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.backgroundImage, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 }, gives: { width: 600 },
+const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 }, gives: { width: 600 }, fold: { width: 600 },
     // A row picked with no ease on the stage: the bar coming and the picked row's tint would otherwise
     // be read at two points of their eases, and two states that are the same would differ.
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
@@ -34,12 +34,20 @@ async function stage(part, picked, { width = 1400, act } = {}) {
     return p.js(seen);
 }
 
-// 1. Every built value of every option, one at a time, against the same state at the default.
+// 1. Every built value of every option, one at a time, against the same state at the default. An
+//    order of the app's own has a value for every choice of its items in every order, many alike at
+//    one width: each item matters, switched off where it is on, put first where it is off (the
+//    order itself is checked with its part).
+const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
+    const on = orderOf(o, o.default).filter(x => x.on).map(x => x.id);
+    const id = i.on ? on.filter(x => x !== i.id).join('-') || 'none' : [i.id, ...on].join('-');
+    return valuesOf(o).find(v => v.id === id);
+}));
 for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'shell']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
-        for (const v of valuesOf(o).filter(v => v.id !== o.default && isBuilt(o, v) && isBuilt(o))) {
+        for (const v of triedOf(o).filter(v => v.id !== o.default && isBuilt(o, v) && isBuilt(o))) {
             // The options it needs, at the first value that allows it.
             const from = { ...defaults };
             for (const [other, allowed] of Object.entries(o.needs ?? {})) if (!allowed.includes(from[other])) from[other] = allowed[0];
@@ -420,7 +428,7 @@ const gaveAt = () => p.js(`JSON.stringify((() => { const bar = document.querySel
     return { gave: bar.dataset.hkGave ?? '', inside, apart, cut, overflow: document.documentElement.scrollWidth > innerWidth,
         switch: sw.map(a => Math.round(a.getBoundingClientRect().width) + 'x' + Math.round(a.getBoundingClientRect().height) + (a.dataset.tip ? ':' + a.dataset.tip : '')).join(),
         end: end.map(e => e.getAttribute('aria-label')).join(), field: bar.querySelector('.hk-topbar-field').checkVisibility() }; })())`).then(JSON.parse);
-const orders = partOf('shell').options.find(o => o.id === 'gives').values.map(v => v.id).filter(v => v !== 'none');
+const orders = valuesOf(partOf('shell').options.find(o => o.id === 'gives')).map(v => v.id).filter(v => v.split('-').length === 3);
 const given = {};
 for (const order of orders) {
     await onStage(`kind=top&gives=${order}`, 600, 'shell');
@@ -475,6 +483,43 @@ await resize(1400); await settled();
 const wideAgain = await gaveAt();
 ok(wideAgain.gave === '' && !wideAgain.switch.includes(':') && wideAgain.end === 'New chapters,Downloads,Settings' && wideAgain.field,
     `shell stage, top bar wide again: every way undone (${JSON.stringify(wideAgain)})`);
+// The icons fold in the turns the app writes, not the kit's last first: the bell first, then
+// Settings, Downloads staying in sight; More names them in the bar's order all the same.
+{
+// (The search giving way before More, two fold at 400 and the third is left.)
+await onStage('kind=top&gives=words-search-more&fold=bell-settings-downloads', 400, 'shell');
+const turns = await gaveAt();
+const turned = await p.js(`[...document.querySelectorAll('.hk-topbar-end > [data-hk-fold]')].map(i => i.getAttribute('aria-label') + '=' + i.dataset.hkFold).join()`);
+await p.click('.hk-topbar-more'); await settled();
+const turnItems = await p.js(`[...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.textContent.trim()).join()`);
+await p.key('Escape'); await settled();
+ok(turned === 'New chapters=1,Downloads=3,Settings=2' && turns.end === 'Search Asura,Downloads,More' && turnItems === 'New chapters,Settings',
+    `shell stage, top bar at 400, the bell to fold first: it and Settings fold, Downloads stays; More in the bar's order (${turned} · end ${turns.end} · More ${turnItems})`);
+}
+
+// The configurator's order rows: a row moved by its handle's key, a way switched off, each a new
+// value in the address and the stage, focus kept on what was pressed; the reset arrow puts it back.
+{
+await resize(1400);
+await opened('#shell');
+const orderNow = id => p.js(`JSON.stringify({ rows: [...document.querySelectorAll('#opt-${id} > .hk-row')].map(r => r.dataset.key + (r.querySelector('hk-switch').value === 'on' ? '' : ':off')).join(),
+    hash: decodeURIComponent(location.hash), focus: document.activeElement.closest('.hk-row')?.dataset.key + ':' + document.activeElement.closest('hk-handle, hk-switch')?.localName,
+    reset: document.querySelector('[data-option="${id}"] hk-reset button').getAttribute('aria-label') + (document.querySelector('[data-option="${id}"] hk-reset button').classList.contains('away') ? ':away' : ''),
+    stage: document.querySelector('.kc-stage iframe').contentDocument.querySelector('.hk-topbar')?.getAttribute('data-hk-give-way') ?? '' })`).then(JSON.parse);
+const atFirst = await orderNow('gives');
+await p.js(`document.querySelector('#opt-gives [data-key="search"] hk-handle button').focus()`);
+await p.key('ArrowUp'); await until(`document.documentElement.dataset.ready === 'true'`); await settled();
+const moved = await orderNow('gives');
+await p.click('#opt-gives [data-key="words"] hk-switch'); await until(`document.documentElement.dataset.ready === 'true'`); await settled();
+const switched = await orderNow('gives');
+await p.click('[data-option="gives"] hk-reset button'); await until(`document.documentElement.dataset.ready === 'true'`); await settled();
+const reset = await orderNow('gives');
+ok(atFirst.rows === 'words,more,search' && atFirst.hash === '#shell' && atFirst.reset.endsWith(':away') && atFirst.stage === ''
+    && moved.rows === 'words,search,more' && moved.hash === '#shell?gives=words-search-more' && moved.focus === 'search:hk-handle' && moved.stage === 'words search more'
+    && switched.rows === 'search,more,words:off' && switched.hash === '#shell?gives=search-more' && switched.focus === 'words:hk-switch' && switched.stage === 'search more'
+    && switched.reset === 'Reset to The places\' words, Icons into More, The search into an icon' && reset.rows === 'words,more,search' && reset.hash === '#shell' && reset.stage === '',
+    `configurator, an order: a row moved by ↑, a way switched off, each in the address and on the stage, focus kept; reset puts it back (${JSON.stringify({ atFirst, moved, switched, reset })})`);
+}
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.

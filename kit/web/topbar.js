@@ -2,8 +2,8 @@
 // names on the bar, each way whole, so nothing is ever partly cut. Past them the window's minimum
 // width holds. The ways:
 //   words   the place switch shows its icons alone, each word its tooltip
-//   more    the icons at the end fold into one More button (⋮), the last first, two at its first
-//           step (one icon for one gains nothing), then one more at each; an icon marked
+//   more    the icons at the end fold into one More button (⋮), two at its first step (one icon
+//           for one gains nothing), then one more at each, in their turns; an icon marked
 //           data-hk-stay never folds. Its menu names them in the bar's order, a link still a link
 //   search  the field becomes a search icon, first at the end; pressed, the field opens across the
 //           bar, focused, until Esc (focus back on the icon) or focus leaving it
@@ -11,18 +11,36 @@
 // bar's width every way is undone, then taken one step at a time until the end column stands inside
 // the bar.
 //
-// The app writes data-hk-give-way="words more search" (its order) on the .hk-topbar. This writes
-// data-hk-gave, the ways in force, data-hk-folded on each folded icon, data-hk-searching while the
-// field is open across the bar, and its own buttons, .hk-topbar-search and .hk-topbar-more, with the
-// menu. A bar is fitted when its width changes and when fonts load; an app that changes what the
-// bar holds calls fitTopBar(bar).
+// What gives way, and when, is the app's content, so the app writes it, the kit's default where it
+// writes none (INTERFACE.md, What each part may vary): data-hk-give-way on the .hk-topbar names
+// the ways in its order, some or all of them ("words more search" where it is not written, "none"
+// for nothing); data-hk-fold="1" on the icon to fold first, "2" the next, and so on, those without
+// one folding after them, the last first. This writes data-hk-gave, the ways in force,
+// data-hk-folded on each folded icon, data-hk-searching while the field is open across the bar, and
+// its own buttons, .hk-topbar-search and .hk-topbar-more, with the menu. A bar is fitted when its
+// width changes and when fonts load; an app that changes what the bar holds calls fitTopBar(bar).
 
 import { iconSvg } from './icons.js';
 import { quietFocus } from './layers.js';
 
-const bars = '.hk-topbar[data-hk-give-way]';
+const bars = '.hk-topbar';
 const ways = ['words', 'more', 'search'];
+/** The kit's order, where the app writes none: the words first, the field, the app's first act, last. */
+export const giveWayDefault = 'words more search';
 let made = 0;
+
+/** The ways the bar gives, in its order: the app's, or the kit's where it writes none. */
+const orderOf = bar => (bar.dataset.hkGiveWay ?? giveWayDefault).split(/\s+/).filter(w => ways.includes(w));
+
+/**
+ * The icons that may fold, in the order they fold: those with a turn (data-hk-fold) by it, then
+ * the rest from the end. An icon marked to stay is none of them.
+ */
+function foldOrder(bar) {
+    const foldable = iconsOf(bar).filter(i => !i.hasAttribute('data-hk-stay'));
+    const turn = i => Number(i.dataset.hkFold) || Infinity;
+    return foldable.map((icon, at) => ({ icon, at })).sort((a, b) => turn(a.icon) - turn(b.icon) || b.at - a.at).map(x => x.icon);
+}
 
 /**
  * The bar's end column inside its padding: whether it all fits. The field open across the bar
@@ -112,8 +130,7 @@ function show(bar, state) {
         if (state.words) { if (!a.hasAttribute('data-tip')) { a.dataset.tip = a.textContent.trim(); a.dataset.hkTipWords = ''; } }
         else if (a.hasAttribute('data-hk-tip-words')) { a.removeAttribute('data-tip'); a.removeAttribute('data-hk-tip-words'); }
     }
-    const foldable = iconsOf(bar).filter(i => !i.hasAttribute('data-hk-stay'));
-    const folding = new Set(foldable.slice(foldable.length - state.folded));
+    const folding = new Set(foldOrder(bar).slice(0, state.folded));
     for (const i of iconsOf(bar)) i.toggleAttribute('data-hk-folded', folding.has(i));
     // Its own buttons, once made, are kept and hidden, so one with focus keeps it through a fitting.
     for (const [kind, on] of [['more', state.folded > 0], ['search', state.search]]) {
@@ -124,8 +141,8 @@ function show(bar, state) {
 
 /** The bar fitted to its width: every way undone, then taken step by step, in its order, until it fits. */
 export function fitTopBar(bar) {
-    const order = (bar.dataset.hkGiveWay ?? '').split(/\s+/).filter(w => ways.includes(w));
-    const foldable = iconsOf(bar).filter(i => !i.hasAttribute('data-hk-stay')).length;
+    const order = orderOf(bar);
+    const foldable = foldOrder(bar).length;
     const steps = order.flatMap(w => (w === 'more' ? Array.from({ length: Math.max(0, foldable - 1) }, (_, k) => s => { s.folded = k + 2; }) : [s => { s[w] = true; }]));
     const state = { words: false, folded: 0, search: false };
     show(bar, state);

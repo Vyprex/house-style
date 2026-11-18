@@ -13,7 +13,8 @@ import '../web/controls.js';
 import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
-import { groups, parts, partOf, valuesOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
+import '../web/order.js';
+import { groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'shell'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
@@ -147,6 +148,9 @@ const sentence = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 /** A condition as the side names it: "Tick boxes off", "Layout: Rows on the page, Cards or Cover grid". */
 function conditionText(part, c) {
     const o = optionOf(part, c.option);
+    // An order: the items every allowed value switches on, "Icons into More on in What gives way".
+    const all = o.order?.filter(i => c.allowed.every(v => v.split('-').includes(i.id)));
+    if (all?.length) return `${either(all.map(i => i.name))} on in ${o.name}`;
     return o.onoff ? `${o.name} ${c.allowed[0]}` : `${o.name}: ${either(c.allowed.map(v => valueName(o, v)))}`;
 }
 /** needsOfValue's sets in words: each set's conditions joined by "and", the sets by "or". */
@@ -210,7 +214,16 @@ function controlHtml(part, o, picked) {
     const tip = needs.length ? esc(needsTip(part, [needs])) : !isBuilt(o) ? esc(laterOf(o).tip) : '';
     const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
     let control;
-    if (o.onoff) {
+    if (o.order) {
+        // The app's own order, as the kit's list moved by hand: a row for each item, its handle, its
+        // name and a switch; those switched on first, in their order, those off faint after them,
+        // their handles greyed, as they are in no order. Greyed whole where the option is.
+        const off = tip ? ` disabled data-tip="${tip}"` : '';
+        const rows = orderOf(o, picked[o.id]).map(i => `<div class="hk-row" data-key="${i.id}"><hk-handle value="${i.id}" name="${esc(i.name)}"${off || (i.on ? '' : ' disabled data-tip="Switched off: in no order"')}></hk-handle>
+            <span>${esc(i.name)}</span><hk-switch label="${esc(i.name)}"${i.on ? ' checked' : ''}${off}></hk-switch></div>`).join('');
+        control = `<div class="kc-control"><span class="kc-option-name" id="${id}-name">${name}</span><hk-reset for="${id}"></hk-reset></div>
+            <div class="hk-list kc-order" id="${id}" data-value="${picked[o.id]}" data-default="${o.default}" role="group" aria-labelledby="${id}-name">${rows}</div>`;
+    } else if (o.onoff) {
         control = `<div class="hk-setting-row"><span class="hk-setting-label">${name}</span><hk-reset for="${id}"></hk-reset>
             <hk-switch id="${id}" label="${name}" default="${o.default}"${picked[o.id] === 'on' ? ' checked' : ''}${tip ? ` disabled data-tip="${tip}"` : ''}></hk-switch></div>`;
     } else {
@@ -286,6 +299,7 @@ function renderPart() {
         <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
     fillIcons(page);
+    wireOrders(page);
     underHead();
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     showLink();
@@ -432,7 +446,7 @@ function underHead() {
 }
 
 /** The selector of an option's own control on the side. */
-const controlOf = id => `[data-option="${id}"] :is(hk-segmented button[aria-checked="true"], hk-switch button, [data-menu])`;
+const controlOf = id => `[data-option="${id}"] :is(hk-segmented button[aria-checked="true"], .hk-setting-row hk-switch button, [data-menu], .kc-order > .hk-row:first-child hk-handle button)`;
 
 /**
  * What a pick of `changed` put back to its default beside it, each in words with what it needs:
@@ -462,6 +476,7 @@ function repick(picked, focus, changed) {
     const was = side.querySelector(focus)?.getBoundingClientRect().top;
     side.innerHTML = sideHtml(state.part, state.picked);
     fillIcons(side);
+    wireOrders(side);
     underHead();
     const now = side.querySelector(focus);
     if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;
@@ -470,15 +485,38 @@ function repick(picked, focus, changed) {
     stageFrame().src = stageUrl(state);
 }
 
-// An option picked: focus kept on the option's control.
+// An option picked: focus kept on the option's control. In an order, a row moved (the handle says
+// the keys in their new order) or switched: those switched on, in the rows' order, are its value;
+// focus stays on the handle or the switch that changed, in its row wherever the row now stands.
 page.addEventListener('change', e => {
     const row = e.target.closest?.('#kc-side [data-option]');
     if (!row || !configurable.has(state.part.id)) return;
     const o = state.part.options.find(x => x.id === row.dataset.option);
-    const v = o.onoff ? e.target.value : e.detail.value;
+    let v = o.onoff ? e.target.value : e.detail?.value, focus = controlOf(o.id);
+    if (o.order && !e.target.matches('.kc-order')) {
+        const rows = [...row.querySelectorAll('.kc-order > .hk-row')];
+        const on = new Set(rows.filter(r => r.querySelector('hk-switch').value === 'on').map(r => r.dataset.key));
+        const keys = e.target.localName === 'hk-handle' ? e.detail.value : rows.map(r => r.dataset.key);
+        v = keys.filter(k => on.has(k)).join('-') || 'none';
+        const key = e.target.closest('.hk-row').dataset.key;
+        focus = `[data-option="${o.id}"] [data-key="${key}"] ${e.target.localName === 'hk-handle' ? 'hk-handle button' : 'hk-switch button'}`;
+    }
     const before = state.picked;
-    repick(pickedOf(state.part, id => (id === o.id ? v : before[id])), controlOf(o.id), [o.id]);
+    repick(pickedOf(state.part, id => (id === o.id ? v : before[id])), focus, [o.id]);
 });
+
+/**
+ * An order's list answers its reset arrow as a control does: at its default or not, put back to it
+ * (saying change with the default as its value), the default named in the arrow's label.
+ */
+function wireOrders(side) {
+    for (const list of side.querySelectorAll('.kc-order')) {
+        const o = state.part.options.find(x => x.id === list.closest('[data-option]').dataset.option);
+        list.atDefault = () => list.dataset.value === list.dataset.default;
+        list.defaultLabel = () => valueName(o, o.default);
+        list.resetToDefault = () => list.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: o.default } }));
+    }
+}
 
 // A condition's button sets what a greyed option needs; the focus goes back to that option, where the
 // owner was. Undo restores the state before the last pick that put others back.

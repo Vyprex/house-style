@@ -20,7 +20,11 @@ them beside the owner's own ask and group what asks for the same part.
 **Step 3 — Propose.** Answer each request by the first case that holds in *How it changes* 2 of
 `interface/INTERFACE.md`. For each group: what each project needs, one answer that fits all of
 them — in the kit's look, parts, behaviour, screen patterns or checks — and what it changes in
-every project that takes part, the ones that did not ask included. Or decline it, with the
+every project that takes part, the ones that did not ask included. Where projects differ in their
+own content (which comes first, which stays, how many, its words), the part takes it from the
+project's markup with a kit default, checked once, and the configurator shows it as what it is
+(an order as rows to move and switch), never as a list of its combinations; how it looks stays
+the kit's, by options (*What each part may vary*, the app's own). Or decline it, with the
 reason. A change to how a screen calls a part says so: the carry then adapts the screens. Wait
 for the owner's word on each.
 
