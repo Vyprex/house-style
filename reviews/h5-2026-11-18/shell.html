@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H5 Shell Comparison</title>
+<!-- A review page for batch H5, step 3 (concept.md, items 1 and 6): open it from the disk. The owner
+     (2026-11-18): the shell is not forced on every project but picked by each. Each project's own
+     main screen drawn at full size, its own places, flipped between the narrow rail and the top bar;
+     Manhwara's Home with its 8 shelves carries item 6 (See all) too. The kit's tokens and parts where
+     it has them (kit/web/kit.css, Midnight Blue); the rail, the top bar, the shelf and the screens'
+     content drawn for this page only, nothing of it in the kit yet. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 32px 40px 80px; box-sizing: border-box; }
+h1.page { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede, .how { color: var(--text-muted); margin: 0 0 16px; max-width: 92ch; line-height: 1.55; }
+.lede b, .how b, .decide b { color: var(--text); font-weight: 600; }
+section.project { margin-top: 48px; }
+.phead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 12px; }
+.phead h2 { font-size: 20px; font-weight: 650; margin: 0; }
+.phead label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.measure { margin-left: auto; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.frame { overflow-x: auto; padding-bottom: 6px; }
+.decide { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 20px; margin: 16px 0 0; max-width: 1100px; line-height: 1.5; color: var(--text-muted); }
+.decide dt { color: var(--text-faint); font-size: 13px; padding-top: 1px; }
+.decide dd { margin: 0; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.proposal { margin-top: 56px; padding: 20px 24px; border-radius: 12px; background: var(--surface-low); border: 1px solid var(--hairline); max-width: 1100px; }
+.proposal h2 { font-size: 18px; font-weight: 650; margin: 0 0 8px; }
+.proposal p { margin: 8px 0 0; line-height: 1.55; color: var(--text-muted); }
+.proposal blockquote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--hairline-strong); color: var(--text); line-height: 1.55; }
+
+/* ---------- A window: its shell (data-shell="rail" or "top") and its page ---------- */
+.win { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: var(--w); height: var(--h); box-sizing: border-box;
+    border: 1px solid var(--hairline-strong); border-radius: 10px; overflow: hidden; background: var(--bg); isolation: isolate; }
+.win[data-shell="rail"] { grid-template-columns: 80px minmax(0, 1fr); }
+.win:not([data-shell="rail"]) > .railbar, .win[data-shell="rail"] .top-only, .win:not([data-shell="rail"]) .rail-only { display: none !important; }
+.main { position: relative; min-width: 0; overflow-y: auto; scrollbar-gutter: stable; }
+.railbar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; border-right: 1px solid var(--hairline); }
+.railbar .grow { flex: 1; }
+.place { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 64px; height: 56px; flex: none;
+    border: 0; border-radius: var(--radius); background: none; color: var(--text-muted); font: 600 12px var(--font); cursor: pointer; text-align: center; line-height: 1.15; }
+.place .hk-icon { width: 22px; height: 22px; }
+.place:hover { background: var(--hover); color: var(--text); }
+.place[aria-current="page"] { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+.place[aria-current="page"] .hk-icon { color: var(--accent); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; margin: 6px 0 4px; background: linear-gradient(160deg, #5a4f8a, #201c33); flex: none; }
+/* The top bar, or beside the rail the top line (the search alone). */
+.topline { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 480px) minmax(0, 1fr); align-items: center;
+    gap: 16px; height: 60px; padding: 0 20px; box-sizing: border-box; border-bottom: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); }
+.topline.wide { grid-template-columns: minmax(0, 1fr) minmax(320px, 640px) minmax(0, 1fr); }
+.topline .start, .topline .end { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topline .end { justify-content: flex-end; gap: 4px; }
+.topline .center { grid-column: 2; position: relative; min-width: 0; }
+.name { font-weight: 700; font-size: 16px; padding: 4px 6px; white-space: nowrap; }
+/* Manhwara's switch between its places: a pill of halves, the one shown raised. */
+.pill2 { display: inline-flex; gap: 2px; height: 38px; padding: 3px; box-sizing: border-box; border-radius: 999px; background: var(--surface-low); border: 1px solid var(--hairline); flex: none; }
+.pill2 > button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px 0 11px; border: 0; border-radius: 999px; background: none;
+    color: var(--text-muted); font: var(--type-body) var(--font); cursor: pointer; white-space: nowrap; }
+.pill2 > button .hk-icon { width: 16px; height: 16px; }
+.pill2 > button:hover { color: var(--text); }
+.pill2 > button[aria-current="page"] { background: var(--surface-variant); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); text-shadow: 0 0 0.6px currentColor; }
+.ib { position: relative; }
+.count { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); font: 700 11px/18px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
+.place .count { top: 3px; right: 10px; }
+.keysign { position: absolute; right: 10px; top: 50%; translate: 0 -50%; height: 20px; padding: 0 6px; box-sizing: border-box; display: inline-flex; align-items: center;
+    font-size: 11px; color: var(--text-faint); border: 1px solid var(--hairline-strong); border-radius: 6px; pointer-events: none; }
+.hk-search:has(> input:not(:placeholder-shown)) > .keysign { display: none; }
+.hk-search.hk-pill > input { height: 40px; }
+
+/* Layers in a window: the search's suggestions, the bell's list. */
+.layer { position: absolute; z-index: 20; display: none; box-sizing: border-box; border: 1px solid var(--hairline-strong); background: var(--surface-high);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); padding: 6px; }
+.layer.open { display: block; }
+.suggest { top: calc(100% + 8px); left: 0; right: 0; border-radius: 18px; }
+.center:focus-within > .suggest { display: block; }
+.sect { display: flex; align-items: center; height: 30px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--text-faint); }
+.sect > .all { margin-left: auto; }
+.res { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 8px; border-radius: 12px; }
+.res:hover { background: var(--hover); }
+.res img { width: 36px; height: 50px; border-radius: 8px; flex: none; }
+.res b { font-weight: 600; display: block; } .res small { display: block; font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+.bell-list { width: 414px; border-radius: 12px; }
+.bell-list .head { display: flex; align-items: baseline; padding: 8px 10px 10px; }
+.bell-list .head b { font-weight: 600; } .bell-list .head span { margin-left: auto; font-size: 13px; color: var(--text-faint); }
+.notice { display: flex; align-items: center; gap: 12px; height: 72px; padding: 0 10px; border-radius: 12px; }
+.notice:hover { background: var(--hover); }
+.notice img { width: 40px; height: 56px; border-radius: 8px; flex: none; }
+.notice .t { min-width: 0; flex: 1; } .notice .t b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notice .t small, .notice .e small { font-size: 12px; color: var(--text-faint); }
+.notice .e { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; } .notice .e small { font-size: 11px; }
+.foot-all { display: flex; justify-content: center; align-items: center; gap: 4px; height: 40px; margin-top: 4px; border-top: 1px solid var(--hairline); font-size: 13px; font-weight: 600; }
+.bell-list .only { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 8px; border-top: 1px solid var(--hairline); font-size: 13px; color: var(--text-muted); }
+
+/* See all (item 6): (a) the kit's link everywhere; (b) Manhwara's three. */
+.all { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; text-decoration: none; cursor: pointer; flex: none; }
+.all .hk-icon { width: 14px; height: 14px; }
+.see-link .all { color: var(--accent); }
+.see-link .all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.see-link .sect .all { font-size: 12px; font-weight: 600; }
+.all.foot-all { display: flex; width: 100%; }
+.see-muted .shelf-head .all { height: 32px; padding: 0 8px 0 12px; border-radius: 8px; color: var(--text-muted); }
+.see-muted .sect .all { height: 24px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.see-muted :is(.shelf-head, .sect) .all:hover { background: var(--hairline-strong); color: var(--text); }
+.see-muted .foot-all { color: var(--accent); width: 100%; }
+.see-muted .foot-all:hover { background: var(--hairline); }
+
+/* ---------- Manhwara's Home ---------- */
+.home { padding: 24px 28px 80px; }
+.shelf + .shelf { margin-top: 40px; }
+.shelf-head { display: flex; align-items: center; gap: 12px; height: 40px; }
+.shelf-head .hk-heading { margin: 0; white-space: nowrap; }
+.shelf-head .all { margin-left: auto; }
+.menu-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 14px; border-radius: 999px; border: 1px solid var(--hairline-strong);
+    background: none; color: var(--text); font: var(--type-body) var(--font); }
+.menu-btn .hk-icon { width: 16px; height: 16px; color: var(--text-muted); }
+.one-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); grid-template-rows: auto; grid-auto-rows: 0; column-gap: 20px; row-gap: 0;
+    overflow: hidden; margin: 12px -12px 0; padding: 0 12px; }
+.one-row .hk-cover-title { font-size: 14px; }
+.one-row .sub { font-size: 12px; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gold { color: #e3b341; font-weight: 600; }
+.rank { position: absolute; left: 8px; bottom: 6px; font: 800 34px/1 var(--font); color: #fff; text-shadow: 0 2px 10px rgb(0 0 0 / 0.75); }
+.conts { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); grid-template-rows: auto; grid-auto-rows: 0; row-gap: 0; column-gap: 20px; overflow: hidden; margin-top: 12px; }
+.cont { position: relative; isolation: isolate; overflow: hidden; display: flex; gap: 16px; align-items: center; height: 133px; box-sizing: border-box; padding: 14px; border-radius: 18px; }
+.cont > img { width: 72px; height: 101px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); flex: none; }
+.cont .t { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cont .t b { font-size: 16px; font-weight: 650; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cont .t small { font-size: 12px; color: var(--text-muted); }
+.cont .hk-progress-button { width: 150px; }
+.latest { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 4px; }
+.lat { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.lat > img { width: 84px; height: 118px; border-radius: 9px; flex: none; }
+.lat .t { flex: 1; min-width: 0; }
+.lat .t > b { display: block; font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+.ch { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 8px; border-radius: 8px; }
+.ch:hover { background: var(--hairline-strong); }
+.ch b { font-weight: 600; } .ch small { font-size: 12px; color: var(--text-faint); } .ch.read b { color: var(--text-faint); font-weight: 400; }
+
+/* ---------- Vocara's Microphone page ---------- */
+.vpage { padding: 18px 28px 28px; display: flex; flex-direction: column; gap: 12px; max-width: 980px; }
+.vhead { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.vhead .right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.named { display: inline-flex; align-items: center; gap: 10px; color: var(--text-muted); }
+.box { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: 12px; padding: 18px 20px; }
+.box .label { font-size: 12px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chipx { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--surface-high); font-size: 13px; color: var(--text-muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #5fbf7f; } .dot.w { background: #dba24a; }
+.big { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.meter { position: relative; height: 10px; border-radius: 999px; background: var(--surface-high); overflow: hidden; margin: 10px 0 4px; }
+.meter > i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: inherit; background: linear-gradient(90deg, #5fbf7f 70%, #dba24a 90%); }
+.mrow { display: grid; grid-template-columns: 60px minmax(0, 1fr) 70px; align-items: center; gap: 14px; }
+.mrow .meter { margin: 0; } .mrow span:last-child { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.srow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 60px; align-items: center; gap: 16px; min-height: 48px; }
+.srow + .srow { border-top: 1px solid var(--hairline); }
+.srow > span:last-child { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.slider { position: relative; height: 4px; border-radius: 999px; background: var(--surface-variant); }
+.slider::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: inherit; background: var(--accent); }
+.slider::after { content: ''; position: absolute; left: var(--v); top: 50%; width: 16px; height: 16px; translate: -50% -50%; border-radius: 50%; background: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
+.mute { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 72px; padding: 10px 0; border: 0; border-radius: 16px; background: var(--surface-high);
+    color: var(--text); font: 600 12px var(--font); cursor: pointer; flex: none; }
+.mute .hk-icon { width: 20px; height: 20px; }
+.mute.off, .mutebtn.off { background: #c4524f; color: #fff; }
+.acts { display: flex; gap: 8px; }
+
+/* ---------- Novara's page ---------- */
+.loader { display: flex; gap: 8px; align-items: center; }
+.loader .hk-input { flex: 1; min-width: 0; height: 40px; }
+.npage { padding: 20px 28px 40px; }
+.novel { display: flex; gap: 20px; align-items: center; }
+.novel img { width: 96px; height: 134px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / .45); }
+.novel h2 { font-size: 26px; font-weight: 700; margin: 0 0 6px; }
+.novel p { margin: 2px 0; color: var(--text-muted); } .novel p.f { color: var(--text-faint); font-size: 13px; }
+.tabsx { display: flex; gap: 4px; margin: 22px 0 18px; border-bottom: 1px solid var(--hairline); }
+.tabsx button { height: 40px; padding: 0 14px; border: 0; background: none; color: var(--text-muted); font: var(--type-body) var(--font); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.tabsx button:hover { color: var(--text); }
+.tabsx button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
+.rail-gap { height: 22px; }
+.ncols { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; color: var(--text-muted); font-size: 13px; }
+.field .hk-input { flex: none; height: 40px; font: inherit; color: var(--text); }
+.ntable { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); overflow: hidden; }
+.nrow { display: grid; grid-template-columns: 30px 56px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-top: 1px solid var(--hairline); }
+.nrow.h { border-top: 0; height: 40px; color: var(--text-faint); font-size: 13px; }
+.nrow span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nrow .u { color: var(--text-faint); font-size: 13px; }
+.box-check { width: 18px; height: 18px; border-radius: 5px; background: var(--accent); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+  <symbol id="mixer" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+  <symbol id="switch-mode" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+  <symbol id="type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol>
+  <symbol id="eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1 class="page">Batch H5: the shell, project by project</h1>
+  <p class="lede">The owner (2026-11-18): <i>"maybe it's not the right call to force this decision for every project"</i>,
+    so the shell becomes <b>each project's pick</b>. Below, each project with a desktop form, on its <b>own main screen at
+    full size</b> with its own places, flipped between the narrow rail and the top bar by the switch above it; what decides
+    under each, with a recommendation. Manhwara's Home has all <b>8 shelves</b>, so item 6 (<i>See all</i>) is seen where it
+    counts: switch it too, and open the search (click the field) and the bell. Wider than the screen, a window scrolls sideways.</p>
+
+  <!-- ===================== Manhwara ===================== -->
+  <section class="project" id="manhwara">
+    <div class="phead"><h2>Manhwara</h2>
+      <label>Shell <span class="hk-segmented hk-own-widths" role="radiogroup" data-for="mw" data-set="shell">
+        <button role="radio" aria-checked="true" data-v="top">Top bar</button><button role="radio" aria-checked="false" data-v="rail">Rail</button></span></label>
+      <label>See all <span class="hk-segmented hk-own-widths" role="radiogroup" data-for="mw" data-set="see">
+        <button role="radio" aria-checked="true" data-v="link">(a) The kit's link</button><button role="radio" aria-checked="false" data-v="muted">(b) Manhwara's three</button></span></label>
+      <span class="measure" data-measure="mw"></span></div>
+    <div class="frame"><div class="win see-link" id="mw" data-shell="top" style="--w: 1400px; --h: 860px">
+      <nav class="railbar" aria-label="Places">
+        <button class="place" aria-current="page"><svg class="hk-icon"><use href="#house"/></svg>Home</button>
+        <button class="place"><svg class="hk-icon"><use href="#library"/></svg>Library</button>
+        <button class="place"><svg class="hk-icon"><use href="#download"/></svg>Downloads</button>
+        <div class="grow"></div>
+        <button class="place bell" data-bell><svg class="hk-icon"><use href="#bell"/></svg>New<span class="count">4</span></button>
+        <button class="place"><svg class="hk-icon"><use href="#settings"/></svg>Settings</button>
+        <span class="avatar"></span>
+      </nav>
+      <div class="main">
+        <header class="topline">
+          <div class="start top-only"><span class="name">Manhwara</span>
+            <span class="pill2"><button aria-current="page"><svg class="hk-icon"><use href="#house"/></svg>Home</button><button><svg class="hk-icon"><use href="#library"/></svg>Library</button></span></div>
+          <div class="center">
+            <div class="hk-search hk-pill"><svg class="hk-icon"><use href="#search"/></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura"><span class="keysign">Ctrl K</span></div>
+            <div class="layer suggest" tabindex="-1">
+              <div class="sect">Recent<button class="hk-button quiet small" style="margin-left:auto">Clear</button></div>
+              <div data-results="2"></div>
+              <div class="sect">Trending on Asura<a class="all" href="#">See all<svg class="hk-icon"><use href="#next"/></svg></a></div>
+              <div data-results="3"></div>
+            </div>
+          </div>
+          <div class="end top-only">
+            <button class="hk-icon-button ib" aria-label="New chapters" data-bell><svg class="hk-icon"><use href="#bell"/></svg><span class="count">4</span></button>
+            <button class="hk-icon-button" aria-label="Downloads"><svg class="hk-icon"><use href="#download"/></svg></button>
+            <button class="hk-icon-button" aria-label="Settings"><svg class="hk-icon"><use href="#settings"/></svg></button>
+          </div>
+        </header>
+        <div class="home" id="home"></div>
+      </div>
+      <div class="layer bell-list" id="bell-list" tabindex="-1">
+        <div class="head"><b>New chapters</b><span>4</span></div>
+        <div id="notices"></div>
+        <a class="foot-all all" href="#">See all<svg class="hk-icon"><use href="#next"/></svg></a>
+        <div class="only">Only series I'm caught up on<button class="hk-switch" role="switch" aria-checked="false" aria-label="Only series I'm caught up on"></button></div>
+      </div>
+    </div></div>
+    <dl class="decide">
+      <dt>Its places</dt><dd>Two: Home and the Library. Downloads and Settings are screens reached from an icon, the bell a list over the page.</dd>
+      <dt>Its first act</dt><dd>The search, on Asura, from every screen (Ctrl K). A top bar centres it; beside a rail it still needs
+        the top line, so the rail adds a <b>second band</b> holding the same five things.</dd>
+      <dt>The room</dt><dd>The rail costs 80 px across: the shelves' covers, measured above, are as many either way at 1400.</dd>
+      <dt>Its history</dt><dd>A rail down the left, with and without Downloads and Settings, was tried and rejected on 2026-11-03
+        (its manifest, <i>Rejected after trying</i>); the house rule came two days later.</dd>
+      <dt>Recommended</dt><dd><b>The top bar</b>, as Manhwara has it, with the kit's figures (its icon buttons at radius 12, items 2–5).</dd>
+      <dt>Item 6</dt><dd>The concept recommended (a), the link: it goes somewhere, a middle click opens a new tab. Here are its 8
+        accent words on Home; (b) keeps Home grey and gives the same act two looks. Still recommended: <b>(a)</b>, unless the 8 read as too loud.</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== Vocara ===================== -->
+  <section class="project" id="vocara">
+    <div class="phead"><h2>Vocara</h2>
+      <label>Shell <span class="hk-segmented hk-own-widths" role="radiogroup" data-for="vc" data-set="shell">
+        <button role="radio" aria-checked="true" data-v="rail">Rail</button><button role="radio" aria-checked="false" data-v="top">Top bar</button></span></label>
+      <label>Mute <span class="hk-segmented hk-own-widths" role="radiogroup" data-for="vc" data-set="mute">
+        <button role="radio" aria-checked="true" data-v="on">Mic on</button><button role="radio" aria-checked="false" data-v="off">Muted</button></span></label>
+      <span class="measure" data-measure="vc"></span></div>
+    <div class="frame"><div class="win" id="vc" data-shell="rail" style="--w: 1100px; --h: 720px">
+      <nav class="railbar" aria-label="Places">
+        <div class="grow"></div>
+        <button class="place" aria-current="page"><svg class="hk-icon"><use href="#mic"/></svg>Microphone</button>
+        <button class="place"><svg class="hk-icon"><use href="#mixer"/></svg>Mixer</button>
+        <button class="place"><svg class="hk-icon"><use href="#settings"/></svg>Settings</button>
+        <div class="grow"></div>
+        <button class="mute" data-mute><svg class="hk-icon"><use href="#mic"/></svg><span>Mic on</span></button>
+      </nav>
+      <div class="main">
+        <header class="topline top-only">
+          <div class="start"><span class="name">Vocara</span>
+            <span class="pill2"><button aria-current="page"><svg class="hk-icon"><use href="#mic"/></svg>Microphone</button><button><svg class="hk-icon"><use href="#mixer"/></svg>Mixer</button></span></div>
+          <div class="end" style="grid-column: 3">
+            <button class="hk-button mutebtn" data-mute><svg class="hk-icon"><use href="#mic"/></svg><span>Mic on</span></button>
+            <button class="hk-icon-button" aria-label="Settings"><svg class="hk-icon"><use href="#settings"/></svg></button>
+          </div>
+        </header>
+        <div class="vpage">
+          <div class="vhead"><h1 class="hk-title" style="margin:0">Microphone</h1>
+            <div class="right"><span class="named">Processing<button class="hk-switch" role="switch" aria-checked="true" aria-label="Processing"></button></span>
+              <button class="hk-button"><svg class="hk-icon"><use href="#switch-mode"/></svg>Simple</button></div></div>
+          <div class="grid2">
+            <div class="box"><div class="label">Signal</div>
+              <div>Shure MV7 <span style="color:var(--text-faint)">→</span> Vocara <span style="color:var(--text-faint)">→</span> CABLE Input</div>
+              <div class="chips"><span class="chipx"><span class="dot"></span>Calibrated 12 Nov</span><span class="chipx">Latency 66 ms · Default</span><span class="chipx"><span class="dot"></span>Heard by Discord, OBS Studio</span></div></div>
+            <div class="box"><div class="label">Loudness</div><div class="big">−16 LUFS</div>
+              <div class="meter" style="--v: 72%"><i></i></div><div style="font-size:12px;color:var(--text-faint)">Target −16 · held for the last 2 minutes</div></div>
+          </div>
+          <div class="box"><div class="label">Levels</div>
+            <div class="mrow"><span>In</span><div class="meter" style="--v: 58%"><i></i></div><span>−21 dB</span></div>
+            <div class="mrow" style="margin-top:10px"><span>Out</span><div class="meter" style="--v: 74%"><i></i></div><span>−14 dB</span></div></div>
+          <div class="box"><div class="label">Sound</div>
+            <div class="srow"><span>Noise suppression</span><div class="slider" style="--v: 70%"></div><span>Strong</span></div>
+            <div class="srow"><span>Voice level</span><div class="slider" style="--v: 50%"></div><span>0 dB</span></div>
+            <div class="srow"><span>Warmth</span><div class="slider" style="--v: 30%"></div><span>Low</span></div>
+            <div class="srow"><span>Echo removal</span><span></span><span><button class="hk-switch" role="switch" aria-checked="true" aria-label="Echo removal"></button></span></div></div>
+          <div class="acts"><button class="hk-button">Quick mic test</button><button class="hk-button">Calibrate again</button></div>
+        </div>
+      </div>
+    </div></div>
+    <dl class="decide">
+      <dt>Its places</dt><dd>Three of one weight: the Microphone, the Mixer, Settings.</dd>
+      <dt>What stays in sight</dt><dd><b>Mute</b>, a state that turns red and is pressed in a hurry. The rail gives it a block of its own at the
+        foot; in a top bar it is one button among the icons at the end.</dd>
+      <dt>Its first act</dt><dd>None to type: no search, no address. Beside a rail it needs no top line at all, so the rail is its only band.</dd>
+      <dt>The room</dt><dd>A desktop window (1100 × 720 here). The rail costs 80 across, where the page is a column of boxes that does not use
+        the width; the top bar costs 60 down, where the meters and the chain do. Measured above.</dd>
+      <dt>Its history</dt><dd>The rail, centred in the window's height, was agreed in its own looks (<i>Look 1 with a rail</i>), a wide sidebar and top tabs rejected.</dd>
+      <dt>Recommended</dt><dd><b>The rail</b>, as Vocara has it, on the kit's figures (80 wide, blocks 64 × 56; Vocara's 92 and 72 give way).</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== Novara ===================== -->
+  <section class="project" id="novara">
+    <div class="phead"><h2>Novara</h2>
+      <label>Shell <span class="hk-segmented hk-own-widths" role="radiogroup" data-for="nv" data-set="shell">
+        <button role="radio" aria-checked="true" data-v="top">Top bar</button><button role="radio" aria-checked="false" data-v="rail">Rail</button></span></label>
+      <span class="measure" data-measure="nv"></span></div>
+    <div class="frame"><div class="win" id="nv" data-shell="top" style="--w: 1400px; --h: 860px">
+      <nav class="railbar" aria-label="Sections">
+        <button class="place" aria-current="page"><svg class="hk-icon"><use href="#list"/></svg>Chapters</button>
+        <button class="place"><svg class="hk-icon"><use href="#type"/></svg>Titles</button>
+        <button class="place"><svg class="hk-icon"><use href="#eraser"/></svg>Cleaning</button>
+        <button class="place"><svg class="hk-icon"><use href="#layers"/></svg>Profiles</button>
+      </nav>
+      <div class="main">
+        <header class="topline wide">
+          <div class="start top-only"><span class="name">Novara</span></div>
+          <div class="center loader"><input class="hk-input" type="url" value="https://chikari.moe/novels/the-salt-road" aria-label="A novel's address"><button class="hk-button primary">Load</button></div>
+        </header>
+        <div class="npage">
+          <div class="novel"><img data-cover="The Salt Road" alt="">
+            <div><h2>The Salt Road</h2><p>by Mara Ellison</p><p class="f">312 chapters · 4 volumes · chikari.moe</p><p class="f">Adventure · Fantasy · Slow burn</p></div></div>
+          <nav class="tabsx top-only" role="tablist"><button role="tab" aria-selected="true">Chapters &amp; output</button><button role="tab" aria-selected="false">Title rules</button><button role="tab" aria-selected="false">Cleaning rules</button><button role="tab" aria-selected="false">Profiles</button></nav>
+          <div class="rail-gap rail-only"></div>
+          <div class="ncols">
+            <div class="box"><div class="label">What to build</div>
+              <label class="field">Format<span class="hk-segmented" role="radiogroup"><button role="radio" aria-checked="true">EPUB</button><button role="radio" aria-checked="false">One file a volume</button></span></label>
+              <label class="field">Output folder<input class="hk-input" value="Documents\Novels"></label>
+              <label class="field">Chapters<input class="hk-input" value="1–312"></label>
+              <button class="hk-button primary" style="width:100%">Build EPUB of 312 chapters</button></div>
+            <div class="ntable"><div class="nrow h"><span></span><span>#</span><span>Title</span><span>Volume</span><span>Address</span></div><div id="nrows"></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <dl class="decide">
+      <dt>Its places</dt><dd>One: the novel loaded. Its four tabs are views of that one novel (what to build, its title and cleaning
+        rules, the profiles that keep them), not places; in a rail they read as places, apart from the novel they act on.</dd>
+      <dt>Its first act</dt><dd>The address of a novel, pasted and loaded: a field, centred in a top bar as Manhwara's search is.</dd>
+      <dt>The room</dt><dd>A page in the desktop browser; the chapter table wants the width (its manifest shares its columns out by hand). Measured above.</dd>
+      <dt>Recommended</dt><dd><b>The top bar</b>: the name and the address field, no places. The tabs' own look (across, as now, or upright as
+        Settings') is its interface round's, as INTERFACE.md leaves tabs across to the project that shows them.</dd>
+    </dl>
+  </section>
+
+  <section class="project">
+    <div class="phead"><h2>Sonora, Prospera, Ventura</h2></div>
+    <p class="how">Android alone: three tabs at the foot of the screen, no desktop form, so no shell to pick here. The rail is their tabs'
+      twin, and a top bar holds their Save and Prospera's bell; nothing in them changes with this choice.</p>
+  </section>
+
+  <div class="proposal">
+    <h2>Proposed for INTERFACE.md, <i>On the desktop</i></h2>
+    <p>In place of <i>The shell: a narrow rail …</i>:</p>
+    <blockquote><b>The shell, each project's pick</b>, named in its manifest. <b>A narrow rail</b> — icon and label lit as one
+      block, the place shown with its icon in the accent — where the app has three to five places of one weight or a state that
+      must stay in sight; beside it a top line holds only a search, where the app has one. <b>A top bar</b> — the name leading
+      to the start, the places as one switch of two at most, a field centred (a search, an address), the rest as icon buttons at
+      its end — where the app has at most two places and a field is its first act. A wide sidebar and tabs across the top are
+      not used for the main places.</blockquote>
+    <p>Per project, recommended: <b>Manhwara the top bar, Vocara the rail, Novara the top bar.</b> With the owner's picks, the
+      kit builds both shells in step 4 (two recipes in place of one), and each project's session is told its own.</p>
+  </div>
+</div>
+
+<script>
+// Covers: a small picture made from the title, as the kit's fixture makes them.
+const coverOf = title => {
+    const n = [...title].reduce((sum, c) => sum + c.charCodeAt(0), 0), h = (n * 47) % 360, h2 = (h + 40) % 360;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 50"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">`
+        + `<stop offset="0" stop-color="hsl(${h} 45% 40%)"/><stop offset="1" stop-color="hsl(${h2} 50% 16%)"/></linearGradient></defs>`
+        + `<rect width="36" height="50" fill="url(#g)"/><circle cx="${8 + (n * 7) % 20}" cy="${12 + n % 6}" r="5" fill="hsl(${h} 70% 85%)" opacity=".85"/>`
+        + `<path d="M0 38 Q12 ${28 + n % 8} 22 36 T36 33 V50 H0Z" fill="hsl(${h2} 35% 9%)" opacity=".85"/></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+};
+const titles = ['Tower of Ash', 'Ashen Crown', 'Quiet Swords', 'Night Ledger', 'Harbour of Glass', 'The Second Life', 'Iron Hymn', 'Low Tide',
+    'The Lantern Keeper', 'Ashes in the Rain', 'A Door Left Open', 'Night Market', 'What the River Took', 'Seven Bells', 'The Cold Orchard',
+    'Paper Kingdoms', 'Salt and Thunder', 'The Last Archivist', 'Wolf at the Gate', 'Moonlit Forge', 'A Crown of Moths', 'Under Copper Skies',
+    'The Hollow Saint', 'Ninth Floor', 'Return of the Ember Knight', 'Starless Road', 'Glass Garden', 'The Weaver\'s Debt', 'Red Lantern Alley', 'Duskborn'];
+const genres = ['Action · Fantasy', 'Romance · Drama', 'Martial arts', 'Regression · Action', 'Mystery', 'Comedy · Slice of life'];
+const next = '<svg class="hk-icon"><use href="#next"/></svg>', down = '<svg class="hk-icon"><use href="#down"/></svg>';
+const seeAll = `<a class="all" href="#">See all${next}</a>`;
+const pick = (from, k) => Array.from({ length: k }, (_, i) => titles[(from + i * 7) % titles.length]);
+const cover = (t, i, kind) => `<div class="hk-cover-card"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(t)}" alt=""></span>${kind === 'rank' ? `<span class="rank">${i + 1}</span>` : ''}</div>
+    <span class="hk-cover-title">${t}</span><span class="sub">${kind === 'rank' ? `<span class="gold">★ ${(9.6 - i * 0.1).toFixed(1)}</span> · ${genres[i % 6]}`
+        : kind === 'added' ? `Added ${i + 1} day${i ? 's' : ''} ago` : kind === 'marks' ? `${48 - i * 3}K bookmarks` : genres[(i + 2) % 6]}</span></div>`;
+const shelf = (name, extra, from, kind) => `<section class="shelf"><div class="shelf-head"><h2 class="hk-heading">${name}</h2>${extra}${seeAll}</div>
+    <div class="one-row">${pick(from, 12).map((t, i) => cover(t, i, kind)).join('')}</div></section>`;
+const cont = (t, i) => `<div class="cont hk-card"><span class="hk-card-art" style="--hk-art: url('${coverOf(t)}')"></span><img src="${coverOf(t)}" alt="">
+    <div class="t"><b>${t}</b><small>Read ${['today', 'yesterday', '3 days ago', 'last week'][i]}</small>
+    <button class="hk-button small hk-progress-button hk-fill new" style="--value: ${[0.97, 0.6, 0.35, 0.8][i]}"><span>Chapter ${[142, 56, 23, 210][i]}</span>${i < 2 ? `<span class="hk-badge">+${3 - i}</span>` : ''}${next}</button></div></div>`;
+const lat = (t, i) => `<div class="lat"><img src="${coverOf(t)}" alt=""><div class="t"><b>${t}</b>${[0, 1, 2].map(k =>
+    `<div class="ch${k === 2 && i % 2 ? ' read' : ''}"><b>Chapter ${120 - i * 9 - k}</b><small>${[28, 3, 9][k] + i * 4} ${k ? 'h' : 'min'} ago</small></div>`).join('')}</div></div>`;
+document.getElementById('home').innerHTML = [
+    `<section class="shelf"><div class="shelf-head"><h2 class="hk-heading">Continue reading</h2>${seeAll}</div><div class="conts">${pick(3, 4).map(cont).join('')}</div></section>`,
+    shelf('Popular', '<span class="hk-segmented hk-own-widths" role="radiogroup"><button role="radio" aria-checked="true">Week</button><button role="radio" aria-checked="false">Month</button><button role="radio" aria-checked="false">All time</button></span>', 0, 'rank'),
+    shelf('Trending', '', 5, 'rank'),
+    shelf('Spotlight', `<button class="menu-btn">Action${down}</button>`, 11, ''),
+    shelf('Most bookmarked', '', 17, 'marks'),
+    shelf('Added recently', '', 2, 'added'),
+    shelf('Like your library', '', 9, ''),
+    `<section class="shelf"><div class="shelf-head"><h2 class="hk-heading">Latest on Asura</h2>${seeAll}</div><div class="latest">${pick(13, 6).map(lat).join('')}</div></section>`,
+].join('');
+const result = t => `<div class="res"><img src="${coverOf(t)}" alt=""><span><b>${t}</b><small><span class="gold">★ 9.1</span> · 12K bookmarks · 210 chapters</small></span></div>`;
+for (const el of document.querySelectorAll('[data-results]')) el.innerHTML = pick(+el.dataset.results * 4, +el.dataset.results).map(result).join('');
+document.getElementById('notices').innerHTML = pick(6, 4).map((t, i) => `<div class="notice"><img src="${coverOf(t)}" alt=""><span class="t"><b>${t}</b><small>Chapters ${21 + i * 30}–${23 + i * 30}</small></span>
+    <span class="e"><small>${[2, 5, 9, 26][i]} h ago</small><span class="hk-badge">+${[3, 1, 2, 1][i]}</span></span></div>`).join('');
+for (const img of document.querySelectorAll('img[data-cover]')) img.src = coverOf(img.dataset.cover);
+document.getElementById('nrows').innerHTML = Array.from({ length: 16 }, (_, i) => `<div class="nrow"><span class="box-check"></span><span>${i + 1}</span><span>${['The Well at Dawn', 'Salt Merchants', 'A Map of Thirst', 'The Caravan Turns', 'Dust Oath', 'Night Crossing'][i % 6]}</span>
+    <span>Volume ${1 + Math.floor(i / 6)}: The Dry Sea</span><span class="u">https://chikari.moe/novels/the-salt-road/${i + 1}</span></div>`).join('');
+
+// The switches above each window; places picked by a click (the look under test).
+const measure = id => {
+    const win = document.getElementById(id), main = win.querySelector('.main'), out = document.querySelector(`[data-measure="${id}"]`);
+    const page = main.clientWidth;
+    if (id === 'mw') {
+        const cols = getComputedStyle(win.querySelector('.one-row')).gridTemplateColumns.split(' ').length;
+        out.textContent = `the page ${page} px wide · ${cols} covers a shelf`;
+    } else if (id === 'vc') {
+        const top = win.querySelector('.topline'), bar = top && getComputedStyle(top).display !== 'none' ? top.offsetHeight : 0;
+        out.textContent = `the page ${page} × ${main.clientHeight - bar} px under the shell`;
+    } else out.textContent = `the page ${page} px wide · the table ${win.querySelector('.ntable').clientWidth} px`;
+};
+for (const group of document.querySelectorAll('[data-for]')) group.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of group.children) x.setAttribute('aria-checked', String(x === b));
+    const win = document.getElementById(group.dataset.for), v = b.dataset.v;
+    if (group.dataset.set === 'shell') win.dataset.shell = v;
+    if (group.dataset.set === 'see') win.classList.toggle('see-link', v === 'link'), win.classList.toggle('see-muted', v === 'muted');
+    if (group.dataset.set === 'mute') for (const m of win.querySelectorAll('[data-mute]')) m.classList.toggle('off', v === 'off'), m.querySelector('span').textContent = v === 'off' ? 'Muted' : 'Mic on';
+    closeBell(); measure(group.dataset.for);
+});
+for (const list of document.querySelectorAll('.railbar, .pill2, .tabsx')) list.addEventListener('click', e => {
+    const p = e.target.closest('.place:not([data-bell]), .pill2 > button, .tabsx > button'); if (!p) return;
+    for (const q of list.querySelectorAll('.place:not([data-bell]), .pill2 > button')) q === p ? q.setAttribute('aria-current', 'page') : q.removeAttribute('aria-current');
+    for (const q of list.querySelectorAll('.tabsx > button')) q.setAttribute('aria-selected', String(q === p));
+});
+for (const s of document.querySelectorAll('.hk-segmented:not([data-for])')) s.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (b) for (const x of s.children) x.setAttribute('aria-checked', String(x === b)); });
+for (const sw of document.querySelectorAll('.hk-switch')) sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+for (const a of document.querySelectorAll('a[href="#"]')) a.addEventListener('click', e => e.preventDefault());
+
+// The bell's list: under the bell, its end at the bell's (the top bar); beside the rail, its foot at the bell's foot.
+const mw = document.getElementById('mw'), bellList = document.getElementById('bell-list');
+function closeBell() { bellList.classList.remove('open'); }
+for (const bell of mw.querySelectorAll('[data-bell]')) bell.addEventListener('click', e => {
+    e.stopPropagation();
+    if (bellList.classList.toggle('open')) {
+        const r = bell.getBoundingClientRect(), w = mw.getBoundingClientRect();
+        Object.assign(bellList.style, mw.dataset.shell === 'rail'
+            ? { left: `${r.right - w.left + 8}px`, right: 'auto', top: 'auto', bottom: `${w.bottom - r.bottom}px` }
+            : { right: `${w.right - r.right}px`, left: 'auto', top: `${r.bottom - w.top + 6}px`, bottom: 'auto' });
+    }
+});
+document.addEventListener('click', e => { if (!bellList.contains(e.target)) closeBell(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBell(); document.activeElement?.blur(); } });
+addEventListener('load', () => ['mw', 'vc', 'nv'].forEach(measure));
+</script>

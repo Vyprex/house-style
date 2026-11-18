@@ -52,14 +52,13 @@ their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once*
 H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
 **Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 done, in `reviews/h5-2026-11-18/`
-(`concept.md`, its proposal of 18 items at the end; `taste.html`, its 4 matters of taste). The
-owner: item 2 agreed (grey focus); 15 still to pick (Settings' upright tabs); 1 and 6 want *"a
-comparison first"*, and on 1 *"maybe it's not the right call to force this decision for every
-project"*: the shell becomes an option each project picks (a change to INTERFACE.md, *On the
-desktop*). **Exact next step:** read each project's main places (manifests, prototypes), then a
-comparison page, full size on each one's own places: its screen in the rail and in the top bar,
-what decides; and item 6 on a full-width Home of 8 shelves. Recommend per project, the owner
-picks, then step 4. Guard: 0 commits to parts, 1 to tools.
+(`concept.md`, its 18 items at the end; `taste.html`). The owner: item 2 agreed (grey focus); 15
+to pick; on 1, *"maybe it's not the right call to force this decision for every project"*: the
+shell becomes each project's pick. `shell.html` draws it on each one's own screen, full size,
+with what decides and a rule for *On the desktop*: recommended Manhwara the top bar, Vocara the
+rail, Novara the top bar; See all (a), seen on Home's 8 shelves. **Exact next step:** the owner
+picks there (each shell, items 6 and 15); then INTERFACE.md and concept.md's items 1 and 6 are
+rewritten to the picks, and step 4. Guard: 0 commits to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
