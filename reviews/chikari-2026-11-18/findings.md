@@ -211,9 +211,11 @@ opacity, transform; it is called *the plain fade* below.
   goes **with no motion** (nothing animated; it is there at once). Greyed buttons say nothing of
   why. *Remove* was not pressed: whether it asks first is unseen (it would remove from the owner's
   account).
-- *Against the kit:* compare with the kit's list selection (`INTERFACE.md`): the count *n / of
-  all*, the action counts on the buttons and the two-step status (pick, then *Apply*) are what to
-  weigh; the absent range, Esc and motion are worse than a kit that has them.
+- *Against the kit* (`INTERFACE.md`, *the selection bar*): the kit already has what chikari
+  lacks (a tick box faint until hovered, Shift for a run, a drag over boxes, Ctrl+A, Esc, the
+  ask inside the bar). It puts the count once at the bar's start; chikari repeats it on every
+  action and says *of all* (*3 / 54*). To weigh: *n / of all*, and the two-step status (pick,
+  then *Apply*) beside a menu that acts at once.
 - Poster hover: the ⓘ *Series details* button fades in at the top right beside the bookmark
   (opacity 0 → 1, the plain fade) and the title turns the accent; the cover neither lifts nor
   scales.
@@ -280,8 +282,105 @@ sort's name (*Top Rated · chikari.moe*).
   pinning in the kit's search field rules if it lacks them; the panel with no Esc and no focus is
   worse than the kit's popover.
 
+**4. Menus and dialogs, how each opens.** chikari has **four kinds of popup, made four ways**:
+- *Bits UI menus* (K9's motion): the avatar menu (224 wide, aligned to its button's end, 23
+  rows: *@vyprex*, Overview … Settings … *Log out*), Notifications (384 wide: *Mark read*, *No
+  unread notifications*, *View all notifications*), ☰ (224 wide, aligned to its start: Home,
+  Trending, Popular … *Advanced search*, *Random*, *Request a series*, and at its foot a
+  segment *Safe · 18+* of two plain buttons), the series page's status picker (opened upward,
+  the current one ✓; no *remove* in it) and ⋯ *More actions* (*Mark as read, Clear history,
+  Share*). Open, the menu holds focus; Esc closes and returns it to the button.
+- **Popovers that unfold** (the series page's *other names*, `aria-haspopup=dialog`): 576 wide,
+  it opens on the side with room (here upward) **by a clip from that side**, `clip-path:
+  inset(100% … ) → inset(-2rem)`, 160 ms `cubic-bezier(0.22, 1, 0.36, 1)`, and its rows each
+  rise 4 px and fade in, 140 ms ease-out, **staggered 12 ms a row up to 60 ms**; it folds in 90
+  ms. Esc closes it. None of it under reduced motion. The best-made motion on the site.
+- **Hand-made lists** (*All scans ⌄* on the chapters, `role=listbox`): Svelte's `slide`, 140
+  ms, height 0 → full with opacity; it opens downward even past the window's foot (no flip) and
+  focus stays outside it.
+- **Hand-made modals** (*Add to list*: 448 wide, centred on a 60 % black scrim that is itself a
+  *Close* button): no role, no motion, focus not moved in, **Esc does not close it**, a click on
+  the scrim does and focus falls to the page. Worse in every way than the others.
+- **Sheets** (Settings, *Arrange sections*, AniList; `role=dialog` with an `aria-label`, no
+  `aria-modal`): centred, 460–600 wide, up to 88 vh; **they rise from below the window**:
+  `translateY(the window's height) → 0` in **360 ms cubic ease-out**, the scrim fading in over
+  200 ms linear; out, 300 ms down and the scrim 200 ms. Focus is *not* moved into them (it stays
+  on the page) and falls to the page on closing. A sheet over a sheet: Esc closes the top one
+  (K4).
+- The Ctrl K popup (K1) has **no motion** and no `role=dialog`; it locks the page's scroll and
+  hides the rest (`aria-hidden`); Esc closes it and focus falls to the page.
+- **A11. Preview before push** (pressed, nothing pushed): *Preview push* turns to *Comparing…*
+  (greyed) with a spinner, then the sheet grows in place to: *1 new on AniList · 1 chapter
+  progress · 50 already match.*, a switch *Replace statuses and ratings that are different on
+  AniList* with one line saying what *off* does in figures (*AniList keeps its value for 3
+  statuses or ratings you didn't change here, most likely edits you made there*), **Push 2
+  titles** (the count in the words), *Refresh*, then per title what changes (*Lord of Mysteries
+  NEW Planning*, *Solo Leveling Ch. 200 → 201*) and a fold **3 titles kept as they are on
+  AniList** that, opened, gives each one's reason (*AniList has rating 8, you have 9*). The fold
+  has no motion and no `aria-expanded`. This and A9 are one pattern: a dry run listing each
+  change as old → new, the ones left alone with why, the button counting what it will do.
+- *Against the kit* (its motion is one setting, *Off / Fast / Normal / Slow*, and a kind per
+  switch): the figures here (160 / 110 ms menus, 360 / 300 ms sheets) can be set beside the
+  kit's own; what to weigh is **K10, the unfolding popover** (clip from its side, rows staggered 12 ms, capped)
+  and the sheet's rise for a phone form. Focus not moved into a sheet, and a modal Esc does not
+  close, are faults the kit's checks would refuse. *Against Manhwara:* the dry run (A9, A11).
+
+**5. Toggles and controls in motion.**
+- **Switches** (Settings): a 44 × 24 track, an 18 px knob that slides 20 px in **150 ms
+  `ease`**; the track's colour changes at once (no transition on it). `role=switch`,
+  `aria-checked`, labelled.
+- **Boxes** (selection, filters, K2): the border's colour fades (the plain fade); the tick and
+  the × appear at once.
+- **Segments, two kinds**: Ctrl K's *Series · Users* has a **thumb that slides** under the chosen
+  word (`transform` and `width`, **220 ms `cubic-bezier(0.2, 0.8, 0.2, 1)`**), no tab roles; the
+  series page's *Overview · All · Read · Unread* and the reader's *Clamp · Natural*, *Eager ·
+  Lazy* only fade their shade (the reader's carry `aria-pressed`, the others nothing). Not in the
+  address.
+- **Sliders** (the reader's panel): native `input type=range`, value at the heading's end (K6).
+- **Folds**: *Statistics ⌄*, the reader's *Graphics ›*, Preview push's *3 titles kept*, *Show
+  420 more* in Tags: **all open at once, no motion**; only a chevron turns (150 ms). The
+  search inside Tags filters live, keeping the group headings and dropping empty groups.
+- **The reader's panel** (K6) is a drawer: it **slides in 560 px from the right while fading in,
+  200 ms cubic ease-out**; focus stays on the page.
+
+**6. Navigation.**
+- Page to page (SvelteKit, links): **no transition**; the content area turns at once into a
+  centred 32 px spinner (`min-h-[60vh]`), then the new page appears whole, in about 1.2 s here.
+  No skeletons anywhere. The tab's title names the page (*Chapter 146 · The Infinite Mage*).
+- **Scroll**: a new page starts at the top; **Back does not bring the scroll back** (Bookmarks
+  left at 600 came back at 0). Search's typing replaces the history entry (3).
+- **Keys**: Ctrl K (K1) is the only one found; `/` and `?` do nothing; no skip link (Tab goes
+  logo, ☰, search, the header's icons, the side menu).
+- **Focus ring**: the browser's own outline (`auto`) in the accent at 50 %: plain on the side
+  menu's rows, barely seen on the round icon buttons of the header. The kit's *the focus is
+  always visible once a key moves it* is not met there.
+- *Back to top* (in the foot) scrolls smoothly, about 600 ms.
+
+**7. Reordering.** *Arrange sections*: ↑ ↓ and the eye per row (`aria-pressed`), applied and
+saved at once (no *Save*). A row **jumps** to its new place with no motion, **focus is lost**
+(to the page) after a move and nothing is announced: worse than the kit's *Order* (a handle
+dragged with the others making way, ↑ ↓ keys, a menu, each move said aloud). Nothing on the site is dragged (`draggable` nowhere). Tried: the first
+row down and back up; the order is as it was.
+
+**8. Hover, press and loading.**
+- Hover is quiet and one-voiced: **a card's title turns the accent**, its icon buttons fade in
+  (*Series details*, the bookmark), a list's cover dims to 90 %, a shelf's ›  moves 2 px right,
+  rows and buttons take a lighter ground; **nothing scales, lifts or casts a shadow**. No press
+  state (`active:`) anywhere.
+- Loading: the page's spinner (6); *Comparing…* with a spinner in its button (A11); *Add to
+  list* a spinner in place of its lists; the search results swap when they come (3).
+- *Against the kit:* the kit's hover may be compared with *the title turns the accent*. For
+  loading the kit has placeholders shaped like what comes (or the last rows kept faint), so
+  nothing moves; chikari's page-wide spinner is not taken.
+
+The reader at chapter 146 of The Infinite Mage (the owner's place in it) was opened for the
+panel: its *last read* time is now this session's.
+
 ## Still to look at (the next session)
 
+0. ~~The second pass, in depth~~: seen, items 1–8 above (2026-11-18, logged in). Left
+   unpressed: *Remove (n)* in the selection bar, *Push*, *Sync*; the eye in *Arrange sections*
+   was not tried.
 1. ~~Import~~: seen, A9 (2026-11-18). Pressing *Sync 14 bookmarks* waits for the owner.
 2. ~~Downloads~~: seen, A10 (2026-11-18).
 3. ~~The reader~~: seen logged out, K6, K7, S9 (2026-11-18). *Click behavior* was cycled once
