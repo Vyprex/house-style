@@ -30,10 +30,9 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); 31 `house-faults-*` in temp.
-The 191 `house-chrome-*` profiles (5.4 GB) deleted on the owner's word (2026-11-14); 11 back by
-2026-11-15, as their cause is not fixed: `checks/browser.mjs` close() gives up on a profile
-Chrome still holds after 300 ms, and a suite ended early never calls it.
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 35 `house-faults-*` and
+23 `house-chrome-*` (2026-11-18; 191 deleted 2026-11-14, on the owner's word), back as their cause
+is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -59,9 +58,11 @@ too long"*) starts detached when the owner says the device is free; Manhwara tak
 **Batch H4** (`reviews/h4-2026-11-15/`, agreed): all 16 items and *Recipes* done (to fda5fc5);
 Manhwara takes H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the
 stop's value, `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes
-`keyOf`'s keys (exported). **Whole run** (H3's in it): Claude Code stopped it (memory) at 97, 2
-WRONG (*hides too soon* did not run, *unbuilt among the rest* missed); the 598 left, those 2 too,
-run outside it via WMI, 1 at once (2026-11-15). **Next:** its result, the tag, *Changes*.
+`keyOf`'s keys (exported). **The whole run** (H3's in it; 97, then 598 outside Claude Code by
+WMI, 1 at once): 692 of 695 right, 3 WRONG, each in both runs where it ran. **Exact next step:**
+fix them (each seen caught), then the tag, *Changes*. *Unbuilt among the rest* missed: `#list`
+has no unbuilt option now; check `#setting` (*group-reset*), rows from `isBuilt`. *Sub-row words
+wrap* missed at 450 without the rule: do columns hide first? *Hides too soon* throws first.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
