@@ -55,8 +55,9 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `reviews/h5-2026-11-18/` rewritten to the answers (e9b212f; `taste.html`, `shell.html` beside).
 **Step 4, item by item as H4**, each item's INTERFACE.md rule in the commit with its code (KIT.md),
 not ahead of it. **Item 1 built** (872c9ad): the two shells, `kit.html#shell`, the icon
-`library`; not yet seen by the owner. **Exact next step:** start `node kit/web/tools/serve.mjs`
-(5178) for the owner to look at `kit.html#shell` in both kinds; then item 2 and on, in order.
+`library`; the owner's look mended (e277265: the field gives way, `.hk-middle`; off the middle
+by up to 79 on the stage, exact centring by a script the alternative). **Exact next step:** ask
+the owner whether item 1 now stands (`serve.mjs` on 5178); then item 2 and on, in order.
 See all's exception to rule 9 goes in with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
