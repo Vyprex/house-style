@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-18 — A check of what is done step by step until enough asks that it stopped there.**
+  The top bar takes its ways to give way one at a time until it fits. Its check at 600 asked that
+  the bar fits and that the ways taken come first in the order. A fault that took every way at
+  every width passed that check, since every way taken also fits. The gate missed it, and it cost
+  a mended check, a rerun and one more fault run. The check now also asks that the ways were
+  needed: with the order cut before the last one, the bar does not fit. Testing that, a resize of
+  1 px there and back fell between two frames, so the bar's ResizeObserver never saw it. The test
+  calls `fitTopBar` itself instead, as an app does. So a result reached in steps is checked for
+  the step before it not being enough, and a state is set through the call an app makes, not
+  through a change the page might never see.
+
 - **2026-11-18 — What follows a commit is chained to it on the heredoc's own line.** H4's tag
   was written on the line after a `git commit -F - <<'EOF' … EOF`, so it stood alone: the
   pre-commit hook refused the commit (§ Now over its 80 lines), and the tag was made and pushed
