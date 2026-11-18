@@ -154,6 +154,40 @@ Inter, ground `rgb(21 24 29)`.
   per row costs nothing more. *Against Manhwara:* its downloads are its own; nothing new beyond
   the picker. Pressing *Download* was not tried: it writes to the owner's Chrome storage.
 
+## The second pass, in depth (the owner's ask, 2026-11-18)
+
+The first pass noted what each screen holds, not how it behaves. The owner asked for depth: how
+things are selected, opened, animated, filtered, sorted, navigated and reordered. **Logged in**
+(the owner logs in first); social and public-visitor parts stay out. For each, write what it
+does *and* how: the element and its ARIA, the keys, and every motion **read by script**
+(`getComputedStyle` transition/animation, `el.getAnimations()` with their keyframes, duration,
+easing, delay, what moves: opacity, transform, height), opened and closed, since screenshots
+time out there. Each finding as K/S/A with *Against the kit* / *Against Manhwara*.
+
+1. **Bookmarks, selecting**: how an entry is selected (a box, a click, Shift for a range,
+   Ctrl+A, a long press), what the selection bar or menu holds, how it appears and leaves
+   (motion), how many it says, what each action asks before acting, how Esc and an outside
+   click end it; List and Posters both.
+2. **Bookmarks' filters and sorts, all of them**: every menu (Status, Type, Publication,
+   Genres, *Hide caught up*, adult), each option, the sort menu's every option and its
+   direction, whether the choice lives in the address, what the count and *Clear* do.
+3. **Search's filters and sorts** (the advanced search): the same, and *More filters*.
+4. **Every menu and dialog, how it opens**: the avatar menu, ⋯ on a row, the status picker,
+   *Add to list*, Settings' dialogs, the AniList dialog and its *Preview push* (press it: a
+   preview only; *Push* and *Sync* are not pressed). For each: what opens it (click, hover,
+   key), where it is placed and flipped near an edge, its motion in and out, focus on open and
+   return on close, arrow keys and type-ahead inside.
+5. **Toggles and controls in motion**: switches, segments, checkboxes, the three-state facet
+   (K2), sliders, folds (*Graphics ›*, *Show N more*, *Statistics ⌄*): each one's motion.
+6. **Navigation**: page to page (any transition, the scroll kept or reset on Back), the main
+   menu (☰), tabs, the keys over the whole site (any `?` help), focus rings.
+7. **Reordering**: *Arrange sections* (↑ ↓, the eye: motion as a row moves), and any drag
+   anywhere (lists, shelves).
+8. **Hover and press states**: cards, rows, buttons, covers (lift, shade, scale), and loading
+   states (skeletons, spinners, how content arrives).
+
+Then item 5 below weighs the whole.
+
 ## Still to look at (the next session)
 
 1. ~~Import~~: seen, A9 (2026-11-18). Pressing *Sync 14 bookmarks* waits for the owner.
