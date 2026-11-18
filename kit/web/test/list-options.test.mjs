@@ -18,7 +18,7 @@ for (const query of ['', 'one-line=on&filters=pills']) {
 // after Status (2026-11-15); its name where its times start, the sort's sign after it.
 await onStage('');
 const updatedAt = JSON.parse(await p.js(`JSON.stringify((() => { const l = document.getElementById('list'), s = l.querySelector('.hk-list-head hk-sort[value="updated"]'), b = s.querySelector('button');
-    const words = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0].left; };
+    const words = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getClientRects()[0]?.left ?? null; };
     return { sorted: s.getAttribute('aria-sort'), name: b.querySelector('span').getBoundingClientRect().left, signAfter: b.querySelector('svg').getBoundingClientRect().left >= b.querySelector('span').getBoundingClientRect().right,
         times: [...l.querySelectorAll('.hk-row')].slice(0, 4).map(r => words(r.lastElementChild)) }; })())`));
 ok(updatedAt.sorted === 'descending' && updatedAt.signAfter && updatedAt.times.every(t => Math.abs(t - updatedAt.name) < 0.5), `columns: Updated's name where its times start, the sort's sign after it (${JSON.stringify(updatedAt)})`);
@@ -606,12 +606,14 @@ const answered = JSON.parse(await p.js(busy));
 ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Number(answered[1]) < 24,
     `second pass: the rows faint while the typed words run, then refined (${JSON.stringify({ running, answered })})`);
 
-// Folded in: at 1100 (a stage of 450) a sub-row's words stay on one line. Downloads' options, the
-// bar and the gap of 24 taking the room: with the list's defaults nothing wraps even unfixed.
-await onStage('bar=progress&gap=24&sub-rows=on&picks=off', 450);
+// Folded in: in a narrow stage a sub-row's words stay on one line, cut. Downloads' options, the bar
+// and the gap of 24 taking the room: with the list's defaults nothing wraps even unfixed. The stage
+// was 450 (a 1100 window) until, after H2, "Not read" had room there; at 400 it has 12 px. A word is seen
+// cut, or the check would pass with nothing narrow to keep on one line.
+await onStage('bar=progress&gap=24&sub-rows=on&picks=off', 400);
 await p.click('#stage .hk-row-toggle'); await settled();
-const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight)])))`));
-ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)), `sub-rows: each word on one line in a stage of 450 (${JSON.stringify(subLines)})`);
+const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight), c.scrollWidth > c.clientWidth])))`));
+ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)) && subLines.some(([, , , cut]) => cut), `sub-rows: each word on one line in a stage of 400, one cut (${JSON.stringify(subLines)})`);
 
 // Batch (4), point 1. The faint row: off (its switch) or unavailable (aria-disabled on it).
 await onStage('switch=on&unavailable=on&secondary=on&picture=cover&opens=on');

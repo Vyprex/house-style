@@ -446,16 +446,22 @@ ok(as1100 === `#list?w=${real} | ${real} | ${real} px wide · as in a 1100 windo
 
 // 12. The options made clearer (the owner, 2026-11-10). Each says what it does in a line under its
 // control, the markup in that line's tooltip, no code on the side; grouped as the list reads, top
-// to bottom, the ones not built yet last under a heading of their own.
-await opened('#list');
-const told = JSON.parse(await p.js(`JSON.stringify((() => { const side = document.getElementById('kc-side'), rows = [...side.querySelectorAll('[data-option]')];
+// to bottom, the ones not built yet last under a heading of their own. The list has none unbuilt
+// now, so the last is seen on the setting, whose unbuilt rows are those isBuilt says.
+const sideOf = `JSON.stringify((() => { const side = document.getElementById('kc-side'), rows = [...side.querySelectorAll('[data-option]')];
     const under = r => { let e = r; while ((e = e.previousElementSibling) && e.localName !== 'h3'); return e?.textContent; };
     return { rows: rows.length, silent: rows.filter(r => !r.querySelector('.kc-says')?.textContent.trim()).map(r => r.dataset.option),
         tip: side.querySelector('[data-option="count"] .kc-says')?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
-        heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`));
+        heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), order: rows.map(r => r.dataset.option).join(' '),
+        later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`;
+await opened('#setting');
+const setting = JSON.parse(await p.js(sideOf));
+await opened('#list');
+const told = JSON.parse(await p.js(sideOf)), unbuilt = partOf('setting').options.filter(o => !isBuilt(o)).map(o => o.id).join(' ');
 ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
-    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading' && told.later === '',
-    `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)})`);
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading' && told.later === ''
+    && unbuilt !== '' && setting.later === unbuilt && setting.order.endsWith(` ${unbuilt}`) && setting.heads.endsWith(' | Not built yet') && setting.silent.length === 0,
+    `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)} ; setting ${JSON.stringify(setting)}, unbuilt "${unbuilt}")`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its
 // tooltip and a button setting it; the focus comes back to the option.
