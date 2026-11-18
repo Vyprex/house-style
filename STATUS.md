@@ -55,11 +55,11 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `reviews/h5-2026-11-18/` rewritten to the answers (e9b212f; `taste.html`, `shell.html` beside).
 **Step 4, item by item as H4**, each item's INTERFACE.md rule in the commit with its code (KIT.md),
 not ahead of it. **Item 1 built** (872c9ad): the two shells, `kit.html#shell`, the icon
-`library`; mended (e277265). **Second look, agreed, written, uncommitted, never run:** rail places
-centred in the height; the bar giving way in the app's order (`topbar.js`; kit.css, layers.js,
-options.js `gives`, recipe, stage.html). **Next:** configurator suite; shell checks (`gives` at
-600, each way, a short height); faults; INTERFACE.md; concept.md; gate; commit; *Open as a window*
-(app.js); item 2. See all's rule 9 exception with item 6. Guard: 1 commit to parts, 1 to tools.
+`library`; mended (e277265). **Second look built, uncommitted**, with checks, faults, INTERFACE.md,
+concept.md; all suites passed. The gate was stopped half-way for low memory: 3 missed, mended
+(and a `cut` check), unrun. **Next**, with 2.5 GB free: configurator suite, the gate; commit;
+*Open as a window* (app.js); item 2. See all's rule 9 exception with item 6. Guard: 1 commit to
+parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
