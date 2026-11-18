@@ -193,7 +193,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | delete | `trash-2` | switch mode (a cycle button) | `arrow-left-right` |
   | edit | `pencil` | download | `download` |
   | settings | `settings` | home | `house` |
-  | move to the front, do next | `chevron-up` | | |
+  | move to the front, do next | `chevron-up` | the library, what one keeps | `library` |
   | what needs you | `bell` | information | `info` |
   | search | `search` | locked | `lock` |
   | filter | `sliders-horizontal` | theme | `palette` |
@@ -428,7 +428,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Each
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
-- **The rail:** an app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
+- **The shell:** a top bar or a narrow rail (*On the desktop*), built (H5); a top bar's field
+  an address, wider than a search. The rail: an app-wide state at its foot (*Mic on · Muted*);
+  away on a page of steps.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
@@ -509,8 +511,16 @@ screen, the page of figures, Settings.
 
 ## On the desktop
 
-- **The shell:** a narrow rail, icon and label lit as one block; a wide sidebar and top tabs
-  are not used for the main sections. The window keeps its size and place between starts.
+- **The shell, each project's pick**, named in its manifest (H5). **A narrow rail** — 80 wide,
+  each place icon and label lit as one block, the place shown with its icon in the accent — where
+  the app has three to five places of one weight or a state that must stay in sight; beside it a
+  top line holds only a search, where the app has one. **A top bar** — the name in ink leading to
+  the start, the places as one switch of two at most, a field centred (a search, an address), the
+  rest as icon buttons at its end — where the app has at most two places and a field is its first
+  act. Each app's places were compared in both (`reviews/h5-2026-11-18/shell.html`): a rail
+  keeps a state in sight and holds more places, a top bar centres a field and costs no width. A
+  wide sidebar and tabs across the top are not used for the main places. The window keeps its
+  size and place between starts.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a

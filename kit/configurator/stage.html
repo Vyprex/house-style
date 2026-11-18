@@ -15,6 +15,8 @@
     #stage { padding: var(--space-4); }
     #demo { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4) 0; }
     #demo:empty { display: none; }
+    /* The shell's stage is the window: no padding round it. */
+    #stage:has(> .hk-shell) { padding: 0; }
     #said { min-height: 1.45em; margin: 0; padding: 0 var(--space-4) var(--space-4); }
 
     /* The app's own, beside the kit's: what a project writes for its content. */
@@ -27,6 +29,14 @@
     .app-progress { margin-top: var(--space-4); }
     .app-cell { display: flex; width: 150px; }
     .app-place > .hk-heading { margin: 0 0 var(--space-3); }
+    .app-page { padding: var(--space-5) 28px 80px; }
+    .app-page > .hk-title { margin: 0 0 var(--space-5); }
+    .app-page section + section { margin-top: 40px; }
+    .app-page .hk-heading { margin: 0 0 var(--space-3); }
+    .app-covers { display: flex; gap: 20px; overflow: hidden; }
+    .app-covers > img { width: 120px; height: 168px; flex: none; border-radius: var(--radius); }
+    .app-address { display: flex; gap: var(--space-2); }
+    .app-address > .hk-input { flex: 1; min-width: 0; }
     .app-bar {
         position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 56px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
         padding: 0 var(--space-4); border-bottom: 1px solid var(--hairline); background: var(--surface-low); color: var(--text-muted);

@@ -19,7 +19,7 @@ export const names = {
     done: 'check', back: 'arrow-left', waiting: 'clock', close: 'x', syncing: 'refresh-cw',
     add: 'plus', fault: 'triangle-alert', reset: 'rotate-ccw', delete: 'trash-2',
     'switch-mode': 'arrow-left-right', edit: 'pencil', download: 'download', settings: 'settings',
-    home: 'house', 'needs-you': 'bell', info: 'info', search: 'search', locked: 'lock',
+    home: 'house', library: 'library', 'needs-you': 'bell', info: 'info', search: 'search', locked: 'lock',
     filter: 'sliders-horizontal', theme: 'palette', more: 'ellipsis-vertical', 'leaves-app': 'external-link',
     // A list's view switch: as rows, as wide cards with a picture, as a grid of covers.
     'view-rows': 'list', 'view-cards': 'image', 'view-covers': 'layout-grid',

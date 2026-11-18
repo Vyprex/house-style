@@ -35,7 +35,7 @@ async function stage(part, picked, { width = 1400, act } = {}) {
 }
 
 // 1. Every built value of every option, one at a time, against the same state at the default.
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'shell']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -306,6 +306,70 @@ await inStage(`d.querySelector('#app-keys [data-close]').click()`); await settle
 const closedDialog = await dialogAt();
 ok(!closedDialog.open && closedDialog.said === 'The dialog said leave: cancel', `dialog stage: its × closes it, said (${JSON.stringify(closedDialog)})`);
 
+// 7f. The shell, its stage the window (H5). The top bar: 60 high at the top and staying there, its
+// field 480 at the window's middle (640 for an address), the name 16 px 700 in ink, the places' switch
+// 40 high with the place shown 32 on the raised grey, the icons 40 wide, 4 apart, 20 from the end. The
+// rail: 80 wide, the window's height, staying; the places 64 × 56, 4 apart, 8 in, the place shown on
+// the high surface in ink with its icon 22 in the accent, a word 12 px 600; the pointer's shade on
+// another; the foot 12 above the window's end; the search's top line beside it. Each place a link,
+// pressing one shows it alone and says so.
+const shellAt = () => p.js(`JSON.stringify((() => {
+    const tok = (v, prop = 'backgroundColor') => { const e = document.createElement('i'); e.style.background = v; e.style.color = v; document.body.append(e); const c = getComputedStyle(e)[prop]; e.remove(); return c; };
+    const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), right: Math.round(innerWidth - b.right), bottom: Math.round(innerHeight - b.bottom) }; };
+    const cs = s => document.querySelector(s) && getComputedStyle(document.querySelector(s));
+    const ends = [...document.querySelectorAll('.hk-topbar-end > *')].map(e => e.getBoundingClientRect());
+    const places = [...document.querySelectorAll('.hk-rail > .hk-place')].map(e => e.getBoundingClientRect());
+    const cur = document.querySelector('.hk-rail [aria-current="page"], .hk-place-switch [aria-current="page"]');
+    return { bar: r('.hk-topbar'), field: r('.hk-topbar-field'), mid: Math.round(innerWidth / 2), barMid: (() => { const b = document.querySelector('.hk-topbar').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
+        fieldMid: (() => { const b = document.querySelector('.hk-topbar-field').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
+        name: cs('.hk-app-name') && [cs('.hk-app-name').fontSize, cs('.hk-app-name').fontWeight, cs('.hk-app-name').color === tok('var(--text)', 'color')].join(),
+        sw: r('.hk-place-switch'), cur: cur && { h: Math.round(cur.getBoundingClientRect().height), w: Math.round(cur.getBoundingClientRect().width), ground: getComputedStyle(cur).backgroundColor,
+            raised: getComputedStyle(cur).backgroundColor === tok('var(--surface-variant)'), high: getComputedStyle(cur).backgroundColor === tok('var(--surface-high)'),
+            ink: getComputedStyle(cur).color === tok('var(--text)', 'color'), icon: getComputedStyle(cur.querySelector('.hk-icon')).color === tok('var(--accent)', 'color'),
+            iconSize: Math.round(cur.querySelector('.hk-icon').getBoundingClientRect().width), word: [getComputedStyle(cur).fontSize, getComputedStyle(cur).fontWeight].join(), text: cur.textContent.trim() },
+        ends: ends.map(b => Math.round(b.width)).join(), gaps: ends.slice(1).map((b, i) => Math.round(b.left - ends[i].right)).join(), endRight: ends.length ? Math.round(innerWidth - ends.at(-1).right) : null,
+        rail: r('.hk-rail'), height: innerHeight, places: places.map(b => Math.round(b.width) + 'x' + Math.round(b.height) + '@' + Math.round(b.x)).join(), placeGaps: places.slice(1).map((b, i) => Math.round(b.top - places[i].bottom)).join(),
+        hover: (() => { const e = document.querySelector('.hk-rail > .hk-place:not([aria-current])'); return e && { shade: getComputedStyle(e).backgroundColor === tok('var(--hover)'), ink: getComputedStyle(e).color === tok('var(--text)', 'color') }; })(),
+        foot: r('.hk-rail-foot'), links: [...document.querySelectorAll('.hk-rail > .hk-place, .hk-place-switch > *')].every(e => e.localName === 'a' && e.getAttribute('href')),
+        said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await onStage('kind=top', 1400, 'shell');
+const topShell = await shellAt();
+ok(topShell.bar.h === 60 && topShell.bar.y === 0 && topShell.bar.w === 1400 && topShell.field.w === 480 && topShell.fieldMid === topShell.mid && topShell.name === '16px,700,true',
+    `shell stage, top bar: 60 high at the top, its field 480 at the middle, the name 16 px 700 in ink (${JSON.stringify(topShell)})`);
+ok(topShell.sw.h === 40 && topShell.cur.h === 32 && topShell.cur.raised && topShell.cur.ink && topShell.links && topShell.ends === '40,40,40' && topShell.gaps === '4,4' && topShell.endRight === 20,
+    `shell stage, top bar: the places a switch 40 high of links, the place shown 32 on the raised grey; the icons 40, 4 apart, 20 from the end (${JSON.stringify(topShell)})`);
+await p.js(`scrollTo(0, 400)`); await settled();
+const topScrolled = await shellAt();
+ok(topScrolled.bar.y === 0, `shell stage, top bar: stays at the top as the page scrolls (${JSON.stringify(topScrolled.bar)})`);
+await p.js(`scrollTo(0, 0)`); await p.click('.hk-place-switch > a:not([aria-current])'); await settled();
+const topPressed = await shellAt();
+ok(topPressed.cur.text === 'Library' && topPressed.said === 'Library shown',
+    `shell stage, top bar: pressing the Library shows it alone, said (${JSON.stringify([topPressed.cur?.text, topPressed.said])})`);
+await onStage('kind=top&field=on', 1400, 'shell');
+const wideShell = await shellAt();
+ok(wideShell.field.w === 640 && wideShell.fieldMid === wideShell.mid, `shell stage, an address: its field 640 at the middle (${JSON.stringify(wideShell.field)})`);
+await onStage('kind=rail', 1400, 'shell');
+const railShell = await shellAt();
+ok(railShell.rail.w === 80 && railShell.rail.x === 0 && railShell.rail.h === railShell.height && railShell.places === '64x56@8,64x56@8' && railShell.placeGaps === '4' && railShell.links,
+    `shell stage, rail: 80 wide, the window's height; its places links, 64 × 56, 4 apart, 8 in (${JSON.stringify(railShell)})`);
+ok(railShell.cur.high && railShell.cur.ink && railShell.cur.icon && railShell.cur.iconSize === 22 && railShell.cur.word === '12px,600' && railShell.foot.bottom === 12,
+    `shell stage, rail: the place shown on the high surface in ink, its icon 22 in the accent, its word 12 px 600; the foot 12 above the end (${JSON.stringify(railShell)})`);
+ok(railShell.bar.x === 80 && railShell.bar.h === 60 && railShell.field.w === 480 && railShell.fieldMid === railShell.barMid && railShell.ends === '',
+    `shell stage, rail: beside it the top line, the search alone at its middle (${JSON.stringify([railShell.bar, railShell.field, railShell.barMid])})`);
+const other = await p.centre('.hk-rail > .hk-place:not([aria-current])');
+await p.mouse('mouseMoved', other.x, other.y, 'none'); await settled();
+const railHover = await shellAt();
+ok(railHover.hover.shade && railHover.hover.ink, `shell stage, rail: the pointer's shade and ink on another place (${JSON.stringify(railHover.hover)})`);
+await p.mouse('mouseMoved', 700, 400, 'none');
+await p.js(`scrollTo(0, 300)`); await settled();
+const railScrolled = await shellAt();
+ok(railScrolled.rail.y === 0 && railScrolled.bar.y === 0, `shell stage, rail: it and the top line stay as the page scrolls (${JSON.stringify([railScrolled.rail, railScrolled.bar])})`);
+await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail > .hk-place:not([aria-current])'); await settled();
+const railPressed = await shellAt();
+ok(railPressed.cur.text === 'Library' && railPressed.said === 'Library shown', `shell stage, rail: pressing the Library shows it alone, said (${JSON.stringify([railPressed.cur?.text, railPressed.said])})`);
+const shellAudit = await p.js(alignAudit);
+ok(shellAudit.off.length === 0, `shell stage: ${shellAudit.compared} pairs aligned${shellAudit.off.length ? '\n' + report(shellAudit.off) : ''}`);
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');
@@ -391,7 +455,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #dialog #field #list #notice #pills #search #setting #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #dialog #field #list #notice #pills #search #setting #shell #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

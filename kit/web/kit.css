@@ -1269,3 +1269,59 @@ hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
 hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }
 hk-selection-bar .hk-button:not(.primary) { background: transparent; }
 hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }
+/* === 5. The shell (On the desktop), each project's pick, named in its manifest (H5) ===========
+   .hk-shell holds the window: a narrow rail and the main column beside it, or the main column
+   alone, its top bar first. The places are links (a middle click a new tab), the place shown
+   aria-current="page". */
+.hk-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+.hk-shell:has(> .hk-rail) { grid-template-columns: auto minmax(0, 1fr); }
+/* The rail (Vocara's): 80 wide at the window's start and its whole height, the page's ground, a
+   hairline at its end; the places as blocks 64 × 56, 4 apart, the icon 22 over the word 12 px 600;
+   at its foot (.hk-rail-foot) what stays in sight and what is no place, as blocks too. */
+.hk-rail {
+    position: sticky; top: 0; z-index: 6; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+    gap: var(--space-1); width: 80px; height: 100vh; padding: var(--space-3) 0; border-right: 1px solid var(--hairline); background: var(--bg);
+}
+.hk-rail-foot { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; }
+.hk-place {
+    box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); flex: none;
+    width: 64px; height: 56px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted);
+    font: var(--weight-strong) var(--type-small)/1.2 var(--font); text-decoration: none; white-space: nowrap;
+}
+.hk-place .hk-icon { width: 22px; height: 22px; }
+.hk-place:hover { background: var(--hover); color: var(--text); }
+/* The place shown lit as one block, its icon in the accent: one sign of where one is, in a column
+   of grey (the shown tab's too); full ink thickened, never bolder, so nothing moves. */
+.hk-place:is([aria-current="page"], [aria-expanded="true"]) { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+.hk-place[aria-current="page"] .hk-icon { color: var(--accent); }
+/* The top bar (Manhwara's, Novara's): 60 high, staying at the window's top, the page's ground at
+   82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
+   switch), the field centred (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the
+   icon buttons, 4 apart). Beside a rail it holds the search alone. */
+.hk-topbar {
+    position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: grid; align-items: center; column-gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 480px) minmax(0, 1fr); height: 60px; padding: 0 20px;
+    border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.hk-topbar.hk-wide { grid-template-columns: minmax(0, 1fr) minmax(320px, 640px) minmax(0, 1fr); }
+.hk-topbar-start, .hk-topbar-end { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hk-topbar-start { grid-column: 1; }
+.hk-topbar-field { grid-column: 2; min-width: 0; }
+.hk-topbar-end { grid-column: 3; justify-content: flex-end; gap: var(--space-1); }
+/* The app's name, leading to the start: ink, 16 px 700, no ground. */
+.hk-app-name { padding: var(--space-1) 6px; border-radius: var(--radius-small); color: var(--text); font-size: 16px; font-weight: var(--weight-title); text-decoration: none; white-space: nowrap; }
+/* The places as one switch of two at most: the row of pills' look, round, each place a link with
+   its icon 16 before its word. */
+.hk-place-switch {
+    display: inline-flex; flex: none; gap: 2px; padding: 3px; box-sizing: border-box; height: var(--control-height);
+    border: 1px solid var(--hairline); border-radius: var(--radius-pill); background: var(--surface-low);
+}
+.hk-place-switch > a {
+    display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px 0 11px; border-radius: var(--radius-pill);
+    color: var(--text-muted); text-decoration: none; white-space: nowrap;
+}
+.hk-place-switch > a .hk-icon { width: 16px; height: 16px; }
+.hk-place-switch > a:hover { color: var(--text); }
+.hk-place-switch > a[aria-current="page"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+/* An icon at the end lit while its screen or its list is shown, as under the pointer. */
+.hk-topbar-end .hk-icon-button:is([aria-current="page"], [aria-expanded="true"]) { background: var(--hover); color: var(--text); }

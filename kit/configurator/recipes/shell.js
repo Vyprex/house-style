@@ -1,0 +1,82 @@
+// The shell, from the options picked (web/options.js, part `shell`): Manhwara's places in either of
+// the two shells, the window being the stage. A top bar: the name, Home and the Library as one
+// switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
+// Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
+// beside it. With an address in the field, Novara's kind of field and Load in place of the search.
+// The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
+// is written under the stage.
+
+import { library, coverOf, esc } from '../common.js';
+
+const places = [['home', 'Home', 'home'], ['library', 'Library', 'library']];
+// Each icon: its id, its name (an icon button's label), its icon, and its word as a rail block.
+const icons = [['bell', 'New chapters', 'needs-you', 'New'], ['downloads', 'Downloads', 'download', 'Downloads'], ['settings', 'Settings', 'settings', 'Settings']];
+const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
+
+/** The search, or the address and Load; the same in a top bar and beside a rail. */
+const field = o => (o.field === 'on'
+    ? `<div class="app-address"><input class="hk-input" type="url" value="https://chikari.moe/novels/the-salt-road" aria-label="A series' address"><button class="hk-button primary">Load</button></div>`
+    : `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`);
+
+/** The page: Home's shelves, each a heading over one row of covers. */
+function page() {
+    const series = library(), shelves = ['Continue reading', 'Popular this week', 'New on Asura', 'Because you read Salt Road', 'Completed'];
+    return `<main class="app-page"><h1 class="hk-title">Home</h1>
+${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div class="app-covers">${series.slice(i * 3, i * 3 + 8).map(s => `<img src="${coverOf(s.title)}" alt="${esc(s.title)}">`).join('')}</div></section>`).join('\n')}
+</main>`;
+}
+
+/** The part's markup; nothing differs for the markup shown to copy. */
+function markup(o) {
+    const wide = o.field === 'on' ? ' hk-wide' : '';
+    if (o.kind === 'rail') {
+        return `<div class="hk-shell">
+    <nav class="hk-rail" aria-label="Places">
+${places.map(([id, name, ic], i) => `        <a class="hk-place" href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('\n')}
+        <div class="hk-rail-foot">
+${icons.map(([id, , ic, word]) => id === 'bell'
+        ? `            <button class="hk-place" data-list="${id}" aria-expanded="false">${icon(ic)}${word}</button>`
+        : `            <a class="hk-place" href="#${id}" data-place="${id}">${icon(ic)}${word}</a>`).join('\n')}
+        </div>
+    </nav>
+    <div>
+        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>
+        ${page()}
+    </div>
+</div>`;
+    }
+    return `<div class="hk-shell">
+    <div>
+        <header class="hk-topbar${wide}">
+            <div class="hk-topbar-start"><a class="hk-app-name" href="#home" data-place="home">Manhwara</a>
+                <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
+            <div class="hk-topbar-field">${field(o)}</div>
+            <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
+        ? `<button class="hk-icon-button" data-list="${id}" aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
+        : `<a class="hk-icon-button" href="#${id}" data-place="${id}" aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
+        </header>
+        ${page()}
+    </div>
+</div>`;
+}
+
+function setup(root, o, { said }) {
+    const names = Object.fromEntries([...places, ...icons].map(([id, name]) => [id, name]));
+    // A place shown: it alone marked, in the rail or the switch, and an icon at the end alike.
+    root.addEventListener('click', e => {
+        const place = e.target.closest('[data-place]'), list = e.target.closest('[data-list]');
+        if (place) {
+            e.preventDefault();
+            for (const p of root.querySelectorAll('[data-place]')) {
+                if (p.dataset.place === place.dataset.place && !p.classList.contains('hk-app-name')) p.setAttribute('aria-current', 'page'); else p.removeAttribute('aria-current');
+            }
+            said.textContent = `${names[place.dataset.place]} shown`;
+        } else if (list) {
+            const open = list.getAttribute('aria-expanded') !== 'true';
+            list.setAttribute('aria-expanded', String(open));
+            said.textContent = `${names[list.dataset.list]} ${open ? 'opened' : 'closed'}`;
+        }
+    });
+}
+
+export default { markup, setup };

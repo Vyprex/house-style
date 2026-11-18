@@ -431,8 +431,22 @@ export const parts = [
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed(), line: 'What each part may vary' },
 
     // --- The rail and moving around ---------------------------------------------------------
-    { id: 'rail', name: 'The rail', group: 'rail', ...agreed(), line: 'On the desktop',
-        options: [{ id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed() }] },
+    { id: 'shell', name: 'The shell', group: 'rail', state: built, line: 'On the desktop',
+        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot.',
+        fixed: ['The project\'s pick, named in its manifest', 'The places are links; the place shown says so (aria-current)', 'The rail 80 wide, its places 64 × 56, the place shown with its icon in the accent',
+            'The top bar 60 high, staying at the top, its field centred', 'A wide sidebar and tabs across the top are not used for the main places'],
+        classes: ['hk-shell', 'hk-rail', 'hk-rail-foot', 'hk-place', 'hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch'],
+        use: ['<div class="hk-shell">: for a rail, first <nav class="hk-rail" aria-label="Places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here), then the main column, a <div> whose first child, where the app has a search, is a <header class="hk-topbar"> holding only its .hk-topbar-field; for a top bar, the main column alone, its <header class="hk-topbar"> holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch"> of two <a> places at most), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label).',
+            'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open.'],
+        options: [
+            { id: 'kind', name: 'The shell', says: 'A rail of places at the window\'s start, or a bar along its top.', group: 'Its kind', default: 'top', values: [
+                { id: 'top', name: 'A top bar', how: '<header class="hk-topbar"> first in the main column, holding the start, the field and the end' },
+                { id: 'rail', name: 'A narrow rail', how: '<nav class="hk-rail"> first in the .hk-shell, its places .hk-place blocks' }] },
+            { id: 'field', name: 'An address in the field', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
+                how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
+            { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed(),
+                needs: { kind: ['rail'] }, why: 'only a rail has a foot' },
+        ] },
     { id: 'bell', name: 'The bell', group: 'rail', ...agreed(), line: 'The parts every app has, what needs the owner' },
     { id: 'global-search', name: 'The global search', group: 'rail', ...agreed(), line: 'Moving around' },
     { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed(), line: 'Moving around' },
