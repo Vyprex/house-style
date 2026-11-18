@@ -340,4 +340,6 @@ fail on a planted fault; moving around by its own (Back, Forward, a reload, a va
 12, the search's grey focus), *See all* one look in three places, the series page as the detail
 screen, and the figures that give way (the title 26, the headings 18, the rows 64, the small 32).
 **Told to Vocara and Novara**, at their next interface Round: the shell each picked (Vocara the
-rail, its 92 and 72 giving way to 80 and 64; Novara the top bar with its address field).
+rail, its 92 and 72 giving way to 80 and 64, its places in the middle, `.hk-middle`; Novara the
+top bar with its address field). Manhwara and Novara, with the top bar: the window's minimum width
+where the field reaches its least (INTERFACE.md, *On the desktop*; the owner's look at item 1).

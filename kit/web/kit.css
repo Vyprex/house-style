@@ -1283,6 +1283,10 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
     gap: var(--space-1); width: 80px; height: 100vh; padding: var(--space-3) 0; border-right: 1px solid var(--hairline); background: var(--bg);
 }
 .hk-rail-foot { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; }
+/* .hk-middle (Vocara's): the places centred in the height between the rail's top and its foot. */
+.hk-rail.hk-middle > :nth-child(1 of .hk-place) { margin-top: auto; }
+.hk-rail.hk-middle > :nth-last-child(1 of .hk-place) { margin-bottom: auto; }
+.hk-rail.hk-middle > .hk-rail-foot { margin-top: 0; }
 .hk-place {
     box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); flex: none;
     width: 64px; height: 56px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted);
@@ -1296,14 +1300,16 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-place[aria-current="page"] .hk-icon { color: var(--accent); }
 /* The top bar (Manhwara's, Novara's): 60 high, staying at the window's top, the page's ground at
    82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
-   switch), the field centred (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the
-   icon buttons, 4 apart). Beside a rail it holds the search alone. */
+   switch), the field (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the icon
+   buttons, 4 apart). The field keeps 24 from each side's content: centred while there is room, it
+   then moves toward the lighter side, then narrows to its least; below that the window does not go
+   (its least width the app's, INTERFACE.md). Beside a rail it holds the search alone. */
 .hk-topbar {
-    position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: grid; align-items: center; column-gap: var(--space-4);
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 480px) minmax(0, 1fr); height: 60px; padding: 0 20px;
+    position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: grid; align-items: center; column-gap: var(--space-5);
+    grid-template-columns: minmax(max-content, 1fr) minmax(240px, 480px) minmax(max-content, 1fr); height: 60px; padding: 0 20px;
     border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--bg) 82%, transparent);
 }
-.hk-topbar.hk-wide { grid-template-columns: minmax(0, 1fr) minmax(320px, 640px) minmax(0, 1fr); }
+.hk-topbar.hk-wide { grid-template-columns: minmax(max-content, 1fr) minmax(320px, 640px) minmax(max-content, 1fr); }
 .hk-topbar-start, .hk-topbar-end { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .hk-topbar-start { grid-column: 1; }
 .hk-topbar-field { grid-column: 2; min-width: 0; }

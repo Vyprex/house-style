@@ -31,7 +31,7 @@ function markup(o) {
     const wide = o.field === 'on' ? ' hk-wide' : '';
     if (o.kind === 'rail') {
         return `<div class="hk-shell">
-    <nav class="hk-rail" aria-label="Places">
+    <nav class="hk-rail${o.middle === 'on' ? ' hk-middle' : ''}" aria-label="Places">
 ${places.map(([id, name, ic], i) => `        <a class="hk-place" href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('\n')}
         <div class="hk-rail-foot">
 ${icons.map(([id, , ic, word]) => id === 'bell'

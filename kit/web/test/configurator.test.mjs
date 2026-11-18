@@ -348,6 +348,20 @@ ok(topPressed.cur.text === 'Library' && topPressed.said === 'Library shown',
 await onStage('kind=top&field=on', 1400, 'shell');
 const wideShell = await shellAt();
 ok(wideShell.field.w === 640 && wideShell.fieldMid === wideShell.mid, `shell stage, an address: its field 640 at the middle (${JSON.stringify(wideShell.field)})`);
+// The window narrowing: the field 24 from the switch and from the first icon at every width, never
+// over them; it leaves the middle before it narrows, then narrows to 240 at the window's least
+// (the bar's 20 at each end, each side's content, the two gaps of 24, the field's 240).
+const narrowAt = () => p.js(`JSON.stringify((() => { const r = s => document.querySelector(s).getBoundingClientRect();
+    const st = r('.hk-topbar-start > :last-child'), f = r('.hk-topbar-field'), en = r('.hk-topbar-end > :first-child'), s0 = r('.hk-topbar-start > :first-child'), e1 = r('.hk-topbar-end > :last-child');
+    return { field: Math.round(f.width), before: Math.round(f.left - st.right), after: Math.round(en.left - f.right), off: Math.round(f.left + f.width / 2 - innerWidth / 2),
+        least: Math.round(20 + (st.right - s0.left) + 24 + 240 + 24 + (e1.right - en.left) + 20) }; })())`).then(JSON.parse);
+const narrowed = {};
+for (const w of [1250, 900, 850]) { await onStage('kind=top', w, 'shell'); narrowed[w] = await narrowAt(); }
+await onStage('kind=top', narrowed[850].least, 'shell'); narrowed.least = await narrowAt();
+ok(Object.values(narrowed).every(n => n.before >= 24 && n.after >= 24 && n.field >= 240 && n.field <= 480)
+    && narrowed[1250].field === 480 && narrowed[1250].off === 0 && narrowed[900].before === 24 && narrowed[900].after === 24 && narrowed[900].field < 480
+    && narrowed.least.field === 240 && narrowed.least.before === 24 && narrowed.least.after === 24,
+    `shell stage, top bar narrowing: the field 24 from each side, centred while there is room, then narrowing to 240 at the window's least (${JSON.stringify(narrowed)})`);
 await onStage('kind=rail', 1400, 'shell');
 const railShell = await shellAt();
 ok(railShell.rail.w === 80 && railShell.rail.x === 0 && railShell.rail.h === railShell.height && railShell.places === '64x56@8,64x56@8' && railShell.placeGaps === '4' && railShell.links,
@@ -367,6 +381,16 @@ ok(railScrolled.rail.y === 0 && railScrolled.bar.y === 0, `shell stage, rail: it
 await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail > .hk-place:not([aria-current])'); await settled();
 const railPressed = await shellAt();
 ok(railPressed.cur.text === 'Library' && railPressed.said === 'Library shown', `shell stage, rail: pressing the Library shows it alone, said (${JSON.stringify([railPressed.cur?.text, railPressed.said])})`);
+// The places in the middle: as much room above the first as under the last to the foot (less the
+// rail's gap of 4 before it), the foot staying 12 above the end; without the option the first
+// place is 12 from the top.
+const middleAt = () => p.js(`JSON.stringify((() => { const pl = [...document.querySelectorAll('.hk-rail > .hk-place')].map(e => e.getBoundingClientRect()), ft = document.querySelector('.hk-rail-foot').getBoundingClientRect();
+    return { above: Math.round(pl[0].top - 12), below: Math.round(ft.top - 4 - pl.at(-1).bottom), foot: Math.round(innerHeight - ft.bottom) }; })())`).then(JSON.parse);
+const topPlaces = await middleAt();
+await onStage('kind=rail&middle=on', 1400, 'shell');
+const middlePlaces = await middleAt();
+ok(topPlaces.above === 0 && middlePlaces.above > 100 && Math.abs(middlePlaces.above - middlePlaces.below) <= 1 && middlePlaces.foot === 12,
+    `shell stage, rail: the places in the middle, between the top and the foot (${JSON.stringify({ topPlaces, middlePlaces })})`);
 const shellAudit = await p.js(alignAudit);
 ok(shellAudit.off.length === 0, `shell stage: ${shellAudit.compared} pairs aligned${shellAudit.off.length ? '\n' + report(shellAudit.off) : ''}`);
 
