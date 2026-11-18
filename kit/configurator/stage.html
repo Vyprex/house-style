@@ -67,6 +67,9 @@
     recipe.setup?.(stage, picked, { demo: document.getElementById('demo'), said: document.getElementById('said') });
     fillIcons(document.getElementById('demo'));
     document.documentElement.dataset.ready = 'true';
+    // Opened as a window of its own (kit.html's Open as a window): the page that opened it paints it
+    // as it paints its frame, the animations picked there.
+    opener?.postMessage({ stageShown: true }, location.origin);
 </script>
 </body>
 </html>

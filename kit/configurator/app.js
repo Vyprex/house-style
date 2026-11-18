@@ -58,13 +58,13 @@ function showThemes() {
     themeMenu.setAttribute('value', themes.chosen);
     themeMenu.sync?.();
 }
-/** Paints the stage as the page: the chosen theme and the animations. */
+/** Paints the stage as the page, in its frame and in its own window: the chosen theme and the animations. */
 function paintStage() {
-    const root = stageFrame()?.contentDocument?.documentElement;
-    if (!root) return;
     const p = chosenPreset(themes);
-    paint(paletteOf(p.background, p.accent), root);
-    setMotion(motion, [], root);
+    for (const root of [stageFrame()?.contentDocument, shownWindow()?.document].map(d => d?.documentElement).filter(Boolean)) {
+        paint(paletteOf(p.background, p.accent), root);
+        setMotion(motion, [], root);
+    }
 }
 themeMenu.addEventListener('change', e => { themes = choose(themes, e.detail.value); store.save(themes); paintStage(); });
 // A theme chosen on the stage (the Themes part) reaches the page through the browser's storage.
@@ -83,7 +83,9 @@ motionPick.addEventListener('change', e => {
 });
 // The animations chosen on the stage (the Motion part) reach the top bar as a message.
 addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data?.motion) return;
+    if (e.origin !== location.origin) return;
+    if (e.data?.stageShown && e.source === shownWindow()) paintStage();
+    if (!e.data?.motion) return;
     motion = e.data.motion; motionPick.value = motion; setMotion(motion);
 });
 fillIcons(document.querySelector('.kc-top'));
@@ -110,6 +112,24 @@ let state = readAddress();
 let shownPart = null;
 
 const stageFrame = () => page.querySelector('.kc-stage iframe');
+
+// The stage opened as a window of its own (Open as a window), for a part drawn by its recipe: as
+// wide as the stage, then a real window to narrow and widen, what gives way at the window's edge
+// seen as an app shows it. It follows the page: each pick, and each part with a recipe, is shown
+// in it too; painted by the page as the frame is (the stage says when it is shown).
+const stageWindowName = 'house-kit-stage';
+let stageWindow = null;
+const shownWindow = () => (stageWindow && !stageWindow.closed ? stageWindow : null);
+function openStageWindow() {
+    const frame = stageFrame();
+    const size = `width=${frame.offsetWidth},height=${Math.max(frame.offsetHeight, roomForLayers)}`;
+    stageWindow = open(stageUrl(state), stageWindowName, `popup,${size}`);
+    stageWindow?.focus();
+}
+/** The window, where it is open, shown what the frame shows. */
+function followStage() {
+    if (shownWindow() && configurable.has(state.part.id)) stageWindow.location.replace(new URL(stageUrl(state), location.href));
+}
 /** A stage holding a layer is at least this tall, in px: the tallest layer on any stage opens whole in it. */
 const roomForLayers = 560;
 /** A stage is never taller than the window shows it, from its top at the page's top to a gap above
@@ -289,7 +309,8 @@ function renderPart() {
     whole(false);
     const stage = part.state === 'built'
         ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
-           <button class="hk-button quiet" id="kc-full">Full width</button></div>
+           <button class="hk-button quiet" id="kc-full">Full width</button>${configurable.has(part.id)
+        ? '<button class="hk-button quiet" id="kc-window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app\'s window. It follows what is picked here.">Open as a window</button>' : ''}</div>
            <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
            <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
@@ -327,6 +348,9 @@ function renderPart() {
         showMarkup();
     });
     frame.src = stageUrl(state);
+    followStage();
+    const asWindow = document.getElementById('kc-window');
+    if (asWindow) asWindow.onclick = openStageWindow;
     wireWidth();
     document.getElementById('kc-copy').onclick = async () => {
         try { await navigator.clipboard.writeText(document.getElementById('kc-code').textContent); document.getElementById('kc-copied').textContent = 'Copied'; }
@@ -483,6 +507,7 @@ function repick(picked, focus, changed) {
     now?.focus({ preventScroll: true });
     whole(false);
     stageFrame().src = stageUrl(state);
+    followStage();
 }
 
 // An option picked: focus kept on the option's control. In an order, a row moved (the handle says

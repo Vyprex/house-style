@@ -521,6 +521,36 @@ ok(atFirst.rows === 'words,more,search' && atFirst.hash === '#shell' && atFirst.
     `configurator, an order: a row moved by ↑, a way switched off, each in the address and on the stage, focus kept; reset puts it back (${JSON.stringify({ atFirst, moved, switched, reset })})`);
 }
 
+// The stage opened as a window of its own: as wide as the stage, showing the part as picked, painted
+// as the frame is (the theme and the animations); a pick on the side reaches it; a part with no
+// recipe offers none. The window is found by its name, once it is open. Headless Chrome opens every
+// window at one size whatever is asked, so its width is read from what the page asks for.
+{
+await resize(1400);
+await opened('#shell?gives=search-more');
+await p.js(`(() => { const o = window.open; window.open = (...a) => { if (a[0]) window.kcAsked = a[2]; return o.apply(window, a); }; })()`);
+await p.click('#kc-window');
+// Its document has no root for a moment, between the click and its first page.
+const inWindow = `(w => w.document.documentElement?.dataset.ready === 'true' ? w : null)(open('', 'house-kit-stage'))`;
+const windowNow = () => p.js(`(() => { const w = ${inWindow}; if (!w) return null;
+    const frame = document.querySelector('.kc-stage iframe').contentDocument.documentElement;
+    return JSON.stringify({ width: Number(/\\bwidth=(\\d+)/.exec(window.kcAsked)?.[1]), stage: document.querySelector('.kc-stage iframe').offsetWidth, part: new URLSearchParams(w.location.search).get('part'),
+        gives: w.document.querySelector('.hk-topbar')?.getAttribute('data-hk-give-way') ?? '', painted: w.document.documentElement.style.cssText === frame.style.cssText,
+        motion: w.document.documentElement.dataset.motion ?? '' }); })()`).then(s => (s ? JSON.parse(s) : null));
+await until(`(${inWindow})?.document.documentElement.dataset.motion === 'normal'`);
+const shown = await windowNow();
+await p.click('#opt-gives [data-key="words"] hk-switch'); await until(`document.documentElement.dataset.ready === 'true'`); await settled();
+await until(`(${inWindow})?.document.querySelector('.hk-topbar')?.getAttribute('data-hk-give-way') === 'search more words'`);
+const followed = await windowNow();
+ok(shown && shown.width === shown.stage && shown.part === 'shell' && shown.gives === 'search more' && shown.painted && shown.motion === 'normal'
+    && followed?.gives === 'search more words' && followed.painted,
+    `configurator, Open as a window: the stage in its own window, as wide, as picked and painted; a pick follows it (${JSON.stringify({ shown, followed })})`);
+await p.js(`open('', 'house-kit-stage').close()`);
+const plain = parts.find(x => x.state === 'built' && !x.options);
+await opened('#' + plain.id);
+ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open as a window: none on a part with no recipe (${plain.id})`);
+}
+
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.
 await opened('#pills?look=apart&widths=own');

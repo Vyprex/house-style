@@ -23,7 +23,9 @@ the owner wants.
   start-of-session check finds is said first, as in a project.
 - **A fault run is told by its numbers** (the owner's word): every report of one — to the owner,
   in § Now, in a commit — gives how many faults ran, how many were caught and how many missed,
-  never "all caught" alone.
+  never "all caught" alone. A run of minutes or more (the gate, a whole run) is started by the
+  session itself as a process outside Claude Code (PowerShell `Start-Process`, its output to a
+  log), so a stop for low memory never reaches it, and watched with Monitor (the owner's word).
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/CLAUDE.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
