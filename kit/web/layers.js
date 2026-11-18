@@ -497,9 +497,12 @@ class HkMenu extends HkPopover {
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
     attributeChangedCallback(name) { if (name === 'value') this.followOwn(); this.sync(); }
-    /** Its own buttons: not those of a control it holds (a field's ×, a slider's reset arrow). */
-    get items() { return [...this.querySelectorAll('button')].filter(b => b.closest('hk-menu') === this && !heldIn(b, this)); }
-    itemOf(node) { const b = node instanceof Element && node.closest('button'); return b && this.items.includes(b) ? b : null; }
+    /**
+     * Its own buttons, and links where an item goes somewhere (a middle click a new tab): not those
+     * of a control it holds (a field's ×, a slider's reset arrow).
+     */
+    get items() { return [...this.querySelectorAll('button, a[href]')].filter(b => b.closest('hk-menu') === this && !heldIn(b, this)); }
+    itemOf(node) { const b = node instanceof Element && node.closest('button, a[href]'); return b && this.items.includes(b) ? b : null; }
     sync() {
         if (this.facets) return this.syncFacets();
         const choosing = this.hasAttribute('value'), sorting = choosing && this.hasAttribute('order');

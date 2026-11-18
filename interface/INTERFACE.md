@@ -429,9 +429,9 @@ others do not, as a better default beats an option. Agreed, each built in its ba
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
 - **The shell:** a top bar or a narrow rail (*On the desktop*), built (H5); a top bar's field
-  an address, wider than a search; the rail's places at its top or in the middle. The rail: an
-  app-wide state at its foot (*Mic on · Muted*);
-  away on a page of steps.
+  an address, wider than a search; what gives way below a top bar's least, and in what order;
+  the rail's places at its top or in the middle. The rail: an app-wide state at its foot (*Mic
+  on · Muted*); away on a page of steps.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
@@ -515,14 +515,19 @@ screen, the page of figures, Settings.
 - **The shell, each project's pick**, named in its manifest (H5). **A narrow rail** — 80 wide,
   each place icon and label lit as one block, the place shown with its icon in the accent — where
   the app has three to five places of one weight or a state that must stay in sight; its places
-  at its top or centred in its height, its foot at the foot either way; beside it a top line
-  holds only a search, where the app has one. **A top bar** — the name in ink leading to the
-  start, the places as one switch of two at most, a field centred (a search, an address), the
-  rest as icon buttons at its end — where the app has at most two places and a field is its first
-  act. The field keeps 24 from each side's content and never covers it: as the window narrows it
-  leaves the middle toward the lighter side, then narrows to its least (a search 240, an address
-  320). That width, with each side's content, its gaps and the bar's 20 at each end, is the
-  window's least: the app sets its window's minimum width to it. Each app's places were compared
+  at its top or centred in the window's height, its foot at the foot either way and at least 24
+  under them (as the window shortens they rise, and the rail's height is the window's least);
+  beside it a top line holds only a search, where the app has one. **A top bar** — the name in
+  ink leading to the start, the places as one switch of two at most, a field centred (a search,
+  an address), the rest as icon buttons at its end — where the app has at most two places and a
+  field is its first act. The field keeps 24 from each side's content and never covers it: as
+  the window narrows it leaves the middle toward the lighter side, then narrows to its least (a
+  search 240, an address 320). Below that, what the app names gives way, in the order it names,
+  each way whole, nothing ever partly cut: the switch's words (its icons alone, each word its
+  tooltip), the icons at the end into one More (⋮, last at the end; the last icon first, an icon
+  that must stay in sight, as a count, never), the field into an icon first at the end that opens
+  it across the bar. Past the last of them is the window's least: the app sets its window's
+  minimum width to it. Each app's places were compared
   in both (`reviews/h5-2026-11-18/shell.html`): a rail keeps a state in sight and holds more
   places, a top bar centres a field and costs no width. A wide sidebar and tabs across the top
   are not used for the main places. The window keeps its size and place between starts.

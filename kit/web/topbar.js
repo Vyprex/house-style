@@ -1,0 +1,167 @@
+// The top bar below its least (INTERFACE.md, On the desktop): what gives way, in the order the app
+// names on the bar, each way whole, so nothing is ever partly cut. Past them the window's minimum
+// width holds. The ways:
+//   words   the place switch shows its icons alone, each word its tooltip
+//   more    the icons at the end fold into one More button (⋮), the last first, two at its first
+//           step (one icon for one gains nothing), then one more at each; an icon marked
+//           data-hk-stay never folds. Its menu names them in the bar's order, a link still a link
+//   search  the field becomes a search icon, first at the end; pressed, the field opens across the
+//           bar, focused, until Esc (focus back on the icon) or focus leaving it
+// CSS cannot know when the bar's content no longer fits, so this measures it: on each change of the
+// bar's width every way is undone, then taken one step at a time until the end column stands inside
+// the bar.
+//
+// The app writes data-hk-give-way="words more search" (its order) on the .hk-topbar. This writes
+// data-hk-gave, the ways in force, data-hk-folded on each folded icon, data-hk-searching while the
+// field is open across the bar, and its own buttons, .hk-topbar-search and .hk-topbar-more, with the
+// menu. A bar is fitted when its width changes and when fonts load; an app that changes what the
+// bar holds calls fitTopBar(bar).
+
+import { iconSvg } from './icons.js';
+import { quietFocus } from './layers.js';
+
+const bars = '.hk-topbar[data-hk-give-way]';
+const ways = ['words', 'more', 'search'];
+let made = 0;
+
+/**
+ * The bar's end column inside its padding: whether it all fits. The field open across the bar
+ * stands over the bar's columns, which keep their places under it, so they are measured alike.
+ */
+function fits(bar) {
+    const end = bar.querySelector(':scope > .hk-topbar-end');
+    if (!end) return true;
+    return end.getBoundingClientRect().right <= bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight) + 0.5;
+}
+
+/** The icons at the end the app wrote: not this file's buttons. */
+const iconsOf = bar => [...bar.querySelectorAll(':scope > .hk-topbar-end > :not(.hk-topbar-more, .hk-topbar-search)')];
+const wordsOf = el => el.getAttribute('aria-label') ?? el.textContent.trim();
+
+/** This file's button at the end, made the first time it is needed. */
+function own(bar, kind) {
+    const end = bar.querySelector(':scope > .hk-topbar-end');
+    let b = end.querySelector(`:scope > .hk-topbar-${kind}`);
+    if (b) return b;
+    b = document.createElement('button');
+    b.className = `hk-icon-button hk-topbar-${kind}`;
+    if (kind === 'more') {
+        const id = `hk-topbar-more-${++made}`;
+        b.setAttribute('aria-label', 'More');
+        b.dataset.menu = id;
+        b.innerHTML = iconSvg('more');
+        const menu = document.createElement('hk-menu');
+        menu.id = id;
+        menu.setAttribute('label', 'More');
+        bar.append(menu);
+        menu.addEventListener('click', e => act(e, bar));
+        // Drawn anew as it opens, so each item says what its icon says now (the screen shown).
+        b.addEventListener('click', () => drawMenu(bar));
+        end.append(b);
+    } else {
+        const input = bar.querySelector('.hk-topbar-field input');
+        b.setAttribute('aria-label', input?.getAttribute('aria-label') ?? 'Search');
+        b.innerHTML = iconSvg('search');
+        b.addEventListener('click', () => {
+            bar.setAttribute('data-hk-searching', '');
+            bar.querySelector('.hk-topbar-field input')?.focus();
+        });
+        end.prepend(b);
+    }
+    return b;
+}
+
+/** The More menu: an item for each folded icon, in the bar's order, a link where the icon is one. */
+function drawMenu(bar) {
+    const menu = bar.querySelector(':scope > hk-menu');
+    const folded = iconsOf(bar).filter(i => i.hasAttribute('data-hk-folded'));
+    menu.replaceChildren(...folded.map(icon => {
+        const item = document.createElement(icon.localName === 'a' && icon.hasAttribute('href') ? 'a' : 'button');
+        if (item.localName === 'a') item.href = icon.getAttribute('href');
+        const svg = icon.querySelector('svg.hk-icon');
+        item.innerHTML = (svg ? svg.outerHTML : '') + wordsOf(icon).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+        for (const a of ['aria-current']) if (icon.hasAttribute(a)) item.setAttribute(a, icon.getAttribute(a));
+        item.hkIcon = icon;
+        return item;
+    }));
+}
+
+/**
+ * An item picked: its icon acts, as if pressed (the menu has closed first). A link opened in a new
+ * tab (Ctrl, ⌘, Shift) is the browser's. An icon opening a list here opens it beside More.
+ */
+function act(e, bar) {
+    const item = e.target instanceof Element && e.target.closest('a, button');
+    const icon = item?.hkIcon;
+    if (!icon || (item.localName === 'a' && (e.ctrlKey || e.metaKey || e.shiftKey))) return;
+    e.preventDefault();
+    const list = icon.dataset.menu && document.getElementById(icon.dataset.menu);
+    const more = bar.querySelector('.hk-topbar-more');
+    if (list?.openAt) list.openAt({ anchor: more, align: 'end' }, more);
+    else icon.click();
+}
+
+/** Shows the bar in this state: words given way or not, how many icons folded, the field an icon. */
+function show(bar, state) {
+    const gave = ways.filter(w => (w === 'more' ? state.folded > 0 : state[w]));
+    if (gave.length) bar.setAttribute('data-hk-gave', gave.join(' ')); else bar.removeAttribute('data-hk-gave');
+    for (const a of bar.querySelectorAll(':scope > .hk-topbar-start .hk-place-switch > a')) {
+        if (state.words) { if (!a.hasAttribute('data-tip')) { a.dataset.tip = a.textContent.trim(); a.dataset.hkTipWords = ''; } }
+        else if (a.hasAttribute('data-hk-tip-words')) { a.removeAttribute('data-tip'); a.removeAttribute('data-hk-tip-words'); }
+    }
+    const foldable = iconsOf(bar).filter(i => !i.hasAttribute('data-hk-stay'));
+    const folding = new Set(foldable.slice(foldable.length - state.folded));
+    for (const i of iconsOf(bar)) i.toggleAttribute('data-hk-folded', folding.has(i));
+    // Its own buttons, once made, are kept and hidden, so one with focus keeps it through a fitting.
+    for (const [kind, on] of [['more', state.folded > 0], ['search', state.search]]) {
+        const b = on ? own(bar, kind) : bar.querySelector(`:scope > .hk-topbar-end > .hk-topbar-${kind}`);
+        if (b) b.hidden = !on;
+    }
+}
+
+/** The bar fitted to its width: every way undone, then taken step by step, in its order, until it fits. */
+export function fitTopBar(bar) {
+    const order = (bar.dataset.hkGiveWay ?? '').split(/\s+/).filter(w => ways.includes(w));
+    const foldable = iconsOf(bar).filter(i => !i.hasAttribute('data-hk-stay')).length;
+    const steps = order.flatMap(w => (w === 'more' ? Array.from({ length: Math.max(0, foldable - 1) }, (_, k) => s => { s.folded = k + 2; }) : [s => { s[w] = true; }]));
+    const state = { words: false, folded: 0, search: false };
+    show(bar, state);
+    for (const step of steps) {
+        if (fits(bar)) break;
+        step(state);
+        show(bar, state);
+    }
+    // The field back in its place: open across the bar no longer, its icon's focus on the field.
+    if (!state.search) {
+        bar.removeAttribute('data-hk-searching');
+        if (document.activeElement?.matches('.hk-topbar-search')) bar.querySelector('.hk-topbar-field input')?.focus();
+    }
+}
+
+// The field open across the bar closes when focus leaves it; Esc closes it, focus back on its icon
+// with no ring (before the search field's own Esc, which only leaves it).
+document.addEventListener('focusout', e => {
+    const bar = e.target instanceof Element && e.target.closest('.hk-topbar[data-hk-searching]');
+    if (bar && !bar.querySelector('.hk-topbar-field').contains(e.relatedTarget)) bar.removeAttribute('data-hk-searching');
+});
+addEventListener('keydown', e => {
+    const bar = e.key === 'Escape' && e.target instanceof Element && e.target.closest('.hk-topbar[data-hk-searching]');
+    if (!bar || e.target.closest('[popover], dialog')) return;
+    bar.removeAttribute('data-hk-searching');
+    const icon = bar.querySelector('.hk-topbar-search');
+    if (icon) quietFocus(icon);
+}, true);
+
+const watched = new WeakSet();
+const resized = new ResizeObserver(entries => { for (const e of entries) fitTopBar(e.target); });
+function watchAll() {
+    for (const bar of document.querySelectorAll(bars)) if (!watched.has(bar)) { watched.add(bar); resized.observe(bar); }
+}
+const refit = () => { for (const bar of document.querySelectorAll(bars)) fitTopBar(bar); };
+function start() {
+    watchAll();
+    new MutationObserver(watchAll).observe(document.documentElement, { childList: true, subtree: true });
+    document.fonts?.addEventListener('loadingdone', refit);
+    document.fonts?.ready.then(refit);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();

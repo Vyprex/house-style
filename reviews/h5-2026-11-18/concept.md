@@ -199,12 +199,20 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
      600, 4 apart, in the muted grey; the place shown lit as one block, `--surface-high`, full
      ink thickened, **its icon in the accent** (item 15); under the pointer `--hover` and full
      ink. What must stay in sight (Vocara's Mute) a block of its own at its foot. Beside it a top
-     line only where the app has a search, holding just that.
+     line only where the app has a search, holding just that. Its places in the middle
+     (`.hk-middle`, the owner's second look) are centred in the window's height, not between the
+     top and the foot, at least 24 above the foot; as the window shortens they rise, down to the
+     rail's own height, the window's least.
    - **The top bar** (`.hk-topbar`): 60 high, sticky, the ground at 82 % over what scrolls under,
      a hairline under; a grid of three: at the start the name (16 px 700, a link to the start)
      and the places as one switch of two at most (Manhwara's pill, 38 high, padding 3, halves 30
      high with an icon 16; the place shown `--surface-variant`, full ink thickened, a shadow), the
      field centred (a search 240 to 480, an address wider), at the end the icon buttons (item 4).
+     Below its least (the owner's second look), what the app names on the bar gives way in its
+     order, each way whole (`data-hk-give-way`, measured by `topbar.js`): `words`, the switch's
+     icons alone, each word its tooltip; `more`, the end's icons into a More (⋮), the last first,
+     one marked `data-hk-stay` (the bell with its count) never; `search`, the field an icon first
+     at the end, opening it across the bar until Esc or focus leaves. The stage tries each order.
    Manhwara keeps the top bar it chose over a rail on 2026-11-03 (its manifest); its search, bell
    and Downloads keep their looks inside it, on the kit's figures (items 2 to 5).
 2. **The search in the shell** (`hk-search`, its new option *suggestions*): the kit's pill search
@@ -341,5 +349,6 @@ fail on a planted fault; moving around by its own (Back, Forward, a reload, a va
 screen, and the figures that give way (the title 26, the headings 18, the rows 64, the small 32).
 **Told to Vocara and Novara**, at their next interface Round: the shell each picked (Vocara the
 rail, its 92 and 72 giving way to 80 and 64, its places in the middle, `.hk-middle`; Novara the
-top bar with its address field). Manhwara and Novara, with the top bar: the window's minimum width
-where the field reaches its least (INTERFACE.md, *On the desktop*; the owner's look at item 1).
+top bar with its address field). Manhwara and Novara, with the top bar: which ways give way and in
+what order, and the window's minimum width past the last of them, or where the field reaches its
+least if none (INTERFACE.md, *On the desktop*; the owner's two looks at item 1).

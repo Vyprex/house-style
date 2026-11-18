@@ -30,8 +30,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 35 `house-faults-*` and
-23 `house-chrome-*` (2026-11-18; 191 deleted 2026-11-14, on the owner's word), back as their cause
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 36 `house-faults-*` and
+29 `house-chrome-*` (2026-11-18; 191 deleted 2026-11-14, on the owner's word), back as their cause
 is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
@@ -55,10 +55,10 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `reviews/h5-2026-11-18/` rewritten to the answers (e9b212f; `taste.html`, `shell.html` beside).
 **Step 4, item by item as H4**, each item's INTERFACE.md rule in the commit with its code (KIT.md),
 not ahead of it. **Item 1 built** (872c9ad): the two shells, `kit.html#shell`, the icon
-`library`; mended (e277265). **Second look built, uncommitted**, with checks, faults, INTERFACE.md,
-concept.md; all suites passed. The gate was stopped half-way for low memory: 3 missed, mended
-(and a `cut` check), unrun. **Next**, with 2.5 GB free: configurator suite, the gate; commit;
-*Open as a window* (app.js); item 2. See all's rule 9 exception with item 6. Guard: 1 commit to
+`library`; mended (e277265). **Second look built and committed** (the commit after b789d6a:
+what gives way below the bar's least, `topbar.js`; the rail's middle in the window's height), its
+gate 39 of 39 caught, one after its check was mended. **Next:** *Open as a window* (app.js);
+item 2. See all's rule 9 exception with item 6. Guard: 1 commit to
 parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.

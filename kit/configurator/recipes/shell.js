@@ -3,6 +3,7 @@
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
 // beside it. With an address in the field, Novara's kind of field and Load in place of the search.
+// Below the top bar's least, what gives way in the order picked (topbar.js), the bell staying.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
@@ -32,7 +33,9 @@ function markup(o) {
     if (o.kind === 'rail') {
         return `<div class="hk-shell">
     <nav class="hk-rail${o.middle === 'on' ? ' hk-middle' : ''}" aria-label="Places">
-${places.map(([id, name, ic], i) => `        <a class="hk-place" href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('\n')}
+        <div class="hk-rail-places">
+${places.map(([id, name, ic], i) => `            <a class="hk-place" href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('\n')}
+        </div>
         <div class="hk-rail-foot">
 ${icons.map(([id, , ic, word]) => id === 'bell'
         ? `            <button class="hk-place" data-list="${id}" aria-expanded="false">${icon(ic)}${word}</button>`
@@ -45,14 +48,15 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
     </div>
 </div>`;
     }
+    const gives = o.gives === 'none' ? '' : ` data-hk-give-way="${o.gives.replaceAll('-', ' ')}"`;
     return `<div class="hk-shell">
     <div>
-        <header class="hk-topbar${wide}">
+        <header class="hk-topbar${wide}"${gives}>
             <div class="hk-topbar-start"><a class="hk-app-name" href="#home" data-place="home">Manhwara</a>
                 <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
             <div class="hk-topbar-field">${field(o)}</div>
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
-        ? `<button class="hk-icon-button" data-list="${id}" aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
+        ? `<button class="hk-icon-button" data-list="${id}" data-hk-stay aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
         : `<a class="hk-icon-button" href="#${id}" data-place="${id}" aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
         </header>
         ${page()}

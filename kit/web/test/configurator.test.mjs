@@ -18,7 +18,7 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.backgroundImage, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 },
+const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 }, gives: { width: 600 },
     // A row picked with no ease on the stage: the bar coming and the picked row's tint would otherwise
     // be read at two points of their eases, and two states that are the same would differ.
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
@@ -318,7 +318,7 @@ const shellAt = () => p.js(`JSON.stringify((() => {
     const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), right: Math.round(innerWidth - b.right), bottom: Math.round(innerHeight - b.bottom) }; };
     const cs = s => document.querySelector(s) && getComputedStyle(document.querySelector(s));
     const ends = [...document.querySelectorAll('.hk-topbar-end > *')].map(e => e.getBoundingClientRect());
-    const places = [...document.querySelectorAll('.hk-rail > .hk-place')].map(e => e.getBoundingClientRect());
+    const places = [...document.querySelectorAll('.hk-rail-places > .hk-place')].map(e => e.getBoundingClientRect());
     const cur = document.querySelector('.hk-rail [aria-current="page"], .hk-place-switch [aria-current="page"]');
     return { bar: r('.hk-topbar'), field: r('.hk-topbar-field'), mid: Math.round(innerWidth / 2), barMid: (() => { const b = document.querySelector('.hk-topbar').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
         fieldMid: (() => { const b = document.querySelector('.hk-topbar-field').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
@@ -329,8 +329,8 @@ const shellAt = () => p.js(`JSON.stringify((() => {
             iconSize: Math.round(cur.querySelector('.hk-icon').getBoundingClientRect().width), word: [getComputedStyle(cur).fontSize, getComputedStyle(cur).fontWeight].join(), text: cur.textContent.trim() },
         ends: ends.map(b => Math.round(b.width)).join(), gaps: ends.slice(1).map((b, i) => Math.round(b.left - ends[i].right)).join(), endRight: ends.length ? Math.round(innerWidth - ends.at(-1).right) : null,
         rail: r('.hk-rail'), height: innerHeight, places: places.map(b => Math.round(b.width) + 'x' + Math.round(b.height) + '@' + Math.round(b.x)).join(), placeGaps: places.slice(1).map((b, i) => Math.round(b.top - places[i].bottom)).join(),
-        hover: (() => { const e = document.querySelector('.hk-rail > .hk-place:not([aria-current])'); return e && { shade: getComputedStyle(e).backgroundColor === tok('var(--hover)'), ink: getComputedStyle(e).color === tok('var(--text)', 'color') }; })(),
-        foot: r('.hk-rail-foot'), links: [...document.querySelectorAll('.hk-rail > .hk-place, .hk-place-switch > *')].every(e => e.localName === 'a' && e.getAttribute('href')),
+        hover: (() => { const e = document.querySelector('.hk-rail-places > .hk-place:not([aria-current])'); return e && { shade: getComputedStyle(e).backgroundColor === tok('var(--hover)'), ink: getComputedStyle(e).color === tok('var(--text)', 'color') }; })(),
+        foot: r('.hk-rail-foot'), links: [...document.querySelectorAll('.hk-rail-places > .hk-place, .hk-place-switch > *')].every(e => e.localName === 'a' && e.getAttribute('href')),
         said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
 await onStage('kind=top', 1400, 'shell');
 const topShell = await shellAt();
@@ -370,7 +370,7 @@ ok(railShell.cur.high && railShell.cur.ink && railShell.cur.icon && railShell.cu
     `shell stage, rail: the place shown on the high surface in ink, its icon 22 in the accent, its word 12 px 600; the foot 12 above the end (${JSON.stringify(railShell)})`);
 ok(railShell.bar.x === 80 && railShell.bar.h === 60 && railShell.field.w === 480 && railShell.fieldMid === railShell.barMid && railShell.ends === '',
     `shell stage, rail: beside it the top line, the search alone at its middle (${JSON.stringify([railShell.bar, railShell.field, railShell.barMid])})`);
-const other = await p.centre('.hk-rail > .hk-place:not([aria-current])');
+const other = await p.centre('.hk-rail-places > .hk-place:not([aria-current])');
 await p.mouse('mouseMoved', other.x, other.y, 'none'); await settled();
 const railHover = await shellAt();
 ok(railHover.hover.shade && railHover.hover.ink, `shell stage, rail: the pointer's shade and ink on another place (${JSON.stringify(railHover.hover)})`);
@@ -378,21 +378,99 @@ await p.mouse('mouseMoved', 700, 400, 'none');
 await p.js(`scrollTo(0, 300)`); await settled();
 const railScrolled = await shellAt();
 ok(railScrolled.rail.y === 0 && railScrolled.bar.y === 0, `shell stage, rail: it and the top line stay as the page scrolls (${JSON.stringify([railScrolled.rail, railScrolled.bar])})`);
-await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail > .hk-place:not([aria-current])'); await settled();
+await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail-places > .hk-place:not([aria-current])'); await settled();
 const railPressed = await shellAt();
 ok(railPressed.cur.text === 'Library' && railPressed.said === 'Library shown', `shell stage, rail: pressing the Library shows it alone, said (${JSON.stringify([railPressed.cur?.text, railPressed.said])})`);
-// The places in the middle: as much room above the first as under the last to the foot (less the
-// rail's gap of 4 before it), the foot staying 12 above the end; without the option the first
-// place is 12 from the top.
-const middleAt = () => p.js(`JSON.stringify((() => { const pl = [...document.querySelectorAll('.hk-rail > .hk-place')].map(e => e.getBoundingClientRect()), ft = document.querySelector('.hk-rail-foot').getBoundingClientRect();
-    return { above: Math.round(pl[0].top - 12), below: Math.round(ft.top - 4 - pl.at(-1).bottom), foot: Math.round(innerHeight - ft.bottom) }; })())`).then(JSON.parse);
+// The places in the middle: centred in the window's height, as much room above the first as under
+// the last to the window's end, the foot staying 12 above the end; without the option the first
+// place is 12 from the top. As the window grows shorter they rise once 24 is all that is left to
+// the foot, down to the rail's least: 12, the places, the 24, the foot, 12.
+const middleAt = () => p.js(`JSON.stringify((() => { const pl = [...document.querySelectorAll('.hk-rail-places > .hk-place')].map(e => e.getBoundingClientRect()), ft = document.querySelector('.hk-rail-foot').getBoundingClientRect();
+    return { above: Math.round(pl[0].top), below: Math.round(innerHeight - pl.at(-1).bottom), toFoot: Math.round(ft.top - pl.at(-1).bottom), foot: Math.round(innerHeight - ft.bottom),
+        least: Math.round(12 + (pl.at(-1).bottom - pl[0].top) + 24 + ft.height + 12) }; })())`).then(JSON.parse);
 const topPlaces = await middleAt();
 await onStage('kind=rail&middle=on', 1400, 'shell');
 const middlePlaces = await middleAt();
-ok(topPlaces.above === 0 && middlePlaces.above > 100 && Math.abs(middlePlaces.above - middlePlaces.below) <= 1 && middlePlaces.foot === 12,
-    `shell stage, rail: the places in the middle, between the top and the foot (${JSON.stringify({ topPlaces, middlePlaces })})`);
+ok(topPlaces.above === 12 && middlePlaces.above > 100 && Math.abs(middlePlaces.above - middlePlaces.below) <= 1 && middlePlaces.toFoot > 24 && middlePlaces.foot === 12,
+    `shell stage, rail: the places in the middle, centred in the window's height (${JSON.stringify({ topPlaces, middlePlaces })})`);
 const shellAudit = await p.js(alignAudit);
 ok(shellAudit.off.length === 0, `shell stage: ${shellAudit.compared} pairs aligned${shellAudit.off.length ? '\n' + report(shellAudit.off) : ''}`);
+/** The window at this height, its width as it is. */
+const tall = async height => { await p.send('Emulation.setDeviceMetricsOverride', { width: 1400, height, deviceScaleFactor: 1, mobile: false }); await until(`innerHeight === ${height}`); await settled(); };
+const shortened = {};
+for (const h of [middlePlaces.least + 100, middlePlaces.least]) { await tall(h); shortened[h] = await middleAt(); }
+const [risen, least] = [shortened[middlePlaces.least + 100], shortened[middlePlaces.least]];
+ok(risen.toFoot === 24 && risen.above > least.above && risen.foot === 12 && least.above === 12 && least.toFoot === 24 && least.foot === 12,
+    `shell stage, rail: the places rise as the window shortens, 24 kept to the foot, down to its least, ${middlePlaces.least} (${JSON.stringify(shortened)})`);
+await tall(1000);
+
+// The top bar below its least: what the app names gives way, in its order, each way whole. At 600,
+// for every order, the bar fits and nothing in it is cut or overlaps, the ways in force the first
+// of the order, each as it should look (two icons to fold, so more is one step here): the
+// switch's icons alone, 40 × 32, each word its tooltip; the folded icons gone and More last at the
+// end, the bell staying; the field gone and its icon first at the end.
+const gaveAt = () => p.js(`JSON.stringify((() => { const bar = document.querySelector('.hk-topbar'), b = bar.getBoundingClientRect();
+    const shown = [...bar.querySelectorAll('.hk-topbar-start > *, .hk-place-switch > a, .hk-topbar-field, .hk-topbar-end > *')].filter(e => e.checkVisibility({ visibilityProperty: true }))
+        .filter(e => !e.matches('.hk-topbar-start > .hk-place-switch')).map(e => [e, e.getBoundingClientRect()]);
+    const inside = shown.every(([, r]) => r.left >= b.left + 20 - 0.5 && r.right <= b.right - 20 + 0.5);
+    const apart = shown.every(([e, r], i) => shown.every(([f, s], j) => j <= i || e.contains(f) || f.contains(e) || r.right <= s.left + 0.5 || s.right <= r.left + 0.5));
+    const sw = [...bar.querySelectorAll('.hk-place-switch > a')];
+    const end = [...bar.querySelectorAll('.hk-topbar-end > *')].filter(e => e.checkVisibility());
+    const cut = shown.some(([e]) => e.scrollWidth > e.clientWidth + 0.5 || e.scrollHeight > e.clientHeight + 0.5);
+    return { gave: bar.dataset.hkGave ?? '', inside, apart, cut, overflow: document.documentElement.scrollWidth > innerWidth,
+        switch: sw.map(a => Math.round(a.getBoundingClientRect().width) + 'x' + Math.round(a.getBoundingClientRect().height) + (a.dataset.tip ? ':' + a.dataset.tip : '')).join(),
+        end: end.map(e => e.getAttribute('aria-label')).join(), field: bar.querySelector('.hk-topbar-field').checkVisibility() }; })())`).then(JSON.parse);
+const orders = partOf('shell').options.find(o => o.id === 'gives').values.map(v => v.id).filter(v => v !== 'none');
+const given = {};
+for (const order of orders) {
+    await onStage(`kind=top&gives=${order}`, 600, 'shell');
+    const g = given[order] = await gaveAt(), ways = order.split('-'), gave = g.gave.split(' ').filter(Boolean);
+    const looks = { words: g.switch === '40x32:Home,40x32:Library', more: g.end.endsWith('New chapters,More') && !g.end.includes('Settings'), search: !g.field && g.end.startsWith('Search Asura,') };
+    // No more of them than it needs: the order cut before the last way taken, the bar no longer fits
+    // (More is one step here, so one way left out is one step). The bar refitted as an app does on
+    // changing what it holds: a resize there and back can fall between frames, unseen.
+    await p.js(`(async () => { const bar = document.querySelector('.hk-topbar'); bar.dataset.hkGiveWay = ${JSON.stringify(ways.slice(0, Math.max(0, gave.length - 1)).join(' '))};
+        (await import(new URL('../web/topbar.js', location.href).href)).fitTopBar(bar); })()`);
+    await settled();
+    const fewer = await gaveAt();
+    ok(g.inside && g.apart && !g.cut && !g.overflow && gave.length > 0 && gave.every(w => ways.slice(0, gave.length).includes(w)) && ways.every(w => looks[w] === gave.includes(w))
+        && fewer.gave.split(' ').filter(Boolean).length === gave.length - 1 && !fewer.inside,
+        `shell stage, top bar at 600, ${ways.join(', ')}: the first of them taken, as many as it needs, each whole, nothing cut (${JSON.stringify({ ...g, fewer: [fewer.gave, fewer.inside] })})`);
+}
+await onStage('kind=top&gives=none', 600, 'shell');
+const notGiven = await gaveAt();
+ok(notGiven.gave === '' && notGiven.overflow, `shell stage, top bar at 600 giving nothing: the window past the bar's least scrolls (${JSON.stringify(notGiven)})`);
+// Each way at work, all three taken at 400: the search's icon opens the field across the bar,
+// focused, the start and the end unseen under it; Esc closes it, focus back on the icon; More
+// lists the folded icons as links, the bell not among them, and an item picked acts as its icon;
+// the window wide again, every way undone.
+await onStage('kind=top&gives=words-more-search', 400, 'shell');
+const all = await gaveAt();
+ok(all.gave === 'words more search' && all.inside && all.apart && all.end === 'Search Asura,New chapters,More', `shell stage, top bar at 400: all three ways taken (${JSON.stringify(all)})`);
+const acrossAt = () => p.js(`JSON.stringify((() => { const bar = document.querySelector('.hk-topbar'), b = bar.getBoundingClientRect(), f = bar.querySelector('.hk-topbar-field').getBoundingClientRect();
+    return { open: bar.hasAttribute('data-hk-searching'), field: bar.querySelector('.hk-topbar-field').checkVisibility() && [Math.round(f.left - b.left), Math.round(b.right - f.right)].join(),
+        hidden: [...bar.querySelectorAll('.hk-topbar-start, .hk-topbar-end')].every(e => !e.checkVisibility({ visibilityProperty: true })),
+        focus: document.activeElement.localName + ':' + document.activeElement.getAttribute('aria-label') }; })())`).then(JSON.parse);
+await p.click('.hk-topbar-search'); await settled();
+const across = await acrossAt();
+await p.key('Escape'); await settled();
+const closed = await acrossAt();
+ok(across.open && across.field === '20,20' && across.hidden && across.focus === 'input:Search Asura' && !closed.open && !closed.field && !closed.hidden && closed.focus === 'button:Search Asura',
+    `shell stage, top bar at 400: the search's icon opens the field across the bar, focused; Esc closes it, focus on the icon (${JSON.stringify({ across, closed })})`);
+await p.click('.hk-topbar-more'); await settled();
+const moreItems = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.localName + ':' + i.textContent.trim()))`).then(JSON.parse);
+await p.click('.hk-topbar > hk-menu > :last-child'); await settled();
+const picked = await p.js(`JSON.stringify({ said: document.getElementById('said').textContent, current: document.querySelector('.hk-topbar-end [aria-current="page"]')?.getAttribute('aria-label'), menu: document.querySelector('.hk-topbar > hk-menu').matches(':popover-open') })`).then(JSON.parse);
+ok(moreItems.join() === 'a:Downloads,a:Settings' && picked.said === 'Settings shown' && picked.current === 'Settings' && !picked.menu,
+    `shell stage, top bar at 400: More lists the folded icons as links, the bell staying; one picked acts as its icon (${JSON.stringify({ moreItems, picked })})`);
+// Past every way, the bell marked to stay is not folded: the window's least holds instead.
+await resize(360); await settled();
+const past = await gaveAt();
+ok(past.gave === 'words more search' && past.end === 'Search Asura,New chapters,More', `shell stage, top bar at 360: the bell stays past every way (${JSON.stringify(past)})`);
+await resize(1400); await settled();
+const wideAgain = await gaveAt();
+ok(wideAgain.gave === '' && !wideAgain.switch.includes(':') && wideAgain.end === 'New chapters,Downloads,Settings' && wideAgain.field,
+    `shell stage, top bar wide again: every way undone (${JSON.stringify(wideAgain)})`);
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
 // its default; choosing another pill moves nothing and is said.

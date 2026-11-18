@@ -626,7 +626,7 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu-item {
     display: flex; align-items: center; gap: 10px; flex: none; height: 34px; padding: 0 10px;
     border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text);
-    text-align: left; white-space: nowrap; outline: 0;
+    text-align: left; white-space: nowrap; text-decoration: none; outline: 0;
 }
 .hk-menu-item:not([aria-disabled="true"]):is(:hover, :focus-visible) { background: var(--hover); }
 .hk-menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -1276,17 +1276,21 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
 .hk-shell:has(> .hk-rail) { grid-template-columns: auto minmax(0, 1fr); }
 /* The rail (Vocara's): 80 wide at the window's start and its whole height, the page's ground, a
-   hairline at its end; the places as blocks 64 × 56, 4 apart, the icon 22 over the word 12 px 600;
-   at its foot (.hk-rail-foot) what stays in sight and what is no place, as blocks too. */
+   hairline at its end; the places (.hk-rail-places) as blocks 64 × 56, 4 apart, the icon 22 over
+   the word 12 px 600; at its foot (.hk-rail-foot) what stays in sight and what is no place, as
+   blocks too. */
 .hk-rail {
     position: sticky; top: 0; z-index: 6; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
     gap: var(--space-1); width: 80px; height: 100vh; padding: var(--space-3) 0; border-right: 1px solid var(--hairline); background: var(--bg);
 }
-.hk-rail-foot { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; }
-/* .hk-middle (Vocara's): the places centred in the height between the rail's top and its foot. */
-.hk-rail.hk-middle > :nth-child(1 of .hk-place) { margin-top: auto; }
-.hk-rail.hk-middle > :nth-last-child(1 of .hk-place) { margin-bottom: auto; }
-.hk-rail.hk-middle > .hk-rail-foot { margin-top: 0; }
+.hk-rail-places, .hk-rail-foot { display: flex; flex-direction: column; gap: var(--space-1); }
+.hk-rail-foot { margin-top: auto; }
+/* .hk-middle (Vocara's): the places centred in the window's height, the foot at the foot, at least
+   24 between them; as the window grows shorter they rise once that 24 is all that is left. The
+   window's least height is the rail's: its 12 at each end, the places, the 24 and the foot. */
+.hk-rail.hk-middle { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(max-content, 1fr); justify-items: center; gap: 0; }
+.hk-rail.hk-middle > .hk-rail-places { grid-row: 2; }
+.hk-rail.hk-middle > .hk-rail-foot { grid-row: 3; align-self: end; margin-top: var(--space-5); }
 .hk-place {
     box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); flex: none;
     width: 64px; height: 56px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted);
@@ -1302,8 +1306,9 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
    82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
    switch), the field (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the icon
    buttons, 4 apart). The field keeps 24 from each side's content: centred while there is room, it
-   then moves toward the lighter side, then narrows to its least; below that the window does not go
-   (its least width the app's, INTERFACE.md). Beside a rail it holds the search alone. */
+   then moves toward the lighter side, then narrows to its least; below that, what the app names
+   gives way (below), and past that the window does not go (its least width the app's,
+   INTERFACE.md). Beside a rail it holds the search alone. */
 .hk-topbar {
     position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: grid; align-items: center; column-gap: var(--space-5);
     grid-template-columns: minmax(max-content, 1fr) minmax(240px, 480px) minmax(max-content, 1fr); height: 60px; padding: 0 20px;
@@ -1331,3 +1336,16 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-place-switch > a[aria-current="page"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
 /* An icon at the end lit while its screen or its list is shown, as under the pointer. */
 .hk-topbar-end .hk-icon-button:is([aria-current="page"], [aria-expanded="true"]) { background: var(--hover); color: var(--text); }
+/* Below the least, what gives way, in the order the app names in data-hk-give-way, each way whole
+   (topbar.js writes data-hk-gave). words: the switch's icons alone, 40 × 32, each word its tooltip. */
+.hk-topbar[data-hk-gave~="words"] .hk-place-switch > a { gap: 0; padding: 0 12px; font-size: 0; }
+/* more: the folded icons gone from the end, in the More menu (⋮, last at the end). */
+.hk-topbar-end > [data-hk-folded] { display: none; }
+/* search: the field an icon, first at the end; the start and the end then share the bar, 24 apart. */
+.hk-topbar[data-hk-gave~="search"] { grid-template-columns: minmax(max-content, 1fr) max-content; }
+.hk-topbar[data-hk-gave~="search"] > .hk-topbar-field { display: none; }
+.hk-topbar[data-hk-gave~="search"] > .hk-topbar-end { grid-column: 2; }
+/* Its icon pressed: the field across the bar, over the start and the end, which keep their places
+   under it unseen (so the bar is measured alike), until Esc or focus leaving it. */
+.hk-topbar[data-hk-gave~="search"][data-hk-searching] > .hk-topbar-field { display: block; grid-column: auto; position: absolute; top: 50%; right: 20px; left: 20px; translate: 0 -50%; }
+.hk-topbar[data-hk-gave~="search"][data-hk-searching] > :is(.hk-topbar-start, .hk-topbar-end) { visibility: hidden; }
