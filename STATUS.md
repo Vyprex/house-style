@@ -52,11 +52,12 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
 **Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed, `concept.md` in
 `reviews/h5-2026-11-18/` (e9b212f). **Step 4, item by item as H4**, each item's INTERFACE.md rule
-in its commit (KIT.md). **Item 1 built** (872c9ad, e277265); its second look 59e5270, More's items
-mended. **The app's own, and the kit's** (agreed): **built, committed** (the rule in INTERFACE.md
-and KIT.md; `data-hk-fold`, the kit's order unwritten; `order` options as rows on the
-configurator; checks, 7 faults new); the gate 19 run, 19 caught, 0 missed. **Next:** show the
-owner `kit.html#shell`. Then *Open as a window* (app.js); item 2. See all's rule 9
+in its commit (KIT.md). **Item 1 built** (872c9ad, e277265, 59e5270, 3d65faf: the app's own,
+seen, *"works"*). ***Open as a window*: built, uncommitted on the newer device** (app.js,
+stage.html; a check, 4 faults new), the configurator suite 171 passing; the gate (`--changed
+--at-once 1`, 9 faults) stopped by Claude Code at 0.7 GB free before any ran. **Next:** the gate,
+outside Claude Code if memory is short (LESSONS 2026-11-15); one commit, push; show the owner.
+Item 2. See all's rule 9
 exception with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
