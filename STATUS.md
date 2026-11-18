@@ -52,13 +52,14 @@ their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once*
 H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
 **Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 done, in `reviews/h5-2026-11-18/`
-(`concept.md`, its 18 items at the end; `taste.html`). The owner: item 2 agreed (grey focus); 15
-to pick; on 1, *"maybe it's not the right call to force this decision for every project"*: the
-shell becomes each project's pick. `shell.html` draws it on each one's own screen, full size,
-with what decides and a rule for *On the desktop*: recommended Manhwara the top bar, Vocara the
-rail, Novara the top bar; See all (a), seen on Home's 8 shelves. **Exact next step:** the owner
-picks there (each shell, items 6 and 15); then INTERFACE.md and concept.md's items 1 and 6 are
-rewritten to the picks, and step 4. Guard: 0 commits to parts, 1 to tools.
+(`concept.md`, its 18 items at the end; `taste.html`; `shell.html`, each project's screen in both
+shells). The owner: item 2 agreed (grey focus); item 1 the shell **each project's pick**, agreed
+as recommended: Manhwara the top bar, Vocara the rail, Novara the top bar (*"the bars are good"*);
+item 6 the owner prefers Manhwara's quiet look on Home; proposed back: that look in all three
+places, the bell's foot too (one act, one look), still a real link (`<a>`, middle click), an
+exception to *a link is the accent* — to confirm. Item 15 explained, still to pick. **Exact next
+step:** the owner's word on 6 and 15; then INTERFACE.md (*On the desktop*: `shell.html`'s rule;
+See all's look) and concept.md's items 1, 4, 6 rewritten, and step 4. Guard: 0 to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
