@@ -55,10 +55,10 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*). ***Open as a window*:
 committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught, 0 missed).
 **Next:** the owner opens `kit.html#shell` › Open as a window in their own Chrome (headless: one
-size). **Items 2, 3 held** for a search popup. **A survey of chikari.moe, half-done** (the owner's
-ask), as kit, screen or app: `reviews/chikari-2026-11-18/findings.md`. **Exact next step:** its
-*Still to look at*, first *Import*; then a page for the owner; agreed, its K1 replaces 2 and 3 in
-`concept.md`. See all's rule 9 exception with item 6. Guard: 1 commit to parts, 1 to tools.
+size). **Items 2, 3 held** for a search popup. **A survey of chikari.moe: all seen** (the owner's
+ask): `reviews/chikari-2026-11-18/findings.md`; chikari left logged out, its *Sync* not pressed.
+**Exact next step:** its item 5, each finding weighed against Manhwara and the kit, then a page
+for the owner (an Artifact); agreed, its K1 replaces 2 and 3 in `concept.md`. See all's rule 9 exception with item 6. Guard: 1 commit to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

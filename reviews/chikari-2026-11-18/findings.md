@@ -24,6 +24,23 @@ Inter, ground `rgb(21 24 29)`.
   Enter with nothing highlighted opens the first result. Esc closes.
   *Against H5:* H5's concept items 2–3 have the field in the bar with suggestions under it; the
   owner held them for exactly this (§ Now). Proposed: the popup replaces 2–3.
+  Seen logged out too (2026-11-18): opened empty, it shows **Recent** (the series opened from
+  it before) with a **Clear** at the heading's end, under the tabs, in place of the grey line.
+- **K6. A settings panel at the side, pinnable** (the reader's ⚙): an `aside` 400 wide over the
+  page's right edge, its head the series' name, a **pin** (*Pin open*, `aria-pressed`) and ×;
+  then ‹ *Chapter 1 ⌄* ›, *Comments*, and groups under small capital headings, each control on a
+  raised card: sliders with their value at the heading's end and min/max at the ends (*Strip
+  width 50 %, 10 %–100 %*), two-way segments (*Clamp · Natural*, *Eager · Lazy*), switches, a
+  radio list in one card (*Loading method*), a **3 × 2 grid of arrows** picking a corner or edge
+  (*Progress indicator* place), and **Graphics ›** folded (brightness, contrast, saturation,
+  warmth, invert, upscaling, background colour). *Worse:* *Click behavior* is a button that
+  cycles *Settings → Hybrid → Nothing → Scroll* on each press, the choices unseen; a click on
+  the page opens the panel by default. *Against the kit:* its side panel has no pin; the arrow
+  grid is a placement picker it lacks (`hk-place` is the kit's: compare before taking).
+- **K7. A comment thread folds by its line**: the line left of the replies is itself the button
+  (`aria-label` *Collapse replies*, `aria-expanded`, 32 wide, the thread's whole height);
+  folded, the line curves into a chip **› 5 replies**. *Against the kit:* no thread part;
+  Manhwara has no comments — kit only if a project has threads.
 - **K2. A facet with three states: include, exclude, off.** A genre in the Genres menu: one
   press ticks it (accent box, ✓, `?genre=action`), the next excludes it (red box, ×,
   `?genre_exclude=action`), the next clears it. The menu's button counts both (*Genres · 1*).
@@ -62,6 +79,20 @@ Inter, ground `rgb(21 24 29)`.
   (accent, the chapter at its end), the status picker, add to list, ⋯, report. Chapters: pills
   *Overview · All · Read · Unread*, *All scans ⌄*, a search icon, ↑ ↓; rows *Ch. 348 · 👥 Asura
   · 4 days ago · ○* (mark read). Manhwara's chapter list does more (ticks, setting progress).
+
+- **S9. The reader's frame** (a manhwa, strip mode; paged was not offered for it): a rail of
+  five icon buttons at the top right on a dark card (settings, fullscreen, series details, home,
+  comments); a pill **0 %** at the bottom centre, the chapter's progress (its place and *Page ·
+  Chapter* chosen in K6, a thin bar optional). The chapter's end: a full-width band split in two,
+  **📖 the series** left and **› next chapter** right, icons only, then *↑ Back to reading*, a
+  toolbar (comments, chapters, history | bookmark, home, top) and the comments (*New ⌄*,
+  refresh). The arrow keys and Space scroll natively; no keys of its own found.
+  *Against Manhwara:* the halves at the end and the progress pill to weigh beside its reader.
+- **S10. Logged out**: Home keeps *Continue Reading* from this browser and adds a card *Don't
+  lose your place — You're partway through 1 series, saved only in this browser*; the series
+  page offers only *Start reading · Episode 1* and *Bookmark* (no status, no rating), and still
+  said *Start reading* after chapter 1 was read to 100 %. A public site's; not Manhwara's (one
+  user).
 
 ### Screen (first pass)
 
@@ -127,11 +158,10 @@ Inter, ground `rgb(21 24 29)`.
 
 1. ~~Import~~: seen, A9 (2026-11-18). Pressing *Sync 14 bookmarks* waits for the owner.
 2. ~~Downloads~~: seen, A10 (2026-11-18).
-3. The reader (logged out, so the owner's progress is untouched): its settings (Display,
-   *Graphics* folded with a dot and Reset), paged and strip modes, keys, the progress bar,
-   next chapter, comments (collapsing a thread by its line).
-4. Log out (the avatar menu), then Home, search and a series page logged out. The owner logs in
-   again themselves.
+3. ~~The reader~~: seen logged out, K6, K7, S9 (2026-11-18). *Click behavior* was cycled once
+   by mistake and set back to *Settings*.
+4. ~~Logged out~~: S10, K1's *Recent*. **The session left chikari logged out**: the owner logs
+   in again themselves.
 5. Then sort, weigh each against Manhwara and the kit, and write the page for the owner.
 
 ## Not taken (worse or not Manhwara's)
