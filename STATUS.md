@@ -51,11 +51,12 @@ Replayed over 95 kit commits: median 8.3 → 0.7 min, total 1167 → 121; 422270
 their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once**. Manhwara takes
 H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
-**Batch H5** (the owner's *"go"*, 2026-11-18): step 2 done, measured in Manhwara's app (66b3837),
-the figures in `reviews/h5-2026-11-18/concept.md`. **Exact next step:** step 3, the proposal at
-its end with a `taste.html`, as H4's. Among it: the top bar against INTERFACE.md's narrow rail;
-the search's focus in the accent (H3's turns grey); *See all*, not a quiet button; `+3` as
-`hk-badge` or not; a shelf as a one-row `hk-cover-grid`. Guard: 0 commits to parts, 1 to tools.
+**Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 done. `reviews/h5-2026-11-18/`:
+`concept.md` holds the figures and, at its end, the proposal (18 items); `taste.html` draws its
+four matters of taste (1 the shell: the rail recommended over Manhwara's top bar; 2 the search's
+focus grey; 6 *See all* a link in the accent; 15 the shown tab's icon in the accent).
+**Waiting on the owner:** the proposal agreed once (step 3), then step 4 builds it. Guard so far:
+0 commits to parts, 1 to tools.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

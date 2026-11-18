@@ -1,7 +1,7 @@
 # Batch H5, the rest of Manhwara's built screens and moving around — the concept
 
-**Measured 2026-11-18** (STATUS § Next, *One batch*, step 2); the proposal, step 3, comes next and
-waits for the owner. The parts are those under *What waits for a project*, H5: Home, the series
+**Measured 2026-11-18** (STATUS § Next, *One batch*, step 2); the proposal, step 3, at the end,
+waits for the owner, its taste drawn in `taste.html`. The parts are those under *What waits for a project*, H5: Home, the series
 page, Settings (its tabs and theme picker), the bell and New chapters, Back / Forward, the global
 search, *See all*, and the screen patterns those show. Measured in Manhwara's built app (`main` at
 66b3837, `web/dist` rebuilt the same day, its prototype data, read-only) by `node
@@ -167,3 +167,166 @@ series opens at 0, is left at 500, returns at 500 after Forward and after a relo
 its own place (not one per address), held while the screen arranges itself, the browser's own
 memory switched off; a variant switched (a Settings tab) replaces the step. As INTERFACE.md,
 *Moving around*: a behaviour for the kit's pages and a recipe, not a look.
+
+## Noticed while measuring
+
+- The series page's *More* shows when the description is two lines and nothing is cut: the kit's
+  shows it only where the text is cut (item 13).
+- The global search's focus is the accent, H3's search page's the grey: one field, two looks.
+- *See all* has three looks for one act (a shelf's end muted, the search's section line muted and
+  small, the bell's foot in the accent).
+
+## The proposal: one design for every project
+
+As in H3 and H4, the kit's figures where the two differ by a detail, Manhwara's where the kit has
+nothing; **taste**, drawn side by side in `taste.html` (open it from the disk), is marked so, with
+the pick recommended. What stays Manhwara's screen and no kit part: *Latest on Asura* (a series
+with its three newest chapters), the comments, the AniList panel, Home's order of shelves. They
+are made of kit parts (the cover, the status pill, menu-like rows, the badge).
+
+### The shell and moving around
+
+1. **The desktop shell** — **taste:** (a) **INTERFACE.md's narrow rail:** 80 wide at the
+   window's start, the page's ground, a hairline at its end; the places as blocks 64 × 56, radius
+   12, 4 apart, the icon 22 over the word 12 px 600, 4 apart, in the muted grey; the place shown
+   lit as one block (item 15's look), under the pointer `--hover` and full ink. Manhwara's places:
+   Home, the Library, Downloads (its ring as now); at the rail's foot the bell, Settings and the
+   avatar (Manhwara's profile of 2026-11-13 already puts it *at the rail's foot*). Beside the rail
+   a top line 60 high, sticky, the ground at 82 % with a hairline under, holding only the search,
+   centred, 480 at most. (b) **Manhwara's top bar**, and INTERFACE.md changed to allow it for an
+   app of two or three places: the name, the places as a pill of two, the search centred, the
+   icons at the end. What weighs: Manhwara tried a rail and rejected it on 2026-11-03 (its
+   manifest, *Rejected after trying*); the house rule came two days later from the collection of
+   all six apps and names Manhwara's top bar as what moves to it (STATUS § Next,
+   *Navigation and screens*); a rail holds two to five places in every app and is the Android
+   tabs' twin, where a pill of two holds two. **Recommended: (a)**, the house rule as written;
+   Manhwara's search, bell and Downloads keep their looks inside it. With (b) the rail rule is
+   changed in INTERFACE.md (*How it changes* 2) and the other apps' sessions are told.
+2. **The search in the shell** (`hk-search`, its new option *suggestions*): the kit's pill search
+   field (H3's) at 40 (Manhwara 38), 480 at most; *Ctrl K* at its end as a key sign (new,
+   `.hk-key.small`: 20 high, 11 px in the faint grey, padding 0 6, radius 6, the strong hairline),
+   gone while there is text; Ctrl K focuses the field from any screen but the reader. **Its focus
+   — taste:** (a) the kit's: the border in the muted grey, as every field (H3's search page too);
+   (b) Manhwara's accent. **Recommended: (a)**: the kit's rule (*a field with focus: never the
+   accent; the caret says where*), and one field, one look.
+3. **Its panel of suggestions:** a popover 8 under the field and its width, by the kit's layer
+   (`--surface-high`, the strong hairline, radius 18 as Manhwara's, the shadow), padding 6, in
+   its own scroll. Empty: section lines 30 high, 12 px 600 in the faint grey, an action at the end
+   (*Clear* a quiet button, small: it acts here; *See all* item 6). A result a row of the kit's
+   list on the page (rounded, no lines between: a layer's rows are a menu's), 64 high with one
+   grey line under the title, 76 with two; the cover 36 × 50 radius 8 (7); the typed words in the
+   accent (new: what matched, as Manhwara); the status pill or *Bookmark* at its end. ↓ ↑ move the
+   chosen row (`--hover`, as a menu's), Enter opens it, Esc closes the panel by the layers' rule,
+   the text kept. Typed: at the foot *199 results · open with filter*, a link line 40 high, a
+   hairline above. Too short or nothing found: one line in the faint grey. A late answer never
+   paints over a newer one (INTERFACE.md).
+4. **The bell and the shell's icons:** in the rail (a), a rail block like the others; in a top
+   bar (b), `hk-icon-button` at 40 with the kit's radius 12 (Manhwara's round give way). **The
+   count on its corner** (the badge's new option, `.hk-badge.hk-on-icon`): 18 high, 18 at least,
+   padding 0 5, the accent itself with `--on-accent` (the badge's rule on a picture), 11 px 700,
+   figures of one width; its top right at the icon's (top 3, right 1 on a button of 40).
+5. **The bell's list** (a popover, `hk-popover` with a list): 400 inside, its end at the bell's
+   end (beside the rail, its top at the bell's top). Its heading line: *New chapters* 14 px 600
+   (the kit has no heading in a layer yet, and no weight 650: Manhwara's 15 650 gives way to the
+   body's size at the kit's strong weight), its count at the
+   end 13 px in the faint grey. Its rows rounded with no line between, as the suggestions' (item
+   3), 72 high, 400 at most then their own scroll: the cover 40 × 56 radius 8, 12 after it the
+   title 14 px 600 cut with … over *Chapters 21–23* 12 px faint; at the end the time 11 px faint
+   over the badge (`hk-badge` as built: Manhwara's `+3` is it to the pixel). **Its end gives way
+   under the pointer** (new, `.hk-row-end-swap`) to one small round icon button, 8 from the end:
+   the kit's small is 32 (Manhwara 28); its tooltip *Mark read: the chapters stay unread* where
+   that is so. With the keyboard the button is in the Tab order of its row and shows on its
+   row's focus too, so the pointer is never the only way. Its foot: *See all* (item 6) the whole
+   width, 40 high, a hairline above; under it the setting row small (`hk-setting-row`, 13 px, the
+   switch) *Only series I'm caught up on*. Empty: the empty list's one centred line.
+6. **See all** — **taste:** (a) **the kit's link** in all three places, the accent with › 14,
+   no ground (under the pointer its underline): at a shelf's end 14 px, in the search's section
+   line 12 px 600, at the bell's foot 13 px 600, the whole width; (b) **Manhwara's three**: at a
+   shelf's end and in the search, muted with a ground under the pointer (the quiet button's
+   look, though it goes somewhere), at the bell's foot the accent. **Recommended: (a)**: it goes
+   somewhere, so it is a link (`INTERFACE.md`: *everything that leads somewhere is a real link*,
+   a middle click a new tab), and a muted one with a ground is the quiet button, which acts here.
+   Eight shelves give eight accent words on Home: drawn, so it is seen.
+7. **Moving around** (`kit/web/places.js`, from Manhwara's `places.ts`): each step of history
+   keeps its own place, not one per address; held while the screen arranges itself (as covers
+   come), then put back; the browser's own memory off (`history.scrollRestoration = 'manual'`); a
+   variant switched in place (a Settings tab, a list's view) replaces the step. Home left at 1600
+   comes back at 1600 by Back, Forward and a reload, as measured. A recipe and its check, no look.
+
+### Home: the shelf
+
+8. **The shelf** (new, `.hk-shelf`): its head line 40 high, gap 12: the heading (the kit's 18 px
+   600; Manhwara 20 650 gives way), after it its switch if it has one (`hk-segmented` at its 40,
+   or a menu button at 34 as a filter's), at the end *See all* (item 6). 12 under it **one row of
+   covers** (`.hk-cover-grid.hk-one-row`): as many cells as fit at the app's cover width (Manhwara
+   120 at least, `--hk-cover-width`), 20 apart, the rest not drawn; the cover card as built (H3).
+   Shelves 40 apart (`--space-7` is 48: Manhwara's 40 kept, as `--shelf-gap`). Until its list
+   comes, the places stand waiting (`.hk-waiting`); a list being replaced stays, faded (as built).
+9. **A ranked cover** (new, `.hk-cover-rank`): its place's figure on the cover at its foot left
+   (left 8, bottom 6), 34 px 800 white with a dark shadow, the same on every theme, as the sign is.
+10. **On a cover:** in the library, its status picker as a chip at the top left (H3's
+    `hk-status-pill`, 20 high, 11 px 700, opening the statuses); not in it, *+ Bookmark* there,
+    dark (the sign's black at 60 %), shown under the pointer and on the card's focus.
+11. **Continue reading:** `hk-card` with `hk-card-art` and H3's continue button, as built; the
+    cards 340 at least, 20 apart. Nothing new.
+
+### The series page: the detail screen
+
+12. **The detail screen** (the pattern, `.hk-detail`): the picture's art blurred across the top
+    (new, `.hk-detail-art`, the way `hk-card-art` is drawn, blurred 40, 420 high,
+    fading down); two columns, 260 and the rest, 36 apart, 120 under
+    the shell's top; **the first stays in place** as the page scrolls (sticky), gap 10: the large
+    picture (radius 18, `--radius-large`), the main action `hk-button.primary` the column's width
+    (*Start reading*, *Continue · Ch. 56*), the next action the same width (Manhwara: *Bookmark*,
+    then the status picker at 40), and **the facts** (new, `.hk-facts`, a `<dl>`): padding 14 16,
+    radius 12, `--surface-low`, 13 px, each fact's name in the faint grey at the start, its value
+    full ink at the end, 6 apart; a value may be a control (H3's number field, small).
+13. **Its second column:** the title (the kit's title, 26 px 700; Manhwara 30 gives way:
+    *Settings* and *New chapters* are 26 already); a line of figures 13 px muted, 18 apart; the
+    makers' names links (in the accent, by the kit's rule — Manhwara's are ink until the pointer:
+    § Now's proposal on links in ink holds it Manhwara's if the owner keeps that); the genres as
+    pills, links, 24 high (23), 12 px muted on `--surface-high`, the accent on its tint under the
+    pointer. **The description** (new, `.hk-more`): 14 px muted, 820 at most, cut at three lines,
+    *More* / *Less* the inline button after it, **shown only when the text is cut** (Noticed).
+14. **The chapters:** `hk-list` in a box (H3) with its head line (the tick for all, the count as
+    heading, the pill search field small, the segmented, the order's icon button); the box 620 high
+    in its own scroll. Comments are Manhwara's.
+
+### Settings
+
+15. **Upright tabs** (new, `hk-tabs.hk-upright`, `role=tablist`, the arrow keys moving): each 40
+    high, padding 0 12, radius 8, an icon 18 and 12 apart the word 14 px muted, 2 apart; the shown
+    one `--surface-high`, full ink thickened (0.6 px shadow, nothing moves); under the pointer
+    `--hover` and full ink. **The shown tab's icon — taste:** (a) Manhwara's, in the accent; (b)
+    full ink, as the segmented's chosen half (the kit's *chosen of a set is grey*). **Recommended:
+    (a)**: one sign of where one is, in a column of grey; the rail (item 1) takes the same, so the
+    two places-lists are one look. Tabs across (a screen's sections on the other apps) wait for
+    a project that shows them.
+16. **The Settings pattern:** the title 26 and the tabs in a column 230, sticky, 44 to the section
+    (820 at most); a tab picked scrolls to the top and replaces the step (item 7). The section's
+    heading 18 (Manhwara 20 650 gives way, as item 8), its boxes H4's setting sections.
+17. **The theme picker** (`hk-themes`, agreed in INTERFACE.md): a grid of cards 168 at least, 12
+    apart; each 117 high, padding 12, radius 12, gap 10, drawn in **its own theme's colours** (its
+    ground, the strong hairline, the name 13 px 700 in its accent; a small screen: a cover 26 × 36
+    radius 4, two lines 6 high, the second 60 % and muted; two pills 34 × 14, its accent and a
+    surface). The theme on: the app's accent as its border and a 1 px ring, a tick 16 at the
+    pills' end. **Under the pointer** (Manhwara has none; INTERFACE.md: *a hover marks what will
+    act*): its border in the muted grey. A radio group, the arrow keys moving and choosing.
+    *Custom* opens under the grid a box with `hk-color` fields, 24 apart, as Manhwara's. Editing,
+    renaming and duplicating a theme are presets', built in their batch.
+
+### The New chapters page
+
+18. `hk-list` on the page in groups (*New*, *Seen*), each group's heading line 18 with its meta
+    13 px faint 20 after it, the pick-all as INTERFACE.md has it; rows the kit's 64 (Manhwara 66),
+    radius 8, `--hover` under the pointer (Manhwara `--surface-low`); *Read 21* a small button (32;
+    34); Seen's *Clear* a quiet button (it acts here; Manhwara's link gives way); the selection bar
+    as Downloads'. The head's switch a setting row at the line's end. Nothing new beyond item 5.
+
+**Recipes:** the shell (rail, or top bar), search with suggestions, the bell and its list, the
+shelf (and ranked covers), the detail screen, the Settings pattern with upright tabs, the theme
+picker, moving around. **In the catalogue:** each built option *built*; INTERFACE.md's *Changes*
+gains H5's paragraph. **Checks:** each part's figures above in its suite, every new check seen to
+fail on a planted fault; moving around by its own (Back, Forward, a reload, a variant replaced).
+**Told to Manhwara**, once agreed: the shell it moves to, the series page as the detail screen,
+and the figures that give way (the title 26, the headings 18, the rows 64, the small 32).

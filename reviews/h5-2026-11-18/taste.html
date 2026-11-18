@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H5 Matters of Taste</title>
+<!-- A review page for batch H5, step 3 (concept.md, The proposal): open it from the disk. The kit's
+     own tokens, search field, buttons, segmented control, badge and cover cards (kit/web/kit.css,
+     Midnight Blue, its default); what the kit does not have yet (the rail, the top bar, the shelf,
+     upright tabs, a key sign, a count on an icon) drawn for this page only with the concept's
+     figures, nothing of it in the kit yet. Hover and focus each: that is half of what is picked. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 16px 64px; box-sizing: border-box; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 80ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 36px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 80ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1100px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.screen { border-radius: 8px; background: var(--bg); padding: 16px; overflow: hidden; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); } .c4 { background: linear-gradient(160deg, #8a6a3a, #2e2414); }
+.c5 { background: linear-gradient(160deg, #5a4f8a, #201c33); } .c6 { background: linear-gradient(160deg, #3a7a80, #142c2e); }
+
+/* A small app window: the shell (a rail or a top bar) and a shelf, at half its real width. */
+.app { display: grid; height: 400px; padding: 0; border: 1px solid var(--hairline); }
+.app.rail { grid-template-columns: 80px minmax(0, 1fr); }
+.app .main { min-width: 0; display: flex; flex-direction: column; }
+.railbar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; border-right: 1px solid var(--hairline); }
+.railbar .foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.place { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 64px; height: 56px;
+    border: 0; border-radius: var(--radius); background: none; color: var(--text-muted); font: 600 12px var(--font); cursor: pointer; }
+.place .hk-icon { width: 22px; height: 22px; }
+.place:hover { background: var(--hover); color: var(--text); }
+.place[aria-current="page"] { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+.place[aria-current="page"] .hk-icon { color: var(--accent); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; margin-top: 6px; }
+.topline { display: grid; grid-template-columns: 1fr minmax(0, 300px) 1fr; align-items: center; gap: 12px; height: 60px; padding: 0 16px; border-bottom: 1px solid var(--hairline); flex: none; }
+.topline .hk-search { grid-column: 2; }
+.app:not(.rail) .topline { grid-template-columns: auto minmax(0, 1fr) auto; }
+.app:not(.rail) .topline .hk-search { grid-column: auto; justify-self: center; width: 100%; max-width: 240px; }
+.topline .start, .topline .end { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.topline .end { justify-content: flex-end; gap: 4px; }
+.name { font-weight: 700; font-size: 16px; padding: 4px 6px; }
+.switch { height: 38px; } .switch > button { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px 0 11px; height: 30px; }
+.switch .hk-icon { width: 16px; height: 16px; }
+.round { border-radius: 50%; position: relative; }
+/* The count on an icon's corner (.hk-badge.hk-on-icon, item 4). */
+.on-icon { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); font: 700 11px/18px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
+.place .on-icon { top: 4px; right: 12px; }
+.body { padding: 18px 20px; min-width: 0; overflow: hidden; }
+
+/* The shelf (item 8): its head line, one row of covers. */
+.shelf + .shelf { margin-top: 28px; }
+.shelf-head { display: flex; align-items: center; gap: 12px; height: 40px; }
+.shelf-head .hk-heading { margin: 0; }
+.shelf-head .all { margin-left: auto; }
+.row1 { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); grid-template-rows: auto; grid-auto-rows: 0; overflow: hidden; column-gap: 14px; margin-top: 10px; }
+.row1 .pic { aspect-ratio: 5 / 7; border-radius: 8px; box-shadow: 0 6px 18px rgb(0 0 0 / .35); }
+.row1 .t { font-size: 12px; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.full > div + div { margin-top: 28px; }
+.full .row1 { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); column-gap: 20px; }
+.full .row1 .pic { border-radius: 12px; }
+.full .row1 .t { font-size: 14px; }
+
+/* See all (item 6): (a) the kit's link; (b) Manhwara's muted button-look. */
+.all { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.all .hk-icon { width: 14px; height: 14px; }
+.link .all { color: var(--accent); }
+.link .all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mute .shelf-head .all, .mute .sect .all { height: 32px; padding: 0 8px 0 12px; border-radius: 8px; color: var(--text-muted); }
+.mute .sect .all { height: 24px; padding: 0 8px; font-size: 12px; font-weight: 600; }
+.mute .shelf-head .all:hover, .mute .sect .all:hover { background: var(--hairline-strong); color: var(--text); }
+.mute .foot-all, .link .foot-all { color: var(--accent); }
+.sect { display: flex; align-items: center; height: 30px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--text-faint); }
+.sect .all { margin-left: auto; }
+.link .sect .all { font-size: 12px; font-weight: 600; }
+.panel { margin-top: 18px; border: 1px solid var(--hairline-strong); border-radius: 18px; background: var(--surface-high); padding: 6px; max-width: 420px; }
+.foot-all { display: flex; justify-content: center; align-items: center; gap: 4px; height: 40px; border-top: 1px solid var(--hairline); font-size: 13px; font-weight: 600; text-decoration: none; }
+.foot-all:hover { background: var(--hairline); }
+.link .foot-all:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.res { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 8px; border-radius: 12px; }
+.res:hover { background: var(--hover); }
+.res .pic { width: 36px; height: 50px; border-radius: 8px; flex: none; }
+.res b { font-weight: 600; } .res small { display: block; font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+
+/* The search's focus (item 2). */
+.hk-search.hk-pill > input { height: 40px; }
+.keysign { position: absolute; right: 10px; height: 20px; padding: 0 6px; box-sizing: border-box; display: inline-flex; align-items: center;
+    font-size: 11px; color: var(--text-faint); border: 1px solid var(--hairline-strong); border-radius: 6px; pointer-events: none; }
+.hk-search:has(> input:not(:placeholder-shown)) > .keysign { display: none; }
+.accentfocus .hk-search > input:focus { border-color: var(--accent); }
+
+/* Upright tabs (item 15). */
+.tabs { display: flex; flex-direction: column; gap: 2px; width: 230px; }
+.tab { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none;
+    color: var(--text-muted); font: inherit; text-align: start; cursor: pointer; }
+.tab .hk-icon { width: 18px; height: 18px; flex: none; }
+.tab:hover { background: var(--hover); color: var(--text); }
+.tab[aria-selected="true"] { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+.iconaccent .tab[aria-selected="true"] .hk-icon { color: var(--accent); }
+.settings { display: flex; gap: 32px; align-items: flex-start; }
+.settings .title { font-size: 26px; font-weight: 650; height: 40px; margin-bottom: 14px; }
+.settings .box { flex: 1; min-width: 0; height: 180px; border-radius: 12px; background: var(--surface-low); border: 1px solid var(--hairline); margin-top: 54px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+</svg>
+
+<template id="field">
+  <div class="hk-search hk-pill"><svg class="hk-icon"><use href="#search"/></svg>
+    <input type="search" placeholder="Search Asura" aria-label="Search Asura"><span class="keysign">Ctrl K</span></div>
+</template>
+<template id="shelves">
+  <div class="shelf"><div class="shelf-head"><h3 class="hk-heading">Popular this week</h3><a class="all" href="#">See all<svg class="hk-icon"><use href="#more"/></svg></a></div>
+    <div class="row1"><div><div class="pic c1"></div><div class="t">Tower of Ash</div></div><div><div class="pic c2"></div><div class="t">Ashen Crown</div></div><div><div class="pic c3"></div><div class="t">Quiet Swords</div></div><div><div class="pic c4"></div><div class="t">Night Ledger</div></div><div><div class="pic c5"></div><div class="t">Harbour of Glass</div></div><div><div class="pic c6"></div><div class="t">The Second Life</div></div><div><div class="pic c1"></div><div class="t">Iron Hymn</div></div><div><div class="pic c3"></div><div class="t">Low Tide</div></div></div></div>
+</template>
+
+<div class="wrap">
+  <h1>Batch H5: the matters of taste</h1>
+  <p class="lede">Step 3 of batch H5 (<b>concept.md</b>, <i>The proposal</i>): everything else there is the kit's figures or
+    Manhwara's where the kit has nothing. These four are taste, each drawn both ways on the dark base with the kit's own
+    parts where it has them, the recommended one marked. <b>Hover and click into them.</b></p>
+
+  <section>
+    <h2>Item 1 · The desktop shell</h2>
+    <p class="how">INTERFACE.md's shell is a <b>narrow rail</b>; Manhwara's is a top bar with a pill of two places. Manhwara
+      tried a rail and set it aside on 2026-11-03; the house rule came two days later from all six apps, naming Manhwara's top
+      bar as what moves. Drawn at half width; the bell has 4 new chapters.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The narrow rail <span class="rec">Recommended</span></h3><p class="figs">80 wide; places 64 × 56, the icon 22 over the word 12 px 600; the bell, Settings and the avatar at its foot; the search alone in a top line 60 high</p>
+        <div class="screen app rail link">
+          <nav class="railbar">
+            <button class="place" aria-current="page"><svg class="hk-icon"><use href="#house"/></svg>Home</button>
+            <button class="place"><svg class="hk-icon"><use href="#library"/></svg>Library</button>
+            <button class="place"><svg class="hk-icon"><use href="#download"/></svg>Downloads</button>
+            <div class="foot">
+              <button class="place" aria-label="New chapters"><svg class="hk-icon"><use href="#bell"/></svg>New<span class="on-icon">4</span></button>
+              <button class="place"><svg class="hk-icon"><use href="#settings"/></svg>Settings</button>
+              <span class="avatar c5"></span>
+            </div>
+          </nav>
+          <div class="main"><div class="topline" data-t="field"></div><div class="body" data-t="shelves"></div></div>
+        </div></div>
+      <div class="pane"><h3>(b) Manhwara's top bar</h3><p class="figs">60 high: the name, Home and the Library as a pill of two, the search centred, the bell, Downloads and Settings at the end</p>
+        <div class="screen app link">
+          <div class="main">
+            <div class="topline">
+              <div class="start"><span class="name">Manhwara</span>
+                <div class="hk-segmented hk-own-widths switch" role="radiogroup"><button role="radio" aria-checked="true"><svg class="hk-icon"><use href="#house"/></svg>Home</button><button role="radio" aria-checked="false"><svg class="hk-icon"><use href="#library"/></svg>Library</button></div></div>
+              <div class="hk-search hk-pill" data-t="search-inner"></div>
+              <div class="end">
+                <button class="hk-icon-button round" aria-label="New chapters"><svg class="hk-icon"><use href="#bell"/></svg><span class="on-icon">4</span></button>
+                <button class="hk-icon-button round" aria-label="Downloads"><svg class="hk-icon"><use href="#download"/></svg></button>
+                <button class="hk-icon-button round" aria-label="Settings"><svg class="hk-icon"><use href="#settings"/></svg></button>
+              </div>
+            </div>
+            <div class="body" data-t="shelves"></div>
+          </div>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 2 · The search field's focus</h2>
+    <p class="how">Click into each. Every field in the kit, H3's search page among them, turns its border the <b>muted grey</b>
+      on focus; Manhwara's global search turns it the accent.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The kit's grey <span class="rec">Recommended</span></h3><p class="figs">The muted grey border, --surface under it; one field, one look</p>
+        <div class="screen" data-t="field"></div></div>
+      <div class="pane"><h3>(b) Manhwara's accent</h3><p class="figs">The accent border on focus</p>
+        <div class="screen accentfocus" data-t="field"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 6 · See all, in its three places</h2>
+    <p class="how">It goes somewhere (a page of results), so the kit would make it a <b>link</b>; Manhwara draws it muted with a
+      ground under the pointer, the look of the kit's quiet button, which acts in place. Home has eight shelves, so (a) puts
+      eight accent words on it: look at the shelves, then at the search panel and the bell's foot.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The kit's link, everywhere <span class="rec">Recommended</span></h3><p class="figs">The accent with › 14, no ground, underlined under the pointer; 14 px at a shelf, 12 px 600 in the search, 13 px 600 at the bell's foot</p>
+        <div class="screen link full"><div data-t="shelves"></div><div data-t="shelves"></div><div data-t="panel"></div></div></div>
+      <div class="pane"><h3>(b) Manhwara's three</h3><p class="figs">Muted, a ground under the pointer at a shelf and in the search; the accent at the bell's foot</p>
+        <div class="screen mute full"><div data-t="shelves"></div><div data-t="shelves"></div><div data-t="panel"></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 15 · The shown tab's icon (Settings, and the rail's place)</h2>
+    <p class="how">The shown tab is a lighter block with its words in full ink. The kit's segmented control marks its chosen half
+      in grey alone; Manhwara's Settings puts the shown tab's icon in the accent. The rail in item 1 (a) is drawn with the accent.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) Its icon in the accent <span class="rec">Recommended</span></h3><p class="figs">One sign of where one is in a column of grey</p>
+        <div class="screen iconaccent" data-t="tabs-screen"></div></div>
+      <div class="pane"><h3>(b) Full ink, as the segmented</h3><p class="figs">The chosen of a set in grey alone</p>
+        <div class="screen" data-t="tabs-screen"></div></div>
+    </div>
+  </section>
+</div>
+
+<template id="search-inner">
+  <svg class="hk-icon"><use href="#search"/></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura"><span class="keysign">Ctrl K</span>
+</template>
+<template id="panel">
+  <div class="panel">
+    <div class="sect">Trending on Asura<a class="all" href="#">See all<svg class="hk-icon"><use href="#more"/></svg></a></div>
+    <div class="res"><span class="pic c2"></span><span><b>Ashen Crown</b><small>★ 9.4 · 12K bookmarks · 210 chapters</small></span></div>
+    <div class="res"><span class="pic c4"></span><span><b>Night Ledger</b><small>★ 8.9 · 7K bookmarks · 96 chapters</small></span></div>
+    <a class="foot-all" href="#">See all<svg class="hk-icon" style="width:14px;height:14px"><use href="#more"/></svg></a>
+  </div>
+</template>
+<template id="tabs-screen">
+  <div class="settings">
+    <div><div class="title">Settings</div>
+      <div class="tabs" role="tablist" aria-orientation="vertical">
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#book"/></svg>Reading</button>
+        <button class="tab" role="tab" aria-selected="true"><svg class="hk-icon"><use href="#palette"/></svg>Themes</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#download"/></svg>Downloads</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#cloud"/></svg>Sync</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#user"/></svg>Accounts</button>
+      </div></div>
+    <div class="box"></div>
+  </div>
+</template>
+
+<script>
+// Each pane's content from its template; a tab or a rail place is picked by a click (the look under test).
+for (const el of document.querySelectorAll('[data-t]')) el.append(document.getElementById(el.dataset.t).content.cloneNode(true));
+for (const list of document.querySelectorAll('.tabs')) list.addEventListener('click', e => {
+    const tab = e.target.closest('.tab'); if (!tab) return;
+    for (const t of list.children) t.setAttribute('aria-selected', String(t === tab)); });
+for (const bar of document.querySelectorAll('.railbar')) bar.addEventListener('click', e => {
+    const p = e.target.closest('.place'); if (!p) return;
+    for (const q of bar.querySelectorAll('.place')) q.toggleAttribute('aria-current', q === p), q === p && q.setAttribute('aria-current', 'page'); });
+for (const sw of document.querySelectorAll('.switch')) sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of sw.children) x.setAttribute('aria-checked', String(x === b)); });
+for (const a of document.querySelectorAll('a[href="#"]')) a.addEventListener('click', e => e.preventDefault());
+</script>
