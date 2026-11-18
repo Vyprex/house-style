@@ -1,7 +1,8 @@
 # Batch H5, the rest of Manhwara's built screens and moving around — the concept
 
 **Measured 2026-11-18** (STATUS § Next, *One batch*, step 2); the proposal, step 3, at the end,
-waits for the owner, its taste drawn in `taste.html`. The parts are those under *What waits for a project*, H5: Home, the series
+**agreed whole by the owner the same day**, its taste drawn in `taste.html` and the shell, each
+project's on its own screen, in `shell.html`; items 1, 4, 6 and 15 stand as answered. The parts are those under *What waits for a project*, H5: Home, the series
 page, Settings (its tabs and theme picker), the bell and New chapters, Back / Forward, the global
 search, *See all*, and the screen patterns those show. Measured in Manhwara's built app (`main` at
 66b3837, `web/dist` rebuilt the same day, its prototype data, read-only) by `node
@@ -186,29 +187,33 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
 
 ### The shell and moving around
 
-1. **The desktop shell** — **taste:** (a) **INTERFACE.md's narrow rail:** 80 wide at the
-   window's start, the page's ground, a hairline at its end; the places as blocks 64 × 56, radius
-   12, 4 apart, the icon 22 over the word 12 px 600, 4 apart, in the muted grey; the place shown
-   lit as one block (item 15's look), under the pointer `--hover` and full ink. Manhwara's places:
-   Home, the Library, Downloads (its ring as now); at the rail's foot the bell, Settings and the
-   avatar (Manhwara's profile of 2026-11-13 already puts it *at the rail's foot*). Beside the rail
-   a top line 60 high, sticky, the ground at 82 % with a hairline under, holding only the search,
-   centred, 480 at most. (b) **Manhwara's top bar**, and INTERFACE.md changed to allow it for an
-   app of two or three places: the name, the places as a pill of two, the search centred, the
-   icons at the end. What weighs: Manhwara tried a rail and rejected it on 2026-11-03 (its
-   manifest, *Rejected after trying*); the house rule came two days later from the collection of
-   all six apps and names Manhwara's top bar as what moves to it (STATUS § Next,
-   *Navigation and screens*); a rail holds two to five places in every app and is the Android
-   tabs' twin, where a pill of two holds two. **Recommended: (a)**, the house rule as written;
-   Manhwara's search, bell and Downloads keep their looks inside it. With (b) the rail rule is
-   changed in INTERFACE.md (*How it changes* 2) and the other apps' sessions are told.
+1. **The desktop shell, each project's pick** (agreed on `shell.html`, which drew each project
+   with a desktop form on its own main screen in both): Manhwara **the top bar**, Vocara **the
+   rail**, Novara **the top bar**; the Android three have none. INTERFACE.md's *On the desktop*
+   takes `shell.html`'s rule in place of *a narrow rail*: the shell named in the manifest; the
+   rail where the app has three to five places of one weight or a state that must stay in sight,
+   the top bar where it has at most two places and a field is its first act; never a wide
+   sidebar or tabs across the top for the main places. The kit builds both, two recipes:
+   - **The rail** (`.hk-rail`): 80 wide at the window's start, the page's ground, a hairline at
+     its end; the places as blocks 64 × 56, radius 12, 4 apart, the icon 22 over the word 12 px
+     600, 4 apart, in the muted grey; the place shown lit as one block, `--surface-high`, full
+     ink thickened, **its icon in the accent** (item 15); under the pointer `--hover` and full
+     ink. What must stay in sight (Vocara's Mute) a block of its own at its foot. Beside it a top
+     line only where the app has a search, holding just that.
+   - **The top bar** (`.hk-topbar`): 60 high, sticky, the ground at 82 % over what scrolls under,
+     a hairline under; a grid of three: at the start the name (16 px 700, a link to the start)
+     and the places as one switch of two at most (Manhwara's pill, 38 high, padding 3, halves 30
+     high with an icon 16; the place shown `--surface-variant`, full ink thickened, a shadow), the
+     field centred (a search 240 to 480, an address wider), at the end the icon buttons (item 4).
+   Manhwara keeps the top bar it chose over a rail on 2026-11-03 (its manifest); its search, bell
+   and Downloads keep their looks inside it, on the kit's figures (items 2 to 5).
 2. **The search in the shell** (`hk-search`, its new option *suggestions*): the kit's pill search
    field (H3's) at 40 (Manhwara 38), 480 at most; *Ctrl K* at its end as a key sign (new,
    `.hk-key.small`: 20 high, 11 px in the faint grey, padding 0 6, radius 6, the strong hairline),
-   gone while there is text; Ctrl K focuses the field from any screen but the reader. **Its focus
-   — taste:** (a) the kit's: the border in the muted grey, as every field (H3's search page too);
-   (b) Manhwara's accent. **Recommended: (a)**: the kit's rule (*a field with focus: never the
-   accent; the caret says where*), and one field, one look.
+   gone while there is text; Ctrl K focuses the field from any screen but the reader. **Its focus,
+   agreed:** the kit's, the border in the muted grey, as every field (H3's search page too):
+   *a field with focus: never the accent; the caret says where*, and one field, one look
+   (Manhwara's accent gives way).
 3. **Its panel of suggestions:** a popover 8 under the field and its width, by the kit's layer
    (`--surface-high`, the strong hairline, radius 18 as Manhwara's, the shadow), padding 6, in
    its own scroll. Empty: section lines 30 high, 12 px 600 in the faint grey, an action at the end
@@ -220,8 +225,10 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
    the text kept. Typed: at the foot *199 results · open with filter*, a link line 40 high, a
    hairline above. Too short or nothing found: one line in the faint grey. A late answer never
    paints over a newer one (INTERFACE.md).
-4. **The bell and the shell's icons:** in the rail (a), a rail block like the others; in a top
-   bar (b), `hk-icon-button` at 40 with the kit's radius 12 (Manhwara's round give way). **The
+4. **The bell and the shell's icons:** in the top bar (Manhwara's: the bell, Downloads,
+   Settings), `hk-icon-button` at 40 with the kit's radius 12, 4 apart (Manhwara's round give
+   way), lit while their screen or list is shown as under the pointer; in a rail, a block like the
+   places, at its foot. **The
    count on its corner** (the badge's new option, `.hk-badge.hk-on-icon`): 18 high, 18 at least,
    padding 0 5, the accent itself with `--on-accent` (the badge's rule on a picture), 11 px 700,
    figures of one width; its top right at the icon's (top 3, right 1 on a button of 40).
@@ -239,14 +246,15 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
    row's focus too, so the pointer is never the only way. Its foot: *See all* (item 6) the whole
    width, 40 high, a hairline above; under it the setting row small (`hk-setting-row`, 13 px, the
    switch) *Only series I'm caught up on*. Empty: the empty list's one centred line.
-6. **See all** — **taste:** (a) **the kit's link** in all three places, the accent with › 14,
-   no ground (under the pointer its underline): at a shelf's end 14 px, in the search's section
-   line 12 px 600, at the bell's foot 13 px 600, the whole width; (b) **Manhwara's three**: at a
-   shelf's end and in the search, muted with a ground under the pointer (the quiet button's
-   look, though it goes somewhere), at the bell's foot the accent. **Recommended: (a)**: it goes
-   somewhere, so it is a link (`INTERFACE.md`: *everything that leads somewhere is a real link*,
-   a middle click a new tab), and a muted one with a ground is the quiet button, which acts here.
-   Eight shelves give eight accent words on Home: drawn, so it is seen.
+6. **See all, agreed:** Manhwara's quiet look in all three places, the bell's foot too (one act,
+   one look): the muted grey with › 14 after it, 4 apart; under the pointer a ground,
+   `--hairline-strong`, and full ink. At a shelf's end 32 high, padding 0 8 0 12, radius 8, 14
+   px; in the search's section line 24 high, padding 0 8, radius 8, 12 px 600; at the bell's
+   foot the whole width, 40 high, 13 px 600, a hairline above. Still a real link (`<a href>`, a
+   middle click a new tab: *everything that leads somewhere is a real link*). **An exception to
+   *a link is the accent*,** written so in INTERFACE.md's rule 9: the owner preferred Home grey
+   (eight shelves gave eight accent words, drawn on `shell.html`), and a look given once is given
+   in every place. The quiet button keeps acting here; *See all* alone borrows its look.
 7. **Moving around** (`kit/web/places.js`, from Manhwara's `places.ts`): each step of history
    keeps its own place, not one per address; held while the screen arranges itself (as covers
    come), then put back; the browser's own memory off (`history.scrollRestoration = 'manual'`); a
@@ -297,11 +305,11 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
 15. **Upright tabs** (new, `hk-tabs.hk-upright`, `role=tablist`, the arrow keys moving): each 40
     high, padding 0 12, radius 8, an icon 18 and 12 apart the word 14 px muted, 2 apart; the shown
     one `--surface-high`, full ink thickened (0.6 px shadow, nothing moves); under the pointer
-    `--hover` and full ink. **The shown tab's icon — taste:** (a) Manhwara's, in the accent; (b)
-    full ink, as the segmented's chosen half (the kit's *chosen of a set is grey*). **Recommended:
-    (a)**: one sign of where one is, in a column of grey; the rail (item 1) takes the same, so the
-    two places-lists are one look. Tabs across (a screen's sections on the other apps) wait for
-    a project that shows them.
+    `--hover` and full ink. **The shown tab's icon, agreed:** Manhwara's, in the accent, one sign
+    of where one is in a column of grey (the segmented's chosen half stays grey: it chooses, a tab
+    is a place); the rail's place shown takes the same (item 1), so the two lists of places are
+    one look. Tabs across (a screen's sections on the other apps) wait for a project that shows
+    them.
 16. **The Settings pattern:** the title 26 and the tabs in a column 230, sticky, 44 to the section
     (820 at most); a tab picked scrolls to the top and replaces the step (item 7). The section's
     heading 18 (Manhwara 20 650 gives way, as item 8), its boxes H4's setting sections.
@@ -323,10 +331,13 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     34); Seen's *Clear* a quiet button (it acts here; Manhwara's link gives way); the selection bar
     as Downloads'. The head's switch a setting row at the line's end. Nothing new beyond item 5.
 
-**Recipes:** the shell (rail, or top bar), search with suggestions, the bell and its list, the
+**Recipes:** the two shells (the rail, the top bar), search with suggestions, the bell and its list, the
 shelf (and ranked covers), the detail screen, the Settings pattern with upright tabs, the theme
 picker, moving around. **In the catalogue:** each built option *built*; INTERFACE.md's *Changes*
 gains H5's paragraph. **Checks:** each part's figures above in its suite, every new check seen to
 fail on a planted fault; moving around by its own (Back, Forward, a reload, a variant replaced).
-**Told to Manhwara**, once agreed: the shell it moves to, the series page as the detail screen,
-and the figures that give way (the title 26, the headings 18, the rows 64, the small 32).
+**Told to Manhwara**, at its carry: its top bar on the kit's figures (the icon buttons at radius
+12, the search's grey focus), *See all* one look in three places, the series page as the detail
+screen, and the figures that give way (the title 26, the headings 18, the rows 64, the small 32).
+**Told to Vocara and Novara**, at their next interface Round: the shell each picked (Vocara the
+rail, its 92 and 72 giving way to 80 and 64; Novara the top bar with its address field).
