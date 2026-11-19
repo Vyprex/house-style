@@ -57,8 +57,8 @@ answered** (`reviews/chikari-2026-11-18/weighed.html`, on disk only, rule 4): it
 search popup, 19 Home's order; D3–D6 and D10's motion the next batch (§ Next); Manhwara's in its
 `STATUS.md`. **Item 2, the search popup: committed** (3fffd7e; the gate 21 run, 21 caught, 0
 missed). **Next, the owner:** `kit.html#shell` › Open as a window in their Chrome;
-`kit.html#global-search` (a press, Ctrl K, /, narrowed to its icon; an address still unfolds
-across the bar). Then **item 3**, the panel in `.hk-search-popup-body` (`concept.md`). Guard 0, 0.
+`kit.html#global-search` (a press, Ctrl K, /, narrowed; an address still unfolds). Then **item
+3**, the panel in `.hk-search-popup-body` (`concept.md`). Guard: 1 to parts, 1 to tools (0, 0).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
