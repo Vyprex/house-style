@@ -1201,6 +1201,18 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* On the words' baseline, its margin box 16 high, under the line's own, so it never makes it higher. */
 .hk-secondary .hk-badge { margin-block: -1px; }
 .hk-badge.seen { background: var(--hairline); color: var(--text-faint); }
+/* On an icon's corner (.hk-on-icon, H5: the bell's count), the accent itself, as on a picture but
+   with no shadow (it stands on the bar's ground, not on art): 18 high and at least as wide, 11 px,
+   over the icon's top right corner, 7 above the icon and its end 9 past the icon's — on the bar's
+   button of 40 top 3, right 1; on a rail's block, its icon 22, the same from the icon. Held at its
+   end, it grows over the icon as its figures do, never toward the next button. The button's
+   pointer and press are the button's. */
+:is(.hk-icon-button, .hk-place):has(> .hk-badge.hk-on-icon) { position: relative; }
+.hk-badge.hk-on-icon {
+    position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; background: var(--accent); color: var(--on-accent);
+    font-size: var(--type-caption); line-height: 18px; text-shadow: none; pointer-events: none;
+}
+.hk-place > .hk-badge.hk-on-icon { top: 1px; right: 12px; }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's arrow,
    the sort's name, ⌄, grey until the pointer is over it; as wide as its words. */

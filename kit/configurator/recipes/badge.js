@@ -1,7 +1,8 @@
 // The badge, in the places Manhwara puts it: on a thing, a row's column of its own (its New
 // chapters), in the accent's tint, grey once the app says it is seen; in a button (its Continue),
 // smaller; on a picture, a cover's corner (its library's covers), the accent itself; amber (.warn) in
-// a row's grey line, small there, for a change the owner did not make (its Downloads). No options:
+// a row's grey line, small there, for a change the owner did not make (its Downloads); on an icon's
+// corner (.hk-on-icon), the accent itself, as the bell counts what is new (H5). No options:
 // what a project gives a badge is its count or word, and whether it is seen.
 
 import { library, ago, coverOf, esc } from '../common.js';
@@ -28,9 +29,11 @@ ${list.map(s => row(s, seen, warn)).join('\n')}
 ${series.slice(0, 3).map(s => `<div class="hk-cover-card" data-id="${s.id}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${cover(s)}" alt=""></span>${s.fresh ? badge(s).replace('hk-badge', 'hk-badge hk-corner') : ''}</div>
         <span class="hk-cover-title">${esc(s.title)}</span></div>`).join('\n')}
 </div>`;
+    const total = fresh.reduce((n, s) => n + s.fresh, 0);
+    const icons = `<div class="app-buttons"><button class="hk-icon-button" aria-label="New chapters, ${total}"><svg class="hk-icon" data-icon="needs-you"></svg><span class="hk-badge hk-on-icon">${total}</span></button></div>`;
     return [place('on-a-row', 'On a thing', rows(fresh.slice(0, 3))), place('seen', 'Once seen', rows(fresh.slice(3, 4), true)),
         place('in-a-grey-line', 'Amber, in a grey line', rows(fresh.slice(4, 5), false, true)),
-        place('in-a-button', 'In a button', buttons), place('on-a-cover', 'On a picture', covers)].join('\n');
+        place('in-a-button', 'In a button', buttons), place('on-a-cover', 'On a picture', covers), place('on-an-icon', 'On an icon', icons)].join('\n');
 }
 
 export default { markup };

@@ -429,11 +429,13 @@ export const parts = [
         classes: ['hk-notice', 'hk-notice-text', 'warn', 'hk-progress'],
         fixture: { section: 'lists', cards: ['A notice bar'] } },
     { id: 'badge', name: 'The badge', group: 'parts', state: built, line: 'What each part may vary',
-        content: 'Its count, as +3, or a short word; on a thing, where it stands (a row\'s column of its own, its grey line, a button); on a picture, the corner; whether it is seen (.seen), as the app knows; amber (.warn) for a change the owner did not make that asks a look (Manhwara\'s chapter updated on the site), not on a picture.',
+        content: 'Its count, as +3, or a short word; on a thing, where it stands (a row\'s column of its own, its grey line, a button); on a picture, the corner; on an icon, its corner (.hk-on-icon: the bell\'s count, none while there is nothing); whether it is seen (.seen), as the app knows; amber (.warn) for a change the owner did not make that asks a look (Manhwara\'s chapter updated on the site), not on a picture.',
         fixed: ['22 high, its ends round, at least 30 wide; the figures of one width', 'On a thing the accent\'s tint; on a picture the accent itself, with a shadow',
             'In a button or a grey line 18 high, 11 px, the button or the line keeping its height', 'Seen: grey, the hairline\'s colour under the faint text\'s',
-            'Amber: the amber on its tint, as the accent is on its own'],
-        classes: ['hk-badge', 'seen', 'warn'] },
+            'Amber: the amber on its tint, as the accent is on its own',
+            'On an icon\'s corner 18 high, at least 18 wide, 11 px, the accent itself with no shadow: 7 above the icon, its end 9 past the icon\'s (top 3, right 1 on a button of 40), growing over the icon'],
+        classes: ['hk-badge', 'seen', 'warn', 'hk-on-icon'],
+        use: ['On an icon: <span class="hk-badge hk-on-icon"> last in the .hk-icon-button, or in the rail\'s .hk-place, its words the count; the button\'s aria-label says it too ("New chapters, 19"), as its tooltip does. With nothing to count the badge is left out and the label is the name alone.'] },
     { id: 'key-editor', name: 'The key editor', group: 'parts', state: built, line: 'What each part may vary',
         fixed: ['Up to two keys an action, each changed by pressing its cap and then the new key; Esc cancels', 'A key another action had moves, and a note under the rows says from where',
             'While it listens the key pressed is taken, never acted on'],
@@ -444,13 +446,13 @@ export const parts = [
 
     // --- The rail and moving around ---------------------------------------------------------
     { id: 'shell', name: 'The shell', group: 'rail', state: built, line: 'On the desktop',
-        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot; below a top bar\'s least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
+        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot, the bell\'s count; below a top bar\'s least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
         fixed: ['The project\'s pick, named in its manifest', 'The places are links; the place shown says so (aria-current)', 'The rail 80 wide, its places 64 × 56, the place shown with its icon in the accent',
             'The top bar 60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut',
             'The rail\'s places in the middle centred in the window\'s height, at least 24 above the foot', 'A wide sidebar and tabs across the top are not used for the main places'],
         classes: ['hk-shell', 'hk-rail', 'hk-rail-foot', 'hk-place', 'hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch', 'hk-rail-places'],
         use: ['<div class="hk-shell">: for a rail, first <nav class="hk-rail" aria-label="Places"> holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here), then the main column, a <div> whose first child, where the app has a search, is a <header class="hk-topbar"> holding only its .hk-topbar-field; for a top bar, the main column alone, its <header class="hk-topbar"> holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch"> of two <a> places at most), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label).',
-            'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open.',
+            'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open; either lights it as under the pointer. The bell\'s count on its corner, in the bar and at the rail\'s foot alike: the badge\'s .hk-on-icon, last in the button, its aria-label saying the count too.',
             'Below the least, the app\'s own order, the kit\'s where it writes none: data-hk-give-way on the .hk-topbar naming some of words, more and search in its order ("words more search" unwritten, "none" for nothing); data-hk-fold="1" on the icon at the end to fold first, "2" the next, those without one after them, the last first; data-hk-stay on an icon that never folds into More (the bell with its count). topbar.js, imported once, fits each top bar as its width changes; an app that changes what the bar holds calls fitTopBar(bar). An item picked in More acts as its icon pressed; one opening a list here (data-menu) opens it beside More.'],
         options: [
             { id: 'kind', name: 'The shell', says: 'A rail of places at the window\'s start, or a bar along its top.', group: 'Its kind', default: 'top', values: [
@@ -477,6 +479,8 @@ export const parts = [
                 how: '.hk-middle on the .hk-rail', needs: { kind: ['rail'] }, why: 'only a rail stands the places in a column' },
             { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed(),
                 needs: { kind: ['rail'] }, why: 'only a rail has a foot' },
+            { id: 'count', name: 'The bell\'s count', says: 'On the stage only, the app\'s own content: how many new chapters the bell counts.', group: 'On the stage only', default: '19', values: [
+                { id: 'none', name: 'None' }, { id: '3', name: '3' }, { id: '19', name: '19' }, { id: '128', name: '128' }] },
         ] },
     { id: 'bell', name: 'The bell', group: 'rail', ...agreed(), line: 'The parts every app has, what needs the owner' },
     { id: 'global-search', name: 'The global search', group: 'rail', state: built, line: 'On the desktop',

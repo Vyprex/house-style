@@ -451,17 +451,18 @@ within "check-shared: a number house-style has no tag for differs" kitnotag 'hou
 expect "check-shared: before H2 no kit copy is asked for"          '^kitold: in sync \(house interface: H1 of H2, behind\)$'
 
 # --- The house checks --------------------------------------------------------------------
-# checks/align.mjs on tests/align-faults.html, in headless Chrome: its four planted faults are
-# reported and its seven fine rows are not.
+# checks/align.mjs on tests/align-faults.html, in headless Chrome: its five planted faults are
+# reported and its eight fine rows are not.
 
 align="$(node "$here/checks/align.mjs" "file:///$(cd "$here/tests" && pwd -W 2> /dev/null || pwd)/align-faults.html" 2>&1)"
 align_status=$?
-printf '%s\n' "$align" | grep -q ': 14 pairs compared, 4 off$' && pass "align: four faults among fourteen pairs" || fail "align: four faults among fourteen pairs ($(printf '%s' "$align" | head -n 1))"
+printf '%s\n' "$align" | grep -q ': 16 pairs compared, 5 off$' && pass "align: five faults among sixteen pairs" || fail "align: five faults among sixteen pairs ($(printf '%s' "$align" | head -n 1))"
 [ "$align_status" = 1 ] && pass "align: exits 1 on a fault" || fail "align: exits 1 on a fault (exit $align_status)"
 printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span ~ span' && pass "align: a switch on the line's baseline" || fail "align: a switch on the line's baseline"
 printf '%s\n' "$align" | grep -q 'stacked | body > div.rail.fault' && pass "align: a label off its icon's axis" || fail "align: a label off its icon's axis"
 printf '%s\n' "$align" | grep -q 'side by side, baselines | body > div.row.fault' && pass "align: two sizes of text off one baseline" || fail "align: two sizes of text off one baseline"
 printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span.caps ~ span.caps.signed' && pass "align: a name with its sign off the name beside it" || fail "align: a name with its sign off the name beside it"
+printf '%s\n' "$align" | grep -q 'side by side, middles | body > div.row.fault | span.icon ~ span.icon' && pass "align: a field's icon off the one beside it, both inside its input" || fail "align: a field's icon off the one beside it, both inside its input"
 printf '%s\n' "$align" | grep -q '\.fine' && fail "align: passes over the fine rows" || pass "align: passes over the fine rows"
 
 # checks/tokens.mjs on tests/token-faults.html: the two kit tokens its own stylesheet defines again

@@ -70,8 +70,15 @@ export const alignAudit = `(() => {
         // A layer fixed to the window (a bar floating at its foot) stands beside nothing in its parent; a
         // thing placed absolutely in its box (a field's icon) is still judged against what is beside it.
         const laid = c => c.nodeType === 1 && getComputedStyle(c).position === 'fixed';
-        const kids = [...p.childNodes].map(c => ({ c, v: c.nodeType === 1 ? (laid(c) ? null : vbox(c)) : c.nodeType === 3 && c.textContent.trim() ? textBox(c) : null }))
+        const shown = [...p.childNodes].map(c => ({ c, v: c.nodeType === 1 ? (laid(c) ? null : vbox(c)) : c.nodeType === 3 && c.textContent.trim() ? textBox(c) : null }))
             .filter(k => k.v && oneLine(k.v) && k.v.b - k.v.t < 64);
+        // A mark placed absolutely on a sibling's corner (a count on an icon: over it and past its edge)
+        // sits on that thing, beside and over nothing else; one wholly inside a sibling (a field's icon
+        // over its input) is still judged against what is beside it.
+        const onCorner = k => k.c.nodeType === 1 && getComputedStyle(k.c).position === 'absolute' && shown.some(({ v: o }) => o !== k.v
+            && Math.min(o.b, k.v.b) - Math.max(o.t, k.v.t) > 0 && Math.min(o.r, k.v.r) - Math.max(o.l, k.v.l) > 0
+            && (k.v.t < o.t || k.v.b > o.b || k.v.l < o.l || k.v.r > o.r));
+        const kids = shown.filter(k => !onCorner(k));
         if (kids.length < 2) continue;
         const pr = p.getBoundingClientRect(), ps = getComputedStyle(p);
         const left = pr.left + parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth);

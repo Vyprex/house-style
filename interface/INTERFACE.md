@@ -448,7 +448,8 @@ the first built so (H5); a part built before follows when it is next changed.
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
 which the app says); amber on its tint for a change the owner did not make that asks a look, and
-in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3). Built
+in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3); on an
+icon's corner, the accent itself, 18 high (the bell's count, H5, *On the desktop*). Built
 at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
 on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
 running job; answered, it says so in place, kept where it is so the page never moves. And the
@@ -531,8 +532,14 @@ screen, the page of figures, Settings.
   under them (as the window shortens they rise, and the rail's height is the window's least);
   beside it a top line holds only a search, where the app has one. **A top bar** — the name in
   ink leading to the start, the places as one switch of two at most, a field centred (a search,
-  an address), the rest as icon buttons at its end — where the app has at most two places and a
-  field is its first act. The field keeps 24 from each side's content and never covers it: as
+  an address), the rest as icon buttons at its end (40, the kit's radius 12, 4 apart, lit as under
+  the pointer while their screen or list is shown; beside a rail they are blocks at its foot, as
+  the places are) — where the app has at most two places and a field is its first act. **The
+  bell's count** stands on its icon's top right corner (H5): the accent itself, as a badge on a
+  picture, 18 high and at least as wide, 11 px 700, 7 above the icon and its end 9 past the
+  icon's, in the bar and at the rail's foot alike; held at its end, a longer count grows over the
+  icon, never toward the next button; none while nothing is new, and the button's name says it
+  too (*New chapters, 19*). The field keeps 24 from each side's content and never covers it: as
   the window narrows it leaves the middle toward the lighter side, then narrows to its least (a
   search 240, an address 320). Below that, what the app names gives way, in the order it names
   (the kit's, where it names none: the words, the icons, the field, its first act, last), each

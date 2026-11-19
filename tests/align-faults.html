@@ -1,8 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Planted alignment faults</title>
-<!-- tests/tooling.sh runs checks/align.mjs on this page: the four .fault rows must be reported,
-     the seven .fine rows must not. -->
+<!-- tests/tooling.sh runs checks/align.mjs on this page: the five .fault rows must be reported,
+     the eight .fine rows must not. -->
 <style>
     body { font: 14px/1.45 'Segoe UI', system-ui, sans-serif; margin: 20px; }
     .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
@@ -21,6 +21,10 @@
 
 <!-- fault 4: a column's name with its sign, 2 px under the name beside it -->
 <div class="row fault"><span class="caps">Title</span><span class="caps signed" style="position: relative; top: 2px"><span>Updated</span><svg width="14" height="14"></svg></span></div>
+
+<!-- fault 5: a field's two icons placed absolutely inside its input, one 3 px under the other: a
+     mark wholly inside a sibling is still judged against what is beside it -->
+<div class="row fault" style="position: relative; width: 240px"><input style="box-sizing: border-box; width: 240px; height: 36px"><span class="icon" style="position: absolute; left: 8px; top: 11px"></span><span class="icon" style="position: absolute; right: 8px; top: 8px"></span></div>
 
 <!-- fine 1: the switch in a flex wrapper -->
 <div class="row fine"><span style="display: inline-flex"><button class="knob" aria-label="On"></button></span><span>Only series I follow</span></div>
@@ -42,3 +46,7 @@
 <!-- fine 7: a heading and a smaller text on one baseline, a box beside the smaller on its letters'
      middle: the box is judged against the text beside it, not against the heading past it -->
 <div class="row fine" style="align-items: baseline"><b style="font-size: 26px">Library</b><span>All 24</span><span class="knob" style="display: inline-flex; align-items: center; color: transparent">On</span></div>
+
+<!-- fine 8: a count placed on a rail block's icon, over its corner and past its edge: it sits on the
+     icon, not stacked over the block's word -->
+<div class="rail fine" style="position: relative"><span class="icon"></span><span>New</span><span style="position: absolute; top: -6px; left: 42px; height: 14px; padding: 0 4px; background: #c33; font-size: 10px; line-height: 14px">19</span></div>

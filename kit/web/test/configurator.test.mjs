@@ -8,7 +8,7 @@
 
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-import { p, ok, until, settled, slowed, resize, opened, onStage, finish } from './suite.mjs';
+import { p, ok, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground (a drawn one too, as the slider's mark) and edge, and the words of
@@ -413,6 +413,42 @@ ok(risen.toFoot === 24 && risen.above > least.above && risen.foot === 12 && leas
     `shell stage, rail: the places rise as the window shortens, 24 kept to the foot, down to its least, ${middlePlaces.least} (${JSON.stringify(shortened)})`);
 await tall(1000);
 
+// The bell's count (H5, item 4), the badge's .hk-on-icon: on its icon's top right corner, the
+// accent itself with its own ink and no shadow, 18 high and at least as wide, 11 px 700, figures of
+// one width; 7 above the icon and its end 9 past the icon's, so top 3 and right 1 in the bar's
+// button of 40. A longer count held at that end, growing over the icon and never past the button's
+// start; none while nothing is new, the bell named alone; its name says the count. At the rail's
+// foot the same from the block's icon. The bell lit while its list is open, the count as it was,
+// unthickened in the rail's lit block; read once its ground has eased in (0.24 s).
+const countAt = () => p.js(`JSON.stringify((() => {
+    const tok = (v, prop = 'backgroundColor') => { const e = document.createElement('i'); e.style.background = v; e.style.color = v; document.body.append(e); const c = getComputedStyle(e)[prop]; e.remove(); return c; };
+    const bell = document.querySelector('[data-list="bell"]'), badge = bell.querySelector('.hk-on-icon'), name = bell.getAttribute('aria-label') ?? bell.textContent.trim();
+    if (!badge) return { name, none: true };
+    const b = bell.getBoundingClientRect(), i = bell.querySelector('.hk-icon').getBoundingClientRect(), c = badge.getBoundingClientRect(), s = getComputedStyle(badge);
+    return { name, text: badge.textContent, h: Math.round(c.height), w: Math.round(c.width), above: Math.round(i.top - c.top), past: Math.round(c.right - i.right),
+        top: Math.round(c.top - b.top), right: Math.round(b.right - c.right), inside: c.left >= b.left - 0.5,
+        look: [s.backgroundColor === tok('var(--accent)'), s.color === tok('var(--on-accent)', 'color'), s.fontSize, s.fontWeight, s.fontVariantNumeric, s.boxShadow, s.textShadow].join(),
+        lit: getComputedStyle(bell).backgroundColor === tok(bell.matches('.hk-place') ? 'var(--surface-high)' : 'var(--hover)') }; })())`).then(JSON.parse);
+const counts = {};
+for (const n of ['19', '3', '128', 'none']) { await onStage(`kind=top&count=${n}`, 1400, 'shell'); counts[n] = await countAt(); }
+const look = 'true,true,11px,700,tabular-nums,none,none';
+ok(counts[19].name === 'New chapters, 19' && counts[19].text === '19' && counts[19].h === 18 && counts[19].w > 18 && counts[19].look === look
+    && counts[19].above === 7 && counts[19].past === 9 && counts[19].top === 3 && counts[19].right === 1 && !counts[19].lit,
+    `shell stage, top bar: the bell's count on its icon's corner, the accent, 18 high, 11 px 700, 7 above the icon and 9 past its end (${JSON.stringify(counts[19])})`);
+ok(counts[3].w === 18 && counts[3].right === 1 && counts[128].w > counts[19].w && counts[128].right === 1 && counts[128].top === 3 && counts[128].inside
+    && counts.none.none && counts.none.name === 'New chapters',
+    `shell stage, top bar: the bell's count 18 wide at least, a longer one growing over the icon from its end; none with nothing new (${JSON.stringify([counts[3], counts[128], counts.none])})`);
+await onStage('kind=top', 1400, 'shell');
+await p.click('[data-list="bell"]'); await p.mouse('mouseMoved', 700, 600, 'none'); await eased();
+const countLit = await countAt();
+await onStage('kind=rail', 1400, 'shell');
+const railCount = await countAt();
+await p.click('[data-list="bell"]'); await p.mouse('mouseMoved', 700, 600, 'none'); await eased();
+const railLit = await countAt();
+ok(countLit.lit && countLit.look === look && countLit.top === 3 && countLit.right === 1
+    && railCount.name === 'New chapters, 19' && railCount.h === 18 && railCount.look === look && railCount.above === 7 && railCount.past === 9 && railLit.lit && railLit.look === look,
+    `shell stage: the bell lit while its list is open, its count as it was; at the rail's foot the count the same from the block's icon (${JSON.stringify({ countLit, railCount, railLit })})`);
+
 // The top bar below its least: what the app names gives way, in its order, each way whole. At 600,
 // for every order, the bar fits and nothing in it is cut or overlaps, the ways in force the first
 // of the order, each as it should look (two icons to fold, so more is one step here): the
@@ -434,7 +470,7 @@ const given = {};
 for (const order of orders) {
     await onStage(`kind=top&gives=${order}`, 600, 'shell');
     const g = given[order] = await gaveAt(), ways = order.split('-'), gave = g.gave.split(' ').filter(Boolean);
-    const looks = { words: g.switch === '40x32:Home,40x32:Library', more: g.end.endsWith('New chapters,More') && !g.end.includes('Settings'), search: !g.field && g.end.startsWith('Search Asura,') };
+    const looks = { words: g.switch === '40x32:Home,40x32:Library', more: g.end.endsWith('New chapters, 19,More') && !g.end.includes('Settings'), search: !g.field && g.end.startsWith('Search Asura,') };
     // No more of them than it needs: the order cut before the last way taken, the bar no longer fits
     // (More is one step here, so one way left out is one step). The bar refitted as an app does on
     // changing what it holds: a resize there and back can fall between frames, unseen.
@@ -455,7 +491,7 @@ ok(notGiven.gave === '' && notGiven.overflow, `shell stage, top bar at 600 givin
 // the window wide again, every way undone.
 await onStage('kind=top&gives=words-more-search', 400, 'shell');
 const all = await gaveAt();
-ok(all.gave === 'words more search' && all.inside && all.apart && all.end === 'Search Asura,New chapters,More', `shell stage, top bar at 400: all three ways taken (${JSON.stringify(all)})`);
+ok(all.gave === 'words more search' && all.inside && all.apart && all.end === 'Search Asura,New chapters, 19,More', `shell stage, top bar at 400: all three ways taken (${JSON.stringify(all)})`);
 const acrossAt = () => p.js(`JSON.stringify((() => { const bar = document.querySelector('.hk-topbar'), b = bar.getBoundingClientRect(), f = bar.querySelector('.hk-topbar-field').getBoundingClientRect();
     return { open: bar.hasAttribute('data-hk-searching'), field: bar.querySelector('.hk-topbar-field').checkVisibility() && [Math.round(f.left - b.left), Math.round(b.right - f.right)].join(),
         hidden: [...bar.querySelectorAll('.hk-topbar-start, .hk-topbar-end')].every(e => !e.checkVisibility({ visibilityProperty: true })),
@@ -491,10 +527,10 @@ ok(moreItems.join() === 'a:Downloads,a:Settings' && picked.said === 'Settings sh
 // Past every way, the bell marked to stay is not folded: the window's least holds instead.
 await resize(360); await settled();
 const past = await gaveAt();
-ok(past.gave === 'words more search' && past.end === 'Search Asura,New chapters,More', `shell stage, top bar at 360: the bell stays past every way (${JSON.stringify(past)})`);
+ok(past.gave === 'words more search' && past.end === 'Search Asura,New chapters, 19,More', `shell stage, top bar at 360: the bell stays past every way (${JSON.stringify(past)})`);
 await resize(1400); await settled();
 const wideAgain = await gaveAt();
-ok(wideAgain.gave === '' && !wideAgain.switch.includes(':') && wideAgain.end === 'New chapters,Downloads,Settings' && wideAgain.field,
+ok(wideAgain.gave === '' && !wideAgain.switch.includes(':') && wideAgain.end === 'New chapters, 19,Downloads,Settings' && wideAgain.field,
     `shell stage, top bar wide again: every way undone (${JSON.stringify(wideAgain)})`);
 // The icons fold in the turns the app writes, not the kit's last first: the bell first, then
 // Settings, Downloads staying in sight; More names them in the bar's order all the same.
@@ -506,7 +542,7 @@ const turned = await p.js(`[...document.querySelectorAll('.hk-topbar-end > [data
 await p.click('.hk-topbar-more'); await settled();
 const turnItems = await p.js(`[...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.textContent.trim()).join()`);
 await p.key('Escape'); await settled();
-ok(turned === 'New chapters=1,Downloads=3,Settings=2' && turns.end === 'Search Asura,Downloads,More' && turnItems === 'New chapters,Settings',
+ok(turned === 'New chapters, 19=1,Downloads=3,Settings=2' && turns.end === 'Search Asura,Downloads,More' && turnItems === 'New chapters, 19,Settings',
     `shell stage, top bar at 400, the bell to fold first: it and Settings fold, Downloads stays; More in the bar's order (${turned} · end ${turns.end} · More ${turnItems})`);
 }
 

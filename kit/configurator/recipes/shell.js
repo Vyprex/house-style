@@ -5,7 +5,8 @@
 // beside it. The search a button opening the search popup (Ctrl K, /), what is typed written under
 // the stage. With an address in the field, Novara's kind of field and Load in place of the search.
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
-// (topbar.js), the bell staying unless picked to fold.
+// (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
+// shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
@@ -15,6 +16,9 @@ const places = [['home', 'Home', 'home'], ['library', 'Library', 'library']];
 // Each icon: its id, its name (an icon button's label), its icon, and its word as a rail block.
 const icons = [['bell', 'New chapters', 'needs-you', 'New'], ['downloads', 'Downloads', 'download', 'Downloads'], ['settings', 'Settings', 'settings', 'Settings']];
 const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
+/** The bell's count on its corner and in its name, none while nothing is new (the stage's pick). */
+const count = o => (o.count === 'none' ? '' : `<span class="hk-badge hk-on-icon">${o.count}</span>`);
+const bellName = o => (o.count === 'none' ? 'New chapters' : `New chapters, ${o.count}`);
 
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
@@ -47,7 +51,7 @@ ${places.map(([id, name, ic], i) => `            <a class="hk-place" href="#${id
         </div>
         <div class="hk-rail-foot">
 ${icons.map(([id, , ic, word]) => id === 'bell'
-        ? `            <button class="hk-place" data-list="${id}" aria-expanded="false">${icon(ic)}${word}</button>`
+        ? `            <button class="hk-place" data-list="${id}"${o.count === 'none' ? '' : ` aria-label="${bellName(o)}"`} aria-expanded="false">${icon(ic)}${word}${count(o)}</button>`
         : `            <a class="hk-place" href="#${id}" data-place="${id}">${icon(ic)}${word}</a>`).join('\n')}
         </div>
     </nav>
@@ -69,7 +73,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
                 <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
             <div class="hk-topbar-field">${field(o)}</div>
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
-        ? `<button class="hk-icon-button" data-list="${id}"${turn(id)} aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
+        ? `<button class="hk-icon-button" data-list="${id}"${turn(id)} aria-expanded="false" aria-label="${bellName(o)}">${icon(ic)}${count(o)}</button>`
         : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
         </header>${popup(o)}
         ${page()}
