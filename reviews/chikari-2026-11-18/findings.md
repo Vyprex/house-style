@@ -331,11 +331,14 @@ sort's name (*Top Rated · chikari.moe*).
   `aria-checked`, labelled.
 - **Boxes** (selection, filters, K2): the border's colour fades (the plain fade); the tick and
   the × appear at once.
-- **Segments, two kinds**: Ctrl K's *Series · Users* has a **thumb that slides** under the chosen
-  word (`transform` and `width`, **220 ms `cubic-bezier(0.2, 0.8, 0.2, 1)`**), no tab roles; the
-  series page's *Overview · All · Read · Unread* and the reader's *Clamp · Natural*, *Eager ·
-  Lazy* only fade their shade (the reader's carry `aria-pressed`, the others nothing). Not in the
-  address.
+- **Segments**: Ctrl K's *Series · Users* has a **thumb that slides** under the chosen
+  word (`transform` and `width`, **220 ms `cubic-bezier(0.2, 0.8, 0.2, 1)`**), no tab roles. **So
+  do the reader's** (*Clamp · Natural*, *Off · Creep · Jump*, *Smooth · Sharp*, *Eager · Lazy*;
+  `aria-pressed`): the thumb is the row's `::before`, one pill wide, radius 8, moved by
+  `translateX(100%) → 0` in **200 ms `cubic-bezier(0.2, 0.8, 0.3, 1)`**, the words' colour fading
+  in 150 ms. The first pass had them as fading only: it read the buttons, not their row's
+  `::before` (re-seen 2026-11-19 on the owner's word; *Clamp* set back after). The series page's
+  *Overview · All · Read · Unread* was not seen again: it may slide too. Not in the address.
 - **Sliders** (the reader's panel): native `input type=range`, value at the heading's end (K6).
 - **Folds**: *Statistics ⌄*, the reader's *Graphics ›*, Preview push's *3 titles kept*, *Show
   420 more* in Tags: **all open at once, no motion**; only a chevron turns (150 ms). The
@@ -391,7 +394,12 @@ panel: its *last read* time is now this session's.
    7 held, 11 had already or better here, 1 not Manhwara's. Found while weighing: Manhwara's
    manifest says *"Not taken from another reader's search: a window over a dimmed page"*, which
    D1 (K1) would reverse; it rejected a pinnable reader panel (K6) and a thread line (K7) after
-   trying. The owner's answers wait.
+   trying. **Answered 2026-11-19** (the list on `weighed.html`): D1–D3 and D9 as recommended, D4
+   with each change decidable on its own, D5 drawn first and never forced, D6 chikari's bar look
+   with every action applying by itself, D7 not taken, D8 only if AniList's are good. The owner
+   then asked about motion, the content's width and the library's filters: three cards more,
+   D10–D12, their answers waiting. The un-numbered second-pass notes were missed in weighing
+   (`LESSONS.md`, 2026-11-19).
 
 ## Not taken (worse or not Manhwara's)
 

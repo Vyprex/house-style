@@ -55,11 +55,11 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*). ***Open as a window*:
 committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught, 0 missed).
 **Next:** the owner opens `kit.html#shell` › Open as a window in their own Chrome (headless: one
-size). **Items 2, 3 held** for a search popup. **chikari.moe: seen and weighed**
-(`reviews/chikari-2026-11-18/weighed.html`, opened from the disk; never published, rule 4): 9
-cards D1–D9. **Exact next step: the owner's answers**; D1 agreed replaces items 2, 3 in
-`concept.md`, kit items join a batch, Manhwara's its *Later*. See all's rule 9 exception with item
-6. Guard: 1 commit to parts, 1 to tools (the pass: 0 and 0).
+size). **chikari.moe: D1–D9 answered** (2026-11-19, `reviews/chikari-2026-11-18/weighed.html`,
+from the disk, never published, rule 4): items 2, 3 now the search popup, 19 Home's order (D2);
+D3–D6 the next batch (§ Next, *What waits*); Manhwara's in its `STATUS.md`. **Exact next step:
+the owner's answers to D10–D12**, then item 2. See all's rule 9 exception with item 6. Guard: 1
+commit to parts, 1 to tools (the pass: 0 and 0).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
@@ -212,6 +212,17 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   question goes there), the library and its views as the pattern the other lists follow. Those
   only the Android apps show (a page of steps, the editor, the page of figures with the tile and
   the ranked bar) go with the Android form, built there first.
+- **From chikari.moe, agreed 2026-11-19** (`reviews/chikari-2026-11-18/weighed.html`; D1 and
+  D2 are H5's items 2, 3 and 19), the next batch after H5: **the facet of three states** (D3:
+  include, leave out, off; the button counting both; its look drawn first: a grey × and the name
+  struck through, or chikari's red); **the change list** (D4, a screen pattern: one row per
+  change as old → new, those left alone folded with why, the button counting what it does;
+  confirmed whole *or* each change decided on its own); **menus that unfold** (D5: drawn on
+  `kit.html` beside the current first, and if taken a choice, never forced); **the selection
+  bar's look** (D6: *Selected 2 / 54 · Clear*, its buttons bordered, the rating a field with its
+  star and no Rate button; each action applies by itself, the rating on Enter, the status once
+  picked). D10–D12 (pills that slide, a screen's widest width, the library's filters) wait for
+  the owner.
 - **Vocara's and Novara's, at their interface Rounds,** measured where they run: the several-lines
   and code fields (Novara, `novara/web`), the slider's words at its ends and presets (Vocara,
   `concept/looks.html`, `app.js`); each project's share under *What each project moves at H2*.

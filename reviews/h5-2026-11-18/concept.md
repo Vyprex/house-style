@@ -215,22 +215,30 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
      at the end, opening it across the bar until Esc or focus leaves. The stage tries each order.
    Manhwara keeps the top bar it chose over a rail on 2026-11-03 (its manifest); its search, bell
    and Downloads keep their looks inside it, on the kit's figures (items 2 to 5).
-2. **The search in the shell** (`hk-search`, its new option *suggestions*): the kit's pill search
-   field (H3's) at 40 (Manhwara 38), 480 at most; *Ctrl K* at its end as a key sign (new,
-   `.hk-key.small`: 20 high, 11 px in the faint grey, padding 0 6, radius 6, the strong hairline),
-   gone while there is text; Ctrl K focuses the field from any screen but the reader. **Its focus,
-   agreed:** the kit's, the border in the muted grey, as every field (H3's search page too):
-   *a field with focus: never the accent; the caret says where*, and one field, one look
-   (Manhwara's accent gives way).
-3. **Its panel of suggestions:** a popover 8 under the field and its width, by the kit's layer
-   (`--surface-high`, the strong hairline, radius 18 as Manhwara's, the shadow), padding 6, in
-   its own scroll. Empty: section lines 30 high, 12 px 600 in the faint grey, an action at the end
+2. **The search in the shell, a popup** (`hk-search-popup`, new; **replaces the field with a
+   panel under it**, on the owner's answer to D1 of `reviews/chikari-2026-11-18/weighed.html`,
+   2026-11-19): in the bar a button drawn as the kit's pill search field (H3's) at 40 (Manhwara
+   38), 480 at most: the search icon, *Search* in the faint grey, *Ctrl K* at its end as a key
+   sign (new, `.hk-key.small`: 20 high, 11 px in the faint grey, padding 0 6, radius 6, the strong
+   hairline). A press, Ctrl K or `/` from any screen but the reader opens a dialog (`role=dialog`,
+   the kit's layer and scrim, Esc and a press outside closing it by the layers' rule) about 576
+   wide, 12 vh from the window's top; focus goes to its field (48 high, its clear at its end) and
+   comes back to the button on closing; its motion the kit's dialog's, under the Animations
+   setting. As the bar narrows, its `search` way of giving way is the button shrinking to its
+   icon: nothing unfolds across the bar any more (item 1). **Its focus, agreed:** the kit's, the
+   border in the muted grey, as every field (H3's search page too): *a field with focus: never
+   the accent; the caret says where*, and one field, one look (Manhwara's accent gives way).
+   **Told to Manhwara:** its manifest's *not taken: a window over a dimmed page* is reversed.
+3. **Its panel, inside the popup** (as agreed for the panel under the field, now under the
+   popup's field and its width), in its own scroll. Empty: section lines 30 high, 12 px 600 in the faint grey, an action at the end
    (*Clear* a quiet button, small: it acts here; *See all* item 6). A result a row of the kit's
    list on the page (rounded, no lines between: a layer's rows are a menu's), 64 high with one
    grey line under the title, 76 with two; the cover 36 × 50 radius 8 (7); the typed words in the
    accent (new: what matched, as Manhwara); the status pill or *Bookmark* at its end. ↓ ↑ move the
-   chosen row (`--hover`, as a menu's), Enter opens it, Esc closes the panel by the layers' rule,
-   the text kept. Typed: at the foot *199 results · open with filter*, a link line 40 high, a
+   chosen row (`--hover`, as a menu's), wrapping at the ends, the chosen row showing ↵ at its end
+   (from chikari); Enter opens it, or the first result with none chosen. **As a picker** (new
+   option): each row ends in one action instead of opening (chikari's *Download a series*).
+   Typed: at the foot *199 results · open with filter*, a link line 40 high, a
    hairline above. Too short or nothing found: one line in the faint grey. A late answer never
    paints over a newer one (INTERFACE.md).
 4. **The bell and the shell's icons:** in the top bar (Manhwara's: the bell, Downloads,
@@ -330,6 +338,10 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     act*): its border in the muted grey. A radio group, the arrow keys moving and choosing.
     *Custom* opens under the grid a box with `hk-color` fields, 24 apart, as Manhwara's. Editing,
     renaming and duplicating a theme are presets', built in their batch.
+19. **Home's shelves ordered and hidden by the owner** (D2 of the chikari review, agreed
+    2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
+    *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row
+    faint as a row switched off. A hidden shelf never loads.
 
 ### The New chapters page
 
@@ -339,7 +351,7 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     34); Seen's *Clear* a quiet button (it acts here; Manhwara's link gives way); the selection bar
     as Downloads'. The head's switch a setting row at the line's end. Nothing new beyond item 5.
 
-**Recipes:** the two shells (the rail, the top bar), search with suggestions, the bell and its list, the
+**Recipes:** the two shells (the rail, the top bar), the search popup, the bell and its list, the
 shelf (and ranked covers), the detail screen, the Settings pattern with upright tabs, the theme
 picker, moving around. **In the catalogue:** each built option *built*; INTERFACE.md's *Changes*
 gains H5's paragraph. **Checks:** each part's figures above in its suite, every new check seen to

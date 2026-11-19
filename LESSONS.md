@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-19 — A review is weighed from all its notes, not only from those given a number.**
+  The chikari survey numbered its first-pass findings (K1, S6, A9…). The second pass, in depth,
+  wrote its findings as prose under eight headings, and only some got a number. The weighing
+  page went through the numbered ones, so the motion (pills that slide, dialogs that rise) and
+  the library's extra filters dropped out without anyone deciding so. The owner asked about them
+  by example. Looking again also showed a note to be wrong: the reader's pills were written down
+  as fading only, because the buttons were read and not their row's `::before`, where the
+  sliding marker is. So every observation gets a number or is struck as not taken, and the
+  weighing counts both. And motion is read from the whole element, its pseudo-elements and
+  parent included, not from the control alone.
+
 - **2026-11-19 — A step written in § Now is checked against the standing rules before it is
   followed.** § Now said to make the chikari weighing "a page for the owner (an Artifact)". The
   session followed that line and published the page to claude.ai. Rule 4 of `templates/CLAUDE.md`
