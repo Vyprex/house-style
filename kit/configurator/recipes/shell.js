@@ -2,7 +2,8 @@
 // the two shells, the window being the stage. A top bar: the name, Home and the Library as one
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
-// beside it. With an address in the field, Novara's kind of field and Load in place of the search.
+// beside it. The search a button opening the search popup (Ctrl K, /), what is typed written under
+// the stage. With an address in the field, Novara's kind of field and Load in place of the search.
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
@@ -15,10 +16,17 @@ const places = [['home', 'Home', 'home'], ['library', 'Library', 'library']];
 const icons = [['bell', 'New chapters', 'needs-you', 'New'], ['downloads', 'Downloads', 'download', 'Downloads'], ['settings', 'Settings', 'settings', 'Settings']];
 const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
 
-/** The search, or the address and Load; the same in a top bar and beside a rail. */
+/** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
     ? `<div class="app-address"><input class="hk-input" type="url" value="https://chikari.moe/novels/the-salt-road" aria-label="A series' address"><button class="hk-button primary">Load</button></div>`
-    : `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`);
+    : `<button class="hk-search-button" data-dialog="app-search" aria-label="Search Asura" aria-keyshortcuts="Control+K /"><svg class="hk-icon" data-icon="search"></svg><span>Search</span><kbd class="hk-key-sign">Ctrl K</kbd></button>`);
+
+/** The search popup the button opens, outside the bar's field (hidden as it gives way); none with an address. */
+const popup = o => (o.field === 'on' ? '' : `
+        <dialog class="hk-dialog hk-search-popup" id="app-search" aria-label="Search Asura">
+            <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura" autofocus><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
+            <div class="hk-search-popup-body"></div>
+        </dialog>`);
 
 /** The page: Home's shelves, each a heading over one row of covers. */
 function page() {
@@ -44,7 +52,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
         </div>
     </nav>
     <div>
-        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>
+        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>${popup(o)}
         ${page()}
     </div>
 </div>`;
@@ -63,7 +71,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
         ? `<button class="hk-icon-button" data-list="${id}"${turn(id)} aria-expanded="false" aria-label="${name}">${icon(ic)}</button>`
         : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
-        </header>
+        </header>${popup(o)}
         ${page()}
     </div>
 </div>`;
@@ -86,6 +94,9 @@ function setup(root, o, { said }) {
             said.textContent = `${names[list.dataset.list]} ${open ? 'opened' : 'closed'}`;
         }
     });
+    const search = root.querySelector('.hk-search-popup');
+    search?.addEventListener('input', e => { said.textContent = e.target.value ? `Searching: ${e.target.value}` : 'The search emptied'; });
+    search?.addEventListener('leave', e => { said.textContent = `The search said leave: ${e.detail.value}`; });
 }
 
 export default { markup, setup };

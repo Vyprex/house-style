@@ -459,12 +459,24 @@ const acrossAt = () => p.js(`JSON.stringify((() => { const bar = document.queryS
     return { open: bar.hasAttribute('data-hk-searching'), field: bar.querySelector('.hk-topbar-field').checkVisibility() && [Math.round(f.left - b.left), Math.round(b.right - f.right)].join(),
         hidden: [...bar.querySelectorAll('.hk-topbar-start, .hk-topbar-end')].every(e => !e.checkVisibility({ visibilityProperty: true })),
         focus: document.activeElement.localName + ':' + document.activeElement.getAttribute('aria-label') }; })())`).then(JSON.parse);
+// The search button's icon opens the search popup, as the button does; nothing unfolds across the bar.
+const popupAt = () => p.js(`JSON.stringify({ open: document.querySelector('.hk-search-popup').matches(':modal'), across: document.querySelector('.hk-topbar').hasAttribute('data-hk-searching'),
+    focus: document.activeElement.localName + ':' + document.activeElement.getAttribute('aria-label'), popup: document.querySelector('.hk-topbar-search').getAttribute('aria-haspopup') })`).then(JSON.parse);
+await p.click('.hk-topbar-search'); await settled();
+const popped = await popupAt();
+await p.key('Escape'); await settled();
+const unpopped = await popupAt();
+ok(popped.open && !popped.across && popped.focus === 'input:Search Asura' && popped.popup === 'dialog' && !unpopped.open && !unpopped.across && unpopped.focus === 'button:Search Asura',
+    `shell stage, top bar at 400: the search's icon opens the search popup, its field focused, nothing across the bar; Esc closes it, focus on the icon (${JSON.stringify({ popped, unpopped })})`);
+// An address's icon opens the field across the bar, focused; Esc closes it, focus on the icon.
+await onStage('kind=top&field=on&gives=words-more-search', 400, 'shell');
 await p.click('.hk-topbar-search'); await settled();
 const across = await acrossAt();
 await p.key('Escape'); await settled();
 const closed = await acrossAt();
-ok(across.open && across.field === '20,20' && across.hidden && across.focus === 'input:Search Asura' && !closed.open && !closed.field && !closed.hidden && closed.focus === 'button:Search Asura',
-    `shell stage, top bar at 400: the search's icon opens the field across the bar, focused; Esc closes it, focus on the icon (${JSON.stringify({ across, closed })})`);
+ok(across.open && across.field === '20,20' && across.hidden && across.focus === 'input:A series\' address' && !closed.open && !closed.field && !closed.hidden && closed.focus === 'button:A series\' address',
+    `shell stage, top bar at 400 with an address: its icon opens the field across the bar, focused; Esc closes it, focus on the icon (${JSON.stringify({ across, closed })})`);
+await onStage('kind=top&gives=words-more-search', 400, 'shell');
 await p.click('.hk-topbar-more'); await settled();
 const moreItems = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.localName + ':' + i.textContent.trim()))`).then(JSON.parse);
 // Each a menu's item, looking as one: a row 34 high, its icon 16 beside its word in the text's colour.
@@ -549,6 +561,68 @@ await p.js(`open('', 'house-kit-stage').close()`);
 const plain = parts.find(x => x.state === 'built' && !x.options);
 await opened('#' + plain.id);
 ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open as a window: none on a part with no recipe (${plain.id})`);
+}
+
+// The global search (H5 item 2): in the bar a button drawn as the pill search field, 40 high and the
+// field's width, its icon 16, its words faint, its key sign at its end (20 high, 11 px faint, radius
+// 6, the strong hairline). A press opens the popup: modal, 576 wide, 12 % of the window from its
+// top, its field 48 high and 8 in, focused, its border the muted grey, the empty body gone; what is
+// typed reaches the app; Esc closes it, the words kept, focus quiet on the button. Ctrl K and / open
+// it, / not where a field takes the keys; Ctrl K over it keeps it; a press outside closes it; with
+// no bar shown (the reader) neither key opens it.
+{
+await onStage('', 1400, 'global-search');
+await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>')`);
+const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };`;
+const searchButton = await p.js(`JSON.stringify((() => { ${inkOf} const b = document.querySelector('.hk-search-button'), r = b.getBoundingClientRect(), f = b.parentElement.getBoundingClientRect(), s = getComputedStyle(b);
+    const k = b.querySelector('.hk-key-sign'), kr = k.getBoundingClientRect(), ks = getComputedStyle(k);
+    return { h: Math.round(r.height), full: Math.round(r.width) === Math.round(f.width) && Math.round(r.width) === 480, round: parseFloat(s.borderTopLeftRadius) >= r.height / 2,
+        icon: Math.round(b.querySelector('svg').getBoundingClientRect().width), words: getComputedStyle(b.querySelector('span')).color === inkOf('--text-faint'),
+        key: [Math.round(kr.height), ks.fontSize, ks.borderTopLeftRadius, ks.borderTopColor === inkOf('--hairline-strong'), ks.color === inkOf('--text-faint')].join(),
+        keyEnd: Math.round(r.right - kr.right), mid: Math.abs((kr.top + kr.bottom) / 2 - (r.top + r.bottom) / 2) < 1 }; })())`).then(JSON.parse);
+const barAudit = await p.js(alignAudit);
+ok(barAudit.off.length === 0, `global search stage: ${barAudit.compared} pairs aligned${barAudit.off.length ? '\n' + report(barAudit.off) : ''}`);
+ok(searchButton.h === 40 && searchButton.full && searchButton.round && searchButton.icon === 16 && searchButton.words && searchButton.key === '20,11px,6px,true,true' && searchButton.keyEnd === 11 && searchButton.mid,
+    `global search: the button a pill 40 high, the field's 480, its icon 16, its words faint, its key sign 20 high, 11 px faint, radius 6, on the strong hairline, 10 from its end (${JSON.stringify(searchButton)})`);
+const popupNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), r = d.getBoundingClientRect(), i = d.querySelector('.hk-search > input'), ir = i.getBoundingClientRect(), a = document.activeElement;
+    return { open: d.matches(':modal'), w: Math.round(r.width), top: Math.round(r.top - innerHeight * 0.12), field: Math.round(ir.height), inset: Math.round(ir.left - r.left - parseFloat(getComputedStyle(d).borderLeftWidth)),
+        focus: a === i ? 'field' : a.className + ':' + (a.getAttribute('aria-label') ?? ''), quiet: a.hasAttribute('data-hk-quiet'), grey: getComputedStyle(i).borderTopColor === inkOf('--text-muted'),
+        body: d.querySelector('.hk-search-popup-body').checkVisibility(), words: i.value, said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await p.click('.hk-search-button'); await settled();
+const pressed = await popupNow();
+for (const k of 'moon') await p.key(k);
+const popupAudit = await p.js(alignAudit);
+ok(popupAudit.off.length === 0, `global search stage, the popup open: ${popupAudit.compared} pairs aligned${popupAudit.off.length ? '\n' + report(popupAudit.off) : ''}`);
+await settled();
+const typed = await popupNow();
+await p.key('Escape'); await settled();
+const left = await popupNow();
+ok(pressed.open && pressed.w === 576 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && !pressed.body
+    && typed.said === 'Searching: moon' && !left.open && left.words === 'moon' && left.said === 'The search said leave: escape' && left.focus === 'hk-search-button:Search Asura' && left.quiet,
+    `global search: pressed, the popup over the screen, 576 wide, 12 % from the top, its field 48 high and 8 in, focused in the grey, its empty body gone; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
+await p.key('k', 2); await settled();
+const chord = await popupNow();
+await p.key('k', 2); await settled();
+const chordAgain = { ...(await popupNow()), spent: await p.js(`(() => { const e = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true });
+    document.activeElement.dispatchEvent(e); return e.defaultPrevented; })()`) };
+await p.key('Escape'); await settled();
+await p.key('/'); await settled();
+const slash = await popupNow();
+await p.key('Escape'); await settled();
+await p.js(`document.querySelector('.app-page').insertAdjacentHTML('afterbegin', '<input id="app-typed" aria-label="Typed">'); document.getElementById('app-typed').focus()`);
+await p.key('/'); await settled();
+const inField = { ...(await popupNow()), typed: await p.js(`document.getElementById('app-typed').value`) };
+await p.js(`document.getElementById('app-typed').remove(); document.querySelector('.hk-search-button').focus()`);
+await p.click('.hk-search-button'); await settled();
+await p.clickAt(4, (await p.js('innerHeight')) - 4); await settled();
+const outside = await popupNow();
+await p.js(`document.querySelector('.hk-topbar').style.display = 'none'; document.body.focus()`);
+await p.key('k', 2); await settled();
+await p.key('/'); await settled();
+const noBar = await popupNow();
+ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus === 'field' && chordAgain.spent && slash.open && slash.focus === 'field' && !inField.open && inField.typed === '/'
+    && !outside.open && !noBar.open,
+    `global search: Ctrl K and / open it, Ctrl K over it keeps it and is spent, / in a field types; a press outside closes it; with no bar shown neither key opens it (${JSON.stringify({ chord, chordAgain, slash, inField, outside, noBar })})`);
 }
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at
@@ -636,7 +710,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #dialog #field #list #notice #pills #search #setting #shell #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #button #chips #dialog #field #global-search #list #notice #pills #search #setting #shell #slider',`nav: the parts with options, and only they, marked "options" (${marked})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

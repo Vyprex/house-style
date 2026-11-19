@@ -458,7 +458,7 @@ export const parts = [
                 { id: 'rail', name: 'A narrow rail', how: '<nav class="hk-rail"> first in the .hk-shell, its places .hk-place blocks' }] },
             { id: 'field', name: 'An address in the field', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
                 how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
-            { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into an icon opening it across the bar. All off, the window\'s least is the whole bar\'s.',
+            { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into its icon opening the popup (an address opening across the bar). All off, the window\'s least is the whole bar\'s.',
                 group: 'Below its least', default: 'words-more-search', order: shellWays,
                 howOf: ids => (ids.join(' ') === 'words more search' ? 'no data-hk-give-way: the kit\'s order'
                     : `data-hk-give-way="${ids.length ? ids.join(' ') : 'none'}"${ids.length ? '' : ': the window\'s least width is the whole bar\'s'}`),
@@ -479,7 +479,15 @@ export const parts = [
                 needs: { kind: ['rail'] }, why: 'only a rail has a foot' },
         ] },
     { id: 'bell', name: 'The bell', group: 'rail', ...agreed(), line: 'The parts every app has, what needs the owner' },
-    { id: 'global-search', name: 'The global search', group: 'rail', ...agreed(), line: 'Moving around' },
+    { id: 'global-search', name: 'The global search', group: 'rail', state: built, line: 'On the desktop',
+        content: 'What is searched (the button\'s aria-label, the popup\'s field placeholder and label); the button\'s words (Search); its key sign\'s words (Ctrl K, ⌘K on a Mac); what the popup finds, under its field.',
+        fixed: ['A popup over the dimmed screen, not a panel under a field: the same beside a rail and in a top bar', 'In the shell a button drawn as the pill search field, its key sign at its end',
+            'A press, Ctrl K, or / where nothing takes the keys opens it from any screen with the shell; never over another layer', 'About 576 wide, 12 % of the window\'s height from its top; its field 48 high, focused as it opens',
+            'Esc, Back, a press outside close it; focus back on the button', 'As the bar narrows the button gives way to its icon, which opens the same popup: nothing unfolds across the bar',
+            'Its field\'s focus the kit\'s grey, as every field'],
+        classes: ['hk-search-button', 'hk-key-sign', 'hk-search-popup', 'hk-search-popup-body'],
+        use: ['In the .hk-topbar-field a <button class="hk-search-button" data-dialog="<id>" aria-label="Search …" aria-keyshortcuts="Control+K /"> holding <svg class="hk-icon" data-icon="search">, <span>Search</span> and <kbd class="hk-key-sign">Ctrl K</kbd>; outside the field (it is hidden as it gives way), after the bar, <dialog class="hk-dialog hk-search-popup" id="<id>" aria-label="Search …"> holding a label.hk-search (its input autofocus) and a <div class="hk-search-popup-body"> for what it finds, empty and gone until the app fills it.',
+            'topbar.js opens it on Ctrl K (⌘K) and / from any screen whose bar is shown; the reader, with no bar, has none. It closes by the layers\' rule (closeDialog when a result is opened); leave when the owner closes it, the typed words kept for the app to keep or empty.'] },
     { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed(), line: 'Moving around' },
 
     // --- Screen patterns --------------------------------------------------------------------

@@ -5,8 +5,10 @@
 //   more    the icons at the end fold into one More button (⋮), two at its first step (one icon
 //           for one gains nothing), then one more at each, in their turns; an icon marked
 //           data-hk-stay never folds. Its menu names them in the bar's order, a link still a link
-//   search  the field becomes a search icon, first at the end; pressed, the field opens across the
-//           bar, focused, until Esc (focus back on the icon) or focus leaving it
+//   search  the field becomes a search icon, first at the end. Where the field is the search button,
+//           the icon opens the search popup as the button does, and nothing unfolds; where it is an
+//           address, pressed, the field opens across the bar, focused, until Esc (focus back on the
+//           icon) or focus leaving it
 // CSS cannot know when the bar's content no longer fits, so this measures it: on each change of the
 // bar's width every way is undone, then taken one step at a time until the end column stands inside
 // the bar.
@@ -19,9 +21,16 @@
 // data-hk-folded on each folded icon, data-hk-searching while the field is open across the bar, and
 // its own buttons, .hk-topbar-search and .hk-topbar-more, with the menu. A bar is fitted when its
 // width changes and when fonts load; an app that changes what the bar holds calls fitTopBar(bar).
+//
+// The global search (INTERFACE.md, On the desktop): a button.hk-search-button in the bar's field,
+// data-dialog naming its dialog.hk-search-popup, which stands outside the field (the field is hidden
+// as it gives way). Pressed, it opens the popup (layers.js). Ctrl K (⌘K) opens it from any screen
+// whose bar is shown — so not the reader, which has none — and / does too where nothing takes the
+// keys; neither over another layer. Focus comes back to the button, or to its icon where the field
+// gave way.
 
 import { iconSvg } from './icons.js';
-import { quietFocus } from './layers.js';
+import { openDialog, quietFocus, topLayer } from './layers.js';
 
 const bars = '.hk-topbar';
 const ways = ['words', 'more', 'search'];
@@ -77,10 +86,16 @@ function own(bar, kind) {
         b.addEventListener('click', () => drawMenu(bar));
         end.append(b);
     } else {
-        const input = bar.querySelector('.hk-topbar-field input');
-        b.setAttribute('aria-label', input?.getAttribute('aria-label') ?? 'Search');
+        const field = bar.querySelector('.hk-topbar-field :is(.hk-search-button, input)');
+        b.setAttribute('aria-label', field?.getAttribute('aria-label') ?? 'Search');
+        if (field?.matches('.hk-search-button')) {
+            b.setAttribute('aria-haspopup', 'dialog');
+            if (field.hasAttribute('aria-keyshortcuts')) b.setAttribute('aria-keyshortcuts', field.getAttribute('aria-keyshortcuts'));
+        }
         b.innerHTML = iconSvg('search');
         b.addEventListener('click', () => {
+            const popup = popupOf(bar);
+            if (popup) return openDialog(popup, b);
             bar.setAttribute('data-hk-searching', '');
             bar.querySelector('.hk-topbar-field input')?.focus();
         });
@@ -151,12 +166,42 @@ export function fitTopBar(bar) {
         step(state);
         show(bar, state);
     }
-    // The field back in its place: open across the bar no longer, its icon's focus on the field.
+    // The field back in its place: open across the bar no longer, its icon's focus on the field (the
+    // search button, or the address).
     if (!state.search) {
         bar.removeAttribute('data-hk-searching');
-        if (document.activeElement?.matches('.hk-topbar-search')) bar.querySelector('.hk-topbar-field input')?.focus();
+        if (document.activeElement?.matches('.hk-topbar-search')) bar.querySelector('.hk-topbar-field :is(.hk-search-button, input)')?.focus();
     }
 }
+
+/** The bar's search popup, where its field is the search button: the dialog it names. */
+function popupOf(bar) {
+    const button = bar.querySelector('.hk-topbar-field .hk-search-button[data-dialog]');
+    const popup = button && document.getElementById(button.dataset.dialog);
+    return popup instanceof HTMLDialogElement ? popup : null;
+}
+
+/** Whether keys pressed on `el` are typed into it: / is a character there, not a shortcut. */
+const takesKeys = el => el instanceof Element && (el.matches('textarea, select, [contenteditable]:not([contenteditable="false"])')
+    || (el.matches('input') && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file'].includes(el.type)));
+
+// Ctrl K (⌘K), or / where nothing takes the keys: the search popup of the bar shown, over no layer.
+addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.repeat) return;
+    const chord = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k';
+    const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !takesKeys(e.target);
+    // Over the popup itself, Ctrl K is still the search's: its field keeps focus, the browser's own
+    // Ctrl K (its address bar) is not taken.
+    const top = topLayer();
+    if (chord && top?.matches('.hk-search-popup')) { e.preventDefault(); top.querySelector('.hk-search > input')?.focus(); return; }
+    if ((!chord && !slash) || top) return;
+    const bar = [...document.querySelectorAll(bars)].find(b => popupOf(b) && b.checkVisibility());
+    if (!bar) return;
+    e.preventDefault();
+    const button = bar.querySelector('.hk-topbar-field .hk-search-button');
+    const icon = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-search');
+    openDialog(popupOf(bar), button.checkVisibility() ? button : icon && !icon.hidden ? icon : button);
+});
 
 // The field open across the bar closes when focus leaves it; Esc closes it, focus back on its icon
 // with no ring (before the search field's own Esc, which only leaves it).

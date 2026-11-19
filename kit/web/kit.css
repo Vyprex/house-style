@@ -1341,7 +1341,36 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-topbar[data-hk-gave~="words"] .hk-place-switch > a { gap: 0; padding: 0 12px; font-size: 0; }
 /* more: the folded icons gone from the end, in the More menu (⋮, last at the end). */
 .hk-topbar-end > [data-hk-folded] { display: none; }
-/* search: the field an icon, first at the end; the start and the end then share the bar, 24 apart. */
+/* The global search (H5, the owner's answer to D1, 2026-11-19): in the field a button drawn as the
+   pill search field, as wide as the field, opening the search popup: the search icon, its words in
+   the faint grey, the key sign at its end. */
+.hk-search-button {
+    box-sizing: border-box; display: flex; align-items: center; gap: var(--space-2); width: 100%; height: var(--control-height);
+    padding: 0 10px 0 var(--space-3); border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill);
+    background: var(--surface-low); color: var(--text-faint); font: inherit; text-align: left; cursor: pointer;
+    transition: border-color var(--motion-quick);
+}
+.hk-search-button > .hk-icon { flex: none; width: 16px; height: 16px; color: var(--text-muted); }
+.hk-search-button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hk-search-button:hover { border-color: var(--outline); }
+/* A key sign (Ctrl K): a key editor's cap made small and still, 20 high, 11 px in the faint grey on
+   the strong hairline, no ground. */
+.hk-key-sign {
+    display: inline-flex; flex: none; align-items: center; box-sizing: border-box; height: 20px; padding: 0 6px;
+    border: 1px solid var(--hairline-strong); border-radius: 6px; color: var(--text-faint); font: 11px/1 var(--font); white-space: nowrap;
+}
+/* The popup: a dialog about 576 wide, 12 % of the window's height from its top; its field 48 high,
+   8 in from its edges, what is found under it in its own scroll (.hk-search-popup-body, the app's;
+   gone while empty). */
+.hk-dialog.hk-search-popup { width: min(576px, calc(100vw - 32px)); max-height: calc(88vh - 16px); margin: 12vh auto auto; }
+.hk-search-popup[open] { display: flex; flex-direction: column; overflow: hidden; }
+.hk-search-popup > .hk-search { flex: none; margin: var(--space-2); }
+.hk-search-popup > .hk-search > input { height: 48px; }
+.hk-search-popup > .hk-search > .hk-search-clear { right: 10px; }
+.hk-search-popup-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.hk-search-popup-body:empty { display: none; }
+/* search: the field an icon, first at the end; the start and the end then share the bar, 24 apart.
+   The search button's icon opens the popup; an address's opens the field across the bar. */
 .hk-topbar[data-hk-gave~="search"] { grid-template-columns: minmax(max-content, 1fr) max-content; }
 .hk-topbar[data-hk-gave~="search"] > .hk-topbar-field { display: none; }
 .hk-topbar[data-hk-gave~="search"] > .hk-topbar-end { grid-column: 2; }

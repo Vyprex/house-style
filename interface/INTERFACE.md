@@ -540,12 +540,22 @@ screen, the page of figures, Settings.
   tooltip), the icons at the end into one More (⋮, last at the end; two at its first step, then
   one more at each, in the turns the app gives them, the last first where it gives none; an icon
   that must stay in sight, as a count, never; its menu names them in the bar's order), the field
-  into an icon first at the end that opens it across the bar. An app may name only some ways, or
+  into an icon first at the end: the search's opens its popup, as the button does, an address's
+  opens the field across the bar. An app may name only some ways, or
   none, its window's least then the whole bar's. Past the last of them is the window's least: the app sets its window's
   minimum width to it. Each app's places were compared
   in both (`reviews/h5-2026-11-18/shell.html`): a rail keeps a state in sight and holds more
   places, a top bar centres a field and costs no width. A wide sidebar and tabs across the top
   are not used for the main places. The window keeps its size and place between starts.
+- **The global search, a popup** (H5; the owner's answer, 2026-11-19, in place of a field with a
+  panel under it): in the shell a button drawn as the pill search field — its icon, *Search* in
+  the faint grey, its key sign (*Ctrl K*, small, 20 high) at its end — opens a dialog over the
+  dimmed screen, about 576 wide and 12 % of the window's height from its top, its field 48 high
+  taking focus, what it finds under the field in its own scroll. Ctrl K, or / where nothing takes
+  the keys, opens it from any screen with the shell, the reader none; it closes as every dialog
+  (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top
+  bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
+  the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
