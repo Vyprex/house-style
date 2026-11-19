@@ -2,10 +2,11 @@
 // bar as the shell draws it (recipes/shell.js), its search a button opening the search popup. A
 // press, Ctrl K or / opens it; Esc, a press outside or Back closes it, focus back on the button.
 // Narrowed, the button gives way to its icon at the bar's end, which opens the same popup.
-// What it finds (item 3): empty, Recent (with Clear) and Trending on Asura (with See all); typed,
-// the series whose title holds the words, six at most, the words marked, each with its status or
-// Bookmark at its end, and the foot with how many; one letter is too short. As a picker each row
-// ends in Download instead. ↓ ↑ and Enter are topbar.js's. What is pressed is written under the stage.
+// What it finds (item 3): empty, Recent (with Clear) and Trending on Asura (with See all), each
+// whole or 5 in all, Recent first; typed, the series whose title holds the words, six at most, the
+// words marked, and the foot with how many; one letter is too short. At each row's end its status
+// or Bookmark, nothing, or as a picker Download. How many were searched lately is the stage's own
+// choice (Recent). ↓ ↑ and Enter are topbar.js's. What is pressed is written under the stage.
 
 import shell from './shell.js';
 import { library, coverOf, esc, fillIcons, statuses, statusNames, swatches } from '../common.js';
@@ -15,6 +16,8 @@ import { closeDialog } from '../../web/layers.js';
 const asManhwara = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off' };
 /** How many results the popup shows; the foot says how many there are. */
 const shown = 6;
+/** Manhwara's number of rows while empty, 5 in all, Recent first: the app's, not the kit's. */
+const inAll = 5;
 
 const series = library();
 /** A series not in the library (one in three) shows Bookmark at its end in place of its status. */
@@ -23,7 +26,9 @@ const ratingOf = s => (6 + (Number(s.id.slice(1)) * 7) % 40 / 10).toFixed(1);
 /** The week's rank, for the first few of Trending: a second grey line. */
 const rankOf = s => { const at = trending.indexOf(s); return at < 0 ? '' : `#${at + 1} this week`; };
 const trending = [series[10], series[7], series[2], series[19], series[14]];
-let recent = [series[3], series[22], series[12]];
+/** The series searched lately, the first so many of them as the stage's Recent says. */
+const searched = [3, 22, 12, 5, 17, 0, 9].map(i => series[i]);
+let recent = [];
 
 /** The title with each place the words occur marked. */
 function marked(title, words) {
@@ -32,17 +37,19 @@ function marked(title, words) {
     return at < 0 ? esc(title) : `${esc(title.slice(0, at))}<mark>${esc(title.slice(at, at + words.length))}</mark>${esc(title.slice(at + words.length))}`;
 }
 
-/** One result: the cover, the title over its grey lines, at its end the status, Bookmark or, as a picker, Download. */
+/** One result: the cover, the title over its grey lines, at its end the status or Bookmark, nothing or, as a picker, Download. */
 function row(s, words, o) {
     const rank = rankOf(s);
     const text = `<span class="hk-row-text"><span>${marked(s.title, words)}</span><span class="hk-note hk-faint">★ ${ratingOf(s)} · ${s.total} chapters</span>${rank ? `<span class="hk-note hk-faint">${rank}</span>` : ''}</span>`;
     const picture = `<img class="hk-picture" src="${coverOf(s.title)}" alt="">`;
-    if (o.picker === 'on') {
+    if (o.end === 'picker') {
         return `<div class="hk-found-row" role="option" aria-selected="false" data-series="${s.id}"><div class="hk-row-main">${picture}${text}</div>`
             + `<div class="hk-found-end"><button class="hk-button small" data-hk-act aria-label="Download ${esc(s.title)}"><svg class="hk-icon" data-icon="download"></svg>Download</button></div></div>`;
     }
+    const main = `<a class="hk-row-main" href="#series/${s.id}">${picture}${text}</a>`;
+    if (o.end === 'none') return `<div class="hk-found-row" role="option" aria-selected="false" data-series="${s.id}">${main}</div>`;
     const end = inLibrary(s) ? `<hk-status menu="found-status" value="${s.status}"></hk-status>` : `<button class="hk-button small" data-bookmark aria-label="Bookmark ${esc(s.title)}">Bookmark</button>`;
-    return `<div class="hk-found-row" role="option" aria-selected="false" data-series="${s.id}"><a class="hk-row-main" href="#series/${s.id}">${picture}${text}</a><div class="hk-found-end">${end}</div></div>`;
+    return `<div class="hk-found-row" role="option" aria-selected="false" data-series="${s.id}">${main}<div class="hk-found-end">${end}</div></div>`;
 }
 
 const group = (id, heading, action, rows) => `<div class="hk-found-head"><h3 id="found-${id}">${heading}</h3>${action}</div><div class="hk-found" role="listbox" aria-labelledby="found-${id}">${rows}</div>`;
@@ -50,8 +57,11 @@ const group = (id, heading, action, rows) => `<div class="hk-found-head"><h3 id=
 /** What the popup shows for the words typed. */
 function found(words, o) {
     if (!words) {
-        return (recent.length ? group('recent', 'Recent', '<button class="hk-button quiet" data-clear>Clear</button>', recent.map(s => row(s, '', o)).join('')) : '')
-            + group('trending', 'Trending on Asura', '<a href="#search?sort=trending" data-see-all>See all<svg class="hk-icon" data-icon="next"></svg></a>', trending.map(s => row(s, '', o)).join(''));
+        // 5 in all, Recent first: Recent up to 5, Trending the rest; a group with none goes with its heading.
+        const lately = o.empty === 'recent-first' ? recent.slice(0, inAll) : recent;
+        const hot = o.empty === 'recent-first' ? trending.slice(0, inAll - lately.length) : trending;
+        return (lately.length ? group('recent', 'Recent', '<button class="hk-button quiet" data-clear>Clear</button>', lately.map(s => row(s, '', o)).join('')) : '')
+            + (hot.length ? group('trending', 'Trending on Asura', '<a href="#search?sort=trending" data-see-all>See all<svg class="hk-icon" data-icon="next"></svg></a>', hot.map(s => row(s, '', o)).join('')) : '');
     }
     if (words.length < 2) return '<p class="hk-found-note">Type two letters or more</p>';
     const hits = series.filter(s => s.title.toLowerCase().includes(words.toLowerCase()));
@@ -67,6 +77,7 @@ export default {
         const { said } = how, popup = root.querySelector('.hk-search-popup');
         if (!popup) return;
         const body = popup.querySelector('.hk-search-popup-body'), field = popup.querySelector('.hk-search > input');
+        recent = searched.slice(0, o.recent === 'none' ? 0 : Number(o.recent));
         popup.insertAdjacentHTML('beforeend', `<hk-menu id="found-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}</hk-menu>`);
         const draw = () => { body.innerHTML = found(field.value.trim(), o); fillIcons(body); };
         draw();

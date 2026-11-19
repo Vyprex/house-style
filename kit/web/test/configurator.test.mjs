@@ -23,8 +23,9 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
     // be read at two points of their eases, and two states that are the same would differ.
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
         document.querySelector('#stage hk-picks').value = [document.querySelector('#stage [data-pick]').dataset.pick]; })()` },
-    // The dialog opened by its button, with no ease, so both states are read at rest.
-    ...Object.fromEntries(['close', 'width', 'picker'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
+    // The dialog opened by its button, with no ease, so both states are read at rest; the search's
+    // popup too, where what it finds is drawn.
+    ...Object.fromEntries(['close', 'width', 'empty', 'end', 'recent'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
         document.querySelector('#stage [data-dialog]').click(); })()` }])),
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
@@ -632,7 +633,8 @@ ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus 
 // moving; the pointer chooses too, one row shaded. Typed: the words marked in the accent, the foot
 // 40 high under a hairline, the field naming no row (the app redraws them, so a choice left over
 // shows only there); Enter with none chosen opens the first. Too short and nothing found say
-// so in one faint line. As a picker, Enter presses the row's action.
+// so in one faint line. As a picker, Enter presses the row's action; with nothing at the end the
+// row is its link alone. While empty, each group whole or 5 in all, Recent first.
 {
 await onStage('', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
@@ -642,7 +644,7 @@ const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document
     return { open: d.matches(':modal'), field: document.activeElement === i, at, n: rows.length, shaded: rows.filter(r => getComputedStyle(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
         hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--hover') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
         named: chosen ? i.getAttribute('aria-activedescendant') === chosen.id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'), expanded: i.getAttribute('aria-expanded'),
-        ends: rows.map(r => Math.round(r.querySelector('.hk-found-end').getBoundingClientRect().right)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+        ends: rows.map(r => Math.round(r.querySelector('.hk-found-end')?.getBoundingClientRect().right ?? 0)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
 await p.click('.hk-search-button'); await settled();
 const empty = await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), heads = [...d.querySelectorAll('.hk-found-head')], rows = [...d.querySelectorAll('.hk-found-row')];
     const h = heads[0], hs = getComputedStyle(h.firstElementChild), a = h.lastElementChild, as = getComputedStyle(a), pic = rows[0].querySelector('.hk-picture'), pr = pic.getBoundingClientRect();
@@ -706,7 +708,7 @@ await p.key('Enter'); await settled();
 const enterNothing = await foundNow();
 ok(short.note === 'Type two letters or more,40,true' && short.n === 0 && short.expanded === 'false' && nothing.note === 'Nothing found for “mzz”,40,true' && enterNothing.open,
     `global search: too short and nothing found each one faint line 40 high, the field no longer expanded; Enter with nothing found does nothing (${JSON.stringify({ short, nothing, enterNothing })})`);
-await onStage('picker=on', 1400, 'global-search');
+await onStage('end=picker', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
 await p.click('.hk-search-button'); await settled();
 const picker = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-found-row')].map(r => r.querySelector('.hk-row-main').localName + ':' + r.querySelectorAll('[data-hk-act]').length).join())`).then(JSON.parse);
@@ -714,6 +716,38 @@ await p.key('ArrowDown'); await p.key('ArrowDown'); await p.key('Enter'); await 
 const picked = await foundNow();
 ok(picker.split(',').every(r => r === 'div:1') && !picked.open && picked.said === 'Download: Cinder Path',
     `global search, as a picker: each row's main no link and one action; Enter presses the chosen row's (${JSON.stringify({ picker, picked })})`);
+
+// Nothing at the row's end: the row its link alone, as high as with an end, the ↵ still at its end
+// once chosen; Enter opens it.
+await onStage('end=none', 1400, 'global-search');
+await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
+await p.click('.hk-search-button'); await settled();
+const bare = await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('.hk-search-popup .hk-found-row')];
+    return { ends: rows.filter(r => r.querySelector('.hk-found-end')).length, links: rows.filter(r => r.querySelector('a.hk-row-main')).length, n: rows.length,
+        rows: rows.map(r => Math.round(r.getBoundingClientRect().height)).join() }; })())`).then(JSON.parse);
+const bareAudit = await p.js(alignAudit);
+await p.key('ArrowDown'); await settled();
+const bareChosen = await foundNow();
+await p.key('Enter'); await settled();
+const bareOpened = await foundNow();
+ok(bare.ends === 0 && bare.links === bare.n && bare.n > 0 && bare.rows.split(',').every(h => h === '64' || h === '76') && bareAudit.off.length === 0
+    && bareChosen.at === 0 && bareChosen.sign.startsWith('1') && !bareOpened.open && /^Opened: /.test(bareOpened.said),
+    `global search, nothing at the end: each row its link alone, 64 or 76 high; chosen, its ↵ shown; Enter opens it; ${bareAudit.compared} pairs aligned (${JSON.stringify({ bare, bareChosen, bareOpened })})`
+    + (bareAudit.off.length ? '\n' + report(bareAudit.off) : ''));
+
+// While empty: each group whole, or 5 in all, Recent first, a group with none gone with its heading.
+// The stage's Recent sets how many were searched lately; Clear empties them.
+const groupsOf = `JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-found')].map(g => (document.getElementById(g.getAttribute('aria-labelledby'))?.textContent ?? '?') + ':' + g.querySelectorAll('.hk-found-row').length).join()
+    + '|' + document.querySelectorAll('.hk-search-popup .hk-found-head').length)`;
+const emptyOf = async picked => { await onStage(picked, 1400, 'global-search'); await p.click('.hk-search-button'); await settled(); return p.js(groupsOf).then(JSON.parse); };
+const whole = { none: await emptyOf('recent=none'), two: await emptyOf(''), seven: await emptyOf('recent=7') };
+const first = { none: await emptyOf('empty=recent-first&recent=none'), two: await emptyOf('empty=recent-first'), five: await emptyOf('empty=recent-first&recent=5'), seven: await emptyOf('empty=recent-first&recent=7') };
+await p.click('.hk-search-popup [data-clear]'); await settled();
+first.cleared = await p.js(groupsOf).then(JSON.parse);
+const T = 'Trending on Asura';
+ok(whole.none === `${T}:5|1` && whole.two === `Recent:2,${T}:5|2` && whole.seven === `Recent:7,${T}:5|2`
+    && first.none === `${T}:5|1` && first.two === `Recent:2,${T}:3|2` && first.five === 'Recent:5|1' && first.seven === 'Recent:5|1' && first.cleared === `${T}:5|1`,
+    `global search, while empty: each group whole; or 5 in all, Recent first, Trending the rest, a group with none gone with its heading, Clear giving Trending its 5 (${JSON.stringify({ whole, first })})`);
 }
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at

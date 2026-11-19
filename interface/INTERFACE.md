@@ -557,12 +557,15 @@ screen, the page of figures, Settings.
   bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
   **What it finds** (H5, item 3), under the field in its own scroll: empty, the app's groups
-  (Manhwara's *Recent* with *Clear*, *Trending* with *See all*), each under a heading line 30
+  (Manhwara's *Recent* with *Clear*, *Trending* with *See all*), each whole or, the app's choice,
+  so many rows in all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest,
+  a group with none left out with its heading. Each group under a heading line 30
   high, 12 px 600 in the faint grey, its one action at the end 24 high, 12 px 600 muted (the
   line's own size, not the small button's 32: an action in that place, whether it acts or goes,
   has one look). Each result a menu's row, as a layer's rows are: rounded, no line between, 64
   high with one grey line under the title and 76 with two, the cover 36 × 50 at radius 8, the
-  typed words in the accent, the status pill or *Bookmark* at its end. The field keeps focus: ↓ ↑
+  typed words in the accent; at its end the app's choice: the status pill or *Bookmark*, nothing,
+  or as a picker one action (below). The field keeps focus: ↓ ↑
   choose a row, never wrapping: ↓ stays on the last, ↑ from the first goes back to the field with
   none chosen (the owner's, 2026-11-19). The chosen one shaded as under the pointer with ↵ at its
   end (its room kept on every row, so nothing moves); typing still types, and starts over with
