@@ -58,8 +58,8 @@ committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught
 size). **chikari.moe: D1–D12 answered** (2026-11-19, `reviews/chikari-2026-11-18/weighed.html`,
 from the disk, never published, rule 4): items 2, 3 now the search popup, 19 Home's order (D2);
 D3–D6 and D10's motion pass the next batch (§ Next, *What waits*); Manhwara's in its `STATUS.md`.
-**Exact next step: H5 item 2, the search popup** (`concept.md`). See all's rule 9 exception with
-item 6. Guard: 1 commit to parts, 1 to tools (the pass: 0 and 0).
+**H5 item 2, the search popup: built, uncommitted, suites green** (the STATUS commit says what).
+**Next: the gate** (`faults.mjs --changed`), commit, item 3. Guard: 1 to parts, 1 to tools (0, 0).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
