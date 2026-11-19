@@ -398,7 +398,11 @@ panel: its *last read* time is now this session's.
    with each change decidable on its own, D5 drawn first and never forced, D6 chikari's bar look
    with every action applying by itself, D7 not taken, D8 only if AniList's are good. The owner
    then asked about motion, the content's width and the library's filters: three cards more,
-   D10–D12, their answers waiting. The un-numbered second-pass notes were missed in weighing
+   D10–D12, answered the same day: D10 widened to a motion pass over the kit (motion wherever
+   it looks good, central options for every project); D11 Manhwara's alone, its screens' gaps
+   looked at first; D12 a default order for the library (chapters left to read first, then
+   last read) instead of filters, *Hide caught up* maybe, default orders changeable everywhere
+   (how, open). The un-numbered second-pass notes were missed in weighing
    (`LESSONS.md`, 2026-11-19).
 
 ## Not taken (worse or not Manhwara's)

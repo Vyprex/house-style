@@ -55,11 +55,11 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*). ***Open as a window*:
 committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught, 0 missed).
 **Next:** the owner opens `kit.html#shell` › Open as a window in their own Chrome (headless: one
-size). **chikari.moe: D1–D9 answered** (2026-11-19, `reviews/chikari-2026-11-18/weighed.html`,
+size). **chikari.moe: D1–D12 answered** (2026-11-19, `reviews/chikari-2026-11-18/weighed.html`,
 from the disk, never published, rule 4): items 2, 3 now the search popup, 19 Home's order (D2);
-D3–D6 the next batch (§ Next, *What waits*); Manhwara's in its `STATUS.md`. **Exact next step:
-the owner's answers to D10–D12**, then item 2. See all's rule 9 exception with item 6. Guard: 1
-commit to parts, 1 to tools (the pass: 0 and 0).
+D3–D6 and D10's motion pass the next batch (§ Next, *What waits*); Manhwara's in its `STATUS.md`.
+**Exact next step: H5 item 2, the search popup** (`concept.md`). See all's rule 9 exception with
+item 6. Guard: 1 commit to parts, 1 to tools (the pass: 0 and 0).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
@@ -221,8 +221,10 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   `kit.html` beside the current first, and if taken a choice, never forced); **the selection
   bar's look** (D6: *Selected 2 / 54 · Clear*, its buttons bordered, the rating a field with its
   star and no Rate button; each action applies by itself, the rating on Enter, the status once
-  picked). D10–D12 (pills that slide, a screen's widest width, the library's filters) wait for
-  the owner.
+  picked). **A motion pass** (D10, widened by the owner): the sliding pill and motion wherever
+  else it looks good, built as central animation options every project can use (the kit's
+  *Animations* setting, its kinds and timings); first a survey of where motion is missing,
+  proposed with variants on `kit.html`. D11 and D12 are Manhwara's (its `STATUS.md`).
 - **Vocara's and Novara's, at their interface Rounds,** measured where they run: the several-lines
   and code fields (Novara, `novara/web`), the slider's words at its ends and presets (Vocara,
   `concept/looks.html`, `app.js`); each project's share under *What each project moves at H2*.
