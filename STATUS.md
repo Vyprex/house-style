@@ -53,11 +53,11 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 INTERFACE.md rule in its commit (KIT.md). **Items 1–3 committed and seen** (to 62c9200; the owner's
 word there: ↓ ↑ never wrap). chikari.moe's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`,
 on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next batch (§ Next).
-**For the owner to see:** `global-search`'s three new options (857eb80). **Item 4 half done,
-uncommitted on the newer device's disk** (`git diff`: the bell's count `.hk-badge.hk-on-icon`, 10
-`bell count` faults); the configurator 4 failed: its align audit pairs the rail block's word with
-the badge (leave it out, as `align.mjs` does other corner marks); the top bar's bell is not lit
-after a press (`countLit.lit`). **Next:** mend both, the suite, the gate, commit; then item 5.
+**For the owner to see:** `global-search`'s three new options (857eb80); item 4, the bell's count
+on its icon's corner (2a5d02d; the shell's stage, *The bell's count*; the badge's, *On an icon*).
+`align.mjs` changed with it (a mark on a sibling's corner pairs with nothing), so **a whole run is
+running** on the newer device, detached, 1 at once (0.16 GB free; 800 faults, hours), its log
+`%TEMP%\claude\whole-run.log`: its numbers go into § Now when it ends. **Next:** item 5.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
