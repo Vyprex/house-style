@@ -52,14 +52,13 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
 **Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed, `concept.md` in
 `reviews/h5-2026-11-18/` (e9b212f). **Step 4, item by item as H4**, each item's INTERFACE.md rule
-in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*). ***Open as a window*:
-committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught, 0 missed).
-**Next:** the owner opens `kit.html#shell` › Open as a window in their own Chrome (headless: one
-size). **chikari.moe: D1–D12 answered** (2026-11-19, `reviews/chikari-2026-11-18/weighed.html`,
-from the disk, never published, rule 4): items 2, 3 now the search popup, 19 Home's order (D2);
-D3–D6 and D10's motion pass the next batch (§ Next, *What waits*); Manhwara's in its `STATUS.md`.
-**H5 item 2, the search popup: built, uncommitted, suites green** (the STATUS commit says what).
-**Next: the gate** (`faults.mjs --changed`), commit, item 3. Guard: 1 to parts, 1 to tools (0, 0).
+in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*), *Open as a window* too. **chikari.moe: D1–D12
+answered** (`reviews/chikari-2026-11-18/weighed.html`, on disk only, rule 4): items 2, 3 the
+search popup, 19 Home's order; D3–D6 and D10's motion the next batch (§ Next); Manhwara's in its
+`STATUS.md`. **Item 2, the search popup: committed** (3fffd7e; the gate 21 run, 21 caught, 0
+missed). **Next, the owner:** `kit.html#shell` › Open as a window in their Chrome;
+`kit.html#global-search` (a press, Ctrl K, /, narrowed to its icon; an address still unfolds
+across the bar). Then **item 3**, the panel in `.hk-search-popup-body` (`concept.md`). Guard 0, 0.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
