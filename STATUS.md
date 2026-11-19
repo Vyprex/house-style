@@ -53,12 +53,12 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 INTERFACE.md rule in its commit (KIT.md). **Items 1–3 committed and seen** (to 62c9200; the owner's
 word there: ↓ ↑ never wrap). chikari.moe's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`,
 on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next batch (§ Next).
-**Next, two `global-search` options, proposed and not objected to** (build, the gate, commit, the
-owner looks): *At each row's end*, taking in *As a picker*: *Status, or Bookmark* (default),
-*Nothing*, *One action, as a picker*. *While empty*: *Each group whole* or *5 in all, Recent first*
-(Recent up to 5, Trending the rest, a group with none gone with its heading; the 5 is the app's),
-with a stage-only *Recent*: none, 2, 5, 7. The 5 as the kit's fixed rule weighed, not taken: the
-owner asked whether an app could set it. Then item 4, the bell and the shell's icons.
+**Two `global-search` options committed (857eb80; the gate 6 run, 6 caught, 0 missed), for the
+owner to see:** *At each row's end* (*Status, or Bookmark*, *Nothing*, *One action, as a picker*,
+taking in *As a picker*: `picker=on` links open at the default), *While empty* (*Each group
+whole*, *5 in all, Recent first*, the 5 the app's), and *Recent* (none, 2, 5, 7; 2 the default)
+under *On the stage only*, no markup of its own. **Next: item 4**, the bell and the shell's icons
+(`concept.md`, *The shell and moving around*).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
