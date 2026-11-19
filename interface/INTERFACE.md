@@ -556,6 +556,19 @@ screen, the page of figures, Settings.
   (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top
   bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
+  **What it finds** (H5, item 3), under the field in its own scroll: empty, the app's groups
+  (Manhwara's *Recent* with *Clear*, *Trending* with *See all*), each under a heading line 30
+  high, 12 px 600 in the faint grey, its one action at the end 24 high, 12 px 600 muted (the
+  line's own size, not the small button's 32: an action in that place, whether it acts or goes,
+  has one look). Each result a menu's row, as a layer's rows are: rounded, no line between, 64
+  high with one grey line under the title and 76 with two, the cover 36 × 50 at radius 8, the
+  typed words in the accent, the status pill or *Bookmark* at its end. The field keeps focus: ↓ ↑
+  choose a row, wrapping at the ends, the chosen one shaded as under the pointer with ↵ at its
+  end (its room kept on every row, so nothing moves); Enter opens it, or the first result with
+  none chosen. Typed: at the foot how many and a link to them all (*199 results · Open with
+  filter*), 40 high the whole width under a hairline; too short or nothing found, one line in the
+  faint grey. As a picker (chikari's *Download a series*) each row ends in one action, which
+  Enter presses, in place of opening.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a

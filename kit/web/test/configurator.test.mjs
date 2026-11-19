@@ -24,7 +24,7 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
         document.querySelector('#stage hk-picks').value = [document.querySelector('#stage [data-pick]').dataset.pick]; })()` },
     // The dialog opened by its button, with no ease, so both states are read at rest.
-    ...Object.fromEntries(['close', 'width'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
+    ...Object.fromEntries(['close', 'width', 'picker'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
         document.querySelector('#stage [data-dialog]').click(); })()` }])),
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
@@ -43,7 +43,7 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
     const id = i.on ? on.filter(x => x !== i.id).join('-') || 'none' : [i.id, ...on].join('-');
     return valuesOf(o).find(v => v.id === id);
 }));
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'shell']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'shell', 'global-search']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -597,9 +597,9 @@ await settled();
 const typed = await popupNow();
 await p.key('Escape'); await settled();
 const left = await popupNow();
-ok(pressed.open && pressed.w === 576 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && !pressed.body
+ok(pressed.open && pressed.w === 576 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && pressed.body
     && typed.said === 'Searching: moon' && !left.open && left.words === 'moon' && left.said === 'The search said leave: escape' && left.focus === 'hk-search-button:Search Asura' && left.quiet,
-    `global search: pressed, the popup over the screen, 576 wide, 12 % from the top, its field 48 high and 8 in, focused in the grey, its empty body gone; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
+    `global search: pressed, the popup over the screen, 576 wide, 12 % from the top, its field 48 high and 8 in, focused in the grey, what it finds shown; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
 await p.key('k', 2); await settled();
 const chord = await popupNow();
 await p.key('k', 2); await settled();
@@ -623,6 +623,87 @@ const noBar = await popupNow();
 ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus === 'field' && chordAgain.spent && slash.open && slash.focus === 'field' && !inField.open && inField.typed === '/'
     && !outside.open && !noBar.open,
     `global search: Ctrl K and / open it, Ctrl K over it keeps it and is spent, / in a field types; a press outside closes it; with no bar shown neither key opens it (${JSON.stringify({ chord, chordAgain, slash, inField, outside, noBar })})`);
+}
+
+// 7c. What the search popup finds (H5, item 3): empty, its groups under heading lines 30 high, the
+// heading 12 px 600 faint at the rows' inset, the action 24 high 12 px 600 muted; the rows a menu's,
+// no line between, 64 high with one grey line and 76 with two, the cover 36 × 50 radius 8. ↓ ↑
+// choose, wrapping, focus kept in the field, the chosen row shaded and its ↵ shown with nothing
+// moving; the pointer chooses too, one row shaded. Typed: the words marked in the accent, the foot
+// 40 high under a hairline, the field naming no row (the app redraws them, so a choice left over
+// shows only there); Enter with none chosen opens the first. Too short and nothing found say
+// so in one faint line. As a picker, Enter presses the row's action.
+{
+await onStage('', 1400, 'global-search');
+await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
+const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };`;
+const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), rows = [...d.querySelectorAll('.hk-found-row')];
+    const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true'), chosen = rows[at];
+    return { open: d.matches(':modal'), field: document.activeElement === i, at, n: rows.length, shaded: rows.filter(r => getComputedStyle(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+        hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--hover') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
+        named: chosen ? i.getAttribute('aria-activedescendant') === chosen.id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'), expanded: i.getAttribute('aria-expanded'),
+        ends: rows.map(r => Math.round(r.querySelector('.hk-found-end').getBoundingClientRect().right)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await p.click('.hk-search-button'); await settled();
+const empty = await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), heads = [...d.querySelectorAll('.hk-found-head')], rows = [...d.querySelectorAll('.hk-found-row')];
+    const h = heads[0], hs = getComputedStyle(h.firstElementChild), a = h.lastElementChild, as = getComputedStyle(a), pic = rows[0].querySelector('.hk-picture'), pr = pic.getBoundingClientRect();
+    return { heads: heads.map(x => Math.round(x.getBoundingClientRect().height)).join(), heading: [hs.fontSize, hs.fontWeight, hs.color === inkOf('--text-faint')].join(),
+        inset: Math.round(h.firstElementChild.getBoundingClientRect().left - pr.left), action: [Math.round(a.getBoundingClientRect().height), as.fontSize, as.fontWeight, as.color === inkOf('--text-muted')].join(),
+        rows: rows.map(r => Math.round(r.getBoundingClientRect().height) + '/' + r.querySelectorAll('.hk-row-text > *').length).join(), lines: rows.filter(r => parseFloat(getComputedStyle(r).borderTopWidth) > 0).length,
+        radius: getComputedStyle(rows[0]).borderTopLeftRadius, cover: [Math.round(pr.width), Math.round(pr.height), getComputedStyle(pic).borderTopLeftRadius].join(),
+        signs: rows.filter(r => getComputedStyle(r, '::after').visibility === 'visible').length }; })())`).then(JSON.parse);
+empty.gone = await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body'), html = b.innerHTML; b.innerHTML = ''; const gone = !b.checkVisibility(); b.innerHTML = html; return gone; })()`);
+const emptyAudit = await p.js(alignAudit);
+ok(emptyAudit.off.length === 0, `global search, what it finds empty: ${emptyAudit.compared} pairs aligned${emptyAudit.off.length ? '\n' + report(emptyAudit.off) : ''}`);
+ok(empty.heads === '30,30' && empty.heading === '12px,600,true' && empty.inset === 0 && empty.action === '24,12px,600,true'
+    && empty.rows.split(',').every(r => r === '64/2' || r === '76/3') && empty.rows.includes('76/3') && empty.lines === 0 && empty.radius === '8px' && empty.cover === '36,50,8px' && empty.signs === 0 && empty.gone,
+    `global search, what it finds: heading lines 30, the heading 12 px 600 faint at the cover's inset, the action 24 high 12 px 600 muted; rows 64 with one grey line, 76 with two, no line between, radius 8; the cover 36 × 50 radius 8; no ↵ at rest; emptied, the body gone (${JSON.stringify(empty)})`);
+const rest = await foundNow();
+await p.key('ArrowDown'); await settled();
+const down = await foundNow();
+await p.key('ArrowUp'); await settled();
+const upWrap = await foundNow();
+await p.key('ArrowDown'); await settled();
+const downWrap = await foundNow();
+await p.key('ArrowDown'); await settled();
+const second = await foundNow();
+const rowAt = await p.js(`JSON.stringify((() => { const r = document.querySelectorAll('.hk-search-popup .hk-found-row')[3].getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
+await p.mouse('mouseMoved', rowAt.x, rowAt.y, 'none'); await settled();
+const pointed = await foundNow();
+ok(rest.at === -1 && rest.sign === '0'.repeat(rest.n) && rest.role === 'combobox' && rest.expanded === 'true' && rest.named
+    && down.at === 0 && down.field && down.hover && down.shaded === 1 && down.sign === '1' + '0'.repeat(down.n - 1) && down.named && down.ends === rest.ends
+    && upWrap.at === upWrap.n - 1 && downWrap.at === 0 && second.at === 1 && second.shaded === 1
+    && pointed.at === 3 && pointed.shaded === 1 && pointed.field,
+    `global search, ↓ ↑: none chosen at rest, the field a combobox; ↓ the first, shaded alone, its ↵ shown, named by the field, focus kept, nothing moved; ↑ from the first the last, ↓ from it the first; the pointer chooses, one shaded (${JSON.stringify({ rest, down, upWrap, downWrap, second, pointed })})`);
+for (const k of 'moon') await p.key(k);
+await settled();
+const typed = { ...(await foundNow()), ...(await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), m = d.querySelector('.hk-found-row mark'), f = d.querySelector('.hk-found-foot'), fs = getComputedStyle(f);
+    return { mark: m ? [m.textContent, getComputedStyle(m).color === inkOf('--accent'), getComputedStyle(m).backgroundColor].join() : '', foot: [Math.round(f.getBoundingClientRect().height), fs.borderTopWidth, fs.borderTopColor === inkOf('--hairline'), f.textContent].join(),
+        footWide: Math.round(f.getBoundingClientRect().width) === Math.round(d.querySelector('.hk-search-popup-body').clientWidth) }; })())`).then(JSON.parse)) };
+const typedAudit = await p.js(alignAudit);
+ok(typedAudit.off.length === 0, `global search, typed: ${typedAudit.compared} pairs aligned${typedAudit.off.length ? '\n' + report(typedAudit.off) : ''}`);
+await p.key('Enter'); await settled();
+const entered = await foundNow();
+ok(typed.at === -1 && typed.named && typed.n === 2 && typed.mark === 'Moon,true,rgba(0, 0, 0, 0)' && typed.foot === '40,1px,true,2 results · Open with filter' && typed.footWide
+    && !entered.open && entered.said === 'Opened: Under the Ninth Moon',
+    `global search, typed: none chosen again, the field naming none (the rows redrawn, its old one gone), the words marked in the accent with no ground, the foot 40 high the whole width under a hairline; Enter with none chosen opens the first (${JSON.stringify({ typed, entered })})`);
+await p.click('.hk-search-button'); await settled();
+await p.js(`(() => { const i = document.querySelector('.hk-search-popup .hk-search > input'); i.value = 'm'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
+const note = () => p.js(`JSON.stringify((() => { ${inkOf} const n = document.querySelector('.hk-search-popup .hk-found-note'); return n ? [n.textContent, Math.round(n.getBoundingClientRect().height), getComputedStyle(n).color === inkOf('--text-faint')].join() : ''; })())`).then(JSON.parse);
+const short = { note: await note(), ...(await foundNow()) };
+await p.key('z'); await p.key('z'); await settled();
+const nothing = { note: await note(), ...(await foundNow()) };
+await p.key('Enter'); await settled();
+const enterNothing = await foundNow();
+ok(short.note === 'Type two letters or more,40,true' && short.n === 0 && short.expanded === 'false' && nothing.note === 'Nothing found for “mzz”,40,true' && enterNothing.open,
+    `global search: too short and nothing found each one faint line 40 high, the field no longer expanded; Enter with nothing found does nothing (${JSON.stringify({ short, nothing, enterNothing })})`);
+await onStage('picker=on', 1400, 'global-search');
+await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
+await p.click('.hk-search-button'); await settled();
+const picker = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-found-row')].map(r => r.querySelector('.hk-row-main').localName + ':' + r.querySelectorAll('[data-hk-act]').length).join())`).then(JSON.parse);
+await p.key('ArrowDown'); await p.key('ArrowDown'); await p.key('Enter'); await settled();
+const picked = await foundNow();
+ok(picker.split(',').every(r => r === 'div:1') && !picked.open && picked.said === 'Download: Cinder Path',
+    `global search, as a picker: each row's main no link and one action; Enter presses the chosen row's (${JSON.stringify({ picker, picked })})`);
 }
 
 // 8. The pills: one row at a time, as picked; an option not allowed with the look is greyed and at

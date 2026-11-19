@@ -27,7 +27,7 @@
 // as it gives way). Pressed, it opens the popup (layers.js). Ctrl K (⌘K) opens it from any screen
 // whose bar is shown — so not the reader, which has none — and / does too where nothing takes the
 // keys; neither over another layer. Focus comes back to the button, or to its icon where the field
-// gave way.
+// gave way. What it finds, the app's rows, are chosen by ↓ ↑ and opened by Enter (below).
 
 import { iconSvg } from './icons.js';
 import { openDialog, quietFocus, topLayer } from './layers.js';
@@ -201,6 +201,61 @@ addEventListener('keydown', e => {
     const button = bar.querySelector('.hk-topbar-field .hk-search-button');
     const icon = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-search');
     openDialog(popupOf(bar), button.checkVisibility() ? button : icon && !icon.hidden ? icon : button);
+});
+
+// What the popup finds (H5, item 3): the app writes into its .hk-search-popup-body groups of rows
+// (div.hk-found role=listbox, each row div.hk-found-row role=option), a heading line over each
+// where it has one. The field keeps focus throughout: ↓ ↑ choose a row (aria-selected, the field's
+// aria-activedescendant naming it), wrapping at the ends, scrolled into sight; Enter acts on the
+// chosen row, or on the first with none chosen: its [data-hk-act] where the popup is a picker (each
+// row's one action), else its .hk-row-main, which opens it. The pointer moving over a row chooses
+// it, so one row alone is shaded and shows ↵; typing, and focus coming back into the field, start
+// over with none chosen.
+const fieldOf = popup => popup.querySelector(':scope > .hk-search > input');
+const foundRows = popup => [...popup.querySelectorAll('.hk-search-popup-body .hk-found-row')].filter(r => r.checkVisibility());
+let foundIds = 0;
+function choose(popup, row, { scroll = true } = {}) {
+    const field = fieldOf(popup);
+    for (const r of popup.querySelectorAll('.hk-found-row[aria-selected="true"]')) if (r !== row) r.setAttribute('aria-selected', 'false');
+    if (!row) { field?.removeAttribute('aria-activedescendant'); return; }
+    row.id ||= `hk-found-${++foundIds}`;
+    row.setAttribute('aria-selected', 'true');
+    field?.setAttribute('aria-activedescendant', row.id);
+    if (scroll) row.scrollIntoView({ block: 'nearest' });
+}
+const actOf = row => row.querySelector('[data-hk-act]') ?? row.querySelector('.hk-row-main');
+document.addEventListener('keydown', e => {
+    const popup = e.target instanceof HTMLInputElement && e.target.closest('.hk-search-popup');
+    if (!popup || e.target !== fieldOf(popup) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+    const rows = foundRows(popup);
+    if (!rows.length) return;
+    e.preventDefault();
+    const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true');
+    if (e.key === 'Enter') { actOf(rows[Math.max(at, 0)])?.click(); return; }
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    choose(popup, rows[at < 0 ? (step > 0 ? 0 : rows.length - 1) : (at + step + rows.length) % rows.length]);
+});
+document.addEventListener('pointermove', e => {
+    const row = e.target instanceof Element && e.target.closest('.hk-search-popup .hk-found-row');
+    if (row && row.getAttribute('aria-selected') !== 'true') choose(row.closest('.hk-search-popup'), row, { scroll: false });
+});
+/** Whether rows are shown under the field, for a screen reader (the field's aria-expanded). */
+const expanded = popup => fieldOf(popup)?.setAttribute('aria-expanded', String(foundRows(popup).length > 0));
+document.addEventListener('input', e => {
+    const popup = e.target instanceof Element && e.target.closest('.hk-search-popup');
+    if (popup && e.target === fieldOf(popup)) { choose(popup, null); expanded(popup); }
+});
+document.addEventListener('focusin', e => {
+    const popup = e.target instanceof Element && e.target.closest('.hk-search-popup');
+    if (!popup || e.target !== fieldOf(popup) || popup.contains(e.relatedTarget)) return;
+    const field = fieldOf(popup);
+    field.setAttribute('role', 'combobox');
+    field.setAttribute('aria-autocomplete', 'list');
+    const body = popup.querySelector('.hk-search-popup-body');
+    if (body) { body.id ||= `hk-found-body-${++foundIds}`; field.setAttribute('aria-controls', body.id); }
+    choose(popup, null);
+    expanded(popup);
 });
 
 // The field open across the bar closes when focus leaves it; Esc closes it, focus back on its icon
