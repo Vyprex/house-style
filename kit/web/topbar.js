@@ -206,7 +206,8 @@ addEventListener('keydown', e => {
 // What the popup finds (H5, item 3): the app writes into its .hk-search-popup-body groups of rows
 // (div.hk-found role=listbox, each row div.hk-found-row role=option), a heading line over each
 // where it has one. The field keeps focus throughout: ↓ ↑ choose a row (aria-selected, the field's
-// aria-activedescendant naming it), wrapping at the ends, scrolled into sight; Enter acts on the
+// aria-activedescendant naming it), scrolled into sight; ↓ stays on the last row, ↑ from the first
+// goes back to the field with none chosen, where ↑ does nothing more; Enter acts on the
 // chosen row, or on the first with none chosen: its [data-hk-act] where the popup is a picker (each
 // row's one action), else its .hk-row-main, which opens it. The pointer moving over a row chooses
 // it, so one row alone is shaded and shows ↵; typing, and focus coming back into the field, start
@@ -233,8 +234,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true');
     if (e.key === 'Enter') { actOf(rows[Math.max(at, 0)])?.click(); return; }
-    const step = e.key === 'ArrowDown' ? 1 : -1;
-    choose(popup, rows[at < 0 ? (step > 0 ? 0 : rows.length - 1) : (at + step + rows.length) % rows.length]);
+    if (e.key === 'ArrowDown') choose(popup, rows[Math.min(at + 1, rows.length - 1)]);
+    else choose(popup, at > 0 ? rows[at - 1] : null);
 });
 document.addEventListener('pointermove', e => {
     const row = e.target instanceof Element && e.target.closest('.hk-search-popup .hk-found-row');

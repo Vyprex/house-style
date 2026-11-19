@@ -628,7 +628,7 @@ ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus 
 // 7c. What the search popup finds (H5, item 3): empty, its groups under heading lines 30 high, the
 // heading 12 px 600 faint at the rows' inset, the action 24 high 12 px 600 muted; the rows a menu's,
 // no line between, 64 high with one grey line and 76 with two, the cover 36 × 50 radius 8. ↓ ↑
-// choose, wrapping, focus kept in the field, the chosen row shaded and its ↵ shown with nothing
+// choose, never wrapping (↓ stays on the last, ↑ from the first back to the field), focus kept in the field, the chosen row shaded and its ↵ shown with nothing
 // moving; the pointer chooses too, one row shaded. Typed: the words marked in the accent, the foot
 // 40 high under a hairline, the field naming no row (the app redraws them, so a choice left over
 // shows only there); Enter with none chosen opens the first. Too short and nothing found say
@@ -661,19 +661,29 @@ const rest = await foundNow();
 await p.key('ArrowDown'); await settled();
 const down = await foundNow();
 await p.key('ArrowUp'); await settled();
-const upWrap = await foundNow();
+const back = await foundNow();
+await p.key('ArrowUp'); await settled();
+const backAgain = await foundNow();
 await p.key('ArrowDown'); await settled();
-const downWrap = await foundNow();
 await p.key('ArrowDown'); await settled();
 const second = await foundNow();
-const rowAt = await p.js(`JSON.stringify((() => { const r = document.querySelectorAll('.hk-search-popup .hk-found-row')[3].getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
+await p.js(`document.querySelector('.hk-search-popup').style.maxHeight = '320px'`);
+for (let i = 2; i < second.n; i++) await p.key('ArrowDown');
+await settled();
+const last = await foundNow();
+await p.key('ArrowDown'); await settled();
+const pastLast = { ...(await foundNow()), seen: await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body').getBoundingClientRect(), r = document.querySelector('.hk-search-popup .hk-found-row[aria-selected="true"]').getBoundingClientRect(); return r.top >= b.top - 1 && r.bottom <= b.bottom + 1; })()`),
+    scrolls: await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body'); return b.scrollHeight > b.clientHeight; })()`) };
+await p.js(`document.querySelector('.hk-search-popup').style.maxHeight = ''`);
+const rowAt = await p.js(`JSON.stringify((() => { const row = document.querySelectorAll('.hk-search-popup .hk-found-row')[3]; row.scrollIntoView({ block: 'nearest' }); const r = row.getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
 await p.mouse('mouseMoved', rowAt.x, rowAt.y, 'none'); await settled();
 const pointed = await foundNow();
 ok(rest.at === -1 && rest.sign === '0'.repeat(rest.n) && rest.role === 'combobox' && rest.expanded === 'true' && rest.named
     && down.at === 0 && down.field && down.hover && down.shaded === 1 && down.sign === '1' + '0'.repeat(down.n - 1) && down.named && down.ends === rest.ends
-    && upWrap.at === upWrap.n - 1 && downWrap.at === 0 && second.at === 1 && second.shaded === 1
+    && back.at === -1 && back.field && back.named && back.shaded === 0 && back.sign === '0'.repeat(back.n) && backAgain.at === -1 && backAgain.field
+    && second.at === 1 && second.shaded === 1 && last.at === last.n - 1 && pastLast.at === pastLast.n - 1 && pastLast.shaded === 1 && pastLast.scrolls && pastLast.seen
     && pointed.at === 3 && pointed.shaded === 1 && pointed.field,
-    `global search, ↓ ↑: none chosen at rest, the field a combobox; ↓ the first, shaded alone, its ↵ shown, named by the field, focus kept, nothing moved; ↑ from the first the last, ↓ from it the first; the pointer chooses, one shaded (${JSON.stringify({ rest, down, upWrap, downWrap, second, pointed })})`);
+    `global search, ↓ ↑: none chosen at rest, the field a combobox; ↓ the first, shaded alone, its ↵ shown, named by the field, focus kept, nothing moved; ↑ from the first back to the field, none chosen, and ↑ again stays there; ↓ from the last stays on it, scrolled into sight in a popup too short for all; the pointer chooses, one shaded (${JSON.stringify({ rest, down, back, backAgain, second, last, pastLast, pointed })})`);
 for (const k of 'moon') await p.key(k);
 await settled();
 const typed = { ...(await foundNow()), ...(await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), m = d.querySelector('.hk-found-row mark'), f = d.querySelector('.hk-found-foot'), fs = getComputedStyle(f);

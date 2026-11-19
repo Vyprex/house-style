@@ -486,7 +486,7 @@ export const parts = [
             'Esc, Back, a press outside close it; focus back on the button', 'As the bar narrows the button gives way to its icon, which opens the same popup: nothing unfolds across the bar',
             'Its field\'s focus the kit\'s grey, as every field',
             'What it finds in its own scroll: heading lines 30 high, 12 px 600 faint, one action at the end 24 high', 'Each result a menu\'s row: rounded, no line between, 64 high with one grey line, 76 with two; the cover 36 × 50, radius 8; the typed words in the accent',
-            'The field keeps focus: ↓ ↑ choose a row, wrapping, the chosen one shaded with ↵ at its end; Enter opens it, or the first with none chosen', 'Typed: the foot, how many and a link to them all, 40 high under a hairline; too short or nothing found, one faint line',
+            'The field keeps focus: ↓ ↑ choose a row, never wrapping (↓ stays on the last, ↑ from the first back to the field, none chosen), the chosen one shaded with ↵ at its end; Enter opens it, or the first with none chosen', 'Typed: the foot, how many and a link to them all, 40 high under a hairline; too short or nothing found, one faint line',
             'A late answer never paints over a newer one'],
         classes: ['hk-search-button', 'hk-key-sign', 'hk-search-popup', 'hk-search-popup-body', 'hk-found-head', 'hk-found', 'hk-found-row', 'hk-found-end', 'hk-found-foot', 'hk-found-note'],
         options: [
