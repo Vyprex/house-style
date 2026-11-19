@@ -55,10 +55,9 @@ H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the st
 in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*), *Open as a window* too. **chikari.moe: D1–D12
 answered** (`reviews/chikari-2026-11-18/weighed.html`, on disk only, rule 4): items 2, 3 the
 search popup, 19 Home's order; D3–D6 and D10's motion the next batch (§ Next); Manhwara's in its
-`STATUS.md`. **Item 2, the search popup: committed** (3fffd7e; the gate 21 run, 21 caught, 0
-missed). **Next, the owner:** `kit.html#shell` › Open as a window in their Chrome;
-`kit.html#global-search` (a press, Ctrl K, /, narrowed; an address still unfolds). Then **item
-3**, the panel in `.hk-search-popup-body` (`concept.md`). Guard: 1 to parts, 1 to tools (0, 0).
+`STATUS.md`. **Item 2 committed** (3fffd7e; gate 21 run, 21 caught, 0 missed). **Item 3**, the
+popup's panel: built, not committed (`.hk-found-*`, ↓ ↑ Enter, *As a picker*, test 7c, 16 faults).
+**Next:** configurator and catalogue suites, the gate, commit; the owner sees `#global-search`.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
