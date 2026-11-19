@@ -56,8 +56,9 @@ in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*), *Open as
 answered** (`reviews/chikari-2026-11-18/weighed.html`, on disk only, rule 4): items 2, 3 the
 search popup, 19 Home's order; D3–D6 and D10's motion the next batch (§ Next); Manhwara's in its
 `STATUS.md`. **Item 2 committed** (3fffd7e; gate 21 run, 21 caught, 0 missed). **Item 3**, the
-popup's panel: built, not committed (`.hk-found-*`, ↓ ↑ Enter, *As a picker*, test 7c, 16 faults).
-**Next:** configurator and catalogue suites, the gate, commit; the owner sees `#global-search`.
+popup's panel, **committed** (6e27e54; gate 19 run, 18 caught, 1 missed, its check mended, then
+3 run, 3 caught, 0 missed). **Next:** the owner sees `#global-search` (items 2 and 3 together);
+then item 4, the bell and the shell's icons (`concept.md`, *The shell and moving around*).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

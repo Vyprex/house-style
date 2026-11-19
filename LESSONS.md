@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-19 — Faults are checked by `--planted` as they are written, not first at the gate.**
+  Item 3 of H5 was handed over with 16 new faults that had never been through `--planted`. The
+  next session ran the suites (a minute) and then the gate, which stopped on 3 stale faults out of
+  782 and ran nothing. Two of the new texts spanned lines. The third was item 2's *search key sign
+  22*: its line now stood twice in `kit.css`, because the ↵ sign had copied the key sign's whole
+  rule. `--planted` takes seconds, so it runs as soon as a fault is written and again before a
+  handover. A fault whose text is "in the file 2 times" first asks whether the CSS was copied.
+  Here the ↵ was a key sign, so it now shares the key sign's rule, and the text is unique again.
+
 - **2026-11-19 — A review is weighed from all its notes, not only from those given a number.**
   The chikari survey numbered its first-pass findings (K1, S6, A9…). The second pass, in depth,
   wrote its findings as prose under eight headings, and only some got a number. The weighing
