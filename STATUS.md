@@ -56,7 +56,7 @@ in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*). ***Open 
 committed** (app.js, stage.html; a check, 4 faults new; the gate 9 run, 9 caught, 0 missed).
 **Next:** the owner opens `kit.html#shell` › Open as a window in their own Chrome (headless: one
 size). **Items 2, 3 held** for a search popup. **chikari.moe: seen and weighed**
-(`reviews/chikari-2026-11-18/`, `weighed.html` = claude.ai/artifact/49B2ujhELpEetyo1hZkDsY): 9
+(`reviews/chikari-2026-11-18/weighed.html`, opened from the disk; never published, rule 4): 9
 cards D1–D9. **Exact next step: the owner's answers**; D1 agreed replaces items 2, 3 in
 `concept.md`, kit items join a batch, Manhwara's its *Later*. See all's rule 9 exception with item
 6. Guard: 1 commit to parts, 1 to tools (the pass: 0 and 0).

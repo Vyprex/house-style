@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-19 — A step written in § Now is checked against the standing rules before it is
+  followed.** § Now said to make the chikari weighing "a page for the owner (an Artifact)". The
+  session followed that line and published the page to claude.ai. Rule 4 of `templates/CLAUDE.md`
+  says a page for the owner is a plain HTML file in the repository, never a page on a hosting
+  service, a Claude artifact included. The harness's Artifact tool also urges publishing finished
+  work. The owner caught it; the published copy was deleted, and the link was taken out of
+  `STATUS.md` and the findings. So a word in § Now, or a tool's own advice, never outranks a
+  numbered rule, and § Now never names a form of output that the rules forbid.
+
 - **2026-11-18 — A check of what is done step by step until enough asks that it stopped there.**
   The top bar takes its ways to give way one at a time until it fits. Its check at 600 asked that
   the bar fits and that the ways taken come first in the order. A fault that took every way at
