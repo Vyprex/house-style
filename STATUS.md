@@ -40,7 +40,6 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 
 **Light themes are closed for now, on the owner's word** (2026-11-09): no more time unless one ships.
 **The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
-**The speed plan: stopped, on the owner's word (2026-11-12)**; its gain in `LESSONS.md`.
 **Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
 (the owner's, 2026-11-15; `faults.mjs --changed` since 828f459): `--planted`, new or edited
 faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
@@ -50,15 +49,16 @@ test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs
 their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once**. Manhwara takes
 H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
 `hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
-**Batch H5** (the owner's *"go"*, 2026-11-18): steps 2 and 3 agreed, `concept.md` in
-`reviews/h5-2026-11-18/` (e9b212f). **Step 4, item by item as H4**, each item's INTERFACE.md rule
-in its commit (KIT.md). **Item 1 built** (to 3d65faf; seen, *"works"*), *Open as a window* too. **chikari.moe: D1–D12
-answered** (`reviews/chikari-2026-11-18/weighed.html`, on disk only, rule 4): items 2, 3 the
-search popup, 19 Home's order; D3–D6 and D10's motion the next batch (§ Next); Manhwara's in its
-`STATUS.md`. **Item 2 committed** (3fffd7e; gate 21 run, 21 caught, 0 missed). **Item 3**, the
-popup's panel, **committed** (6e27e54; gate 19 run, 18 caught, 1 missed, its check mended, then
-3 run, 3 caught, 0 missed). **Next:** the owner sees `#global-search` (items 2 and 3 together);
-then item 4, the bell and the shell's icons (`concept.md`, *The shell and moving around*).
+**Batch H5** (`reviews/h5-2026-11-18/concept.md`): step 4 item by item as H4, each item's
+INTERFACE.md rule in its commit (KIT.md). **Items 1–3 committed and seen** (to 62c9200; the owner's
+word there: ↓ ↑ never wrap). chikari.moe's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`,
+on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next batch (§ Next).
+**Next, two `global-search` options, proposed and not objected to** (build, the gate, commit, the
+owner looks): *At each row's end*, taking in *As a picker*: *Status, or Bookmark* (default),
+*Nothing*, *One action, as a picker*. *While empty*: *Each group whole* or *5 in all, Recent first*
+(Recent up to 5, Trending the rest, a group with none gone with its heading; the 5 is the app's),
+with a stage-only *Recent*: none, 2, 5, 7. The 5 as the kit's fixed rule weighed, not taken: the
+owner asked whether an app could set it. Then item 4, the bell and the shell's icons.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
