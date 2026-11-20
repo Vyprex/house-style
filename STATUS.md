@@ -30,9 +30,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 28 `house-faults-*` (one the
-whole run's) and 37 `house-chrome-*` (2026-11-20; 191 deleted 2026-11-14, on the owner's word), back as their cause
-is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 37 `house-chrome-*` (1 GB;
+191 deleted 11-14, on the owner's word), back as `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -42,22 +41,23 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 two-line *Turned off* not audited by `align.mjs`).
 **Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
 (the owner's, 2026-11-15; `faults.mjs --changed` since 828f459): `--planted`, new or edited
-faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
-test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
-`browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
+faults, kit faults in a changed rule or function, those planted in a changed test file, and for a
+harness change (`suite.mjs`, `waits.mjs`, `browser.mjs`, `checks/`) the clean passes over it and
+the faults whose check reaches back through a changed function (`harnessIn`, `trace.mjs`). A
+changed test file or fixture is left to the H<n> whole run; a harness line in no function starts
+one detached, as a tag does and Chrome or Node a major on.
 **H3, H4:** tagged, whole runs right (021c31a); what Manhwara is told of them, § Next. Under 2.5
 GB free a fault run goes **1 at once**. **Batch H5** (`reviews/h5-2026-11-18/concept.md`): item
 by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5 committed, 1–3
 seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
-**A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`, its copy
-taken at its start, of 831; 11-20 17:56: 354 run, 352 caught, 0 missed, 2 out of time asleep,
-to run again). **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
-**Next** (owner, 11-20; no suite or gate while the whole run goes): **1.** A harness change starts
-no whole run (align.mjs's narrow one cost hours): `harnessIn` reruns the clean passes and faults
-whose check goes through the changed functions, a whole run only for one tracing to none; measured
-first, planted, replayed. **2.** H5 items 20, 21 (the concept; KIT.md step 3 first), before item 7.
+**Item 4's whole run ended at 616 of 831** (11-20 19:11, `ENOSPC`: the disk full; 95.8 GB
+free at 20:03, cause unknown): 613 caught, 0 missed, 3 did not run (2 out of time, 1 Chrome
+not started). Traced, item 4 bears on 96 faults, 82 caught; the 14 left (one of the 3) and the
+other 2 run next. **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
+**Next:** **1.** Those 16 faults, detached. **2.** H5 items 20, 21 (the concept; KIT.md step 3
+first), before item 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

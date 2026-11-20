@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A rule that sends a whole kind of change to the longest run is measured
+  first.** The gate's rule (2026-11-15) sent every harness change to a whole run, because one
+  "can leave any fault uncaught". Item 4 then changed eight lines of the alignment audit, and 831
+  faults ran for hours, until the disk filled at 616. Followed from each check back to the page's
+  last load, that change bears on 96 of 842 faults. Of the 17 harness commits, only those to the
+  waits, Chrome or the server reach nearly every fault (`kit/measure/harness-trace.mjs`). So a
+  rule that takes all of something for safety comes with the measure of what it costs. Then the
+  kind of change it takes all for is narrowed to the cases where all is the answer.
+
 - **2026-11-20 — A measured app's figures bring its own drift into the kit.** H5 measured
   Manhwara and gave each thing it found "the kit part it would join", one at a time. Its bell list
   (72 high, cover 40 × 56) and its search results (64 / 76, cover 36 × 50) were two builds of one

@@ -21,7 +21,7 @@ const top = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // Today's faults and madeOf, from faults.mjs cut before its main code.
 const src = readFileSync(join(top, 'kit/web/test/faults.mjs'), 'utf8');
 const cut = src.slice(0, src.indexOf('\nconst args = process.argv'))
-    .replace("from './runs.mjs'", `from '${pathToFileURL(join(top, 'kit/web/test/runs.mjs')).href}'`);
+    .replace(/from '\.\/([\w.-]+)'/g, (_, f) => `from '${pathToFileURL(join(top, 'kit/web/test', f)).href}'`);
 const scratch = mkdtempSync(join(tmpdir(), 'house-fault-selection-'));
 const defs = join(scratch, 'faults-defs.mjs');
 writeFileSync(defs, cut + '\nexport { faults, madeOf, harnessIn };\n');
@@ -187,7 +187,7 @@ for (const [c, p] of commits) {
     const sum = list => list.reduce((t, f) => t + secs(f), 0) + [...new Set(list.map(f => f.suite))].reduce((t, s) => t + (clean.get(s) ?? 0), 0);
     const pick = { now, w15: set(a, b15, c2, d), block: set(a, bBlock, c2, d), none: set(a, c2, d), simple: set(a, faults.filter(f => changed.has(inTests(f.suite))), d), simpleBlock: set(a, bBlock, faults.filter(f => changed.has(inTests(f.suite))), d) };
     pick.gate = set(a, bBlock, faults.filter(f => changed.has(f.file) && /^(kit\/web\/test|checks)\//.test(f.file)));
-    pick.gateHarness = harnessIn(files, faults, top).length ? faults : pick.gate;
+    pick.gateHarness = harnessIn(files, faults, top).files.length ? faults : pick.gate;
     rows.push({ c: c.slice(0, 7), files: files.length, existed: faults.length, unknownNew, parts: { a: a.length, b15: b15.length, block: bBlock.length, c: c2.length, d: d.length, dFiles: files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs')) }, ...Object.fromEntries(Object.entries(pick).map(([k, v]) => [k, { n: v.length, s: sum(v) }])) });
 }
 

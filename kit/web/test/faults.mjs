@@ -27,9 +27,10 @@
 //   node kit/web/test/faults.mjs                every fault
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
 //   node kit/web/test/faults.mjs --changed      the gate before a kit commit: every fault's --planted first, then the
-//                                               faults a change from the last commit bears on (touchedBy), and whether a
-//                                               whole run is due: the harness changed (harnessIn), or on this device
-//                                               (wholeRunDue)
+//                                               faults a change from the last commit bears on (touchedBy, and through a
+//                                               changed harness function harnessIn, with the clean passes over it), and
+//                                               whether a whole run is due: harness lines in no function (harnessIn), or
+//                                               on this device (wholeRunDue)
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
 //                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
@@ -44,6 +45,7 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
+import { changedUnits, checkAt, closure, loadersOf, reach, read } from './trace.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -1087,7 +1089,7 @@ async function editedOf(head, list) {
     const dir = mkdtempSync(join(tmpdir(), 'house-faults-head-'));
     try {
         const file = join(dir, 'head.mjs');
-        writeFileSync(file, head.slice(0, end).replace("from './runs.mjs'", `from '${pathToFileURL(join(repo, 'kit/web/test/runs.mjs')).href}'`) + '\nexport { faults };\n');
+        writeFileSync(file, head.slice(0, end).replace(/from '\.\/([\w.-]+)'/g, (_, f) => `from '${pathToFileURL(join(repo, 'kit/web/test', f)).href}'`) + '\nexport { faults };\n');
         const was = new Map((await import(pathToFileURL(file).href)).faults.map(f => [f.name, JSON.stringify(f)]));
         return list.filter(f => was.get(f.name) !== JSON.stringify(f));
     } catch { return list; } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -1123,13 +1125,44 @@ function touchedBy(files, list, top, linesOf = () => null, edited = []) {
 const rightBy = new Set(['kit/web/test/fixture.html', 'kit/web/test/order.mjs']);
 
 /**
- * Which of `files` are a suite's harness: part of a suite (madeOf), and neither a suite's test file
- * nor what says what is right (rightBy), so how a suite runs, waits or reads. A change to one can
- * leave any fault of the suites over it uncaught, so a whole run is due, detached.
+ * What a change to a suite's harness bears on: `files`, those of `files` that are one (part of a
+ * suite, madeOf, and neither a suite's test file nor what says what is right, rightBy: how a suite
+ * runs, waits or reads); `suites`, those made of them, whose clean passes run again; `faults`, those
+ * whose check reaches back, since its page was last loaded, through a function a changed line
+ * (`linesOf`, null for every line) is in or one resting on it (trace.mjs), and those whose check
+ * is not in their test file (the shared finish's, which reads the whole run); and `none`, the
+ * changed lines in no function, which only a whole run, detached, can answer for.
+ * Replayed over the harness's history (kit/measure/harness-trace.mjs), item 4's change to the
+ * alignment check reran 96 faults of 842, where it had started a whole run; one to how a suite
+ * waits or opens Chrome is still nearly all of them.
  */
-function harnessIn(files, list, top) {
-    const made = new Set([...new Set(list.map(f => f.suite))].flatMap(s => [...madeOf(s, top)]));
-    return files.filter(f => made.has(f) && !f.endsWith('.test.mjs') && !rightBy.has(f));
+function harnessIn(files, list, top, linesOf = () => null) {
+    const suites = [...new Set(list.map(f => f.suite))], made = new Map(suites.map(s => [s, madeOf(s, top)]));
+    const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f));
+    const over = suites.filter(s => harness.some(f => made.get(s).has(f)));
+    const reads = new Map(), readOf = (f, test = false) => { if (!reads.has(f)) reads.set(f, read(readFileSync(join(top, f), 'utf8'), test)); return reads.get(f); };
+    const names = new Set(), none = [];
+    for (const f of harness) {
+        if (!/\.m?js$/.test(f)) { none.push(f); continue; }
+        let r;
+        try { r = changedUnits(readOf(f), linesOf(f)); } catch { none.push(`${f}, not read`); continue; }
+        for (const n of r.names) names.add(n);
+        none.push(...r.none.map(l => `${f}:${l}`));
+    }
+    const traced = new Map();
+    const tracing = s => {
+        if (!traced.has(s)) {
+            const test = readOf(inTests(s), true), sources = [test, ...[...made.get(s)].filter(x => x !== inTests(s) && /\.m?js$/.test(x)).map(x => readOf(x))];
+            traced.set(s, { test, changed: closure(sources, names), loaders: loadersOf(sources) });
+        }
+        return traced.get(s);
+    };
+    const faults = list.filter(f => {
+        if (!names.size || !over.includes(f.suite)) return false;
+        const { test, changed, loaders } = tracing(f.suite), at = checkAt(test.plain, f.check);
+        return !at.length || at.some(a => { const words = reach(test, a, 'sinceLoad', loaders); return !words || [...words].some(w => changed.has(w)); });
+    });
+    return { files: harness, suites: over, faults, none };
 }
 
 /**
@@ -1233,7 +1266,7 @@ const toolProof = [
             const made = all.filter(s => files.some(f => madeOf(s, copy.scratch).has(f)));
             if (made.sort().join() !== [...suites].sort().join()) return `${what}: part of ${made.join(', ') || 'no suite'}, not ${suites.join(', ') || 'none'}`;
             const harness = harnessIn(files, faults, copy.scratch);
-            if (!!harness.length !== isHarness) return `${what}: ${harness.length ? 'taken as a harness' : 'not taken as a harness'}`;
+            if (!!harness.files.length !== isHarness) return `${what}: ${harness.files.length ? 'taken as a harness' : 'not taken as a harness'}`;
         }
         if (!touchedBy([cols], faults, copy.scratch).length) return 'a kit file: none of its faults';
         // A changed line in a kit file: the faults of the rule or function it is in, not all of the file's.
@@ -1247,6 +1280,41 @@ const toolProof = [
         }
         const edited = touchedBy([], faults, copy.scratch, undefined, [faults[0]]);
         return edited.length === 1 && edited[0] === faults[0] ? '' : `an edited fault, no file changed: ${edited.length} faults`;
+    } },
+    { name: "a harness change's faults", async run(copy) {
+        // A line changed in each place: what it reruns, whether a whole run is due.
+        const top = copy.scratch, align = 'checks/align.mjs', waits = 'kit/web/test/waits.mjs', browser = 'checks/browser.mjs';
+        const on = (file, text) => { const before = readFileSync(join(top, file), 'utf8').split(text); return before.length === 2 ? before[0].split('\n').length : null; };
+        const at = (file, text) => { const l = on(file, text); if (l === null) throw new Error(`"${text}" is not once in ${file}`); return f => f === file ? new Set([l]) : new Set(); };
+        const over = s => faults.filter(f => s.includes(f.suite));
+        try {
+            // In the alignment audit: its checks, and those after it on the same page; not the suites' others.
+            const audit = harnessIn([align], faults, top, at(align, 'const laid = c => c.nodeType === 1'));
+            const reads = faults.filter(f => /^(alignment on the page|cards: aligned)/.test(f.check));
+            if (audit.none.length) return `a line of the audit: a whole run asked for (${audit.none.join(', ')})`;
+            if (reads.some(f => !audit.faults.includes(f))) return `a line of the audit: not rerun ${reads.filter(f => !audit.faults.includes(f)).map(f => f.name).join(', ')}`;
+            if (audit.faults.length * 2 > over(audit.suites).length) return `a line of the audit: ${audit.faults.length} of the ${over(audit.suites).length} faults over it`;
+            // Run only from the command line: nothing rerun, but the clean passes.
+            const own = harnessIn([align], faults, top, at(align, 'const urls = process.argv.slice(2);'));
+            if (own.faults.length || own.none.length || !own.suites.length) return `a line the suites never run: ${own.faults.length} faults, ${own.none.length} lines in no function, ${own.suites.length} clean passes`;
+            // How a suite waits: nearly all; a function within one, as the one it is in, not every word like its name.
+            const until = harnessIn([waits], faults, top, at(waits, 'for (const end = Date.now() + ms; Date.now() < end; await wait(25))'));
+            if (until.faults.length * 10 < over(until.suites).length * 9) return `a line of until: ${until.faults.length} of the ${over(until.suites).length} faults over it`;
+            const inner = harnessIn([waits], faults, top, at(waits, "const set = how => p.js("));
+            const slowed = faults.filter(f => /slowed|eased/.test(f.name + f.check));
+            if (!inner.faults.length || inner.faults.length >= until.faults.length) return `a line of slowed's set: ${inner.faults.length} faults, until's ${until.faults.length}`;
+            // Named by no check, only by the functions that load a page: reached through them.
+            const whole = harnessIn([shared], faults, top, at(shared, 'const whole = async () => { await until('));
+            if (!whole.faults.length) return 'a line of whole, which every load goes through: no fault';
+            // A line in no function: a whole run is due.
+            const path = join(top, browser), was = readFileSync(path, 'utf8');
+            writeFileSync(path, was + '\nawait Promise.resolve();\n');
+            try {
+                const loose = harnessIn([browser], faults, top, at(browser, 'await Promise.resolve();'));
+                if (!loose.none.length) return 'a line in no function: no whole run asked for';
+            } finally { writeFileSync(path, was); }
+            return slowed.length ? '' : 'no fault of slowed or eased to compare';
+        } catch (e) { return e.message; }
     } },
     { name: 'faults edited since the last commit', async run(copy) {
         const src = readFileSync(join(copy.scratch, 'kit/web/test/faults.mjs'), 'utf8');
@@ -1287,15 +1355,19 @@ const called = a => f => f.name === a || f.check?.startsWith(a);
 for (const a of args) {
     if (![...every, ...(proving ? toolProof : [])].some(called(a))) { console.log(`no fault and no check called "${a}"; --list says what there is`); process.exit(1); }
 }
-let touched = [];
+let touched = [], cleanAlso = [];
 if (byChange && !proving) {
     const files = changedFiles(repo);
     const head = spawnSync('git', ['-C', repo, 'show', 'HEAD:kit/web/test/faults.mjs'], { encoding: 'utf8', maxBuffer: 1 << 26 });
     const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head.status === 0 ? await editedOf(head.stdout, faults) : faults;
     touched = touchedBy(files, faults, repo, f => changedLines(repo, f), edited);
-    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited; the others planted in a changed test file, or in the rule or function of a changed kit line`);
-    const harness = harnessIn(files, faults, repo);
-    if (harness.length) console.log(`a whole run is due: the harness changed (${harness.join(', ')}); start one, detached, before this commit`);
+    const harness = harnessIn(files, faults, repo, f => changedLines(repo, f));
+    const through = harness.faults.filter(f => !touched.includes(f));
+    touched.push(...through);
+    cleanAlso = harness.suites;
+    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function; the others planted in a changed test file, or in the rule or function of a changed kit line`);
+    if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
+    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, before this commit`);
     console.log(wholeRunDue());
 }
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
@@ -1344,7 +1416,7 @@ if (onlyPlanted || (byChange && !proving)) {
     console.log(stale ? `${stale} of ${asked.length} stale${onlyPlanted ? '' : ': nothing run'}` : `all ${asked.length} would be planted`);
     if (onlyPlanted || stale) process.exit(stale ? 1 : 0);
 }
-if (!chosen.length && !tools.length) { console.log('no faults to plant'); process.exit(0); }
+if (!chosen.length && !tools.length && !cleanAlso.length) { console.log('no faults to plant'); process.exit(0); }
 
 /** Plants the fault, runs its suite until its check has failed, puts the file back. */
 async function plant(copy, f, limit) {
@@ -1378,7 +1450,7 @@ try {
     // and every ending after it would mean nothing.
     const clean = new Map();
     let dirty = false;
-    await share(copies, [...new Set(chosen.map(f => f.suite))], async (copy, suite) => {
+    await share(copies, [...new Set([...chosen.map(f => f.suite), ...cleanAlso])], async (copy, suite) => {
         if (dirty) return;
         const r = await cleanPass(copy, suite, store, fresh);
         if (!r.finished || r.failed.length) {

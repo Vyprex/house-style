@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Plants each fault below in kit/web/test/faults.mjs or in runs.mjs, which runs a suite for it, in a
+# Plants each fault below in kit/web/test/faults.mjs, in runs.mjs, which runs a suite for it, or in
+# trace.mjs, which follows a harness change to the checks it bears on, in a
 # copy of kit/ and checks/, and runs the copy's own proof on it (--proof <what>), to see that the
 # proof finds every one: a fault its proof does not call WRONG is printed as MISSED. faults.mjs
 # works on the kit/ and checks/ it stands in, so the working files are never changed.
@@ -27,6 +28,8 @@ kept='a clean pass over the same files is kept'
 other='a clean pass over other files is run again'
 failed='a clean pass that fails is not kept'
 bears="a change's faults"
+harness="a harness change's faults"
+trace="kit/web/test/trace.mjs"
 git="a change's files, as git says"
 edited='faults edited since the last commit'
 chrome='a pass under another Chrome is not kept'
@@ -57,11 +60,18 @@ fault "a CSS rule taken as the whole file"    "$bears"  "$tool" 'return [lineAt(
 fault "a CSS rule begun on the rule before"   "$bears"  "$tool" 'while (start < at && /\s/.test(text[start])) start++;' ''
 fault "an edited fault not rerun"             "$bears"  "$tool" 'edited.includes(f) || ' ''
 fault "a suite's faults all rerun for its file" "$bears" "$tool" 'return list.filter(f => edited.includes(f) || near(f));' 'return list.filter(f => edited.includes(f) || near(f) || [...madeOf(f.suite, top)].some(x => changed.has(x)));'
-fault "a harness change not found"            "$bears"  "$tool" "return files.filter(f => made.has(f) && !f.endsWith('.test.mjs') && !rightBy.has(f));" 'return [];'
+fault "a harness change not found"            "$bears"  "$tool" "const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f));" 'const harness = [];'
 fault "a test file taken as a harness"        "$bears"  "$tool" "!f.endsWith('.test.mjs') && !rightBy" '!rightBy'
 fault "the checks' page taken as a harness"   "$bears"  "$tool" "new Set(['kit/web/test/fixture.html', " "new Set(["
 fault "the columns' order taken as a harness" "$bears"  "$tool" ", 'kit/web/test/order.mjs'" ''
-fault "a file of no suite taken as a harness" "$bears"  "$tool" 'made.has(f) && ' ''
+fault "a file of no suite taken as a harness" "$bears"  "$tool" '[...made.values()].some(m => m.has(f)) && ' ''
+# What a harness change reruns (trace.mjs).
+fault "harness lines in no function unsaid"   "$harness" "$tool" 'none.push(...r.none.map(l => `${f}:${l}`));' ''
+fault "every fault over a harness rerun"      "$harness" "$tool" 'if (!names.size || !over.includes(f.suite)) return false;' 'return over.includes(f.suite);'
+fault "what rests on a change not followed"   "$harness" "$trace" 'for (const u of all) if (!out.has(u.as) && [...u.words].some(w => out.has(w))) { out.add(u.as); grew = true; }' ''
+fault "a function within one known by its name" "$harness" "$trace" 'while (!v.leaves) v = v.parent; u.as = v.name;' 'u.as = v.name;'
+fault "the command line's lines read as run"  "$harness" "$trace" 'const own = file.statements.filter(' 'const own = [].filter('
+fault "a template's lines read as blank"      "$harness" "$trace" '!plainLines[l - 1].trim()' '!c.trim()'
 fault "an edited fault not found"             "$edited" "$tool" 'return list.filter(f => was.get(f.name) !== JSON.stringify(f));' 'return list.filter(f => !was.has(f.name));'
 fault "every fault taken as edited"           "$edited" "$tool" 'const was = new Map(' 'const was = new Map([]) ?? new Map('
 fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${chrome}`)' ''
@@ -96,6 +106,7 @@ for ((i = 0; i < ${#faults[@]}; i += 5)); do
   # Each file as the repository has it, then the one fault: the fault before this one is gone.
   cp "$here/$tool" "$tmp/$tool"
   cp "$here/$runs" "$tmp/$runs"
+  cp "$here/$trace" "$tmp/$trace"
   node - "$here/$file" "$tmp/$file" "${faults[i + 3]}" "${faults[i + 4]}" <<'EOF' || { echo "plant did not apply: $name" >&2; exit 2; }
 const [from, to, text, put] = process.argv.slice(2);
 const fs = require('node:fs'), was = fs.readFileSync(from, 'utf8'), times = was.split(text).length - 1;
