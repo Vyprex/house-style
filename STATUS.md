@@ -56,7 +56,7 @@ taken at its start, of 831; 11-20 17:56: 354 run, 352 caught, 0 missed, 2 out of
 to run again). **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
 **Next: H5 items 20 (parts and patterns apart) and 21 (one key model), agreed** (owner, 11-20;
 the concept holds them, KIT.md step 3 first): each its own commit and gate, before item 7; the
-new rows then *for the owner to see*.
+new rows then *for the owner to see*. No suite or gate while the whole run goes (0.9 GB free).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
