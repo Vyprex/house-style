@@ -38,23 +38,21 @@ configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
 the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
-**Light themes closed** (owner, 11-09) unless one ships. **Options plan built** (8b0bd41; its
-two-line *Turned off* not audited by `align.mjs`).
-**Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
-(the owner's, 2026-11-15): `faults.mjs --changed`, what it runs in that file's header. A changed
-test file or fixture is left to the H<n> whole run, started detached, as a tag, a harness line in
-no function and Chrome or Node a major on start one.
-**H3, H4:** tagged, whole runs right (021c31a); what Manhwara is told of them, § Next. Under 2.5
-GB free a fault run goes **1 at once**. **Batch H5** (`reviews/h5-2026-11-18/concept.md`): item
-by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–6 committed, 1–3
-seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
-items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
-`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all
-in its three places (item 6). **Item 20** in the concept's *Order of building*: steps 1 and 2
-(the list in a layer) committed, their counts in their commits; no whole run due (d9203b1). controls' clean pass failed once, 4 at once (*stepper: 5000 rows…
-searched quickly*, a timing): run controls alone first. **Step 3:** 21f2192. **Next:** step 4
-the search (`[aria-selected]` shade and ↵ then, with `.hk-found-*` gone, the old faults' texts
-that my rules repeat reordered away). Then 21, 7.
+**Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
+it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
+test file or fixture waits for the H<n> whole run. Under 2.5 GB free a fault run goes **1 at once**;
+run controls alone first (its clean pass failed once 4 at once, a timing). **H3, H4:** tagged
+(021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
+item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
+chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
+owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): steps 1–3
+committed (3: 21f2192). **Step 4**, the search a pattern over a list in a layer, is built and
+**uncommitted on disk**: configurator 223, list-options 157, catalogue passed, 858 faults planted.
+Its gate (46 faults, 1 at once, ~45 min) was started detached 11-20, its log path given to the
+owner. **Next:** the gate's numbers (that log, or the gate again, detached, with Monitor); a miss
+fixed (likeliest *search popup rows unshortened*); then the commit and push. Gave way, for the
+owner: the popup 560 (was 576); its rows 400 at most (filled the window); too short / nothing
+found the list's centred empty line. Then step 5 the shell split, 6 the catalogue's tier; 21, 7.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
