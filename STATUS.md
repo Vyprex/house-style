@@ -54,9 +54,10 @@ items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the own
 **A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`, its copy
 taken at its start, of 831; 11-20 17:56: 354 run, 352 caught, 0 missed, 2 out of time asleep,
 to run again). **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
-**Next: H5 items 20 (parts and patterns apart) and 21 (one key model), agreed** (owner, 11-20;
-the concept holds them, KIT.md step 3 first): each its own commit and gate, before item 7; the
-new rows then *for the owner to see*. No suite or gate while the whole run goes (0.9 GB free).
+**Next** (owner, 11-20; no suite or gate while the whole run goes): **1.** A harness change starts
+no whole run (align.mjs's narrow one cost hours): `harnessIn` reruns the clean passes and faults
+whose check goes through the changed functions, a whole run only for one tracing to none; measured
+first, planted, replayed. **2.** H5 items 20, 21 (the concept; KIT.md step 3 first), before item 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
