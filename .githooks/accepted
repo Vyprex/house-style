@@ -6,3 +6,4 @@ text C:\Coding\
 
 # The tests plant every text the hook must find.
 skip tests/tooling.sh
+skip tests/house-hooks.sh

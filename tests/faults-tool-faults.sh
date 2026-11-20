@@ -36,6 +36,7 @@ chrome='a pass under another Chrome is not kept'
 throws='a job that throws ends the sharing, after the jobs going'
 slow='what a run left is waited for as long as the slowest measured'
 ending='what its kill cannot end is set aside at the limit'
+due='a whole run only when due'
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
@@ -78,6 +79,14 @@ fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${ch
 fault "a suite's shared file not followed"   "$bears"  "$tool" 'files.add(h);' ';'
 fault "a shared file's own files not followed" "$bears" "$tool" 'for (const f of files) {' 'for (const f of [...files]) {'
 fault "untracked files left out"             "$git"    "$tool" ", ...git('ls-files', '--others', '--exclude-standard', '-z')" ''
+# A whole run only when one is due.
+fault "whole run: a whole run with no reason given"     "$due"    "$tool" '    if (why === undefined) return `' "    if (why === undefined) return '' && \`"
+fault "whole run: a tag with nothing since"             "$due"    "$tool" "return sinceTag > 0 ? '' :" "return sinceTag >= 0 ? '' :"
+fault "whole run: a harness with no line in no function" "$due"   "$tool" "return harnessNone > 0 ? '' :" "return harnessNone >= 0 ? '' :"
+fault "whole run: a major not moved"                    "$due"    "$tool" "return majorMoved ? '' :" "return true ? '' :"
+fault "whole run: any reason taken"                     "$due"    "$tool" 'return `--whole takes tag' "return '' && \`--whole takes tag"
+fault "whole run: nothing named runs every fault"       "$due"    "$tool" 'if (!args.length && !byChange && !proving && !onlyPlanted) {' 'if (false) {'
+fault "whole run: --whole taken with a fault named"     "$due"    "$tool" 'if (wholeWhy !== undefined && (args.length ||' 'if (wholeWhy !== undefined && (false ||'
 
 [ "${#faults[@]}" -gt 0 ] || { echo "no fault called so: $only" >&2; exit 2; }
 
@@ -124,5 +133,5 @@ EOF
   esac
 done
 
-[ "$missed" = 0 ] && echo "every fault caught" || echo "$missed fault(s) missed"
+n=$(( ${#faults[@]} / 5 )); echo "$n ran, $((n - missed)) caught, $missed missed"
 [ "$missed" = 0 ]

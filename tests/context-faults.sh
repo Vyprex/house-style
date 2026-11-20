@@ -10,7 +10,7 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 hook="$here/templates/claude/hooks/context.mjs"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-missed=0
+missed=0 ran=0
 
 plant() {   # plant <name> <sed expression>
   local copy="$tmp/$1.mjs"
@@ -20,6 +20,7 @@ plant() {   # plant <name> <sed expression>
   # would read as nothing caught.
   local out
   out="$(CONTEXT_HOOK="$copy" bash "$here/tests/context.sh" 2>&1 || true)"
+  ran=$((ran + 1))
   if printf '%s\n' "$out" | grep -q '^FAIL  context:'; then
     echo "caught  $1"
   else
@@ -36,5 +37,5 @@ plant "no whole read when an end is empty" 's/if (first === undefined || last ==
 plant "an error thrown out of the hook"   's/^  } catch {$/  } catch (e) { throw e;/'
 plant "the cache read left out"           's/ + (u\.cache_read_input_tokens ?? 0)//'
 
-[ "$missed" = 0 ] && echo "every fault caught" || echo "$missed fault(s) missed"
+echo "$ran ran, $((ran - missed)) caught, $missed missed"
 [ "$missed" = 0 ]

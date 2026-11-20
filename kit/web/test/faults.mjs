@@ -24,7 +24,11 @@
 // another run and what one leaves running is ended by it alone.
 //
 // Usage, from anywhere:
-//   node kit/web/test/faults.mjs                every fault
+//   node kit/web/test/faults.mjs --whole <why>  every fault, a whole run, only when one is due (d9203b1), <why> saying
+//                                               which and checked: tag, commits since the last H<n> tag; harness,
+//                                               harness lines in no function changed (harnessIn); major, Chrome or
+//                                               Node a major on since the last (wholeRunDue). With no fault named and
+//                                               no --whole, nothing runs: a whole run started by habit took hours
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
 //   node kit/web/test/faults.mjs --changed      the gate before a kit commit: every fault's --planted first, then the
 //                                               faults a change from the last commit bears on (touchedBy, and through a
@@ -1189,16 +1193,46 @@ function harnessIn(files, list, top, linesOf = () => null) {
 const wholeRun = join(tmpdir(), 'house-whole-run.json');
 function wholeRunDue() {
     let last;
-    try { last = JSON.parse(readFileSync(wholeRun, 'utf8')); } catch { return 'no whole run recorded on this device yet: the next tag\'s writes the record'; }
+    try { last = JSON.parse(readFileSync(wholeRun, 'utf8')); } catch { return { due: false, said: 'no whole run recorded on this device yet: the next tag\'s writes the record' }; }
     const major = v => String(v).replace(/^v/, '').split('.')[0];
     const now = { Chrome: chromeVersion(), Node: process.version };
     const moved = Object.keys(now).filter(k => major(last[k]) !== major(now[k])).map(k => `${k} ${last[k]} to ${now[k]}`);
-    return moved.length ? `a whole run is due: since the last, ${last.on}, ${moved.join(', ')}; start one, detached` : `the last whole run: ${last.on}, ${last.result}`;
+    return moved.length ? { due: true, said: `a whole run is due: since the last, ${last.on}, ${moved.join(', ')}; start one, detached, with --whole major` }
+        : { due: false, said: `the last whole run: ${last.on}, ${last.result}` };
+}
+
+/**
+ * What refuses a whole run, or '' when it is due (d9203b1): `why` is what `--whole` was given, and each
+ * reason is checked against what is so: `sinceTag`, the commits since the last H<n> tag; `harnessNone`,
+ * the changed harness lines in no function; `majorMoved`, Chrome or Node a major on since the last.
+ * A rule held only in words slipped (LESSONS.md, 2026-11-20): this one the tool holds.
+ */
+function wholeRefused(why, { sinceTag = 0, harnessNone = 0, majorMoved = false } = {}) {
+    const rule = 'a whole run comes only for a tag, harness lines in no function or a Chrome or Node major (d9203b1)';
+    if (why === undefined) return `no fault named: that is every fault, a whole run, and ${rule}; when one is due, say which with --whole tag|harness|major`;
+    if (why === 'tag') return sinceTag > 0 ? '' : 'nothing since the last H<n> tag, so no tag is coming';
+    if (why === 'harness') return harnessNone > 0 ? '' : 'no harness line in no function has changed since the last commit';
+    if (why === 'major') return majorMoved ? '' : 'Chrome and Node are on the majors of the last whole run, or none is recorded';
+    return `--whole takes tag, harness or major, not "${why}": ${rule}`;
+}
+
+/** The facts wholeRefused weighs for `why`, only that one's: the others can take seconds. */
+function wholeFacts(why) {
+    if (why === 'tag') {
+        const tag = spawnSync('git', ['-C', repo, 'describe', '--tags', '--abbrev=0', '--match', 'H[0-9]*'], { encoding: 'utf8' });
+        const since = spawnSync('git', ['-C', repo, 'rev-list', '--count', tag.status === 0 ? `${tag.stdout.trim()}..HEAD` : 'HEAD'], { encoding: 'utf8' });
+        return { sinceTag: since.status === 0 ? Number(since.stdout.trim()) : 0 };
+    }
+    if (why === 'harness') return { harnessNone: harnessIn(changedFiles(repo), faults, repo, f => changedLines(repo, f)).none.length };
+    if (why === 'major') return { majorMoved: wholeRunDue().due };
+    return {};
 }
 
 const args = process.argv.slice(2);
 const atOnce = atOnceOf(args);
 const flag = name => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
+const valueOf = name => { const at = args.indexOf(name); if (at < 0) return undefined; const v = args[at + 1] ?? ''; args.splice(at, 2); return v; };
+const wholeWhy = valueOf('--whole');
 const onlyPlanted = flag('--planted'), byChange = flag('--changed'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
 
 /**
@@ -1365,6 +1399,27 @@ const toolProof = [
         const got = changedFiles(top).sort().join(', '), want = ['.gitignore', 'deleted', 'edited', 'moved', 'named anew', 'new', 'staged'].sort().join(', ');
         return got === want ? '' : `git said: ${got}`;
     } },
+    { name: 'a whole run only when due', async run(copy) {
+        // Each case: what --whole was given, the facts, and whether it runs.
+        const cases = [
+            [undefined, { sinceTag: 5, harnessNone: 2, majorMoved: true }, false],
+            ['tag', { sinceTag: 0 }, false], ['tag', { sinceTag: 3 }, true],
+            ['harness', { harnessNone: 0, sinceTag: 3, majorMoved: true }, false], ['harness', { harnessNone: 1 }, true],
+            ['major', { majorMoved: false, sinceTag: 3, harnessNone: 1 }, false], ['major', { majorMoved: true }, true],
+            ['', { sinceTag: 3, harnessNone: 1, majorMoved: true }, false], ['nightly', { sinceTag: 3, harnessNone: 1, majorMoved: true }, false],
+        ];
+        for (const [why, facts, runs] of cases) {
+            if (!wholeRefused(why, facts) !== runs) return `--whole ${why ?? '(none)'} with ${JSON.stringify(facts)}: ${runs ? 'refused' : 'run'}`;
+        }
+        // The tool itself, with nothing named: it stops before a copy or a clean pass, and says why.
+        const tool = join(copy.scratch, 'kit/web/test/faults.mjs');
+        for (const extra of [[], ['--fresh'], ['--whole', 'nightly']]) {
+            const r = spawnSync(process.execPath, [tool, '--list', ...extra], { encoding: 'utf8' });
+            if (r.status !== 1 || !/^not run: /m.test(r.stdout)) return `--list ${extra.join(' ')}: exit ${r.status}, ${r.stdout.trim().split('\n').at(-1)}`;
+        }
+        const named = spawnSync(process.execPath, [tool, '--list', '--whole', 'tag', faults[0].name], { encoding: 'utf8' });
+        return named.status === 1 ? '' : '--whole with a fault named was taken';
+    } },
 ];
 
 const every = proving ? proof : faults;
@@ -1384,11 +1439,18 @@ if (byChange && !proving) {
     cleanAlso = harness.suites;
     console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function; the others planted in a changed test file, or in the rule or function of a changed kit line`);
     if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
-    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, before this commit`);
-    console.log(wholeRunDue());
+    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, with --whole harness, before this commit`);
+    console.log(wholeRunDue().said);
 }
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
 const tools = !proving ? [] : args.length ? toolProof.filter(t => args.some(a => called(a)(t))) : toolProof;
+// Every fault planted is a whole run; --planted plants nothing and --proof proves the tool.
+if (wholeWhy !== undefined && (args.length || byChange || proving || onlyPlanted)) { console.log('--whole runs every fault: it takes no fault named, --changed, --proof or --planted'); process.exit(1); }
+if (!args.length && !byChange && !proving && !onlyPlanted) {
+    const refused = wholeRefused(wholeWhy, wholeFacts(wholeWhy));
+    if (refused) { console.log(`not run: ${refused}`); process.exit(1); }
+    console.log(`a whole run (--whole ${wholeWhy}): ${chosen.length} faults`);
+}
 if (listed) {
     for (const f of chosen) console.log(`${f.name}  [${f.suite}]  ${f.check}`);
     console.log(`${chosen.length} faults`);

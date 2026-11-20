@@ -26,9 +26,13 @@ the owner wants.
   time: one at a time, the gate about a minute a fault (mostly the configurator's: 19 took 1520 s,
   9 took 674 s), a whole run about 16 s a fault (598 took 9567 s); more at once, shorter, though
   not by as many times. Every report of one — to the owner, in § Now, in a commit — gives how
-  many faults ran, how many were caught and how many missed, never "all caught" alone. A run of minutes or more (the gate, a whole run) is started by the
-  session itself as a process outside Claude Code (PowerShell `Start-Process`, its output to a
-  log), so a stop for low memory never reaches it, and watched with Monitor (the owner's word).
+  many faults ran, how many were caught and how many missed, never "all caught" alone. A run of
+  minutes or more (the gate, a whole run) is started by the session itself as a process outside
+  Claude Code (PowerShell `Start-Process`, its output to a log), so a stop for low memory never
+  reaches it, and watched with Monitor (the owner's word). Tools hold these: a Stop hook
+  (`.claude/hooks/fault-run.mjs`) sends a turn back that started or read a run without them, the
+  commit-msg hook refuses a message without them, and `faults.mjs` runs every fault only with
+  `--whole tag|harness|major`, each checked.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/CLAUDE.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
@@ -36,7 +40,9 @@ the owner wants.
   session hands over as rule 11 of `templates/CLAUDE.md` says: at a point where it returns to the
   owner, grown about 50k and on to a new subject, or from about 150k whatever the next step is
   (`.claude/hooks/context.mjs` tells it its size).
-- **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks
-  (`git config core.hooksPath templates/githooks` in a clone); what house-style's own hook lets
-  through is in `.githooks/accepted`. Each commit is pushed as soon as it is made, on the
+- **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks and then
+  house-style's own (`.githooks/`, turned on by `git config core.hooksPath .githooks` in a clone,
+  as in a project): a fault run's numbers in the message, and `faults.mjs --planted` for a commit
+  touching `kit/` (the owner's word, 2026-11-20); what its pre-commit lets through is in
+  `.githooks/accepted`. Each commit is pushed as soon as it is made, on the
   owner's standing word; nothing waits to be pushed in a batch.

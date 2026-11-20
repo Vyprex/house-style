@@ -94,5 +94,5 @@ for ((i = 0; i < ${#faults[@]}; i += 3)); do
   fi
 done
 
-[ "$missed" = 0 ] && echo "every fault caught" || echo "$missed fault(s) missed"
+n=$(( ${#faults[@]} / 3 )); echo "$n ran, $((n - missed)) caught, $missed missed"
 [ "$missed" = 0 ]

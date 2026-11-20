@@ -10,6 +10,9 @@
 #     skips them;
 #   - the pre-commit hook: what it must find in an added line and what it must not, a hit
 #     named and never printed, a project's own list, the size limit, and STATUS.md's budget;
+#   - house-style's own hooks (tests/house-hooks.sh): the shared ones run first, a fault run's
+#     numbers in a message, faults.mjs --planted on a commit touching kit/;
+#   - the context hook (tests/context.sh) and house-style's fault-run hook (tests/fault-run.sh);
 #   - the start-of-session check: every fact it must say — a branch behind, commits not
 #     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
 #     a detached HEAD, auto memory left, from a worktree too — and the cases it must keep
@@ -216,6 +219,11 @@ add_line h 'another file' && pass "pre-commit: a STATUS.md not staged is not mea
 mkdir -p "$pc/templates" && cp "$tmp/st" "$pc/templates/STATUS.md" && git -C "$pc" add -A
 git -C "$pc" commit -q -m "Template" -m "Body." > /dev/null 2>&1 && pass "pre-commit: only the top STATUS.md is measured" || { fail "pre-commit: only the top STATUS.md is measured"; git -C "$pc" reset -q --hard; }
 
+# --- House-style's own hooks (.githooks/) ------------------------------------------------
+# Their checks in their own file, which tests/house-hooks-faults.sh runs alone.
+
+. "$here/tests/house-hooks.sh"
+
 # --- The start-of-session check ----------------------------------------------------------
 # Each case a fresh clone of a scratch remote, with HOME in the scratch folder so the auto
 # memory folder is the test's own. SESSION_START points at another copy of the check, to see
@@ -284,15 +292,28 @@ fresh; git -C "$c" remote set-url origin "$ss/gone.git"; check
 quiet "session-start: offline, the fetch failing, it says nothing"
 c="$ss/plain"; mkdir -p "$c"; check
 quiet "session-start: outside a git repository it says nothing"
-diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
+# House-style's settings are the template's and one hook of its own, the fault-run hook on Stop.
+own_settings="$(node -e '
+  const fs = require("node:fs"), [t, h] = process.argv.slice(1).map(p => JSON.parse(fs.readFileSync(p, "utf8")));
+  const stop = JSON.stringify(h.hooks?.Stop) === JSON.stringify([{ hooks: [{ type: "command", command: "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/fault-run.mjs\"", timeout: 10 }] }]);
+  delete h.hooks?.Stop;
+  console.log(stop && JSON.stringify(h) === JSON.stringify(t) ? "same" : "differs");
+' "$(cygpath -m "$here/templates/claude/settings.json" 2> /dev/null || echo "$here/templates/claude/settings.json")" \
+  "$(cygpath -m "$here/.claude/settings.json" 2> /dev/null || echo "$here/.claude/settings.json")")"
+[ "$own_settings" = same ] &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
-  pass "session-start: house-style's own .claude is the template's" ||
-  fail "session-start: house-style's own .claude is the template's"
+  pass "session-start: house-style's own .claude is the template's, with its fault-run hook" ||
+  fail "session-start: house-style's own .claude is the template's, with its fault-run hook"
 
 # --- The context hook --------------------------------------------------------------------
 # Its checks in their own file, which tests/context-faults.sh runs alone.
 
 . "$here/tests/context.sh"
+
+# --- The fault-run hook (house-style's own) ----------------------------------------------
+# Its checks in their own file, which tests/fault-run-faults.sh runs alone.
+
+. "$here/tests/fault-run.sh"
 
 # --- check-shared.sh ---------------------------------------------------------------------
 

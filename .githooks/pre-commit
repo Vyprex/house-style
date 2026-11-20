@@ -1,0 +1,17 @@
+#!/bin/sh
+# House-style's pre-commit: the shared hook (templates/githooks/pre-commit, every project's), then
+# house-style's own check. A commit touching kit/ runs `faults.mjs --planted`, under a second:
+# each fault's text once in its file and its check in its suite, so a fault a change left stale is
+# found at its commit, not when a run plants it (the owner's word, 2026-11-20). It reads the files
+# as they are on disk.
+# Turned on in a clone with `git config core.hooksPath .githooks`, as in a project.
+
+here=$(dirname "$0")
+sh "$here/../templates/githooks/pre-commit" "$@" || exit 1
+
+git -c core.quotePath=false diff --cached --name-only | grep -q '^kit/' || exit 0
+out=$(node "$here/../kit/web/test/faults.mjs" --planted 2>&1) && exit 0
+echo "pre-commit: the commit touches kit/, and faults.mjs --planted finds what would not be planted:" >&2
+printf '%s\n' "$out" | tail -n 20 | sed 's/^/  /' >&2
+echo "pre-commit: bring each fault's text or check up to date; never bypass the hook." >&2
+exit 1

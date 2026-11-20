@@ -8,7 +8,8 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
-and every clone), then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new
+and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
+then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new
 device*, says (anything needed may be installed); a value that differs from the block is asked of
 the owner. The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
@@ -62,13 +63,11 @@ its own there: the button's and the layer's are one surface.
 **The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
 owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
 
+**Rules that slip, held by tools** (owner, 11-20): a Stop hook and house-style's own commit-msg
+ask for a fault run's numbers, `faults.mjs` runs every fault only with `--whole tag|harness|major`,
+and a commit touching `kit/` runs `--planted` (CLAUDE.md, *A fault run…*, *Commits*).
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
-**Rules that slip** (owner, 11-20; `LESSONS.md`): proposed, before step 4: a Stop hook and the
-commit-msg hook holding a fault run's numbers (CLAUDE.md, a6a90b1); `faults.mjs` with no fault
-named running only with `--whole`, and only when a run is due.
-Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
-(recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge
 or state line differs only by its sign. A warn of its own there (recommended, an orange) or not.
 A list's sub-rows keep every column as the stage narrows while its main row hides them: in a

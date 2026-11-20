@@ -42,8 +42,11 @@ A lesson is lifted only when all three hold:
   held it, so a session started the gate saying only "the gate is running" (19 faults, about 20
   minutes). The rule went into `CLAUDE.md` with a rule of thumb for the time. The same day a
   whole run was started against a rule written down (the entry below): the rules that hold are
-  those a hook or a tool enforces. A Stop hook for the numbers and `faults.mjs` refusing a whole
-  run not due were proposed to the owner.
+  those a hook or a tool enforces. On the owner's word they are now so held: a Stop hook
+  (`.claude/hooks/fault-run.mjs`) and house-style's commit-msg ask for the numbers, and
+  `faults.mjs` runs every fault only with `--whole tag|harness|major`, each checked. Replayed
+  over the last 300 messages, the commit-msg check would have refused 23, every one an "all
+  caught", "every fault caught" or a count with no missed.
 
 - **2026-11-20 — A tool's advice is weighed against what the owner decided.** The gate printed
   "no whole run on this device yet: start one", and a session started one after a change that

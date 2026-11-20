@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Plants each fault in a copy of house-style's own hooks (.githooks/) and runs their checks,
+# tests/house-hooks.sh, on it (HS_HOOKS), to see that they catch every one: a fault no check
+# fails on is printed as MISSED. Stops at a text that is not in its hook exactly once, so a fault
+# is never counted caught on an unchanged copy.
+# Usage: bash tests/house-hooks-faults.sh. Exit status 1 when any fault is missed.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")/.." && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+missed=0 ran=0
+
+plant() {   # plant <name> <hook> <text once in it> <what goes with it>
+  local copy="$tmp/githooks" out
+  rm -rf "$copy" && cp -r "$here/.githooks" "$copy"
+  node - "$copy/$2" "$3" "$4" <<'EOF' || { echo "plant did not apply: $1" >&2; exit 2; }
+const [file, text, put] = process.argv.slice(2);
+const fs = require('node:fs'), was = fs.readFileSync(file, 'utf8'), times = was.split(text).length - 1;
+if (times !== 1) { console.error(`its text is in ${file} ${times} times`); process.exit(1); }
+fs.writeFileSync(file, was.replace(text, () => put));
+EOF
+  # The run's output kept first: house-hooks.sh exits 1 on the fault.
+  out="$(HS_HOOKS="$copy" bash "$here/tests/house-hooks.sh" 2>&1 || true)"
+  ran=$((ran + 1))
+  if printf '%s\n' "$out" | grep -q '^FAIL  house hooks:'; then
+    echo "caught  $1"
+  else
+    echo "MISSED  $1"; missed=$((missed + 1))
+  fi
+}
+
+plant "the shared commit-msg not run"   commit-msg 'sh "$here/../templates/githooks/commit-msg" "$@" || exit 1' ':'
+plant "all and every not heard"         commit-msg '([0-9]+|all|every|none)' '([0-9]+)'
+plant "how many ran not asked"          commit-msg 'if ! told "$a[0-9]+$w{0,3} ran$z|${a}ran [0-9]+|$a[0-9]+$w{0,2} run$z" ||' 'if false ||'
+plant "how many missed not asked"       commit-msg ' || ! told "$a[0-9]+ missed$z"' ''
+plant "a wrapped message not joined"    commit-msg " | tr '\n' ' ')" ')'
+plant "the shared pre-commit not run"   pre-commit 'sh "$here/../templates/githooks/pre-commit" "$@" || exit 1' ':'
+plant "a kit commit not checked"        pre-commit "grep -q '^kit/' || exit 0" "grep -q '^kits/' || exit 0"
+plant "every commit checked"            pre-commit "grep -q '^kit/' || exit 0" 'true || exit 0'
+plant "a stale fault let through"       pre-commit '--planted 2>&1) && exit 0' '--planted 2>&1); exit 0'
+
+echo "$ran ran, $((ran - missed)) caught, $missed missed"
+[ "$missed" = 0 ]

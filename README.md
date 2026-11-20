@@ -98,10 +98,11 @@ about how the work is done waits in its project's § Next as an entry starting `
 rules:**` (rule 15), which the next collection reads with the history. `WRITE_SPEC.md` and
 `BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done
 work since the last collection, so a new project starts from the current style. Commits here
-follow the same style the templates' `CLAUDE.md` describes, checked by the same hooks: a clone
-turns them on with `git config core.hooksPath templates/githooks`; its `.claude/` holds the
-same settings and start-of-session check as a project's, and a lesson learnt here goes straight
-under *Open* in `LESSONS.md`. `bash tests/tooling.sh` plants every fault the hooks, the
+follow the same style the templates' `CLAUDE.md` describes, checked by the same hooks: its
+`.githooks/` runs `templates/githooks/`' and then house-style's own checks, and a clone turns
+them on with `git config core.hooksPath .githooks`, as a project's; its `.claude/` holds the
+same settings and start-of-session check as a project's, with one hook of its own for a fault
+run's numbers, and a lesson learnt here goes straight under *Open* in `LESSONS.md`. `bash tests/tooling.sh` plants every fault the hooks, the
 start-of-session check and `check-shared.sh` must catch and checks each is caught.
 
 ## The folders
@@ -117,7 +118,7 @@ paths through its hook.
 **The clones.** Each project is cloned from `https://github.com/Vyprex/<folder>.git`, its
 repository named as its folder but for `MacroManager`, from `Macro-Manager`. Git needs the
 owner's GitHub name and no-reply address, and each clone turns its hooks on once:
-`git config core.hooksPath .githooks` (`templates/githooks` in house-style). `bash
+`git config core.hooksPath .githooks`, house-style's too. `bash
 check-shared.sh` then says whether every clone is right. What each kind of work needs beyond
 that (Node, Chrome, an SDK) is in `STATUS.md` or the project's `DEVELOPMENT.md`.
 

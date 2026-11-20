@@ -3,8 +3,9 @@
 // waits for it; the next one reads the file, whose last line is the run's count ("… all as they
 // should be" or how many were not; without that line the run was cut short), writes what it found
 // where it belongs and deletes the file.
-//   node tools/faults-detached.mjs [what faults.mjs takes: names, --changed, --fresh, --at-once <n>]
-// It will not start over a faults-run.txt that is still there.
+//   node tools/faults-detached.mjs [what faults.mjs takes: names, --changed, --whole <why>, --fresh, --at-once <n>]
+// It will not start over a faults-run.txt that is still there, nor a run faults.mjs refuses (asked with --list
+// first, which says the count).
 //
 // On Windows the run is given a hidden console of its own (Start-Process -WindowStyle Hidden, through
 // cmd for the one file), which everything it starts shares. Started detached by Node instead, it had
@@ -21,6 +22,12 @@ const out = join(repo, 'faults-run.txt');
 const faults = join(repo, 'kit', 'web', 'test', 'faults.mjs');
 const args = process.argv.slice(2);
 if (existsSync(out)) { console.log('faults-run.txt is there: read it and delete it, or a run is still writing it'); process.exit(1); }
+// What faults.mjs would refuse (a whole run not due, a name it has no fault for) is refused here, not
+// minutes later in the file; its count is said, for the session to say before it waits.
+const listed = spawnSync(process.execPath, [faults, ...args, '--list'], { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26 });
+const said = `${listed.stdout ?? ''}${listed.stderr ?? ''}`.trim().split('\n');
+if (listed.status !== 0) { console.log(`not started: ${said.at(-1) ?? String(listed.error)}`); process.exit(1); }
+console.log(said.filter(l => /^(--changed: |a whole run |\d+ faults$)/.test(l)).join('\n'));
 
 if (process.platform === 'win32') {
     if (args.some(a => /["%^&|<>]/.test(a))) { console.log('an argument holds a character cmd would read: " % ^ & | < >'); process.exit(1); }
