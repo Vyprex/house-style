@@ -50,9 +50,9 @@ seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all
 in its three places (item 6). **Item 20** in the concept's *Order of building*: steps 1 and 2
-(the list in a layer) committed, their counts in their commits. A whole fault run is due on this device (item
-4's died of a full disk; 96 GB free now). **Next:** that run, detached
-(`tools/faults-detached.mjs`), alongside step 3 (the bell a
+(the list in a layer) committed, their counts in their commits. A whole fault run (item 4's died of a full disk;
+96 GB free now) **started detached 2026-11-20 after 5f41096**: its counts from `faults-run.txt`
+into its place, the file deleted. **Next:** alongside it, step 3 (the bell a
 pattern over it: its rows give way to 64 and 36 × 50, its scroll's 400 a part's option, the
 swap's column look from `.hk-bell-row .hk-row-end-words` onto the swap; a colour and a font
 planted under `.hk-bell-list`); step 4 the search (`[aria-selected]` shade and ↵ then, with
