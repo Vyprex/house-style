@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A measured app's figures bring its own drift into the kit.** H5 measured
+  Manhwara and gave each thing it found "the kit part it would join", one at a time. Its bell list
+  (72 high, cover 40 × 56) and its search results (64 / 76, cover 36 × 50) were two builds of one
+  kind of thing, a list of series in a layer. The concept even said so ("as the suggestions'"),
+  and still kept both sets of figures and gave each its own classes (`hk-bell-*`, `hk-found-*`).
+  The kit's founding rule is that a list of things is one part. The first answer to the owner's
+  question (80fb2ce) repeated the mistake one level up: it proposed a "layer's rows" part beside
+  the list. So before an item is built, each of its pieces is put in one of three places: a part
+  used as it is, a part gaining an option or kind, or a new part named for what it is, never for
+  the app's screen. A figure that differs from the existing part's for the same kind of thing is
+  named, then either becomes the part's for all or gives way.
+
 - **2026-11-20 — A distance between two boxes is read from their edges as drawn.** Item 5 of H5
   was handed over at 209 of 210: the bell's list measured 7 below the bell, not 6. Nothing was
   wrong. The top bar is 60 high with a hairline under it, so its 36 px bell stands at y 11.5;
