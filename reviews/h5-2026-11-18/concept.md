@@ -342,6 +342,26 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
     *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row
     faint as a row switched off. A hidden shelf never loads.
+20. **Parts and patterns apart** (the owner's word, 2026-11-20, *"I'll trust you about it"*, on
+    the plan in `STATUS.md` cf9be00 and `LESSONS.md` 11-20; built next, before item 7, so items
+    7–19 are sorted by its step). In `INTERFACE.md` and the catalogue, two tiers. A **part** has
+    its own look or behaviour and its options. A **pattern** owns only where its parts stand, its
+    layout, and never a piece; a figure it needs is a part's option. Checked: CSS under a
+    pattern's classes sets layout properties only, faults planted. **The list's new kind *in a
+    layer*** (a menu's rows: rounded, no line between, the shade under the pointer): 64 high with
+    one grey line, 76 with two, the cover 36 × 50 at radius 8 (the bell's 72 and 40 × 56 give
+    way); the list's heading with its count (the bell's `hk-bell-head`), its group headings with
+    one action (the search's `hk-found-head`), its foot (*See all*, *199 results*), its empty
+    line, a row's end (`.hk-row-end-swap`, the status, one action). The bell and the global
+    search become patterns over it, no `hk-bell-*` or `hk-found-*` piece left; the search popup a
+    dialog's option. **The shell** splits: the top bar and the rail are parts (their options,
+    `topbar.js`), the shell a pattern. **`KIT.md` step 3** sorts each piece of an item first: a part
+    as it is, a part's new option or kind, or a new part named for what it is; a measured figure
+    unlike an existing part's for the same kind is named, then the part's for all or given way.
+21. **One key model for a field over a list in a layer** (the same word): the field keeps focus,
+    ↓ ↑ choose a row (`aria-activedescendant`, never wrapping, ↑ from the first back to the field),
+    Enter acts, typing refines, as the global search (item 3). The menu's search over its facets
+    and the stepper's list, which move focus into the rows today, follow.
 
 ### The New chapters page
 

@@ -54,10 +54,9 @@ items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the own
 **A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`, its copy
 taken at its start, of 831; 11-20 17:56: 354 run, 352 caught, 0 missed, 2 out of time asleep,
 to run again). **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
-**Next, for the owner's word: the split, weighed again** (`LESSONS.md` 11-20): a pattern owns only
-where its parts stand, checked; bell list and search results the list's new kind *in a layer*, one
-figure (64 / 76, 36 × 50); the shell split into top bar and rail, parts, and the shell, a pattern;
-KIT.md step 3 sorts each piece first. Apart: one key model for a field over a list in a layer.
+**Next: H5 items 20 (parts and patterns apart) and 21 (one key model), agreed** (owner, 11-20;
+the concept holds them, KIT.md step 3 first): each its own commit and gate, before item 7; the
+new rows then *for the owner to see*.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
