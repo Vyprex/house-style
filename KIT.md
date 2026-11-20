@@ -17,7 +17,11 @@ open requests.
 `**For the house interface:**` in its `STATUS.md § Next`, and look at the screen it names. Put
 them beside the owner's own ask and group what asks for the same part.
 
-**Step 3 — Propose.** Answer each request by the first case that holds in *How it changes* 2 of
+**Step 3 — Propose.** First sort each piece of a request, or of a batch's item: a part used as
+it is, a part's new option or kind, or a new part named for what it is, never for the app's
+screen; a pattern only places parts and owns no piece of its own. A measured figure unlike an
+existing part's for the same kind of thing is named, then becomes the part's for all or gives
+way. Then answer each request by the first case that holds in *How it changes* 2 of
 `interface/INTERFACE.md`. For each group: what each project needs, one answer that fits all of
 them — in the kit's look, parts, behaviour, screen patterns or checks — and what it changes in
 every project that takes part, the ones that did not ask included. Where projects differ in their
