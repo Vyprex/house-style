@@ -145,7 +145,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
 8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey
-   with a faint underline was too hard to tell from the words around it (2026-11-08).
+   with a faint underline was too hard to tell from the words around it (2026-11-08). **One
+   exception, *See all*** (H5, item 6): at a shelf's end, in a group's heading line and at a
+   list's foot it has the quiet look, the muted grey with › after it, under the pointer a ground
+   and full ink, never underlined, and is still a real link. A screen of shelves in the accent
+   gave as many accent words as shelves (the owner's, seen on Manhwara's Home), and one act has
+   one look in every place. The quiet button keeps acting here; *See all* alone borrows its look.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
@@ -592,8 +597,8 @@ screen, the page of figures, Settings.
   tooltip what it does where its name would not say (*Mark read: the chapters stay unread*).
   With the keys it is in its row's Tab order and shows while focus is in the row, so the pointer
   is never the only way; done, the row goes, the count with it, focus on the next row. Its foot:
-  *See all* the whole width, 40 high under a hairline, 13 px 600 in the muted grey with › (the
-  quiet look of an action in a heading line, item 6), then the app's setting, where it has one,
+  *See all* the whole width, 40 high under a hairline, 13 px 600 in the muted grey with › (its
+  quiet look, *Which control for what*, 9), then the app's setting, where it has one,
   as a setting row at 13 px. Empty: the empty list's one centred line, in the faint grey.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,

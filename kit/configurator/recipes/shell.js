@@ -49,7 +49,7 @@ const bellList = o => {
         <hk-popover id="bell-list" class="hk-bell-list" label="New chapters">
             <div class="hk-bell-head"><h2>New chapters</h2>${o.count === 'none' ? '' : `<span>${o.count}</span>`}</div>
             ${rows.length ? `<div class="hk-scroll hk-bell-rows"><div class="hk-scroll-area" role="list" aria-label="New chapters">${rows.map(newsRow).join('')}</div><hk-scrollbar></hk-scrollbar></div>` : emptyNews}
-            <a class="hk-bell-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
+            <a class="hk-see-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
             <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span><hk-switch label="Only series I'm caught up on" checked></hk-switch></div>
         </hk-popover>`;
 };
@@ -134,10 +134,10 @@ function setup(root, o, { said }) {
     const titleOf = el => library().find(s => s.id === el.closest('[data-series]')?.dataset.series)?.title;
     list.addEventListener('click', e => {
         const t = e.target instanceof Element ? e.target : null;
-        const opened = t?.closest('.hk-row-main, .hk-bell-all'), done = t?.closest('.hk-row-end-swap > button');
+        const opened = t?.closest('.hk-row-main, .hk-see-all'), done = t?.closest('.hk-row-end-swap > button');
         if (opened) {
             e.preventDefault();
-            said.textContent = opened.matches('.hk-bell-all') ? 'See all: New chapters' : `Opened: ${titleOf(opened)}`;
+            said.textContent = opened.matches('.hk-see-all') ? 'See all: New chapters' : `Opened: ${titleOf(opened)}`;
             close(list);
         } else if (done) {
             const row = done.closest('.hk-bell-row'), next = row.nextElementSibling ?? row.previousElementSibling;

@@ -568,6 +568,27 @@ ok(calm.line === 'none' && calm.ground === 'rgba(0, 0, 0, 0)' && calm.muted && c
     'quiet button: its × (14) before muted words, 400, no ground, one height with its row ' + JSON.stringify(calm));
 ok(hovered.line === 'none' && hovered.hoverGround && hovered.full, 'quiet button: under the pointer the hover ground and full ink, no underline ' + JSON.stringify(hovered));
 
+// See all (H5, item 6), the one link in the quiet look: a real <a href>, at a shelf's end 32 high,
+// padding 0 8 0 12, radius 8, 14 px 400 in the muted grey, › 14 after the words, 4 apart, never
+// underlined; under the pointer the strong hairline and full ink.
+const seeAllLook = `(() => { const a = document.querySelector('#controls .hk-see-all'), s = getComputedStyle(a), t = document.documentElement, r = a.getBoundingClientRect();
+    const colour = v => { const probe = document.createElement('i'); probe.style.color = 'var(' + v + ')'; t.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+    const ground = v => { const probe = document.createElement('i'); probe.style.background = 'var(' + v + ')'; t.append(probe); const c = getComputedStyle(probe).backgroundColor; probe.remove(); return c; };
+    const icon = a.querySelector('.hk-icon'), words = document.createRange(); words.selectNodeContents(a.firstChild); const i = icon.getBoundingClientRect();
+    return { link: a.localName === 'a' && a.hasAttribute('href'), box: [Math.round(r.height), s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft, s.borderTopLeftRadius, s.fontSize, s.fontWeight].join(),
+        icon: [Math.round(i.width), Math.round(i.left - words.getBoundingClientRect().right), a.lastElementChild === icon].join(), line: s.textDecorationLine,
+        ground: s.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'none' : s.backgroundColor === ground('--hairline-strong') ? 'strong' : s.backgroundColor,
+        ink: s.color === colour('--text-muted') ? 'muted' : s.color === colour('--text') ? 'full' : s.color }; })()`;
+const seeAllAt = await p.centre('#controls .hk-see-all');
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+const seeAllCalm = await p.js(seeAllLook);
+await p.mouse('mouseMoved', seeAllAt.x, seeAllAt.y, 'none'); await eased();
+const seeAllOver = await p.js(seeAllLook);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+ok(seeAllCalm.link && seeAllCalm.box === '32,0px,8px,0px,12px,8px,14px,400' && seeAllCalm.icon === '14,4,true' && seeAllCalm.line === 'none' && seeAllCalm.ground === 'none' && seeAllCalm.ink === 'muted',
+    'See all: a real link, 32 high, padding 0 8 0 12, radius 8, 14 px 400 in the muted grey, › 14 4 after the words, no ground, no underline ' + JSON.stringify(seeAllCalm));
+ok(seeAllOver.ground === 'strong' && seeAllOver.ink === 'full' && seeAllOver.line === 'none', 'See all: under the pointer the strong hairline and full ink, no underline ' + JSON.stringify(seeAllOver));
+
 // The small button, the kit's one small size (H3, item 1): 32 high, padding 0 12, radius 8, gap 6,
 // its icon 16, the body's 14 px; as high as the small icon button beside it, their middles on one line.
 const small = JSON.parse(await p.js(`JSON.stringify((() => { const row = document.getElementById('small-buttons');

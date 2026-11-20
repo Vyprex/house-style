@@ -61,7 +61,7 @@ function found(words, o) {
         const lately = o.empty === 'recent-first' ? recent.slice(0, inAll) : recent;
         const hot = o.empty === 'recent-first' ? trending.slice(0, inAll - lately.length) : trending;
         return (lately.length ? group('recent', 'Recent', '<button class="hk-button quiet" data-clear>Clear</button>', lately.map(s => row(s, '', o)).join('')) : '')
-            + (hot.length ? group('trending', 'Trending on Asura', '<a href="#search?sort=trending" data-see-all>See all<svg class="hk-icon" data-icon="next"></svg></a>', hot.map(s => row(s, '', o)).join('')) : '');
+            + (hot.length ? group('trending', 'Trending on Asura', '<a class="hk-see-all" href="#search?sort=trending">See all<svg class="hk-icon" data-icon="next"></svg></a>', hot.map(s => row(s, '', o)).join('')) : '');
     }
     if (words.length < 2) return '<p class="hk-found-note">Type two letters or more</p>';
     const hits = series.filter(s => s.title.toLowerCase().includes(words.toLowerCase()));
@@ -85,12 +85,12 @@ export default {
         const titleOf = el => series.find(s => s.id === el.closest('[data-series]')?.dataset.series)?.title;
         body.addEventListener('click', e => {
             const t = e.target instanceof Element ? e.target : null;
-            const open = t?.closest('a.hk-row-main'), act = t?.closest('[data-hk-act]'), more = t?.closest('[data-see-all], .hk-found-foot');
+            const open = t?.closest('a.hk-row-main'), act = t?.closest('[data-hk-act]'), more = t?.closest('.hk-see-all, .hk-found-foot');
             if (t?.closest('[data-clear]')) { recent = []; draw(); field.focus(); said.textContent = 'Recent cleared'; return; }
             if (t?.closest('[data-bookmark]')) { said.textContent = `Bookmarked: ${titleOf(t)}`; return; }
             if (!open && !act && !more) return;
             e.preventDefault();
-            said.textContent = open ? `Opened: ${titleOf(open)}` : act ? `Download: ${titleOf(act)}` : more.matches('[data-see-all]') ? 'See all: Trending on Asura' : `All results: ${field.value.trim()}`;
+            said.textContent = open ? `Opened: ${titleOf(open)}` : act ? `Download: ${titleOf(act)}` : more.matches('.hk-see-all') ? 'See all: Trending on Asura' : `All results: ${field.value.trim()}`;
             closeDialog(popup);
         });
     },

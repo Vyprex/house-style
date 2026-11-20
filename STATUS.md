@@ -50,15 +50,14 @@ GB free a fault run goes **1 at once**. **Batch H5** (`reviews/h5-2026-11-18/con
 by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5 committed, 1–3
 seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
-`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873).
-**A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`; 11-20
-17:03: 308 of 831 run, 306 caught, 0 missed, 2 out of time asleep, to run again).
-**Item 6 half done on disk** (`git diff`): `.hk-see-all` built, used, checked in controls. **To
-do:** the configurator's check of the search's and bell's See all; faults.mjs 438, 440 onto
-`.hk-see-all`, new faults; INTERFACE.md rule 9's exception; suites, gate, commit. **The owner
-asked** (11-20) why the bell is a part, then if parts and recipes should be apart. Proposed, word
-awaited: apart in INTERFACE.md and the catalogue, a pattern adding no element of its own (what it
-lacks a generic part), the bell's and search's pieces renamed; an H5 item before the tag.
+`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
+**A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`, its copy
+taken at its start, of 831; 11-20 17:56: 354 run, 352 caught, 0 missed, 2 out of time asleep,
+to run again). **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
+**Next: the split, thought through with the owner** (11-20: *"think about the split more deeply"*):
+why the bell is a part, whether parts and patterns stand apart. Proposed, not agreed: apart in
+INTERFACE.md and the catalogue, a pattern adding no element of its own (what it lacks a generic
+part), the bell's and search's pieces renamed, an H5 item before the tag. Weighed before built.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

@@ -456,7 +456,7 @@ ok(countLit.lit && countLit.look === look && countLit.top === 3 && countLit.righ
 // radius 8, 12 before the title 14 px 600 over its grey line 12 px; at the end the time 11 px faint
 // over the badge, 5 apart, 10 from the row's end. Under the pointer the row shaded, its end gone
 // and Mark read in its place: 32, round, 8 from the end, saying what it does. See all the whole
-// width, 40 high under a hairline, 13 px 600 muted, full ink under the pointer; the setting row
+// width, 40 high under a hairline, square, 13 px 600 muted, full ink under the pointer; the setting row
 // 13 px. By the keys: Enter on the bell puts focus on the first row, Tab on its Mark read, shown;
 // Enter there takes the row and its chapters away, focus on the next row. A row pressed opens it
 // and closes the list, focus back on the bell. Nothing new: the empty line, faint, no count.
@@ -466,14 +466,14 @@ const bellAt = () => p.js(`JSON.stringify((() => {
     const bell = document.querySelector('[data-menu="bell-list"]'), l = document.querySelector('.hk-bell-list'), b = R(bell), r = R(l);
     const head = l.querySelector('.hk-bell-head'), h2 = head.querySelector('h2'), count = head.querySelector('span');
     const rows = [...l.querySelectorAll('.hk-bell-row')], row = rows[0], area = l.querySelector('.hk-scroll-area');
-    const all = l.querySelector('.hk-bell-all'), set = l.querySelector('.hk-setting-row'), empty = l.querySelector('.hk-empty');
+    const all = l.querySelector('.hk-see-all'), set = l.querySelector('.hk-setting-row'), empty = l.querySelector('.hk-empty');
     // Edges as drawn: the top bar's bell stands at a half pixel (60 high, a hairline under it), and
     // is painted on the whole pixel it rounds to.
     const out = { open: l.matches(':popover-open'), w: n(r.width), right: n(b.right) - n(r.right), below: n(r.top) - n(b.bottom), past: n(r.left) - n(R(document.querySelector('.hk-rail') ?? bell).right), foot: n(b.bottom) - n(r.bottom), top: n(r.top) - n(b.top),
         head: [S(h2).fontSize, S(h2).fontWeight, count ? [count.textContent, S(count).fontSize, S(count).color === tok('var(--text-faint)', 'color'), S(count).fontVariantNumeric].join() : 'none'].join(),
         rows: rows.length, said: document.getElementById('said').textContent, focus: document.activeElement.className, expanded: bell.getAttribute('aria-expanded'),
         bellName: bell.getAttribute('aria-label') ?? bell.textContent.trim(),
-        all: all && [n(R(all).height), n(R(all).width), S(all).fontSize, S(all).fontWeight, S(all).color === tok(all.matches(':hover') ? 'var(--text)' : 'var(--text-muted)', 'color'), S(all).borderTopColor === tok('var(--hairline)', 'color')].join(),
+        all: all && [n(R(all).height), n(R(all).width), S(all).fontSize, S(all).fontWeight, S(all).borderTopLeftRadius, S(all).color === tok(all.matches(':hover') ? 'var(--text)' : 'var(--text-muted)', 'color'), S(all).borderTopColor === tok('var(--hairline)', 'color')].join(),
         set: set && S(set).fontSize };
     if (empty) { const p = empty.querySelector('p'); Object.assign(out, { empty: [p.textContent, S(p).color === tok('var(--text-faint)', 'color'), S(p).textAlign, n(R(empty).height)].join() }); }
     if (row) {
@@ -494,16 +494,16 @@ ok(bellTop.open && bellTop.expanded === 'true' && bellTop.w === 414 && bellTop.r
     && bellTop.rows === 10 && bellTop.heights === '72' && bellTop.apart === 0 && bellTop.area === 400 && bellTop.bar && bellTop.rowW === 388,
     `bell stage, top bar: the list under the bell, its end at the bell's, 414 wide; its heading line; ten rows 72 high, none apart, 400 shown then the kit's bar, 12 kept for it (${JSON.stringify(bellTop)})`);
 ok(bellTop.row === '8px,0px,true' && bellTop.pic === '40,56,8px,12' && bellTop.title === '14px,600,ellipsis,12px,true' && bellTop.end === '11px,true,5,10,10'
-    && bellTop.words === '1' && bellTop.act.startsWith('0,32,32,') && bellTop.all === '40,412,13px,600,true,true' && bellTop.set === '13px',
+    && bellTop.words === '1' && bellTop.act.startsWith('0,32,32,') && bellTop.all === '40,412,13px,600,0px,true,true' && bellTop.set === '13px',
     `bell stage, top bar: a row rounded with no line, the cover 40 × 56, the title and its grey line, the time over the badge at its end; Mark read unseen at rest; See all and the setting row at the foot (${JSON.stringify(bellTop)})`);
 const firstRow = await p.js(`(r => { const b = r.getBoundingClientRect(); return [b.left + 100, b.top + 36]; })(document.querySelector('.hk-bell-row'))`);
 await p.mouse('mouseMoved', firstRow[0], firstRow[1], 'none'); await eased();
 const bellHover = await bellAt();
 ok(bellHover.row === '8px,0px,true' && bellHover.words === '0' && bellHover.act === '1,32,32,999px,8,Mark read: the chapters stay unread',
     `bell stage: under the pointer the row shaded, its end gone and Mark read in its place, round, 32, 8 from the end, saying what it does (${JSON.stringify(bellHover)})`);
-const allAt = await p.js(`(r => { const b = r.getBoundingClientRect(); return [b.left + 30, b.top + 20]; })(document.querySelector('.hk-bell-all'))`);
+const allAt = await p.js(`(r => { const b = r.getBoundingClientRect(); return [b.left + 30, b.top + 20]; })(document.querySelector('.hk-bell-list > .hk-see-all'))`);
 await p.mouse('mouseMoved', allAt[0], allAt[1], 'none'); await eased();
-const allHover = await p.js(`(a => getComputedStyle(a).backgroundColor === (e => { document.body.append(e); e.style.background = 'var(--hairline-strong)'; const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i')))(document.querySelector('.hk-bell-all'))`);
+const allHover = await p.js(`(a => getComputedStyle(a).backgroundColor === (e => { document.body.append(e); e.style.background = 'var(--hairline-strong)'; const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i')))(document.querySelector('.hk-bell-list > .hk-see-all'))`);
 const bellAll = await bellAt();
 ok(allHover && bellAll.all.endsWith(',true,true'), `bell stage: See all under the pointer on the strong hairline, in full ink (${allHover}, ${bellAll.all})`);
 await p.key('Escape'); await settled();
@@ -778,6 +778,18 @@ ok(emptyAudit.off.length === 0, `global search, what it finds empty: ${emptyAudi
 ok(empty.heads === '30,30' && empty.heading === '12px,600,true' && empty.inset === 0 && empty.action === '24,12px,600,true'
     && empty.rows.split(',').every(r => r === '64/2' || r === '76/3') && empty.rows.includes('76/3') && empty.lines === 0 && empty.radius === '8px' && empty.cover === '36,50,8px' && empty.signs === 0 && empty.gone,
     `global search, what it finds: heading lines 30, the heading 12 px 600 faint at the cover's inset, the action 24 high 12 px 600 muted; rows 64 with one grey line, 76 with two, no line between, radius 8; the cover 36 × 50 radius 8; no ↵ at rest; emptied, the body gone (${JSON.stringify(empty)})`);
+// See all in Trending's heading line (item 6): the one look See all has, at the line's size.
+const seeAll = () => p.js(`(() => { ${inkOf} const a = document.querySelectorAll('.hk-search-popup .hk-found-head')[1].lastElementChild, s = getComputedStyle(a), i = a.querySelector('.hk-icon');
+    const strong = (e => { e.style.background = 'var(--hairline-strong)'; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i'));
+    return [a.matches('a.hk-see-all[href]'), Math.round(a.getBoundingClientRect().height), s.fontSize, s.fontWeight, s.textDecorationLine, i ? Math.round(i.getBoundingClientRect().width) : 0,
+        s.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'none' : s.backgroundColor === strong ? 'strong' : s.backgroundColor, s.color === inkOf('--text-muted') ? 'muted' : s.color === inkOf('--text') ? 'full' : s.color].join(); })()`);
+const seeAllCalm = await seeAll();
+const seeAllAt = await p.js(`JSON.stringify((() => { const r = document.querySelectorAll('.hk-search-popup .hk-found-head')[1].lastElementChild.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
+await p.mouse('mouseMoved', seeAllAt.x, seeAllAt.y, 'none'); await settled();
+const seeAllOver = await seeAll();
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+ok(seeAllCalm === 'true,24,12px,600,none,14,none,muted' && seeAllOver === 'true,24,12px,600,none,14,strong,full',
+    `global search, See all in its heading line: a real link, 24 high, 12 px 600 in the muted grey, › 14, never underlined; under the pointer the strong hairline and full ink (${seeAllCalm} | ${seeAllOver})`);
 const rest = await foundNow();
 await p.key('ArrowDown'); await settled();
 const down = await foundNow();
