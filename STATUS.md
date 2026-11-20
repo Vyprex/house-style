@@ -50,10 +50,8 @@ seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all
 in its three places (item 6). **Item 20** in the concept's *Order of building*: steps 1 and 2
-(the list in a layer) committed, their counts in their commits. A whole fault run (item 4's died of a full disk;
-96 GB free now) **started detached 2026-11-20 after 5f41096**: its counts from `faults-run.txt`
-into its place, the file deleted. **Next:** alongside it, step 3 (the bell a
-pattern over it: its rows give way to 64 and 36 × 50, its scroll's 400 a part's option, the
+(the list in a layer) committed, their counts in their commits; no whole run due (d9203b1;
+`--changed`'s line, below). **Next:** step 3 (the bell a pattern over it: its rows give way to 64 and 36 × 50, its scroll's 400 a part's option, the
 swap's column look from `.hk-bell-row .hk-row-end-words` onto the swap; a colour and a font
 planted under `.hk-bell-list`); step 4 the search (`[aria-selected]` shade and ↵ then, with
 `.hk-found-*` gone, the old faults' texts that my rules repeat reordered away). Then 21, 7.
@@ -67,6 +65,8 @@ owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
+`wholeRunDue` (faults.mjs) asks for a whole run on a device with no record, so here at every
+gate. Whether its line only says the record is missing, the next tag's run writing it (recommended).
 Whether the pre-commit hook runs `faults.mjs --planted` when a commit touches `kit/`
 (recommended, dd01256: under a second; it is house-style's hook, so the owner's call).
 On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge

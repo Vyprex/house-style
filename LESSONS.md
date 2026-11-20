@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A tool's advice is weighed against what the owner decided.** The gate printed
+  "no whole run on this device yet: start one", and a session started one after a change that
+  touched no harness, the owner having decided that day (d9203b1) that a whole run comes only for
+  a tag, a harness line in no function or a Chrome or Node major. § Now's "item 4's whole run
+  died" was read as a run still owed, though 82546cd had closed it with its traced faults. So
+  before a long run, the session looks up the rule that sends it, not only the tool's line.
+
 - **2026-11-20 — A check is measured where its rule is the only thing holding the figure.** The
   list in a layer's rows are 64 by a rule of their own, and its check measured a row with a
   cover, which the list's row rule already holds at 64: removing the layer's rule, the gate's
