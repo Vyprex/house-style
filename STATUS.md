@@ -51,9 +51,10 @@ items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the own
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all
 in its three places (item 6). **Item 20** in the concept's *Order of building*: steps 1 and 2
 (the list in a layer) committed, their counts in their commits; no whole run due (d9203b1). controls' clean pass failed once, 4 at once (*stepper: 5000 rows…
-searched quickly*, a timing): run controls alone first. **Next:** step 3 (the bell a pattern over it: its rows give way to 64 and 36 × 50, its scroll's 400 a part's option, the
-swap's column look from `.hk-bell-row .hk-row-end-words` onto the swap; a colour and a font
-planted under `.hk-bell-list`); step 4 the search (`[aria-selected]` shade and ↵ then, with
+searched quickly*, a timing): run controls alone first. **Step 3 built, uncommitted, on the
+newer device** (`git diff`: the bell a pattern over `.hk-in-layer`, the list's `row-end=swap`
+and `scroll`; 854 faults plant). Configurator: 2 FAIL, both See all's hairline, now the foot's,
+its check since changed. **Next:** configurator, list-options, the gate, commit. Then step 4 the search (`[aria-selected]` shade and ↵ then, with
 `.hk-found-*` gone, the old faults' texts that my rules repeat reordered away). Then 21, 7.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
