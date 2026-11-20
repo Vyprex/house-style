@@ -6,11 +6,14 @@
 // the stage. With an address in the field, Novara's kind of field and Load in place of the search.
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
-// shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out.
+// shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out. The bell opens
+// its list (H5, item 5: part `bell`), its rows as many as make up the count, none its empty line;
+// a row's Mark read takes it away and the count with it.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
-import { library, coverOf, esc } from '../common.js';
+import { library, coverOf, esc, ago } from '../common.js';
+import { close } from '../../web/layers.js';
 
 const places = [['home', 'Home', 'home'], ['library', 'Library', 'library']];
 // Each icon: its id, its name (an icon button's label), its icon, and its word as a rail block.
@@ -19,6 +22,37 @@ const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
 /** The bell's count on its corner and in its name, none while nothing is new (the stage's pick). */
 const count = o => (o.count === 'none' ? '' : `<span class="hk-badge hk-on-icon">${o.count}</span>`);
 const bellName = o => (o.count === 'none' ? 'New chapters' : `New chapters, ${o.count}`);
+
+// The bell's list: the series with new chapters, the latest first, each with how many and when.
+const news = [[4, 3, 2], [11, 1, 5], [1, 2, 9], [16, 1, 26], [8, 4, 30], [20, 1, 49], [13, 2, 52], [6, 1, 70], [18, 1, 96], [2, 3, 120], [23, 1, 150], [9, 2, 200]];
+/** The rows that make up the count: as many as reach it, the last taking what is left (19: ten rows; 128: all, the last 108). */
+function newsOf(count) {
+    const rows = [];
+    let left = count === 'none' ? 0 : Number(count);
+    const series = library();
+    for (const [i, n, h] of news) {
+        if (left <= 0) break;
+        const last = rows.length === news.length - 1, take = last ? left : Math.min(n, left);
+        rows.push({ s: series[i], n: take, h });
+        left -= take;
+    }
+    return rows;
+}
+const chapters = ({ s, n }) => (n === 1 ? `Chapter ${s.total}` : `Chapters ${s.total - n + 1}–${s.total}`);
+const newsRow = r => `<div class="hk-bell-row" role="listitem" data-series="${r.s.id}" data-new="${r.n}"><a class="hk-row-main" href="#series/${r.s.id}"><img class="hk-picture" src="${coverOf(r.s.title)}" alt=""><span class="hk-row-text"><span>${esc(r.s.title)}</span><span>${chapters(r)}</span></span></a>`
+    + `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(r.h)}</span><span class="hk-badge">+${r.n}</span></span><button class="hk-icon-button" aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div></div>`;
+const emptyNews = '<div class="hk-empty"><p>You\'re up to date on everything you follow closely.</p></div>';
+/** The list the bell opens: its heading line, its rows in their scroll (or the empty line), See all, the setting. */
+const bellList = o => {
+    const rows = newsOf(o.count);
+    return `
+        <hk-popover id="bell-list" class="hk-bell-list" label="New chapters">
+            <div class="hk-bell-head"><h2>New chapters</h2>${o.count === 'none' ? '' : `<span>${o.count}</span>`}</div>
+            ${rows.length ? `<div class="hk-scroll hk-bell-rows"><div class="hk-scroll-area" role="list" aria-label="New chapters">${rows.map(newsRow).join('')}</div><hk-scrollbar></hk-scrollbar></div>` : emptyNews}
+            <a class="hk-bell-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
+            <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span><hk-switch label="Only series I'm caught up on" checked></hk-switch></div>
+        </hk-popover>`;
+};
 
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
@@ -51,12 +85,12 @@ ${places.map(([id, name, ic], i) => `            <a class="hk-place" href="#${id
         </div>
         <div class="hk-rail-foot">
 ${icons.map(([id, , ic, word]) => id === 'bell'
-        ? `            <button class="hk-place" data-list="${id}"${o.count === 'none' ? '' : ` aria-label="${bellName(o)}"`} aria-expanded="false">${icon(ic)}${word}${count(o)}</button>`
+        ? `            <button class="hk-place" data-menu="bell-list"${o.count === 'none' ? '' : ` aria-label="${bellName(o)}"`}>${icon(ic)}${word}${count(o)}</button>`
         : `            <a class="hk-place" href="#${id}" data-place="${id}">${icon(ic)}${word}</a>`).join('\n')}
         </div>
     </nav>
     <div>
-        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>${popup(o)}
+        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>${popup(o)}${bellList(o)}
         ${page()}
     </div>
 </div>`;
@@ -73,9 +107,9 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
                 <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
             <div class="hk-topbar-field">${field(o)}</div>
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
-        ? `<button class="hk-icon-button" data-list="${id}"${turn(id)} aria-expanded="false" aria-label="${bellName(o)}">${icon(ic)}${count(o)}</button>`
+        ? `<button class="hk-icon-button" data-menu="bell-list"${turn(id)} aria-label="${bellName(o)}">${icon(ic)}${count(o)}</button>`
         : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
-        </header>${popup(o)}
+        </header>${popup(o)}${bellList(o)}
         ${page()}
     </div>
 </div>`;
@@ -85,19 +119,45 @@ function setup(root, o, { said }) {
     const names = Object.fromEntries([...places, ...icons].map(([id, name]) => [id, name]));
     // A place shown: it alone marked, in the rail or the switch, and an icon at the end alike.
     root.addEventListener('click', e => {
-        const place = e.target.closest('[data-place]'), list = e.target.closest('[data-list]');
+        const place = e.target.closest('[data-place]');
         if (place) {
             e.preventDefault();
             for (const p of root.querySelectorAll('[data-place]')) {
                 if (p.dataset.place === place.dataset.place && !p.classList.contains('hk-app-name')) p.setAttribute('aria-current', 'page'); else p.removeAttribute('aria-current');
             }
             said.textContent = `${names[place.dataset.place]} shown`;
-        } else if (list) {
-            const open = list.getAttribute('aria-expanded') !== 'true';
-            list.setAttribute('aria-expanded', String(open));
-            said.textContent = `${names[list.dataset.list]} ${open ? 'opened' : 'closed'}`;
         }
     });
+    // The bell's list: a row or See all opens its screen and closes the list; Mark read takes the
+    // row away, the count with it, focus on the next row (or the list, the last gone).
+    const list = root.querySelector('.hk-bell-list');
+    const titleOf = el => library().find(s => s.id === el.closest('[data-series]')?.dataset.series)?.title;
+    list.addEventListener('click', e => {
+        const t = e.target instanceof Element ? e.target : null;
+        const opened = t?.closest('.hk-row-main, .hk-bell-all'), done = t?.closest('.hk-row-end-swap > button');
+        if (opened) {
+            e.preventDefault();
+            said.textContent = opened.matches('.hk-bell-all') ? 'See all: New chapters' : `Opened: ${titleOf(opened)}`;
+            close(list);
+        } else if (done) {
+            const row = done.closest('.hk-bell-row'), next = row.nextElementSibling ?? row.previousElementSibling;
+            const left = [...list.querySelectorAll('.hk-bell-row')].reduce((n, r) => n + Number(r.dataset.new), 0) - Number(row.dataset.new);
+            said.textContent = `Marked read: ${titleOf(row)}`;
+            row.remove();
+            const counted = { ...o, count: left ? String(left) : 'none' };
+            for (const bell of root.querySelectorAll('[data-menu="bell-list"]')) {
+                bell.querySelector('.hk-on-icon')?.remove();
+                bell.insertAdjacentHTML('beforeend', count(counted));
+                bell.setAttribute('aria-label', bellName(counted));
+            }
+            const head = list.querySelector('.hk-bell-head');
+            head.querySelector('span')?.remove();
+            if (left) head.insertAdjacentHTML('beforeend', `<span>${left}</span>`);
+            else list.querySelector('.hk-bell-rows').outerHTML = emptyNews;
+            if (next) next.querySelector('.hk-row-main').focus(); else { list.tabIndex = -1; list.focus(); }
+        }
+    });
+    list.addEventListener('change', e => { said.textContent = `Only series I'm caught up on: ${e.detail?.value ? 'on' : 'off'}`; });
     const search = root.querySelector('.hk-search-popup');
     search?.addEventListener('input', e => { said.textContent = e.target.value ? `Searching: ${e.target.value}` : 'The search emptied'; });
     search?.addEventListener('leave', e => { said.textContent = `The search said leave: ${e.detail.value}`; });

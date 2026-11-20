@@ -482,7 +482,23 @@ export const parts = [
             { id: 'count', name: 'The bell\'s count', says: 'On the stage only, the app\'s own content: how many new chapters the bell counts.', group: 'On the stage only', default: '19', values: [
                 { id: 'none', name: 'None' }, { id: '3', name: '3' }, { id: '19', name: '19' }, { id: '128', name: '128' }] },
         ] },
-    { id: 'bell', name: 'The bell', group: 'rail', ...agreed(), line: 'The parts every app has, what needs the owner' },
+    { id: 'bell', name: 'The bell', group: 'rail', state: built, line: 'On the desktop',
+        content: 'What the list is of (its heading, the bell\'s name); each row\'s picture, title and grey line, its time and its badge; the act its end gives way to, its icon and its tooltip; the foot\'s link and setting, where it has them; the empty line\'s words.',
+        fixed: ['One bell, with its count on its corner (the shell\'s), opening one list where each item has the button that deals with it', 'A panel 400 inside, under the bell with its end at the bell\'s in a top bar, beside the rail with its top at the bell\'s',
+            'Its heading line: the heading 14 px 600, its count at the end 13 px faint', 'Each row a menu\'s: rounded, no line between, 72 high, 400 at most then their own scroll; the cover 40 × 56, radius 8; the title 14 px 600 cut with … over a grey line 12 px; at the end the time 11 px faint over the badge',
+            'Under the pointer, or with a key\'s focus in the row, its end gives way to one small round icon button 8 from the end, in the row\'s Tab order',
+            'Its foot: See all the whole width, 40 high, a hairline above, in the muted grey (the quiet look See all has everywhere); under it a setting row at 13 px', 'Empty: one centred line in the faint grey',
+            'Esc, Back, a press outside close it, focus back on the bell'],
+        classes: ['hk-bell-list', 'hk-bell-head', 'hk-bell-rows', 'hk-bell-row', 'hk-row-end-swap', 'hk-row-end-words', 'hk-bell-all'],
+        use: ['The bell a button with data-menu="<id>" (the shell\'s .hk-icon-button at the top bar\'s end, or a .hk-place at the rail\'s foot), opening <hk-popover id="<id>" class="hk-bell-list" label="New chapters">, which holds: a <div class="hk-bell-head"> (an <h2>, then the count in a <span>, none while nothing is new); the rows in <div class="hk-scroll hk-bell-rows"><div class="hk-scroll-area" role="list" aria-label="…"> … </div><hk-scrollbar></hk-scrollbar></div>, or with none a .hk-empty holding its <p>; then <a class="hk-bell-all" href> (See all and an <svg class="hk-icon" data-icon="next">) and a .hk-setting-row with its hk-switch, where the app has them.',
+            'Each row a <div class="hk-bell-row" role="listitem"> holding an <a class="hk-row-main" href> (the img.hk-picture alt="", a .hk-row-text with the title and its grey line) and a <div class="hk-row-end-swap">: a <span class="hk-row-end-words"> (the time in a <span>, then the .hk-badge) and the <button class="hk-icon-button"> it gives way to, its aria-label its name and, where the act is not what the name would say, a data-tip saying so (Mark read: the chapters stay unread).',
+            'layers.js places it and closes it by the layers\' rule; the app closes it (close from layers.js) when a row or See all opens its screen. A row\'s act done, the app takes the row away, updates the count on the bell, its name and the heading line, and puts focus on the next row, or on the list once none is left.'],
+        options: [
+            { id: 'kind', name: 'The shell', says: 'On the stage only, the project\'s pick: the bell at a top bar\'s end, or at a rail\'s foot.', group: 'On the stage only', default: 'top', values: [
+                { id: 'top', name: 'A top bar' }, { id: 'rail', name: 'A narrow rail' }] },
+            { id: 'count', name: 'New chapters', says: 'On the stage only, the app\'s own content: how many new chapters there are, in as many rows as make them up.', group: 'On the stage only', default: '19', values: [
+                { id: 'none', name: 'None' }, { id: '3', name: '3, one row' }, { id: '19', name: '19, ten rows' }, { id: '128', name: '128' }] },
+        ] },
     { id: 'global-search', name: 'The global search', group: 'rail', state: built, line: 'On the desktop',
         content: 'What is searched (the button\'s aria-label, the popup\'s field placeholder and label); the button\'s words (Search); its key sign\'s words (Ctrl K, ⌘K on a Mac); what the popup finds: its groups while empty (Recent, Trending) and their actions, and with 5 in all, Recent first, that number; each result\'s grey lines and what stands at its end, how many results it shows, the foot\'s words.',
         fixed: ['A popup over the dimmed screen, not a panel under a field: the same beside a rail and in a top bar', 'In the shell a button drawn as the pill search field, its key sign at its end',

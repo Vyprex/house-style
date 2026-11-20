@@ -580,6 +580,21 @@ screen, the page of figures, Settings.
   filter*), 40 high the whole width under a hairline; too short or nothing found, one line in the
   faint grey. As a picker (chikari's *Download a series*) each row ends in one action, which
   Enter presses, in place of opening.
+- **The bell's list** (H5, item 5; *What needs the owner*): a panel 400 inside, under the bell
+  with its end at the bell's in a top bar, beside the rail with its top at the bell's (its foot
+  at the bell's foot where there is no room below). Its heading line: the heading 14 px 600 (the
+  body's size at the strong weight: the kit has no weight between), its count at the end 13 px in
+  the faint grey. Its rows a menu's, as a layer's rows are: rounded, no line between, 72 high,
+  400 at most and then their own scroll; the cover 40 × 56 at radius 8, 12 after it the title
+  14 px 600 cut with … over its grey line 12 px; at the end the time 11 px faint over the badge
+  (Manhwara's *+3* is the badge to the pixel). **A row's end gives way** under the pointer to the
+  one button that deals with it: small (32) and round, 8 from the end, on the raised ground, its
+  tooltip what it does where its name would not say (*Mark read: the chapters stay unread*).
+  With the keys it is in its row's Tab order and shows while focus is in the row, so the pointer
+  is never the only way; done, the row goes, the count with it, focus on the next row. Its foot:
+  *See all* the whole width, 40 high under a hairline, 13 px 600 in the muted grey with › (the
+  quiet look of an action in a heading line, item 6), then the app's setting, where it has one,
+  as a setting row at 13 px. Empty: the empty list's one centred line, in the faint grey.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a

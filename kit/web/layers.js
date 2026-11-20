@@ -205,14 +205,21 @@ addEventListener('resize', () => {
  * the right, and above it where there is none below; with `align: 'end'` (what stands at a line's
  * end), its end on the anchor's end unless there is no room to the left. At a `point` (a
  * right-click): its corner there, turned left or up where there is no room. With no room either
- * way it takes the side with more and scrolls inside.
+ * way it takes the side with more and scrolls inside. Beside a column (`beside`, a rail): past its
+ * end, its top at the anchor's top, or its foot at the anchor's foot where there is no room below.
  */
-export function place(el, { anchor, point, align = 'start' }) {
+export function place(el, { anchor, point, align = 'start', beside = null }) {
     el.style.maxHeight = '';
     el.style.left = '0px'; el.style.top = '0px';
     const w = el.offsetWidth, vw = document.documentElement.clientWidth, vh = innerHeight;
     let h = el.offsetHeight, x, y, side;
-    if (anchor) {
+    if (anchor && beside) {
+        const a = anchor.getBoundingClientRect();
+        x = beside.getBoundingClientRect().right + gap;
+        side = a.top + h <= vh - edge ? 'down' : 'up';
+        h = Math.min(h, vh - 2 * edge);
+        y = side === 'down' ? a.top : a.bottom - h;
+    } else if (anchor) {
         const a = anchor.getBoundingClientRect();
         if (align === 'end') x = a.right - w >= edge ? a.right - w : a.left;
         else x = a.left + w <= vw - edge ? a.left : a.right - w;
@@ -259,9 +266,11 @@ const target = id => { const el = id && document.getElementById(id); return el i
  * Where a menu opens from its opener: beside the opener; a sort group's, beside the group, whose
  * room is the longest name's, so the menu stays put as the name changes — its end on the group's
  * end, or its start on its start where the group starts a line (.hk-start); a head row's sort
- * menu, at the row's end, its end on the button's.
+ * menu, at the row's end, its end on the button's; a list from a block at a rail's foot, beside
+ * the rail (from an icon at a top bar's end, its end on the icon's, as there is no room to the right).
  */
 const besideOpener = opener => {
+    if (opener.matches('.hk-rail-foot > *')) return { anchor: opener, beside: opener.closest('.hk-rail') };
     const group = opener.closest('.hk-sort-group');
     if (group) return { anchor: group, align: group.classList.contains('hk-start') ? 'start' : 'end' };
     if (opener.matches('hk-filter[panel] > .hk-chip')) return { anchor: opener, align: 'end' };
@@ -327,10 +336,10 @@ class HkPopover extends HTMLElement {
         this.opened();
     }
     close(reason = 'done') { close(this, reason); }
-    /** Opened by a key, focus goes to its first control; by the pointer, to the layer itself, nothing lit. */
+    /** Opened by a key, focus goes to its first control (a link too: a row of the bell's list before its act); by the pointer, to the layer itself, nothing lit. */
     opened() {
         if (openedByPointer(this)) { this.tabIndex = -1; this.focus({ preventScroll: true }); return; }
-        this.querySelector('[autofocus], input, button:not([aria-disabled="true"])')?.focus({ preventScroll: true });
+        this.querySelector('[autofocus], input, a[href], button:not([aria-disabled="true"])')?.focus({ preventScroll: true });
     }
     closed(reason) { if (reason !== 'pick' && reason !== 'done') say(this, 'leave', reason); }
 }
