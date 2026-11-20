@@ -38,8 +38,8 @@ is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome holds pa
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
 the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
-**Light themes are closed for now, on the owner's word** (2026-11-09): no more time unless one ships.
-**The Options plan: built** (8b0bd41); its two-line *Turned off* is beyond `align.mjs`: not audited.
+**Light themes closed** (owner, 11-09) unless one ships. **Options plan built** (8b0bd41; its
+two-line *Turned off* not audited by `align.mjs`).
 **Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
 (the owner's, 2026-11-15; `faults.mjs --changed` since 828f459): `--planted`, new or edited
 faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
@@ -56,7 +56,9 @@ items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the own
 **Item 6 half done on disk** (`git diff`): `.hk-see-all` built, used, checked in controls. **To
 do:** the configurator's check of the search's and bell's See all; faults.mjs 438, 440 onto
 `.hk-see-all`, new faults; INTERFACE.md rule 9's exception; suites, gate, commit. **The owner
-asked** (11-20) why the bell is a part of its own: answered, their word awaited on its pieces' names.
+asked** (11-20) why the bell is a part, then if parts and recipes should be apart. Proposed, word
+awaited: apart in INTERFACE.md and the catalogue, a pattern adding no element of its own (what it
+lacks a generic part), the bell's and search's pieces renamed; an H5 item before the tag.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
