@@ -54,9 +54,9 @@ items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the own
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
 **Item 4's whole run** died at 616 of 831 (11-20 19:11, `ENOSPC`; 95.8 GB free by 20:03, cause
 unknown): 613 caught, 0 missed, 3 did not run (2 out of time, 1 Chrome not started). Traced, item 4
-bears on 96, 82 caught. **Items 1–6 committed.** **Next:** **1.** The 14 left and the other 2 run
-detached into `faults-run.txt` (1 at once, from ~20:30; its last line the count): counts here, the
-file deleted, a WRONG looked into. **2.** H5 items 20, 21 (KIT.md step 3 first), before item 7.
+bears on 96, 82 caught; the 14 left and the other 2 then ran detached (11-20, 1 at once, 817 s):
+16 ran, 16 caught, 0 missed, so of the 96, 96 caught. **Items 1–6 committed.** **Next:** H5
+items 20, 21 (KIT.md step 3 first), before item 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
