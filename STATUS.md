@@ -52,12 +52,11 @@ by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5
 seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
-**Item 4's whole run ended at 616 of 831** (11-20 19:11, `ENOSPC`: the disk full; 95.8 GB
-free at 20:03, cause unknown): 613 caught, 0 missed, 3 did not run (2 out of time, 1 Chrome
-not started). Traced, item 4 bears on 96 faults, 82 caught; the 14 left (one of the 3) and the
-other 2 run next. **Items 1–6 committed** (6: `.hk-see-all`, gate 27 run, 27 caught, 0 missed).
-**Next:** **1.** Those 16 faults, detached. **2.** H5 items 20, 21 (the concept; KIT.md step 3
-first), before item 7.
+**Item 4's whole run** died at 616 of 831 (11-20 19:11, `ENOSPC`; 95.8 GB free by 20:03, cause
+unknown): 613 caught, 0 missed, 3 did not run (2 out of time, 1 Chrome not started). Traced, item 4
+bears on 96, 82 caught. **Items 1–6 committed.** **Next:** **1.** The 14 left and the other 2 run
+detached into `faults-run.txt` (1 at once, from ~20:30; its last line the count): counts here, the
+file deleted, a WRONG looked into. **2.** H5 items 20, 21 (KIT.md step 3 first), before item 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
