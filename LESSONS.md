@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A rule the owner gives is written down where it is given, and a rule held only
+  in words slips.** The owner took a fault run's count at its start as a standing rule; no file
+  held it, so a session started the gate saying only "the gate is running" (19 faults, about 20
+  minutes). The rule went into `CLAUDE.md` with a rule of thumb for the time. The same day a
+  whole run was started against a rule written down (the entry below): the rules that hold are
+  those a hook or a tool enforces. A Stop hook for the numbers and `faults.mjs` refusing a whole
+  run not due were proposed to the owner.
+
 - **2026-11-20 — A tool's advice is weighed against what the owner decided.** The gate printed
   "no whole run on this device yet: start one", and a session started one after a change that
   touched no harness, the owner having decided that day (d9203b1) that a whole run comes only for

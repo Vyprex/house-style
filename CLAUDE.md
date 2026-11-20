@@ -21,9 +21,12 @@ the owner wants.
   off by `.claude/settings.json`, the same as a project's): about how the work is done, an entry
   under *Open* in `LESSONS.md`; about house-style's own work, its documents. What the
   start-of-session check finds is said first, as in a project.
-- **A fault run is told by its numbers** (the owner's word): every report of one — to the owner,
-  in § Now, in a commit — gives how many faults ran, how many were caught and how many missed,
-  never "all caught" alone. A run of minutes or more (the gate, a whole run) is started by the
+- **A fault run is told by its numbers** (the owner's word): it is started by saying how many
+  faults it runs and about how long that takes, from this rule of thumb and not worked out each
+  time: one at a time, the gate about a minute a fault (mostly the configurator's: 19 took 1520 s,
+  9 took 674 s), a whole run about 16 s a fault (598 took 9567 s); more at once, shorter, though
+  not by as many times. Every report of one — to the owner, in § Now, in a commit — gives how
+  many faults ran, how many were caught and how many missed, never "all caught" alone. A run of minutes or more (the gate, a whole run) is started by the
   session itself as a process outside Claude Code (PowerShell `Start-Process`, its output to a
   log), so a stop for low memory never reaches it, and watched with Monitor (the owner's word).
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
