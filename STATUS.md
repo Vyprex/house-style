@@ -56,8 +56,9 @@ on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next
 **For the owner to see:** `global-search`'s three new options (857eb80); item 4, the bell's count
 on its icon's corner (2a5d02d; the shell's stage, *The bell's count*; the badge's, *On an icon*).
 `align.mjs` changed with it (a mark on a sibling's corner pairs with nothing), so **a whole run is
-running** on the newer device, detached, 1 at once (0.16 GB free; 800 faults, hours), its log
-`%TEMP%\claude\whole-run.log`: its numbers go into § Now when it ends. **Next:** item 5.
+running** (newer device, 1 at once, `%TEMP%\claude\whole-run.log`; 11-20: 167 run, 165 caught,
+2 out of time asleep). **Item 5 on disk, uncommitted** (192k): configurator 209 of 210, *the
+list under the bell* `below` 7 not 6. **Next:** that; catalogue, layers, the gate, commit.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
