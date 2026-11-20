@@ -1034,7 +1034,7 @@ const setting = JSON.parse(await p.js(sideOf));
 await opened('#list');
 const told = JSON.parse(await p.js(sideOf)), unbuilt = partOf('setting').options.filter(o => !isBuilt(o)).map(o => o.id).join(' ');
 ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
-    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading' && told.later === ''
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | In a layer | On the stage only' && told.later === ''
     && unbuilt !== '' && setting.later === unbuilt && setting.order.endsWith(` ${unbuilt}`) && setting.heads.endsWith(' | Not built yet') && setting.silent.length === 0,
     `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)} ; setting ${JSON.stringify(setting)}, unbuilt "${unbuilt}")`);
 

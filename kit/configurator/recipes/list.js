@@ -495,4 +495,62 @@ function setup(root, o, { demo, said }) {
     sorted();
 }
 
-export default { markup, setup };
+// A list in a layer (kind=layer; H5, item 20): the series updated lately, in a stand-in for the
+// panel or dialog that holds it (.app-layer, the stage's: an app's list stands in an hk-popover or a
+// dialog). Its heading line with the count, its rows or its groups (Today with a quiet button,
+// Earlier with See all), each row's grey lines (a second where chapters are new), what stands at
+// its end, the foot's link and setting; with no items, its empty line. What is pressed is written
+// under the stage.
+/** The latest three of today and of yesterday, and two earlier: 8 rows, each group with some. */
+const lately = () => { const by = [...library()].sort((a, b) => a.hoursAgo - b.hoursAgo); return groupsOf.flatMap(([, , holds], k) => by.filter(holds).slice(0, k === 2 ? 2 : 3)); };
+function layerRow(s, o) {
+    const picture = o.picture === 'cover' ? `<img class="hk-picture" src="${coverOf(s.title)}" alt="">`
+        : o.picture === 'letter' ? `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>` : '';
+    const lines = o.secondary === 'on' ? `<span>Chapter ${s.read} of ${s.total} · ${ago(s.hoursAgo)}</span>${s.fresh ? `<span>${s.fresh} new chapter${s.fresh === 1 ? '' : 's'}</span>` : ''}` : '';
+    const inner = `${picture}<span class="hk-row-text"><span>${esc(s.title)}</span>${lines}</span>`;
+    const main = o.opens === 'on' ? `<a class="hk-row-main" href="#series-${s.id}">${inner}</a>` : `<span class="hk-row-main">${inner}</span>`;
+    const end = { none: '', status: `<div class="hk-row-end"><hk-status menu="list-status" value="${s.status}"></hk-status></div>`,
+        action: `<div class="hk-row-end"><button class="hk-button small" data-read aria-label="Read chapter ${s.read + 1} of ${esc(s.title)}">Read</button></div>` }[o['row-end']];
+    return `<div class="hk-row" role="listitem" data-id="${s.id}">${main}${end}</div>`;
+}
+const layerGroupAction = { today: '<button class="hk-button quiet" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
+function layerMarkup(o, print) {
+    const series = o.items === 'none' ? [] : lately();
+    const rowsOf = list => (print && list.length > 2 ? list.slice(0, 2).map(s => layerRow(s, o)).join('\n    ') + `\n    <!-- ${list.length - 2} more written the same way -->` : list.map(s => layerRow(s, o)).join('\n    '));
+    const rows = !series.length ? '<div class="hk-empty"><p>Nothing updated lately: series in the library show here as they update.</p></div>'
+        : o.groups !== 'on' ? `<div role="list" aria-label="Updated lately" data-rows>${rowsOf(series)}</div>`
+        : groupsOf.map(([id, name, holds]) => [id, name, series.filter(holds)]).filter(([, , held]) => held.length).map(([id, name, held]) => `<section class="hk-group" aria-labelledby="group-${id}">
+    <div class="hk-group-head"><h3 id="group-${id}">${name}</h3>${layerGroupAction[id] ?? ''}</div>
+    <div role="list" aria-labelledby="group-${id}" data-rows="${id}">${rowsOf(held)}</div></section>`).join('\n    ');
+    const link = { none: '', 'see-all': '<a class="hk-see-all" href="#library">See all<svg class="hk-icon" data-icon="next"></svg></a>',
+        count: `<a href="#library"><span>${library().length} series</span> · Open the library</a>` }[o.foot];
+    const setting = o['foot-setting'] === 'on' ? '<div class="hk-setting-row"><span class="hk-setting-label">Only series I\'m reading</span><hk-switch label="Only series I\'m reading" checked></hk-switch></div>' : '';
+    const foot = link || setting ? `\n    <div class="hk-list-foot">${link}${setting}</div>` : '';
+    const list = `<div id="list" class="hk-list hk-in-layer">
+    <div class="hk-list-title"><h2>Updated lately</h2>${o.count === 'on' ? `<span class="hk-list-count">${series.length}</span>` : ''}</div>
+    ${rows}${foot}
+</div>`;
+    const statusMenu = o['row-end'] === 'status' ? `
+<hk-menu id="list-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}</hk-menu>` : '';
+    return print ? `<!-- in the panel or dialog that holds it -->\n${list}${statusMenu}` : `<div class="app-layer">\n${list}\n</div>${statusMenu}`;
+}
+function layerSetup(root, { said }) {
+    const titleOf = el => library().find(s => s.id === el.closest('[data-id]')?.dataset.id)?.title;
+    root.addEventListener('click', e => {
+        const t = e.target instanceof Element ? e.target : null, link = t?.closest('#list a[href]');
+        if (t?.closest('[data-read]')) said.textContent = `Read: ${titleOf(t)}`;
+        else if (t?.closest('[data-mark]')) said.textContent = 'Marked read: today';
+        if (!link) return;
+        e.preventDefault();
+        said.textContent = link.matches('.hk-row-main') ? `Opened: ${titleOf(link)}` : `Went to: ${link.textContent.trim()}`;
+    });
+    root.addEventListener('change', e => {
+        if (e.target.localName === 'hk-status') said.textContent = `${titleOf(e.target)}: ${statusNames[e.detail.value]}`;
+        else if (e.target.localName === 'hk-switch') said.textContent = `Only series I'm reading: ${e.target.checked ? 'on' : 'off'}`;
+    });
+}
+
+export default {
+    markup: (o, how) => (o.kind === 'layer' ? layerMarkup(o, how?.print) : markup(o, how)),
+    setup: (root, o, how) => (o.kind === 'layer' ? layerSetup(root, how) : setup(root, o, how)),
+};

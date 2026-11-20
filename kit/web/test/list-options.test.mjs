@@ -717,4 +717,66 @@ const footTwo = await footOf();
 ok(footOne.length > 2 && footOne.every(([gap]) => gap === 8) && footTwo[1][0] === 8 && footTwo.every(([, top]) => top === footTwo[1][1]) && footTwo[0][0] > 20,
     `covers: what follows the title at the card's foot, 8 under it with no title of two lines beside it; with one, level across the line (${JSON.stringify({ footOne, footTwo })})`);
 
+// A list in a layer (H5, item 20): one list for the bell's and the search's, at one set of figures.
+// Its rows a menu's: rounded, no line between, the menu's shade under the pointer; 64 high with one
+// grey line, a cover or none (with one, a list's own row rule holds 64 already), 76 with two, the grey lines 12 px faint; the cover 36 × 50 at radius 8, the title 14
+// px 600; what stands at a row's end 8 from it. Its heading 14 px 600 in ink, the count 13 px faint
+// of figures of one width.
+const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };
+    const groundOf = n => { const d = document.createElement('i'); d.style.background = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; };
+    const R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), type = e => S(e).fontSize + ' ' + S(e).fontWeight;`;
+await onStage('kind=layer&picture=cover&secondary=on&count=on&row-end=status&opens=on', 900);
+const layerRows = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const l = document.getElementById('list'), rows = [...l.querySelectorAll('.hk-row')];
+    const one = rows.find(r => r.querySelector('.hk-row-text').children.length === 2), two = rows.find(r => r.querySelector('.hk-row-text').children.length === 3);
+    const pic = one.querySelector('.hk-picture'), [title, line, second] = two.querySelectorAll('.hk-row-text > span'), end = one.querySelector('.hk-row-end');
+    const h = l.querySelector('.hk-list-title > h2'), count = l.querySelector('.hk-list-count');
+    const at = pic.nextSibling; pic.remove(); const bare = Math.round(R(one).height); at.before(pic);
+    return { one: Math.round(R(one).height), bare, two: Math.round(R(two).height), lines: rows.filter(r => S(r).borderTopWidth !== '0px').length, radius: S(one).borderRadius, ground: rows.filter(r => S(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+        pic: [R(pic).width, R(pic).height, S(pic).borderRadius].join(), title: type(title) + (S(title).color === inkOf('--text')), grey: [line, second].every(g => type(g) === '12px 400' && S(g).color === inkOf('--text-faint')),
+        end: Math.round(R(one).right - R(end).right), heading: type(h) + (S(h).color === inkOf('--text')), count: type(count) + (S(count).color === inkOf('--text-faint')) + S(count).fontVariantNumeric }; })())`));
+ok(layerRows.one === 64 && layerRows.bare === 64 && layerRows.two === 76 && layerRows.lines === 0 && layerRows.radius === '8px' && layerRows.ground === 0 && layerRows.pic === '36,50,8px' && layerRows.title === '14px 600true'
+    && layerRows.grey && layerRows.end === 8 && layerRows.heading === '14px 600true' && layerRows.count === '13px 400truetabular-nums',
+    `list in a layer: rows 64 with one grey line, a cover or none, and 76 with two, rounded, no line, no ground at rest; the cover 36 × 50 at radius 8, the title 14 px 600, the grey lines 12 px faint, the row's end 8 in; the heading 14 px 600, the count 13 px faint, figures of one width (${JSON.stringify(layerRows)})`);
+const layerRowAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 200, y: r.top + 20 }))(document.querySelector('#list .hk-row').getBoundingClientRect()))`));
+await p.mouse('mouseMoved', layerRowAt.x, layerRowAt.y, 'none'); await eased();
+const layerShade = await p.js(`(() => { ${inkOf} return getComputedStyle(document.querySelector('#list .hk-row')).backgroundColor === groundOf('--hover'); })()`);
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
+ok(layerShade, `list in a layer: under the pointer a row takes the menu's shade (${layerShade})`);
+// Its groups: each heading line 30 high, the heading 12 px 600 faint, its one action at the end 24
+// high, 12 px 600 muted, under the pointer the strong hairline and full ink; a quiet button acting
+// here and See all going alike.
+await onStage('kind=layer&groups=on&picture=cover', 900);
+const groupHeads = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const heads = [...document.querySelectorAll('#list .hk-group-head')];
+    return heads.map(g => { const a = g.children[1]; return [Math.round(R(g).height), type(g.firstElementChild), S(g.firstElementChild).color === inkOf('--text-faint'),
+        a ? [Math.round(R(a).height), type(a), S(a).color === inkOf('--text-muted'), Math.round(R(g).right - R(a).right)].join() : ''].join(); }); })())`));
+ok(groupHeads.length === 3 && groupHeads.every(g => g.startsWith('30,12px 600,true,')) && groupHeads[0].endsWith(',24,12px 600,true,8') && groupHeads[2].endsWith(',24,12px 600,true,8') && groupHeads[1].endsWith(','),
+    `list in a layer: each group's heading line 30 high, the heading 12 px 600 faint, one action 24 high, 12 px 600 muted, 8 from the end, a quiet button and See all alike (${JSON.stringify(groupHeads)})`);
+const groupActs = [];
+for (const at of ['.hk-group-head > button', '.hk-group-head > a']) {
+    const c = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 }))(document.querySelector('#list ${at}').getBoundingClientRect()))`));
+    await p.mouse('mouseMoved', c.x, c.y, 'none'); await eased();
+    groupActs.push(await p.js(`(() => { ${inkOf} const a = document.querySelector('#list ${at}'); return S(a).backgroundColor === groundOf('--hairline-strong') && S(a).color === inkOf('--text'); })()`));
+}
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
+ok(groupActs.join() === 'true,true', `list in a layer: a group's action under the pointer on the strong hairline in full ink, the quiet button and See all alike (${groupActs})`);
+// Its foot: the layer's whole width under a hairline, a link 40 high, 13 px: See all in its quiet
+// look, 600, muted; another in the accent, its count before it muted; the setting under it at 13
+// px muted, a hairline of its own above.
+const layerFootOf = `(() => { ${inkOf} const l = document.getElementById('list'), f = l.querySelector('.hk-list-foot'), layer = R(l.parentElement), border = parseFloat(S(l.parentElement).borderLeftWidth), a = f.querySelector('a'), set = f.querySelector('.hk-setting-row');
+    return JSON.stringify({ whole: Math.round(R(f).left - layer.left) === border && Math.round(layer.right - R(f).right) === border && Math.round(layer.bottom - R(f).bottom) === border,
+        line: S(f).borderTopWidth + ' ' + (S(f).borderTopColor === inkOf('--hairline')), link: a && [Math.round(R(a).height), Math.round(R(a).width) === Math.round(R(f).width), type(a), S(a).color === inkOf(a.matches('.hk-see-all') ? '--text-muted' : '--accent'),
+            a.matches('.hk-see-all') || S(a.firstElementChild).color === inkOf('--text-muted')].join(),
+        set: set && [S(set).fontSize, S(set).color === inkOf('--text-muted'), a ? S(set).borderTopWidth : 'alone'].join() }); })()`;
+await onStage('kind=layer&foot=see-all&foot-setting=on', 900);
+const footSee = JSON.parse(await p.js(layerFootOf));
+await onStage('kind=layer&foot=count', 900);
+const footCount = JSON.parse(await p.js(layerFootOf));
+ok(footSee.whole && footSee.line === '1px true' && footSee.link === '40,true,13px 600,true,true' && footSee.set === '13px,true,1px' && footCount.whole && footCount.link === '40,true,13px 400,true,true' && footCount.set === null,
+    `list in a layer: its foot the layer's whole width under a hairline, a link 40 high: See all 13 px 600 muted, a count's link 13 px in the accent, its count muted; the setting 13 px muted under a hairline (${JSON.stringify({ footSee, footCount })})`);
+// Empty: one centred line in the faint grey.
+await onStage('kind=layer&items=none&count=on', 900);
+const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const l = document.getElementById('list'), e = l.querySelector('.hk-empty'), t = e.querySelector('p');
+    return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent }; })())`));
+ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0', `list in a layer: with nothing in it, one centred line in the faint grey (${JSON.stringify(layerEmpty)})`);
+
 await finish();

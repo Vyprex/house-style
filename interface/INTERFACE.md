@@ -283,7 +283,19 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   their line curving down at its ends, the hover a surface, both rounded; a list in a scrolling
   box of its own stands on a ground of its own, its rows square from edge to edge, the hover
   the faint ink; a turn of the wheel moves it by whole rows, gliding, so from a row's edge it
-  ends on one — only the distance is set, and the bar or a key may leave it between two rows. Tick
+  ends on one — only the distance is set, and the bar or a key may leave it between two rows. A
+  third kind, **a list in a layer** (a panel or a dialog over the screen: the bell's list, what
+  the search finds), has a menu's rows: rounded, no line between, the menu's shade under the
+  pointer; 64 high with one grey line under the title and 76 with two, the grey lines 12 px
+  faint, the cover 36 × 50 at radius 8; what stands at a row's end (its status, one action) 8
+  from it. Over its rows its heading line, the heading 14 px 600 with its count at the end 13 px
+  faint; its groups' heading lines 30 high, 12 px 600 faint, one action at the end 24 high, 12 px
+  600 muted (a quiet button acting here or *See all* going, one look). At its foot the layer's
+  whole width under a hairline: a link 40 high, 13 px (*See all* in its quiet look, any other in
+  the accent with its count muted before it), then the app's setting where it has one, a setting
+  row at 13 px. Empty, the empty list's one centred line in the faint grey. It has no head row,
+  no picking, no filters and no columns. Reason: the bell's list and the search's results were
+  one list built twice at two sets of figures (H5, item 20); one kind holds them at one. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
   row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are

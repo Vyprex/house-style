@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A check is measured where its rule is the only thing holding the figure.** The
+  list in a layer's rows are 64 by a rule of their own, and its check measured a row with a
+  cover, which the list's row rule already holds at 64: removing the layer's rule, the gate's
+  fault was missed. Hiding the cover (`display: none`) missed it again, since `:has()` still
+  finds a hidden element; only a row with no picture in it shows the layer's rule. So a check
+  of a figure set in two places is measured where the one under test is alone, and the thing
+  taken away to get there is removed from the page, not hidden.
+
 - **2026-11-20 — A rule that sends a whole kind of change to the longest run is measured
   first.** The gate's rule (2026-11-15) sent every harness change to a whole run, because one
   "can leave any fault uncaught". Item 4 then changed eight lines of the alignment audit, and 831

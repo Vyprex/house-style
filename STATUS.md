@@ -40,23 +40,25 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes closed** (owner, 11-09) unless one ships. **Options plan built** (8b0bd41; its
 two-line *Turned off* not audited by `align.mjs`).
 **Kit work from here:** a change runs the suites it touches and, before its commit, **the gate**
-(the owner's, 2026-11-15; `faults.mjs --changed` since 828f459): `--planted`, new or edited
-faults, kit faults in a changed rule or function, those planted in a changed test file, and for a
-harness change (`suite.mjs`, `waits.mjs`, `browser.mjs`, `checks/`) the clean passes over it and
-the faults whose check reaches back through a changed function (`harnessIn`, `trace.mjs`). A
-changed test file or fixture is left to the H<n> whole run; a harness line in no function starts
-one detached, as a tag does and Chrome or Node a major on.
+(the owner's, 2026-11-15): `faults.mjs --changed`, what it runs in that file's header. A changed
+test file or fixture is left to the H<n> whole run, started detached, as a tag, a harness line in
+no function and Chrome or Node a major on start one.
 **H3, H4:** tagged, whole runs right (021c31a); what Manhwara is told of them, § Next. Under 2.5
 GB free a fault run goes **1 at once**. **Batch H5** (`reviews/h5-2026-11-18/concept.md`): item
-by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5 committed, 1–3
+by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–6 committed, 1–3
 seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
-`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
-**Items 1–6 committed;** item 4's whole run died at 616 of 831 (`ENOSPC`, cause unknown), 0
-missed; the 96 faults it bears on ran, 96 caught, 0 missed. **Item 20**, sorted in the concept by
-KIT.md step 3 (b36de9b), built in its *Order of building*: step 1 done (the tiers, `tier:
-'pattern'`, catalogue check 8; 2 faults ran, 2 caught, 0 missed). **Next:** step 2, the list in a
-layer; with step 3 (the bell a pattern) a colour and a font planted under `.hk-bell-list`. Then 21, 7.
+`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all
+in its three places (item 6). **Item 20** in the concept's *Order of building*: steps 1 and 2
+(the list in a layer) committed, their counts in their commits. A whole fault run is due on this device (item
+4's died of a full disk; 96 GB free now). **Next:** that run, detached
+(`tools/faults-detached.mjs`), alongside step 3 (the bell a
+pattern over it: its rows give way to 64 and 36 × 50, its scroll's 400 a part's option, the
+swap's column look from `.hk-bell-row .hk-row-end-words` onto the swap; a colour and a font
+planted under `.hk-bell-list`); step 4 the search (`[aria-selected]` shade and ↵ then, with
+`.hk-found-*` gone, the old faults' texts that my rules repeat reordered away). Then 21, 7.
+**For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
+its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
