@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-20 — A distance between two boxes is read from their edges as drawn.** Item 5 of H5
+  was handed over at 209 of 210: the bell's list measured 7 below the bell, not 6. Nothing was
+  wrong. The top bar is 60 high with a hairline under it, so its 36 px bell stands at y 11.5;
+  Chrome paints it on the pixel that rounds to, and the list lands 6 under that. The check took
+  the bell's unrounded bottom, so it read 6.5 and rounded it to 7. A check of a gap now rounds
+  each edge first and then subtracts. A one-pixel miss beside a half-centred box is looked at
+  that way before anything is moved.
+
 - **2026-11-19 — Faults are checked by `--planted` as they are written, not first at the gate.**
   Item 3 of H5 was handed over with 16 new faults that had never been through `--planted`. The
   next session ran the suites (a minute) and then the gate, which stopped on 3 stale faults out of

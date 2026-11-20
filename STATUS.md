@@ -30,8 +30,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 36 `house-faults-*` and
-29 `house-chrome-*` (2026-11-18; 191 deleted 2026-11-14, on the owner's word), back as their cause
+`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 28 `house-faults-*` (one the
+whole run's) and 37 `house-chrome-*` (2026-11-20; 191 deleted 2026-11-14, on the owner's word), back as their cause
 is not fixed: `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
@@ -54,11 +54,9 @@ INTERFACE.md rule in its commit (KIT.md). **Items 1–3 committed and seen** (to
 word there: ↓ ↑ never wrap). chikari.moe's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`,
 on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next batch (§ Next).
 **For the owner to see:** `global-search`'s three new options (857eb80); item 4, the bell's count
-on its icon's corner (2a5d02d; the shell's stage, *The bell's count*; the badge's, *On an icon*).
-`align.mjs` changed with it (a mark on a sibling's corner pairs with nothing), so **a whole run is
-running** (newer device, 1 at once, `%TEMP%\claude\whole-run.log`; 11-20: 167 run, 165 caught,
-2 out of time asleep). **Item 5 on disk, uncommitted** (192k): configurator 209 of 210, *the
-list under the bell* `below` 7 not 6. **Next:** that; catalogue, layers, the gate, commit.
+(2a5d02d; the shell's and badge's stages); item 5, the bell's list (1096873; the bell's stage).
+Item 4 changed `align.mjs`, so **a whole run is running** (`%TEMP%\claude\whole-run.log`, 1 at
+once; 11-20: 304 of 831 run, 302 caught, 2 out of time asleep, to run again). **Next: item 6.**
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
