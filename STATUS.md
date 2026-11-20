@@ -45,18 +45,18 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 faults, kit faults in a changed rule or function, those planted in a changed test file. A changed
 test file or fixture is left to the H<n> whole run; a harness change (`suite.mjs`, `waits.mjs`,
 `browser.mjs`, `checks/`) starts one detached, as a tag does and Chrome or Node a major on.
-**Batches H3 and H4** (`reviews/h3-2026-11-13/`, `reviews/h4-2026-11-15/`): tagged, in *Changes*,
-their whole run right (021c31a). Under 2.5 GB free a fault run goes **1 at once**. Manhwara takes
-H3's kit from dd84d36 on, or is told (§ Next); with H4 that `stops` keep the stop's value,
-`hk-place` builds its buttons, `hk-stepper` stands on a raised card, `hk-keys` takes `keyOf`'s keys.
-**Batch H5** (`reviews/h5-2026-11-18/concept.md`): step 4 item by item as H4, each item's
-INTERFACE.md rule in its commit (KIT.md). **Items 1–3 committed and seen** (to 62c9200; the owner's
-word there: ↓ ↑ never wrap). chikari.moe's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`,
-on disk only, rule 4): into items 2, 3 and 19; D3–D6 and D10's motion the next batch (§ Next).
-**For the owner to see:** `global-search`'s three new options (857eb80); item 4, the bell's count
-(2a5d02d; the shell's and badge's stages); item 5, the bell's list (1096873; the bell's stage).
-Item 4 changed `align.mjs`, so **a whole run is running** (`%TEMP%\claude\whole-run.log`, 1 at
-once; 11-20: 304 of 831 run, 302 caught, 2 out of time asleep, to run again). **Next: item 6.**
+**H3, H4:** tagged, whole runs right (021c31a); what Manhwara is told of them, § Next. Under 2.5
+GB free a fault run goes **1 at once**. **Batch H5** (`reviews/h5-2026-11-18/concept.md`): item
+by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5 committed, 1–3
+seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
+items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
+`global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873).
+**A whole run is running** (item 4 changed `align.mjs`; `%TEMP%\claude\whole-run.log`; 11-20
+17:03: 308 of 831 run, 306 caught, 0 missed, 2 out of time asleep, to run again).
+**Item 6 half done on disk** (`git diff`): `.hk-see-all` built, used, checked in controls. **To
+do:** the configurator's check of the search's and bell's See all; faults.mjs 438, 440 onto
+`.hk-see-all`, new faults; INTERFACE.md rule 9's exception; suites, gate, commit. **The owner
+asked** (11-20) why the bell is a part of its own: answered, their word awaited on its pieces' names.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
