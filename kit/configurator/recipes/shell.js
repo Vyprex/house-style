@@ -7,7 +7,7 @@
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
 // shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out. The bell opens
-// its list (H5, item 5: part `bell`), its rows as many as make up the count, none its empty line;
+// its list (H5, items 5 and 20: the pattern `bell`, a list in a layer in a panel), its rows as many as make up the count, none its empty line;
 // a row's Mark read takes it away and the count with it.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
@@ -39,19 +39,19 @@ function newsOf(count) {
     return rows;
 }
 const chapters = ({ s, n }) => (n === 1 ? `Chapter ${s.total}` : `Chapters ${s.total - n + 1}–${s.total}`);
-const newsRow = r => `<div class="hk-bell-row" role="listitem" data-series="${r.s.id}" data-new="${r.n}"><a class="hk-row-main" href="#series/${r.s.id}"><img class="hk-picture" src="${coverOf(r.s.title)}" alt=""><span class="hk-row-text"><span>${esc(r.s.title)}</span><span>${chapters(r)}</span></span></a>`
+const newsRow = r => `<div class="hk-row" role="listitem" data-series="${r.s.id}" data-new="${r.n}"><a class="hk-row-main" href="#series/${r.s.id}"><img class="hk-picture" src="${coverOf(r.s.title)}" alt=""><span class="hk-row-text"><span>${esc(r.s.title)}</span><span>${chapters(r)}</span></span></a>`
     + `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(r.h)}</span><span class="hk-badge">+${r.n}</span></span><button class="hk-icon-button" aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div></div>`;
 const emptyNews = '<div class="hk-empty"><p>You\'re up to date on everything you follow closely.</p></div>';
-/** The list the bell opens: its heading line, its rows in their scroll (or the empty line), See all, the setting. */
+/** The list the bell opens, a list in a layer (the list's kind layer): its heading line, its rows in their scroll (or the empty line), its foot See all and the setting. */
 const bellList = o => {
     const rows = newsOf(o.count);
     return `
-        <hk-popover id="bell-list" class="hk-bell-list" label="New chapters">
-            <div class="hk-bell-head"><h2>New chapters</h2>${o.count === 'none' ? '' : `<span>${o.count}</span>`}</div>
-            ${rows.length ? `<div class="hk-scroll hk-bell-rows"><div class="hk-scroll-area" role="list" aria-label="New chapters">${rows.map(newsRow).join('')}</div><hk-scrollbar></hk-scrollbar></div>` : emptyNews}
-            <a class="hk-see-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
-            <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span><hk-switch label="Only series I'm caught up on" checked></hk-switch></div>
-        </hk-popover>`;
+        <hk-popover id="bell-list" class="hk-bell-list" label="New chapters"><div class="hk-list hk-in-layer">
+            <div class="hk-list-title"><h2>New chapters</h2>${o.count === 'none' ? '' : `<span class="hk-list-count">${o.count}</span>`}</div>
+            ${rows.length ? `<div class="hk-scroll"><div class="hk-scroll-area" role="list" aria-label="New chapters">${rows.map(newsRow).join('')}</div><hk-scrollbar></hk-scrollbar></div>` : emptyNews}
+            <div class="hk-list-foot"><a class="hk-see-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
+            <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span><hk-switch label="Only series I'm caught up on" checked></hk-switch></div></div>
+        </div></hk-popover>`;
 };
 
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
@@ -140,8 +140,8 @@ function setup(root, o, { said }) {
             said.textContent = opened.matches('.hk-see-all') ? 'See all: New chapters' : `Opened: ${titleOf(opened)}`;
             close(list);
         } else if (done) {
-            const row = done.closest('.hk-bell-row'), next = row.nextElementSibling ?? row.previousElementSibling;
-            const left = [...list.querySelectorAll('.hk-bell-row')].reduce((n, r) => n + Number(r.dataset.new), 0) - Number(row.dataset.new);
+            const row = done.closest('.hk-row'), next = row.nextElementSibling ?? row.previousElementSibling;
+            const left = [...list.querySelectorAll('.hk-row')].reduce((n, r) => n + Number(r.dataset.new), 0) - Number(row.dataset.new);
             said.textContent = `Marked read: ${titleOf(row)}`;
             row.remove();
             const counted = { ...o, count: left ? String(left) : 'none' };
@@ -150,10 +150,10 @@ function setup(root, o, { said }) {
                 bell.insertAdjacentHTML('beforeend', count(counted));
                 bell.setAttribute('aria-label', bellName(counted));
             }
-            const head = list.querySelector('.hk-bell-head');
-            head.querySelector('span')?.remove();
-            if (left) head.insertAdjacentHTML('beforeend', `<span>${left}</span>`);
-            else list.querySelector('.hk-bell-rows').outerHTML = emptyNews;
+            const head = list.querySelector('.hk-list-title');
+            head.querySelector('.hk-list-count')?.remove();
+            if (left) head.insertAdjacentHTML('beforeend', `<span class="hk-list-count">${left}</span>`);
+            else list.querySelector('.hk-in-layer > .hk-scroll').outerHTML = emptyNews;
             if (next) next.querySelector('.hk-row-main').focus(); else { list.tabIndex = -1; list.focus(); }
         }
     });

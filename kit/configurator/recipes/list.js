@@ -499,7 +499,8 @@ function setup(root, o, { demo, said }) {
 // panel or dialog that holds it (.app-layer, the stage's: an app's list stands in an hk-popover or a
 // dialog). Its heading line with the count, its rows or its groups (Today with a quiet button,
 // Earlier with See all), each row's grey lines (a second where chapters are new), what stands at
-// its end, the foot's link and setting; with no items, its empty line. What is pressed is written
+// its end (with the swap, when it updated over its new chapters, giving way to Mark read), the rows
+// in their own scroll, the foot's link and setting; with no items, its empty line. What is pressed is written
 // under the stage.
 /** The latest three of today and of yesterday, and two earlier: 8 rows, each group with some. */
 const lately = () => { const by = [...library()].sort((a, b) => a.hoursAgo - b.hoursAgo); return groupsOf.flatMap(([, , holds], k) => by.filter(holds).slice(0, k === 2 ? 2 : 3)); };
@@ -510,7 +511,8 @@ function layerRow(s, o) {
     const inner = `${picture}<span class="hk-row-text"><span>${esc(s.title)}</span>${lines}</span>`;
     const main = o.opens === 'on' ? `<a class="hk-row-main" href="#series-${s.id}">${inner}</a>` : `<span class="hk-row-main">${inner}</span>`;
     const end = { none: '', status: `<div class="hk-row-end"><hk-status menu="list-status" value="${s.status}"></hk-status></div>`,
-        action: `<div class="hk-row-end"><button class="hk-button small" data-read aria-label="Read chapter ${s.read + 1} of ${esc(s.title)}">Read</button></div>` }[o['row-end']];
+        action: `<div class="hk-row-end"><button class="hk-button small" data-read aria-label="Read chapter ${s.read + 1} of ${esc(s.title)}">Read</button></div>`,
+        swap: `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(s.hoursAgo)}</span>${s.fresh ? `<span class="hk-badge">+${s.fresh}</span>` : ''}</span><button class="hk-icon-button" data-mark-one aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div>` }[o['row-end']];
     return `<div class="hk-row" role="listitem" data-id="${s.id}">${main}${end}</div>`;
 }
 const layerGroupAction = { today: '<button class="hk-button quiet" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
@@ -525,10 +527,13 @@ function layerMarkup(o, print) {
     const link = { none: '', 'see-all': '<a class="hk-see-all" href="#library">See all<svg class="hk-icon" data-icon="next"></svg></a>',
         count: `<a href="#library"><span>${library().length} series</span> · Open the library</a>` }[o.foot];
     const setting = o['foot-setting'] === 'on' ? '<div class="hk-setting-row"><span class="hk-setting-label">Only series I\'m reading</span><hk-switch label="Only series I\'m reading" checked></hk-switch></div>' : '';
+    const shown = o.scroll === 'on' && series.length ? `<div class="hk-scroll"><div class="hk-scroll-area">
+    ${rows}
+    </div><hk-scrollbar></hk-scrollbar></div>` : rows;
     const foot = link || setting ? `\n    <div class="hk-list-foot">${link}${setting}</div>` : '';
     const list = `<div id="list" class="hk-list hk-in-layer">
     <div class="hk-list-title"><h2>Updated lately</h2>${o.count === 'on' ? `<span class="hk-list-count">${series.length}</span>` : ''}</div>
-    ${rows}${foot}
+    ${shown}${foot}
 </div>`;
     const statusMenu = o['row-end'] === 'status' ? `
 <hk-menu id="list-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}</hk-menu>` : '';
@@ -540,6 +545,7 @@ function layerSetup(root, { said }) {
         const t = e.target instanceof Element ? e.target : null, link = t?.closest('#list a[href]');
         if (t?.closest('[data-read]')) said.textContent = `Read: ${titleOf(t)}`;
         else if (t?.closest('[data-mark]')) said.textContent = 'Marked read: today';
+        else if (t?.closest('[data-mark-one]')) said.textContent = `Marked read: ${titleOf(t)}`;
         if (!link) return;
         e.preventDefault();
         said.textContent = link.matches('.hk-row-main') ? `Opened: ${titleOf(link)}` : `Went to: ${link.textContent.trim()}`;

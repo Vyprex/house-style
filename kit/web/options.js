@@ -408,11 +408,15 @@ export const parts = [
                 { id: 'faint', name: 'The last rows, faint', how: 'aria-busy="true" on what holds the rows' }],
                 needs: { kind: notLayer }, why: 'built so far for a list on the screen' },
             // --- In a layer
-            { id: 'row-end', name: 'At a row\'s end', says: 'What stands at the end of each row in a layer: its status, one action, or nothing.', group: 'In a layer', default: 'none', values: [
+            { id: 'row-end', name: 'At a row\'s end', says: 'What stands at the end of each row in a layer: its status, one action, what it says giving way to one action, or nothing.', group: 'In a layer', default: 'none', values: [
                 { id: 'none', name: 'Nothing', how: 'no .hk-row-end: the .hk-row-main alone' },
                 { id: 'status', name: 'Status picker', how: 'div.hk-row-end holding hk-status (menu, value), one hk-menu for them all as on the screen' },
-                { id: 'action', name: 'One action', how: 'div.hk-row-end holding one button.hk-button.small, its aria-label naming the thing' }],
+                { id: 'action', name: 'One action', how: 'div.hk-row-end holding one button.hk-button.small, its aria-label naming the thing' },
+                { id: 'swap', name: 'What it says, giving way to one action', how: 'div.hk-row-end-swap last in the row: a span.hk-row-end-words (its first words in a span, as when, then the .hk-badge) and the button.hk-icon-button it gives way to under the pointer or with a key\'s focus in the row, its aria-label its name and, where the act is not what the name would say, a data-tip saying so' }],
                 needs: { kind: ['layer'] }, why: 'on the screen each column has its own option' },
+            { id: 'scroll', name: 'Rows in their own scroll', says: 'The rows show 400 at most, then scroll on their own under the heading line, the foot staying in sight.', group: 'In a layer', onoff: true, default: 'off',
+                how: '.hk-scroll around the rows (or their groups): a .hk-scroll-area holding them, then hk-scrollbar; 400 at most, 12 kept for the bar while it is there; where the layer is a column (display: flex), a short window shortens them further',
+                needs: { kind: ['layer'] }, why: 'a list on the screen scrolls with the screen, or in a box of its own (Rows in a scrolling box)' },
             { id: 'foot', name: 'Link at the foot', says: 'A link under the rows, the layer\'s whole width: See all, or how many there are and a link to them all.', group: 'In a layer', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'see-all', name: 'See all', how: 'div.hk-list-foot last in the list, holding a.hk-see-all (its words, then svg.hk-icon data-icon="next")' },
@@ -515,16 +519,14 @@ export const parts = [
             { id: 'count', name: 'The bell\'s count', says: 'On the stage only, the app\'s own content: how many new chapters the bell counts.', group: 'On the stage only', default: '19', values: [
                 { id: 'none', name: 'None' }, { id: '3', name: '3' }, { id: '19', name: '19' }, { id: '128', name: '128' }] },
         ] },
-    { id: 'bell', name: 'The bell', group: 'rail', state: built, line: 'On the desktop',
+    { id: 'bell', name: 'The bell', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
         content: 'What the list is of (its heading, the bell\'s name); each row\'s picture, title and grey line, its time and its badge; the act its end gives way to, its icon and its tooltip; the foot\'s link and setting, where it has them; the empty line\'s words.',
-        fixed: ['One bell, with its count on its corner (the shell\'s), opening one list where each item has the button that deals with it', 'A panel 400 inside, under the bell with its end at the bell\'s in a top bar, beside the rail with its top at the bell\'s',
-            'Its heading line: the heading 14 px 600, its count at the end 13 px faint', 'Each row a menu\'s: rounded, no line between, 72 high, 400 at most then their own scroll; the cover 40 × 56, radius 8; the title 14 px 600 cut with … over a grey line 12 px; at the end the time 11 px faint over the badge',
-            'Under the pointer, or with a key\'s focus in the row, its end gives way to one small round icon button 8 from the end, in the row\'s Tab order',
-            'Its foot: See all the whole width, 40 high, a hairline above, in the muted grey (the quiet look See all has everywhere); under it a setting row at 13 px', 'Empty: one centred line in the faint grey',
+        fixed: ['One bell, with its count on its corner (the shell\'s), opening one list where each item has the button that deals with it', 'A panel 400 inside, 6 around, under the bell with its end at the bell\'s in a top bar, beside the rail with its top at the bell\'s',
+            'In it a list in a layer (the list\'s kind): its heading line with the count; its rows a menu\'s, 64 high with one grey line, the cover 36 × 50, in their own scroll (Rows in their own scroll); at each row\'s end the time over the badge, giving way to Mark read (At a row\'s end: What it says, giving way to one action); its foot See all and the app\'s setting; empty, its one faint line',
             'Esc, Back, a press outside close it, focus back on the bell'],
-        classes: ['hk-bell-list', 'hk-bell-head', 'hk-bell-rows', 'hk-bell-row', 'hk-row-end-swap', 'hk-row-end-words'],
-        use: ['The bell a button with data-menu="<id>" (the shell\'s .hk-icon-button at the top bar\'s end, or a .hk-place at the rail\'s foot), opening <hk-popover id="<id>" class="hk-bell-list" label="New chapters">, which holds: a <div class="hk-bell-head"> (an <h2>, then the count in a <span>, none while nothing is new); the rows in <div class="hk-scroll hk-bell-rows"><div class="hk-scroll-area" role="list" aria-label="…"> … </div><hk-scrollbar></hk-scrollbar></div>, or with none a .hk-empty holding its <p>; then <a class="hk-see-all" href> (See all and an <svg class="hk-icon" data-icon="next">) and a .hk-setting-row with its hk-switch, where the app has them.',
-            'Each row a <div class="hk-bell-row" role="listitem"> holding an <a class="hk-row-main" href> (the img.hk-picture alt="", a .hk-row-text with the title and its grey line) and a <div class="hk-row-end-swap">: a <span class="hk-row-end-words"> (the time in a <span>, then the .hk-badge) and the <button class="hk-icon-button"> it gives way to, its aria-label its name and, where the act is not what the name would say, a data-tip saying so (Mark read: the chapters stay unread).',
+        classes: ['hk-bell-list'],
+        use: ['A pattern: it places the shell\'s icon button, the badge on its corner, a panel and a list in a layer, and sets nothing of their look.',
+            'The bell a button with data-menu="<id>" (the shell\'s .hk-icon-button at the top bar\'s end, or a .hk-place at the rail\'s foot), opening <hk-popover id="<id>" class="hk-bell-list" label="New chapters">, which holds one <div class="hk-list hk-in-layer">, written as the list part says for its kind Rows in a layer with Rows in their own scroll, At a row\'s end What it says, giving way to one action (the time, then the .hk-badge; Mark read, its data-tip "Mark read: the chapters stay unread"), the foot See all and Setting at the foot: its .hk-list-title (an <h2>, then the .hk-list-count, none while nothing is new), its rows in their .hk-scroll or with none its .hk-empty, its .hk-list-foot.',
             'layers.js places it and closes it by the layers\' rule; the app closes it (close from layers.js) when a row or See all opens its screen. A row\'s act done, the app takes the row away, updates the count on the bell, its name and the heading line, and puts focus on the next row, or on the list once none is left.'],
         options: [
             { id: 'kind', name: 'The shell', says: 'On the stage only, the project\'s pick: the bell at a top bar\'s end, or at a rail\'s foot.', group: 'On the stage only', default: 'top', values: [
