@@ -52,11 +52,11 @@ by item as H4, each item's INTERFACE.md rule in its commit (KIT.md); items 1–5
 seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on disk only): into
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
-**Item 4's whole run** died at 616 of 831 (11-20 19:11, `ENOSPC`; 95.8 GB free by 20:03, cause
-unknown): 613 caught, 0 missed, 3 did not run (2 out of time, 1 Chrome not started). Traced, item 4
-bears on 96, 82 caught; the 14 left and the other 2 then ran detached (11-20, 1 at once, 817 s):
-16 ran, 16 caught, 0 missed, so of the 96, 96 caught. **Items 1–6 committed.** **Next:** H5
-items 20, 21 (KIT.md step 3 first), before item 7.
+**Items 1–6 committed;** item 4's whole run died at 616 of 831 (`ENOSPC`, cause unknown), 0
+missed; the 96 faults it bears on ran, 96 caught, 0 missed. KIT.md step 3 sorts first
+(b36de9b); item 20 is sorted by it in the concept (*Sorted*: the list's kind `layer`, the top bar
+and rail parts, the shell, bell and search patterns, what gives way). **Next:** build item 20 in
+that list's order, INTERFACE.md's two tiers and the pattern check first; then 21, then 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

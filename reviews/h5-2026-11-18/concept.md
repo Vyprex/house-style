@@ -358,6 +358,39 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     `topbar.js`), the shell a pattern. **`KIT.md` step 3** sorts each piece of an item first: a part
     as it is, a part's new option or kind, or a new part named for what it is; a measured figure
     unlike an existing part's for the same kind is named, then the part's for all or given way.
+    **Sorted by KIT.md step 3** (2026-11-20, before building; *g.w.* gives way):
+    - *Parts as they are:* the panel (`hk-popover`), the dialog, the icon button, the badge's
+      `.hk-on-icon`, the search field, the switch, *See all* (`.hk-see-all`), the empty list
+      (`.hk-empty`), the box's scroll and bar, the status picker, the small button, the row's
+      pieces (`.hk-row-main`, `.hk-row-text`, `.hk-picture`, `mark`), the key sign.
+    - *The list, a new kind* `layer` (`.hk-in-layer` on the list; options.js `kind`): rows a
+      menu's, 64 / 76, cover 36 × 50 radius 8 (the bell's 72 and 40 × 56 g.w.); the shade under
+      the pointer and on the chosen row (`aria-selected`), ↵ at its end. Its heading line, the
+      list title in a layer, 14 px 600 with `.hk-list-count` 13 px faint (`hk-bell-head` g.w.).
+      Its groups, the list's groups (`data-pick-group`) in a layer: the heading line 30, 12 px
+      600 faint, one action 24 (`hk-found-head` g.w.). Its foot (`.hk-list-foot`, new piece):
+      40 high, a hairline above, the whole width, holding a link in its own look (*See all*
+      quiet, *199 results · Open with filter* the accent) and under it a setting row. Its empty
+      line: the empty list's one centred line, faint in a layer (the search's left note, 40
+      high, g.w.). A row's end: `.hk-row-end` (new piece, `hk-found-end` g.w.), or
+      `.hk-row-end-swap` as built.
+    - *Options of other parts:* the setting row `.small` (13 px muted); the search field drawn as
+      a button opening a dialog (`.hk-search.hk-opens`, `hk-search-button` g.w.) and large
+      (`.hk-large`, 48); the dialog at the top (`.hk-dialog.hk-top`, 12 vh down, the wide
+      dialog's 560: Manhwara's 576 g.w.), its field its head.
+    - *Parts, from the shell:* the top bar (`.hk-topbar`, its pieces, `.hk-place-switch`,
+      `topbar.js`; options wide, gives, fold) and the rail (`.hk-rail`, `.hk-place`,
+      `.hk-middle`), each its own catalogue page.
+    - *Patterns* (a catalogue tier of their own, the screen patterns beside them): the shell
+      (`.hk-shell`: which bar, where the main column stands), the bell (the icon button, its
+      count, a panel 400 wide holding a list in a layer), the global search (the button in the
+      bar's field, a dialog at the top holding the large field over a list in a layer). Their
+      CSS sets only layout (display, grid, flex, gap, sizes, margin, padding, position, inset,
+      order, alignment, overflow, box-sizing): `catalogue.test.mjs` checks it, a colour and a
+      font planted under a pattern's class seen to fail.
+    - *Order of building:* INTERFACE.md's two tiers and the check (with its faults); the list in
+      a layer; the bell over it; the search over it; the shell split; the catalogue's tier. Each
+      a commit with its suites; the gate before each.
 21. **One key model for a field over a list in a layer** (the same word): the field keeps focus,
     ↓ ↑ choose a row (`aria-activedescendant`, never wrapping, ↑ from the first back to the field),
     Enter acts, typing refines, as the global search (item 3). The menu's search over its facets
