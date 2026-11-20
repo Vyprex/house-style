@@ -30,7 +30,7 @@
 //                                               faults a change from the last commit bears on (touchedBy, and through a
 //                                               changed harness function harnessIn, with the clean passes over it), and
 //                                               whether a whole run is due: harness lines in no function (harnessIn), or
-//                                               on this device (wholeRunDue)
+//                                               on this device a Chrome or Node major on since the last (wholeRunDue)
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
 //                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
@@ -1191,13 +1191,14 @@ function harnessIn(files, list, top, linesOf = () => null) {
 }
 
 /**
- * Whether a whole run is due on this device: none recorded yet, or Chrome or Node a major version on
- * since the last (wholeRun, written at its end). Said, not started: it runs detached.
+ * Whether a whole run is due on this device: Chrome or Node a major version on since the last
+ * (wholeRun, written at its end). Said, not started: it runs detached. With none recorded, that is
+ * only said: the next tag's whole run writes the record, and a change asks for none by itself.
  */
 const wholeRun = join(tmpdir(), 'house-whole-run.json');
 function wholeRunDue() {
     let last;
-    try { last = JSON.parse(readFileSync(wholeRun, 'utf8')); } catch { return 'no whole run on this device yet: start one, detached'; }
+    try { last = JSON.parse(readFileSync(wholeRun, 'utf8')); } catch { return 'no whole run recorded on this device yet: the next tag\'s writes the record'; }
     const major = v => String(v).replace(/^v/, '').split('.')[0];
     const now = { Chrome: chromeVersion(), Node: process.version };
     const moved = Object.keys(now).filter(k => major(last[k]) !== major(now[k])).map(k => `${k} ${last[k]} to ${now[k]}`);
