@@ -99,5 +99,40 @@ const names = new Map(parts.map(p => [p.name.toLowerCase(), p.id]));
 const astray = parts.filter(p => { const rest = p.line?.split(', ').slice(1).join(', ').toLowerCase(); return rest && names.has(rest) && names.get(rest) !== p.id; });
 ok(astray.length === 0, `lines: no part's INTERFACE.md line names another part (${astray.map(p => `${p.id} → ${p.line}`).join('; ') || 'none'})`);
 
+// 8. A pattern places parts and owns no look (INTERFACE.md, the screen patterns): every rule of
+//    kit.css whose selector names a pattern's class (its classes, or one in its options' how) sets
+//    layout alone — where its parts stand, how big, how far apart. A colour, a font, a border or
+//    a radius there is a part's, reached by the part's option.
+const rules = [];   // [selector, [property, ...]] for every rule, inside @-blocks too
+{
+    let prelude = '', open = [];   // open: for each { still open, whether it is a rule's
+    for (const ch of css) {
+        if (ch === '{') {
+            const head = prelude.trim(); prelude = '';
+            const isRule = !head.startsWith('@');
+            open.push(isRule ? head : null);
+        } else if (ch === '}') {
+            const head = open.pop();
+            if (head) rules.push([head, prelude.split(';').map(d => d.split(':')[0].trim().toLowerCase()).filter(Boolean)]);
+            prelude = '';
+        } else prelude += ch;
+    }
+}
+ok(rules.length > 300 && rules.some(([s, p]) => s === '.hk-shell' && p.includes('display')), `patterns: kit.css read as ${rules.length} rules (more than 300, .hk-shell's among them)`);
+const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing)$/;
+const patterns = parts.filter(p => p.tier === 'pattern');
+const dressed = [];
+for (const p of patterns) {
+    const own = new Set([...(p.classes ?? []), ...dotted.filter(([, w]) => w.startsWith(`${p.id}: `)).map(([c]) => c)]);
+    for (const [selector, props] of rules) {
+        const names = [...own].filter(c => new RegExp(`\\.${c}(?![\\w-])`).test(selector));
+        if (!names.length) continue;
+        const look = props.filter(d => !layout.test(d));
+        if (look.length) dressed.push(`${p.id}: ${selector} sets ${look.join(', ')}`);
+    }
+}
+ok(patterns.length >= 5, `patterns: five or more parts are patterns, ${patterns.length} (${patterns.map(p => p.id).join(', ')})`);
+ok(dressed.length === 0, `patterns: CSS under a pattern's classes sets layout alone${dressed.length ? ' — not: ' + dressed.join('; ') : ''}`);
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);

@@ -53,10 +53,10 @@ seen; chikari's D1–D12 answered (`reviews/chikari-2026-11-18/weighed.html`, on
 items 2, 3, 19; D3–D6 and D10's motion the next batch (§ Next). **For the owner to see:**
 `global-search`'s new options (857eb80), the bell's count (2a5d02d) and list (1096873), See all in its three places (item 6).
 **Items 1–6 committed;** item 4's whole run died at 616 of 831 (`ENOSPC`, cause unknown), 0
-missed; the 96 faults it bears on ran, 96 caught, 0 missed. KIT.md step 3 sorts first
-(b36de9b); item 20 is sorted by it in the concept (*Sorted*: the list's kind `layer`, the top bar
-and rail parts, the shell, bell and search patterns, what gives way). **Next:** build item 20 in
-that list's order, INTERFACE.md's two tiers and the pattern check first; then 21, then 7.
+missed; the 96 faults it bears on ran, 96 caught, 0 missed. **Item 20**, sorted in the concept by
+KIT.md step 3 (b36de9b), built in its *Order of building*: step 1 done (the tiers, `tier:
+'pattern'`, catalogue check 8; 2 faults ran, 2 caught, 0 missed). **Next:** step 2, the list in a
+layer; with step 3 (the bell a pattern) a colour and a font planted under `.hk-bell-list`. Then 21, 7.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

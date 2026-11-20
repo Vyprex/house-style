@@ -3,7 +3,9 @@
 // controls from it; the checks hold the kit to it (an option that changes nothing, or a class in
 // kit.css that no option names, fails).
 //
-// A part: `id` (its page, kit.html#<id>), `name`, `group`, `line` (where INTERFACE.md says it),
+// A part: `id` (its page, kit.html#<id>), `name`, `group`, `tier` ('pattern' for a pattern, which
+// places parts and owns no piece of its own, its CSS setting layout alone: INTERFACE.md, the screen
+// patterns; a part otherwise), `line` (where INTERFACE.md says it),
 // `state` — 'built'; 'agreed', built when a project's screen needs it; or 'waiting', left until a
 // project wants it, as no project shows it, `wants` naming that project where one is known — `options`,
 // `content` (what a project fills in freely: words, how many, which), `fixed` (what no project
@@ -529,11 +531,11 @@ export const parts = [
 
     // --- Screen patterns --------------------------------------------------------------------
     { id: 'tabs', name: 'Tabs', group: 'screens', ...agreed(), line: 'Moving around' },
-    { id: 'settings', name: 'Settings', group: 'screens', ...agreed(), line: 'The parts every app has, a setting' },
-    { id: 'detail', name: 'A detail screen', group: 'screens', ...agreed(), line: 'What each part may vary' },
-    { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed(), line: 'What each part may vary' },
-    { id: 'editor', name: 'The editor', group: 'screens', ...agreed(), line: 'What each part may vary' },
-    { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed(), line: 'What each part may vary' },
+    { id: 'settings', name: 'Settings', group: 'screens', tier: 'pattern', ...agreed(), line: 'The parts every app has, a setting' },
+    { id: 'detail', name: 'A detail screen', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
+    { id: 'steps', name: 'A page of steps', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
+    { id: 'editor', name: 'The editor', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
+    { id: 'figures', name: 'A page of figures', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
 ];
 
 /** How an app loads the kit, in this order (a project copies web/ by kit/copy-kit.sh, never edits it). */

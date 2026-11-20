@@ -12,12 +12,19 @@ twice in two ways:
 
 1. *The look* — colours and the themes, type, spacing, radii, motion.
 2. *The parts* — every control, the list row, the search field, the selection bar, tabs, the
-   message, the empty state.
+   message, the empty state. A part has a look or a behaviour of its own, and its options
+   (*What each part may vary*).
 3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
    (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
    itself.
 4. *The screen patterns* — the frames a screen fills: a list screen, a detail screen, an editor,
-   the settings screen, a page of steps, the shell.
+   the settings screen, a page of steps, the shell. A pattern places parts. It owns where they
+   stand (its layout: their order, their sizes, the gaps between them) and never a piece of its
+   own. A figure it needs is one of a part's options, or a new option of it. Checked: the kit's
+   CSS under a pattern's classes sets layout alone. Reason: a pattern that dresses its parts
+   builds a part a second time. The bell's list and the search's results were one list of series
+   in a layer, built twice at two sets of figures (`LESSONS.md`, 2026-11-20). Held by a part, a
+   figure is the same on every screen that shows it.
 5. *The checks* — alignment, stillness, Back and scroll, the topmost layer closing alone — run
    from house-style on every app's screens before the owner sees them.
 
