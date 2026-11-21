@@ -9,13 +9,15 @@
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
 // shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out. The bell opens
-// its list (H5, items 5 and 20: the pattern `bell`, a list in a layer in a panel), its rows as many as make up the count, none its empty line;
-// a row's Mark read takes it away and the count with it.
+// a panel under it or beside the rail, the app's list in it, here a stand-in (an app's own passes
+// its panel: bell.js). What the search popup finds is the app's too, here a stand-in (an app's own
+// says finds: false and writes its own: global-search.js): the series whose title holds the words,
+// rows chosen from the field (topbar.js), nothing typed or found leaving the list empty.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
-import { library, coverOf, esc, ago } from '../common.js';
-import { close } from '../../web/layers.js';
+import { library, coverOf, esc } from '../common.js';
+import { closeDialog } from '../../web/layers.js';
 
 const places = [['home', 'Home', 'home'], ['library', 'Library', 'library']];
 // Each icon: its id, its name (an icon button's label), its icon, and its word as a rail block.
@@ -25,36 +27,16 @@ const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
 const count = o => (o.count === 'none' ? '' : `<span class="hk-badge hk-on-icon">${o.count}</span>`);
 const bellName = o => (o.count === 'none' ? 'New chapters' : `New chapters, ${o.count}`);
 
-// The bell's list: the series with new chapters, the latest first, each with how many and when.
-const news = [[4, 3, 2], [11, 1, 5], [1, 2, 9], [16, 1, 26], [8, 4, 30], [20, 1, 49], [13, 2, 52], [6, 1, 70], [18, 1, 96], [2, 3, 120], [23, 1, 150], [9, 2, 200]];
-/** The rows that make up the count: as many as reach it, the last taking what is left (19: ten rows; 128: all, the last 108). */
-function newsOf(count) {
-    const rows = [];
-    let left = count === 'none' ? 0 : Number(count);
-    const series = library();
-    for (const [i, n, h] of news) {
-        if (left <= 0) break;
-        const last = rows.length === news.length - 1, take = last ? left : Math.min(n, left);
-        rows.push({ s: series[i], n: take, h });
-        left -= take;
-    }
-    return rows;
+/** The panel the bell opens, the app's list in it: here a stand-in of a list's size (an app's own, as Manhwara's, passes its panel). */
+const panel = (o, print) => o.panel ?? `
+        <hk-popover id="bell-list" label="New chapters">${print ? '<!-- the app\'s list -->' : '<p class="app-panel">What is new: the app\'s list</p>'}</hk-popover>`;
+
+/** What the search popup finds, the app's: here a stand-in, the series whose title holds the words, each a row chosen from the field. */
+const foundRow = s => `<div class="hk-row" role="option" aria-selected="false" data-series="${s.id}"><a class="hk-row-main" href="#series/${s.id}"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span><span>${s.total} chapters</span></span></a></div>`;
+function found(words) {
+    const hits = words ? library().filter(s => s.title.toLowerCase().includes(words.toLowerCase())) : [];
+    return hits.length ? `<div class="hk-scroll"><div class="hk-scroll-area"><div role="listbox" aria-label="Found">${hits.map(foundRow).join('')}</div></div><hk-scrollbar></hk-scrollbar></div>` : '';
 }
-const chapters = ({ s, n }) => (n === 1 ? `Chapter ${s.total}` : `Chapters ${s.total - n + 1}–${s.total}`);
-const newsRow = r => `<div class="hk-row" role="listitem" data-series="${r.s.id}" data-new="${r.n}"><a class="hk-row-main" href="#series/${r.s.id}"><img class="hk-picture" src="${coverOf(r.s.title)}" alt=""><span class="hk-row-text"><span>${esc(r.s.title)}</span><span>${chapters(r)}</span></span></a>`
-    + `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(r.h)}</span><span class="hk-badge">+${r.n}</span></span><button class="hk-icon-button" aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div></div>`;
-const emptyNews = '<div class="hk-empty"><p>You\'re up to date on everything you follow closely.</p></div>';
-/** The list the bell opens, a list in a layer (the list's kind layer): its heading line, its rows in their scroll (or the empty line), its foot See all and the setting. */
-const bellList = o => {
-    const rows = newsOf(o.count);
-    return `
-        <hk-popover id="bell-list" class="hk-bell-list" label="New chapters"><div class="hk-list hk-in-layer">
-            <div class="hk-list-title"><h2>New chapters</h2>${o.count === 'none' ? '' : `<span class="hk-list-count">${o.count}</span>`}</div>
-            ${rows.length ? `<div class="hk-scroll"><div class="hk-scroll-area" role="list" aria-label="New chapters">${rows.map(newsRow).join('')}</div><hk-scrollbar></hk-scrollbar></div>` : emptyNews}
-            <div class="hk-list-foot"><a class="hk-see-all" href="#new-chapters">See all<svg class="hk-icon" data-icon="next"></svg></a>
-            <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span><hk-switch label="Only series I'm caught up on" checked></hk-switch></div></div>
-        </div></hk-popover>`;
-};
 
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
@@ -79,8 +61,8 @@ ${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div
 /** Each bar's options at the kit's default, for a page that does not have them. */
 const kits = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off', count: '19' };
 
-/** The shell's markup; nothing differs for the markup shown to copy. */
-function draw(o) {
+/** The shell's markup; in the markup shown to copy the panel's stand-in is a comment. */
+function draw(o, how) {
     const wide = o.field === 'on' ? ' hk-wide' : '';
     if (o.kind === 'rail') {
         return `<div class="hk-shell">
@@ -95,7 +77,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
         </div>
     </nav>
     <div>
-        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>${popup(o)}${bellList(o)}
+        <header class="hk-topbar${wide}"><div class="hk-topbar-field">${field(o)}</div></header>${popup(o)}${panel(o, how?.print)}
         ${page()}
     </div>
 </div>`;
@@ -114,7 +96,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
         ? `<button class="hk-icon-button" data-menu="bell-list"${turn(id)} aria-label="${bellName(o)}">${icon(ic)}${count(o)}</button>`
         : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
-        </header>${popup(o)}${bellList(o)}
+        </header>${popup(o)}${panel(o, how?.print)}
         ${page()}
     </div>
 </div>`;
@@ -133,40 +115,23 @@ function act(root, o, { said }) {
             said.textContent = `${names[place.dataset.place]} shown`;
         }
     });
-    // The bell's list: a row or See all opens its screen and closes the list; Mark read takes the
-    // row away, the count with it, focus on the next row (or the list, the last gone).
-    const list = root.querySelector('.hk-bell-list');
-    const titleOf = el => library().find(s => s.id === el.closest('[data-series]')?.dataset.series)?.title;
-    list.addEventListener('click', e => {
-        const t = e.target instanceof Element ? e.target : null;
-        const opened = t?.closest('.hk-row-main, .hk-see-all'), done = t?.closest('.hk-row-end-swap > button');
-        if (opened) {
-            e.preventDefault();
-            said.textContent = opened.matches('.hk-see-all') ? 'See all: New chapters' : `Opened: ${titleOf(opened)}`;
-            close(list);
-        } else if (done) {
-            const row = done.closest('.hk-row'), next = row.nextElementSibling ?? row.previousElementSibling;
-            const left = [...list.querySelectorAll('.hk-row')].reduce((n, r) => n + Number(r.dataset.new), 0) - Number(row.dataset.new);
-            said.textContent = `Marked read: ${titleOf(row)}`;
-            row.remove();
-            const counted = { ...o, count: left ? String(left) : 'none' };
-            for (const bell of root.querySelectorAll('[data-menu="bell-list"]')) {
-                bell.querySelector('.hk-on-icon')?.remove();
-                bell.insertAdjacentHTML('beforeend', count(counted));
-                bell.setAttribute('aria-label', bellName(counted));
-            }
-            const head = list.querySelector('.hk-list-title');
-            head.querySelector('.hk-list-count')?.remove();
-            if (left) head.insertAdjacentHTML('beforeend', `<span class="hk-list-count">${left}</span>`);
-            else list.querySelector('.hk-in-layer > .hk-scroll').outerHTML = emptyNews;
-            if (next) next.querySelector('.hk-row-main').focus(); else { list.tabIndex = -1; list.focus(); }
-        }
-    });
-    list.addEventListener('change', e => { said.textContent = `Only series I'm caught up on: ${e.detail?.value ? 'on' : 'off'}`; });
     const search = root.querySelector('.hk-search-popup');
     search?.addEventListener('input', e => { said.textContent = e.target.value ? `Searching: ${e.target.value}` : 'The search emptied'; });
     search?.addEventListener('leave', e => { said.textContent = `The search said leave: ${e.detail.value}`; });
+    if (!search || o.finds === false) return;
+    // The stand-in for what it finds: redrawn as the words change; a row opened closes the popup.
+    const body = search.querySelector('.hk-in-layer'), words = search.querySelector('.hk-search > input');
+    words.addEventListener('input', () => { body.innerHTML = found(words.value.trim()); });
+    body.addEventListener('click', e => {
+        const open = e.target instanceof Element && e.target.closest('a.hk-row-main');
+        if (!open) return;
+        e.preventDefault();
+        said.textContent = `Opened: ${library().find(s => s.id === open.closest('[data-series]').dataset.series).title}`;
+        closeDialog(search);
+    });
 }
+
+export { count, bellName };
 
 export default {
     markup: (o, how) => draw({ ...kits, ...o }, how),

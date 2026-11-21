@@ -12,8 +12,8 @@ import shell from './shell.js';
 import { library, coverOf, esc, fillIcons, statuses, statusNames, swatches } from '../common.js';
 import { closeDialog } from '../../web/layers.js';
 
-/** The shell's options as Manhwara's: a top bar, its search in the field, the kit's order below its least. */
-const asManhwara = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off' };
+/** The shell's options as Manhwara's: a top bar, its search in the field, the kit's order below its least; what it finds its own. */
+const asManhwara = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off', finds: false };
 /** How many results the popup shows; the foot says how many there are. */
 const shown = 6;
 /** Manhwara's number of rows while empty, 5 in all, Recent first: the app's, not the kit's. */

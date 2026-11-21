@@ -778,6 +778,35 @@ await onStage('kind=layer&items=none&count=on', 900);
 const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const l = document.getElementById('list'), e = l.querySelector('.hk-empty'), t = e.querySelector('p');
     return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent }; })())`));
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0', `list in a layer: with nothing in it, one centred line in the faint grey (${JSON.stringify(layerEmpty)})`);
+// Its rows in their own scroll: 400 shown at most, then the kit's bar, 12 kept for it (rows 388 in
+// the layer's 400). A row's end giving way: at rest the time 11 px faint over the badge, 5 apart,
+// both 8 from the row's end, Mark read unseen; under the pointer the words gone and Mark read in
+// their place, 32, round, 8 from the end, saying what it does; by the keys alike, Tab on it shown.
+await onStage('kind=layer&picture=cover&secondary=on&row-end=swap&scroll=on&opens=on', 900);
+const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), area = l.querySelector('.hk-scroll-area'), row = [...l.querySelectorAll('.hk-row')].find(r => r.querySelector('.hk-badge'));
+    const words = row.querySelector('.hk-row-end-words'), [time, badge] = words.children, act = row.querySelector('.hk-row-end-swap > button');
+    return JSON.stringify({ area: Math.round(R(area).height), bar: !l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
+        end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).top - R(time).bottom), Math.round(R(row).right - R(badge).right), Math.round(R(row).right - R(time).right)].join(),
+        words: S(words).opacity, act: [S(act).opacity, Math.round(R(act).width), Math.round(R(act).height), S(act).borderRadius, Math.round(R(row).right - R(act).right), act.dataset.tip].join(),
+        focus: document.activeElement.getAttribute('aria-label') ?? document.activeElement.className }); })()`;
+await p.js(`[...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).scrollIntoView({ block: 'nearest' })`);
+await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
+const swapRest = JSON.parse(await p.js(swapOf));
+ok(swapRest.area === 400 && swapRest.bar && swapRest.rowW === 388,
+    `list in a layer, in their own scroll: 400 shown, then the kit's bar, 12 kept for it (${JSON.stringify(swapRest)})`);
+ok(swapRest.end === '11px,true,5,8,8' && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
+    `list in a layer, its end giving way: at rest the time 11 px faint over the badge, 5 apart, both 8 from the end; Mark read unseen (${JSON.stringify(swapRest)})`);
+const swapAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 100, y: r.top + r.height / 2 }))([...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).getBoundingClientRect()))`));
+await p.mouse('mouseMoved', swapAt.x, swapAt.y, 'none'); await eased();
+const swapOver = JSON.parse(await p.js(swapOf));
+ok(swapOver.words === '0' && swapOver.act === '1,32,32,999px,8,Mark read: the chapters stay unread',
+    `list in a layer, its end giving way: under the pointer the words gone, Mark read in their place, round, 32, 8 from the end, saying what it does (${JSON.stringify(swapOver)})`);
+await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
+await p.js(`[...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).querySelector('.hk-row-main').focus()`);
+await p.key('Tab'); await eased();
+const swapKeys = JSON.parse(await p.js(swapOf));
+ok(swapKeys.focus === 'Mark read' && swapKeys.words === '0' && swapKeys.act.startsWith('1,'),
+    `list in a layer, its end giving way: by the keys, Tab on Mark read shows it in the words' place (${JSON.stringify(swapKeys)})`);
 
 // 6. One row of covers (H5, item 8; Manhwara's shelves). One row: the grid's first line alone, as many
 // covers as its tracks, each at the grid's width; those past it not drawn and not reached by Tab;

@@ -44,6 +44,10 @@ A lesson is lifted only when all three hold:
   the catalogue suite has such strings: `checkAt` finds *zz nothing like it* there once. Fixed in
   2a's move (*the seven*). For the owner: whether `--planted` should count only a literal match of
   the check's first words where one exists (proposed), so a renamed check shows as not planted.
+  Again the same day, in 2b's re-home: *search popup empty list shown* was retargeted to
+  `shell stage, search, what it finds:`, a name no check has; configurator's `` `${id}: …` ``
+  matched it, `--planted` passed it, and only the gate's run said *not planted* (53 ran, 52
+  caught, 0 missed, 1 not planted). A second slip in a day weighs for the proposal.
 
 - **2026-11-21 — Two lessons already here slipped again in H5 item 12.** Its first gate stopped
   at once, 0 of 29 run: *progress option dead* planted text that `recipes/button.js` no longer
