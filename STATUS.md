@@ -10,10 +10,12 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **First, before anything of H5: patterns no longer all centralised** (the owner's word,
 11-21; `LESSONS.md` *Open*): parts, icons, rules and motion shared, each project laying out its
 own screens, a pattern central only where several projects share the kind, allowing what each
-needs. **Proposed, revised on the owner's objection** (11-21, nothing built; "two projects show
-the kind" was the old rule, and Prospera's bell is a button opening a screen, not Manhwara's
-list): (1) no pattern by default; one only where two projects' screens of a kind, drawn side by
-side, already stand the same way, and the owner says it pays off. (2) The kit's: the Android bar
+needs. **The goal, in the owner's words** (11-21): every project uses only the kit's parts, the
+kit's patterns where they fit, else patterns of its own saved in the project; where several
+projects have a similar pattern, or the owner thinks they should do it the same, it is
+centralised for those projects. A thing no other app does (Ventura's map, Sonora's reader) stays
+the project's own part, built from the kit's look and smaller parts (agreed).
+(1) No pattern by default (the bell: Prospera's opens a screen). (2) The kit's: the Android bar
 of tabs and Settings' list of rows (Sonora, Prospera, Ventura), the desktop top bar (Manhwara,
 Novara); desktop Settings only once Vocara's is compared. Manhwara's: the bell's list, the shelf,
 the detail screen, the global search, items 13, 14, 18 arranged, the filters joining, credits,
