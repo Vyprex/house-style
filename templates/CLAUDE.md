@@ -179,9 +179,10 @@ to start.
 14. **The house interface.** A project whose manifest has the line
     `**House interface:** up to H<n>` follows the house interface
     (`../../house-style/interface/`) at that change: its screens are made of the house
-    kit's parts and fill its screen patterns, the kit copied into the project word for
-    word and never edited there (until the kit exists, `INTERFACE.md` alone). The same
-    kind of thing is shown by the same part everywhere it appears, a picker included.
+    kit's parts and fill its screen patterns where one fits, the kit copied into the
+    project word for word and never edited there (until the kit exists, `INTERFACE.md`
+    alone). The same kind of thing is shown by the same part everywhere it appears, a
+    picker included.
     What the kit lacks or does not fit, and any interface decision the owner agrees that
     would hold in another app, is asked for in `STATUS.md § Next` as an entry starting
     `**For the house interface:**` — what, on which screen, why — and the screen uses the

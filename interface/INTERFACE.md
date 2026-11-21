@@ -4,8 +4,8 @@ How every project that takes part looks, behaves and feels. Its parts, icons, ru
 are the same in each app — not alike, the same: the look, which control is for what, how a list
 is searched, filtered and picked from, how a screen is left and returned to, how a menu or a
 sheet closes, a setting, a message. Its screens are its own: each project lays them out from
-those parts, the apps not one like another, and a screen's frame is shared only where several
-projects show the same kind or the owner wants them alike (4 below). A project takes part when
+those parts, the apps not one like another, and a screen's frame is the kit's only where the
+owner has decided it (4 below). A project takes part when
 its manifest has the line `**House interface:** up to H<n>` (rule 14); MacroManager and the game
 mods do not.
 
@@ -23,9 +23,10 @@ twice in two ways:
 3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
    (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
    itself.
-4. *The screen patterns* — the frames a screen fills where several projects show the same kind
-   of screen, or the owner wants them alike: the shell, Settings, an editor, a page of steps. The
-   kit holds one for those projects, allowing what each needs (Settings takes every kind of
+4. *The screen patterns* — the frames the owner has made the kit's: the shell, Settings, an
+   editor, a page of steps. The owner makes one only for a kind of screen several projects show,
+   or for screens the owner wants alike: several projects showing one kind is a condition for a
+   pattern, never a reason to make one (*How it changes* 2). The kit holds one for those projects, allowing what each needs (Settings takes every kind of
    setting row). There is none by default: a screen a project lays out its own way, where no kit
    pattern fits, fills a pattern of the project's own, built from the kit's parts and saved in
    the project (*How it changes* 2). A pattern's page lists the parts it places and the options
@@ -602,7 +603,8 @@ figures, Settings.
 - Before anything new is designed, the kit, the screens that already show the same kind of
   thing, and this file are searched for the part that does it.
 - A screen is made of kit parts and fills a kit screen pattern where one fits, else a pattern of
-  the project's own (*The house kit* 4). What the kit lacks or does not fit is asked for (*How
+  the project's own (*The house kit* 4), which stays the project's though another shows the same
+  kind, until the owner decides otherwise. What the kit lacks or does not fit is asked for (*How
   it changes*), and the screen uses the closest kit part meanwhile.
 - The project's interface rules start with the first agreed screen: an owner's remark that holds
   beyond one screen becomes a numbered rule there, or a change here (*How it changes*).
@@ -813,5 +815,6 @@ never edits this file, the kit or its copy of it.
 - **H5** — not tagged yet — The third batch (`reviews/h5-2026-11-18/concept.md`); its
   paragraph is written at its tag. Decided in it (the owner's word, 2026-11-21): the kit shares
   parts, icons, rules and motion, and each project lays out its own screens; a pattern is the
-  kit's only where several projects share it or the owner wants it alike, else the project's own;
+  kit's only where the owner decides it, for a kind several projects show or screens the owner
+  wants alike, never because they show one kind, else the project's own;
   a larger part picks a smaller one's options, never restyles it (*The house kit* 2 and 4).

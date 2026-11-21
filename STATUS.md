@@ -19,9 +19,9 @@ own at its carry, its parts and options). **Re-homed first**, parts checked only
 stage: backdrop and facts on their `fixture.html` cards; large cover and large status picker made
 options; *status on the cover, none yet* and the continue cards' width on the list's stage; 2b:
 the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
-bell and the search button opening a top dialog. **Owner:** step 1 agreed, but *"only where
-several share it"* reads as shared meaning centralised: make it a condition, never a trigger, the
-owner deciding (opening, *The house kit* 4, *Working* 2); rule 14 *where one fits*. **Next:** both, 2a.
+bell and the search button opening a top dialog. **Step 1 amended** (owner): several sharing a
+kind a condition for a pattern, never a trigger, the owner deciding; rule 14 *where one fits*,
+for all as projects carry it. **Next, exactly:** 2a.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
