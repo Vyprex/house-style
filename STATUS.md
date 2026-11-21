@@ -12,16 +12,17 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2 sorted** (nothing moved yet), each gated: **2a** shelf and detail screen, **2b** bell's
-list and global search. To `reviews/h5-2026-11-18/manhwara/`: their `kit.css` rules, `options.js`
-entries, recipes, layout checks and faults, `INTERFACE.md` paragraphs, a `README.md` (Manhwara's
-own at its carry, its parts and options). **Re-homed first**, parts checked only on a pattern's
-stage: backdrop and facts on their `fixture.html` cards; large cover and large status picker made
-options; *status on the cover, none yet* and the continue cards' width on the list's stage; 2b:
-the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
-bell and the search button opening a top dialog. **Step 1 amended** (owner): several sharing a
-kind a condition for a pattern, never a trigger, the owner deciding; rule 14 *where one fits*,
-for all as projects carry it. **Next, exactly:** 2a.
+**Step 2**, each gated: **2a** shelf and detail screen, **2b** bell's list and global search, to
+`reviews/h5-2026-11-18/manhwara/`: `kit.css` rules, `options.js` entries, recipes, checks, faults,
+`INTERFACE.md` paragraphs, a `README.md` (Manhwara's own at its carry). **Re-homed first**, parts
+checked only on a pattern's stage. 2a: configurator 12b split: backdrop and facts to
+`controls.test.mjs` on `#backdrop-card`, `#facts-card`; the large cover and status picker the
+**button's stage** (owner, 11-21), with *As wide as its column* options *Cover above* and *In the
+library*; `list-options` 6–8's shelf-stage checks onto the list's (corner: one series in three
+not in the library, as `shelf.js` `mine`; continue: a card past the line lengthened); faults
+117–138 retargeted or moved; `kit.css` § 6 out; the id lists. 2b: the list in a layer, the row end
+giving way, beside the rail, the key model; the shell keeps its bell and the top search dialog.
+**Next, exactly:** 2a's re-homing, its gate, then the move.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
