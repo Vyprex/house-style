@@ -7,20 +7,20 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**First, before anything of H5, agreed with the owner 11-21** (`LESSONS.md` *Open*): a project
-uses the kit's parts, its patterns where they fit, else its own saved in it; a pattern is the
-kit's where several projects share it or the owner wants it alike. Kit's: the Android tabs bar
-and Settings' rows, the desktop top bar; desktop Settings once Vocara's is compared. A larger
-part places a smaller one and picks its options, never restyles it (about a dozen of 24 rules
-do: the search 36 in a list head, a quiet button 32 in tools, the row end's icon button, badge
-and status on a cover, *See all* in a foot). Later, on the owner's look: the list split.
-**Build order agreed** (*"sure"*): (1) `INTERFACE.md` alone, **done**; (2) the shelf, detail
-screen, bell's list, global search out of the kit (CSS, catalogue, recipes, checks, faults, their
-`INTERFACE.md` paragraphs) into `reviews/h5-2026-11-18/manhwara/` for its H5 carry, parts kept;
-(3) the restyling rules the smaller parts' options, then the check; (4) a pattern's or larger
-part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's followers; 16 after
-Vocara's; 14, 18 Manhwara's). **Next, exactly:** step 2, gated; for the owner, step 1's wording
-and whether shared rule 14 (*"fill its screen patterns"*) gains *where one fits*, carried to all.
+**The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8). **Build
+order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns out of the kit;
+(3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
+pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
+followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
+**Step 2 sorted** (nothing moved yet), each gated: **2a** shelf and detail screen, **2b** bell's
+list and global search. To `reviews/h5-2026-11-18/manhwara/`: their `kit.css` rules, `options.js`
+entries, recipes, layout checks and faults, `INTERFACE.md` paragraphs, a `README.md` (Manhwara's
+own at its carry, its parts and options). **Re-homed first**, parts checked only on a pattern's
+stage: backdrop and facts on their `fixture.html` cards; large cover and large status picker made
+options; *status on the cover, none yet* and the continue cards' width on the list's stage; 2b:
+the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
+bell and the search button opening a top dialog. **Next, exactly:** 2a. For the owner: step 1's
+wording; whether shared rule 14 (*"fill its screen patterns"*) gains *where one fits*.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
