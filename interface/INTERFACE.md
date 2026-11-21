@@ -718,7 +718,9 @@ never edits this file, the kit or its copy of it.
 
 ## Declined
 
-None yet.
+- **A cover's place as a figure on it** (Manhwara's ranked shelves on Home, 34 px white at the
+  cover's foot left; H5, item 9): declined on the owner's word (2026-11-21), who finds it
+  unnecessary and takes it out of Manhwara; no other project numbers its covers.
 
 ## Changes
 

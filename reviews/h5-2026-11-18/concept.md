@@ -304,6 +304,9 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
      `--space-7`'s 48 is not taken). Layout alone, checked as every pattern's.
 9. **A ranked cover** (new, `.hk-cover-rank`): its place's figure on the cover at its foot left
    (left 8, bottom 6), 34 px 800 white with a dark shadow, the same on every theme, as the sign is.
+   **Declined** (the owner, 2026-11-21, before building: *"something I wanted to remove from
+   Manhwara anyway because I just think it's unecessary"*): only Manhwara's Home numbers covers,
+   and Manhwara drops it; INTERFACE.md *Declined*.
 10. **On a cover:** in the library, its status picker as a chip at the top left (H3's
     `hk-status-pill`, 20 high, 11 px 700, opening the statuses); not in it, *+ Bookmark* there,
     dark (the sign's black at 60 %), shown under the pointer and on the card's focus.
@@ -421,7 +424,7 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     as Downloads'. The head's switch a setting row at the line's end. Nothing new beyond item 5.
 
 **Recipes:** the two shells (the rail, the top bar), the search popup, the bell and its list, the
-shelf (and ranked covers), the detail screen, the Settings pattern with upright tabs, the theme
+shelf, the detail screen, the Settings pattern with upright tabs, the theme
 picker, moving around. **In the catalogue:** each built option *built*; INTERFACE.md's *Changes*
 gains H5's paragraph. **Checks:** each part's figures above in its suite, every new check seen to
 fail on a planted fault; moving around by its own (Back, Forward, a reload, a variant replaced).

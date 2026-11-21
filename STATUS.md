@@ -53,7 +53,9 @@ item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
 *A shelf*. For the owner to see, the shelf's page (*Patterns › Screens*); a shelf's heading stands
 1.5 lower with a switch than without (with one it is centred on the switch's middle, without one
 on See all's baseline; the alignment check found them 1.5 apart, centred one by one).
-**Next, exactly:** item 9, a ranked cover (`reviews/h5-2026-11-18/concept.md`), KIT.md step 3.
+**Item 9 declined** (the owner, 11-21: unnecessary; Manhwara drops its ranked covers' figures),
+in INTERFACE.md *Declined*.
+**Next, exactly:** item 10, on a cover (`reviews/h5-2026-11-18/concept.md`), KIT.md step 3.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
