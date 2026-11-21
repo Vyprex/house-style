@@ -14,11 +14,16 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2**, each gated, to `reviews/h5-2026-11-18/manhwara/` (rules, entries, recipes, checks,
 faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 7e8c588).
-**2b**: the kit keeps the search button, dialog, field, keys and a bell's panel's place;
-Manhwara takes what the search finds and the bell's list. **Re-home done** (b4c09c2; gate 53
-ran, 52 caught, 0 missed, 1 not planted, that one retargeted and run again: 1 ran, 1 caught,
-0 missed). **Next: the move** as 2a's: bell.js, global-search.js, entries, `.hk-bell-list`,
-the bell stage's checks and 7c, their faults, both paragraphs; `.hk-search-popup` stays.
+**2b re-homed** (b4c09c2). **2b's move in the working tree, not committed** (handed over at
+150k): the bell's list and what the search finds in `manhwara/` (recipes, entries,
+`.hk-bell-list`, checks, 16 faults, paragraphs, `README.md`); the shell's entry (with
+`.hk-search-popup`) and `INTERFACE.md` keep the search popup and the bell's panel; patterns
+five; the first-focus fault retargeted to a new shell-stage check (a stand-in panel, a link
+before a button). Suites passed: catalogue 110, configurator 219; all 926 would be planted. The
+gate (5 faults) was started at the handover, its numbers not read. **Next, exactly:** run the
+gate again (`faults.mjs --changed`, 1 at once under 2.5 GB, about 5 min), then commit "Patterns
+step 2b: the bell's list and the search's finds moved, Manhwara's own" with its numbers, push;
+then step 3, the restyling rules as the smaller parts' options, mapped first.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
