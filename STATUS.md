@@ -7,19 +7,20 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**First, before anything of H5, agreed with the owner 11-21** (`LESSONS.md` *Open*): every
-project uses only the kit's parts, the kit's patterns where they fit, else its own patterns saved
-in it; a pattern several projects share, or the owner wants alike, is centralised for those. A
-thing no other app does (Ventura's map) stays the project's own part. The kit's: the Android bar
-of tabs and Settings' rows, the desktop top bar; desktop Settings once Vocara's is compared.
-Manhwara's: the bell's list, the shelf, the detail screen, the global search, items 13, 14, 18
-arranged, the filters joining, credits, links in ink. **And** small and larger parts apart: a
-larger part places a smaller one and picks its options, never restyles it (of 24 `kit.css`
-rules reaching into another part, about a dozen change its look: the search 36 in a list head,
-a quiet button 32 in tools, the row end's icon button, the badge and status on a cover, *See
-all* in a foot), checked as patterns are; a pattern's or larger part's page lists its parts.
-Later, on the owner's look: the list split (row, cover card, card, selection bar), its behaviour
-kept. **Next:** propose the build order (`INTERFACE.md` first), then build.
+**First, before anything of H5, agreed with the owner 11-21** (`LESSONS.md` *Open*): a project
+uses the kit's parts, its patterns where they fit, else its own saved in it; a pattern is the
+kit's where several projects share it or the owner wants it alike. Kit's: the Android tabs bar
+and Settings' rows, the desktop top bar; desktop Settings once Vocara's is compared. A larger
+part places a smaller one and picks its options, never restyles it (about a dozen of 24 rules
+do: the search 36 in a list head, a quiet button 32 in tools, the row end's icon button, badge
+and status on a cover, *See all* in a foot). Later, on the owner's look: the list split.
+**Build order proposed** (waiting on the owner's word): (1) `INTERFACE.md` alone; (2) the
+shelf, detail screen, bell's list, global search out of the kit (CSS, catalogue, recipes,
+checks, faults) into `reviews/h5-2026-11-18/manhwara/` for its H5 carry, their parts kept; (3)
+the restyling rules made the smaller parts' options, then the check; (4) each pattern's or
+larger part's page lists its parts; (5) H5's left items (13's parts, 15, 17, 19, 21's followers;
+16 after Vocara's; 14, 18, filters joining, credits, links in ink Manhwara's); (6) H5 tagged.
+**Next:** the owner's word, then step 1.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
