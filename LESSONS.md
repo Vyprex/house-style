@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — The rule "under 2.5 GB free, a fault run goes 1 at once" slipped, as the entry
+  below foretells for a rule held only in words.** It lives in `STATUS.md` § Now. The gate for
+  item 20 step 6 was started with 1.2 GB free and no `--at-once`, so it ran 4 at once,
+  `faults.mjs`'s default (half the logical cores). It ended well (9 ran, 8 caught, 0 missed, 1
+  did not run, a suite throwing), but by luck. Proposed, for the owner: `faults.mjs` reads the
+  free memory itself and goes 1 at once under 2.5 GB, saying so on its first line, with a fault
+  planted in that reading. Then the rule leaves § Now.
+
 - **2026-11-20 — A rule the owner gives is written down where it is given, and a rule held only
   in words slips.** The owner took a fault run's count at its start as a standing rule; no file
   held it, so a session started the gate saying only "the gate is running" (19 faults, about 20

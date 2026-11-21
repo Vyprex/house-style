@@ -931,7 +931,7 @@ ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'AniList
 // heading under the bar; the side navigation shows the part's own link whole, its group's heading
 // with it. Full width is offered only while the stage is narrower than its room.
 const frame = `JSON.stringify((() => { const nav = document.getElementById('kc-nav'), n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
-    const a = nav.querySelector('a[aria-current]').getBoundingClientRect(), h = nav.querySelector('a[aria-current]').closest('ul').previousElementSibling.getBoundingClientRect();
+    const a = nav.querySelector('a[aria-current]').getBoundingClientRect(), h = nav.querySelector('a[aria-current]').closest('ul').previousElementSibling?.getBoundingClientRect() ?? { top: -1, bottom: -1 };
     return { y: Math.round(scrollY), head: Math.round(document.querySelector('.kc-head').getBoundingClientRect().top - document.querySelector('.kc-top').getBoundingClientRect().bottom),
         link: a.top >= n.top && a.bottom <= bottom, group: h.top >= n.top && h.bottom <= bottom, full: document.getElementById('kc-full').checkVisibility() }; })())`;
 for (const [width, hash] of [[1000, '#badge'], [1000, '#list'], [1400, '#scrollbar']]) {
@@ -973,6 +973,19 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
 ok(marked === '#answers #badge #bell #button #chips #dialog #field #global-search #list #notice #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+// The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
+// the patterns' links under theirs alone; group headings under a tier of more than one group.
+const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
+    const under = h => { const seen = { groups: [], links: [] }; for (let e = h?.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling)
+        if (e.tagName === 'H3') seen.groups.push(e.textContent); else seen.links.push(...[...e.querySelectorAll('a')].map(a => a.hash.slice(1)));
+        return seen; };
+    return { tiers: heads.map(h => h.textContent), ...Object.fromEntries(heads.map(h => [h.textContent, under(h)])),
+        bigger: heads.length > 1 && parseFloat(getComputedStyle(heads[1]).fontSize) > parseFloat(getComputedStyle(nav.querySelector('h3') ?? heads[1]).fontSize) }; })())`).then(JSON.parse);
+ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The look'].groups.length === 0 && tiered['The look'].links[0] === 'themes'
+    && tiered.Parts.groups.join(' | ') === 'Controls | Menus, panels and dialogs | The parts every app has | The bars and moving around'
+    && tiered.Patterns.groups.join(' | ') === 'The shell and its layers | Screens'
+    && tiered.Patterns.links.join(' ') === 'shell bell global-search settings detail steps editor figures' && tiered.bigger,
+    `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
     await opened(hash);

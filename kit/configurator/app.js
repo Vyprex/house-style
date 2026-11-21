@@ -14,7 +14,7 @@ import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
 import '../web/order.js';
-import { groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
+import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
 const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'bell', 'global-search'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
@@ -99,12 +99,17 @@ new ResizeObserver(underTop).observe(top);
 
 // --- The side navigation, in INTERFACE.md's order ---------------------------------------------
 
-// A part with options says so where the others are only built, so the few worth opening for their
-// options are found among the many.
-nav.innerHTML = groups.map(g => `<h2>${esc(g.name)}</h2><ul>${parts.filter(p => p.group === g.id).map(p => p.state !== 'built'
+// The catalogue's tiers, the look, the parts and the patterns, each its heading over its groups'
+// (a tier of one group its own heading alone). A part with options says so where the others are only
+// built, so the few worth opening for their options are found among the many.
+const navLink = p => p.state !== 'built'
     ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>${esc(laterOf(p).word)}</small></a></li>`
     : configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
-    : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>`).join('');
+    : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`;
+nav.innerHTML = tiers.map(t => {
+    const own = groups.filter(g => g.tier === t.id);
+    return `<h2>${esc(t.name)}</h2>` + own.map(g => `${own.length > 1 ? `<h3>${esc(g.name)}</h3>` : ''}<ul>${parts.filter(p => p.group === g.id).map(navLink).join('')}</ul>`).join('');
+}).join('');
 
 // --- A part's page ----------------------------------------------------------------------------
 
@@ -368,7 +373,8 @@ function showLink() {
     const a = nav.querySelector('a[aria-current]');
     if (!a) return;
     const n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
-    const link = a.getBoundingClientRect(), heading = a.closest('ul').previousElementSibling.getBoundingClientRect();
+    // Its group's heading, or its tier's where the group has none; with neither, the list's top.
+    const list = a.closest('ul'), link = a.getBoundingClientRect(), heading = (list.previousElementSibling ?? list).getBoundingClientRect();
     if (link.top >= n.top && link.bottom <= bottom) return;
     const gap = 8;
     nav.scrollTop += link.bottom - heading.top + 2 * gap <= bottom - n.top

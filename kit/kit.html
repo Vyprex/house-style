@@ -19,9 +19,12 @@
     .kc-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
     .kc-nav { position: sticky; top: var(--kc-top, 61px); max-height: calc(100vh - var(--kc-top, 61px)); overflow-y: auto;
         padding: var(--space-4) var(--space-3) var(--space-6); border-right: 1px solid var(--hairline); box-sizing: border-box; }
-    .kc-nav h2 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em;
+    .kc-nav h2 { font-size: var(--type-body); font-weight: var(--weight-strong); color: var(--text);
+        margin: var(--space-5) var(--space-3) var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
+    .kc-nav h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .kc-nav h3 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em;
         color: var(--text-faint); margin: var(--space-4) var(--space-3) var(--space-2); }
-    .kc-nav h2:first-child { margin-top: 0; }
+    .kc-nav h2 + h3 { margin-top: var(--space-3); }
     .kc-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
     .kc-nav a { display: flex; align-items: baseline; gap: var(--space-2); padding: 6px var(--space-3); border-radius: var(--radius-small);
         color: var(--text-muted); text-decoration: none; font-size: var(--type-secondary); }

@@ -3,9 +3,9 @@
 // controls from it; the checks hold the kit to it (an option that changes nothing, or a class in
 // kit.css that no option names, fails).
 //
-// A part: `id` (its page, kit.html#<id>), `name`, `group`, `tier` ('pattern' for a pattern, which
-// places parts and owns no piece of its own, its CSS setting layout alone: INTERFACE.md, the screen
-// patterns; a part otherwise), `line` (where INTERFACE.md says it),
+// A part: `id` (its page, kit.html#<id>), `name`, `group` (its tier the group's: a group of
+// patterns holds patterns alone, each placing parts and owning no piece of its own, its CSS setting
+// layout alone: INTERFACE.md, the screen patterns), `line` (where INTERFACE.md says it),
 // `state` — 'built'; 'agreed', built when a project's screen needs it; or 'waiting', left until a
 // project wants it, as no project shows it, `wants` naming that project where one is known — `options`,
 // `content` (what a project fills in freely: words, how many, which), `fixed` (what no project
@@ -37,13 +37,23 @@
 // choice of them in every order, each id its items' ids joined by "-" ("none" for none), so the
 // address names any of them; the configurator shows it as rows to drag and switch, not a list.
 
-export const groups = [
+/** The catalogue's tiers (INTERFACE.md, the house kit): the look, the parts (the behaviour's among
+ *  them) and the patterns, which place parts; the configurator's side lists each under its name, a
+ *  tier of one group with no group heading of its own. */
+export const tiers = [
     { id: 'look', name: 'The look' },
-    { id: 'controls', name: 'Controls' },
-    { id: 'layers', name: 'Menus, panels and dialogs' },
-    { id: 'parts', name: 'The parts every app has' },
-    { id: 'rail', name: 'The rail and moving around' },
-    { id: 'screens', name: 'Screen patterns' },
+    { id: 'part', name: 'Parts' },
+    { id: 'pattern', name: 'Patterns' },
+];
+/** The groups, each in one tier, a tier's groups together and the tiers in their order. */
+export const groups = [
+    { id: 'look', name: 'The look', tier: 'look' },
+    { id: 'controls', name: 'Controls', tier: 'part' },
+    { id: 'layers', name: 'Menus, panels and dialogs', tier: 'part' },
+    { id: 'parts', name: 'The parts every app has', tier: 'part' },
+    { id: 'rail', name: 'The bars and moving around', tier: 'part' },
+    { id: 'shell', name: 'The shell and its layers', tier: 'pattern' },
+    { id: 'screens', name: 'Screens', tier: 'pattern' },
 ];
 
 const built = 'built';
@@ -489,7 +499,7 @@ export const parts = [
         fixture: { section: 'layers', cards: ['A dialog with a title and ×, wide'] } },
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed(), line: 'What each part may vary' },
 
-    // --- The rail and moving around ---------------------------------------------------------
+    // --- The bars and moving around --------------------------------------------------------
     // The top bar and the rail are parts, each with its options; the shell, a pattern, places one
     // of them and the main column (H5, item 20).
     { id: 'topbar', name: 'The top bar', group: 'rail', state: built, line: 'On the desktop',
@@ -532,7 +542,11 @@ export const parts = [
             { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed() },
             stageCount,
         ] },
-    { id: 'shell', name: 'The shell', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
+    { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed(), line: 'Moving around' },
+    { id: 'tabs', name: 'Tabs', group: 'rail', ...agreed(), line: 'Moving around' },
+
+    // --- Patterns: the shell and its layers -------------------------------------------------
+    { id: 'shell', name: 'The shell', group: 'shell', state: built, line: 'On the desktop',
         content: 'Which of the two, named in the project\'s manifest; the main column\'s screens.',
         fixed: ['The project\'s pick, named in its manifest', 'Beside a rail the main column\'s top line is a top bar holding the field alone, where the app has one',
             'A wide sidebar and tabs across the top are not used for the main places'],
@@ -545,7 +559,7 @@ export const parts = [
                 { id: 'rail', name: 'A narrow rail', how: 'the rail first in the .hk-shell, the main column beside it' }] },
             stageCount,
         ] },
-    { id: 'bell', name: 'The bell', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
+    { id: 'bell', name: 'The bell', group: 'shell', state: built, line: 'On the desktop',
         content: 'What the list is of (its heading, the bell\'s name); each row\'s picture, title and grey line, its time and its badge; the act its end gives way to, its icon and its tooltip; the foot\'s link and setting, where it has them; the empty line\'s words.',
         fixed: ['One bell, with its count on its corner (the shell\'s), opening one list where each item has the button that deals with it', 'A panel 400 inside, 6 around, under the bell with its end at the bell\'s in a top bar, beside the rail with its top at the bell\'s',
             'In it a list in a layer (the list\'s kind): its heading line with the count; its rows a menu\'s, 64 high with one grey line, the cover 36 × 50, in their own scroll (Rows in their own scroll); at each row\'s end the time over the badge, giving way to Mark read (At a row\'s end: What it says, giving way to one action); its foot See all and the app\'s setting; empty, its one faint line',
@@ -560,7 +574,7 @@ export const parts = [
             { id: 'count', name: 'New chapters', says: 'On the stage only, the app\'s own content: how many new chapters there are, in as many rows as make them up.', group: 'On the stage only', default: '19', values: [
                 { id: 'none', name: 'None' }, { id: '3', name: '3, one row' }, { id: '19', name: '19, ten rows' }, { id: '128', name: '128' }] },
         ] },
-    { id: 'global-search', name: 'The global search', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
+    { id: 'global-search', name: 'The global search', group: 'shell', state: built, line: 'On the desktop',
         content: 'What is searched (the button\'s aria-label, the popup\'s field placeholder and label); the button\'s words (Search); its key sign\'s words (Ctrl K, ⌘K on a Mac); what the popup finds: its groups while empty (Recent, Trending) and their actions, and with 5 in all, Recent first, that number; each result\'s grey lines and what stands at its end, how many results it shows, the foot\'s words.',
         fixed: ['A popup over the dimmed screen, not a panel under a field: the same beside a rail and in a top bar', 'In the shell the pill search field drawn as a button (The search field: A button that opens a dialog), its key sign at its end',
             'A press, Ctrl K, or / where nothing takes the keys opens it from any screen with the shell; never over another layer', 'A dialog at the top, 560 wide (A dialog: Wider, At the top); its field large, 48 high (The search field: Large), its head 8 in, focused as it opens',
@@ -585,15 +599,13 @@ export const parts = [
             'topbar.js opens it on Ctrl K (⌘K) and / from any screen whose bar is shown; the reader, with no bar, has none. It closes by the layers\' rule (closeDialog when a result is opened); leave when the owner closes it, the typed words kept for the app to keep or empty.',
             'What it finds, written into the list as the list part says for its kind Rows in a layer with Rows in their own scroll: while empty its groups (each a section.hk-group, its .hk-group-head an <h3> and one action: a button.hk-button.quiet that acts here, or <a class="hk-see-all" href> that goes, over a <div role="listbox" aria-labelledby="<its h3>">); typed, one <div role="listbox" aria-label="Results">, then the .hk-list-foot with <a href><span>199 results</span> · Open with filter</a>; each result a <div class="hk-row" role="option" aria-selected="false"> holding an <a class="hk-row-main" href> (the img.hk-picture alt="", a .hk-row-text with the title, the typed words in <mark>, and one or two .hk-note.hk-faint lines) and, unless the row ends in nothing, a .hk-row-end. Too short or nothing found, the list\'s .hk-empty with its one line.',
             'topbar.js makes the field a combobox and keeps focus in it: ↓ ↑ choose a row, Enter clicks the chosen row\'s [data-hk-act] or .hk-row-main (the first row\'s with none chosen); the app opens it there and calls closeDialog. The app drops an answer that comes back after a newer one was asked.'] },
-    { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed(), line: 'Moving around' },
 
-    // --- Screen patterns --------------------------------------------------------------------
-    { id: 'tabs', name: 'Tabs', group: 'screens', ...agreed(), line: 'Moving around' },
-    { id: 'settings', name: 'Settings', group: 'screens', tier: 'pattern', ...agreed(), line: 'The parts every app has, a setting' },
-    { id: 'detail', name: 'A detail screen', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
-    { id: 'steps', name: 'A page of steps', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
-    { id: 'editor', name: 'The editor', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
-    { id: 'figures', name: 'A page of figures', group: 'screens', tier: 'pattern', ...agreed(), line: 'What each part may vary' },
+    // --- Patterns: screens ------------------------------------------------------------------
+    { id: 'settings', name: 'Settings', group: 'screens', ...agreed(), line: 'The parts every app has, a setting' },
+    { id: 'detail', name: 'A detail screen', group: 'screens', ...agreed(), line: 'What each part may vary' },
+    { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed(), line: 'What each part may vary' },
+    { id: 'editor', name: 'The editor', group: 'screens', ...agreed(), line: 'What each part may vary' },
+    { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed(), line: 'What each part may vary' },
 ];
 
 /** How an app loads the kit, in this order (a project copies web/ by kit/copy-kit.sh, never edits it). */
@@ -631,6 +643,8 @@ export const internal = {
 
 /** The part with that id, or undefined. */
 export const partOf = id => parts.find(p => p.id === id);
+/** A part's tier, its group's: 'look', 'part' or 'pattern'. */
+export const tierOf = part => groups.find(g => g.id === part.group)?.tier;
 
 /** An option's values, an on/off option's as two, an order's as every choice of its items in every order. */
 export const valuesOf = option => option.values ?? (option.order ? orderValues(option) : [{ id: 'off', name: 'Off' }, { id: 'on', name: 'On', how: option.how }]);

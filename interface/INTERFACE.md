@@ -24,7 +24,8 @@ twice in two ways:
    CSS under a pattern's classes sets layout alone. Reason: a pattern that dresses its parts
    builds a part a second time. The bell's list and the search's results were one list of series
    in a layer, built twice at two sets of figures (`LESSONS.md`, 2026-11-20). Held by a part, a
-   figure is the same on every screen that shows it.
+   figure is the same on every screen that shows it. The catalogue lists the look, the parts and
+   the patterns each under its own heading, a pattern in a group of patterns alone (checked).
 5. *The checks* — alignment, stillness, Back and scroll, the topmost layer closing alone — run
    from house-style on every app's screens before the owner sees them.
 

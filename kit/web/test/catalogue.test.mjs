@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parts, valuesOf, internal } from '../options.js';
+import { parts, groups, tiers, tierOf, valuesOf, internal } from '../options.js';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -120,7 +120,7 @@ const rules = [];   // [selector, [property, ...]] for every rule, inside @-bloc
 }
 ok(rules.length > 300 && rules.some(([s, p]) => s === '.hk-shell' && p.includes('display')), `patterns: kit.css read as ${rules.length} rules (more than 300, .hk-shell's among them)`);
 const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing)$/;
-const patterns = parts.filter(p => p.tier === 'pattern');
+const patterns = parts.filter(p => tierOf(p) === 'pattern');
 const dressed = [];
 for (const p of patterns) {
     const own = new Set([...(p.classes ?? []), ...dotted.filter(([, w]) => w.startsWith(`${p.id}: `)).map(([c]) => c)]);
@@ -131,8 +131,20 @@ for (const p of patterns) {
         if (look.length) dressed.push(`${p.id}: ${selector} sets ${look.join(', ')}`);
     }
 }
-ok(patterns.length >= 5, `patterns: five or more parts are patterns, ${patterns.length} (${patterns.map(p => p.id).join(', ')})`);
+const patternIds = patterns.map(p => p.id).join(', ');
+ok(patternIds === 'shell, bell, global-search, settings, detail, steps, editor, figures', `patterns: the eight INTERFACE.md names are the patterns, no part among them (${patternIds})`);
 ok(dressed.length === 0, `patterns: CSS under a pattern's classes sets layout alone${dressed.length ? ' — not: ' + dressed.join('; ') : ''}`);
+
+// 9. The catalogue's tiers (H5, item 20): every group in one of them, a tier's groups together and
+//    the tiers in their order, so the configurator's side reads the look, the parts, the patterns;
+//    every part in a group.
+const unTiered = groups.filter(g => !tiers.some(t => t.id === g.tier)).map(g => g.id);
+ok(unTiered.length === 0, `tiers: every group stands in a tier${unTiered.length ? ' — not: ' + unTiered.join(', ') : ''}`);
+const tierRun = groups.map(g => tiers.findIndex(t => t.id === g.tier));
+ok(tierRun.every((t, i) => i === 0 || t >= tierRun[i - 1]) && new Set(tierRun).size === tiers.length,
+    `tiers: each tier's groups together, the tiers in their order, none empty (${groups.map(g => `${g.id} ${g.tier}`).join(', ')})`);
+const unGrouped = parts.filter(p => !groups.some(g => g.id === p.group)).map(p => p.id);
+ok(unGrouped.length === 0, `tiers: every part stands in a group${unGrouped.length ? ' — not: ' + unGrouped.join(', ') : ''}`);
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);

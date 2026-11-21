@@ -45,12 +45,14 @@ run controls alone first (its clean pass failed once 4 at once, a timing). **H3,
 (021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
 item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
-owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): steps 1–5
-committed (4: 9fc01a3; gave way, for the owner to see: the popup 560, was 576; its rows 400 at
-most; too short / nothing found the list's centred empty line. 5, the shell split, 11-21: parts
-`topbar` and `rail`, `shell` a pattern; gate 68 ran, 67 caught, 0 missed, 1 did not run, guarded
-and run again: 1 ran, 1 caught, 0 missed).
-**Next:** step 6, the catalogue's tier; then 21, 7.
+owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): **done**,
+steps 1–6 committed (4: 9fc01a3; gave way, for the owner to see: the popup 560, was 576; its rows
+400 at most; too short / nothing found the list's centred empty line. 5: 5c51132, the shell split.
+6, 11-21: the catalogue's tiers, *The look*, *Parts*, *Patterns*, a part's tier its group's
+(`tierOf`); the configurator's side under them; for the owner to see: `kit.html`'s side).
+**Next:** item 21, one key model for a field over a list in a layer; then 7.
+**For the owner** (`LESSONS.md` *Open*, 11-21): the 1-at-once rule slipped; proposed,
+`faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
