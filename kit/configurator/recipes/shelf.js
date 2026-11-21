@@ -1,15 +1,21 @@
-// A shelf, from the options picked (web/options.js, part `shelf`; H5, item 8): two shelves of the
-// sample library as Manhwara's Home shows them, covers 120 at least: the first with the switch
+// A shelf, from the options picked (web/options.js, part `shelf`; H5, items 8 and 10): two shelves
+// of the sample library as Manhwara's Home shows them, covers 120 at least: the first with the switch
 // picked after its heading, the second with none, so the two tops are seen to stand alike. Each a
-// list of covers in one row, as many as fit; See all at each top's end. What is pressed or chosen is
-// written under the stage.
+// list of covers in one row, as many as fit; See all at each top's end. On each cover its status
+// picker as a chip at the top left (the list's Status on the cover): one series in three is not in
+// the library, its chip *+ Bookmark* under the pointer, its menu headed *Bookmark as*. What is
+// pressed or chosen is written under the stage.
 
-import { library, coverOf, esc } from '../common.js';
+import { library, coverOf, esc, statuses, statusNames, swatches } from '../common.js';
 
 const periods = [['week', 'Week'], ['month', 'Month'], ['all', 'All time']];
 
-/** One cover card: the picture and the title open the series, a faint line of its genres under it. */
-const cardOf = (s, print) => `<div class="hk-cover-card"><div class="hk-cover"><a class="hk-cover-picture" href="#series/${s.id}"><img src="${print ? `covers/${s.id}.jpg` : coverOf(s.title)}" alt=""></a></div>
+/** Whether a series is in the library on the shelves' page: two in three are. */
+const mine = s => Number(s.id.slice(1)) % 3 !== 0;
+
+/** One cover card: the picture and the title open the series, its status picker on the cover, a faint line of its genres under the title. */
+const cardOf = (s, print) => `<div class="hk-cover-card" data-id="${s.id}"><div class="hk-cover"><a class="hk-cover-picture" href="#series/${s.id}"><img src="${print ? `covers/${s.id}.jpg` : coverOf(s.title)}" alt=""></a>`
+    + `<hk-status class="hk-corner hk-start" menu="shelf-status" value="${mine(s) ? s.status : ''}" placeholder="Bookmark" heading="Bookmark as"></hk-status></div>
         <a class="hk-cover-title" href="#series/${s.id}">${esc(s.title)}</a><span class="hk-note hk-faint">${s.genres.slice(0, 2).join(' · ')}</span></div>`;
 
 /** What follows the heading, as picked. */
@@ -30,22 +36,45 @@ function shelf(id, heading, top, series, o, print) {
 </section>`;
 }
 
+/** The statuses' one menu for every picker on the page, Remove from library under them. */
+const statusMenu = `<hk-menu id="shelf-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}<hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>`;
+
 /** The part's markup; `print` for the markup shown to copy (the covers named, cut short). */
 function markup(o, { print = false } = {}) {
     const all = library(), few = o.items === 'few';
     const menu = o.switch === 'menu' ? `\n<hk-menu id="shelf-genre" label="Genre" facets="one">${['Action', 'Fantasy', 'Romance'].map(g => `<button data-value="${g.toLowerCase()}">${g}</button>`).join('')}</hk-menu>` : '';
     return shelf('popular', 'Popular', switchOf(o), few ? all.slice(0, 3) : all, o, print) + '\n'
-        + shelf('latest', 'Latest updates', '', few ? all.slice(3, 6) : [...all].reverse(), o, print) + menu;
+        + shelf('latest', 'Latest updates', '', few ? all.slice(3, 6) : [...all].reverse(), o, print) + menu + '\n' + statusMenu;
 }
 
 function setup(root, o, { said }) {
+    const titleOf = el => el.closest('.hk-cover-card').querySelector('.hk-cover-title').textContent;
+    const idOf = el => el.closest('.hk-cover-card').dataset.id;
+    /** A series' pickers on both shelves, so a change on one shows on the other. */
+    const pickersOf = el => root.querySelectorAll(`.hk-cover-card[data-id="${idOf(el)}"] hk-status`);
+    const kept = new Set(library().filter(mine).map(s => s.id));
     root.addEventListener('click', e => {
         const a = e.target.closest?.('a[href]');
         if (!a) return;
         e.preventDefault();
-        said.textContent = a.matches('.hk-see-all') ? `See all: ${a.closest('.hk-shelf').querySelector('h2').textContent}` : `Opened: ${a.closest('.hk-cover-card').querySelector('.hk-cover-title').textContent}`;
+        said.textContent = a.matches('.hk-see-all') ? `See all: ${a.closest('.hk-shelf').querySelector('h2').textContent}` : `Opened: ${titleOf(a)}`;
     });
-    root.addEventListener('change', e => { if (e.detail?.value !== undefined) said.textContent = `The switch said change: ${e.detail.value}`; });
+    root.addEventListener('change', e => {
+        if (e.target.localName === 'hk-status') {
+            const added = !kept.has(idOf(e.target));
+            kept.add(idOf(e.target));
+            for (const p of pickersOf(e.target)) p.value = e.detail.value;
+            said.textContent = `${added ? 'Bookmarked as' : 'Status:'} ${statusNames[e.detail.value]}: ${titleOf(e.target)}`;
+            return;
+        }
+        if (e.detail?.value !== undefined) said.textContent = `The switch said change: ${e.detail.value}`;
+    });
+    root.addEventListener('confirm', e => {
+        if (e.target.localName !== 'hk-status' || e.detail.value !== 'remove') return;
+        kept.delete(idOf(e.target));
+        for (const p of pickersOf(e.target)) p.value = '';
+        said.textContent = `Removed from the library: ${titleOf(e.target)}`;
+    });
 }
 
 export default { markup, setup };

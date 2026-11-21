@@ -147,9 +147,14 @@ function itemOf(s, o, kind, print) {
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end" style="grid-template-columns: ${ends.map(e => e[0]).join(' ')}">${ends.map(e => e[1]).join('')}</span></div>`;
-    // Under a cover's title, continue across the card, then the status with the rating on its line.
-    if (kind === 'covers') return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
-        ${opener(o, s, 'hk-cover-title', esc(s.title))}${o.continue === 'on' ? continueOf(s, '', false) : ''}${o.rating === 'on' ? `<span class="app-cover-line">${statusOf(o, s)}${ratingBox(s)}</span>` : statusOf(o, s)}</div>`;
+    // Under a cover's title, continue across the card, then the status with the rating on its line;
+    // or the status on the cover's top left, as a chip, the rating alone under.
+    if (kind === 'covers') {
+        const corner = pickers(o) && o['status-place'] === 'corner';
+        const status = corner ? '' : statusOf(o, s), chip = corner ? `<hk-status class="hk-corner hk-start" menu="list-status" value="${s.status}"></hk-status>` : '';
+        return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${chip}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
+        ${opener(o, s, 'hk-cover-title', esc(s.title))}${o.continue === 'on' ? continueOf(s, '', false) : ''}${o.rating === 'on' ? `<span class="app-cover-line">${corner ? '<span></span>' : status}${ratingBox(s)}</span>` : status}</div>`;
+    }
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)

@@ -816,4 +816,59 @@ ok(alike.every(s => s.top === 40 && s.under === 16 && s.endGap === 0 && Math.abs
     && fewShelves[0].cover === shelves.none[0].cover,
     `shelf: its top 40 high with a switch or none, See all at its end on its middle, the heading 18 px 600, the row 16 under it, shelves 40 apart, 3 covers at the width of many (${JSON.stringify({ shelves, fewShelves })})`);
 
+// 7. A status picker on a cover (H5, item 10). On the corner: a chip at the top left drawn as a
+// badge on a cover is, 22 high, 12 px 700, 8 in, its middle the badge's; solid in the status's hue,
+// the dark words on a colour, no dot; none under the title. With no status (the shelf's page): the
+// sign's black at 60 %, white words after a +, seen only under the pointer, on the card's focus or
+// while its menu is open; that menu headed Bookmark as, with no Remove and no hairline over it, its
+// keys never reaching what is hidden; a picker with a status opens it as written.
+const chipOf = sel => `JSON.stringify((() => { ${inkOf} const s = document.querySelector(${JSON.stringify(sel)}), b = s.firstElementChild, c = s.closest('.hk-cover').getBoundingClientRect(), r = b.getBoundingClientRect(), g = getComputedStyle(b);
+    const badge = s.closest('.hk-cover').querySelector('.hk-badge'), add = b.querySelector('.hk-status-add');
+    return { h: r.height, top: r.top - c.top, left: r.left - c.left, mid: (r.top + r.bottom) / 2 - c.top, badgeMid: badge && (badge.getBoundingClientRect().top + badge.getBoundingClientRect().bottom) / 2 - c.top,
+        type: g.fontSize + ' ' + g.fontWeight, ground: g.backgroundColor, words: g.color, onAccent: g.color === inkOf('--on-accent'), hue: getComputedStyle(s).getPropertyValue('--hk-swatch').trim(),
+        dot: b.querySelector('.hk-swatch').checkVisibility(), add: Boolean(add?.checkVisibility()), seen: getComputedStyle(s).opacity, name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'),
+        under: [...s.closest('.hk-cover-card').querySelectorAll('hk-status')].filter(x => !x.closest('.hk-cover')).length }; })())`;
+await onStage('kind=covers&status=on&status-place=corner&picks=off', 1100); await settled();
+const onCorner = JSON.parse(await p.js(chipOf('#stage .hk-cover-card:has(.hk-badge) .hk-cover > hk-status')));
+const hexOf = rgb => '#' + rgb.match(/\d+/g).slice(0, 3).map(n => Number(n).toString(16).padStart(2, '0')).join('');
+ok(onCorner.h === 22 && onCorner.top === 8 && onCorner.left === 8 && onCorner.mid === 19 && onCorner.badgeMid === 19 && onCorner.type === '12px 700'
+    && hexOf(onCorner.ground) === onCorner.hue && onCorner.onAccent && !onCorner.dot && !onCorner.add && onCorner.seen === '1' && onCorner.under === 0,
+    `status on the cover: a chip at the top left, 22 high, 8 in, its middle 19 down as the badge's, 12 px 700, solid in its hue, the words on a colour, no dot, none under the title (${JSON.stringify(onCorner)})`);
+await onStage('', 1100, 'shelf'); await eased();
+const bare ='#stage .hk-shelf .hk-cover-card[data-id="s3"]', kept = '#stage .hk-shelf .hk-cover-card[data-id="s1"]';
+const chipAtRest = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));
+await p.mouse('mouseMoved', 1, 1, 'none');
+const coverAt = await p.centre(`${bare} .hk-cover-picture`);
+await p.mouse('mouseMoved', coverAt.x, coverAt.y + 40, 'none'); await eased();
+const chipPointed = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));
+await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
+await p.js(`document.querySelector('${bare} .hk-cover-picture').focus({ focusVisible: true })`); await p.key('Tab'); await eased();
+const focused = JSON.parse(await p.js(`JSON.stringify({ on: document.activeElement.matches('${bare} .hk-status-pill'), seen: getComputedStyle(document.querySelector('${bare} hk-status')).opacity })`));
+ok(chipAtRest.seen === '0' && chipPointed.seen === '1' && focused.on && focused.seen === '1' && chipPointed.add && chipPointed.ground === 'rgba(0, 0, 0, 0.6)' && chipPointed.words === 'rgb(255, 255, 255)'
+    && chipPointed.name === 'Bookmark' && chipPointed.label === 'Bookmark' && chipPointed.h === 22 && chipPointed.mid === 19,
+    `status on the cover, none yet: + Bookmark on the sign's black at 60 %, white, unseen at rest, seen under the pointer and on the card's focus (${JSON.stringify({ atRest: chipAtRest.seen, chipPointed, focused })})`);
+// Its menu, opened by Enter on it: Bookmark as first, the statuses, nothing hidden reached by the keys.
+const menuOf = `JSON.stringify({ open: document.getElementById('shelf-status').matches(':popover-open'), shown: [...document.querySelectorAll('#shelf-status > *')].filter(e => e.checkVisibility()).map(e => e.localName === 'hr' ? '—' : e.textContent.trim()),
+    focus: document.activeElement.textContent.trim(), seen: getComputedStyle(document.querySelector('${bare} hk-status')).opacity })`;
+await p.key('Enter'); await eased();
+const bareMenu = JSON.parse(await p.js(menuOf));
+await p.key('ArrowUp'); await settled();
+const upFrom = JSON.parse(await p.js(menuOf)).focus;
+// From Dropped, the last shown: r wraps to Reading, past Remove hidden after it (from Reading itself, a hidden Remove found would fail to take focus, and look the same).
+await p.key('r'); await settled();
+const letter = JSON.parse(await p.js(menuOf)).focus;
+await p.key('Escape'); await settled();
+await p.click(`${kept} .hk-status-pill`); await settled();
+const keptMenu = JSON.parse(await p.js(menuOf));
+await p.key('Escape'); await settled();
+ok(bareMenu.open && bareMenu.shown.join('|') === 'Bookmark as|Reading|Plan to read|On hold|Completed|Dropped' && bareMenu.focus === 'Reading' && bareMenu.seen === '1'
+    && upFrom === 'Dropped' && letter === 'Reading' && keptMenu.shown.join('|') === 'Reading|Plan to read|On hold|Completed|Dropped|—|Remove from library',
+    `status on the cover, none yet: its menu Bookmark as over the statuses, no Remove and no hairline, ↑ and a letter never reaching them; with a status, as written (${JSON.stringify({ bareMenu, upFrom, letter, keptMenu })})`);
+// A status picked from it bookmarks: the chip takes the status, its hue, and stays seen.
+await p.click(`${bare} .hk-status-pill`); await settled();
+await p.click('#shelf-status [data-value="paused"]'); await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
+const chipPicked = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));
+ok(chipPicked.name === 'On hold' && chipPicked.seen === '1' && !chipPicked.add && hexOf(chipPicked.ground) === chipPicked.hue && chipPicked.label === 'Status: On hold',
+    `status on the cover: a status picked from + Bookmark, the chip in its hue, seen at rest (${JSON.stringify(chipPicked)})`);
+
 await finish();

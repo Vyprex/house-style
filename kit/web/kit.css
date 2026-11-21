@@ -690,6 +690,8 @@ hk-status.hk-fill { display: flex; width: 100%; }
 .hk-status-pill > .hk-swatch { flex: none; margin: 0; background: currentColor; }
 .hk-status-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
 .hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; opacity: 0.7; }
+/* Its + icon, there while there is no status (layers.js, which alone decides it), drawn on a cover only (below). */
+.hk-status-pill > .hk-status-add { display: none; }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
    its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at
@@ -1205,6 +1207,26 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover > .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
 .hk-corner { position: absolute; top: var(--space-2); right: var(--space-2); }
 .hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }
+.hk-corner.hk-start { right: auto; left: var(--space-2); }
+/* A status picker on a cover (.hk-corner.hk-start, H5 item 10; the list's Status on the cover): a
+   chip, drawn as a badge on a cover is: 22 high, 12 px 700, its words 7 in, the badge's shadow, its
+   middle 19 down as the tick box's and the badge's; solid in the status's hue with the dark words on
+   a colour, no dot, ⌄ at 70 %, lighter under the pointer. With no status, the sign's black at 60 %
+   and white words after a + icon, seen only under the pointer, on the card's focus or while its
+   menu is open. At most the cover's width less its 8 each side, a long name cut with "…". */
+.hk-cover > hk-status.hk-corner { z-index: 1; max-width: calc(100% - 2 * var(--space-2)); }
+.hk-cover > hk-status.hk-corner > .hk-status-pill {
+    gap: 3px; height: 22px; padding: 0 5px 0 7px; background: var(--hk-swatch, var(--text-muted)); color: var(--on-accent);
+    font-size: var(--type-small); font-weight: var(--weight-title); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.hk-cover > hk-status.hk-corner > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: color-mix(in srgb, var(--hk-swatch, var(--text-muted)) 88%, #fff); }
+.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-swatch { display: none; }
+.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-icon { width: 12px; height: 12px; }
+.hk-cover > hk-status.hk-corner:is([value=""], :not([value])) { opacity: 0; transition: opacity var(--motion); }
+.hk-cover-card:is(:hover, :has(:focus-visible)) hk-status.hk-corner, .hk-cover > hk-status.hk-corner:has(> [aria-expanded="true"]) { opacity: 1; }
+.hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill { background: rgb(0 0 0 / 0.6); color: #fff; }
+.hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: rgb(0 0 0 / 0.72); }
+.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-status-add { display: block; opacity: 1; }
 /* A sign on a picture (Manhwara's sync mark, a change waiting to sync; H3): 26 round, black at 60 %,
    a white icon 15, the same on every theme as the picture under it is; its words its aria-label,
    shown as a tooltip, as an icon button's. On a cover in .hk-corner.hk-bottom. */

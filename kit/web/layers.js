@@ -628,8 +628,8 @@ class HkMenu extends HkPopover {
         const picked = valuesOf(this), own = picked.find(ownValue);
         return this.items.flatMap(b => (sliderOf(b) ? (own ? [ownWords(b, own.slice(4))] : []) : picked.includes(b.dataset.value) ? [wordsOf(b)] : []));
     }
-    /** Where ↑↓ stop: the items, and after a facet of one's own, its slider. */
-    get stops() { return this.items.flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
+    /** Where ↑↓ stop: the items not hidden, and after a facet of one's own, its slider. */
+    get stops() { return this.items.filter(b => !b.hidden).flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
     /** The item a key starts from: the current value, or the first that acts. */
     get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
     /** A sort menu drawn again as it opens, its orders last whatever was written after it. */
@@ -672,9 +672,9 @@ class HkMenu extends HkPopover {
         else if (e.key === 'End') move(-1);
         else if (e.key === 'Tab') { e.preventDefault(); close(this, 'cancel'); }
         else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-            const k = e.key.toLowerCase(), i = items.indexOf(document.activeElement);
+            const k = e.key.toLowerCase(), i = items.indexOf(document.activeElement), shown = b => !b.hidden;
             const words = b => (sliderOf(b) ? ownWords(b, slid(sliderOf(b))) : b.textContent.trim()).toLowerCase();
-            const next = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(b => words(b).startsWith(k));
+            const next = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(b => shown(b) && words(b).startsWith(k));
             if (next) { e.preventDefault(); next.focus(); }
         }
     }
@@ -692,7 +692,10 @@ define('hk-menu', HkMenu);
  * status), the menu saying nothing; an action says `confirm` from the picker (detail.value, the
  * action's value), the picker keeping its status. 32 high; as wide as its cell with .hk-fill.
  * With no status yet (value="", as one's own answer has it, H4) it says its `placeholder` in grey
- * (*Pick a status*), its label the placeholder alone.
+ * (*Pick a status*), its label the placeholder alone. Opened so, the menu shows the picker's
+ * `heading` over the statuses (*Bookmark as*, the app's words) and none of the actions under them:
+ * there is nothing to act on yet (H5, item 10). On a cover (.hk-corner.hk-start) it is a chip,
+ * its + icon before the placeholder (kit.css).
  */
 /** Each status menu's picker it was last opened from. */
 const pickerOf = new WeakMap();
@@ -720,6 +723,10 @@ class HkStatus extends HTMLElement {
         const name = item ? wordsOf(item) : unset ? this.getAttribute('placeholder') : this.value;
         const words = this.button.querySelector('.hk-status-name');
         if (words.textContent !== name) words.textContent = name;
+        // A + before the placeholder while there is no status, drawn on a cover only (kit.css).
+        const add = this.button.querySelector('.hk-status-add');
+        if (unset && !add) words.insertAdjacentHTML('beforebegin', iconSvg('add').replace('class="hk-icon"', 'class="hk-icon hk-status-add"'));
+        else if (!unset && add) add.remove();
         // The status's colour as the app wrote it on the item, so a colour of the theme's follows the theme.
         const hue = item?.style.getPropertyValue('--hk-swatch').trim();
         if (hue) this.style.setProperty('--hk-swatch', hue); else this.style.removeProperty('--hk-swatch');
@@ -734,10 +741,30 @@ document.addEventListener('click', e => {
     const menu = opener && target(opener.dataset.menu);
     if (!(menu instanceof HkMenu)) return;
     const picker = opener.matches('hk-status > .hk-status-pill') ? opener.parentElement : null;
+    dress(menu, picker);
     if (!picker) return void pickerOf.delete(menu);
     pickerOf.set(menu, picker);
     if (menu.value !== picker.value) menu.value = picker.value;
 }, true);
+/**
+ * A status menu as the picker opening it needs it: from one with no status, its heading first
+ * (data-hk-head, the kit's) and the actions on the thing hidden, with a hairline that stands
+ * over nothing but them; from any other, as the app wrote it.
+ */
+function dress(menu, picker) {
+    const bare = Boolean(picker && !picker.value), words = bare ? picker.getAttribute('heading') : null;
+    let head = menu.querySelector(':scope > .hk-menu-head[data-hk-head]');
+    if (words) {
+        if (!head) { head = document.createElement('p'); head.className = 'hk-menu-head'; head.dataset.hkHead = ''; menu.prepend(head); }
+        if (head.textContent !== words) head.textContent = words;
+    } else head?.remove();
+    for (const item of menu.items) if (item.hasAttribute('value') && !item.hasAttribute('data-value')) item.hidden = bare;
+    for (const hr of menu.querySelectorAll(':scope > hr')) {
+        const under = [];
+        for (let e = hr.nextElementSibling; e && e.localName !== 'hr'; e = e.nextElementSibling) under.push(e);
+        hr.hidden = bare && under.length > 0 && under.every(e => e.hidden);
+    }
+}
 // A status picked: said by its picker, not the menu all pickers share.
 document.addEventListener('change', e => {
     const picker = e.target instanceof HkMenu && pickerOf.get(e.target);
