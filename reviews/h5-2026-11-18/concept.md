@@ -332,6 +332,28 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
       some covers in the library, some not.
 11. **Continue reading:** `hk-card` with `hk-card-art` and H3's continue button, as built; the
     cards 340 at least, 20 apart. Nothing new.
+    **Measured** (2026-11-21, before building): not as built. Manhwara's row is its `OneRow` (min
+    340), the shelf's: 3 at 1400, each 434.7 × 133.4. The kit's `.hk-card-list` is one card a
+    line (1288 wide at that stage), `.hk-one-row` is the cover grid's alone, and a `.hk-card` in a
+    grid loses its layout (block, 156 high: its rules are `.hk-card-list > .hk-card`). A built card
+    434.7 wide keeps the continue button in a column at its end (144), so the title has 156.7 and
+    takes two lines; Manhwara's stands under the grey line (150 × 30), the title 316.7 wide.
+    **Sorted by KIT.md step 3** (proposed, waiting for the owner's word; *g.w.* gives way):
+    - *Parts as they are:* the card `hk-card` with `hk-card-art` (Manhwara's `.banner-art` the same
+      rule, figure for figure); its title 16 px 650, two lines; the grey line `.hk-secondary`;
+      the continue button `hk-progress-button` (H3).
+    - *The list's option* **One row** for cards too (`.hk-card-list.hk-one-row`): the cards side by
+      side, as many as fit at `--hk-card-width` (Manhwara 340), 20 apart as the cover grid's across,
+      the rest not drawn; `columns.js` counts the tracks as for covers.
+    - *In one row a card's own controls stand under its text*, the title then the line's width
+      (recommended: a card a third of the line wide has no room for an end column). Weighed: an
+      option of its own (*Controls under the text*), declined, as no list of one card a line needs
+      it and it would be one more combination to check.
+    - *Figures named, giving way to the card's as built* (as the library's did in H3): 116 high at
+      least (133.4), padding 12 18 12 16 (14), the picture 64 × 90 (72 × 101), 18 after it (16),
+      the continue button 144 × 32 as small (150 × 30), 6 under the line (10).
+    - No project changes (the option off by default); the shelf's page shows a row of cards over
+      its shelves.
 
 ### The series page: the detail screen
 

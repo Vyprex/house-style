@@ -51,9 +51,9 @@ its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of ite
 chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
-*Status on the cover*. **Next, exactly:** item 11, *Continue reading*, "as built … Nothing new":
-measure whether the built `hk-card` with `hk-card-art` holds cards 340 at least, 20 apart, and
-tell the owner what differs, if anything, before any change.
+*Status on the cover*. **Item 11**, *Continue reading*, measured 11-21: not as built (no row of
+cards; a card's end column leaves a third-wide title 157 of 435), sorted in the concept, **waiting
+for the owner's word**: *One row* for cards, a card's controls under its text there. Then build it.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
