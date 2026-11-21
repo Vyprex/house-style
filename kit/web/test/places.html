@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving around</title>
+<link rel="icon" href="data:,">
+<script src="../theme-early.js" data-app="house-kit"></script>
+<link rel="stylesheet" href="../kit.css">
+<style>
+    /* The page of moving around (places.js) and its suite's: three screens of an app, moving by
+       links. Home arranges itself as an app's does as its covers come, a batch at a time, the shelf
+       above them last; the series page is whole at once; Settings has tabs, each a variant. Its
+       frame is not part of the kit. */
+    .kp { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
+    .kp nav { display: flex; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .kp-shelf { height: 300px; margin-bottom: var(--space-4); border-radius: var(--radius); background: var(--surface); }
+    .kp-row { height: 64px; display: flex; align-items: center; padding: 0 var(--space-4); border-bottom: 1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<main class="kp">
+    <p class="hk-note">Moving around (places.js): scroll, follow a link, then Back, Forward or reload: each step comes back where it was left.</p>
+    <div id="screen"></div>
+</main>
+<script type="module">
+    import * as places from '../places.js';
+    window.hkPlaces = places;
+    places.startPlaces('house-kit');
+
+    const screen = document.getElementById('screen');
+    const rows = (n, from = 1) => Array.from({ length: n }, (_, i) => `<div class="kp-row">Row ${from + i}</div>`).join('');
+    const nav = `<nav><a href="#home" data-step>Home</a><a href="#series" data-step>A series</a><a href="#settings/look" data-step>Settings</a></nav>`;
+    let drawing = 0;
+    /** Draws the screen the address names; data-ready on the root once it has arranged itself. */
+    function draw() {
+        const at = ++drawing, [name, tab] = (location.hash.slice(1) || 'home').split('/');
+        delete document.documentElement.dataset.ready;
+        const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (at === drawing) document.documentElement.dataset.ready = 'true'; }));
+        screen.dataset.screen = name;
+        if (name === 'home') {
+            // Its covers come a batch at a time, the shelf above them last, as an app's screen arranges itself.
+            screen.innerHTML = `${nav}<h1 class="hk-title">Home</h1><div id="shelf"></div><div id="covers"></div>`;
+            let batch = 0;
+            const next = () => {
+                if (at !== drawing) return;
+                if (batch < 8) { screen.querySelector('#covers').insertAdjacentHTML('beforeend', rows(10, batch * 10 + 1)); batch++; setTimeout(next, 60); return; }
+                screen.querySelector('#shelf').outerHTML = '<div class="kp-shelf" id="shelf"></div>';
+                ready();
+            };
+            setTimeout(next, 60);
+        } else if (name === 'series') {
+            screen.innerHTML = `${nav}<h1 class="hk-title">A series</h1>${rows(45)}`;
+            ready();
+        } else {
+            const tabs = ['look', 'reading', 'storage'].map(t => `<a href="#settings/${t}" data-variant${t === tab ? ' aria-current="page"' : ''}>${t}</a>`).join(' · ');
+            screen.innerHTML = `${nav}<h1 class="hk-title">Settings</h1><p>${tabs}</p>${rows(45)}`;
+            ready();
+        }
+    }
+    let letGo = () => {};
+    const arrive = y => { letGo(); draw(); letGo = places.settle(y); };
+    addEventListener('popstate', () => arrive(places.placeOfStep()));
+    // A link of the app's: a new screen a step of its own at the top, a variant the same step. A
+    // middle-click or a modifier opens it as the browser does.
+    document.addEventListener('click', e => {
+        const a = e.target instanceof Element && e.target.closest('a[data-step], a[data-variant]');
+        if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (a.hasAttribute('data-step')) { places.stepTo(a.getAttribute('href')); arrive(0); }
+        else { places.replaceWith(a.getAttribute('href')); draw(); }
+    });
+    arrive(places.placeOfStep());
+</script>
+</body>
+</html>

@@ -275,7 +275,7 @@ export const parts = [
         fixture: { section: 'layers', cards: ['A dialog, and a layer over it', 'A dialog with a title and ×, wide'] } },
     { id: 'scrollbar', name: 'The scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
         fixed: ['Never snaps a scroll'],
-        fixture: { section: 'scrolling' } },
+        fixture: { section: 'scrolling', cards: ['A box that scrolls', 'Nothing to scroll'] } },
 
     // --- The parts every app has ------------------------------------------------------------
     { id: 'list', name: 'A list of things', group: 'parts', state: built, line: 'The parts every app has, a list of things',
@@ -542,7 +542,15 @@ export const parts = [
             { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed() },
             stageCount,
         ] },
-    { id: 'back', name: 'Back, Forward and a reload', group: 'rail', ...agreed(), line: 'Moving around' },
+    { id: 'back', name: 'Back, Forward and a reload', group: 'rail', state: built, line: 'Moving around',
+        content: 'Which moves are a new screen and which a variant of the one shown (a Settings tab, a list\'s view).',
+        fixed: ['A new screen opens at its top; Back, Forward and a reload bring each step back where it was left, one place a step, not an address',
+            'The place held while the screen arranges itself (its covers coming), let go at the person\'s own scroll, click or key, or after a second',
+            'The browser\'s own memory of places off; a variant switched replaces the step and keeps its place'],
+        use: ['places.js, no look: startPlaces(app) before the first screen is drawn, naming the app as data-app does; stepTo(address) for a new screen, then settle(0); replaceWith(address) for a variant, nothing scrolled.',
+            'On loading, and on each popstate once the screen it names is drawn: settle(placeOfStep()), keeping what it returns to let go early when another screen comes first.',
+            'A screen scrolling within a box of its own (a reader): keepOwnPlace(place) as it moves, ownPlaceOfStep() as it arrives, undefined on a new step; the latest 50 steps kept.'],
+        fixture: { section: 'scrolling', cards: ['Back, Forward and a reload'] } },
     { id: 'tabs', name: 'Tabs', group: 'rail', ...agreed(), line: 'Moving around' },
 
     // --- Patterns: the shell and its layers -------------------------------------------------
@@ -615,6 +623,7 @@ export const loading = [
     'The modules before the app\'s first render, each defining its elements: controls.js, tooltip.js, layers.js, scrollbar.js, picks.js; icons.js for iconSvg and fillIcons.',
     'elements.d.ts for TypeScript: each element\'s properties, its attributes for a framework\'s JSX (HkAttributes), its events.',
     'topbar.js where the app has a top bar: it fits the bar to its width, what gives way below its least.',
+    'places.js for moving around: startPlaces(app) before the first screen is drawn; each step of history keeps its own place (Back, Forward and a reload).',
     'theme.js for the theme: themeStore(app) keeps the chosen preset and paint() writes its palette — every colour the kit uses, the app\'s own included. The app keeps no theme code of its own.',
 ];
 

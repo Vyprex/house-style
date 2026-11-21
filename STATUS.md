@@ -48,14 +48,12 @@ chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch 
 owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
 560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of
 item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
-**Item 7** (11-21) on disk, uncommitted: `kit/web/places.js` (from `places.ts`), its page
-`test/places.html` and suite `places`, 15 faults (894 would be planted), the catalogue's *Back,
-Forward and a reload* built (a card in the checks page's *scrolling*), INTERFACE.md *Moving
-around*. Suites passed: places 20, catalogue 109, configurator 230, controls 172, layers 191.
-**Next:** the gate: 17 faults (~17 min), but it calls a **whole run due** (894, ~4 h), as
-`places.html` counts as harness. The owner's word (11-21, *"fix the tool"*): first teach
-`faults.mjs` that a page only one suite loads is that suite's alone, its proof and
-`tests/tooling.sh` holding it; then the gate of 17; then commit item 7 with its numbers.
+**Item 7 committed** (11-21): `kit/web/places.js` (from `places.ts`), its page and suite
+`places`, INTERFACE.md *Moving around*; for the owner to see, the catalogue's *Back, Forward and
+a reload* (a card in the checks page's *scrolling*). With it the tool's fix (the owner's *"fix
+the tool"*): a page only one suite loads is that suite's own, not a harness (`harnessIn`,
+`ownPage`), so `places.html` no longer calls a whole run. **Next:** item 8, the shelf
+(`concept.md` *Home: the shelf*).
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.

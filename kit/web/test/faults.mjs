@@ -59,7 +59,7 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu', cho = 'kit/web/choosing.js';
+const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu', cho = 'kit/web/choosing.js', pla = 'kit/web/places.js';
 const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
 const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
 const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
@@ -507,6 +507,22 @@ const faults = [
     { name: 'found 5 in all keeps Trending whole', file: 'kit/configurator/recipes/global-search.js', text: 'trending.slice(0, inAll - lately.length)', with: 'trending', suite: 'configurator', check: 'global search, while empty' },
     { name: 'found a group with none keeps its heading', file: 'kit/configurator/recipes/global-search.js', text: '(hot.length ? group(', with: '(true ? group(', suite: 'configurator', check: 'global search, while empty' },
     { name: 'found Recent on the stage dead', file: 'kit/configurator/recipes/global-search.js', text: "searched.slice(0, o.recent === 'none' ? 0 : Number(o.recent))", with: 'searched.slice(0, 2)', suite: 'configurator', check: 'global-search: recent=none' },
+    // Moving around (places.js, on places.html; H5, item 7).
+    { name: 'places left to the browser', file: pla, text: "history.scrollRestoration = 'manual';", with: '', suite: 'places', check: "places: the browser's own memory of places off" },
+    { name: 'a place per address', file: pla, text: 'const known = keyOf(history.state);', with: "const known = location.hash || keyOf(history.state);", suite: 'places', check: 'places: the same address twice' },
+    { name: 'the first load given no key', file: pla, text: "history.replaceState({ ...(history.state ?? {}), place: key }, '');", with: '', suite: 'places', check: 'places: Back to Home, left at 1600' },
+    { name: "a new screen the step's key", file: pla, text: "history.pushState({ place: newKey() }, '', address);", with: "history.pushState(history.state, '', address);", suite: 'places', check: 'places: Back to Home, left at 1600' },
+    { name: 'a place not held as the screen arranges itself', file: pla, text: 'grown.observe(root);', with: '', suite: 'places', check: 'places: Back to Home, left at 1600' },
+    { name: 'a place held through the wheel', file: pla, text: 'for (const i of inputs) addEventListener(i, stop, true);', with: '', suite: 'places', check: 'places: the wheel turned' },
+    { name: 'a place held past its time', file: pla, text: 'const timer = setTimeout(() => stop(), settleFor);', with: 'const timer = 0;', suite: 'places', check: 'places: a second on' },
+    { name: 'anchoring left on while held', file: pla, text: "root.style.overflowAnchor = 'none';", with: '', suite: 'places', check: "places: the browser's scroll anchoring off" },
+    { name: 'places forgotten at a reload', file: pla, text: 'sessionStorage.setItem(storeKey, JSON.stringify([...places]));', with: '', suite: 'places', check: 'places: a reload, the series at 500' },
+    { name: 'a variant a step', file: pla, text: "history.replaceState({ ...(history.state ?? {}), place: current() }, '', address);", with: "history.pushState({ place: current() }, '', address);", suite: 'places', check: 'places: a variant switched' },
+    { name: 'a variant loses its place', file: pla, text: "history.replaceState({ ...(history.state ?? {}), place: current() }, '', address);", with: "history.replaceState(null, '', address);", suite: 'places', check: 'places: Forward to the variant' },
+    { name: 'own place not kept', file: pla, text: 'ownPlaces.set(key, place);', with: '', suite: 'places', check: "places: Back, the step's own place kept" },
+    { name: 'own places forgotten at a reload', file: pla, text: 'sessionStorage.setItem(ownStoreKey, JSON.stringify([...ownPlaces]));', with: '', suite: 'places', check: "places: a reload, the step's own place kept" },
+    { name: 'own places all kept', file: pla, text: 'while (ownPlaces.size > ownKept)', with: 'while (false)', suite: 'places', check: "places: a screen's own places, the latest 50" },
+    { name: "own places not under the app's name", file: pla, text: 'ownStoreKey = `${app}.ownPlaces`;', with: '', suite: 'places', check: "places: a screen's own places, the latest 50" },
     // The search field's and the dialog's new options (H5, item 20), each seen on its stage.
     { name: 'search large dead', file: 'kit/configurator/recipes/search.js', text: "${o.large === 'on' ? ' hk-large' : ''}", with: '', suite: 'configurator', check: 'search: large=on' },
     { name: 'dialog top dead', file: 'kit/configurator/recipes/dialog.js', text: "${o.top === 'on' ? ' hk-top' : ''}", with: '', suite: 'configurator', check: 'dialog: top=on' },
@@ -1176,8 +1192,9 @@ const rightBy = new Set(['kit/web/test/fixture.html', 'kit/web/test/order.mjs'])
 
 /**
  * What a change to a suite's harness bears on: `files`, those of `files` that are one (part of a
- * suite, madeOf, and neither a suite's test file nor what says what is right, rightBy: how a suite
- * runs, waits or reads); `suites`, those made of them, whose clean passes run again; `faults`, those
+ * suite, madeOf, and neither a suite's test file, nor what says what is right, rightBy, nor a page
+ * only one suite loads, which is that suite's own as its test file is: how a suite runs, waits or
+ * reads); `suites`, those made of them, whose clean passes run again; `faults`, those
  * whose check reaches back, since its page was last loaded, through a function a changed line
  * (`linesOf`, null for every line) is in or one resting on it (trace.mjs), and those whose check
  * is not in their test file (the shared finish's, which reads the whole run); and `none`, the
@@ -1188,7 +1205,8 @@ const rightBy = new Set(['kit/web/test/fixture.html', 'kit/web/test/order.mjs'])
  */
 function harnessIn(files, list, top, linesOf = () => null) {
     const suites = [...new Set(list.map(f => f.suite))], made = new Map(suites.map(s => [s, madeOf(s, top)]));
-    const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f));
+    const ownPage = f => f.endsWith('.html') && [...made.values()].filter(m => m.has(f)).length === 1;
+    const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f) && !ownPage(f));
     const over = suites.filter(s => harness.some(f => made.get(s).has(f)));
     const reads = new Map(), readOf = (f, test = false) => { if (!reads.has(f)) reads.set(f, read(readFileSync(join(top, f), 'utf8'), test)); return reads.get(f); };
     const names = new Set(), none = [];
@@ -1334,8 +1352,9 @@ const toolProof = [
         const cases = [
             ['a kit file', [cols], [], false],
             ["a suite's own file", [inTests(ro)], [ro], false],
-            ['what the suites over the stages share', [shared], ['configurator', lo, pm, ro], true],
+            ['what the suites over the stages share', [shared], ['configurator', lo, pm, 'places', ro], true],
             ["the checks' page", ['kit/web/test/fixture.html'], ['controls', 'layers', 'list'], false],
+            ["a suite's own page", ['kit/web/test/places.html'], ['places'], false],
             ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
             ['the browser', ['checks/browser.mjs'], all.filter(s => s !== 'catalogue' && s !== 'theme'), true],
             ['a file of neither', ['README.md', 'kit/web/test/faults.mjs'], [], false],
@@ -1349,6 +1368,13 @@ const toolProof = [
             const harness = harnessIn(files, faults, copy.scratch);
             if (!!harness.files.length !== isHarness) return `${what}: ${harness.files.length ? 'taken as a harness' : 'not taken as a harness'}`;
         }
+        // A page two suites load is a harness: theirs both, not either's own.
+        const page = 'kit/web/test/both.html', loading = [inTests('places'), inTests(ro)], were = loading.map(f => readFileSync(join(copy.scratch, f), 'utf8'));
+        writeFileSync(join(copy.scratch, page), '<!doctype html>\n');
+        try {
+            loading.forEach((f, i) => writeFileSync(join(copy.scratch, f), were[i] + '\n// /both.html\n'));
+            if (!harnessIn([page], faults, copy.scratch).files.length) return 'a page two suites load: not taken as a harness';
+        } finally { loading.forEach((f, i) => writeFileSync(join(copy.scratch, f), were[i])); rmSync(join(copy.scratch, page), { force: true }); }
         if (!touchedBy([cols], faults, copy.scratch).length) return 'a kit file: none of its faults';
         // A changed line in a kit file: the faults of the rule or function it is in, not all of the file's.
         const lineOf = (file, f) => readFileSync(join(copy.scratch, file), 'utf8').split(f.text)[0].split('\n').length;

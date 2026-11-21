@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — An edit made through a script slipped where the editor would not have.** A
+  session changed `faults.mjs` and `tests/faults-tool-faults.sh` by a Python heredoc, its every
+  replacement asserted once, against `CLAUDE.md`'s *edits are made with the editor tools*. The
+  heredoc turned a `'\\n'` in the new text into a line break inside a JavaScript string, and the
+  file no longer parsed; the proof run after it showed it at once, and the editor mended it. The
+  rule holds for this reason: what an edit puts in passes through no shell's or language's quoting.
+
 - **2026-11-21 — The rule "under 2.5 GB free, a fault run goes 1 at once" slipped, as the entry
   below foretells for a rule held only in words.** It lives in `STATUS.md` § Now. The gate for
   item 20 step 6 was started with 1.2 GB free and no `--at-once`, so it ran 4 at once,

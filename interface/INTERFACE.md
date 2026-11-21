@@ -485,6 +485,8 @@ the first built so (H5); a part built before follows when it is next changed.
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
+- **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
+  look. The app's own: which moves are a new screen and which a variant of the one shown.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
@@ -530,7 +532,11 @@ screen, the page of figures, Settings.
 
 - A new screen opens at its top; Back returns to where it was left, scroll and all — by the
   mouse's back button, the browser's Back, the back gesture or the arrow alike — and so do
-  Forward, a reload and the app's own lock.
+  Forward, a reload and the app's own lock. Each step of history keeps its own place, not one
+  per address (the browser's own memory of places is off); it is held while the screen arranges
+  itself (as its covers come), and let go at the person's own scroll, click or key, or after a
+  second. A variant switched in place (a Settings tab, a list's view) replaces the step and
+  keeps its place (H5, item 7; Manhwara's Home left at 1600 comes back at 1600 by each).
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
 - **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click

@@ -61,7 +61,9 @@ fault "a CSS rule taken as the whole file"    "$bears"  "$tool" 'return [lineAt(
 fault "a CSS rule begun on the rule before"   "$bears"  "$tool" 'while (start < at && /\s/.test(text[start])) start++;' ''
 fault "an edited fault not rerun"             "$bears"  "$tool" 'edited.includes(f) || ' ''
 fault "a suite's faults all rerun for its file" "$bears" "$tool" 'return list.filter(f => edited.includes(f) || near(f));' 'return list.filter(f => edited.includes(f) || near(f) || [...madeOf(f.suite, top)].some(x => changed.has(x)));'
-fault "a harness change not found"            "$bears"  "$tool" "const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f));" 'const harness = [];'
+fault "a harness change not found"            "$bears"  "$tool" "const harness = files.filter(f => [...made.values()].some(m => m.has(f)) && !f.endsWith('.test.mjs') && !rightBy.has(f) && !ownPage(f));" 'const harness = [];'
+fault "a suite's own page taken as a harness" "$bears"  "$tool" ' && !ownPage(f));' ');'
+fault "a page two suites load taken as one's own" "$bears" "$tool" '.filter(m => m.has(f)).length === 1;' '.some(m => m.has(f));'
 fault "a test file taken as a harness"        "$bears"  "$tool" "!f.endsWith('.test.mjs') && !rightBy" '!rightBy'
 fault "the checks' page taken as a harness"   "$bears"  "$tool" "new Set(['kit/web/test/fixture.html', " "new Set(["
 fault "the columns' order taken as a harness" "$bears"  "$tool" ", 'kit/web/test/order.mjs'" ''
