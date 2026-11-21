@@ -148,16 +148,15 @@ hk-icon { display: inline-flex; flex: none; }
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none;
     height: var(--control-height); padding: 0 var(--space-4);
     border: 0; border-radius: var(--radius);
-    background: var(--surface-high); color: var(--text); white-space: nowrap;
+    background: var(--surface-high); color: var(--text); font-size: var(--type-body); white-space: nowrap;
 }
 .hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); }
 .hk-button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong); }
 .hk-button.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 88%, rgb(var(--ink))); }
 /* The small button, 32 high as a small icon button is, for the selection bar, a state line and a
-   notice bar (their buttons are small without the class) and where it stands with them on one
-   line; the kit's one small size (H3). */
-:is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button, .hk-notice > .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
-:is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button, .hk-notice > .hk-button) .hk-icon { width: 16px; height: 16px; }
+   notice bar and where it stands with them on one line; the kit's one small size (H3). */
+.hk-button.small { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
+.hk-button.small .hk-icon { width: 16px; height: 16px; }
 /* Any button as wide as its cell (.hk-fill): a progress button in a row's column, the main action
    and the next one in a detail screen's first column (H5, item 12). */
 .hk-button.hk-fill { display: flex; width: 100%; }
@@ -179,6 +178,16 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button.quiet { gap: 6px; padding: 0 10px; border-radius: var(--radius-small); background: none; color: var(--text-muted); }
 .hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 .hk-button.quiet .hk-icon { width: 14px; height: 14px; }
+/* A flat button, for a bar that is itself a raised surface (the selection bar): no ground but under
+   the pointer, its words in ink, so a row of them reads as the bar's own. */
+.hk-button.flat { background: transparent; }
+.hk-button.flat:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); }
+/* A tinted button, for a line on a tint of its own (a notice bar, a .warn state line): that tint over
+   its own ground, so it stands from the line as a button does from the page; the grey alone stood
+   from the notice's tint at 1.01:1, darker than the amber line at 1.04:1. --hk-button-tint is the
+   colour and its share, the accent's 12 % unless the line says. */
+.hk-button.tint { background: color-mix(in srgb, var(--hk-button-tint, var(--accent) 12%), var(--surface-high)); }
+.hk-button.tint:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--hk-button-tint, var(--accent) 12%), var(--surface-variant)); }
 .hk-button.danger { color: var(--danger); }
 .hk-button.danger.primary { background: var(--danger); color: var(--on-accent); }
 .hk-button .hk-icon { width: 18px; height: 18px; }
@@ -186,7 +195,7 @@ hk-icon { display: inline-flex; flex: none; }
    sentence, the accent and 600, no ground or padding, the line's own height, underlined under the
    pointer as a link is. The accent makes it read as one; the weight says it acts here rather than
    going somewhere. */
-.hk-button.inline { height: auto; padding: 0; border-radius: 0; background: none; color: var(--accent); font-weight: var(--weight-strong); }
+.hk-button.inline { height: auto; padding: 0; border-radius: 0; background: none; color: var(--accent); font-size: inherit; font-weight: var(--weight-strong); }
 .hk-button.inline:not(:disabled, [aria-disabled="true"]):hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 8. An icon button, for a frequent action on a row; its aria-label is its tooltip. */
@@ -507,7 +516,7 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-answer.hk-own { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-4); font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-own > :first-child { flex: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); color: var(--text); }
 .hk-own > :first-child > .hk-note { margin-left: var(--space-3); }
-.hk-own > :is(.hk-button, .hk-search) { font-size: var(--type-body); }
+.hk-own > .hk-search { font-size: var(--type-body); }
 .hk-own:focus-within { border-color: var(--text-muted); }
 .hk-own:has([aria-expanded="true"]) { border-color: var(--text-muted); }
 .hk-own > .hk-search { flex: 0 1 230px; }
@@ -895,14 +904,9 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow-wrap: anywhere;
     align-self: baseline; line-height: var(--control-small); overflow: hidden;
 }
-.hk-state > .hk-button { font-size: var(--type-body); }
-/* .warn, the state line's and the notice bar's alike. */
-:is(.hk-state, .hk-notice).warn { background: color-mix(in srgb, var(--warn) 14%, var(--surface-low)); color: var(--text); }
+/* .warn, the state line's and the notice bar's alike; its buttons .tint, the amber's. */
+:is(.hk-state, .hk-notice).warn { background: color-mix(in srgb, var(--warn) 14%, var(--surface-low)); color: var(--text); --hk-button-tint: var(--warn) 14%; }
 :is(.hk-state, .hk-notice).warn > .hk-icon { color: var(--warn); }
-/* Its buttons the same tint over their own ground, so they stand from the line as a button does
-   from the page: the grey alone stood darker than the line, at 1.04:1. */
-:is(.hk-state, .hk-notice).warn > .hk-button { background: color-mix(in srgb, var(--warn) 14%, var(--surface-high)); }
-:is(.hk-state, .hk-notice).warn > .hk-button:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--warn) 14%, var(--surface-variant)); }
 
 /* The notice bar (H4): the state line at the screen's whole width, above its heading, for what the
    owner reads on arriving (Manhwara's Sync has 17 questions, a login run out): 40 high at least,
@@ -919,9 +923,6 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-notice:not(:has(> .hk-button)) { padding-right: var(--space-3); }
 .hk-notice + .hk-notice { margin-top: var(--space-2); }
 .hk-notice > .hk-icon { flex: none; width: 18px; height: 18px; color: var(--accent); }
-/* Its buttons the tint over their own ground, as .warn's: the grey alone stood from the tint at 1.01:1. */
-.hk-notice > .hk-button { background: color-mix(in srgb, var(--accent) 12%, var(--surface-high)); }
-.hk-notice > .hk-button:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface-variant)); }
 .hk-notice-text { flex: 1; min-width: 0; padding: var(--space-1) 0; overflow-wrap: anywhere; }
 .hk-notice > .hk-progress { flex: 0 1 160px; }
 
@@ -1426,8 +1427,6 @@ hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
 .hk-bar-question > hk-number { margin-right: var(--space-2); }
 /* A menu from the bar opens above it, so its ⌄ (opens-here, known by its shape once drawn) turns up. */
 hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }
-hk-selection-bar .hk-button:not(.primary) { background: transparent; }
-hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }
 
 /* The art across a screen's top (.hk-backdrop, H5 item 12; Manhwara's series page): the picture's
    art, 420 high, fading down from 40 %, behind what the screen shows (its screen isolates it). Dimmed

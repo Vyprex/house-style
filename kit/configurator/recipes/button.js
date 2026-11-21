@@ -4,8 +4,8 @@
 // sentence under them; with the option, buttons that also say how far, each as wide as a row's
 // cell; with the option, two as wide as a detail screen's first column, the cover large over them
 // and, once in the library, the status picker at a button's size in Bookmark's place (H5, item 12;
-// the owner, 2026-11-21). What was pressed or chosen is said under them. The selection bar's buttons
-// are small by the bar itself: the list's stage shows them.
+// the owner, 2026-11-21). What was pressed or chosen is said under them. The flat buttons of the
+// selection bar and the tinted ones of a notice bar show on the list's and the notice's stages.
 
 import { library, coverOf, statuses, statusNames, swatches } from '../common.js';
 

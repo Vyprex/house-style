@@ -389,7 +389,7 @@ class HkSelectionBar extends HTMLElement {
         this.asking = { button: b, n, field };
         const box = document.createElement('span');
         box.className = 'hk-bar-question';
-        box.innerHTML = '<span class="hk-bar-ask"></span><button class="hk-button" data-hk-cancel>Cancel</button><button class="hk-button primary" data-hk-answer></button>';
+        box.innerHTML = '<span class="hk-bar-ask"></span><button class="hk-button small flat" data-hk-cancel>Cancel</button><button class="hk-button small primary" data-hk-answer></button>';
         box.firstElementChild.textContent = question;
         const yes = box.lastElementChild;
         yes.innerHTML = b.innerHTML;

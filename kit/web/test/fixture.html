@@ -439,11 +439,11 @@
                             <button class="hk-button quiet" id="lib-empty-clear"><svg class="hk-icon" data-icon="close"></svg>Clear filters</button></div>
                     </hk-picks>
                 <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
-                    <button class="hk-button" data-menu="lib-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
-                    <button class="hk-button" value="rate" data-field="lib-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>
-                    <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
+                    <button class="hk-button small flat" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                    <button class="hk-button small flat" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
+                    <button class="hk-button small flat" data-menu="lib-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
+                    <button class="hk-button small flat" value="rate" data-field="lib-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>
+                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
                 <hk-menu id="lib-set-status" label="Set status"><button data-status="Reading">Reading</button><button data-status="Plan to read">Plan to read</button>
                     <button data-status="On hold">On hold</button><button data-status="Completed">Completed</button><button data-status="Dropped">Dropped</button></hk-menu>
@@ -468,8 +468,8 @@
                         <div id="chapter-rows"></div>
                     </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
                 <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
+                    <button class="hk-button small flat" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
             </div>
             <div class="kp-list">
@@ -488,7 +488,7 @@
                     </section>
                 </hk-picks>
                 <hk-selection-bar for="updates" id="bar-updates" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button" id="up-read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
+                    <button class="hk-button small flat" id="up-read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>
                 <p class="hk-note">In groups, each with its own pick-all in its heading line; Shift, a drag and Ctrl+A run over the whole list, one bar acts on them all. Mark read moves the picked to Seen; a group with nothing to pick has its box greyed.</p>
             </div>
@@ -497,14 +497,14 @@
                 <p class="hk-note">Where a thing has no picture of its own, its first letter in a circle, as Prospera's entries. A cover, as Manhwara's library and New chapters, is in those lists above.</p></div>
             <div class="kp-control" id="states" style="max-width: 760px"><h3>A state line beside a heading</h3>
                 <div class="hk-list-title" id="state-run"><h4 class="hk-heading">Queue</h4><div class="hk-state"><span class="hk-state-text" role="status">173 chapters · 3.3 GB to go</span>
-                    <button class="hk-button" id="state-pause"><svg class="hk-icon" data-icon="pause"></svg><hk-fit values="Pause all|Resume" value="Pause all"></hk-fit></button></div></div>
+                    <button class="hk-button small" id="state-pause"><svg class="hk-icon" data-icon="pause"></svg><hk-fit values="Pause all|Resume" value="Pause all"></hk-fit></button></div></div>
                 <div class="hk-list-title" id="state-stop" style="margin-top: var(--space-4)"><h4 class="hk-heading">Queue</h4><div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">The disk is full: the queue needs 2.1 GB more, drive D has 0.4 GB.</span>
-                    <button class="hk-button">Try again</button><button class="hk-button"><svg class="hk-icon" data-icon="pause"></svg>Pause all</button></div></div>
+                    <button class="hk-button small tint">Try again</button><button class="hk-button small tint"><svg class="hk-icon" data-icon="pause"></svg>Pause all</button></div></div>
                 <p class="hk-note">The queue's state, the same height whatever it says: running, the grey words alone; paused by the owner, its sign before them (Pause all above); stopped by something the owner did not ask for, on the amber's tint.</p></div>
             <div class="kp-control" id="notices" style="max-width: 760px"><h3>A notice bar</h3>
-                <div id="notice-stack"><div class="hk-notice" id="notice-plain"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Sync has 17 questions about your library.</span><button class="hk-button" id="notice-answer">Answer</button></div>
-                <div class="hk-notice warn" id="notice-warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-notice-text" role="status">Your Asura login expired: its series are not synced until you log in again.</span><button class="hk-button">Log in</button></div>
-                <div class="hk-notice" id="notice-run"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Syncing with AniList · 12 of 40 series</span><span class="hk-progress" role="progressbar" aria-label="Sync" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><span style="--value: 0.3"></span></span><button class="hk-button"><svg class="hk-icon" data-icon="pause"></svg>Pause</button></div></div>
+                <div id="notice-stack"><div class="hk-notice" id="notice-plain"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Sync has 17 questions about your library.</span><button class="hk-button small tint" id="notice-answer">Answer</button></div>
+                <div class="hk-notice warn" id="notice-warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-notice-text" role="status">Your Asura login expired: its series are not synced until you log in again.</span><button class="hk-button small tint">Log in</button></div>
+                <div class="hk-notice" id="notice-run"><svg class="hk-icon" data-icon="syncing"></svg><span class="hk-notice-text" role="status">Syncing with AniList · 12 of 40 series</span><span class="hk-progress" role="progressbar" aria-label="Sync" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><span style="--value: 0.3"></span></span><button class="hk-button small tint"><svg class="hk-icon" data-icon="pause"></svg>Pause</button></div></div>
                 <h4 class="hk-heading" id="notice-below">Library</h4>
                 <p class="hk-note">Above a screen's heading, read on arriving: plain on the accent's tint, a stop the owner did not ask for in amber, a running job with its progress; stacked 8 apart. Answer says it is answered in place, so nothing below moves.</p></div>
             <div class="kp-control"><h3>An empty list</h3>

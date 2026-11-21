@@ -43,6 +43,7 @@
     /* The stage: the part at the width the handle gives it. */
     .kc-stage-wrap { min-width: 0; }
     .kc-stage-bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); color: var(--text-muted); font-size: var(--type-secondary); }
+    .kc-stage-bar > .hk-button { font-size: inherit; }   /* the configurator's own line, its buttons at its 13 px */
     .kc-stage-row { display: flex; align-items: stretch; }
     .kc-stage { flex: none; max-width: calc(100% - 16px); border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--bg); overflow: hidden; box-sizing: border-box; }
     .kc-stage iframe { display: block; width: 100%; border: 0; min-height: 120px; }

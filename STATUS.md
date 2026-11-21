@@ -12,14 +12,9 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2 done** (37377d8). **Step 3**: `reviews/h5-2026-11-18/restyles.md`. **The button's batch, uncommitted in the tree:** bar, state line and notice buttons `.small`;
-new `.flat` (the bar's) and `.tint` (`--hk-button-tint`, the accent's 12 % unless `.warn`'s);
-`.hk-button` sets its own 14 px (`kit.html`'s stage bar keeps 13 by its own rule); 10 lines
-off `stillToGo`; 0 elements differ; 5 suites pass; 928 planted. Its gate (41 faults) runs
-detached into `faults-run.txt`; controls' clean pass failed on the stepper (301 ms of 250,
-0.67 GB free; alone it passed), so its faults are not planted. **Next, exactly:** read that
-file's last line; run controls' faults of the gate by name once controls passes clean; all
-caught, commit with the numbers (ran, caught, missed), delete the file, push. Then icon button, number field, search, badge, tick box, chip and filter, link
+**Step 2 done** (37377d8). **Step 3**: `reviews/h5-2026-11-18/restyles.md`. **The button's batch committed:** bar, state line and notice buttons `.small`; new `.flat` (the
+bar's) and `.tint` (`--hk-button-tint`); `.hk-button` sets its own 14 px; gate 41 ran, 41
+caught, 0 missed. A failed clean pass stops every plant, not its suite's alone. **Next:** icon button, number field, search, badge, tick box, chip and filter, link
 and setting row, empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's
 fault and `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`.
 

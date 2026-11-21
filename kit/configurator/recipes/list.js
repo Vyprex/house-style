@@ -208,8 +208,8 @@ function topOf(o, kind) {
     // The state of the work the list holds, beside its heading (Manhwara's sync, as its Downloads'
     // queue; H3): grey while it goes as it should, amber where it stopped without the owner asking.
     const state = { off: '',
-        on: '<div class="hk-state"><span class="hk-state-text" role="status">Synced with AniList 12 min ago</span><button class="hk-button"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button></div>',
-        warn: '<div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">AniList refused the sync: its login has run out.</span><button class="hk-button">Log in</button></div>' }[o['state-line']];
+        on: '<div class="hk-state"><span class="hk-state-text" role="status">Synced with AniList 12 min ago</span><button class="hk-button small"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button></div>',
+        warn: '<div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">AniList refused the sync: its login has run out.</span><button class="hk-button small tint">Log in</button></div>' }[o['state-line']];
     const pills = o.filters === 'pills' ? `<hk-segmented class="hk-apart" value="all" aria-label="Show"><button data-value="all">All<span class="hk-count"></span></button>${statuses.map(s =>
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
     const clearAll = '<button class="hk-button quiet" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button>';
@@ -253,10 +253,10 @@ ${list}
 </div><hk-scrollbar></hk-scrollbar></div>` : list;
     const bar = o.picks === 'on' ? `
 <hk-selection-bar for="list" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-    <button class="hk-button" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>${o['bar-menu'] === 'on' ? `
-    <button class="hk-button" data-menu="list-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
-    <button class="hk-button" value="rate" data-field="list-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>` : ''}
-    <button class="hk-button danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
+    <button class="hk-button small flat" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>${o['bar-menu'] === 'on' ? `
+    <button class="hk-button small flat" data-menu="list-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
+    <button class="hk-button small flat" value="rate" data-field="list-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>` : ''}
+    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
     <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>` : '';
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
