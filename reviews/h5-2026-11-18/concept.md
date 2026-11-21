@@ -346,6 +346,12 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     - *The list's option* **One row** for cards too (`.hk-card-list.hk-one-row`): the cards side by
       side, as many as fit at `--hk-card-width` (Manhwara 340), 20 apart as the cover grid's across,
       the rest not drawn; `columns.js` counts the tracks as for covers.
+    - *How, settled before building* (11-21): a button cannot stand in the `a.hk-row-main` that
+      holds picture and text, so a card in one row is written as a cover card is: the picture and
+      the title each an opener (`.hk-cover-picture`'s way, the options' *opens* line), and the
+      `.hk-row-text` holding the title, the grey line and the card's own controls, 6 apart; the
+      card's grid then the picture and the text alone. Weighed: the controls in the card's cell
+      over the text, pulled up by a padding the text reserves: off by 4.5 with a one-line title.
     - *In one row a card's own controls stand under its text*, the title then the line's width
       (recommended: a card a third of the line wide has no room for an end column). Weighed: an
       option of its own (*Controls under the text*), declined, as no list of one card a line needs

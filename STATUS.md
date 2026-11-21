@@ -54,7 +54,7 @@ without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and
 *Status on the cover*. **Item 11**, *Continue reading*, measured 11-21: not as built (no row of
 cards; an end column leaves a third-wide card's title 157 of 435), **agreed** after a preview
 (*"sure"*): *One row* for cards, controls under the text, and a list's continue buttons one width,
-the widest's words (144 cut *Chapter 142 +3*). **Next, exactly:** build it as the concept says.
+the widest's words. **Next, exactly:** build it as the concept says, as item 8 was (80e8563).
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
