@@ -53,7 +53,8 @@ reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower wit
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
 *Status on the cover*. **Item 11**, *Continue reading*, measured 11-21: not as built (no row of
 cards; a card's end column leaves a third-wide title 157 of 435), sorted in the concept, **waiting
-for the owner's word**: *One row* for cards, a card's controls under its text there. Then build it.
+for the owner's word**: *One row* for cards, a card's controls under its text there. The owner
+wants to see it first (11-21): next, a scratch preview, Manhwara's row over the kit's on Midnight.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
