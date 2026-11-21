@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — A fault named a check renamed under it, and `--planted` passed it.** *a pattern
+  called a part* named `patterns: the eight`; 80e8563 (H5 item 8) renamed the check *the nine*
+  and left the fault, so it could only end *not caught*, yet every `--planted` since said it would
+  be planted. `checkAt` (`trace.mjs`) lets a string that begins with a `${…}` match any words, and
+  the catalogue suite has such strings: `checkAt` finds *zz nothing like it* there once. Fixed in
+  2a's move (*the seven*). For the owner: whether `--planted` should count only a literal match of
+  the check's first words where one exists (proposed), so a renamed check shows as not planted.
+
 - **2026-11-21 — Two lessons already here slipped again in H5 item 12.** Its first gate stopped
   at once, 0 of 29 run: *progress option dead* planted text that `recipes/button.js` no longer
   held, the line having grown the new *fill* option; `--planted` after editing a file that faults
