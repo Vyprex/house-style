@@ -17,8 +17,10 @@ faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 
 **2b done** (b4c09c2 re-homed; the commit after a7910fe moved, gate 5 ran, 5 caught, 0
 missed): the bell's list and what the search finds in `manhwara/`; the shell's entry (with
 `.hk-search-popup`) and `INTERFACE.md` keep the search popup and the bell's panel; patterns
-five. **Next, exactly: step 3**, the restyling rules (about a dozen of 24) as the smaller
-parts' options, then the check; mapped first, nothing edited yet.
+five. **Step 3 mapped** (`reviews/h5-2026-11-18/restyles.md`, nothing edited): about 28 rule
+groups restyle, five by an option the part has, four undo inheritance, about fourteen new
+options, some borderline. **Next, exactly:** the owner's word on the plan proposed 11-21 (the
+check first, seen failing; then by smaller part, every figure kept; the 36 search kept).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
