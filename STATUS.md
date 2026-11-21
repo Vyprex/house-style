@@ -19,8 +19,8 @@ own at its carry, its parts and options). **Re-homed first**, parts checked only
 stage: backdrop and facts on their `fixture.html` cards; large cover and large status picker made
 options; *status on the cover, none yet* and the continue cards' width on the list's stage; 2b:
 the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
-bell and the search button opening a top dialog. **Next, exactly:** 2a. For the owner: step 1's
-wording; whether shared rule 14 (*"fill its screen patterns"*) gains *where one fits*.
+bell and the search button opening a top dialog. **Owner:** step 1 agreed, *"more careful with
+the Pattern wording"* (asked what; its answer first); rule 14 gains *where one fits*, for all. **Next:** rule 14, 2a.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -42,9 +42,8 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 (8ba4b0d turned it down unmeasured: the handover waits for the owner anyway).
 Then this paragraph leaves § Now.
 
-**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5394; in temp 37 `house-chrome-*` (1 GB), back as
-`checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
+**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
+2.1.303; `serve.mjs` on 5394; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
