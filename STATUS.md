@@ -45,12 +45,15 @@ run controls alone first (its clean pass failed once 4 at once, a timing). **H3,
 (021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
 item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
-owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): **done**,
-steps 1–6 committed (4: 9fc01a3; gave way, for the owner to see: the popup 560, was 576; its rows
-400 at most; too short / nothing found the list's centred empty line. 5: 5c51132, the shell split.
-6, 11-21: the catalogue's tiers, *The look*, *Parts*, *Patterns*, a part's tier its group's
-(`tierOf`); the configurator's side under them; for the owner to see: `kit.html`'s side).
-**Next:** item 21, one key model for a field over a list in a layer; then 7.
+owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
+560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers.
+**Item 21** (11-21), uncommitted: `kit/web/choosing.js` the one key model, the global search,
+the facets' search and the stepper's taking it (INTERFACE.md *Keyboard*); controls 172, layers
+191, configurator 230, catalogue 109 passed; 44 would be planted. Its gate (44, 1 at once, ~45
+min) started detached, its log path given to the owner: 0 ran, 0 caught, 0 missed at handover.
+For the owner to see: a chosen facet or step shaded as under the pointer, no ↵; a slider of one's
+own under a field takes focus as ↓ ↑ reach it. **Next:** the gate's numbers (its log, or the gate
+again, detached, with Monitor), then commit item 21 with them; then item 7.
 **For the owner** (`LESSONS.md` *Open*, 11-21): the 1-at-once rule slipped; proposed,
 `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
