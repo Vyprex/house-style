@@ -10,15 +10,14 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **First, before anything of H5: patterns no longer all centralised** (the owner's word,
 11-21; `LESSONS.md` *Open*): parts, icons, rules and motion shared, each project laying out its
 own screens, a pattern central only where several projects share the kind, allowing what each
-needs. **Proposed, waiting on the owner's word** (11-21, nothing built): (1) the test, two
-projects or more, a form per platform; `INTERFACE.md`'s opening, *The house kit* 4, *Working*,
-*How it changes* 2 (a pattern's case 5 only with a second project compared) reworded so. (2) The
-kit's: the shell, the bell's list (Prospera's bell its second), Settings (Vocara's `concept/`
-compared), moving around. Manhwara's, handed over at the H5 carry: the shelf, the detail screen's
-and the global search's layouts (Ctrl K, the key model stay rules), items 13's and 14's
-arrangement, 18, the filters joining, the credits' column, links in ink. Kit work left: item
-13's parts (`.hk-more`, the genre pill), 15–17, 19; § Next and Manhwara's *Paused until H5*
-told. (3) A pattern's page lists its parts and their options, checked against its example.
+needs. **Proposed, revised on the owner's objection** (11-21, nothing built; "two projects show
+the kind" was the old rule, and Prospera's bell is a button opening a screen, not Manhwara's
+list): (1) no pattern by default; one only where two projects' screens of a kind, drawn side by
+side, already stand the same way, and the owner says it pays off. (2) The kit's: the Android bar
+of tabs and Settings' list of rows (Sonora, Prospera, Ventura), the desktop top bar (Manhwara,
+Novara); desktop Settings only once Vocara's is compared. Manhwara's: the bell's list, the shelf,
+the detail screen, the global search, items 13, 14, 18 arranged, the filters joining, credits,
+links in ink. Parts stay. (3) A pattern's page lists its parts and options, checked.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
