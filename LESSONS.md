@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — Two lessons already here slipped again in H5 item 12.** Its first gate stopped
+  at once, 0 of 29 run: *progress option dead* planted text that `recipes/button.js` no longer
+  held, the line having grown the new *fill* option; `--planted` after editing a file that faults
+  plant in would have said so (2026-11-19). The second, 30 ran, 29 caught, 1 missed: *button not
+  its column's width* removed `.hk-button.hk-fill`'s width where a flex column stretched the button
+  to 260 anyway, the detail screen's first column and the button stage's alike (2026-11-20, a check
+  is measured where its rule alone holds the figure). The stage's column now starts what it holds
+  (`align-items: start`) and a check there reads the width; the fault, run again, caught. Before
+  writing a fault for a width, ask what else in that place already gives it.
+
 - **2026-11-21 — A check that passes on a measure can pass on a stale one.** H5 item 11's gate
   missed `continue unmeasured at first`: the shelf's check (*one width past 144*) found 150 on
   the list, though measured again the three cards drawn needed 135. The 150 was the first

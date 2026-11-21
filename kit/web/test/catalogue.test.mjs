@@ -119,7 +119,7 @@ const rules = [];   // [selector, [property, ...]] for every rule, inside @-bloc
     }
 }
 ok(rules.length > 300 && rules.some(([s, p]) => s === '.hk-shell' && p.includes('display')), `patterns: kit.css read as ${rules.length} rules (more than 300, .hk-shell's among them)`);
-const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing)$/;
+const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing|isolation)$/;
 const patterns = parts.filter(p => tierOf(p) === 'pattern');
 const dressed = [];
 for (const p of patterns) {

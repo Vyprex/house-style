@@ -158,13 +158,15 @@ hk-icon { display: inline-flex; flex: none; }
    line; the kit's one small size (H3). */
 :is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button, .hk-notice > .hk-button) { gap: 6px; height: var(--control-small); padding: 0 var(--space-3); border-radius: var(--radius-small); }
 :is(.hk-button.small, hk-selection-bar .hk-button, .hk-state > .hk-button, .hk-notice > .hk-button) .hk-icon { width: 16px; height: 16px; }
+/* Any button as wide as its cell (.hk-fill): a progress button in a row's column, the main action
+   and the next one in a detail screen's first column (H5, item 12). */
+.hk-button.hk-fill { display: flex; width: 100%; }
 /* The progress button, a button that also says how far (Manhwara's continue button: a volume read,
    a course done; H3): its words at its start, a badge and an icon at its end, the icon faint; along
    its foot a line 2 high as long as --value (0–1), the faint grey at 60 %, the accent with .new.
-   As wide as its cell with .hk-fill; at the small size its ends 12 and 8, as the status pill's. */
+   At the small size its ends 12 and 8, as the status pill's. */
 .hk-button.hk-progress-button { position: relative; overflow: hidden; justify-content: flex-start; font-variant-numeric: tabular-nums; }
 .hk-button.hk-progress-button.small { padding: 0 var(--space-2) 0 var(--space-3); }
-.hk-button.hk-progress-button.hk-fill { display: flex; width: 100%; }
 .hk-progress-button > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
 .hk-progress-button > .hk-icon { color: var(--text-faint); }
 .hk-progress-button::after {
@@ -692,6 +694,9 @@ hk-status.hk-fill { display: flex; width: 100%; }
 .hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; opacity: 0.7; }
 /* Its + icon, there while there is no status (layers.js, which alone decides it), drawn on a cover only (below). */
 .hk-status-pill > .hk-status-add { display: none; }
+/* At a button's size (.hk-large, H5 item 12; Manhwara's on its series page): 40 high, 12 corners,
+   14 px, its ends 16 and 14, so it stands in Bookmark's place and nothing under it moves. */
+hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0 14px 0 var(--space-4); border-radius: var(--radius); font-size: var(--type-body); }
 .hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
    its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at
@@ -1218,8 +1223,11 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     display: block; width: 100%; aspect-ratio: 5 / 7; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius);
     background: var(--surface-high); box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
 }
+/* The cover large (.hk-large, H5 item 12): a detail screen's, its column's width, 18 corners and the
+   kit's deep shadow; a grid's 12 and its lighter shadow stay the grid's, where covers stand close. */
+.hk-cover-picture.hk-large { border-radius: var(--radius-large); box-shadow: var(--shadow); }
 .hk-cover-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion); }
-.hk-cover:hover > .hk-cover-picture > img { transform: scale(1.03); }
+.hk-cover:hover > .hk-cover-picture:not(.hk-large) > img { transform: scale(1.03); }
 .hk-cover-card:has(.hk-check[aria-checked="true"]) .hk-cover-picture { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hk-cover > .hk-check { position: absolute; top: 9px; left: var(--space-2); background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
 .hk-cover > .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
@@ -1420,6 +1428,28 @@ hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
 hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }
 hk-selection-bar .hk-button:not(.primary) { background: transparent; }
 hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }
+
+/* The art across a screen's top (.hk-backdrop, H5 item 12; Manhwara's series page): the picture's
+   art, 420 high, fading down from 40 %, behind what the screen shows (its screen isolates it). Dimmed
+   and saturated as a card's art (--art-dim, --art-fade, theme.js), blurred 40: a page-wide wash at
+   the card's 28 shows the picture's shapes. */
+.hk-backdrop {
+    position: absolute; inset: 0 0 auto; z-index: -1; height: 420px; pointer-events: none;
+    background: var(--hk-art) center 30% / cover; filter: blur(40px) saturate(140%) brightness(var(--art-dim)); opacity: var(--art-fade);
+    mask-image: linear-gradient(#000 40%, transparent);
+}
+/* The facts (.hk-facts, a <dl>; H5 item 12): a box of names and their values, 6 apart down and 14
+   across, padding 14 16, 12 corners, the low surface, 13 px; the name faint at the start, the value
+   full ink at its end. A value is words, a small number field, or a menu's opener drawn as its words
+   and the kit's ⌄ (a button with no ground, aria-haspopup), in the accent under the pointer. */
+.hk-facts {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin: 0; padding: 14px var(--space-4);
+    border-radius: var(--radius); background: var(--surface-low); font-size: var(--type-secondary);
+}
+.hk-facts > dt { color: var(--text-faint); }
+.hk-facts > dd { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; color: var(--text); text-align: end; }
+.hk-facts > dd > button:not([class]) { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.hk-facts > dd > button:not([class]):hover { color: var(--accent); }
 /* === 5. The shell (On the desktop), each project's pick, named in its manifest (H5) ===========
    The shell, a pattern (H5, item 20): .hk-shell holds the window, a narrow rail and the main
    column beside it, or the main column alone, its top bar first. The rail and the top bar are
@@ -1547,3 +1577,14 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-shelf > .hk-list-top:has(> .hk-list-title + .hk-end) { align-items: baseline; align-content: center; }
 .hk-shelf > .hk-list-top > .hk-list-title + .hk-end { align-self: baseline; }
 .hk-shelf + .hk-shelf { margin-top: 40px; }
+/* A detail screen (.hk-detail, H5 item 12; Manhwara's series page), a pattern: the art across its
+   top (.hk-backdrop), isolated so it stands behind the screen and nothing outside; two columns, 260
+   and the rest, 36 apart, 120 from the shell's top. The first (.hk-detail-side) stays in place as the
+   page scrolls, 24 under the bar that stays at the window's top (the top bar's 60, none beside the
+   rail), 10 between its parts, 18 after the cover and 20 before the facts. Layout alone here. */
+.hk-detail { position: relative; isolation: isolate; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 36px; padding-top: 120px; }
+.hk-detail-side { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
+.hk-shell:has(> .hk-topbar) .hk-detail-side { top: calc(60px + 24px); }
+.hk-detail-side > .hk-cover { margin-bottom: 8px; }
+.hk-detail-side > .hk-facts { margin-top: 10px; }
+.hk-detail-main { min-width: 0; }

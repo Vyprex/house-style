@@ -512,6 +512,19 @@
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
                     <div class="hk-empty"><p>Nothing downloading: chapters you download wait here.</p></div></div>
                 <p class="hk-note">The heading and the head row stay; one centred line says what would be here and how it gets here, with a button where that is one action.</p></div>
+            <div class="kp-control" id="facts-card"><h3>The facts</h3>
+                <dl class="hk-facts" style="width: 260px">
+                    <dt>Your rating</dt><dd><hk-number class="small" min="1" max="10" step="0.5" value="8.5" label="Your rating"></hk-number></dd>
+                    <dt>Progress</dt><dd>56 of 200</dd>
+                    <dt>Latest</dt><dd>2 d ago</dd>
+                    <dt>AniList</dt><dd><button data-menu="facts-anilist">Linked<svg class="hk-icon" data-icon="opens-here"></svg></button></dd>
+                </dl>
+                <hk-menu id="facts-anilist" label="AniList"><button value="open"><svg class="hk-icon" data-icon="leaves-app"></svg>Open on AniList</button><button value="unlink">Unlink</button></hk-menu>
+                <p class="hk-note">A detail screen's facts, as Manhwara's series page: names faint at the start, values at the end; a value may be a small number field or a menu's opener, its words and ⌄, the accent under the pointer.</p></div>
+            <div class="kp-control" id="backdrop-card"><h3>The art across a screen's top</h3>
+                <div style="position: relative; isolation: isolate; height: 300px; overflow: hidden"><span class="hk-backdrop" data-art="The Lantern Keeper"></span>
+                    <h4 class="hk-heading" style="margin: 0; padding: 120px var(--space-4) 0">The Lantern Keeper</h4></div>
+                <p class="hk-note">Behind a detail screen, the picture's art blurred to a wash, fading down: the screen isolates it, and it takes no pointer.</p></div>
         </div>
     </section>
 
@@ -652,6 +665,7 @@
         return 'data:image/svg+xml,' + encodeURIComponent(svg);
     };
     for (const i of document.querySelectorAll('img[data-cover]')) i.src = coverOf(i.dataset.cover);
+    for (const e of document.querySelectorAll('[data-art]')) e.style.setProperty('--hk-art', `url("${coverOf(e.dataset.art)}")`);
     const tickBox = label => `<button class="hk-check" role="checkbox" aria-checked="false" aria-label="${label}">${iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"')}${iconSvg('some').replace('class="hk-icon"', 'class="hk-icon hk-some"')}</button>`;
     // A change waiting to sync, as Manhwara's sync mark: a sign in the cover's bottom corner.
     const sign = `<span class="hk-sign hk-corner hk-bottom" role="img" aria-label="Waits to sync with AniList">${iconSvg('syncing')}</span>`;

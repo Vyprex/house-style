@@ -144,7 +144,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    no status, *+ Bookmark* on the sign's black at 60 %, seen only under the pointer, on the card's
    focus or while its menu is open, so covers not in the library stay bare (H5, item 10;
    Manhwara's Home). Reason: a cover has no row to stand in, and its status read at a glance is
-   what tells the library's covers from the rest on a shelf.
+   what tells the library's covers from the rest on a shelf. In a detail screen's first column
+   it stands at a button's size, 40 high with 12 corners and 14 px, in *Bookmark*'s place once
+   the thing is in the library, so nothing under it moves (H5, item 12; Manhwara's).
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
@@ -157,7 +159,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    progress buttons share one width, what the widest needs for its words, its count and its
    icon (a card's past a row's line too, so the width holds however many the line shows),
    never under the width the app gives (Manhwara's 144), a column's floor never cutting
-   one (H5, item 11: 144 cut *Chapter 142 +3*): none grows alone, so they stand as a column. An action
+   one (H5, item 11: 144 cut *Chapter 142 +3*): none grows alone, so they stand as a column. Any
+   button may be as wide as its column, its words centred: a detail screen's main action and the
+   one under it (H5, item 12). An action
    in running text (Manhwara's *Log in* at the foot of its Downloads) is an inline button: the
    accent and 600, no ground or padding, the line's own height, underlined under the pointer;
    the accent makes it read as a link, the weight says it acts here rather than going somewhere
@@ -509,6 +513,21 @@ the first built so (H5); a part built before follows when it is next changed.
   baseline (centred one by one, two sizes stand apart); the row 16 under
   it, as under every list's top; shelves 40 apart. A screen of shelves is the app's: which, in what
   order. Reason: a shelf shows a few of a longer list, so it never wraps; *See all* is the rest.
+- **The art across a screen's top**, built (H5, item 12; Manhwara's series page): the picture's
+  art, 420 high, fading down from 40 %, behind what the screen shows; dimmed and saturated as a
+  card's art, blurred 40 where the card's is 28 (a page-wide wash at 28 shows the picture's
+  shapes). The app's own: the picture.
+- **The facts**, built (H5, item 12): a box of names and their values, padding 14 16, 12 corners,
+  the low surface, 13 px; each name faint at the start, its value full ink at its end, 6 apart. A
+  value is words, a small number field (32; Manhwara's 30 gives way) or a menu's opener drawn as
+  its words and ⌄, in the accent under the pointer. The app's own: which facts.
+- **A detail screen**, a pattern, built (H5, item 12; Manhwara's series page): the art across its
+  top; two columns, 260 and the rest, 36 apart, 120 from the shell's top. The first stays in
+  place as the page scrolls, 24 under the bar that stays at the window's top, 10 between its
+  parts: the cover large (the column's width, 18 corners, the kit's deep shadow; a grid's 12 stay
+  the grid's), 18 after it the main action as wide as the column, the next under it (*Bookmark*,
+  then the status picker in its place), and 20 down the facts. Reason: what one does with the
+  thing stays in reach however far its chapters scroll. The second column is the app's.
 - **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
   look. The app's own: which moves are a new screen and which a variant of the one shown.
 
@@ -530,8 +549,8 @@ another action had moves, and a note under the rows says from where.
 Agreed, built in its batch: presets; the tile and the ranked bar; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
-steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the detail
-screen, the page of figures, Settings.
+steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the page of
+figures, Settings.
 
 ### Text on a screen
 

@@ -51,11 +51,10 @@ its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of ite
 chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
-*Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 sorted and agreed** (11-21,
-*"sure"*); **built on disk**, uncommitted (`recipes/detail.js`, `configurator.test.mjs` 12b, 17
-faults); suites green but configurator's 2 fails: parts `backdrop`, `facts` lack a `fixture`, so
-`stageUrl` (app.js:154) throws. **Next, exactly:** give them one, configurator, the gate, show
-`#detail` (facts' opener accent on hover, *Bookmark* iconless: none in the kit), commit.
+*Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 committed**; **for the owner to
+see:** `kit.html#detail` (*In the library* puts the status picker in Bookmark's place; facts'
+opener accent on hover; *Bookmark* iconless, none in the kit), `#facts`, `#backdrop`, `#button`
+*As wide as its column*. **Next, exactly:** the owner's word on it, then item 13 (its second column).
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
