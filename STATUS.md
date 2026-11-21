@@ -41,22 +41,21 @@ the bar of fixed length); the kit's rule *a link is always the accent* then hold
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free a fault run goes **1 at once**;
-run controls alone first (its clean pass failed once 4 at once, a timing). **H3, H4:** tagged
-(021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
-item by item, each item's INTERFACE.md rule in its commit: items 1–8 committed, 1–3 seen, 9
-declined (INTERFACE.md *Declined*);
+run controls alone first (its stepper timing failed a clean pass 4 at once, and 11-21 1 at once at
+0.78 GB free). **H3, H4:** tagged (021c31a); Manhwara's word on them, § Next. **Batch H5**
+(`reviews/h5-2026-11-18/concept.md`), item by item, each item's INTERFACE.md rule in its commit:
+items 1–8 and 10 committed (10: 15be85b, gate 48 ran, 48 caught, 0 missed), 1–3 seen, 9 declined;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
-owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
-560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of
-item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
-For the owner to see: item 7's catalogue *Back, Forward and a reload*; item 8's shelf page
-(*Patterns › Screens*), its heading 1.5 lower with a switch than without (centred on the switch's
-middle, or on See all's baseline; centred one by one they stood 1.5 apart).
-**Item 10 built on disk, uncommitted** (11-21): suites passed (list-options 164, layers 191,
-controls 172, catalogue 111, configurator 235), 20 new faults, all 921 planted; no fault run yet.
-**Next, exactly:** the gate (`faults.mjs --changed`, outside Claude Code, watched), commit *H5 item
-10* with its numbers, push; the owner then sees the shelf page's chips and *Status on the cover*.
-**For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
+owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (9fc01a3–5dd08f7) the popup 560,
+its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of item 21 (ae53440) a
+chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
+reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
+without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
+*Status on the cover*. **Next, exactly:** item 11, *Continue reading*, "as built … Nothing new":
+measure whether the built `hk-card` with `hk-card-art` holds cards 340 at least, 20 apart, and
+tell the owner what differs, if anything, before any change.
+**For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
+and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
