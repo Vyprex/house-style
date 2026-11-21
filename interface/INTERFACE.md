@@ -470,7 +470,9 @@ the first built so (H5); a part built before follows when it is next changed.
   click (*All · None · Invert*, a line, the app's own rules, each picking the rows shown that fit
   it and only them; each greyed with its reason where it would change nothing; the box's column
   36, head and rows alike, so names and titles keep one line); a
-  selection-bar action opening a menu upward or turning into a field. *While loading:*
+  selection-bar action opening a menu upward or turning into a field. *One row* (H5, a
+  shelf's): covers in one line, as many as fit at the app's cover width, 20 apart, at that width
+  whether the line is full or not; the rest not drawn, and so not reached by Tab. *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
@@ -485,6 +487,13 @@ the first built so (H5); a part built before follows when it is next changed.
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
+- **A shelf**, a pattern, built (H5, item 8; Manhwara's Home): a list of covers in one row
+  under the list's top on one line — the heading, its switch after it where it has one (a row of
+  pills, or a filter's chip opening a menu), *See all* at the end going to the shelf's own query.
+  The line at least 40 high, so a shelf with no switch stands as one with one, its words on one
+  baseline (centred one by one, two sizes stand apart); the row 16 under
+  it, as under every list's top; shelves 40 apart. A screen of shelves is the app's: which, in what
+  order. Reason: a shelf shows a few of a longer list, so it never wraps; *See all* is the rest.
 - **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
   look. The app's own: which moves are a new screen and which a variant of the one shown.
 

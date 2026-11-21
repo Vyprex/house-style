@@ -44,7 +44,7 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
     const id = i.on ? on.filter(x => x !== i.id).join('-') || 'none' : [i.id, ...on].join('-');
     return valuesOf(o).find(v => v.id === id);
 }));
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'bell', 'global-search']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'bell', 'global-search', 'shelf']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -972,7 +972,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #bell #button #chips #dialog #field #global-search #list #notice #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #bell #button #chips #dialog #field #global-search #list #notice #pills #rail #search #setting #shelf #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
 // The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
 // the patterns' links under theirs alone; group headings under a tier of more than one group.
 const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
@@ -984,7 +984,7 @@ const tiered = await p.js(`JSON.stringify((() => { const nav = document.getEleme
 ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The look'].groups.length === 0 && tiered['The look'].links[0] === 'themes'
     && tiered.Parts.groups.join(' | ') === 'Controls | Menus, panels and dialogs | The parts every app has | The bars and moving around'
     && tiered.Patterns.groups.join(' | ') === 'The shell and its layers | Screens'
-    && tiered.Patterns.links.join(' ') === 'shell bell global-search settings detail steps editor figures' && tiered.bigger,
+    && tiered.Patterns.links.join(' ') === 'shell bell global-search shelf settings detail steps editor figures' && tiered.bigger,
     `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {

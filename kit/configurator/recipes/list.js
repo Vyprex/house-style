@@ -168,7 +168,7 @@ function itemOf(s, o, kind, print) {
 function itemsOf(series, o, kind, { print = false, rows = Infinity } = {}) {
     const run = list => list.slice(0, rows).map(s => itemOf(s, o, kind, print)).join('\n')
         + (list.length > rows ? `\n<!-- ${list.length - rows} more written the same way -->` : '');
-    if (o.groups !== 'on') return `<div class="${kinds[kind]}" data-rows>${run(series)}</div>`;
+    if (o.groups !== 'on') return `<div class="${kinds[kind]}${kind === 'covers' && o['one-row'] === 'on' ? ' hk-one-row' : ''}" data-rows>${run(series)}</div>`;
     return groupsOf.map(([id, name, holds]) => `<section class="hk-group" data-pick-group aria-labelledby="group-${id}">
         <div class="hk-group-head">${o.picks === 'on' ? tickBox(`Pick every series updated ${name.toLowerCase()}`).replace('<button', '<button data-pick-all') : ''}<div class="hk-group-title"><h4 class="hk-heading" id="group-${id}">${name}</h4><span class="hk-note"></span></div></div>
         <div class="${kinds[kind]}" data-rows="${id}">${run(series.filter(holds))}</div></section>`).join('\n');

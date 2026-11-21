@@ -319,6 +319,9 @@ export const parts = [
                 { id: 'covers', name: 'Cover grid', how: '.hk-cover-grid of .hk-cover-card' }] },
             { id: 'views', name: 'View switch', says: 'Icons by the heading switch rows, cards and covers.', group: 'Layout', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end in .hk-list-top, at the end of the heading\'s line, whether its filters share that line or not; the views the app offers (here rows where the list starts as rows, then cards and covers)',
                 needs: { kind: ['page', 'cards', 'covers'] }, why: { kind: 'a list in a box keeps one kind' } },
+            { id: 'one-row', name: 'Covers in one row', says: 'One line of covers, as many as fit; the rest not drawn, as on a shelf.', group: 'Layout', onoff: true, default: 'off',
+                how: '.hk-one-row on the .hk-cover-grid: its first line alone, as many as fit at --hk-cover-width, 20 apart, at their width whether the line is full or not; those past it not drawn and out of the Tab order (the columns script marks them data-hk-past)',
+                needs: { kind: ['covers'], views: ['off'], groups: ['off'] }, why: { kind: 'it lays out covers', views: 'a row of covers keeps one view', groups: 'a row of covers is one line, not groups' } },
             // --- Above the list
             { id: 'count', name: 'Count by the heading', says: 'How many items the list holds, beside its heading.', group: 'Above the list', onoff: true, default: 'off', how: '.hk-list-count' },
             { id: 'state-line', name: 'Status line by the heading', says: 'A line by the heading saying how the list\'s work goes, such as when it synced; amber where it stopped.', group: 'Above the list', default: 'off', values: [
@@ -609,6 +612,22 @@ export const parts = [
             'topbar.js makes the field a field over a list (choosing.js), a combobox keeping focus: ↓ ↑ choose a row, never wrapping, Enter clicks the chosen row\'s [data-hk-act] or .hk-row-main (the first row\'s with none chosen); the app opens it there and calls closeDialog. The app drops an answer that comes back after a newer one was asked.'] },
 
     // --- Patterns: screens ------------------------------------------------------------------
+    { id: 'shelf', name: 'A shelf', group: 'screens', state: built, line: 'What each part may vary, a shelf',
+        content: 'Its heading; its switch where it has one, which and its words; the covers it holds, their width (--hk-cover-width, Manhwara\'s 120) and what each says under its title; where See all goes.',
+        fixed: ['A list of covers in one row, as many as fit, the rest not drawn (the list\'s Covers in one row)', 'Over it the list\'s top on one line: the heading, its switch after it, See all at the end',
+            'The line at least 40 high, so a shelf with no switch stands as one with one; the row 16 under it; shelves 40 apart'],
+        classes: ['hk-shelf'],
+        use: ['A pattern: it places the list\'s top on one line and its covers in one row, and sets nothing of their look.',
+            '<section class="hk-shelf" aria-labelledby="<its heading\'s id>"> holding a <div class="hk-list-top hk-one-line">: its <div class="hk-list-title"> with an <h2 class="hk-heading">, its switch where it has one, then <a class="hk-see-all hk-end" href> (its words, then svg.hk-icon data-icon="next") going to the shelf\'s own query; then a <div class="hk-cover-grid hk-one-row"> of .hk-cover-card, as the list part says for covers. Shelves one after another.',
+            'While a shelf\'s list is on its way, the list\'s While loading: placeholders (.hk-waiting) in as many places as fit, or the last covers kept, faint (aria-busy="true" on the grid).'],
+        options: [
+            { id: 'switch', name: 'Its switch', says: 'What follows the heading: nothing, a row of pills (Week · Month · All time), or a filter\'s chip opening a menu (a genre).', group: 'Its top', default: 'none', values: [
+                { id: 'none', name: 'None' },
+                { id: 'pills', name: 'A row of pills', how: 'hk-segmented after the heading\'s box, at its 40' },
+                { id: 'menu', name: 'A filter\'s chip', how: '<hk-filter menu="<its id>" label="<its name>"> after the heading\'s box, opening an hk-menu facets="one"' }] },
+            { id: 'items', name: 'Covers', says: 'On the stage only, the app\'s own content: more covers than fit, or fewer, which keep their width.', group: 'On the stage only', default: 'many', values: [
+                { id: 'many', name: '24' }, { id: 'few', name: '3' }] },
+        ] },
     { id: 'settings', name: 'Settings', group: 'screens', ...agreed(), line: 'The parts every app has, a setting' },
     { id: 'detail', name: 'A detail screen', group: 'screens', ...agreed(), line: 'What each part may vary' },
     { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed(), line: 'What each part may vary' },

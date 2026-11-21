@@ -16,7 +16,7 @@
 // data-hk-squeezed says the title is below its floor. Every list on the page (hk-picks, .hk-list)
 // is fitted again when its width changes; its titles are measured again when rows are written into
 // it and when fonts load. An app that changes a list's --hk-columns without writing rows calls
-// fitColumns(list).
+// fitColumns(list). A grid of covers in one row is fitted here too (fitOneRow, below).
 
 const lists = 'hk-picks, .hk-list';
 const ownedBy = list => e => e.closest(lists) === list;
@@ -143,21 +143,38 @@ export function fitColumns(list, measure = false) {
     }
 }
 
+// One row of covers (.hk-cover-grid.hk-one-row, a shelf's): the grid's first line alone. The grid
+// lays its tracks out itself, as many as fit at the cover's width; this counts them and marks every
+// cover past them data-hk-past, which kit.css does not draw. Fitted as the grid's width changes and
+// as covers are written into it.
+const oneRows = '.hk-cover-grid.hk-one-row';
+/** Marks the covers of a one-row grid past its first line. */
+export function fitOneRow(grid) {
+    const template = getComputedStyle(grid).gridTemplateColumns;
+    if (template === 'none') return;
+    const fit = tracksOf(template).length;
+    [...grid.children].forEach((cell, i) => cell.toggleAttribute('data-hk-past', i >= fit));
+}
+
 const watched = new WeakSet();
-const resized = new ResizeObserver(entries => { for (const e of entries) fitColumns(e.target); });
+const resized = new ResizeObserver(entries => { for (const e of entries) (e.target.matches(oneRows) ? fitOneRow : fitColumns)(e.target); });
 function watchAll() {
     for (const list of document.querySelectorAll(lists)) if (!watched.has(list)) { watched.add(list); resized.observe(list); }
+    for (const grid of document.querySelectorAll(oneRows)) if (!watched.has(grid)) { watched.add(grid); resized.observe(grid); }
 }
 // Rows written into a list: its titles measured and the list fitted again (a new list is fitted by
 // its first resize).
 const written = new MutationObserver(records => {
     watchAll();
-    const touched = new Set();
+    const touched = new Set(), grids = new Set();
     for (const r of records) {
-        const list = (r.target instanceof Element ? r.target : r.target.parentElement)?.closest(lists);
+        const at = r.target instanceof Element ? r.target : r.target.parentElement;
+        const list = at?.closest(lists);
         if (list && watched.has(list)) touched.add(list);
+        if (at?.matches(oneRows) && watched.has(at)) grids.add(at);
     }
     for (const list of touched) fitColumns(list, true);
+    for (const grid of grids) fitOneRow(grid);
 });
 // Fonts loaded: every title measured again, in the font it is drawn in.
 const remeasure = () => { for (const list of document.querySelectorAll(lists)) if (watched.has(list)) fitColumns(list, true); };

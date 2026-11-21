@@ -49,12 +49,11 @@ owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5
 560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of
 item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
 **Item 7 committed** (a413dcd); for the owner to see, the catalogue's *Back, Forward and a reload*.
-**Item 8, the shelf: sorted (`concept.md`) and built on disk, uncommitted** (11-21): the list's
-option *Covers in one row* (`fitOneRow`, `columns.js`), the pattern *A shelf* (`recipes/shelf.js`),
-INTERFACE.md, checks in `list-options` § 6, 6 faults after *order turned round*. Passed: catalogue,
-list-options (160). **Next, exactly:** the configurator suite (run again unless its result is
-here), controls, layers, the gate (`faults.mjs --changed`), commit *H5 item 8*, push; the owner
-sees the shelf's page (*Patterns › Screens*). Then item 9, a ranked cover.
+**Item 8 committed** (*H5 item 8*, 11-21): the list's option *Covers in one row*, the pattern
+*A shelf*. For the owner to see, the shelf's page (*Patterns › Screens*); a shelf's heading stands
+1.5 lower with a switch than without (with one it is centred on the switch's middle, without one
+on See all's baseline; the alignment check found them 1.5 apart, centred one by one).
+**Next, exactly:** item 9, a ranked cover (`reviews/h5-2026-11-18/concept.md`), KIT.md step 3.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.

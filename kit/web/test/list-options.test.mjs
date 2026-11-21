@@ -779,4 +779,41 @@ const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const
     return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent }; })())`));
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0', `list in a layer: with nothing in it, one centred line in the faint grey (${JSON.stringify(layerEmpty)})`);
 
+// 6. One row of covers and the shelf (H5, item 8). One row: the grid's first line alone, as many
+// covers as its tracks, each at the grid's width; those past it not drawn and not reached by Tab;
+// as the window narrows, fewer, and back as it widens.
+const oneRowOf = `JSON.stringify([...document.querySelectorAll('#stage .hk-cover-grid.hk-one-row')].map(g => { const shown = [...g.children].filter(c => c.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    const tops = new Set(shown.map(c => Math.round(c.getBoundingClientRect().top)));
+    const tabbed = [...g.children].filter(c => !shown.includes(c)).every(c => !c.checkVisibility());
+    return { tracks: getComputedStyle(g).gridTemplateColumns.split(' ').length, shown: shown.length, all: g.children.length, lines: tops.size, tabbed,
+        width: Math.round(shown[0]?.getBoundingClientRect().width ?? 0), right: Math.round(shown.at(-1)?.getBoundingClientRect().right ?? 0), gridRight: Math.round(g.getBoundingClientRect().right) }; }))`;
+const rowAt = {};
+for (const width of [1400, 900, 1400]) {
+    await onStage('kind=covers&one-row=on&picks=off', width); await settled();
+    rowAt[width] = JSON.parse(await p.js(oneRowOf))[0];
+}
+ok([1400, 900].every(w => rowAt[w].shown === rowAt[w].tracks && rowAt[w].lines === 1 && rowAt[w].shown < rowAt[w].all && rowAt[w].tabbed) && rowAt[900].shown < rowAt[1400].shown,
+    `one row: as many covers as the grid's tracks, one line, the rest not drawn nor reached by Tab, fewer at 900 (${JSON.stringify(rowAt)})`);
+await onStage('kind=covers&one-row=on&picks=off', 1400); await resize(900); await settled();
+const narrowed = JSON.parse(await p.js(oneRowOf))[0];
+await resize(1400); await settled();
+const widened = JSON.parse(await p.js(oneRowOf))[0];
+ok(narrowed.shown === narrowed.tracks && narrowed.lines === 1 && widened.shown === widened.tracks && widened.shown > narrowed.shown,
+    `one row: fitted again as the window narrows and widens (${JSON.stringify({ narrowed, widened })})`);
+// The shelf: the list's top on one line at least 40 high, alike with a switch and without; the row
+// 16 under it; shelves 40 apart; See all at the line's end; fewer covers than fit keep their width.
+const shelfOf = `JSON.stringify((() => { const s = [...document.querySelectorAll('#stage .hk-shelf')], R = e => e.getBoundingClientRect();
+    return s.map(x => { const top = x.querySelector('.hk-list-top'), grid = x.querySelector('.hk-cover-grid'), all = x.querySelector('.hk-see-all'), h = x.querySelector('h2');
+        return { top: Math.round(R(top).height * 10) / 10, under: Math.round((R(grid).top - R(top).bottom) * 10) / 10, endGap: Math.round((R(top).right - R(all).right) * 10) / 10,
+            middle: Math.round(((R(all).top + R(all).bottom) - (R(top).top + R(top).bottom)) / 2 * 10) / 10, heading: getComputedStyle(h).fontSize + ' ' + getComputedStyle(h).fontWeight,
+            cover: Math.round(R(grid.firstElementChild).width), next: x.nextElementSibling?.matches('.hk-shelf') ? Math.round((R(x.nextElementSibling).top - R(x).bottom) * 10) / 10 : null }; }); })())`;
+const shelves = {};
+for (const sw of ['none', 'pills', 'menu']) { await onStage(`switch=${sw}`, 1400, 'shelf'); await settled(); shelves[sw] = JSON.parse(await p.js(shelfOf)); }
+await onStage('items=few', 1400, 'shelf'); await settled();
+const fewShelves = JSON.parse(await p.js(shelfOf));
+const alike = Object.values(shelves).flat();
+ok(alike.every(s => s.top === 40 && s.under === 16 && s.endGap === 0 && Math.abs(s.middle) < 0.5 && s.heading === '18px 600') && Object.values(shelves).every(([a]) => a.next === 40)
+    && fewShelves[0].cover === shelves.none[0].cover,
+    `shelf: its top 40 high with a switch or none, See all at its end on its middle, the heading 18 px 600, the row 16 under it, shelves 40 apart, 3 covers at the width of many (${JSON.stringify({ shelves, fewShelves })})`);
+
 await finish();

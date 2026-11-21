@@ -1187,6 +1187,11 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    corner (.hk-corner) holds a badge at its top right, or with .hk-bottom a sign (.hk-sign) at its
    bottom right. Picked, an accent ring 2 outside the cover. */
 .hk-cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hk-cover-width, 176px), 1fr)); gap: 26px 20px; }
+/* One row (.hk-one-row, H5; a shelf's): the grid's first line alone, as many covers as fit, at their
+   width whether the line is full or not; those past it not drawn, so out of the Tab order too. CSS
+   cannot know where the line ends, so columns.js counts its tracks and marks each cover past them
+   data-hk-past. */
+.hk-cover-grid.hk-one-row > [data-hk-past] { display: none; }
 .hk-cover-card { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; transition: opacity var(--motion); }
 .hk-cover { position: relative; }
 .hk-cover-picture {
@@ -1489,3 +1494,16 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-row-end-swap > .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); color: var(--text); }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }
+
+/* === 6. Screen patterns ======================================================================
+   A shelf (H5, item 8), a pattern: a list of covers in one row (the list's .hk-one-row) under the
+   list's top on one line, the heading, its switch and See all at the end. The line at least 40
+   high, a row of pills' height, so a shelf with no switch stands as one with one; shelves 40 apart
+   (Manhwara's, a figure of the shelf's alone: --space-7's 48 not taken). With no switch, the heading
+   and See all on one baseline, the line so made centred in the 40: centred one by one, the heading's
+   20 and See all's 14 stood 1.5 apart. A switch has a ground: it and they centred, as on any list's
+   line. Layout alone here. */
+.hk-shelf > .hk-list-top { min-height: var(--control-height); }
+.hk-shelf > .hk-list-top:has(> .hk-list-title + .hk-end) { align-items: baseline; align-content: center; }
+.hk-shelf > .hk-list-top > .hk-list-title + .hk-end { align-self: baseline; }
+.hk-shelf + .hk-shelf { margin-top: 40px; }
