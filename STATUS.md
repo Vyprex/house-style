@@ -19,8 +19,9 @@ own at its carry, its parts and options). **Re-homed first**, parts checked only
 stage: backdrop and facts on their `fixture.html` cards; large cover and large status picker made
 options; *status on the cover, none yet* and the continue cards' width on the list's stage; 2b:
 the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
-bell and the search button opening a top dialog. **Owner:** step 1 agreed, *"more careful with
-the Pattern wording"* (asked what; its answer first); rule 14 gains *where one fits*, for all. **Next:** rule 14, 2a.
+bell and the search button opening a top dialog. **Owner:** step 1 agreed, but *"only where
+several share it"* reads as shared meaning centralised: make it a condition, never a trigger, the
+owner deciding (opening, *The house kit* 4, *Working* 2); rule 14 *where one fits*. **Next:** both, 2a.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -39,8 +40,7 @@ the commits or `LESSONS.md` show it, what an outdated API cost. And run `node to
 The owner's question (2026-11-07): `context.mjs` speaks only with an owner's message, so should a
 hook after each tool (`PostToolUse`) tell a turn its size too? From the same transcripts, count
 the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against
-(8ba4b0d turned it down unmeasured: the handover waits for the owner anyway).
-Then this paragraph leaves § Now.
+(8ba4b0d turned it down unmeasured: the handover waits for the owner anyway). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5394; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
