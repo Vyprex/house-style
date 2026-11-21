@@ -338,7 +338,8 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     grid loses its layout (block, 156 high: its rules are `.hk-card-list > .hk-card`). A built card
     434.7 wide keeps the continue button in a column at its end (144), so the title has 156.7 and
     takes two lines; Manhwara's stands under the grey line (150 × 30), the title 316.7 wide.
-    **Sorted by KIT.md step 3** (proposed, waiting for the owner's word; *g.w.* gives way):
+    **Sorted by KIT.md step 3** (agreed by the owner 2026-11-21, *"sure"*, after a preview;
+    *g.w.* gives way):
     - *Parts as they are:* the card `hk-card` with `hk-card-art` (Manhwara's `.banner-art` the same
       rule, figure for figure); its title 16 px 650, two lines; the grey line `.hk-secondary`;
       the continue button `hk-progress-button` (H3).
@@ -352,8 +353,14 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     - *Figures named, giving way to the card's as built* (as the library's did in H3): 116 high at
       least (133.4), padding 12 18 12 16 (14), the picture 64 × 90 (72 × 101), 18 after it (16),
       the continue button 144 × 32 as small (150 × 30), 6 under the line (10).
-    - No project changes (the option off by default); the shelf's page shows a row of cards over
-      its shelves.
+    - *The continue button's width, in every list* (the owner's rule, from the preview, where 144
+      cut *Chapter 142 +3* to *Chapter … +3*): a list's continue buttons share one width, what the
+      widest needs for its words, the 8 before its count, the count and the icon; never under the
+      width the app gives (Manhwara's 144), and a column's floor (136) never cuts one. CSS cannot
+      compare buttons in separate cards, so `columns.js` measures them, as it does titles
+      (`--hk-continue` on the list). A button stays its list's width: none grows alone.
+    - Projects: the option off by default; Manhwara's library's continue column widens only where
+      a chapter would be cut today. The shelf's page shows a row of cards over its shelves.
 
 ### The series page: the detail screen
 

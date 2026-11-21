@@ -52,9 +52,9 @@ chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Ba
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
 *Status on the cover*. **Item 11**, *Continue reading*, measured 11-21: not as built (no row of
-cards; an end column leaves a third-wide card's title 157 of 435), sorted in the concept, **the
-owner's word waits** on a preview shown 11-21 (scratch, Manhwara's row over the kit's): *One row*
-for cards, controls under the text; 144 cuts *Chapter 142 +3* to *Chapter … +3* (150 at 13 fits).
+cards; an end column leaves a third-wide card's title 157 of 435), **agreed** after a preview
+(*"sure"*): *One row* for cards, controls under the text, and a list's continue buttons one width,
+the widest's words (144 cut *Chapter 142 +3*). **Next, exactly:** build it as the concept says.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
