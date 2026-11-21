@@ -12,16 +12,17 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2**, each gated: **2a** shelf and detail screen, **2b** bell's list and global search, to
-`reviews/h5-2026-11-18/manhwara/`: `kit.css` rules, `options.js` entries, recipes, checks, faults,
-`INTERFACE.md` paragraphs, a `README.md` (Manhwara's own at its carry). **Re-homed first**, parts
-checked only on a pattern's stage. **2a re-homed** (7fd690a, gate 20 ran, 20 caught, 0 missed).
-**2a moved** (the commit after 6474f09, gate 5 ran, 5 caught, 0 missed): the shelf and detail
-screen in `manhwara/` (rules, entries, recipes, checks, 10 faults, `README.md` with their
-`INTERFACE.md` paragraphs and the carry); `INTERFACE.md` keeps *A large cover* as a part, H5's
-entry names them Manhwara's; `kit.html#shelf` and `#detail` gone (told the owner). **Next,
-exactly: 2b**, re-homed first as 2a was: the list in a layer, the row end giving way, beside the
-rail, the key model; the shell keeps its bell and the top search dialog.
+**Step 2**, each gated, to `reviews/h5-2026-11-18/manhwara/` (rules, entries, recipes, checks,
+faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 7e8c588).
+**Next, exactly: 2b**, mapped 11-21, nothing edited; the plan, read from "the shell keeps its
+bell and the top search dialog" (the owner may correct it): the kit keeps the search button, the
+top dialog, its field, `topbar.js`'s keys and the panel's place from a bell; Manhwara takes what
+the search finds and the bell's list. **Re-home** (one commit, gated): on the list stage
+`kind=layer&row-end=swap`, the row's end giving way (faults.mjs 500–507), and `scroll=on`, 400
+then the bar, 12 kept (498–499); on the shell stage its search dialog (configurator ~686–750) and
+the key model on rows it writes (517–530, 537–556), and the bell opening a plain panel under it
+or beside the rail (494–495). **The move** as 2a's: `bell.js`, `global-search.js`, their entries,
+`.hk-bell-list`, the checks ~452–533 and ~752–890, their faults, both paragraphs; patterns five.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
