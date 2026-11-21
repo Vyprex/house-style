@@ -7,19 +7,19 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**First, before anything of H5: patterns no longer all centralised** (the owner's word,
-11-21; `LESSONS.md` *Open*): parts, icons, rules and motion shared, each project laying out its
-own screens, a pattern central only where several projects share the kind, allowing what each
-needs. **The goal, in the owner's words** (11-21): every project uses only the kit's parts, the
-kit's patterns where they fit, else patterns of its own saved in the project; where several
-projects have a similar pattern, or the owner thinks they should do it the same, it is
-centralised for those projects. A thing no other app does (Ventura's map, Sonora's reader) stays
-the project's own part, built from the kit's look and smaller parts (agreed).
-(1) No pattern by default (the bell: Prospera's opens a screen). (2) The kit's: the Android bar
-of tabs and Settings' list of rows (Sonora, Prospera, Ventura), the desktop top bar (Manhwara,
-Novara); desktop Settings only once Vocara's is compared. Manhwara's: the bell's list, the shelf,
-the detail screen, the global search, items 13, 14, 18 arranged, the filters joining, credits,
-links in ink. Parts stay. (3) A pattern's page lists its parts and options, checked.
+**First, before anything of H5, agreed with the owner 11-21** (`LESSONS.md` *Open*): every
+project uses only the kit's parts, the kit's patterns where they fit, else its own patterns saved
+in it; a pattern several projects share, or the owner wants alike, is centralised for those. A
+thing no other app does (Ventura's map) stays the project's own part. The kit's: the Android bar
+of tabs and Settings' rows, the desktop top bar; desktop Settings once Vocara's is compared.
+Manhwara's: the bell's list, the shelf, the detail screen, the global search, items 13, 14, 18
+arranged, the filters joining, credits, links in ink. **And** small and larger parts apart: a
+larger part places a smaller one and picks its options, never restyles it (of 24 `kit.css`
+rules reaching into another part, about a dozen change its look: the search 36 in a list head,
+a quiet button 32 in tools, the row end's icon button, the badge and status on a cover, *See
+all* in a foot), checked as patterns are; a pattern's or larger part's page lists its parts.
+Later, on the owner's look: the list split (row, cover card, card, selection bar), its behaviour
+kept. **Next:** propose the build order (`INTERFACE.md` first), then build.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
