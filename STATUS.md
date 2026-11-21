@@ -8,18 +8,17 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First, before anything of H5: patterns no longer all centralised** (the owner's word,
-11-21; `LESSONS.md` *Open*). Shared stay the parts (look, behaviour), icons, rules (menu keys,
-layers) and motion; **each project lays out its own screens**, the apps not one like another;
-**a pattern is centralised only where it clearly pays off** (a kind several projects share:
-Android's bottom bar of three tabs, its Settings) and **allows what they need** (Settings takes
-every kind of setting row). **Next, exactly:** propose one plan (rule 10), build nothing: (1)
-`INTERFACE.md` reworded where it requires a pattern (its opening *"not alike, the same"*, *The
-house kit* 4, *Working*, *How it changes*) and when one is centralised (several projects, any
-platform, a form per platform; it allows what each needs). (2) The built patterns (shell, bell's
-list, global search, shelf, detail) and H5's items left (13–17, 19, New chapters) sorted: a part
-stays kit work, a pattern to Manhwara as its own unless it passes (1); also the filters joining,
-the credits' column, the links in ink (proposed Manhwara's). § Next's plan and Manhwara's
-*Paused until H5* told. (3) Whether a pattern's page lists its parts and options (owner unsure).
+11-21; `LESSONS.md` *Open*): parts, icons, rules and motion shared, each project laying out its
+own screens, a pattern central only where several projects share the kind, allowing what each
+needs. **Proposed, waiting on the owner's word** (11-21, nothing built): (1) the test, two
+projects or more, a form per platform; `INTERFACE.md`'s opening, *The house kit* 4, *Working*,
+*How it changes* 2 (a pattern's case 5 only with a second project compared) reworded so. (2) The
+kit's: the shell, the bell's list (Prospera's bell its second), Settings (Vocara's `concept/`
+compared), moving around. Manhwara's, handed over at the H5 carry: the shelf, the detail screen's
+and the global search's layouts (Ctrl K, the key model stay rules), items 13's and 14's
+arrangement, 18, the filters joining, the credits' column, links in ink. Kit work left: item
+13's parts (`.hk-more`, the genre pill), 15–17, 19; § Next and Manhwara's *Paused until H5*
+told. (3) A pattern's page lists its parts and their options, checked against its example.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -61,7 +60,7 @@ without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and
 *Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 committed**; **for the owner to
 see:** `kit.html#detail` (*In the library* puts the status picker in Bookmark's place; facts'
 opener accent on hover; *Bookmark* iconless, none in the kit), `#facts`, `#backdrop`, `#button`
-*As wide as its column*. **Next:** the patterns' change above first; then the owner's word on it and item 13 as that change sorts it.
+*As wide as its column*. **Next:** the patterns' change above first.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
