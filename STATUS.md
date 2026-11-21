@@ -52,9 +52,10 @@ item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
 For the owner to see: item 7's catalogue *Back, Forward and a reload*; item 8's shelf page
 (*Patterns › Screens*), its heading 1.5 lower with a switch than without (centred on the switch's
 middle, or on See all's baseline; centred one by one they stood 1.5 apart).
-**Item 10 sorted and agreed** (11-21; the concept's item 10, *Sorted*): a status picker on a
-cover as a chip, `.hk-corner.hk-start`, the list's option *Status on the cover*. **Next,
-exactly:** build it (KIT.md step 4), from Manhwara's `Covers` (`web/src/home/Home.tsx`).
+**Item 10 built on disk, uncommitted** (11-21): suites passed (list-options 164, layers 191,
+controls 172, catalogue 111, configurator 235), 20 new faults, all 921 planted; no fault run yet.
+**Next, exactly:** the gate (`faults.mjs --changed`, outside Claude Code, watched), commit *H5 item
+10* with its numbers, push; the owner then sees the shelf page's chips and *Status on the cover*.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
