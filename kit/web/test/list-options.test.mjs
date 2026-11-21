@@ -818,7 +818,8 @@ ok(alike.every(s => s.top === 40 && s.under === 16 && s.endGap === 0 && Math.abs
 
 // 7. A status picker on a cover (H5, item 10). On the corner: a chip at the top left drawn as a
 // badge on a cover is, 22 high, 12 px 700, 8 in, its middle the badge's; solid in the status's hue,
-// the dark words on a colour, no dot; none under the title. With no status (the shelf's page): the
+// the dark words on a colour, no dot; none under the title. With no status (one series in three on
+// the stage, as on a page of covers): the
 // sign's black at 60 %, white words after a +, seen only under the pointer, on the card's focus or
 // while its menu is open; that menu headed Bookmark as, with no Remove and no hairline over it, its
 // keys never reaching what is hidden; a picker with a status opens it as written.
@@ -828,14 +829,16 @@ const chipOf = sel => `JSON.stringify((() => { ${inkOf} const s = document.query
         type: g.fontSize + ' ' + g.fontWeight, ground: g.backgroundColor, words: g.color, onAccent: g.color === inkOf('--on-accent'), hue: getComputedStyle(s).getPropertyValue('--hk-swatch').trim(),
         dot: b.querySelector('.hk-swatch').checkVisibility(), add: Boolean(add?.checkVisibility()), seen: getComputedStyle(s).opacity, name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'),
         under: [...s.closest('.hk-cover-card').querySelectorAll('hk-status')].filter(x => !x.closest('.hk-cover')).length }; })())`;
-await onStage('kind=covers&status=on&status-place=corner&picks=off', 1100); await settled();
-const onCorner = JSON.parse(await p.js(chipOf('#stage .hk-cover-card:has(.hk-badge) .hk-cover > hk-status')));
+// The picture opening the series, as on a page of covers, so the card takes the focus.
+await onStage('kind=covers&status=on&status-place=corner&picks=off&opens=on', 1100); await settled();
+// The first series, in the library, with new chapters: its badge beside the chip.
+const onCorner = JSON.parse(await p.js(chipOf('#stage .hk-cover-card[data-id="s1"]:has(.hk-badge) .hk-cover > hk-status')));
 const hexOf = rgb => '#' + rgb.match(/\d+/g).slice(0, 3).map(n => Number(n).toString(16).padStart(2, '0')).join('');
 ok(onCorner.h === 22 && onCorner.top === 8 && onCorner.left === 8 && onCorner.mid === 19 && onCorner.badgeMid === 19 && onCorner.type === '12px 700'
     && hexOf(onCorner.ground) === onCorner.hue && onCorner.onAccent && !onCorner.dot && !onCorner.add && onCorner.seen === '1' && onCorner.under === 0,
     `status on the cover: a chip at the top left, 22 high, 8 in, its middle 19 down as the badge's, 12 px 700, solid in its hue, the words on a colour, no dot, none under the title (${JSON.stringify(onCorner)})`);
-await onStage('', 1100, 'shelf'); await eased();
-const bare ='#stage .hk-shelf .hk-cover-card[data-id="s3"]', kept = '#stage .hk-shelf .hk-cover-card[data-id="s1"]';
+await eased();
+const bare = '#stage .hk-cover-card[data-id="s3"]', kept = '#stage .hk-cover-card[data-id="s1"]';
 const chipAtRest = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));
 await p.mouse('mouseMoved', 1, 1, 'none');
 const coverAt = await p.centre(`${bare} .hk-cover-picture`);
@@ -848,7 +851,7 @@ ok(chipAtRest.seen === '0' && chipPointed.seen === '1' && focused.on && focused.
     && chipPointed.name === 'Bookmark' && chipPointed.label === 'Bookmark' && chipPointed.h === 22 && chipPointed.mid === 19,
     `status on the cover, none yet: + Bookmark on the sign's black at 60 %, white, unseen at rest, seen under the pointer and on the card's focus (${JSON.stringify({ atRest: chipAtRest.seen, chipPointed, focused })})`);
 // Its menu, opened by Enter on it: Bookmark as first, the statuses, nothing hidden reached by the keys.
-const menuOf = `JSON.stringify({ open: document.getElementById('shelf-status').matches(':popover-open'), shown: [...document.querySelectorAll('#shelf-status > *')].filter(e => e.checkVisibility()).map(e => e.localName === 'hr' ? '—' : e.textContent.trim()),
+const menuOf = `JSON.stringify({ open: document.getElementById('list-status').matches(':popover-open'), shown: [...document.querySelectorAll('#list-status > *')].filter(e => e.checkVisibility()).map(e => e.localName === 'hr' ? '—' : e.textContent.trim()),
     focus: document.activeElement.textContent.trim(), seen: getComputedStyle(document.querySelector('${bare} hk-status')).opacity })`;
 await p.key('Enter'); await eased();
 const bareMenu = JSON.parse(await p.js(menuOf));
@@ -866,7 +869,7 @@ ok(bareMenu.open && bareMenu.shown.join('|') === 'Bookmark as|Reading|Plan to re
     `status on the cover, none yet: its menu Bookmark as over the statuses, no Remove and no hairline, ↑ and a letter never reaching them; with a status, as written (${JSON.stringify({ bareMenu, upFrom, letter, keptMenu })})`);
 // A status picked from it bookmarks: the chip takes the status, its hue, and stays seen.
 await p.click(`${bare} .hk-status-pill`); await settled();
-await p.click('#shelf-status [data-value="paused"]'); await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
+await p.click('#list-status [data-value="paused"]'); await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
 const chipPicked = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));
 ok(chipPicked.name === 'On hold' && chipPicked.seen === '1' && !chipPicked.add && hexOf(chipPicked.ground) === chipPicked.hue && chipPicked.label === 'Status: On hold',
     `status on the cover: a status picked from + Bookmark, the chip in its hue, seen at rest (${JSON.stringify(chipPicked)})`);
@@ -903,26 +906,27 @@ for (const [name, query, width] of [['rows', 'continue=on', 1400], ['narrow rows
 }
 ok(Object.values(going).every(({ before, after }) => before.n > 1 && before.widths.join() === '144' && after.n === before.n && after.widths.length === 1 && after.widths[0] > 144 && after.cut === 0 && before.cut === 0),
     `continue: a list's buttons one width, 144 as the app gives; one's words longer, all as wide as it needs, none cut, in rows, at their floors, at a card's end and in one row (${JSON.stringify(going)})`);
-// The shelf's row of cards: Manhwara's words, Chapter N and its count: every button as wide as the
-// widest of the row needs, a card's past its line too (the three drawn at 1400 need less than 144,
-// one past them more), none cut.
-await onStage('', 1400, 'shelf'); await settled();
-const shelfGoing = JSON.parse(await p.js(goingOf));
-ok(shelfGoing.n === 3 && shelfGoing.widths.length === 1 && shelfGoing.widths[0] > 144 && shelfGoing.cut === 0,
-    `continue: the shelf's cards, Chapter N with its count, one width past 144, none cut (${JSON.stringify(shelfGoing)})`);
+// A row of cards: every button as wide as the widest of the row needs, a card's past its line too
+// (the cards drawn at 1400 need 144, one past them made longer more), none cut.
+await onStage('kind=cards&one-row=on&continue=on&picks=off', 1400); await settled();
+const rowGoingBefore = JSON.parse(await p.js(goingOf));
+await p.js(`document.querySelector('#stage .hk-card-list > [data-hk-past] .hk-progress-button > span:first-child').textContent = 'Chapter 1042 of 1060'`); await settled();
+const rowGoing = JSON.parse(await p.js(goingOf));
+ok(rowGoingBefore.widths.join() === '144' && rowGoing.n === rowGoingBefore.n && rowGoing.n > 1 && rowGoing.widths.length === 1 && rowGoing.widths[0] > 144 && rowGoing.cut === 0,
+    `continue: a card past a row's line made longer, the row's buttons as wide as it needs, one width past 144, none cut (${JSON.stringify({ before: rowGoingBefore, after: rowGoing })})`);
 // A write into a card drawn measures the row again, and the cards past its line still count: the
 // width stays the widest of them all, not the widest drawn (which a card coming into the line cut).
 await p.js(`document.querySelector('#stage .hk-card-list .hk-card .hk-secondary').textContent = 'Read just now'`); await settled();
 const rewritten = JSON.parse(await p.js(goingOf));
-ok(rewritten.widths.join() === shelfGoing.widths.join() && rewritten.cut === 0,
-    `continue: a write into a row of cards measures it again, the cards past its line counted, the width as before (${JSON.stringify({ before: shelfGoing, after: rewritten })})`);
+ok(rewritten.widths.join() === rowGoing.widths.join() && rewritten.widths[0] > 144 && rewritten.cut === 0,
+    `continue: a write into a row of cards measures it again, the cards past its line counted, the width as before (${JSON.stringify({ before: rowGoing, after: rewritten })})`);
 // The cards past the line drawn for the measure alone: as it returns they are past it again, before
 // the grid's resize marks them (which would hide the fault from any later read).
 const pastKept = JSON.parse(await p.js(`(async () => { const list = document.querySelector('#stage .hk-card-list'), count = () => list.querySelectorAll(':scope > [data-hk-past]').length;
     const { fitContinue } = await import(new URL('../web/columns.js', location)); const before = count(); fitContinue(list); return JSON.stringify({ before, after: count() }); })()`));
 ok(pastKept.before > 0 && pastKept.after === pastKept.before, `continue: measuring a row of cards leaves those past its line undrawn (${JSON.stringify(pastKept)})`);
 // A row of cards first seen before it is drawn (in a part not shown) is measured once it is: a copy
-// of the shelf's, nothing written on it, put in hidden, then shown, so neither its cards being
+// of the row's, nothing written on it, put in hidden, then shown, so neither its cards being
 // written nor the fonts measure it.
 await p.js(`(() => { const list = document.querySelector('#stage .hk-card-list'), copy = list.cloneNode(true), wrap = document.createElement('div');
     copy.style.removeProperty('--hk-continue'); wrap.id = 'shown-later'; wrap.style.display = 'none'; wrap.append(copy); list.after(wrap); })()`);
@@ -930,7 +934,7 @@ await settled();
 await p.js(`document.getElementById('shown-later').style.display = ''`); await settled();
 const laterGoing = JSON.parse(await p.js(`JSON.stringify((() => { const b = [...document.querySelectorAll('#shown-later .hk-progress-button')].filter(x => x.checkVisibility());
     return { widths: [...new Set(b.map(x => Math.round(x.getBoundingClientRect().width * 10) / 10))], cut: b.filter(x => x.firstElementChild.scrollWidth > x.firstElementChild.clientWidth).length, n: b.length }; })())`));
-ok(laterGoing.n === 3 && laterGoing.widths.join() === shelfGoing.widths.join() && laterGoing.cut === 0,
-    `continue: a row of cards first drawn after it is written, measured once drawn, as wide as the shelf's, none cut (${JSON.stringify(laterGoing)})`);
+ok(laterGoing.n === rowGoing.n && laterGoing.widths.join() === rowGoing.widths.join() && laterGoing.cut === 0,
+    `continue: a row of cards first drawn after it is written, measured once drawn, as wide as the row's, none cut (${JSON.stringify(laterGoing)})`);
 
 await finish();

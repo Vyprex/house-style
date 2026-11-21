@@ -1096,54 +1096,66 @@ ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && tu
     && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
     `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
 
-// 12b. A detail screen (H5, item 12; Manhwara's series page): the art across its top 420 high,
-// blurred 40, fading down; two columns 260 and the rest, 36 apart, 120 down; the first sticky 24 under
-// the window's top (no bar on the stage), its cover the column's width at 18 corners, 18 to the main
-// action, 10 to Bookmark, 20 to the facts, the buttons as wide as the column; the facts' box 14 16,
-// 12 corners, 13 px, names faint, values at the end. In the library the status picker stands in
-// Bookmark's place at its size, so the facts stay where they were. The large cover opens nothing,
-// so it does not grow under the pointer.
+// 12b. A detail screen (H5, item 12; Manhwara's series page), the pattern: the art at its top, behind
+// the screen, which isolates it; two columns 260 and the rest, 36 apart, 120 down; the first sticky 24
+// under the window's top (no bar on the stage), its cover the column's width, 18 to the main action,
+// 10 to Bookmark, 20 to the facts, the buttons as wide as the column. In the library the status
+// picker stands in Bookmark's place at its size, so the facts stay where they were. The parts it
+// places are checked on their own stages: the art and the facts in controls, the large cover and the
+// large status picker on the button's below.
 const detailAt = () => p.js(`JSON.stringify((() => {
     const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), r1 = v => Math.round(v * 10) / 10;
     const d = q('.hk-detail'), art = q('.hk-backdrop'), side = q('.hk-detail-side'), main = q('.hk-detail-main'), cover = q('.hk-detail-side .hk-cover-picture');
-    const go = q('.hk-detail-side > .hk-button.primary'), keep = q('.hk-detail-side > :is(.hk-button:not(.primary), hk-status)'), pill = keep.querySelector('.hk-status-pill') ?? keep;
-    const facts = q('.hk-facts'), dt = facts.querySelector('dt'), dds = [...facts.querySelectorAll('dd')], tok = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = S(e).color; e.remove(); return c; };
-    return { art: { h: r1(R(art).height), top: r1(R(art).top - R(d).top), blur: S(art).filter.includes('blur(40px)'), mask: S(art).maskImage.includes('linear-gradient'), behind: S(art).zIndex === '-1' && S(d).isolation === 'isolate' },
+    const go = q('.hk-detail-side > .hk-button.primary'), keep = q('.hk-detail-side > :is(.hk-button:not(.primary), hk-status)'), pill = keep.querySelector('.hk-status-pill') ?? keep, facts = q('.hk-facts');
+    return { art: { top: r1(R(art).top - R(d).top), behind: S(art).zIndex === '-1' && S(d).isolation === 'isolate' },
         side: r1(R(side).width), apart: r1(R(main).left - R(side).right), down: r1(R(side).top - R(d).top), sticky: S(side).position + ' ' + S(side).top,
-        cover: { w: r1(R(cover).width), radius: S(cover).borderTopLeftRadius, after: r1(R(go).top - R(cover.parentElement).bottom) },
-        go: { w: r1(R(go).width), h: r1(R(go).height) }, keep: { w: r1(R(pill).width), h: r1(R(pill).height), radius: S(pill).borderTopLeftRadius, size: S(pill).fontSize, after: r1(R(keep).top - R(go).bottom) },
-        facts: { above: r1(R(facts).top - R(keep).bottom), top: r1(R(facts).top), pad: S(facts).padding, radius: S(facts).borderTopLeftRadius, size: S(facts).fontSize,
-            faint: S(dt).color === tok('var(--text-faint)'), ink: S(dds[1]).color === tok('var(--text)'), end: dds.every(e => { const rg = document.createRange(); rg.selectNodeContents(e); return Math.abs(rg.getBoundingClientRect().right - (R(facts).right - 16)) < 1; }),
-            gap: r1(R(dds[2]).top - R(dds[1]).bottom) } }; })())`).then(JSON.parse);
+        cover: { w: r1(R(cover).width), after: r1(R(go).top - R(cover.parentElement).bottom) },
+        go: { w: r1(R(go).width), h: r1(R(go).height) }, keep: { w: r1(R(pill).width), h: r1(R(pill).height), after: r1(R(keep).top - R(go).bottom) },
+        facts: { above: r1(R(facts).top - R(keep).bottom), top: r1(R(facts).top) } }; })())`).then(JSON.parse);
 await onStage('', 1400, 'detail'); await p.drawn();
 const detailOut = await detailAt();
 await onStage('library=in', 1400, 'detail'); await p.drawn();
 const detailIn = await detailAt();
-ok(detailOut.art.h === 420 && detailOut.art.top === 0 && detailOut.art.blur && detailOut.art.mask && detailOut.art.behind,
-    `detail stage: the art across its top 420 high, blurred 40, fading down, behind the screen (${JSON.stringify(detailOut.art)})`);
+ok(detailOut.art.top === 0 && detailOut.art.behind,
+    `detail stage: the art across its top, behind the screen, which isolates it (${JSON.stringify(detailOut.art)})`);
 ok(detailOut.side === 260 && detailOut.apart === 36 && detailOut.down === 120 && detailOut.sticky === 'sticky 24px',
     `detail stage: two columns, 260 and the rest, 36 apart, 120 down, the first sticky 24 under the top (${JSON.stringify(detailOut)})`);
-ok(detailOut.cover.w === 260 && detailOut.cover.radius === '18px' && detailOut.cover.after === 18 && detailOut.go.w === 260 && detailOut.go.h === 40
+ok(detailOut.cover.w === 260 && detailOut.cover.after === 18 && detailOut.go.w === 260 && detailOut.go.h === 40
     && detailOut.keep.w === 260 && detailOut.keep.h === 40 && detailOut.keep.after === 10 && detailOut.facts.above === 20,
-    `detail stage: the cover the column's width at 18 corners, 18 to the main action, 10 to Bookmark, 20 to the facts, each button 260 × 40 (${JSON.stringify({ cover: detailOut.cover, go: detailOut.go, keep: detailOut.keep, facts: detailOut.facts.above })})`);
-ok(detailOut.facts.pad === '14px 16px' && detailOut.facts.radius === '12px' && detailOut.facts.size === '13px' && detailOut.facts.faint && detailOut.facts.ink && detailOut.facts.end && detailOut.facts.gap === 6,
-    `detail stage: the facts a box 14 16 at 12 corners, 13 px, names faint, values full ink at its end, 6 apart (${JSON.stringify(detailOut.facts)})`);
-ok(detailIn.keep.w === 260 && detailIn.keep.h === 40 && detailIn.keep.radius === '12px' && detailIn.keep.size === '14px' && detailIn.facts.top === detailOut.facts.top,
-    `detail stage: in the library the status picker in Bookmark's place, 260 × 40 at 12 corners, 14 px, the facts where they were (${JSON.stringify({ in: detailIn.keep, out: detailOut.keep, top: [detailIn.facts.top, detailOut.facts.top] })})`);
-{
-    const c = await p.js(`JSON.stringify((() => { const r = document.querySelector('.hk-detail-side .hk-cover').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })())`).then(JSON.parse);
-    await p.mouse('mouseMoved', c[0], c[1], 'none'); await eased();
-    const scale = await p.js(`new DOMMatrix(getComputedStyle(document.querySelector('.hk-detail-side .hk-cover-picture > img')).transform).a`);
-    await p.mouse('mouseMoved', 1, 1, 'none');
-    ok(Number(scale) === 1, `detail stage: the large cover, opening nothing, keeps its size under the pointer (scale ${scale})`);
-}
+    `detail stage: the cover the column's width, 18 to the main action, 10 to Bookmark, 20 to the facts, each button 260 × 40 (${JSON.stringify({ cover: detailOut.cover, go: detailOut.go, keep: detailOut.keep, facts: detailOut.facts.above })})`);
+ok(detailIn.keep.w === 260 && detailIn.keep.h === 40 && detailIn.facts.top === detailOut.facts.top,
+    `detail stage: in the library the status picker in Bookmark's place, 260 × 40, the facts where they were (${JSON.stringify({ in: detailIn.keep, out: detailOut.keep, top: [detailIn.facts.top, detailOut.facts.top] })})`);
 // The button's own As wide as its column, on its stage: a column that does not stretch what it holds,
 // so .hk-fill alone makes each button its width, its words centred.
 await onStage('fill=on', 1400, 'button'); await p.drawn();
-const filled = await p.js(`JSON.stringify([...document.querySelectorAll('.app-column > .hk-button')].map(b => { const r = b.getBoundingClientRect(), k = b.parentElement.getBoundingClientRect(), rg = document.createRange();
-    rg.selectNodeContents(b); const w = rg.getBoundingClientRect(); return { w: Math.round(r.width), column: Math.round(k.width), centred: Math.abs((w.left + w.right) / 2 - (r.left + r.right) / 2) < 1 }; }))`).then(JSON.parse);
-ok(filled.length === 2 && filled.every(b => b.w === b.column && b.column === 260 && b.centred),
-    `button stage: fill=on, each button as wide as its column of 260, its words centred (${JSON.stringify(filled)})`);
+const columnOf = `JSON.stringify((() => { const k = document.querySelector('.app-column'), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), pill = k.querySelector('hk-status > .hk-status-pill');
+    const buttons = [...k.querySelectorAll(':scope > .hk-button')].map(b => { const r = R(b), rg = document.createRange(); rg.selectNodeContents(b); const w = rg.getBoundingClientRect();
+        return { w: Math.round(r.width), column: Math.round(R(k).width), centred: Math.abs((w.left + w.right) / 2 - (r.left + r.right) / 2) < 1 }; });
+    const cover = k.querySelector('.hk-cover-picture'), last = k.lastElementChild;
+    return { buttons, bottom: Math.round(R(last).bottom - R(k).top), cover: cover && { w: Math.round(R(cover).width), radius: S(cover).borderTopLeftRadius },
+        pill: pill && { w: Math.round(R(pill).width), h: Math.round(R(pill).height), radius: S(pill).borderTopLeftRadius, size: S(pill).fontSize } }; })())`;
+const filled = JSON.parse(await p.js(columnOf));
+ok(filled.buttons.length === 2 && filled.buttons.every(b => b.w === b.column && b.column === 260 && b.centred),
+    `button stage: fill=on, each button as wide as its column of 260, its words centred (${JSON.stringify(filled.buttons)})`);
+// Cover above (H5, item 12; the owner, 2026-11-21): the cover large, the column's width at 18
+// corners; opening nothing, it does not grow under the pointer.
+await onStage('fill=on&cover=on', 1400, 'button'); await p.drawn();
+const covered = JSON.parse(await p.js(columnOf));
+ok(covered.cover?.w === 260 && covered.cover.radius === '18px',
+    `button stage: cover=on, the cover large, its column's 260 wide at 18 corners (${JSON.stringify(covered.cover)})`);
+{
+    const c = await p.centre('.app-column .hk-cover');
+    await p.mouse('mouseMoved', c.x, c.y, 'none'); await eased();
+    const scale = await p.js(`new DOMMatrix(getComputedStyle(document.querySelector('.app-column .hk-cover-picture > img')).transform).a`);
+    await p.mouse('mouseMoved', 1, 1, 'none');
+    ok(Number(scale) === 1, `button stage: cover=on, the large cover, opening nothing, keeps its size under the pointer (scale ${scale})`);
+}
+// In the library: the status picker large in Bookmark's place, a button's 260 × 40 at 12 corners,
+// 14 px, so the column ends where it did.
+await onStage('fill=on&library=on', 1400, 'button'); await p.drawn();
+const kept = JSON.parse(await p.js(columnOf));
+ok(kept.pill?.w === 260 && kept.pill.h === 40 && kept.pill.radius === '12px' && kept.pill.size === '14px' && kept.bottom === filled.bottom,
+    `button stage: library=on, the status picker in Bookmark's place, 260 × 40 at 12 corners, 14 px, the column ending where it did (${JSON.stringify({ pill: kept.pill, bottom: [kept.bottom, filled.bottom] })})`);
 
 // 13. kit.html itself aligned (the stages are checked in 1): every part's page, its navigation, side
 // and markup. The Turned off line is not: its words take two lines, and the check judges one-line things.

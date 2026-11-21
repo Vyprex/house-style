@@ -41,6 +41,12 @@ const pickers = o => o.status === 'on';
 /** A series' status: its words, or with the option, its picker (in a cell of its own, which hides). */
 const statusOf = (o, s, rank = '') => (pickers(o) ? `<hk-status class="hk-fill"${rank} menu="list-status" value="${s.status}"></hk-status>` : statusWords(s, rank));
 /**
+ * Whether a series is in the library where the status stands on its cover: two in three are, as on a
+ * page of covers (Manhwara's Home); the rest show + Bookmark under the pointer, its menu Bookmark as.
+ */
+const mine = s => Number(s.id.slice(1)) % 3 !== 0;
+const chipOf = s => `<hk-status class="hk-corner hk-start" menu="list-status" value="${mine(s) ? s.status : ''}" placeholder="Bookmark" heading="Bookmark as"></hk-status>`;
+/**
  * Going on where the owner left off (Manhwara's continue button): how far read on its line, the accent
  * where chapters are new, their count in a badge — not on a cover, whose corner has it already.
  */
@@ -155,7 +161,7 @@ function itemOf(s, o, kind, print) {
     // or the status on the cover's top left, as a chip, the rating alone under.
     if (kind === 'covers') {
         const corner = pickers(o) && o['status-place'] === 'corner';
-        const status = corner ? '' : statusOf(o, s), chip = corner ? `<hk-status class="hk-corner hk-start" menu="list-status" value="${s.status}"></hk-status>` : '';
+        const status = corner ? '' : statusOf(o, s), chip = corner ? chipOf(s) : '';
         return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${chip}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
         ${opener(o, s, 'hk-cover-title', esc(s.title))}${o.continue === 'on' ? continueOf(s, '', false) : ''}${o.rating === 'on' ? `<span class="app-cover-line">${corner ? '<span></span>' : status}${ratingBox(s)}</span>` : status}</div>`;
     }

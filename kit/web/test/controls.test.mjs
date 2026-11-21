@@ -855,6 +855,25 @@ ok(grid.answers.every(a => JSON.stringify(a.picture) === '[28,40,"4px",8,8]' && 
 await p.click('#answers-match .hk-grid > .hk-answer'); await settled();
 ok(await said() === 'Answered: The Lantern Keeper' && await attr('#answers-match .hk-grid > .hk-answer', 'aria-checked') === null, `answer grid: a press answers, no checked state left (${await said()})`);
 
+// The facts (H5, item 12; Manhwara's series page): a box 14 16 at 12 corners, 13 px; each name faint
+// at the start, its value full ink at the end, 6 apart. Checked on its own card, as wide as a detail
+// screen's first column.
+const facts = await p.js(`(() => { const f = document.querySelector('#facts-card .hk-facts'), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), dds = [...f.querySelectorAll('dd')];
+    const ink = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = S(e).color; e.remove(); return c; };
+    return { pad: S(f).padding, radius: S(f).borderTopLeftRadius, size: S(f).fontSize, faint: S(f.querySelector('dt')).color === ink('var(--text-faint)'), ink: S(dds[1]).color === ink('var(--text)'),
+        end: dds.every(e => { const rg = document.createRange(); rg.selectNodeContents(e); return Math.abs(rg.getBoundingClientRect().right - (R(f).right - 16)) < 1; }),
+        gap: Math.round((R(dds[2]).top - R(dds[1]).bottom) * 10) / 10 }; })()`);
+ok(facts.pad === '14px 16px' && facts.radius === '12px' && facts.size === '13px' && facts.faint && facts.ink && facts.end && facts.gap === 6,
+    'facts: a box 14 16 at 12 corners, 13 px, names faint, values full ink at its end, 6 apart ' + JSON.stringify(facts));
+// The art across a screen's top (H5, item 12): 420 high from the top of what holds it, blurred 40,
+// fading down, behind what the screen shows; on its card, as a detail screen holds it, in a box that
+// isolates it.
+const backdrop = await p.js(`(() => { const b = document.querySelector('#backdrop-card .hk-backdrop'), s = getComputedStyle(b), r = b.getBoundingClientRect();
+    return { h: Math.round(r.height * 10) / 10, top: Math.round((r.top - b.parentElement.getBoundingClientRect().top) * 10) / 10, blur: s.filter.includes('blur(40px)'), mask: s.maskImage.includes('linear-gradient'),
+        behind: s.zIndex === '-1', art: s.backgroundImage.startsWith('url(') }; })()`);
+ok(backdrop.h === 420 && backdrop.top === 0 && backdrop.blur && backdrop.mask && backdrop.behind && backdrop.art,
+    'art across the top: 420 high from its top, the picture blurred 40, fading down, behind what is shown ' + JSON.stringify(backdrop));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);
