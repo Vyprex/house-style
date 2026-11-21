@@ -286,6 +286,22 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
    120 at least, `--hk-cover-width`), 20 apart, the rest not drawn; the cover card as built (H3).
    Shelves 40 apart (`--space-7` is 48: Manhwara's 40 kept, as `--shelf-gap`). Until its list
    comes, the places stand waiting (`.hk-waiting`); a list being replaced stays, faded (as built).
+   **Sorted by KIT.md step 3** (2026-11-21, before building; *g.w.* gives way):
+   - *Parts as they are:* a shelf is a list of things of the kind *covers* (the list part), its
+     top on one line (`.hk-list-top.hk-one-line`): the heading `.hk-heading`, 18 px 600 (20 650
+     g.w.); its switch `hk-segmented` at 40 (38 g.w.) or a filter's chip `hk-filter` at 32 (the
+     outlined pill button 34 g.w.); `a.hk-see-all.hk-end` at the line's end; the cover card as
+     built; the list's *While loading* (placeholders, the last covers faint).
+   - *Figures named:* the list top's 16 above the list (Manhwara's 12 g.w.: one list top, one gap);
+     the one line's 24 between the heading and what follows it (Manhwara's 12 g.w.).
+   - *The list's new option* **One row** (`.hk-one-row` on the `.hk-cover-grid`, for covers): as
+     many cells as fit at `--hk-cover-width`, 20 apart as the grid's, the rest not drawn and out
+     of the Tab order. CSS cannot know how many fit, so `columns.js` measures it, as Manhwara's
+     `OneRow` does (`--hk-cells` on the grid, `data-hk-past` on each cell past the last).
+   - *A pattern* **A shelf** (`.hk-shelf`, the catalogue's *Screens*): places the list's top and
+     its one row; the top at least 40 high, so a shelf with no switch stands as one with one;
+     shelves 40 apart (`.hk-shelf + .hk-shelf`, a figure of the pattern's alone, so no token:
+     `--space-7`'s 48 is not taken). Layout alone, checked as every pattern's.
 9. **A ranked cover** (new, `.hk-cover-rank`): its place's figure on the cover at its foot left
    (left 8, bottom 6), 34 px 800 white with a dark shadow, the same on every theme, as the sign is.
 10. **On a cover:** in the library, its status picker as a chip at the top left (H3's
