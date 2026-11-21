@@ -6,6 +6,7 @@
 
 import { iconSvg, orderIcon } from './icons.js';
 import { parseHex, toHex } from './theme.js';
+import { chooseFrom } from './choosing.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
@@ -198,7 +199,7 @@ define('hk-place', HkPlace);
  * first opens and found by hiding the rest, so a list of thousands stays quick.
  */
 let steppers = 0;
-const stepperRow = (item, current) => `<button type="button" data-value="${escapeHtml(item.value)}"${current ? ' aria-current="true"' : ''}>`
+const stepperRow = (item, current) => `<button type="button" role="option" aria-selected="false" tabindex="-1" data-value="${escapeHtml(item.value)}"${current ? ' aria-current="true"' : ''}>`
     + `<span class="hk-stepper-number hk-figures">${escapeHtml(item.number ?? item.value)}</span><span class="hk-stepper-name">${escapeHtml(item.name ?? '')}</span></button>`;
 class HkStepper extends HTMLElement {
     static observedAttributes = ['value', 'step', 'heading', 'line', 'first', 'last', 'placeholder', 'empty'];
@@ -211,7 +212,7 @@ class HkStepper extends HTMLElement {
             + `<button type="button" class="hk-stepper-middle"><span class="hk-stepper-words"><span class="hk-stepper-heading"></span><span class="hk-stepper-line"></span></span>${iconSvg('opens-here')}</button>`
             + `<button type="button" class="hk-icon-button hk-stepper-next">${iconSvg('next')}</button></div>`
             + `<div class="hk-stepper-box" id="${id}" hidden><label class="hk-search hk-pill">${iconSvg('search')}<input type="search"><button type="button" class="hk-search-clear" tabindex="-1">${iconSvg('close')}</button></label>`
-            + `<div class="hk-scroll"><div class="hk-scroll-area hk-stepper-list"></div><hk-scrollbar></hk-scrollbar></div><p class="hk-stepper-empty" hidden></p></div>`;
+            + `<div class="hk-scroll"><div class="hk-scroll-area hk-stepper-list" role="listbox"></div><hk-scrollbar></hk-scrollbar></div><p class="hk-stepper-empty" hidden></p></div>`;
         [this.previous, this.middle, this.next] = this.querySelectorAll('.hk-stepper-row > button');
         this.box = this.querySelector('.hk-stepper-box');
         this.field = this.box.querySelector('input');
@@ -223,14 +224,12 @@ class HkStepper extends HTMLElement {
         this.field.addEventListener('input', () => this.find());
         this.list.addEventListener('click', e => { const b = e.target.closest('button[data-value]'); if (b) this.pick(b.dataset.value); });
         this.box.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); return; }
-            const shown = [...this.list.querySelectorAll(':scope > button:not([hidden])')];
-            if (e.key === 'Enter' && e.target === this.field) { e.preventDefault(); if (shown[0]) this.pick(shown[0].dataset.value); return; }
-            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-            e.preventDefault();
-            const at = shown.indexOf(e.target), to = e.key === 'ArrowDown' ? (at < 0 ? 0 : at + 1) : at - 1;
-            if (to < 0) this.field.focus(); else shown[Math.min(to, shown.length - 1)]?.focus();
+            if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); }
         });
+        // Its search over the steps: the one key model of a field over a list (choosing.js), the
+        // field keeping focus, ↓ ↑ choosing a step, Enter picking it, or the first found.
+        chooseFrom(this.field, { within: this.list, row: '.hk-stepper-list > button', rows: () => [...this.list.querySelectorAll(':scope > button:not([hidden])')],
+            act: b => this.pick(b.dataset.value) });
         this.sync();
     }
     /** The steps, in their order: [{ value, number, name, heading }]; null for a stepper whose place the app keeps. */

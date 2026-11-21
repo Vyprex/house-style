@@ -392,18 +392,38 @@ await type('z');
 const none = await stOpenLook();
 ok(none.rows === 0 && JSON.stringify(none.empty) === '["No chapter matches","center",true]', `stepper: nothing found, said centred in the faint grey (${JSON.stringify(none.empty)})`);
 await p.key('Backspace');
+// Its search is a field over a list (choosing.js): it keeps focus, ↓ ↑ choose a step.
+const stKeys = () => p.js(`JSON.stringify((() => { const el = document.querySelector('${stp}'), i = el.querySelector('.hk-stepper-box input'), rows = [...el.querySelectorAll('.hk-stepper-list > button:not([hidden])')];
+    const chosen = el.querySelectorAll('.hk-stepper-list > [data-hk-chosen]'), c = chosen[0];
+    return { field: document.activeElement === i, at: chosen.length === 1 ? rows.indexOf(c) : chosen.length ? 'many' : -1, value: c?.dataset.value ?? null,
+        named: c ? i.getAttribute('aria-activedescendant') === c.id && c.getAttribute('aria-selected') === 'true' : !i.hasAttribute('aria-activedescendant'),
+        role: [i.getAttribute('role'), el.querySelector('.hk-stepper-list').getAttribute('role'), rows[0]?.getAttribute('role'), rows[0]?.tabIndex].join(),
+        shaded: c ? getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)' : null }; })())`).then(JSON.parse);
 await p.key('ArrowDown'); await p.key('ArrowDown'); await p.key('ArrowUp'); await p.key('ArrowDown');
-const rowKeyed = await p.js(`document.activeElement.dataset.value`);
+const rowKeyed = await stKeys();
+await p.key('ArrowUp'); await p.key('ArrowUp'); await p.key('ArrowUp');
+const backUp = await stKeys();
+ok(rowKeyed.field && rowKeyed.at === 1 && rowKeyed.value === '9' && rowKeyed.named && rowKeyed.shaded && rowKeyed.role === 'combobox,listbox,option,-1'
+    && backUp.field && backUp.at === -1 && backUp.named,
+    `stepper: ↓ and ↑ choose among what is found, shaded, the field keeping focus; ↑ from the first back to it, none chosen (${JSON.stringify([rowKeyed, backUp])})`);
+for (let k = 0; k < 70; k++) await p.key('ArrowDown');
+const atLast = await stKeys();
+ok(atLast.field && atLast.at === 59, `stepper: ↓ stays on the last found, never wrapping (${JSON.stringify(atLast)})`);
+await p.key('ArrowUp'); await p.key('ArrowUp'); await p.key('Backspace'); await p.key('t');
+const retyped = await stKeys();
+ok(retyped.field && retyped.at === -1, `stepper: typing starts over with none chosen (${JSON.stringify(retyped)})`);
+await p.key('ArrowDown'); await p.key('ArrowDown');
+const keyed = (await stKeys()).value;
 await p.key('Enter'); await settled();
-ok(rowKeyed === '9' && await attr(stp, 'value') === '9' && (await said()).includes('change: "9"') && !(await stOpenLook()).shown
+ok(keyed === '9' && await attr(stp, 'value') === '9' && (await said()).includes('change: "9"') && !(await stOpenLook()).shown
     && await p.js(`document.activeElement === document.querySelector('${stp} .hk-stepper-middle')`),
-    `stepper: ↓ and ↑ move through what is found, Enter picks, the list closes, the focus on the middle (${rowKeyed}, ${await said()})`);
+    `stepper: Enter picks the chosen step, the list closes, the focus on the middle (${keyed}, ${await said()})`);
 await p.key('Enter'); await settled();
-const reopened = await stOpenLook();
+const reopened = await stOpenLook(), reopenedKeys = await stKeys();
 for (const k of '300') await p.key(k);
 await p.key('Enter'); await settled();
-ok(reopened.shown && reopened.field[2] && reopened.rows === 300 && reopened.current[0] === '9' && await attr(stp, 'value') === '300' && !(await stOpenLook()).shown,
-    `stepper: opened again its search empty; Enter in the field picks the first found (${await attr(stp, 'value')})`);
+ok(reopened.shown && reopened.field[2] && reopened.rows === 300 && reopened.current[0] === '9' && reopenedKeys.at === -1 && reopenedKeys.named && await attr(stp, 'value') === '300' && !(await stOpenLook()).shown,
+    `stepper: opened again its search empty, none chosen; Enter in the field picks the first found (${await attr(stp, 'value')}, ${JSON.stringify(reopenedKeys)})`);
 await p.click(stp + ' .hk-stepper-middle'); await settled();
 await p.key('Escape'); await settled();
 ok(!(await stOpenLook()).shown && await attr(stp, 'value') === '300' && await p.js(`document.activeElement === document.querySelector('${stp} .hk-stepper-middle')`),

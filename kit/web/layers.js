@@ -16,6 +16,7 @@
 // and closes on nothing but its own time, its Undo or its ×.
 
 import { iconSvg, orderIcon } from './icons.js';
+import { chooseFrom } from './choosing.js';
 
 const escapeAttr = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -635,18 +636,35 @@ class HkMenu extends HkPopover {
     openAt(where, opener) { if (this.hasAttribute('order')) this.sync(); super.openAt(where, opener); }
     /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. A field at its head takes focus either way. */
     opened() {
-        if (this.field) { this.field.focus({ preventScroll: true }); return; }
+        if (this.field) { this.chooser(); this.field.focus({ preventScroll: true }); return; }
         if (openedByPointer(this)) { this.tabIndex = -1; this.focus({ preventScroll: true }); return; }
         this.start?.focus({ preventScroll: true });
+    }
+    /**
+     * A field at its head over the facets: the one key model of a field over a list (choosing.js),
+     * the field keeping focus, ↓ ↑ choosing a facet, Enter picking it; a slider of one's own takes
+     * focus as they reach it.
+     */
+    chooser() {
+        return chooseFrom(this.field, { within: this, row: '.hk-menu-item', rows: () => this.stops.filter(s => s.checkVisibility()),
+            act: b => b.click(), takesFocus: s => s instanceof HTMLInputElement && s.type === 'range' });
     }
     key(e) {
         const items = this.items, stops = this.stops, at = stops.indexOf(document.activeElement), from = stops.indexOf(this.start);
         const move = i => { e.preventDefault(); stops[(i + stops.length) % stops.length]?.focus(); };
         // On a slider of one's own, ↑↓ and Tab are the menu's; the other keys move the slider.
         if (e.target instanceof HTMLInputElement && e.target.type === 'range' && stops.includes(e.target) && !['ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) return;
-        // In the field the keys type; ↓ leaves it for the first facet, ↑ from the first facet comes back.
-        if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }
-        if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }
+        // In the field the keys type, and ↓ ↑ Enter are its chooser's; from a slider ↑ ↓ go back to
+        // the field, choosing the stop before or after it, never wrapping.
+        if (this.field && e.target === this.field) return;
+        if (this.field && at >= 0 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            e.preventDefault();
+            const to = stops[e.key === 'ArrowUp' ? at - 1 : at + 1];
+            if (!to && e.key === 'ArrowDown') return;
+            this.field.focus();
+            this.chooser().choose(to ?? null);
+            return;
+        }
         if (this.field && e.target.closest?.('.hk-search')) return;
         if (e.key === 'ArrowDown') move(at < 0 ? from : at + 1);
         else if (e.key === 'ArrowUp') move(at < 0 ? from : at - 1);

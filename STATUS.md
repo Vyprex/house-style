@@ -47,13 +47,11 @@ item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
 owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
 560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers.
-**Item 21** (11-21), uncommitted: `kit/web/choosing.js` the one key model, the global search,
-the facets' search and the stepper's taking it (INTERFACE.md *Keyboard*); controls 172, layers
-191, configurator 230, catalogue 109 passed; 44 would be planted. Its gate (44, 1 at once, ~45
-min) started detached, its log path given to the owner: 0 ran, 0 caught, 0 missed at handover.
-For the owner to see: a chosen facet or step shaded as under the pointer, no ↵; a slider of one's
-own under a field takes focus as ↓ ↑ reach it. **Next:** the gate's numbers (its log, or the gate
-again, detached, with Monitor), then commit item 21 with them; then item 7.
+**Item 21** (11-21) committed: `kit/web/choosing.js` the one key model, the global search,
+the facets' search and the stepper's taking it (INTERFACE.md *Keyboard*); its gate 44 ran, 44
+caught, 0 missed (1199 s, 1 at once). For the owner to see: a chosen facet or step shaded as
+under the pointer, no ↵; a slider of one's own under a field takes focus as ↓ ↑ reach it.
+**Next:** item 7.
 **For the owner** (`LESSONS.md` *Open*, 11-21): the 1-at-once rule slipped; proposed,
 `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of

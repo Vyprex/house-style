@@ -460,7 +460,8 @@ the first built so (H5); a part built before follows when it is next changed.
   the head 12, as from the sides); a facet under the pointer shaded as in a menu, rounded and 6 in
   from the panel, at the hairline's strength (the owner's word at the pictures, 2026-11-08: one
   inset on all four sides would take the shade to the panel's edge); for a set
-  too long to list, a search field at the menu's head over the facets, the picked ones first, as
+  too long to list, a search field at the menu's head over the facets (a field over a list, *On
+  the desktop*, *Keyboard*), the picked ones first, as
   many as the app gives and a grey line for the rest; a value of one's own (a length, an age)
   as a last facet whose words follow a slider under it, the slider set in to the facets' words
   with no value box and no reset, picked where it is let go and the menu left open (Manhwara's,
@@ -494,7 +495,8 @@ at H4: the notice bar, at a screen's whole width above its heading, for what is 
 on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
 running job; answered, it says so in place, kept where it is so the page never moves. And the
 stepper, *‹ Week ›* or *‹ Chapter 56 ›*: an arrow with no step that way greyed, its tooltip
-saying why; where the steps can be listed, its middle opens them all under it with a search, the
+saying why; where the steps can be listed, its middle opens them all under it with a search (a
+field over a list, *On the desktop*, *Keyboard*), the
 current one shaded as in a menu, and a long list opens as fast as a short one. And the key
 editor, in a wide dialog with a title and ×: each action's keys as caps at its row's end, up to
 two; a cap pressed listens for the new key (Esc cancels), which is taken, never acted on; a key
@@ -612,11 +614,9 @@ screen, the page of figures, Settings.
   all*, the one action of each heading line), each whole or, the app's choice, so many rows in
   all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest, a group with
   none left out with its heading. The typed words in the accent; at a row's end the app's choice:
-  the status pill or *Bookmark*, nothing, or as a picker one action (below). The field keeps
-  focus: ↓ ↑ choose a row, never wrapping: ↓ stays on the last, ↑ from the first goes back to the
-  field with none chosen (the owner's, 2026-11-19), the chosen one shaded with ↵ at its end as
-  the list's chosen rows are; typing still types, and starts over with none chosen. Enter opens
-  the chosen one, or the first result with none chosen. Typed: at the list's foot how many and a
+  the status pill or *Bookmark*, nothing, or as a picker one action (below). Its field is a
+  field over a list (*Keyboard*, below), the chosen row shaded with ↵ at its end as the list's
+  chosen rows are; Enter opens it. Typed: at the list's foot how many and a
   link to them all (*199 results · Open with filter*); too short or nothing found, the list's
   empty line, centred (the left-hand line 40 high gives way). As a picker (chikari's *Download a
   series*) each row ends in one action, which Enter presses, in place of opening.
@@ -633,7 +633,13 @@ screen, the page of figures, Settings.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
   question in the selection bar closed, by Esc, Enter or the pointer alike) is quiet: no ring
-  until the next key, which brings it.
+  until the next key, which brings it. **A field over a list** has one key model (H5, item 21:
+  the global search, a menu's search over its facets, the stepper's over its steps): the field
+  keeps focus; ↓ ↑ choose a row, shaded as under the pointer, never wrapping: ↓ stays on the
+  last, ↑ from the first goes back to the field with none chosen (the owner's, 2026-11-19);
+  Enter acts on the chosen one, or the first with none chosen; typing still types, refining the
+  list, and starts over with none chosen; the pointer over a row chooses it. A row that takes
+  keys of its own (a slider of one's own) takes focus as ↓ ↑ reach it, and ↓ ↑ from it go back.
 - **Everything that leads somewhere is a real link**, so a middle-click opens it in a new tab
   (in a browser-drawn interface).
 - **Picking several:** a tick box on each row, shown on hover or once one is ticked; Shift-click

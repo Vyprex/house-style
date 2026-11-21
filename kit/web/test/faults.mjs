@@ -59,7 +59,7 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu';
+const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu', cho = 'kit/web/choosing.js';
 const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
 const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
 const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
@@ -191,7 +191,7 @@ const faults = [
     { name: 'stage taller than the window', file: 'kit/configurator/app.js', text: 'Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame))', with: 'Math.ceil(content.getBoundingClientRect().height)', suite: 'configurator', check: 'list stage: no taller than the window' },
     // The layer stack (fixture.html, layers): a press outside goes no further.
     { name: 'current as the hover', file: css, text: '.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong);', with: '.hk-menu-item[aria-checked="true"] { background: var(--hover);', suite: 'layers', check: 'menu: the current item shaded stronger' },
-    { name: 'current item words under floor', file: css, text: '.hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible) { color: rgb(var(--ink)); }', with: '', suite: 'layers', check: "menu: the current item's words under the pointer" },
+    { name: 'current item words under floor', file: css, text: '.hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible, [data-hk-chosen]) { color: rgb(var(--ink)); }', with: '', suite: 'layers', check: "menu: the current item's words under the pointer" },
     { name: 'tooltip under its menu', file: 'kit/web/tooltip.js', text: "tip.popover = 'manual';", with: "tip.showPopover = () => {}; tip.hidePopover = () => {};", suite: 'layers', check: "tooltip: a greyed item's reason" },
     // The sign on a picture: 26 round, black at 60 %, a white icon 15, 7 in from the bottom right; its label its tooltip.
     { name: 'sign square', file: css, text: 'width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6);', with: 'width: 26px; height: 26px; background: rgb(0 0 0 / 0.6);', suite: 'list', check: 'covers: a sign 7 in' },
@@ -333,10 +333,13 @@ const faults = [
     { name: 'stepper not scrolled to the current', file: ctl, text: "this.list.querySelector('[aria-current=\"true\"]')?.scrollIntoView({ block: 'center' });", with: '', suite: 'controls', check: 'stepper: the current row in view' },
     { name: 'stepper finds by number alone', file: ctl, text: "const text = `${item.number ?? item.value} ${item.name ?? ''}`.toLowerCase();", with: 'const text = String(item.number ?? item.value).toLowerCase();', suite: 'controls', check: 'stepper: the words find the rows' },
     { name: 'stepper nothing found unsaid', file: ctl, text: "this.box.querySelector('.hk-stepper-empty').hidden = found > 0;", with: "this.box.querySelector('.hk-stepper-empty').hidden = true;", suite: 'controls', check: 'stepper: nothing found' },
-    { name: 'stepper ↓ always the first', file: ctl, text: "to = e.key === 'ArrowDown' ? (at < 0 ? 0 : at + 1) : at - 1;", with: "to = e.key === 'ArrowDown' ? 0 : at - 1;", suite: 'controls', check: 'stepper: ↓ and ↑' },
-    { name: 'stepper picked stays open', file: ctl, text: '        this.open = false;', with: '', suite: 'controls', check: 'stepper: ↓ and ↑' },
-    { name: 'stepper Enter in the field unheard', file: ctl, text: "if (e.key === 'Enter' && e.target === this.field) { e.preventDefault(); if (shown[0]) this.pick(shown[0].dataset.value); return; }", with: '', suite: 'controls', check: 'stepper: opened again its search empty' },
-    { name: 'stepper Esc unheard', file: ctl, text: "if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); return; }", with: '', suite: 'controls', check: 'stepper: Esc closes' },
+    { name: 'stepper not chosen from the field', file: ctl, text: 'chooseFrom(this.field, { within: this.list,', with: '({ within: this.list,', suite: 'controls', check: 'stepper: ↓ and ↑' },
+    { name: 'stepper rows in the Tab order', file: ctl, text: 'role="option" aria-selected="false" tabindex="-1"', with: 'role="option" aria-selected="false"', suite: 'controls', check: 'stepper: ↓ and ↑' },
+    { name: 'stepper list not a listbox', file: ctl, text: 'hk-stepper-list" role="listbox"></div>', with: 'hk-stepper-list"></div>', suite: 'controls', check: 'stepper: ↓ and ↑' },
+    { name: 'stepper chosen unshaded', file: css, text: '.hk-stepper-list > button:is(:hover, :focus-visible, [data-hk-chosen])', with: '.hk-stepper-list > button:is(:hover, :focus-visible)', suite: 'controls', check: 'stepper: ↓ and ↑' },
+    { name: 'stepper Enter picks nothing', file: ctl, text: 'act: b => this.pick(b.dataset.value) });', with: 'act: () => {} });', suite: 'controls', check: 'stepper: Enter picks' },
+    { name: 'stepper picked stays open', file: ctl, text: '        this.open = false;', with: '', suite: 'controls', check: 'stepper: Enter picks' },
+    { name: 'stepper Esc unheard', file: ctl, text: "if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); }", with: '', suite: 'controls', check: 'stepper: Esc closes' },
     { name: 'stepper Esc kept by the field', file: ctl, text: "input.closest('dialog, [popover], hk-stepper')) return;", with: "input.closest('dialog, [popover]')) return;", suite: 'controls', check: 'stepper: Esc closes' },
     { name: 'stepper current row left behind', file: ctl, text: "if (b.dataset.value === this.value) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');", with: '', suite: 'controls', check: 'stepper: opened again its search empty' },
     // A dialog's title with ×, and the wide dialog (H4, item 15).
@@ -484,17 +487,20 @@ const faults = [
     { name: 'found sign never shown', file: css, text: '.hk-in-layer .hk-row[aria-selected="true"]::after { visibility: visible; }', with: '', suite: 'configurator', check: 'global search, ↓ ↑' },
     { name: 'found sign not a key', file: css, text: '.hk-key-sign, .hk-in-layer .hk-row[role="option"]::after {', with: '.hk-key-sign {', suite: 'configurator', check: 'global search, ↓ ↑' },
     { name: 'found rows a list\'s, not options', file: 'kit/configurator/recipes/global-search.js', text: 'return `<div class="hk-row" role="option" aria-selected="false" data-series="${s.id}">${main}<div class="hk-row-end">', with: 'return `<div class="hk-row" role="listitem" data-series="${s.id}">${main}<div class="hk-row-end">', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found down wraps', file: 'kit/web/topbar.js', text: 'rows[Math.min(at + 1, rows.length - 1)]', with: 'rows[(at + 1) % rows.length]', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found up from the first to the last', file: 'kit/web/topbar.js', text: 'at > 0 ? rows[at - 1] : null', with: 'rows[(at - 1 + rows.length) % rows.length]', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found up from the first stays', file: 'kit/web/topbar.js', text: 'at > 0 ? rows[at - 1] : null', with: 'rows[Math.max(at - 1, 0)]', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found down past the last out of sight', file: 'kit/web/topbar.js', text: 'if (scroll) row.scrollIntoView', with: 'if (false) row.scrollIntoView', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found pointer does not choose', file: 'kit/web/topbar.js', text: "if (row && row.getAttribute('aria-selected') !== 'true') choose(", with: "if (false) choose(", suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found not a combobox', file: 'kit/web/topbar.js', text: "field.setAttribute('role', 'combobox');", with: '', suite: 'configurator', check: 'global search, ↓ ↑' },
-    { name: 'found typing keeps the choice', file: 'kit/web/topbar.js', text: 'if (popup && e.target === fieldOf(popup)) { choose(popup, null); expanded(popup); }', with: 'if (popup && e.target === fieldOf(popup)) { expanded(popup); }', suite: 'configurator', check: 'global search, typed:' },
-    { name: 'found Enter needs a choice', file: 'kit/web/topbar.js', text: 'actOf(rows[Math.max(at, 0)])?.click();', with: 'if (at >= 0) actOf(rows[at])?.click();', suite: 'configurator', check: 'global search, typed:' },
+    // A field over a list, one key model (choosing.js, H5 item 21): planted in it, the global search's checks find it.
+    { name: 'found down wraps', file: cho, text: 'list[Math.min(at + 1, list.length - 1)]', with: 'list[(at + 1) % list.length]', suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found up from the first to the last', file: cho, text: 'at > 0 ? list[at - 1] : null', with: 'list[(at - 1 + list.length) % list.length]', suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found up from the first stays', file: cho, text: 'at > 0 ? list[at - 1] : null', with: 'list[Math.max(at - 1, 0)]', suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found down past the last out of sight', file: cho, text: 'if (scroll) to.scrollIntoView', with: 'if (false) to.scrollIntoView', suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found pointer does not choose', file: cho, text: "&& !takesFocus(r)) choose(r, { scroll: false });", with: "&& false) choose(r, { scroll: false });", suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found not a combobox', file: cho, text: "field.setAttribute('role', 'combobox');", with: '', suite: 'configurator', check: 'global search, ↓ ↑' },
+    { name: 'found typing keeps the choice', file: cho, text: "field.addEventListener('input', () => { choose(null); expanded(); });", with: "field.addEventListener('input', () => { expanded(); });", suite: 'configurator', check: 'global search, typed:' },
+    { name: 'found Enter needs a choice', file: cho, text: "if (e.key === 'Enter') { act(list[Math.max(at, 0)]); return; }", with: "if (e.key === 'Enter') { if (at >= 0) act(list[at]); return; }", suite: 'configurator', check: 'global search, typed:' },
+    { name: 'found focus back keeps the choice', file: cho, text: 'if (!within.contains(e.relatedTarget)) { choose(null); expanded(); }', with: 'if (!within.contains(e.relatedTarget)) { expanded(); }', suite: 'controls', check: 'stepper: opened again' },
+    { name: 'found not wired', file: 'kit/web/topbar.js', text: 'chooseFrom(e.target, { within: popup,', with: '({ within: popup,', suite: 'configurator', check: 'global search, ↓ ↑' },
     { name: 'found foot not the list\'s', file: 'kit/configurator/recipes/global-search.js', text: '+ `<div class="hk-list-foot"><a href="#search?q=', with: '+ `<div><a href="#search?q=', suite: 'configurator', check: 'global search, typed:' },
     { name: 'found note not the empty line', file: 'kit/configurator/recipes/global-search.js', text: 'const emptyLine = words => `<div class="hk-empty"><p>${words}</p></div>`;', with: 'const emptyLine = words => `<div class="hk-empty"><p style="text-align: left; width: 100%">${words}</p></div>`;', suite: 'configurator', check: 'global search: too short' },
-    { name: 'found expanded never false', file: 'kit/web/topbar.js', text: "String(foundRows(popup).length > 0)", with: "'true'", suite: 'configurator', check: 'global search: too short' },
+    { name: 'found expanded never false', file: cho, text: "String(rows().length > 0)", with: "'true'", suite: 'configurator', check: 'global search: too short' },
     { name: 'found picker opens', file: 'kit/web/topbar.js', text: "row.querySelector('[data-hk-act]') ?? row.querySelector('.hk-row-main')", with: "row.querySelector('.hk-row-main')", suite: 'configurator', check: 'global search, as a picker' },
     { name: 'found nothing at the end keeps it', file: 'kit/configurator/recipes/global-search.js', text: "if (o.end === 'none') return", with: 'if (false) return', suite: 'configurator', check: 'global search, nothing at the end' },
     { name: 'found 5 in all keeps Recent whole', file: 'kit/configurator/recipes/global-search.js', text: 'recent.slice(0, inAll)', with: 'recent', suite: 'configurator', check: 'global search, while empty' },
@@ -575,12 +581,17 @@ const faults = [
     { name: 'rows not fitted to the tint', file: 'kit/web/theme.js', text: 'return [...groundsOf(bg), ...tintsOf(accent, tinted.slice(0, 3).map(k => surfaces[k]))];', with: 'return groundsOf(bg);', suite: 'theme', check: "on the accent's tint:" },
     { name: 'x after the chip', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%; display: inline-grid; place-items: center;', with: 'position: static; display: inline-grid; place-items: center;', suite: 'layers', check: 'filter chip: its × centred' },
     { name: 'x says nothing', file: lay, text: "say(menu, 'change', []);", with: '', suite: 'layers', check: 'filter chip: its × clears it' },
-    { name: 'field not focused', file: lay, text: 'if (this.field) { this.field.focus({ preventScroll: true }); return; }', with: '', suite: 'layers', check: 'facets with a field: opened by the pointer' },
+    { name: 'field not focused', file: lay, text: 'this.field.focus({ preventScroll: true }); return; }', with: 'return; }', suite: 'layers', check: 'facets with a field: opened by the pointer' },
     { name: 'found not taken', file: lay, text: "if (this.facets) new MutationObserver(() => this.sync()).observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['value'] });", with: '', suite: 'layers', check: 'facets with a field: the facets found taken' },
     { name: 'menu width jumps', file: css, text: '.hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }', with: '', suite: 'layers', check: 'facets with a field: the facets found taken' },
-    { name: 'down stays in the field', file: lay, text: "if (this.field && e.target === this.field) { if (e.key === 'ArrowDown' && items.length) move(0); return; }", with: 'if (this.field && e.target === this.field) return;', suite: 'layers', check: 'facets with a field: ↓ leaves' },
-    { name: "the field's change leaks", file: lay, text: '                e.stopImmediatePropagation();', with: '', suite: 'layers', check: 'facets with a field: ↓ leaves' },
-    { name: 'up stays on the facets', file: lay, text: "if (this.field && e.key === 'ArrowUp' && at === 0) { e.preventDefault(); this.field.focus(); return; }", with: '', suite: 'layers', check: 'facets with a field: ↑' },
+    { name: 'facets not chosen from the field', file: lay, text: 'if (this.field) { this.chooser(); this.field', with: 'if (this.field) { this.field', suite: 'layers', check: 'facets with a field: ↓ chooses' },
+    { name: 'facet chosen unshaded', file: css, text: '.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen])', with: '.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible)', suite: 'layers', check: 'facets with a field: ↓ chooses' },
+    { name: 'facets keys still move focus', file: lay, text: 'if (this.field && e.target === this.field) return;', with: "if (this.field && e.target === this.field) { if (e.key === 'ArrowDown') move(0); return; }", suite: 'layers', check: 'facets with a field: ↓ chooses' },
+    { name: "the field's change leaks", file: lay, text: '                e.stopImmediatePropagation();', with: '', suite: 'layers', check: "facets with a field: the field's own change" },
+    { name: 'facets pointer chooses nothing', file: lay, text: "row: '.hk-menu-item', rows: () => this.stops", with: "row: '.hk-none', rows: () => this.stops", suite: 'layers', check: 'facets with a field: the pointer' },
+    { name: 'own slider chosen, not focused', file: lay, text: "takesFocus: s => s instanceof HTMLInputElement && s.type === 'range' });", with: 'takesFocus: () => false });', suite: 'layers', check: 'own value with a field' },
+    { name: 'own slider up the menu\'s', file: lay, text: "if (this.field && at >= 0 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {", with: 'if (false) {', suite: 'layers', check: 'own value with a field' },
+    { name: 'own slider down wraps to the field', file: lay, text: "if (!to && e.key === 'ArrowDown') return;", with: '', suite: 'layers', check: 'own value with a field' },
     // The search page: the typed words marked, the sort group and its direction button.
     // A row with a picture is as tall as what it holds (the cover and 8 above and below), not its --hk-row-height.
     { name: 'cover rows clipped', file: css, text: '.hk-row:has(> .hk-row-main > .hk-picture) { height: auto; min-height: var(--hk-row-height, 64px); }', with: '', suite: lo, check: 'a row with a cover' },
@@ -851,7 +862,7 @@ const faults = [
     { name: 'grey head low', file: css, text: '.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }', with: '', suite: 'layers', check: 'facet menu insets: picking several' },
     { name: 'grey foot low', file: css, text: '.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }', with: '.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 2px; }', suite: 'layers', check: 'facet menu insets: the field' },
     { name: 'field 6 round', file: css, text: '.hk-menu[facets] > .hk-search { margin: 6px 6px var(--space-2); }', with: '.hk-menu[facets] > .hk-search { margin-bottom: var(--space-2); }', suite: 'layers', check: 'facet menu insets: the field' },
-    { name: 'facet hover faint', file: css, text: '.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible) { background: var(--hairline-strong); }', with: '', suite: 'layers', check: 'facet menu: a facet under the pointer' },
+    { name: 'facet hover faint', file: css, text: '.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hairline-strong); }', with: '', suite: 'layers', check: 'facet menu: a facet under the pointer' },
     { name: 'facets set unseen', file: lay, text: "static observedAttributes = ['value', 'order', 'facets'];", with: "static observedAttributes = ['value', 'order'];", suite: 'layers', check: 'own value: picking several' },
     { name: 'own box and reset shown', file: css, text: '.hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room) { display: none; }', with: '', suite: 'layers', check: 'own value: in a pick-one menu' },
     { name: 'no slide', file: lay, text: "say(this, 'slide', slid(e.target));", with: '', suite: 'layers', check: 'own value: dragged' },

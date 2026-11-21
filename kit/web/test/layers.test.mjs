@@ -415,10 +415,39 @@ const w0 = (await rect('#f-creator')).w;
 for (const k of 'an') await p.key(k);
 await settled();
 ok(Math.abs((await rect('#f-creator')).w - w0) < 0.5 && await p.js(`document.querySelectorAll('#f-creator .hk-menu-item').length`) === 8, 'facets with a field: the facets found taken as they come, the menu one width');
+// The field over the facets is a field over a list (choosing.js): it keeps focus, ↓ ↑ choose.
+const creatorKeys = () => p.js(`JSON.stringify((() => { const m = document.querySelector('#f-creator'), i = m.querySelector('input'), items = [...m.querySelectorAll('.hk-menu-item')];
+    const chosen = items.filter(b => b.hasAttribute('data-hk-chosen')), bg = b => getComputedStyle(b).backgroundColor;
+    const strong = (e => { e.style.background = 'var(--hairline-strong)'; m.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i'));
+    return { field: document.activeElement === i, typed: i.value, at: chosen.length === 1 ? items.indexOf(chosen[0]) : chosen.length ? 'many' : -1, n: items.length,
+        facetShade: chosen.length ? bg(chosen[0]) === strong : null,
+        named: chosen.length ? i.getAttribute('aria-activedescendant') === chosen[0].id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'),
+        shaded: items.filter(b => bg(b) !== 'rgba(0, 0, 0, 0)').map(b => items.indexOf(b)).join() }; })())`).then(JSON.parse);
 await p.key('ArrowDown'); await settled();
-ok(await focused() === 'Blue Lantern' && await shown('f-creator'), 'facets with a field: ↓ leaves the field for the first facet; the field\'s own change reaches nothing');
+const down1 = await creatorKeys();
+ok(down1.field && down1.at === 0 && down1.named && down1.role === 'combobox' && down1.shaded === '0' && down1.facetShade && await shown('f-creator'),
+    `facets with a field: ↓ chooses the first facet, shaded as under the pointer, the field keeping focus and naming it (${JSON.stringify(down1)})`);
 await p.key('ArrowUp'); await settled();
-ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: ↑ from the first facet back to the field');
+const up1 = await creatorKeys();
+await p.key('ArrowUp'); await settled();
+const up2 = await creatorKeys();
+ok(up1.field && up1.at === -1 && up1.named && up1.shaded === '' && JSON.stringify(up2) === JSON.stringify(up1), `facets with a field: ↑ from the first facet back to the field, none chosen; ↑ again nothing more (${JSON.stringify([up1, up2])})`);
+for (let k = 0; k < 10; k++) await p.key('ArrowDown');
+await settled();
+const last = await creatorKeys();
+ok(last.field && last.at === last.n - 1 && last.n === 8, `facets with a field: ↓ stays on the last facet, never wrapping (${JSON.stringify(last)})`);
+await p.key(' '); await settled();
+const retyped = await creatorKeys();
+ok(retyped.field && retyped.at === -1 && retyped.typed === 'an ', `facets with a field: typing types, and starts over with none chosen (${JSON.stringify(retyped)})`);
+await p.js(`document.querySelector('#f-creator input').dispatchEvent(new Event('change', { bubbles: true }))`); await settled();
+const left = await creatorKeys();
+ok(left.typed === 'an ' && left.n === 8 && await shown('f-creator'), `facets with a field: the field's own change reaches nothing (${JSON.stringify(left)})`);
+const second = await p.js(`(() => { const r = document.querySelectorAll('#f-creator .hk-menu-item')[1].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+await p.mouse('mouseMoved', second.x, second.y, 'none'); await settled();
+const pointed = await creatorKeys();
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+ok(pointed.field && pointed.at === 1 && pointed.named, `facets with a field: the pointer over a facet chooses it (${JSON.stringify(pointed)})`);
+await p.key('Backspace'); await settled();
 await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('f-creator') && await p.js(`document.querySelector(${q(chip('f-creator'))}).textContent.trim()`) === 'Blue Lantern', 'facets with a field: a facet picked from the keyboard sets the chip');
 await p.click(chip('f-creator')); await settled();
@@ -536,6 +565,24 @@ ok(widths[0] > 0 && widths.every(w => Math.abs(w - widths[0]) < 0.5), `own value
 await p.js(`(() => { const r = document.querySelector(${q(range)}); r.value = 200; r.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
 await p.click(own); await settled();
 ok(await p.js(`document.getElementById('f-length').values.length`) === 0 && !await shown('f-length'), 'own value: picked while moved off the value set, it is cleared, as its tick says');
+// With a field at the menu's head too, the slider takes focus as ↓ reaches it; ↑ from it back to the
+// field, its facet chosen; ↓ on it, the last, stays.
+await p.js(`document.getElementById('f-length').insertAdjacentHTML('afterbegin', '<label class="hk-search hk-pill" id="f-length-field"><input type="search" aria-label="Find a length"></label>')`); await settled();
+await p.click(chip('f-length')); await settled();
+const lengthKeys = () => p.js(`JSON.stringify((() => { const m = document.getElementById('f-length'), i = m.querySelector('#f-length-field input'), c = m.querySelector('[data-hk-chosen]');
+    return { field: document.activeElement === i, slider: document.activeElement === document.querySelector(${q(range)}), chosen: c ? (c.dataset.value ?? 'own') : null }; })())`).then(JSON.parse);
+for (let k = 0; k < 4; k++) await p.key('ArrowDown');
+const onOwn = await lengthKeys();
+await p.key('ArrowDown'); await settled();
+const toSlider = await lengthKeys();
+await p.key('ArrowDown'); await settled();
+const stays = await lengthKeys();
+await p.key('ArrowUp'); await settled();
+const backFrom = await lengthKeys();
+await p.key('Escape'); await settled();
+await p.js(`document.getElementById('f-length-field').remove()`); await settled();
+ok(onOwn.field && onOwn.chosen?.startsWith('own') && toSlider.slider && toSlider.chosen === null && stays.slider && backFrom.field && backFrom.chosen?.startsWith('own'),
+    `own value with a field: ↓ to the slider takes focus, none chosen; ↓ on it stays; ↑ back to the field, its facet chosen (${JSON.stringify([onOwn, toSlider, stays, backFrom])})`);
 // What a facet menu holds says change of its own: no listener on the menu hears it, even one added
 // before the menu's own (as a framework adds its listener before the element is in the page).
 const heardFirst = await p.js(`(() => { const m = document.createElement('hk-menu'); m.id = 'f-early'; m.setAttribute('facets', 'one');
