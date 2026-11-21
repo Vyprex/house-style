@@ -51,10 +51,9 @@ its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of ite
 chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
-*Status on the cover*. **Item 11 committed and seen** (11-21, *"looks good"*; gate 25 ran, 25
-caught, 0 missed; its first, 1 missed of 23, showed the continue width stale: `LESSONS.md`).
-**Next, exactly:** item 12, the detail screen (concept.md): measured before building, as item 11
-was, then sorted by KIT.md step 3 for the owner's word.
+*Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 sorted and agreed** (11-21,
+*"sure"*; concept.md). **Next, exactly:** build it as item 8 was (kit.css, INTERFACE.md, the
+catalogue's entry, a recipe showing a detail screen); suites, gate, show the owner, commit.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of

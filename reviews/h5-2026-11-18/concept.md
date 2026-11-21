@@ -379,6 +379,29 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     then the status picker at 40), and **the facts** (new, `.hk-facts`, a `<dl>`): padding 14 16,
     radius 12, `--surface-low`, 13 px, each fact's name in the faint grey at the start, its value
     full ink at the end, 6 apart; a value may be a control (H3's number field, small).
+    **Sorted by KIT.md step 3** (2026-11-21, before building, against Manhwara's `kit.css` *Series
+    page*; agreed by the owner the same day, *"sure"*; *g.w.* gives way):
+    - *Parts as they are:* the main action `hk-button.primary` (40, ▷ before its words), the
+      cover's sign at its corner (`.hk-corner.hk-bottom`, the sync mark), *Bookmark* a
+      `hk-button`, the kit's `--shadow` (Manhwara's `.cover.large` the same).
+    - *Options of parts:* the plain button as wide as its cell (`.hk-button.hk-fill`, as the
+      progress button and the status picker have it); the cover large (`.hk-cover-picture.hk-large`:
+      the column's width, radius 18, `--shadow`; the grid's 12 and its shadow stay the grid's); the
+      status picker at a button's size (`hk-status.hk-large`: 40 high, radius 12, 14 px, padding 0
+      14 0 16, Manhwara's), standing in *Bookmark*'s place so nothing under it moves.
+    - *New parts:* **the art across a screen's top** (`.hk-backdrop`): the picture's art, 420
+      high, fading down from 40 %, blurred 40 (a page-wide wash at the card's 28 shows the
+      picture's shapes), saturated 140 % and dimmed `--art-dim`, at `--art-fade` as the card art
+      (Manhwara's 130 % and +0.05 g.w.). Weighed: an option of `hk-card-art`, declined, as it
+      stands in no card. **The facts** (`.hk-facts`, a `<dl>`): a grid of the name and its value,
+      6 apart down and 14 across, padding 14 16, radius 12, `--surface-low`, 13 px, the name faint
+      at the start, the value full ink at its end; a value text, `hk-number.small` (32; Manhwara's
+      30 g.w.), or a menu's opener drawn as its words and ⌄, no ground.
+    - *The pattern* `.hk-detail` (layout alone): two columns, 260 and the rest, 36 apart, 120 from
+      the shell's top; the first sticky 24 under the bar that stays at the window's top (84 under
+      the top bar, 24 beside the rail), gap 10, 18 after the cover, 20 before the facts; the
+      backdrop at its top. The pattern check allows `isolation` beside the layout properties, so
+      the backdrop stands behind the page. The second column, item 13; the chapters, item 14.
 13. **Its second column:** the title (the kit's title, 26 px 700; Manhwara 30 gives way:
     *Settings* and *New chapters* are 26 already); a line of figures 13 px muted, 18 apart; the
     makers' names links (in the accent, by the kit's rule — Manhwara's are ink until the pointer:
