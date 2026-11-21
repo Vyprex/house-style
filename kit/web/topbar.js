@@ -22,7 +22,7 @@
 // its own buttons, .hk-topbar-search and .hk-topbar-more, with the menu. A bar is fitted when its
 // width changes and when fonts load; an app that changes what the bar holds calls fitTopBar(bar).
 //
-// The global search (INTERFACE.md, On the desktop): a button.hk-search-button in the bar's field,
+// The global search (INTERFACE.md, On the desktop): a button.hk-search.hk-opens in the bar's field,
 // data-dialog naming its dialog.hk-search-popup, which stands outside the field (the field is hidden
 // as it gives way). Pressed, it opens the popup (layers.js). Ctrl K (⌘K) opens it from any screen
 // whose bar is shown — so not the reader, which has none — and / does too where nothing takes the
@@ -86,9 +86,9 @@ function own(bar, kind) {
         b.addEventListener('click', () => drawMenu(bar));
         end.append(b);
     } else {
-        const field = bar.querySelector('.hk-topbar-field :is(.hk-search-button, input)');
+        const field = bar.querySelector('.hk-topbar-field :is(.hk-opens, input)');
         b.setAttribute('aria-label', field?.getAttribute('aria-label') ?? 'Search');
-        if (field?.matches('.hk-search-button')) {
+        if (field?.matches('.hk-opens')) {
             b.setAttribute('aria-haspopup', 'dialog');
             if (field.hasAttribute('aria-keyshortcuts')) b.setAttribute('aria-keyshortcuts', field.getAttribute('aria-keyshortcuts'));
         }
@@ -170,13 +170,13 @@ export function fitTopBar(bar) {
     // search button, or the address).
     if (!state.search) {
         bar.removeAttribute('data-hk-searching');
-        if (document.activeElement?.matches('.hk-topbar-search')) bar.querySelector('.hk-topbar-field :is(.hk-search-button, input)')?.focus();
+        if (document.activeElement?.matches('.hk-topbar-search')) bar.querySelector('.hk-topbar-field :is(.hk-opens, input)')?.focus();
     }
 }
 
 /** The bar's search popup, where its field is the search button: the dialog it names. */
 function popupOf(bar) {
-    const button = bar.querySelector('.hk-topbar-field .hk-search-button[data-dialog]');
+    const button = bar.querySelector('.hk-topbar-field .hk-opens[data-dialog]');
     const popup = button && document.getElementById(button.dataset.dialog);
     return popup instanceof HTMLDialogElement ? popup : null;
 }
@@ -198,13 +198,13 @@ addEventListener('keydown', e => {
     const bar = [...document.querySelectorAll(bars)].find(b => popupOf(b) && b.checkVisibility());
     if (!bar) return;
     e.preventDefault();
-    const button = bar.querySelector('.hk-topbar-field .hk-search-button');
+    const button = bar.querySelector('.hk-topbar-field .hk-opens');
     const icon = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-search');
     openDialog(popupOf(bar), button.checkVisibility() ? button : icon && !icon.hidden ? icon : button);
 });
 
-// What the popup finds (H5, item 3): the app writes into its .hk-search-popup-body groups of rows
-// (div.hk-found role=listbox, each row div.hk-found-row role=option), a heading line over each
+// What the popup finds (H5, items 3 and 20): the app writes into its list in a layer (.hk-in-layer)
+// groups of rows (a div role=listbox, each row div.hk-row role=option), a heading line over each
 // where it has one. The field keeps focus throughout: ↓ ↑ choose a row (aria-selected, the field's
 // aria-activedescendant naming it), scrolled into sight; ↓ stays on the last row, ↑ from the first
 // goes back to the field with none chosen, where ↑ does nothing more; Enter acts on the
@@ -213,13 +213,13 @@ addEventListener('keydown', e => {
 // it, so one row alone is shaded and shows ↵; typing, and focus coming back into the field, start
 // over with none chosen.
 const fieldOf = popup => popup.querySelector(':scope > .hk-search > input');
-const foundRows = popup => [...popup.querySelectorAll('.hk-search-popup-body .hk-found-row')].filter(r => r.checkVisibility());
+const foundRows = popup => [...popup.querySelectorAll(':scope > .hk-in-layer .hk-row[role="option"]')].filter(r => r.checkVisibility());
 let foundIds = 0;
 function choose(popup, row, { scroll = true } = {}) {
     const field = fieldOf(popup);
-    for (const r of popup.querySelectorAll('.hk-found-row[aria-selected="true"]')) if (r !== row) r.setAttribute('aria-selected', 'false');
+    for (const r of popup.querySelectorAll('.hk-row[aria-selected="true"]')) if (r !== row) r.setAttribute('aria-selected', 'false');
     if (!row) { field?.removeAttribute('aria-activedescendant'); return; }
-    row.id ||= `hk-found-${++foundIds}`;
+    row.id ||= `hk-chosen-${++foundIds}`;
     row.setAttribute('aria-selected', 'true');
     field?.setAttribute('aria-activedescendant', row.id);
     if (scroll) row.scrollIntoView({ block: 'nearest' });
@@ -238,7 +238,7 @@ document.addEventListener('keydown', e => {
     else choose(popup, at > 0 ? rows[at - 1] : null);
 });
 document.addEventListener('pointermove', e => {
-    const row = e.target instanceof Element && e.target.closest('.hk-search-popup .hk-found-row');
+    const row = e.target instanceof Element && e.target.closest('.hk-search-popup > .hk-in-layer .hk-row[role="option"]');
     if (row && row.getAttribute('aria-selected') !== 'true') choose(row.closest('.hk-search-popup'), row, { scroll: false });
 });
 /** Whether rows are shown under the field, for a screen reader (the field's aria-expanded). */
@@ -253,8 +253,8 @@ document.addEventListener('focusin', e => {
     const field = fieldOf(popup);
     field.setAttribute('role', 'combobox');
     field.setAttribute('aria-autocomplete', 'list');
-    const body = popup.querySelector('.hk-search-popup-body');
-    if (body) { body.id ||= `hk-found-body-${++foundIds}`; field.setAttribute('aria-controls', body.id); }
+    const body = popup.querySelector(':scope > .hk-in-layer');
+    if (body) { body.id ||= `hk-results-${++foundIds}`; field.setAttribute('aria-controls', body.id); }
     choose(popup, null);
     expanded(popup);
 });

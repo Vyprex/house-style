@@ -294,7 +294,9 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   its name would not say (*Mark read: the chapters stay unread*). With the keys it is in its
   row's Tab order and shows while focus is in the row, so the pointer is never the only way. Its
   rows may scroll on their own, 400 at most, the kit's bar beside them, the heading line and the
-  foot staying in sight. Over its rows its heading line, the heading 14 px 600 with its count at the end 13 px
+  foot staying in sight. Its rows may be chosen from a field that keeps focus (the global search):
+  the chosen one shaded as under the pointer, with ↵ at its end as a key sign, its room kept on
+  every row so nothing moves as the choice does. Over its rows its heading line, the heading 14 px 600 with its count at the end 13 px
   faint; its groups' heading lines 30 high, 12 px 600 faint, one action at the end 24 high, 12 px
   600 muted (a quiet button acting here or *See all* going, one look). At its foot the layer's
   whole width under a hairline: a link 40 high, 13 px (*See all* in its quiet look, any other in
@@ -380,7 +382,10 @@ the first built so (H5); a part built before follows when it is next changed.
   in the setting's label line; the arrow keys move between them (H4).
 - **Chips:** with a count; with a swatch of colour; with a picture and a tick.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
-  a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour.
+  a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour;
+  large, 48 high, as the head of a dialog that searches; or drawn as a button that opens that
+  dialog, the field's look and size, its words faint, its key sign (*Ctrl K*, 20 high) at its end
+  (H5, item 20).
 - **A slider:** words at its two ends (*gentle · strong*); its value said as a word (*The end* at
   100, the other values their figures), still typed; or a few stops, each a word (*256 MB* … *10
   GB*), stepped and never typed, as nothing between them can be; the value's room its longest
@@ -395,7 +400,9 @@ the first built so (H5); a part built before follows when it is next changed.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with × at its end,
   a hint under it in the faint grey; the × closes it as Cancel does and is never where focus
   starts, as Enter there would close what was just opened; 560 wide for what is wide, as a table
-  of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4).
+  of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4);
+  at the top, 12 % of the window's height down, a column whose parts shorten as the window does,
+  the dialog itself never scrolling (H5, item 20: the global search's).
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
   behind it: dimmed on a dark theme, bright and faded on a light one, so the words read over it), a cover grid (a badge on a cover's top corner; a sign on its bottom one, 26 round on black at 60 %, a white icon, its words a tooltip: Manhwara's change waiting to sync, H3; the title as tall as its lines, two at most, what follows it at the card's foot, level across a line of covers); several kinds with a view
   switch of icons at the end of the heading's line, its head row the same over each,
@@ -585,31 +592,30 @@ screen, the page of figures, Settings.
   places, a top bar centres a field and costs no width. A wide sidebar and tabs across the top
   are not used for the main places. The window keeps its size and place between starts.
 - **The global search, a popup** (H5; the owner's answer, 2026-11-19, in place of a field with a
-  panel under it): in the shell a button drawn as the pill search field — its icon, *Search* in
-  the faint grey, its key sign (*Ctrl K*, small, 20 high) at its end — opens a dialog over the
-  dimmed screen, about 576 wide and 12 % of the window's height from its top, its field 48 high
-  taking focus, what it finds under the field in its own scroll. Ctrl K, or / where nothing takes
+  panel under it; items 3 and 20), a pattern placing parts and nothing of its own: in the shell
+  the pill search field drawn as a button — its icon, *Search* in the faint grey, its key sign
+  (*Ctrl K*, small, 20 high) at its end — opens a dialog at the top over the dimmed screen, 560
+  wide (the wide dialog's; Manhwara's 576 gives way) and 12 % of the window's height from its
+  top, the large field (48) its head 8 in, taking focus, and under it a list in a layer (*A list
+  of things*), 6 in, its rows in their own scroll (400 at most: the rows filling the window's
+  height give way). Ctrl K, or / where nothing takes
   the keys, opens it from any screen with the shell, the reader none; it closes as every dialog
   (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top
   bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
-  **What it finds** (H5, item 3), under the field in its own scroll: empty, the app's groups
-  (Manhwara's *Recent* with *Clear*, *Trending* with *See all*), each whole or, the app's choice,
-  so many rows in all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest,
-  a group with none left out with its heading. Each group under a heading line 30
-  high, 12 px 600 in the faint grey, its one action at the end 24 high, 12 px 600 muted (the
-  line's own size, not the small button's 32: an action in that place, whether it acts or goes,
-  has one look). Each result a menu's row, as a layer's rows are: rounded, no line between, 64
-  high with one grey line under the title and 76 with two, the cover 36 × 50 at radius 8, the
-  typed words in the accent; at its end the app's choice: the status pill or *Bookmark*, nothing,
-  or as a picker one action (below). The field keeps focus: ↓ ↑
-  choose a row, never wrapping: ↓ stays on the last, ↑ from the first goes back to the field with
-  none chosen (the owner's, 2026-11-19). The chosen one shaded as under the pointer with ↵ at its
-  end (its room kept on every row, so nothing moves); typing still types, and starts over with
-  none chosen. Enter opens the chosen one, or the first result with none chosen. Typed: at the foot how many and a link to them all (*199 results · Open with
-  filter*), 40 high the whole width under a hairline; too short or nothing found, one line in the
-  faint grey. As a picker (chikari's *Download a series*) each row ends in one action, which
-  Enter presses, in place of opening.
+  **What it finds** (H5, item 3), the list's groups, rows, foot and empty line at the list's
+  figures: empty, the app's groups (Manhwara's *Recent* with *Clear*, *Trending* with *See
+  all*, the one action of each heading line), each whole or, the app's choice, so many rows in
+  all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest, a group with
+  none left out with its heading. The typed words in the accent; at a row's end the app's choice:
+  the status pill or *Bookmark*, nothing, or as a picker one action (below). The field keeps
+  focus: ↓ ↑ choose a row, never wrapping: ↓ stays on the last, ↑ from the first goes back to the
+  field with none chosen (the owner's, 2026-11-19), the chosen one shaded with ↵ at its end as
+  the list's chosen rows are; typing still types, and starts over with none chosen. Enter opens
+  the chosen one, or the first result with none chosen. Typed: at the list's foot how many and a
+  link to them all (*199 results · Open with filter*); too short or nothing found, the list's
+  empty line, centred (the left-hand line 40 high gives way). As a picker (chikari's *Download a
+  series*) each row ends in one action, which Enter presses, in place of opening.
 - **The bell's list** (H5, items 5 and 20; *What needs the owner*), a pattern: a panel 400
   inside, under the bell with its end at the bell's in a top bar, beside the rail with its top at
   the bell's (its foot at the bell's foot where there is no room below), holding a list in a

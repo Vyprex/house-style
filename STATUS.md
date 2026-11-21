@@ -46,13 +46,12 @@ run controls alone first (its clean pass failed once 4 at once, a timing). **H3,
 item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
 owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): steps 1–3
-committed (3: 21f2192). **Step 4**, the search a pattern over a list in a layer, is built and
-**uncommitted on disk**: configurator 223, list-options 157, catalogue passed, 858 faults planted.
-Its gate (46 faults, 1 at once, ~45 min) was started detached 11-20, its log path given to the
-owner. **Next:** the gate's numbers (that log, or the gate again, detached, with Monitor); a miss
-fixed (likeliest *search popup rows unshortened*); then the commit and push. Gave way, for the
-owner: the popup 560 (was 576); its rows 400 at most (filled the window); too short / nothing
-found the list's centred empty line. Then step 5 the shell split, 6 the catalogue's tier; 21, 7.
+committed (3: 21f2192), and **step 4**, the search a pattern over a list in a layer, its counts in
+its commit. Gave way, for the owner to see: the popup 560 (was 576); its rows 400 at most (they
+filled the window); too short / nothing found the list's centred empty line. A fault run stalls
+while the machine sleeps (11-20: two faults out of time after hours): kept awake, or run again.
+**Next:** step 5 the shell split (the top bar and the rail parts, `topbar.js`), then 6 the
+catalogue's tier; then 21, 7.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs

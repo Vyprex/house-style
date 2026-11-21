@@ -25,7 +25,7 @@ const before = { loading: { act: `document.getElementById('load')?.click()` }, h
         document.querySelector('#stage hk-picks').value = [document.querySelector('#stage [data-pick]').dataset.pick]; })()` },
     // The dialog opened by its button, with no ease, so both states are read at rest; the search's
     // popup too, where what it finds is drawn.
-    ...Object.fromEntries(['close', 'width', 'empty', 'end', 'recent'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
+    ...Object.fromEntries(['close', 'width', 'top', 'empty', 'end', 'recent'].map(o => [o, { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>');
         document.querySelector('#stage [data-dialog]').click(); })()` }])),
     marked: { act: `(() => { const i = document.querySelector('#stage .hk-list-tools .hk-search input'); i.value = 'the'; i.dispatchEvent(new Event('input', { bubbles: true })); })()` } };
 
@@ -685,7 +685,7 @@ ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open 
 
 // The global search (H5 item 2): in the bar a button drawn as the pill search field, 40 high and the
 // field's width, its icon 16, its words faint, its key sign at its end (20 high, 11 px faint, radius
-// 6, the strong hairline). A press opens the popup: modal, 576 wide, 12 % of the window from its
+// 6, the strong hairline). A press opens the popup: modal, 560 wide, 12 % of the window from its
 // top, its field 48 high and 8 in, focused, its border the muted grey, the empty body gone; what is
 // typed reaches the app; Esc closes it, the words kept, focus quiet on the button. Ctrl K and / open
 // it, / not where a field takes the keys; Ctrl K over it keeps it; a press outside closes it; with
@@ -694,7 +694,7 @@ ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open 
 await onStage('', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>')`);
 const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };`;
-const searchButton = await p.js(`JSON.stringify((() => { ${inkOf} const b = document.querySelector('.hk-search-button'), r = b.getBoundingClientRect(), f = b.parentElement.getBoundingClientRect(), s = getComputedStyle(b);
+const searchButton = await p.js(`JSON.stringify((() => { ${inkOf} const b = document.querySelector('.hk-opens'), r = b.getBoundingClientRect(), f = b.parentElement.getBoundingClientRect(), s = getComputedStyle(b);
     const k = b.querySelector('.hk-key-sign'), kr = k.getBoundingClientRect(), ks = getComputedStyle(k);
     return { h: Math.round(r.height), full: Math.round(r.width) === Math.round(f.width) && Math.round(r.width) === 480, round: parseFloat(s.borderTopLeftRadius) >= r.height / 2,
         icon: Math.round(b.querySelector('svg').getBoundingClientRect().width), words: getComputedStyle(b.querySelector('span')).color === inkOf('--text-faint'),
@@ -707,8 +707,8 @@ ok(searchButton.h === 40 && searchButton.full && searchButton.round && searchBut
 const popupNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), r = d.getBoundingClientRect(), i = d.querySelector('.hk-search > input'), ir = i.getBoundingClientRect(), a = document.activeElement;
     return { open: d.matches(':modal'), w: Math.round(r.width), top: Math.round(r.top - innerHeight * 0.12), field: Math.round(ir.height), inset: Math.round(ir.left - r.left - parseFloat(getComputedStyle(d).borderLeftWidth)),
         focus: a === i ? 'field' : a.className + ':' + (a.getAttribute('aria-label') ?? ''), quiet: a.hasAttribute('data-hk-quiet'), grey: getComputedStyle(i).borderTopColor === inkOf('--text-muted'),
-        body: d.querySelector('.hk-search-popup-body').checkVisibility(), words: i.value, said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
-await p.click('.hk-search-button'); await settled();
+        body: d.querySelector(':scope > .hk-in-layer').checkVisibility(), words: i.value, said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await p.click('.hk-opens'); await settled();
 const pressed = await popupNow();
 for (const k of 'moon') await p.key(k);
 const popupAudit = await p.js(alignAudit);
@@ -717,9 +717,9 @@ await settled();
 const typed = await popupNow();
 await p.key('Escape'); await settled();
 const left = await popupNow();
-ok(pressed.open && pressed.w === 576 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && pressed.body
-    && typed.said === 'Searching: moon' && !left.open && left.words === 'moon' && left.said === 'The search said leave: escape' && left.focus === 'hk-search-button:Search Asura' && left.quiet,
-    `global search: pressed, the popup over the screen, 576 wide, 12 % from the top, its field 48 high and 8 in, focused in the grey, what it finds shown; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
+ok(pressed.open && pressed.w === 560 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && pressed.body
+    && typed.said === 'Searching: moon' && !left.open && left.words === 'moon' && left.said === 'The search said leave: escape' && left.focus === 'hk-search hk-pill hk-opens:Search Asura' && left.quiet,
+    `global search: pressed, the popup over the screen, 560 wide (the wide dialog's), 12 % from the top, its field 48 high and 8 in, focused in the grey, what it finds shown; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
 await p.key('k', 2); await settled();
 const chord = await popupNow();
 await p.key('k', 2); await settled();
@@ -732,8 +732,8 @@ await p.key('Escape'); await settled();
 await p.js(`document.querySelector('.app-page').insertAdjacentHTML('afterbegin', '<input id="app-typed" aria-label="Typed">'); document.getElementById('app-typed').focus()`);
 await p.key('/'); await settled();
 const inField = { ...(await popupNow()), typed: await p.js(`document.getElementById('app-typed').value`) };
-await p.js(`document.getElementById('app-typed').remove(); document.querySelector('.hk-search-button').focus()`);
-await p.click('.hk-search-button'); await settled();
+await p.js(`document.getElementById('app-typed').remove(); document.querySelector('.hk-opens').focus()`);
+await p.click('.hk-opens'); await settled();
 await p.clickAt(4, (await p.js('innerHeight')) - 4); await settled();
 const outside = await popupNow();
 await p.js(`document.querySelector('.hk-topbar').style.display = 'none'; document.body.focus()`);
@@ -758,33 +758,34 @@ ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus 
 await onStage('', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
 const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };`;
-const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), rows = [...d.querySelectorAll('.hk-found-row')];
+const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), rows = [...d.querySelectorAll('.hk-in-layer .hk-row')];
     const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true'), chosen = rows[at];
     return { open: d.matches(':modal'), field: document.activeElement === i, at, n: rows.length, shaded: rows.filter(r => getComputedStyle(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
         hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--hover') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
+        signLook: chosen ? (s => [s.height, s.borderTopWidth, s.fontSize, s.color === inkOf('--text-faint')].join())(getComputedStyle(chosen, '::after')) : '',
         named: chosen ? i.getAttribute('aria-activedescendant') === chosen.id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'), expanded: i.getAttribute('aria-expanded'),
-        ends: rows.map(r => Math.round(r.querySelector('.hk-found-end')?.getBoundingClientRect().right ?? 0)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
-await p.click('.hk-search-button'); await settled();
-const empty = await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), heads = [...d.querySelectorAll('.hk-found-head')], rows = [...d.querySelectorAll('.hk-found-row')];
+        ends: rows.map(r => Math.round(r.querySelector('.hk-row-end')?.getBoundingClientRect().right ?? 0)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await p.click('.hk-opens'); await settled();
+const empty = await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), heads = [...d.querySelectorAll('.hk-group-head')], rows = [...d.querySelectorAll('.hk-in-layer .hk-row')];
     const h = heads[0], hs = getComputedStyle(h.firstElementChild), a = h.lastElementChild, as = getComputedStyle(a), pic = rows[0].querySelector('.hk-picture'), pr = pic.getBoundingClientRect();
     return { heads: heads.map(x => Math.round(x.getBoundingClientRect().height)).join(), heading: [hs.fontSize, hs.fontWeight, hs.color === inkOf('--text-faint')].join(),
         inset: Math.round(h.firstElementChild.getBoundingClientRect().left - pr.left), action: [Math.round(a.getBoundingClientRect().height), as.fontSize, as.fontWeight, as.color === inkOf('--text-muted')].join(),
         rows: rows.map(r => Math.round(r.getBoundingClientRect().height) + '/' + r.querySelectorAll('.hk-row-text > *').length).join(), lines: rows.filter(r => parseFloat(getComputedStyle(r).borderTopWidth) > 0).length,
         radius: getComputedStyle(rows[0]).borderTopLeftRadius, cover: [Math.round(pr.width), Math.round(pr.height), getComputedStyle(pic).borderTopLeftRadius].join(),
         signs: rows.filter(r => getComputedStyle(r, '::after').visibility === 'visible').length }; })())`).then(JSON.parse);
-empty.gone = await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body'), html = b.innerHTML; b.innerHTML = ''; const gone = !b.checkVisibility(); b.innerHTML = html; return gone; })()`);
+empty.gone = await p.js(`(() => { const b = document.querySelector('.hk-search-popup > .hk-in-layer'), html = b.innerHTML; b.innerHTML = ''; const gone = !b.checkVisibility(); b.innerHTML = html; return gone; })()`);
 const emptyAudit = await p.js(alignAudit);
 ok(emptyAudit.off.length === 0, `global search, what it finds empty: ${emptyAudit.compared} pairs aligned${emptyAudit.off.length ? '\n' + report(emptyAudit.off) : ''}`);
 ok(empty.heads === '30,30' && empty.heading === '12px,600,true' && empty.inset === 0 && empty.action === '24,12px,600,true'
     && empty.rows.split(',').every(r => r === '64/2' || r === '76/3') && empty.rows.includes('76/3') && empty.lines === 0 && empty.radius === '8px' && empty.cover === '36,50,8px' && empty.signs === 0 && empty.gone,
     `global search, what it finds: heading lines 30, the heading 12 px 600 faint at the cover's inset, the action 24 high 12 px 600 muted; rows 64 with one grey line, 76 with two, no line between, radius 8; the cover 36 × 50 radius 8; no ↵ at rest; emptied, the body gone (${JSON.stringify(empty)})`);
 // See all in Trending's heading line (item 6): the one look See all has, at the line's size.
-const seeAll = () => p.js(`(() => { ${inkOf} const a = document.querySelectorAll('.hk-search-popup .hk-found-head')[1].lastElementChild, s = getComputedStyle(a), i = a.querySelector('.hk-icon');
+const seeAll = () => p.js(`(() => { ${inkOf} const a = document.querySelectorAll('.hk-search-popup .hk-group-head')[1].lastElementChild, s = getComputedStyle(a), i = a.querySelector('.hk-icon');
     const strong = (e => { e.style.background = 'var(--hairline-strong)'; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i'));
     return [a.matches('a.hk-see-all[href]'), Math.round(a.getBoundingClientRect().height), s.fontSize, s.fontWeight, s.textDecorationLine, i ? Math.round(i.getBoundingClientRect().width) : 0,
         s.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'none' : s.backgroundColor === strong ? 'strong' : s.backgroundColor, s.color === inkOf('--text-muted') ? 'muted' : s.color === inkOf('--text') ? 'full' : s.color].join(); })()`);
 const seeAllCalm = await seeAll();
-const seeAllAt = await p.js(`JSON.stringify((() => { const r = document.querySelectorAll('.hk-search-popup .hk-found-head')[1].lastElementChild.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
+const seeAllAt = await p.js(`JSON.stringify((() => { const r = document.querySelectorAll('.hk-search-popup .hk-group-head')[1].lastElementChild.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
 await p.mouse('mouseMoved', seeAllAt.x, seeAllAt.y, 'none'); await settled();
 const seeAllOver = await seeAll();
 await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
@@ -805,23 +806,26 @@ for (let i = 2; i < second.n; i++) await p.key('ArrowDown');
 await settled();
 const last = await foundNow();
 await p.key('ArrowDown'); await settled();
-const pastLast = { ...(await foundNow()), seen: await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body').getBoundingClientRect(), r = document.querySelector('.hk-search-popup .hk-found-row[aria-selected="true"]').getBoundingClientRect(); return r.top >= b.top - 1 && r.bottom <= b.bottom + 1; })()`),
-    scrolls: await p.js(`(() => { const b = document.querySelector('.hk-search-popup-body'); return b.scrollHeight > b.clientHeight; })()`) };
+const pastLast = { ...(await foundNow()), seen: await p.js(`(() => { const b = document.querySelector('.hk-search-popup .hk-scroll-area').getBoundingClientRect(), r = document.querySelector('.hk-search-popup .hk-row[aria-selected="true"]')?.getBoundingClientRect(); return !!r && r.top >= b.top - 1 && r.bottom <= b.bottom + 1; })()`),
+    scrolls: await p.js(`(() => { const b = document.querySelector('.hk-search-popup .hk-scroll-area'); return b.scrollHeight > b.clientHeight; })()`),
+    inside: await p.js(`(() => { const d = document.querySelector('.hk-search-popup'); return d.querySelector('.hk-scroll-area').getBoundingClientRect().bottom <= d.getBoundingClientRect().bottom - 6 && d.scrollTop === 0; })()`) };
 await p.js(`document.querySelector('.hk-search-popup').style.maxHeight = ''`);
-const rowAt = await p.js(`JSON.stringify((() => { const row = document.querySelectorAll('.hk-search-popup .hk-found-row')[3]; row.scrollIntoView({ block: 'nearest' }); const r = row.getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
+const rowAt = await p.js(`JSON.stringify((() => { const row = document.querySelectorAll('.hk-search-popup .hk-in-layer .hk-row')[3]; row.scrollIntoView({ block: 'nearest' }); const r = row.getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; })())`).then(JSON.parse);
 await p.mouse('mouseMoved', rowAt.x, rowAt.y, 'none'); await settled();
 const pointed = await foundNow();
 ok(rest.at === -1 && rest.sign === '0'.repeat(rest.n) && rest.role === 'combobox' && rest.expanded === 'true' && rest.named
-    && down.at === 0 && down.field && down.hover && down.shaded === 1 && down.sign === '1' + '0'.repeat(down.n - 1) && down.named && down.ends === rest.ends
+    && down.at === 0 && down.field && down.hover && down.shaded === 1 && down.sign === '1' + '0'.repeat(down.n - 1) && down.signLook === '20px,1px,11px,true' && down.named && down.ends === rest.ends
     && back.at === -1 && back.field && back.named && back.shaded === 0 && back.sign === '0'.repeat(back.n) && backAgain.at === -1 && backAgain.field
-    && second.at === 1 && second.shaded === 1 && last.at === last.n - 1 && pastLast.at === pastLast.n - 1 && pastLast.shaded === 1 && pastLast.scrolls && pastLast.seen
+    && second.at === 1 && second.shaded === 1 && last.at === last.n - 1 && pastLast.at === pastLast.n - 1 && pastLast.shaded === 1 && pastLast.scrolls && pastLast.seen && pastLast.inside
     && pointed.at === 3 && pointed.shaded === 1 && pointed.field,
-    `global search, ↓ ↑: none chosen at rest, the field a combobox; ↓ the first, shaded alone, its ↵ shown, named by the field, focus kept, nothing moved; ↑ from the first back to the field, none chosen, and ↑ again stays there; ↓ from the last stays on it, scrolled into sight in a popup too short for all; the pointer chooses, one shaded (${JSON.stringify({ rest, down, back, backAgain, second, last, pastLast, pointed })})`);
+    `global search, ↓ ↑: none chosen at rest, the field a combobox; ↓ the first, shaded alone, its ↵ shown as a key sign (20 high, 11 px faint on a hairline), named by the field, focus kept, nothing moved; ↑ from the first back to the field, none chosen, and ↑ again stays there; ↓ from the last stays on it, scrolled into sight in a popup too short for all, the rows shortened inside it and the popup itself unscrolled; the pointer chooses, one shaded (${JSON.stringify({ rest, down, back, backAgain, second, last, pastLast, pointed })})`);
 for (const k of 'moon') await p.key(k);
 await settled();
-const typed = { ...(await foundNow()), ...(await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), m = d.querySelector('.hk-found-row mark'), f = d.querySelector('.hk-found-foot'), fs = getComputedStyle(f);
+const typed = { ...(await foundNow()), ...(await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), m = d.querySelector('.hk-in-layer .hk-row mark'), f = d.querySelector('.hk-list-foot > a');
+    if (!f) return { mark: '', foot: 'none', footWide: false };
+    const fs = getComputedStyle(f.parentElement);
     return { mark: m ? [m.textContent, getComputedStyle(m).color === inkOf('--accent'), getComputedStyle(m).backgroundColor].join() : '', foot: [Math.round(f.getBoundingClientRect().height), fs.borderTopWidth, fs.borderTopColor === inkOf('--hairline'), f.textContent].join(),
-        footWide: Math.round(f.getBoundingClientRect().width) === Math.round(d.querySelector('.hk-search-popup-body').clientWidth) }; })())`).then(JSON.parse)) };
+        footWide: Math.round(f.getBoundingClientRect().width) === Math.round(d.querySelector(':scope > .hk-in-layer').clientWidth) }; })())`).then(JSON.parse)) };
 const typedAudit = await p.js(alignAudit);
 ok(typedAudit.off.length === 0, `global search, typed: ${typedAudit.compared} pairs aligned${typedAudit.off.length ? '\n' + report(typedAudit.off) : ''}`);
 await p.key('Enter'); await settled();
@@ -829,20 +833,22 @@ const entered = await foundNow();
 ok(typed.at === -1 && typed.named && typed.n === 2 && typed.mark === 'Moon,true,rgba(0, 0, 0, 0)' && typed.foot === '40,1px,true,2 results · Open with filter' && typed.footWide
     && !entered.open && entered.said === 'Opened: Under the Ninth Moon',
     `global search, typed: none chosen again, the field naming none (the rows redrawn, its old one gone), the words marked in the accent with no ground, the foot 40 high the whole width under a hairline; Enter with none chosen opens the first (${JSON.stringify({ typed, entered })})`);
-await p.click('.hk-search-button'); await settled();
+await p.click('.hk-opens'); await settled();
 await p.js(`(() => { const i = document.querySelector('.hk-search-popup .hk-search > input'); i.value = 'm'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await settled();
-const note = () => p.js(`JSON.stringify((() => { ${inkOf} const n = document.querySelector('.hk-search-popup .hk-found-note'); return n ? [n.textContent, Math.round(n.getBoundingClientRect().height), getComputedStyle(n).color === inkOf('--text-faint')].join() : ''; })())`).then(JSON.parse);
+const note = () => p.js(`JSON.stringify((() => { ${inkOf} const n = document.querySelector('.hk-search-popup .hk-empty > p'), l = n?.closest('.hk-in-layer');
+    const mid = e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }, words = document.createRange(); if (n) words.selectNodeContents(n);
+    return n ? [n.textContent, Math.abs(mid(words) - mid(l)) < 1 ? 'centred' : 'off', getComputedStyle(n).color === inkOf('--text-faint')].join() : ''; })())`).then(JSON.parse);
 const short = { note: await note(), ...(await foundNow()) };
 await p.key('z'); await p.key('z'); await settled();
 const nothing = { note: await note(), ...(await foundNow()) };
 await p.key('Enter'); await settled();
 const enterNothing = await foundNow();
-ok(short.note === 'Type two letters or more,40,true' && short.n === 0 && short.expanded === 'false' && nothing.note === 'Nothing found for “mzz”,40,true' && enterNothing.open,
-    `global search: too short and nothing found each one faint line 40 high, the field no longer expanded; Enter with nothing found does nothing (${JSON.stringify({ short, nothing, enterNothing })})`);
+ok(short.note === 'Type two letters or more,centred,true' && short.n === 0 && short.expanded === 'false' && nothing.note === 'Nothing found for “mzz”,centred,true' && enterNothing.open,
+    `global search: too short and nothing found each the list's empty line, one faint line centred, the field no longer expanded; Enter with nothing found does nothing (${JSON.stringify({ short, nothing, enterNothing })})`);
 await onStage('end=picker', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
-await p.click('.hk-search-button'); await settled();
-const picker = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-found-row')].map(r => r.querySelector('.hk-row-main').localName + ':' + r.querySelectorAll('[data-hk-act]').length).join())`).then(JSON.parse);
+await p.click('.hk-opens'); await settled();
+const picker = await p.js(`JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-in-layer .hk-row')].map(r => r.querySelector('.hk-row-main').localName + ':' + r.querySelectorAll('[data-hk-act]').length).join())`).then(JSON.parse);
 await p.key('ArrowDown'); await p.key('ArrowDown'); await p.key('Enter'); await settled();
 const picked = await foundNow();
 ok(picker.split(',').every(r => r === 'div:1') && !picked.open && picked.said === 'Download: Cinder Path',
@@ -852,9 +858,9 @@ ok(picker.split(',').every(r => r === 'div:1') && !picked.open && picked.said ==
 // once chosen; Enter opens it.
 await onStage('end=none', 1400, 'global-search');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
-await p.click('.hk-search-button'); await settled();
-const bare = await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('.hk-search-popup .hk-found-row')];
-    return { ends: rows.filter(r => r.querySelector('.hk-found-end')).length, links: rows.filter(r => r.querySelector('a.hk-row-main')).length, n: rows.length,
+await p.click('.hk-opens'); await settled();
+const bare = await p.js(`JSON.stringify((() => { const rows = [...document.querySelectorAll('.hk-search-popup .hk-in-layer .hk-row')];
+    return { ends: rows.filter(r => r.querySelector('.hk-row-end')).length, links: rows.filter(r => r.querySelector('a.hk-row-main')).length, n: rows.length,
         rows: rows.map(r => Math.round(r.getBoundingClientRect().height)).join() }; })())`).then(JSON.parse);
 const bareAudit = await p.js(alignAudit);
 await p.key('ArrowDown'); await settled();
@@ -868,9 +874,9 @@ ok(bare.ends === 0 && bare.links === bare.n && bare.n > 0 && bare.rows.split(','
 
 // While empty: each group whole, or 5 in all, Recent first, a group with none gone with its heading.
 // The stage's Recent sets how many were searched lately; Clear empties them.
-const groupsOf = `JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-found')].map(g => (document.getElementById(g.getAttribute('aria-labelledby'))?.textContent ?? '?') + ':' + g.querySelectorAll('.hk-found-row').length).join()
-    + '|' + document.querySelectorAll('.hk-search-popup .hk-found-head').length)`;
-const emptyOf = async picked => { await onStage(picked, 1400, 'global-search'); await p.click('.hk-search-button'); await settled(); return p.js(groupsOf).then(JSON.parse); };
+const groupsOf = `JSON.stringify([...document.querySelectorAll('.hk-search-popup .hk-group')].map(g => (document.getElementById(g.getAttribute('aria-labelledby'))?.textContent ?? '?') + ':' + g.querySelectorAll('.hk-row').length).join()
+    + '|' + document.querySelectorAll('.hk-search-popup .hk-group-head').length)`;
+const emptyOf = async picked => { await onStage(picked, 1400, 'global-search'); await p.click('.hk-opens'); await settled(); return p.js(groupsOf).then(JSON.parse); };
 const whole = { none: await emptyOf('recent=none'), two: await emptyOf(''), seven: await emptyOf('recent=7') };
 const first = { none: await emptyOf('empty=recent-first&recent=none'), two: await emptyOf('empty=recent-first'), five: await emptyOf('empty=recent-first&recent=5'), seven: await emptyOf('empty=recent-first&recent=7') };
 await p.click('.hk-search-popup [data-clear]'); await settled();

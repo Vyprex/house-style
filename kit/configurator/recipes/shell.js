@@ -57,13 +57,13 @@ const bellList = o => {
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
     ? `<div class="app-address"><input class="hk-input" type="url" value="https://chikari.moe/novels/the-salt-road" aria-label="A series' address"><button class="hk-button primary">Load</button></div>`
-    : `<button class="hk-search-button" data-dialog="app-search" aria-label="Search Asura" aria-keyshortcuts="Control+K /"><svg class="hk-icon" data-icon="search"></svg><span>Search</span><kbd class="hk-key-sign">Ctrl K</kbd></button>`);
+    : `<button class="hk-search hk-pill hk-opens" data-dialog="app-search" aria-label="Search Asura" aria-keyshortcuts="Control+K /"><svg class="hk-icon" data-icon="search"></svg><span>Search</span><kbd class="hk-key-sign">Ctrl K</kbd></button>`);
 
 /** The search popup the button opens, outside the bar's field (hidden as it gives way); none with an address. */
 const popup = o => (o.field === 'on' ? '' : `
-        <dialog class="hk-dialog hk-search-popup" id="app-search" aria-label="Search Asura">
-            <label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura" autofocus><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
-            <div class="hk-search-popup-body"></div>
+        <dialog class="hk-dialog hk-wide hk-top hk-search-popup" id="app-search" aria-label="Search Asura">
+            <label class="hk-search hk-large"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura" autofocus><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
+            <div class="hk-list hk-in-layer"></div>
         </dialog>`);
 
 /** The page: Home's shelves, each a heading over one row of covers. */
