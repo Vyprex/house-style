@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — A check that passes on a measure can pass on a stale one.** H5 item 11's gate
+  missed `continue unmeasured at first`: the shelf's check (*one width past 144*) found 150 on
+  the list, though measured again the three cards drawn needed 135. The 150 was the first
+  measure, taken as the cards were written, before the row hid those past its line; any later
+  one counted the drawn alone, so the width hung on which ran last, and a card coming into a
+  wider line could be cut. The check read what was written, not what a measure now would give.
+  Where a check reads a value a script writes, measure it again in the page as well
+  (`fitContinue` called there) and compare; a miss on a line meant for a later moment is worth
+  following past its own check.
+
 - **2026-11-21 — A fault planted where nothing would show is a line with no effect, or a check
   from the wrong place.** H5 item 10's gate missed 3 of 49, none a fault the owner could see.
   Two were planted in lines another already did: `kit.css`'s new `.hk-menu > [hidden] { display:

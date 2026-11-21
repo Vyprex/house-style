@@ -22,6 +22,11 @@
     /* The app's own, beside the kit's: what a project writes for its content. */
     .app-status { display: inline-flex; align-items: center; white-space: nowrap; }
     .app-card-end { display: grid; align-items: center; gap: var(--space-3); }
+    /* A card's controls under its text, in one row: wrapping, each at its column's width there. */
+    .app-card-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-3); }
+    .app-card-controls > * { flex: none; }
+    .app-card-controls > .hk-button.hk-progress-button.hk-fill { width: max(144px, var(--hk-continue, 0px)); }
+    .app-card-controls > hk-status.hk-fill, .app-card-controls > .app-status { width: 120px; }
     .app-cover-line { display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; gap: var(--space-2); }
     .app-count { display: flex; justify-content: center; }
     .app-place + .app-place { margin-top: var(--space-6); }

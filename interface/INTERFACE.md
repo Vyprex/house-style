@@ -153,7 +153,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
    are small by the bar itself) and on one line with a row's small controls. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
    words at its start, a count of what is new and an icon at its end, and along its foot a line
-   2 high as long as what is done, grey, in the accent while something is new (H3). An action
+   2 high as long as what is done, grey, in the accent while something is new (H3). A list's
+   progress buttons share one width, what the widest needs for its words, its count and its
+   icon (a card's past a row's line too, so the width holds however many the line shows),
+   never under the width the app gives (Manhwara's 144), a column's floor never cutting
+   one (H5, item 11: 144 cut *Chapter 142 +3*): none grows alone, so they stand as a column. An action
    in running text (Manhwara's *Log in* at the foot of its Downloads) is an inline button: the
    accent and 600, no ground or padding, the line's own height, underlined under the pointer;
    the accent makes it read as a link, the weight says it acts here rather than going somewhere
@@ -479,8 +483,11 @@ the first built so (H5); a part built before follows when it is next changed.
   it and only them; each greyed with its reason where it would change nothing; the box's column
   36, head and rows alike, so names and titles keep one line); a
   selection-bar action opening a menu upward or turning into a field. *One row* (H5, a
-  shelf's): covers in one line, as many as fit at the app's cover width, 20 apart, at that width
-  whether the line is full or not; the rest not drawn, and so not reached by Tab. *While loading:*
+  shelf's): covers or cards in one line, as many as fit at the app's cover or card width (a
+  card 340 at least, Manhwara's *Continue reading*), 20 apart, at that width whether the line is
+  full or not; the rest not drawn, and so not reached by Tab. A card there has its own controls
+  under its text, 6 below the grey line, so its title has the card's width: a card a third of
+  the line wide has no room for a column at its end (H5, item 11). *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
@@ -495,7 +502,7 @@ the first built so (H5); a part built before follows when it is next changed.
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
-- **A shelf**, a pattern, built (H5, item 8; Manhwara's Home): a list of covers in one row
+- **A shelf**, a pattern, built (H5, items 8 and 11; Manhwara's Home): a list of covers or cards in one row
   under the list's top on one line — the heading, its switch after it where it has one (a row of
   pills, or a filter's chip opening a menu), *See all* at the end going to the shelf's own query.
   The line at least 40 high, so a shelf with no switch stands as one with one, its words on one

@@ -51,10 +51,10 @@ its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of ite
 chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
-*Status on the cover*. **Item 11** (the concept): **built on disk, not committed** (11-21); passed:
-list-options 168, catalogue 111, controls 172, layers 191, configurator 235. **Next, exactly:** run
-`list`, then the gate (`--changed`: 23 faults, 12 new or edited, 1 at once, ~23 min, outside Claude
-Code, Monitor); commit as 80e8563; show the owner the shelf's *Continue reading* row (150 wide).
+*Status on the cover*. **Item 11 committed** (11-21; gate 25 ran, 25 caught, 0 missed; its first,
+1 missed of 23, showed the continue width stale: `LESSONS.md`). **Next, exactly:** show the owner
+the shelf's *Continue reading* row: buttons 150 wide, the widest card's past the line (the three
+drawn at 1400 need 135, under the app's 144); then the batch's next item (concept.md).
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of

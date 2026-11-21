@@ -142,8 +142,12 @@ function itemOf(s, o, kind, print) {
     const tick = o.picks === 'on' ? tickBox('Pick ' + s.title) : '';
     const cover = print ? `covers/${s.id}.jpg` : coverOf(s.title);
     const secondary = `<span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span>`;
-    // A card's own controls at its end, in columns of their own: continue, the status, the rating.
-    const ends = [o.continue === 'on' && ['144px', continueOf(s)], ['120px', statusOf(o, s)], o.rating === 'on' && [rated, ratingBox(s)]].filter(Boolean);
+    // A card's own controls at its end, in columns of their own: continue (as wide as the list's
+    // widest needs, never under 144), the status, the rating. In one row, under its text, wrapping.
+    const ends = [o.continue === 'on' && ['max(144px, var(--hk-continue, 0px))', continueOf(s)], ['120px', statusOf(o, s)], o.rating === 'on' && [rated, ratingBox(s)]].filter(Boolean);
+    if (kind === 'cards' && o['one-row'] === 'on') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
+        ${opener(o, s, 'hk-picture', `<img src="${cover}" alt="">`)}<span class="hk-row-text">${o.opens === 'on' ? `<a href="#series-${s.id}">${esc(s.title)}</a>` : `<span>${esc(s.title)}</span>`}${secondary}
+        <span class="app-card-controls">${ends.map(e => e[1]).join('')}</span></span></div>`;
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end" style="grid-template-columns: ${ends.map(e => e[0]).join(' ')}">${ends.map(e => e[1]).join('')}</span></div>`;
@@ -173,7 +177,7 @@ function itemOf(s, o, kind, print) {
 function itemsOf(series, o, kind, { print = false, rows = Infinity } = {}) {
     const run = list => list.slice(0, rows).map(s => itemOf(s, o, kind, print)).join('\n')
         + (list.length > rows ? `\n<!-- ${list.length - rows} more written the same way -->` : '');
-    if (o.groups !== 'on') return `<div class="${kinds[kind]}${kind === 'covers' && o['one-row'] === 'on' ? ' hk-one-row' : ''}" data-rows>${run(series)}</div>`;
+    if (o.groups !== 'on') return `<div class="${kinds[kind]}${(kind === 'covers' || kind === 'cards') && o['one-row'] === 'on' ? ' hk-one-row' : ''}" data-rows>${run(series)}</div>`;
     return groupsOf.map(([id, name, holds]) => `<section class="hk-group" data-pick-group aria-labelledby="group-${id}">
         <div class="hk-group-head">${o.picks === 'on' ? tickBox(`Pick every series updated ${name.toLowerCase()}`).replace('<button', '<button data-pick-all') : ''}<div class="hk-group-title"><h4 class="hk-heading" id="group-${id}">${name}</h4><span class="hk-note"></span></div></div>
         <div class="${kinds[kind]}" data-rows="${id}">${run(series.filter(holds))}</div></section>`).join('\n');

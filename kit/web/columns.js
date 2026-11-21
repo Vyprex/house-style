@@ -16,7 +16,8 @@
 // data-hk-squeezed says the title is below its floor. Every list on the page (hk-picks, .hk-list)
 // is fitted again when its width changes; its titles are measured again when rows are written into
 // it and when fonts load. An app that changes a list's --hk-columns without writing rows calls
-// fitColumns(list). A grid of covers in one row is fitted here too (fitOneRow, below).
+// fitColumns(list). A grid of covers or a list of cards in one row is fitted here too (fitOneRow,
+// below), and a list's continue buttons given one width (fitContinue, below).
 
 const lists = 'hk-picks, .hk-list';
 const ownedBy = list => e => e.closest(lists) === list;
@@ -87,7 +88,11 @@ export function fitColumns(list, measure = false) {
     const tracks = tracksOf(ls.getPropertyValue('--hk-columns'));
     const title = tracks.indexOf(ls.getPropertyValue('--hk-title').trim());
     if (title < 0) return;
-    if (measure || !measured.has(list)) measured.set(list, titleWidths(list, title));
+    if (measure || !measured.has(list)) { measured.set(list, titleWidths(list, title)); fitContinue(list); }
+    // The continue buttons' column, floor and width, at least what the widest of them needs.
+    const need = parseFloat(list.style.getPropertyValue('--hk-continue')) || 0;
+    const going = [...([...list.querySelectorAll('.hk-row')].find(ownedBy(list))?.children ?? [])].findIndex(c => c.matches(continues));
+    if (going >= 0 && need) tracks[going] = widened(tracks[going], need);
     const words = measured.get(list);
     const rankOf = i => row.children[i]?.dataset.hkHide;
     const order = [...new Set([...list.querySelectorAll('[data-hk-hide]')].filter(ownedBy(list)).map(e => e.dataset.hkHide))].sort((a, b) => a - b);
@@ -143,12 +148,45 @@ export function fitColumns(list, measure = false) {
     }
 }
 
-// One row of covers (.hk-cover-grid.hk-one-row, a shelf's): the grid's first line alone. The grid
-// lays its tracks out itself, as many as fit at the cover's width; this counts them and marks every
-// cover past them data-hk-past, which kit.css does not draw. Fitted as the grid's width changes and
-// as covers are written into it.
-const oneRows = '.hk-cover-grid.hk-one-row';
-/** Marks the covers of a one-row grid past its first line. */
+// A list's continue buttons (.hk-progress-button, H5, item 11): one width, what the widest needs for
+// its words, its count and its icon, so none is cut and none stands wider than the rest. CSS cannot
+// compare buttons in separate rows or cards, so this measures each at its own width (max-content),
+// a card's past a one-row list's line too, the widest rounded up, and writes it on the list (hk-picks, .hk-list or .hk-card-list, the
+// nearest) as --hk-continue. A row's column holding them is widened to it here, floor and width
+// (fitColumns); elsewhere the app writes their room max(<its width>, var(--hk-continue, 0px)).
+// Measured again as buttons are written and fonts load.
+const continues = '.hk-progress-button', holders = 'hk-picks, .hk-list, .hk-card-list';
+/** A track at least `need` px: minmax(floor, width)'s both, or the length itself. */
+function widened(track, need) {
+    const m = /^minmax\((.*),(.*)\)$/.exec(track);
+    if (!m) return Number.isNaN(parseFloat(track)) ? track : `${Math.max(parseFloat(track), need)}px`;
+    const width = parseFloat(m[2]);
+    return `minmax(${Math.max(parseFloat(m[1]) || 0, need)}px, ${Number.isNaN(width) ? m[2].trim() : Math.max(width, need) + 'px'})`;
+}
+/** Writes on a list what its widest continue button needs, as --hk-continue; none, nothing. */
+export function fitContinue(holder) {
+    const all = [...holder.querySelectorAll(continues)].filter(b => b.closest(holders) === holder);
+    // None drawn (a column hidden, a list not shown): what was measured stands.
+    if (all.length && !all.some(b => b.getClientRects().length)) return;
+    // A card past a one-row list's line counts as well, drawn for the measure alone (never painted),
+    // so the width is the same however many cards the line holds, and one coming into it is not cut.
+    const past = [...holder.querySelectorAll(':scope > [data-hk-past]')];
+    for (const card of past) card.removeAttribute('data-hk-past');
+    const buttons = all.filter(b => b.getClientRects().length);
+    const kept = buttons.map(b => b.style.width);
+    for (const b of buttons) b.style.width = 'max-content';
+    const need = Math.ceil(Math.max(0, ...buttons.map(b => b.getBoundingClientRect().width)));
+    buttons.forEach((b, i) => { b.style.width = kept[i]; });
+    for (const card of past) card.setAttribute('data-hk-past', '');
+    if (need) holder.style.setProperty('--hk-continue', need + 'px'); else holder.style.removeProperty('--hk-continue');
+}
+
+// One row of covers or cards (.hk-cover-grid.hk-one-row, a shelf's; .hk-card-list.hk-one-row): the
+// grid's first line alone. The grid lays its tracks out itself, as many as fit at the cover's or the
+// card's width; this counts them and marks every one past them data-hk-past, which kit.css does not
+// draw. Fitted as the grid's width changes and as covers or cards are written into it.
+const oneRows = ':is(.hk-cover-grid, .hk-card-list).hk-one-row';
+/** Marks the covers or cards of a one-row grid past its first line. */
 export function fitOneRow(grid) {
     const template = getComputedStyle(grid).gridTemplateColumns;
     if (template === 'none') return;
@@ -157,27 +195,38 @@ export function fitOneRow(grid) {
 }
 
 const watched = new WeakSet();
-const resized = new ResizeObserver(entries => { for (const e of entries) (e.target.matches(oneRows) ? fitOneRow : fitColumns)(e.target); });
+// A list of cards is measured for its continue buttons by its resizes until it has been (a list of
+// rows, by its first fit): one first seen before it is drawn is measured once it is.
+const resized = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+        if (target.matches('.hk-card-list') && !target.style.getPropertyValue('--hk-continue')) fitContinue(target);
+        if (target.matches(oneRows)) fitOneRow(target); else if (target.matches(lists)) fitColumns(target);
+    }
+});
 function watchAll() {
-    for (const list of document.querySelectorAll(lists)) if (!watched.has(list)) { watched.add(list); resized.observe(list); }
-    for (const grid of document.querySelectorAll(oneRows)) if (!watched.has(grid)) { watched.add(grid); resized.observe(grid); }
+    for (const list of document.querySelectorAll(`${lists}, ${oneRows}, .hk-card-list`)) if (!watched.has(list)) { watched.add(list); resized.observe(list); }
 }
 // Rows written into a list: its titles measured and the list fitted again (a new list is fitted by
-// its first resize).
+// its first resize); cards written, their continue buttons measured again.
 const written = new MutationObserver(records => {
     watchAll();
-    const touched = new Set(), grids = new Set();
+    const touched = new Set(), grids = new Set(), cards = new Set();
     for (const r of records) {
         const at = r.target instanceof Element ? r.target : r.target.parentElement;
-        const list = at?.closest(lists);
+        const list = at?.closest(lists), holder = at?.closest(holders);
         if (list && watched.has(list)) touched.add(list);
+        if (holder?.matches('.hk-card-list')) cards.add(holder);
         if (at?.matches(oneRows) && watched.has(at)) grids.add(at);
     }
+    for (const list of cards) fitContinue(list);
     for (const list of touched) fitColumns(list, true);
     for (const grid of grids) fitOneRow(grid);
 });
-// Fonts loaded: every title measured again, in the font it is drawn in.
-const remeasure = () => { for (const list of document.querySelectorAll(lists)) if (watched.has(list)) fitColumns(list, true); };
+// Fonts loaded: every title and continue button measured again, in the font it is drawn in.
+const remeasure = () => {
+    for (const list of document.querySelectorAll(lists)) if (watched.has(list)) fitColumns(list, true);
+    for (const list of document.querySelectorAll('.hk-card-list')) fitContinue(list);
+};
 function start() {
     watchAll();
     written.observe(document.documentElement, { childList: true, subtree: true });

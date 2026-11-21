@@ -1170,7 +1170,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-card .hk-row-main { gap: 18px; padding-block: 0; }
 .hk-card .hk-picture { width: 64px; height: 90px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); }
 .hk-card .hk-row-text { gap: 6px; }
-.hk-card .hk-row-main > .hk-row-text > :first-child {
+:is(.hk-card .hk-row-main, .hk-card) > .hk-row-text > :first-child {
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal;
     font-size: 16px; font-weight: 650; line-height: 1.25; /* Manhwara's cards: a step under the section heading's 18 */
 }
@@ -1182,6 +1182,24 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     mask-image: linear-gradient(90deg, #000 30%, transparent 85%);
 }
 .hk-card:hover > .hk-card-art { opacity: var(--art-fade); }
+/* Cards in one row (.hk-one-row, H5, item 11; Manhwara's Continue reading): side by side, as many as
+   fit at --hk-card-width (Manhwara's 340), 20 apart as the cover grid's across, the rest not drawn
+   (columns.js marks them data-hk-past, as for covers). A card a third of the line wide has no room
+   for a column at its end, so its own controls stand under its text, 6 below the grey line, and the
+   title has the line's width. A button cannot stand in the link holding picture and title, so there
+   each is an opener of its own, as on a cover (a.hk-picture holding its img, an <a> first in the
+   .hk-row-text): the card's grid the picture and the text alone, 18 apart (its gap 16, the text 2 in).
+   Under the pointer on either, the title in the accent. The controls are not cut as a line of words
+   is, so their focus rings show. */
+.hk-card-list.hk-one-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hk-card-width, 340px), 1fr)); gap: 20px; }
+.hk-card-list.hk-one-row > .hk-card { grid-template-columns: 20px auto minmax(0, 1fr); }
+.hk-card-list.hk-one-row > .hk-card:not(:has(> .hk-check)) { grid-template-columns: auto minmax(0, 1fr); }
+.hk-one-row > .hk-card > .hk-row-text { margin-inline-start: 2px; }
+:where(.hk-one-row > .hk-card > .hk-row-text) > :not(:first-child, .hk-secondary) { overflow: visible; }
+.hk-card > .hk-picture > img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.hk-card > a.hk-picture { cursor: pointer; }
+.hk-card > .hk-row-text > a:first-child { justify-self: start; max-width: 100%; color: inherit; text-decoration: none; }
+.hk-card > .hk-row-text > a:first-child:hover, .hk-card:has(> a.hk-picture:hover) > .hk-row-text > a:first-child { color: var(--accent); }
 /* A grid of covers: as many a line as fit at 176 px or more (--hk-cover-width), 26 apart down and
    20 across; each cover 5 : 7 with 12 px corners and a shadow under it, the title under it in at
    most two lines, then the card's own at its foot. The tick box stands on the cover at its
@@ -1192,8 +1210,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* One row (.hk-one-row, H5; a shelf's): the grid's first line alone, as many covers as fit, at their
    width whether the line is full or not; those past it not drawn, so out of the Tab order too. CSS
    cannot know where the line ends, so columns.js counts its tracks and marks each cover past them
-   data-hk-past. */
-.hk-cover-grid.hk-one-row > [data-hk-past] { display: none; }
+   data-hk-past. Cards in one row the same (above, with the cards). */
+:is(.hk-cover-grid, .hk-card-list).hk-one-row > [data-hk-past] { display: none; }
 .hk-cover-card { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; transition: opacity var(--motion); }
 .hk-cover { position: relative; }
 .hk-cover-picture {
