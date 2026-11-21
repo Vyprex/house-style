@@ -161,8 +161,6 @@ const roots = {   // the names that make a thing that part, in markup
     backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
 };
 const stillToGo = [
-    'hk-selection-bar → icon-button: hk-selection-bar .hk-icon-button',
-    'hk-selection-bar → icon-button: hk-selection-bar .hk-icon-button .hk-icon',
     '.hk-chip → tick-boxes: .hk-chip:not([aria-pressed=], :disabled, [aria-disabled=]):hover > .hk-check',
     '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check',
     '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check > .hk-tick',
@@ -198,10 +196,6 @@ const stillToGo = [
     '.hk-in-layer → empty: .hk-in-layer .hk-empty',
     '.hk-in-layer → empty: .hk-in-layer .hk-empty > p',
     'hk-selection-bar → button: hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d=])',
-    '.hk-topbar-end → icon-button: .hk-topbar-end .hk-icon-button:is([aria-current=], [aria-expanded=])',
-    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button',
-    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button .hk-icon',
-    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button:not(:disabled, [aria-disabled=]):hover',
 ];
 const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));
 const bare = n => n.replace(/^\./, '');

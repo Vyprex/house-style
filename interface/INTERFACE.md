@@ -180,7 +180,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
    accent and 600, no ground or padding, the line's own height, underlined under the pointer;
    the accent makes it read as a link, the weight says it acts here rather than going somewhere
    (H3).
-8. **An icon button** for a frequent action on a row (on the desktop with a tooltip).
+8. **An icon button** for a frequent action on a row (on the desktop with a tooltip). It may be
+   small, 32 high: inside a row, and the selection bar's ×. One standing in the place of what
+   gives way to it (a row's end) is round, on the raised ground, its icon 14. One leading to a
+   screen or opening a list is lit as under the pointer while that screen is shown or the list
+   is open (a top bar's icons).
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey
    with a faint underline was too hard to tell from the words around it (2026-11-08). **One

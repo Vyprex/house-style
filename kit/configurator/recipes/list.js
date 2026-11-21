@@ -257,7 +257,7 @@ ${list}
     <button class="hk-button small flat" data-menu="list-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
     <button class="hk-button small flat" value="rate" data-field="list-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>` : ''}
     <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-    <button class="hk-icon-button" data-pick-none></button></hk-selection-bar>` : '';
+    <button class="hk-icon-button small" data-pick-none></button></hk-selection-bar>` : '';
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
     ${sortsOf(o).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
@@ -527,7 +527,7 @@ function layerRow(s, o) {
     const main = o.opens === 'on' ? `<a class="hk-row-main" href="#series-${s.id}">${inner}</a>` : `<span class="hk-row-main">${inner}</span>`;
     const end = { none: '', status: `<div class="hk-row-end"><hk-status menu="list-status" value="${s.status}"></hk-status></div>`,
         action: `<div class="hk-row-end"><button class="hk-button small" data-read aria-label="Read chapter ${s.read + 1} of ${esc(s.title)}">Read</button></div>`,
-        swap: `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(s.hoursAgo)}</span>${s.fresh ? `<span class="hk-badge">+${s.fresh}</span>` : ''}</span><button class="hk-icon-button" data-mark-one aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div>` }[o['row-end']];
+        swap: `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(s.hoursAgo)}</span>${s.fresh ? `<span class="hk-badge">+${s.fresh}</span>` : ''}</span><button class="hk-icon-button small round" data-mark-one aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div>` }[o['row-end']];
     return `<div class="hk-row" role="listitem" data-id="${s.id}">${main}${end}</div>`;
 }
 const layerGroupAction = { today: '<button class="hk-button quiet" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };

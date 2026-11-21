@@ -194,14 +194,14 @@ ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: S
 ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await deleteText() === 'Delete', 'bar: "5 picked", the count once: Delete still names none');
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
 ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
-// Its buttons .small.flat, each 32 high at radius 8 with no ground of its own; its × 32 square, small
-// by the bar itself; the bar 50 high round them (H3, item 1; the patterns' step 3).
+// Its buttons .small.flat, each 32 high at radius 8 with no ground of its own; its × .small, 32
+// square; the bar 50 high round them (H3, item 1; the patterns' step 3).
 const barSizes = await p.js(`(() => { const bar = document.getElementById('bar-foot');
     const size = b => { const r = b.getBoundingClientRect(); return [r.width, r.height, getComputedStyle(b).borderTopLeftRadius]; };
     return { bar: bar.getBoundingClientRect().height, marked: bar.querySelectorAll('.small').length,
         buttons: [...bar.querySelectorAll('.hk-button')].map(b => size(b).slice(1).join(' ')), x: size(bar.querySelector('[data-pick-none]')).join(' '),
         grounds: [...new Set([...bar.querySelectorAll('.hk-button')].map(b => getComputedStyle(b).backgroundColor))] }; })()`);
-ok(barSizes.bar === 50 && barSizes.marked === 5 && barSizes.buttons.length === 5 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px'
+ok(barSizes.bar === 50 && barSizes.marked === 6 && barSizes.buttons.length === 5 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px'
     && barSizes.grounds.join() === 'rgba(0, 0, 0, 0)',
     `bar: its buttons small, 32 at radius 8, no ground of their own, its × 32 square, the bar 50 high ${JSON.stringify(barSizes)}`);
 await press(await boxAt(3), SHIFT); await settled();

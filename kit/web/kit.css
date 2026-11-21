@@ -206,8 +206,18 @@ hk-icon { display: inline-flex; flex: none; }
 }
 .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 .hk-icon-button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
-:is(.hk-icon-button.small, hk-selection-bar .hk-icon-button) { width: var(--icon-button-small); height: var(--icon-button-small); border-radius: var(--radius-small); }
-:is(.hk-icon-button.small, hk-selection-bar .hk-icon-button) .hk-icon { width: 18px; height: 18px; }
+.hk-icon-button.small { width: var(--icon-button-small); height: var(--icon-button-small); border-radius: var(--radius-small); }
+.hk-icon-button.small .hk-icon { width: 18px; height: 18px; }
+/* Lit as under the pointer while the screen it leads to is shown or what it opens is open (a top
+   bar's icons, a row's ⋮ while its menu is out). A toggle's aria-expanded (a row's sub-rows) is no
+   opener's: it has no aria-haspopup and stays unlit. */
+.hk-icon-button:is([aria-current="page"], [aria-haspopup][aria-expanded="true"]) { background: var(--hover); color: var(--text); }
+/* A round icon button on the raised ground, its icon 14 in the muted grey, full ink under the
+   pointer: one standing in the place of what it gives way to, so it must read as a button there
+   (a row's end giving way, .small.round). */
+.hk-icon-button.round { border-radius: var(--radius-pill); background: var(--surface-variant); }
+.hk-icon-button.round .hk-icon { width: 14px; height: 14px; }
+.hk-icon-button.round:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); color: var(--text); }
 .hk-icon-button.danger:not(:disabled, [aria-disabled="true"]):hover { color: var(--danger); }
 
 /* 9. A link goes somewhere, in the accent among grey words too; one that leaves the app has the
@@ -1515,8 +1525,6 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 .hk-place-switch > a .hk-icon { width: 16px; height: 16px; }
 .hk-place-switch > a:hover { color: var(--text); }
 .hk-place-switch > a[aria-current="page"] { background: var(--surface-variant); color: var(--text); text-shadow: 0 0 0.6px currentColor; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
-/* An icon at the end lit while its screen or its list is shown, as under the pointer. */
-.hk-topbar-end .hk-icon-button:is([aria-current="page"], [aria-expanded="true"]) { background: var(--hover); color: var(--text); }
 /* Below the least, what gives way, in the order the app names in data-hk-give-way, each way whole
    (topbar.js writes data-hk-gave). words: the switch's icons alone, 40 × 32, each word its tooltip. */
 .hk-topbar[data-hk-gave~="words"] .hk-place-switch > a { gap: 0; padding: 0 12px; font-size: 0; }
@@ -1542,17 +1550,14 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 
 /* A row's end that gives way (.hk-row-end-swap, H5): what it says (.hk-row-end-words: its first
    words 11 px faint over what follows, the badge, 5 apart, their ends level), and in its place one
-   small round icon button, at the row's end, under the pointer or while a key has focus in the
-   row; so the button is in the row's Tab order and the pointer never the only way.
-   The button on the raised ground, its icon 14 in the muted grey, full ink under the pointer; its
-   tooltip what it does, where the act is not what its name would say (Mark read: the chapters stay
+   small round icon button (.small.round), at the row's end, under the pointer or while a key has
+   focus in the row; so the button is in the row's Tab order and the pointer never the only way.
+   Its tooltip what it does, where the act is not what its name would say (Mark read: the chapters stay
    unread). Both stand in one place, so nothing moves as they swap. */
 .hk-row-end-swap { display: grid; flex: none; align-items: center; justify-items: end; }
 .hk-row-end-swap > * { grid-area: 1 / 1; transition: opacity var(--motion-quick); }
 .hk-row-end-swap > .hk-row-end-words { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-caption); color: var(--text-faint); white-space: nowrap; }
-.hk-row-end-swap > .hk-icon-button { width: var(--control-small); height: var(--control-small); border-radius: var(--radius-pill); background: var(--surface-variant); opacity: 0; }
-.hk-row-end-swap > .hk-icon-button .hk-icon { width: 14px; height: 14px; }
-.hk-row-end-swap > .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); color: var(--text); }
+.hk-row-end-swap > .hk-icon-button { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }
