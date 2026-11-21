@@ -128,9 +128,8 @@ the same:
 
 1. Sign in. `~/.claude/.credentials.json` is never copied.
 2. Copy `tools/statusline.js` to `~/.claude/`: the status line the projects are worked under, with
-   the model and its effort, the context in use (yellow once it has grown 50k since the session
-   opened, when rule 11 hands over on a new subject; red from 150k, when it hands over whatever
-   the subject) and the folder.
+   the model and its effort, the context in use (red from 200k; the handover of rule 11 is told by
+   the session's context hook) and the folder.
 3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
 
    ```json
