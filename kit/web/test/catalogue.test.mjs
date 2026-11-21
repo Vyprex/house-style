@@ -146,5 +146,101 @@ ok(tierRun.every((t, i) => i === 0 || t >= tierRun[i - 1]) && new Set(tierRun).s
 const unGrouped = parts.filter(p => !groups.some(g => g.id === p.group)).map(p => p.id);
 ok(unGrouped.length === 0, `tiers: every part stands in a group${unGrouped.length ? ' — not: ' + unGrouped.join(', ') : ''}`);
 
+// 10. A larger part places a smaller one and picks its options, never restyles it (INTERFACE.md, The
+//     house kit 2): a rule whose subject is a part (by its root below) under another part's name
+//     sets only where that part stands — never its size, type, colours, edge or corners, and
+//     nothing of its pieces. A custom property it reads is its option, handed down. The rules
+//     still to become options (reviews/h5-2026-11-18/restyles.md) are listed, and the list is
+//     exactly what is found: a new restyle fails, and so does one made an option and still listed.
+const roots = {   // the names that make a thing that part, in markup
+    'tick-boxes': ['.hk-check'], switch: ['.hk-switch'], pills: ['.hk-segmented'], cycle: ['.hk-cycle'], chips: ['hk-chips', '.hk-chip'],
+    menu: ['.hk-menu', 'hk-filter'], button: ['.hk-button'], 'icon-button': ['.hk-icon-button'], link: ['.hk-link', '.hk-see-all'],
+    slider: ['hk-slider'], answers: ['.hk-answers'], field: ['hk-field', 'hk-number', '.hk-input'], search: ['.hk-search'], colour: ['hk-color'],
+    progress: ['.hk-progress', 'hk-ring'], 'place-picker': ['hk-place'], stepper: ['hk-stepper'], panel: ['hk-popover'], dialog: ['.hk-dialog'],
+    scrollbar: ['hk-scrollbar'], list: ['.hk-list'], empty: ['.hk-empty'], setting: ['.hk-setting-row'], notice: ['.hk-notice'], badge: ['.hk-badge'],
+    backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
+};
+const stillToGo = [
+    'hk-selection-bar → button: hk-selection-bar .hk-button',
+    '.hk-state → button: .hk-state > .hk-button',
+    '.hk-notice → button: .hk-notice > .hk-button',
+    'hk-selection-bar → button: hk-selection-bar .hk-button .hk-icon',
+    '.hk-state → button: .hk-state > .hk-button .hk-icon',
+    '.hk-notice → button: .hk-notice > .hk-button .hk-icon',
+    'hk-selection-bar → icon-button: hk-selection-bar .hk-icon-button',
+    'hk-selection-bar → icon-button: hk-selection-bar .hk-icon-button .hk-icon',
+    '.hk-chip → tick-boxes: .hk-chip:not([aria-pressed=], :disabled, [aria-disabled=]):hover > .hk-check',
+    '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check',
+    '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check > .hk-tick',
+    '.hk-own → button: .hk-own > :is(.hk-button, .hk-search)',
+    '.hk-own → search: .hk-own > .hk-search > input',
+    'hk-selection-bar → field: hk-selection-bar hk-number .hk-input',
+    '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider',
+    '.hk-menu → slider: .hk-menu[facets=] [data-own] + hk-slider',
+    '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room)',
+    'hk-filter → chips: hk-filter > .hk-chip',
+    'hk-filter → chips: hk-filter > .hk-chip > .hk-filter-text',
+    'hk-filter → chips: hk-filter > .hk-chip > .hk-icon',
+    'hk-filter → chips: hk-filter[set] > .hk-chip',
+    'hk-filter → chips: hk-filter[set] > .hk-chip:not(:disabled):hover',
+    'hk-filter → chips: hk-filter[set] > .hk-chip > .hk-icon',
+    'hk-filter → chips: hk-filter[panel] > .hk-chip',
+    'hk-filter → chips: hk-filter[panel] > .hk-chip > .hk-icon',
+    'hk-filter → badge: hk-filter[panel] .hk-badge',
+    '.hk-list-tools → chips: :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button)',
+    '.hk-list-tools → button: .hk-list-tools > .hk-button.quiet',
+    '.hk-list-tools → search: .hk-list-tools:has(> :is(hk-filter, hk-chips)) > .hk-search > input',
+    '.hk-state → button: :is(.hk-state, .hk-notice).warn > .hk-button',
+    '.hk-state → button: :is(.hk-state, .hk-notice).warn > .hk-button:not(:disabled, [aria-disabled=]):hover',
+    '.hk-notice → button: .hk-notice > .hk-button:not(:disabled, [aria-disabled=]):hover',
+    '.hk-list-head → search: .hk-list-head .hk-search',
+    '.hk-list-head → search: .hk-list-head .hk-search > input',
+    '.hk-group-head → tick-boxes: .hk-group-head > .hk-check',
+    '.hk-group → empty: .hk-group .hk-empty',
+    '.hk-cover → tick-boxes: .hk-cover > .hk-check',
+    '.hk-cover → tick-boxes: .hk-cover > .hk-check:is([aria-checked=], [aria-checked=])',
+    '.hk-cover → badge: .hk-cover .hk-badge',
+    '.hk-button → badge: :is(.hk-button, .hk-chip, .hk-secondary) .hk-badge',
+    '.hk-list-foot → link: .hk-list-foot > .hk-see-all',
+    '.hk-list-foot → setting: .hk-list-foot > .hk-setting-row',
+    '.hk-list-foot → setting: .hk-list-foot > a + .hk-setting-row',
+    '.hk-in-layer → empty: .hk-in-layer .hk-empty',
+    '.hk-in-layer → empty: .hk-in-layer .hk-empty > p',
+    'hk-selection-bar → button: hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d=])',
+    'hk-selection-bar → button: hk-selection-bar .hk-button:not(.primary)',
+    'hk-selection-bar → button: hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled=]):hover',
+    '.hk-topbar-end → icon-button: .hk-topbar-end .hk-icon-button:is([aria-current=], [aria-expanded=])',
+    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button',
+    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button .hk-icon',
+    '.hk-row-end-swap → icon-button: .hk-row-end-swap > .hk-icon-button:not(:disabled, [aria-disabled=]):hover',
+];
+const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));
+const bare = n => n.replace(/^\./, '');
+const ownName = (id, n) => (parts.find(p => p.id === id)?.classes ?? []).includes(bare(n))
+    || roots[id].some(r => bare(n) === bare(r) || bare(n) === bare(r) + 's' || bare(n).startsWith(bare(r) + '-'));
+const cut = (s, at) => { const out = []; let depth = 0, cur = ''; for (const ch of s) { if ('(['.includes(ch)) depth++; if (')]'.includes(ch)) depth--; if (!depth && at.test(ch)) { out.push(cur); cur = ''; } else cur += ch; } return [...out, cur].map(x => x.trim()).filter(Boolean); };
+// :is(a, b c) holding a combinator: one selector for each of its arguments
+const spread = s => { const m = /:is\(((?:[^()]|\([^()]*\))*)\)/.exec(s);
+    if (!m || !cut(m[1], /,/).some(a => /[\s>+~]/.test(a))) return [s];
+    return cut(m[1], /,/).flatMap(a => spread(s.slice(0, m.index) + a + s.slice(m.index + m[0].length))); };
+const namesIn = c => [...c.replace(/:(not|has)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '').matchAll(/(?<![\w-])(\.?hk-[\w-]+)/g)].map(m => m[1]);
+const placing = /^(--.*|margin(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|translate|order|flex(-grow|-shrink|-basis)?|grid-(area|row|column)(-start|-end)?|(align|justify|place)-self|(min-|max-)?width|z-index|display|opacity|visibility|transition|user-select)$/;
+const restyles = [];
+for (const [selector, props] of rules) for (const s of cut(selector, /,/).flatMap(spread)) {
+    const tokens = cut(s.replace(/\s*([>+~])\s*/g, ' $1 '), /\s/);   // compounds and the combinators between them
+    let i = tokens.length - 1, part;
+    for (; i >= 0; i--) if (!/^[>+~]$/.test(tokens[i]) && (part = namesIn(tokens[i]).map(n => rootOf.get(n)).find(Boolean))) break;
+    if (!part) continue;
+    const others = tokens.slice(0, i).flatMap(namesIn).filter(n => !ownName(part, n));
+    if (!others.length || /^[+~]$/.test(tokens[i + 1] ?? '')) continue;   // a sibling after it is the larger part's own
+    const piece = i < tokens.length - 1 || /::/.test(tokens[i]);
+    const look = piece ? props : props.filter(d => !placing.test(d));
+    if (look.length) restyles.push(`${others[0]} → ${part}: ${s}`);
+}
+const newRestyles = restyles.filter(r => !stillToGo.includes(r)), gone = stillToGo.filter(r => !restyles.includes(r));
+ok(restyles.length > 0 || stillToGo.length === 0, `restyles: the rules read (${restyles.length} restyle a smaller part, ${stillToGo.length} listed still to go)`);
+ok(newRestyles.length === 0, `restyles: a larger part never restyles a smaller one${newRestyles.length ? ' — not: ' + newRestyles.join('; ') : ''}`);
+ok(gone.length === 0, `restyles: what is listed still to go is still there${gone.length ? ' — made an option, take off the list: ' + gone.join('; ') : ''}`);
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);

@@ -49,10 +49,22 @@ picture and main line, `.hk-note`, `.hk-figures`, `.hk-count`, `.hk-swatch`).
 
 ## The check
 
-`kit/web/test/catalogue.test.mjs` § 8 holds a pattern's classes to layout (`faults.mjs:524`
-plants its fault). Its layout set counts height and padding as layout ("how big"), so carried to
-larger parts as it is it would pass the size restyles above. Its extension: for every part, a
-rule naming one of its classes whose subject (the rightmost compound) is another part's sets only
-placement — margin, position, inset, order, a flex or grid item's place, its own alignment, a
-width filling a cell, an opacity or visibility for a swap. The smaller parts' `:is()` lists are
-split first, or they read as the part's own rules.
+`kit/web/test/catalogue.test.mjs` § 8 holds a pattern's classes to layout; its layout set counts
+height and padding as layout ("how big"), so it would pass the size restyles above. **§ 10**
+(built 11-21) holds the parts: each part's root names (`roots`); a rule whose subject is a part,
+under another part's name, sets only where it stands (margin, position, inset, translate, order,
+a flex or grid item's place, its own alignment, a width, display, opacity, visibility, a custom
+property it reads) and nothing of its pieces; a sibling after it is the larger part's own;
+`:is()` lists holding a combinator are spread. Seen failing on 54 selectors (52 distinct), then
+those listed in `stillToGo`, which must equal what is found. The status picker and the selection
+bar are the list's own pieces (no entry of their own): their rules wait for the list split.
+
+## How a batch goes
+
+One smaller part at a time: its option in `kit.css` (the same declarations), its entry in
+`options.js`, every place that used the restyled form given the option (scripts, recipes,
+`kit.html`, the fixture), the old rule gone, its lines off `stillToGo`. Every figure is kept:
+`node kit/measure/restyles.mjs` before and after, then the two compared, must show 0 elements
+differ (seen catching a 1 % colour change). It sees only what its pages show: before a batch,
+make sure a page shows each form it converts (the tools' quiet *Clear filters* showed on none).
+Then the suites the batch touches, the gate, the commit.
