@@ -1376,12 +1376,13 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 hk-selection-bar .hk-button:not(.primary) { background: transparent; }
 hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hover { background: var(--hover); }
 /* === 5. The shell (On the desktop), each project's pick, named in its manifest (H5) ===========
-   .hk-shell holds the window: a narrow rail and the main column beside it, or the main column
-   alone, its top bar first. The places are links (a middle click a new tab), the place shown
-   aria-current="page". */
+   The shell, a pattern (H5, item 20): .hk-shell holds the window, a narrow rail and the main
+   column beside it, or the main column alone, its top bar first. The rail and the top bar are
+   parts, with their options; what they look like is theirs. Layout alone here. */
 .hk-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
 .hk-shell:has(> .hk-rail) { grid-template-columns: auto minmax(0, 1fr); }
-/* The rail (Vocara's): 80 wide at the window's start and its whole height, the page's ground, a
+/* The places in either are links (a middle click a new tab), the place shown aria-current="page".
+   The rail (Vocara's), a part: 80 wide at the window's start and its whole height, the page's ground, a
    hairline at its end; the places (.hk-rail-places) as blocks 64 × 56, 4 apart, the icon 22 over
    the word 12 px 600; at its foot (.hk-rail-foot) what stays in sight and what is no place, as
    blocks too. */
@@ -1408,7 +1409,7 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
    of grey (the shown tab's too); full ink thickened, never bolder, so nothing moves. */
 .hk-place:is([aria-current="page"], [aria-expanded="true"]) { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
 .hk-place[aria-current="page"] .hk-icon { color: var(--accent); }
-/* The top bar (Manhwara's, Novara's): 60 high, staying at the window's top, the page's ground at
+/* The top bar (Manhwara's, Novara's), a part: 60 high, staying at the window's top, the page's ground at
    82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
    switch), the field (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the icon
    buttons, 4 apart). The field keeps 24 from each side's content: centred while there is room, it
@@ -1447,6 +1448,15 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-topbar[data-hk-gave~="words"] .hk-place-switch > a { gap: 0; padding: 0 12px; font-size: 0; }
 /* more: the folded icons gone from the end, in the More menu (⋮, last at the end). */
 .hk-topbar-end > [data-hk-folded] { display: none; }
+/* search: the field an icon, first at the end; the start and the end then share the bar, 24 apart.
+   The search button's icon opens the popup; an address's opens the field across the bar. */
+.hk-topbar[data-hk-gave~="search"] { grid-template-columns: minmax(max-content, 1fr) max-content; }
+.hk-topbar[data-hk-gave~="search"] > .hk-topbar-field { display: none; }
+.hk-topbar[data-hk-gave~="search"] > .hk-topbar-end { grid-column: 2; }
+/* Its icon pressed: the field across the bar, over the start and the end, which keep their places
+   under it unseen (so the bar is measured alike), until Esc or focus leaving it. */
+.hk-topbar[data-hk-gave~="search"][data-hk-searching] > .hk-topbar-field { display: block; grid-column: auto; position: absolute; top: 50%; right: 20px; left: 20px; translate: 0 -50%; }
+.hk-topbar[data-hk-gave~="search"][data-hk-searching] > :is(.hk-topbar-start, .hk-topbar-end) { visibility: hidden; }
 /* The global search (H5, items 2, 3 and 20), a pattern: in the bar's field the search field drawn
    as a button (.hk-search.hk-pill.hk-opens) opening a dialog at the top (.hk-dialog.hk-wide.hk-top,
    .hk-search-popup), the large field its head and under it a list in a layer (.hk-in-layer, the
@@ -1479,12 +1489,3 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
 .hk-row-end-swap > .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); color: var(--text); }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }
-/* search: the field an icon, first at the end; the start and the end then share the bar, 24 apart.
-   The search button's icon opens the popup; an address's opens the field across the bar. */
-.hk-topbar[data-hk-gave~="search"] { grid-template-columns: minmax(max-content, 1fr) max-content; }
-.hk-topbar[data-hk-gave~="search"] > .hk-topbar-field { display: none; }
-.hk-topbar[data-hk-gave~="search"] > .hk-topbar-end { grid-column: 2; }
-/* Its icon pressed: the field across the bar, over the start and the end, which keep their places
-   under it unseen (so the bar is measured alike), until Esc or focus leaving it. */
-.hk-topbar[data-hk-gave~="search"][data-hk-searching] > .hk-topbar-field { display: block; grid-column: auto; position: absolute; top: 50%; right: 20px; left: 20px; translate: 0 -50%; }
-.hk-topbar[data-hk-gave~="search"][data-hk-searching] > :is(.hk-topbar-start, .hk-topbar-end) { visibility: hidden; }

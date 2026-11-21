@@ -476,11 +476,13 @@ the first built so (H5); a part built before follows when it is next changed.
   Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Each
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
-- **The shell:** a top bar or a narrow rail (*On the desktop*), built (H5); a top bar's field
-  an address, wider than a search; the rail's places at its top or in the middle. The app's
-  own, in its markup: below a top bar's least, which ways give way and in what order, and which
-  icons fold first or stay (*On the desktop*). The rail: an app-wide state at its foot (*Mic
-  on · Muted*); away on a page of steps.
+- **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search.
+  The app's own, in its markup: below its least, which ways give way and in what order, and
+  which icons fold first or stay.
+- **The rail** (*On the desktop*), built (H5): its places at its top or in the middle; an
+  app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
+- **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
+  with the options above; the shell places it and the main column, nothing of its own.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
@@ -562,7 +564,8 @@ screen, the page of figures, Settings.
 
 ## On the desktop
 
-- **The shell, each project's pick**, named in its manifest (H5). **A narrow rail** — 80 wide,
+- **The shell, each project's pick**, named in its manifest (H5): a pattern placing one of two
+  parts, each with its options, and the main column beside or under it (item 20). **A narrow rail** — 80 wide,
   each place icon and label lit as one block, the place shown with its icon in the accent — where
   the app has three to five places of one weight or a state that must stay in sight; its places
   at its top or centred in the window's height, its foot at the foot either way and at least 24

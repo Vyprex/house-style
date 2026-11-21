@@ -60,6 +60,9 @@ const notLayer = ['page', 'box', 'cards', 'covers'];
 const shellWays = [{ id: 'words', name: 'The places\' words' }, { id: 'more', name: 'Icons into More' }, { id: 'search', name: 'The search into an icon' }];
 const shellIcons = [{ id: 'bell', name: 'New chapters' }, { id: 'downloads', name: 'Downloads' }, { id: 'settings', name: 'Settings' }];
 const withMore = orderIds(shellWays.map(w => w.id)).filter(id => id.split('-').includes('more'));
+/** The bell's count on the stage of the top bar, the rail and the shell alike. */
+const stageCount = { id: 'count', name: 'The bell\'s count', says: 'On the stage only, the app\'s own content: how many new chapters the bell counts.', group: 'On the stage only', default: '19', values: [
+    { id: 'none', name: 'None' }, { id: '3', name: '3' }, { id: '19', name: '19' }, { id: '128', name: '128' }] };
 
 export const parts = [
     // --- The look ---------------------------------------------------------------------------
@@ -487,26 +490,23 @@ export const parts = [
     { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed(), line: 'What each part may vary' },
 
     // --- The rail and moving around ---------------------------------------------------------
-    { id: 'shell', name: 'The shell', group: 'rail', state: built, line: 'On the desktop',
-        content: 'Its places, each a name and an icon; the app\'s name; the field in the top bar or beside the rail, where it has one; the icons at the top bar\'s end or the rail\'s foot, the bell\'s count; below a top bar\'s least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
-        fixed: ['The project\'s pick, named in its manifest', 'The places are links; the place shown says so (aria-current)', 'The rail 80 wide, its places 64 × 56, the place shown with its icon in the accent',
-            'The top bar 60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut',
-            'The rail\'s places in the middle centred in the window\'s height, at least 24 above the foot', 'A wide sidebar and tabs across the top are not used for the main places'],
-        classes: ['hk-shell', 'hk-rail', 'hk-rail-foot', 'hk-place', 'hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch', 'hk-rail-places'],
-        use: ['<div class="hk-shell">: for a rail, first <nav class="hk-rail" aria-label="Places"> holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here), then the main column, a <div> whose first child, where the app has a search, is a <header class="hk-topbar"> holding only its .hk-topbar-field; for a top bar, the main column alone, its <header class="hk-topbar"> holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch"> of two <a> places at most), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label).',
-            'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open; either lights it as under the pointer. The bell\'s count on its corner, in the bar and at the rail\'s foot alike: the badge\'s .hk-on-icon, last in the button, its aria-label saying the count too.',
+    // The top bar and the rail are parts, each with its options; the shell, a pattern, places one
+    // of them and the main column (H5, item 20).
+    { id: 'topbar', name: 'The top bar', group: 'rail', state: built, line: 'On the desktop',
+        content: 'The app\'s name; its places, two at most, each a name and an icon; the field, where it has one; the icons at its end, the bell\'s count; below its least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
+        fixed: ['The places are links; the place shown says so (aria-current)', 'The name in ink leading to the start, the places one switch, the icons at the end 40, 4 apart',
+            '60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut'],
+        classes: ['hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch'],
+        use: ['<header class="hk-topbar"> first in the main column, holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch" aria-label="Places"> of two <a> places at most, each an <svg class="hk-icon"> then its word), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label). Beside a rail it holds its .hk-topbar-field alone (the shell).',
+            'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open; either lights it as under the pointer. The bell\'s count on its corner: the badge\'s .hk-on-icon, last in the button, its aria-label saying the count too.',
             'Below the least, the app\'s own order, the kit\'s where it writes none: data-hk-give-way on the .hk-topbar naming some of words, more and search in its order ("words more search" unwritten, "none" for nothing); data-hk-fold="1" on the icon at the end to fold first, "2" the next, those without one after them, the last first; data-hk-stay on an icon that never folds into More (the bell with its count). topbar.js, imported once, fits each top bar as its width changes; an app that changes what the bar holds calls fitTopBar(bar). An item picked in More acts as its icon pressed; one opening a list here (data-menu) opens it beside More.'],
         options: [
-            { id: 'kind', name: 'The shell', says: 'A rail of places at the window\'s start, or a bar along its top.', group: 'Its kind', default: 'top', values: [
-                { id: 'top', name: 'A top bar', how: '<header class="hk-topbar"> first in the main column, holding the start, the field and the end' },
-                { id: 'rail', name: 'A narrow rail', how: '<nav class="hk-rail"> first in the .hk-shell, its places .hk-place blocks' }] },
             { id: 'field', name: 'An address in the field', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
                 how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
             { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into its icon opening the popup (an address opening across the bar). All off, the window\'s least is the whole bar\'s.',
                 group: 'Below its least', default: 'words-more-search', order: shellWays,
                 howOf: ids => (ids.join(' ') === 'words more search' ? 'no data-hk-give-way: the kit\'s order'
-                    : `data-hk-give-way="${ids.length ? ids.join(' ') : 'none'}"${ids.length ? '' : ': the window\'s least width is the whole bar\'s'}`),
-                needs: { kind: ['top'] }, why: 'only a top bar holds a switch and icons beside its field' },
+                    : `data-hk-give-way="${ids.length ? ids.join(' ') : 'none'}"${ids.length ? '' : ': the window\'s least width is the whole bar\'s'}`) },
             { id: 'fold', name: 'Which icons fold first', says: 'The icons at the end that fold into More, top first, two at the first step; one switched off stays in sight, as the bell with its count.',
                 group: 'Below its least', default: 'settings-downloads', order: shellIcons,
                 howOf: ids => {
@@ -516,13 +516,34 @@ export const parts = [
                     const turns = ids.join() === kits ? ['no data-hk-fold: the last folds first'] : ids.map((id, n) => `data-hk-fold="${n + 1}" on ${shellIcons.find(i => i.id === id).name}`);
                     return [...turns, ...stay].join('; ');
                 },
-                needs: { kind: ['top'], gives: withMore }, why: { kind: 'only a top bar folds its icons into More', gives: 'the icons fold only where More gives way' } },
+                needs: { gives: withMore }, why: 'the icons fold only where More gives way' },
+            stageCount,
+        ] },
+    { id: 'rail', name: 'The rail', group: 'rail', state: built, line: 'On the desktop',
+        content: 'Its places, three to five, each a name and an icon; at its foot what stays in sight and what is no place, the bell\'s count.',
+        fixed: ['The places are links; the place shown says so (aria-current)', '80 wide, the window\'s whole height, staying as the page scrolls; its places 64 × 56, 4 apart, the place shown with its icon in the accent',
+            'Its places in the middle centred in the window\'s height, at least 24 above the foot'],
+        classes: ['hk-rail', 'hk-rail-places', 'hk-rail-foot', 'hk-place'],
+        use: ['<nav class="hk-rail" aria-label="Places"> first in the .hk-shell, holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here).',
+            'The app sets aria-current="page" on the place shown; aria-expanded="true" on a block whose list is open; either lights it. The bell\'s count on its icon\'s corner, as in a top bar: the badge\'s .hk-on-icon, last in the block, its aria-label saying the count too.'],
+        options: [
             { id: 'middle', name: 'Places in the middle', says: 'The rail\'s places centred in the window\'s height, its foot staying at the foot, at least 24 between.', group: 'Its places', onoff: true, default: 'off',
-                how: '.hk-middle on the .hk-rail', needs: { kind: ['rail'] }, why: 'only a rail stands the places in a column' },
-            { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed(),
-                needs: { kind: ['rail'] }, why: 'only a rail has a foot' },
-            { id: 'count', name: 'The bell\'s count', says: 'On the stage only, the app\'s own content: how many new chapters the bell counts.', group: 'On the stage only', default: '19', values: [
-                { id: 'none', name: 'None' }, { id: '3', name: '3' }, { id: '19', name: '19' }, { id: '128', name: '128' }] },
+                how: '.hk-middle on the .hk-rail' },
+            { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed() },
+            stageCount,
+        ] },
+    { id: 'shell', name: 'The shell', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
+        content: 'Which of the two, named in the project\'s manifest; the main column\'s screens.',
+        fixed: ['The project\'s pick, named in its manifest', 'Beside a rail the main column\'s top line is a top bar holding the field alone, where the app has one',
+            'A wide sidebar and tabs across the top are not used for the main places'],
+        classes: ['hk-shell'],
+        use: ['A pattern: it places the top bar or the rail and the main column, and sets nothing of their look.',
+            '<div class="hk-shell"> holding the window: for a rail, first the rail (its <nav class="hk-rail">), then the main column, a <div> whose first child, where the app has a search, is the top bar (its <header class="hk-topbar">) holding its field alone; for a top bar, the main column alone, the top bar first in it.'],
+        options: [
+            { id: 'kind', name: 'The shell', says: 'A rail of places at the window\'s start, or a bar along its top.', group: 'Its kind', default: 'top', values: [
+                { id: 'top', name: 'A top bar', how: 'the main column alone in the .hk-shell, the top bar first in it' },
+                { id: 'rail', name: 'A narrow rail', how: 'the rail first in the .hk-shell, the main column beside it' }] },
+            stageCount,
         ] },
     { id: 'bell', name: 'The bell', group: 'rail', tier: 'pattern', state: built, line: 'On the desktop',
         content: 'What the list is of (its heading, the bell\'s name); each row\'s picture, title and grey line, its time and its badge; the act its end gives way to, its icon and its tooltip; the foot\'s link and setting, where it has them; the empty line\'s words.',

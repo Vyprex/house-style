@@ -1,5 +1,7 @@
-// The shell, from the options picked (web/options.js, part `shell`): Manhwara's places in either of
-// the two shells, the window being the stage. A top bar: the name, Home and the Library as one
+// The shell, from the options picked (web/options.js: the pattern `shell`, which bar; the parts
+// `topbar` and `rail`, each bar's options, recipes/topbar.js and rail.js drawing through this one,
+// as do bell.js and global-search.js): Manhwara's places in either of the two shells, the window
+// being the stage; an option a page does not have stands at the kit's default. A top bar: the name, Home and the Library as one
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
 // beside it. The search a button opening the search popup (Ctrl K, /), what is typed written under
@@ -74,8 +76,11 @@ ${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div
 </main>`;
 }
 
-/** The part's markup; nothing differs for the markup shown to copy. */
-function markup(o) {
+/** Each bar's options at the kit's default, for a page that does not have them. */
+const kits = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off', count: '19' };
+
+/** The shell's markup; nothing differs for the markup shown to copy. */
+function draw(o) {
     const wide = o.field === 'on' ? ' hk-wide' : '';
     if (o.kind === 'rail') {
         return `<div class="hk-shell">
@@ -115,7 +120,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
 </div>`;
 }
 
-function setup(root, o, { said }) {
+function act(root, o, { said }) {
     const names = Object.fromEntries([...places, ...icons].map(([id, name]) => [id, name]));
     // A place shown: it alone marked, in the rail or the switch, and an icon at the end alike.
     root.addEventListener('click', e => {
@@ -163,4 +168,7 @@ function setup(root, o, { said }) {
     search?.addEventListener('leave', e => { said.textContent = `The search said leave: ${e.detail.value}`; });
 }
 
-export default { markup, setup };
+export default {
+    markup: (o, how) => draw({ ...kits, ...o }, how),
+    setup: (root, o, how) => act(root, { ...kits, ...o }, how),
+};

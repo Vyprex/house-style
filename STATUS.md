@@ -45,17 +45,12 @@ run controls alone first (its clean pass failed once 4 at once, a timing). **H3,
 (021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
 item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
-owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): steps 1–4
+owner to see:** 857eb80, 2a5d02d, 1096873, item 6. **Item 20** (*Order of building*): steps 1–5
 committed (4: 9fc01a3; gave way, for the owner to see: the popup 560, was 576; its rows 400 at
-most; too short / nothing found the list's centred empty line). **Step 5, the shell split, built
-on disk, uncommitted** (11-21): parts `topbar` and `rail` (recipes/topbar.js, rail.js drawing
-through shell.js), `shell` a pattern; checks moved to *top bar stage* / *rail stage*, 5 faults
-new; INTERFACE.md's lines. Catalogue passed; configurator 228 passed, 1 failed (the nav's fixed
-list, fixed since, not run again); 863 would be planted. Its gate (68 faults, 1 at once, ~70 min)
-started detached, its log path given to the owner: 0 ran, 0 caught, 0 missed at the handover (a
-run stalls while the machine sleeps: kept awake, or run again).
-**Next:** the gate's numbers (its log, or the gate again, detached, with Monitor), then commit
-step 5 with them; then 6 the catalogue's tier; then 21, 7.
+most; too short / nothing found the list's centred empty line. 5, the shell split, 11-21: parts
+`topbar` and `rail`, `shell` a pattern; gate 68 ran, 67 caught, 0 missed, 1 did not run, guarded
+and run again: 1 ran, 1 caught, 0 missed).
+**Next:** step 6, the catalogue's tier; then 21, 7.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
