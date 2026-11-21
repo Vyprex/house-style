@@ -43,19 +43,18 @@ it touches and, before its commit, **the gate** (`faults.mjs --changed`, its hea
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free a fault run goes **1 at once**;
 run controls alone first (its clean pass failed once 4 at once, a timing). **H3, H4:** tagged
 (021c31a); Manhwara's word on them, § Next. **Batch H5** (`reviews/h5-2026-11-18/concept.md`),
-item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
+item by item, each item's INTERFACE.md rule in its commit: items 1–8 committed, 1–3 seen, 9
+declined (INTERFACE.md *Declined*);
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
 owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
 560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of
 item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
-**Item 7 committed** (a413dcd); for the owner to see, the catalogue's *Back, Forward and a reload*.
-**Item 8 committed** (*H5 item 8*, 11-21): the list's option *Covers in one row*, the pattern
-*A shelf*. For the owner to see, the shelf's page (*Patterns › Screens*); a shelf's heading stands
-1.5 lower with a switch than without (with one it is centred on the switch's middle, without one
-on See all's baseline; the alignment check found them 1.5 apart, centred one by one).
-**Item 9 declined** (the owner, 11-21: unnecessary; Manhwara drops its ranked covers' figures),
-in INTERFACE.md *Declined*.
-**Next, exactly:** item 10, on a cover (`reviews/h5-2026-11-18/concept.md`), KIT.md step 3.
+For the owner to see: item 7's catalogue *Back, Forward and a reload*; item 8's shelf page
+(*Patterns › Screens*), its heading 1.5 lower with a switch than without (centred on the switch's
+middle, or on See all's baseline; centred one by one they stood 1.5 apart).
+**Item 10 sorted and agreed** (11-21; the concept's item 10, *Sorted*): a status picker on a
+cover as a chip, `.hk-corner.hk-start`, the list's option *Status on the cover*. **Next,
+exactly:** build it (KIT.md step 4), from Manhwara's `Covers` (`web/src/home/Home.tsx`).
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.

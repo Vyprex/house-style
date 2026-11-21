@@ -310,6 +310,26 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
 10. **On a cover:** in the library, its status picker as a chip at the top left (H3's
     `hk-status-pill`, 20 high, 11 px 700, opening the statuses); not in it, *+ Bookmark* there,
     dark (the sign's black at 60 %), shown under the pointer and on the card's focus.
+    **Sorted by KIT.md step 3** (agreed by the owner 2026-11-21, *"sure"*, before building;
+    *g.w.* gives way):
+    - *Parts as they are:* the status picker `hk-status`, one `hk-menu` for every picker on the
+      screen; its empty state (`value=""`, a `placeholder`, H4) is *+ Bookmark*.
+    - *A status picker on a cover is drawn as a chip*, as a badge on a cover is drawn solid
+      (`.hk-cover .hk-badge`): coloured, solid in the status's hue (`--hk-swatch`) with the dark
+      words on a colour (`--on-accent`; Manhwara's `#10131a` g.w.), no dot; with no status, the
+      sign's black at 60 %, white words, a + icon, shown only under the pointer, on the card's
+      focus or while its menu is open.
+    - *Figures named:* the cover badge's: 22 high, 12 px 700, 8 in, the badge's shadow (Manhwara's
+      20, 11 px, 7 in g.w.), so its middle is 19 down, as the tick box's and the badge's.
+    - *A corner's new place* `.hk-corner.hk-start`, the top left (the top right the badge's, the
+      bottom right the sign's).
+    - *The list's new option* **Status on the cover** (covers): under the title (H3, the default)
+      or on the corner; on the corner not with picking, the tick box holding that corner.
+    - *The menu,* opened from a picker with no status: the picker's heading over the statuses
+      (*Bookmark as*, the app's words) and no *Remove* (nothing to remove; greyed was weighed: it
+      never applies from there).
+    - No project changes (the option off by default); the shelf's page shows it on both shelves,
+      some covers in the library, some not.
 11. **Continue reading:** `hk-card` with `hk-card-art` and H3's continue button, as built; the
     cards 340 at least, 20 apart. Nothing new.
 
