@@ -1,10 +1,13 @@
 # The house interface
 
-How every project that takes part looks, behaves and feels, so that what every app has is the
-same in each of them — not alike, the same: the look, which control is for what, how a list is
-searched, filtered and picked from, how a screen is left and returned to, how a menu or a sheet
-closes, a setting, a message. A project takes part when its manifest has the line
-`**House interface:** up to H<n>` (rule 14); MacroManager and the game mods do not.
+How every project that takes part looks, behaves and feels. Its parts, icons, rules and motion
+are the same in each app — not alike, the same: the look, which control is for what, how a list
+is searched, filtered and picked from, how a screen is left and returned to, how a menu or a
+sheet closes, a setting, a message. Its screens are its own: each project lays them out from
+those parts, the apps not one like another, and a screen's frame is shared only where several
+projects show the same kind or the owner wants them alike (4 below). A project takes part when
+its manifest has the line `**House interface:** up to H<n>` (rule 14); MacroManager and the game
+mods do not.
 
 **Two parts.** This file holds the decisions: which part is used when, where things go, and why.
 The **house kit** beside it holds them as code, so that two apps do not build the same thing
@@ -13,12 +16,20 @@ twice in two ways:
 1. *The look* — colours and the themes, type, spacing, radii, motion.
 2. *The parts* — every control, the list row, the search field, the selection bar, tabs, the
    message, the empty state. A part has a look or a behaviour of its own, and its options
-   (*What each part may vary*).
+   (*What each part may vary*). A larger part places a smaller one and picks its options, never
+   restyles it: a figure it needs of it (a height, a quieter look) is one of the smaller part's
+   options, or a new option of it. Reason: restyled inside another, the smaller part is a second
+   part under its name, unlike itself elsewhere and missing from its own page.
 3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
    (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
    itself.
-4. *The screen patterns* — the frames a screen fills: a list screen, a detail screen, an editor,
-   the settings screen, a page of steps, the shell. A pattern places parts. It owns where they
+4. *The screen patterns* — the frames a screen fills where several projects show the same kind
+   of screen, or the owner wants them alike: the shell, Settings, an editor, a page of steps. The
+   kit holds one for those projects, allowing what each needs (Settings takes every kind of
+   setting row). There is none by default: a screen a project lays out its own way, where no kit
+   pattern fits, fills a pattern of the project's own, built from the kit's parts and saved in
+   the project (*How it changes* 2). A pattern's page lists the parts it places and the options
+   it picks of each. A pattern places parts. It owns where they
    stand (its layout: their order, their sizes, the gaps between them) and never a piece of its
    own. A figure it needs is one of a part's options, or a new option of it. Checked: the kit's
    CSS under a pattern's classes sets layout alone. Reason: a pattern that dresses its parts
@@ -38,12 +49,12 @@ commit, or says why one does not need it, and both theme implementations pass on
 of expected colours. `kit.html` shows every part of the web kit live, in both forms. A project
 copies the kit word for word and never edits its copy; `check-shared.sh` compares the copy with
 the kit at the change the project records. What stays the project's: its screens' content and
-arrangement, its sections in the shell, and the parts only it has, built from the kit's look and
-smaller parts.
+arrangement, its own patterns, its sections in the shell, and the parts only it has, built from
+the kit's look and smaller parts and saved in the project.
 
 **What is built.** What the existing projects' screens show is built in batches, each an `H<n>`,
 each part designed for every project that shows the same kind of thing: first the web form,
-Manhwara's desktop whole (the screens it has and those its concept still draws), then the
+the parts of Manhwara's desktop whole (its screens' and those its concept still draws), then the
 Android forms: first the web kit's Android form with the prototype bar and its phone frame,
 which the Android apps' prototypes are drawn on, then `kit/android/` in Compose, from what the
 Android projects already have; Vocara's and Novara's web parts when one of them opens an
@@ -590,8 +601,9 @@ figures, Settings.
 
 - Before anything new is designed, the kit, the screens that already show the same kind of
   thing, and this file are searched for the part that does it.
-- A screen is made of kit parts and fills a kit screen pattern. What the kit lacks or does
-  not fit is asked for (*How it changes*), and the screen uses the closest kit part meanwhile.
+- A screen is made of kit parts and fills a kit screen pattern where one fits, else a pattern of
+  the project's own (*The house kit* 4). What the kit lacks or does not fit is asked for (*How
+  it changes*), and the screen uses the closest kit part meanwhile.
 - The project's interface rules start with the first agreed screen: an owner's remark that holds
   beyond one screen becomes a numbered rule there, or a change here (*How it changes*).
 - Before a screen is shown to the owner it is checked against these rules and the project's —
@@ -722,6 +734,9 @@ never edits this file, the kit or its copy of it.
    kit part the screen uses meanwhile. So is any interface decision the owner agrees there that
    would hold in another app. A kind of thing no other app would show asks for nothing: it is the
    project's own part, built from the kit's look and smaller parts and named in its manifest.
+   A screen's frame is found the same way, a kit pattern used where one fits; else the project
+   lays the screen out as its own pattern, saved in it, and asks for a pattern as for a part only
+   where another project's screen of the same kind would share it, naming that screen.
    `check-shared.sh` counts each project's open requests.
 2. **Decided, in house-style.** A kit session reads every project's open requests together, or
    the owner asks for a change directly. Each request is answered by the first of these that
@@ -730,10 +745,14 @@ never edits this file, the kit or its copy of it.
    all, with no option; (4) some apps need it and others do not — an option, the defaults kept,
    said in one line without naming the project, or, where it is the app's own content (which
    comes first, which stays, how many, its words), the part takes it from the app's markup with a
-   default; (5) other apps show the same kind of thing (their
-   screens and code say so) — a new part, designed for all of them; (6) only this app has it —
-   back to the project as its own part. Throughout, a better default beats an option: each option
+   default; (5) other apps show the same kind of thing (their screens and code say so) — a new
+   part, designed for all of them; a pattern only where their screens, drawn side by side,
+   already stand the same way and the owner says it pays off, or the owner wants them alike —
+   the kit's for those projects, allowing what each needs; (6) only this app has it — back to the
+   project as its own part or pattern. Throughout, a better default beats an option: each option
    is built, catalogued, in the configurator and checked, and every project must pick it or not.
+   Before a batch builds what the house will require of the projects, the owner is told in plain
+   words what it binds them to.
    The change goes into this file and the kit in one commit, becomes the next numbered change
    below, and is tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
    so it is not asked again; a request answered leaves the project's § Next in the carry.
@@ -791,3 +810,8 @@ never edits this file, the kit or its copy of it.
   picker (`hk-place`) and the stepper (`hk-stepper`); a dialog's title with ×, a wide dialog
   (560), and the key editor in one (`hk-keys`). Recipes for the answer lines, chips, notice bar,
   setting row, slider and dialog. Carried into Manhwara when the owner chooses.
+- **H5** — not tagged yet — The third batch (`reviews/h5-2026-11-18/concept.md`); its
+  paragraph is written at its tag. Decided in it (the owner's word, 2026-11-21): the kit shares
+  parts, icons, rules and motion, and each project lays out its own screens; a pattern is the
+  kit's only where several projects share it or the owner wants it alike, else the project's own;
+  a larger part picks a smaller one's options, never restyles it (*The house kit* 2 and 4).

@@ -37,14 +37,6 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
-- **2026-11-21 — A plan's wording went past the owner's goal, and the work followed the wording.**
-  The kit was begun to share parts, icons, rules and motion, each project keeping its own layout;
-  `INTERFACE.md` said *"not alike, the same"* and *a screen fills a kit screen pattern*, and H5
-  built patterns from Manhwara's screens alone (item 12 checked against no other project). The
-  owner saw it only on asking how patterns work. Before a batch builds what the house will
-  require of every project, say in plain words to the owner what it binds the projects to, and
-  check each pattern against a second project's screen of the same kind.
-
 - **2026-11-21 — Two lessons already here slipped again in H5 item 12.** Its first gate stopped
   at once, 0 of 29 run: *progress option dead* planted text that `recipes/button.js` no longer
   held, the line having grown the new *fill* option; `--planted` after editing a file that faults
@@ -1222,3 +1214,13 @@ out a path off this machine that § Now had named; it stays in that project's hi
   on, the alternatives weighed; a better way said unasked; work of a new kind starts with how it
   is best done elsewhere) and `COLLECT.md` step 4 (what the house lacks, looked up). To carry
   into every project.
+- **2026-11-21 — A plan's wording went past the owner's goal, and the work followed the wording.**
+  The kit was begun to share parts, icons, rules and motion, each project keeping its own layout;
+  `INTERFACE.md` said *"not alike, the same"* and *a screen fills a kit screen pattern*, and H5
+  built patterns from Manhwara's screens alone (item 12 checked against no other project). The
+  owner saw it only on asking how patterns work. **Lifted**, on the owner's word, into
+  `INTERFACE.md`: its opening and *The house kit* 4 (a pattern the kit's only where several
+  projects share it or the owner wants it alike, else the project's own), *Working* and *How it
+  changes* 1 and 2 (a pattern only where two projects' screens, drawn side by side, already stand
+  the same way; before a batch builds, the owner told in plain words what it binds the projects
+  to). The patterns built from Manhwara's alone leave the kit for its H5 carry (`STATUS.md`).

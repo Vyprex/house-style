@@ -14,12 +14,13 @@ and Settings' rows, the desktop top bar; desktop Settings once Vocara's is compa
 part places a smaller one and picks its options, never restyles it (about a dozen of 24 rules
 do: the search 36 in a list head, a quiet button 32 in tools, the row end's icon button, badge
 and status on a cover, *See all* in a foot). Later, on the owner's look: the list split.
-**Build order agreed** (*"sure"*): (1) `INTERFACE.md` alone; (2) the shelf, detail screen,
-bell's list, global search out of the kit (CSS, catalogue, recipes, checks, faults) into
-`reviews/h5-2026-11-18/manhwara/` for its H5 carry, parts kept; (3) the restyling rules the
-smaller parts' options, then the check; (4) a pattern's or larger part's page lists its parts;
-(5) H5's left (13's parts, 15, 17, 19, 21's followers; 16 after Vocara's; 14, 18 Manhwara's).
-**Next, exactly:** step 1, one commit, no fault run, the `LESSONS.md` *Open* entry closed in it.
+**Build order agreed** (*"sure"*): (1) `INTERFACE.md` alone, **done**; (2) the shelf, detail
+screen, bell's list, global search out of the kit (CSS, catalogue, recipes, checks, faults, their
+`INTERFACE.md` paragraphs) into `reviews/h5-2026-11-18/manhwara/` for its H5 carry, parts kept;
+(3) the restyling rules the smaller parts' options, then the check; (4) a pattern's or larger
+part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's followers; 16 after
+Vocara's; 14, 18 Manhwara's). **Next, exactly:** step 2, gated; for the owner, step 1's wording
+and whether shared rule 14 (*"fill its screen patterns"*) gains *where one fits*, carried to all.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
