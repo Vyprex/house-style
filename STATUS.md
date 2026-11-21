@@ -16,14 +16,12 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 `reviews/h5-2026-11-18/manhwara/`: `kit.css` rules, `options.js` entries, recipes, checks, faults,
 `INTERFACE.md` paragraphs, a `README.md` (Manhwara's own at its carry). **Re-homed first**, parts
 checked only on a pattern's stage. **2a re-homed** (7fd690a, gate 20 ran, 20 caught, 0 missed).
-**2a's move half-done, uncommitted in the tree:** recipes, `kit.css` § 6, the two `options.js`
-entries in `manhwara/`; suites' ids, checks, 10 faults out; *one row: fewer covers or cards* on
-the list's stage, 2 faults in; `--planted` all 942. **Next, exactly:** into `manhwara/`
-`checks.mjs`, `faults.mjs` (the cut blocks, `git show HEAD:`), `README.md` (parts placed and
-picked, the carry, the two `INTERFACE.md` paragraphs, out of it then, H5's entry naming them
-Manhwara's); the 3 suites, the gate, commit; tell the owner the two catalogue pages are gone. 2b:
-the list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its
-bell and the top search dialog.
+**2a moved** (the commit after 6474f09, gate 5 ran, 5 caught, 0 missed): the shelf and detail
+screen in `manhwara/` (rules, entries, recipes, checks, 10 faults, `README.md` with their
+`INTERFACE.md` paragraphs and the carry); `INTERFACE.md` keeps *A large cover* as a part, H5's
+entry names them Manhwara's; `kit.html#shelf` and `#detail` gone (told the owner). **Next,
+exactly: 2b**, re-homed first as 2a was: the list in a layer, the row end giving way, beside the
+rail, the key model; the shell keeps its bell and the top search dialog.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -62,7 +60,7 @@ reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower wit
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
 *Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 committed**; **for the owner to
 see:** `kit.html#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its
-column* with *Cover above* and *In the library*; `#detail` goes with 2a's move.
+column* with *Cover above* and *In the library*.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of

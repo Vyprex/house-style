@@ -1,0 +1,27 @@
+/* Manhwara's own patterns, the shelf and the detail screen: their rules as they stood in kit.css
+   § 6 (H5, items 8, 11 and 12) until they left the kit (patterns step 2a). Layout alone: they place
+   the kit's parts and dress none. At its H5 carry they go into Manhwara's own stylesheet, after
+   kit.css, the classes renamed to its own where it likes (README.md).
+
+   A shelf (H5, item 8), a pattern: a list of covers in one row (the list's .hk-one-row) under the
+   list's top on one line, the heading, its switch and See all at the end. The line at least 40
+   high, a row of pills' height, so a shelf with no switch stands as one with one; shelves 40 apart
+   (Manhwara's, a figure of the shelf's alone: --space-7's 48 not taken). With no switch, the heading
+   and See all on one baseline, the line so made centred in the 40: centred one by one, the heading's
+   20 and See all's 14 stood 1.5 apart. A switch has a ground: it and they centred, as on any list's
+   line. Layout alone here. */
+.hk-shelf > .hk-list-top { min-height: var(--control-height); }
+.hk-shelf > .hk-list-top:has(> .hk-list-title + .hk-end) { align-items: baseline; align-content: center; }
+.hk-shelf > .hk-list-top > .hk-list-title + .hk-end { align-self: baseline; }
+.hk-shelf + .hk-shelf { margin-top: 40px; }
+/* A detail screen (.hk-detail, H5 item 12; Manhwara's series page), a pattern: the art across its
+   top (.hk-backdrop), isolated so it stands behind the screen and nothing outside; two columns, 260
+   and the rest, 36 apart, 120 from the shell's top. The first (.hk-detail-side) stays in place as the
+   page scrolls, 24 under the bar that stays at the window's top (the top bar's 60, none beside the
+   rail), 10 between its parts, 18 after the cover and 20 before the facts. Layout alone here. */
+.hk-detail { position: relative; isolation: isolate; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 36px; padding-top: 120px; }
+.hk-detail-side { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
+.hk-shell:has(> .hk-topbar) .hk-detail-side { top: calc(60px + 24px); }
+.hk-detail-side > .hk-cover { margin-bottom: 8px; }
+.hk-detail-side > .hk-facts { margin-top: 10px; }
+.hk-detail-main { min-width: 0; }

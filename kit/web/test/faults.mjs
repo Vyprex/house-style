@@ -97,7 +97,9 @@ const faults = [
     { name: 'hides too soon', file: cols, text: 'for (let n = 0; ; n++) {', with: 'for (let n = 1; ; n++) {', suite: lo, check: 'narrowing, updated first' },
     { name: 'never hides', file: cols, text: 'if (n === order.length) {', with: 'if (true) {', suite: lo, check: 'narrowing, updated first' },
     { name: 'order turned round', file: cols, text: '.sort((a, b) => a - b);', with: '.sort((a, b) => b - a);', suite: lo, check: 'narrowing, updated first' },
-    // One row of covers and the shelf (H5, item 8).
+    // One row of covers (H5, item 8).
+    { name: 'one row covers stretched', file: css, text: '.hk-cover-grid { display: grid; grid-template-columns: repeat(auto-fill,', with: '.hk-cover-grid { display: grid; grid-template-columns: repeat(auto-fit,', suite: lo, check: 'one row: fewer covers or cards' },
+    { name: 'one row cards stretched', file: css, text: '.hk-card-list.hk-one-row { display: grid; grid-template-columns: repeat(auto-fill,', with: '.hk-card-list.hk-one-row { display: grid; grid-template-columns: repeat(auto-fit,', suite: lo, check: 'one row: fewer covers or cards' },
     { name: 'one row only unseen', file: css, text: ':is(.hk-cover-grid, .hk-card-list).hk-one-row > [data-hk-past] { display: none; }', with: ':is(.hk-cover-grid, .hk-card-list).hk-one-row > [data-hk-past] { visibility: hidden; }', suite: lo, check: 'one row: as many covers' },
     { name: 'one row a cover over', file: cols, text: "[...grid.children].forEach((cell, i) => cell.toggleAttribute('data-hk-past', i >= fit));", with: "[...grid.children].forEach((cell, i) => cell.toggleAttribute('data-hk-past', i >= fit + 1));", suite: lo, check: 'one row: as many covers' },
     { name: 'one row fitted once', file: cols, text: 'if (target.matches(oneRows)) fitOneRow(target); else', with: "if (target.matches(oneRows)) { if (!target.querySelector('[data-hk-past]')) fitOneRow(target); } else", suite: lo, check: 'one row: fitted again' },
@@ -114,19 +116,10 @@ const faults = [
     { name: 'continue unmeasured at first', file: cols, text: "if (target.matches('.hk-card-list') && !target.style.getPropertyValue('--hk-continue')) fitContinue(target);", with: '', suite: lo, check: 'continue: a row of cards first drawn' },
     { name: 'continue past uncounted', file: cols, text: "for (const card of past) card.removeAttribute('data-hk-past');", with: '', suite: lo, check: 'continue: a write into a row of cards' },
     { name: 'continue past left drawn', file: cols, text: "for (const card of past) card.setAttribute('data-hk-past', '');", with: '', suite: lo, check: 'continue: measuring a row of cards' },
-    { name: 'shelf top low', file: css, text: '.hk-shelf > .hk-list-top { min-height: var(--control-height); }', with: '', suite: lo, check: 'shelf: its top 40 high' },
-    { name: 'shelf top centred', file: css, text: '.hk-shelf > .hk-list-top:has(> .hk-list-title + .hk-end) { align-items: baseline; align-content: center; }', with: '', suite: 'configurator', check: 'shelf: items=few changes what the stage shows' },
-    { name: 'shelves 48 apart', file: css, text: '.hk-shelf + .hk-shelf { margin-top: 40px; }', with: '.hk-shelf + .hk-shelf { margin-top: var(--space-7); }', suite: lo, check: 'shelf: its top 40 high' },
-    { name: 'shelf dressed', file: css, text: '.hk-shelf + .hk-shelf { margin-top: 40px; }', with: '.hk-shelf + .hk-shelf { margin-top: 40px; color: var(--accent); }', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
-    // A detail screen, the art across its top, the facts, and the options they use (H5, item 12): the
-    // parts on their own stages, the large cover and status picker on the button's.
+    // What Manhwara's detail screen places (H5, item 12): the art across its top and the facts, and
+    // the options they use, each on its own stage, the large cover and status picker on the button's.
     { name: 'backdrop blurred as a card', file: css, text: 'filter: blur(40px) saturate(140%) brightness(var(--art-dim)); opacity: var(--art-fade);', with: 'filter: blur(28px) saturate(140%) brightness(var(--art-dim)); opacity: var(--art-fade);', suite: 'controls', check: 'art across the top:' },
     { name: 'backdrop in front', file: css, text: 'position: absolute; inset: 0 0 auto; z-index: -1; height: 420px;', with: 'position: absolute; inset: 0 0 auto; z-index: 0; height: 420px;', suite: 'controls', check: 'art across the top:' },
-    { name: 'detail not isolated', file: css, text: '.hk-detail { position: relative; isolation: isolate;', with: '.hk-detail { position: relative;', suite: 'configurator', check: 'detail stage: the art across its top' },
-    { name: 'detail side scrolls away', file: css, text: '.hk-detail-side { position: sticky; top: 24px;', with: '.hk-detail-side { position: static; top: 24px;', suite: 'configurator', check: 'detail stage: two columns' },
-    { name: 'detail columns 32 apart', file: css, text: 'grid-template-columns: 260px minmax(0, 1fr); gap: 36px; padding-top: 120px; }', with: 'grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-6); padding-top: 120px; }', suite: 'configurator', check: 'detail stage: two columns' },
-    { name: 'detail cover close', file: css, text: '.hk-detail-side > .hk-cover { margin-bottom: 8px; }', with: '', suite: 'configurator', check: "detail stage: the cover the column's width" },
-    { name: 'detail facts close', file: css, text: '.hk-detail-side > .hk-facts { margin-top: 10px; }', with: '', suite: 'configurator', check: "detail stage: the cover the column's width" },
     { name: 'large cover a grid\'s corners', file: css, text: '.hk-cover-picture.hk-large { border-radius: var(--radius-large);', with: '.hk-cover-picture.hk-large { border-radius: var(--radius);', suite: 'configurator', check: 'button stage: cover=on, the cover large' },
     { name: 'large cover zooms', file: css, text: '.hk-cover:hover > .hk-cover-picture:not(.hk-large) > img { transform: scale(1.03); }', with: '.hk-cover:hover > .hk-cover-picture > img { transform: scale(1.03); }', suite: 'configurator', check: 'button stage: cover=on, the large cover, opening nothing' },
     { name: 'button not its column\'s width', file: css, text: '.hk-button.hk-fill { display: flex; width: 100%; }', with: '', suite: 'configurator', check: 'button stage: fill=on' },
@@ -136,7 +129,6 @@ const faults = [
     { name: 'facts names in ink', file: css, text: '.hk-facts > dt { color: var(--text-faint); }', with: '', suite: 'controls', check: 'facts: a box' },
     { name: 'facts values at the start', file: css, text: '.hk-facts > dd { display: flex; justify-content: flex-end;', with: '.hk-facts > dd { display: flex; justify-content: flex-start;', suite: 'controls', check: 'facts: a box' },
     { name: 'facts rows 8 apart', file: css, text: 'grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px;', with: 'grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) 14px;', suite: 'controls', check: 'facts: a box' },
-    { name: 'detail dressed', file: css, text: '.hk-detail-main { min-width: 0; }', with: '.hk-detail-main { min-width: 0; color: var(--accent); }', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
     // A status picker on a cover (H5, item 10).
     { name: 'chip on the right', file: css, text: '.hk-corner.hk-start { right: auto; left: var(--space-2); }', with: '', suite: lo, check: 'status on the cover: a chip at the top left' },
     { name: 'chip a pill', file: css, text: 'gap: 3px; height: 22px; padding: 0 5px 0 7px;', with: 'gap: 3px; padding: 0 5px 0 7px;', suite: lo, check: 'status on the cover: a chip at the top left' },
@@ -235,7 +227,7 @@ const faults = [
     { name: 'zero reason unsaid', file: 'kit/web/options.js', text: 'aria-disabled="true" with its reason in data-tip ("Picked', with: 'aria-disabled="true" ("Picked', suite: 'catalogue', check: 'use: menu says the reason for a count of 0' },
     // H5 item 20: a pattern places parts and owns no look.
     { name: 'a dressed part called a pattern', file: 'kit/web/options.js', text: "{ id: 'dialog', name: 'A dialog', group: 'layers', state: built,", with: "{ id: 'dialog', name: 'A dialog', group: 'shell', state: built,", suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
-    { name: 'a pattern called a part', file: 'kit/web/options.js', text: "{ id: 'figures', name: 'A page of figures', group: 'screens',", with: "{ id: 'figures', name: 'A page of figures', group: 'parts',", suite: 'catalogue', check: 'patterns: the eight' },
+    { name: 'a pattern called a part', file: 'kit/web/options.js', text: "{ id: 'figures', name: 'A page of figures', group: 'screens',", with: "{ id: 'figures', name: 'A page of figures', group: 'parts',", suite: 'catalogue', check: 'patterns: the seven' },
     // H5 item 20 step 6: the catalogue's tiers, in the catalogue and on the configurator's side.
     { name: 'a group out of its tier', file: 'kit/web/options.js', text: "{ id: 'controls', name: 'Controls', tier: 'part' },", with: "{ id: 'controls', name: 'Controls', tier: 'pattern' },", suite: 'catalogue', check: "tiers: each tier's groups together" },
     { name: 'a group in no tier', file: 'kit/web/options.js', text: "{ id: 'look', name: 'The look', tier: 'look' },", with: "{ id: 'look', name: 'The look', tier: 'looks' },", suite: 'catalogue', check: 'tiers: every group stands in a tier' },

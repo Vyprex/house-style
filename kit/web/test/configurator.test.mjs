@@ -44,7 +44,7 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
     const id = i.on ? on.filter(x => x !== i.id).join('-') || 'none' : [i.id, ...on].join('-');
     return valuesOf(o).find(v => v.id === id);
 }));
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'bell', 'global-search', 'shelf', 'detail']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'bell', 'global-search']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -972,7 +972,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #bell #button #chips #detail #dialog #field #global-search #list #notice #pills #rail #search #setting #shelf #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #badge #bell #button #chips #dialog #field #global-search #list #notice #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
 // The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
 // the patterns' links under theirs alone; group headings under a tier of more than one group.
 const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
@@ -984,7 +984,7 @@ const tiered = await p.js(`JSON.stringify((() => { const nav = document.getEleme
 ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The look'].groups.length === 0 && tiered['The look'].links[0] === 'themes'
     && tiered.Parts.groups.join(' | ') === 'Controls | Menus, panels and dialogs | The parts every app has | The bars and moving around'
     && tiered.Patterns.groups.join(' | ') === 'The shell and its layers | Screens'
-    && tiered.Patterns.links.join(' ') === 'shell bell global-search shelf settings detail steps editor figures' && tiered.bigger,
+    && tiered.Patterns.links.join(' ') === 'shell bell global-search settings steps editor figures' && tiered.bigger,
     `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
 for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
@@ -1096,37 +1096,10 @@ ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && tu
     && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
     `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
 
-// 12b. A detail screen (H5, item 12; Manhwara's series page), the pattern: the art at its top, behind
-// the screen, which isolates it; two columns 260 and the rest, 36 apart, 120 down; the first sticky 24
-// under the window's top (no bar on the stage), its cover the column's width, 18 to the main action,
-// 10 to Bookmark, 20 to the facts, the buttons as wide as the column. In the library the status
-// picker stands in Bookmark's place at its size, so the facts stay where they were. The parts it
-// places are checked on their own stages: the art and the facts in controls, the large cover and the
-// large status picker on the button's below.
-const detailAt = () => p.js(`JSON.stringify((() => {
-    const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), r1 = v => Math.round(v * 10) / 10;
-    const d = q('.hk-detail'), art = q('.hk-backdrop'), side = q('.hk-detail-side'), main = q('.hk-detail-main'), cover = q('.hk-detail-side .hk-cover-picture');
-    const go = q('.hk-detail-side > .hk-button.primary'), keep = q('.hk-detail-side > :is(.hk-button:not(.primary), hk-status)'), pill = keep.querySelector('.hk-status-pill') ?? keep, facts = q('.hk-facts');
-    return { art: { top: r1(R(art).top - R(d).top), behind: S(art).zIndex === '-1' && S(d).isolation === 'isolate' },
-        side: r1(R(side).width), apart: r1(R(main).left - R(side).right), down: r1(R(side).top - R(d).top), sticky: S(side).position + ' ' + S(side).top,
-        cover: { w: r1(R(cover).width), after: r1(R(go).top - R(cover.parentElement).bottom) },
-        go: { w: r1(R(go).width), h: r1(R(go).height) }, keep: { w: r1(R(pill).width), h: r1(R(pill).height), after: r1(R(keep).top - R(go).bottom) },
-        facts: { above: r1(R(facts).top - R(keep).bottom), top: r1(R(facts).top) } }; })())`).then(JSON.parse);
-await onStage('', 1400, 'detail'); await p.drawn();
-const detailOut = await detailAt();
-await onStage('library=in', 1400, 'detail'); await p.drawn();
-const detailIn = await detailAt();
-ok(detailOut.art.top === 0 && detailOut.art.behind,
-    `detail stage: the art across its top, behind the screen, which isolates it (${JSON.stringify(detailOut.art)})`);
-ok(detailOut.side === 260 && detailOut.apart === 36 && detailOut.down === 120 && detailOut.sticky === 'sticky 24px',
-    `detail stage: two columns, 260 and the rest, 36 apart, 120 down, the first sticky 24 under the top (${JSON.stringify(detailOut)})`);
-ok(detailOut.cover.w === 260 && detailOut.cover.after === 18 && detailOut.go.w === 260 && detailOut.go.h === 40
-    && detailOut.keep.w === 260 && detailOut.keep.h === 40 && detailOut.keep.after === 10 && detailOut.facts.above === 20,
-    `detail stage: the cover the column's width, 18 to the main action, 10 to Bookmark, 20 to the facts, each button 260 × 40 (${JSON.stringify({ cover: detailOut.cover, go: detailOut.go, keep: detailOut.keep, facts: detailOut.facts.above })})`);
-ok(detailIn.keep.w === 260 && detailIn.keep.h === 40 && detailIn.facts.top === detailOut.facts.top,
-    `detail stage: in the library the status picker in Bookmark's place, 260 × 40, the facts where they were (${JSON.stringify({ in: detailIn.keep, out: detailOut.keep, top: [detailIn.facts.top, detailOut.facts.top] })})`);
-// The button's own As wide as its column, on its stage: a column that does not stretch what it holds,
-// so .hk-fill alone makes each button its width, its words centred.
+// 12b. The button as wide as its column (H5, item 12; Manhwara's series page, its first column), on
+// the button's stage: a column that does not stretch what it holds, so .hk-fill alone makes each
+// button its width, its words centred. The art and the facts are checked in controls; the screen
+// that places them is Manhwara's own (reviews/h5-2026-11-18/manhwara/).
 await onStage('fill=on', 1400, 'button'); await p.drawn();
 const columnOf = `JSON.stringify((() => { const k = document.querySelector('.app-column'), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), pill = k.querySelector('hk-status > .hk-status-pill');
     const buttons = [...k.querySelectorAll(':scope > .hk-button')].map(b => { const r = R(b), rg = document.createRange(); rg.selectNodeContents(b); const w = rg.getBoundingClientRect();

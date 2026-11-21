@@ -518,13 +518,6 @@ the first built so (H5); a part built before follows when it is next changed.
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
-- **A shelf**, a pattern, built (H5, items 8 and 11; Manhwara's Home): a list of covers or cards in one row
-  under the list's top on one line — the heading, its switch after it where it has one (a row of
-  pills, or a filter's chip opening a menu), *See all* at the end going to the shelf's own query.
-  The line at least 40 high, so a shelf with no switch stands as one with one, its words on one
-  baseline (centred one by one, two sizes stand apart); the row 16 under
-  it, as under every list's top; shelves 40 apart. A screen of shelves is the app's: which, in what
-  order. Reason: a shelf shows a few of a longer list, so it never wraps; *See all* is the rest.
 - **The art across a screen's top**, built (H5, item 12; Manhwara's series page): the picture's
   art, 420 high, fading down from 40 %, behind what the screen shows; dimmed and saturated as a
   card's art, blurred 40 where the card's is 28 (a page-wide wash at 28 shows the picture's
@@ -533,13 +526,9 @@ the first built so (H5); a part built before follows when it is next changed.
   the low surface, 13 px; each name faint at the start, its value full ink at its end, 6 apart. A
   value is words, a small number field (32; Manhwara's 30 gives way) or a menu's opener drawn as
   its words and ⌄, in the accent under the pointer. The app's own: which facts.
-- **A detail screen**, a pattern, built (H5, item 12; Manhwara's series page): the art across its
-  top; two columns, 260 and the rest, 36 apart, 120 from the shell's top. The first stays in
-  place as the page scrolls, 24 under the bar that stays at the window's top, 10 between its
-  parts: the cover large (the column's width, 18 corners, the kit's deep shadow; a grid's 12 stay
-  the grid's), 18 after it the main action as wide as the column, the next under it (*Bookmark*,
-  then the status picker in its place), and 20 down the facts. Reason: what one does with the
-  thing stays in reach however far its chapters scroll. The second column is the app's.
+- **A large cover**, built (H5, item 12; Manhwara's series page): a cover as wide as the column
+  it stands in, 18 corners, the kit's deep shadow (a grid's 12 stay the grid's), opening nothing,
+  so not growing under the pointer. The app's own: where it stands.
 - **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
   look. The app's own: which moves are a new screen and which a variant of the one shown.
 
@@ -818,3 +807,5 @@ never edits this file, the kit or its copy of it.
   kit's only where the owner decides it, for a kind several projects show or screens the owner
   wants alike, never because they show one kind, else the project's own;
   a larger part picks a smaller one's options, never restyles it (*The house kit* 2 and 4).
+  So the shelf and the detail screen built in it are Manhwara's own patterns, not the kit's:
+  their rules, checks and paragraphs wait for its carry in `reviews/h5-2026-11-18/manhwara/`.

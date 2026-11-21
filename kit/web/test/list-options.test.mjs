@@ -779,7 +779,7 @@ const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const
     return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent }; })())`));
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0', `list in a layer: with nothing in it, one centred line in the faint grey (${JSON.stringify(layerEmpty)})`);
 
-// 6. One row of covers and the shelf (H5, item 8). One row: the grid's first line alone, as many
+// 6. One row of covers (H5, item 8; Manhwara's shelves). One row: the grid's first line alone, as many
 // covers as its tracks, each at the grid's width; those past it not drawn and not reached by Tab;
 // as the window narrows, fewer, and back as it widens.
 const oneRowOf = `JSON.stringify([...document.querySelectorAll('#stage .hk-cover-grid.hk-one-row')].map(g => { const shown = [...g.children].filter(c => c.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
@@ -800,21 +800,16 @@ await resize(1400); await settled();
 const widened = JSON.parse(await p.js(oneRowOf))[0];
 ok(narrowed.shown === narrowed.tracks && narrowed.lines === 1 && widened.shown === widened.tracks && widened.shown > narrowed.shown,
     `one row: fitted again as the window narrows and widens (${JSON.stringify({ narrowed, widened })})`);
-// The shelf: the list's top on one line at least 40 high, alike with a switch and without; the row
-// 16 under it; shelves 40 apart; See all at the line's end; fewer covers than fit keep their width.
-const shelfOf = `JSON.stringify((() => { const s = [...document.querySelectorAll('#stage .hk-shelf')], R = e => e.getBoundingClientRect();
-    return s.map(x => { const top = x.querySelector('.hk-list-top'), grid = x.querySelector('.hk-one-row'), all = x.querySelector('.hk-see-all'), h = x.querySelector('h2');
-        return { top: Math.round(R(top).height * 10) / 10, under: Math.round((R(grid).top - R(top).bottom) * 10) / 10, endGap: Math.round((R(top).right - R(all).right) * 10) / 10,
-            middle: Math.round(((R(all).top + R(all).bottom) - (R(top).top + R(top).bottom)) / 2 * 10) / 10, heading: getComputedStyle(h).fontSize + ' ' + getComputedStyle(h).fontWeight,
-            cover: Math.round(R(grid.firstElementChild).width), next: x.nextElementSibling?.matches('.hk-shelf') ? Math.round((R(x.nextElementSibling).top - R(x).bottom) * 10) / 10 : null }; }); })())`;
-const shelves = {};
-for (const sw of ['none', 'pills', 'menu']) { await onStage(`switch=${sw}`, 1400, 'shelf'); await settled(); shelves[sw] = JSON.parse(await p.js(shelfOf)); }
-await onStage('items=few', 1400, 'shelf'); await settled();
-const fewShelves = JSON.parse(await p.js(shelfOf));
-const alike = Object.values(shelves).flat();
-ok(alike.every(s => s.top === 40 && s.under === 16 && s.endGap === 0 && Math.abs(s.middle) < 0.5 && s.heading === '18px 600') && Object.values(shelves).every(([a]) => a.next === 40)
-    && fewShelves.every((f, i) => f.cover === shelves.none[i].cover),
-    `shelf: its top 40 high with a switch or none, See all at its end on its middle, the heading 18 px 600, the row 16 under it, shelves 40 apart, few cards or covers at the width of many (${JSON.stringify({ shelves, fewShelves })})`);
+// Fewer than fit, covers or cards (cards in one row, 8) keep the width they have when the line is
+// full: two left of the stage's, the first as wide as before.
+const fewOf = sel => `JSON.stringify((() => { const g = document.querySelector('#stage ${sel}'), w = () => Math.round(g.firstElementChild.getBoundingClientRect().width * 10) / 10;
+    const many = w(); [...g.children].slice(2).forEach(c => c.remove()); return { many, few: w(), left: g.children.length }; })())`;
+const few = {};
+for (const [kind, query, sel] of [['covers', 'kind=covers&one-row=on&picks=off', '.hk-cover-grid.hk-one-row'], ['cards', 'kind=cards&one-row=on&continue=on&picks=off', '.hk-card-list.hk-one-row']]) {
+    await onStage(query, 1400); await settled(); few[kind] = JSON.parse(await p.js(fewOf(sel)));
+}
+ok(Object.values(few).every(f => f.left === 2 && f.many > 0 && f.few === f.many),
+    `one row: fewer covers or cards than fit keep the width they have in a full line (${JSON.stringify(few)})`);
 
 // 7. A status picker on a cover (H5, item 10). On the corner: a chip at the top left drawn as a
 // badge on a cover is, 22 high, 12 px 700, 8 in, its middle the badge's; solid in the status's hue,
