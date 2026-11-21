@@ -12,18 +12,16 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2**, each gated, to `reviews/h5-2026-11-18/manhwara/` (rules, entries, recipes, checks,
-faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 7e8c588).
-**2b done** (b4c09c2 re-homed; the commit after a7910fe moved, gate 5 ran, 5 caught, 0
-missed): the bell's list and what the search finds in `manhwara/`; the shell's entry (with
-`.hk-search-popup`) and `INTERFACE.md` keep the search popup and the bell's panel; patterns
-five. **Step 3**, the plan agreed (*"I'll trust you"*, 11-21): `reviews/h5-2026-11-18/
-restyles.md` (the map, the check, how a batch goes). **The check built**: `catalogue.test.mjs`
-§ 10, seen failing on 54, its 52 listed still to go; `kit/measure/restyles.mjs` keeps every
-figure. **Next, exactly:** the batches by smaller part — button (selection bar, state line,
-notice: `.small`; the bar's flat look, the tint), icon button, number field, search, badge, tick
-box, chip and filter, link and setting row in the foot, empty, slider — each to 0 elements
-differ, its lines off `stillToGo`; last the check's fault and `INTERFACE.md`'s line.
+**Step 2 done** (37377d8). **Step 3**: `reviews/h5-2026-11-18/restyles.md`. **The button's batch, uncommitted in the tree:** bar, state line and notice buttons `.small`;
+new `.flat` (the bar's) and `.tint` (`--hk-button-tint`, the accent's 12 % unless `.warn`'s);
+`.hk-button` sets its own 14 px (`kit.html`'s stage bar keeps 13 by its own rule); 10 lines
+off `stillToGo`; 0 elements differ; 5 suites pass; 928 planted. Its gate (41 faults) runs
+detached into `faults-run.txt`; controls' clean pass failed on the stepper (301 ms of 250,
+0.67 GB free; alone it passed), so its faults are not planted. **Next, exactly:** read that
+file's last line; run controls' faults of the gate by name once controls passes clean; all
+caught, commit with the numbers (ran, caught, missed), delete the file, push. Then icon button, number field, search, badge, tick box, chip and filter, link
+and setting row, empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's
+fault and `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
