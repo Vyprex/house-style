@@ -1,6 +1,6 @@
 // The shell, from the options picked (web/options.js: the pattern `shell`, which bar; the parts
 // `topbar` and `rail`, each bar's options, recipes/topbar.js and rail.js drawing through this one,
-// as do bell.js and global-search.js): Manhwara's places in either of the two shells, the window
+// as did Manhwara's bell.js and global-search.js, now in reviews/h5-2026-11-18/manhwara/recipes/): Manhwara's places in either of the two shells, the window
 // being the stage; an option a page does not have stands at the kit's default. A top bar: the name, Home and the Library as one
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
@@ -9,9 +9,10 @@
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
 // shells (the badge's .hk-on-icon), how many the stage's pick, none leaving it out. The bell opens
-// a panel under it or beside the rail, the app's list in it, here a stand-in (an app's own passes
-// its panel: bell.js). What the search popup finds is the app's too, here a stand-in (an app's own
-// says finds: false and writes its own: global-search.js): the series whose title holds the words,
+// a panel under it or beside the rail, the app's list in it, here a stand-in, a link before a button,
+// so a key's focus is seen to go to the link (an app's own passes its panel, as Manhwara's bell.js).
+// What the search popup finds is the app's too, here a stand-in (an app's own says finds: false and
+// writes its own, as Manhwara's global-search.js): the series whose title holds the words,
 // rows chosen from the field (topbar.js), nothing typed or found leaving the list empty.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
@@ -27,9 +28,9 @@ const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
 const count = o => (o.count === 'none' ? '' : `<span class="hk-badge hk-on-icon">${o.count}</span>`);
 const bellName = o => (o.count === 'none' ? 'New chapters' : `New chapters, ${o.count}`);
 
-/** The panel the bell opens, the app's list in it: here a stand-in of a list's size (an app's own, as Manhwara's, passes its panel). */
+/** The panel the bell opens, the app's list in it: here a stand-in of a list's size, a link before a button (an app's own, as Manhwara's, passes its panel). */
 const panel = (o, print) => o.panel ?? `
-        <hk-popover id="bell-list" label="New chapters">${print ? '<!-- the app\'s list -->' : '<p class="app-panel">What is new: the app\'s list</p>'}</hk-popover>`;
+        <hk-popover id="bell-list" label="New chapters">${print ? '<!-- the app\'s list -->' : '<div class="app-panel"><a href="#new-chapters">What is new: the app\'s list</a><button class="hk-button small" type="button">Its act</button></div>'}</hk-popover>`;
 
 /** What the search popup finds, the app's: here a stand-in, the series whose title holds the words, each a row chosen from the field. */
 const foundRow = s => `<div class="hk-row" role="option" aria-selected="false" data-series="${s.id}"><a class="hk-row-main" href="#series/${s.id}"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span><span>${s.total} chapters</span></span></a></div>`;
@@ -131,6 +132,7 @@ function act(root, o, { said }) {
     });
 }
 
+/** The bell's count and name, for an app's own list that changes them (Manhwara's bell.js). */
 export { count, bellName };
 
 export default {

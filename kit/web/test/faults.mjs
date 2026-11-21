@@ -227,7 +227,7 @@ const faults = [
     { name: 'zero reason unsaid', file: 'kit/web/options.js', text: 'aria-disabled="true" with its reason in data-tip ("Picked', with: 'aria-disabled="true" ("Picked', suite: 'catalogue', check: 'use: menu says the reason for a count of 0' },
     // H5 item 20: a pattern places parts and owns no look.
     { name: 'a dressed part called a pattern', file: 'kit/web/options.js', text: "{ id: 'dialog', name: 'A dialog', group: 'layers', state: built,", with: "{ id: 'dialog', name: 'A dialog', group: 'shell', state: built,", suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
-    { name: 'a pattern called a part', file: 'kit/web/options.js', text: "{ id: 'figures', name: 'A page of figures', group: 'screens',", with: "{ id: 'figures', name: 'A page of figures', group: 'parts',", suite: 'catalogue', check: 'patterns: the seven' },
+    { name: 'a pattern called a part', file: 'kit/web/options.js', text: "{ id: 'figures', name: 'A page of figures', group: 'screens',", with: "{ id: 'figures', name: 'A page of figures', group: 'parts',", suite: 'catalogue', check: 'patterns: the five' },
     // H5 item 20 step 6: the catalogue's tiers, in the catalogue and on the configurator's side.
     { name: 'a group out of its tier', file: 'kit/web/options.js', text: "{ id: 'controls', name: 'Controls', tier: 'part' },", with: "{ id: 'controls', name: 'Controls', tier: 'pattern' },", suite: 'catalogue', check: "tiers: each tier's groups together" },
     { name: 'a group in no tier', file: 'kit/web/options.js', text: "{ id: 'look', name: 'The look', tier: 'look' },", with: "{ id: 'look', name: 'The look', tier: 'looks' },", suite: 'catalogue', check: 'tiers: every group stands in a tier' },
@@ -489,13 +489,13 @@ const faults = [
     { name: 'bell count shown with none', file: 'kit/configurator/recipes/shell.js', text: "const count = o => (o.count === 'none' ? '' :", with: "const count = o => (false ? '' :", suite: 'configurator', check: 'top bar stage: the bell\'s count 18 wide' },
     { name: 'bell count in the rail at the block\'s corner', file: css, text: '.hk-place > .hk-badge.hk-on-icon { top: 1px; right: 12px; }', with: '', suite: 'configurator', check: 'shell stage: the bell lit while its list is open' },
     { name: 'bell count thickened in the lit block', file: css, text: 'line-height: 18px; text-shadow: none; pointer-events: none;', with: 'line-height: 18px; pointer-events: none;', suite: 'configurator', check: 'shell stage: the bell lit while its list is open' },
-    // The bell opening a panel, placed by layers.js: on the shell's stage. The list in it, Manhwara's
-    // (H5, items 5 and 20), on the bell's stage; its rows' scroll and their end giving way on the
-    // list's (kind=layer), where the list's look is checked.
+    // The bell opening a panel, placed by layers.js, a key's focus on its first control: on the shell's
+    // stage. The list in it is the app's (Manhwara's, H5 items 5 and 20, in reviews/h5-2026-11-18/
+    // manhwara/); a list's rows' scroll and their end giving way on the list's stage (kind=layer),
+    // where the list's look is checked.
     { name: 'bell panel under the rail\'s bell', file: lay, text: "if (opener.matches('.hk-rail-foot > *')) return { anchor: opener, beside: opener.closest('.hk-rail') };", with: '', suite: 'configurator', check: 'shell stage, rail: the bell\'s panel 6 past the rail' },
     { name: 'bell panel off the window beside the rail', file: lay, text: "side = a.top + h <= vh - edge ? 'down' : 'up';", with: "side = 'down';", suite: 'configurator', check: 'shell stage, rail: the bell\'s panel 6 past the rail' },
-    { name: 'bell list 400 wide', file: css, text: '.hk-popover.hk-bell-list[popover] { width: 414px;', with: '.hk-popover.hk-bell-list[popover] { width: 400px;', suite: 'configurator', check: 'bell stage, top bar: the list under the bell' },
-    { name: 'bell list on the screen\'s figures', file: 'kit/configurator/recipes/bell.js', text: 'class="hk-bell-list" label="New chapters"><div class="hk-list hk-in-layer">', with: 'class="hk-bell-list" label="New chapters"><div class="hk-list">', suite: 'configurator', check: 'bell stage, top bar: the list under the bell' },
+    { name: 'bell first focus on the act', file: lay, text: "'[autofocus], input, a[href], button:not([aria-disabled=\"true\"])'", with: "'[autofocus], input, button:not([aria-disabled=\"true\"])'", suite: 'configurator', check: 'shell stage, by the keys: Enter on the bell' },
     { name: 'layer rows unbounded', file: css, text: '.hk-in-layer > .hk-scroll { flex: 0 1 auto; max-height: 400px; }', with: '.hk-in-layer > .hk-scroll { flex: 0 1 auto; }', suite: 'list-options', check: 'list in a layer, in their own scroll' },
     { name: 'layer rows under the bar', file: css, text: '.hk-in-layer > .hk-scroll:has(> hk-scrollbar:not([hidden])) > .hk-scroll-area { padding-right: var(--space-3); }', with: '', suite: 'list-options', check: 'list in a layer, in their own scroll' },
     { name: 'row end time beside the badge', file: css, text: '.hk-row-end-swap > .hk-row-end-words { display: flex; flex-direction: column;', with: '.hk-row-end-swap > .hk-row-end-words { display: flex;', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
@@ -506,14 +506,6 @@ const faults = [
     { name: 'row end act square', file: css, text: 'height: var(--control-small); border-radius: var(--radius-pill); background: var(--surface-variant);', with: 'height: var(--control-small); background: var(--surface-variant);', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
     { name: 'row end act off the row\'s inset', file: css, text: 'height: var(--control-small); border-radius: var(--radius-pill); background', with: 'height: var(--control-small); margin-right: -2px; border-radius: var(--radius-pill); background', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
     { name: 'row end act unsaid', file: 'kit/configurator/recipes/list.js', text: ' data-tip="Mark read: the chapters stay unread"', with: '', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
-    { name: 'bell See all the kit\'s link', file: 'kit/configurator/recipes/bell.js', text: '<a class="hk-see-all" href="#new-chapters">', with: '<a class="hk-link" href="#new-chapters">', suite: 'configurator', check: 'bell stage, top bar: a row rounded' },
-    { name: 'bell first focus on the act', file: lay, text: "'[autofocus], input, a[href], button:not([aria-disabled=\"true\"])'", with: "'[autofocus], input, button:not([aria-disabled=\"true\"])'", suite: 'configurator', check: 'bell stage, by the keys' },
-    { name: 'bell row kept once read', file: 'kit/configurator/recipes/bell.js', text: 'row.remove();', with: '', suite: 'configurator', check: 'bell stage, by the keys' },
-    { name: 'bell focus lost once read', file: 'kit/configurator/recipes/bell.js', text: "if (next) next.querySelector('.hk-row-main').focus(); else", with: 'if (false) ; else', suite: 'configurator', check: 'bell stage, by the keys' },
-    { name: 'bell list open on a row pressed', file: 'kit/configurator/recipes/bell.js', text: 'close(list);', with: '', suite: 'configurator', check: 'bell stage: a row pressed' },
-    // A pattern's CSS sets layout alone: a colour or a font under the bell's class is a part's look.
-    { name: 'a colour under the bell', file: css, text: '.hk-popover.hk-bell-list[popover] { width: 414px; box-sizing: border-box; padding: 6px; }', with: '.hk-popover.hk-bell-list[popover] { width: 414px; box-sizing: border-box; padding: 6px; color: var(--text-muted); }', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
-    { name: 'a font under the bell', file: css, text: '.hk-bell-list > .hk-in-layer { display: flex;', with: '.hk-bell-list > .hk-in-layer { font-size: var(--type-secondary); display: flex;', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
     // The search popup, the shell's (H5, items 2 and 20): the search field drawn as a button, a dialog at the top, the large field, a list in a layer.
     { name: 'search button square', file: css, text: '.hk-search.hk-pill.hk-opens { border-radius: var(--radius-pill); }', with: '', suite: 'configurator', check: 'shell stage, search: the button' },
     { name: 'search key sign 22', file: css, text: 'height: 20px; padding: 0 6px;', with: 'height: 22px; padding: 0 6px;', suite: 'configurator', check: 'shell stage, search: the button' },
@@ -532,9 +524,9 @@ const faults = [
     // A pattern's CSS sets layout alone: a colour or a font under the search's class is a part's look.
     { name: 'a colour under the search', file: css, text: '.hk-search-popup > .hk-in-layer { display: flex;', with: '.hk-search-popup > .hk-in-layer { color: var(--text-muted); display: flex;', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
     { name: 'a font under the search', file: css, text: '.hk-search-popup > .hk-search { flex: none;', with: '.hk-search-popup > .hk-search { font-size: var(--type-secondary); flex: none;', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
-    // What the search popup finds (H5, items 3 and 20): the list's look is list-options' faults'; here
-    // the rows chosen from the field and the keys (on the shell stage's own rows), and what the app writes.
-    { name: 'found See all the kit\'s link', file: 'kit/configurator/recipes/global-search.js', text: '<a class="hk-see-all" href="#search?sort=trending">', with: '<a class="hk-link" href="#search?sort=trending">', suite: 'configurator', check: 'global search, See all in its heading line' },
+    // What the search popup finds (H5, items 3 and 20) is the app's (Manhwara's in reviews/h5-2026-11-18/
+    // manhwara/); the list's look is list-options' faults'; here the rows chosen from the field and the
+    // keys, on the shell stage's own rows.
     { name: 'found chosen unshaded', file: css, text: '.hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--hover); }', with: '.hk-in-layer .hk-row:hover { background: var(--hover); }', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
     { name: 'found sign no room', file: css, text: '.hk-in-layer .hk-row[role="option"]::after { content: "↵" / ""; visibility: hidden; }', with: '.hk-in-layer .hk-row[role="option"]::after { content: "↵" / ""; display: none; }', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
     { name: 'found sign never shown', file: css, text: '.hk-in-layer .hk-row[aria-selected="true"]::after { visibility: visible; }', with: '', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
@@ -551,15 +543,8 @@ const faults = [
     { name: 'found Enter needs a choice', file: cho, text: "if (e.key === 'Enter') { act(list[Math.max(at, 0)]); return; }", with: "if (e.key === 'Enter') { if (at >= 0) act(list[at]); return; }", suite: 'configurator', check: 'shell stage, search, typed: none chosen' },
     { name: 'found focus back keeps the choice', file: cho, text: 'if (!within.contains(e.relatedTarget)) { choose(null); expanded(); }', with: 'if (!within.contains(e.relatedTarget)) { expanded(); }', suite: 'controls', check: 'stepper: opened again' },
     { name: 'found not wired', file: 'kit/web/topbar.js', text: 'chooseFrom(e.target, { within: popup,', with: '({ within: popup,', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
-    { name: 'found foot not the list\'s', file: 'kit/configurator/recipes/global-search.js', text: '+ `<div class="hk-list-foot"><a href="#search?q=', with: '+ `<div><a href="#search?q=', suite: 'configurator', check: 'global search, typed:' },
-    { name: 'found note not the empty line', file: 'kit/configurator/recipes/global-search.js', text: 'const emptyLine = words => `<div class="hk-empty"><p>${words}</p></div>`;', with: 'const emptyLine = words => `<div class="hk-empty"><p style="text-align: left; width: 100%">${words}</p></div>`;', suite: 'configurator', check: 'global search: too short' },
     { name: 'found expanded never false', file: cho, text: "String(rows().length > 0)", with: "'true'", suite: 'configurator', check: 'shell stage, search: nothing found' },
     { name: 'found picker opens', file: 'kit/web/topbar.js', text: "row.querySelector('[data-hk-act]') ?? row.querySelector('.hk-row-main')", with: "row.querySelector('.hk-row-main')", suite: 'configurator', check: 'shell stage, search, a row\'s own action' },
-    { name: 'found nothing at the end keeps it', file: 'kit/configurator/recipes/global-search.js', text: "if (o.end === 'none') return", with: 'if (false) return', suite: 'configurator', check: 'global search, nothing at the end' },
-    { name: 'found 5 in all keeps Recent whole', file: 'kit/configurator/recipes/global-search.js', text: 'recent.slice(0, inAll)', with: 'recent', suite: 'configurator', check: 'global search, while empty' },
-    { name: 'found 5 in all keeps Trending whole', file: 'kit/configurator/recipes/global-search.js', text: 'trending.slice(0, inAll - lately.length)', with: 'trending', suite: 'configurator', check: 'global search, while empty' },
-    { name: 'found a group with none keeps its heading', file: 'kit/configurator/recipes/global-search.js', text: '(hot.length ? group(', with: '(true ? group(', suite: 'configurator', check: 'global search, while empty' },
-    { name: 'found Recent on the stage dead', file: 'kit/configurator/recipes/global-search.js', text: "searched.slice(0, o.recent === 'none' ? 0 : Number(o.recent))", with: 'searched.slice(0, 2)', suite: 'configurator', check: 'global-search: recent=none' },
     // Moving around (places.js, on places.html; H5, item 7).
     { name: 'places left to the browser', file: pla, text: "history.scrollRestoration = 'manual';", with: '', suite: 'places', check: "places: the browser's own memory of places off" },
     { name: 'a place per address', file: pla, text: 'const known = keyOf(history.state);', with: "const known = location.hash || keyOf(history.state);", suite: 'places', check: 'places: the same address twice' },

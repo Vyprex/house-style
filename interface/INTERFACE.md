@@ -650,7 +650,7 @@ figures, Settings.
   places, a top bar centres a field and costs no width. A wide sidebar and tabs across the top
   are not used for the main places. The window keeps its size and place between starts.
 - **The global search, a popup** (H5; the owner's answer, 2026-11-19, in place of a field with a
-  panel under it; items 3 and 20), a pattern placing parts and nothing of its own: in the shell
+  panel under it; items 3 and 20), the shell's, placing parts and nothing of its own: in the shell
   the pill search field drawn as a button — its icon, *Search* in the faint grey, its key sign
   (*Ctrl K*, small, 20 high) at its end — opens a dialog at the top over the dimmed screen, 560
   wide (the wide dialog's; Manhwara's 576 gives way) and 12 % of the window's height from its
@@ -661,26 +661,16 @@ figures, Settings.
   (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top
   bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
-  **What it finds** (H5, item 3), the list's groups, rows, foot and empty line at the list's
-  figures: empty, the app's groups (Manhwara's *Recent* with *Clear*, *Trending* with *See
-  all*, the one action of each heading line), each whole or, the app's choice, so many rows in
-  all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest, a group with
-  none left out with its heading. The typed words in the accent; at a row's end the app's choice:
-  the status pill or *Bookmark*, nothing, or as a picker one action (below). Its field is a
+  What it finds is the app's, written into the list as a list in a layer's rows; its field is a
   field over a list (*Keyboard*, below), the chosen row shaded with ↵ at its end as the list's
-  chosen rows are; Enter opens it. Typed: at the list's foot how many and a
-  link to them all (*199 results · Open with filter*); too short or nothing found, the list's
-  empty line, centred (the left-hand line 40 high gives way). As a picker (chikari's *Download a
-  series*) each row ends in one action, which Enter presses, in place of opening.
-- **The bell's list** (H5, items 5 and 20; *What needs the owner*), a pattern: a panel 400
-  inside, under the bell with its end at the bell's in a top bar, beside the rail with its top at
-  the bell's (its foot at the bell's foot where there is no room below), holding a list in a
-  layer (*A list of things*) and nothing of its own. Its heading line with the count; its rows
-  64 high with their one grey line, the cover 36 × 50, in their own scroll (Manhwara's 72 and
-  40 × 56 give way); at a row's end the time over the badge (Manhwara's *+3* is the badge to the
-  pixel), giving way to *Mark read*; done, the row goes, the count with it, focus on the next row.
-  Its foot *See all* in its quiet look (*Which control for what*, 9), then the app's setting
-  where it has one. Empty: the list's one faint line.
+  chosen rows are; Enter opens it, or presses a row's one action where it has one. Manhwara's
+  (its groups while empty, its results typed, at each row's end) waits for its carry in
+  `reviews/h5-2026-11-18/manhwara/`.
+- **The bell's panel** (H5, items 5 and 20; *What needs the owner*), the shell's: the bell opens
+  a panel under it with its end at the bell's in a top bar, beside the rail with its top at the
+  bell's (its foot at the bell's foot where there is no room below); opened by a key, focus on
+  its first control, a link before a button. What it holds is the app's: Manhwara's list of new
+  chapters waits for its carry in `reviews/h5-2026-11-18/manhwara/`.
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
@@ -807,5 +797,7 @@ never edits this file, the kit or its copy of it.
   kit's only where the owner decides it, for a kind several projects show or screens the owner
   wants alike, never because they show one kind, else the project's own;
   a larger part picks a smaller one's options, never restyles it (*The house kit* 2 and 4).
-  So the shelf and the detail screen built in it are Manhwara's own patterns, not the kit's:
-  their rules, checks and paragraphs wait for its carry in `reviews/h5-2026-11-18/manhwara/`.
+  So the shelf, the detail screen, the bell's list and what the global search finds, built in it,
+  are Manhwara's own, not the kit's: their rules, checks and paragraphs wait for its carry in
+  `reviews/h5-2026-11-18/manhwara/`. The shell keeps the bell, its panel's place and the search
+  popup.

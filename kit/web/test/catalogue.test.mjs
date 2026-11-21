@@ -132,7 +132,7 @@ for (const p of patterns) {
     }
 }
 const patternIds = patterns.map(p => p.id).join(', ');
-ok(patternIds === 'shell, bell, global-search, settings, steps, editor, figures', `patterns: the seven INTERFACE.md names are the patterns, no part among them (${patternIds})`);
+ok(patternIds === 'shell, settings, steps, editor, figures', `patterns: the five INTERFACE.md names are the patterns, no part among them (${patternIds})`);
 ok(dressed.length === 0, `patterns: CSS under a pattern's classes sets layout alone${dressed.length ? ' — not: ' + dressed.join('; ') : ''}`);
 
 // 9. The catalogue's tiers (H5, item 20): every group in one of them, a tier's groups together and

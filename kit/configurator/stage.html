@@ -50,8 +50,9 @@
         box-sizing: content-box; width: 400px; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
         background: var(--surface-high); color: var(--text); box-shadow: var(--shadow);
     }
-    /* A stand-in for the app's list in the panel the bell opens on the shell's stage: a list's size. */
-    .app-panel { display: grid; place-items: center; width: 400px; height: 320px; margin: 0; color: var(--text-muted); }
+    /* A stand-in for the app's list in the panel the bell opens on the shell's stage: a list's size,
+       a link over a button. */
+    .app-panel { display: grid; place-content: center; justify-items: center; gap: var(--space-3); width: 400px; height: 320px; color: var(--text-muted); }
     .app-bar {
         position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 56px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
         padding: 0 var(--space-4); border-bottom: 1px solid var(--hairline); background: var(--surface-low); color: var(--text-muted);

@@ -1,7 +1,8 @@
-/* Manhwara's own patterns, the shelf and the detail screen: their rules as they stood in kit.css
-   § 6 (H5, items 8, 11 and 12) until they left the kit (patterns step 2a). Layout alone: they place
-   the kit's parts and dress none. At its H5 carry they go into Manhwara's own stylesheet, after
-   kit.css, the classes renamed to its own where it likes (README.md).
+/* Manhwara's own patterns, the shelf and the detail screen (patterns step 2a) and the bell's list
+   (step 2b): their rules as they stood in kit.css (§ 6, H5, items 8, 11 and 12; the bell's, items
+   5 and 20) until they left the kit. Layout alone: they place the kit's parts and dress none. At its
+   H5 carry they go into Manhwara's own stylesheet, after kit.css, the classes renamed to its own
+   where it likes (README.md).
 
    A shelf (H5, item 8), a pattern: a list of covers in one row (the list's .hk-one-row) under the
    list's top on one line, the heading, its switch and See all at the end. The line at least 40
@@ -25,3 +26,10 @@
 .hk-detail-side > .hk-cover { margin-bottom: 8px; }
 .hk-detail-side > .hk-facts { margin-top: 10px; }
 .hk-detail-main { min-width: 0; }
+/* The bell's list (H5, items 5 and 20; patterns step 2b), a pattern: the panel the shell's bell opens
+   (hk-popover.hk-bell-list), 400 inside and 6 around it as a menu's items are; the kit's layers.js
+   places it under the bell or beside the rail. The panel a column holding a list in a layer
+   (.hk-in-layer), its rows in their own scroll, its foot See all and the app's setting: what the
+   list shows and how it looks are the list's. Layout alone here. */
+.hk-popover.hk-bell-list[popover] { width: 414px; box-sizing: border-box; padding: 6px; }
+.hk-bell-list:popover-open, .hk-bell-list > .hk-in-layer { display: flex; flex-direction: column; min-height: 0; }

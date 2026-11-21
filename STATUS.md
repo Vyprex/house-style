@@ -14,16 +14,11 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2**, each gated, to `reviews/h5-2026-11-18/manhwara/` (rules, entries, recipes, checks,
 faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 7e8c588).
-**2b re-homed** (b4c09c2). **2b's move in the working tree, not committed** (handed over at
-150k): the bell's list and what the search finds in `manhwara/` (recipes, entries,
-`.hk-bell-list`, checks, 16 faults, paragraphs, `README.md`); the shell's entry (with
+**2b done** (b4c09c2 re-homed; the commit after a7910fe moved, gate 5 ran, 5 caught, 0
+missed): the bell's list and what the search finds in `manhwara/`; the shell's entry (with
 `.hk-search-popup`) and `INTERFACE.md` keep the search popup and the bell's panel; patterns
-five; the first-focus fault retargeted to a new shell-stage check (a stand-in panel, a link
-before a button). Suites passed: catalogue 110, configurator 219; all 926 would be planted. The
-gate (5 faults) was started at the handover, its numbers not read. **Next, exactly:** run the
-gate again (`faults.mjs --changed`, 1 at once under 2.5 GB, about 5 min), then commit "Patterns
-step 2b: the bell's list and the search's finds moved, Manhwara's own" with its numbers, push;
-then step 3, the restyling rules as the smaller parts' options, mapped first.
+five. **Next, exactly: step 3**, the restyling rules (about a dozen of 24) as the smaller
+parts' options, then the check; mapped first, nothing edited yet.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

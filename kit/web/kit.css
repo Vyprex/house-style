@@ -1532,22 +1532,15 @@ hk-selection-bar .hk-button:not(.primary, :disabled, [aria-disabled="true"]):hov
    under it unseen (so the bar is measured alike), until Esc or focus leaving it. */
 .hk-topbar[data-hk-gave~="search"][data-hk-searching] > .hk-topbar-field { display: block; grid-column: auto; position: absolute; top: 50%; right: 20px; left: 20px; translate: 0 -50%; }
 .hk-topbar[data-hk-gave~="search"][data-hk-searching] > :is(.hk-topbar-start, .hk-topbar-end) { visibility: hidden; }
-/* The global search (H5, items 2, 3 and 20), a pattern: in the bar's field the search field drawn
-   as a button (.hk-search.hk-pill.hk-opens) opening a dialog at the top (.hk-dialog.hk-wide.hk-top,
-   .hk-search-popup), the large field its head and under it a list in a layer (.hk-in-layer, the
-   app's to fill), 6 in as a menu's items are, its rows in their own scroll. What the field, the
-   dialog and the list look like are theirs. Layout alone here. */
+/* The shell's search popup (H5, items 2 and 20; the shell, a pattern): in the bar's field the search
+   field drawn as a button (.hk-search.hk-pill.hk-opens) opening a dialog at the top
+   (.hk-dialog.hk-wide.hk-top, .hk-search-popup), the large field its head and under it a list in a
+   layer (.hk-in-layer, what it finds the app's to write), 6 in as a menu's items are, its rows in
+   their own scroll. What the field, the dialog and the list look like are theirs. Layout alone
+   here. The bell's panel (hk-popover) is placed by layers.js; what it holds is the app's. */
 .hk-search-popup > .hk-search { flex: none; margin: var(--space-2); }
 .hk-search-popup > .hk-in-layer { display: flex; flex-direction: column; padding: 0 6px 6px; }
 
-/* The bell (H5, items 5 and 20), a pattern: the icon button with its count (the badge's
-   .hk-on-icon) opening a panel (hk-popover.hk-bell-list), 400 inside and 6 around it as a menu's
-   items are, under the bell with its end at the bell's end, beside a rail with its top at the
-   bell's top (layers.js). The panel a column holding a list in a layer (.hk-in-layer), its rows
-   in their own scroll, its foot See all and the app's setting: what the list shows and how it
-   looks are the list's. Layout alone here. */
-.hk-popover.hk-bell-list[popover] { width: 414px; box-sizing: border-box; padding: 6px; }
-.hk-bell-list:popover-open, .hk-bell-list > .hk-in-layer { display: flex; flex-direction: column; min-height: 0; }
 /* A row's end that gives way (.hk-row-end-swap, H5): what it says (.hk-row-end-words: its first
    words 11 px faint over what follows, the badge, 5 apart, their ends level), and in its place one
    small round icon button, at the row's end, under the pointer or while a key has focus in the
