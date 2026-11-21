@@ -15,13 +15,11 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 **Step 2**, each gated: **2a** shelf and detail screen, **2b** bell's list and global search, to
 `reviews/h5-2026-11-18/manhwara/`: `kit.css` rules, `options.js` entries, recipes, checks, faults,
 `INTERFACE.md` paragraphs, a `README.md` (Manhwara's own at its carry). **Re-homed first**, parts
-checked only on a pattern's stage. **2a re-homed, uncommitted** (facts, backdrop on controls'
-cards; button options *Cover above*, *In the library*; list-options 7–8 on the list's stage; 12b
-the pattern's alone; faults retargeted; 4 suites pass); the gate (20, 1 at once) runs detached into
-`faults-run.txt`. **Next, exactly:** read its count, delete it; run 1 at once the 22 on the moved
-checks (`faults.mjs "status on the cover" "continue: a row" "continue: a write" "continue:
-measuring"`); commit with both counts; then the move. 2b: the list in a layer, the row end giving
-way, beside the rail, the key model; the shell keeps its bell and the top search dialog.
+checked only on a pattern's stage. **2a re-homed, committed** (7fd690a: gate 20 ran, 20 caught,
+0 missed; the moved checks' 22 ran, 22 caught, 0 missed). **Next, exactly:** 2a's move, the shelf
+and the detail screen to `reviews/h5-2026-11-18/manhwara/` as listed above, then its gate. 2b: the
+list in a layer, the row end giving way, beside the rail, the key model; the shell keeps its bell
+and the top search dialog.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
