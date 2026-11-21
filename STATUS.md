@@ -46,14 +46,17 @@ run controls alone first (its clean pass failed once 4 at once, a timing). **H3,
 item by item, each item's INTERFACE.md rule in its commit: items 1–6 committed, 1–3 seen;
 chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
 owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (done, 9fc01a3–5dd08f7) the popup
-560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers.
-**Item 21** (11-21) committed: `kit/web/choosing.js` the one key model, the global search,
-the facets' search and the stepper's taking it (INTERFACE.md *Keyboard*); its gate 44 ran, 44
-caught, 0 missed (1199 s, 1 at once). For the owner to see: a chosen facet or step shaded as
-under the pointer, no ↵; a slider of one's own under a field takes focus as ↓ ↑ reach it.
-**Next:** item 7.
-**For the owner** (`LESSONS.md` *Open*, 11-21): the 1-at-once rule slipped; proposed,
-`faults.mjs` reads free memory itself.
+560 (was 576), its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of
+item 21 (ae53440) a chosen facet or step shaded as under the pointer, no ↵.
+**Item 7** (11-21) on disk, uncommitted: `kit/web/places.js` (from `places.ts`), its page
+`test/places.html` and suite `places` (21 checks, passed alone), 15 faults (894 would be
+planted), the catalogue's *Back, Forward and a reload* built (a card in the checks page's
+*scrolling*), INTERFACE.md *Moving around*. Catalogue passed 109; the other touched suites
+unknown at handover. **Next:** `all.mjs places configurator controls layers --at-once 1`,
+detached; then the gate: 17 faults (~17 min), but it calls a **whole run due** (894, ~4 h), as
+`places.html` counts as harness. Ask the owner: the whole, or first teach `faults.mjs` that a
+suite's own page is that suite's alone (recommended); then commit item 7 with its numbers.
+**For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself.
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
 its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
