@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-21 — A plan's wording went past the owner's goal, and the work followed the wording.**
+  The kit was begun to share parts, icons, rules and motion, each project keeping its own layout;
+  `INTERFACE.md` said *"not alike, the same"* and *a screen fills a kit screen pattern*, and H5
+  built patterns from Manhwara's screens alone (item 12 checked against no other project). The
+  owner saw it only on asking how patterns work. Before a batch builds what the house will
+  require of every project, say in plain words to the owner what it binds the projects to, and
+  check each pattern against a second project's screen of the same kind.
+
 - **2026-11-21 — Two lessons already here slipped again in H5 item 12.** Its first gate stopped
   at once, 0 of 29 run: *progress option dead* planted text that `recipes/button.js` no longer
   held, the line having grown the new *fill* option; `--planted` after editing a file that faults

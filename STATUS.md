@@ -7,6 +7,20 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
+**First, before anything of H5: patterns no longer all centralised** (the owner's word,
+11-21; `LESSONS.md` *Open*). Shared stay the parts (look, behaviour), icons, rules (menu keys,
+layers) and motion; **each project lays out its own screens**, the apps not one like another;
+**a pattern is centralised only where it clearly pays off** (a kind several projects share:
+Android's bottom bar of three tabs, its Settings) and **allows what they need** (Settings takes
+every kind of setting row). **Next, exactly:** propose one plan (rule 10), build nothing: (1)
+`INTERFACE.md` reworded where it requires a pattern (its opening *"not alike, the same"*, *The
+house kit* 4, *Working*, *How it changes*) and when one is centralised (several projects, any
+platform, a form per platform; it allows what each needs). (2) The built patterns (shell, bell's
+list, global search, shelf, detail) and H5's items left (13–17, 19, New chapters) sorted: a part
+stays kit work, a pattern to Manhwara as its own unless it passes (1); also the filters joining,
+the credits' column, the links in ink (proposed Manhwara's). § Next's plan and Manhwara's
+*Paused until H5* told. (3) Whether a pattern's page lists its parts and options (owner unsure).
+
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
 then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new
@@ -27,16 +41,9 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 (8ba4b0d turned it down unmeasured: the handover waits for the owner anyway).
 Then this paragraph leaves § Now.
 
-**The kit, where it stands:** what H2 holds, `INTERFACE.md` *Changes*; `kit/kit.html` the
-configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
-
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
 `claude.exe` (2.1.303); `serve.mjs` on 5394; in temp 37 `house-chrome-*` (1 GB), back as
 `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
-
-**Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
-the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
-the bar of fixed length); the kit's rule *a link is always the accent* then holds everywhere but there.
 
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
@@ -54,7 +61,7 @@ without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and
 *Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 committed**; **for the owner to
 see:** `kit.html#detail` (*In the library* puts the status picker in Bookmark's place; facts'
 opener accent on hover; *Bookmark* iconless, none in the kit), `#facts`, `#backdrop`, `#button`
-*As wide as its column*. **Next, exactly:** the owner's word on it, then item 13 (its second column).
+*As wide as its column*. **Next:** the patterns' change above first; then the owner's word on it and item 13 as that change sorts it.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
@@ -62,12 +69,6 @@ its own there: the button's and the layer's are one surface.
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
-**The faint row stays at 60 %, on the owner's word** (2026-11-09, *"keep it at 60"*), knowing an
-owner's own mid-tone background reads 3.68 (`node kit/measure/faint-row-contrast.mjs`).
-
-**Rules that slip, held by tools** (owner, 11-20): a Stop hook and house-style's own commit-msg
-ask for a fault run's numbers, `faults.mjs` runs every fault only with `--whole tag|harness|major`,
-and a commit touching `kit/` runs `--planted` (CLAUDE.md, *A fault run…*, *Commits*).
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
 On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge
