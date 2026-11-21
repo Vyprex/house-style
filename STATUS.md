@@ -14,15 +14,15 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2**, each gated, to `reviews/h5-2026-11-18/manhwara/` (rules, entries, recipes, checks,
 faults, paragraphs, a `README.md`), parts re-homed first. **2a done** (7fd690a, 7e8c588).
-**Next, exactly: 2b**, mapped 11-21, nothing edited; the plan, read from "the shell keeps its
-bell and the top search dialog" (the owner may correct it): the kit keeps the search button, the
-top dialog, its field, `topbar.js`'s keys and the panel's place from a bell; Manhwara takes what
-the search finds and the bell's list. **Re-home** (one commit, gated): on the list stage
-`kind=layer&row-end=swap`, the row's end giving way (faults.mjs 500–507), and `scroll=on`, 400
-then the bar, 12 kept (498–499); on the shell stage its search dialog (configurator ~686–750) and
-the key model on rows it writes (517–530, 537–556), and the bell opening a plain panel under it
-or beside the rail (494–495). **The move** as 2a's: `bell.js`, `global-search.js`, their entries,
-`.hk-bell-list`, the checks ~452–533 and ~752–890, their faults, both paragraphs; patterns five.
+**2b**: the kit keeps the search button, dialog, field, keys and a bell's panel's place;
+Manhwara takes what the search finds and the bell's list. **Re-home: uncommitted, its gate
+running** (53 faults, 1 at once, ~55 min; log path in that session's last message). Suites: list-options 175,
+configurator 245, passed; 942 planted. The list stage checks the scroll and the row's end
+giving way; the shell's bell opens a stand-in panel; the search popup's checks are on the shell
+stage, over stand-in rows (`finds: false` for an app's own); the bell's list moved into bell.js;
+47 faults retargeted. **Next:** the gate's ending; nothing missed, commit with the suites and its
+numbers, push. Then **the move** as 2a's: bell.js, global-search.js, entries, `.hk-bell-list`,
+the bell stage's checks and 7c, their faults, both paragraphs; `.hk-search-popup` stays.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
