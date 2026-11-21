@@ -31,8 +31,8 @@ Then this paragraph leaves § Now.
 configurator over `kit/web/options.js`; round 3's batches and 4 done (§ Done).
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `main` `web/dist`; an older
-`claude.exe` (2.1.303); `serve.mjs` on 5391, 5393 (the owner's); in temp 37 `house-chrome-*` (1 GB;
-191 deleted 11-14, on the owner's word), back as `checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
+`claude.exe` (2.1.303); `serve.mjs` on 5394; in temp 37 `house-chrome-*` (1 GB), back as
+`checks/browser.mjs` close() gives up on a profile Chrome holds past 300 ms.
 
 **Search, second pass and the wheel: done and seen. Proposed, for the owner:** the filters joining,
 the credits' column and the links in ink stay Manhwara's until a second project wants them (as with
@@ -52,8 +52,10 @@ chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Ba
 reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
 without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
 *Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 sorted and agreed** (11-21,
-*"sure"*; concept.md). **Next, exactly:** build it as item 8 was (kit.css, INTERFACE.md, the
-catalogue's entry, a recipe showing a detail screen); suites, gate, show the owner, commit.
+*"sure"*); **built on disk**, uncommitted (`recipes/detail.js`, `configurator.test.mjs` 12b, 17
+faults); suites green but configurator's 2 fails: parts `backdrop`, `facts` lack a `fixture`, so
+`stageUrl` (app.js:154) throws. **Next, exactly:** give them one, configurator, the gate, show
+`#detail` (facts' opener accent on hover, *Bookmark* iconless: none in the kit), commit.
 **For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
 and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
 **For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
