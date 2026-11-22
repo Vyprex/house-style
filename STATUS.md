@@ -16,13 +16,12 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 batch's): button, icon button, number field, search (the head row's folded into `.small`, the
 owner 11-22), badge, tick box, chip (`LESSONS.md` *Open*: `restyles.mjs` shows no filter set),
 *Clear filters*, link, setting row, empty line (`.small`, `.hk-in-layer`: two looks kept, a fold
-the owner's; gate 24 ran, 24 caught, 0 missed). The check never saw the group head's rule nor the
-foot's `> a` (a subject naming no part): weigh that at the check's fault. A failed clean pass
-stops every plant; a fault whose moved text a batch rewrites is one line. **Next:** the slider
-(facet menu, `kit.css` ~786, on the fixture): `hk-slider[bare]` hides its `hk-reset` and
-`.hk-slider-room`; the menu's insets (0 6 12 6, 30 left with several) into a custom property the
-slider's own padding reads (`--hk-slider-inset`, default 0), so no figure moves; the bar's ⌄ stays
-listed; last the check's fault and `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule
+the owner's), slider (`hk-slider[bare]`, its inset `--hk-slider-inset` handed down by the facet
+menu). The check never saw the group head's rule nor the foot's `> a` (a subject naming no part):
+weigh that at the check's fault. A failed clean pass stops every plant; a fault whose moved text a
+batch rewrites is one line. The bar's ⌄ stays listed (`stillToGo`'s one line). **Next:** the
+check's fault (catalogue check 10 missing a rule whose subject names no part), then
+`INTERFACE.md`'s line for step 3. **Owner to see:** the stage-bar rule
 in `kit.html`; a row's ⋮ now lit while its menu is out, as the top bar's icons.
 
 **The older device, at its next session, before anything else:** pull everything (house-style

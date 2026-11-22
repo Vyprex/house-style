@@ -601,6 +601,10 @@ define('hk-cycle', HkCycle);
  *
  * `mark` marks the default on the track: a line 2 × 10 in the faint grey across it, where the thumb
  * stands at the default and under it then (kit.css draws it; --hk-mark is its place, 0 to 1).
+ *
+ * `bare` shows the track alone, no value box and no reset arrow, where something beside it says the
+ * value and clears it (a facet of one's own, in a filter's menu). --hk-slider-inset sets it in (its
+ * padding, 0), as the part holding it hands down.
  */
 class HkSlider extends HTMLElement {
     static observedAttributes = ['min', 'max', 'step', 'value', 'default', 'unit', 'label', 'words', 'stops'];

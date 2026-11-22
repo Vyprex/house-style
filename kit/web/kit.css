@@ -470,8 +470,11 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
 .hk-check.hk-on-picture { background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
 .hk-check.hk-on-picture:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
 
-/* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way. */
-hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+/* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way.
+   Set in by --hk-slider-inset (padding, 0). Bare (bare): the track alone, no value box and no reset
+   arrow, where something beside it says the value and clears it (a facet of one's own). */
+hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--hk-slider-inset, 0); }
+hk-slider[bare] > :is(hk-reset, .hk-slider-room) { display: none; }
 hk-slider input[type="range"] { flex: 1; min-width: 80px; height: 24px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
 hk-slider input[type="range"]::-webkit-slider-runnable-track {
     height: 4px; border-radius: var(--radius-pill);
@@ -779,13 +782,12 @@ hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0
 .hk-menu-list { display: flex; flex-direction: column; }
 .hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }
 .hk-menu[facets]:has(> .hk-search) .hk-menu-head { white-space: normal; }
-/* A value of one's own (data-own): the slider under its facet, set in to the facets' words (the
-   facet's 6, where several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts,
-   18 from the panel's foot as a row's words are; the facet says the value, so no value box, and
-   picking it again or the chip's × clears it, so no reset. */
-.hk-menu[facets] [data-own] + hk-slider { padding: 0 6px 12px 6px; }
-.hk-menu[facets="several"] [data-own] + hk-slider { padding-left: 30px; }
-.hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room) { display: none; }
+/* A value of one's own (data-own): the slider under its facet, bare (the facet says the value, and
+   picking it again or the chip's × clears it), set in to the facets' words (the facet's 6, where
+   several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts, 18 from the
+   panel's foot as a row's words are: the inset the menu hands it. */
+.hk-menu[facets] { --hk-slider-inset: 0 6px 12px 6px; }
+.hk-menu[facets="several"] { --hk-slider-inset: 0 6px 12px 30px; }
 
 /* A filter's chip (hk-filter): a chip that opens a menu, naming its filter; set, the chip chosen
    (.hk-chosen), its × in the ⌄'s place. The chips of one row of tools one width (--hk-filter-width),

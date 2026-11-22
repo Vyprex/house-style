@@ -386,7 +386,8 @@ define('hk-popover', HkPopover);
  * count; let go (or moved by a key), the slider picks it, the menu staying open. Ticked while a
  * value of its own is picked, the chip naming that value; picked again, or the chip's ×, clears
  * it. The menu's value set to "own:{n}" moves the slider there. ↑↓ step off the slider; ←→, Page
- * Up/Down, Home and End move it. Set in to the facets' words, with no value box and no reset.
+ * Up/Down, Home and End move it. The slider is bare (<hk-slider bare>: no value box, no reset),
+ * set in to the facets' words by the --hk-slider-inset the menu hands it.
  */
 /** A sort menu item's own order. */
 const firstOf = item => (item.dataset.first === 'descending' ? 'descending' : 'ascending');

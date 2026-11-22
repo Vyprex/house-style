@@ -22,7 +22,7 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 514, 864 | answer line, tools with a filter → search | input 32 | new: `.hk-search.small` |
 | 1001 | list head → search | input 36 | folded into `.hk-search.small` (32), the head row 48 (the owner, 11-22, on seeing both) |
 | 626 | colour → its field | 34 | borderline: a piece `hk-color` builds itself |
-| 730 | facet menu → slider | reset arrow and value hidden | new: `hk-slider[bare]` |
+| 730 | facet menu → slider | reset arrow and value hidden; its inset | done: `hk-slider[bare]`, the track alone; the inset the slider's own padding, read from `--hk-slider-inset` (0), which the facet menu hands down (6 6 12 6, 30 left picking several) |
 | 393–395 | chip → tick box | edge and ground follow the chip | done: `.hk-check.hk-in-control`, the box showing the state (`aria-pressed`, the pointer) of what holds it |
 | 1037 | group head → tick box | heading size, raised onto the heading's letters | done: `.hk-check.hk-on-heading` |
 | 735–740 | filter → chip | when set, the chosen chip's colours; icon 14 | done: the chip that opens a menu (`.hk-chip[data-menu]`, its words `.hk-chip-text` cut with …, the ⌄ 14) and `.hk-chosen` (the chosen look with no toggle, its ⌄'s room left to the ×); the filter's rule keeps only its place |

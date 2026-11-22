@@ -204,7 +204,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    at a list's foot the whole width, 40 high, 13 px 600.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
-   its default*).
+   its default*). Bare, its track alone, with no value box and no reset arrow, where something
+   beside it says the value and clears it (a filter's value of one's own); the part holding it
+   sets it in.
 11. **Answer lines**, full width and one height, for choosing one answer of a question. Where the
     answer applies at once a press acts, and the message says what was done, with Undo: no
     checked state is left. Where answers are picked and then confirmed (a page of steps) they are
@@ -512,8 +514,8 @@ the first built so (H5); a part built before follows when it is next changed.
   too long to list, a search field at the menu's head over the facets (a field over a list, *On
   the desktop*, *Keyboard*), the picked ones first, as
   many as the app gives and a grey line for the rest; a value of one's own (a length, an age)
-  as a last facet whose words follow a slider under it, the slider set in to the facets' words
-  with no value box and no reset, picked where it is let go and the menu left open (Manhwara's,
+  as a last facet whose words follow a slider under it, the slider bare and set in to the facets'
+  words, picked where it is let go and the menu left open (Manhwara's,
   search review point 7, 2026-11-07); *Clear filters* greyed while nothing is set.
   *Picks:* a menu on the head row's tick box, opened from a ⌄ beside it, the box keeping its
   click (*All · None · Invert*, a line, the app's own rules, each picking the rows shown that fit
