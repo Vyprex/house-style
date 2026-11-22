@@ -37,6 +37,21 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — The rail's places underlined under the pointer, and no check looked.** Item
+  15's tab, a link like the rail's place, underlined under the pointer: the kit's `a:hover`
+  (0,1,1) outweighs `.hk-place`'s `text-decoration: none` (0,1,0), and the place's hover rule set
+  only a ground and a colour. The rail's checks read the hover's shade, never the line, so it has
+  stood since item 1; the tab's check read it the first time it ran. Fixed for both in the shared
+  hover rule, planted (*tab underlined under the pointer*). Proposed: every check of a link drawn
+  as something else (a place, a tab, a tag, a chip that goes) reads its line under the pointer,
+  as the tags' already does.
+
+- **2026-11-22 — The watch's lesson, a third time.** Item 15's gate was again first watched by
+  `tail -F`, the session having read *Open* only after starting it; the Monitor was stopped and
+  its `tail.exe` ended within minutes, and a loop ending on the run's last line or its process
+  gone took its place. The proposal below (the rule in `CLAUDE.md` naming the watch) stands, and
+  is now three times due.
+
 - **2026-11-22 — A fixed width in one fixture card moved another suite's check.** Item 13's
   *A long text, folded* card set its two `hk-more` to 480 wide, to fix their line counts. The card
   stands in `.kp-lists`, one grid column sized to its widest card's min-content (each card capped

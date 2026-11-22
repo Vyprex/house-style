@@ -12,15 +12,15 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2 done** (37377d8). **Step 3 done** (`reviews/h5-2026-11-18/restyles.md`; check 10,
-71fb836, its gate 34 ran, 34 caught, 0 missed); still listed: the bar's ⌄, the search popup's
-list. A failed clean pass stops every plant. **Step 4 done** (26489dc, its numbers).
-**Item 13 committed** (a line of figures, tags, a long text folded, `--score`, the title's
-balance; its gate 83 ran, 83 caught, 0 missed, after a fixture width and a title fixed,
-`LESSONS.md` *Open*). **Next, exact:** step 5's next item, 15 (`concept.md`), sorted by `KIT.md`
-step 3 and put to the owner before it is built.
-**For the owner:** to see, `kit.html` *A line of figures*, *Tags*, *A long text, folded*; the
-search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s two newest.
+**Steps 2–4 done** (37377d8, 71fb836, 26489dc); still listed: the bar's ⌄, the search popup's
+list. **Item 13 committed** (b001f03). **Item 15 built, not committed** (upright tabs, each a
+link, the owner's word 11-22; suites passed); its first gate ran 0, caught 0, missed 0 (a stale
+plant, now unique; 83 would be planted). **Next, exact:** `node kit/web/test/faults.mjs
+--changed --at-once 1` (83 faults, ~80 min) by `Start-Process` to a log, watched by a loop
+ending on *as they should be* or the process gone, never `tail -F`; its numbers into the
+commit (`H5 item 15: upright tabs, each a link`), push; then item 16, sorted and put to the owner.
+**For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long text,
+folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest.
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
