@@ -531,7 +531,7 @@ function layerRow(s, o) {
         swap: `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(s.hoursAgo)}</span>${s.fresh ? `<span class="hk-badge">+${s.fresh}</span>` : ''}</span><button class="hk-icon-button small round" data-mark-one aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div>` }[o['row-end']];
     return `<div class="hk-row" role="listitem" data-id="${s.id}">${main}${end}</div>`;
 }
-const layerGroupAction = { today: '<button class="hk-button quiet" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
+const layerGroupAction = { today: '<button class="hk-button quiet hk-on-heading" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all hk-on-heading" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
 function layerMarkup(o, print) {
     const series = o.items === 'none' ? [] : lately();
     const rowsOf = list => (print && list.length > 2 ? list.slice(0, 2).map(s => layerRow(s, o)).join('\n    ') + `\n    <!-- ${list.length - 2} more written the same way -->` : list.map(s => layerRow(s, o)).join('\n    '));
@@ -540,9 +540,9 @@ function layerMarkup(o, print) {
         : groupsOf.map(([id, name, holds]) => [id, name, series.filter(holds)]).filter(([, , held]) => held.length).map(([id, name, held]) => `<section class="hk-group" aria-labelledby="group-${id}">
     <div class="hk-group-head"><h3 id="group-${id}">${name}</h3>${layerGroupAction[id] ?? ''}</div>
     <div role="list" aria-labelledby="group-${id}" data-rows="${id}">${rowsOf(held)}</div></section>`).join('\n    ');
-    const link = { none: '', 'see-all': '<a class="hk-see-all" href="#library">See all<svg class="hk-icon" data-icon="next"></svg></a>',
+    const link = { none: '', 'see-all': '<a class="hk-see-all hk-in-foot" href="#library">See all<svg class="hk-icon" data-icon="next"></svg></a>',
         count: `<a href="#library"><span>${library().length} series</span> · Open the library</a>` }[o.foot];
-    const setting = o['foot-setting'] === 'on' ? '<div class="hk-setting-row"><span class="hk-setting-label">Only series I\'m reading</span><hk-switch label="Only series I\'m reading" checked></hk-switch></div>' : '';
+    const setting = o['foot-setting'] === 'on' ? '<div class="hk-setting-row hk-in-foot"><span class="hk-setting-label">Only series I\'m reading</span><hk-switch label="Only series I\'m reading" checked></hk-switch></div>' : '';
     const shown = o.scroll === 'on' && series.length ? `<div class="hk-scroll"><div class="hk-scroll-area">
     ${rows}
     </div><hk-scrollbar></hk-scrollbar></div>` : rows;

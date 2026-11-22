@@ -178,6 +178,10 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button.quiet { gap: 6px; padding: 0 10px; border-radius: var(--radius-small); background: none; color: var(--text-muted); }
 .hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 .hk-button.quiet .hk-icon { width: 14px; height: 14px; }
+/* In a heading's line (.hk-on-heading: a group's one action in a list in a layer): 24 high, 12 px
+   600, under the pointer the strong hairline and full ink, as See all there. */
+.hk-button.quiet.hk-on-heading { gap: var(--space-1); height: 24px; padding: 0 var(--space-2); font-size: var(--type-small); font-weight: var(--weight-strong); }
+.hk-button.quiet.hk-on-heading:not(:disabled, [aria-disabled="true"]):hover { background: var(--hairline-strong); color: var(--text); }
 /* A flat button, for a bar that is itself a raised surface (the selection bar): no ground but under
    the pointer, its words in ink, so a row of them reads as the bar's own. */
 .hk-button.flat { background: transparent; }
@@ -230,14 +234,17 @@ hk-icon { display: inline-flex; flex: none; }
    look, a page of shelves with eight accent words having been too many (the owner's). Still a real
    link, <a href>. The muted grey, › 14 after the words, 4 apart, no underline; under the pointer the
    strong hairline and full ink. At its own size, a shelf's end: 32 high, padding 0 8 0 12, radius
-   8, 14 px. In a group's heading line in a layer 24 high, 12 px 600; at a layer's foot the whole
-   width, 40 high, 13 px 600 (the list's own rules below). One act, one look in every place. */
+   8, 14 px. In a heading's line (.hk-on-heading: a group's in a layer) 24 high, padding 0 8, 12 px
+   600; at a list's foot (.hk-in-foot) the whole width, 40 high, its words in the middle, 13 px 600,
+   no padding or radius. One act, one look in every place. */
 .hk-see-all {
     display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-2) 0 var(--space-3);
     border-radius: var(--radius-small); color: var(--text-muted); font-size: var(--type-body); white-space: nowrap; text-decoration: none;
 }
 .hk-see-all > .hk-icon { width: 14px; height: 14px; }
 .hk-see-all:hover { background: var(--hairline-strong); color: var(--text); text-decoration: none; }
+.hk-see-all.hk-on-heading { height: 24px; padding: 0 var(--space-2); font-size: var(--type-small); font-weight: var(--weight-strong); }
+.hk-see-all.hk-in-foot { display: flex; justify-content: center; height: 40px; padding: 0; border-radius: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
    width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
@@ -505,6 +512,10 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 /* A setting's row: its label (and at most one grey line) at the start, its reset arrow and control at the end. */
 .hk-setting-row { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; }
 .hk-setting-row > .hk-setting-label { flex: 1; min-width: 0; display: grid; gap: 2px; }
+/* At a list's foot (.hk-in-foot: the app's setting under a list in a layer): no least height, 13 px
+   in the muted grey, 12 over it, 16 at its sides, 8 under; after a link, a hairline of its own over it. */
+.hk-setting-row.hk-in-foot { min-height: 0; padding: 12px 16px 8px; font-size: var(--type-secondary); color: var(--text-muted); }
+.hk-setting-row.hk-in-foot:not(:first-child) { border-top: 1px solid var(--hairline); }
 /* Stacked (.hk-stacked, H4; Manhwara's reader panel): the name 13 px in the muted grey, at its line's
    end the value in words in the faint grey (.hk-setting-value, where there is one: 1.2 GB kept now)
    and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips,
@@ -1386,14 +1397,14 @@ hk-sort-direction { display: inline-flex; flex: none; }
    is there; a short window shortens them further where the layer is a column. Over the rows its heading line: the
    heading 14 px 600 (the body's size at the strong weight; the kit has no weight between), its
    count at the end 13 px faint, figures of one width. Its groups' heading lines 30 high, the
-   heading 12 px 600 faint, one action at the end 24 high, 12 px 600 muted, under the pointer the
-   strong hairline and full ink (a quiet button acting here, or See all going). Rows chosen from a
+   heading 12 px 600 faint, one action at the end in its heading-line form (.hk-on-heading: a quiet
+   button acting here, or See all going; 24 high, 12 px 600). Rows chosen from a
    field (role="option", the field keeping focus: the global search) shaded on the chosen one
    (aria-selected) as under the pointer, with ↵ at its end, its room kept on every row so nothing
    moves as the choice does. Nothing written in it yet, it takes no room. Its foot
    (.hk-list-foot) the layer's whole width under a hairline: a link 40 high, 13 px (See all in its
-   quiet look, 600; any other in the accent, a count before it muted), then the app's setting
-   where it has one, a setting row at 13 px muted under a hairline of its own. Empty: the empty
+   form at a foot, .hk-in-foot; any other in the accent, a count before it muted), then the app's
+   setting where it has one, a setting row in its form at a foot (.hk-in-foot). Empty: the empty
    list's one centred line, in the faint grey. */
 .hk-in-layer { --hk-layer-inset: 6px; }
 .hk-in-layer > .hk-list-title { gap: var(--space-3); padding: 8px var(--space-2) 10px; }
@@ -1402,11 +1413,6 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-in-layer .hk-group + .hk-group { margin-top: var(--space-1); }
 .hk-in-layer .hk-group-head { display: flex; align-items: center; justify-content: space-between; height: 30px; gap: var(--space-3); padding: 0 var(--space-2); }
 .hk-in-layer .hk-group-head > :first-child { margin: 0; font-size: var(--type-small); font-weight: var(--weight-strong); color: var(--text-faint); }
-.hk-in-layer .hk-group-head > :is(button, a):last-child:not(:first-child) {
-    display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; border: 0; padding: 0 var(--space-2); border-radius: var(--radius-small);
-    background: none; color: var(--text-muted); font-size: var(--type-small); font-weight: var(--weight-strong); text-decoration: none;
-}
-.hk-in-layer .hk-group-head > :is(button, a):last-child:not(:first-child):hover { background: var(--hairline-strong); color: var(--text); }
 .hk-in-layer .hk-row {
     display: flex; align-items: center; gap: var(--space-3); height: auto; min-height: 64px; padding: 0 var(--space-2);
     border-top: 0; border-radius: var(--radius-small);
@@ -1423,13 +1429,12 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-in-layer > .hk-scroll:has(> hk-scrollbar:not([hidden])) > .hk-scroll-area { padding-right: var(--space-3); }
 .hk-row-end { display: flex; flex: none; align-items: center; gap: var(--space-2); }
 .hk-list-foot { display: flex; flex-direction: column; margin: 6px calc(-1 * var(--hk-layer-inset)) calc(-1 * var(--hk-layer-inset)); border-top: 1px solid var(--hairline); }
-.hk-list-foot > a { display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: 40px; font-size: var(--type-secondary); text-decoration: none; }
-.hk-list-foot > a:not(.hk-see-all) { color: var(--accent); }
+.hk-list-foot > a:not(.hk-see-all) {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: 40px;
+    color: var(--accent); font-size: var(--type-secondary); text-decoration: none;
+}
 .hk-list-foot > a:not(.hk-see-all):hover { background: var(--hover); }
 .hk-list-foot > a:not(.hk-see-all) > span:first-child { color: var(--text-muted); }
-.hk-list-foot > .hk-see-all { padding: 0; border-radius: 0; font-weight: var(--weight-strong); }
-.hk-list-foot > .hk-setting-row { min-height: 0; padding: 12px 16px 8px; font-size: var(--type-secondary); color: var(--text-muted); }
-.hk-list-foot > a + .hk-setting-row { border-top: 1px solid var(--hairline); }
 .hk-in-layer .hk-empty { padding: 22px var(--space-2) 26px; }
 .hk-in-layer .hk-empty > p { color: var(--text-faint); }
 

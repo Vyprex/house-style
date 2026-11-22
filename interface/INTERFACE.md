@@ -172,7 +172,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    and a notice bar, among a list's tools (*Clear filters*, as high as the chips), and on one
    line with a row's small controls. On a raised bar (the
    selection bar) it is flat, no ground but under the pointer; on a tinted line (a notice, a
-   stopped state line) it takes the line's tint over its own ground. A button that also
+   stopped state line) it takes the line's tint over its own ground; in a heading's line (a
+   group's in a list in a layer) a quiet button is 24 high, 12 px 600, its form there. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
    words at its start, a count of what is new and an icon at its end, and along its foot a line
    2 high as long as what is done, grey, in the accent while something is new (H3). A list's
@@ -199,6 +200,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    and full ink, never underlined, and is still a real link. A screen of shelves in the accent
    gave as many accent words as shelves (the owner's, seen on Manhwara's Home), and one act has
    one look in every place. The quiet button keeps acting here; *See all* alone borrows its look.
+   Its size is its own form for where it stands: 32 high at a shelf's end, 24 in a heading's line,
+   at a list's foot the whole width, 40 high, 13 px 600.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*).
@@ -339,11 +342,11 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   foot staying in sight. Its rows may be chosen from a field that keeps focus (the global search):
   the chosen one shaded as under the pointer, with ↵ at its end as a key sign, its room kept on
   every row so nothing moves as the choice does. Over its rows its heading line, the heading 14 px 600 with its count at the end 13 px
-  faint; its groups' heading lines 30 high, 12 px 600 faint, one action at the end 24 high, 12 px
-  600 muted (a quiet button acting here or *See all* going, one look). At its foot the layer's
-  whole width under a hairline: a link 40 high, 13 px (*See all* in its quiet look, any other in
-  the accent with its count muted before it), then the app's setting where it has one, a setting
-  row at 13 px. Empty, the empty list's one centred line in the faint grey. It has no head row,
+  faint; its groups' heading lines 30 high, 12 px 600 faint, one action at the end in its form for
+  a heading's line, 24 high, 12 px 600 muted (a quiet button acting here or *See all* going, one
+  look). At its foot the layer's whole width under a hairline: a link 40 high, 13 px (*See all* in
+  its form at a foot, any other in the accent with its count muted before it), then the app's
+  setting where it has one, a setting row in its form at a foot, 13 px muted. Empty, the empty list's one centred line in the faint grey. It has no head row,
   no picking, no filters and no columns. Reason: the bell's list and the search's results were
   one list built twice at two sets of figures (H5, item 20); one kind holds them at one. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every

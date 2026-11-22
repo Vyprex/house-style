@@ -15,10 +15,10 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
 batch's): button, icon button, number field, search (the head row's folded into `.small`, the
 owner 11-22), badge, tick box, the chip (`LESSONS.md` *Open*: `restyles.mjs` shows no filter
-set), and the list tools' *Clear filters* (`.quiet.small`; last: gate 13 ran, 13 caught,
-0 missed; `restyles.mjs` now opens the stages a suite names by a constant, 60 pages). A failed
+set), *Clear filters* (`.quiet.small`), link and setting row (`.hk-on-heading`, `.hk-in-foot`;
+last: gate 24 ran, 24 caught, 0 missed). The check never saw the group head's rule nor the
+foot's `> a` (a subject naming no part): weigh that at the check's fault. A failed
 clean pass stops every plant; a fault whose moved text a batch rewrites is one line. **Next:**
-link and setting row (the list foot's *See all* and setting row, the group head's 24 size),
 empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
 `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
 while its menu is out, as the top bar's icons.
