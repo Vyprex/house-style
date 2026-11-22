@@ -13,15 +13,16 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15
-committed** (15's gate 85 ran, 84 caught, 1 missed, fixed). **Item 16** sorted and agreed
-(`concept.md` item 16, *Sorted*; new part `.hk-setting-group`); its tastes picked (rows 16 apart,
-the heading's icon in the accent). **Ask the owner first:** whether the box raises its controls'
-ground (the pills' bar there has the box's own, only its outline showing; `taste.html` *Item 16*).
-**Next, exact:** with that answer, build item 16 (`INTERFACE.md`, pattern and part in `kit/web/`,
-`options.js` `settings` built, its page), then its gate.
-**For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long text,
-folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest; the
-stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
+committed.** **Item 16 built, not committed** (the pills' bar in a box one step up, picked;
+`concept.md` item 16): `.hk-setting-group`, `.hk-settings`, both built in `options.js`;
+catalogue, controls 197, configurator 224, restyles 6 passed; all 1051 plant. **Next, exact:**
+its gate (`--changed`, 94 faults, about 95 minutes, 1 at once) stopped at controls' clean pass
+(the stepper's 5000 rows 258 ms, its limit 250, at 0.84 GB free; `LESSONS.md` 11-21): 0 ran,
+0 caught, 0 missed. Rerun it with more memory free; fix a miss, commit, push. **For the owner:**
+a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
+**For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
+text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
+the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 **For the owner:** `.hk-place` keeps a `text-decoration: none` the kit's `a` rule already does (the
 tab's went in item 15); deleted too (recommended, the 11-21 lesson) or kept as the place's own.
 
@@ -46,7 +47,6 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5394; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
-
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free a fault run goes **1 at once**;
