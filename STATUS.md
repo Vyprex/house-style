@@ -9,13 +9,12 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8); build order
 steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
-19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items 13,
-15–17 committed** (17's gate named, the owner's word: `LESSONS.md` *Open*'s newest). **Item 19
-built, not committed** (`concept.md` item 19, *Built*); suites passed (in the STATUS commit's
-message); its gate, 10 named, running detached into `faults-run.txt`. **Next, exact:** read its
-last line, commit item 19 with its numbers, delete the file. **For the owner to see:** its card
-in `kit.html`; a hairline under the group's heading (the list's line over its first row): kept,
-or none in a group. **For the owner:**
+21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items 13,
+15–17 and 19 committed** (17's gate named, the owner's word: `LESSONS.md` *Open*'s newest; 19's
+gate, 10 named: 10 ran, 10 caught, 0 missed). **Next:** H5's left, 13's parts or 21's followers,
+by the build order. **For the owner to see:** item 19's card in `kit.html` (*A group of
+settings, holding a list*); a hairline under the group's heading (the list's line over its first
+row): kept, or none in a group. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;

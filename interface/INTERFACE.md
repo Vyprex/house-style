@@ -574,7 +574,14 @@ the first built so (H5); a part built before follows when it is next changed.
   Its ground the low surface on a page, the high one in a panel, so the reader panel's cards are
   this part. On the low surface the pills' bar stands one step up, on the middle surface, as it
   stands one above the page (the owner's, 2026-11-22); in a panel it keeps the low one, darker
-  than its card. The app's own: its heading's words and icon, its rows.
+  than its card. It may hold a list of the app's own among its rows (H5, item 19; Manhwara's
+  Home shelves, each with *Drag to reorder* and *Switch on each row*): on the group's ground, no
+  box or head row of its own, its rows 48 (a setting row's least) with the faint ink under the
+  pointer (the low surface, a page list's, is the group's own ground), reaching into the group's
+  padding by the rows' own, so what a row holds starts on the heading's line and its switch ends
+  with the setting rows'. A row switched off goes faint and keeps its place and its handle: the
+  app keeps the order and which are off apart, so a shelf shown again comes back where it was.
+  The app's own: its heading's words and icon, its rows.
 - **The theme picker**, built (H5, item 17; Manhwara's Settings › Themes): a card for each preset
   the owner keeps, 168 at least, 12 apart, 117 high, padding 12, radius 12, 10 between its lines,
   each drawn in **its own theme's colours**: its ground and strong hairline, its name 13 px 700

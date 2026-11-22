@@ -983,6 +983,35 @@ const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElem
     ok(l.high && l.barLow, 'group of settings: in a panel the high surface, the pills\' bar keeping the low one ' + JSON.stringify(l));
 }
 
+// A list in a group of settings (H5, item 19; Manhwara's Home shelves): on the group's ground with
+// no box of its own; rows 48, the faint ink under the pointer; what a row holds on the heading's
+// line, its switch ending with the setting rows'. A row switched off goes faint and keeps its place
+// and its handle: ↑ moves it, the app writing the rows so.
+{
+    const listLook = () => p.js(`(() => { ${tokenColour} const g = document.getElementById('group-list'), l = g.querySelector(':scope > .hk-list'), r1 = n => Math.round(n * 10) / 10;
+        const rows = [...l.querySelectorAll(':scope > .hk-row')], head = g.querySelector('.hk-setting-group-head').getBoundingClientRect();
+        const end = g.querySelector(':scope > .hk-setting-row hk-switch').getBoundingClientRect(), off = l.querySelector('[data-key="popular"]');
+        return { keys: rows.map(e => e.dataset.key).join(), heights: [...new Set(rows.map(e => r1(e.getBoundingClientRect().height)))].join(),
+            ground: getComputedStyle(l).backgroundColor === 'rgba(0, 0, 0, 0)' && !l.closest('.hk-scroll'), headRow: !!l.querySelector('.hk-list-head'),
+            start: r1(rows[0].querySelector('hk-handle').getBoundingClientRect().left - head.left), end: r1(rows[0].querySelector('hk-switch').getBoundingClientRect().right - end.right),
+            hover: rows.map(e => getComputedStyle(e).backgroundColor), faint: ink('color-mix(in srgb, var(--text) 60%, transparent)'), hoverInk: ground('var(--hover)'),
+            offInk: getComputedStyle(off).color, onInk: getComputedStyle(rows[0]).color, offHandle: off.querySelector('.hk-order-handle').getAttribute('aria-disabled') }; })()`);
+    const at = await p.js(`(() => { const r = document.querySelector('#group-list .hk-row[data-key="new"]'); r.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+    await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const a = await listLook();
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(a.ground && !a.headRow && a.heights === '48', 'group of settings, a list: on the group\'s ground, no box or head row, rows 48 ' + JSON.stringify(a));
+    ok(a.hover[1] === a.hoverInk && a.hover[0] === 'rgba(0, 0, 0, 0)', 'group of settings, a list: the faint ink under the pointer ' + JSON.stringify(a.hover));
+    ok(a.start === 0 && a.end === 0, 'group of settings, a list: a row\'s handle on the heading\'s line, its switch ending with the setting rows\' ' + JSON.stringify(a));
+    ok(a.offInk === a.faint && a.onInk !== a.faint && a.offHandle === null, 'group of settings, a list: a row switched off faint, its handle not greyed ' + JSON.stringify(a));
+    await p.js(`document.querySelector('#group-list [data-key="popular"] .hk-order-handle').focus()`);
+    await p.key('ArrowUp'); await settled();
+    const b = await listLook();
+    ok(b.keys === 'continue,popular,new,added' && b.offInk === b.faint && b.offHandle === null && await p.js(`document.activeElement.closest('hk-handle')?.value`) === 'popular',
+        'group of settings, a list: ↑ moves a row switched off, still off and faint, its handle kept and focused ' + JSON.stringify(b));
+    await p.key('ArrowDown'); await settled();
+}
+
 // Settings, a pattern (H5, item 16): the side 230, staying as the page scrolls (24 from the top, 84
 // under a top bar), the title on a line 40 14 over the tabs; 44 beside it the section, 820 at most,
 // its heading on a line 40 level with the title, 14 under it its groups, 12 apart.

@@ -546,6 +546,12 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     new); Manhwara takes it at its carry, Settings › Home a group *Shelves* holding the list.
     Turned down: the eye, as D2 first had it; the list as a box of its own among the groups (a
     box unlike them, with no group's heading).
+    **Built** (2026-11-22): the group hands its list rows of 48 (a setting row's least) and the
+    faint ink under the pointer (`--hk-row-hover`, new: a page list's hover is the low surface,
+    the group's own ground), and pulls it 12 and 8 into its padding, the rows' own, so a row's
+    handle starts on the heading's line and its switch ends with the setting rows'. No head row;
+    the list keeps its own line at each row's top. The fixture's *A group of settings, holding a
+    list*: Home's shelves, one off.
 20. **Parts and patterns apart** (the owner's word, 2026-11-20, *"I'll trust you about it"*, on
     the plan in `STATUS.md` cf9be00 and `LESSONS.md` 11-20; built next, before item 7, so items
     7–19 are sorted by its step). In `INTERFACE.md` and the catalogue, two tiers. A **part** has

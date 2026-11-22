@@ -577,6 +577,14 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); }
 .hk-setting-group-head { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 .hk-setting-group-head > .hk-icon { flex: none; width: 16px; height: 16px; color: var(--accent); }
+/* A list in a group (H5, item 19; Manhwara's Home shelves, each with a handle and a switch): its
+   rows on the group's ground, with no box or head row of their own. The group hands it rows of 48,
+   a setting row's least, and the faint ink under the pointer, as a box's rows have it (a page
+   list's hover is the low surface, the group's own ground). It reaches into the group's padding
+   by the rows' own, 12 at its start and 8 at its end, so what a row holds starts on the heading's
+   line and its switch ends with the setting rows'. A row switched off keeps its place and its
+   handle: the app keeps the order and which are off apart. */
+.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3)) calc(-1 * var(--space-2)); --hk-row-height: 48px; --hk-row-hover: var(--hover); }
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers
@@ -1117,9 +1125,10 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 /* Two kinds of list. On the page, scrolled with it: each row rounded, so its line curves down at
    its ends and the hover (a surface) and a picked row's tint are rounded too. In a scrolling box of
    its own (.hk-scroll): the box on a ground of its own, the head row on it, the rows square from
-   edge to edge, the hover the faint ink — a surface would not show on that ground. */
+   edge to edge, the hover the faint ink — a surface would not show on that ground. A part that
+   places the list on that surface hands it the faint ink (--hk-row-hover: a group of settings). */
 .hk-row { border-radius: var(--radius-small); }
-.hk-row:hover { background: var(--surface-low); }
+.hk-row:hover { background: var(--hk-row-hover, var(--surface-low)); }
 .hk-scroll:has(> .hk-scroll-area > :is(hk-picks, .hk-list)) { border-radius: var(--radius); background: var(--surface-low); overflow: hidden; }
 .hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
 .hk-scroll .hk-row { border-radius: 0; }
