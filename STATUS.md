@@ -18,8 +18,8 @@ link, setting row, empty line (two looks kept, a fold the owner's), slider; the 
 listed. A failed clean pass stops every plant. **Uncommitted in the tree (11-22):** check 10's browser half, the owner's choice (`restyles.md`
 *The check*): `parts-css.mjs`, suite `restyles.test.mjs` (passes); the stacked row's control
 type now its own (`restyles.mjs`: only `#count-tab`'s ticking digits differ). `faults.mjs` 10
-added (after *own box and reset shown*), 3 rewritten; 984 planted. **Next:** suites controls,
-layers, configurator, list; the 13 faults, the gate (1 at once, 1.2 GB free); one commit; then
+added (after *own box and reset shown*), 3 rewritten; 984 planted. Its six suites pass
+(207 s). **Next:** the 13 faults, the gate (1 at once, 1.2 GB free); one commit; then
 `INTERFACE.md`'s line for step 3. **For the owner:** the search popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
