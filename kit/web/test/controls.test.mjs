@@ -761,7 +761,7 @@ const [, ownNumber, , ownSet] = own.parts;
 ok(own.words && own.parts.map(x => x.what).join(' ') === 'words hk-number.small words button.hk-button.small' && ownNumber.w === 56 && ownNumber.h === 32 && ownNumber.size === '13px'
     && ownSet.h === 32 && ownSet.size === '14px' && own.gaps.every(g => g === 8) && own.centred && own.end === 8,
     'own answer: its controls at the end, 8 apart, on the line\'s middle, their words 13 px muted, the number 56 × 32, Set the small button ' + JSON.stringify(own));
-ok(find.parts.length === 2 && find.parts.every(x => x.what === 'div.hk-search.hk-pill' && x.w === 230 && x.h === 32 && x.size === '14px' && x.pill) && find.gaps[0] === 8 && find.centred && find.end === 8,
+ok(find.parts.length === 2 && find.parts.every(x => x.what === 'div.hk-search.hk-pill.small' && x.w === 230 && x.h === 32 && x.size === '14px' && x.pill) && find.gaps[0] === 8 && find.centred && find.end === 8,
     'own answer: two pill search fields 230 × 32, 8 apart, at the end ' + JSON.stringify(find));
 const nothing = await p.js(`(() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('#answers-match > .hk-note'));
     const words = document.createRange(); words.selectNodeContents(document.getElementById('own-find-name'));

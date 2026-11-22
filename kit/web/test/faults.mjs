@@ -565,6 +565,7 @@ const faults = [
     { name: "own places not under the app's name", file: pla, text: 'ownStoreKey = `${app}.ownPlaces`;', with: '', suite: 'places', check: "places: a screen's own places, the latest 50" },
     // The search field's and the dialog's new options (H5, item 20), each seen on its stage.
     { name: 'search large dead', file: 'kit/configurator/recipes/search.js', text: "${o.large === 'on' ? ' hk-large' : ''}", with: '', suite: 'configurator', check: 'search: large=on' },
+    { name: 'search small dead', file: 'kit/configurator/recipes/search.js', text: "${o.small === 'on' ? ' small' : ''}", with: '', suite: 'configurator', check: 'search: small=on' },
     { name: 'dialog top dead', file: 'kit/configurator/recipes/dialog.js', text: "${o.top === 'on' ? ' hk-top' : ''}", with: '', suite: 'configurator', check: 'dialog: top=on' },
     // The key editor (H4, item 16).
     { name: 'keys box on the dialog\'s ground', file: css, text: '.hk-keys-list { border-radius: var(--radius); background: var(--surface-low); }', with: '.hk-keys-list { border-radius: var(--radius); }', suite: 'layers', check: 'key editor: the rows in a box' },
@@ -760,7 +761,9 @@ const faults = [
     { name: 'own answer focus unseen', file: css, text: '.hk-own:focus-within { border-color: var(--text-muted); }', with: '', suite: 'controls', check: 'own answer: its border the muted grey' },
     { name: 'own answer focus in the accent', file: css, text: '.hk-own:focus-within { border-color: var(--text-muted); }', with: '.hk-own:focus-within { border-color: var(--accent); }', suite: 'controls', check: 'own answer: its border the muted grey' },
     { name: 'own answer search 260 wide', file: css, text: '.hk-own > .hk-search { flex: 0 1 230px; }', with: '.hk-own > .hk-search { flex: 0 1 260px; }', suite: 'controls', check: 'own answer: two pill search fields' },
-    { name: 'own answer search 40 high', file: css, text: '.hk-own > .hk-search > input { height: var(--control-small); }', with: '', suite: 'controls', check: 'own answer: two pill search fields' },
+    { name: 'own answer search 40 high', file: css, text: '.hk-search.small > input { height: var(--control-small); }', with: '', suite: 'controls', check: 'own answer: two pill search fields' },
+    { name: 'own answer search not made small', file: 'kit/web/test/fixture.html', text: '<div class="hk-search hk-pill small"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search AniList"', with: '<div class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search AniList"', suite: 'controls', check: 'own answer: two pill search fields' },
+    { name: 'search in the type around it', file: css, text: '    font-size: var(--type-body); font-weight: normal; letter-spacing: normal; text-transform: none; color: var(--text); }', with: '    font-weight: normal; letter-spacing: normal; text-transform: none; color: var(--text); }', suite: 'list', check: 'head: the search field right after the first column\'s name' },
     // Another status, one's own answer with H3's status picker (H4, item 6).
     { name: 'status placeholder unsaid', file: lay, text: "const name = item ? wordsOf(item) : unset ? this.getAttribute('placeholder') : this.value;", with: 'const name = item ? wordsOf(item) : this.value;', suite: 'controls', check: 'own answer: another status, the status picker' },
     { name: 'status placeholder labelled as a status', file: lay, text: "this.button.setAttribute('aria-label', unset ? name : `", with: "this.button.setAttribute('aria-label', `", suite: 'controls', check: 'own answer: another status, the status picker' },
@@ -941,7 +944,7 @@ const faults = [
     // The search's second pass: the tools' two lines, the view switch, banners, More and its panel.
     { name: 'field not filling', file: css, text: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 200px; }', with: '', suite: lo, check: 'second pass: the field first' },
     { name: 'field floor too wide', file: css, text: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 200px; }', with: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 240px; }', suite: lo, check: 'second pass: the field first' },
-    { name: 'field 40 beside chips', file: css, text: '.hk-list-tools:has(> :is(hk-filter, hk-chips)) > .hk-search > input { height: 32px; }', with: '', suite: lo, check: 'second pass: the field first' },
+    { name: 'field 40 beside chips', file: recipe, text: 'searchField(false, fill, Boolean(chips || facets))', with: 'searchField(false, fill)', suite: lo, check: 'second pass: the field first' },
     { name: 'More at the filters\' width', file: css, text: 'hk-filter[panel] { width: 32px; }', with: '', suite: lo, check: 'second pass: the field first' },
     { name: 'second line 12 below', file: css, text: '.hk-list-tools + .hk-list-tools { margin-top: calc(var(--space-2) - var(--space-3)); }', with: '', suite: lo, check: 'second pass: Clear filters and the sort' },
     { name: 'switch on a line of its own', file: css, text: '.hk-list-top:not(.hk-one-line) > .hk-segmented.hk-end { grid-area: 1 / 1; justify-self: end; align-self: center; }', with: '', suite: lo, check: 'second pass: the view switch' },

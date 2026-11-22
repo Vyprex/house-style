@@ -519,18 +519,16 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
    12 after the words, the two cut with … where the line is short; then its controls at the end, small
    and 8 apart, their words 13 px in the muted grey: a number field (hk-number.small, --hk-number-width
    where its figures want more) and the small button that sets it, greyed while what is typed is
-   wrong, the detail saying why; or two pill search fields at 32, 230 wide unless the app says; or
+   wrong, the detail saying why; or two small pill search fields (.small), 230 wide unless the app says; or
    a status picker (hk-status, *Pick a status* until one is), a pick answering at once.
    While anything in it has focus its border is the muted grey, by the kit's focus rule, and while
    its picker's menu is open, which takes the focus out of the line. */
 .hk-answer.hk-own { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-4); font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-own > :first-child { flex: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); color: var(--text); }
 .hk-own > :first-child > .hk-note { margin-left: var(--space-3); }
-.hk-own > .hk-search { font-size: var(--type-body); }
 .hk-own:focus-within { border-color: var(--text-muted); }
 .hk-own:has([aria-expanded="true"]) { border-color: var(--text-muted); }
 .hk-own > .hk-search { flex: 0 1 230px; }
-.hk-own > .hk-search > input { height: var(--control-small); }
 /* A grid of answers with a picture (.hk-grid; H4): two columns 8 apart in a question, an app's own
    columns elsewhere. Each an answer line, its picture 28 × 40 radius 4 and 12 after it the kit's row
    text, the title 600 over its grey line, each cut with … at one line: 58 high, the picture and 8
@@ -569,8 +567,11 @@ hk-number.small .hk-input { height: var(--control-small); border-radius: var(--r
 ::placeholder { color: var(--text-faint); }
 
 /* The search field: the icon inside, and × at its right while it holds text (it needs a placeholder:
-   the × reads :placeholder-shown). The × empties it (controls.js); Esc leaves it, its text kept. */
-.hk-search { position: relative; display: flex; align-items: center; min-width: 0; }
+   the × reads :placeholder-shown). The × empties it (controls.js); Esc leaves it, its text kept.
+   In the body's type wherever it stands: a head row's small capitals or a line's muted 13 never
+   reach it. */
+.hk-search { position: relative; display: flex; align-items: center; min-width: 0;
+    font-size: var(--type-body); font-weight: normal; letter-spacing: normal; text-transform: none; color: var(--text); }
 .hk-search > .hk-icon { position: absolute; left: var(--space-3); width: 16px; height: 16px; color: var(--text-muted); pointer-events: none; }
 .hk-search > input { flex: 1; min-width: 0; height: var(--control-height); padding: 0 36px 0 36px;
     border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0; }
@@ -591,6 +592,9 @@ hk-number.small .hk-input { height: var(--control-small); border-radius: var(--r
 /* Large (.hk-large, H5 item 20): 48 high, as a dialog's head; its × 10 from the end. */
 .hk-search.hk-large > input { height: 48px; }
 .hk-search.hk-large > .hk-search-clear { right: 10px; }
+/* Small (.small), 32 high: on a line of small controls, beside a filter's chips and in one's own
+   answer, the larger part giving it the class. */
+.hk-search.small > input { height: var(--control-small); }
 /* Drawn as a button that opens a dialog (.hk-opens on a button.hk-search, H5 items 2 and 20): the
    field's look and size, as wide as where it stands, the icon where the field's is, its words in
    the faint grey, a key sign (.hk-key-sign) at its end, 10 in. */
@@ -880,8 +884,8 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 /* The search field first, filling the line the filters leave (.hk-fill), down to 200 before they
    wrap. A second line of tools (Clear filters and the sort under them) 8 below, as a wrapped line. */
 .hk-list-tools > .hk-search.hk-fill { flex: 1 1 200px; }
-/* A field sharing its line with filters' chips is as high as they are, 32, so their edges meet. */
-.hk-list-tools:has(> :is(hk-filter, hk-chips)) > .hk-search > input { height: 32px; }
+/* A field sharing its line with filters' chips is small (.small), as high as they are, so their
+   edges meet. */
 .hk-list-tools + .hk-list-tools { margin-top: calc(var(--space-2) - var(--space-3)); }
 /* The view switch, with the heading's line its own, at that line's end, on its middle: both centred
    in the line, which is the switch's 34 where the heading's is 31 (stretched, the heading rode high). */
@@ -995,7 +999,7 @@ hk-sort > button:hover, hk-sort:not([aria-sort="none"]) > button { color: var(--
 hk-sort .hk-icon { width: 14px; height: 14px; }
 hk-sort.hk-end > button { flex-direction: row-reverse; }
 /* The search field in the head row, beside the first column's name (.hk-head-cell holds both): the
-   head row grows to 52, the field 36 high, in the body's own type, not the names'. */
+   head row grows to 52, the field 36 high, in its own type, not the names'. */
 hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-search) { --hk-head-height: 52px; }
 /* Its texts on one baseline, the names' and a sort menu's of a larger type alike; the field, the
    tallest, fills the row between 8 above and 8 below, so the line is in the row's middle. */
@@ -1009,7 +1013,6 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-head-cell { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .hk-head-cell > hk-sort { flex: none; }
 .hk-head-cell > .hk-search { flex: 0 1 260px; }
-.hk-list-head .hk-search { font-size: var(--type-body); font-weight: normal; letter-spacing: normal; text-transform: none; color: var(--text); }
 .hk-list-head .hk-search > input { height: 36px; }
 /* In a box with the house scrollbar, the end column keeps clear of the bar (which starts below the
    head row: scrollbar.js). */

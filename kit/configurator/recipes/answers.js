@@ -34,7 +34,7 @@ function markup(o, { print = false } = {}) {
         ['Lantern Keeper: The Return of the Last Keeper of the Western Gate', 'Manhwa · Korea · 2022 · 91 chapters', 'lantern-keeper-return'],
         ['Keeper of Lanterns', 'Novel · Japan · 2018', 'keeper-of-lanterns']];
     const cover = ([title, , file]) => (print ? `covers/${file}.jpg` : coverOf(title));
-    const search = label => `<div class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${label}" aria-label="${label}"><button class="hk-search-clear" aria-label="Clear"><svg class="hk-icon" data-icon="close"></svg></button></div>`;
+    const search = label => `<div class="hk-search hk-pill small"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${label}" aria-label="${label}"><button class="hk-search-clear" aria-label="Clear"><svg class="hk-icon" data-icon="close"></svg></button></div>`;
     const grid = o.grid === 'on' ? `
 <p class="hk-note">A series to match on AniList:</p>
 <div class="hk-answers" id="answer-match" aria-label="Which series on AniList">
