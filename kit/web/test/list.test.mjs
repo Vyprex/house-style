@@ -85,7 +85,7 @@ const heightsOf = sel => p.js(`[...new Set([...document.querySelectorAll(${q(sel
 const boxRows = await heightsOf('#chapters .hk-row'), pageRows = await heightsOf('#pic-letters .hk-row'), heads = await heightsOf('#chapters .hk-list-head, .kp-downloads .hk-list-head');
 const searchHead = await heightsOf('#lib .hk-list-head'), searchField = await heightsOf('#lib .hk-list-head .hk-search > input');
 ok(boxRows.join() === '44' && pageRows.join() === '64' && heads.join() === '40', `rows: one height in a list, 44 px in a box and 64 on the page by default; the head row 40 (${boxRows} / ${pageRows} / ${heads})`);
-ok(searchHead.join() === '52' && searchField.join() === '36', `head: with the search field in it, the head row 52 and the field 36 (${searchHead} / ${searchField})`);
+ok(searchHead.join() === '48' && searchField.join() === '32', `head: with the search field in it, the head row 48 and the field small, 32 (${searchHead} / ${searchField})`);
 const besideName = await p.js(`(() => { const name = document.querySelector('#lib hk-sort[value="title"]').getBoundingClientRect(), field = document.querySelector('#lib .hk-list-head .hk-search').getBoundingClientRect();
     const c = getComputedStyle(document.querySelector('#lib-search'));
     return { after: field.left - name.right, caps: c.textTransform, size: c.fontSize, pill: c.borderTopLeftRadius }; })()`);

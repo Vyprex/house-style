@@ -20,7 +20,7 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 1428 | selection bar → menu button's ⌄ | turned up | borderline: the opener told its menu opens upward |
 | 904–905, 923–924 | warn state line, notice → button | a tint over its ground | new: a tint the button takes (`--hk-button-tint`) |
 | 514, 864 | answer line, tools with a filter → search | input 32 | new: `.hk-search.small` |
-| 1001 | list head → search | input 36 | new: a 36 search, or folded into small (32) |
+| 1001 | list head → search | input 36 | folded into `.hk-search.small` (32), the head row 48 (the owner, 11-22, on seeing both) |
 | 626 | colour → its field | 34 | borderline: a piece `hk-color` builds itself |
 | 730 | facet menu → slider | reset arrow and value hidden | new: `hk-slider[bare]` |
 | 393–395 | chip → tick box | edge and ground follow the chip | borderline: the box's own checked look |

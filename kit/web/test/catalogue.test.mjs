@@ -178,7 +178,6 @@ const stillToGo = [
     'hk-filter → badge: hk-filter[panel] .hk-badge',
     '.hk-list-tools → chips: :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button)',
     '.hk-list-tools → button: .hk-list-tools > .hk-button.quiet',
-    '.hk-list-head → search: .hk-list-head .hk-search > input',
     '.hk-group-head → tick-boxes: .hk-group-head > .hk-check',
     '.hk-group → empty: .hk-group .hk-empty',
     '.hk-cover → tick-boxes: .hk-cover > .hk-check',

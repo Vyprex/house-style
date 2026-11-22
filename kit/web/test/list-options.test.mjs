@@ -354,7 +354,8 @@ ok(fading === '0.5', `sub-rows: a row with its box fades while loading (${fading
 // Manhwara's queue: no head row and no search, sort or picking; and the search field in the head row.
 for (const [what, query, shape] of [
     ['the real queue', 'head=none&search=none&sort=none&bar=progress&gap=24', `!document.querySelector('#stage .hk-list-head, #stage .hk-search, #stage hk-sort, #stage .hk-sort-menu, #stage .hk-check')`],
-    ['the search field in the head row', 'search=head&bar=progress', `!!document.querySelector('#stage .hk-list-head .hk-search')`]]) {
+    ['the search field in the head row', 'search=head&bar=progress', `(() => { const f = document.querySelector('#stage .hk-list-head .hk-search.small > input');
+        return !!f && f.getBoundingClientRect().height === 32 && document.querySelector('#stage .hk-list-head').getBoundingClientRect().height === 48; })()`]]) {
     await onStage(`sub-rows=on&picks=off&picture=cover&${query}`);
     const right = await p.js(shape), shut = await p.js(alignAudit);
     await p.click('#stage .hk-row-toggle'); await settled();

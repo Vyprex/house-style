@@ -999,8 +999,8 @@ hk-sort > button:hover, hk-sort:not([aria-sort="none"]) > button { color: var(--
 hk-sort .hk-icon { width: 14px; height: 14px; }
 hk-sort.hk-end > button { flex-direction: row-reverse; }
 /* The search field in the head row, beside the first column's name (.hk-head-cell holds both): the
-   head row grows to 52, the field 36 high, in its own type, not the names'. */
-hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-search) { --hk-head-height: 52px; }
+   field small (.hk-search.small, 32), in its own type, not the names'; the head row grows to 48. */
+hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-search) { --hk-head-height: 48px; }
 /* Its texts on one baseline, the names' and a sort menu's of a larger type alike; the field, the
    tallest, fills the row between 8 above and 8 below, so the line is in the row's middle. */
 .hk-list-head:has(.hk-search) { align-items: baseline; padding-block: var(--space-2); }
@@ -1013,7 +1013,6 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-head-cell { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .hk-head-cell > hk-sort { flex: none; }
 .hk-head-cell > .hk-search { flex: 0 1 260px; }
-.hk-list-head .hk-search > input { height: 36px; }
 /* In a box with the house scrollbar, the end column keeps clear of the bar (which starts below the
    head row: scrollbar.js). */
 .hk-scroll :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }

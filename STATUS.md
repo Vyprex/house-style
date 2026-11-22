@@ -14,11 +14,9 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`): the button's,
 icon button's, number field's and search's batches committed (17dc25f, e8171ce, 6e81761, the
-search's: gate 34 ran, 34 caught, 0 missed). **Next, the owner's word first** (11-22, *"I'd have
-to see it"*): the head row's search, 36 by the head (still listed), folded into `.small` (32,
-head 48; recommended, one small size) or a 36 option: show the configurator's list (search *In
-the header row*) at 36 and at 32 side by side, and ask. A failed clean pass stops every plant; a
-fault whose moved text a batch rewrites is one line (`--planted`). **Then:** badge, tick box, chip and filter, link and setting row,
+search's: gate 34 ran, 34 caught, 0 missed); the head row's search folded into `.small` (32,
+head 48; the owner, 11-22, on seeing both; gate 18 ran, 18 caught, 0 missed). A failed clean pass stops every plant; a
+fault whose moved text a batch rewrites is one line (`--planted`). **Next:** badge, tick box, chip and filter, link and setting row,
 empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
 `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
 while its menu is out, as the top bar's icons.

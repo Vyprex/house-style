@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A picture opened and a question asked in the same breath is a question asked
+  unseen.** For the head row's search at 36 or 32 the session opened its picture and at once put
+  the choice in a dialog; the owner answered *"didn't we decide that you'd show me both versions
+  first"*: the dialog stood in front of the picture. Where the owner's word waits on seeing
+  something, open it, say in a line what it shows and where, and end the turn there; the question
+  comes in the owner's next turn, or in words they answer when they have looked.
+
 - **2026-11-21 — A fault named a check renamed under it, and `--planted` passed it.** *a pattern
   called a part* named `patterns: the eight`; 80e8563 (H5 item 8) renamed the check *the nine*
   and left the fault, so it could only end *not caught*, yet every `--planted` since said it would

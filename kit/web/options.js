@@ -248,7 +248,7 @@ export const parts = [
                 { id: 'field', name: 'Box', how: 'label.hk-search' },
                 { id: 'pill', name: 'Pill', how: 'label.hk-search.hk-pill' }] },
             { id: 'large', name: 'Large', says: 'A field 48 high, as the head of a dialog that searches.', group: 'Shape', onoff: true, default: 'off', how: '.hk-search.hk-large' },
-            { id: 'small', name: 'Smaller size', says: 'A field 32 high, on a line of small controls: beside a filter\'s chips, in one\'s own answer.', group: 'Shape', onoff: true, default: 'off', how: '.hk-search.small',
+            { id: 'small', name: 'Smaller size', says: 'A field 32 high, on a line of small controls: beside a filter\'s chips, in one\'s own answer, in a list\'s head row.', group: 'Shape', onoff: true, default: 'off', how: '.hk-search.small',
                 needs: { large: ['off'], opens: ['off'] }, why: { large: 'a field has one size', opens: 'the field in the dialog is its head' } },
             { id: 'opens', name: 'A button that opens a dialog', says: 'Drawn as the field, it opens a dialog where the searching is done; a key sign at its end.', group: 'What it does', onoff: true, default: 'off',
                 how: 'button.hk-search.hk-opens (.hk-pill for the pill) with data-dialog naming the dialog, aria-label, aria-keyshortcuts: svg.hk-icon data-icon="search", a <span> with its words, then kbd.hk-key-sign with its keys (Ctrl K)' },
@@ -349,7 +349,7 @@ export const parts = [
                 { id: 'none', name: 'None' },
                 { id: 'top', name: 'Above the list', how: 'label.hk-search in .hk-list-tools, .small beside filters\' chips' },
                 { id: 'fill', name: 'Above the list, filling its line', how: 'label.hk-search.hk-fill first in .hk-list-tools (.small beside filters\' chips): it takes the room the filters leave, down to 200 before they wrap; Clear filters and the sort in a second .hk-list-tools under it, 8 below' },
-                { id: 'head', name: 'In the header row', how: '.hk-head-cell holding the first name and label.hk-search' }],
+                { id: 'head', name: 'In the header row', how: '.hk-head-cell holding the first name and label.hk-search.small; the head row 48' }],
                 needs: { kind: notLayer }, why: 'in a layer the field, where there is one, is the layer\'s' },
             { id: 'filters', name: 'Filters', says: 'How the owner narrows what the list shows.', group: 'Above the list', default: 'none', values: [
                 { id: 'none', name: 'None' },

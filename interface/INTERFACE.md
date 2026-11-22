@@ -420,7 +420,8 @@ the first built so (H5); a part built before follows when it is next changed.
 - **A field:** a number with its unit, stepped by ↑ and ↓, clamped to its range; several lines;
   a monospaced one for code. **The search field** a pill or a field's shape, the same behaviour;
   large, 48 high, as the head of a dialog that searches; small, 32, on a line of small controls
-  (beside a filter's chips, in one's own answer), what holds it making it small; in the body's
+  (beside a filter's chips, in one's own answer, in a list's head row, then 48 high), what holds
+  it making it small; in the body's
   type wherever it stands; or drawn as a button that opens that
   dialog, the field's look and size, its words faint, its key sign (*Ctrl K*, 20 high) at its end
   (H5, item 20).

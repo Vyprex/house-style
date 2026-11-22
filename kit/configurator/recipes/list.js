@@ -196,7 +196,7 @@ function headOf(o, kind) {
     const name = (v, cls = '', rank = '') => o.sort === 'names' && isRows(kind)
         ? `<hk-sort${cls ? ` class="${cls}"` : ''}${rank} value="${v}"${firstOf(v) === 'descending' ? ' first="descending"' : ''}${v === 'updated' ? ' aria-sort="descending"' : ''}>${sortNames[v]}</hk-sort>`
         : `<span${cls ? ` class="${cls}"` : ''}${rank}>${sortNames[v]}</span>`;
-    const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true)}</span>` : name('title');
+    const first = o.search === 'head' ? `<span class="hk-head-cell">${name('title')}${searchField(true, false, true)}</span>` : name('title');
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' && o.continue !== 'on' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status'))
         + (o.rating === 'on' ? name('rating') : '') + name('updated', '', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
