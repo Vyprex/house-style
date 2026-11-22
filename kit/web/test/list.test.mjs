@@ -856,14 +856,14 @@ ok(await said() === 'Set to On hold: 2 series' && (await picked()).length === 2 
 
 // A bar action asking for a value: Rate gives way to its words, a small number field focused, Cancel and Rate.
 const rating = () => p.js(`(() => { const q = document.querySelector('#bar-foot .hk-bar-question'); if (!q || !q.checkVisibility()) return null;
-    const f = q.querySelector('hk-number'), yes = q.querySelector('[data-hk-answer]'), r = f?.querySelector('input').getBoundingClientRect();
+    const f = q.querySelector('hk-number'), yes = q.querySelector('[data-hk-answer]'), r = f?.querySelector('input').getBoundingClientRect(), cs = f && getComputedStyle(f.querySelector('input'));
     return { ask: q.querySelector('.hk-bar-ask').textContent, order: [...q.children].map(c => c.localName === 'button' ? c.textContent.trim() : c.localName).join(),
-        focus: document.activeElement?.closest('hk-number') === f, w: r?.width, h: r?.height, label: f?.querySelector('input').getAttribute('aria-label'),
+        focus: document.activeElement?.closest('hk-number') === f, w: r?.width, h: r?.height, size: cs?.fontSize, round: cs?.borderTopLeftRadius, label: f?.querySelector('input').getAttribute('aria-label'),
         greyed: yes.getAttribute('aria-disabled') === 'true' && yes.dataset.tip === 'Nothing typed yet' }; })()`);
 const rateWide = (await rect('#bar-foot')).w;
 await p.click('#bar-foot [value="rate"]'); await settled();
 const r1 = await rating();
-ok(r1?.ask === 'Rate 2 series' && r1.order === 'span,hk-number,Cancel,Rate' && r1.focus && r1.w === 56 && r1.h === 32 && r1.label === 'Rate 2 series' && r1.greyed,
+ok(r1?.ask === 'Rate 2 series' && r1.order === 'span,hk-number,Cancel,Rate' && r1.focus && r1.w === 56 && r1.h === 32 && r1.size === '13px' && r1.round === '8px' && r1.label === 'Rate 2 series' && r1.greyed,
     `bar field: Rate gives way to its words, a small number field focused, Cancel and Rate greyed while it is empty (${JSON.stringify(r1)})`);
 ok((await rect('#bar-foot')).w >= rateWide && (await rect('#bar-foot')).h === 50, `bar field: the bar no narrower and still 50 high (${rateWide} → ${JSON.stringify(await rect('#bar-foot'))})`);
 await p.key('Enter'); await settled();

@@ -166,7 +166,6 @@ const stillToGo = [
     '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check > .hk-tick',
     '.hk-own → search: .hk-own > .hk-search',
     '.hk-own → search: .hk-own > .hk-search > input',
-    'hk-selection-bar → field: hk-selection-bar hk-number .hk-input',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets=] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room)',

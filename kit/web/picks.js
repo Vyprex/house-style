@@ -385,6 +385,7 @@ class HkSelectionBar extends HTMLElement {
         const template = b.dataset.field ? document.getElementById(b.dataset.field) : null;
         const field = template instanceof HTMLTemplateElement ? template.content.firstElementChild?.cloneNode(true) : null;
         if (b.dataset.field && !field) return;
+        field?.classList.add('small');   // the bar's field is small: the bar picks the option
         this.style.minWidth = `${this.getBoundingClientRect().width}px`;
         this.asking = { button: b, n, field };
         const box = document.createElement('span');
