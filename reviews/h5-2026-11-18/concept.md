@@ -522,8 +522,9 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     presets' batch gives the shared editing; bringing that editing into item 17 turned down (it
     would decide for themes alone how every preset is edited). `kit.html`'s own theme chooser
     (`kp-themes`) gives way to the part. Vocara takes it at its next Round on its interface; the
-    Android projects nothing before `kit/android/`. **Taste, to pick** (`taste.html` *Item 17*):
-    under the pointer the border muted grey (recommended) or the app's accent at half strength.
+    Android projects nothing before `kit/android/`. **Taste, picked** (2026-11-22, `taste.html` *Item 17*,
+    *"go with a"*): under the pointer the border **muted grey** (`--text-muted`); the app's accent
+    at half strength turned down.
 19. **Home's shelves ordered and hidden by the owner** (D2 of the chikari review, agreed
     2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
     *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row

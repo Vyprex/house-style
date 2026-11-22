@@ -13,8 +13,8 @@ steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5'
 13, 15, 16 committed** (16: e01670d, its gate's numbers there). **Item 17** (the theme picker)
 **sorted and agreed** (`concept.md` item 17: `<hk-themes>` in `controls.js`, no Custom card,
 `kit.html`'s `kp-themes` giving way).
-**Next, exact:** the owner picks its one taste, `taste.html` *Item 17* (under the pointer the
-border muted grey, recommended, or the app's accent at half); then build it (`kit.css`,
+Its taste picked: under the pointer the border muted grey (*"go with a"*).
+**Next, exact:** build it as `concept.md` item 17 says (`kit.css`,
 `controls.js`, `options.js` from agreed to built, `INTERFACE.md`'s *Agreed, built in its batch*
 line, the fixture's Themes section on the part, controls checks), run the suites, the gate, commit. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
