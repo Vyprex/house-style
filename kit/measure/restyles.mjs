@@ -35,8 +35,12 @@ if (other) {
 const test = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'test');
 const { p, base, onStage, opened, finish } = await import(pathToFileURL(join(test, 'suite.mjs')));
 const src = ['configurator', 'list-options', 'list'].map(f => readFileSync(join(test, `${f}.test.mjs`), 'utf8')).join('\n');
-const stages = [...new Set([...src.matchAll(/onStage\('([^']*)'(?:, (\d+))?(?:, '([a-z-]+)')?/g)]
-    .map(m => JSON.stringify([m[1], +(m[2] ?? 1400), m[3] ?? 'list'])))].map(s => JSON.parse(s));
+// A stage opened by its words, or by a constant holding them (the search page, the second pass:
+// the tools' Clear filters shows on those alone).
+const named = new Map([...src.matchAll(/^const (\w+) = '([^']*)';/gm)].map(m => [m[1], m[2]]));
+const stages = [...new Set([...src.matchAll(/onStage\((?:'([^']*)'|(\w+))(?:, (\d+))?(?:, '([a-z-]+)')?\)/g)]
+    .filter(m => m[1] !== undefined || named.has(m[2]))
+    .map(m => JSON.stringify([m[1] ?? named.get(m[2]), +(m[3] ?? 1400), m[4] ?? 'list'])))].map(s => JSON.parse(s));
 const read = `(() => {
     const still = document.createElement('style');
     still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';

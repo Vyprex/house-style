@@ -551,7 +551,7 @@ const linesOf = `JSON.stringify((() => { const r = e => e.getBoundingClientRect(
     return { first: one.firstElementChild === field, last: one.lastElementChild === more, fieldToChip: r(chips[0]).left - r(field).right, moreEnd: r(one).right - r(more).right, field: r(field).width,
         fieldHigh: r(field.querySelector('input')).height, more: [r(more).width, r(more).height],
         widths: chips.map(c => r(c).width), oneLine: new Set([field, ...chips, more].map(e => Math.round(middle(e)))).size, apart: r(two).top - r(one).bottom,
-        clearStart: r(two.querySelector('[data-clear-filters]')).left - r(two).left, sortEnd: r(two).right - r(two.querySelector('.hk-sort-group')).right,
+        clearStart: r(two.querySelector('[data-clear-filters]')).left - r(two).left, clearHigh: r(two.querySelector('[data-clear-filters]')).height, sortEnd: r(two).right - r(two.querySelector('.hk-sort-group')).right,
         sortLook: [getComputedStyle(sortMenu).borderTopWidth, r(sortMenu).height === r(chips[0]).height],
         switchEnd: r(title).right - r(views).right, switchMiddle: Math.abs(middle(views) - middle(title)), views: [...views.querySelectorAll('button')].map(b => b.dataset.value).join() }; })())`;
 const lines = {};
@@ -560,8 +560,8 @@ const linesGood = l => l.first && l.last && Math.abs(l.fieldToChip - 8) < 0.5 &&
     && l.oneLine === 1 && l.field >= 200 && l.fieldHigh === 32 && l.more.join() === '32,32';
 ok([1400, 1100, 752].every(w => linesGood(lines[w])) && Math.abs(lines[1400].field - lines[1100].field - 300) < 0.5,
     `second pass: the field first, 32 high, filling what the filters leave (8 before them), Genres, Type and Status one width, More its icon 32 square at the line's end, one line at 1400, 1100 and 752 (${JSON.stringify(lines)})`);
-ok([1400, 1100].every(w => Math.abs(lines[w].apart - 8) < 0.5 && Math.abs(lines[w].clearStart) < 0.5 && Math.abs(lines[w].sortEnd) < 0.5 && lines[w].sortLook.join() === '0px,true'),
-    `second pass: Clear filters and the sort a line of their own 8 below, at its start and its end, the sort unoutlined at the chips' height (${JSON.stringify(lines)})`);
+ok([1400, 1100].every(w => Math.abs(lines[w].apart - 8) < 0.5 && Math.abs(lines[w].clearStart) < 0.5 && Math.abs(lines[w].sortEnd) < 0.5 && lines[w].clearHigh === 32 && lines[w].sortLook.join() === '0px,true'),
+    `second pass: Clear filters and the sort a line of their own 8 below, at its start and its end, Clear filters small (32), the sort unoutlined at the chips' height (${JSON.stringify(lines)})`);
 ok([1400, 1100].every(w => Math.abs(lines[w].switchEnd) < 0.5 && lines[w].switchMiddle < 1 && lines[w].views === 'cards,covers'),
     `second pass: the view switch at the end of the heading's line, on its middle, banners and covers (${JSON.stringify(lines)})`);
 // Banners with nothing to pick: the picture at the card's start, the title its room.

@@ -164,7 +164,6 @@ const stillToGo = [
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets=] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room)',
-    '.hk-list-tools → button: .hk-list-tools > .hk-button.quiet',
     '.hk-group → empty: .hk-group .hk-empty',
     '.hk-list-foot → link: .hk-list-foot > .hk-see-all',
     '.hk-list-foot → setting: .hk-list-foot > .hk-setting-row',

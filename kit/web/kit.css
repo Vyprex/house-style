@@ -798,8 +798,6 @@ hk-filter[panel] .hk-badge { top: -6px; right: -6px; }
 /* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start
    (a chip's own place for them). */
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); }
-/* Clear filters, a quiet button, at the chips' height on their line. */
-.hk-list-tools > .hk-button.quiet { height: 32px; }
 /* The button that opens a menu: the value, then the opens-here sign; a chip's, the sort button's,
    the pick menu's and the status picker's are their own, 14. */
 [aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }

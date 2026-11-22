@@ -966,6 +966,7 @@ const faults = [
     { name: 'field floor too wide', file: css, text: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 200px; }', with: '.hk-list-tools > .hk-search.hk-fill { flex: 1 1 240px; }', suite: lo, check: 'second pass: the field first' },
     { name: 'field 40 beside chips', file: recipe, text: 'searchField(false, fill, Boolean(chips || facets))', with: 'searchField(false, fill)', suite: lo, check: 'second pass: the field first' },
     { name: 'More at the filters\' width', file: css, text: 'hk-filter[panel] { width: 32px; }', with: '', suite: lo, check: 'second pass: the field first' },
+    { name: 'clear not small', file: recipe, text: `const clearAll = '<button class="hk-button quiet small" data-clear-filters>`, with: `const clearAll = '<button class="hk-button quiet" data-clear-filters>`, suite: lo, check: 'second pass: Clear filters and the sort' },
     { name: 'second line 12 below', file: css, text: '.hk-list-tools + .hk-list-tools { margin-top: calc(var(--space-2) - var(--space-3)); }', with: '', suite: lo, check: 'second pass: Clear filters and the sort' },
     { name: 'switch on a line of its own', file: css, text: '.hk-list-top:not(.hk-one-line) > .hk-segmented.hk-end { grid-area: 1 / 1; justify-self: end; align-self: center; }', with: '', suite: lo, check: 'second pass: the view switch' },
     { name: 'switch offers rows', file: recipe, text: "${isRows(o.kind) ? '<button data-value=\"rows\"", with: "${true ? '<button data-value=\"rows\"", suite: lo, check: 'second pass: the view switch' },

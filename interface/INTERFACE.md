@@ -169,7 +169,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
    it never looks like a link.
    A button may be small, 32 high, the kit's one small size: in the selection bar, a state line
-   and a notice bar, and on one line with a row's small controls. On a raised bar (the
+   and a notice bar, among a list's tools (*Clear filters*, as high as the chips), and on one
+   line with a row's small controls. On a raised bar (the
    selection bar) it is flat, no ground but under the pointer; on a tinted line (a notice, a
    stopped state line) it takes the line's tint over its own ground. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its

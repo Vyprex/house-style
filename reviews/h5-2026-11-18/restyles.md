@@ -13,7 +13,7 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 159–160 | selection bar, state line, notice → button | 32 high, padding, radius, gap, icon 16 | exists: `.hk-button.small` |
 | 200–201 | selection bar → icon button | 32, radius 8, icon 18 | exists: `.hk-icon-button.small` |
 | 546–547 | selection bar → `hk-number` | 56 × 32, 13 px | exists: `hk-number.small` |
-| 760 | list tools → quiet button | 32 high | exists: `.quiet.small` |
+| 760 | list tools → quiet button | 32 high | done: *Clear filters* is `.hk-button.quiet.small` (the quiet look keeps its padding 10 and icon 14 over the small size's) |
 | 1520 | top bar → icon button | lit ground and ink when current or open | exists in principle: the icon button's own state rule |
 | 898, 510, 477, 1000 | state line, answer line, stacked row, list head → button, search, control | font size; in the head, spacing, case, colour | none: the smaller part sets its own type, the rules go |
 | 1429–1430 | selection bar → button | no ground, ground under the pointer | new: `.hk-button.flat` |

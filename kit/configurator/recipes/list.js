@@ -212,7 +212,7 @@ function topOf(o, kind) {
         warn: '<div class="hk-state warn"><svg class="hk-icon" data-icon="fault"></svg><span class="hk-state-text" role="status">AniList refused the sync: its login has run out.</span><button class="hk-button small tint">Log in</button></div>' }[o['state-line']];
     const pills = o.filters === 'pills' ? `<hk-segmented class="hk-apart" value="all" aria-label="Show"><button data-value="all">All<span class="hk-count"></span></button>${statuses.map(s =>
         `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}<span class="hk-count"></span></button>`).join('')}</hk-segmented>` : '';
-    const clearAll = '<button class="hk-button quiet" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button>';
+    const clearAll = '<button class="hk-button quiet small" data-clear-filters><svg class="hk-icon" data-icon="close"></svg>Clear filters</button>';
     const chips = o.filters === 'chips' ? `<hk-chips aria-label="Show">${statuses.map(s => `<button data-value="${s}">${statusNames[s]}</button>`).join('')}</hk-chips>` : '';
     // Chips opening facets, all of one width, and a lone chip among them taking it too; with More,
     // the rare ones and the lone chip in its panel, More last.
