@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A Monitor stopped on Windows leaves its `tail` running.** The slider batch's
+  gate, watched by `tail -F faults-run.txt | grep`, ended and the Monitor was stopped, yet
+  `faults-run.txt` could not be deleted ("Device or resource busy"): its `tail.exe` lived on,
+  with three more on the same file from earlier sessions, and about thirty on old scratchpad logs
+  (`Get-CimInstance Win32_Process -Filter "Name='tail.exe'"`). The four on the file were ended by
+  hand. Proposed: a watch that ends on its own (an `until` loop on the run's last line, which
+  `faults-detached.mjs` already writes) in place of `tail -F`, and the old ones ended once, by
+  the owner's word (they hold only logs).
+
 - **2026-11-22 — `restyles.mjs` shows no filter set, and a value can differ with no figure
   moved.** Its pages open every filter unset, so the filter's chosen look and its hidden ⌄ would
   have passed whatever the batch did to them. The chip batch measured them with a scratch script
