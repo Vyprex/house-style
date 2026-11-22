@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A link for the owner's look was given unopened, and showed nothing.** The
+  walk-through's item 2 gave `kit.html#list?sub-rows=on&w=400`; *Rows that open* needs tick boxes
+  off (`needs` in `options.js`), so the switch stood on and drew nothing, and the owner found no
+  sub-rows. The 11-07 entry says to send a link set to the case; it did not say to open it first.
+  So a link for the owner is opened by the session before it is sent (`checks/browser.mjs`, the
+  configurator's stage being `.kc-stage iframe`), the case read there, and the link carries every
+  option its `needs` asks. Proposed: the configurator, given an address whose option a `needs`
+  rules out, says so on the page.
+
 - **2026-11-22 — The gate ran 101 faults where 46 bore on the change.** Item 17's `--changed`
   chose 101 faults: its own 34, 47 through a changed harness function, 20 in changed rules or
   lines. The harness change was one entry added to `parts-css.mjs`'s `roots` map (`'theme-picker':

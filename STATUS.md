@@ -8,19 +8,39 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8); build order
-steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
-21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items 13,
-15–17 and 19 committed** (17's gate named, the owner's word: `LESSONS.md` *Open*'s newest; 19's
-gate, 10 named: 10 ran, 10 caught, 0 missed). **Next:** H5's left, 13's parts or 21's followers,
-by the build order. **For the owner to see:** item 19's card in `kit.html` (*A group of
-settings, holding a list*); a hairline under the group's heading (the list's line over its first
-row): kept, or none in a group. **For the owner:**
-a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
-**For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
-text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
-the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
-**For the owner:** `.hk-place` keeps a `text-decoration: none` the kit's `a` rule already does (the
-tab's went in item 15); deleted too (recommended, the 11-21 lesson) or kept as the place's own.
+steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) nothing left in
+house-style (13's parts b001f03, 21's followers ae53440; 14, 18 Manhwara's). Later, on the
+owner's look: the list split. **Items 13, 15–17 and 19 committed** (17's gate named, the owner's
+word: `LESSONS.md` *Open*'s newest; 19's gate, 10 named: 10 ran, 10 caught, 0 missed).
+**In flight, the owner's walk-through** (11-22, *"one at a time and tell me where I can actually
+find it"*): one item a message, its link opened first (`checks/browser.mjs`; the stage is
+`.kc-stage iframe`) and set to the case, with what to click. **Decided:** (1) a warn apart from
+its accent (*"I'll let you decide"*): `--warn` the amber unless the accent is within ~0.1 OKLab
+of it, then a yellow (about `#f2e05a`: 0.12 from Amber's, 0.29 from the red; others' 0.14–0.26),
+never red (danger's) nor an orange (one far enough from the gold is 0.06–0.08 from the red);
+Amber alone changes. (2) A sub-row hides a column by the main row's rule (*"handle that the same
+way as other columns"*); at `kit.html#list?picks=off&sub-rows=on&w=400` the middle one is 10 px.
+**Asked, not answered:** Forest's accent and `--good`
+stand as near (0.050) as Amber's and its warn (0.053): the same rule for good (recommended).
+**Left, in order:** 3 a field in a group's box keeps the low surface, its outline alone: raised
+as the pills' bar or kept; 4 a small button on a layer (*Read*, the search's *Bookmark*) has no
+ground of its own, its and the layer's one surface; 5 item 19's hairline under the group's
+heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
+`text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
+15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
+*Open*: `faults.mjs` reads free memory itself (11-21), the stepper's 250 ms raised or kept
+(kept), the gate's `--changed` by entry (item 17's); 9 Context7's account. Looks on `kit.html`:
+10 item 19's card (*A group of settings, holding a list*); 11 *Upright tabs*; 12 *A line of
+figures*, *Tags*, *A long text, folded*; 13 item 21's chosen facet or step shaded as under the
+pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
+empty line, the side by tiers; 15 857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
+and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
+switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
+`#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
+*Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
+its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
+H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** ask the
+Forest question again, then item 3.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -50,30 +70,13 @@ run controls alone first (its stepper timing failed a clean pass 4 at once, and 
 0.78 GB free). **H3, H4:** tagged (021c31a); Manhwara's word on them, § Next. **Batch H5**
 (`reviews/h5-2026-11-18/concept.md`), item by item, each item's INTERFACE.md rule in its commit:
 items 1–8 and 10 committed (10: 15be85b, gate 48 ran, 48 caught, 0 missed), 1–3 seen, 9 declined;
-chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **For the
-owner to see:** 857eb80, 2a5d02d, 1096873, item 6; of item 20 (9fc01a3–5dd08f7) the popup 560,
-its rows 400 at most, its centred empty line, `kit.html`'s side by tiers; of item 21 (ae53440) a
-chosen facet or step shaded as under the pointer, no ↵; item 7's catalogue *Back, Forward and a
-reload*; item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a switch than
-without; item 10's chips there (+ Bookmark under the pointer, *Bookmark as*) and the list's
-*Status on the cover*. **Item 11 seen** (8ea626d). **Item 12 committed**; **for the owner to
-see:** `kit.html#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its
-column* with *Cover above* and *In the library*.
-**For the owner** (`LESSONS.md` *Open*, 11-21): proposed, `faults.mjs` reads free memory itself;
-and whether controls' stepper limit (250 ms to open 5000 rows, 110 measured) is raised (kept).
-**For the owner:** a small button on a layer (*Read*, the search's *Bookmark*) has no ground of
-its own there: the button's and the layer's are one surface.
+chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **Item
+11 seen** (8ea626d). **Item 12 committed.**
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
 **Waiting on the owner:** whether to make a Context7 account, the older device's figures to
 help; until then the newer device stays signed out, and its one message at a start is harmless.
-On **Amber** the accent `#e6b566` and `--warn` `#dba24a` are nearly one: a `.warn` notice, badge
-or state line differs only by its sign. A warn of its own there (recommended, an orange) or not.
-A list's sub-rows keep every column as the stage narrows while its main row hides them: in a
-stage of 400 (Downloads' options) a sub-row's middle column is 12 px, "…" alone, at 360 none.
-Whether a sub-row hides a column, as its main row does, once it is too narrow for its words
-(recommended: "…" alone says nothing) or keeps cutting.
 
 ---
 
