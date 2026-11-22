@@ -524,7 +524,11 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     (`kp-themes`) gives way to the part. Vocara takes it at its next Round on its interface; the
     Android projects nothing before `kit/android/`. **Taste, picked** (2026-11-22, `taste.html` *Item 17*,
     *"go with a"*): under the pointer the border **muted grey** (`--text-muted`); the app's accent
-    at half strength turned down.
+    at half strength turned down. **Built** (2026-11-22): `<hk-themes>` in `controls.js`, its
+    cards' colours as `--hk-theme-*` from `paletteOf`, its pieces `.hk-themes-*`; the fixture's
+    Themes section is the part (`kp-themes` gone), the configurator's checks read it. Named in
+    building: ↓ ↑ wrap within the column (from the first row ↑ to the column's foot), and a move
+    that stays (a column of one) says no change; the same presets written back keep the cards.
 19. **Home's shelves ordered and hidden by the owner** (D2 of the chikari review, agreed
     2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
     *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row

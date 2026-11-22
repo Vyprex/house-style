@@ -1004,6 +1004,107 @@ const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElem
     ok(st.head === 40 && st.level === 0 && st.groups === 14 && st.apart === 12, 'settings: the heading on a line 40 level with the title, 14 under it the groups, 12 apart ' + JSON.stringify(st));
 }
 
+// The theme picker (H5, item 17; Manhwara's Settings › Themes): a card for each preset, 168 at
+// least, 12 apart, 117 high, padding 12, radius 12, 10 between its lines, drawn in its own theme's
+// colours: its ground, its strong hairline, its name 13 px 700 in its accent; a cover 26 × 36
+// radius 4 beside two lines 6 high, the second 60 % and muted; two pills 34 × 14, its accent and
+// its raised surface. The one on: 2 px of the app's accent and the tick 16 at the pills' end;
+// under the pointer its border muted grey, its ground kept. A radio group: ← → a card, ↓ ↑ a row
+// (wrapping within its column), each move choosing. Laid out 4 across, as in Settings' 820.
+{
+    const th = 'hk-themes';
+    await p.js(`document.querySelector('${th}').style.maxWidth = '720px'; document.querySelector('${th}').scrollIntoView({ block: 'center' })`);
+    await p.drawn();
+    const look = (sel = th) => p.js(`JSON.stringify((() => { const probe = (el, k, v) => { const s = document.createElement('span'); s.style[k] = v; el.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
+        const el = document.querySelector('${sel}'), g = el.getBoundingClientRect(), bs = [...el.querySelectorAll(':scope > button')];
+        const r = e => { const b = e.getBoundingClientRect(); return { x: Math.round((b.x - g.x) * 10) / 10, y: Math.round((b.y - g.y) * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, bottom: b.bottom, right: b.right, top: b.top, left: b.left }; };
+        return { role: el.getAttribute('role'), label: el.getAttribute('aria-label'), across: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+            root: probe(document.body, 'color', 'var(--accent)'),
+            cards: bs.map(b => { const c = getComputedStyle(b), a = r(b), name = b.querySelector('.hk-themes-name'), n = r(name), cs = getComputedStyle(name), cover = b.querySelector('.hk-themes-cover'),
+                lines = [...b.querySelectorAll('.hk-themes-lines > span')], pills = [...b.querySelectorAll('.hk-themes-pills > span')], tick = b.querySelector('.hk-themes-pills > .hk-icon'),
+                screen = r(b.querySelector('.hk-themes-screen')), row = r(b.querySelector('.hk-themes-pills')), t = r(tick);
+                return { value: b.dataset.value, name: name.textContent, role: b.getAttribute('role'), checked: b.getAttribute('aria-checked'), tab: b.tabIndex, ...a,
+                    pad: c.paddingTop + ' ' + c.paddingLeft, radius: c.borderTopLeftRadius, edge: c.borderTopWidth,
+                    border: c.borderTopColor === probe(b, 'color', 'var(--accent)') ? 'accent' : c.borderTopColor === probe(b, 'color', 'var(--text-muted)') ? 'muted'
+                        : c.borderTopColor === probe(b, 'color', 'rgb(var(--hk-theme-ink) / 0.12)') ? 'strong' : c.borderTopColor,
+                    ring: c.boxShadow === 'none' ? 'none' : c.boxShadow === probe(b, 'color', 'var(--accent)') + ' 0px 0px 0px 1px' ? 'accent 1' : c.boxShadow,
+                    ground: c.backgroundColor === probe(b, 'backgroundColor', 'var(--hk-theme-bg)') ? 'own' : c.backgroundColor, accent: probe(b, 'color', 'var(--hk-theme-accent)'),
+                    nameLook: [cs.fontSize, cs.fontWeight, cs.color === probe(b, 'color', 'var(--hk-theme-accent)') ? 'accent' : cs.color].join(),
+                    apart: [Math.round(screen.top - n.bottom), Math.round(row.top - screen.bottom), Math.round(n.top - a.top), Math.round(a.bottom - row.bottom)].join(),
+                    cover: [cover.offsetWidth, cover.offsetHeight, getComputedStyle(cover).borderRadius, getComputedStyle(cover).backgroundColor === probe(b, 'backgroundColor', 'var(--hk-theme-raised)')].join(),
+                    lines: lines.map(l => [l.offsetHeight, getComputedStyle(l).backgroundColor === probe(b, 'backgroundColor', l === lines[0] ? 'var(--hk-theme-text)' : 'var(--hk-theme-muted)')].join()).join(' ')
+                        + ' ' + Math.round(lines[1].offsetWidth / lines[0].offsetWidth * 100),
+                    pills: pills.map(s => [s.offsetWidth, s.offsetHeight, getComputedStyle(s).backgroundColor === probe(b, 'backgroundColor', s === pills[0] ? 'var(--hk-theme-accent)' : 'var(--hk-theme-raised)')].join()).join(' '),
+                    tick: [t.w, t.h, Math.round(a.right - t.right), getComputedStyle(tick).visibility, getComputedStyle(tick).color === probe(b, 'color', 'var(--hk-theme-accent)')].join() }; }) }; })())`).then(JSON.parse);
+    const t0 = await look(), C = t0.cards;
+    ok(t0.role === 'radiogroup' && t0.label === 'Theme' && C.length === 8 && C.every(c => c.role === 'radio')
+        && C.map(c => c.name).join() === 'Midnight Blue,Slate,Deep Purple,Forest,Nord,Dracula,Rose,Amber',
+        `themes: a card for each preset, in their order, radios in a group named Theme (${JSON.stringify(C.map(c => c.name))})`);
+    const floor = await p.js(`(() => { const el = document.querySelector('${th}'), n = w => { el.style.maxWidth = w + 'px'; return getComputedStyle(el).gridTemplateColumns.split(' ').length; };
+        const r = [n(527), n(528)]; el.style.maxWidth = '720px'; return r.join(); })()`);
+    ok(floor === '2,3' && t0.across === 4 && C.every(c => c.w >= 168 && c.h === 117 && c.pad === '12px 12px' && c.radius === '12px' && c.edge === '1px')
+        && Math.abs(C[1].x - C[0].x - C[0].w - 12) <= 0.5 && C[4].y - C[0].y - C[0].h === 12 && C[4].x === C[0].x,
+        `themes: cards 168 at least, 12 apart across and down, 117 high, padding 12, radius 12, an edge of 1 (across at 527 and 528: ${floor}; ${JSON.stringify(C.slice(0, 5).map(c => [c.x, c.y, c.w, c.h, c.pad, c.radius]))})`);
+    ok(C.every(c => c.ground === 'own' && c.nameLook === '13px,700,accent' && c.apart === '10,10,13,13' && c.cover === '26,36,4px,true'
+            && c.lines === '6,true 6,true 60' && c.pills === '34,14,true 34,14,true' && c.tick.startsWith('16,16,13,') && c.tick.endsWith(',true'))
+        && new Set(C.map(c => c.accent)).size === 8,
+        `themes: each in its own colours, its ground, its name 13 px 700 in its accent; a cover 26 × 36 radius 4 beside two lines 6 high, the second 60 % and muted; two pills 34 × 14, its accent and its raised surface; 10 between them (${JSON.stringify(C.map(c => [c.ground, c.nameLook, c.apart, c.cover, c.lines, c.pills, c.tick]))})`);
+    const on = C.findIndex(c => c.checked === 'true');
+    ok(on === 0 && C[0].border === 'accent' && C[0].ring === 'accent 1' && C[0].tick.includes('visible') && C[0].tab === 0
+        && C.slice(1).every(c => c.checked === 'false' && c.border === 'strong' && c.ring === 'none' && c.tick.includes('hidden') && c.tab === -1),
+        `themes: the one on 2 px of the app's accent, its border and a 1 px ring, its tick shown, alone in the tab order; the others its strong hairline (${JSON.stringify(C.map(c => [c.checked, c.border, c.ring, c.tab]))})`);
+    const at = await p.centre(`${th} > button[data-value="forest"]`);
+    await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const hover = (await look()).cards[3];
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(hover.border === 'muted' && hover.ground === 'own' && hover.ring === 'none', `themes: under the pointer its border muted grey, its ground its own (${hover.border}, ${hover.ground})`);
+    const before = C.map(c => [c.x, c.y, c.w, c.h].join()).join(' ');
+    await p.click(`${th} > button[data-value="forest"]`); await settled(); await eased();
+    const t1 = await look();
+    ok(t1.cards[3].checked === 'true' && t1.cards[3].border === 'accent' && t1.cards[0].checked === 'false' && t1.root === t1.cards[3].accent && t1.cards[3].ring === 'accent 1',
+        `themes: a click chooses, the app painting the page in it, the ring now the new accent (${t1.root}, ${t1.cards[3].accent}, ${t1.cards[3].border}, ${t1.cards[3].ring})`);
+    const moves = [];
+    await p.js(`document.querySelector('${th} > button[aria-checked="true"]').focus()`);
+    for (const k of ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowLeft', 'ArrowUp', 'ArrowRight']) {
+        await p.key(k); await settled();
+        moves.push(await p.js(`[document.querySelector('${th}').value, document.activeElement.dataset.value].join('/')`));
+    }
+    ok(moves.join() === 'nord/nord,midnight/midnight,nord/nord,midnight/midnight,amber/amber,rose/rose,purple/purple,forest/forest',
+        `themes: → ← a card, wrapping; ↓ ↑ a row, within its column, round to its other end; each choosing, the focus with it (${moves.join()})`);
+    const t2 = await look();
+    ok(t2.cards.map(c => [c.x, c.y, c.w, c.h].join()).join(' ') === before && t2.root === t2.cards[3].accent, 'themes: nothing moves as the choice moves; the page in each');
+    // A picker of its own (the fixture's writes its eight back on a change): five shipped presets and
+    // a light one, 4 across. None on, the first in the tab order. Its cards are their themes', the
+    // light one's ground, hairline and lines its own; the one on 2 px of the app's accent, never its
+    // own. A column of one is its own both ways, saying nothing; ↑ from a column's top to its foot.
+    const six = await p.js(`(() => { const el = document.createElement('hk-themes'); el.id = 'themes-six'; el.style.maxWidth = '720px'; document.getElementById('themes').append(el);
+        el.addEventListener('change', () => { el.dataset.said = String(Number(el.dataset.said ?? 0) + 1); });
+        el.presets = [...document.getElementById('themes-list').presets.slice(0, 5), { id: 'paper', name: 'Paper', background: '#f4f1ea', accent: '#3a6ea5' }];
+        const tabs = [...el.children].map(b => b.tabIndex).join();
+        el.value = 'purple'; return tabs; })()`);
+    const S = (await look('#themes-six')).cards, paper = S[5];
+    const own = await p.js(`(() => { const b = document.querySelector('#themes-six > [data-value="paper"]'), body = getComputedStyle(document.body), c = getComputedStyle(b),
+        probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const r = getComputedStyle(s)[k]; s.remove(); return r; };
+        return [c.backgroundColor !== body.backgroundColor, c.borderTopColor !== probe('color', 'var(--hairline-strong)'),
+            getComputedStyle(b.querySelector('.hk-themes-lines > span')).backgroundColor !== probe('backgroundColor', 'var(--text)')].join(); })()`);
+    ok(six === '0,-1,-1,-1,-1,-1' && paper.ground === 'own' && paper.border === 'strong' && paper.lines === '6,true 6,true 60' && own === 'true,true,true'
+        && S[2].checked === 'true' && S[2].border === 'accent' && S[2].accent !== S[0].accent && S[2].tick.includes('visible'),
+        `themes: none on, the first in the tab order; a light preset on its own ground, hairline and lines; the one on the app's accent, not its own (${six}; ${JSON.stringify([paper.ground, paper.border, paper.lines, own, S[2].border])})`);
+    await p.js(`document.querySelector('#themes-six > [data-value="purple"]').focus()`);
+    const short = [];
+    for (const k of ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) { await p.key(k); await settled(); short.push(await p.js(`document.getElementById('themes-six').value + '/' + document.activeElement.dataset.value`)); }
+    const saidSix = await p.js(`document.getElementById('themes-six').dataset.said`);
+    await p.js(`document.getElementById('themes-six').remove()`);
+    ok(short.join() === 'purple/purple,purple/purple,slate/slate,paper/paper,slate/slate' && saidSix === '3',
+        `themes: six cards, 4 across: ↓ ↑ in a column of one stay, saying nothing; ↑ from a column's top to its foot, ↓ back (${short.join()}; change said ${saidSix} times)`);
+    await p.js(`(() => { const el = document.querySelector('${th}'); el.style.maxWidth = ''; })()`);
+    await p.js(`document.getElementById('themes-list').dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: 'midnight' } }))`);
+    await settled();
+    const t3 = await look();
+    const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.firstElementChild; el.presets = el.presets.map(x => ({ ...x })); return first === el.firstElementChild; })()`);
+    ok(t3.cards.length === 8 && t3.cards[0].checked === 'true' && kept, `themes: the app writing its presets and choice back: Midnight Blue on, the eight; the same list keeps its cards (${kept})`);
+}
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

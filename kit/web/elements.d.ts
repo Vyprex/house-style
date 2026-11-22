@@ -21,6 +21,10 @@ export type HkToggleEvent = HkEvent<boolean>;
 /** One of several: its value the chosen button's data-value. Says change. */
 export interface HkSegmentedElement extends HTMLElement { value: string }
 export interface HkPlaceElement extends HTMLElement { value: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br' | ''; readonly name: string }
+/** One theme preset as theme.js keeps it. */
+export interface HkThemePreset { id: string; name: string; background: string; accent: string }
+/** The theme picker: a card for each preset, value the one on. Says change (the preset's id). */
+export interface HkThemesElement extends HTMLElement { value: string; presets: HkThemePreset[] }
 /** One step of a stepper's list: number in its row (by default value), heading the middle's first line (by default the step and the number). */
 export interface HkStep { value: string; number?: string; name?: string; heading?: string }
 /** ‹ and › with the place between. With items: says change (the step's value), open shows the list. Without: says step (-1 or 1). */
@@ -85,7 +89,7 @@ export interface HkScrollbarElement extends HTMLElement {}
 
 declare global {
     interface HTMLElementTagNameMap {
-        'hk-segmented': HkSegmentedElement; 'hk-place': HkPlaceElement; 'hk-stepper': HkStepperElement; 'hk-keys': HkKeysElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
+        'hk-segmented': HkSegmentedElement; 'hk-place': HkPlaceElement; 'hk-themes': HkThemesElement; 'hk-stepper': HkStepperElement; 'hk-keys': HkKeysElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-status': HkStatusElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
@@ -96,6 +100,7 @@ declare global {
 export interface HkAttributes {
     'hk-segmented': { value?: string; default?: string };
     'hk-place': { value?: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br'; default?: string; label?: string };
+    'hk-themes': { value?: string; label?: string };
     'hk-stepper': { value?: string; step?: string; placeholder?: string; empty?: string; heading?: string; line?: string; first?: boolean; last?: boolean };
     'hk-keys': { most?: number | string };
     'hk-chips': {};

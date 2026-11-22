@@ -37,6 +37,26 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — The gate ran 101 faults where 46 bore on the change.** Item 17's `--changed`
+  chose 101 faults: its own 34, 47 through a changed harness function, 20 in changed rules or
+  lines. The harness change was one entry added to `parts-css.mjs`'s `roots` map (`'theme-picker':
+  ['hk-themes']`), and the kit change was one entry in `options.js`'s `parts`. Each is one long
+  statement, so `touchedBy` and `harnessIn` counted every fault planted anywhere in it: about 25
+  configurator *… option dead* faults (a slider's, a dialog's, a shell's), the list's bar and
+  cover faults, the restyles faults. None of these can be reached by an added entry. The owner
+  found ~100 minutes too long for that ("only run the relevant ones"). The run was stopped 10
+  faults in (10 ran, 10 caught, 0 missed) and replaced by 46 named ones: the 34, the catalogue's
+  state checks (the part went from agreed to built), the configurator's *parts:* checks (its new
+  root and internal names) and the controls suite's wait: `themes:`, *waiting as agreed*, *one
+  waits no more*, *agreed with a round*, *says missing*, *a placing undeclared*, *what a panel
+  holds undeclared*, *the fixture's own buttons read as placed*, *the look owning parts*, *an entry
+  found nowhere*, *an entry's need wrong*, *the selection bar not the list's*, *a wait of the
+  controls suite runs out*. Proposed: in a data statement (an array
+  or object literal of entries), `touchedBy` and `harnessIn` take the changed entry for the
+  function, not the whole statement, so an added part brings along only the faults planted in it.
+  Until then a session reads the `--changed` list before starting it and names the faults that bear
+  on the change, saying which it left out and why.
+
 - **2026-11-22 — A part built beside its placeholder left two parts of one id.** Item 15 added
   *Upright tabs* (`tabs`, built) to `options.js` and left the agreed `{ id: 'tabs', name: 'Tabs' }`
   it replaced, 18 lines below. `partOf` finds the first, so every suite passed and its first gate

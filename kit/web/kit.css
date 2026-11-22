@@ -302,6 +302,34 @@ hk-place > button[data-value$="r"] > span { right: 8px; }
 hk-place > button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
 hk-place > button[aria-checked="true"] > span { background: var(--accent); }
 
+/* The theme picker (hk-themes, H5 item 17; Manhwara's Settings › Themes): cards 168 at least, 12
+   apart, each 117 high, padding 12, radius 12, 10 between its lines, drawn in its own theme's
+   colours (--hk-theme-*, set by controls.js from paletteOf): its ground, its strong hairline, its
+   name 13 px 700 in its accent; a small screen, a cover 26 × 36 radius 4 beside two lines 6 high,
+   the second 60 % and muted; two pills 34 × 14, its accent and its raised surface. The theme on:
+   2 px of the app's accent (its border and a 1 px ring), the tick 16 at the pills' end in the
+   card's accent. Under the pointer its border muted grey (the owner's, 2026-11-22): never the
+   hover's shade, which would change the colours it shows. */
+hk-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-3); min-width: 0; }
+hk-themes > button {
+    display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 117px; padding: var(--space-3); text-align: left;
+    border: 1px solid rgb(var(--hk-theme-ink) / 0.12); border-radius: var(--radius); background: var(--hk-theme-bg); color: var(--hk-theme-text);
+    transition: border-color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+hk-themes > button:not([aria-checked="true"]):hover { border-color: var(--text-muted); }
+hk-themes > button[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.hk-themes-name { overflow: hidden; color: var(--hk-theme-accent); font-size: var(--type-secondary); font-weight: var(--weight-title); line-height: 19px; white-space: nowrap; text-overflow: ellipsis; }
+.hk-themes-screen { display: flex; gap: var(--space-2); align-items: center; }
+.hk-themes-cover { flex: none; width: 26px; height: 36px; border-radius: 4px; background: var(--hk-theme-raised); }
+.hk-themes-lines { display: flex; flex: 1; flex-direction: column; gap: 6px; }
+.hk-themes-lines > span { height: 6px; border-radius: 3px; background: var(--hk-theme-text); opacity: 0.85; }
+.hk-themes-lines > span + span { width: 60%; background: var(--hk-theme-muted); }
+.hk-themes-pills { display: flex; gap: 6px; align-items: center; height: 16px; }
+.hk-themes-pills > span { width: 34px; height: 14px; border-radius: 7px; background: var(--hk-theme-raised); }
+.hk-themes-pills > span:first-child { background: var(--hk-theme-accent); }
+.hk-themes-pills > .hk-icon { width: 16px; height: 16px; margin-left: auto; color: var(--hk-theme-accent); stroke-width: 2.6; visibility: hidden; }
+hk-themes > button[aria-checked="true"] .hk-themes-pills > .hk-icon { visibility: visible; }
+
 /* A stepper (hk-stepper, H4; Manhwara's chapter card): ‹ and › the icon buttons, 40, greyed at the
    kit's 38 % with no step that way; 6 between them and the middle, a button the whole width, 52 high
    with two lines (the heading 14 px 600 over its line 12 px in the muted grey) or 40 with one, radius

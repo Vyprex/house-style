@@ -129,9 +129,9 @@ await opened('#themes');
 ok(await p.js(`document.querySelector('[data-menu="kc-theme"] svg.hk-icon')?.childElementCount > 0`), 'top bar: the theme\'s button shows the opens-here sign');
 await p.click('[data-menu="kc-theme"]'); await settled();
 await p.js(`document.querySelector('#kc-theme [data-value]:nth-of-type(3)').click()`);
-ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-theme[aria-checked="true"] b')?.textContent === 'Deep Purple'`),
+ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes > [aria-checked="true"] .hk-themes-name')?.textContent === 'Deep Purple'`),
     'top bar: a theme chosen there is the one chosen on the Themes stage');
-await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-theme').click()`);
+await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes > button').click()`);
 ok(await until(`document.getElementById('kc-theme').getAttribute('value') === 'midnight'`), 'top bar: a theme chosen on the stage is the top bar\'s');
 await opened('#motion');
 await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);

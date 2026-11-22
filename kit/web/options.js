@@ -658,7 +658,12 @@ export const parts = [
         use: ['<hk-keys> in a .hk-dialog.hk-wide with a title and × (its hint the editor\'s own while it listens), with el.actions = [{ value, name }] and el.value = { [action]: [key, …] }, the keys as keyOf(event) from controls.js writes them (ArrowRight, Space, Shift+Space, H); change with the whole map, which the app keeps and writes back. The foot\'s Reset all to default writes the defaults into el.value. most="1" for one key an action',
             'The app\'s shortcuts compare keyOf(event) with the map, and keyName(key) says a key as its cap does (Shift Space, →)'],
         fixture: { section: 'layers', cards: ['A dialog with a title and ×, wide'] } },
-    { id: 'theme-picker', name: 'The theme picker', group: 'parts', ...agreed(), line: 'What each part may vary' },
+    { id: 'theme-picker', name: 'The theme picker', group: 'parts', state: built, line: 'What each part may vary, the theme picker',
+        content: 'The presets the app keeps (theme.js\'s), any number, and the one on.',
+        fixed: ['Cards 168 at least, 12 apart, 117 high, padding 12, radius 12', 'Each drawn in its own theme\'s colours: its ground and hairline, its name in its accent, a small screen, two pills',
+            'The one on: 2 px of the app\'s accent and a tick; under the pointer its border muted grey, never a shade', 'No Custom card: an own theme is a preset like the others'],
+        use: ['<hk-themes value="<the chosen preset\'s id>" label="Theme"> (or aria-labelledby), with el.presets = state.presets from theme.js; it draws each card itself by paletteOf. A radio group: ← → a card, ↓ ↑ a row, each move choosing; change with the preset\'s id, which the app keeps (choose() and save()) and writes back as value. Writing the same presets back keeps the cards'],
+        fixture: { section: 'themes' } },
 
     // --- The bars and moving around --------------------------------------------------------
     // The top bar and the rail are parts, each with its options; the shell, a pattern, places one
@@ -793,6 +798,7 @@ export const internal = {
     'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js',
     'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
+    'hk-themes-name': 'controls.js', 'hk-themes-screen': 'controls.js', 'hk-themes-cover': 'controls.js', 'hk-themes-lines': 'controls.js', 'hk-themes-pills': 'controls.js',
     'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',
     'hk-color-square': 'controls.js', 'hk-color-hues': 'controls.js', 'hk-color-marker': 'controls.js',
     'hk-stepper-row': 'controls.js', 'hk-stepper-middle': 'controls.js', 'hk-stepper-words': 'controls.js', 'hk-stepper-heading': 'controls.js',

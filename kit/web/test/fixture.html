@@ -20,16 +20,6 @@
     .kp-bare { all: unset; cursor: pointer; }
     .kp-bare:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
 
-    .kp-themes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-    .kp-theme { display: block; border-radius: var(--radius); padding: var(--space-3); background: var(--t-bg); color: var(--t-text);
-        border: 1px solid rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 2px transparent; }
-    .kp-theme[aria-checked="true"] { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; }
-    .kp-theme b { display: block; color: var(--t-accent); font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
-    .kp-theme i { display: block; height: 6px; border-radius: 3px; background: var(--t-surface); margin-top: 6px; }
-    .kp-theme i:nth-of-type(2) { width: 70%; }
-    .kp-theme span { display: inline-block; margin-top: var(--space-2); padding: 2px 10px; border-radius: var(--radius-small);
-        background: var(--t-accent); color: var(--t-on-accent); font-size: var(--type-small); font-weight: var(--weight-strong); }
-
     .kp-swatches { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
     .kp-swatch { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: var(--radius); background: var(--surface-low); }
     .kp-swatch > span:first-child { width: 40px; height: 40px; border-radius: var(--radius-small); border: 1px solid var(--hairline-strong); flex: none; }
@@ -109,8 +99,8 @@
 
     <section class="kp-section" id="themes">
         <h2>Themes</h2>
-        <p>The eight shipped presets: a name, a background and an accent each. Every other colour is derived.</p>
-        <div class="kp-grid kp-themes" role="radiogroup" aria-label="Theme" id="themes-list"></div>
+        <p>The eight shipped presets: a name, a background and an accent each. Every other colour is derived. The theme picker (<code>hk-themes</code>) shows them, each card in its own theme.</p>
+        <hk-themes id="themes-list" label="Theme"></hk-themes>
     </section>
 
     <section class="kp-section" id="colours">
@@ -901,6 +891,7 @@
 
     const store = themeStore('house-kit');
     let themes = store.load();
+    document.getElementById('themes-list').addEventListener('change', e => { themes = choose(themes, e.detail.value); store.save(themes); render(); });
 
     const tokens = [
         ['--bg', 'background', null], ['--surface-low', 'surface low', null], ['--surface', 'surface', null],
@@ -913,19 +904,8 @@
     function render() {
         const p = paletteOf(chosenPreset(themes).background, chosenPreset(themes).accent);
         const list = document.getElementById('themes-list');
-        list.innerHTML = '';
-        for (const preset of themes.presets) {
-            const t = paletteOf(preset.background, preset.accent);
-            const b = document.createElement('button');
-            b.className = 'kp-bare kp-theme';
-            b.role = 'radio';
-            b.setAttribute('aria-checked', String(preset.id === themes.chosen));
-            for (const k of ['bg', 'text', 'accent', 'on-accent', 'surface']) b.style.setProperty('--t-' + k, t['--' + k]);
-            b.innerHTML = `<b></b><i></i><i></i><span>Read</span>`;
-            b.querySelector('b').textContent = preset.name;
-            b.onclick = () => { themes = choose(themes, preset.id); store.save(themes); render(); };
-            list.append(b);
-        }
+        list.presets = themes.presets;
+        list.value = themes.chosen;
         const bg = parseHex(p['--bg']);
         document.getElementById('swatches').innerHTML = tokens.map(([k, label, floor]) => {
             const against = k === '--on-accent' ? parseHex(p['--accent']) : bg;

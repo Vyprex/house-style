@@ -575,6 +575,16 @@ the first built so (H5); a part built before follows when it is next changed.
   this part. On the low surface the pills' bar stands one step up, on the middle surface, as it
   stands one above the page (the owner's, 2026-11-22); in a panel it keeps the low one, darker
   than its card. The app's own: its heading's words and icon, its rows.
+- **The theme picker**, built (H5, item 17; Manhwara's Settings › Themes): a card for each preset
+  the owner keeps, 168 at least, 12 apart, 117 high, padding 12, radius 12, 10 between its lines,
+  each drawn in **its own theme's colours**: its ground and strong hairline, its name 13 px 700
+  in its accent, a small screen (a cover 26 × 36 beside two lines 6 high, the second 60 % and
+  muted), two pills 34 × 14, its accent and its raised surface. The theme on: 2 px of the app's
+  accent (its border and a 1 px ring; the place picker's 1 px on the tint would change what the
+  card shows) and a tick 16 at the pills' end. Under the pointer its border muted grey, never the
+  hover's shade (the owner's, 2026-11-22). A radio group: ← → a card, ↓ ↑ a row, each move
+  choosing. No Custom card: the grid shows whatever presets the app keeps; editing them is
+  presets'. The app's own: its presets and the one on.
 - **Settings**, a pattern, built (H5, item 16; Manhwara's): the screen's title over its upright
   tabs, 14 apart, in a side 230 wide that stays as the page scrolls (24 under the top bar where
   the shell has one, else 24 from the window's top); 44 beside it one section, 820 at most: its heading on a line 40,
@@ -626,11 +636,10 @@ current one shaded as in a menu, and a long list opens as fast as a short one. A
 editor, in a wide dialog with a title and ×: each action's keys as caps at its row's end, up to
 two; a cap pressed listens for the new key (Esc cancels), which is taken, never acted on; a key
 another action had moves, and a note under the rows says from where.
-Agreed, built in its batch: presets; the tile and the ranked bar; the
-theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
-at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
+Agreed, built in its batch: presets; the tile and the ranked bar. So are the screen patterns:
+the editor (× and *Save*, *Delete* at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the page of
-figures. Settings is built (H5, item 16, above).
+figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
 
 ### Text on a screen
 
