@@ -18,8 +18,12 @@ twice in two ways:
    message, the empty state. A part has a look or a behaviour of its own, and its options
    (*What each part may vary*). A larger part places a smaller one and picks its options, never
    restyles it: a figure it needs of it (a height, a quieter look) is one of the smaller part's
-   options, or a new option of it. Reason: restyled inside another, the smaller part is a second
-   part under its name, unlike itself elsewhere and missing from its own page.
+   options, or a new option of it. Checked: a rule of the kit's CSS reaching a part under another
+   part's name sets only where it stands (its margins, place, width, display, a custom property
+   it reads) and nothing of its pieces, whether its subject names the part or only reaches it in
+   the page; the few still to become options are listed (`reviews/h5-2026-11-18/restyles.md`).
+   Reason: restyled inside another, the smaller part is a second part under its name, unlike
+   itself elsewhere and missing from its own page.
 3. *The behaviour* — moving between screens (*Moving around*) and the layers over a screen
    (menus, sheets, dialogs), each one part every screen goes through, never handled by a screen
    itself.

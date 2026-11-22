@@ -15,12 +15,13 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
 batch's): button, icon button, number field, search, badge, tick box, chip, *Clear filters*,
 link, setting row, empty line (two looks kept, a fold the owner's), slider; the bar's ⌄ stays
-listed. A failed clean pass stops every plant. **Uncommitted in the tree (11-22):** check 10's browser half, the owner's choice (`restyles.md`
-*The check*): `parts-css.mjs`, suite `restyles.test.mjs` (passes); the stacked row's control
-type now its own (`restyles.mjs`: only `#count-tab`'s ticking digits differ). `faults.mjs` 10
-added (after *own box and reset shown*), 3 rewritten; 984 planted. Its six suites pass
-(207 s). **Next:** the 13 faults, the gate (1 at once, 1.2 GB free); one commit; then
-`INTERFACE.md`'s line for step 3. **For the owner:** the search popup's list inset (`restyles.md`).
+listed. A failed clean pass stops every plant. **Check 10 committed** (71fb836): its browser
+half `restyles.test.mjs`, also on a layer's list with its foot; the stacked control's type its
+own. The gate: first 35 ran, 33 caught, 2 missed (one fault could fail no check, taken out; the
+foot's See all was on no page read, the stage added); then 34 ran, 34 caught, 0 missed.
+`INTERFACE.md` *The house kit* 2 says it is checked. Still listed: the bar's ⌄, the search
+popup's list. **Next:** step 4, a pattern's or larger part's page lists its parts. **For the
+owner:** the search popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
