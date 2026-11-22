@@ -7,11 +7,8 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8); build order
-steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) nothing left in
-house-style (13's parts b001f03, 21's followers ae53440; 14, 18 Manhwara's). Later, on the
-owner's look: the list split. **Items 13, 15–17 and 19 committed** (17's gate named, the owner's
-word: `LESSONS.md` *Open*'s newest; 19's gate, 10 named: 10 ran, 10 caught, 0 missed).
+**The patterns, agreed 11-21** (54fcdb8): steps 1–5 done (listed still: the bar's ⌄, the search
+popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 19 committed.**
 **In flight, the owner's walk-through** (11-22, *"one at a time and tell me where I can actually
 find it"*): one item a message, its link opened first (`checks/browser.mjs`; the stage is
 `.kc-stage iframe`) and set to the case, with what to click. **Decided:** (1) `--warn` the amber
@@ -19,11 +16,13 @@ unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never r
 Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
-owner's words in de4bdad, e2204b2. **At item 4:** *Rows in a layer* out of the kit's style
-(a menu stretched into a panel; 2d5e240); the owner will try a redraw, once seen for Manhwara
-and in general: `reviews/h5-2026-11-18/layer-list.html`, three cases each Now / (a) the page
-list rounded / (b) square. **Decided (4a):** *"go with a"*. In Now a `.hk-letter` vanishes on
-the panel; (a) mends it. **Left:** 5 item 19's hairline under the group's
+owner's words in de4bdad, e2204b2. (4) *Rows in a layer* as `layer-list.html`'s (a), *"go with
+a"*: **built in the working tree, not committed** (11 files; suites passed; 1104 planted; the
+gate detached, 44 faults 1 at once, into `faults-run.txt`). Departures to tell: rows 7 above and
+below, not 8 (8 made 67); the 132 column for a status alone. **To ask:** a hovered layer row's
+`--surface-high` hides a letter's circle and a button (`picture=letter&row-end=action`; the
+drawing's Bookmark too), recommended: those go to `--surface-variant` there; a row with no badge
+has its time at the end, not level: kept, or the badge's room kept. **Left:** 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
 15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
@@ -38,10 +37,10 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** build 4a:
-`layer-list.html`'s `.v-x`/`.v-a` rules into `kit.css`'s list in a layer (its comment; the
-panel on `--surface`; a group's action at its own size), `options.js`'s `layer`, its suites and
-faults, Manhwara's patterns; shown on `kit.html` (*Rows in a layer*); then item 4.
+H5's paragraph, the tag's whole run (1104 faults), the tag, the carry. **Next, exact:** read
+`faults-run.txt` (no count on its last line: cut short, run again); 0 missed: commit 4a with the
+numbers (the 11 changed files), delete the file, push; a miss: mend the check first. Then the
+owner: 4a on `kit.html#list?kind=layer`, the two questions, item 5.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
