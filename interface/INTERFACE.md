@@ -447,7 +447,8 @@ the first built so (H5); a part built before follows when it is next changed.
   a grid of candidates.
 - **A button:** small. **An icon button:** busy, its icon turning while it works.
 - **A setting row:** the label and value stacked over the control (the value in words at the
-  label line's end, the control 8 under them at the whole width; H4).
+  label line's end, the control 8 under them at the whole width; H4). The label and value are 13
+  px; the control keeps its own type, the body's (pills, chips, a slider, the place picker).
 - **Text cut short** shows whole in a tooltip.
 - **A menu item:** with a detail or a count at its end. **A dialog:** a title with × at its end,
   a hint under it in the faint grey; the × closes it as Cancel does and is never where focus

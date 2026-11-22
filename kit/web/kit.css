@@ -249,10 +249,11 @@ hk-icon { display: inline-flex; flex: none; }
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
    width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
    surface — one of them is chosen, nothing to act on. Never narrower than its words: where the line
-   has less room the row runs over it, its pills never over each other. */
+   has less room the row runs over it, its pills never over each other. In the body's type wherever
+   it stands. */
 .hk-segmented {
     display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; min-width: max-content;
-    border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline);
+    border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline); font-size: var(--type-body);
 }
 .hk-segmented.hk-own-widths { grid-auto-columns: auto; }
 .hk-segmented > button {
@@ -282,7 +283,7 @@ hk-icon { display: inline-flex; flex: none; }
    14 × 5 in the faint grey at its place, 7 from the top or bottom, 8 from the sides, the centred ones
    in the middle. Under the pointer the grey shade; the chosen one the accent's edge over its tint,
    its mark in the accent: the mark is what is being placed. */
-hk-place { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-width: 0; }
+hk-place { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-width: 0; font-size: var(--type-body); }
 hk-place > button {
     position: relative; height: 40px; padding: 0;
     border: 1px solid var(--hairline-strong); border-radius: var(--radius-small); background: transparent;
@@ -397,7 +398,7 @@ hk-keys { display: grid; gap: var(--space-3); }
 .hk-cycle .hk-icon { color: var(--text-muted); }
 
 /* 5. Chips: any number of a set. A chosen one is coloured, never wider. */
-.hk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hk-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--type-body); }
 .hk-chip {
     display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-3);
     border-radius: var(--radius-pill); border: 1px solid var(--hairline-strong); background: transparent; color: var(--text-muted);
@@ -472,8 +473,9 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
 
 /* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way.
    Set in by --hk-slider-inset (padding, 0). Bare (bare): the track alone, no value box and no reset
-   arrow, where something beside it says the value and clears it (a facet of one's own). */
-hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--hk-slider-inset, 0); }
+   arrow, where something beside it says the value and clears it (a facet of one's own). In the
+   body's type wherever it stands. */
+hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--hk-slider-inset, 0); font-size: var(--type-body); }
 hk-slider[bare] > :is(hk-reset, .hk-slider-room) { display: none; }
 hk-slider input[type="range"] { flex: 1; min-width: 80px; height: 24px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
 hk-slider input[type="range"]::-webkit-slider-runnable-track {
@@ -522,7 +524,7 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 /* Stacked (.hk-stacked, H4; Manhwara's reader panel): the name 13 px in the muted grey, at its line's
    end the value in words in the faint grey (.hk-setting-value, where there is one: 1.2 GB kept now)
    and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips,
-   the place picker).
+   the place picker), in the body's type, its own.
    The control is set left, so the arrow comes after it, on the line above, as nothing fits beside a
    control at the whole width. The arrow takes no more of its line than the name does, so the control
    stands 8 under the words. */
@@ -530,7 +532,7 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-stacked > .hk-setting-label { display: block; color: var(--text-muted); }
 .hk-stacked > .hk-setting-value { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hk-stacked > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
-.hk-stacked > :not(.hk-setting-label, .hk-setting-value, hk-reset) { flex: 1 0 100%; min-width: 0; font-size: var(--type-body); }
+.hk-stacked > :not(.hk-setting-label, .hk-setting-value, hk-reset) { flex: 1 0 100%; min-width: 0; }
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers

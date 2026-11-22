@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parts, groups, tiers, tierOf, valuesOf, internal } from '../options.js';
+import { rulesOf, rootOf, ownName, namesIn, tokensOf, selectorsOf, lookOf } from './parts-css.mjs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -103,21 +104,7 @@ ok(astray.length === 0, `lines: no part's INTERFACE.md line names another part (
 //    kit.css whose selector names a pattern's class (its classes, or one in its options' how) sets
 //    layout alone — where its parts stand, how big, how far apart. A colour, a font, a border or
 //    a radius there is a part's, reached by the part's option.
-const rules = [];   // [selector, [property, ...]] for every rule, inside @-blocks too
-{
-    let prelude = '', open = [];   // open: for each { still open, whether it is a rule's
-    for (const ch of css) {
-        if (ch === '{') {
-            const head = prelude.trim(); prelude = '';
-            const isRule = !head.startsWith('@');
-            open.push(isRule ? head : null);
-        } else if (ch === '}') {
-            const head = open.pop();
-            if (head) rules.push([head, prelude.split(';').map(d => d.split(':')[0].trim().toLowerCase()).filter(Boolean)]);
-            prelude = '';
-        } else prelude += ch;
-    }
-}
+const rules = rulesOf(css);   // [selector, [property, ...], [[property, value], ...]] for every rule
 ok(rules.length > 300 && rules.some(([s, p]) => s === '.hk-shell' && p.includes('display')), `patterns: kit.css read as ${rules.length} rules (more than 300, .hk-shell's among them)`);
 const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing|isolation)$/;
 const patterns = parts.filter(p => tierOf(p) === 'pattern');
@@ -152,39 +139,21 @@ ok(unGrouped.length === 0, `tiers: every part stands in a group${unGrouped.lengt
 //     nothing of its pieces. A custom property it reads is its option, handed down. The rules
 //     still to become options (reviews/h5-2026-11-18/restyles.md) are listed, and the list is
 //     exactly what is found: a new restyle fails, and so does one made an option and still listed.
-const roots = {   // the names that make a thing that part, in markup
-    'tick-boxes': ['.hk-check'], switch: ['.hk-switch'], pills: ['.hk-segmented'], cycle: ['.hk-cycle'], chips: ['hk-chips', '.hk-chip'],
-    menu: ['.hk-menu', 'hk-filter'], button: ['.hk-button'], 'icon-button': ['.hk-icon-button'], link: ['.hk-link', '.hk-see-all'],
-    slider: ['hk-slider'], answers: ['.hk-answers'], field: ['hk-field', 'hk-number', '.hk-input'], search: ['.hk-search'], colour: ['hk-color'],
-    progress: ['.hk-progress', 'hk-ring'], 'place-picker': ['hk-place'], stepper: ['hk-stepper'], panel: ['hk-popover'], dialog: ['.hk-dialog'],
-    scrollbar: ['hk-scrollbar'], list: ['.hk-list'], empty: ['.hk-empty'], setting: ['.hk-setting-row'], notice: ['.hk-notice'], badge: ['.hk-badge'],
-    backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
-};
+//     The names, the subjects and what places a part are parts-css.mjs's; a rule reaching a part
+//     its subject does not name (a bare a, a :not()) is the restyles suite's, in Chrome.
 const stillToGo = [
     'hk-selection-bar → button: hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d=])',
 ];
-const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));
-const bare = n => n.replace(/^\./, '');
-const ownName = (id, n) => (parts.find(p => p.id === id)?.classes ?? []).includes(bare(n))
-    || roots[id].some(r => bare(n) === bare(r) || bare(n) === bare(r) + 's' || bare(n).startsWith(bare(r) + '-'));
-const cut = (s, at) => { const out = []; let depth = 0, cur = ''; for (const ch of s) { if ('(['.includes(ch)) depth++; if (')]'.includes(ch)) depth--; if (!depth && at.test(ch)) { out.push(cur); cur = ''; } else cur += ch; } return [...out, cur].map(x => x.trim()).filter(Boolean); };
-// :is(a, b c) holding a combinator: one selector for each of its arguments
-const spread = s => { const m = /:is\(((?:[^()]|\([^()]*\))*)\)/.exec(s);
-    if (!m || !cut(m[1], /,/).some(a => /[\s>+~]/.test(a))) return [s];
-    return cut(m[1], /,/).flatMap(a => spread(s.slice(0, m.index) + a + s.slice(m.index + m[0].length))); };
-const namesIn = c => [...c.replace(/:(not|has)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '').matchAll(/(?<![\w-])(\.?hk-[\w-]+)/g)].map(m => m[1]);
-const placing = /^(--.*|margin(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|translate|order|flex(-grow|-shrink|-basis)?|grid-(area|row|column)(-start|-end)?|(align|justify|place)-self|(min-|max-)?width|z-index|display|opacity|visibility|transition|user-select)$/;
 const restyles = [];
-for (const [selector, props] of rules) for (const s of cut(selector, /,/).flatMap(spread)) {
-    const tokens = cut(s.replace(/\s*([>+~])\s*/g, ' $1 '), /\s/);   // compounds and the combinators between them
+for (const [selector, , decls] of rules) for (const s of selectorsOf(selector)) {
+    const tokens = tokensOf(s);
     let i = tokens.length - 1, part;
     for (; i >= 0; i--) if (!/^[>+~]$/.test(tokens[i]) && (part = namesIn(tokens[i]).map(n => rootOf.get(n)).find(Boolean))) break;
     if (!part) continue;
     const others = tokens.slice(0, i).flatMap(namesIn).filter(n => !ownName(part, n));
     if (!others.length || /^[+~]$/.test(tokens[i + 1] ?? '')) continue;   // a sibling after it is the larger part's own
     const piece = i < tokens.length - 1 || /::/.test(tokens[i]);
-    const look = piece ? props : props.filter(d => !placing.test(d));
-    if (look.length) restyles.push(`${others[0]} → ${part}: ${s}`);
+    if (lookOf(decls, piece).length) restyles.push(`${others[0]} → ${part}: ${s}`);
 }
 const newRestyles = restyles.filter(r => !stillToGo.includes(r)), gone = stillToGo.filter(r => !restyles.includes(r));
 ok(restyles.length > 0 || stillToGo.length === 0, `restyles: the rules read (${restyles.length} restyle a smaller part, ${stillToGo.length} listed still to go)`);

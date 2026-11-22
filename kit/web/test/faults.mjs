@@ -313,7 +313,7 @@ const faults = [
     { name: 'stacked value muted', file: css, text: '.hk-stacked > .hk-setting-value { color: var(--text-faint);', with: '.hk-stacked > .hk-setting-value { color: var(--text-muted);', suite: 'controls', check: 'stacked setting: the name 13 px' },
     { name: 'stacked arrow takes its line', file: css, text: '.hk-stacked > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }', with: '', suite: 'controls', check: 'stacked setting: the control 8 under' },
     { name: 'stacked control its own width', file: css, text: 'hk-reset) { flex: 1 0 100%; min-width: 0;', with: 'hk-reset) { min-width: 0;', suite: 'controls', check: 'stacked setting: the control 8 under' },
-    { name: 'stacked control 13 px', file: css, text: 'flex: 1 0 100%; min-width: 0; font-size: var(--type-body); }', with: 'flex: 1 0 100%; min-width: 0; }', suite: 'controls', check: 'stacked setting: the control 8 under' },
+    { name: "pills' type not their own", file: css, text: 'border: 1px solid var(--hairline); font-size: var(--type-body);', with: 'border: 1px solid var(--hairline);', suite: 'controls', check: 'stacked setting: the control 8 under' },
     { name: 'setting stacked option dead', file: 'kit/configurator/recipes/setting.js', text: "const stacked = o.stacked === 'on'", with: 'const stacked = false', suite: 'configurator', check: 'setting: stacked=on changes' },
     { name: 'setting stage unsaid', file: 'kit/configurator/recipes/setting.js', text: "said.textContent = `${name} said change: ${e.detail?.value}`;", with: '', suite: 'configurator', check: 'setting stage: the arrow puts' },
     // A slider's value as a word (H4, item 11).
@@ -340,7 +340,7 @@ const faults = [
     { name: 'slider mark option dead', file: 'kit/configurator/recipes/slider.js', text: "mark = o.mark === 'on' ? ' mark' : '';", with: "mark = '';", suite: 'configurator', check: 'slider: mark=on changes' },
     // The place picker (H4, item 13).
     { name: 'place two across', file: css, text: 'hk-place { display: grid; grid-template-columns: repeat(3, 1fr);', with: 'hk-place { display: grid; grid-template-columns: repeat(2, 1fr);', suite: 'controls', check: 'place picker: three across' },
-    { name: 'place 8 apart', file: css, text: 'repeat(3, 1fr); gap: 6px; min-width: 0; }', with: 'repeat(3, 1fr); gap: 8px; min-width: 0; }', suite: 'controls', check: 'place picker: three across' },
+    { name: 'place 8 apart', file: css, text: 'repeat(3, 1fr); gap: 6px; min-width: 0;', with: 'repeat(3, 1fr); gap: 8px; min-width: 0;', suite: 'controls', check: 'place picker: three across' },
     { name: 'place 36 high', file: css, text: 'position: relative; height: 40px; padding: 0;', with: 'position: relative; height: 36px; padding: 0;', suite: 'controls', check: 'place picker: three across' },
     { name: 'place mark 16 wide', file: css, text: 'width: 14px; height: 5px; border-radius: 3px; background: var(--text-faint);', with: 'width: 16px; height: 5px; border-radius: 3px; background: var(--text-faint);', suite: 'controls', check: 'place picker: the mark' },
     { name: 'place mark 6 from the top', file: css, text: 'hk-place > button[data-value^="t"] > span { top: 7px; }', with: 'hk-place > button[data-value^="t"] > span { top: 6px; }', suite: 'controls', check: 'place picker: the mark' },
@@ -941,9 +941,21 @@ const faults = [
     { name: 'own slider at the edge', file: css, text: '.hk-menu[facets] { --hk-slider-inset: 0 6px 12px 6px; }', with: '', suite: 'layers', check: 'own value: in a pick-one menu' },
     { name: 'own slider past the words', file: css, text: '.hk-menu[facets] { --hk-slider-inset: 0 6px 12px 6px; }', with: '.hk-menu[facets] { --hk-slider-inset: 0 6px 12px 30px; }', suite: 'layers', check: 'own value: in a pick-one menu' },
     { name: 'own slider short of a tick', file: css, text: '.hk-menu[facets="several"] { --hk-slider-inset: 0 6px 12px 30px; }', with: '', suite: 'layers', check: 'own value: picking several' },
-    { name: 'slider inset unread', file: css, text: 'min-width: 0; padding: var(--hk-slider-inset, 0); }', with: 'min-width: 0; }', suite: 'layers', check: 'own value: in a pick-one menu' },
+    { name: 'slider inset unread', file: css, text: 'min-width: 0; padding: var(--hk-slider-inset, 0);', with: 'min-width: 0;', suite: 'layers', check: 'own value: in a pick-one menu' },
     { name: 'own slider not bare', file: 'kit/web/test/fixture.html', text: '<hk-slider bare min="1"', with: '<hk-slider min="1"', suite: 'layers', check: 'own value: in a pick-one menu' },
     { name: 'own box and reset shown', file: css, text: 'hk-slider[bare] > :is(hk-reset, .hk-slider-room) { display: none; }', with: '', suite: 'layers', check: 'own value: in a pick-one menu' },
+    // Patterns step 3: a larger part never restyles a smaller one, named (the catalogue) or reached (restyles, in Chrome).
+    { name: 'a part restyled by name', file: css, text: '.hk-row-end-swap > .hk-icon-button { opacity: 0; }', with: '.hk-row-end-swap > .hk-icon-button { opacity: 0; color: var(--accent); }', suite: 'catalogue', check: 'restyles: a larger part never restyles a smaller one' },
+    { name: "the bar's ⌄ gone, still listed", file: css, text: 'hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }', with: '', suite: 'catalogue', check: 'restyles: what is listed still to go is still there' },
+    { name: 'a margin taken for a look', file: 'kit/web/test/parts-css.mjs', text: "const placingName = /^(--.*|margin(-[a-z-]+)?|position|", with: "const placingName = /^(--.*|position|", suite: 'catalogue', check: 'restyles: a larger part never restyles a smaller one' },
+    // No "a turn taken for placing": the one turn under another part's name (the bar's ⌄) is on a
+    // piece, which restyles with all it sets, so no plant in the placing names can fail a check.
+    { name: "the stacked control's type the row's", file: css, text: 'hk-reset) { flex: 1 0 100%; min-width: 0; }', with: 'hk-reset) { flex: 1 0 100%; min-width: 0; font-size: var(--type-body); }', suite: 'restyles', check: 'restyles: a rule reaching a part it does not name' },
+    { name: "the foot's link rule reaching See all", file: css, text: '.hk-list-foot > a:not(.hk-see-all) {', with: '.hk-list-foot > a {', suite: 'restyles', check: 'restyles: a rule reaching a part it does not name' },
+    { name: 'scroll-margin taken for a look', file: 'kit/web/test/parts-css.mjs', text: '|user-select|scroll-margin(-[a-z-]+)?)$/;', with: '|user-select)$/;', suite: 'restyles', check: 'restyles: a rule reaching a part it does not name' },
+    { name: 'a least height of 0 taken for a look', file: 'kit/web/test/parts-css.mjs', text: "/^min-(height|width)$/.test(p) && /^0(px)?$/.test(v)", with: 'false', suite: 'restyles', check: 'restyles: a rule reaching a part it does not name' },
+    { name: "the search popup's list made an option, still listed", file: css, text: '.hk-search-popup > .hk-in-layer { display: flex; flex-direction: column; padding: 0 6px 6px; }', with: '.hk-search-popup > .hk-in-layer { display: flex; }', suite: 'restyles', check: 'restyles: what is listed still to go is still there' },
+    { name: "the top bar's stage not read", file: inTests('restyles'), text: `await onStage('', 1400, 'topbar'); await take("the top bar's stage");`, with: '', suite: 'restyles', check: 'restyles: what is listed still to go is still there' },
     // The facet menu's insets and hover (the search review's pictures).
     { name: 'facets 8 in', file: css, text: '.hk-facet { gap: 8px; padding: 0 6px; }', with: '.hk-facet { gap: 8px; padding: 0 8px; }', suite: 'layers', check: 'facet menu insets: picking one' },
     { name: 'slider low', file: css, text: '.hk-menu[facets] { --hk-slider-inset: 0 6px 12px 6px; }', with: '.hk-menu[facets] { --hk-slider-inset: 0 6px 6px 6px; }', suite: 'layers', check: 'facet menu insets: picking one' },

@@ -15,7 +15,7 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 546–547 | selection bar → `hk-number` | 56 × 32, 13 px | exists: `hk-number.small` |
 | 760 | list tools → quiet button | 32 high | done: *Clear filters* is `.hk-button.quiet.small` (the quiet look keeps its padding 10 and icon 14 over the small size's) |
 | 1520 | top bar → icon button | lit ground and ink when current or open | exists in principle: the icon button's own state rule |
-| 898, 510, 477, 1000 | state line, answer line, stacked row, list head → button, search, control | font size; in the head, spacing, case, colour | none: the smaller part sets its own type, the rules go |
+| 898, 510, 477, 1000 | state line, answer line, stacked row, list head → button, search, control | font size; in the head, spacing, case, colour | none: the smaller part sets its own type, the rules go; the stacked row's done last (11-22): pills, chips, the slider and the place picker set the body's type themselves, found by the restyles suite (its subject `:not(…)` named no part) |
 | 1429–1430 | selection bar → button | no ground, ground under the pointer | new: `.hk-button.flat` |
 | 1428 | selection bar → menu button's ⌄ | turned up | borderline: the opener told its menu opens upward |
 | 904–905, 923–924 | warn state line, notice → button | a tint over its ground | new: a tint the button takes (`--hk-button-tint`) |
@@ -60,6 +60,20 @@ property it reads) and nothing of its pieces; a sibling after it is the larger p
 `:is()` lists holding a combinator are spread. Seen failing on 54 selectors (52 distinct), then
 those listed in `stillToGo`, which must equal what is found. The status picker and the selection
 bar are the list's own pieces (no entry of their own): their rules wait for the list split.
+
+It reads a part only where a rule's subject names it, so it never saw the group head's
+`:is(button, a)`, the foot's `> a` or the stacked row's `> :not(…)`. **The restyles suite**
+(`kit/web/test/restyles.test.mjs`, built 11-22, the owner's choice over a hand-kept list or
+leaving it) is the other half. In Chrome, on kit.html, the fixture (also with Seen cleared), the
+top bar's stage and a layer's list with its foot (the gate found the foot's See all on no page
+else), it asks every selector whose subject names no part's root what it reaches.
+A part reached under another part's name is held as above, and it has a `stillToGo` of its own.
+Both halves share `parts-css.mjs`. Its placing also counts where a part stops when scrolled to
+(`scroll-margin`, the row's `*`) and a least height or width of 0 (the top dialog's `> *`).
+Listed there: the search popup's `> .hk-in-layer` (the shell pattern) sets the list's padding and
+direction, which check 8 counts as a pattern's layout and this one as the list's own. **For the
+owner:** a list's inset of its own, as the slider's, or a pattern's padding on what it holds
+allowed.
 
 ## How a batch goes
 
