@@ -14,13 +14,13 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2 done** (37377d8). **Step 3 done** (`reviews/h5-2026-11-18/restyles.md`; check 10,
 71fb836, its gate 34 ran, 34 caught, 0 missed); still listed: the bar's ⌄, the search popup's
-list. A failed clean pass stops every plant. **Step 4 mapped and agreed** (`reviews/h5-2026-11-18/parts-lists.md`, its readings
-`kit/measure/parts-placed.mjs`; the owner: *"sure"*; turned down: the list in *Fixed*'s words,
-derived from the stage alone, checked in Node). **Next, exact:** in `kit/web/options.js` a part's
-`places` (part, picks in option ids, marks, where, `needs`) and `holds`, from the map's table and
-its header comment; `configurator/app.js` `sideHtml` a section *Its parts* after *Options*, each a
-link `#<part>?<picks>`; the check in the configurator suite as the plan's 3, seen to fail first;
-then the gate. **For the owner:** the search popup's list inset (`restyles.md`).
+list. A failed clean pass stops every plant. **Step 4** (`reviews/h5-2026-11-18/parts-lists.md`)
+**built, uncommitted on the newer device**: `places`/`holds` in `options.js`, *Its parts* in
+`app.js`, `web/test/placed.mjs` (configurator 1b, 12b), `pieces` in `ownName`, 8 plants; seen to
+fail first; configurator 224 ok, catalogue 114, restyles 6. **Next, exact:** `faults.mjs "parts:"
+--at-once 1` (8 faults, ~10 min); the gate (79, ~80 min); `INTERFACE.md` *The house kit* 4 saying
+it is checked; a *Built* note in `parts-lists.md`; the commit. **For the owner:** the search
+popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
