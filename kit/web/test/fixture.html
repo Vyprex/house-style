@@ -192,7 +192,7 @@
                     <button class="hk-button" aria-disabled="true" data-tip="Nothing is picked">Move</button></div>
                 <div class="kp-row" id="small-buttons"><button class="hk-button small">Mark read</button><button class="hk-button small"><svg class="hk-icon" data-icon="download"></svg>Download</button>
                     <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button></div>
-                <div class="kp-row" id="progress-buttons"><span style="width: 150px; display: flex"><button id="pb-new" class="hk-button small hk-progress-button hk-fill new" style="--value: 0.979" aria-label="Read chapter 142, 3 new"><span>141 / 144</span><span class="hk-badge">+3</span><svg class="hk-icon" data-icon="next"></svg></button></span>
+                <div class="kp-row" id="progress-buttons"><span style="width: 150px; display: flex"><button id="pb-new" class="hk-button small hk-progress-button hk-fill new" style="--value: 0.979" aria-label="Read chapter 142, 3 new"><span>141 / 144</span><span class="hk-badge small">+3</span><svg class="hk-icon" data-icon="next"></svg></button></span>
                     <span style="width: 150px; display: flex"><button id="pb-half" class="hk-button small hk-progress-button hk-fill" style="--value: 0.4" aria-label="Read chapter 25"><span>24 / 60</span><svg class="hk-icon" data-icon="next"></svg></button></span>
                     <button class="hk-icon-button small" aria-label="More actions"><svg class="hk-icon" data-icon="more"></svg></button></div>
                 <p class="hk-secondary" id="inline-action">Two chapters wait for the Asura login. <button class="hk-button inline">Log in</button></p>
@@ -678,7 +678,7 @@
         cards: s => `<div class="hk-card" data-pick="${s.id}" data-status="${s.status}"><span class="hk-card-art" style="--hk-art: url('${coverOf(s.title)}')"></span>${tickBox('Pick ' + s.title)}
             <span class="hk-row-main"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${s.title}</span><span class="hk-secondary">Read to chapter ${s.read} · Updated ${ago(s.hoursAgo)}</span></span></span>
             <span class="kp-card-end">${statusOf(s)}</span></div>`,
-        covers: s => `<div class="hk-cover-card" data-pick="${s.id}" data-status="${s.status}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(s.title)}" alt=""></span>${tickBox('Pick ' + s.title)}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? sign : ''}</div>
+        covers: s => `<div class="hk-cover-card" data-pick="${s.id}" data-status="${s.status}"><div class="hk-cover"><span class="hk-cover-picture"><img src="${coverOf(s.title)}" alt=""></span>${tickBox('Pick ' + s.title)}${s.fresh ? `<span class="hk-badge hk-on-picture hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? sign : ''}</div>
             <span class="hk-cover-title">${s.title}</span>${statusOf(s)}</div>`,
     };
     const libView = document.getElementById('lib-view');

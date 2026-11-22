@@ -543,10 +543,12 @@ the first built so (H5); a part built before follows when it is next changed.
   look. The app's own: which moves are a new screen and which a variant of the one shown.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
-picture, the accent itself; in a button, smaller, the button keeping its height; grey once seen,
-which the app says); amber on its tint for a change the owner did not make that asks a look, and
-in a row's grey line as small as in a button (Manhwara's chapter updated on the site, H3); on an
-icon's corner, the accent itself, 18 high (the bell's count, H5, *On the desktop*). Built
+picture, the accent itself; in a button or a chip, its small size, the button keeping its height;
+grey once seen, which the app says); amber on its tint for a change the owner did not make that
+asks a look, and in a row's grey line small as in a button (Manhwara's chapter updated on the
+site, H3); on an icon's corner, the accent itself, 18 high (the bell's count, H5, *On the
+desktop*; *More*'s count of filters set). Each is the badge's own option, picked where it stands,
+the place never restyling it. Built
 at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
 on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
 running job; answered, it says so in place, kept where it is so the page never moves. And the

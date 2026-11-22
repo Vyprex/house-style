@@ -50,7 +50,7 @@ const chipOf = s => `<hk-status class="hk-corner hk-start" menu="list-status" va
  * Going on where the owner left off (Manhwara's continue button): how far read on its line, the accent
  * where chapters are new, their count in a badge — not on a cover, whose corner has it already.
  */
-const continueOf = (s, rank = '', badge = true) => `<button class="hk-button small hk-progress-button hk-fill${s.fresh ? ' new' : ''}"${rank} style="--value: ${(s.read / s.total).toFixed(3)}" aria-label="${s.fresh ? `${s.fresh} new: read` : 'Read'} chapter ${s.read + 1} of ${esc(s.title)}"><span>${s.read} / ${s.total}</span>${s.fresh && badge ? `<span class="hk-badge">+${s.fresh}</span>` : ''}<svg class="hk-icon" data-icon="next"></svg></button>`;
+const continueOf = (s, rank = '', badge = true) => `<button class="hk-button small hk-progress-button hk-fill${s.fresh ? ' new' : ''}"${rank} style="--value: ${(s.read / s.total).toFixed(3)}" aria-label="${s.fresh ? `${s.fresh} new: read` : 'Read'} chapter ${s.read + 1} of ${esc(s.title)}"><span>${s.read} / ${s.total}</span>${s.fresh && badge ? `<span class="hk-badge small">+${s.fresh}</span>` : ''}<svg class="hk-icon" data-icon="next"></svg></button>`;
 /** The owner's rating of a series, 1–10 by ½; one in four not rated yet. */
 const ratingOf = s => { const n = Number(s.id.slice(1)); return n % 4 === 2 ? null : 5 + ((n * 7) % 11) / 2; };
 const ratingBox = s => { const r = ratingOf(s); return `<hk-number class="small" min="1" max="10" step="0.5"${r == null ? '' : ` value="${r}"`} placeholder="Rate" label="Rating of ${esc(s.title)}"></hk-number>`; };
@@ -162,7 +162,7 @@ function itemOf(s, o, kind, print) {
     if (kind === 'covers') {
         const corner = pickers(o) && o['status-place'] === 'corner';
         const status = corner ? '' : statusOf(o, s), chip = corner ? chipOf(s) : '';
-        return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${chip}${s.fresh ? `<span class="hk-badge hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
+        return `<div class="hk-cover-card" ${key}><div class="hk-cover">${opener(o, s, 'hk-cover-picture', `<img src="${cover}" alt="">`)}${tick}${chip}${s.fresh ? `<span class="hk-badge hk-on-picture hk-corner" aria-label="${s.fresh} new">+${s.fresh}</span>` : ''}${s.waiting ? waitSign : ''}</div>
         ${opener(o, s, 'hk-cover-title', esc(s.title))}${o.continue === 'on' ? continueOf(s, '', false) : ''}${o.rating === 'on' ? `<span class="app-cover-line">${corner ? '<span></span>' : status}${ratingBox(s)}</span>` : status}</div>`;
     }
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;

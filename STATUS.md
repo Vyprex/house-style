@@ -15,9 +15,11 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`): the button's,
 icon button's, number field's and search's batches committed (17dc25f, e8171ce, 6e81761, the
 search's: gate 34 ran, 34 caught, 0 missed); the head row's search folded into `.small` (32,
-head 48; the owner, 11-22, on seeing both; gate 18 ran, 18 caught, 0 missed). A failed clean pass stops every plant; a
-fault whose moved text a batch rewrites is one line (`--planted`). **Next:** badge, tick box, chip and filter, link and setting row,
-empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
+head 48; the owner, 11-22, on seeing both; gate 18 ran, 18 caught, 0 missed); the badge's
+`.small` and `.hk-on-picture`, More's count the badge on an icon (gate 25 ran, 25 caught, 0
+missed). A failed clean pass stops every plant; a fault whose moved text a batch rewrites is one
+line (`--planted`). **Next:** tick box, chip and filter, link and setting row, empty, slider,
+each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
 `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
 while its menu is out, as the top bar's icons.
 

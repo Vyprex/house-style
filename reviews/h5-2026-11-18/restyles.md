@@ -26,9 +26,9 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 393–395 | chip → tick box | edge and ground follow the chip | borderline: the box's own checked look |
 | 735–740 | filter → chip | when set, the chosen chip's colours; icon 14 | mostly exists: the chip's chosen look |
 | 752–753 | filter in a panel → chip | padding 0, icon 16 | new: `.hk-chip.hk-icon-only` |
-| 754–755, 1288 | filter in a panel, cover → badge | accent ground; on a cover a shadow | new: `.hk-badge.solid` |
-| 1302–1305 | the badge on an icon | solid, 18 high | the badge's `.solid.small` and its place |
-| 1291 | button, chip → badge | 18 high, 11 px | new: `.hk-badge.small` |
+| 754–755, 1288 | filter in a panel, cover → badge | accent ground; on a cover a shadow | done: More's is the badge on an icon (`.hk-on-icon`, its chip's icon alone), its place kept; a cover's `.hk-badge.hk-on-picture` |
+| 1302–1305 | the badge on an icon | solid, 18 high | the badge's own already (`.hk-on-icon`); left as it is |
+| 1291 | button, chip → badge | 18 high, 11 px | done: `.hk-badge.small` |
 | 1232–1233 | cover → tick box | dark ground, white edge | new: `.hk-check.hk-on-picture` |
 | 1148–1153 | list while picking → tick box | faint at rest | borderline: picking's behaviour, said on the box's page |
 | 1244–1255 | cover → status picker | its whole look: 22 high, 12 px 700, solid, no dot, + when empty | new: `hk-status.hk-on-picture`, picked by *On the corner* |

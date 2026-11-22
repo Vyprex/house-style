@@ -44,7 +44,7 @@ function fill(o, c, print) {
 /** Buttons that also say how far, each as wide as its cell: three new chapters, one half read, one not begun. */
 const progress = c => `
 <div class="app-buttons app-progress">
-    <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill new" style="--value: 0.979" aria-label="Read chapter 142, 3 new"><span>141 / 144</span><span class="hk-badge">+3</span><svg class="hk-icon" data-icon="next"></svg></button></span>
+    <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill new" style="--value: 0.979" aria-label="Read chapter 142, 3 new"><span>141 / 144</span><span class="hk-badge small">+3</span><svg class="hk-icon" data-icon="next"></svg></button></span>
     <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill" style="--value: 0.4" aria-label="Read chapter 25"><span>24 / 60</span><svg class="hk-icon" data-icon="next"></svg></button></span>
     <span class="app-cell"><button class="hk-button${c} hk-progress-button hk-fill" style="--value: 0" aria-label="Start reading"><span>Start</span><svg class="hk-icon" data-icon="next"></svg></button></span>
 </div>`;

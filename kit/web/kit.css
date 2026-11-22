@@ -770,13 +770,13 @@ hk-filter[set] > .hk-chip > .hk-icon { visibility: hidden; }
 .hk-filter-clear[hidden] { display: none; }
 .hk-filter-clear > .hk-icon { width: 13px; height: 13px; }
 /* More (an hk-filter opening a panel): the filter icon alone in a chip as high as it is wide, a
-   badge on its corner counting the filters set in the panel, so the badge coming moves nothing. Its
-   panel holds those filters' chips, two to a line, at the others' width. */
+   badge on its corner counting the filters set in the panel (the badge on an icon, the chip's icon
+   alone), so the badge coming moves nothing. Its panel holds those filters' chips, two to a line, at
+   the others' width. */
 hk-filter[panel] { width: 32px; }
 hk-filter[panel] > .hk-chip { justify-content: center; padding: 0; }
 hk-filter[panel] > .hk-chip > .hk-icon { width: 16px; height: 16px; }
-hk-filter[panel] .hk-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; padding: 0 5px;
-    background: var(--accent); color: var(--on-accent); pointer-events: none; }
+hk-filter[panel] .hk-badge { top: -6px; right: -6px; }
 .hk-filter-panel:popover-open { display: grid; grid-template-columns: repeat(2, var(--hk-filter-width, auto)); gap: var(--space-2); }
 /* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start. */
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: flex-start; }
@@ -1289,8 +1289,9 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-card.hk-waiting { border-radius: var(--radius-large); }
 [aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card) { opacity: 0.5; }
 
-/* A badge: a count or a word on a thing, in the accent's tint; on a picture, the accent itself;
-   in a button, smaller, so the button keeps its height; grey once seen (.seen, the app's to set). */
+/* A badge: a count or a word on a thing, in the accent's tint; on a picture (.hk-on-picture), the
+   accent itself; in a button, a chip or a grey line smaller (.small), so it keeps its height; grey
+   once seen (.seen, the app's to set). */
 .hk-badge {
     display: inline-block; flex: none; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--radius-pill);
     background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title); line-height: 22px;
@@ -1299,10 +1300,10 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* The amber badge (.warn), a change the owner did not make that asks a look (Manhwara's chapter
    updated on the site; H3): the amber on its tint, as the accent is on its own. Not on a picture. */
 .hk-badge.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
-.hk-cover .hk-badge { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
+.hk-badge.hk-on-picture { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
 .hk-badge[hidden] { display: none; }
-/* In a button, a chip or a grey line (a row's .hk-secondary) smaller, so it keeps its height. */
-:is(.hk-button, .hk-chip, .hk-secondary) .hk-badge { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
+/* Small (.small), for a button, a chip or a grey line (a row's .hk-secondary), so it keeps its height. */
+.hk-badge.small { min-width: 0; height: 18px; padding: 0 6px; font-size: var(--type-caption); line-height: 18px; }
 /* On the words' baseline, its margin box 16 high, under the line's own, so it never makes it higher. */
 .hk-secondary .hk-badge { margin-block: -1px; }
 .hk-badge.seen { background: var(--hairline); color: var(--text-faint); }

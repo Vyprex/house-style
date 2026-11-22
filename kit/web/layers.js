@@ -822,7 +822,7 @@ class HkFilter extends HTMLElement {
     draw(panel) {
         if (this.chip.dataset.drawn === (panel ? 'panel' : 'menu')) return;
         this.chip.dataset.drawn = panel ? 'panel' : 'menu';
-        this.chip.innerHTML = panel ? `${iconSvg('filter')}<span class="hk-badge" hidden></span>`
+        this.chip.innerHTML = panel ? `${iconSvg('filter')}<span class="hk-badge hk-on-icon" hidden></span>`
             : `<span class="hk-filter-text"></span>${iconSvg('opens-here')}`;
         if (!panel) this.chip.removeAttribute('aria-label');
         this.toggleAttribute('panel', panel);
