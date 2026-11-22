@@ -12,16 +12,15 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
-batch's): button, icon button, number field, search, badge, tick box, chip, *Clear filters*,
-link, setting row, empty line (two looks kept, a fold the owner's), slider; the bar's ⌄ stays
-listed. A failed clean pass stops every plant. **Check 10 committed** (71fb836): its browser
-half `restyles.test.mjs`, also on a layer's list with its foot; the stacked control's type its
-own; its gate 34 ran, 34 caught, 0 missed. `INTERFACE.md` *The house kit* 2 says it is checked. Still listed: the bar's ⌄, the search
-popup's list. **Step 4 mapped** (`reviews/h5-2026-11-18/parts-lists.md`, read in Chrome, nothing
-in `kit/` edited): `places` in `options.js`, a section *Its parts* linking each at its picks, and a
-check reading what stands inside a part's own elements. **Next:** the owner's word on that plan,
-then build it. **For the owner:** the search popup's list inset (`restyles.md`).
+**Step 2 done** (37377d8). **Step 3 done** (`reviews/h5-2026-11-18/restyles.md`; check 10,
+71fb836, its gate 34 ran, 34 caught, 0 missed); still listed: the bar's ⌄, the search popup's
+list. A failed clean pass stops every plant. **Step 4 mapped and agreed** (`reviews/h5-2026-11-18/parts-lists.md`, its readings
+`kit/measure/parts-placed.mjs`; the owner: *"sure"*; turned down: the list in *Fixed*'s words,
+derived from the stage alone, checked in Node). **Next, exact:** in `kit/web/options.js` a part's
+`places` (part, picks in option ids, marks, where, `needs`) and `holds`, from the map's table and
+its header comment; `configurator/app.js` `sideHtml` a section *Its parts* after *Options*, each a
+link `#<part>?<picks>`; the check in the configurator suite as the plan's 3, seen to fail first;
+then the gate. **For the owner:** the search popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style

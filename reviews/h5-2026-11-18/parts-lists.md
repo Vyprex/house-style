@@ -5,7 +5,8 @@ picks of each"; the build order's step 4 widens it to a larger part's page (*The
 larger part places a smaller one and picks its options). Mapped read-only at e200664, nothing in
 `kit/` edited: in headless Chrome, `kit.html`, the fixture and every recipe part's stage (its
 defaults, then each option value alone, 1400 wide) were read for which kit part (`roots` in
-`kit/web/test/parts-css.mjs`) stands inside which, and which stands on which part's stage.
+`kit/web/test/parts-css.mjs`) stands inside which, and which stands on which part's stage:
+`node kit/measure/parts-placed.mjs inside|stage <out.json>`.
 
 ## What was found
 
@@ -14,7 +15,7 @@ Two readings, neither alone the list:
 - **Inside** (the nearest larger part's element holding the smaller): 50 pairs. Precise, but it
   misses what a part writes beside its root: the list's head row, tools, filters and selection
   bar stand outside `.hk-list`, so the list showed only its empty line; and the shell has no root.
-- **On the stage**: 76 pairs. Whole, but with the stage's scenery: the badge's stage puts badges
+- **On the stage**: 62 pairs. Whole, but with the stage's scenery: the badge's stage puts badges
   on a button, an icon button and a list; the field's stage stands a field in a list and a
   setting row; the slider's in a stacked setting row.
 
@@ -48,7 +49,7 @@ menu button, slider, number field, colour, place picker, chips, cycle — the ap
 The facet menu's chips, search and bare slider are the list's (its filters), though they stand in
 a menu.
 
-## Recommended plan
+## The plan (the owner, 2026-11-22: *"sure"*)
 
 1. **In `options.js`**, a part's `places`: each entry the part placed, the options it picks
    (`{ small: 'on' }`, in the option ids the address already uses) and its marks where they are
