@@ -376,6 +376,17 @@ const x = await rect('hk-filter[menu="f-type"] .hk-filter-clear'), ch = await re
 const sign = await rect(`${chip('f-genres')} > .hk-icon`), other = await rect(chip('f-genres'));
 ok(await p.js(`!document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`) && Math.abs((ch.r - (x.l + x.r) / 2) - (other.r - (sign.l + sign.r) / 2)) < 0.5
     && Math.abs((x.t + x.b) / 2 - (ch.t + ch.b) / 2) < 0.5, 'filter chip: its × centred where an unset chip\'s ⌄ is, on its middle');
+const signs = await p.js(`[${q(chip('f-type'))}, ${q(chip('f-genres'))}].map(c => getComputedStyle(document.querySelector(c + ' > .hk-icon')).visibility)`);
+ok(signs.join() === 'hidden,visible', `filter chip: set, its ⌄ leaves its room to the ×; unset, the ⌄ shown (${signs})`);
+{   // a value longer than the chip's room: cut with …, the ⌄ kept whole after it
+    const words = `document.querySelector(${q(chip('f-genres') + ' > .hk-chip-text')})`;
+    const was = await p.js(`${words}.textContent`);
+    await p.js(`${words}.textContent = 'A value far too long for the chip it stands in'`);
+    const cut = await p.js(`(() => { const t = ${words}, s = getComputedStyle(t), i = t.nextElementSibling.getBoundingClientRect();
+        return { ellipsis: s.textOverflow === 'ellipsis' && s.overflow === 'hidden' && s.whiteSpace === 'nowrap', inside: t.getBoundingClientRect().right <= i.left, sign: Math.round(i.width) }; })()`);
+    await p.js(`${words}.textContent = ${q(was)}`);
+    ok(cut.ellipsis && cut.inside && cut.sign === 14, `filter chip: a long value cut with …, the ⌄ 14 whole after it (${JSON.stringify(cut)})`);
+}
 await p.click(chip('f-type')); await settled();
 // Picked, in the accent, its words where the facet's padding ends: no room kept for a ✓.
 const pickedOne = await p.js(`(() => { const b = document.querySelector('#f-type [data-value="manhua"]'), t = document.createRange(), s = document.createElement('span'); s.style.color = 'var(--accent)'; document.body.append(s);

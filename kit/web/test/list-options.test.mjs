@@ -405,7 +405,7 @@ const chipLine = JSON.parse(await p.js(`JSON.stringify((() => { const r = e => e
     const unset = tools.querySelector('hk-filter:not([set])'), set = tools.querySelector('hk-filter[set]'), lone = tools.querySelector('hk-chips.hk-filter-width > button');
     const sign = unset.querySelector('.hk-chip > .hk-icon'), x = set.querySelector('.hk-filter-clear'), sortSign = tools.querySelector('.hk-sort-group > .hk-sort-menu:not(.hk-sort-room) > .hk-icon:last-child');
     const textLeft = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().left; };
-    return { signs: [r(sign).width, r(sortSign).width], words: [textLeft(unset.querySelector('.hk-filter-text')) - r(unset).left, textLeft(lone) - r(lone).left],
+    return { signs: [r(sign).width, r(sortSign).width], words: [textLeft(unset.querySelector('.hk-chip-text')) - r(unset).left, textLeft(lone) - r(lone).left],
         cross: (r(set).right - (r(x).left + r(x).right) / 2) - (r(unset).right - (r(sign).left + r(sign).right) / 2) }; })())`));
 ok(chipLine.signs.every(w => Math.abs(w - 14) < 0.5), `chips: the ⌄ 14 on a filter chip and on the sort (${chipLine.signs})`);
 ok(Math.abs(chipLine.words[0] - 13) < 0.5 && Math.abs(chipLine.words[1] - chipLine.words[0]) < 0.5, `chips: the lone chip's words at the chips' inset, 12 inside the border (${chipLine.words})`);

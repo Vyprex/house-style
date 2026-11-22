@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — `restyles.mjs` shows no filter set, and a value can differ with no figure
+  moved.** Its pages open every filter unset, so the filter's chosen look and its hidden ⌄ would
+  have passed whatever the batch did to them. The chip batch measured them with a scratch script
+  (the fixture's two filters and the list stage's three set, transitions stopped), before and
+  after: one difference, the lone chip's `justify-content` flex-start → normal, which a flex box
+  lays out the same (the list-options suite's words check holds it). Proposed: `restyles.mjs`
+  opens one stage with filters set, so the next batch over a state needs no scratch script.
+
 - **2026-11-22 — A restyle moved into an option keeps its weight and its place among the part's
   own states.** The cover's tick box rules (`.hk-cover > .hk-check`, 0,2,0 and 0,3,0) stood after
   the box's own hover and ticked rules of the same weight; moved first to just after the box's base

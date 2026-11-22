@@ -25,8 +25,9 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 730 | facet menu → slider | reset arrow and value hidden | new: `hk-slider[bare]` |
 | 393–395 | chip → tick box | edge and ground follow the chip | done: `.hk-check.hk-in-control`, the box showing the state (`aria-pressed`, the pointer) of what holds it |
 | 1037 | group head → tick box | heading size, raised onto the heading's letters | done: `.hk-check.hk-on-heading` |
-| 735–740 | filter → chip | when set, the chosen chip's colours; icon 14 | mostly exists: the chip's chosen look |
-| 752–753 | filter in a panel → chip | padding 0, icon 16 | new: `.hk-chip.hk-icon-only` |
+| 735–740 | filter → chip | when set, the chosen chip's colours; icon 14 | done: the chip that opens a menu (`.hk-chip[data-menu]`, its words `.hk-chip-text` cut with …, the ⌄ 14) and `.hk-chosen` (the chosen look with no toggle, its ⌄'s room left to the ×); the filter's rule keeps only its place |
+| 752–753 | filter in a panel → chip | padding 0, icon 16 | done: `.hk-chip.hk-icon-only` |
+| 793 | list tools, More's panel → lone chip | its words at its start | done: the chip's own place already (`justify-content` normal), the rule keeps only the width |
 | 754–755, 1288 | filter in a panel, cover → badge | accent ground; on a cover a shadow | done: More's is the badge on an icon (`.hk-on-icon`, its chip's icon alone), its place kept; a cover's `.hk-badge.hk-on-picture` |
 | 1302–1305 | the badge on an icon | solid, 18 high | the badge's own already (`.hk-on-icon`); left as it is |
 | 1291 | button, chip → badge | 18 high, 11 px | done: `.hk-badge.small` |

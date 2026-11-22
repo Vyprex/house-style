@@ -12,17 +12,13 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`): the button's,
-icon button's, number field's and search's batches committed (17dc25f, e8171ce, 6e81761, the
-search's: gate 34 ran, 34 caught, 0 missed); the head row's search folded into `.small` (32,
-head 48; the owner, 11-22, on seeing both; gate 18 ran, 18 caught, 0 missed); the badge's
-`.small` and `.hk-on-picture`, More's count the badge on an icon (gate 25 ran, 25 caught, 0
-missed); the tick box's `.hk-in-control` (a chip's), `.hk-on-heading` (a group's pick-all),
-`.hk-on-picture` (a cover's) (gate 36 ran, 36 caught, 0 missed). A failed clean pass stops
-every plant; a fault whose moved text a batch rewrites is one line. **Next:** chip and filter
-(`stillToGo`'s `hk-filter → chips`, the list tools' and panel's chips), link and setting row,
-empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
-`INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
+**Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
+batch's): button, icon button, number field, search (the head row's folded into `.small`, the
+owner 11-22), badge, tick box, and the chip (last: gate 20 ran, 20 caught, 0 missed; `LESSONS.md`
+*Open*: `restyles.mjs` shows no filter set). A failed clean pass stops every plant; a fault
+whose moved text a batch rewrites is one line. **Next:** the list tools' quiet button
+(`.quiet.small`), link and setting row, empty, slider, each to 0 differ; the bar's ⌄ stays
+listed; last the check's fault and `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
 while its menu is out, as the top bar's icons.
 
 **The older device, at its next session, before anything else:** pull everything (house-style

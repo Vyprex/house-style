@@ -784,7 +784,7 @@ document.addEventListener('click', e => {
 
 /**
  * <hk-filter menu="f-type" label="Type"></hk-filter>: a filter's chip, opening its menu of facets
- * (hk-menu facets). It names its filter; set, it is the chip chosen, naming the facet picked (one)
+ * (hk-menu facets). It names its filter; set, it is the chip chosen (.hk-chosen), naming the facet picked (one)
  * or the filter and how many ("Genres · 2", several), the whole in its tooltip ("Type: Manhwa"),
  * and its × in the ⌄'s place clears it, saying `change` on the menu as a pick does. The chips of
  * one row of tools are one width, --hk-filter-width on what holds them, a value cut with "…".
@@ -823,7 +823,8 @@ class HkFilter extends HTMLElement {
         if (this.chip.dataset.drawn === (panel ? 'panel' : 'menu')) return;
         this.chip.dataset.drawn = panel ? 'panel' : 'menu';
         this.chip.innerHTML = panel ? `${iconSvg('filter')}<span class="hk-badge hk-on-icon" hidden></span>`
-            : `<span class="hk-filter-text"></span>${iconSvg('opens-here')}`;
+            : `<span class="hk-chip-text"></span>${iconSvg('opens-here')}`;
+        this.chip.classList.toggle('hk-icon-only', panel);
         if (!panel) this.chip.removeAttribute('aria-label');
         this.toggleAttribute('panel', panel);
     }
@@ -835,8 +836,9 @@ class HkFilter extends HTMLElement {
         const label = this.getAttribute('label') ?? '', menu = this.menu, words = menu ? menu.pickedWords : [];
         const several = menu?.facets === 'several';
         const text = !words.length ? label : several ? `${label} · ${words.length}` : words[0];
-        this.chip.querySelector('.hk-filter-text').textContent = text;
+        this.chip.querySelector('.hk-chip-text').textContent = text;
         this.toggleAttribute('set', words.length > 0);
+        this.chip.classList.toggle('hk-chosen', words.length > 0);
         this.querySelector('.hk-filter-clear').hidden = !words.length;
         if (words.length) this.chip.dataset.tip = `${label}: ${words.join(', ')}`; else delete this.chip.dataset.tip;
     }
@@ -854,6 +856,7 @@ class HkFilter extends HTMLElement {
         badge.hidden = !set.length;
         this.chip.setAttribute('aria-label', set.length ? `${label}, ${set.length} set` : label);
         this.removeAttribute('set');
+        this.chip.classList.remove('hk-chosen');
         this.querySelector('.hk-filter-clear').hidden = true;
         this.chip.dataset.tip = set.length ? set.map(b => b.dataset.tip ?? b.textContent.trim()).join(' · ') : label;
     }
