@@ -14,11 +14,11 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15
 committed** (15's gate 85 ran, 84 caught, 1 missed, fixed). **Item 16** sorted and agreed
-(`concept.md` item 16, *Sorted*; new part `.hk-setting-group`). **Waiting on the owner:** its two
-tastes in `taste.html` *Item 16* (rows apart by space or hairlines; the heading icon accent or
-grey; the first of each recommended), and whether the box raises its controls' ground (the
-pills' bar there has the box's own, only its outline showing). **Next, exact:** with the picks,
-build item 16 (`INTERFACE.md`, pattern and part in `kit/web/`, `settings` built), then its gate.
+(`concept.md` item 16, *Sorted*; new part `.hk-setting-group`); its tastes picked (rows 16 apart,
+the heading's icon in the accent). **Ask the owner first:** whether the box raises its controls'
+ground (the pills' bar there has the box's own, only its outline showing; `taste.html` *Item 16*).
+**Next, exact:** with that answer, build item 16 (`INTERFACE.md`, pattern and part in `kit/web/`,
+`options.js` `settings` built, its page), then its gate.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long text,
 folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest; the
 stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
