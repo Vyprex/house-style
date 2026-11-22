@@ -14,11 +14,14 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2 done** (37377d8). **Step 3 done** (`reviews/h5-2026-11-18/restyles.md`; check 10,
 71fb836, its gate 34 ran, 34 caught, 0 missed); still listed: the bar's ⌄, the search popup's
-list. A failed clean pass stops every plant. **Step 4 done** (`reviews/h5-2026-11-18/parts-lists.md`,
-its *Built* note; *The house kit* 4 says it is checked): its 8 plants 8 ran, 8 caught, 0 missed;
-its gate 79 ran, 79 caught, 0 missed (2228 s, 1 at once). **Next, exact:** step 5, H5's left,
-item by item, from `concept.md`: 13's parts first. **For the owner:** the search
-popup's list inset (`restyles.md`).
+list. A failed clean pass stops every plant. **Step 4 done** (26489dc, its numbers).
+**Item 13 built, on disk** (agreed, `concept.md`; suites
+passed: catalogue 116, configurator 224, controls 183, restyles 6, theme); its gate, 83 faults
+1 at once, started detached (`tools/faults-detached.mjs --changed`), 0 ran, 0 caught, 0 missed
+at handover. **Next, exact:** `faults-run.txt`'s last line (none: started again); a miss fixed and
+run again; one commit of all on disk with its numbers, pushed, the file deleted; then item 15.
+**For the owner:** to see, `kit.html` *A line of figures*, *Tags*, *A long text, folded*; the
+search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s two newest.
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
