@@ -17,11 +17,11 @@ batch's): button, icon button, number field, search, badge, tick box, chip, *Cle
 link, setting row, empty line (two looks kept, a fold the owner's), slider; the bar's ⌄ stays
 listed. A failed clean pass stops every plant. **Check 10 committed** (71fb836): its browser
 half `restyles.test.mjs`, also on a layer's list with its foot; the stacked control's type its
-own. The gate: first 35 ran, 33 caught, 2 missed (one fault could fail no check, taken out; the
-foot's See all was on no page read, the stage added); then 34 ran, 34 caught, 0 missed.
-`INTERFACE.md` *The house kit* 2 says it is checked. Still listed: the bar's ⌄, the search
-popup's list. **Next:** step 4, a pattern's or larger part's page lists its parts. **For the
-owner:** the search popup's list inset (`restyles.md`).
+own; its gate 34 ran, 34 caught, 0 missed. `INTERFACE.md` *The house kit* 2 says it is checked. Still listed: the bar's ⌄, the search
+popup's list. **Step 4 mapped** (`reviews/h5-2026-11-18/parts-lists.md`, read in Chrome, nothing
+in `kit/` edited): `places` in `options.js`, a section *Its parts* linking each at its picks, and a
+check reading what stands inside a part's own elements. **Next:** the owner's word on that plan,
+then build it. **For the owner:** the search popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
