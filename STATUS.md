@@ -18,8 +18,8 @@ list. A failed clean pass stops every plant. **Step 4** (`reviews/h5-2026-11-18/
 **built, uncommitted on the newer device**: `places`/`holds` in `options.js`, *Its parts* in
 `app.js`, `web/test/placed.mjs` (configurator 1b, 12b), `pieces` in `ownName`, 8 plants; seen to
 fail first; configurator 224 ok, catalogue 114, restyles 6. **Next, exact:** `faults.mjs "parts:"
---at-once 1` (8 faults, ~10 min; at handover 6 ran, 5 caught, 1 did not run: an empty scenery
-threw, fixed after); the gate (79, ~80 min); `INTERFACE.md` *The house kit* 4 saying
+--at-once 1` (8 faults, ~10 min; at handover 8 ran, 7 caught, 0 missed, 1 did not run: an
+empty scenery threw, fixed after); the gate (79, ~80 min); `INTERFACE.md` *The house kit* 4 saying
 it is checked; a *Built* note in `parts-lists.md`; the commit. **For the owner:** the search
 popup's list inset (`restyles.md`).
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
