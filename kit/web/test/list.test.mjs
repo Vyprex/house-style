@@ -539,9 +539,9 @@ ok(JSON.stringify(await ups()) === JSON.stringify([newKeys[3], newKeys[4], seenK
 await p.click('#up-read'); await settled();
 ok((await groupKeys('up-new')).length === newKeys.length - 2 && (await groupKeys('up-seen')).length === seenKeys.length + 2, 'groups: Mark read moves the picked new rows to Seen');
 await p.click('#up-clear'); await settled();
-const seenEmpty = await p.js(`(() => { const b = document.querySelector(${q(allBox(2))}); return { rows: document.querySelectorAll('#up-seen [data-pick]').length, empty: Boolean(document.querySelector('#up-seen .hk-empty')), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? null }; })()`);
-ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.greyed === 'true' && seenEmpty.tip === 'Nothing here to pick' && await p.js(`document.querySelector(${q(allBox(1))}).getAttribute('aria-disabled')`) === 'false',
-    `groups: a group with nothing to pick keeps its heading, its box greyed, saying why (${JSON.stringify(seenEmpty)})`);
+const seenEmpty = await p.js(`(() => { const b = document.querySelector(${q(allBox(2))}); return { rows: document.querySelectorAll('#up-seen [data-pick]').length, empty: Boolean(document.querySelector('#up-seen .hk-empty')), pad: (s => s.paddingTop + ' ' + s.paddingBottom)(getComputedStyle(document.querySelector('#up-seen .hk-empty'))), greyed: b.getAttribute('aria-disabled'), tip: b.dataset.tip ?? null }; })()`);
+ok(seenEmpty.rows === 0 && seenEmpty.empty && seenEmpty.pad === '24px 24px' && seenEmpty.greyed === 'true' && seenEmpty.tip === 'Nothing here to pick' && await p.js(`document.querySelector(${q(allBox(1))}).getAttribute('aria-disabled')`) === 'false',
+    `groups: a group with nothing to pick keeps its heading, its empty line small (24 above and below), its box greyed, saying why (${JSON.stringify(seenEmpty)})`);
 await p.js(`document.getElementById('updates').value = []`); await settled();
 
 // --- A picture at a row's start ------------------------------------------------------------------------

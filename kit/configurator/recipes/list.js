@@ -535,7 +535,7 @@ const layerGroupAction = { today: '<button class="hk-button quiet hk-on-heading"
 function layerMarkup(o, print) {
     const series = o.items === 'none' ? [] : lately();
     const rowsOf = list => (print && list.length > 2 ? list.slice(0, 2).map(s => layerRow(s, o)).join('\n    ') + `\n    <!-- ${list.length - 2} more written the same way -->` : list.map(s => layerRow(s, o)).join('\n    '));
-    const rows = !series.length ? '<div class="hk-empty"><p>Nothing updated lately: series in the library show here as they update.</p></div>'
+    const rows = !series.length ? '<div class="hk-empty hk-in-layer"><p>Nothing updated lately: series in the library show here as they update.</p></div>'
         : o.groups !== 'on' ? `<div role="list" aria-label="Updated lately" data-rows>${rowsOf(series)}</div>`
         : groupsOf.map(([id, name, holds]) => [id, name, series.filter(holds)]).filter(([, , held]) => held.length).map(([id, name, held]) => `<section class="hk-group" aria-labelledby="group-${id}">
     <div class="hk-group-head"><h3 id="group-${id}">${name}</h3>${layerGroupAction[id] ?? ''}</div>

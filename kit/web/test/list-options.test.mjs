@@ -782,8 +782,9 @@ ok(footSee.whole && footSee.line === '1px true' && footSee.link === '40,true,13p
 // Empty: one centred line in the faint grey.
 await onStage('kind=layer&items=none&count=on', 900);
 const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const l = document.getElementById('list'), e = l.querySelector('.hk-empty'), t = e.querySelector('p');
-    return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent }; })())`));
-ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0', `list in a layer: with nothing in it, one centred line in the faint grey (${JSON.stringify(layerEmpty)})`);
+    return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent,
+        pad: [S(e).paddingTop, S(e).paddingRight, S(e).paddingBottom, S(e).paddingLeft].join(' ') }; })())`));
+ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0' && layerEmpty.pad === '22px 8px 26px 8px', `list in a layer: with nothing in it, one centred line in the faint grey, 22 above, 26 below, 8 at the sides (${JSON.stringify(layerEmpty)})`);
 // Its rows in their own scroll: 400 shown at most, then the kit's bar, 12 kept for it (rows 388 in
 // the layer's 400). A row's end giving way: at rest the time 11 px faint over the badge, 5 apart,
 // both 8 from the row's end, Mark read unseen; under the pointer the words gone and Mark read in

@@ -164,9 +164,6 @@ const stillToGo = [
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets=] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room)',
-    '.hk-group → empty: .hk-group .hk-empty',
-    '.hk-in-layer → empty: .hk-in-layer .hk-empty',
-    '.hk-in-layer → empty: .hk-in-layer .hk-empty > p',
     'hk-selection-bar → button: hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d=])',
 ];
 const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));

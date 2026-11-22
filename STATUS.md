@@ -14,14 +14,16 @@ pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
 batch's): button, icon button, number field, search (the head row's folded into `.small`, the
-owner 11-22), badge, tick box, the chip (`LESSONS.md` *Open*: `restyles.mjs` shows no filter
-set), *Clear filters* (`.quiet.small`), link and setting row (`.hk-on-heading`, `.hk-in-foot`;
-last: gate 24 ran, 24 caught, 0 missed). The check never saw the group head's rule nor the
-foot's `> a` (a subject naming no part): weigh that at the check's fault. A failed
-clean pass stops every plant; a fault whose moved text a batch rewrites is one line. **Next:**
-empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
-`INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
-while its menu is out, as the top bar's icons.
+owner 11-22), badge, tick box, chip (`LESSONS.md` *Open*: `restyles.mjs` shows no filter set),
+*Clear filters*, link, setting row, empty line (`.small`, `.hk-in-layer`: two looks kept, a fold
+the owner's; gate 24 ran, 24 caught, 0 missed). The check never saw the group head's rule nor the
+foot's `> a` (a subject naming no part): weigh that at the check's fault. A failed clean pass
+stops every plant; a fault whose moved text a batch rewrites is one line. **Next:** the slider
+(facet menu, `kit.css` ~786, on the fixture): `hk-slider[bare]` hides its `hk-reset` and
+`.hk-slider-room`; the menu's insets (0 6 12 6, 30 left with several) into a custom property the
+slider's own padding reads (`--hk-slider-inset`, default 0), so no figure moves; the bar's ⌄ stays
+listed; last the check's fault and `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule
+in `kit.html`; a row's ⋮ now lit while its menu is out, as the top bar's icons.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

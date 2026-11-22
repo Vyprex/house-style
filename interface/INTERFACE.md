@@ -346,7 +346,7 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   a heading's line, 24 high, 12 px 600 muted (a quiet button acting here or *See all* going, one
   look). At its foot the layer's whole width under a hairline: a link 40 high, 13 px (*See all* in
   its form at a foot, any other in the accent with its count muted before it), then the app's
-  setting where it has one, a setting row in its form at a foot, 13 px muted. Empty, the empty list's one centred line in the faint grey. It has no head row,
+  setting where it has one, a setting row in its form at a foot, 13 px muted. Empty, the empty list's one centred line in its form in a layer, faint. It has no head row,
   no picking, no filters and no columns. Reason: the bell's list and the search's results were
   one list built twice at two sets of figures (H5, item 20); one kind holds them at one. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
@@ -366,7 +366,9 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   the current choice marked. A picker is never a bare list of names when the app has a screen
   that lists those things better.
 - **An empty list** keeps its heading and says, in one centred line, what would be there and how
-  it gets there, with a button under it where the how is one action (*Import a book*).
+  it gets there, with a button under it where the how is one action (*Import a book*). It has
+  its own smaller forms: under a group's heading line 24 above and below; in a list in a layer 22
+  above and 26 below, the line faint.
 - **A setting** applies at once; there is no Save. Its row in the settings list says what it
   currently holds, never what the screen is for. Every setting the app has lives in Settings;
   it may also stand where it is used — the same control on the same value (the reader's text

@@ -784,7 +784,7 @@
     function writeUpdates() {
         for (const [seen, id, empty] of [[false, 'up-new', 'Nothing new: chapters come here as the sites release them.'], [true, 'up-seen', 'Nothing seen since the list was last cleared.']]) {
             const rows = news.filter(u => u.seen === seen);
-            document.getElementById(id).innerHTML = rows.length === 0 ? `<div class="hk-empty"><p>${empty}</p></div>`
+            document.getElementById(id).innerHTML = rows.length === 0 ? `<div class="hk-empty small"><p>${empty}</p></div>`
                 : rows.map(u => `<div class="hk-row" data-pick="${u.id}">${tickBox('Pick ' + u.title)}
                     <span class="hk-row-main"><img class="hk-picture" src="${coverOf(u.title)}" alt=""><span class="hk-row-text"><span>${u.title}</span><span class="hk-secondary">${chaptersLabel(u)}</span></span></span>
                     <span class="hk-end hk-secondary">${ago(u.hoursAgo)}</span></div>`).join('');

@@ -38,7 +38,7 @@ smaller one's options, never restyles it. Mapped read-only; nothing edited. More
 | 1377–1381 | a list in a layer's group head → *Clear*, *See all* | 24 high, 12 px 600, muted | done: the heading-line form, `.hk-button.quiet.hk-on-heading` (its hover the strong hairline) and `.hk-see-all.hk-on-heading`; the check never saw this rule, its subject `:is(button, a)` naming no part |
 | 1398–1402 | list foot → *See all* | full width, 40, 13 px 600 | done: the form at a foot, `.hk-see-all.hk-in-foot`; the foot's own `> a` rule now only for its other link (a count's), which the check did not see either |
 | 1403–1404 | list foot → setting row | no least height, 13 px muted | done: `.hk-setting-row.hk-in-foot`, its padding 12 16 8 and, when not first, its hairline over it its own (padding is no placing in the check) |
-| 1405–1406, 1027 | a list in a layer, a group → empty line | padding, faint | new: `.hk-empty.small` |
+| 1405–1406, 1027 | a list in a layer, a group → empty line | padding, faint | done: two forms, the looks differing: `.hk-empty.small` (a group's, 24 above and below) and `.hk-empty.hk-in-layer` (22 8 26, faint); the group's showed on no page, so `restyles.mjs` reads the fixture again with Seen cleared |
 | 1555–1557 | a row's end → icon button | 32, round, raised, icon 14 | new: `.hk-icon-button.small.hk-round` |
 
 About 28 rule groups: five need an option the part has, four only undo inheritance, about

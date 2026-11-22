@@ -33,7 +33,7 @@ if (other) {
 }
 
 const test = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'test');
-const { p, base, onStage, opened, finish } = await import(pathToFileURL(join(test, 'suite.mjs')));
+const { p, base, onStage, opened, settled, finish } = await import(pathToFileURL(join(test, 'suite.mjs')));
 const src = ['configurator', 'list-options', 'list'].map(f => readFileSync(join(test, `${f}.test.mjs`), 'utf8')).join('\n');
 // A stage opened by its words, or by a constant holding them (the search page, the second pass:
 // the tools' Clear filters shows on those alone).
@@ -52,6 +52,8 @@ const read = `(() => {
 const all = {};
 await opened(''); all['kit.html'] = await p.js(read);
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); all.fixture = await p.js(read);
+// Seen cleared: its group's empty line shows on no page as it opens.
+await p.click('#up-clear'); await settled(); all['fixture, Seen cleared'] = await p.js(read);
 for (const [query, width, part] of stages) { await onStage(query, width, part); all[`${part} ${width} ${query}`] = await p.js(read); }
 writeFileSync(out, JSON.stringify({ props, all }));
 console.log(`${Object.keys(all).length} pages, ${Object.values(all).reduce((n, o) => n + Object.keys(o).length, 0)} elements`);

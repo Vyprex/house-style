@@ -1063,7 +1063,6 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-group-head:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; padding-left: 0; }
 .hk-group-title { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
 .hk-group-title > .hk-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hk-group .hk-empty { padding-block: var(--space-5); }
 /* A line between rows, none under the last: each row's line at its top (the first's under the
    head row). */
 .hk-row { border-top: 1px solid var(--hairline); }
@@ -1384,9 +1383,14 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-sort-orders { display: flex; flex-direction: column; }
 
 /* An empty list keeps its heading and head row, and says in one centred line what would be here
-   and how it gets here; a button under it where the how is one action. */
+   and how it gets here; a button under it where the how is one action. Small (.small: a group's,
+   under its heading line) 24 above and below; in a layer (.hk-in-layer: a list in a layer's) 22
+   above, 26 below, 8 at the sides, its line faint. */
 .hk-empty { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-7) var(--space-3); text-align: center; }
 .hk-empty > p { margin: 0; color: var(--text-muted); }
+.hk-empty.small { padding-block: var(--space-5); }
+.hk-empty.hk-in-layer { padding: 22px var(--space-2) 26px; }
+.hk-empty.hk-in-layer > p { color: var(--text-faint); }
 
 /* A list in a layer (.hk-in-layer on the list; H5, item 20): in a panel or a dialog over the
    screen, 6 in from the layer's edge as a menu's items are, its rows a menu's: rounded, no line
@@ -1405,7 +1409,7 @@ hk-sort-direction { display: inline-flex; flex: none; }
    (.hk-list-foot) the layer's whole width under a hairline: a link 40 high, 13 px (See all in its
    form at a foot, .hk-in-foot; any other in the accent, a count before it muted), then the app's
    setting where it has one, a setting row in its form at a foot (.hk-in-foot). Empty: the empty
-   list's one centred line, in the faint grey. */
+   list's one centred line in its form in a layer (.hk-empty.hk-in-layer). */
 .hk-in-layer { --hk-layer-inset: 6px; }
 .hk-in-layer > .hk-list-title { gap: var(--space-3); padding: 8px var(--space-2) 10px; }
 .hk-in-layer > .hk-list-title > :first-child { flex: 1; min-width: 0; margin: 0; font-weight: var(--weight-strong); font-size: var(--type-body); }
@@ -1435,8 +1439,6 @@ hk-sort-direction { display: inline-flex; flex: none; }
 }
 .hk-list-foot > a:not(.hk-see-all):hover { background: var(--hover); }
 .hk-list-foot > a:not(.hk-see-all) > span:first-child { color: var(--text-muted); }
-.hk-in-layer .hk-empty { padding: 22px var(--space-2) 26px; }
-.hk-in-layer .hk-empty > p { color: var(--text-faint); }
 
 /* The selection bar, while rows are picked: how many, the actions on them, and ×, floating at the
    window's foot over whatever is there; nothing in the list moves as it comes or goes. */

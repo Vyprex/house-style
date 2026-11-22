@@ -1117,7 +1117,11 @@ const faults = [
     { name: 'layer foot count in the accent', file: css, text: '.hk-list-foot > a:not(.hk-see-all) > span:first-child { color: var(--text-muted); }', with: '', suite: lo, check: 'list in a layer: its foot' },
     { name: 'layer foot setting no hairline', file: css, text: '.hk-setting-row.hk-in-foot:not(:first-child) { border-top: 1px solid var(--hairline); }', with: '', suite: lo, check: 'list in a layer: its foot' },
     { name: 'layer foot setting 14 px', file: css, text: 'padding: 12px 16px 8px; font-size: var(--type-secondary); color: var(--text-muted); }', with: 'padding: 12px 16px 8px; color: var(--text-muted); }', suite: lo, check: 'list in a layer: its foot' },
-    { name: 'layer empty muted', file: css, text: '.hk-in-layer .hk-empty > p { color: var(--text-faint); }', with: '', suite: lo, check: 'list in a layer: with nothing' },
+    { name: 'layer empty muted', file: css, text: '.hk-empty.hk-in-layer > p { color: var(--text-faint); }', with: '', suite: lo, check: 'list in a layer: with nothing' },
+    { name: 'layer empty at its own size', file: recipe, text: `'<div class="hk-empty hk-in-layer"><p>Nothing updated lately`, with: `'<div class="hk-empty"><p>Nothing updated lately`, suite: lo, check: 'list in a layer: with nothing' },
+    { name: 'layer empty form dead', file: css, text: '.hk-empty.hk-in-layer { padding: 22px var(--space-2) 26px; }', with: '', suite: lo, check: 'list in a layer: with nothing' },
+    { name: 'group empty at its own size', file: 'kit/web/test/fixture.html', text: '`<div class="hk-empty small"><p>${empty}</p></div>`', with: '`<div class="hk-empty"><p>${empty}</p></div>`', suite: 'list', check: 'groups: a group with nothing to pick' },
+    { name: 'small empty dead', file: css, text: '.hk-empty.small { padding-block: var(--space-5); }', with: '', suite: 'list', check: 'groups: a group with nothing to pick' },
     // The list suite's waits: a tick box's opacity read while it eases, and a wait of its own, its answer read by nothing, running out.
     { name: 'an eased opacity read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: 'list', check: 'ticks: hovering a row shows its box in full' },
     { name: 'a wait of the list suite runs out', file: inTests('list'), text: 'await setTop(300); await until(noGlide);', with: "await setTop(300); await until('false', 200);", suite: 'list', check: 'no wait ran out' },
