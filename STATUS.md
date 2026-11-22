@@ -19,12 +19,11 @@ unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never r
 Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
-owner's words in de4bdad, e2204b2. **Asked at item 4:**
-the owner finds *Rows in a layer* out of the kit's style, Manhwara's bell too; my view, agreed:
-a menu stretched into a panel (a flat mid-grey slab, rows without the page list's hairlines, a
-13 px heading, a ragged end column, *See all* on a group's line); recommended, unanswered:
-draw it again as the page list in a panel, (a)/(b) in `taste.html`, item 4 (the small button
-one step up, `--surface-variant`) waiting on it. **Left, in order:** 5 item 19's hairline under the group's
+owner's words in de4bdad, e2204b2. **At item 4:** *Rows in a layer* out of the kit's style
+(a menu stretched into a panel; 2d5e240); the owner will try a redraw, once seen for Manhwara
+and in general: `reviews/h5-2026-11-18/layer-list.html`, three cases each Now / (a) the page
+list rounded, recommended / (b) square, its *The redraw* rules for `kit.css`. In Now a
+`.hk-letter` vanishes on the panel. Item 4 itself waits on it. **Left:** 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
 15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
@@ -40,7 +39,7 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
 H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** the owner's
-word on redrawing the layer list; then item 5.
+pick on `layer-list.html` (Now, a or b, or changes); then item 4, then item 5.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

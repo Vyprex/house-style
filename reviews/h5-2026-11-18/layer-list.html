@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rows in a Layer</title>
+<!-- A review page for the owner's walk-through, item 4 (STATUS.md § Now): the kit's Rows in a layer
+     redrawn as the page list in a panel. Open it from the disk. The kit's own CSS (kit/web/kit.css,
+     Midnight Blue) draws every list; the three scenes differ only by the rules under "The redraw"
+     below, which are what would go into kit.css if one is picked. Nothing here is in the kit yet. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 32px 16px 64px; box-sizing: border-box; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 12px; max-width: 90ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+.changes { color: var(--text-muted); margin: 0 0 28px; padding-left: 20px; max-width: 90ch; line-height: 1.6; }
+.changes b { color: var(--text); font-weight: 600; }
+section.case { margin-bottom: 44px; }
+section.case > h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 90ch; }
+.panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (width < 1500px) { .panes { grid-template-columns: repeat(auto-fill, minmax(470px, 1fr)); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane > h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane > .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; min-height: 3em; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); } .c4 { background: linear-gradient(160deg, #8a6a3a, #2e2414); }
+.c5 { background: linear-gradient(160deg, #5a4f8a, #201c33); } .c6 { background: linear-gradient(160deg, #3a7a80, #142c2e); }
+
+/* The scene: a slice of the app's screen behind the layer, so the layer is seen against the page. */
+.scene { position: relative; height: 700px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--bg); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--hairline); }
+.bar .name { font-weight: 700; font-size: 16px; }
+.bar .fake-search { display: flex; align-items: center; gap: 8px; flex: 0 1 190px; height: 36px; margin: 0 auto; padding: 0 12px;
+    border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--text-faint); font-size: 13px; }
+.bar .fake-search .hk-icon { width: 15px; height: 15px; }
+.bar .end { display: flex; gap: 2px; }
+.ib { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--text-muted); }
+.ib .hk-icon { width: 20px; height: 20px; }
+.ib.lit { background: var(--hover); color: var(--text); }
+.ib .hk-badge.hk-on-icon { top: 0; right: -2px; }
+.page { padding: 18px 16px; }
+.page h4 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+.covers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
+.covers > span { aspect-ratio: 5 / 7; border-radius: 10px; }
+.ghost-row { display: flex; align-items: center; gap: 12px; height: 56px; border-top: 1px solid var(--hairline); }
+.ghost-row::before { content: ''; width: 38px; height: 38px; border-radius: 50%; background: var(--surface-high); }
+.ghost-row::after { content: ''; width: 50%; height: 10px; border-radius: 5px; background: var(--surface-high); }
+.layer-place { position: absolute; top: 60px; right: 8px; }
+.dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
+.dialog-place { position: absolute; top: 24px; left: 12px; right: 12px; display: flex; justify-content: center; }
+
+/* The layers as the kit draws them: the panel as an open hk-popover (kit.css § 3, padding 6 as the
+   bell's, Manhwara's patterns.css: 400 inside), the dialog as .hk-dialog.hk-wide.hk-top. */
+.pop { width: 414px; box-sizing: border-box; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+    background: var(--surface-high); color: var(--text); box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: 568px; }
+.pop > .hk-in-layer { display: flex; flex-direction: column; min-height: 0; }
+.dlg { display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 660px; overflow: hidden; border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-large); background: var(--surface); box-shadow: var(--shadow); }
+.dlg > * { min-height: 0; }
+.hk-in-layer .hk-scroll-area { overscroll-behavior: contain; }
+.amount { min-width: 86px; text-align: right; font-variant-numeric: tabular-nums; }
+.amount.in { color: var(--good); }
+
+/* ===== The redraw ===========================================================================
+   (a) and (b) share .v-x: the page list's own parts in the layer. */
+/* The heading line as a page list's top: the heading 18 600, its count after it at the same size, muted. */
+.v-x .hk-in-layer > .hk-list-title { align-items: baseline; gap: var(--space-2); padding: 10px var(--space-2) 12px var(--space-3); }
+.v-x .hk-in-layer > .hk-list-title > :first-child { flex: none; font-size: var(--type-heading); }
+.v-x .hk-in-layer > .hk-list-title > .hk-list-count { font-size: var(--type-heading); color: var(--text-muted); }
+/* Rows as the page's: a hairline over each, 12 in at the start, the grey line 12 px muted (.hk-note's). */
+.v-x .hk-in-layer .hk-row { padding: 0 var(--space-2) 0 var(--space-3); border-top: 1px solid var(--hairline); min-height: 66px; }
+.v-x .hk-in-layer .hk-row:has(> .hk-row-main > .hk-row-text > :nth-child(3)) { min-height: 78px; }
+.v-x .hk-in-layer .hk-row > .hk-row-main { padding-block: 8px; }
+.v-x .hk-in-layer .hk-row-text > :not(:first-child) { font-size: var(--type-small); color: var(--text-muted); }
+.v-x .hk-in-layer .hk-picture:not(.hk-letter) { border-radius: 6px; }
+/* A group's heading line as the page list's: the heading 14 600 in full ink, its action at its own
+   size (32 high, 14 px), as a shelf's See all; groups 12 apart. */
+.v-x .hk-in-layer .hk-group + .hk-group { margin-top: var(--space-3); }
+.v-x .hk-in-layer .hk-group-head { height: 44px; padding: 0 var(--space-1) 0 var(--space-3); }
+.v-x .hk-in-layer .hk-group-head > :first-child { font-size: var(--type-body); color: var(--text); }
+.v-x .hk-in-layer .hk-group-head > .hk-on-heading { height: 32px; font-size: var(--type-body); font-weight: var(--weight-regular); }
+.v-x .hk-in-layer .hk-group-head > .hk-see-all.hk-on-heading { padding: 0 var(--space-2) 0 var(--space-3); }
+.v-x .hk-in-layer .hk-group-head > .hk-button.hk-on-heading { padding: 0 10px; }
+/* The end in a column: what a row ends with starts at one line on every row (a page list's
+   column); the bell's time and count on one line, the times' ends level, the counts' starts level. */
+.v-x .hk-in-layer .hk-row-end { width: 132px; justify-content: flex-start; }
+.v-x .hk-in-layer .hk-row-end:has(> .amount) { width: auto; }
+.v-x .hk-in-layer .hk-row-end-swap { width: 104px; }
+.v-x .hk-in-layer .hk-row-end-swap > .hk-row-end-words { flex-direction: row; align-items: center; gap: 10px; }
+.v-x .hk-in-layer .hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-small); }
+.v-x .hk-in-layer .hk-row-end-swap .hk-badge { min-width: 36px; }
+
+/* (a) The page kind: rows rounded, 6 in from the layer's edge, each hairline curving at its ends;
+   under the pointer one surface up, as a page list's hover is. The panel on --surface, as a dialog. */
+.v-a .pop { background: var(--surface); }
+.v-a .hk-in-layer .hk-row { border-radius: var(--radius-small); }
+.v-a .hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--surface-high); }
+
+/* (b) The box kind: rows square from the layer's edge to edge, under the pointer the faint ink, as a
+   list in a box of its own. The panel on --surface, 0 in. */
+.v-b .pop { padding: 0; overflow: hidden; background: var(--surface); }
+.v-b .hk-in-layer { --hk-layer-inset: 0px; }
+.v-b .dlg .hk-search-popup-list { padding: 0; }
+.v-b .dlg > .hk-search { margin: 12px; }
+.v-b .hk-in-layer > .hk-list-title { padding: 14px var(--space-4) 12px; }
+.v-b .hk-in-layer .hk-row { padding: 0 var(--space-3) 0 var(--space-4); border-radius: 0; }
+.v-b .hk-in-layer .hk-group-head { padding: 0 var(--space-2) 0 var(--space-4); }
+.v-b .hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--hover); }
+.v-b .hk-in-layer .hk-list-foot { margin-top: 0; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1>Rows in a layer, drawn again</h1>
+  <p class="lede">The walk-through's item 4. <b>Now</b> is the kit as it stands: a menu stretched into a panel. <b>(a)</b> and
+    <b>(b)</b> draw the same lists as the page list, set in the panel. Each case is shown over a slice of its screen, so the
+    layer is seen against the page. <b>Hover the rows</b> (the bell's give way to Mark read) <b>and scroll the lists.</b></p>
+  <ul class="changes">
+    <li><b>Both (a) and (b):</b> the heading 18 px with its count after it, as a page list's top · a hairline over each row
+      · the grey lines 12 px muted, not faint · a group's heading 14 px in full ink, its Clear or See all 32 high at 14 px, as a shelf's
+      · what a row ends with in a column of one width, so it starts at one line on every row · the bell's panel on
+      <code>--surface</code>, the dialog's own ground, not the menus' lighter <code>--surface-high</code>.</li>
+    <li><b>(a) the page kind:</b> rows rounded and 6 in from the edge, the hover one surface up, the way rows behave on a page.</li>
+    <li><b>(b) the box kind:</b> rows square from edge to edge, the hover a faint ink, the way a list in its own scrolling box behaves.</li>
+  </ul>
+
+  <section class="case">
+    <h2>Manhwara · The bell's list</h2>
+    <p class="how">The top bar's bell opens it: the series with new chapters, 14 in all, the newest first; the foot's See all and the app's setting.</p>
+    <div class="panes" data-case="bell"></div>
+  </section>
+
+  <section class="case">
+    <h2>Manhwara · The global search, nothing typed yet</h2>
+    <p class="how">Ctrl K opens it: Recent (with Clear), then Trending on Asura (with See all), 5 rows in all. At each row's end its status, or Bookmark.</p>
+    <div class="panes" data-case="search"></div>
+  </section>
+
+  <section class="case">
+    <h2>In general · A panel in another app</h2>
+    <p class="how">Not a Manhwara shape: no covers (a letter in a circle instead), groups with no actions, a figure at each row's end, and a link at the foot.
+      Prospera's entries stand in.</p>
+    <div class="panes" data-case="general"></div>
+  </section>
+</div>
+
+<template id="t-bell">
+  <div class="bar"><span class="name">Manhwara</span><span class="fake-search"><svg class="hk-icon"><use href="#search"/></svg>Search Asura</span>
+    <span class="end"><span class="ib lit"><svg class="hk-icon"><use href="#bell"/></svg><span class="hk-badge hk-on-icon">14</span></span><span class="ib"><svg class="hk-icon"><use href="#settings"/></svg></span></span></div>
+  <div class="page"><h4>Continue reading</h4><div class="covers"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
+    <h4>Popular this week</h4><div class="covers"><span class="c6"></span><span class="c4"></span><span class="c2"></span><span class="c5"></span><span class="c3"></span></div></div>
+  <div class="layer-place">
+    <div class="pop" role="dialog" aria-label="New chapters"><div class="hk-list hk-in-layer">
+      <div class="hk-list-title"><h2>New chapters</h2><span class="hk-list-count">14</span></div>
+      <div class="hk-scroll"><div class="hk-scroll-area" role="list" aria-label="New chapters" data-rows="bell"></div></div>
+      <div class="hk-list-foot"><a class="hk-see-all hk-in-foot" href="#">See all<svg class="hk-icon"><use href="#next"/></svg></a>
+        <div class="hk-setting-row hk-in-foot"><span class="hk-setting-label">Only series I'm caught up on</span><button class="hk-switch" role="switch" aria-checked="true" aria-label="Only series I'm caught up on"></button></div></div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-search">
+  <div class="bar"><span class="name">Manhwara</span><span class="fake-search"><svg class="hk-icon"><use href="#search"/></svg>Search Asura</span>
+    <span class="end"><span class="ib"><svg class="hk-icon"><use href="#bell"/></svg><span class="hk-badge hk-on-icon">14</span></span><span class="ib"><svg class="hk-icon"><use href="#settings"/></svg></span></span></div>
+  <div class="page"><h4>Continue reading</h4><div class="covers"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
+    <h4>Popular this week</h4><div class="covers"><span class="c6"></span><span class="c4"></span><span class="c2"></span><span class="c5"></span><span class="c3"></span></div></div>
+  <div class="dim"></div>
+  <div class="dialog-place">
+    <div class="dlg hk-search-popup" role="dialog" aria-label="Search">
+      <div class="hk-search hk-pill hk-large"><svg class="hk-icon"><use href="#search"/></svg><input type="search" placeholder="Search Asura" aria-label="Search Asura"></div>
+      <div class="hk-list hk-in-layer hk-search-popup-list"><div class="hk-scroll"><div class="hk-scroll-area">
+        <section class="hk-group"><div class="hk-group-head"><h3>Recent</h3><button class="hk-button quiet hk-on-heading">Clear</button></div><div role="listbox" aria-label="Recent" data-rows="recent"></div></section>
+        <section class="hk-group"><div class="hk-group-head"><h3>Trending on Asura</h3><a class="hk-see-all hk-on-heading" href="#">See all<svg class="hk-icon"><use href="#next"/></svg></a></div><div role="listbox" aria-label="Trending on Asura" data-rows="trending"></div></section>
+      </div></div></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-general">
+  <div class="bar"><span class="name">Prospera</span><span class="fake-search"><svg class="hk-icon"><use href="#search"/></svg>Search entries</span>
+    <span class="end"><span class="ib lit"><svg class="hk-icon"><use href="#clock"/></svg></span><span class="ib"><svg class="hk-icon"><use href="#plus"/></svg></span></span></div>
+  <div class="page"><h4>November</h4><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div><div class="ghost-row"></div></div>
+  <div class="layer-place">
+    <div class="pop" role="dialog" aria-label="Recent entries"><div class="hk-list hk-in-layer">
+      <div class="hk-list-title"><h2>Recent entries</h2><span class="hk-list-count">6</span></div>
+      <div class="hk-scroll"><div class="hk-scroll-area">
+        <section class="hk-group"><div class="hk-group-head"><h3>Today</h3></div><div role="list" data-rows="today"></div></section>
+        <section class="hk-group"><div class="hk-group-head"><h3>Yesterday</h3></div><div role="list" data-rows="yesterday"></div></section>
+      </div></div>
+      <div class="hk-list-foot"><a href="#"><span>128 this month</span> · Open entries</a></div>
+    </div></div>
+  </div>
+</template>
+
+<script>
+// Each case three times: Now (the kit's), (a) and (b), the redraw's rules switched on by the scene's class.
+const versions = [
+    ['Now · the kit as it stands', '', 'A menu’s rows on the menus’ ground: no line between them, the heading 14 px, the grey lines faint, a group’s heading 12 px faint with a 24 high action, the end as wide as what it says.'],
+    ['(a) The page list, rounded', 'v-x v-a', 'As a page list: hairlines, the heading 18, the end in a column; rows rounded 6 in from the edge, the hover one surface up. On --surface.', true],
+    ['(b) The page list, square', 'v-x v-b', 'The same, but rows square from edge to edge with the hover a faint ink, as a list in its own box. On --surface.'],
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const icon = id => `<svg class="hk-icon"><use href="#${id}"/></svg>`;
+const bell = [['Ashen Crown', 'c2', 'Chapters 208–210', '3 h ago', 3], ['Night Ledger', 'c4', 'Chapter 96', '5 h ago', 1],
+    ['Quiet Swords', 'c3', 'Chapters 143–144', '9 h ago', 2], ['Harbour of Glass', 'c5', 'Chapter 61', '1 d ago', 1],
+    ['The Second Life', 'c6', 'Chapters 117–120', '1 d ago', 4], ['Iron Hymn', 'c1', 'Chapter 33', '2 d ago', 1], ['Low Tide', 'c3', 'Chapters 78–79', '2 d ago', 2]];
+const bellRow = ([t, c, ch, ago, n]) => `<div class="hk-row" role="listitem"><a class="hk-row-main" href="#"><span class="hk-picture ${c}"></span><span class="hk-row-text"><span>${esc(t)}</span><span>${ch}</span></span></a>`
+    + `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago}</span><span class="hk-badge">+${n}</span></span><button class="hk-icon-button small round" aria-label="Mark read" title="Mark read: the chapters stay unread">${icon('done')}</button></div></div>`;
+const swatch = { Reading: '#5b9be6', 'Plan to read': '#9a8cf0', Completed: '#5bb585' };
+const status = s => `<hk-status><button class="hk-status-pill" style="--hk-swatch: ${swatch[s]}"><span class="hk-swatch"></span><span class="hk-status-name">${s}</span>${icon('down')}</button></hk-status>`;
+const found = ([t, c, line, rank, end]) => `<div class="hk-row" role="option" aria-selected="false"><a class="hk-row-main" href="#"><span class="hk-picture ${c}"></span><span class="hk-row-text"><span>${esc(t)}</span><span class="hk-note hk-faint">${line}</span>${rank ? `<span class="hk-note hk-faint">${rank}</span>` : ''}</span></a>`
+    + `<div class="hk-row-end">${end === 'Bookmark' ? '<button class="hk-button small">Bookmark</button>' : status(end)}</div></div>`;
+const recent = [['Tower of Ash', 'c1', '★ 8.8 · 164 chapters', '', 'Reading'], ['Night Ledger', 'c4', '★ 8.9 · 96 chapters', '', 'Plan to read']];
+const trending = [['Ashen Crown', 'c2', '★ 9.4 · 210 chapters', '#1 this week', 'Bookmark'], ['Quiet Swords', 'c3', '★ 8.7 · 144 chapters', '#2 this week', 'Completed'],
+    ['The Second Life', 'c6', '★ 9.1 · 120 chapters', '#3 this week', 'Bookmark']];
+const entry = ([t, line, amount]) => `<div class="hk-row" role="listitem"><a class="hk-row-main" href="#"><span class="hk-picture hk-letter"><span>${t[0]}</span></span><span class="hk-row-text"><span>${esc(t)}</span><span>${line}</span></span></a>`
+    + `<div class="hk-row-end"><span class="amount${amount.startsWith('+') ? ' in' : ''}">${amount}</span></div></div>`;
+const today = [['Brot & Co', 'Food · Cash', '−6.40 €'], ['City Transit', 'Travel · Card', '−3.20 €'], ['Salary', 'Income · Transfer', '+2,840.00 €']];
+const yesterday = [['Hardware store', 'Home · Card', '−58.99 €'], ['Streaming', 'Subscriptions · Card', '−12.99 €'], ['Pharmacy', 'Health · Card', '−9.15 €']];
+const rows = { bell: bell.map(bellRow), recent: recent.map(found), trending: trending.map(found), today: today.map(entry), yesterday: yesterday.map(entry) };
+
+for (const panes of document.querySelectorAll('.panes[data-case]')) {
+    for (const [name, cls, figs, rec] of versions) {
+        const pane = document.createElement('div');
+        pane.className = 'pane';
+        pane.innerHTML = `<h3>${name}${rec ? ' <span class="rec">Recommended</span>' : ''}</h3><p class="figs">${figs}</p><div class="scene ${cls}"></div>`;
+        pane.querySelector('.scene').append(document.getElementById(`t-${panes.dataset.case}`).content.cloneNode(true));
+        for (const el of pane.querySelectorAll('[data-rows]')) el.innerHTML = rows[el.dataset.rows].join('');
+        panes.append(pane);
+    }
+}
+for (const sw of document.querySelectorAll('.hk-switch')) sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+</script>
