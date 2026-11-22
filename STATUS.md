@@ -22,8 +22,8 @@ on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last se
 owner's words in de4bdad, e2204b2. **At item 4:** *Rows in a layer* out of the kit's style
 (a menu stretched into a panel; 2d5e240); the owner will try a redraw, once seen for Manhwara
 and in general: `reviews/h5-2026-11-18/layer-list.html`, three cases each Now / (a) the page
-list rounded, recommended / (b) square, its *The redraw* rules for `kit.css`. In Now a
-`.hk-letter` vanishes on the panel. Item 4 itself waits on it. **Left:** 5 item 19's hairline under the group's
+list rounded / (b) square. **Decided (4a):** *"go with a"*. In Now a `.hk-letter` vanishes on
+the panel; (a) mends it. **Left:** 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
 15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
@@ -38,8 +38,10 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** the owner's
-pick on `layer-list.html` (Now, a or b, or changes); then item 4, then item 5.
+H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** build 4a:
+`layer-list.html`'s `.v-x`/`.v-a` rules into `kit.css`'s list in a layer (its comment; the
+panel on `--surface`; a group's action at its own size), `options.js`'s `layer`, its suites and
+faults, Manhwara's patterns; shown on `kit.html` (*Rows in a layer*); then item 4.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
