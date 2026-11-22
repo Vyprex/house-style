@@ -38,9 +38,9 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
 H5's paragraph, the tag's whole run (1104 faults), the tag, the carry. **Next, exact:** read
-`faults-run.txt` (no count on its last line: cut short, run again); 0 missed: commit 4a with the
-numbers (the 11 changed files), delete the file, push; a miss: mend the check first. Then the
-owner: 4a on `kit.html#list?kind=layer`, the two questions, item 5.
+`faults-run.txt`; *layer count at the end* missed: measure the h2's words (a Range), not its box
+(`list-options.test.mjs`, `count:`), see it caught, any other miss so; commit 4a with the
+numbers (11 files), push. Then the owner: 4a on `kit.html#list?kind=layer`, 2 questions, item 5.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
