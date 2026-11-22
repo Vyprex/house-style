@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A probe that skips what it cannot read hides it.** To weigh check 10's gap, a
+  scratch probe asked Chrome what each kit.css selector reaches. It took the selectors as the
+  catalogue reads them, its strings removed (`[aria-checked=]`), and its `try { … } catch {
+  return; }` quietly dropped every one Chrome could not parse, so no rule with an attribute value
+  was ever asked. It reported a clean count all the same. The suite built from it reads kit.css
+  with its strings kept and fails on any selector left unread. Proposed: a probe counts what it
+  skips and says so on its report line, as a check would.
+
 - **2026-11-22 — A Monitor stopped on Windows leaves its `tail` running.** The slider batch's
   gate, watched by `tail -F faults-run.txt | grep`, ended and the Monitor was stopped, yet
   `faults-run.txt` could not be deleted ("Device or resource busy"): its `tail.exe` lived on,

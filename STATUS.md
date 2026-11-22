@@ -13,16 +13,15 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Step 2 done** (37377d8). **Step 3** (`reviews/h5-2026-11-18/restyles.md`, its rows each
-batch's): button, icon button, number field, search (the head row's folded into `.small`, the
-owner 11-22), badge, tick box, chip (`LESSONS.md` *Open*: `restyles.mjs` shows no filter set),
-*Clear filters*, link, setting row, empty line (`.small`, `.hk-in-layer`: two looks kept, a fold
-the owner's), slider (`hk-slider[bare]`, its inset `--hk-slider-inset` handed down by the facet
-menu). The check never saw the group head's rule nor the foot's `> a` (a subject naming no part):
-weigh that at the check's fault. A failed clean pass stops every plant; a fault whose moved text a
-batch rewrites is one line. The bar's ⌄ stays listed (`stillToGo`'s one line). **Next:** the
-check's fault (catalogue check 10 missing a rule whose subject names no part), then
-`INTERFACE.md`'s line for step 3. **Owner to see:** the stage-bar rule
-in `kit.html`; a row's ⋮ now lit while its menu is out, as the top bar's icons.
+batch's): button, icon button, number field, search, badge, tick box, chip, *Clear filters*,
+link, setting row, empty line (two looks kept, a fold the owner's), slider; the bar's ⌄ stays
+listed. A failed clean pass stops every plant. **Uncommitted in the tree (11-22):** check 10's browser half, the owner's choice (`restyles.md`
+*The check*): `parts-css.mjs`, suite `restyles.test.mjs` (passes); the stacked row's control
+type now its own (`restyles.mjs`: only `#count-tab`'s ticking digits differ). `faults.mjs` 10
+added (after *own box and reset shown*), 3 rewritten; 984 planted. **Next:** suites controls,
+layers, configurator, list; the 13 faults, the gate (1 at once, 1.2 GB free); one commit; then
+`INTERFACE.md`'s line for step 3. **For the owner:** the search popup's list inset (`restyles.md`).
+**Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
