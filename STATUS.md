@@ -15,11 +15,12 @@ followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: th
 **Step 2 done** (37377d8). **Step 3 done** (`reviews/h5-2026-11-18/restyles.md`; check 10,
 71fb836, its gate 34 ran, 34 caught, 0 missed); still listed: the bar's ⌄, the search popup's
 list. A failed clean pass stops every plant. **Step 4 done** (26489dc, its numbers).
-**Item 13 built, on disk** (agreed, `concept.md`; suites
-passed: catalogue 116, configurator 224, controls 183, restyles 6, theme); its gate, 83 faults
-1 at once, started detached (`tools/faults-detached.mjs --changed`), 0 ran, 0 caught, 0 missed
-at handover. **Next, exact:** `faults-run.txt`'s last line (none: started again); a miss fixed and
-run again; one commit of all on disk with its numbers, pushed, the file deleted; then item 15.
+**Item 13 built, on disk** (agreed, `concept.md`). Its gate (83 faults, 1 at once,
+`tools/faults-detached.mjs --changed`) stopped: the list suite's clean pass fails twice the same
+(`list.test.mjs` 618, *columns: at 420*), so 0 ran, 0 caught, 0 missed.
+**Next, exact:** find which change does it: the 3 new cards in the fixture's lists section, or
+`.hk-title`'s balance (the list suite reads `#lists .hk-title`); fix, list green, delete
+`faults-run.txt`, start the gate again; then one commit of all on disk with its numbers, pushed.
 **For the owner:** to see, `kit.html` *A line of figures*, *Tags*, *A long text, folded*; the
 search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s two newest.
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
