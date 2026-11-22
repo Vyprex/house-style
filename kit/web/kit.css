@@ -256,7 +256,7 @@ hk-icon { display: inline-flex; flex: none; }
    it stands. */
 .hk-segmented {
     display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; min-width: max-content;
-    border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline); font-size: var(--type-body);
+    border-radius: var(--radius); background: var(--hk-pills-ground, var(--surface-low)); border: 1px solid var(--hairline); font-size: var(--type-body);
 }
 .hk-segmented.hk-own-widths { grid-auto-columns: auto; }
 .hk-segmented > button {
@@ -536,6 +536,19 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-stacked > .hk-setting-value { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hk-stacked > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
 .hk-stacked > :not(.hk-setting-label, .hk-setting-value, hk-reset) { flex: 1 0 100%; min-width: 0; }
+/* A group of settings (.hk-setting-group, H5, item 16; Manhwara's Settings box), a part: its rows
+   under its heading, padding 18 20, 12 corners; the heading (.hk-setting-group-head) 13 px 600, an
+   icon 16 in the accent 8 before it, 16 under it; the rows 16 apart, no hairline between them. Its
+   ground the low surface on a page; in a panel (.hk-in-layer, the reader panel's cards) the high
+   one. On the low surface the pills' bar stands one step up (the owner's, 2026-11-22), as it
+   stands one above the page; in a panel it keeps the low one, darker than its card. */
+.hk-setting-group {
+    display: flex; flex-direction: column; gap: var(--space-4); padding: 18px 20px; border-radius: var(--radius);
+    background: var(--surface-low); --hk-pills-ground: var(--surface);
+}
+.hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); }
+.hk-setting-group-head { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
+.hk-setting-group-head > .hk-icon { flex: none; width: 16px; height: 16px; color: var(--accent); }
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers
@@ -1630,3 +1643,16 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 .hk-row-end-swap > .hk-icon-button { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }
+
+/* === 6. Screens: the patterns the owner has made the kit's (INTERFACE.md, the house kit 4) ======
+   Settings, a pattern (H5, item 16; Manhwara's): .hk-settings holds the side (.hk-settings-side:
+   the screen's .hk-title on a line 40, 14 over its upright tabs), 230 wide, staying as the page
+   scrolls, 24 under the top bar where the shell has one, else 24 from the window's top; 44 beside
+   it one section (.hk-settings-section), 820 at most: its .hk-heading on a line 40, level with the
+   title's, 14 under it its groups of settings, 12 apart. 1180 the whole at most. Layout alone. */
+.hk-settings { display: grid; grid-template-columns: 230px minmax(0, 820px); column-gap: 44px; align-items: start; max-width: 1180px; }
+.hk-settings-side { position: sticky; top: var(--space-5); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hk-shell:has(.hk-topbar) .hk-settings-side { top: calc(60px + var(--space-5)); }
+.hk-settings-side > .hk-title { display: flex; align-items: center; min-height: 40px; }
+.hk-settings-section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.hk-settings-section > .hk-heading { display: flex; align-items: center; min-height: 40px; margin-bottom: 2px; }

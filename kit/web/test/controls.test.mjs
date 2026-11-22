@@ -958,6 +958,52 @@ const tabLook = n => p.js(`(() => { ${tokenColour} const all = [...document.quer
     ok(moved.shownCount === 1 && moved.high && moved.iconAccent && moved.boxes === plain.boxes, 'tabs: another shown, nothing moves ' + JSON.stringify({ before: plain.boxes, after: moved.boxes }));
 }
 
+// A group of settings (H5, item 16; Manhwara's Settings box): padding 18 20, 12 corners; its heading
+// 13 px 600, an icon 16 in the accent 8 before it, 16 under it; its rows 16 apart. On a page the low
+// surface, the pills' bar one step up on the middle one (the owner's, 2026-11-22); in a panel the
+// high surface, the bar keeping the low one.
+const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElementById(${JSON.stringify(id)}), s = getComputedStyle(g), r = g.getBoundingClientRect(),
+        h = g.querySelector(':scope > .hk-setting-group-head'), hs = getComputedStyle(h), hr = h.getBoundingClientRect(), i = h.querySelector('.hk-icon'), ir = i.getBoundingClientRect(),
+        rg = document.createRange(); rg.selectNodeContents(h); rg.setStartAfter(i);
+    const rows = [...g.querySelectorAll(':scope > .hk-setting-row')].map(e => e.getBoundingClientRect()), bar = getComputedStyle(g.querySelector('.hk-segmented')).backgroundColor;
+    const r1 = n => Math.round(n * 10) / 10;
+    return { pad: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].join(' '), radius: s.borderTopLeftRadius, size: hs.fontSize, weight: hs.fontWeight,
+        icon: ir.width + 'x' + ir.height, word: r1(rg.getBoundingClientRect().left - ir.right), under: r1(rows[0].top - hr.bottom), apart: rows.slice(1).map((q, k) => r1(q.top - rows[k].bottom)).join(),
+        lined: [...g.querySelectorAll(':scope > .hk-setting-row')].some(e => getComputedStyle(e).borderTopWidth !== '0px'), iconAccent: getComputedStyle(i).color === ink('var(--accent)'),
+        low: s.backgroundColor === ground('var(--surface-low)'), high: s.backgroundColor === ground('var(--surface-high)'),
+        barMiddle: bar === ground('var(--surface)'), barLow: bar === ground('var(--surface-low)') }; })()`);
+{
+    const g = await groupLook('group-page');
+    ok(g.pad === '18px 20px 18px 20px' && g.radius === '12px', 'group of settings: padding 18 20, 12 corners ' + JSON.stringify(g));
+    ok(g.size === '13px' && g.weight === '600' && g.icon === '16x16' && g.iconAccent && g.word === 8 && g.under === 16,
+        'group of settings: its heading 13 px 600, an icon 16 in the accent 8 before it, 16 under it ' + JSON.stringify(g));
+    ok(g.apart === '16' && !g.lined, 'group of settings: its rows 16 apart, no hairline between them ' + JSON.stringify(g));
+    ok(g.low && g.barMiddle, 'group of settings: on a page the low surface, the pills\' bar one step up on the middle one ' + JSON.stringify(g));
+    const l = await groupLook('group-panel');
+    ok(l.high && l.barLow, 'group of settings: in a panel the high surface, the pills\' bar keeping the low one ' + JSON.stringify(l));
+}
+
+// Settings, a pattern (H5, item 16): the side 230, staying as the page scrolls (24 from the top, 84
+// under a top bar), the title on a line 40 14 over the tabs; 44 beside it the section, 820 at most,
+// its heading on a line 40 level with the title, 14 under it its groups, 12 apart.
+{
+    const st = await p.js(`(() => { const q = s => document.querySelector(s).getBoundingClientRect(), r1 = n => Math.round(n * 10) / 10;
+        window.scrollBy(0, q('#settings-screen').top - 100);   // the screen 100 down, the side where it stands
+        const side = document.querySelector('#settings-screen > .hk-settings-side'), ss = getComputedStyle(side), sd = side.getBoundingClientRect(),
+            title = q('#settings-title'), tabs = q('#settings-screen .hk-tabs'), sec = q('#settings-section'), head = q('#settings-heading'),
+            groups = [...document.querySelectorAll('#settings-section > .hk-setting-group')].map(e => e.getBoundingClientRect());
+        const shell = document.createElement('div'); shell.className = 'hk-shell'; shell.innerHTML = '<div><header class="hk-topbar"></header><div class="hk-settings-side"></div></div>';
+        document.body.append(shell); const under = getComputedStyle(shell.querySelector('.hk-settings-side')).top; shell.remove();
+        return { side: r1(sd.width), sticky: ss.position, top: ss.top, under, title: r1(title.height), tabs: r1(tabs.top - title.bottom), beside: r1(sec.left - sd.right),
+            most: (() => { const sc = document.getElementById('settings-screen'); sc.style.width = '1600px'; const w = [r1(q('#settings-section').width), r1(sc.getBoundingClientRect().width)]; sc.style.width = ''; return w.join(); })(),
+            head: r1(head.height), level: r1(head.top - title.top), groups: r1(groups[0].top - head.bottom), apart: r1(groups[1].top - groups[0].bottom) }; })()`);
+    ok(st.side === 230 && st.sticky === 'sticky' && st.top === '24px' && st.under === '84px',
+        'settings: the side 230, staying as the page scrolls, 24 from the top and 84 under a top bar ' + JSON.stringify(st));
+    ok(st.title === 40 && st.tabs === 14 && st.beside === 44 && st.most === '820,1180',
+        'settings: the title on a line 40, 14 over the tabs; 44 beside the side the section, 820 at most, 1180 the whole ' + JSON.stringify(st));
+    ok(st.head === 40 && st.level === 0 && st.groups === 14 && st.apart === 12, 'settings: the heading on a line 40 level with the title, 14 under it the groups, 12 apart ' + JSON.stringify(st));
+}
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

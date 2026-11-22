@@ -59,6 +59,8 @@
     .kp-control > .hk-note { margin: 0; }
     /* A card as a reader panel's (Manhwara's setting card), raised on the panel. */
     .kp-raised { background: var(--surface-high); border-radius: var(--radius); padding: var(--space-4); }
+    /* A piece of a page on the page's own ground, out of the card's (a group of settings, Settings). */
+    .kp-page { background: var(--bg); border-radius: var(--radius); padding: var(--space-4); }
     .kp-said { margin: var(--space-3) 0 0; min-height: 1.45em; }
 
     .kp-icons { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -290,6 +292,33 @@
                 <div class="kp-raised"><hk-stepper id="st" step="chapter" value="56" data-say></hk-stepper></div>
                 <div class="kp-raised"><hk-stepper id="st-week" step="week" heading="This week" first data-say></hk-stepper></div>
                 <p class="hk-note">On a raised card, as in a reader's panel. 300 chapters: the middle opens them all with a search; the week's place is the page's, and there is no week before this one.</p></div>
+            <div class="kp-control" id="group-card"><h3>A group of settings</h3>
+                <div class="kp-page"><section class="hk-setting-group" id="group-page" aria-labelledby="group-page-head">
+                    <h3 class="hk-setting-group-head" id="group-page-head"><svg class="hk-icon" data-icon="view-rows"></svg>Strip</h3>
+                    <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="gp-gap-name">Gap between pages</span>
+                        <hk-segmented id="gp-gap" value="8" aria-labelledby="gp-gap-name"><button data-value="0">None</button><button data-value="8">Small</button><button data-value="24">Large</button></hk-segmented></div>
+                    <div class="hk-setting-row"><span class="hk-setting-label">Hide the cursor</span>
+                        <hk-switch id="gp-cursor" label="Hide the cursor" checked></hk-switch></div></section></div>
+                <section class="hk-setting-group hk-in-layer" id="group-panel" aria-labelledby="group-panel-head">
+                    <h3 class="hk-setting-group-head" id="group-panel-head"><svg class="hk-icon" data-icon="view-rows"></svg>Strip</h3>
+                    <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="gl-gap-name">Gap between pages</span>
+                        <hk-segmented id="gl-gap" value="8" aria-labelledby="gl-gap-name"><button data-value="0">None</button><button data-value="8">Small</button><button data-value="24">Large</button></hk-segmented></div></section>
+                <p class="hk-note">On a page (above, on the page's ground) the low surface, the pills' bar one step up in it; in a panel (below, on this card) the high surface, the bar keeping the low one.</p></div>
+            <div class="kp-control" id="settings-card" style="grid-column: 1 / -1"><h3>Settings</h3>
+                <div class="kp-page"><div class="hk-settings" id="settings-screen">
+                    <div class="hk-settings-side"><h1 class="hk-title" id="settings-title">Settings</h1>
+                        <nav class="hk-tabs hk-upright" aria-label="Settings">
+                            <a class="hk-tab" href="#settings-themes"><svg class="hk-icon" data-icon="theme"></svg>Themes</a>
+                            <a class="hk-tab" href="#settings-reader" aria-current="page"><svg class="hk-icon" data-icon="library"></svg>Reader</a>
+                            <a class="hk-tab" href="#settings-downloads"><svg class="hk-icon" data-icon="download"></svg>Downloads and storage</a></nav></div>
+                    <div class="hk-settings-section" id="settings-section"><h2 class="hk-heading" id="settings-heading">Reader</h2>
+                        <section class="hk-setting-group" aria-labelledby="sg-strip"><h3 class="hk-setting-group-head" id="sg-strip"><svg class="hk-icon" data-icon="view-rows"></svg>Strip</h3>
+                            <div class="hk-setting-row hk-stacked"><span class="hk-setting-label" id="sg-gap-name">Gap between pages</span>
+                                <hk-segmented id="sg-gap" value="8" aria-labelledby="sg-gap-name"><button data-value="0">None</button><button data-value="8">Small</button><button data-value="24">Large</button></hk-segmented></div></section>
+                        <section class="hk-setting-group" aria-labelledby="sg-reading"><h3 class="hk-setting-group-head" id="sg-reading"><svg class="hk-icon" data-icon="library"></svg>Reading</h3>
+                            <div class="hk-setting-row"><span class="hk-setting-label">Hide the cursor</span>
+                                <hk-switch id="sg-cursor" label="Hide the cursor" checked></hk-switch></div></section></div></div></div>
+                <p class="hk-note">The title over the tabs in a side that stays as the page scrolls, beside it one section: its heading level with the title, its groups of settings under it.</p></div>
         </div>
         <p class="kp-said hk-note" id="said" aria-live="polite">&nbsp;</p>
     </section>

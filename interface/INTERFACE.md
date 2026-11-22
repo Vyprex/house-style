@@ -568,6 +568,19 @@ the first built so (H5); a part built before follows when it is next changed.
   click shows its section in place, at its top, and replaces the step (*Moving around*). Tabs
   across wait for a project that shows them. The app's own: its sections, their words, icons and
   addresses.
+- **A group of settings**, built (H5, item 16; Manhwara's Settings): a box of setting rows under
+  its heading, padding 18 20, 12 corners; its heading 13 px 600, an icon 16 in the accent 8
+  before it, 16 under it; its rows 16 apart, never a hairline between them (the key list's).
+  Its ground the low surface on a page, the high one in a panel, so the reader panel's cards are
+  this part. On the low surface the pills' bar stands one step up, on the middle surface, as it
+  stands one above the page (the owner's, 2026-11-22); in a panel it keeps the low one, darker
+  than its card. The app's own: its heading's words and icon, its rows.
+- **Settings**, a pattern, built (H5, item 16; Manhwara's): the screen's title over its upright
+  tabs, 14 apart, in a side 230 wide that stays as the page scrolls (24 under the top bar where
+  the shell has one, else 24 from the window's top); 44 beside it one section, 820 at most: its heading on a line 40,
+  level with the title's, 14 under it its groups of settings, 12 apart. A tab picked shows its
+  section at its top and replaces the step (*Moving around*). The app's own: its sections, their
+  groups and rows.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
 - **The art across a screen's top**, built (H5, item 12; Manhwara's series page): the picture's
@@ -617,7 +630,7 @@ Agreed, built in its batch: presets; the tile and the ranked bar; the
 theme picker of small cards. So are the screen patterns: the editor (× and *Save*, *Delete*
 at its foot, a question on leaving unsaved — a record saves, a setting never does), the page of
 steps (the steps beside, ✓ done, – skipped, a foot of *Back · Skip · Continue*), the page of
-figures, Settings.
+figures. Settings is built (H5, item 16, above).
 
 ### Text on a screen
 
@@ -757,7 +770,8 @@ figures, Settings.
 - **The message after a change:** a toast at the top of the window, centred, one at a time,
   with Undo, gone after 6 s (2.4 s without Undo) and held while the pointer or focus is on it; a
   fault's message, its sign in red before the words, stays until its × (Manhwara's, H3).
-- **Settings:** its sections as upright tabs on one screen (*What each part may vary*), each a link.
+- **Settings:** its sections as upright tabs on one screen, each a link, each section's settings
+  in groups (*What each part may vary*, the Settings pattern).
 - Controls 40 px high; the one small size 32 px (a small button, a small icon button, a control
   set in a row); the scrollbar drawn in the theme.
 

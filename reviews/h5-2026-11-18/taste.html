@@ -130,6 +130,9 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 .lined .rows > :not(:last-child) { padding-bottom: 12px; }
 .rows .hk-setting-label > .hk-note { color: var(--text-faint); }
 .rows .stack { display: grid; gap: 8px; }
+/* The pills' bar in a box (item 16's last taste): the kit's bar has the low surface, the box's own. */
+.barup .group .hk-segmented:not(.hk-apart) { background: var(--surface); }
+.barsunk .group .hk-segmented:not(.hk-apart) { background: var(--bg); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -263,6 +266,21 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
         <div class="screen" data-t="settings16"></div></div>
       <div class="pane"><h3>(b) In the muted grey</h3><p class="figs">The shown tab's icon alone in the accent</p>
         <div class="screen greyicon" data-t="settings16"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 16 · The pills' bar in a box (Settings)</h2>
+    <p class="how">The kit's pills stand on a bar of the low surface, one step above the page. The box is the low surface
+      too, so in it the bar's ground is the box's own and only its outline shows. In the reader's panel the cards are the
+      high surface and the bar shows darker than them.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The box's own</h3><p class="figs">As the kit is now: the bar's outline alone</p>
+        <div class="screen sect16" data-t="reader-section"></div></div>
+      <div class="pane"><h3>(b) One step up <span class="rec">Recommended</span></h3><p class="figs">The bar on --surface: one step above the box, as on the page</p>
+        <div class="screen sect16 barup" data-t="reader-section"></div></div>
+      <div class="pane"><h3>(c) Sunk</h3><p class="figs">The bar on the page's ground, darker than the box</p>
+        <div class="screen sect16 barsunk" data-t="reader-section"></div></div>
     </div>
   </section>
 </div>

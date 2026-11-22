@@ -571,6 +571,16 @@ export const parts = [
         places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'its reset arrow, on the control\'s open side' }],
         holds: { in: '.hk-setting-row > :not(.hk-setting-label, .hk-setting-value, hk-reset)', says: 'Its control: the app\'s pick of any (a switch, pills, a menu\'s button, a slider, a number, a colour, a place picker, chips, a cycle button).' },
         fixture: { section: 'controls', cards: ['2 · A switch', '3 · A row of pills', '4 · A cycle button', 'A setting, stacked'] } },
+    { id: 'setting-group', name: 'A group of settings', group: 'parts', state: built, line: 'What each part may vary, a group of settings',
+        content: 'Its heading\'s words and icon; its rows.',
+        fixed: ['Padding 18 20, 12 corners; its heading 13 px 600, an icon 16 in the accent 8 before it, 16 under it',
+            'Its rows 16 apart, never a hairline between them',
+            'On a page the low surface, the pills\' bar in it one step up on the middle surface; in a panel the high surface, the bar keeping the low one'],
+        classes: ['hk-setting-group', 'hk-setting-group-head', 'hk-in-layer'],
+        use: ['<section class="hk-setting-group" aria-labelledby="<its heading\'s id>"> holding first its <h3 class="hk-setting-group-head" id="…"> (an <svg class="hk-icon"> then its words), then its setting rows (.hk-setting-row, stacked or not).',
+            'In a panel (a reader panel\'s cards): .hk-in-layer on the .hk-setting-group.'],
+        places: [{ part: 'setting', where: 'its rows, 16 apart' }],
+        fixture: { section: 'controls', cards: ['A group of settings'] } },
     { id: 'presets', name: 'Presets', group: 'parts', ...agreed(), line: 'The parts every app has, presets',
         options: [
             { id: 'keep', name: 'How a change is kept', says: 'Whether a change to a preset holds at once, with Undo, or waits for Save.', group: 'Keeping changes', default: 'undo', values: [
@@ -749,7 +759,19 @@ export const parts = [
             { part: 'panel', where: 'the bell\'s, holding the app\'s own' }] },
 
     // --- Patterns: screens ------------------------------------------------------------------
-    { id: 'settings', name: 'Settings', group: 'screens', ...agreed(), line: 'The parts every app has, a setting' },
+    { id: 'settings', name: 'Settings', group: 'screens', state: built, line: 'What each part may vary, settings',
+        content: 'Its sections, each a tab and an address; each section\'s heading, its groups of settings and their rows.',
+        fixed: ['The title over the upright tabs, 14 apart, in a side 230 wide staying as the page scrolls: 24 under the top bar where the shell has one, else 24 from the top',
+            '44 beside it one section, 820 at most: its heading on a line 40, level with the title\'s, 14 under it its groups of settings, 12 apart; 1180 the whole',
+            'A tab picked shows its section at its top and replaces the step'],
+        classes: ['hk-settings', 'hk-settings-side', 'hk-settings-section'],
+        use: ['A pattern: it places the title, the tabs and the section\'s groups, and sets nothing of their look.',
+            '<div class="hk-settings"> holding <div class="hk-settings-side"> (the <h1 class="hk-title">, then the <nav class="hk-tabs hk-upright">) and <div class="hk-settings-section"> (its <h2 class="hk-heading">, then its .hk-setting-group boxes).',
+            'A plain click on a tab: the app draws its section, scrolls to the top and replaces the step (replaceWith in places.js), so Back leaves Settings; a middle or modified click is the browser\'s.'],
+        places: [
+            { part: 'tabs', where: 'in the side, under the title: the sections' },
+            { part: 'setting-group', where: 'the section\'s groups, 12 apart' }],
+        fixture: { section: 'controls', cards: ['Settings'] } },
     { id: 'steps', name: 'A page of steps', group: 'screens', ...agreed(), line: 'What each part may vary' },
     { id: 'editor', name: 'The editor', group: 'screens', ...agreed(), line: 'What each part may vary' },
     { id: 'figures', name: 'A page of figures', group: 'screens', ...agreed(), line: 'What each part may vary' },

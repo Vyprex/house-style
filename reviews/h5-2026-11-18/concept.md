@@ -490,9 +490,13 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     box, its rows 10 16, gives way. **Taste, picked** (2026-11-22, `taste.html` *Item 16*): the
     rows **16 apart** (*"go with space apart"*; Vocara's hairlines, the key list's, turned down)
     and the heading's icon **in the accent** (*"go with in the accent"*; the muted grey turned
-    down). Unanswered: in the box (the low surface) the pills' bar has the box's own ground, only
-    its outline showing; whether the box raises its controls' ground, as the reader's panel's
-    cards (the high surface) do. **Binds every
+    down). In the box (the low surface) the pills' bar had the box's own ground, only its outline
+    showing: **raised one step** (2026-11-22, `taste.html` *Item 16 · The pills' bar in a box*,
+    *"One step up"*), the bar on `--surface`, one above the box as it is one above the page; the
+    box sets the custom property the pills read (`--hk-pills-ground`), never their look. In a panel
+    (the high surface) the bar keeps the low one, darker than its card, as now; the box's own and
+    sunk turned down. A field's ground in the box (the low surface too, its outline strong) is not
+    yet shown to the owner. **Binds every
     app's Settings** to the title and tabs in a column beside one section, an icon on every tab,
     each group of settings the kit's box. Manhwara's own `.settings` and `.setting-section` give
     way at its carry; Vocara's title moves into the side, its sections take icons, its rows the box.

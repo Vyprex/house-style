@@ -12,13 +12,11 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15
-committed.** **Item 16 built, not committed** (the pills' bar in a box one step up, picked;
-`concept.md` item 16): `.hk-setting-group`, `.hk-settings`, both built in `options.js`;
-catalogue, controls 197, configurator 224, restyles 6 passed; all 1051 plant. **Next, exact:**
-its gate (`--changed`, 94 faults, about 95 minutes, 1 at once) stopped at controls' clean pass
-(the stepper's 5000 rows 258 ms, its limit 250, at 0.84 GB free; `LESSONS.md` 11-21): 0 ran,
-0 caught, 0 missed. Rerun it with more memory free; fix a miss, commit, push. **For the owner:**
+**Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15, 16
+committed** (16: `.hk-setting-group`, `.hk-settings`; the pills' bar in a box one step up; its
+gate 94 ran, 94 caught, 0 missed, 1896 s 1 at once at 1.39 GB free, controls alone first: the
+stepper 143 ms). **Next, exact:** item 17, the theme picker (`concept.md` item 17), sorted by
+`KIT.md` step 3. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
