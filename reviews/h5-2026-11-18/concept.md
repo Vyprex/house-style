@@ -533,6 +533,19 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
     *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row
     faint as a row switched off. A hidden shelf never loads.
+    **Sorted** (KIT.md step 3) **and agreed** (the owner, 2026-11-22, *"go with the switch"*):
+    parts as they are, the list with two of its options, *Drag to reorder* and *Switch on each
+    row*; **no eye**: it would be a second figure for what the row's switch already says (the row
+    faint by itself), the only one not a switch on a screen of switches, and the configurator
+    already draws an app's own order as rows with a handle and a switch. **New, a placing:** a
+    group of settings holds a list (`places` gains `list`), its rows in the group with no box of
+    their own, the group's ground under them. A switched-off row keeps its place and its handle
+    (the app keeps the order and the hidden ones apart), so a shelf shown again comes back where
+    it was; the configurator's own order, whose value is the switched-on ones in order, keeps
+    putting the off ones last. No project changes now (both options off by default, the placing
+    new); Manhwara takes it at its carry, Settings › Home a group *Shelves* holding the list.
+    Turned down: the eye, as D2 first had it; the list as a box of its own among the groups (a
+    box unlike them, with no group's heading).
 20. **Parts and patterns apart** (the owner's word, 2026-11-20, *"I'll trust you about it"*, on
     the plan in `STATUS.md` cf9be00 and `LESSONS.md` 11-20; built next, before item 7, so items
     7–19 are sorted by its step). In `INTERFACE.md` and the catalogue, two tiers. A **part** has

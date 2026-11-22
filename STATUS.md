@@ -9,12 +9,13 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8); build order
 steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
-17, 19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items
-13, 15, 16, 17 committed** (17, the theme picker `<hk-themes>`: its gate named, not `--changed`,
-the owner's word 11-22, 46 of `--changed`'s 101 bearing on it, `LESSONS.md` *Open*'s newest; the
-numbers in its commit). **Next, exact:** item 19, read in `concept.md` and built as the items
-before it; its gate named from `--changed --list` as that entry says, until `touchedBy` takes an
-entry for its function (proposed there). **For the owner:**
+19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items 13,
+15–17 committed** (17's gate named, the owner's word: `LESSONS.md` *Open*'s newest). **Item 19
+agreed** (`concept.md` item 19: the switch, no eye). **Next, exact:** build it: `setting-group`'s
+`places` gains `list` (no box of its own, the group's ground under it, its figures named in
+building), CSS, a fixture card (a *Shelves* group, handle and switch, one off), controls' checks
+(an off row keeps its place and handle), INTERFACE.md's rule, `kit.html` to the owner; its gate
+named from `--changed --list` as that lesson says. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
