@@ -111,6 +111,25 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 .settings { display: flex; gap: 32px; align-items: flex-start; }
 .settings .title { font-size: 26px; font-weight: 650; height: 40px; margin-bottom: 14px; }
 .settings .box { flex: 1; min-width: 0; height: 180px; border-radius: 12px; background: var(--surface-low); border: 1px solid var(--hairline); margin-top: 54px; }
+
+/* The Settings pattern (item 16): the side 230 (the title's line 40, 14 to the tabs) and 44 to the
+   section; the section's heading 18 on a line 40, 14 under it its groups, 12 apart. A group of
+   settings: Manhwara's box, padding 18 20, radius 12, the low surface; its heading 13 px 600, an
+   icon 16 and 8 apart, 16 under it. The rows the kit's .hk-setting-row (least 48) and .hk-stacked. */
+.set16 { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: start; }
+.set16 .title { display: flex; align-items: center; height: 40px; margin: 0 0 14px; font-size: 26px; font-weight: 650; }
+.sect16 > .hk-heading { display: flex; align-items: center; min-height: 40px; margin: 0 0 14px; }
+.groups { display: flex; flex-direction: column; gap: 12px; }
+.group { margin: 0; padding: 18px 20px; border-radius: 12px; background: var(--surface-low); }
+.group h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13px; font-weight: 600; }
+.group h4 .hk-icon { width: 16px; height: 16px; color: var(--accent); }
+.greyicon .group h4 .hk-icon { color: var(--text-muted); }
+.rows { display: flex; flex-direction: column; gap: 16px; }
+.lined .rows { gap: 0; }
+.lined .rows > * + * { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.lined .rows > :not(:last-child) { padding-bottom: 12px; }
+.rows .hk-setting-label > .hk-note { color: var(--text-faint); }
+.rows .stack { display: grid; gap: 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -124,6 +143,9 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
   <symbol id="palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
   <symbol id="cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+  <symbol id="strip" viewBox="0 0 24 24"><path d="M8 3h8v18H8z M4 7v10 M20 7v10"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 </svg>
 
@@ -139,7 +161,7 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 <div class="wrap">
   <h1>Batch H5: the matters of taste</h1>
   <p class="lede">Step 3 of batch H5 (<b>concept.md</b>, <i>The proposal</i>): everything else there is the kit's figures or
-    Manhwara's where the kit has nothing. These four are taste, each drawn both ways on the dark base with the kit's own
+    Manhwara's where the kit has nothing. These are taste (item 16's two added 2026-11-22), each drawn both ways on the dark base with the kit's own
     parts where it has them, the recommended one marked. <b>Hover and click into them.</b></p>
 
   <section>
@@ -217,6 +239,32 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
         <div class="screen" data-t="tabs-screen"></div></div>
     </div>
   </section>
+
+  <section>
+    <h2>Item 16 · Between a group's rows (Settings)</h2>
+    <p class="how">Manhwara's Settings › Reader, each group of settings the kit's new box. Manhwara sets a group's rows apart by
+      <b>space</b>; Vocara draws a <b>hairline</b> between them, as the kit's key list does. A box holds rows of both kinds:
+      the control beside its name (a switch, a button) and under it at the whole width (pills, a slider).</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) Space <span class="rec">Recommended</span></h3><p class="figs">The rows 16 apart, Manhwara's</p>
+        <div class="screen sect16" data-t="reader-section"></div></div>
+      <div class="pane"><h3>(b) Hairlines</h3><p class="figs">A hairline between rows, 12 above and below it, Vocara's</p>
+        <div class="screen sect16 lined" data-t="reader-section"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 16 · A group's heading icon (Settings)</h2>
+    <p class="how">The whole screen, the section narrower than its real 820. The shown tab's icon is the accent (item 15): one
+      sign of where one is. Manhwara's group headings put their icons in the accent too, as its reader's panel does; in
+      grey, the tab's stays the one accent icon on the screen.</p>
+    <div class="panes">
+      <div class="pane"><h3>(a) In the accent <span class="rec">Recommended</span></h3><p class="figs">Manhwara's, as seen in the reader's panel</p>
+        <div class="screen" data-t="settings16"></div></div>
+      <div class="pane"><h3>(b) In the muted grey</h3><p class="figs">The shown tab's icon alone in the accent</p>
+        <div class="screen greyicon" data-t="settings16"></div></div>
+    </div>
+  </section>
 </div>
 
 <template id="search-inner">
@@ -244,9 +292,62 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
   </div>
 </template>
 
+<template id="reader-section">
+  <h2 class="hk-heading">Reader</h2>
+  <div class="groups">
+    <section class="group"><h4><svg class="hk-icon"><use href="#strip"/></svg>Strip</h4>
+      <div class="rows">
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Width</span><span class="hk-setting-value">720 px</span>
+          <div class="stack">
+            <div class="hk-segmented" role="radiogroup" aria-label="Width"><button role="radio" aria-checked="false">600</button><button role="radio" aria-checked="true">720</button><button role="radio" aria-checked="false">900</button><button role="radio" aria-checked="false">Page</button><button role="radio" aria-checked="false">Full</button></div>
+            <hk-slider style="--fill: 21.6%"><input type="range" min="400" max="1880" step="40" value="720" aria-label="Width"></hk-slider></div></div>
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Gap between pages</span>
+          <div class="hk-segmented" role="radiogroup" aria-label="Gap between pages"><button role="radio" aria-checked="false">None</button><button role="radio" aria-checked="true">Small</button><button role="radio" aria-checked="false">Large</button></div></div>
+      </div></section>
+    <section class="group"><h4><svg class="hk-icon"><use href="#book"/></svg>Reading</h4>
+      <div class="rows">
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Auto scroll speed</span><span class="hk-setting-value">180 px/s</span>
+          <hk-slider style="--fill: 27.6%"><input type="range" min="20" max="600" step="10" value="180" aria-label="Auto scroll speed"></hk-slider></div>
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Clicking the page</span>
+          <div class="hk-segmented" role="radiogroup" aria-label="Clicking the page"><button role="radio" aria-checked="true">Shows the controls</button><button role="radio" aria-checked="false">Does nothing</button></div></div>
+        <div class="hk-setting-row"><span class="hk-setting-label">Hide the cursor<span class="hk-note">It comes back when the mouse moves</span></span>
+          <button class="hk-switch" role="switch" aria-checked="true" aria-label="Hide the cursor"></button></div>
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Counts as read at</span><span class="hk-setting-value">90 %</span>
+          <hk-slider style="--fill: 80%"><input type="range" min="50" max="100" step="5" value="90" aria-label="Counts as read at"></hk-slider></div>
+      </div></section>
+    <section class="group"><h4><svg class="hk-icon"><use href="#keyboard"/></svg>Keys</h4>
+      <div class="rows">
+        <div class="hk-setting-row"><span class="hk-setting-label">Shortcuts</span><button class="hk-button">Change</button></div>
+      </div></section>
+  </div>
+</template>
+<template id="settings16">
+  <div class="set16">
+    <div><div class="title">Settings</div>
+      <div class="tabs iconaccent" role="tablist" aria-orientation="vertical">
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#palette"/></svg>Themes</button>
+        <button class="tab" role="tab" aria-selected="true"><svg class="hk-icon"><use href="#book"/></svg>Reader</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#bell"/></svg>New chapters</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#download"/></svg>Downloads and storage</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#user"/></svg>Accounts</button>
+        <button class="tab" role="tab" aria-selected="false"><svg class="hk-icon"><use href="#info"/></svg>About</button>
+      </div></div>
+    <div class="sect16" data-t="reader-section"></div>
+  </div>
+</template>
+
 <script>
-// Each pane's content from its template; a tab or a rail place is picked by a click (the look under test).
-for (const el of document.querySelectorAll('[data-t]')) el.append(document.getElementById(el.dataset.t).content.cloneNode(true));
+// Each pane's content from its template, a template's own placeholders filled in turn; a tab, a rail
+// place or a pill is picked by a click (the look under test).
+for (let el; (el = document.querySelector('[data-t]'));) {
+    const t = el.dataset.t; el.removeAttribute('data-t'); el.append(document.getElementById(t).content.cloneNode(true)); }
+for (const seg of document.querySelectorAll('.group .hk-segmented')) seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of seg.children) x.setAttribute('aria-checked', String(x === b)); });
+for (const sw of document.querySelectorAll('.group .hk-switch')) sw.addEventListener('click', () =>
+    sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+for (const r of document.querySelectorAll('.group input[type="range"]')) r.addEventListener('input', () =>
+    r.parentElement.style.setProperty('--fill', `${(r.value - r.min) / (r.max - r.min) * 100}%`));
 for (const list of document.querySelectorAll('.tabs')) list.addEventListener('click', e => {
     const tab = e.target.closest('.tab'); if (!tab) return;
     for (const t of list.children) t.setAttribute('aria-selected', String(t === tab)); });

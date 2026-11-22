@@ -12,17 +12,18 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 (3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Steps 2–4 done** (37377d8, 71fb836, 26489dc); still listed: the bar's ⌄, the search popup's
-list. **Items 13 and 15 committed** (b001f03; 15 this session, its gate 85 ran, 84 caught, 1
-missed, fixed: `LESSONS.md` *Open*, the two newest). **Next, exact: item 16** (the Settings
-pattern), sorted by `KIT.md` step 3 and put to the owner; nothing built before the owner's word.
-Both apps' Settings already read: their figures under item 16 in `concept.md`, not read again.
+**Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15
+committed** (15's gate 85 ran, 84 caught, 1 missed, fixed). **Item 16** sorted and agreed
+(`concept.md` item 16, *Sorted*; new part `.hk-setting-group`). **Waiting on the owner:** its two
+tastes in `taste.html` *Item 16* (rows apart by space or hairlines; the heading icon accent or
+grey; the first of each recommended), and whether the box raises its controls' ground (the
+pills' bar there has the box's own, only its outline showing). **Next, exact:** with the picks,
+build item 16 (`INTERFACE.md`, pattern and part in `kit/web/`, `settings` built), then its gate.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long text,
-folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest.
-**Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
-**For the owner:** `.hk-place` (item 1) keeps a `text-decoration: none` the kit's `a` rule already
-does (as the tab's, deleted in item 15); deleted too, or kept as the place's own (recommended:
-deleted, as the 11-21 lesson says).
+folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest; the
+stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
+**For the owner:** `.hk-place` keeps a `text-decoration: none` the kit's `a` rule already does (the
+tab's went in item 15); deleted too (recommended, the 11-21 lesson) or kept as the place's own.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

@@ -474,6 +474,26 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     44 against 170 and 22, a heading 20 against a 12 px label, icons or none (upright tabs fix an
     icon 18). The kit's: `.hk-title` 26, `.hk-heading` 18, `.hk-setting-row`, upright tabs;
     `options.js` holds `settings` agreed (group `screens`).
+    **Sorted by KIT.md step 3** (2026-11-22; agreed by the owner the same day, *"go"*). *The
+    pattern* (`settings`, layout alone): the side (the title over the tabs, 14 apart) 230, sticky,
+    44 to the section, 820 at most, 1180 the whole; the section's groups 12 apart. The side sticks
+    at the shell's height, not Manhwara's 84: under the top bar its 60 and the screen's 24 above,
+    beside a rail the 24 alone. Vocara's title across the top, 170 and 22, gives way: upright tabs
+    fix an icon 18, which 170 has no room for. *Used as they are:* `.hk-title` 26, its line 40 so
+    it stands level with the section's heading line; upright tabs (item 15); `.hk-heading` 18, its
+    line 40, 14 under it (Manhwara's 20 gives way, as item 8); `.hk-setting-row` and
+    `.hk-stacked`, whose least 48 stands (Manhwara's Settings rows 40 give way). *A new part* (case
+    5; H4 left Manhwara's box its own): **a group of settings** (`.hk-setting-group`), Manhwara's
+    box (padding 18 20, radius 12, its heading inside, 13 px 600, an icon 16 and 8 apart, 16 under
+    it), its ground the low surface on a page and the high one in a panel, so the reader's panel's
+    cards are the same part; the heading's words and icon the app's. Vocara's caps label over a
+    box, its rows 10 16, gives way. **Taste**, in `taste.html`: between a group's rows space (16,
+    Manhwara's; recommended, as a box mixes rows beside and stacked) or hairlines (Vocara's, the
+    key list's); the heading's icon in the accent (Manhwara's; recommended, seen in the reader's
+    panel) or the muted grey (the shown tab's accent icon then the screen's one). **Binds every
+    app's Settings** to the title and tabs in a column beside one section, an icon on every tab,
+    each group of settings the kit's box. Manhwara's own `.settings` and `.setting-section` give
+    way at its carry; Vocara's title moves into the side, its sections take icons, its rows the box.
 17. **The theme picker** (`hk-themes`, agreed in INTERFACE.md): a grid of cards 168 at least, 12
     apart; each 117 high, padding 12, radius 12, gap 10, drawn in **its own theme's colours** (its
     ground, the strong hairline, the name 13 px 700 in its accent; a small screen: a cover 26 × 36
