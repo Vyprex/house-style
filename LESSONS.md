@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A restyle moved into an option keeps its weight and its place among the part's
+  own states.** The cover's tick box rules (`.hk-cover > .hk-check`, 0,2,0 and 0,3,0) stood after
+  the box's own hover and ticked rules of the same weight; moved first to just after the box's base
+  rule, a ticked cover box would have turned ink under the pointer, and the chip's ticked box the
+  other way round. `restyles.mjs` reads no pointer, so it would have shown 0 differ. For each
+  moved rule: its specificity before and after, and which of the part's own rules of equal weight
+  it stood before or after; the option goes where that order holds. A colour read just after a
+  tick waits for the easing (`eased()`), as hk-picks eases a box's ground.
+
 - **2026-11-22 — A picture opened and a question asked in the same breath is a question asked
   unseen.** For the head row's search at 36 or 32 the session opened its picture and at once put
   the choice in a dialog; the owner answered *"didn't we decide that you'd show me both versions

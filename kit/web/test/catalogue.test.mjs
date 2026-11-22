@@ -161,9 +161,6 @@ const roots = {   // the names that make a thing that part, in markup
     backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
 };
 const stillToGo = [
-    '.hk-chip → tick-boxes: .hk-chip:not([aria-pressed=], :disabled, [aria-disabled=]):hover > .hk-check',
-    '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check',
-    '.hk-chip → tick-boxes: .hk-chip[aria-pressed=] > .hk-check > .hk-tick',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets=] [data-own] + hk-slider',
     '.hk-menu → slider: .hk-menu[facets] [data-own] + hk-slider > :is(hk-reset, .hk-slider-room)',
@@ -177,10 +174,7 @@ const stillToGo = [
     'hk-filter → chips: hk-filter[panel] > .hk-chip > .hk-icon',
     '.hk-list-tools → chips: :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button)',
     '.hk-list-tools → button: .hk-list-tools > .hk-button.quiet',
-    '.hk-group-head → tick-boxes: .hk-group-head > .hk-check',
     '.hk-group → empty: .hk-group .hk-empty',
-    '.hk-cover → tick-boxes: .hk-cover > .hk-check',
-    '.hk-cover → tick-boxes: .hk-cover > .hk-check:is([aria-checked=], [aria-checked=])',
     '.hk-list-foot → link: .hk-list-foot > .hk-see-all',
     '.hk-list-foot → setting: .hk-list-foot > .hk-setting-row',
     '.hk-list-foot → setting: .hk-list-foot > a + .hk-setting-row',

@@ -104,8 +104,15 @@ export const parts = [
 
     // --- Controls ---------------------------------------------------------------------------
     { id: 'tick-boxes', name: 'Tick boxes', group: 'controls', state: built, line: 'Which control for what, 1',
-        fixed: ['Only to pick rows of a list, or several of a set in one answer', 'Never for a setting'],
-        classes: ['hk-check', 'hk-tick', 'hk-some'],
+        content: 'Whether it is ticked, unticked or some of a set (aria-checked true, false, mixed); where it stands: in a control that is pressed as a whole (.hk-in-control: a chip with a picture), beside a heading (.hk-on-heading: a group\'s pick-all), on a picture (.hk-on-picture: a cover\'s).',
+        fixed: ['Only to pick rows of a list, or several of a set in one answer', 'Never for a setting',
+            'In a control, the state of what holds it: its edge in ink under the pointer with it, ticked in the accent while it is pressed, whatever the control\'s tint',
+            'Beside a heading, on the heading\'s letters: its foot on their baseline, raised by its half less half their capitals',
+            'On a picture, a dark ground and a white edge; ticked, the accent'],
+        classes: ['hk-check', 'hk-tick', 'hk-some', 'hk-in-control', 'hk-on-heading', 'hk-on-picture'],
+        use: ['In a control: <span class="hk-check hk-in-control" aria-hidden="true"> holding the tick icon, first in the control, which carries aria-pressed; hk-chips draws it in a chip with a picture.',
+            'Beside a heading: <button class="hk-check hk-on-heading" role="checkbox"> before the heading, in a line set on the baseline (a group\'s .hk-group-head).',
+            'On a picture: <button class="hk-check hk-on-picture" role="checkbox"> in the .hk-cover, after the picture.'],
         fixture: { section: 'controls', cards: ['1 · Tick boxes'] } },
     { id: 'switch', name: 'A switch', group: 'controls', state: built, line: 'Which control for what, 2',
         content: 'Its words.',

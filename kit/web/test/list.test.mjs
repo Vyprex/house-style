@@ -737,7 +737,7 @@ const coverLook2 = () => p.js(`(() => { const grid = document.getElementById('li
     const t = a.querySelector('.hk-cover-title'), tr = t.getBoundingClientRect(), tc = getComputedStyle(t);
     const badge = grid.querySelector('.hk-badge'), b = badge.getBoundingClientRect(), bc = getComputedStyle(badge), bp = badge.closest('.hk-cover').getBoundingClientRect();
     return { cols: cols.length, narrowest: Math.min(...cols), fits: Math.floor((grid.clientWidth + 20) / 196), down: nr.top - ar.bottom, across: side.left - ar.right,
-        ratio: Math.round(pr.height / pr.width * 1000) / 1000, radius: pc.borderTopLeftRadius, shadow: pc.boxShadow, tick: [bx.left - pr.left, bx.top - pr.top], tickSeen: +getComputedStyle(box).opacity,
+        ratio: Math.round(pr.height / pr.width * 1000) / 1000, radius: pc.borderTopLeftRadius, shadow: pc.boxShadow, tick: [bx.left - pr.left, bx.top - pr.top], tickSeen: +getComputedStyle(box).opacity, tickLook: getComputedStyle(box).backgroundColor + ' ' + getComputedStyle(box).borderTopColor,
         toTitle: tr.top - pr.bottom, title: tc.fontWeight + '/' + tc.lineHeight + '/' + tc.webkitLineClamp + '/' + tr.height,
         badge: [Math.round(bp.right - b.right), Math.round(b.top - bp.top), b.height, bc.backgroundColor, bc.color, bc.fontSize + '/' + bc.fontWeight] }; })()`);
 const cv = await coverLook2();
@@ -746,8 +746,8 @@ ok(cv.cols === cv.fits && cv.narrowest >= 176 && cv.down === 26 && cv.across ===
 ok(cv.ratio === 1.4 && cv.radius === '12px' && cv.shadow === 'rgba(0, 0, 0, 0.35) 0px 6px 18px 0px' && cv.toTitle === 8 && cv.title.startsWith('600/18.2px/2/') && Math.abs(parseFloat(cv.title.split('/')[3]) - 18.2) < 0.1,
     `covers: each 5 : 7 with 12 px corners and a shadow; the title 8 under it, weight 600, up to two lines, as tall as its one (${JSON.stringify(cv)})`);
 const onAccent = await colourOf('var(--on-accent)');
-ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
-    `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
+ok(cv.tick.join() === '8,9' && cv.tickSeen === 0 && cv.tickLook === 'rgba(0, 0, 0, 0.45) rgba(255, 255, 255, 0.7)' && cv.badge.join() === `8,8,22,${accent},${onAccent},12px/700`,
+    `covers: the tick box on the cover 8 in from its left, 9 down (its middle a badge's), unseen at rest, on a dark ground with a white edge; a badge 8 in from its top right, 22 high, in the accent (${JSON.stringify(cv)})`);
 // The sign on a picture (H3, item 7; Manhwara's sync mark): 7 in from the cover's bottom right, 26 round,
 // black at 60 %, a white icon 15; an image to a screen reader, its words its label and, under the pointer, its tooltip.
 const sign = await p.js(`(() => { const s = document.querySelector('#lib-rows .hk-sign'), r = s.getBoundingClientRect(), c = getComputedStyle(s), pr = s.closest('.hk-cover').querySelector('.hk-cover-picture').getBoundingClientRect();

@@ -167,11 +167,12 @@ ok(Math.abs(buttonTitles.short - buttonTitles.link) < 0.5 && Math.abs(buttonTitl
     `opens on covers: a button title, its words in a span, starts where a link's does, as tall as its one line, a long one clamped at two (${JSON.stringify(buttonTitles)})`);
 // On a picked cover the tick box and the badge share a middle.
 await onStage('kind=covers');
-await p.js(`document.getElementById('list').value = ['s1']`); await settled();
+await p.js(`document.getElementById('list').value = ['s1']`); await eased();
 const mids = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.querySelector('#stage [data-pick="s1"] .hk-cover'), m = e => { const r = c.querySelector(e).getBoundingClientRect(); return (r.top + r.bottom) / 2; };
-    return { tick: m('.hk-check'), badge: m('.hk-badge') }; })())`));
+    const look = e => { const s = getComputedStyle(e); return s.backgroundColor + ' ' + s.borderTopColor; }, badge = getComputedStyle(c.querySelector('.hk-badge'));
+    return { tick: m('.hk-check'), badge: m('.hk-badge'), picked: look(c.querySelector('.hk-check')), accent: badge.backgroundColor + ' ' + badge.backgroundColor, rest: look(document.querySelector('#stage .hk-cover > .hk-check[aria-checked="false"]')) }; })())`));
 const coverAudit = await p.js(alignAudit);
-ok(Math.abs(mids.tick - mids.badge) < 0.5 && coverAudit.off.length === 0, `covers: a picked cover's tick box and badge share a middle (${JSON.stringify(mids)}), ${coverAudit.compared} pairs aligned${coverAudit.off.length ? '\n' + report(coverAudit.off) : ''}`);
+ok(Math.abs(mids.tick - mids.badge) < 0.5 && mids.picked === mids.accent && mids.rest === 'rgba(0, 0, 0, 0.45) rgba(255, 255, 255, 0.7)' && coverAudit.off.length === 0, `covers: a picked cover's tick box and badge share a middle, the box in the accent, an unpicked one on a dark ground with a white edge (${JSON.stringify(mids)}), ${coverAudit.compared} pairs aligned${coverAudit.off.length ? '\n' + report(coverAudit.off) : ''}`);
 // The empty line at one distance under the head row, whatever the list's kind.
 const emptyAt = [];
 for (const kind of ['page', 'cards', 'covers']) {
@@ -378,6 +379,10 @@ ok(groupHead.cell > 100 && groupHead.note > 0 && Math.ceil(groupHead.note) >= gr
     `group heading without picking: its title and note have their room, at the list's edge, 18 px in 600, the facts muted (${JSON.stringify(groupHead)})`);
 const groupAudit = await p.js(alignAudit);
 ok(groupAudit.off.length === 0, `group heading without picking: ${groupAudit.compared} pairs aligned${groupAudit.off.length ? '\n' + report(groupAudit.off) : ''}`);
+// With picking, each heading's pick-all on the heading's letters (the box beside a heading).
+await onStage('groups=on');
+const pickedGroupAudit = await p.js(alignAudit);
+ok(pickedGroupAudit.off.length === 0, `groups with picking: ${pickedGroupAudit.compared} pairs aligned${pickedGroupAudit.off.length ? '\n' + report(pickedGroupAudit.off) : ''}`);
 
 // 3. From Manhwara's search page (round 3's batch 3). A row with a cover is as tall as what it
 // holds, the cover 50 and 8 above and below: 66, past its 64.

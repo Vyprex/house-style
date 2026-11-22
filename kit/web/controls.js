@@ -476,7 +476,7 @@ class HkChips extends HTMLElement {
             if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
             if (b.querySelector(':scope > .hk-picture') && !b.querySelector(':scope > .hk-check')) {
                 const box = document.createElement('span');
-                box.className = 'hk-check';
+                box.className = 'hk-check hk-in-control';
                 box.setAttribute('aria-hidden', 'true');
                 box.innerHTML = iconSvg('done').replace('class="hk-icon"', 'class="hk-icon hk-tick"');
                 b.prepend(box);

@@ -403,15 +403,11 @@ hk-keys { display: grid; gap: var(--space-3); }
 .hk-chips.danger > .hk-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
 .hk-chips.danger > .hk-chip[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--danger) 14%, transparent); border-color: color-mix(in srgb, var(--danger) 45%, transparent); color: var(--danger); }
 /* A chip with a picture and a tick (H4): its tick box 20 first (hk-chips draws it), then the picture
-   20 × 26 radius 4, then its title cut with …; 8 apart, padding 0 12 0 8, 280 at most. The box
-   follows the chip, the control: its edge in ink under the pointer, ticked in the accent while the
-   chip is chosen, whatever the chip's tint. */
+   20 × 26 radius 4, then its title cut with …; 8 apart, padding 0 12 0 8, 280 at most. The box is
+   the tick box in a control (.hk-in-control), following the chip whatever the chip's tint. */
 .hk-chip:has(> .hk-picture) { gap: var(--space-2); max-width: 280px; padding: 0 var(--space-3) 0 var(--space-2); }
 .hk-chip > .hk-picture { width: 20px; height: 26px; border-radius: 4px; }
 .hk-chip > .hk-picture ~ span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hk-chip:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover > .hk-check { border-color: var(--text); }
-.hk-chip[aria-pressed="true"] > .hk-check { border-color: var(--accent); background: var(--accent); }
-.hk-chip[aria-pressed="true"] > .hk-check > .hk-tick { display: block; }
 
 /* A custom element is inline unless told otherwise: on a line of text, what it holds would sit on
    that line's baseline instead of on the middle of the row it stands in. */
@@ -435,10 +431,25 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
     display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; flex: none;
     border: 1.5px solid var(--outline); border-radius: 6px; background: transparent; color: var(--on-accent);
 }
+/* Its options, before its own states, so its own edge under the pointer still shows on it. In a
+   control (.hk-in-control: a chip with a picture, the control a press anywhere on ticks): the box
+   shows the state of what holds it, its edge in ink under the pointer with it, ticked in the accent
+   while it is pressed. */
+:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover > .hk-check.hk-in-control { border-color: var(--text); }
+[aria-pressed="true"] > .hk-check.hk-in-control { border-color: var(--accent); background: var(--accent); }
+[aria-pressed="true"] > .hk-check.hk-in-control > .hk-tick { display: block; }
+/* Beside a heading (.hk-on-heading: a group's pick-all), in a line set on the baseline: on the
+   heading's letters, its foot on that baseline raised by its half less half the heading's capitals
+   (cap, in the heading's size). */
+.hk-check.hk-on-heading { font-size: var(--type-heading); translate: 0 calc(10px - 0.5cap); }
 .hk-check:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--text); }
 .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { border-color: var(--accent); background: var(--accent); }
 .hk-check .hk-icon { width: 14px; height: 14px; stroke-width: 3; }
 .hk-check:not([aria-checked="true"]) .hk-tick, .hk-check:not([aria-checked="mixed"]) .hk-some { display: none; }
+/* On a picture (.hk-on-picture: a cover's): a dark ground and a white edge, so it reads on any art,
+   its edge in ink under the pointer; ticked, the accent, under the pointer too. */
+.hk-check.hk-on-picture { background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
+.hk-check.hk-on-picture:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
 
 /* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way. */
 hk-slider { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
@@ -1027,14 +1038,12 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
    on the line of the screen's title and the rows' own, not where a row's content does. */
 .hk-group + .hk-group { margin-top: var(--space-5); }
 /* The heading and the actions' words on one baseline, the line they make centred in the 48; the
-   tick box on the heading's letters: its foot on that baseline, raised by its half less half the
-   heading's capitals (cap, in the heading's size). Centring all three put the actions' words 1.5 px
-   off the heading's at 18 against 14. */
+   tick box on the heading's letters (the box beside a heading, .hk-on-heading). Centring all three
+   put the actions' words 1.5 px off the heading's at 18 against 14. */
 .hk-group-head {
     display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: baseline; align-content: center; column-gap: var(--space-3);
     height: 48px; padding: 0 var(--space-2) 0 var(--space-3);
 }
-.hk-group-head > .hk-check { font-size: var(--type-heading); translate: 0 calc(10px - 0.5cap); }
 .hk-group-head:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; padding-left: 0; }
 .hk-group-title { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
 .hk-group-title > .hk-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1243,8 +1252,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion); }
 .hk-cover:hover > .hk-cover-picture:not(.hk-large) > img { transform: scale(1.03); }
 .hk-cover-card:has(.hk-check[aria-checked="true"]) .hk-cover-picture { outline: 2px solid var(--accent); outline-offset: 2px; }
-.hk-cover > .hk-check { position: absolute; top: 9px; left: var(--space-2); background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
-.hk-cover > .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
+.hk-cover > .hk-check { position: absolute; top: 9px; left: var(--space-2); }
 .hk-corner { position: absolute; top: var(--space-2); right: var(--space-2); }
 .hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }
 .hk-corner.hk-start { right: auto; left: var(--space-2); }

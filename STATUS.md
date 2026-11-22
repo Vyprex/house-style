@@ -17,9 +17,11 @@ icon button's, number field's and search's batches committed (17dc25f, e8171ce, 
 search's: gate 34 ran, 34 caught, 0 missed); the head row's search folded into `.small` (32,
 head 48; the owner, 11-22, on seeing both; gate 18 ran, 18 caught, 0 missed); the badge's
 `.small` and `.hk-on-picture`, More's count the badge on an icon (gate 25 ran, 25 caught, 0
-missed). A failed clean pass stops every plant; a fault whose moved text a batch rewrites is one
-line (`--planted`). **Next:** tick box, chip and filter, link and setting row, empty, slider,
-each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
+missed); the tick box's `.hk-in-control` (a chip's), `.hk-on-heading` (a group's pick-all),
+`.hk-on-picture` (a cover's) (gate 36 ran, 36 caught, 0 missed). A failed clean pass stops
+every plant; a fault whose moved text a batch rewrites is one line. **Next:** chip and filter
+(`stillToGo`'s `hk-filter → chips`, the list tools' and panel's chips), link and setting row,
+empty, slider, each to 0 differ; the bar's ⌄ stays listed; last the check's fault and
 `INTERFACE.md`'s line. **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ now lit
 while its menu is out, as the top bar's icons.
 

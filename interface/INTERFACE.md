@@ -123,7 +123,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
 
 1. **Tick boxes** only to pick several rows of a list and act on them together, in the
    selection bar; or several of a set in one answer. Never for a setting, never for one row's
-   own action.
+   own action. Where it stands is the box's own option, the place never restyling it: in a
+   control pressed as a whole (a chip with a picture) it shows that control's state; beside a
+   heading (a group's pick-all) it sits on the heading's letters; on a picture (a cover's) it
+   has a dark ground and a white edge.
 2. **A switch** for a setting that is on or off and applies at once.
 3. **A row of pills** (segmented) for one of two or more short choices that are compared with
    each other, all in sight, applying at once (*Day · Night · Auto*, a sort order) — as many as
