@@ -11,12 +11,11 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
 17, 19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items
 13, 15, 16 committed** (16: e01670d, its gate's numbers there). **Item 17** (the theme picker)
-**sorted and agreed** (`concept.md` item 17: `<hk-themes>` in `controls.js`, no Custom card,
-`kit.html`'s `kp-themes` giving way).
-Its taste picked: under the pointer the border muted grey (*"go with a"*).
-**Next, exact:** build it as `concept.md` item 17 says (`kit.css`,
-`controls.js`, `options.js` from agreed to built, `INTERFACE.md`'s *Agreed, built in its batch*
-line, the fixture's Themes section on the part, controls checks), run the suites, the gate, commit. **For the owner:**
+**built, not committed** (`concept.md` item 17: `<hk-themes>` in `controls.js`, the fixture's
+Themes section on it); catalogue 125, controls 208, configurator 224, layers 193, list 189,
+restyles 6 passed; its 34 faults plant. **Next, exact:** its gate (`--changed`, 101 faults, 1 at
+once, started 11-22 by `tools/faults-detached.mjs` into `faults-run.txt`, going on after this session; its last line the count, none there and no `node` under it: cut short, run it again): read its count, fix a
+miss, commit with its numbers, push, delete the file. Then item 19. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
