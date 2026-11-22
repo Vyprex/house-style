@@ -20,10 +20,10 @@ of it, then a yellow (about `#f2e05a`: 0.12 from Amber's, 0.29 from the red; oth
 never red (danger's) nor an orange (one far enough from the gold is 0.06–0.08 from the red);
 Amber alone changes. (2) A sub-row hides a column by the main row's rule (*"handle that the same
 way as other columns"*); at `kit.html#list?picks=off&sub-rows=on&w=400` the middle one is 10 px.
-**Asked, not answered:** Forest's accent and `--good`
-stand as near (0.050) as Amber's and its warn (0.053): the same rule for good (recommended).
-**Left, in order:** 3 a field in a group's box keeps the low surface, its outline alone: raised
-as the pills' bar or kept; 4 a small button on a layer (*Read*, the search's *Bookmark*) has no
+(1b) Forest's `--good`, 0.050 from its accent, by warn's rule (*"handle it the same way"*). (3) A
+field in a group's box one step up, on `--surface` as the pills' bar, its focus on
+`--surface-high` (*"go with B"*; `taste.html`'s last section, f9436f7).
+**Left, in order:** 4 a small button on a layer (*Read*, the search's *Bookmark*) has no
 ground of its own, its and the layer's one surface; 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
