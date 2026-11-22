@@ -291,11 +291,34 @@ function optionsHtml(part, picked) {
         + (later.length ? `<h3>Not built yet</h3>${later.map(one).join('')}` : '');
 }
 
+/**
+ * What the part places (options.js `places`; INTERFACE.md, The house kit 4): each line the part's
+ * name, a link to its page with those options picked (the marks it sets in the link's tooltip, as
+ * an option's markup is: no code on the side), then the picks in words and where it stands; what it
+ * holds last. On a part with a recipe an entry needing other picks is left out; on one without,
+ * where nothing is picked, each says what it needs. A part placing nothing has no section.
+ */
+function partsHtml(part, picked) {
+    const picks = configurable.has(part.id);
+    const shown = (part.places ?? []).filter(e => !picks || needsOf({ needs: e.needs }, picked).length === 0);
+    if (!shown.length && !part.holds) return '';
+    const picksText = e => Object.entries(e.picks ?? {}).map(([id, v]) => { const o = optionOf(partOf(e.part), id); return o.onoff ? o.name : `${o.name}: ${valueName(o, v)}`; });
+    const line = e => {
+        const to = partOf(e.part), q = new URLSearchParams(e.picks ?? {}).toString();
+        const tip = e.marks?.length ? ` data-tip="${esc(`In the markup: ${e.marks.join('')}`)}"` : '';
+        const what = picksText(e).join(', ');
+        const needs = !picks && e.needs ? `, with ${setsText(part, [needsOf({ needs: e.needs }, {})])}` : '';
+        return `<li><a class="hk-link" href="#${to.id}${q ? '?' + q : ''}"${tip}>${esc(to.name)}</a>${what ? `: ${esc(what)}` : ''} — ${esc(e.where + needs)}</li>`;
+    };
+    return `<section id="kc-parts"><h2>Its parts</h2><ul>${shown.map(line).join('')}${part.holds ? `<li>${esc(part.holds.says)}</li>` : ''}</ul></section>`;
+}
+
 function sideHtml(part, picked) {
     const byGroup = optionsHtml(part, picked);
     const later = part.state === 'built' ? '' : `Written when ${esc(laterOf(part).when)}.`;
     const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: not built yet</p>';
     return `<section><h2>Options</h2>${byGroup ? legend + byGroup :`<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
+        ${partsHtml(part, picked)}
         <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
         <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>
         ${part.use?.length ? `<section><h2>Using it</h2><ul>${part.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>` : ''}

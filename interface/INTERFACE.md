@@ -34,7 +34,11 @@ twice in two ways:
    setting row). There is none by default: a screen a project lays out its own way, where no kit
    pattern fits, fills a pattern of the project's own, built from the kit's parts and saved in
    the project (*How it changes* 2). A pattern's page lists the parts it places and the options
-   it picks of each. A pattern places parts. It owns where they
+   it picks of each, as a larger part's does (*Its parts*, from its `places` in `options.js`,
+   which a project reads too). Checked: on the pages and stages the suites open, a kit part
+   standing in another part's own elements is on that part's list, unless it stands in what the
+   part holds (a dialog's body, a panel); and every entry is found at least once, at its picks.
+   A pattern places parts. It owns where they
    stand (its layout: their order, their sizes, the gaps between them) and never a piece of its
    own. A figure it needs is one of a part's options, or a new option of it. Checked: the kit's
    CSS under a pattern's classes sets layout alone. Reason: a pattern that dresses its parts

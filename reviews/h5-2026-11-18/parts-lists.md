@@ -76,3 +76,17 @@ derived from the stage alone, nothing declared** — the scenery would be listed
 reading `options.js` would find nothing; **checked in Node from the recipes' markup** — the
 recipes write strings, but the kit's components (`hk-chips`, `hk-filter`) add their parts only in
 the page, and the fixture is no recipe.
+
+## Built (2026-11-22)
+
+**In `options.js`:** 18 parts place others, 67 entries in all (the list 32, the shell 7, the
+menu 4; the others 1 to 3); 4 say what they hold (the panel, the dialog, the setting row, the top
+bar). **In the configurator** (`kit/configurator/app.js`), a part's page has *Its parts* after
+*Options*, each entry a link to its part's page at its picks, those the page's picks allow
+(`needs`), *holds* last. **The check**, `kit/web/test/placed.mjs` in the configurator suite: 1b
+reads every stage that suite draws, `kit.html` and the fixture; 12b a page's list. Found in the
+building: the list writes its picking list (`hk-picks`) and selection bar under names not built on
+its root, so `parts-css.mjs` names them its `pieces`, and `ownName` counts them; the fixture's
+loading card has two buttons of its own in the list's top line, read as scenery; the look's parts
+(a badge, an icon) own nothing. Seen failing first on each of its 8 plants (`faults.mjs "parts:"`:
+8 ran, 8 caught, 0 missed); configurator 224 ok, catalogue 114, restyles 6.

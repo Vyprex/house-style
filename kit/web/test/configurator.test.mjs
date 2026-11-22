@@ -7,8 +7,9 @@
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
 import { alignAudit, report } from '../../../checks/align.mjs';
-import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue } from '../options.js';
-import { p, ok, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
+import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../options.js';
+import { p, ok, base, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
+import { placedReader } from './placed.mjs';
 
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground (a drawn one too, as the slider's mark) and edge, and the words of
@@ -44,6 +45,9 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
     const id = i.on ? on.filter(x => x !== i.id).join('-') || 'none' : [i.id, ...on].join('-');
     return valuesOf(o).find(v => v.id === id);
 }));
+// 1b. What a part places (placed.mjs), read on every stage this loop draws, the stages of the parts
+//     with no options, kit.html and the fixture.
+const placed = placedReader(p);
 for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
@@ -58,7 +62,9 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
             if (whyNot(o, to) || whyNotValue(v, to)) { ok(false, `${id}: ${o.id}=${v.id} is not allowed with what it needs`); continue; }
             const errorsBefore = p.errors.length;
             const a = await stage(id, from, before[o.id]);
+            await placed.take(`${id}:${new URLSearchParams(Object.entries(from).filter(([k, x]) => x !== defaults[k]))}`, id, pickedOf(part, k => from[k]));
             const b = await stage(id, to, before[o.id]);
+            await placed.take(`${id}:${o.id}=${v.id}`, id, pickedOf(part, k => to[k]));
             const audit = await p.js(alignAudit);
             ok(a !== b && p.errors.length === errorsBefore && audit.off.length === 0,
                 `${id}: ${o.id}=${v.id} changes what the stage shows (${a === b ? 'nothing changed' : 'changed'}), no page error, ${audit.compared} pairs aligned`
@@ -66,7 +72,11 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
         }
     }
 }
+for (const id of ['badge', 'notice']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
+await opened(''); await placed.take('kit.html');
+await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
+placed.verdict(ok);
 
 // 2. The address holds the state; an option not allowed with the others stays at its default, greyed.
 const side = `(() => { const s = id => document.getElementById('opt-' + id);
@@ -931,6 +941,24 @@ ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^
     && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | In a layer | On the stage only' && told.later === ''
     && unbuilt !== '' && setting.later === unbuilt && setting.order.endsWith(` ${unbuilt}`) && setting.heads.endsWith(' | Not built yet') && setting.silent.length === 0,
     `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)} ; setting ${JSON.stringify(setting)}, unbuilt "${unbuilt}")`);
+
+// 12b. A part's page lists its parts (options.js `places`): those its picks allow, each a link to the
+//      part's page with its picks, the marks in the link's tooltip, what it holds last; on a part
+//      with no recipe every entry, saying what it needs; a part placing nothing has no section.
+const partsOn = `JSON.stringify([...document.querySelectorAll('#kc-parts li')].map(l => [l.querySelector('a')?.getAttribute('href') ?? '', l.querySelector('a')?.dataset.tip ?? '', l.textContent]))`;
+await opened('#dialog');
+const dialogParts = JSON.parse(await p.js(partsOn));
+await opened('#dialog?close=on');
+const closeParts = JSON.parse(await p.js(partsOn));
+await opened('#menu');
+const menuParts = JSON.parse(await p.js(partsOn));
+await opened('#pills');
+const noParts = await p.js(`document.getElementById('kc-parts') === null`);
+await opened('#list');   // where the next checks start
+ok(dialogParts.length === 2 && closeParts.length === 3 && closeParts[0][0] === '#icon-button?small=on' && closeParts[0][1] === 'In the markup: [data-close]'
+    && closeParts[2][0] === '' && closeParts[2][2] === partOf('dialog').holds.says
+    && menuParts.length === partOf('menu').places.length && menuParts.some(l => l[2].endsWith(', with Search box over the choices on')) && noParts,
+    `parts: a page lists its parts as its picks allow, each a link with its picks (dialog ${JSON.stringify(dialogParts.map(l => l[0]))}, with × ${JSON.stringify(closeParts.map(l => l[0] + ' ' + l[1]))}; menu ${menuParts.length} of ${partOf('menu').places.length}; pills none ${noParts})`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its
 // tooltip and a button setting it; the focus comes back to the option.

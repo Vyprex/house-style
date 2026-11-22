@@ -36,10 +36,13 @@ export const roots = {
     backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
 };
 export const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));
+// The elements a part writes beside its root under names not built on it: a list that picks is an
+// hk-picks, and its selection bar stands after it.
+export const pieces = { list: ['hk-picks', 'hk-selection-bar'] };
 const bare = n => n.replace(/^\./, '');
-/** Whether the name is that part's own: its classes, its root, or a name built on it. */
-export const ownName = (id, n) => (parts.find(p => p.id === id)?.classes ?? []).includes(bare(n))
-    || roots[id].some(r => bare(n) === bare(r) || bare(n) === bare(r) + 's' || bare(n).startsWith(bare(r) + '-'));
+/** Whether the name is that part's own: its classes, its pieces, its root, or a name built on it. */
+export const ownName = (id, n) => (parts.find(p => p.id === id)?.classes ?? []).includes(bare(n)) || (pieces[id] ?? []).includes(bare(n))
+    || (roots[id] ?? []).some(r => bare(n) === bare(r) || bare(n) === bare(r) + 's' || bare(n).startsWith(bare(r) + '-'));
 /** The text cut at each character `at` matches outside brackets. */
 export const cut = (s, at) => { const out = []; let depth = 0, cur = ''; for (const ch of s) { if ('(['.includes(ch)) depth++; if (')]'.includes(ch)) depth--; if (!depth && at.test(ch)) { out.push(cur); cur = ''; } else cur += ch; } return [...out, cur].map(x => x.trim()).filter(Boolean); };
 /** :is(a, b c) holding a combinator: one selector for each of its arguments. */
