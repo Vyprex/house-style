@@ -409,6 +409,30 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     pills, links, 24 high (23), 12 px muted on `--surface-high`, the accent on its tint under the
     pointer. **The description** (new, `.hk-more`): 14 px muted, 820 at most, cut at three lines,
     *More* / *Less* the inline button after it, **shown only when the text is cut** (Noticed).
+    **Sorted by KIT.md step 3** (2026-11-22, against Manhwara's `kit.css` *Series page* and its
+    figures and makers' rules; agreed by the owner the same day, *"sounds good"*, each choice as
+    recommended; *g.w.* gives way). The detail screen is Manhwara's own since the patterns' step 2,
+    its second column the app's: the parts below are the kit's, checked on their own cards; the
+    column's spacing (70 down; 10 after the title, 12 after the figures and the makers, 14 after
+    the tags) goes to `manhwara/patterns.css` for its carry.
+    - *Parts as they are:* the title `.hk-title` (26, 650, 1.25; Manhwara's 30 700 1.2 g.w.); the
+      makers' line `.hk-secondary`, the names `.hk-link`, in the accent by *Which control for
+      what* 9 (Manhwara's ink 600 until the pointer g.w.); *More* / *Less* `.hk-button.inline`.
+    - *Options of parts:* none. `.hk-title` takes `text-wrap: balance` for all (Manhwara's): a
+      title on two lines splits evenly; one on one line is as it was.
+    - *New parts:* **a line of figures** (`.hk-stats`): 13 muted, wrapping, 6 down and 18 across,
+      figures of one width; an item words, a link (the type), or the lead figure
+      (`.hk-stat-lead`: 15 px 600, the score's star 16 before it, a faint 12 px note after it,
+      *12K votes*). Its gold a new colour, **`--score`** (Manhwara's `#e8b84a`), a score's figure
+      and its star alone, held to the status colours' floor; the star Lucide's `star` in the
+      icons' table, drawn as every icon is, an outline (Manhwara's filled star g.w.); the week's
+      rank in ink 600 (Manhwara's accent g.w.: the accent says it acts). **Tags** (`.hk-tags`,
+      `.hk-tag`, the genres): links as pills, 24 high (23 g.w.), padding 0 10, 12 px muted on
+      `--surface-high`, 6 apart; under the pointer the accent on its tint, never underlined: a
+      link's second look (*Which control for what* 9), a row of accent words being as loud as
+      the shelves were; a chip declined, a chip chooses. **The description** (`hk-more`): 14
+      muted, 820 at most; a text of six lines or more cut at three, *More* / *Less* under it, a
+      shorter one whole and no button, so *More* never hides a line or two (Manhwara's `from` 6).
 14. **The chapters:** `hk-list` in a box (H3) with its head line (the tick for all, the count as
     heading, the pill search field small, the segmented, the order's icon button); the box 620 high
     in its own scroll. Comments are Manhwara's.

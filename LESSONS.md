@@ -37,6 +37,31 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A fixed width in one fixture card moved another suite's check.** Item 13's
+  *A long text, folded* card set its two `hk-more` to 480 wide, to fix their line counts. The card
+  stands in `.kp-lists`, one grid column sized to its widest card's min-content (each card capped
+  at 420), so the library beside it grew to 420 at a 440 window and the list suite's *columns: at
+  420* found it in *floor*, not *squeezed*, twice. It read as the list's own change until the new
+  cards were looked at for width. Fixed by letting the texts fill the card. Proposed: a card added
+  to a section a suite measures takes its width from the card, never a fixed one past it, and the
+  fixture's head says so beside `.kp-lists`. The gate then missed *title unbalanced*: the title
+  chosen to show balance split 1.05 at its box with balance or without, so the check could not
+  tell them apart; it was written against `max-width: 420`, which the card's 386 overrides. A
+  sample text for a check is measured both ways, the fault's and the rule's, at the width it gets.
+
+- **2026-11-22 — The theme table had lagged two tokens, and nothing said so.** Regenerated for
+  `--score` (H5, item 13), `kit/theme-table.json` also gained `--art-dim` and `--art-fade`, which
+  `paletteOf` has derived since the cards' art: `theme.test.mjs` checks only the keys a row holds,
+  so a token added to `theme.js` without the table is held by nothing, on the web or (once it
+  exists) on Android. Kept, as the table is meant to hold every token. Proposed: the theme suite
+  checks that each row's keys are `paletteOf`'s, so a lagging table fails.
+
+- **2026-11-22 — The lesson below was repeated the same day.** Item 13's gate was first watched
+  by `tail -F faults-run.txt` again, by a session that had not read *Open* before starting a run;
+  stopped within a minute, its `tail.exe` ended by hand, and the watch made a loop ending on the
+  run's last line. Proposed: `CLAUDE.md`'s fault-run rule names the watch (a loop ending on *as
+  they should be*), as it names `Start-Process`, so it is read where the run is started.
+
 - **2026-11-22 — A probe that skips what it cannot read hides it.** To weigh check 10's gap, a
   scratch probe asked Chrome what each kit.css selector reaches. It took the selectors as the
   catalogue reads them, its strings removed (`[aria-checked=]`), and its `try { … } catch {

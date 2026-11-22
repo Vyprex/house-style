@@ -50,7 +50,18 @@ place, the search popup and the key model over its rows on the shell's.
 - the facts (`dl.hk-facts`): a small number field (*Your rating*), a menu's opener (*AniList*),
   words.
 
-Its second column is the app's.
+Its second column is the app's; since H5 item 13 (2026-11-22) it places the kit's parts, 70
+down, as `patterns.css` lays them out:
+
+- the title, `h1.hk-title`, split evenly on two lines;
+- a line of figures (`p.hk-stats`): the score as its lead figure (`.hk-stat-lead`, the `score`
+  icon, *12K votes* its `small`), bookmarks, views, the type a `.hk-link`, the week's rank a
+  `strong`;
+- the makers' line, `p.hk-secondary`, *By* … *· art by* …, each name an `.hk-link`;
+- the genres as tags (`.hk-tags` of `.hk-tag`), each going to a search by it;
+- the description, `hk-more`, which shows *More* only where it cuts the text.
+
+Manhwara's own: the stand-ins that hold the facts' room before the site answers.
 
 **The bell's list** places, in the panel the shell's bell opens (`hk-popover.hk-bell-list`, 400
 inside, 6 around):

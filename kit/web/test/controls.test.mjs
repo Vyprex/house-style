@@ -874,6 +874,59 @@ const backdrop = await p.js(`(() => { const b = document.querySelector('#backdro
 ok(backdrop.h === 420 && backdrop.top === 0 && backdrop.blur && backdrop.mask && backdrop.behind && backdrop.art,
     'art across the top: 420 high from its top, the picture blurred 40, fading down, behind what is shown ' + JSON.stringify(backdrop));
 
+// What a detail screen's second column shows (H5, item 13; Manhwara's series page), each part on its
+// own card. A colour as the page paints a token, for comparing.
+const tokenColour = `const ink = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+    const ground = v => { const e = document.createElement('i'); e.style.background = v; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; };`;
+// A title on two lines splits evenly: its last line at least 60 % of its first (unbalanced, the
+// fixture's title leaves one word on the second).
+const title = await p.js(`(() => { const t = document.getElementById('stats-title'), rg = document.createRange(); rg.selectNodeContents(t);
+    const lines = [...rg.getClientRects()].reduce((a, r) => { const l = a.find(x => Math.abs(x.top - r.top) < 4); if (l) l.w += r.width; else a.push({ top: r.top, w: r.width }); return a; }, []);
+    return { lines: lines.length, ratio: lines.length === 2 ? Math.round(lines[1].w / lines[0].w * 100) / 100 : null }; })()`);
+ok(title.lines === 2 && title.ratio >= 0.6, 'title: on two lines, split evenly ' + JSON.stringify(title));
+// A line of figures: 13 px muted, 6 down and 18 across, figures of one width; the lead figure 15 px
+// 600 in the score's gold, its star 16, its note 12 faint; the rank in ink 600; the type a link.
+const stats = await p.js(`(() => { ${tokenColour} const s = document.querySelector('#stats-card .hk-stats'), S = e => getComputedStyle(e), lead = s.querySelector('.hk-stat-lead'),
+        star = lead.querySelector('.hk-icon'), note = lead.querySelector('small'), rank = s.querySelector('strong'), link = s.querySelector('.hk-link');
+    return { size: S(s).fontSize, muted: S(s).color === ink('var(--text-muted)'), gap: S(s).rowGap + ' ' + S(s).columnGap, figures: S(s).fontVariantNumeric,
+        lead: S(lead).fontSize + ' ' + S(lead).fontWeight, gold: S(lead).color === ink('var(--score)'), star: star.getBoundingClientRect().width,
+        note: S(note).fontSize + ' ' + S(note).fontWeight, noteFaint: S(note).color === ink('var(--text-faint)'),
+        rank: S(rank).fontWeight, rankInk: S(rank).color === ink('var(--text)'), link: S(link).color === ink('var(--accent)') }; })()`);
+ok(stats.size === '13px' && stats.muted && stats.gap === '6px 18px' && stats.figures === 'tabular-nums',
+    'line of figures: 13 px in the muted grey, 6 down and 18 across, figures of one width ' + JSON.stringify(stats));
+ok(stats.lead === '15px 600' && stats.gold && stats.star === 16 && stats.note === '12px 400' && stats.noteFaint,
+    'line of figures: the lead figure 15 px 600 in the score\'s gold, its star 16, its note 12 faint ' + JSON.stringify(stats));
+ok(stats.rank === '600' && stats.rankInk && stats.link, 'line of figures: the rank in ink 600, the type a link in the accent ' + JSON.stringify(stats));
+// Tags: pills 24 high, padding 0 10, 12 px muted on the highest surface, 6 apart; under the pointer
+// the accent on its tint, never underlined.
+const tagLook = () => p.js(`(() => { ${tokenColour} const t = document.querySelector('#tags-card .hk-tag'), s = getComputedStyle(t), r = t.getBoundingClientRect(), n = t.nextElementSibling.getBoundingClientRect();
+    return { h: r.height, pad: s.paddingLeft + ' ' + s.paddingRight, size: s.fontSize, pill: parseFloat(s.borderTopLeftRadius) >= r.height / 2, gap: Math.round((n.left - r.right) * 10) / 10,
+        muted: s.color === ink('var(--text-muted)'), high: s.backgroundColor === ground('var(--surface-high)'),
+        accent: s.color === ink('var(--accent)'), tint: s.backgroundColor === ground('var(--accent-soft)'), line: s.textDecorationLine }; })()`);
+const tag = await tagLook();
+ok(tag.h === 24 && tag.pad === '10px 10px' && tag.size === '12px' && tag.pill && tag.gap === 6 && tag.muted && tag.high,
+    'tags: pills 24 high, padding 0 10, 12 px in the muted grey on the highest surface, 6 apart ' + JSON.stringify(tag));
+{
+    const at = await p.centre('#tags-card .hk-tag'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const over = await tagLook(); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(over.accent && over.tint && over.line === 'none', 'tags: under the pointer the accent on its tint, never underlined ' + JSON.stringify(over));
+}
+// A long text, folded: six lines or more cut at three, More under it; pressed, whole and Less; a text
+// of four lines whole, no button.
+const moreLook = id => p.js(`(() => { ${tokenColour} const m = document.getElementById('${id}'), t = m.querySelector(':scope > p'), b = m.querySelector(':scope > .hk-button.inline'), s = getComputedStyle(t);
+    return { lines: Math.round(t.getBoundingClientRect().height / parseFloat(s.lineHeight) * 10) / 10, whole: Math.round(t.scrollHeight / parseFloat(s.lineHeight) * 10) / 10,
+        size: s.fontSize, muted: s.color === ink('var(--text-muted)'),
+        button: b && getComputedStyle(b).display !== 'none' ? b.textContent + ' ' + b.getAttribute('aria-expanded') : null, below: b ? b.getBoundingClientRect().top >= t.getBoundingClientRect().bottom - 0.5 : null }; })()`);
+const moreCut = await moreLook('more-long');
+ok(moreCut.lines === 3 && moreCut.whole >= 6 && moreCut.size === '14px' && moreCut.muted && moreCut.button === 'More false' && moreCut.below,
+    'long text: six lines or more cut at three, 14 px muted, More under it ' + JSON.stringify(moreCut));
+await p.click('#more-long > .hk-button.inline'); await settled();
+const moreOpen = await moreLook('more-long');
+ok(moreOpen.lines === moreOpen.whole && moreOpen.button === 'Less true', 'long text: More shows it whole, the button Less ' + JSON.stringify(moreOpen));
+await p.click('#more-long > .hk-button.inline'); await settled();
+const moreWhole = await moreLook('more-short');
+ok(moreWhole.lines > 3 && moreWhole.lines < 6 && moreWhole.lines === moreWhole.whole && moreWhole.button === null, 'long text: four lines whole, no More ' + JSON.stringify(moreWhole));
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

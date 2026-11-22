@@ -548,6 +548,47 @@ class HkFit extends HTMLElement {
 define('hk-fit', HkFit);
 
 /**
+ * <hk-more><p>a description</p></hk-more> (H5, item 13): a text of six lines or more cut at three
+ * ([cut], kit.css), with More / Less, an inline button, under it; a shorter one whole, no button,
+ * so More never hides a line or two. Measured again as its width or its words change (the app may
+ * write them later). [open] while the whole text shows.
+ */
+class HkMore extends HTMLElement {
+    connectedCallback() {
+        if (!this.button) {
+            this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'hk-button inline', textContent: 'More' });
+            this.button.setAttribute('aria-expanded', 'false');
+            this.button.addEventListener('click', () => this.toggleAttribute('open'));
+        }
+        this.append(this.button);
+        const measure = () => this.measure();
+        this.watch = new ResizeObserver(measure);
+        this.watch.observe(this);
+        this.words = new MutationObserver(measure);
+        this.words.observe(this, { childList: true, subtree: true, characterData: true });
+        measure();
+    }
+    disconnectedCallback() { this.watch?.disconnect(); this.words?.disconnect(); }
+    static observedAttributes = ['open'];
+    attributeChangedCallback() {
+        if (!this.button) return;
+        const open = this.hasAttribute('open');
+        this.button.textContent = open ? 'Less' : 'More';
+        this.button.setAttribute('aria-expanded', String(open));
+    }
+    measure() {
+        const p = this.querySelector(':scope > p');
+        if (!p) return;
+        // A cut paragraph reports its whole text's height too.
+        const lines = p.scrollHeight / parseFloat(getComputedStyle(p).lineHeight);
+        const cut = lines > 5.5;
+        if (cut !== this.hasAttribute('cut')) this.toggleAttribute('cut', cut);
+        if (!cut && this.hasAttribute('open')) this.removeAttribute('open');
+    }
+}
+define('hk-more', HkMore);
+
+/**
  * <hk-cycle modes="Hold|Toggle" value="Hold" label="Key">: one button naming the mode on, with the
  * swap sign after it; a press moves to the next mode. As wide as its longest mode, so a press never resizes it.
  */

@@ -34,6 +34,7 @@ const shapes = {
     'move-handle': '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
     'pause': '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
     'resume': '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+    'score': '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
     'opens-here': '<path d="m6 9 6 6 6-6"/>',
     'opens-screen': '<path d="m9 18 6-6-6-6"/>',
     'previous': '<path d="m15 18-6-6 6-6"/>',
@@ -45,7 +46,7 @@ const shapes = {
 export const iconNames = Object.keys(shapes);
 
 /** The Lucide icon drawn for each. */
-export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","library":"library","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","move-handle":"grip-vertical","pause":"pause","resume":"play","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
+export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","library":"library","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","move-handle":"grip-vertical","pause":"pause","resume":"play","score":"star","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
 
 /** An icon as SVG markup, for a framework that writes markup itself. */
 export function iconSvg(name) {

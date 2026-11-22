@@ -34,7 +34,7 @@ for (const r of levels) for (const g of levels) for (const b of levels) for (con
     const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
     const p = paletteOf(hex, accent);
     const need = { '--text': floors.text, '--text-muted': floors.muted, '--accent': floors.accent, '--text-faint': floors.faint,
-        '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status };
+        '--outline': floors.outline, '--good': floors.status, '--warn': floors.status, '--danger': floors.status, '--score': floors.status };
     // On every surface text stands on, not the background alone (a light theme's accent fell to
     // 4.29 on its highest surface, 2026-11-08).
     // And on the hover shade over the highest surface, a menu's (kit.css --hover: ink at 7%), where

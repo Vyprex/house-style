@@ -131,6 +131,8 @@ function fitBackground(bg, accent) {
 
 /** The colours of statuses, before contrast: good, a fault or a wait (amber), and what destroys (red). */
 const statusColours = { good: [91, 181, 133], warn: [219, 162, 74], danger: [223, 109, 102] };
+/** A score's gold (a site's rating and its star, H5 item 13): no status, held to their floor. */
+const scoreColour = [232, 184, 74];
 
 /**
  * Every colour token from a background and an accent, as CSS custom properties. A background
@@ -158,6 +160,7 @@ export function paletteOf(background, accent) {
         '--good': status('good'),
         '--warn': status('warn'),
         '--danger': status('danger'),
+        '--score': toHex(ensure(scoreColour, on, floors.status)),
         // Hairlines and faint fills are this at a low opacity: white on dark, black on light.
         '--ink': dark ? '255 255 255' : '0 0 0',
         // Cover art behind words: darkened on a dark theme; on a light one kept bright and faded

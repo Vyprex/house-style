@@ -30,6 +30,8 @@ export const names = {
     'move-handle': 'grip-vertical',
     // Work the owner holds and lets go on again (a download queue): paused, and its Resume.
     pause: 'pause', resume: 'play',
+    // A score, in a line of figures (a site's rating; H5, item 13): its star, in --score.
+    score: 'star',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',

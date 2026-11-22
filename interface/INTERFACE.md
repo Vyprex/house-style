@@ -118,8 +118,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
   wait the owner did not choose, **red** for what destroys something. A category's own hues (a
   series' reading status, a chart's series) are the app's, chosen by it; one may be near amber
   or red without meaning a fault or destroying (Manhwara's *On hold* and *Dropped*, H3).
+- **A score's gold**, `--score` (Manhwara's `#e8b84a`), for a rating's figure and its star alone
+  (H5, item 13): no status, held to their floor. Reason: a site's score is read first in a line of
+  grey figures, and the accent there would say it acts.
 - The theme is painted before the first frame; nothing shows in another colour first.
-- The system font, figures of one width wherever they change.
+- The system font, figures of one width wherever they change. A screen's title on two lines splits
+  evenly (H5, item 13, Manhwara's), so no word stands alone on the second.
 - Grey words for what is read beside the title (a row's figures, a line under it); the one
   line among grey ones that is moving (the chapter downloading among those waiting) in full
   ink, so the eye finds it.
@@ -209,7 +213,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
    gave as many accent words as shelves (the owner's, seen on Manhwara's Home), and one act has
    one look in every place. The quiet button keeps acting here; *See all* alone borrows its look.
    Its size is its own form for where it stands: 32 high at a shelf's end, 24 in a heading's line,
-   at a list's foot the whole width, 40 high, 13 px 600.
+   at a list's foot the whole width, 40 high, 13 px 600. **A tag** is a link's second look (H5,
+   item 13; a series' genres): a pill 24 high, 12 px in the muted grey on the highest surface,
+   under the pointer the accent on its tint, never underlined, going to what shares the tag. A
+   row of genres in the accent would be as loud as the shelves were; the ground says it acts. A
+   chip chooses; a tag goes.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*). Bare, its track alone, with no value box and no reset arrow, where something
@@ -270,6 +278,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | a list's order, highest first | `arrow-down-wide-narrow` | lowest first | `arrow-up-narrow-wide` |
   | a row moved by hand, its handle | `grip-vertical` | | |
   | paused, pause (work the owner holds) | `pause` | resume | `play` |
+  | a score, a rating (in `--score`; H5, item 13) | `star` | | |
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.
@@ -558,6 +567,18 @@ the first built so (H5); a part built before follows when it is next changed.
   the low surface, 13 px; each name faint at the start, its value full ink at its end, 6 apart. A
   value is words, a small number field (32; Manhwara's 30 gives way) or a menu's opener drawn as
   its words and ⌄, in the accent under the pointer. The app's own: which facts.
+- **A line of figures**, built (H5, item 13; Manhwara's series page): what is counted of a thing,
+  13 px in the muted grey, wrapping, 6 apart down and 18 across. Its lead figure, a score, 15 px
+  600 in the score's gold with its star 16 before it and a faint 12 px note after it (*12K
+  votes*); a figure that goes somewhere a link (the type); a ranked place in ink at 600, never
+  the accent (Manhwara's gives way). The app's own: which figures, in what order.
+- **Tags**, built (H5, item 13): links drawn as pills, 6 apart (*Which control for what* 9; 24
+  high, Manhwara's 23 gives way). The app's own: the tags and where each goes.
+- **A long text, folded**, built (H5, item 13; a series' description): 14 px in the muted grey,
+  820 at most; six lines or more cut at three with *More* / *Less* under it, an inline button;
+  shorter, whole and no button. Reason: *More* that hides a line or two costs a press for nothing,
+  and one shown over a text that is not cut says what is not so (Manhwara's, seen). The app's
+  own: the words.
 - **A large cover**, built (H5, item 12; Manhwara's series page): a cover as wide as the column
   it stands in, 18 corners, the kit's deep shadow (a grid's 12 stay the grid's), opening nothing,
   so not growing under the pointer. The app's own: where it stands.

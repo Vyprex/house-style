@@ -26,6 +26,13 @@
 .hk-detail-side > .hk-cover { margin-bottom: 8px; }
 .hk-detail-side > .hk-facts { margin-top: 10px; }
 .hk-detail-main { min-width: 0; }
+/* Its second column (H5 item 13; added 2026-11-22, when the kit took its parts): 70 down, the title,
+   10 under it the line of figures, 12 under that the makers' grey line, 12 under it the tags, 14
+   under them the long text folded. Layout alone. */
+.hk-detail-main { padding-top: 70px; }
+.hk-detail-main > .hk-title { margin: 0 0 10px; }
+.hk-detail-main > .hk-stats, .hk-detail-main > .hk-secondary { margin: 0 0 12px; }
+.hk-detail-main > .hk-tags { margin: 0 0 14px; }
 /* The bell's list (H5, items 5 and 20; patterns step 2b), a pattern: the panel the shell's bell opens
    (hk-popover.hk-bell-list), 400 inside and 6 around it as a menu's items are; the kit's layers.js
    places it under the bell or beside the rail. The panel a column holding a list in a layer
