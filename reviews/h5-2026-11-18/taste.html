@@ -133,6 +133,9 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 /* The pills' bar in a box (item 16's last taste): the kit's bar has the low surface, the box's own. */
 .barup .group .hk-segmented:not(.hk-apart) { background: var(--surface); }
 .barsunk .group .hk-segmented:not(.hk-apart) { background: var(--bg); }
+/* A field in the box (the walk-through's item 3): (b) raises it one step, as the bar, and its focus one more. */
+.fieldup .hk-setting-group hk-field input { background: var(--surface); }
+.fieldup .hk-setting-group hk-field input:focus { background: var(--surface-high); }
 
 /* The theme picker (item 17): Manhwara's cards, each in its own theme's colours (the eight share the
    base, so only the accent is the card's); the theme on, the app's accent as its border and a 1 px
@@ -320,6 +323,19 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
         <div class="screen"><div class="themes17 hoverhalf" role="radiogroup" aria-label="Themes"></div></div></div>
     </div>
   </section>
+
+  <section>
+    <h2>Item 16 · A field in a group's box (Settings)</h2>
+    <p class="how">The kit's own group of settings, its pills' bar raised one step as picked. A field stands on the low
+      surface, the box's own, so in the box only its strong outline shows; with focus it rises to the middle surface.
+      <b>Click into each field: the look with focus is half of it.</b></p>
+    <div class="panes">
+      <div class="pane"><h3>(a) The box's own</h3><p class="figs">As the kit is now: the field's outline alone; with focus on --surface</p>
+        <div class="screen" data-t="downloads-group"></div></div>
+      <div class="pane"><h3>(b) One step up <span class="rec">Recommended</span></h3><p class="figs">The field on --surface, as the pills' bar beside it; with focus one more, on --surface-high</p>
+        <div class="screen fieldup" data-t="downloads-group"></div></div>
+    </div>
+  </section>
 </div>
 
 <template id="search-inner">
@@ -376,6 +392,16 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
       </div></section>
   </div>
 </template>
+<template id="downloads-group">
+  <section class="hk-setting-group" aria-label="Downloads"><h3 class="hk-setting-group-head"><svg class="hk-icon"><use href="#download"/></svg>Downloads</h3>
+    <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Folder</span>
+      <hk-field><input type="text" value="Documents › Manhwa" aria-label="Folder"></hk-field></div>
+    <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Name a chapter's file</span>
+      <hk-field><input type="text" placeholder="{series} – {chapter}" aria-label="Name a chapter's file"></hk-field></div>
+    <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Keep downloads for</span>
+      <div class="hk-segmented" role="radiogroup" aria-label="Keep downloads for"><button role="radio" aria-checked="false">A week</button><button role="radio" aria-checked="true">A month</button><button role="radio" aria-checked="false">Always</button></div></div>
+  </section>
+</template>
 <template id="settings16">
   <div class="set16">
     <div><div class="title">Settings</div>
@@ -396,7 +422,7 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 // place or a pill is picked by a click (the look under test).
 for (let el; (el = document.querySelector('[data-t]'));) {
     const t = el.dataset.t; el.removeAttribute('data-t'); el.append(document.getElementById(t).content.cloneNode(true)); }
-for (const seg of document.querySelectorAll('.group .hk-segmented')) seg.addEventListener('click', e => {
+for (const seg of document.querySelectorAll(".group .hk-segmented, .hk-setting-group .hk-segmented")) seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     for (const x of seg.children) x.setAttribute('aria-checked', String(x === b)); });
 for (const sw of document.querySelectorAll('.group .hk-switch')) sw.addEventListener('click', () =>
