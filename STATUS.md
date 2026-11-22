@@ -14,17 +14,17 @@ owner's look: the list split. **Items 13, 15–17 and 19 committed** (17's gate 
 word: `LESSONS.md` *Open*'s newest; 19's gate, 10 named: 10 ran, 10 caught, 0 missed).
 **In flight, the owner's walk-through** (11-22, *"one at a time and tell me where I can actually
 find it"*): one item a message, its link opened first (`checks/browser.mjs`; the stage is
-`.kc-stage iframe`) and set to the case, with what to click. **Decided:** (1) a warn apart from
-its accent (*"I'll let you decide"*): `--warn` the amber unless the accent is within ~0.1 OKLab
-of it, then a yellow (about `#f2e05a`: 0.12 from Amber's, 0.29 from the red; others' 0.14–0.26),
-never red (danger's) nor an orange (one far enough from the gold is 0.06–0.08 from the red);
-Amber alone changes. (2) A sub-row hides a column by the main row's rule (*"handle that the same
-way as other columns"*); at `kit.html#list?picks=off&sub-rows=on&w=400` the middle one is 10 px.
-(1b) Forest's `--good`, 0.050 from its accent, by warn's rule (*"handle it the same way"*). (3) A
-field in a group's box one step up, on `--surface` as the pills' bar, its focus on
-`--surface-high` (*"go with B"*; `taste.html`'s last section, f9436f7).
-**Left, in order:** 4 a small button on a layer (*Read*, the search's *Bookmark*) has no
-ground of its own, its and the layer's one surface; 5 item 19's hairline under the group's
+`.kc-stage iframe`) and set to the case, with what to click. **Decided:** (1) `--warn` the amber
+unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never red nor orange;
+Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
+the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
+on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
+owner's words in de4bdad, e2204b2. **Asked at item 4:**
+the owner finds *Rows in a layer* out of the kit's style, Manhwara's bell too; my view, agreed:
+a menu stretched into a panel (a flat mid-grey slab, rows without the page list's hairlines, a
+13 px heading, a ragged end column, *See all* on a group's line); recommended, unanswered:
+draw it again as the page list in a panel, (a)/(b) in `taste.html`, item 4 (the small button
+one step up, `--surface-variant`) waiting on it. **Left, in order:** 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
 15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
@@ -39,8 +39,8 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** ask the
-Forest question again, then item 3.
+H5's paragraph, the tag's whole run (1092 faults), the tag, the carry. **Next, exact:** the owner's
+word on redrawing the layer list; then item 5.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
