@@ -7,16 +7,16 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8). **Build
-order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns out of the kit;
-(3) the restyling rules (about a dozen of 24) the smaller parts' options, then the check; (4) a
-pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
-followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
-**Steps 2–4 done**; still listed: the bar's ⌄, the search popup's list. **Items 13, 15, 16
-committed** (16: `.hk-setting-group`, `.hk-settings`; the pills' bar in a box one step up; its
-gate 94 ran, 94 caught, 0 missed, 1896 s 1 at once at 1.39 GB free, controls alone first: the
-stepper 143 ms). **Next, exact:** item 17, the theme picker (`concept.md` item 17), sorted by
-`KIT.md` step 3. **For the owner:**
+**The patterns, agreed 11-21** (`INTERFACE.md`, *The house kit* 2 and 4, 54fcdb8); build order
+steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
+17, 19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items
+13, 15, 16 committed** (16: e01670d, its gate's numbers there). **Item 17** (the theme picker)
+**sorted and agreed** (`concept.md` item 17: `<hk-themes>` in `controls.js`, no Custom card,
+`kit.html`'s `kp-themes` giving way).
+**Next, exact:** the owner picks its one taste, `taste.html` *Item 17* (under the pointer the
+border muted grey, recommended, or the app's accent at half); then build it (`kit.css`,
+`controls.js`, `options.js` from agreed to built, `INTERFACE.md`'s *Agreed, built in its batch*
+line, the fixture's Themes section on the part, controls checks), run the suites, the gate, commit. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;

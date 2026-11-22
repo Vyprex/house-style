@@ -509,6 +509,21 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     act*): its border in the muted grey. A radio group, the arrow keys moving and choosing.
     *Custom* opens under the grid a box with `hk-color` fields, 24 apart, as Manhwara's. Editing,
     renaming and duplicating a theme are presets', built in their batch.
+    **Sorted** (KIT.md step 3) **and agreed** (the owner, 2026-11-22, *"sure"*): a new part,
+    `<hk-themes>` in `controls.js`, given the app's presets (`.presets`, `theme.js`'s) and the one
+    on (`value`), drawing each card itself by `paletteOf` and saying `change`; nothing in a card
+    the app's. A radio group: ← → a card, ↓ ↑ a row, as `hk-place`'s grid; each move picks. A
+    figure named and kept: `hk-place` shows its choice by a 1 px accent border on the tint; a
+    theme card's ground is what it shows, so 2 px of accent and no tint. Under the pointer its
+    border, never the hover's shade (it would change the colours shown). **No Custom card**
+    (INTERFACE.md: *no separate Custom slot*): the grid shows whatever presets the app keeps. At
+    Manhwara's carry its custom colours, if set, become a preset *Custom*, a card like the
+    others, its two colour fields staying its own under the grid, editing that preset, until
+    presets' batch gives the shared editing; bringing that editing into item 17 turned down (it
+    would decide for themes alone how every preset is edited). `kit.html`'s own theme chooser
+    (`kp-themes`) gives way to the part. Vocara takes it at its next Round on its interface; the
+    Android projects nothing before `kit/android/`. **Taste, to pick** (`taste.html` *Item 17*):
+    under the pointer the border muted grey (recommended) or the app's accent at half strength.
 19. **Home's shelves ordered and hidden by the owner** (D2 of the chikari review, agreed
     2026-11-19; settles Manhwara's open point 3): in Settings › Home the shelves as the kit's
     *Order* list, with a new option, **an eye per row** (`aria-pressed`) hiding it, a hidden row
