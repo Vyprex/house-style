@@ -537,6 +537,13 @@
                 <hk-more id="more-long"><p>A lantern keeper on the edge of the drowned archive finds that the lights she tends each night answer to someone. The archive was sealed three hundred years ago, when the northern sea rose over its lower halls, and its keepers were told never to read what the water had not taken. She reads. Every page she turns lights a lamp in a hall no one has walked since, and every lamp shows her a little more of the night the sea came in, of the keeper before her, and of the bargain that keeper made to hold the water back. Now the water is rising again, the lamps are going out faster than she can light them, and the only person who seems to know why is a scholar from the south who arrived the same week the first lamp lit itself and who has never once been seen to cast a shadow.</p></hk-more>
                 <hk-more id="more-short" style="margin-top: var(--space-4)"><p>A lantern keeper finds that the lights she tends each night answer to someone. The archive was sealed three hundred years ago, when the sea rose over its lower halls, and its keepers were told never to read what the water had not taken.</p></hk-more>
                 <p class="hk-note">A series' description: six lines or more are cut at three, More and Less under it; a shorter text is whole, with no button, so More never hides a line or two.</p></div>
+            <div class="kp-control" id="tabs-card"><h3>Upright tabs</h3>
+                <nav class="hk-tabs hk-upright" id="tabs-upright" aria-label="Settings" style="width: 230px">
+                    <a class="hk-tab" href="#tabs-themes" aria-current="page"><svg class="hk-icon" data-icon="theme"></svg>Themes</a>
+                    <a class="hk-tab" href="#tabs-chapters"><svg class="hk-icon" data-icon="needs-you"></svg>New chapters</a>
+                    <a class="hk-tab" href="#tabs-downloads"><svg class="hk-icon" data-icon="download"></svg>Downloads and storage</a>
+                    <a class="hk-tab" href="#tabs-about"><svg class="hk-icon" data-icon="info"></svg>About</a></nav>
+                <p class="hk-note">A screen's sections, as Manhwara's Settings: each tab a link to its section's address, so a middle click opens it in a new tab; the one shown lit as the rail's place, its icon in the accent. A click here shows it as the app does, replacing the step.</p></div>
         </div>
     </section>
 
@@ -915,6 +922,15 @@
     document.getElementById('motion-track').onclick = e => e.currentTarget.classList.toggle('end');
 
     document.getElementById('icon-list').innerHTML = iconNames.map(n => `<div>${iconSvg(n)}<span><b>${n}</b><code>${lucideNames[n]}</code></span></div>`).join('');
+
+    // Upright tabs: a plain click shows its section, as an app does (replacing the step); a middle
+    // or modified click is the browser's, a new tab.
+    document.getElementById('tabs-upright').addEventListener('click', e => {
+        const tab = e.target.closest('.hk-tab');
+        if (!tab || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        for (const t of e.currentTarget.querySelectorAll('.hk-tab')) if (t === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
 
     let n = 0;
     setInterval(() => { n = (n * 7 + 13) % 1200; for (const id of ['count-tab', 'count-plain']) document.getElementById(id).textContent = n.toLocaleString('en'); }, 700);

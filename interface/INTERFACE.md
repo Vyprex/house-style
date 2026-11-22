@@ -557,6 +557,17 @@ the first built so (H5); a part built before follows when it is next changed.
   which icons fold first or stay.
 - **The rail** (*On the desktop*), built (H5): its places at its top or in the middle; an
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
+- **Upright tabs**, built (H5, item 15; Manhwara's Settings): a screen's sections as a column of
+  tabs, 2 apart, each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its word, 14 px
+  in the muted grey; under the pointer the hover shade and full ink. **Each tab is a link** to its
+  section's address (the owner's, 2026-11-22: every page is a link, so a middle click opens it in
+  a new tab), the one shown marked so, not a tab the arrow keys move between: a section has an
+  address, and a place with one is reached as every place is. The one shown is lit as the rail's
+  place, its icon in the accent: one sign of where one is in a column of grey, so the two lists of
+  places are one look (the pills' chosen one stays grey: pills choose, a tab is a place). A plain
+  click shows its section in place, at its top, and replaces the step (*Moving around*). Tabs
+  across wait for a project that shows them. The app's own: its sections, their words, icons and
+  addresses.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
   with the options above; the shell places it and the main column, nothing of its own.
 - **The art across a screen's top**, built (H5, item 12; Manhwara's series page): the picture's
@@ -746,7 +757,7 @@ figures, Settings.
 - **The message after a change:** a toast at the top of the window, centred, one at a time,
   with Undo, gone after 6 s (2.4 s without Undo) and held while the pointer or focus is on it; a
   fault's message, its sign in red before the words, stays until its × (Manhwara's, H3).
-- **Settings:** its sections as tabs on one screen.
+- **Settings:** its sections as upright tabs on one screen (*What each part may vary*), each a link.
 - Controls 40 px high; the one small size 32 px (a small button, a small icon button, a control
   set in a row); the scrollbar drawn in the theme.
 

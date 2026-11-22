@@ -447,9 +447,33 @@ are made of kit parts (the cover, the status pill, menu-like rows, the badge).
     is a place); the rail's place shown takes the same (item 1), so the two lists of places are
     one look. Tabs across (a screen's sections on the other apps) wait for a project that shows
     them.
+    **Sorted by KIT.md step 3** (2026-11-22, against Manhwara's `Settings.tsx` and the kit's rail;
+    agreed by the owner the same day, *"yes, ever page should be a link, middle click and things
+    like that need to work"*). *A new part* (`INTERFACE.md`: every app's Settings is tabs on one
+    screen, so case 5, designed for all): `nav.hk-tabs.hk-upright` of `a.hk-tab`, its upright kind
+    alone built. Each tab's figures its own (the menu item's 16, 10, 34 and 13 px are a layer's
+    actions; a tab is a place on the page at body size). The one shown and under the pointer:
+    the rail's place's rules, one rule for both (`:is(.hk-place, .hk-tab)`). **Each tab a link**
+    to its section's address, the one shown `aria-current="page"`, Tab moving between them, as the
+    rail; not `role=tablist` with the arrow keys (this item's first words, and Manhwara's buttons
+    with `role=tab` and no arrow keys): a section has an address, and a middle click must open it.
+    Picking one, scrolled to the top and the step replaced, is the Settings pattern's (item 16;
+    `places.js` `replaceWith`). Manhwara's buttons become links at its carry.
 16. **The Settings pattern:** the title 26 and the tabs in a column 230, sticky, 44 to the section
     (820 at most); a tab picked scrolls to the top and replaces the step (item 7). The section's
     heading 18 (Manhwara 20 650 gives way, as item 8), its boxes H4's setting sections.
+    **Read for its sorting** (2026-11-22, not yet sorted): Manhwara's `web/src/settings/Settings.tsx`
+    (315–340), `web/src/kit/kit.css` 1425–1444: `.settings` a grid 230 | minmax(0, 820), 44
+    apart, 1180 at most; the side (the title 26 650 over the tabs, 14 apart) sticky at 84; the
+    section's `h2` 20 650, 14 under it; its groups cards (`.setting-section`, padding 18 20,
+    `--surface-low`), 12 apart; a tab picked `scrollTo(0, 0)`, then opened. Vocara's
+    `concept/app.js` 505–640 (`settingsPage`), `concept/kit.css` 326–333: the title 22 600 across
+    the top, held over both; the tabs (`.subnav`) 170 wide, 22 from the section, sticky at 54,
+    padding 8 12, radius 10, **no icons**; the section's head a label 12 px 600 in capitals, its
+    rows one card (`.rows`, 10 16, hairlines between). Where they part: the title's place, 230 and
+    44 against 170 and 22, a heading 20 against a 12 px label, icons or none (upright tabs fix an
+    icon 18). The kit's: `.hk-title` 26, `.hk-heading` 18, `.hk-setting-row`, upright tabs;
+    `options.js` holds `settings` agreed (group `screens`).
 17. **The theme picker** (`hk-themes`, agreed in INTERFACE.md): a grid of cards 168 at least, 12
     apart; each 117 high, padding 12, radius 12, gap 10, drawn in **its own theme's colours** (its
     ground, the strong hairline, the name 13 px 700 in its accent; a small screen: a cover 26 × 36

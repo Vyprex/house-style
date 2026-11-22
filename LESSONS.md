@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-22 — A part built beside its placeholder left two parts of one id.** Item 15 added
+  *Upright tabs* (`tabs`, built) to `options.js` and left the agreed `{ id: 'tabs', name: 'Tabs' }`
+  it replaced, 18 lines below. `partOf` finds the first, so every suite passed and its first gate
+  had started; the catalogue would have listed both. Seen by the next session reading the parts'
+  list for item 16; the gate was stopped 4 minutes in. Fixed: the placeholder gone, and the
+  catalogue checks every part's id and name its own (*ids:*), planted twice (2 ran, 2 caught, 0
+  missed). Building an agreed part replaces its entry, not adds one; the check now says so. The
+  gate then missed *tab underlined*: `.hk-tab`'s `text-decoration: none` under the kit's own `a {
+  text-decoration: none }` (line 102), the 11-21 entry's case again; the line and its fault went,
+  three tab faults and *See all*'s re-anchored (the tab's line had become the start of See all's).
+  `.hk-place` (item 1) holds the same line, its fault none; left for the owner.
+
 - **2026-11-22 — The rail's places underlined under the pointer, and no check looked.** Item
   15's tab, a link like the rail's place, underlined under the pointer: the kit's `a:hover`
   (0,1,1) outweighs `.hk-place`'s `text-decoration: none` (0,1,0), and the place's hover rule set

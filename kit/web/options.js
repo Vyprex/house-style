@@ -698,6 +698,15 @@ export const parts = [
             stageCount,
         ],
         places: [{ part: 'badge', marks: ['.hk-on-icon'], where: 'on a place\'s icon at its foot: the bell\'s count' }] },
+    { id: 'tabs', name: 'Upright tabs', group: 'rail', state: built, line: 'What each part may vary, upright tabs',
+        content: 'Its sections, each a name, an icon and its address; which is shown.',
+        fixed: ['Each tab a link to its section\'s address, so a middle click opens it in a new tab; the one shown says so (aria-current)',
+            'A column, 2 apart; each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its word, 14 px in the muted grey',
+            'The one shown lit as the rail\'s place: the highest surface, full ink thickened, its icon in the accent; nothing moves'],
+        classes: ['hk-tabs', 'hk-upright', 'hk-tab'],
+        use: ['<nav class="hk-tabs hk-upright" aria-label="<the screen>"> of <a class="hk-tab" href="<the section\'s address>">, each an <svg class="hk-icon"> then its word. Tabs across wait for a project that shows them.',
+            'The app sets aria-current="page" on the tab shown. A plain click shows its section in place: the app scrolls to the top and replaces the step (replaceWith in places.js), so Back leaves the screen; a middle or modified click is the browser\'s.'],
+        fixture: { section: 'lists', cards: ['Upright tabs'] } },
     { id: 'back', name: 'Back, Forward and a reload', group: 'rail', state: built, line: 'Moving around',
         content: 'Which moves are a new screen and which a variant of the one shown (a Settings tab, a list\'s view).',
         fixed: ['A new screen opens at its top; Back, Forward and a reload bring each step back where it was left, one place a step, not an address',
@@ -707,7 +716,6 @@ export const parts = [
             'On loading, and on each popstate once the screen it names is drawn: settle(placeOfStep()), keeping what it returns to let go early when another screen comes first.',
             'A screen scrolling within a box of its own (a reader): keepOwnPlace(place) as it moves, ownPlaceOfStep() as it arrives, undefined on a new step; the latest 50 steps kept.'],
         fixture: { section: 'scrolling', cards: ['Back, Forward and a reload'] } },
-    { id: 'tabs', name: 'Tabs', group: 'rail', ...agreed(), line: 'Moving around' },
 
     // --- Patterns: the shell and its layers -------------------------------------------------
     { id: 'shell', name: 'The shell', group: 'shell', state: built, line: 'On the desktop',

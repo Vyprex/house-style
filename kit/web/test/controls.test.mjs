@@ -927,6 +927,37 @@ await p.click('#more-long > .hk-button.inline'); await settled();
 const moreWhole = await moreLook('more-short');
 ok(moreWhole.lines > 3 && moreWhole.lines < 6 && moreWhole.lines === moreWhole.whole && moreWhole.button === null, 'long text: four lines whole, no More ' + JSON.stringify(moreWhole));
 
+// Upright tabs (H5, item 15; Manhwara's Settings): a column of links, the one shown aria-current;
+// each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its word, 14 px muted, 2 apart;
+// the one shown lit as the rail's place, under the pointer the hover shade; nothing moves.
+const tabLook = n => p.js(`(() => { ${tokenColour} const all = [...document.querySelectorAll('#tabs-upright > .hk-tab')], t = all[${n}], s = getComputedStyle(t), r = t.getBoundingClientRect(),
+        i = t.querySelector('.hk-icon'), ir = i.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(t); rg.setStartAfter(i);
+    return { h: r.height, pad: s.paddingLeft + ' ' + s.paddingRight, radius: s.borderTopLeftRadius, size: s.fontSize, weight: s.fontWeight, line: s.textDecorationLine,
+        icon: ir.width + 'x' + ir.height, word: Math.round((rg.getBoundingClientRect().left - ir.right) * 10) / 10, iconAt: Math.round((ir.left - r.left) * 10) / 10,
+        apart: all.slice(1).map((b, k) => Math.round((b.getBoundingClientRect().top - all[k].getBoundingClientRect().bottom) * 10) / 10).join(),
+        upright: all.every(b => Math.abs(b.getBoundingClientRect().left - r.left) < 0.5), boxes: all.map(b => { const q = b.getBoundingClientRect(), o = t.parentElement.getBoundingClientRect(); return [q.x - o.x, q.y - o.y, q.width, q.height].map(v => Math.round(v * 10) / 10).join(); }).join(' '),
+        links: all.every(b => b.localName === 'a' && b.getAttribute('href')) && t.closest('nav') !== null, shownCount: all.filter(b => b.getAttribute('aria-current') === 'page').length,
+        muted: s.color === ink('var(--text-muted)'), inkOn: s.color === ink('var(--text)'), clear: s.backgroundColor === 'rgba(0, 0, 0, 0)',
+        high: s.backgroundColor === ground('var(--surface-high)'), hover: s.backgroundColor === ground('var(--hover)'), thick: s.textShadow.includes('0.6px'),
+        iconAccent: getComputedStyle(i).color === ink('var(--accent)'), iconMuted: getComputedStyle(i).color === ink('var(--text-muted)') }; })()`);
+{
+    const plain = await tabLook(1);
+    ok(plain.links && plain.shownCount === 1 && plain.upright, 'tabs: a column of links, one shown ' + JSON.stringify(plain));
+    ok(plain.h === 40 && plain.pad === '12px 12px' && plain.radius === '8px' && plain.size === '14px' && plain.icon === '18x18' && plain.iconAt === 12 && plain.word === 12 && plain.apart === '2,2,2',
+        'tabs: 40 high, padding 0 12, 8 corners, the icon 18 then 12 apart the word 14 px, 2 apart ' + JSON.stringify(plain));
+    ok(plain.muted && plain.clear && !plain.thick && plain.iconMuted && plain.line === 'none', 'tabs: one not shown in the muted grey on no ground, not underlined ' + JSON.stringify(plain));
+    const shown = await tabLook(0);
+    ok(shown.high && shown.inkOn && shown.thick && shown.iconAccent && shown.weight === plain.weight,
+        'tabs: the one shown on the highest surface, full ink thickened (not bolder), its icon in the accent ' + JSON.stringify(shown));
+    const at = await p.centre('#tabs-upright > .hk-tab:nth-child(2)'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const over = await tabLook(1); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(over.hover && over.inkOn && !over.thick && !over.iconAccent && over.line === 'none', 'tabs: under the pointer the hover shade and full ink, not underlined ' + JSON.stringify(over));
+    await p.click('#tabs-upright > .hk-tab:nth-child(2)'); await settled();
+    const moved = await tabLook(1); await p.mouse('mouseMoved', 5, 5, 'none');
+    await p.click('#tabs-upright > .hk-tab:nth-child(1)'); await settled(); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(moved.shownCount === 1 && moved.high && moved.iconAccent && moved.boxes === plain.boxes, 'tabs: another shown, nothing moves ' + JSON.stringify({ before: plain.boxes, after: moved.boxes }));
+}
+
 // Alignment over the whole page
 const a = await p.js(alignAudit);
 ok(a.off.length === 0, `alignment: ${a.compared} pairs, ${a.off.length} off${a.off.length ? '\n' + report(a.off) : ''}`);

@@ -13,15 +13,16 @@ order** (*"sure"*): (1) `INTERFACE.md`, **done**; (2) Manhwara's four patterns o
 pattern's or larger part's page lists its parts; (5) H5's left (13's parts, 15, 17, 19, 21's
 followers; 16 after Vocara's; 14, 18 Manhwara's). Later, on the owner's look: the list split.
 **Steps 2–4 done** (37377d8, 71fb836, 26489dc); still listed: the bar's ⌄, the search popup's
-list. **Item 13 committed** (b001f03). **Item 15 built, not committed** (upright tabs, each a
-link, the owner's word 11-22; suites passed); its first gate ran 0, caught 0, missed 0 (a stale
-plant, now unique; 83 would be planted). **Next, exact:** `node kit/web/test/faults.mjs
---changed --at-once 1` (83 faults, ~80 min) by `Start-Process` to a log, watched by a loop
-ending on *as they should be* or the process gone, never `tail -F`; its numbers into the
-commit (`H5 item 15: upright tabs, each a link`), push; then item 16, sorted and put to the owner.
+list. **Items 13 and 15 committed** (b001f03; 15 this session, its gate 85 ran, 84 caught, 1
+missed, fixed: `LESSONS.md` *Open*, the two newest). **Next, exact: item 16** (the Settings
+pattern), sorted by `KIT.md` step 3 and put to the owner; nothing built before the owner's word.
+Both apps' Settings already read: their figures under item 16 in `concept.md`, not read again.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long text,
 folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest.
 **Owner to see:** the stage-bar rule in `kit.html`; a row's ⋮ lit while its menu is out.
+**For the owner:** `.hk-place` (item 1) keeps a `text-decoration: none` the kit's `a` rule already
+does (as the tab's, deleted in item 15); deleted too, or kept as the place's own (recommended:
+deleted, as the 11-21 lesson says).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

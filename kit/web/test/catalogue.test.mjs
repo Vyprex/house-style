@@ -94,6 +94,12 @@ ok(unsaid.length === 0, `state: what is not built is agreed or waiting for a pro
 const waitingNow = things.filter(([, t]) => t.state === 'waiting').map(([w]) => w);
 ok(waitingNow.length === 6, `state: the six left until a project wants them wait (${waitingNow.join(', ')})`);
 
+// A part is found by its id (partOf) and named by its name: each its own. Upright tabs, built, once
+// stood beside the agreed placeholder it replaced, both 'tabs', the catalogue listing the two.
+const twice = key => [...Map.groupBy(parts, key)].filter(([, ps]) => ps.length > 1).map(([k]) => k);
+const idsTwice = twice(p => p.id), namesTwice = twice(p => p.name.toLowerCase());
+ok(idsTwice.length + namesTwice.length === 0, `ids: every part's id and name its own${idsTwice.length + namesTwice.length ? ' — twice: ' + [...idsTwice, ...namesTwice].join(', ') : ''}`);
+
 // A part's INTERFACE.md line points to where that part is written: after its heading, never another
 // part's name (the search field once pointed to the list's).
 const names = new Map(parts.map(p => [p.name.toLowerCase(), p.id]));

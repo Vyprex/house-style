@@ -34,6 +34,7 @@ export const roots = {
     progress: ['.hk-progress', 'hk-ring'], 'place-picker': ['hk-place'], stepper: ['hk-stepper'], panel: ['hk-popover'], dialog: ['.hk-dialog'],
     scrollbar: ['hk-scrollbar'], list: ['.hk-list'], empty: ['.hk-empty'], setting: ['.hk-setting-row'], notice: ['.hk-notice'], badge: ['.hk-badge'],
     backdrop: ['.hk-backdrop'], facts: ['.hk-facts'], stats: ['.hk-stats'], tags: ['.hk-tags', '.hk-tag'], more: ['hk-more'], 'key-editor': ['hk-keys'], topbar: ['.hk-topbar'], rail: ['.hk-rail'],
+    tabs: ['.hk-tabs', '.hk-tab'],
 };
 export const rootOf = new Map(Object.entries(roots).flatMap(([id, ns]) => ns.map(n => [n, id])));
 // The elements a part writes beside its root under names not built on it: a list that picks is an

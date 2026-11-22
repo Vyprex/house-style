@@ -1547,11 +1547,21 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
     font: var(--weight-strong) var(--type-small)/1.2 var(--font); text-decoration: none; white-space: nowrap;
 }
 .hk-place .hk-icon { width: 22px; height: 22px; }
-.hk-place:hover { background: var(--hover); color: var(--text); }
+/* Upright tabs (H5, item 15; Manhwara's Settings), a part: a screen's sections as a column of
+   places, each a link to its section's address (a middle click opens it in a new tab), the one
+   shown aria-current="page". Each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its
+   word, 14 px in the muted grey; 2 apart. Tabs across wait for a project that shows them. */
+.hk-tabs.hk-upright { display: flex; flex-direction: column; gap: 2px; }
+.hk-tab {
+    box-sizing: border-box; display: flex; align-items: center; gap: var(--space-3); flex: none; height: 40px; padding: 0 var(--space-3);
+    white-space: nowrap; border-radius: var(--radius-small); color: var(--text-muted); font-size: var(--type-body);
+}
+.hk-tab .hk-icon { flex: none; width: 18px; height: 18px; }
+:is(.hk-place, .hk-tab):hover { background: var(--hover); color: var(--text); text-decoration: none; }
 /* The place shown lit as one block, its icon in the accent: one sign of where one is, in a column
-   of grey (the shown tab's too); full ink thickened, never bolder, so nothing moves. */
-.hk-place:is([aria-current="page"], [aria-expanded="true"]) { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
-.hk-place[aria-current="page"] .hk-icon { color: var(--accent); }
+   of grey, on the rail and in the tabs alike; full ink thickened, never bolder, so nothing moves. */
+:is(.hk-place, .hk-tab):is([aria-current="page"], [aria-expanded="true"]) { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+:is(.hk-place, .hk-tab)[aria-current="page"] .hk-icon { color: var(--accent); }
 /* The top bar (Manhwara's, Novara's), a part: 60 high, staying at the window's top, the page's ground at
    82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
    switch), the field (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the icon
