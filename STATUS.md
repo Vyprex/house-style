@@ -11,11 +11,11 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 steps 1–4 done (still listed: the bar's ⌄, the search popup's list); (5) H5's left: 13's parts,
 19, 21's followers; 14, 18 Manhwara's. Later, on the owner's look: the list split. **Items 13,
 15–17 committed** (17's gate named, the owner's word: `LESSONS.md` *Open*'s newest). **Item 19
-agreed** (`concept.md` item 19: the switch, no eye). **Next, exact:** build it: `setting-group`'s
-`places` gains `list` (no box of its own, the group's ground under it, its figures named in
-building), CSS, a fixture card (a *Shelves* group, handle and switch, one off), controls' checks
-(an off row keeps its place and handle), INTERFACE.md's rule, `kit.html` to the owner; its gate
-named from `--changed --list` as that lesson says. **For the owner:**
+built, not committed** (`concept.md` item 19, *Built*); suites passed (in the STATUS commit's
+message); its gate, 10 named, running detached into `faults-run.txt`. **Next, exact:** read its
+last line, commit item 19 with its numbers, delete the file. **For the owner to see:** its card
+in `kit.html`; a hairline under the group's heading (the list's line over its first row): kept,
+or none in a group. **For the owner:**
 a field in the box keeps the low surface, its outline alone; raised as the pills' bar or kept.
 **For the owner to see:** `kit.html` *Upright tabs*, *A line of figures*, *Tags*, *A long
 text, folded*; the search popup's list inset (`restyles.md`); `LESSONS.md` *Open*'s newest;
