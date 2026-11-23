@@ -17,25 +17,28 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
-(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 19
-item 12's `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column*
-with *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit
-while its menu is out. Then the decisions built together, one gate, the looks agreed on
-`kit.html`; H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **13–17 seen**,
-each the owner's word in its commit (13a–13e d20322c and before, 15 7535732, 16 783cbe9, 17
-ce72a2e: the shelf Manhwara's since 7e8c588, *One row* seen in its place). Open from 13d: emptied,
-the stepper's search centres the current (mine, put to the owner: or the top). **18 seen**: the
-owner found too much space around *Bookmark as* (a `<p>`'s own 12); 18a, `margin: 0` on
-`.hk-menu-head` itself (f6062d5), *"looks good"* (11-23). **19 shown** (11-23): `#backdrop`
-*"alright"*. Put to the owner, waiting: (19a) the facts' *Linked ⌄* ends off the values' edge;
-INTERFACE.md's signs line (*words set to an edge … sign on the open side*) says ⌄ before the
-words, recommended. (19b) the owner wants one way to put a thing in the library, the picker
-preferred: recommended, the status picker everywhere a status shows (the detail column, a row's
-end), its empty state *+ Bookmark* with the *Bookmark as* menu; no Bookmark button; the
-configurator's *In the library* then swaps empty and set. The empty picker at 40 already works
-(a grey dot where the cover draws +). **Next, exact:** the owner's word on 19a and 19b, then
-build each, its gate, its INTERFACE.md rule in its commit.
-LESSONS *Open* 11-23: a hook proposed.
+(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** 20 the stage-bar rule
+(`kit.html` 46), a row's ⋮ lit while its menu is out. Then the decisions built together, one
+gate, the looks agreed on `kit.html`; H5's paragraph, the tag's whole run (1113 faults), the tag,
+the carry. **13–18 seen**, each the owner's word in its commit (13a–13e d20322c and before, 15
+7535732, 16 783cbe9, 17 ce72a2e, 18a f6062d5). Open from 13d: emptied, the stepper's search
+centres the current (mine, put to the owner: or the top). **19 seen** (11-23): `#backdrop`
+*"alright"*. **Decided** (the owner's *"sounds good"*, 11-23, on 41afe5f's two): (19a) the facts'
+opener is ⌄ then its words, so every value keeps the box's end edge (INTERFACE.md's signs line,
+*words set to an edge … sign on the open side*; its 11-08 *nothing mirrored* is a lone control,
+not a column of values). (19b) one way into the library: the status picker wherever a status
+shows, never a *Bookmark* button; with no status its empty state, *+ Bookmark*, the menu headed
+*Bookmark as*, picking a status adding it; the + (now drawn on a cover only) everywhere it is
+empty, never a grey dot (seen with `value=""`, `placeholder`, `heading` on the stage's
+`hk-status.hk-fill`, `#button?fill=on&cover=on&library=on&w=320`). **Next, exact:** build 19a,
+then 19b, each its suites, its gate, its INTERFACE.md rule in its commit. 19a: `kit/web/kit.css`
+1558–1569 (the ⌄ first; the opener rule at 878–880 takes `:last-child` only, so its size and
+muted colour need the first child here), the facts' fixture and `use`/*fixed* (`options.js`
+628–635), INTERFACE.md 623–626. 19b: INTERFACE.md 166–178; `kit/web/layers.js` 713–745 and
+`kit.css` (the + on a cover only); `options.js` 210 (*In the library*: off the empty picker, on a
+status) and 451; `kit/configurator/recipes/button.js` 34. Manhwara's series page (`SeriesPage.tsx`
+129–131) and search row end (`reviews/h5-2026-11-18/manhwara/`) take it with H5's carry: note it
+there. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
