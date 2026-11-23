@@ -820,7 +820,9 @@ hk-status.hk-fill { display: flex; width: 100%; }
 /* At a button's size (.hk-large, H5 item 12; Manhwara's on its series page): 40 high, 12 corners,
    14 px, its ends 16 and 14, so it stands in Bookmark's place and nothing under it moves. */
 hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0 14px 0 var(--space-4); border-radius: var(--radius); font-size: var(--type-body); }
-.hk-menu-head { padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
+/* A menu's grey heading (a <p>, as the status menu's Bookmark as): its room its padding alone, 6
+   above and 2 below, its words 10 in as the items'; a paragraph's own 12 around it was far too much. */
+.hk-menu-head { margin: 0; padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
 /* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
    its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at
    the head of a menu too long to list: the menu one width whatever it holds, the facets 8 below.

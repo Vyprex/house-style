@@ -924,6 +924,10 @@ const menuOf = `JSON.stringify({ open: document.getElementById('list-status').ma
     focus: document.activeElement.textContent.trim(), seen: getComputedStyle(document.querySelector('${bare} hk-status')).opacity })`;
 await p.key('Enter'); await eased();
 const bareMenu = JSON.parse(await p.js(menuOf));
+// Its heading's room its padding alone, 6 above and 2 below: its box at the menu's padding, the first status at its end (a <p>'s own 12 around it was the owner's "way too much space", 11-23).
+const headRoom = JSON.parse(await p.js(`(() => { const m = document.getElementById('list-status'), h = m.querySelector(':scope > .hk-menu-head'), s = getComputedStyle(m);
+    const first = [...m.children].find(e => e !== h && e.checkVisibility()), mr = m.getBoundingClientRect(), hr = h.getBoundingClientRect();
+    return JSON.stringify({ margin: getComputedStyle(h).margin, padding: getComputedStyle(h).padding, above: Math.round(hr.top - mr.top - m.clientTop - parseFloat(s.paddingTop)), below: Math.round(first.getBoundingClientRect().top - hr.bottom) }); })()`));
 await p.key('ArrowUp'); await settled();
 const upFrom = JSON.parse(await p.js(menuOf)).focus;
 // From Dropped, the last shown: r wraps to Reading, past Remove hidden after it (from Reading itself, a hidden Remove found would fail to take focus, and look the same).
@@ -936,6 +940,8 @@ await p.key('Escape'); await settled();
 ok(bareMenu.open && bareMenu.shown.join('|') === 'Bookmark as|Reading|Plan to read|On hold|Completed|Dropped' && bareMenu.focus === 'Reading' && bareMenu.seen === '1'
     && upFrom === 'Dropped' && letter === 'Reading' && keptMenu.shown.join('|') === 'Reading|Plan to read|On hold|Completed|Dropped|—|Remove from library',
     `status on the cover, none yet: its menu Bookmark as over the statuses, no Remove and no hairline, ↑ and a letter never reaching them; with a status, as written (${JSON.stringify({ bareMenu, upFrom, letter, keptMenu })})`);
+ok(headRoom.margin === '0px' && headRoom.padding === '6px 10px 2px' && headRoom.above === 0 && headRoom.below === 0,
+    `status on the cover, none yet: Bookmark as no margin, its padding 6 above and 2 below its room (${JSON.stringify(headRoom)})`);
 // A status picked from it bookmarks: the chip takes the status, its hue, and stays seen.
 await p.click(`${bare} .hk-status-pill`); await settled();
 await p.click('#list-status [data-value="paused"]'); await p.mouse('mouseMoved', 1, 1, 'none'); await eased();

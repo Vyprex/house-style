@@ -258,6 +258,7 @@ const faults = [
     { name: 'bookmark no plus', file: lay, text: "if (unset && !add) words.insertAdjacentHTML(", with: "if (false) words.insertAdjacentHTML(", suite: lo, check: 'status on the cover, none yet: + Bookmark' },
     { name: 'plus kept after a pick', file: lay, text: 'else if (!unset && add) add.remove();', with: '', suite: lo, check: 'status on the cover: a status picked' },
     { name: 'no Bookmark as', file: lay, text: "const bare = Boolean(picker && !picker.value), words = bare ? picker.getAttribute('heading') : null;", with: 'const bare = Boolean(picker && !picker.value), words = null;', suite: lo, check: 'status on the cover, none yet: its menu' },
+    { name: 'menu head margined', file: css, text: '.hk-menu-head { margin: 0; padding: 6px 10px 2px;', with: '.hk-menu-head { padding: 6px 10px 2px;', suite: lo, check: 'status on the cover, none yet: Bookmark as no margin' },
     { name: 'heading kept', file: lay, text: '    } else head?.remove();', with: '    }', suite: lo, check: 'status on the cover, none yet: its menu' },
     { name: 'remove with no status', file: lay, text: 'item.hidden = bare;', with: 'item.hidden = false;', suite: lo, check: 'status on the cover, none yet: its menu' },
     { name: 'remove hidden for good', file: lay, text: 'item.hidden = bare;', with: 'item.hidden ||= bare;', suite: lo, check: 'status on the cover, none yet: its menu' },
