@@ -36,8 +36,7 @@ Committed (39998c4). **(13d)** the owner's: the stepper's search kept the list's
 current centred (mine, put to the owner: or the top). **(13b)** *"When a
 menu [...] is open and you click on something clickable [...] the click should also go through
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
-**Next, exact:** delete `faults-run.txt` (13d's, read; the session's deletes are refused, so the
-owner's `! rm`); give the owner `http://localhost:5394/kit.html#shell`,
+**Next, exact:** give the owner `http://localhost:5394/kit.html#shell`,
 `#menu` (Creator), `#stepper`; then 13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
