@@ -13,20 +13,10 @@ popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 
 `checks/browser.mjs`, the stage `.kc-stage iframe`, with what to click); each the owner's word in
 its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its README *At the carry* 5.
 
-**(1)–(3) built, NOT committed: in the newer device's working tree** (11-23). (1) `theme.js`
-`apart()` (OKLab), `nearAccent` 0.1, `statusApart`: within 0.1 of the painted accent a status takes
-its other where further: Amber's warn `#f2e05a`, Forest's good lime `#b4e05a` (the owner's pick).
-**Rose** (found here): 0.041 from `--danger`; no red holds the 4.5 floor apart from it (`#e5484d`
-paints `#ee888b`, 0.039), so (the owner: *"find the best way and go with it"*) the red has no
-other and Rose's accent is orchid `#f08ad0` (0.106). `theme-table.json` regenerated; theme suite
-**passed**. (2) `recipes/list.js` `subRowsOf(o, …)`: the sub-list `var(--hk-title) status
-updated`, the row's `data-hk-hide`; `kit.css` hide rule split at `.hk-sub-rows`. (3) `kit.css`
-`--hk-field-ground`/`--hk-field-focus`; a *Folder* field in the fixture's groups. INTERFACE.md
-118, after 533, 607. Faults +15. Configurator passed; controls and list-options failed one stale
-check each, fixed, **not rerun**. **Next, exact:** rerun those two (1 at once, 0.72 GB free); the
-gate `faults.mjs --changed` (51, ~50 min; `Start-Process`, Monitor); commit; the owner's look on
-`kit.html` (`serve.mjs 5394`): the theme picker (Amber, Forest, Rose), `#list?picks=off&sub-rows=on`
-at `w=400` and `w=360` (open a row), *A group of settings* (click *Folder*). Then H5's paragraph
+**(1)–(3) committed** (02da0f7, gate 51 ran, 50 caught, 1 missed, its check rewritten: 1 ran, 1
+caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
+`#colours`, Amber, Forest, Rose: "sure"). **Next, exact:** (2) `#list?picks=off&sub-rows=on` at
+`w=400` and `w=360` (open a row), (3) *A group of settings* (click *Folder*). Then H5's paragraph
 (`INTERFACE.md` 927), the whole run (1128), the tag, the carry (Rose, the status rule, the Android
 kit's theme to the new table). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log.
 
