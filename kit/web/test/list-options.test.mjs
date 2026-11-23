@@ -754,6 +754,23 @@ await p.mouse('mouseMoved', layerRowAt.x, layerRowAt.y, 'none'); await eased();
 const layerShade = await p.js(`(() => { ${inkOf} return getComputedStyle(document.querySelector('#list .hk-row')).backgroundColor === groundOf('--surface-high'); })()`);
 await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
 ok(layerShade, `list in a layer: under the pointer a row one surface up (${layerShade})`);
+// What stands on that surface at rest, a letter's circle and a button on its own ground, one further
+// up on the row under the pointer, so it does not sink into it; the button's own hover a touch of
+// ink over that; the rows at rest as they were (the owner's word, 11-23).
+await onStage('kind=layer&picture=letter&row-end=action', 900);
+const raisedOf = `(() => { ${inkOf} const rows = [...document.querySelectorAll('#list .hk-row')], g = e => S(e).backgroundColor;
+    const on = rows[0], rest = rows[1], b = on.querySelector('.hk-row-end > .hk-button');
+    return [g(on.querySelector('.hk-letter')) === groundOf('--surface-variant'), g(b) === groundOf('--surface-variant'), g(b) === groundOf('--surface-high'),
+        g(rest.querySelector('.hk-letter')) === groundOf('--surface-high'), g(rest.querySelector('.hk-row-end > .hk-button')) === groundOf('--surface-high')].join(); })()`;
+const raisedRowAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 200, y: r.top + r.height / 2 }))(document.querySelector('#list .hk-row').getBoundingClientRect()))`));
+await p.mouse('mouseMoved', raisedRowAt.x, raisedRowAt.y, 'none'); await eased();
+const raisedRow = await p.js(raisedOf);
+const raisedButtonAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 }))(document.querySelector('#list .hk-row .hk-row-end > .hk-button').getBoundingClientRect()))`));
+await p.mouse('mouseMoved', raisedButtonAt.x, raisedButtonAt.y, 'none'); await eased();
+const raisedButton = await p.js(raisedOf);
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
+ok(raisedRow === 'true,true,false,true,true' && raisedButton === 'true,false,false,true,true',
+    `list in a layer: on the row under the pointer the letter's circle and the button on --surface-variant, the button under the pointer a touch over it; the rows at rest on --surface-high (${raisedRow}; ${raisedButton})`);
 // Its groups 12 apart: each heading line 44 high, the heading 14 px 600 in full ink at the rows'
 // inset, its one action at the end at its own size, 32 high, 14 px 400 muted, 4 from the end, under
 // the pointer the strong hairline and full ink; a quiet button acting here and See all going alike.
@@ -795,7 +812,8 @@ ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint 
 // Its rows in their own scroll: 400 shown at most, then the kit's bar, 12 kept for it (rows 388 in
 // the layer's 400). A row's end giving way: at rest the time 12 px faint beside the badge, 10 apart,
 // on one line, the badge 8 from the row's end, 36 wide at least, so on every row the times' ends
-// and the badges' starts are level, the end a column 104 wide on every row; Mark read unseen; under
+// and the badges' starts are level, a row with no badge keeping its room, so its time is level too
+// (the owner's word, 11-23); the end a column 104 wide on every row; Mark read unseen; under
 // the pointer the words gone and Mark read in
 // their place, 32, round, 8 from the end, saying what it does; by the keys alike, Tab on it shown.
 await onStage('kind=layer&picture=cover&secondary=on&row-end=swap&scroll=on&opens=on', 900);
@@ -804,6 +822,7 @@ const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), are
     return JSON.stringify({ area: Math.round(R(area).height), bar: !l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
         end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).left - R(time).right), Math.abs((R(badge).top + R(badge).bottom) - (R(time).top + R(time).bottom)) < 2, Math.round(R(row).right - R(badge).right), R(badge).width >= 36].join(),
         level: (ws => [new Set(ws.map(w => Math.round(R(w.children[0]).right))).size, new Set(ws.map(w => Math.round(R(w.children[1]).left))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 2)),
+        bare: (ws => [new Set([...l.querySelectorAll('.hk-row-end-words')].map(w => Math.round(R(w.children[0]).right))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 1)),
         column: [...new Set([...l.querySelectorAll('.hk-row-end-swap')].map(e => Math.round(R(e).width) + '@' + Math.round(R(e).left)))].join(),
         words: S(words).opacity, act: [S(act).opacity, Math.round(R(act).width), Math.round(R(act).height), S(act).borderRadius, Math.round(R(row).right - R(act).right), act.dataset.tip].join(),
         focus: document.activeElement.getAttribute('aria-label') ?? document.activeElement.className }); })()`;
@@ -812,8 +831,8 @@ await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
 const swapRest = JSON.parse(await p.js(swapOf));
 ok(swapRest.area === 400 && swapRest.bar && swapRest.rowW === 388,
     `list in a layer, in their own scroll: 400 shown, then the kit's bar, 12 kept for it (${JSON.stringify(swapRest)})`);
-ok(swapRest.end === '12px,true,10,true,8,true' && /^1,1,([2-9]|\d\d)$/.test(swapRest.level) && /^104@\d+$/.test(swapRest.column) && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
-    `list in a layer, its end giving way: at rest the time 12 px faint beside the badge, 10 apart on one line, the badge 8 from the end, 36 at least; the times' ends and the badges' starts level on every row, the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
+ok(swapRest.end === '12px,true,10,true,8,true' && /^1,1,([2-9]|\d\d)$/.test(swapRest.level) && /^1,([2-9]|\d\d)$/.test(swapRest.bare) && /^104@\d+$/.test(swapRest.column) && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
+    `list in a layer, its end giving way: at rest the time 12 px faint beside the badge, 10 apart on one line, the badge 8 from the end, 36 at least; the times' ends and the badges' starts level on every row, a row with no badge keeping its room; the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
 const swapAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 100, y: r.top + r.height / 2 }))([...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).getBoundingClientRect()))`));
 await p.mouse('mouseMoved', swapAt.x, swapAt.y, 'none'); await eased();
 const swapOver = JSON.parse(await p.js(swapOf));

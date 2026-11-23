@@ -151,9 +151,9 @@ hk-icon { display: inline-flex; flex: none; }
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); flex: none;
     height: var(--control-height); padding: 0 var(--space-4);
     border: 0; border-radius: var(--radius);
-    background: var(--surface-high); color: var(--text); font-size: var(--type-body); white-space: nowrap;
+    background: var(--hk-raised-ground, var(--surface-high)); color: var(--text); font-size: var(--type-body); white-space: nowrap;
 }
-.hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); }
+.hk-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hk-raised-hover, var(--surface-variant)); }
 .hk-button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong); }
 .hk-button.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 88%, rgb(var(--ink))); }
 /* The small button, 32 high as a small icon button is, for the selection bar, a state line and a
@@ -1192,7 +1192,7 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
 .hk-row-main:has(> .hk-letter) { gap: var(--space-3); }
 .hk-row-main:has(> .hk-letter) > .hk-row-text > :first-child { font-weight: inherit; }
 .hk-picture.hk-letter {
-    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface-high);
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--hk-raised-ground, var(--surface-high));
     font-size: var(--type-body); font-weight: 500; line-height: 1; color: var(--text-muted);
 }
 .hk-letter > span { text-box: trim-both cap alphabetic; }
@@ -1453,7 +1453,10 @@ hk-sort-direction { display: inline-flex; flex: none; }
    or a dialog over the screen, the page list's parts set in it (the owner's (a), 11-22). The panel
    on --surface, a dialog's ground, not the menus' lighter one (so a letter in a circle stands from
    it). Rows 6 in from the layer's edge, rounded, a hairline over each curving at its ends, under the
-   pointer one surface up, as a page list's; 66 high with one grey line under the title, 78 with
+   pointer one surface up, as a page list's, and what stands on that surface at rest there (a
+   letter's circle, a button on its own ground) one further up, on --surface-variant, its own hover
+   a touch of ink over it, so nothing sinks into the row (the owner's word, 11-23): the row hands
+   them --hk-raised-ground and --hk-raised-hover, never their look; 66 high with one grey line under the title, 78 with
    two, the grey lines 12 px muted; the cover the page's, 36 × 50 at radius 6, the title 14 from it;
    12 in at a row's start, 8 at its end. What stands at a row's end in a .hk-row-end, 8 apart (a
    status in a column 132 wide, starting at one line on every row), or a .hk-row-end-swap (below,
@@ -1484,7 +1487,8 @@ hk-sort-direction { display: inline-flex; flex: none; }
     border-top: 1px solid var(--hairline); border-radius: var(--radius-small);
 }
 .hk-in-layer .hk-row:has(> .hk-row-main > .hk-row-text > :nth-child(3)) { min-height: 78px; }
-.hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--surface-high); }
+.hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--surface-high);
+    --hk-raised-ground: var(--surface-variant); --hk-raised-hover: color-mix(in srgb, var(--surface-variant) 90%, rgb(var(--ink))); }
 .hk-in-layer .hk-row[role="option"]::after { content: "↵" / ""; visibility: hidden; }
 .hk-in-layer .hk-row[aria-selected="true"]::after { visibility: visible; }
 .hk-list.hk-in-layer:empty { display: none; }
@@ -1675,7 +1679,8 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 /* A row's end that gives way (.hk-row-end-swap, H5; a list in a layer's): a column 104 wide on
    every row, what it says (.hk-row-end-words: its first words 12 px faint beside what follows, the
    badge, 10 apart on one line, the badge 36 wide at least, so the times' ends and the counts'
-   starts are level from row to row), and in its place one small round icon button (.small.round),
+   starts are level from row to row; a row with no badge keeps its room, 36, empty, its time level
+   with the others', the owner's word, 11-23), and in its place one small round icon button (.small.round),
    at the row's end, under the pointer or while a key has focus in the row; so the button is in the
    row's Tab order and the pointer never the only way. Its tooltip what it does, where the act is
    not what its name would say (Mark read: the chapters stay unread). Both stand in one place, so
@@ -1685,6 +1690,7 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 .hk-row-end-swap > .hk-row-end-words { display: flex; align-items: center; gap: 10px; }
 .hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; }
 .hk-row-end-swap .hk-badge { min-width: 36px; }
+.hk-row-end-words:not(:has(> .hk-badge))::after { content: ''; flex: none; width: 36px; }
 .hk-row-end-swap > .hk-icon-button { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }

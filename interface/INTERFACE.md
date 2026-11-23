@@ -350,14 +350,16 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   ends on one — only the distance is set, and the bar or a key may leave it between two rows. A
   third kind, **a list in a layer** (a panel or a dialog over the screen: the bell's list, what
   the search finds), has the page list's rows set in the layer: rounded, 6 in from its edge, a
-  line over each curving at its ends, one surface up under the pointer, the layer on the
+  line over each curving at its ends, one surface up under the pointer and what stands on that
+  surface at rest (a letter's circle, a button on its own ground) one further up there, so
+  nothing sinks into the row, the layer on the
   dialog's ground (`--surface`); 66 high with one grey line under the title and 78 with two, the
   grey lines 12 px muted, the cover the page's, 36 × 50 at radius 6; what stands at a row's end
   (its status, one action) 8 from it, a status in a column, starting at one line on every row.
   Reason: a menu's rows stretched into a panel read as a menu, not as the list it is (the
   owner's walk-through, item 4, 11-22). **A row's end may give way** under the pointer to the one button that deals with it:
   what it says (a time 12 px faint beside the badge, the badges of one least width so the times'
-  ends and the counts' starts are level) stands until then, the
+  ends and the counts' starts are level, a row with no badge keeping its room empty) stands until then, the
   button small (32) and round in its place, on the raised ground, its tooltip what it does where
   its name would not say (*Mark read: the chapters stay unread*). With the keys it is in its
   row's Tab order and shows while focus is in the row, so the pointer is never the only way. Its
