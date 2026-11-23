@@ -281,7 +281,8 @@ define('hk-themes', HkThemes);
  * With el.items, [{ value, number, name, heading }] in their order (heading by default the step and the
  * number: Chapter 56), the arrows move through them, greyed at an end, their tooltip then saying why;
  * the middle opens the whole list under it: a pill search field, focused at once, over the rows,
- * the list scrolled to the current one in its middle, the page not moved. A row picked, or Enter on the one chosen from the field, chooses and
+ * the list scrolled to the current one in its middle, the page not moved; words typed show what is found from
+ * its first row, words emptied the current one in the middle again. A row picked, or Enter on the one chosen from the field, chooses and
  * closes it; Enter with none chosen leaves the field, the list kept open; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
  * items the app keeps the place: heading and line say it, first and last grey an arrow, each arrow says
  * step (detail.value -1 or 1), and a click on the middle is the app's. The rows are made when the list
@@ -310,7 +311,9 @@ class HkStepper extends HTMLElement {
         this.previous.addEventListener('click', () => this.move(-1));
         this.next.addEventListener('click', () => this.move(1));
         this.middle.addEventListener('click', () => { if (this.#items) this.open = this.box.hidden; });
-        this.field.addEventListener('input', () => this.find());
+        // Words typed show what is found from its first row; words emptied, the current one again
+        // in the middle, as on opening (the list kept its scroll, the rows found above the view).
+        this.field.addEventListener('input', () => { this.find(); if (this.field.value.trim()) this.list.scrollTop = 0; else this.#centre(); });
         this.list.addEventListener('click', e => { const b = e.target.closest('button[data-value]'); if (b) this.pick(b.dataset.value); });
         this.box.addEventListener('keydown', e => {
             if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); }
@@ -339,8 +342,11 @@ class HkStepper extends HTMLElement {
         this.field.value = '';
         if (!this.made) this.make(); else this.find();
         this.field.focus();
-        // The current row in the list's middle, the list alone scrolled: scrollIntoView would
-        // centre it on the screen too, moving the page under the stepper (item 13c).
+        this.#centre();
+    }
+    // The current row in the list's middle, the list alone scrolled: scrollIntoView would
+    // centre it on the screen too, moving the page under the stepper (item 13c).
+    #centre() {
         const current = this.list.querySelector('[aria-current="true"]');
         if (current) {
             const mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; };

@@ -394,13 +394,23 @@ ok(so.under === 10 && so.field.join() === '40,999px,true,Find a chapter' && so.l
     `stepper: 10 under it the pill search 40, focused; 8 under that the list, 260 at most, all 300 rows (${JSON.stringify([so.under, so.field, so.list, so.rows])})`);
 ok(JSON.stringify(so.current) === '["56",true,true]' && JSON.stringify(so.row) === '[36,"6px 10px","8px",true,"600",true]',
     `stepper: the current row in view, shaded by the menu's rule; rows 36, padding 6 10, radius 8, the number 600 in 42, the name 12 after it, muted (${JSON.stringify([so.current, so.row])})`);
+const stTop = () => p.js(`document.querySelector('${stp} .hk-stepper-list').scrollTop`);
+const openedTop = await stTop();
 await type('night');
-const found = await stOpenLook();
+const found = await stOpenLook(), foundTop = await stTop();
 ok(found.rows === 60 && found.names.every(t => t.includes('Night Market')) && found.empty === null, `stepper: the words find the rows (${found.rows}, ${found.names})`);
 await type('z');
 const none = await stOpenLook();
 ok(none.rows === 0 && JSON.stringify(none.empty) === '["No chapter matches","center",true]', `stepper: nothing found, said centred in the faint grey (${JSON.stringify(none.empty)})`);
 await p.key('Backspace');
+// The words show what is found from its first row, not where the list was scrolled for the
+// current one (the owner, 2026-11-23: at chapter 50, "1" showed 133 first); emptied, the current
+// one in the middle again.
+for (let k = 0; k < 5; k++) await p.key('Backspace');
+const emptied = await stPlace();
+await type('night');
+ok(openedTop > 0 && foundTop === 0 && emptied.off !== null && emptied.off <= 1 && await stTop() === 0,
+    `stepper: the words show what is found from its first row; emptied, the current one in the middle again (${JSON.stringify([openedTop, foundTop, emptied])})`);
 // Its search is a field over a list (choosing.js): it keeps focus, ↓ ↑ choose a step.
 const stKeys = () => p.js(`JSON.stringify((() => { const el = document.querySelector('${stp}'), i = el.querySelector('.hk-stepper-box input'), rows = [...el.querySelectorAll('.hk-stepper-list > button:not([hidden])')];
     const chosen = el.querySelectorAll('.hk-stepper-list > [data-hk-chosen]'), c = chosen[0];
