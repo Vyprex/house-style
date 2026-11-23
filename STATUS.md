@@ -25,19 +25,20 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13's look found three faults** (the owner, 11-23, on `#menu`'s Creator and `#stepper`):
-(13a) *"Pressing enter in any search shouldn't select the first result (expect it's selected of
-course) it should confirm the search, in a global search that would confirm it and open it's
-menu, in such a search it should just unfocus the searchfield."* Today Enter with none chosen acts
-on the first (`choosing.js`; `INTERFACE.md` 791, item 3's search too). (13b) *"When a menu (or
-basically anything that is closed when clicking outside of it ig) is open and you click on
-something clickable, like a different button, a field, anything. It shouldn't just eat up the
-click to close the menu (or whatever it is) but the click should also go through and do the
-intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop to be weighed.) (13c)
-*"when you open the chapter selection the screen moves up"*: **built** on the owner's word (the
-list alone scrolled; the rows not drawn taken at 24, not 48; gate 8 ran, 8 caught, 0 missed); **seen**, the owner's *"works"* (11-23).
-**Next, exact:** one proposal a message (rule 10) for 13a (what *"open it's menu"* means
-asked), then 13b; build on the owner's word, the gate; then 14 on.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13's look found three
+faults** (11-23; 13c built and seen, 7f836f9). **(13a)** Enter in a search, none chosen; the owner:
+*"the same way as in Manhwara, [...] you press enter while not having selected any of the results
+and you are redirected to the actual searchpage with your search. If there is nothing to be
+redirected to it should just somehow exit the searchfield so you cannot type into it anymore, but
+arrow keys should still do the same"*. Turned down: a plain blur; picking the only row left.
+**Built, uncommitted** (`git status`; `choosing.js`'s `confirm`, `leaveTo`), suites pass, all 1127
+plant, seen by `node reviews/h5-2026-11-18/look-13a.mjs`; the gate (`node tools/faults-detached.mjs
+--changed`, 39 faults, about 40 minutes) runs detached into `faults-run.txt`. **(13b)** *"When a
+menu [...] is open and you click on something clickable [...] the click should also go through
+and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
+**Next, exact:** read `faults-run.txt`, delete it; all caught, commit 13a with its numbers, push
+(one not caught: mend, suites, gate), give the owner `http://localhost:5394/kit.html#shell`,
+`#menu` (Creator), `#stepper`; then 13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

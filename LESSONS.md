@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — A whole file rewritten through a heredoc, a fourth time against the rule.** Item
+  13a's session wrote `kit/web/choosing.js` anew by `cat > … <<'EOF'` and a `mv`, then turned to
+  the editor for every other file. Nothing slipped this time (no `\` or `$` in it, its endings LF
+  as the others), but the entries of 11-14 (twice) and 11-21 found the same, and their words did not
+  hold: the 11-20 entry says why, a rule held only in words slips. Proposed, the owner's to decide:
+  a `PreToolUse` hook on Bash in house-style that refuses a command writing into the working tree
+  (`> path` or `>> path` into it, `sed -i`, `tee`, a `mv` or `cp` onto a tracked file), saying
+  *the editor tools*, with its faults in `tests/house-hooks-faults.sh`; the scratchpad stays free.
+
 - **2026-11-22 — A link for the owner's look was given unopened, and showed nothing.** The
   walk-through's item 2 gave `kit.html#list?sub-rows=on&w=400`; *Rows that open* needs tick boxes
   off (`needs` in `options.js`), so the switch stood on and drew nothing, and the owner found no
