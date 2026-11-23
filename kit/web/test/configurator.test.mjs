@@ -707,7 +707,7 @@ const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.sty
 const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), rows = [...d.querySelectorAll('.hk-in-layer .hk-row')];
     const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true'), chosen = rows[at];
     return { open: d.matches(':modal'), field: document.activeElement === i, at, n: rows.length, shaded: rows.filter(r => getComputedStyle(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
-        hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--hover') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
+        hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--surface-high') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
         signLook: chosen ? (s => [s.height, s.borderTopWidth, s.fontSize, s.color === inkOf('--text-faint')].join())(getComputedStyle(chosen, '::after')) : '',
         named: chosen ? i.getAttribute('aria-activedescendant') === chosen.id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'), expanded: i.getAttribute('aria-expanded'),
         ends: rows.map(r => Math.round(r.querySelector('.hk-row-main').getBoundingClientRect().right)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);

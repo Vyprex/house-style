@@ -45,10 +45,11 @@
     .app-address { display: flex; gap: var(--space-2); }
     .app-address > .hk-input { flex: 1; min-width: 0; }
     /* A stand-in for the panel or dialog a list in a layer stands in: the layer's look, 6 in, 400
-       inside as the bell's panel (400 for what it holds, the 6 its own), open in place so the stage shows it at once. */
+       inside as the bell's panel (400 for what it holds, the 6 its own), on --surface as a panel
+       holding a list in a layer is, open in place so the stage shows it at once. */
     .app-layer {
         box-sizing: content-box; width: 400px; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
-        background: var(--surface-high); color: var(--text); box-shadow: var(--shadow);
+        background: var(--surface); color: var(--text); box-shadow: var(--shadow);
     }
     /* A stand-in for the app's list in the panel the bell opens on the shell's stage: a list's size,
        a link over a button. */

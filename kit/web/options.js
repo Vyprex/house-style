@@ -69,7 +69,7 @@ const waiting = wants => ({ state: 'waiting', ...(wants ? { wants } : {}) });
 
 // The top bar's ways below its least, and the stage's icons at its end in the bar's order (the
 // shell's options; topbar.js).
-// The list's kinds but the one in a layer, whose rows are a menu's: no head row, picking, filters
+// The list's kinds but the one in a layer, a list over the screen: no head row, picking, filters
 // or columns.
 const notLayer = ['page', 'box', 'cards', 'covers'];
 const shellWays = [{ id: 'words', name: 'The places\' words' }, { id: 'more', name: 'Icons into More' }, { id: 'search', name: 'The search into an icon' }];
@@ -191,11 +191,11 @@ export const parts = [
             { part: 'slider', marks: ['[bare]'], where: 'bare, under a choice of one\'s own', needs: { own: ['on'] } }],
         fixture: { section: 'layers', cards: ['6 · A menu, one of many', 'Actions on a row: its ⋮, or a right-click', 'A status picker', 'Facets of a filter'] } },
     { id: 'button', name: 'A button with words', group: 'controls', state: built, line: 'Which control for what, 7',
-        content: 'Its words, and which button each is: plain, the main action (.primary), a minor action beside others (.quiet), one that destroys (.danger), an action in running text (.inline); on a raised bar, flat (.flat); on a tinted line, tinted (.tint); a quiet one in a heading\'s line, 24 high (.hk-on-heading).',
+        content: 'Its words, and which button each is: plain, the main action (.primary), a minor action beside others (.quiet), one that destroys (.danger), an action in running text (.inline); on a raised bar, flat (.flat); on a tinted line, tinted (.tint); a quiet one in a heading\'s line, in See all\'s look (.hk-on-heading).',
         fixed: ['At most one filled accent button on a screen', 'Greyed, never hidden, saying why', 'A quiet button: its icon and words muted, no ground but under the pointer',
             'An action in running text: the accent, 600, the line\'s height, underlined under the pointer',
             'A flat button: no ground but under the pointer, its words in ink', 'A tinted button: the line\'s tint over its own ground',
-            'A quiet button in a heading\'s line: 24 high, 12 px 600, under the pointer the strong hairline and full ink'],
+            'A quiet button in a heading\'s line: 32 high, 14 px, under the pointer the strong hairline and full ink, as See all'],
         classes: ['hk-button', 'primary', 'quiet', 'danger', 'inline', 'flat', 'tint', 'hk-on-heading'],
         use: ['In a heading\'s line (a group\'s one action in a list in a layer): <button class="hk-button quiet hk-on-heading">, last in the .hk-group-head.'],
         options: [
@@ -229,9 +229,9 @@ export const parts = [
         fixture: { section: 'controls', cards: ['8 · Icon buttons, with tooltips'] } },
     { id: 'link', name: 'A link', group: 'controls', state: built, line: 'Which control for what, 9',
         fixed: ['In the accent, among grey words too', 'Underlined under the pointer', '↗ where it leaves the app',
-            'See all alone in the quiet look: the muted grey with › 14, under the pointer the strong hairline and full ink; 32 high at a shelf\'s end, 24 in a heading line, the whole width at a list\'s foot'],
-        classes: ['hk-link', 'hk-see-all', 'hk-on-heading', 'hk-in-foot'],
-        use: ['In a heading\'s line (a group\'s in a list in a layer): <a class="hk-see-all hk-on-heading">, last in the .hk-group-head; 24 high, 12 px 600.',
+            'See all alone in the quiet look: the muted grey with › 14, under the pointer the strong hairline and full ink; 32 high at a shelf\'s end and in a heading line, the whole width at a list\'s foot'],
+        classes: ['hk-link', 'hk-see-all', 'hk-in-foot'],
+        use: ['In a heading\'s line (a group\'s in a list in a layer): <a class="hk-see-all">, last in the .hk-group-head, at its own size.',
             'At a list\'s foot: <a class="hk-see-all hk-in-foot"> in the .hk-list-foot; the whole width, 40 high, its words in the middle, 13 px 600.'],
         fixture: { section: 'controls', cards: ['9 · Links'] } },
     { id: 'slider', name: 'A slider', group: 'controls', state: built, line: 'Which control for what, 10',
@@ -377,7 +377,7 @@ export const parts = [
             { id: 'kind', name: 'Layout', says: 'Rows, rows in a box of their own, rows in a layer, cards or covers.', group: 'Layout', default: 'page', values: [
                 { id: 'page', name: 'Rows on the page', how: 'hk-picks on the page: rounded rows, the hover a surface, 64 px' },
                 { id: 'box', name: 'Rows in a scrolling box', how: '.hk-scroll > .hk-scroll-area around it, hk-scrollbar: square rows, the faint-ink hover, 44 px' },
-                { id: 'layer', name: 'Rows in a layer', how: '.hk-in-layer on the list, in a panel or a dialog, its heading line (.hk-list-title), its groups and its foot inside it: a menu\'s rows, rounded with no line between, 64 px, 76 with two grey lines; rows chosen from a field are role="option" in a role="listbox", the chosen one aria-selected="true", shaded with ↵ at its end' },
+                { id: 'layer', name: 'Rows in a layer', how: '.hk-in-layer on the list, in a panel or a dialog, its heading line (.hk-list-title), its groups and its foot inside it: the page list\'s rows, rounded, a hairline over each, the hover a surface, 66 px, 78 with two grey lines; a panel holding it (hk-popover) on --surface; rows chosen from a field are role="option" in a role="listbox", the chosen one aria-selected="true", shaded with ↵ at its end' },
                 { id: 'cards', name: 'Cards', how: '.hk-card-list of .hk-card' },
                 { id: 'covers', name: 'Cover grid', how: '.hk-cover-grid of .hk-cover-card' }] },
             { id: 'views', name: 'View switch', says: 'Icons by the heading switch rows, cards and covers.', group: 'Layout', onoff: true, default: 'off', how: 'hk-segmented.hk-icons.hk-end in .hk-list-top, at the end of the heading\'s line, whether its filters share that line or not; the views the app offers (here rows where the list starts as rows, then cards and covers)',

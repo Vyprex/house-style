@@ -723,11 +723,13 @@ const footTwo = await footOf();
 ok(footOne.length > 2 && footOne.every(([gap]) => gap === 8) && footTwo[1][0] === 8 && footTwo.every(([, top]) => top === footTwo[1][1]) && footTwo[0][0] > 20,
     `covers: what follows the title at the card's foot, 8 under it with no title of two lines beside it; with one, level across the line (${JSON.stringify({ footOne, footTwo })})`);
 
-// A list in a layer (H5, item 20): one list for the bell's and the search's, at one set of figures.
-// Its rows a menu's: rounded, no line between, the menu's shade under the pointer; 64 high with one
-// grey line, a cover or none (with one, a list's own row rule holds 64 already), 76 with two, the grey lines 12 px faint; the cover 36 × 50 at radius 8, the title 14
-// px 600; what stands at a row's end 8 from it. Its heading 14 px 600 in ink, the count 13 px faint
-// of figures of one width.
+// A list in a layer (H5, item 20; the walk-through's item 4, the owner's (a)): one list for the
+// bell's and the search's, at one set of figures, the page list's parts set in the layer. Its rows
+// rounded, a hairline over each, one surface up under the pointer; 66 high with one grey line, a
+// cover or none, 78 with two, the grey lines 12 px muted; the cover 36 × 50 at radius 6, 12 from
+// the row's start, the title 14 px 600; what stands at a row's end 8 from it, a status in a column
+// 132 wide, its starts level. Its heading 18 px 600 in ink, the count after it 18 px muted, figures
+// of one width. A panel holding it on --surface; holding anything else, the menus' ground still.
 const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };
     const groundOf = n => { const d = document.createElement('i'); d.style.background = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; };
     const R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e), type = e => S(e).fontSize + ' ' + S(e).fontWeight;`;
@@ -735,28 +737,33 @@ await onStage('kind=layer&picture=cover&secondary=on&count=on&row-end=status&ope
 const layerRows = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const l = document.getElementById('list'), rows = [...l.querySelectorAll('.hk-row')];
     const one = rows.find(r => r.querySelector('.hk-row-text').children.length === 2), two = rows.find(r => r.querySelector('.hk-row-text').children.length === 3);
     const pic = one.querySelector('.hk-picture'), [title, line, second] = two.querySelectorAll('.hk-row-text > span'), end = one.querySelector('.hk-row-end');
-    const h = l.querySelector('.hk-list-title > h2'), count = l.querySelector('.hk-list-count');
+    const h = l.querySelector('.hk-list-title > h2'), count = l.querySelector('.hk-list-count'), words = document.createRange(); words.selectNodeContents(h);
     const at = pic.nextSibling; pic.remove(); const bare = Math.round(R(one).height); at.before(pic);
-    return { one: Math.round(R(one).height), bare, two: Math.round(R(two).height), lines: rows.filter(r => S(r).borderTopWidth !== '0px').length, radius: S(one).borderRadius, ground: rows.filter(r => S(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
-        pic: [R(pic).width, R(pic).height, S(pic).borderRadius].join(), title: type(title) + (S(title).color === inkOf('--text')), grey: [line, second].every(g => type(g) === '12px 400' && S(g).color === inkOf('--text-faint')),
-        end: Math.round(R(one).right - R(end).right), heading: type(h) + (S(h).color === inkOf('--text')), count: type(count) + (S(count).color === inkOf('--text-faint')) + S(count).fontVariantNumeric }; })())`));
-ok(layerRows.one === 64 && layerRows.bare === 64 && layerRows.two === 76 && layerRows.lines === 0 && layerRows.radius === '8px' && layerRows.ground === 0 && layerRows.pic === '36,50,8px' && layerRows.title === '14px 600true'
-    && layerRows.grey && layerRows.end === 8 && layerRows.heading === '14px 600true' && layerRows.count === '13px 400truetabular-nums',
-    `list in a layer: rows 64 with one grey line, a cover or none, and 76 with two, rounded, no line, no ground at rest; the cover 36 × 50 at radius 8, the title 14 px 600, the grey lines 12 px faint, the row's end 8 in; the heading 14 px 600, the count 13 px faint, figures of one width (${JSON.stringify(layerRows)})`);
+    const pop = document.createElement('hk-popover'); pop.setAttribute('label', 'Updated lately'); document.body.append(pop);
+    const menuGround = S(pop).backgroundColor; pop.append(l.cloneNode(false)); const listGround = S(pop).backgroundColor; pop.remove();
+    return { one: Math.round(R(one).height), bare, two: Math.round(R(two).height), lines: rows.filter(r => S(r).borderTopWidth === '1px' && S(r).borderTopColor === inkOf('--hairline')).length === rows.length, radius: S(one).borderRadius, ground: rows.filter(r => S(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+        pic: [R(pic).width, R(pic).height, S(pic).borderRadius, Math.round(R(pic).left - R(one).left)].join(), title: type(title) + (S(title).color === inkOf('--text')), grey: [line, second].every(g => type(g) === '12px 400' && S(g).color === inkOf('--text-muted')),
+        end: Math.round(R(one).right - R(end).right), column: [Math.round(R(end).width), new Set(rows.map(r => Math.round(R(r.querySelector('hk-status')).left))).size].join(),
+        heading: type(h) + (S(h).color === inkOf('--text')), count: type(count) + (S(count).color === inkOf('--text-muted')) + S(count).fontVariantNumeric + Math.round(R(count).left - R(words).right),
+        panel: [menuGround === groundOf('--surface-high'), listGround === groundOf('--surface')].join() }; })())`));
+ok(layerRows.one === 66 && layerRows.bare === 66 && layerRows.two === 78 && layerRows.lines && layerRows.radius === '8px' && layerRows.ground === 0 && layerRows.pic === '36,50,6px,12' && layerRows.title === '14px 600true'
+    && layerRows.grey && layerRows.end === 8 && layerRows.column === '132,1' && layerRows.heading === '18px 600true' && layerRows.count === '18px 400truetabular-nums8' && layerRows.panel === 'true,true',
+    `list in a layer: rows 66 with one grey line, a cover or none, and 78 with two, rounded, a hairline over each, no ground at rest; the cover 36 × 50 at radius 6, 12 in, the title 14 px 600, the grey lines 12 px muted, the row's end 8 in, a status in a column 132 wide, its starts level; the heading 18 px 600, the count 8 after it, 18 px muted, figures of one width; a panel holding it on --surface, holding else the menus' ground (${JSON.stringify(layerRows)})`);
 const layerRowAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 200, y: r.top + 20 }))(document.querySelector('#list .hk-row').getBoundingClientRect()))`));
 await p.mouse('mouseMoved', layerRowAt.x, layerRowAt.y, 'none'); await eased();
-const layerShade = await p.js(`(() => { ${inkOf} return getComputedStyle(document.querySelector('#list .hk-row')).backgroundColor === groundOf('--hover'); })()`);
+const layerShade = await p.js(`(() => { ${inkOf} return getComputedStyle(document.querySelector('#list .hk-row')).backgroundColor === groundOf('--surface-high'); })()`);
 await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
-ok(layerShade, `list in a layer: under the pointer a row takes the menu's shade (${layerShade})`);
-// Its groups: each heading line 30 high, the heading 12 px 600 faint, its one action at the end 24
-// high, 12 px 600 muted, under the pointer the strong hairline and full ink; a quiet button acting
-// here and See all going alike.
+ok(layerShade, `list in a layer: under the pointer a row one surface up (${layerShade})`);
+// Its groups 12 apart: each heading line 44 high, the heading 14 px 600 in full ink at the rows'
+// inset, its one action at the end at its own size, 32 high, 14 px 400 muted, 4 from the end, under
+// the pointer the strong hairline and full ink; a quiet button acting here and See all going alike.
 await onStage('kind=layer&groups=on&picture=cover', 900);
 const groupHeads = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const heads = [...document.querySelectorAll('#list .hk-group-head')];
-    return heads.map(g => { const a = g.children[1]; return [Math.round(R(g).height), type(g.firstElementChild), S(g.firstElementChild).color === inkOf('--text-faint'),
+    return heads.map(g => { const a = g.children[1], next = g.closest('.hk-group').nextElementSibling, first = g.nextElementSibling.querySelector('.hk-picture');
+        return [Math.round(R(g).height), type(g.firstElementChild), S(g.firstElementChild).color === inkOf('--text'), Math.round(R(g.firstElementChild).left - R(first).left), next ? Math.round(R(next).top - R(g.closest('.hk-group')).bottom) : '',
         a ? [Math.round(R(a).height), type(a), S(a).color === inkOf('--text-muted'), Math.round(R(g).right - R(a).right)].join() : ''].join(); }); })())`));
-ok(groupHeads.length === 3 && groupHeads.every(g => g.startsWith('30,12px 600,true,')) && groupHeads[0].endsWith(',24,12px 600,true,8') && groupHeads[2].endsWith(',24,12px 600,true,8') && groupHeads[1].endsWith(','),
-    `list in a layer: each group's heading line 30 high, the heading 12 px 600 faint, one action 24 high, 12 px 600 muted, 8 from the end, a quiet button and See all alike (${JSON.stringify(groupHeads)})`);
+ok(groupHeads.length === 3 && groupHeads.every(g => g.startsWith('44,14px 600,true,0,')) && groupHeads[0].endsWith(',12,32,14px 400,true,4') && groupHeads[2].endsWith(',,32,14px 400,true,4') && groupHeads[1].endsWith(',12,'),
+    `list in a layer: groups 12 apart, each heading line 44 high, the heading 14 px 600 in full ink at the rows' inset, one action at its own size, 32 high, 14 px muted, 4 from the end, a quiet button and See all alike (${JSON.stringify(groupHeads)})`);
 const groupActs = [];
 for (const at of ['.hk-group-head > button', '.hk-group-head > a']) {
     const c = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 }))(document.querySelector('#list ${at}').getBoundingClientRect()))`));
@@ -786,14 +793,18 @@ const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const
         pad: [S(e).paddingTop, S(e).paddingRight, S(e).paddingBottom, S(e).paddingLeft].join(' ') }; })())`));
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0' && layerEmpty.pad === '22px 8px 26px 8px', `list in a layer: with nothing in it, one centred line in the faint grey, 22 above, 26 below, 8 at the sides (${JSON.stringify(layerEmpty)})`);
 // Its rows in their own scroll: 400 shown at most, then the kit's bar, 12 kept for it (rows 388 in
-// the layer's 400). A row's end giving way: at rest the time 11 px faint over the badge, 5 apart,
-// both 8 from the row's end, Mark read unseen; under the pointer the words gone and Mark read in
+// the layer's 400). A row's end giving way: at rest the time 12 px faint beside the badge, 10 apart,
+// on one line, the badge 8 from the row's end, 36 wide at least, so on every row the times' ends
+// and the badges' starts are level, the end a column 104 wide on every row; Mark read unseen; under
+// the pointer the words gone and Mark read in
 // their place, 32, round, 8 from the end, saying what it does; by the keys alike, Tab on it shown.
 await onStage('kind=layer&picture=cover&secondary=on&row-end=swap&scroll=on&opens=on', 900);
 const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), area = l.querySelector('.hk-scroll-area'), row = [...l.querySelectorAll('.hk-row')].find(r => r.querySelector('.hk-badge'));
     const words = row.querySelector('.hk-row-end-words'), [time, badge] = words.children, act = row.querySelector('.hk-row-end-swap > button');
     return JSON.stringify({ area: Math.round(R(area).height), bar: !l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
-        end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).top - R(time).bottom), Math.round(R(row).right - R(badge).right), Math.round(R(row).right - R(time).right)].join(),
+        end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).left - R(time).right), Math.abs((R(badge).top + R(badge).bottom) - (R(time).top + R(time).bottom)) < 2, Math.round(R(row).right - R(badge).right), R(badge).width >= 36].join(),
+        level: (ws => [new Set(ws.map(w => Math.round(R(w.children[0]).right))).size, new Set(ws.map(w => Math.round(R(w.children[1]).left))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 2)),
+        column: [...new Set([...l.querySelectorAll('.hk-row-end-swap')].map(e => Math.round(R(e).width) + '@' + Math.round(R(e).left)))].join(),
         words: S(words).opacity, act: [S(act).opacity, Math.round(R(act).width), Math.round(R(act).height), S(act).borderRadius, Math.round(R(row).right - R(act).right), act.dataset.tip].join(),
         focus: document.activeElement.getAttribute('aria-label') ?? document.activeElement.className }); })()`;
 await p.js(`[...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).scrollIntoView({ block: 'nearest' })`);
@@ -801,8 +812,8 @@ await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
 const swapRest = JSON.parse(await p.js(swapOf));
 ok(swapRest.area === 400 && swapRest.bar && swapRest.rowW === 388,
     `list in a layer, in their own scroll: 400 shown, then the kit's bar, 12 kept for it (${JSON.stringify(swapRest)})`);
-ok(swapRest.end === '11px,true,5,8,8' && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
-    `list in a layer, its end giving way: at rest the time 11 px faint over the badge, 5 apart, both 8 from the end; Mark read unseen (${JSON.stringify(swapRest)})`);
+ok(swapRest.end === '12px,true,10,true,8,true' && /^1,1,([2-9]|\d\d)$/.test(swapRest.level) && /^104@\d+$/.test(swapRest.column) && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
+    `list in a layer, its end giving way: at rest the time 12 px faint beside the badge, 10 apart on one line, the badge 8 from the end, 36 at least; the times' ends and the badges' starts level on every row, the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
 const swapAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 100, y: r.top + r.height / 2 }))([...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).getBoundingClientRect()))`));
 await p.mouse('mouseMoved', swapAt.x, swapAt.y, 'none'); await eased();
 const swapOver = JSON.parse(await p.js(swapOf));

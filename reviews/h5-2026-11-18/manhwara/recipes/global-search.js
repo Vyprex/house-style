@@ -65,7 +65,7 @@ function found(words, o) {
         // 5 in all, Recent first: Recent up to 5, Trending the rest; a group with none goes with its heading.
         const lately = o.empty === 'recent-first' ? recent.slice(0, inAll) : recent;
         const hot = o.empty === 'recent-first' ? trending.slice(0, inAll - lately.length) : trending;
-        return scrolled((lately.length ? group('recent', 'Recent', '<button class="hk-button quiet" data-clear>Clear</button>', lately.map(s => row(s, '', o)).join('')) : '')
+        return scrolled((lately.length ? group('recent', 'Recent', '<button class="hk-button quiet hk-on-heading" data-clear>Clear</button>', lately.map(s => row(s, '', o)).join('')) : '')
             + (hot.length ? group('trending', 'Trending on Asura', '<a class="hk-see-all" href="#search?sort=trending">See all<svg class="hk-icon" data-icon="next"></svg></a>', hot.map(s => row(s, '', o)).join('')) : ''));
     }
     if (words.length < 2) return emptyLine('Type two letters or more');

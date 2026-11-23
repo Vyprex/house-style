@@ -181,9 +181,10 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button.quiet { gap: 6px; padding: 0 10px; border-radius: var(--radius-small); background: none; color: var(--text-muted); }
 .hk-button.quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 .hk-button.quiet .hk-icon { width: 14px; height: 14px; }
-/* In a heading's line (.hk-on-heading: a group's one action in a list in a layer): 24 high, 12 px
-   600, under the pointer the strong hairline and full ink, as See all there. */
-.hk-button.quiet.hk-on-heading { gap: var(--space-1); height: 24px; padding: 0 var(--space-2); font-size: var(--type-small); font-weight: var(--weight-strong); }
+/* In a heading's line (.hk-on-heading: a group's one action in a list in a layer): See all's size
+   and look there, at its own size, 32 high, 14 px; under the pointer the strong hairline and full
+   ink. */
+.hk-button.quiet.hk-on-heading { height: var(--control-small); }
 .hk-button.quiet.hk-on-heading:not(:disabled, [aria-disabled="true"]):hover { background: var(--hairline-strong); color: var(--text); }
 /* A flat button, for a bar that is itself a raised surface (the selection bar): no ground but under
    the pointer, its words in ink, so a row of them reads as the bar's own. */
@@ -237,16 +238,15 @@ hk-icon { display: inline-flex; flex: none; }
    look, a page of shelves with eight accent words having been too many (the owner's). Still a real
    link, <a href>. The muted grey, › 14 after the words, 4 apart, no underline; under the pointer the
    strong hairline and full ink. At its own size, a shelf's end: 32 high, padding 0 8 0 12, radius
-   8, 14 px. In a heading's line (.hk-on-heading: a group's in a layer) 24 high, padding 0 8, 12 px
-   600; at a list's foot (.hk-in-foot) the whole width, 40 high, its words in the middle, 13 px 600,
-   no padding or radius. One act, one look in every place. */
+   8, 14 px, as in a group's heading line in a layer; at a list's foot (.hk-in-foot) the whole
+   width, 40 high, its words in the middle, 13 px 600, no padding or radius. One act, one look in
+   every place. */
 .hk-see-all {
     display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-2) 0 var(--space-3);
     border-radius: var(--radius-small); color: var(--text-muted); font-size: var(--type-body); white-space: nowrap; text-decoration: none;
 }
 .hk-see-all > .hk-icon { width: 14px; height: 14px; }
 .hk-see-all:hover { background: var(--hairline-strong); color: var(--text); text-decoration: none; }
-.hk-see-all.hk-on-heading { height: 24px; padding: 0 var(--space-2); font-size: var(--type-small); font-weight: var(--weight-strong); }
 .hk-see-all.hk-in-foot { display: flex; justify-content: center; height: 40px; padding: 0; border-radius: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 
 /* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
@@ -1449,43 +1449,48 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-empty.hk-in-layer { padding: 22px var(--space-2) 26px; }
 .hk-empty.hk-in-layer > p { color: var(--text-faint); }
 
-/* A list in a layer (.hk-in-layer on the list; H5, item 20): in a panel or a dialog over the
-   screen, 6 in from the layer's edge as a menu's items are, its rows a menu's: rounded, no line
-   between, under the pointer the menu's shade; 64 high with one grey line under the title, 76
-   with two, the grey lines 12 px faint; the cover 36 × 50 at radius 8, the title 14 from it.
-   What stands at a row's end in a .hk-row-end, 8 apart, or a .hk-row-end-swap (below). Rows that
-   scroll (a .hk-scroll around them) show 400 at most, then the kit's bar, 12 kept for it while it
-   is there; a short window shortens them further where the layer is a column. Over the rows its heading line: the
-   heading 14 px 600 (the body's size at the strong weight; the kit has no weight between), its
-   count at the end 13 px faint, figures of one width. Its groups' heading lines 30 high, the
-   heading 12 px 600 faint, one action at the end in its heading-line form (.hk-on-heading: a quiet
-   button acting here, or See all going; 24 high, 12 px 600). Rows chosen from a
-   field (role="option", the field keeping focus: the global search) shaded on the chosen one
-   (aria-selected) as under the pointer, with ↵ at its end, its room kept on every row so nothing
-   moves as the choice does. Nothing written in it yet, it takes no room. Its foot
-   (.hk-list-foot) the layer's whole width under a hairline: a link 40 high, 13 px (See all in its
-   form at a foot, .hk-in-foot; any other in the accent, a count before it muted), then the app's
-   setting where it has one, a setting row in its form at a foot (.hk-in-foot). Empty: the empty
-   list's one centred line in its form in a layer (.hk-empty.hk-in-layer). */
+/* A list in a layer (.hk-in-layer on the list; H5, items 20 and 4 of the walk-through): in a panel
+   or a dialog over the screen, the page list's parts set in it (the owner's (a), 11-22). The panel
+   on --surface, a dialog's ground, not the menus' lighter one (so a letter in a circle stands from
+   it). Rows 6 in from the layer's edge, rounded, a hairline over each curving at its ends, under the
+   pointer one surface up, as a page list's; 66 high with one grey line under the title, 78 with
+   two, the grey lines 12 px muted; the cover the page's, 36 × 50 at radius 6, the title 14 from it;
+   12 in at a row's start, 8 at its end. What stands at a row's end in a .hk-row-end, 8 apart (a
+   status in a column 132 wide, starting at one line on every row), or a .hk-row-end-swap (below,
+   a column 104 wide). Rows that scroll (a .hk-scroll around them) show
+   400 at most, then the kit's bar, 12 kept for it while it is there; a short window shortens them
+   further where the layer is a column. Over the rows its heading line as a page list's top: the
+   heading 18 px 600, its count after it at the same size, muted, figures of one width; 12 in. Its
+   groups 12 apart, their heading lines 44 high, the heading 14 px 600 in full ink, one action at
+   the end at its own size, 32 high, 14 px, as a shelf's (See all, or a quiet button acting here in
+   See all's look, .hk-on-heading), 4 from the end. Rows chosen from a field (role="option", the
+   field keeping focus: the global search) shaded on the chosen one (aria-selected) as under the
+   pointer, with ↵ at its end, its room kept on every row so nothing moves as the choice does.
+   Nothing written in it yet, it takes no room. Its foot (.hk-list-foot) the layer's whole width
+   under a hairline: a link 40 high, 13 px (See all in its form at a foot, .hk-in-foot; any other
+   in the accent, a count before it muted), then the app's setting where it has one, a setting row
+   in its form at a foot (.hk-in-foot). Empty: the empty list's one centred line in its form in a
+   layer (.hk-empty.hk-in-layer). */
+.hk-popover[popover]:has(> .hk-list.hk-in-layer) { background: var(--surface); }
 .hk-in-layer { --hk-layer-inset: 6px; }
-.hk-in-layer > .hk-list-title { gap: var(--space-3); padding: 8px var(--space-2) 10px; }
-.hk-in-layer > .hk-list-title > :first-child { flex: 1; min-width: 0; margin: 0; font-weight: var(--weight-strong); font-size: var(--type-body); }
-.hk-in-layer > .hk-list-title > .hk-list-count { font-size: var(--type-secondary); color: var(--text-faint); }
-.hk-in-layer .hk-group + .hk-group { margin-top: var(--space-1); }
-.hk-in-layer .hk-group-head { display: flex; align-items: center; justify-content: space-between; height: 30px; gap: var(--space-3); padding: 0 var(--space-2); }
-.hk-in-layer .hk-group-head > :first-child { margin: 0; font-size: var(--type-small); font-weight: var(--weight-strong); color: var(--text-faint); }
+.hk-in-layer > .hk-list-title { align-items: baseline; gap: var(--space-2); padding: 10px var(--space-2) 12px var(--space-3); }
+.hk-in-layer > .hk-list-title > :first-child { flex: none; min-width: 0; margin: 0; font-weight: var(--weight-strong); font-size: var(--type-heading); }
+.hk-in-layer > .hk-list-title > .hk-list-count { font-size: var(--type-heading); color: var(--text-muted); }
+.hk-in-layer .hk-group + .hk-group { margin-top: var(--space-3); }
+.hk-in-layer .hk-group-head { display: flex; align-items: center; justify-content: space-between; height: 44px; gap: var(--space-3); padding: 0 var(--space-1) 0 var(--space-3); }
+.hk-in-layer .hk-group-head > :first-child { margin: 0; font-size: var(--type-body); font-weight: var(--weight-strong); color: var(--text); }
 .hk-in-layer .hk-row {
-    display: flex; align-items: center; gap: var(--space-3); height: auto; min-height: 64px; padding: 0 var(--space-2);
-    border-top: 0; border-radius: var(--radius-small);
+    --hk-row-height: 66px; display: flex; align-items: center; gap: var(--space-3); height: auto; min-height: var(--hk-row-height); padding: 0 var(--space-2) 0 var(--space-3);
+    border-top: 1px solid var(--hairline); border-radius: var(--radius-small);
 }
-.hk-in-layer .hk-row:has(> .hk-row-main > .hk-row-text > :nth-child(3)) { min-height: 76px; }
-.hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--hover); }
+.hk-in-layer .hk-row:has(> .hk-row-main > .hk-row-text > :nth-child(3)) { min-height: 78px; }
+.hk-in-layer .hk-row:is(:hover, [aria-selected="true"]) { background: var(--surface-high); }
 .hk-in-layer .hk-row[role="option"]::after { content: "↵" / ""; visibility: hidden; }
 .hk-in-layer .hk-row[aria-selected="true"]::after { visibility: visible; }
 .hk-list.hk-in-layer:empty { display: none; }
 .hk-in-layer .hk-row > .hk-row-main { flex: 1; padding-block: 7px; color: inherit; text-decoration: none; }
-.hk-in-layer .hk-picture { border-radius: var(--radius-small); }
-.hk-in-layer .hk-row-text > :not(:first-child) { font-size: var(--type-small); color: var(--text-faint); }
+.hk-in-layer .hk-row-text > :not(:first-child) { font-size: var(--type-small); color: var(--text-muted); }
+.hk-in-layer .hk-row-end:has(> hk-status) { width: 132px; }
 .hk-in-layer > .hk-scroll { flex: 0 1 auto; max-height: 400px; }
 .hk-in-layer > .hk-scroll:has(> hk-scrollbar:not([hidden])) > .hk-scroll-area { padding-right: var(--space-3); }
 .hk-row-end { display: flex; flex: none; align-items: center; gap: var(--space-2); }
@@ -1667,16 +1672,19 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 .hk-search-popup > .hk-search { flex: none; margin: var(--space-2); }
 .hk-search-popup > .hk-in-layer { display: flex; flex-direction: column; padding: 0 6px 6px; }
 
-/* A row's end that gives way (.hk-row-end-swap, H5): what it says (.hk-row-end-words: its first
-   words 11 px faint over what follows, the badge, 5 apart, their ends level), and in its place one
-   small round icon button (.small.round), at the row's end, under the pointer or while a key has
-   focus in the row; so the button is in the row's Tab order and the pointer never the only way.
-   Its tooltip what it does, where the act is not what its name would say (Mark read: the chapters stay
-   unread). Both stand in one place, so nothing moves as they swap. */
-.hk-row-end-swap { display: grid; flex: none; align-items: center; justify-items: end; }
+/* A row's end that gives way (.hk-row-end-swap, H5; a list in a layer's): a column 104 wide on
+   every row, what it says (.hk-row-end-words: its first words 12 px faint beside what follows, the
+   badge, 10 apart on one line, the badge 36 wide at least, so the times' ends and the counts'
+   starts are level from row to row), and in its place one small round icon button (.small.round),
+   at the row's end, under the pointer or while a key has focus in the row; so the button is in the
+   row's Tab order and the pointer never the only way. Its tooltip what it does, where the act is
+   not what its name would say (Mark read: the chapters stay unread). Both stand in one place, so
+   nothing moves as they swap. */
+.hk-row-end-swap { display: grid; flex: none; width: 104px; align-items: center; justify-items: end; }
 .hk-row-end-swap > * { grid-area: 1 / 1; transition: opacity var(--motion-quick); }
-.hk-row-end-swap > .hk-row-end-words { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-caption); color: var(--text-faint); white-space: nowrap; }
+.hk-row-end-swap > .hk-row-end-words { display: flex; align-items: center; gap: 10px; }
+.hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; }
+.hk-row-end-swap .hk-badge { min-width: 36px; }
 .hk-row-end-swap > .hk-icon-button { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }

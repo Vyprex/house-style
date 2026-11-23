@@ -531,7 +531,7 @@ function layerRow(s, o) {
         swap: `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${ago(s.hoursAgo)}</span>${s.fresh ? `<span class="hk-badge">+${s.fresh}</span>` : ''}</span><button class="hk-icon-button small round" data-mark-one aria-label="Mark read" data-tip="Mark read: the chapters stay unread"><svg class="hk-icon" data-icon="done"></svg></button></div>` }[o['row-end']];
     return `<div class="hk-row" role="listitem" data-id="${s.id}">${main}${end}</div>`;
 }
-const layerGroupAction = { today: '<button class="hk-button quiet hk-on-heading" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all hk-on-heading" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
+const layerGroupAction = { today: '<button class="hk-button quiet hk-on-heading" data-mark="today">Mark read</button>', earlier: '<a class="hk-see-all" href="#earlier">See all<svg class="hk-icon" data-icon="next"></svg></a>' };
 function layerMarkup(o, print) {
     const series = o.items === 'none' ? [] : lately();
     const rowsOf = list => (print && list.length > 2 ? list.slice(0, 2).map(s => layerRow(s, o)).join('\n    ') + `\n    <!-- ${list.length - 2} more written the same way -->` : list.map(s => layerRow(s, o)).join('\n    '));

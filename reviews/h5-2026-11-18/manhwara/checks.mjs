@@ -62,10 +62,11 @@ ok(detailIn.keep.w === 260 && detailIn.keep.h === 40 && detailIn.facts.top === d
 // --- From configurator.test.mjs § 7f, the bell's stage (H5, items 5 and 20; patterns step 2b) ------
 // The bell's list (H5, items 5 and 20: a pattern, a list in a layer in a panel): a panel 414 wide
 // (400 inside), under the bell with its end at the bell's, 6 below it; beside the rail 6 past it,
-// its foot at the bell's where there is no room below. Its heading 14 px 600, the count 13 px
-// faint, figures of one width. Its rows rounded with no line between, 64 high, 400 at most then the
-// kit's bar, 12 kept for it; the cover 36 × 50 at radius 8, 14 before the title 14 px 600 over its
-// grey line 12 px; at the end the time 11 px faint over the badge, 5 apart, 8 from the row's end. Under the pointer the row shaded, its end gone
+// its foot at the bell's where there is no room below. Its heading 18 px 600, the count after it
+// 18 px muted, figures of one width. Its rows rounded, a hairline over each, 66 high, 400 at most
+// then the kit's bar, 12 kept for it; the cover 36 × 50 at radius 6, 14 before the title 14 px 600
+// over its grey line 12 px muted; at the end the time 12 px faint beside the badge, 10 apart, the
+// badge 8 from the row's end (the walk-through's item 4). Under the pointer the row one surface up, its end gone
 // and Mark read in its place: 32, round, 8 from the end, saying what it does. See all the whole
 // width, 40 high under a hairline, square, 13 px 600 muted, full ink under the pointer; the setting row
 // 13 px. By the keys: Enter on the bell puts focus on the first row, Tab on its Mark read, shown;
@@ -81,7 +82,7 @@ const bellAt = () => p.js(`JSON.stringify((() => {
     // Edges as drawn: the top bar's bell stands at a half pixel (60 high, a hairline under it), and
     // is painted on the whole pixel it rounds to.
     const out = { open: l.matches(':popover-open'), w: n(r.width), right: n(b.right) - n(r.right), below: n(r.top) - n(b.bottom), past: n(r.left) - n(R(document.querySelector('.hk-rail') ?? bell).right), foot: n(b.bottom) - n(r.bottom), top: n(r.top) - n(b.top),
-        head: [S(h2).fontSize, S(h2).fontWeight, count ? [count.textContent, S(count).fontSize, S(count).color === tok('var(--text-faint)', 'color'), S(count).fontVariantNumeric].join() : 'none'].join(),
+        head: [S(h2).fontSize, S(h2).fontWeight, count ? [count.textContent, S(count).fontSize, S(count).color === tok('var(--text-muted)', 'color'), S(count).fontVariantNumeric].join() : 'none'].join(),
         rows: rows.length, said: document.getElementById('said').textContent, focus: document.activeElement.className, expanded: bell.getAttribute('aria-expanded'),
         bellName: bell.getAttribute('aria-label') ?? bell.textContent.trim(),
         all: all && [n(R(all).height), n(R(all).width), S(all).fontSize, S(all).fontWeight, S(all).borderTopLeftRadius, S(all).color === tok(all.matches(':hover') ? 'var(--text)' : 'var(--text-muted)', 'color'), S(all.parentElement).borderTopWidth === '1px' && S(all.parentElement).borderTopColor === tok('var(--hairline)', 'color')].join(),
@@ -90,10 +91,10 @@ const bellAt = () => p.js(`JSON.stringify((() => {
     if (row) {
         const pic = row.querySelector('.hk-picture'), [title, line] = row.querySelectorAll('.hk-row-text > span'), words = row.querySelector('.hk-row-end-words'), [time, badge] = words.children, act = row.querySelector('.hk-row-end-swap > button');
         Object.assign(out, { area: n(R(area).height), bar: !l.querySelector('hk-scrollbar').hidden, rowW: n(R(row).width), heights: [...new Set(rows.map(e => n(R(e).height)))].join(), apart: n(R(rows[1] ?? row).top - R(row).bottom),
-            row: [S(row).borderRadius, S(row).borderBottomWidth, S(row).backgroundColor === tok(row.matches(':hover') ? 'var(--hover)' : 'transparent')].join(),
+            row: [S(row).borderRadius, S(row).borderTopWidth, S(row).backgroundColor === tok(row.matches(':hover') ? 'var(--surface-high)' : 'transparent')].join(),
             pic: [n(R(pic).width), n(R(pic).height), S(pic).borderRadius, n(R(title).left - R(pic).right)].join(),
-            title: [S(title).fontSize, S(title).fontWeight, S(title).textOverflow, S(line).fontSize, S(line).color === tok('var(--text-faint)', 'color')].join(),
-            end: [S(time).fontSize, S(time).color === tok('var(--text-faint)', 'color'), n(R(badge).top - R(time).bottom), n(R(row).right - R(badge).right), n(R(row).right - R(time).right)].join(),
+            title: [S(title).fontSize, S(title).fontWeight, S(title).textOverflow, S(line).fontSize, S(line).color === tok('var(--text-muted)', 'color')].join(),
+            end: [S(time).fontSize, S(time).color === tok('var(--text-faint)', 'color'), n(R(badge).left - R(time).right), n(R(row).right - R(badge).right)].join(),
             words: S(words).opacity, act: [S(act).opacity, n(R(act).width), n(R(act).height), S(act).borderRadius, n(R(row).right - R(act).right), act.dataset.tip].join() });
     }
     return out; })())`).then(JSON.parse);
@@ -101,16 +102,16 @@ const away = async () => { await p.mouse('mouseMoved', 5, 990, 'none'); await ea
 await onStage('', 1400, 'bell');
 await p.click('[data-menu="bell-list"]'); await away();
 const bellTop = await bellAt();
-ok(bellTop.open && bellTop.expanded === 'true' && bellTop.w === 414 && bellTop.right === 0 && bellTop.below === 6 && bellTop.head === '14px,600,19,13px,true,tabular-nums'
-    && bellTop.rows === 10 && bellTop.heights === '64' && bellTop.apart === 0 && bellTop.area === 400 && bellTop.bar && bellTop.rowW === 388,
-    `bell stage, top bar: the list under the bell, its end at the bell's, 414 wide; its heading line; ten rows 64 high, none apart, 400 shown then the kit's bar, 12 kept for it (${JSON.stringify(bellTop)})`);
-ok(bellTop.row === '8px,0px,true' && bellTop.pic === '36,50,8px,14' && bellTop.title === '14px,600,ellipsis,12px,true' && bellTop.end === '11px,true,5,8,8'
+ok(bellTop.open && bellTop.expanded === 'true' && bellTop.w === 414 && bellTop.right === 0 && bellTop.below === 6 && bellTop.head === '18px,600,19,18px,true,tabular-nums'
+    && bellTop.rows === 10 && bellTop.heights === '66' && bellTop.apart === 0 && bellTop.area === 400 && bellTop.bar && bellTop.rowW === 388,
+    `bell stage, top bar: the list under the bell, its end at the bell's, 414 wide; its heading line; ten rows 66 high, none apart, 400 shown then the kit's bar, 12 kept for it (${JSON.stringify(bellTop)})`);
+ok(bellTop.row === '8px,1px,true' && bellTop.pic === '36,50,6px,14' && bellTop.title === '14px,600,ellipsis,12px,true' && bellTop.end === '12px,true,10,8'
     && bellTop.words === '1' && bellTop.act.startsWith('0,32,32,') && bellTop.all === '40,412,13px,600,0px,true,true' && bellTop.set === '13px',
-    `bell stage, top bar: a row rounded with no line, the cover 36 × 50, the title and its grey line, the time over the badge at its end; Mark read unseen at rest; See all and the setting row at the foot (${JSON.stringify(bellTop)})`);
+    `bell stage, top bar: a row rounded with a hairline over it, the cover 36 × 50, the title and its grey line, the time beside the badge at its end; Mark read unseen at rest; See all and the setting row at the foot (${JSON.stringify(bellTop)})`);
 const firstRow = await p.js(`(r => { const b = r.getBoundingClientRect(); return [b.left + 100, b.top + 36]; })(document.querySelector('.hk-bell-list .hk-row'))`);
 await p.mouse('mouseMoved', firstRow[0], firstRow[1], 'none'); await eased();
 const bellHover = await bellAt();
-ok(bellHover.row === '8px,0px,true' && bellHover.words === '0' && bellHover.act === '1,32,32,999px,8,Mark read: the chapters stay unread',
+ok(bellHover.row === '8px,1px,true' && bellHover.words === '0' && bellHover.act === '1,32,32,999px,8,Mark read: the chapters stay unread',
     `bell stage: under the pointer the row shaded, its end gone and Mark read in its place, round, 32, 8 from the end, saying what it does (${JSON.stringify(bellHover)})`);
 const allAt = await p.js(`(r => { const b = r.getBoundingClientRect(); return [b.left + 30, b.top + 20]; })(document.querySelector('.hk-bell-list .hk-list-foot > .hk-see-all'))`);
 await p.mouse('mouseMoved', allAt[0], allAt[1], 'none'); await eased();
@@ -126,7 +127,7 @@ const onAct = await bellAt();
 await p.key('Enter'); await eased();
 const actDone = await bellAt();
 ok(byKey.focus === 'hk-row-main' && onAct.focus === 'hk-icon-button' && onAct.act.startsWith('1,') && onAct.words === '0'
-    && actDone.rows === 9 && actDone.said === 'Marked read: Second Bell' && actDone.focus === 'hk-row-main' && actDone.bellName === 'New chapters, 16' && actDone.head.startsWith('14px,600,16,'),
+    && actDone.rows === 9 && actDone.said === 'Marked read: Second Bell' && actDone.focus === 'hk-row-main' && actDone.bellName === 'New chapters, 16' && actDone.head.startsWith('18px,600,16,'),
     `bell stage, by the keys: Enter on the bell puts focus on the first row, Tab on its Mark read, shown; Enter there takes the row and its 3 chapters away, focus on the next row (${JSON.stringify({ byKey, onAct, actDone })})`);
 await p.click('.hk-bell-list .hk-row .hk-row-main'); await settled();
 const rowOpened = await bellAt();
@@ -135,7 +136,7 @@ ok(!rowOpened.open && rowOpened.said.startsWith('Opened: ') && rowOpened.expande
 await onStage('count=none', 1400, 'bell');
 await p.click('[data-menu="bell-list"]'); await away();
 const bellNone = await bellAt();
-ok(bellNone.open && bellNone.rows === 0 && bellNone.head === '14px,600,none' && bellNone.empty === 'You\'re up to date on everything you follow closely.,true,center,68' && bellNone.all.startsWith('40,412,'),
+ok(bellNone.open && bellNone.rows === 0 && bellNone.head === '18px,600,none' && bellNone.empty === 'You\'re up to date on everything you follow closely.,true,center,68' && bellNone.all.startsWith('40,412,'),
     `bell stage, nothing new: the empty line, faint and centred, no count in the heading line (${JSON.stringify(bellNone)})`);
 await onStage('kind=rail', 1400, 'bell');
 await p.click('[data-menu="bell-list"]'); await away();
@@ -144,9 +145,10 @@ ok(bellRail.open && bellRail.past === 6 && bellRail.foot === 0 && bellRail.rows 
     `bell stage, rail: the list 6 past the rail, its foot at the bell's, with no room below its top (${JSON.stringify(bellRail)})`);
 
 // --- From configurator.test.mjs § 7c, the global search's stage (H5, item 3; patterns step 2b) ---
-// 7c. What the search popup finds (H5, item 3): empty, its groups under heading lines 30 high, the
-// heading 12 px 600 faint at the rows' inset, the action 24 high 12 px 600 muted; the rows a menu's,
-// no line between, 64 high with one grey line and 76 with two, the cover 36 × 50 radius 8 (the key
+// 7c. What the search popup finds (H5, item 3; the walk-through's item 4): empty, its groups under
+// heading lines 44 high, the heading 14 px 600 in full ink at the rows' inset, the action at its own
+// size, 32 high 14 px muted; the rows rounded, a hairline over each, 66 high with one grey line and
+// 78 with two, the cover 36 × 50 radius 6 (the key
 // model over them is checked on the shell's stage). Typed: the words marked in the accent, the foot
 // 40 high under a hairline, the field naming no row (the app redraws them, so a choice left over
 // shows only there); Enter with none chosen opens the first. Too short and nothing found say
@@ -159,25 +161,25 @@ const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.sty
 const foundNow = () => p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), rows = [...d.querySelectorAll('.hk-in-layer .hk-row')];
     const at = rows.findIndex(r => r.getAttribute('aria-selected') === 'true'), chosen = rows[at];
     return { open: d.matches(':modal'), field: document.activeElement === i, at, n: rows.length, shaded: rows.filter(r => getComputedStyle(r).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
-        hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--hover') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
+        hover: chosen ? getComputedStyle(chosen).backgroundColor === inkOf('--surface-high') : false, sign: rows.map(r => getComputedStyle(r, '::after').visibility === 'visible' ? 1 : 0).join(''),
         signLook: chosen ? (s => [s.height, s.borderTopWidth, s.fontSize, s.color === inkOf('--text-faint')].join())(getComputedStyle(chosen, '::after')) : '',
         named: chosen ? i.getAttribute('aria-activedescendant') === chosen.id : !i.hasAttribute('aria-activedescendant'), role: i.getAttribute('role'), expanded: i.getAttribute('aria-expanded'),
         ends: rows.map(r => Math.round(r.querySelector('.hk-row-end')?.getBoundingClientRect().right ?? 0)).join(), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
 await p.click('.hk-opens'); await settled();
 const empty = await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), heads = [...d.querySelectorAll('.hk-group-head')], rows = [...d.querySelectorAll('.hk-in-layer .hk-row')];
     const h = heads[0], hs = getComputedStyle(h.firstElementChild), a = h.lastElementChild, as = getComputedStyle(a), pic = rows[0].querySelector('.hk-picture'), pr = pic.getBoundingClientRect();
-    return { heads: heads.map(x => Math.round(x.getBoundingClientRect().height)).join(), heading: [hs.fontSize, hs.fontWeight, hs.color === inkOf('--text-faint')].join(),
+    return { heads: heads.map(x => Math.round(x.getBoundingClientRect().height)).join(), heading: [hs.fontSize, hs.fontWeight, hs.color === inkOf('--text')].join(),
         inset: Math.round(h.firstElementChild.getBoundingClientRect().left - pr.left), action: [Math.round(a.getBoundingClientRect().height), as.fontSize, as.fontWeight, as.color === inkOf('--text-muted')].join(),
-        rows: rows.map(r => Math.round(r.getBoundingClientRect().height) + '/' + r.querySelectorAll('.hk-row-text > *').length).join(), lines: rows.filter(r => parseFloat(getComputedStyle(r).borderTopWidth) > 0).length,
+        rows: rows.map(r => Math.round(r.getBoundingClientRect().height) + '/' + r.querySelectorAll('.hk-row-text > *').length).join(), lines: rows.filter(r => parseFloat(getComputedStyle(r).borderTopWidth) > 0).length === rows.length,
         radius: getComputedStyle(rows[0]).borderTopLeftRadius, cover: [Math.round(pr.width), Math.round(pr.height), getComputedStyle(pic).borderTopLeftRadius].join(),
         signs: rows.filter(r => getComputedStyle(r, '::after').visibility === 'visible').length }; })())`).then(JSON.parse);
 empty.gone = await p.js(`(() => { const b = document.querySelector('.hk-search-popup > .hk-in-layer'), html = b.innerHTML; b.innerHTML = ''; const gone = !b.checkVisibility(); b.innerHTML = html; return gone; })()`);
 const emptyAudit = await p.js(alignAudit);
 ok(emptyAudit.off.length === 0, `global search, what it finds empty: ${emptyAudit.compared} pairs aligned${emptyAudit.off.length ? '\n' + report(emptyAudit.off) : ''}`);
-ok(empty.heads === '30,30' && empty.heading === '12px,600,true' && empty.inset === 0 && empty.action === '24,12px,600,true'
-    && empty.rows.split(',').every(r => r === '64/2' || r === '76/3') && empty.rows.includes('76/3') && empty.lines === 0 && empty.radius === '8px' && empty.cover === '36,50,8px' && empty.signs === 0 && empty.gone,
-    `global search, what it finds: heading lines 30, the heading 12 px 600 faint at the cover's inset, the action 24 high 12 px 600 muted; rows 64 with one grey line, 76 with two, no line between, radius 8; the cover 36 × 50 radius 8; no ↵ at rest; emptied, the body gone (${JSON.stringify(empty)})`);
-// See all in Trending's heading line (item 6): the one look See all has, at the line's size.
+ok(empty.heads === '44,44' && empty.heading === '14px,600,true' && empty.inset === 0 && empty.action === '32,14px,400,true'
+    && empty.rows.split(',').every(r => r === '66/2' || r === '78/3') && empty.rows.includes('78/3') && empty.lines && empty.radius === '8px' && empty.cover === '36,50,6px' && empty.signs === 0 && empty.gone,
+    `global search, what it finds: heading lines 44, the heading 14 px 600 in full ink at the cover's inset, the action 32 high 14 px muted; rows 66 with one grey line, 78 with two, a hairline over each, radius 8; the cover 36 × 50 radius 6; no ↵ at rest; emptied, the body gone (${JSON.stringify(empty)})`);
+// See all in Trending's heading line (item 6): the one look See all has, at its own size.
 const seeAll = () => p.js(`(() => { ${inkOf} const a = document.querySelectorAll('.hk-search-popup .hk-group-head')[1].lastElementChild, s = getComputedStyle(a), i = a.querySelector('.hk-icon');
     const strong = (e => { e.style.background = 'var(--hairline-strong)'; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; })(document.createElement('i'));
     return [a.matches('a.hk-see-all[href]'), Math.round(a.getBoundingClientRect().height), s.fontSize, s.fontWeight, s.textDecorationLine, i ? Math.round(i.getBoundingClientRect().width) : 0,
@@ -187,8 +189,8 @@ const seeAllAt = await p.js(`JSON.stringify((() => { const r = document.querySel
 await p.mouse('mouseMoved', seeAllAt.x, seeAllAt.y, 'none'); await settled();
 const seeAllOver = await seeAll();
 await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
-ok(seeAllCalm === 'true,24,12px,600,none,14,none,muted' && seeAllOver === 'true,24,12px,600,none,14,strong,full',
-    `global search, See all in its heading line: a real link, 24 high, 12 px 600 in the muted grey, › 14, never underlined; under the pointer the strong hairline and full ink (${seeAllCalm} | ${seeAllOver})`);
+ok(seeAllCalm === 'true,32,14px,400,none,14,none,muted' && seeAllOver === 'true,32,14px,400,none,14,strong,full',
+    `global search, See all in its heading line: a real link, 32 high, 14 px in the muted grey, › 14, never underlined; under the pointer the strong hairline and full ink (${seeAllCalm} | ${seeAllOver})`);
 for (const k of 'moon') await p.key(k);
 await settled();
 const typed = { ...(await foundNow()), ...(await p.js(`JSON.stringify((() => { ${inkOf} const d = document.querySelector('.hk-search-popup'), m = d.querySelector('.hk-in-layer .hk-row mark'), f = d.querySelector('.hk-list-foot > a');
@@ -237,9 +239,9 @@ await p.key('ArrowDown'); await settled();
 const bareChosen = await foundNow();
 await p.key('Enter'); await settled();
 const bareOpened = await foundNow();
-ok(bare.ends === 0 && bare.links === bare.n && bare.n > 0 && bare.rows.split(',').every(h => h === '64' || h === '76') && bareAudit.off.length === 0
+ok(bare.ends === 0 && bare.links === bare.n && bare.n > 0 && bare.rows.split(',').every(h => h === '66' || h === '78') && bareAudit.off.length === 0
     && bareChosen.at === 0 && bareChosen.sign.startsWith('1') && !bareOpened.open && /^Opened: /.test(bareOpened.said),
-    `global search, nothing at the end: each row its link alone, 64 or 76 high; chosen, its ↵ shown; Enter opens it; ${bareAudit.compared} pairs aligned (${JSON.stringify({ bare, bareChosen, bareOpened })})`
+    `global search, nothing at the end: each row its link alone, 66 or 78 high; chosen, its ↵ shown; Enter opens it; ${bareAudit.compared} pairs aligned (${JSON.stringify({ bare, bareChosen, bareOpened })})`
     + (bareAudit.off.length ? '\n' + report(bareAudit.off) : ''));
 
 // While empty: each group whole, or 5 in all, Recent first, a group with none gone with its heading.

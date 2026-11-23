@@ -185,7 +185,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
    line with a row's small controls. On a raised bar (the
    selection bar) it is flat, no ground but under the pointer; on a tinted line (a notice, a
    stopped state line) it takes the line's tint over its own ground; in a heading's line (a
-   group's in a list in a layer) a quiet button is 24 high, 12 px 600, its form there. A button that also
+   group's in a list in a layer) a quiet button is 32 high, 14 px, in *See all*'s look. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
    words at its start, a count of what is new and an icon at its end, and along its foot a line
    2 high as long as what is done, grey, in the accent while something is new (H3). A list's
@@ -349,20 +349,25 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   the faint ink; a turn of the wheel moves it by whole rows, gliding, so from a row's edge it
   ends on one — only the distance is set, and the bar or a key may leave it between two rows. A
   third kind, **a list in a layer** (a panel or a dialog over the screen: the bell's list, what
-  the search finds), has a menu's rows: rounded, no line between, the menu's shade under the
-  pointer; 64 high with one grey line under the title and 76 with two, the grey lines 12 px
-  faint, the cover 36 × 50 at radius 8; what stands at a row's end (its status, one action) 8
-  from it. **A row's end may give way** under the pointer to the one button that deals with it:
-  what it says (a time 11 px faint over the badge, their ends level) stands until then, the
+  the search finds), has the page list's rows set in the layer: rounded, 6 in from its edge, a
+  line over each curving at its ends, one surface up under the pointer, the layer on the
+  dialog's ground (`--surface`); 66 high with one grey line under the title and 78 with two, the
+  grey lines 12 px muted, the cover the page's, 36 × 50 at radius 6; what stands at a row's end
+  (its status, one action) 8 from it, a status in a column, starting at one line on every row.
+  Reason: a menu's rows stretched into a panel read as a menu, not as the list it is (the
+  owner's walk-through, item 4, 11-22). **A row's end may give way** under the pointer to the one button that deals with it:
+  what it says (a time 12 px faint beside the badge, the badges of one least width so the times'
+  ends and the counts' starts are level) stands until then, the
   button small (32) and round in its place, on the raised ground, its tooltip what it does where
   its name would not say (*Mark read: the chapters stay unread*). With the keys it is in its
   row's Tab order and shows while focus is in the row, so the pointer is never the only way. Its
   rows may scroll on their own, 400 at most, the kit's bar beside them, the heading line and the
   foot staying in sight. Its rows may be chosen from a field that keeps focus (the global search):
   the chosen one shaded as under the pointer, with ↵ at its end as a key sign, its room kept on
-  every row so nothing moves as the choice does. Over its rows its heading line, the heading 14 px 600 with its count at the end 13 px
-  faint; its groups' heading lines 30 high, 12 px 600 faint, one action at the end in its form for
-  a heading's line, 24 high, 12 px 600 muted (a quiet button acting here or *See all* going, one
+  every row so nothing moves as the choice does. Over its rows its heading line as a page list's
+  top, the heading 18 px 600 with its count after it at the same size, muted; its groups 12
+  apart, their heading lines 44 high, 14 px 600 in full ink, one action at the end at its own
+  size, 32 high, 14 px muted, as a shelf's (a quiet button acting here or *See all* going, one
   look). At its foot the layer's whole width under a hairline: a link 40 high, 13 px (*See all* in
   its form at a foot, any other in the accent with its count muted before it), then the app's
   setting where it has one, a setting row in its form at a foot, 13 px muted. Empty, the empty list's one centred line in its form in a layer, faint. It has no head row,
