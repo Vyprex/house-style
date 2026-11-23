@@ -23,9 +23,9 @@ keeps the badge's room (the commit says it all). (5) *"No line in a group"*: a l
 of settings has no line over its first row, under the heading (`--hk-first-line: 0`), committed
 (392c7b4; gate 8 ran, 8 caught, 0 missed). (6) *"delete"* (55c7b7d). (7) *"give it the inset"*
 (3d2a11f); 7b, *"go with whole rows"* (5c7d209). (8a) *"sure"*: free memory read by `atOnceOf`
-(*Decided*). (8b) *"I'll trust you about it"*: the stepper's 250 ms kept (*Decided*). **Left:**
-8 `LESSONS.md` *Open*: 8c the gate's `--changed` by entry (item 17's), 8d the stale tool proof
-(11-23); 9 Context7's account. Looks on `kit.html`:
+(*Decided*). (8b) *"I'll trust you about it"*: the stepper's 250 ms kept (*Decided*). (8c) *"if
+that's the right thing to do, go for it"*: `--changed` by entry not built, replayed (*Decided*).
+**Left:** 8 `LESSONS.md` *Open*: 8d the stale tool proof (11-23); 9 Context7's account. Looks on `kit.html`:
 10 item 19's card (*A group of settings, holding a list*); 11 *Upright tabs*; 12 *A line of
 figures*, *Tags*, *A long text, folded*; 13 item 21's chosen facet or step shaded as under the
 pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
@@ -35,7 +35,8 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 8c, 8d, one a message as the walk-through goes.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 8d (put to the owner: the pre-commit runs `faults.mjs --proof "a change's
+faults"`, about 2 s, for a commit touching a suite; recommended), then 9 on, one a message.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
