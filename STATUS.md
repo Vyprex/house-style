@@ -32,12 +32,10 @@ to change by keeping its search-page link at 0 found. **15** (857eb80's popup op
 item 20; the bell's list now `#list?kind=layer&row-end=swap&groups=on&scroll=on&foot=see-all&foot-setting=on`):
 See all (`#link`) *"sure"*; **(15a)** the bell's count 16 high, top 4, right 2 (from 18, *"a bit
 big"*); **(15b)** a row's end the badge first, the time at the end (*"unclean"*: the optional at the
-edge). Both mine, agreed (*"I'll trust you"*, *"sure"*) and
-**built on disk, uncommitted**: 15a at 11 px, not 10 (the scale has none; told the owner); 15b the
-time in a column 48 at least (*23 h ago* 47), the badge 10 before it, the check reading the words'
-end (a Range); all 1136 planted; configurator, catalogue passed, list-options before the 48.
-**Next, exact:** list-options again; the gate (`--changed`, ~22 faults, ~25 min); commit with its
-numbers; the owner's look (`#shell` count 3/19/128, rail; the layer link above); 16 on. LESSONS *Open* 11-23: a hook proposed.
+edge). Both mine, agreed (*"I'll trust you"*, *"sure"*), **committed** (7535732; 15a at 11 px,
+not 10; 15b the time in a column 48 at least; the gate 27 ran, 27 caught, 0 missed, 1236 s).
+**Next, exact:** the owner's look at 15a/15b (`#shell` count 3/19/128, rail; the layer link
+above); 16 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
