@@ -765,7 +765,11 @@ const faults = [
     { name: 'cover badge not on a picture', file: 'kit/web/test/fixture.html', text: '<span class="hk-badge hk-on-picture hk-corner" aria-label="${s.fresh} new">', with: '<span class="hk-badge hk-corner" aria-label="${s.fresh} new">', suite: 'list', check: 'covers: the tick box on the cover' },
     { name: 'badge makes a grey line higher', file: css, text: '.hk-secondary .hk-badge { margin-block: -1px; }', with: '', suite: 'configurator', check: 'badge stage: amber' },
     { name: 'card art dark on light', file: css, text: 'brightness(var(--art-dim)); opacity: calc(0.85 * var(--art-fade));', with: 'brightness(0.5); opacity: 0.85;', suite: 'list', check: 'cards: on a light theme the cover kept bright' },
-    { name: 'outside press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: the click that closed it pressed nothing beneath' },
+    { name: 'own button press goes through', file: lay, text: 'spend = e.button === 0;', with: 'spend = false;', suite: 'layers', check: 'menu: its own button closes it again' },
+    { name: 'outside press spent', file: lay, text: 'if (through) { refocus = top.opener; return; }', with: '', suite: 'layers', check: 'menu: the click that closed it went on' },
+    { name: 'own button reopens', file: lay, text: 'const through = !top.opener?.contains(e.target) && ', with: 'const through = ', suite: 'layers', check: 'menu: its own button closes it again' },
+    { name: 'pressed through the layer beneath', file: lay, text: ' && (!below || inside(below.el, e.target, e.clientX, e.clientY));', with: ';', suite: 'layers', check: 'stack: a click outside a menu and the panel beneath it' },
+    { name: 'focus dropped on plain words', file: lay, text: '        setTimeout(() => { if ((!document.activeElement || document.activeElement === document.body) && back.isConnected) quietFocus(back); });', with: '', suite: 'layers', check: 'menu: a click outside on plain words' },
     // A filter's facets and its chip (fixture.html, layers).
     { name: 'one stays open', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: '', suite: 'layers', check: 'facets, one: a pick closes' },
     { name: 'several closes', file: lay, text: "if (this.facets === 'one') close(this, 'pick');", with: "close(this, 'pick');", suite: 'layers', check: 'facets, several: each pick leaves' },

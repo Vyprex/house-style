@@ -1,6 +1,7 @@
 // The layer stack and the scrollbar on the checks' page (fixture.html), in headless Chrome: Esc,
 // Back, a click outside and Cancel close the topmost layer alone; focus returns to what opened it; a press that closes a
-// layer presses nothing beneath; a menu or panel opens where there is room; the scrollbar.
+// menu or panel goes on to what it was aimed at, but for its own button and under a layer still open; a menu or panel
+// opens where there is room; the scrollbar.
 // Usage: node kit/web/test/layers.test.mjs. Exit status 1 when any check fails.
 
 import { serveKit } from './server.mjs';
@@ -83,16 +84,29 @@ ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [
 await p.key('Escape'); await settled();
 ok(await focused() === 'm-sort' && await ring(sortButton) === 'none', 'menu: closed after a key, the button gets focus back without the ring too');
 
-// A press outside closes it and presses nothing beneath: the row's ⋮ beside it, which would open its
-// own menu. Pressed where it stands, in the window, the menu still open: a target scrolled to would
-// move the menu's button, and the menu would go before the press (as 'away').
+// A press outside closes it and goes on to what it was aimed at: the row's ⋮ beside it opens its own
+// menu (H5, item 13b). Pressed where it stands, in the window, the menu still open: a target scrolled
+// to would move the menu's button, and the menu would go before the press (as 'away').
 await middle(sortButton);
 await p.click(sortButton); await settled();
 const beneath = await p.centre('[data-menu="m-row"]');
 const openAtPress = await shown('m-sort');
 await p.clickAt(beneath.x, beneath.y); await settled();
 ok(openAtPress && !await shown('m-sort') && (await said()).includes('leave: "outside"'), 'menu: a click outside closes it');
-ok(!await shown('m-row'), 'menu: the click that closed it pressed nothing beneath');
+ok(await shown('m-row') && await depth() === 1, 'menu: the click that closed it went on: the ⋮ beneath opened its own menu, the one layer');
+await p.key('Escape'); await settled();
+// A field beside it takes the caret from the same click; plain words take nothing, and focus is back
+// on the button, without its ring.
+await p.js(`(() => { const i = document.createElement('input'); i.id = 'beside-sort'; i.setAttribute('aria-label', 'Beside'); document.querySelector(${q(sortButton)}).after(i); })()`);
+await p.click(sortButton); await settled();
+const field = await p.centre('#beside-sort');
+await p.clickAt(field.x, field.y); await settled();
+ok(!await shown('m-sort') && await focused() === 'beside-sort', 'menu: a click outside on a field closes it and puts the caret in the field');
+await p.js(`document.getElementById('beside-sort').remove()`);
+await p.click(sortButton); await settled();
+const words = await p.centre('#layers > p');
+await p.clickAt(words.x, words.y); await settled();
+ok(!await shown('m-sort') && await focused() === 'm-sort' && await ring(sortButton) === 'none', 'menu: a click outside on plain words closes it, focus back on the button without the ring');
 await p.click(sortButton); await settled();
 await p.click(sortButton); await settled();
 ok(!await shown('m-sort'), 'menu: its own button closes it again');
@@ -161,6 +175,9 @@ ok(!await shown('m-folder') && await shown('d-rename') && await focused() === 'm
 await p.click('[data-menu="m-folder"]'); await settled();
 await p.click('#d-rename-title'); await settled();
 ok(!await shown('m-folder') && await shown('d-rename'), 'stack: a click outside the menu, in the dialog, closes the menu alone');
+await p.click('[data-menu="m-folder"]'); await settled();
+await p.click('#rename-field input'); await settled();
+ok(!await shown('m-folder') && await shown('d-rename') && await p.js(`document.activeElement === document.querySelector('#rename-field input')`), 'stack: a click outside the menu on the dialog\'s field closes the menu and puts the caret in the field');
 await p.click('[data-menu="m-folder"]'); await settled();
 await back();
 ok(!await shown('m-folder') && await shown('d-rename'), 'stack: Back closes the menu alone');
@@ -331,6 +348,21 @@ ok(await shown('p-filter') && fp.t >= fb.b && Math.abs(fp.l - fb.l) < 1, 'panel:
 await resize(1400, 900);
 await p.click('[data-menu="p-filter"]'); await settled();
 ok(!await shown('p-filter') && await focused() === 'p-filter', 'panel: its button closes it, focus back on the button');
+// A menu opened from the panel (a filter's, in More filters): a click outside both closes the menu
+// alone and presses nothing beneath, here the panel's own button, which would close the panel.
+await p.js(`(() => { const b = document.createElement('button'); b.id = 'in-panel'; b.dataset.menu = 'm-state'; b.textContent = 'State'; document.querySelector('#p-filter .kp-panel').append(b); })()`);
+// The button in the window's middle, so the panel and the menu open under it and leave it bare.
+await middle('[data-menu="p-filter"]');
+await p.click('[data-menu="p-filter"]'); await settled();
+await p.click('#in-panel'); await settled();
+const panelButton = await p.centre('[data-menu="p-filter"]');
+const stacked = await shown('m-state') && await depth() === 2
+    && await p.js(`document.elementFromPoint(${panelButton.x}, ${panelButton.y})?.closest('[data-menu="p-filter"]') !== null`);
+await p.clickAt(panelButton.x, panelButton.y); await settled();
+ok(stacked && !await shown('m-state') && await shown('p-filter') && await depth() === 1, 'stack: a click outside a menu and the panel beneath it closes the menu alone, the panel\'s button not pressed');
+await p.click('[data-menu="p-filter"]'); await settled();
+await p.js(`document.getElementById('in-panel').remove()`);
+ok(!await shown('p-filter'), 'panel: its button closes it after');
 
 // --- A filter's facets ----------------------------------------------------------------------------
 const chip = id => `hk-filter[menu="${id}"] > .hk-chip`;

@@ -1,7 +1,8 @@
 // The layers over a screen — menus, panels, dialogs — as one stack (INTERFACE.md, *Moving
 // around*). Esc, Back (the browser's, the mouse's back button), a click outside or Cancel closes
 // the topmost layer alone, never the one beneath it, and focus returns to what opened it; a
-// layer opened from a layer goes back to that layer. A screen never handles any of this itself.
+// layer opened from a layer goes back to that layer. A click outside a menu or panel also does
+// what it was aimed at. A screen never handles any of this itself.
 //
 // Menus and panels stand in the browser's top layer (popover="manual"), so no parent's overflow
 // or transform clips them and each one opened later stands over the one before; a dialog is a
@@ -156,24 +157,39 @@ const inside = (el, target, x, y) => {
     const r = el.getBoundingClientRect();
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 };
-// A press outside the topmost layer closes it, and goes no further: it presses nothing beneath.
-let spend = false;
+// A press outside the topmost layer closes it. A press outside a menu or panel then goes on to what
+// it lands on, as if nothing had been open: another menu's button opens that menu, a field takes the
+// caret, a button acts. It goes no further when it lands on what opened the layer (that
+// only closes it, as its toggle would), or outside the layer beneath too, which stays open and is
+// not pressed through. A press on a dialog's dimmed screen lands on the dialog itself, the screen
+// beneath out of reach while it is open (modal): it closes the dialog and presses nothing there.
+// Gone on into nothing that takes focus, focus stays where closing put it.
+let spend = false, refocus = null;
 addEventListener('pointerdown', e => {
     const top = stack.at(-1);
     if (!top || inside(top.el, e.target, e.clientX, e.clientY)) return;
+    const below = stack.at(-2);
+    const through = !top.opener?.contains(e.target) && (!below || inside(below.el, e.target, e.clientX, e.clientY));
+    close(top.el, 'outside');
+    if (through) { refocus = top.opener; return; }
     e.preventDefault();
     e.stopPropagation();
     // A right-click outside a menu still opens the menu where it lands, as the system's own do.
     spend = e.button === 0;
-    close(top.el, 'outside');
 }, true);
 for (const type of ['mousedown', 'mouseup', 'click']) addEventListener(type, e => {
+    if (type === 'mousedown' && refocus) {
+        const back = refocus;
+        refocus = null;
+        // After the press's own default, which takes focus to what it landed on or drops it.
+        setTimeout(() => { if ((!document.activeElement || document.activeElement === document.body) && back.isConnected) quietFocus(back); });
+    }
     if (!spend) return;
     e.preventDefault();
     e.stopPropagation();
     if (type === 'click') spend = false;
 }, true);
-addEventListener('pointerup', () => setTimeout(() => { spend = false; }), true);
+addEventListener('pointerup', () => setTimeout(() => { spend = false; refocus = null; }), true);
 
 // A menu or panel goes when what it stands beside scrolls away — scrolled, not merely a scroll
 // event, which can arrive a frame after it opened. Leaving the window closes nothing: the owner

@@ -697,7 +697,11 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   where it started once that thing is done.
 - **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click
   outside closes the topmost layer only, never the one beneath it; focus returns to what opened
-  it. A layer opened from a layer goes back to that layer, not to the screen.
+  it. A layer opened from a layer goes back to that layer, not to the screen. A click outside a
+  menu or panel also does what it was aimed at — another menu's button opens that menu, a field
+  takes the caret, a button acts (H5, item 13b) — except on what opened it, which only closes it,
+  and outside a layer beneath still open, which it neither closes nor presses through; a click on
+  a dialog's dimmed screen only closes the dialog.
 
 ### Working
 

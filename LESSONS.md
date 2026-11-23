@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — A check pressed a point a layer covered, and passed for the wrong reason.** 13b's
+  check of a press outside a menu and the panel beneath it pressed the panel's button where the
+  status menu stood over it: the press picked *Ready*, the menu closed, the panel stayed, and the
+  check passed with or without the rule it was for. The gate showed it (5 ran, 4 caught, 1
+  missed). The check now opens both below the button and asks `elementFromPoint` that the point
+  is the button before it presses. Kept: a press at a point, made while a layer is open, is first
+  checked to land on what it is aimed at.
+
 - **2026-11-23 — The gate's log could not be deleted by the session.** After 13a's gate, the
   session's `rm faults-run.txt` (Bash, then PowerShell) was refused three times by auto mode's
   classifier as destructive, and `faults-detached.mjs` starts nothing while the file is there, so
@@ -45,7 +53,10 @@ A lesson is lifted only when all three hold:
   rule for that one command in `.claude/settings.json`. The same session restored four files it
   had set aside by `cp` from the scratchpad onto tracked files, to commit 13a without 13d: the
   files were its own, made by the editor, but it is the shell writing into the tree the entry
-  below would refuse; `git stash` of the other change, or the editor, was the way.
+  below would refuse; `git stash` of the other change, or the editor, was the way. (13b: a
+  `git stash pop` under the system's `core.autocrlf=true` wrote `layers.js` back with CRLF, the
+  others LF, and neither `checkout` nor `checkout-index -f` with autocrlf off rewrote it; harmless,
+  as the commit stores LF and the faults plant single lines, but the stash is not quite neutral.)
 
 - **2026-11-23 — A whole file rewritten through a heredoc, a fourth time against the rule.** Item
   13a's session wrote `kit/web/choosing.js` anew by `cat > … <<'EOF'` and a `mv`, then turned to
