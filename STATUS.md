@@ -21,9 +21,9 @@ a"*, committed (2fb8f8e); **4b**, the owner's two answers on it (11-23), committ
 layer row hands `--hk-raised-ground` to a letter's circle and a plain button, a badgeless row
 keeps the badge's room (the commit says it all). (5) *"No line in a group"*: a list in a group
 of settings has no line over its first row, under the heading (`--hk-first-line: 0`), committed
-(392c7b4; gate 8 ran, 8 caught, 0 missed). **Left:** 6 `.hk-place`'s
-`text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
-15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
+(392c7b4; gate 8 ran, 8 caught, 0 missed). (6) `.hk-place`'s `text-decoration: none`, the
+kit's `a` rule's already: *"delete"*, committed (55c7b7d; gate 2 ran, 2 caught, 0 missed).
+**Left:** 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
 *Open*: `faults.mjs` reads free memory itself (11-21), the stepper's 250 ms raised or kept
 (kept), the gate's `--changed` by entry (item 17's); 9 Context7's account. Looks on `kit.html`:
 10 item 19's card (*A group of settings, holding a list*); 11 *Upright tabs*; 12 *A line of
@@ -36,8 +36,8 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
 H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** the owner:
-item 6 (`.hk-place`'s `text-decoration: none`, which the kit's `a` rule already sets: deleted,
-recommended as the tab's was in item 15, or kept), the rail's link opened and what to look at.
+item 7, the search popup's list inset (`restyles.md`, end of *The check*), its link opened first
+and what to look at.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
