@@ -25,7 +25,12 @@ a whole run of its own, and the tag, which Manhwara's Round 2 waits for, would w
 for the gate it may be weighed later, measured on the configurator. **Found so far:** "no Bookmark as" WRONG, did not run: list-options' `headRoom`
 (18a, f6062d5) read the menu's absent heading and threw before the menu's check; fixed in the
 working tree, not committed (`if (!h)`, the heading said missing), to be seen once the run ends:
-list-options' clean pass, then that fault alone. **Next, exact:** read
+list-options' clean pass, then that fault alone. At the handover (about 1¾ h in): 256 ran, 255 caught, 0 missed, 1 did not run (8fa161f's
+"about 200" counted log lines). The run's pace is about 25 s a fault, slower than the rule of
+thumb's 16 (the configurator's at 40 to 100 s), so it ends some 6 h or more after the handover.
+The next session watches it with Monitor, re-armed every 30 min: a script printing each new
+`WRONG` / `nothing run` / `not started` line once, a count every 100, and ending on the closing
+line or on process 15788 gone (`tasklist /FI "PID eq 15788"`). **Next, exact:** read
 `faults-run.txt`'s last line (its count; without it the run was cut short) and every `WRONG`
 line; fix each WRONG and rerun those faults alone; then the tag,
 the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
