@@ -36,9 +36,15 @@ plant "how many ran not asked"          commit-msg 'if ! told "$a[0-9]+$w{0,3} r
 plant "how many missed not asked"       commit-msg ' || ! told "$a[0-9]+ missed$z"' ''
 plant "a wrapped message not joined"    commit-msg " | tr '\n' ' ')" ')'
 plant "the shared pre-commit not run"   pre-commit 'sh "$here/../templates/githooks/pre-commit" "$@" || exit 1' ':'
-plant "a kit commit not checked"        pre-commit "grep -q '^kit/' || exit 0" "grep -q '^kits/' || exit 0"
-plant "every commit checked"            pre-commit "grep -q '^kit/' || exit 0" 'true || exit 0'
-plant "a stale fault let through"       pre-commit '--planted 2>&1) && exit 0' '--planted 2>&1); exit 0'
+plant "a kit commit not checked"        pre-commit "grep -q '^kit/'; then" "grep -q '^kits/'; then"
+plant "every commit checked"            pre-commit "grep -q '^kit/'; then" 'true; then'
+plant "a stale fault let through"       pre-commit '--planted 2>&1) || {' '--planted 2>&1) || true || {'
+plant "a suite commit not proved"       pre-commit "'^(kit/web/test/|" "'^(kit/web/tests/|"
+plant "a browser commit not proved"     pre-commit 'checks/browser\.mjs$)' 'checks/browsers\.mjs$)'
+plant "every kit commit proved"         pre-commit "'^(kit/web/test/|" "'^(kit/|"
+plant "a failing proof let through"     pre-commit "--proof \"a change's faults\" 2>&1) && exit 0" "--proof \"a change's faults\" 2>&1); exit 0"
+plant "the proof's failure unnamed"     pre-commit 'printf '"'"'%s\n'"'"' "$out" | tail -n 20 | sed '"'"'s/^/  /'"'"' >&2
+echo "pre-commit: set' 'echo "pre-commit: set'
 
 echo "$ran ran, $((ran - missed)) caught, $missed missed"
 [ "$missed" = 0 ]

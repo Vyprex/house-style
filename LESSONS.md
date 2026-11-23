@@ -37,15 +37,6 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
-- **2026-11-23 — A tool proof's list of suites went stale for a day, and nothing ran it.** The
-  proof *a change's faults* names by hand which suites load the stages' shared file and the
-  checks' page. 71fb836 (restyles on the stages and the fixture) and 26489dc (configurator on
-  the fixture), both 11-22, made both lists wrong; `--proof` runs only after a change to the
-  tools, so item 8a's run found it (13 tool proofs: 12 proved, 1 not proved, the same on an
-  unchanged HEAD), and the two lists were set right in its commit. Proposed: the pre-commit hook,
-  beside `--planted`, runs `faults.mjs --proof "a change's faults"` (about 2 s) for a commit
-  touching a suite, so a suite that comes to load a shared file says so in the commit that does it.
-
 - **2026-11-22 — A link for the owner's look was given unopened, and showed nothing.** The
   walk-through's item 2 gave `kit.html#list?sub-rows=on&w=400`; *Rows that open* needs tick boxes
   off (`needs` in `options.js`), so the switch stood on and drew nothing, and the owner found no
@@ -1365,3 +1356,13 @@ out a path off this machine that § Now had named; it stays in that project's hi
   were a judgment no rule can make safely. So a session may still trim a long `--changed` list,
   reading it first, and names in the commit what it left out and why. Not built either, weighed:
   `fixture.html`'s faults by the section a changed line is in (about 14 of item 17's).
+- **2026-11-23 — A tool proof's list of suites went stale for a day, and nothing ran it.** The
+  proof *a change's faults* names by hand which suites load the stages' shared file and the
+  checks' page; 71fb836 and 26489dc (11-22) made both lists wrong, and `--proof` runs only after
+  a change to the tools, so item 8a's run found it (13 tool proofs: 12 proved, 1 not proved).
+  **Built**, on the owner's word (2026-11-23, *"I'll trust you about it"*): `.githooks/pre-commit`
+  runs `faults.mjs --proof "a change's faults"` for a commit touching `kit/web/test/` or
+  `checks/browser.mjs`, so a suite that comes to load a shared file says so in its own commit.
+  It takes about 8 s, not the 2 s first guessed (mostly the copy). Weighed: leaving it to the
+  whole run (found a tag late), a proof that works out its own lists (proves nothing), all 13
+  tool proofs per commit (longer, and only this one hangs on what a suite loads).

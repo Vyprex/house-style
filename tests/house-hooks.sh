@@ -58,6 +58,22 @@ if hs_commit kit/web/kit.css -m "Kit" -m "A body."; then fail "house hooks: refu
     { fail "house hooks: refuse a kit commit with a fault stale, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
   git -C "$hs" reset -q --hard
 fi
+# The proof "a change's faults", on a commit touching what a suite is made of: list.test.mjs coming
+# to name /places.html makes list a suite of places' page, which the proof's list does not say.
+hs_accepted "a suite commit, the proof's lists right"     kit/web/test/list.test.mjs -m "Suite" -m "A body."
+if HS_LINE='// /places.html' hs_commit kit/web/test/list.test.mjs -m "Suite" -m "A body."; then
+  fail "house hooks: refuse a suite commit the proof's lists do not say"; git -C "$hs" reset -q --hard HEAD~1
+else
+  grep -q "the proof \"a change's faults\" fails" "$tmp/hs-out" && grep -q "a suite's own page: part of list, places" "$tmp/hs-out" &&
+    pass "house hooks: refuse a suite commit the proof's lists do not say, named" ||
+    { fail "house hooks: refuse a suite commit the proof's lists do not say, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
+  git -C "$hs" reset -q --hard
+fi
+# The same list stale on disk: a commit to checks/browser.mjs is proved, one to a kit file alone not.
+printf '%s\n' '// /places.html' >> "$hs/kit/web/test/list.test.mjs"
+hs_accepted "a kit commit outside the suites, a list stale on disk" kit/web/kit.css -m "Kit" -m "A body."
+hs_refused  "a commit to the browser, a list stale on disk"       checks/browser.mjs -m "Browser" -m "A body."
+git -C "$hs" checkout -q -- .
 for h in commit-msg pre-commit; do
   case "$(git -C "$here" ls-files -s .githooks/$h)" in
     100755*) pass "house-style's own $h hook is committed as executable" ;;

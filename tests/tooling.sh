@@ -11,7 +11,8 @@
 #   - the pre-commit hook: what it must find in an added line and what it must not, a hit
 #     named and never printed, a project's own list, the size limit, and STATUS.md's budget;
 #   - house-style's own hooks (tests/house-hooks.sh): the shared ones run first, a fault run's
-#     numbers in a message, faults.mjs --planted on a commit touching kit/;
+#     numbers in a message, faults.mjs --planted on a commit touching kit/, the proof "a
+#     change's faults" on one touching kit/web/test/ or checks/browser.mjs;
 #   - the context hook (tests/context.sh) and house-style's fault-run hook (tests/fault-run.sh);
 #   - the start-of-session check: every fact it must say — a branch behind, commits not
 #     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
