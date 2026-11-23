@@ -17,8 +17,7 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
-(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 15
-857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
+(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 16 item 7's *Back, Forward
 and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
 switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
@@ -28,14 +27,12 @@ H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13
 13a–13e: 39998c4, 7f836f9, 21635a8, 04caefb, d20322c) **and 14 seen**, each *"works"*; 13b a
 press outside a menu going on to its act. Open from 13d: emptied, the stepper's search centres the
 current (mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's
-to change by keeping its search-page link at 0 found. **15** (857eb80's popup options gone with
-item 20; the bell's list now `#list?kind=layer&row-end=swap&groups=on&scroll=on&foot=see-all&foot-setting=on`):
-See all (`#link`) *"sure"*; **(15a)** the bell's count 16 high, top 4, right 2 (from 18, *"a bit
-big"*); **(15b)** a row's end the badge first, the time at the end (*"unclean"*: the optional at the
-edge). Both mine, agreed (*"I'll trust you"*, *"sure"*), **committed** (7535732; 15a at 11 px,
-not 10; 15b the time in a column 48 at least; the gate 27 ran, 27 caught, 0 missed, 1236 s).
-**Next, exact:** the owner's look at 15a/15b (`#shell` count 3/19/128, rail; the layer link
-above); 16 on. LESSONS *Open* 11-23: a hook proposed.
+to change by keeping its search-page link at 0 found. **15 seen** (*"looks good"*, 11-23): See
+all (`#link`) *"sure"*; 15a the bell's count 16 high, 15b a row's end the badge first, the time at
+the end (7535732). **Next, exact:** 16, item 7's *Back, Forward and a reload*: find it in
+`kit.html`'s list, open its link headless first (`checks/browser.mjs`, the stage `.kc-stage
+iframe`, the case read and pictured), then give the owner the link and what to click; 17 on.
+LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
