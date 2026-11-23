@@ -281,7 +281,7 @@ define('hk-themes', HkThemes);
  * With el.items, [{ value, number, name, heading }] in their order (heading by default the step and the
  * number: Chapter 56), the arrows move through them, greyed at an end, their tooltip then saying why;
  * the middle opens the whole list under it: a pill search field, focused at once, over the rows,
- * scrolled to the current one. A row picked, or Enter in the field on the first one found, chooses and
+ * the list scrolled to the current one in its middle, the page not moved. A row picked, or Enter in the field on the first one found, chooses and
  * closes it; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
  * items the app keeps the place: heading and line say it, first and last grey an arrow, each arrow says
  * step (detail.value -1 or 1), and a click on the middle is the app's. The rows are made when the list
@@ -338,7 +338,13 @@ class HkStepper extends HTMLElement {
         this.field.value = '';
         if (!this.made) this.make(); else this.find();
         this.field.focus();
-        this.list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'center' });
+        // The current row in the list's middle, the list alone scrolled: scrollIntoView would
+        // centre it on the screen too, moving the page under the stepper (item 13c).
+        const current = this.list.querySelector('[aria-current="true"]');
+        if (current) {
+            const mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+            this.list.scrollTop += mid(current) - mid(this.list);
+        }
     }
     #at() { return this.#items ? this.#items.findIndex(i => String(i.value) === this.value) : -1; }
     move(by) {

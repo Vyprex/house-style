@@ -365,7 +365,10 @@ hk-stepper { display: block; min-width: 0; contain: inline-size; }
 .hk-stepper-list > button {
     display: flex; align-items: baseline; gap: var(--space-3); flex: none; min-height: 36px; padding: 6px 10px;
     border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text); text-align: left; outline: 0;
-    content-visibility: auto; contain-intrinsic-size: auto 36px;
+    /* The size a row not laid out is taken at is its content box's: 36 less the padding, so the
+       list is as long before its rows are drawn as after, and the current row centred on opening
+       stays there (item 13c; at 36 each such row took 48). */
+    content-visibility: auto; contain-intrinsic-size: auto 24px;
 }
 .hk-stepper-list > button:is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hover); }
 .hk-stepper-list > button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }

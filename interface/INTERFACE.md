@@ -653,7 +653,8 @@ running job; answered, it says so in place, kept where it is so the page never m
 stepper, *‹ Week ›* or *‹ Chapter 56 ›*: an arrow with no step that way greyed, its tooltip
 saying why; where the steps can be listed, its middle opens them all under it with a search (a
 field over a list, *On the desktop*, *Keyboard*), the
-current one shaded as in a menu, and a long list opens as fast as a short one. And the key
+current one shaded as in a menu, the list scrolled to it and the page not moved, and a long
+list opens as fast as a short one. And the key
 editor, in a wide dialog with a title and ×: each action's keys as caps at its row's end, up to
 two; a cap pressed listens for the new key (Esc cancels), which is taken, never acted on; a key
 another action had moves, and a note under the rows says from where.

@@ -377,7 +377,16 @@ await p.mouse('mouseMoved', stMid.x, stMid.y, 'none'); await eased();
 const hoverGround = (await stLook(stp)).mid[4];
 await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
 ok(hoverGround === 'low', `stepper: the middle --surface-low under the pointer (${hoverGround})`);
+// Where the stepper is on the screen, and the current row's middle against the list's: opening
+// scrolls the list alone, never the page (item 13c: centring the row in view moved the page).
+const stPlace = () => p.js(`JSON.stringify((() => { const el = document.querySelector('${stp}'), area = el.querySelector('.hk-stepper-list'), cur = area.querySelector('[aria-current="true"]');
+    const mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+    return { top: Math.round(el.getBoundingClientRect().top * 10) / 10, page: scrollY, off: el.hidden || !cur || area.closest('[hidden]') ? null : Math.round(Math.abs(mid(cur) - mid(area))) }; })())`).then(JSON.parse);
+const stBefore = await stPlace();
 await p.click(stp + ' .hk-stepper-middle'); await eased();
+const stAfter = await stPlace();
+ok(stAfter.top === stBefore.top && stAfter.page === stBefore.page && stAfter.off !== null && stAfter.off <= 1,
+    `stepper: opening scrolls the list alone, the current row in its middle, the page not moved (${JSON.stringify([stBefore, stAfter])})`);
 const so = await stOpenLook(), s2 = await stLook(stp);
 ok(so.shown && s2.mid[5] === 'true' && s2.mid[4] === 'low' && /^matrix\(-1, .*-1, 0, 0\)$/.test(s2.chevron[1]),
     `stepper: open, the middle --surface-low and ⌄ turned (${JSON.stringify([s2.mid, s2.chevron])})`);
@@ -440,7 +449,7 @@ const stMany = await p.js(`(() => { const el = document.querySelector('${stp}');
 // Measured on a loaded device (0.9 GB free): 110 and 43 ms; 195 to open with every row laid out.
 // At 0.78 GB free it once took 272: failing on this line alone at low memory, run controls again
 // alone before reading anything into it. The limit kept on the owner's word (LESSONS.md, 11-23).
-ok(stMany[0] < 250 && stMany[1] < 150 && stMany[2] === 'auto' && stMany[3] === 'auto 36px',
+ok(stMany[0] < 250 && stMany[1] < 150 && stMany[2] === 'auto' && stMany[3] === 'auto 24px',
     `stepper: 5000 rows open and are searched quickly, a row off screen not laid out (${stMany})`);
 
 // 12. Field

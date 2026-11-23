@@ -34,11 +34,10 @@ basically anything that is closed when clicking outside of it ig) is open and yo
 something clickable, like a different button, a field, anything. It shouldn't just eat up the
 click to close the menu (or whatever it is) but the click should also go through and do the
 intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop to be weighed.) (13c)
-*"when you open the chapter selection the screen moves up"*: cause, measured: `controls.js` 341's
-`scrollIntoView({ block: 'center' })` centres the row in every scroller up to the kit page (700
-high: page 147 px, stage 40; stubbed, 0). **Next, exact:** 13c's proposal (the list alone
-scrolled) awaits the owner's word; then one a message for 13a (*"open it's menu"* asked), 13b;
-build on the owner's word, the gate; then 14 on.
+*"when you open the chapter selection the screen moves up"*: **built** on the owner's word (the
+list alone scrolled; the rows not drawn taken at 24, not 48; gate 8 ran, 8 caught, 0 missed).
+**Next, exact:** one proposal a message (rule 10) for 13a (what *"open it's menu"* means
+asked), then 13b; build on the owner's word, the gate; then 14 on.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
