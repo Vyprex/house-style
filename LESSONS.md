@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — The gate's log could not be deleted by the session.** After 13a's gate, the
+  session's `rm faults-run.txt` (Bash, then PowerShell) was refused three times by auto mode's
+  classifier as destructive, and `faults-detached.mjs` starts nothing while the file is there, so
+  13d's gate waited for the owner's `! rm`. Proposed, the owner's to decide: `faults-detached.mjs`
+  itself removes a log whose closing line (`… at once)`) is there and was read, or a permission
+  rule for that one command in `.claude/settings.json`. The same session restored four files it
+  had set aside by `cp` from the scratchpad onto tracked files, to commit 13a without 13d: the
+  files were its own, made by the editor, but it is the shell writing into the tree the entry
+  below would refuse; `git stash` of the other change, or the editor, was the way.
+
 - **2026-11-23 — A whole file rewritten through a heredoc, a fourth time against the rule.** Item
   13a's session wrote `kit/web/choosing.js` anew by `cat > … <<'EOF'` and a `mv`, then turned to
   the editor for every other file. Nothing slipped this time (no `\` or `$` in it, its endings LF
