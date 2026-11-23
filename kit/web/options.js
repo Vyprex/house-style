@@ -471,7 +471,7 @@ export const parts = [
                 how: 'aria-disabled="true" on the .hk-row, the row saying so in words of its own (the look alone must not carry it); what it holds still works unless greyed, each greyed control with its data-tip',
                 needs: { kind: ['page', 'box'] }, why: 'cards and covers have no rows to go faint' },
             { id: 'sub-rows', name: 'Rows that open', says: 'An arrow opens a row in place, its own rows under it.', group: 'Rows', onoff: true, default: 'off',
-                how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default)',
+                how: '.hk-row-group holding the .hk-row and its .hk-sub-rows.hk-scroll; the row\'s first cell button.hk-icon-button.small.hk-row-toggle; --hk-sub-rows-height on the list (360px by default); the sub-rows\' own .hk-list gives way as the list does, its title var(--hk-title) in its --hk-columns and its other cells carrying data-hk-hide as the row\'s columns they stand for',
                 needs: { kind: ['page'], picks: ['off'] }, why: { kind: 'built so far for a list on the page', picks: 'built so far for a list that does not pick: the toggle stands where the tick box would' } },
             { id: 'marked', name: 'Highlight search matches', says: 'The words typed are highlighted in each title.', group: 'Rows', onoff: true, default: 'off', how: 'markWords(title, query), from the controls module: <mark> in the title',
                 needs: { kind: notLayer, search: ['top', 'fill', 'head'] }, why: { kind: 'in a layer the field, and what marks its words, is the layer\'s', search: 'with no search field nothing is typed to mark' } },

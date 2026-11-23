@@ -118,6 +118,14 @@ pills there — and every one of them is rebuilt once the owner sees it.
   wait the owner did not choose, **red** for what destroys something. A category's own hues (a
   series' reading status, a chart's series) are the app's, chosen by it; one may be near amber
   or red without meaning a fault or destroying (Manhwara's *On hold* and *Dropped*, H3).
+  **A status stands apart from the accent:** where the accent, as painted, stands within 0.1 of a
+  status colour in OKLab, the green gives way to a lime and the amber to a yellow, each held to its
+  floor as the rest, wherever the other stands further from the accent (Amber's warn and Forest's
+  good, 0.053 and 0.036 from their accents; the owner's, 2026-11-22 and 11-23). Never the red for
+  the amber, which is danger's, nor an orange, which stands by it. The red has no other: held to
+  its floor on a dark ground any red turns pinkish, so a shipped accent stands clear of it instead
+  (Rose's moved toward orchid for it, 2026-11-23). Reason: a warning or a done mark in the
+  accent's colour reads as something that acts, and a delete in it as the button to press.
 - **A score's gold**, `--score` (Manhwara's `#e8b84a`), for a rating's figure and its star alone
   (H5, item 13): no status, held to their floor. Reason: a site's score is read first in a line of
   grey figures, and the accent there would say it acts.
@@ -523,7 +531,11 @@ the first built so (H5); a part built before follows when it is next changed.
   while the rest still do not fit; the title never hides, and is the one column that goes below
   its floor, once nothing that can hide is left (cut text ends in "…", where a bar or a figure
   cut would not read). A list whose rows open keeps its last column 24 from its end, the room
-  its sub-rows' box keeps for its bar, so both end at one line.
+  its sub-rows' box keeps for its bar, so both end at one line. Sub-rows give way by the same
+  rule, as a list of their own: their first column their title, the others hiding in the order
+  the row's columns they stand for do (a chapter's state as the row's Status), measured on their
+  own words, so a sub-row may keep a column its row has hidden (the owner's, 2026-11-22: a
+  column cut to "…" alone said nothing). Reason: "…" alone tells nothing a hidden column does not.
   *Sort:* by the column
   names, by a menu holding its orders (*Menus*), or by the direction button alone where there is
   one sort; at the end of its line, on whichever line the tools wrap to, keeping the room of its
@@ -594,7 +606,9 @@ the first built so (H5); a part built before follows when it is next changed.
   Its ground the low surface on a page, the high one in a panel, so the reader panel's cards are
   this part. On the low surface the pills' bar stands one step up, on the middle surface, as it
   stands one above the page (the owner's, 2026-11-22); in a panel it keeps the low one, darker
-  than its card. It may hold a list of the app's own among its rows (H5, item 19; Manhwara's
+  than its card. A field likewise: on the low surface one step up, on the middle surface, and
+  with focus one more, on the high one; in a panel the low one, and with focus the middle, a
+  field's own (the owner's, 2026-11-22: on the box's own ground its outline alone showed). It may hold a list of the app's own among its rows (H5, item 19; Manhwara's
   Home shelves, each with *Drag to reorder* and *Switch on each row*): on the group's ground, no
   box or head row of its own, a hairline between its rows and none over the first (it would be a
   line under the group's heading, which no group has; the owner's, 2026-11-23), its rows 48 (a

@@ -129,13 +129,18 @@ const isAway = (o, s) => o.unavailable === 'on' && Number(s.id.slice(1)) % 6 ===
 /** A series' last chapters, as sub-rows; a series planned, nothing read of it, has nothing to open. */
 const chaptersOf = s => (s.status === 'planning' ? [] : Array.from({ length: 12 }, (_, i) => s.total - i).filter(n => n > 0));
 const toggleOf = s => (chaptersOf(s).length ? `<button class="hk-icon-button small hk-row-toggle" aria-expanded="false" aria-controls="chapters-${s.id}" aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>` : '<span></span>');
-function subRowsOf(s, print) {
+/**
+ * A series' sub-rows: its own list, its columns by the main row's rule (the owner's, 2026-11-22):
+ * the chapter its title, its state and when as the row's Status and Updated, hiding in the order
+ * the main row's do.
+ */
+function subRowsOf(o, s, print) {
     const all = chaptersOf(s);
     if (!all.length) return '';
     const stateOf = n => (n <= s.read ? 'Read' : n > s.total - s.fresh ? 'New' : 'Not read');
-    const rows = (print ? all.slice(0, 2) : all).map(n => `<div class="hk-row"><span>Chapter ${n}</span><span class="hk-secondary">${stateOf(n)}</span><span class="hk-end hk-secondary">${ago(s.hoursAgo + (s.total - n) * 168)}</span></div>`).join('')
+    const rows = (print ? all.slice(0, 2) : all).map(n => `<div class="hk-row"><span>Chapter ${n}</span><span class="hk-secondary"${hide(o, 'status')}>${stateOf(n)}</span><span class="hk-end hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo + (s.total - n) * 168)}</span></div>`).join('')
         + (print ? `\n<!-- ${all.length - 2} more written the same way -->` : '');
-    return `<div class="hk-sub-rows hk-scroll" id="chapters-${s.id}"><div class="hk-scroll-area"><div class="hk-list" style="--hk-columns: minmax(100px, 140px) minmax(0, 1fr) ${updated}">${rows}</div></div><hk-scrollbar></hk-scrollbar></div>`;
+    return `<div class="hk-sub-rows hk-scroll" id="chapters-${s.id}"><div class="hk-scroll-area"><div class="hk-list" style="--hk-columns: var(--hk-title) ${status} ${updated}">${rows}</div></div><hk-scrollbar></hk-scrollbar></div>`;
 }
 
 /** One series as a row, a card or a cover card; `print` names the cover's file instead of drawing it. */
@@ -176,7 +181,7 @@ function itemOf(s, o, kind, print) {
     const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
         ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
-    return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(s, print)}</div>` : row;
+    return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(o, s, print)}</div>` : row;
 }
 
 /** The rows, under their group headings where the list has groups; `rows` cuts each run short, for the printed markup. */

@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — A gate stopped in its first second, and its watch waited 30 minutes.** The
+  gate for (1)–(3) ended at `--planted`: (2)'s new `.hk-sub-rows` hide line holds *second rank
+  shown*'s text a second time (fixed: its text now starts at the `:is(`). The session's Monitor
+  looked only for the run's closing count, so it said nothing until it expired. Kept: a watch of a
+  detached run also ends on the run's process gone and on `nothing run`, and `faults.mjs --planted`
+  (2 s) is run before a gate is started, not left to the gate.
+
 - **2026-11-23 — Three decisions sat unbuilt in § Now for a day, read as done.** The walk-through's
   (1)–(3) were written *Decided* at its start (de4bdad, e2204b2), beside items that were built
   each in its own commit; the plan to build them together at the end was one clause in a growing

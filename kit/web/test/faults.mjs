@@ -93,6 +93,11 @@ const faults = [
     { name: 'rows end 8 in', file: css, text: ':is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }', with: '', suite: lo, check: 'sub-rows: the rows, the head row' },
     { name: 'line over first', file: css, text: '.hk-sub-rows .hk-row:first-child { border-top: 0; }', with: '', suite: lo, check: 'sub-rows: their words' },
     { name: 'first cell weight', file: css, text: '.hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }', with: '', suite: lo, check: 'sub-rows: their words' },
+    // Sub-rows give way by the row's rule (the owner's, 2026-11-22): their own title and ranks, the outer list's hiding stopping at the box.
+    { name: 'outer hiding reaches the sub-rows', file: css, text: '[data-hk-hiding~="6"] [data-hk-hide="6"]):not(.hk-sub-rows *),', with: '[data-hk-hiding~="6"] [data-hk-hide="6"]),', suite: lo, check: "sub-rows: their columns give way by the row's rule" },
+    { name: 'sub-rows never hide', file: css, text: '.hk-sub-rows [data-hk-hiding~="1"] [data-hk-hide="1"], ', with: '.hk-never [data-hk-hiding~="1"] [data-hk-hide="1"], ', suite: lo, check: "sub-rows: their columns give way by the row's rule" },
+    { name: 'sub-rows without a title', file: recipe, text: 'style="--hk-columns: var(--hk-title) ${status} ${updated}"', with: 'style="--hk-columns: minmax(100px, 140px) minmax(0, 1fr) ${updated}"', suite: lo, check: "sub-rows: their columns give way by the row's rule" },
+    { name: 'sub-row state unranked', file: recipe, text: `<span class="hk-secondary"\${hide(o, 'status')}>\${stateOf(n)}</span>`, with: '<span class="hk-secondary">${stateOf(n)}</span>', suite: lo, check: "sub-rows: their columns give way by the row's rule" },
     // The order of giving way and hiding (columns.js and its rules).
     { name: 'hides too soon', file: cols, text: 'for (let n = 0; ; n++) {', with: 'for (let n = 1; ; n++) {', suite: lo, check: 'narrowing, updated first' },
     { name: 'never hides', file: cols, text: 'if (n === order.length) {', with: 'if (true) {', suite: lo, check: 'narrowing, updated first' },
@@ -152,6 +157,13 @@ const faults = [
     { name: 'Less never said', file: ctl, text: "this.button.textContent = open ? 'Less' : 'More';", with: "this.button.textContent = 'More';", suite: 'controls', check: 'long text: More shows it whole' },
     { name: 'More opens nothing', file: ctl, text: "this.button.addEventListener('click', () => this.toggleAttribute('open'));", with: '', suite: 'controls', check: 'long text: More shows it whole' },
     { name: 'score unfloored', file: 'kit/web/theme.js', text: "'--score': toHex(ensure(scoreColour, on, floors.status)),", with: "'--score': toHex(scoreColour),", suite: 'theme', check: 'a light background: --score' },
+    // A status apart from the accent (the owner's, 2026-11-22 and 11-23): the lime and the yellow within 0.1, the red none, Rose clear of it.
+    { name: 'status never apart', file: 'kit/web/theme.js', text: 'return toHex(other && apart(own, accentColour) < nearAccent && apart(other, accentColour) > apart(own, accentColour) ? other : own);', with: 'return toHex(own);', suite: 'theme', check: "Amber's warn the yellow" },
+    { name: 'status apart however far', file: 'kit/web/theme.js', text: 'other && apart(own, accentColour) < nearAccent && ', with: 'other && ', suite: 'theme', check: 'Midnight Blue: --good' },
+    { name: 'other even if nearer', file: 'kit/web/theme.js', text: ' && apart(other, accentColour) > apart(own, accentColour) ?', with: ' ?', suite: 'theme', check: 'an accent at the amber takes the yellow' },
+    { name: 'near narrowed', file: 'kit/web/theme.js', text: 'export const nearAccent = 0.1;', with: 'export const nearAccent = 0.05;', suite: 'theme', check: "Amber's warn the yellow" },
+    { name: 'red given an other', file: 'kit/web/theme.js', text: 'const statusApart = { good: [180, 224, 90], warn: [242, 224, 90] };', with: 'const statusApart = { good: [180, 224, 90], warn: [242, 224, 90], danger: [229, 72, 77] };', suite: 'theme', check: 'the red has no other colour' },
+    { name: 'Rose by the red', file: 'kit/web/theme.js', text: "accent: '#f08ad0' }", with: "accent: '#e890a8' }", suite: 'theme', check: 'Rose: its accent' },
     // Upright tabs (H5, item 15): a column of links, each 40, padding 0 12, 8 corners, icon 18 then
     // 12 its word, 14 px muted, 2 apart; the one shown and under the pointer the rail's place's.
     { name: 'tab 36 high', file: css, text: 'gap: var(--space-3); flex: none; height: 40px; padding: 0 var(--space-3);', with: 'gap: var(--space-3); flex: none; height: 36px; padding: 0 var(--space-3);', suite: 'controls', check: 'tabs: 40 high' },
@@ -184,7 +196,13 @@ const faults = [
     { name: 'group bar not raised', file: css, text: 'background: var(--surface-low); --hk-pills-ground: var(--surface);', with: 'background: var(--surface-low);', suite: 'controls', check: 'group of settings: on a page' },
     { name: 'pills ground fixed', file: css, text: 'background: var(--hk-pills-ground, var(--surface-low));', with: 'background: var(--surface-low);', suite: 'controls', check: 'group of settings: on a page' },
     { name: 'group in a panel low', file: css, text: '.hk-setting-group.hk-in-layer { background: var(--surface-high);', with: '.hk-setting-group.hk-in-layer { background: var(--surface-low);', suite: 'controls', check: 'group of settings: in a panel' },
-    { name: 'group in a panel bar raised', file: css, text: '.hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); }', with: '.hk-setting-group.hk-in-layer { background: var(--surface-high); }', suite: 'controls', check: 'group of settings: in a panel' },
+    { name: 'group in a panel bar raised', file: css, text: '.hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low);', with: '.hk-setting-group.hk-in-layer { background: var(--surface-high);', suite: 'controls', check: 'group of settings: in a panel' },
+    // A field in a group (the owner's, 2026-11-22): on a page one step up and its focus one more; in a panel the kit's own.
+    { name: 'group field not raised', file: css, text: ' --hk-field-ground: var(--surface); --hk-field-focus: var(--surface-high);', with: '', suite: 'controls', check: 'group of settings: a field on a page' },
+    { name: 'group field focus not raised', file: css, text: ' --hk-field-focus: var(--surface-high);', with: '', suite: 'controls', check: 'group of settings: a field on a page' },
+    { name: 'field ground fixed', file: css, text: 'background: var(--hk-field-ground, var(--surface-low));', with: 'background: var(--surface-low);', suite: 'controls', check: 'group of settings: a field on a page' },
+    { name: 'field focus ground fixed', file: css, text: 'background: var(--hk-field-focus, var(--surface));', with: 'background: var(--surface);', suite: 'controls', check: 'group of settings: a field on a page' },
+    { name: 'group in a panel field raised', file: css, text: ' --hk-field-ground: var(--surface-low); --hk-field-focus: var(--surface); }', with: ' }', suite: 'controls', check: 'group of settings: a field in a panel' },
     // A list in a group of settings (H5, item 19): rows 48, the faint ink under the pointer, reaching
     // 12 and 8 into the group's padding; a hairline between its rows, none over the first (item 5).
     { name: 'group list rows 64', file: css, text: 'calc(-1 * var(--space-2)); --hk-row-height: 48px; --hk-row-hover: var(--hover); --hk-first-line: 0; }', with: 'calc(-1 * var(--space-2)); --hk-row-hover: var(--hover); --hk-first-line: 0; }', suite: 'controls', check: 'group of settings, a list: on the group\'s ground' },
@@ -286,7 +304,7 @@ const faults = [
     { name: 'rows written unseen', file: cols, text: 'for (const list of touched) fitColumns(list, true);', with: '', suite: lo, check: 'hide: a list whose rows come' },
     { name: 'rows written not measured', file: cols, text: 'for (const list of touched) fitColumns(list, true);', with: 'for (const list of touched) fitColumns(list);', suite: lo, check: 'hide: a list whose rows come' },
     { name: 'fonts not heard', file: cols, text: "document.fonts?.addEventListener('loadingdone', remeasure);", with: '', suite: lo, check: 'fonts loaded' },
-    { name: 'second rank shown', file: css, text: '[data-hk-hiding~="2"] [data-hk-hide="2"], ', with: '', suite: lo, check: 'narrowing, updated first' },
+    { name: 'second rank shown', file: css, text: ':is([data-hk-hiding~="1"] [data-hk-hide="1"], [data-hk-hiding~="2"] [data-hk-hide="2"], ', with: ':is([data-hk-hiding~="1"] [data-hk-hide="1"], ', suite: lo, check: 'narrowing, updated first' },
     { name: 'tick box keeps the written gap', file: css, text: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-gap));', with: 'margin-left: calc(var(--hk-tick-to-picture, 20px) - var(--hk-column-gap, var(--space-3)));', suite: 'list', check: 'columns: with the gap narrowed' },
     { name: 'columns shown come down', file: css, text: ' --hk-columns-shown: initial;', with: '', suite: lo, check: "sub-rows: the outer list's columns shown" },
     { name: 'gap shown comes down', file: css, text: ' --hk-gap-shown: initial;', with: '', suite: lo, check: 'sub-rows: their list keeps its own gap' },
@@ -1157,7 +1175,7 @@ const faults = [
     { name: 'badge in the chip', file: lay, text: '<span class="hk-badge hk-on-icon" hidden>', with: '<span class="hk-badge" hidden>', suite: lo, check: 'More: the badge on its corner' },
     { name: 'More unnamed', file: lay, text: "this.chip.setAttribute('aria-label', set.length ? `${label}, ${set.length} set` : label);", with: '', suite: lo, check: 'More: named' },
     { name: 'never faint while typing', file: recipe, text: "if (o.loading !== 'faint') return show();", with: 'return show();', suite: lo, check: 'second pass: the rows faint' },
-    { name: 'sub-row words wrap', file: css, text: '.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', with: '', suite: lo, check: 'sub-rows: each word on one line' },
+    { name: 'sub-row words wrap', file: css, text: '.hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', with: '', suite: lo, check: 'sub-rows: past their columns, the title alone' },
     // Batch (4), point 1: the faint row.
     { name: 'faint row too weak', file: css, text: faintEnd, with: faintEnd.replace('60%', '50%'), suite: 'theme', check: "a faint row's words:" },
     { name: 'faint row too strong', file: css, text: faintEnd, with: faintEnd.replace('60%', '70%'), suite: lo, check: 'faint: a switched-off row: its words at 60 %' },

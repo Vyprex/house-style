@@ -18,7 +18,9 @@ export const shippedPresets = Object.freeze([
     { id: 'forest', name: 'Forest', background: sharedBackground, accent: '#7fc08a' },
     { id: 'nord', name: 'Nord', background: sharedBackground, accent: '#88c0d0' },
     { id: 'dracula', name: 'Dracula', background: sharedBackground, accent: '#bd93f9' },
-    { id: 'rose', name: 'Rose', background: sharedBackground, accent: '#e890a8' },
+    // Rose's #e890a8 stood 0.041 from the danger red, which no other red can leave (statusApart);
+    // so the accent moved toward orchid, 0.106 from it (2026-11-23).
+    { id: 'rose', name: 'Rose', background: sharedBackground, accent: '#f08ad0' },
     { id: 'amber', name: 'Amber', background: sharedBackground, accent: '#e6b566' },
 ].map(p => Object.freeze(p)));
 
@@ -131,6 +133,31 @@ function fitBackground(bg, accent) {
 
 /** The colours of statuses, before contrast: good, a fault or a wait (amber), and what destroys (red). */
 const statusColours = { good: [91, 181, 133], warn: [219, 162, 74], danger: [223, 109, 102] };
+/**
+ * Each status's other colour, for an accent too near its own to tell them apart: a lime green, and
+ * a yellow, never the red, which is danger's, nor an orange, which stands by it (the owner's,
+ * 2026-11-22 and 11-23: Forest's good and Amber's warn stood 0.036 and 0.053 from their accents).
+ * The red has none: moved to its floor on a dark ground every red turns pinkish, and none stood
+ * further than 0.07 from a pink accent without nearing the amber; a shipped accent stands clear of it.
+ */
+const statusApart = { good: [180, 224, 90], warn: [242, 224, 90] };
+/** How near (OKLab) an accent stands to a status's colour before the status takes its other one. */
+export const nearAccent = 0.1;
+
+/** A colour in OKLab, [L, a, b]. */
+function oklab(rgb) {
+    const [r, g, b] = rgb.map(v => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+/** How far apart two colours are to the eye: their distance in OKLab. */
+export function apart(x, y) {
+    const [p, q] = [oklab(x), oklab(y)];
+    return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
 /** A score's gold (a site's rating and its star, H5 item 13): no status, held to their floor. */
 const scoreColour = [232, 184, 74];
 
@@ -148,7 +175,12 @@ export function paletteOf(background, accent) {
     // On the accent: white, or the accent's own darkest shade, whichever reads better.
     const shade = accentColour.map(v => Math.round(v * 0.14));
     const onAccent = contrast(white, accentColour) >= contrast(shade, accentColour) ? white : shade;
-    const status = k => toHex(ensure(statusColours[k], on, floors.status));
+    // A status as painted, unless the accent as painted stands within nearAccent of it: then its
+    // other colour, where that stands further from the accent (an accent between the two keeps the own).
+    const status = k => {
+        const own = ensure(statusColours[k], on, floors.status), other = statusApart[k] && ensure(statusApart[k], on, floors.status);
+        return toHex(other && apart(own, accentColour) < nearAccent && apart(other, accentColour) > apart(own, accentColour) ? other : own);
+    };
     return {
         ...Object.fromEntries(Object.entries(surfaces).map(([k, c]) => [k, toHex(c)])),
         '--accent': toHex(accentColour),

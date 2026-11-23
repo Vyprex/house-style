@@ -575,12 +575,15 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
    icon 16 in the accent 8 before it, 16 under it; the rows 16 apart, no hairline between them. Its
    ground the low surface on a page; in a panel (.hk-in-layer, the reader panel's cards) the high
    one. On the low surface the pills' bar stands one step up (the owner's, 2026-11-22), as it
-   stands one above the page; in a panel it keeps the low one, darker than its card. */
+   stands one above the page; in a panel it keeps the low one, darker than its card. A field
+   likewise: on the low surface one step up, on the middle one, its focus one more, on the high one
+   (the owner's, 2026-11-22: in the box's own ground its outline alone showed); in a panel the
+   kit's own, the low one and the middle with focus. */
 .hk-setting-group {
     display: flex; flex-direction: column; gap: var(--space-4); padding: 18px 20px; border-radius: var(--radius);
-    background: var(--surface-low); --hk-pills-ground: var(--surface);
+    background: var(--surface-low); --hk-pills-ground: var(--surface); --hk-field-ground: var(--surface); --hk-field-focus: var(--surface-high);
 }
-.hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); }
+.hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); --hk-field-ground: var(--surface-low); --hk-field-focus: var(--surface); }
 .hk-setting-group-head { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 .hk-setting-group-head > .hk-icon { flex: none; width: 16px; height: 16px; color: var(--accent); }
 /* A list in a group (H5, item 19; Manhwara's Home shelves, each with a handle and a switch): its
@@ -648,11 +651,12 @@ hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-field-row { display: flex; gap: var(--space-2); align-items: center; }
 .hk-input, hk-field input {
     flex: 1; min-width: 0; height: var(--control-height); padding: 0 var(--space-3);
-    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text); outline: 0;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--hk-field-ground, var(--surface-low)); color: var(--text); outline: 0;
 }
 :is(.hk-input, hk-field input):hover { border-color: var(--outline); }
-/* A field with focus: its border in the muted text's grey, never the accent; the caret says where. */
-:is(.hk-input, hk-field input):focus { border-color: var(--text-muted); background: var(--surface); }
+/* A field with focus: its border in the muted text's grey, never the accent; the caret says where.
+   Its ground one step up, where it stands (a group of settings raises both). */
+:is(.hk-input, hk-field input):focus { border-color: var(--text-muted); background: var(--hk-field-focus, var(--surface)); }
 hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 /* A number field (hk-number): a field, its figures centred and of one width, no spinner arrows (↑ and
    ↓ step it). 40 high and 80 wide; small (.small), 32 × 56 in 13 px, in a row and in the selection
@@ -1067,14 +1071,17 @@ hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px 
    data-hk-hiding naming the ranks hidden, and the order starts again on the columns left. With
    nothing left to hide, data-hk-squeezed: the title below its floor. Without the script, the title
    minmax(its floor, 1fr) and the gap as written. A list in a list's rows (sub-rows) has its own
-   columns and gap, and marks none to hide: what the outer list shows stops at it. Its width is its
-   place's, never its columns' (contain), so it can be narrower than they need. */
+   columns and gap, and gives way by the same rule (the owner's, 2026-11-22: a column cut to "…"
+   alone says nothing), its ranks its own: what the outer list shows and hides stops at it. Its
+   width is its place's, never its columns' (contain), so it can be narrower than they need. */
 hk-picks, .hk-list {
     contain: inline-size; --hk-title: minmax(var(--hk-title-floor, 200px), 1fr); --hk-columns-shown: initial; --hk-gap-shown: initial;
     --hk-gap: var(--hk-gap-shown, var(--hk-column-gap, var(--space-3)));
 }
 :is([data-hk-hiding~="1"] [data-hk-hide="1"], [data-hk-hiding~="2"] [data-hk-hide="2"], [data-hk-hiding~="3"] [data-hk-hide="3"],
-    [data-hk-hiding~="4"] [data-hk-hide="4"], [data-hk-hiding~="5"] [data-hk-hide="5"], [data-hk-hiding~="6"] [data-hk-hide="6"]) { display: none; }
+    [data-hk-hiding~="4"] [data-hk-hide="4"], [data-hk-hiding~="5"] [data-hk-hide="5"], [data-hk-hiding~="6"] [data-hk-hide="6"]):not(.hk-sub-rows *),
+.hk-sub-rows [data-hk-hiding~="1"] [data-hk-hide="1"], .hk-sub-rows [data-hk-hiding~="2"] [data-hk-hide="2"], .hk-sub-rows [data-hk-hiding~="3"] [data-hk-hide="3"],
+.hk-sub-rows [data-hk-hiding~="4"] [data-hk-hide="4"], .hk-sub-rows [data-hk-hiding~="5"] [data-hk-hide="5"], .hk-sub-rows [data-hk-hiding~="6"] [data-hk-hide="6"] { display: none; }
 /* The head row stays at the top of what scrolls, lower than a row, its labels the columns' names:
    small, in capitals, faint; a name that sorts the list (hk-sort) a button, in full on hover and
    while the list is sorted by it. Under a bar of the app's own that stays at the window's top, it

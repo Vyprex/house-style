@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, initialThemes, chosenPreset, choose,
+    paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
     editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped,
 } from '../theme.js';
 
@@ -22,6 +22,26 @@ for (const row of table.rows) {
     for (const [k, v] of Object.entries(row.expect)) check(got[k] === v, `${row.case}: ${k} is ${got[k]}, the table says ${v}`);
 }
 console.log(`table: ${table.rows.length} cases`);
+
+// 1b. A status apart from the accent (the owner's, 2026-11-22 and 11-23): every shipped accent as
+// painted stands at least nearAccent (OKLab) from its good, warn and danger; Amber's warn takes the
+// yellow and Forest's good the lime; an accent at the amber itself takes the yellow, one between the
+// amber and the yellow keeps the amber, and the red never changes.
+for (const p of shippedPresets) {
+    const t = paletteOf(p.background, p.accent), a = parseHex(t['--accent']);
+    for (const k of ['--good', '--warn', '--danger']) {
+        const d = apart(a, parseHex(t[k]));
+        check(d >= nearAccent, `${p.name}: its accent ${t['--accent']} and ${k} ${t[k]} stand ${d.toFixed(3)} apart, under ${nearAccent}`);
+    }
+}
+const statusOf = (accent, k) => paletteOf('#141414', accent)[k];
+const plain = paletteOf('#141414', '#6e9be8');
+check(statusOf('#e6b566', '--warn') === '#f2e05a' && statusOf('#7fc08a', '--good') === '#b4e05a',
+    `Amber's warn the yellow, Forest's good the lime (${statusOf('#e6b566', '--warn')}, ${statusOf('#7fc08a', '--good')})`);
+check(statusOf('#dba24a', '--warn') === '#f2e05a' && statusOf('#e8c252', '--warn') === plain['--warn'],
+    `an accent at the amber takes the yellow, one between the amber and the yellow keeps the amber (${statusOf('#dba24a', '--warn')}, ${statusOf('#e8c252', '--warn')})`);
+check(statusOf('#e7928c', '--danger') === plain['--danger'] && statusOf('#e890a8', '--danger') === plain['--danger'],
+    `the red has no other colour (${statusOf('#e7928c', '--danger')})`);
 
 // 2. The floors, on every background and accent of a grid over the colour cube.
 const css = readFileSync(join(here, '..', 'kit.css'), 'utf8');

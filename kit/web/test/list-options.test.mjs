@@ -322,20 +322,28 @@ const pageOn =await p.js(`JSON.stringify({ top: area.scrollTop, page: scrollY })
 ok(JSON.parse(boxEnd).top === JSON.parse(boxEnd).end && JSON.parse(pageOn).top === JSON.parse(boxEnd).top && JSON.parse(pageOn).page > JSON.parse(boxEnd).page,
     `sub-rows: from the box's end the wheel goes on to the page (${boxEnd} → ${pageOn})`);
 // What the outer list sets for itself stops at the box: the columns it shows and its head row's place.
+// The columns shown also for an app's sub-list with no title to fit by, which writes none of its own
+// (a titled one always writes its own, so it alone would pass with the box's reset gone).
 await onStage('sub-rows=on&picks=off&head-top=on', 460);
 await p.click('#stage .hk-row-toggle'); await settled();
-const reset = JSON.parse(await p.js(`JSON.stringify((() => { const outer = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) > .hk-row'), inner = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) .hk-sub-rows .hk-row'), s = e => getComputedStyle(e);
-    return { outer: s(outer).gridTemplateColumns.split(' ').length, inner: s(inner).gridTemplateColumns.split(' ').length, margins: parseFloat(s(outer).scrollMarginTop) - parseFloat(s(inner).scrollMarginTop) }; })())`));
-ok(reset.outer === 4 && reset.inner === 3, `sub-rows: the outer list's columns shown stop at the box (${JSON.stringify(reset)})`);
+const reset = JSON.parse(await p.js(`(async () => { const outer = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) > .hk-row'), inner = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle) .hk-sub-rows .hk-row'), s = e => getComputedStyle(e);
+    const tracks = () => s(inner).gridTemplateColumns.split(' ').length, titled = tracks(), list = inner.closest('.hk-list');
+    const { fitColumns } = await import(new URL('../web/columns.js', location));
+    list.style.setProperty('--hk-columns', '140px 88px 76px'); fitColumns(list);
+    return JSON.stringify({ outer: s(outer).gridTemplateColumns.split(' ').length, inner: titled, untitled: tracks(), margins: parseFloat(s(outer).scrollMarginTop) - parseFloat(s(inner).scrollMarginTop) }); })()`));
+ok(reset.outer === 4 && reset.inner === 3 && reset.untitled === 3, `sub-rows: the outer list's columns shown stop at the box (${JSON.stringify(reset)})`);
 ok(reset.margins === 56, `sub-rows: the outer list's head row's place stops at the box (${JSON.stringify(reset)})`);
 // The sub-rows' own list keeps the gap it writes, whatever gap the outer list has narrowed to (the
-// rebuild wrote 24 and 30 there, and it stayed the outer's 12).
+// rebuild wrote 24 and 30 there, and it stayed the outer's 12): fitted by its own title, and an app's
+// sub-list with no title to fit by (the outer's gap shown never comes down to it).
 await onStage('sub-rows=on&picks=off&picture=cover&gap=24', 580);
 await p.click('#stage .hk-row-toggle'); await settled();
 const ownGap = JSON.parse(await p.js(`(async () => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), inner = g.querySelector('.hk-sub-rows .hk-list');
-    inner.style.setProperty('--hk-column-gap', '30px'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return JSON.stringify({ outer: getComputedStyle(g.querySelector('.hk-row')).columnGap, inner: getComputedStyle(inner.querySelector('.hk-row')).columnGap }); })()`));
-ok(ownGap.inner === '30px' && parseFloat(ownGap.outer) < 24, `sub-rows: their list keeps its own gap while the outer one is narrowed (${JSON.stringify(ownGap)})`);
+    const { fitColumns } = await import(new URL('../web/columns.js', location)), gapOf = () => getComputedStyle(inner.querySelector('.hk-row')).columnGap;
+    inner.style.setProperty('--hk-column-gap', '30px'); fitColumns(inner); const fitted = gapOf();
+    inner.style.setProperty('--hk-columns', '140px 88px 76px'); fitColumns(inner); const untitled = gapOf();
+    return JSON.stringify({ outer: getComputedStyle(g.querySelector('.hk-row')).columnGap, fitted, untitled }); })()`));
+ok(ownGap.fitted === '30px' && ownGap.untitled === '30px' && parseFloat(ownGap.outer) < 24, `sub-rows: their list keeps its own gap while the outer one is narrowed (${JSON.stringify(ownGap)})`);
 // A figure in a row may be faint (Manhwara's *when* cell): .hk-faint over the figures' muted.
 const faintFigure = await p.js(`(() => { const s = document.createElement('span'), probe = document.createElement('span'); s.className = 'hk-figures hk-faint'; s.textContent = '3 h ago';
     probe.style.color = 'var(--text-faint)'; document.querySelector('#stage .hk-row').lastElementChild.append(s); document.body.append(probe);
@@ -612,14 +620,30 @@ const answered = JSON.parse(await p.js(busy));
 ok(running[0] === 'true' && running[1] === '24' && answered[0] === null && Number(answered[1]) < 24,
     `second pass: the rows faint while the typed words run, then refined (${JSON.stringify({ running, answered })})`);
 
-// Folded in: in a narrow stage a sub-row's words stay on one line, cut. Downloads' options, the bar
-// and the gap of 24 taking the room: with the list's defaults nothing wraps even unfixed. The stage
-// was 450 (a 1100 window) until, after H2, "Not read" had room there; at 400 it has 12 px. A word is seen
-// cut, or the check would pass with nothing narrow to keep on one line.
-await onStage('bar=progress&gap=24&sub-rows=on&picks=off', 400);
-await p.click('#stage .hk-row-toggle'); await settled();
-const subLines = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#stage .hk-sub-rows .hk-row')].slice(0, 4).flatMap(r => [...r.children].map(c => [c.textContent, Math.round(c.getBoundingClientRect().height), parseFloat(getComputedStyle(c).lineHeight), c.scrollWidth > c.clientWidth])))`));
-ok(subLines.length && subLines.every(([, h, line]) => h <= Math.ceil(line)) && subLines.some(([, , , cut]) => cut), `sub-rows: each word on one line in a stage of 400, one cut (${JSON.stringify(subLines)})`);
+// Folded in: in a narrow stage a sub-row's words stay on one line. Downloads' options, the bar and the
+// gap of 24 taking the room. Its columns give way by the main row's rule (the owner's, 2026-11-22: at
+// 400 its state stood 10 px, "…" alone): at 400 all three whole, the gap narrowed for them; at 360
+// one hides, Updated first or its state first as the list's order says, the outer list's hiding
+// none of them; nothing cut either way.
+const subColumns = `JSON.stringify((() => { const box = document.querySelector('#stage .hk-sub-rows:has(.hk-row)'), list = box.querySelector('.hk-list'), rows = [...list.querySelectorAll('.hk-row')].slice(0, 4);
+    return { hiding: list.dataset.hkHiding ?? '', outer: document.querySelector('#stage .hk-list:not(.hk-sub-rows *), #stage hk-picks').dataset.hkHiding ?? '',
+        shown: [...rows[0].children].filter(c => c.checkVisibility()).map(c => c.textContent.replace(/[0-9]+/g, '#')).join('|'),
+        lines: rows.flatMap(r => [...r.children].filter(c => c.checkVisibility()).map(c => Math.round(c.getBoundingClientRect().height) <= Math.ceil(parseFloat(getComputedStyle(c).lineHeight)))).every(Boolean),
+        cut: rows.flatMap(r => [...r.children].filter(c => c.scrollWidth > c.clientWidth).map(c => c.textContent)) }; })())`;
+const subAt = [];
+for (const [query, w] of [['', 400], ['', 360], ['&hide=status', 360]]) {
+    await onStage('bar=progress&gap=24&sub-rows=on&picks=off' + query, w);
+    await p.click('#stage .hk-row-toggle'); await settled();
+    subAt.push(JSON.parse(await p.js(subColumns)));
+}
+// Past every column it can hide (a box made narrower than any stage leaves it): the title alone, cut, still on one line.
+await p.js(`document.querySelector('#stage .hk-sub-rows:has(.hk-row)').style.width = '90px'`); await settled();
+const subSqueezed = JSON.parse(await p.js(subColumns));
+ok(subSqueezed.hiding === '1 2' && /^Chapter #$/.test(subSqueezed.shown) && subSqueezed.lines && subSqueezed.cut.length > 0,
+    `sub-rows: past their columns, the title alone, cut on one line (${JSON.stringify(subSqueezed)})`);
+ok(subAt.every(s => s.lines && !s.cut.length) && subAt[0].hiding === '' && subAt[0].shown.split('|').length === 3 && subAt[0].outer !== ''
+    && subAt[1].hiding === '1' && /^Chapter #\|(Read|New|Not read)$/.test(subAt[1].shown) && subAt[2].hiding === '1' && /^Chapter #\|# [hd] ago$/.test(subAt[2].shown),
+    `sub-rows: their columns give way by the row's rule, none cut, each word on one line (${JSON.stringify(subAt)})`);
 
 // Batch (4), point 1. The faint row: off (its switch) or unavailable (aria-disabled on it).
 await onStage('switch=on&unavailable=on&secondary=on&picture=cover&opens=on');

@@ -1013,12 +1013,27 @@ const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElem
         lined: [...g.querySelectorAll(':scope > .hk-setting-row')].some(e => getComputedStyle(e).borderTopWidth !== '0px'), iconAccent: getComputedStyle(i).color === ink('var(--accent)'),
         low: s.backgroundColor === ground('var(--surface-low)'), high: s.backgroundColor === ground('var(--surface-high)'),
         barMiddle: bar === ground('var(--surface)'), barLow: bar === ground('var(--surface-low)') }; })()`);
+// A field in it (the owner's, 2026-11-22): its ground at rest and with focus, by the surface it is.
+const fieldLook = async id => {
+    const at = () => p.js(`(() => { ${tokenColour} const c = getComputedStyle(document.querySelector('#${id} hk-field input')).backgroundColor;
+        return ['--surface-low', '--surface', '--surface-high'].find(k => c === ground('var(' + k + ')')) ?? c; })()`);
+    const rest = await at();
+    await p.js(`document.querySelector('#${id} hk-field input').focus()`); await eased();
+    const focused = await at();
+    await p.js(`document.activeElement.blur()`); await eased();
+    return { rest, focused };
+};
+{
+    const f = await fieldLook('group-page'), l = await fieldLook('group-panel');
+    ok(f.rest === '--surface' && f.focused === '--surface-high', 'group of settings: a field on a page one step up, on the middle surface, with focus the high one ' + JSON.stringify(f));
+    ok(l.rest === '--surface-low' && l.focused === '--surface', 'group of settings: a field in a panel the kit\'s own, the low surface, with focus the middle one ' + JSON.stringify(l));
+}
 {
     const g = await groupLook('group-page');
     ok(g.pad === '18px 20px 18px 20px' && g.radius === '12px', 'group of settings: padding 18 20, 12 corners ' + JSON.stringify(g));
     ok(g.size === '13px' && g.weight === '600' && g.icon === '16x16' && g.iconAccent && g.word === 8 && g.under === 16,
         'group of settings: its heading 13 px 600, an icon 16 in the accent 8 before it, 16 under it ' + JSON.stringify(g));
-    ok(g.apart === '16' && !g.lined, 'group of settings: its rows 16 apart, no hairline between them ' + JSON.stringify(g));
+    ok(g.apart.split(',').every(a => a === '16') && !g.lined, 'group of settings: its rows 16 apart, no hairline between them ' + JSON.stringify(g));
     ok(g.low && g.barMiddle, 'group of settings: on a page the low surface, the pills\' bar one step up on the middle one ' + JSON.stringify(g));
     const l = await groupLook('group-panel');
     ok(l.high && l.barLow, 'group of settings: in a panel the high surface, the pills\' bar keeping the low one ' + JSON.stringify(l));
