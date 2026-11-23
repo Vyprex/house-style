@@ -17,8 +17,10 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
 `#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
 360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). H5's paragraph
-written (e71a6c6; its date at the tag). **The whole run is going again** (11-24 about 00:45, `tools/faults-detached.mjs --whole tag`,
-process 7504 (cmd), 1156 faults, 1 at once at about 1 GB free, into `faults-run.txt`), run as
+written (e71a6c6; its date at the tag). **The whole run is going again** (11-24 about 01:00, `tools/faults-detached.mjs --whole tag`,
+process 10520 (cmd), 1156 faults, 1 at once at about 1 GB free, into `faults-run.txt`; the start
+before it, process 7504, stopped at places' clean pass, 4 Back checks "home at 1916" not 1600,
+which then passed alone 3 times of 3: one-off, at 1.1 GB free; seen again, it is looked into), run as
 always: the owner left it to the session (11-23), which set aside running each fault through its
 check's section alone for this tag (for the gate it may be weighed later). **The first run was
 cut short** (98c1867): 677 ran, 675 caught, 0 missed, 2 WRONG, then the disk full: each run left
@@ -27,8 +29,8 @@ and each seen caught alone ("no Bookmark as": `headRoom` said a missing heading;
 narrow": now names the one-width check). The pace was 25 to 50 s a fault, so this run ends some
 9 to 10 h after its start, mid-morning 11-24. The next session watches it with Monitor, re-armed
 every 30 min (the script: each new `WRONG` / `nothing run` / `not started` / clean pass failed
-line once, a count every 100, C: under 5 GB free, ending on the closing line or on process 7504
-gone, `tasklist /FI "PID eq 7504"`). **Next, exact:** read
+line once, a count every 100, C: under 5 GB free, ending on the closing line or on process 10520
+gone, `tasklist /FI "PID eq 10520"`). **Next, exact:** read
 `faults-run.txt`'s last line (its count; without it the run was cut short) and every `WRONG`
 line; fix each WRONG and rerun those faults alone; then the tag,
 the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
