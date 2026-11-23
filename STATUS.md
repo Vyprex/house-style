@@ -32,7 +32,7 @@ and you are redirected to the actual searchpage with your search. If there is no
 redirected to it should just somehow exit the searchfield so you cannot type into it anymore, but
 arrow keys should still do the same"*. Turned down: a plain blur; picking the only row left.
 Committed (39998c4). **(13d)** the owner's: the stepper's search kept the list's scroll (at 50,
-*1* showed 133 first). Committed (this commit): words typed, the list to its top; emptied, the
+*1* showed 133 first). Committed (21635a8), seen (*"works"*): words typed, the list to its top; emptied, the
 current centred (mine, put to the owner: or the top). **(13b)** *"When a
 menu [...] is open and you click on something clickable [...] the click should also go through
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
