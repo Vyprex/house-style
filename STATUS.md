@@ -21,8 +21,9 @@ a"*: **committed** (2fb8f8e; gate 44 ran, 43 caught, 1 missed, its check mended 
 heading's words, then 2 ran, 2 caught, 0 missed; 1104 planted). Departures to tell: rows 7 above and
 below, not 8 (8 made 67); the 132 column for a status alone. **To ask:** a hovered layer row's
 `--surface-high` hides a letter's circle and a button (`picture=letter&row-end=action`; the
-drawing's Bookmark too), recommended: those go to `--surface-variant` there; a row with no badge
-has its time at the end, not level: kept, or the badge's room kept. **Left:** 5 item 19's hairline under the group's
+drawing's Bookmark too), recommended: those go to `--surface-variant` there; (asked again with
+pictures, 11-23). **Decided 11-23:** a row with no badge keeps the badge's room empty, its time
+level with the others' (the owner's word, *"keep the badge's room empty"*), to build. **Left:** 5 item 19's hairline under the group's
 heading (the list's line over its first row): kept, or none in a group; 6 `.hk-place`'s
 `text-decoration: none`, the kit's `a` rule's already: deleted (recommended, as the tab's in item
 15) or kept; 7 the search popup's list inset (`restyles.md`, end of *The check*); 8 `LESSONS.md`
