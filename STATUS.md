@@ -9,22 +9,26 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The patterns, agreed 11-21** (54fcdb8): steps 1–5 done (listed still: the bar's ⌄, the search
 popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 19 committed.**
-**The owner's walk-through is done** (11-22 to 11-23, *"one at a time and tell me where I can
-actually find it"*: one item a message, its link opened first, `checks/browser.mjs`, the stage
-`.kc-stage iframe`, set to the case, with what to click); every item seen or decided, each the
-owner's word in its commit (2fb8f8e to the 20b STATUS commit). **Decided, not built yet:** (1) `--warn` the amber
-unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never red nor orange;
-Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
-the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
-on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
-owner's words in de4bdad, e2204b2. Manhwara's carry of 19b noted in
-`reviews/h5-2026-11-18/manhwara/README.md`, *At the carry* 5. 13d's open question decided (the
-owner, 11-23, *"your recommendation"*): emptied, the stepper's search centres the current again,
-as on opening; already built (`controls.js` 316), nothing changes. **Next, exact:** (1)–(3)
-built together, each its INTERFACE.md rule, one gate, each shown to the owner on `kit.html` as
-the walk-through did (kit server: `node kit/web/tools/serve.mjs 5394`); then H5's paragraph
-(`INTERFACE.md` 927), the tag's whole run (1113 faults), the tag, the carry. LESSONS *Open*
-11-23: two hooks proposed, and a watcher left holding the gate's log.
+**The owner's walk-through is done** (11-22 to 11-23: one item a message, its link opened first,
+`checks/browser.mjs`, the stage `.kc-stage iframe`, with what to click); each the owner's word in
+its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its README *At the carry* 5.
+
+**(1)–(3) built, NOT committed: in the newer device's working tree** (11-23). (1) `theme.js`
+`apart()` (OKLab), `nearAccent` 0.1, `statusApart`: within 0.1 of the painted accent a status takes
+its other where further: Amber's warn `#f2e05a`, Forest's good lime `#b4e05a` (the owner's pick).
+**Rose** (found here): 0.041 from `--danger`; no red holds the 4.5 floor apart from it (`#e5484d`
+paints `#ee888b`, 0.039), so (the owner: *"find the best way and go with it"*) the red has no
+other and Rose's accent is orchid `#f08ad0` (0.106). `theme-table.json` regenerated; theme suite
+**passed**. (2) `recipes/list.js` `subRowsOf(o, …)`: the sub-list `var(--hk-title) status
+updated`, the row's `data-hk-hide`; `kit.css` hide rule split at `.hk-sub-rows`. (3) `kit.css`
+`--hk-field-ground`/`--hk-field-focus`; a *Folder* field in the fixture's groups. INTERFACE.md
+118, after 533, 607. Faults +15. Configurator passed; controls and list-options failed one stale
+check each, fixed, **not rerun**. **Next, exact:** rerun those two (1 at once, 0.72 GB free); the
+gate `faults.mjs --changed` (51, ~50 min; `Start-Process`, Monitor); commit; the owner's look on
+`kit.html` (`serve.mjs 5394`): the theme picker (Amber, Forest, Rose), `#list?picks=off&sub-rows=on`
+at `w=400` and `w=360` (open a row), *A group of settings* (click *Folder*). Then H5's paragraph
+(`INTERFACE.md` 927), the whole run (1128), the tag, the carry (Rose, the status rule, the Android
+kit's theme to the new table). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
