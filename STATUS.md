@@ -24,12 +24,9 @@ while its menu is out. Then the decisions built together, one gate, the looks ag
 `kit.html`; H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **13–17 seen**,
 each the owner's word in its commit (13a–13e d20322c and before, 15 7535732, 16 783cbe9, 17
 ce72a2e: the shelf Manhwara's since 7e8c588, *One row* seen in its place). Open from 13d: emptied,
-the stepper's search centres the current (mine, put to the owner: or the top). **18 looked at** (11-23, `kit.html#list?kind=covers&status=on&picks=off&status-place=corner`):
-*"way too much space"* around *Bookmark as*: the `<p>`'s own 12 above and below, `.hk-menu-head`
-setting no margin (the facet menus' did); **18a** (the owner's *"sure"*): `margin: 0` on
-`.hk-menu-head` itself, its room its padding 6 and 2, a list-options check and the fault *menu
-head margined*, committed. **Next, exact:** the owner's look at 18a (the same link, + Bookmark on
-*Hollow Choir*); then 19, item 12's: find each in `kit.html`'s list (a part named in *Left* may
+the stepper's search centres the current (mine, put to the owner: or the top). **18 seen**: the
+owner found too much space around *Bookmark as* (a `<p>`'s own 12); 18a, `margin: 0` on
+`.hk-menu-head` itself (f6062d5), *"looks good"* (11-23). **Next, exact:** 19, item 12's: find each in `kit.html`'s list (a part named in *Left* may
 have moved since: `git log -S` its id first), open each link headless first (`checks/browser.mjs`,
 the stage `.kc-stage iframe`, the case read and pictured; `click` scrolls to its target first, so
 press in place by `.click()` where the place matters), then the owner's link and what to click.
