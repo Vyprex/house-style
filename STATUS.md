@@ -16,9 +16,12 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 **(1)–(3) committed** (02da0f7, gate 51 ran, 50 caught, 1 missed, its check rewritten: 1 ran, 1
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
 `#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
-360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). **Next, exact:**
-H5's paragraph (`INTERFACE.md` 927), then the whole run (1156 faults now, ~16 s each: `--whole tag`,
-detached, ~5 h; its watch ends also on the process gone and on `nothing run`), the tag,
+360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). H5's paragraph
+written (e71a6c6; its date at the tag). **Next, exact:** the owner's answer on a shorter whole
+run (11-23: "the full run would take too much time, we'll have to find a better way"; proposed:
+a fault runs only its check's section of the suite, measured on the configurator first), then
+the whole run (1156 faults now, ~16 s each as things stand: `--whole tag`, detached, ~5 h; its
+watch ends also on the process gone and on `nothing run`), the tag,
 the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
 two hooks, a watcher left on the gate's log, a watch that waited on a gate already stopped.
 
