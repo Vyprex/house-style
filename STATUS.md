@@ -16,19 +16,28 @@ unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never r
 Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
-owner's words in de4bdad, e2204b2. (4) *Rows in a layer* as `layer-list.html`'s (a), *"go with
-a"*, committed (2fb8f8e); 4b committed. (5) *"No line in a group"* (392c7b4). (6) *"delete"*
-(55c7b7d). (7) *"give it the inset"* (3d2a11f); 7b (5c7d209). (8a–8d, 9): b38a5b3, ec8f6a0,
-04bbeac, 6d322f3, cf0d3ef, each the owner's word in its commit. (10), (11) *"works"*: item 19's
-card, *Upright tabs* seen (5c4a87a, 403eb2f). (12) *"sure"*, figures the app's own (this commit).
-**Left:** looks on `kit.html`: 13 item 21's chosen facet or step shaded as under the pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
+owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
+(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 14
+item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
 empty line, the side by tiers; 15 857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
 and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
 switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 13 (`kit.html#menu`'s Creator, `#stepper`; links opened first, keys tried), then 14 on, one a message.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13's look found three faults** (the owner, 11-23, on `#menu`'s Creator and `#stepper`):
+(13a) *"Pressing enter in any search shouldn't select the first result (expect it's selected of
+course) it should confirm the search, in a global search that would confirm it and open it's
+menu, in such a search it should just unfocus the searchfield."* Today Enter with none chosen acts
+on the first (`choosing.js`; `INTERFACE.md` 791, item 3's search too). (13b) *"When a menu (or
+basically anything that is closed when clicking outside of it ig) is open and you click on
+something clickable, like a different button, a field, anything. It shouldn't just eat up the
+click to close the menu (or whatever it is) but the click should also go through and do the
+intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop to be weighed.) (13c)
+*"when you open the chapter selection the screen moves up"*: the page scrolls as the stepper's
+list opens; its cause (the field's focus, the current step brought into view) not yet looked at.
+**Next, exact:** find 13c's cause, then one proposal a message (rule 10) for 13a (what *"open
+it's menu"* means asked), 13b, 13c; build on the owner's word, the gate; then 14 on.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
