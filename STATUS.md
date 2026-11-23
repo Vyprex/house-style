@@ -26,10 +26,15 @@ each the owner's word in its commit (13a–13e d20322c and before, 15 7535732, 1
 ce72a2e: the shelf Manhwara's since 7e8c588, *One row* seen in its place). Open from 13d: emptied,
 the stepper's search centres the current (mine, put to the owner: or the top). **18 seen**: the
 owner found too much space around *Bookmark as* (a `<p>`'s own 12); 18a, `margin: 0` on
-`.hk-menu-head` itself (f6062d5), *"looks good"* (11-23). **Next, exact:** 19, item 12's: find each in `kit.html`'s list (a part named in *Left* may
-have moved since: `git log -S` its id first), open each link headless first (`checks/browser.mjs`,
-the stage `.kc-stage iframe`, the case read and pictured; `click` scrolls to its target first, so
-press in place by `.click()` where the place matters), then the owner's link and what to click.
+`.hk-menu-head` itself (f6062d5), *"looks good"* (11-23). **19 shown** (11-23): `#backdrop`
+*"alright"*. Put to the owner, waiting: (19a) the facts' *Linked ⌄* ends off the values' edge;
+INTERFACE.md's signs line (*words set to an edge … sign on the open side*) says ⌄ before the
+words, recommended. (19b) the owner wants one way to put a thing in the library, the picker
+preferred: recommended, the status picker everywhere a status shows (the detail column, a row's
+end), its empty state *+ Bookmark* with the *Bookmark as* menu; no Bookmark button; the
+configurator's *In the library* then swaps empty and set. The empty picker at 40 already works
+(a grey dot where the cover draws +). **Next, exact:** the owner's word on 19a and 19b, then
+build each, its gate, its INTERFACE.md rule in its commit.
 LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
