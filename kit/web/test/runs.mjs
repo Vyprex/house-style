@@ -10,7 +10,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { availableParallelism, tmpdir } from 'node:os';
+import { availableParallelism, freemem, tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromePath } from '../../../checks/browser.mjs';
@@ -27,12 +27,19 @@ export const keptPasses = () => join(tmpdir(), 'house-clean-passes');
  * 4 on a device of 4 cores and 8 threads, where the 29 faults of 2026-11-07 ended as they did one
  * at a time, in 288 s for about 14 minutes. Beyond it, slower and less sure: 6 at once 323 s and 8
  * at once 348 s, each with one suite thrown under the load.
+ *
+ * Under `lowMemory` free (`free`, the memory available now) one at a time, said on the tool's first
+ * line: 4 at once with 1.2 GB free, the gate of 2026-11-21 ended well by luck, and controls' clean
+ * pass failed 4 at once under low memory. A number given is kept, said as under it.
  */
-export function atOnceOf(args) {
-    const at = args.indexOf('--at-once');
-    const n = at < 0 ? Math.max(1, Math.floor(availableParallelism() / 2)) : Number(args[at + 1]);
+export const lowMemory = 2.5 * 1024 ** 3;
+export function atOnceOf(args, free = freemem(), say = console.log) {
+    const at = args.indexOf('--at-once'), low = free < lowMemory;
+    const n = at >= 0 ? Number(args[at + 1]) : low ? 1 : Math.max(1, Math.floor(availableParallelism() / 2));
     if (!Number.isInteger(n) || n < 1) { console.log('--at-once takes a whole number, 1 or more'); process.exit(1); }
     if (at >= 0) args.splice(at, 2);
+    const gb = `${(free / 1024 ** 3).toFixed(1)} GB free, under ${lowMemory / 1024 ** 3} GB`;
+    if (low) say(at < 0 ? `1 at once: ${gb}` : `${n} at once, as given: ${gb}`);
     return n;
 }
 

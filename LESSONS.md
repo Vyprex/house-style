@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — A tool proof's list of suites went stale for a day, and nothing ran it.** The
+  proof *a change's faults* names by hand which suites load the stages' shared file and the
+  checks' page. 71fb836 (restyles on the stages and the fixture) and 26489dc (configurator on
+  the fixture), both 11-22, made both lists wrong; `--proof` runs only after a change to the
+  tools, so item 8a's run found it (13 tool proofs: 12 proved, 1 not proved, the same on an
+  unchanged HEAD), and the two lists were set right in its commit. Proposed: the pre-commit hook,
+  beside `--planted`, runs `faults.mjs --proof "a change's faults"` (about 2 s) for a commit
+  touching a suite, so a suite that comes to load a shared file says so in the commit that does it.
+
 - **2026-11-22 — A link for the owner's look was given unopened, and showed nothing.** The
   walk-through's item 2 gave `kit.html#list?sub-rows=on&w=400`; *Rows that open* needs tick boxes
   off (`needs` in `options.js`), so the switch stood on and drew nothing, and the owner found no
@@ -219,14 +228,6 @@ A lesson is lifted only when all three hold:
   heredoc turned a `'\\n'` in the new text into a line break inside a JavaScript string, and the
   file no longer parsed; the proof run after it showed it at once, and the editor mended it. The
   rule holds for this reason: what an edit puts in passes through no shell's or language's quoting.
-
-- **2026-11-21 — The rule "under 2.5 GB free, a fault run goes 1 at once" slipped, as the entry
-  below foretells for a rule held only in words.** It lives in `STATUS.md` § Now. The gate for
-  item 20 step 6 was started with 1.2 GB free and no `--at-once`, so it ran 4 at once,
-  `faults.mjs`'s default (half the logical cores). It ended well (9 ran, 8 caught, 0 missed, 1
-  did not run, a suite throwing), but by luck. Proposed, for the owner: `faults.mjs` reads the
-  free memory itself and goes 1 at once under 2.5 GB, saying so on its first line, with a fault
-  planted in that reading. Then the rule leaves § Now.
 
 - **2026-11-20 — A rule the owner gives is written down where it is given, and a rule held only
   in words slips.** The owner took a fault run's count at its start as a standing rule; no file
@@ -1358,3 +1359,12 @@ out a path off this machine that § Now had named; it stays in that project's hi
   changes* 1 and 2 (a pattern only where two projects' screens, drawn side by side, already stand
   the same way; before a batch builds, the owner told in plain words what it binds the projects
   to). The patterns built from Manhwara's alone leave the kit for its H5 carry (`STATUS.md`).
+- **2026-11-21 — The rule "under 2.5 GB free, a fault run goes 1 at once" slipped, held only in
+  words.** It lived in `STATUS.md` § Now. The gate for item 20 step 6 was started with 1.2 GB
+  free and no `--at-once`, so it ran 4 at once, `faults.mjs`'s default (half the logical cores),
+  and ended well (9 ran, 8 caught, 0 missed, 1 did not run, a suite throwing) by luck. **Built**,
+  on the owner's word (2026-11-23), into the tools: `atOnceOf` in `kit/web/test/runs.mjs`, which
+  `faults.mjs`, `all.mjs` and `tools/clear-times.mjs` share, reads the free memory and, with no
+  `--at-once`, goes 1 at once under 2.5 GB, saying so on its first line; a number given is kept
+  and said as under it. Its proof (*under low memory one run at a time, said*) and five faults in
+  `tests/faults-tool-faults.sh`. The rule left § Now.

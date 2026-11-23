@@ -37,6 +37,7 @@ throws='a job that throws ends the sharing, after the jobs going'
 slow='what a run left is waited for as long as the slowest measured'
 ending='what its kill cannot end is set aside at the limit'
 due='a whole run only when due'
+low='under low memory one run at a time, said'
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
@@ -49,6 +50,12 @@ fault "one past its kill stops the run"      "$ending" "$runs" "const live = now
 fault "one past its kill set aside at once"  "$ending" "$runs" 'if (Date.now() - began > limit) {' 'if (Date.now() - began > limit || now.some(pid => answered.get(pid)?.failed)) {'
 fault "one past its kill forgotten"          "$ending" "$runs" 'ending = copy.ending ??= new Map()' 'ending = new Map()'
 fault "one past its kill set aside unlisted" "$ending" "$runs" 'const left = listed.filter(pid => !ending.has(pid));' 'const left = listed;'
+# How many at once, by the free memory.
+fault "free memory not read"                 "$low"    "$runs" 'low = free < lowMemory;' 'low = false;'
+fault "the line for low memory lower"        "$low"    "$runs" 'export const lowMemory = 2.5 * 1024 ** 3;' 'export const lowMemory = 2 * 1024 ** 3;'
+fault "a number given overruled by memory"   "$low"    "$runs" 'const n = at >= 0 ? Number(args[at + 1]) : low ? 1 :' 'const n = low ? 1 : at >= 0 ? Number(args[at + 1]) :'
+fault "one at a time unsaid"                 "$low"    "$runs" 'if (low) say(' 'if (false) say('
+fault "a number given under low memory unsaid" "$low"  "$runs" 'say(at < 0 ? `1 at once: ${gb}` : `${n} at once, as given: ${gb}`)' 'at < 0 && say(`1 at once: ${gb}`)'
 # The clean passes kept.
 fault "no pass kept"                         "$kept"   "$runs" 'again ? undefined : read()[suite]' 'undefined'
 fault "a kept pass read under other content" "$other"  "$runs" '.update(readFileSync(e));' ';'

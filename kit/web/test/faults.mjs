@@ -45,7 +45,7 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
@@ -1572,6 +1572,17 @@ const toolProof = [
             : !ended.includes(1) ? 'passed on before the job going had ended'
             : started.length > 2 ? `jobs given out after the throw: ${started.slice(2).join(', ')}` : '';
     } },
+    { name: 'under low memory one run at a time, said', async run() {
+        // Just under and just over the line, without a number and with one given; what each says.
+        const GB = 1024 ** 3, half = Math.max(1, Math.floor(availableParallelism() / 2));
+        const at = (args, free) => { const said = []; return { n: atOnceOf(args, free, l => said.push(l)), said: said.join(' | ') }; };
+        const under = at([], 2.4 * GB), over = at([], 2.6 * GB), given = at(['--at-once', '3'], 2.4 * GB);
+        return under.n !== 1 ? `${under.n} at once with 2.4 GB free`
+            : !/^1 at once: 2\.4 GB free, under 2\.5 GB$/.test(under.said) ? `said with 2.4 GB free: "${under.said}"`
+            : over.n !== half || over.said ? `with 2.6 GB free: ${over.n} at once, not ${half}${over.said ? `, said "${over.said}"` : ''}`
+            : given.n !== 3 ? `--at-once 3 with 2.4 GB free ran ${given.n}`
+            : !/^3 at once, as given: 2\.4 GB free/.test(given.said) ? `--at-once 3 with 2.4 GB free said: "${given.said}"` : '';
+    } },
     { name: 'what a run left is waited for as long as the slowest measured', async run(copy) {
         // A process naming no mark starts one that names the copy's, again every 200 ms for as long as the
         // slowest measured took to go: to clearUp, one process still there all that time.
@@ -1603,8 +1614,8 @@ const toolProof = [
         const cases = [
             ['a kit file', [cols], [], false],
             ["a suite's own file", [inTests(ro)], [ro], false],
-            ['what the suites over the stages share', [shared], ['configurator', lo, pm, 'places', ro], true],
-            ["the checks' page", ['kit/web/test/fixture.html'], ['controls', 'layers', 'list'], false],
+            ['what the suites over the stages share', [shared], ['configurator', lo, pm, 'places', ro, 'restyles'], true],
+            ["the checks' page", ['kit/web/test/fixture.html'], ['configurator', 'controls', 'layers', 'list', 'restyles'], false],
             ["a suite's own page", ['kit/web/test/places.html'], ['places'], false],
             ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
             ['the browser', ['checks/browser.mjs'], all.filter(s => s !== 'catalogue' && s !== 'theme'), true],
