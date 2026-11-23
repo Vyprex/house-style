@@ -28,8 +28,11 @@ H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13
 13a–13e: 39998c4, 7f836f9, 21635a8, 04caefb, d20322c) **and 14 seen**, each *"works"*; 13b a
 press outside a menu going on to its act. Open from 13d: emptied, the stepper's search centres the
 current (mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's
-to change by keeping its search-page link at 0 found. **Next, exact:** 15's
-link for the owner's look, opened first; 16 on. LESSONS *Open* 11-23: a hook proposed.
+to change by keeping its search-page link at 0 found. **15** (857eb80's popup options gone with
+item 20; the bell's list now `#list?kind=layer&row-end=swap&groups=on&scroll=on&foot=see-all&foot-setting=on`):
+See all (`#link`) *"sure"*; put to the owner, mine: **(15a)** the bell's count 16 high, 10 px, top 4,
+right 2 (from 18, 11 px; *"almost a bit big"*); **(15b)** a row's end the badge first, the time at
+the end (*"unclean"*: the optional at the edge). **Next, exact:** the owner's word on 15a, 15b; 16 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
