@@ -15,8 +15,8 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 
 **(1)–(3) committed** (02da0f7, gate 51 ran, 50 caught, 1 missed, its check rewritten: 1 ran, 1
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
-`#colours`, Amber, Forest, Rose: "sure"). **Next, exact:** (2) `#list?picks=off&sub-rows=on` at
-`w=400` and `w=360` (open a row), (3) *A group of settings* (click *Folder*). Then H5's paragraph
+`#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
+360: "works"). **Next, exact:** (3) *A group of settings* (click *Folder*). Then H5's paragraph
 (`INTERFACE.md` 927), the whole run (1128), the tag, the carry (Rose, the status rule, the Android
 kit's theme to the new table). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log.
 
