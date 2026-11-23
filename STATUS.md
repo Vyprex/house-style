@@ -35,7 +35,7 @@ something clickable, like a different button, a field, anything. It shouldn't ju
 click to close the menu (or whatever it is) but the click should also go through and do the
 intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop to be weighed.) (13c)
 *"when you open the chapter selection the screen moves up"*: **built** on the owner's word (the
-list alone scrolled; the rows not drawn taken at 24, not 48; gate 8 ran, 8 caught, 0 missed).
+list alone scrolled; the rows not drawn taken at 24, not 48; gate 8 ran, 8 caught, 0 missed); **seen**, the owner's *"works"* (11-23).
 **Next, exact:** one proposal a message (rule 10) for 13a (what *"open it's menu"* means
 asked), then 13b; build on the owner's word, the gate; then 14 on.
 
