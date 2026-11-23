@@ -36,7 +36,8 @@ status* too; Manhwara's carry noted in `reviews/h5-2026-11-18/manhwara/README.md
 5). **19a seen** (11-23): `kit.html#facts`, the four values ending on one edge, *"works"*.
 **19b seen** (11-23): `kit.html#button?fill=on&cover=on&w=320`, + Bookmark, *Bookmark as*, a
 status picked, *Remove from library* bringing + Bookmark back, then `library=on`: *"works"*.
-**Next, exact:** 20. LESSONS *Open* 11-23: two hooks proposed, and a watcher left holding the gate's log.
+**20a seen** (11-23): the stage bar's buttons at its 13 px and grey (`kit.html` 46), *"works"*.
+**Next, exact:** 20b, a row's ⋮ lit while its menu is out (`kit.css` 222). LESSONS *Open* 11-23: two hooks proposed, and a watcher left holding the gate's log.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
