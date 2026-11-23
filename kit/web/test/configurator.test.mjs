@@ -424,9 +424,9 @@ ok(risen.toFoot === 24 && risen.above > least.above && risen.foot === 12 && leas
 await tall(1000);
 
 // The bell's count (H5, item 4), the badge's .hk-on-icon: on its icon's top right corner, the
-// accent itself with its own ink and no shadow, 18 high and at least as wide, 11 px 700, figures of
-// one width; 7 above the icon and its end 9 past the icon's, so top 3 and right 1 in the bar's
-// button of 40. A longer count held at that end, growing over the icon and never past the button's
+// accent itself with its own ink and no shadow, 16 high and at least as wide, 11 px 700, figures of
+// one width; 6 above the icon and its end 8 past the icon's, so top 4 and right 2 in the bar's
+// button of 40 (from 18: the owner's word, 11-23). A longer count held at that end, growing over the icon and never past the button's
 // start; none while nothing is new, the bell named alone; its name says the count. At the rail's
 // foot the same from the block's icon. The bell lit while its list is open, the count as it was,
 // unthickened in the rail's lit block; read once its ground has eased in (0.24 s).
@@ -442,12 +442,12 @@ const countAt = () => p.js(`JSON.stringify((() => {
 const counts = {};
 for (const n of ['19', '3', '128', 'none']) { await onStage(`count=${n}`, 1400, 'topbar'); counts[n] = await countAt(); }
 const look = 'true,true,11px,700,tabular-nums,none,none';
-ok(counts[19].name === 'New chapters, 19' && counts[19].text === '19' && counts[19].h === 18 && counts[19].w > 18 && counts[19].look === look
-    && counts[19].above === 7 && counts[19].past === 9 && counts[19].top === 3 && counts[19].right === 1 && !counts[19].lit,
-    `top bar stage: the bell's count on its icon's corner, the accent, 18 high, 11 px 700, 7 above the icon and 9 past its end (${JSON.stringify(counts[19])})`);
-ok(counts[3].w === 18 && counts[3].right === 1 && counts[128].w > counts[19].w && counts[128].right === 1 && counts[128].top === 3 && counts[128].inside
+ok(counts[19].name === 'New chapters, 19' && counts[19].text === '19' && counts[19].h === 16 && counts[19].w > 16 && counts[19].look === look
+    && counts[19].above === 6 && counts[19].past === 8 && counts[19].top === 4 && counts[19].right === 2 && !counts[19].lit,
+    `top bar stage: the bell's count on its icon's corner, the accent, 16 high, 11 px 700, 6 above the icon and 8 past its end (${JSON.stringify(counts[19])})`);
+ok(counts[3].w === 16 && counts[3].right === 2 && counts[128].w > counts[19].w && counts[128].right === 2 && counts[128].top === 4 && counts[128].inside
     && counts.none.none && counts.none.name === 'New chapters',
-    `top bar stage: the bell's count 18 wide at least, a longer one growing over the icon from its end; none with nothing new (${JSON.stringify([counts[3], counts[128], counts.none])})`);
+    `top bar stage: the bell's count 16 wide at least, a longer one growing over the icon from its end; none with nothing new (${JSON.stringify([counts[3], counts[128], counts.none])})`);
 await onStage('kind=top', 1400, 'shell');
 await p.click('[data-menu="bell-list"]'); await p.mouse('mouseMoved', 700, 600, 'none'); await eased();
 const countLit = await countAt();
@@ -455,8 +455,8 @@ await onStage('kind=rail', 1400, 'shell');
 const railCount = await countAt();
 await p.click('[data-menu="bell-list"]'); await p.mouse('mouseMoved', 700, 600, 'none'); await eased();
 const railLit = await countAt();
-ok(countLit.lit && countLit.look === look && countLit.top === 3 && countLit.right === 1
-    && railCount.name === 'New chapters, 19' && railCount.h === 18 && railCount.look === look && railCount.above === 7 && railCount.past === 9 && railLit.lit && railLit.look === look,
+ok(countLit.lit && countLit.look === look && countLit.top === 4 && countLit.right === 2
+    && railCount.name === 'New chapters, 19' && railCount.h === 16 && railCount.look === look && railCount.above === 6 && railCount.past === 8 && railLit.lit && railLit.look === look,
     `shell stage: the bell lit while its list is open, its count as it was; at the rail's foot the count the same from the block's icon (${JSON.stringify({ countLit, railCount, railLit })})`);
 // The bell opens a panel, the app's list in it (here a stand-in of a list's size): in a top bar under
 // the bell, its end at the bell's, 6 below; beside the rail 6 past it, its foot at the bell's where

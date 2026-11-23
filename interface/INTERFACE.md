@@ -361,8 +361,10 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   (its status, one action) 8 from it, a status in a column, starting at one line on every row.
   Reason: a menu's rows stretched into a panel read as a menu, not as the list it is (the
   owner's walk-through, item 4, 11-22). **A row's end may give way** under the pointer to the one button that deals with it:
-  what it says (a time 12 px faint beside the badge, the badges of one least width so the times'
-  ends and the counts' starts are level, a row with no badge keeping its room empty) stands until then, the
+  what it says (the badge, then a time 12 px faint at the end: what every row has at the edge, the
+  times' ends level, and the badge, which few have, inward, of one least width so the counts'
+  starts are level; the owner's word, 11-23, the time first at the edge had left a gap at the end
+  of every row without one) stands until then, the
   button small (32) and round in its place, on the raised ground, its tooltip what it does where
   its name would not say (*Mark read: the chapters stay unread*). With the keys it is in its
   row's Tab order and shows while focus is in the row, so the pointer is never the only way. Its
@@ -644,7 +646,7 @@ New at H2 and built: the badge, a count or a word on a thing, in the accent's ti
 picture, the accent itself; in a button or a chip, its small size, the button keeping its height;
 grey once seen, which the app says); amber on its tint for a change the owner did not make that
 asks a look, and in a row's grey line small as in a button (Manhwara's chapter updated on the
-site, H3); on an icon's corner, the accent itself, 18 high (the bell's count, H5, *On the
+site, H3); on an icon's corner, the accent itself, 16 high (the bell's count, H5, *On the
 desktop*; *More*'s count of filters set). Each is the badge's own option, picked where it stands,
 the place never restyling it. Built
 at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
@@ -747,8 +749,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   the pointer while their screen or list is shown; beside a rail they are blocks at its foot, as
   the places are) — where the app has at most two places and a field is its first act. **The
   bell's count** stands on its icon's top right corner (H5): the accent itself, as a badge on a
-  picture, 18 high and at least as wide, 11 px 700, 7 above the icon and its end 9 past the
-  icon's, in the bar and at the rail's foot alike; held at its end, a longer count grows over the
+  picture, 16 high and at least as wide, 11 px 700, 6 above the icon and its end 8 past the
+  icon's (18 hid the bell's top half, the owner's word, 11-23), in the bar and at the rail's foot alike; held at its end, a longer count grows over the
   icon, never toward the next button; none while nothing is new, and the button's name says it
   too (*New chapters, 19*). The field keeps 24 from each side's content and never covers it: as
   the window narrows it leaves the middle toward the lighter side, then narrows to its least (a

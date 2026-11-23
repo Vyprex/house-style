@@ -811,19 +811,21 @@ const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0' && layerEmpty.pad === '22px 8px 26px 8px', `list in a layer: with nothing in it, one centred line in the faint grey, 22 above, 26 below, 8 at the sides (${JSON.stringify(layerEmpty)})`);
 // Its rows in their own scroll: 396 shown at most, six rows of 66 whole, the last ending at the
 // scroll's foot (the owner's word, 11-23), then the kit's bar, 12 kept for it (rows 388 in the
-// layer's 400). A row's end giving way: at rest the time 12 px faint beside the badge, 10 apart,
-// on one line, the badge 8 from the row's end, 36 wide at least, so on every row the times' ends
-// and the badges' starts are level, a row with no badge keeping its room, so its time is level too
-// (the owner's word, 11-23); the end a column 104 wide on every row; Mark read unseen; under
+// layer's 400). A row's end giving way: at rest the badge, then 10 on the time 12 px faint, on
+// one line, the time 8 from the row's end, the badge 36 wide at least, so on every row the times'
+// ends and the badges' starts are level, a row with no badge its time level with the others' (the
+// owner's word, 11-23, the time first before); the end a column 104 wide on every row; Mark read unseen; under
 // the pointer the words gone and Mark read in
 // their place, 32, round, 8 from the end, saying what it does; by the keys alike, Tab on it shown.
 await onStage('kind=layer&picture=cover&secondary=on&row-end=swap&scroll=on&opens=on', 900);
 const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), area = l.querySelector('.hk-scroll-area'), row = [...l.querySelectorAll('.hk-row')].find(r => r.querySelector('.hk-badge'));
-    const words = row.querySelector('.hk-row-end-words'), [time, badge] = words.children, act = row.querySelector('.hk-row-end-swap > button');
+    const words = row.querySelector('.hk-row-end-words'), timeOf = w => w.querySelector(':scope > :not(.hk-badge)'), time = timeOf(words), badge = words.querySelector('.hk-badge'), act = row.querySelector('.hk-row-end-swap > button');
+    const all = [...l.querySelectorAll('.hk-row-end-words')], badged = all.filter(w => w.querySelector('.hk-badge'));
+    const ends = e => { const r = document.createRange(); r.selectNodeContents(e); return R(r).right; };   // where the words end, not their box
     return JSON.stringify({ area: Math.round(R(area).height), rowH: Math.round(R(row).height), bar:!l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
-        end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).left - R(time).right), Math.abs((R(badge).top + R(badge).bottom) - (R(time).top + R(time).bottom)) < 2, Math.round(R(row).right - R(badge).right), R(badge).width >= 36].join(),
-        level: (ws => [new Set(ws.map(w => Math.round(R(w.children[0]).right))).size, new Set(ws.map(w => Math.round(R(w.children[1]).left))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 2)),
-        bare: (ws => [new Set([...l.querySelectorAll('.hk-row-end-words')].map(w => Math.round(R(w.children[0]).right))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 1)),
+        end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(time).left - R(badge).right), Math.abs((R(badge).top + R(badge).bottom) - (R(time).top + R(time).bottom)) < 2, Math.round(R(row).right - ends(time)), R(badge).width >= 36].join(),
+        level: [new Set(badged.map(w => Math.round(ends(timeOf(w))))).size, new Set(badged.map(w => Math.round(R(w.querySelector('.hk-badge')).left))).size, badged.length].join(),
+        bare: [new Set(all.map(w => Math.round(ends(timeOf(w))))).size, all.length - badged.length].join(),
         column: [...new Set([...l.querySelectorAll('.hk-row-end-swap')].map(e => Math.round(R(e).width) + '@' + Math.round(R(e).left)))].join(),
         words: S(words).opacity, act: [S(act).opacity, Math.round(R(act).width), Math.round(R(act).height), S(act).borderRadius, Math.round(R(row).right - R(act).right), act.dataset.tip].join(),
         focus: document.activeElement.getAttribute('aria-label') ?? document.activeElement.className }); })()`;
@@ -838,7 +840,7 @@ const oneLine = JSON.parse(await p.js(`(() => { const kept = [...document.queryS
 ok(oneLine.area === 396 && oneLine.rowH === 66 && oneLine.bar,
     `list in a layer, in their own scroll: rows with one grey line 396 shown, six of 66 whole (${JSON.stringify(oneLine)})`);
 ok(swapRest.end === '12px,true,10,true,8,true' && /^1,1,([2-9]|\d\d)$/.test(swapRest.level) && /^1,([2-9]|\d\d)$/.test(swapRest.bare) && /^104@\d+$/.test(swapRest.column) && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
-    `list in a layer, its end giving way: at rest the time 12 px faint beside the badge, 10 apart on one line, the badge 8 from the end, 36 at least; the times' ends and the badges' starts level on every row, a row with no badge keeping its room; the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
+    `list in a layer, its end giving way: at rest the badge, then 10 on the time 12 px faint at the end, on one line, the time 8 from the end, the badge 36 at least; the times' ends and the badges' starts level on every row, a row with no badge its time level too; the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
 const swapAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 100, y: r.top + r.height / 2 }))([...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).getBoundingClientRect()))`));
 await p.mouse('mouseMoved', swapAt.x, swapAt.y, 'none'); await eased();
 const swapOver = JSON.parse(await p.js(swapOf));

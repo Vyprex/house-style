@@ -1398,17 +1398,18 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-secondary .hk-badge { margin-block: -1px; }
 .hk-badge.seen { background: var(--hairline); color: var(--text-faint); }
 /* On an icon's corner (.hk-on-icon, H5: the bell's count), the accent itself, as on a picture but
-   with no shadow (it stands on the bar's ground, not on art): 18 high and at least as wide, 11 px,
-   over the icon's top right corner, 7 above the icon and its end 9 past the icon's — on the bar's
-   button of 40 top 3, right 1; on a rail's block, its icon 22, the same from the icon. Held at its
-   end, it grows over the icon as its figures do, never toward the next button. The button's
-   pointer and press are the button's. */
+   with no shadow (it stands on the bar's ground, not on art): 16 high and at least as wide, 11 px
+   (from 18: it hid the bell's top half, the owner's word, 11-23), over the icon's top right
+   corner, 6 above the icon and its end 8 past the icon's — on the bar's button of 40 top 4,
+   right 2; on a rail's block, its icon 22, the same from the icon. Held at its end, it grows over
+   the icon as its figures do, never toward the next button. The button's pointer and press are
+   the button's. */
 :is(.hk-icon-button, .hk-place):has(> .hk-badge.hk-on-icon) { position: relative; }
 .hk-badge.hk-on-icon {
-    position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; background: var(--accent); color: var(--on-accent);
-    font-size: var(--type-caption); line-height: 18px; text-shadow: none; pointer-events: none;
+    position: absolute; top: 4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; background: var(--accent); color: var(--on-accent);
+    font-size: var(--type-caption); line-height: 16px; text-shadow: none; pointer-events: none;
 }
-.hk-place > .hk-badge.hk-on-icon { top: 1px; right: 12px; }
+.hk-place > .hk-badge.hk-on-icon { top: 2px; right: 13px; }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's arrow,
    the sort's name, ⌄, grey until the pointer is over it; as wide as its words. */
@@ -1693,20 +1694,21 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 .hk-search-popup > .hk-in-layer { --hk-list-inset: 0 6px 6px; }
 
 /* A row's end that gives way (.hk-row-end-swap, H5; a list in a layer's): a column 104 wide on
-   every row, what it says (.hk-row-end-words: its first words 12 px faint beside what follows, the
-   badge, 10 apart on one line, the badge 36 wide at least, so the times' ends and the counts'
-   starts are level from row to row; a row with no badge keeps its room, 36, empty, its time level
-   with the others', the owner's word, 11-23), and in its place one small round icon button (.small.round),
+   every row, what it says (.hk-row-end-words: the badge first, 36 wide at least, then 10 on its
+   words 12 px faint at the column's end, as when, in a column 48 wide at least, the widest time
+   of two figures (23 h ago, 47); so what every row has stands at the
+   edge, the times' ends level, and the badge, which few rows have, inward, the badges' starts
+   level, a row without one keeping its time where the others' are: the owner's word, 11-23,
+   swapped from the time first), and in its place one small round icon button (.small.round),
    at the row's end, under the pointer or while a key has focus in the row; so the button is in the
    row's Tab order and the pointer never the only way. Its tooltip what it does, where the act is
    not what its name would say (Mark read: the chapters stay unread). Both stand in one place, so
    nothing moves as they swap. */
 .hk-row-end-swap { display: grid; flex: none; width: 104px; align-items: center; justify-items: end; }
 .hk-row-end-swap > * { grid-area: 1 / 1; transition: opacity var(--motion-quick); }
-.hk-row-end-swap > .hk-row-end-words { display: flex; align-items: center; gap: 10px; }
-.hk-row-end-swap > .hk-row-end-words > :first-child { font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; }
-.hk-row-end-swap .hk-badge { min-width: 36px; }
-.hk-row-end-words:not(:has(> .hk-badge))::after { content: ''; flex: none; width: 36px; }
+.hk-row-end-swap > .hk-row-end-words { display: grid; grid-template-columns: auto minmax(48px, auto); align-items: center; column-gap: 10px; }
+.hk-row-end-swap > .hk-row-end-words > :not(.hk-badge) { grid-column: 2; text-align: right; font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; }
+.hk-row-end-swap .hk-badge { grid-column: 1; min-width: 36px; }
 .hk-row-end-swap > .hk-icon-button { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-row-end-words { opacity: 0; }
 :is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }
