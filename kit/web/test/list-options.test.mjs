@@ -809,8 +809,9 @@ const layerEmpty = JSON.parse(await p.js(`JSON.stringify((() => { ${inkOf} const
     return { rows: l.querySelectorAll('.hk-row').length, centred: S(t).textAlign, faint: S(t).color === inkOf('--text-faint'), count: l.querySelector('.hk-list-count').textContent,
         pad: [S(e).paddingTop, S(e).paddingRight, S(e).paddingBottom, S(e).paddingLeft].join(' ') }; })())`));
 ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint && layerEmpty.count === '0' && layerEmpty.pad === '22px 8px 26px 8px', `list in a layer: with nothing in it, one centred line in the faint grey, 22 above, 26 below, 8 at the sides (${JSON.stringify(layerEmpty)})`);
-// Its rows in their own scroll: 400 shown at most, then the kit's bar, 12 kept for it (rows 388 in
-// the layer's 400). A row's end giving way: at rest the time 12 px faint beside the badge, 10 apart,
+// Its rows in their own scroll: 396 shown at most, six rows of 66 whole, the last ending at the
+// scroll's foot (the owner's word, 11-23), then the kit's bar, 12 kept for it (rows 388 in the
+// layer's 400). A row's end giving way: at rest the time 12 px faint beside the badge, 10 apart,
 // on one line, the badge 8 from the row's end, 36 wide at least, so on every row the times' ends
 // and the badges' starts are level, a row with no badge keeping its room, so its time is level too
 // (the owner's word, 11-23); the end a column 104 wide on every row; Mark read unseen; under
@@ -819,7 +820,7 @@ ok(layerEmpty.rows === 0 && layerEmpty.centred === 'center' && layerEmpty.faint 
 await onStage('kind=layer&picture=cover&secondary=on&row-end=swap&scroll=on&opens=on', 900);
 const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), area = l.querySelector('.hk-scroll-area'), row = [...l.querySelectorAll('.hk-row')].find(r => r.querySelector('.hk-badge'));
     const words = row.querySelector('.hk-row-end-words'), [time, badge] = words.children, act = row.querySelector('.hk-row-end-swap > button');
-    return JSON.stringify({ area: Math.round(R(area).height), bar: !l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
+    return JSON.stringify({ area: Math.round(R(area).height), rowH: Math.round(R(row).height), bar:!l.querySelector('hk-scrollbar').hidden, rowW: Math.round(R(row).width),
         end: [S(time).fontSize, S(time).color === inkOf('--text-faint'), Math.round(R(badge).left - R(time).right), Math.abs((R(badge).top + R(badge).bottom) - (R(time).top + R(time).bottom)) < 2, Math.round(R(row).right - R(badge).right), R(badge).width >= 36].join(),
         level: (ws => [new Set(ws.map(w => Math.round(R(w.children[0]).right))).size, new Set(ws.map(w => Math.round(R(w.children[1]).left))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 2)),
         bare: (ws => [new Set([...l.querySelectorAll('.hk-row-end-words')].map(w => Math.round(R(w.children[0]).right))).size, ws.length].join())([...l.querySelectorAll('.hk-row-end-words')].filter(w => w.children.length === 1)),
@@ -829,8 +830,13 @@ const swapOf = `(() => { ${inkOf} const l = document.getElementById('list'), are
 await p.js(`[...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).scrollIntoView({ block: 'nearest' })`);
 await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
 const swapRest = JSON.parse(await p.js(swapOf));
-ok(swapRest.area === 400 && swapRest.bar && swapRest.rowW === 388,
-    `list in a layer, in their own scroll: 400 shown, then the kit's bar, 12 kept for it (${JSON.stringify(swapRest)})`);
+ok(swapRest.area === 390 && swapRest.rowH === 78 && swapRest.bar && swapRest.rowW === 388,
+    `list in a layer, in their own scroll: rows with two grey lines 390 shown, five of 78 whole, then the kit's bar, 12 kept for it (${JSON.stringify(swapRest)})`);
+// The same rows with one grey line: 66 high, six of them whole, 396; the second lines put back after.
+const oneLine = JSON.parse(await p.js(`(() => { const kept = [...document.querySelectorAll('#list .hk-row-text > :nth-child(3)')].map(e => [e, e.parentNode, e.nextSibling]);
+    kept.forEach(([e]) => e.remove()); const r = ${swapOf}; kept.forEach(([e, parent, next]) => parent.insertBefore(e, next)); return r; })()`));
+ok(oneLine.area === 396 && oneLine.rowH === 66 && oneLine.bar,
+    `list in a layer, in their own scroll: rows with one grey line 396 shown, six of 66 whole (${JSON.stringify(oneLine)})`);
 ok(swapRest.end === '12px,true,10,true,8,true' && /^1,1,([2-9]|\d\d)$/.test(swapRest.level) && /^1,([2-9]|\d\d)$/.test(swapRest.bare) && /^104@\d+$/.test(swapRest.column) && swapRest.words === '1' && swapRest.act.startsWith('0,32,32,'),
     `list in a layer, its end giving way: at rest the time 12 px faint beside the badge, 10 apart on one line, the badge 8 from the end, 36 at least; the times' ends and the badges' starts level on every row, a row with no badge keeping its room; the end a column 104 wide; Mark read unseen (${JSON.stringify(swapRest)})`);
 const swapAt = JSON.parse(await p.js(`JSON.stringify((r => ({ x: r.left + 100, y: r.top + r.height / 2 }))([...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).getBoundingClientRect()))`));

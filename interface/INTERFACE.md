@@ -366,7 +366,9 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   button small (32) and round in its place, on the raised ground, its tooltip what it does where
   its name would not say (*Mark read: the chapters stay unread*). With the keys it is in its
   row's Tab order and shows while focus is in the row, so the pointer is never the only way. Its
-  rows may scroll on their own, 400 at most, the kit's bar beside them, the heading line and the
+  rows may scroll on their own, in whole rows, 396 at most (six of 66; five of 78, 390, where
+  its rows have two grey lines; reason: the kit's bar says there are more, and a sliver of the
+  next row reads as a stray line, the owner's word, 11-23), the kit's bar beside them, the heading line and the
   foot staying in sight. Its rows may be chosen from a field that keeps focus (the global search):
   the chosen one shaded as under the pointer, with ↵ at its end as a key sign, its room kept on
   every row so nothing moves as the choice does. Over its rows its heading line as a page list's
@@ -762,7 +764,7 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   (*Ctrl K*, small, 20 high) at its end — opens a dialog at the top over the dimmed screen, 560
   wide (the wide dialog's; Manhwara's 576 gives way) and 12 % of the window's height from its
   top, the large field (48) its head 8 in, taking focus, and under it a list in a layer (*A list
-  of things*), 6 in by the list's own inset, its rows in their own scroll (400 at most: the rows filling the window's
+  of things*), 6 in by the list's own inset, its rows in their own scroll (whole rows, 396 at most: the rows filling the window's
   height give way). Ctrl K, or / where nothing takes
   the keys, opens it from any screen with the shell, the reader none; it closes as every dialog
   (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top

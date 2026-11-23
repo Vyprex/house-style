@@ -1465,7 +1465,8 @@ hk-sort-direction { display: inline-flex; flex: none; }
    12 in at a row's start, 8 at its end. What stands at a row's end in a .hk-row-end, 8 apart (a
    status in a column 132 wide, starting at one line on every row), or a .hk-row-end-swap (below,
    a column 104 wide). Rows that scroll (a .hk-scroll around them) show
-   400 at most, then the kit's bar, 12 kept for it while it is there; a short window shortens them
+   whole rows, the bar saying there are more: 396 at most (six of 66), 390 where its rows have two
+   grey lines (five of 78; the owner's word, 11-23), then the kit's bar, 12 kept for it while it is there; a short window shortens them
    further where the layer is a column. Over the rows its heading line as a page list's top: the
    heading 18 px 600, its count after it at the same size, muted, figures of one width; 12 in. Its
    groups 12 apart, their heading lines 44 high, the heading 14 px 600 in full ink, one action at
@@ -1502,7 +1503,8 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-in-layer .hk-row > .hk-row-main { flex: 1; padding-block: 7px; color: inherit; text-decoration: none; }
 .hk-in-layer .hk-row-text > :not(:first-child) { font-size: var(--type-small); color: var(--text-muted); }
 .hk-in-layer .hk-row-end:has(> hk-status) { width: 132px; }
-.hk-in-layer > .hk-scroll { flex: 0 1 auto; max-height: 400px; }
+.hk-in-layer > .hk-scroll { flex: 0 1 auto; max-height: 396px; }
+.hk-in-layer > .hk-scroll:has(.hk-row > .hk-row-main > .hk-row-text > :nth-child(3)) { max-height: 390px; }
 .hk-in-layer > .hk-scroll:has(> hk-scrollbar:not([hidden])) > .hk-scroll-area { padding-right: var(--space-3); }
 .hk-row-end { display: flex; flex: none; align-items: center; gap: var(--space-2); }
 .hk-list-foot { display: flex; flex-direction: column; margin: 6px calc(-1 * var(--hk-layer-inset)) calc(-1 * var(--hk-layer-inset)); border-top: 1px solid var(--hairline); }

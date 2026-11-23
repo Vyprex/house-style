@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Row's Peek</title>
+<!-- A review page for the owner's walk-through, item 7's question (STATUS.md § Now): how tall a list
+     in a layer stands before its rows scroll. Open it from the disk. The kit's own CSS
+     (kit/web/kit.css, Midnight Blue) draws every list; the three panes differ only by the rule under
+     "The caps" below, the one line that would change in kit.css (.hk-in-layer > .hk-scroll). The owner picked whole rows
+     (11-23), "it has a scrollbar anyways": the kit's bar (hk-scrollbar), left out of these panes,
+     stands beside the rows whenever they overflow, so 396 is in kit.css since. -->
+
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 32px 16px 64px; box-sizing: border-box; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 90ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section.case { margin-bottom: 44px; }
+section.case > h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 90ch; }
+.panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (width < 1500px) { .panes { grid-template-columns: repeat(auto-fill, minmax(470px, 1fr)); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane > h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane > .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; min-height: 3em; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); } .c4 { background: linear-gradient(160deg, #8a6a3a, #2e2414); }
+.c5 { background: linear-gradient(160deg, #5a4f8a, #201c33); } .c6 { background: linear-gradient(160deg, #3a7a80, #142c2e); }
+
+/* The scene: a slice of the app's screen behind the layer, as layer-list.html's. */
+.scene { position: relative; height: 640px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--bg); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--hairline); }
+.bar .name { font-weight: 700; font-size: 16px; }
+.bar .fake-search { display: flex; align-items: center; gap: 8px; flex: 0 1 190px; height: 36px; margin: 0 auto; padding: 0 12px;
+    border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--text-faint); font-size: 13px; }
+.bar .fake-search .hk-icon { width: 15px; height: 15px; }
+.bar .end { display: flex; gap: 2px; }
+.ib { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--text-muted); }
+.ib .hk-icon { width: 20px; height: 20px; }
+.ib.lit { background: var(--hover); color: var(--text); }
+.ib .hk-badge.hk-on-icon { top: 0; right: -2px; }
+.page { padding: 18px 16px; }
+.page h4 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+.covers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
+.covers > span { aspect-ratio: 5 / 7; border-radius: 10px; }
+.layer-place { position: absolute; top: 60px; right: 8px; }
+.dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
+.dialog-place { position: absolute; top: 24px; left: 12px; right: 12px; display: flex; justify-content: center; }
+.pop { width: 414px; box-sizing: border-box; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+    background: var(--surface); color: var(--text); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.pop > .hk-in-layer { min-height: 0; }
+.dlg { display: flex; flex-direction: column; width: 100%; max-width: 560px; overflow: hidden; border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-large); background: var(--surface); box-shadow: var(--shadow); }
+.dlg > * { min-height: 0; }
+.hk-in-layer .hk-scroll-area { overscroll-behavior: contain; }
+
+/* ===== The caps ============================================================================= */
+.cap-400 .hk-in-layer > .hk-scroll { max-height: 400px; }   /* the kit now */
+.cap-363 .hk-in-layer > .hk-scroll { max-height: 363px; }   /* 5½ rows of 66 */
+.cap-396 .hk-in-layer > .hk-scroll { max-height: 396px; }   /* 6 whole rows of 66 */
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1>How much of the next row shows</h1>
+  <p class="lede">The walk-through's item 7, its question. A list in a layer stands at most 400 high before its rows scroll; its rows are
+    66, so at 400 six rows show and <b>4 px of the seventh</b>: its hairline and a sliver, which can read as a stray line rather than
+    as more below. <b>5½ rows (363)</b> shows five rows and half the sixth, plainly cut, so the list reads as one that scrolls. <b>Whole rows (396)</b>
+    ends on the sixth row's foot, nothing of the seventh, so the list looks finished until it is scrolled. Each pane is the kit as built;
+    only that one height differs. <b>Scroll the lists</b> and look at each one's bottom edge.</p>
+
+  <section class="case">
+    <h2>The global search, something typed</h2>
+    <p class="how">Ctrl K, then a word: what it finds, 12 series, each row 66 high (a title and one grey line).</p>
+    <div class="panes" data-case="search"></div>
+  </section>
+
+  <section class="case">
+    <h2>The bell's list</h2>
+    <p class="how">14 series with new chapters, each row 66; the foot's See all under the rows.</p>
+    <div class="panes" data-case="bell"></div>
+  </section>
+</div>
+
+<template id="t-search">
+  <div class="bar"><span class="name">Manhwara</span><span class="fake-search"><svg class="hk-icon"><use href="#search"/></svg>Search Asura</span>
+    <span class="end"><span class="ib"><svg class="hk-icon"><use href="#bell"/></svg><span class="hk-badge hk-on-icon">14</span></span><span class="ib"><svg class="hk-icon"><use href="#settings"/></svg></span></span></div>
+  <div class="page"><h4>Continue reading</h4><div class="covers"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div></div>
+  <div class="dim"></div>
+  <div class="dialog-place">
+    <div class="dlg hk-search-popup" role="dialog" aria-label="Search">
+      <div class="hk-search hk-pill hk-large"><svg class="hk-icon"><use href="#search"/></svg><input type="search" value="s" aria-label="Search Asura"></div>
+      <div class="hk-list hk-in-layer"><div class="hk-scroll"><div class="hk-scroll-area" role="listbox" aria-label="Found" data-rows="found"></div></div></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-bell">
+  <div class="bar"><span class="name">Manhwara</span><span class="fake-search"><svg class="hk-icon"><use href="#search"/></svg>Search Asura</span>
+    <span class="end"><span class="ib lit"><svg class="hk-icon"><use href="#bell"/></svg><span class="hk-badge hk-on-icon">14</span></span><span class="ib"><svg class="hk-icon"><use href="#settings"/></svg></span></span></div>
+  <div class="page"><h4>Continue reading</h4><div class="covers"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div></div>
+  <div class="layer-place">
+    <div class="pop" role="dialog" aria-label="New chapters"><div class="hk-list hk-in-layer">
+      <div class="hk-list-title"><h2>New chapters</h2><span class="hk-list-count">14</span></div>
+      <div class="hk-scroll"><div class="hk-scroll-area" role="list" aria-label="New chapters" data-rows="bell"></div></div>
+      <div class="hk-list-foot"><a class="hk-see-all hk-in-foot" href="#">See all<svg class="hk-icon"><use href="#next"/></svg></a></div>
+    </div></div>
+  </div>
+</template>
+
+<script>
+const versions = [
+    ['Now · 400', 'cap-400', 'Six rows and 4 px of the seventh: its hairline and a sliver.'],
+    ['5½ rows · 363', 'cap-363', 'Five rows and half of the sixth, plainly cut.', true],
+    ['Whole rows · 396', 'cap-396', 'Six whole rows, nothing of the seventh.'],
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const icon = id => `<svg class="hk-icon"><use href="#${id}"/></svg>`;
+const names = ['Ashen Crown', 'Night Ledger', 'Quiet Swords', 'Harbour of Glass', 'The Second Life', 'Iron Hymn', 'Low Tide',
+    'Salt and Silver', 'Second Sun', 'Stone Garden', 'Shallow Sea', 'Swift Rain', 'Silent Bell', 'Spire of Dusk'];
+const cover = i => `c${i % 6 + 1}`;
+const swatch = { Reading: '#5b9be6', 'Plan to read': '#9a8cf0', Completed: '#5bb585' };
+const status = s => `<hk-status><button class="hk-status-pill" style="--hk-swatch: ${swatch[s]}"><span class="hk-swatch"></span><span class="hk-status-name">${s}</span>${icon('down')}</button></hk-status>`;
+const ends = ['Bookmark', 'Reading', 'Bookmark', 'Completed', 'Plan to read', 'Bookmark'];
+const found = (t, i) => `<div class="hk-row" role="option" aria-selected="false"><a class="hk-row-main" href="#"><span class="hk-picture ${cover(i)}"></span><span class="hk-row-text"><span>${esc(t)}</span><span class="hk-note hk-faint">★ ${(9.4 - i * 0.1).toFixed(1)} · ${210 - i * 11} chapters</span></span></a>`
+    + `<div class="hk-row-end">${ends[i % 6] === 'Bookmark' ? '<button class="hk-button small">Bookmark</button>' : status(ends[i % 6])}</div></div>`;
+const bellRow = (t, i) => `<div class="hk-row" role="listitem"><a class="hk-row-main" href="#"><span class="hk-picture ${cover(i)}"></span><span class="hk-row-text"><span>${esc(t)}</span><span>Chapter ${200 - i * 9}</span></span></a>`
+    + `<div class="hk-row-end-swap"><span class="hk-row-end-words"><span>${i + 2} h ago</span><span class="hk-badge">+${i % 3 + 1}</span></span><button class="hk-icon-button small round" aria-label="Mark read">${icon('done')}</button></div></div>`;
+const rows = { found: names.slice(0, 12).map(found), bell: names.map(bellRow) };
+
+for (const panes of document.querySelectorAll('.panes[data-case]')) {
+    for (const [name, cls, figs, rec] of versions) {
+        const pane = document.createElement('div');
+        pane.className = 'pane';
+        pane.innerHTML = `<h3>${name}${rec ? ' <span class="rec">Recommended</span>' : ''}</h3><p class="figs">${figs}</p><div class="scene ${cls}"></div>`;
+        pane.querySelector('.scene').append(document.getElementById(`t-${panes.dataset.case}`).content.cloneNode(true));
+        for (const el of pane.querySelectorAll('[data-rows]')) el.innerHTML = rows[el.dataset.rows].join('');
+        panes.append(pane);
+    }
+}
+document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+</script>
