@@ -17,8 +17,8 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. (4) *Rows in a layer* as `layer-list.html`'s (a), *"go with
-a"*: **built in the working tree, not committed** (11 files; suites passed; 1104 planted; the
-gate detached, 44 faults 1 at once, into `faults-run.txt`). Departures to tell: rows 7 above and
+a"*: **committed** (2fb8f8e; gate 44 ran, 43 caught, 1 missed, its check mended by the
+heading's words, then 2 ran, 2 caught, 0 missed; 1104 planted). Departures to tell: rows 7 above and
 below, not 8 (8 made 67); the 132 column for a status alone. **To ask:** a hovered layer row's
 `--surface-high` hides a letter's circle and a button (`picture=letter&row-end=action`; the
 drawing's Bookmark too), recommended: those go to `--surface-variant` there; a row with no badge
@@ -37,9 +37,9 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1104 faults), the tag, the carry. **Next, exact:** the gate:
-44 ran, 43 caught, 1 missed (*layer count at the end*): its check (`count:`) by the h2's words (a
-Range), not its box; see it caught; commit 4a with the numbers (11 files), push. Then the owner: 4a on `kit.html#list?kind=layer`, 2 questions, item 5.
+H5's paragraph, the tag's whole run (1104 faults), the tag, the carry. **Next, exact:** the owner:
+4a on `kit.html#list?kind=layer` (its link opened, what to click), its two departures, the 2
+questions under *To ask*, then item 5.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
