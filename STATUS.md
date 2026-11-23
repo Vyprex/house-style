@@ -31,13 +31,13 @@ faults** (11-23; 13c built and seen, 7f836f9). **(13a)** Enter in a search, none
 and you are redirected to the actual searchpage with your search. If there is nothing to be
 redirected to it should just somehow exit the searchfield so you cannot type into it anymore, but
 arrow keys should still do the same"*. Turned down: a plain blur; picking the only row left.
-**Built, uncommitted** (`git status`; `choosing.js`'s `confirm`, `leaveTo`), suites pass, all 1127
-plant, seen by `node reviews/h5-2026-11-18/look-13a.mjs`; the gate (`node tools/faults-detached.mjs
---changed`, 39 faults, about 40 minutes) runs detached into `faults-run.txt`. **(13b)** *"When a
+Committed (39998c4). **(13d)** the owner's: the stepper's search kept the list's scroll (at 50,
+*1* showed 133 first). Built, uncommitted: words typed, the list to its top; emptied, the current
+centred (mine, put to the owner); controls passes. **(13b)** *"When a
 menu [...] is open and you click on something clickable [...] the click should also go through
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
-**Next, exact:** read `faults-run.txt`, delete it; all caught, commit 13a with its numbers, push
-(one not caught: mend, suites, gate), give the owner `http://localhost:5394/kit.html#shell`,
+**Next, exact:** 13a's `faults-run.txt` (read) deleted by the owner (the session's was refused),
+13d's gate (`faults-detached.mjs --changed`, 9 faults), commit 13d with its numbers, push; give the owner `http://localhost:5394/kit.html#shell`,
 `#menu` (Creator), `#stepper`; then 13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
