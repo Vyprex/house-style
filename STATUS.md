@@ -30,14 +30,14 @@ not a column of values). (19b) one way into the library: the status picker where
 shows, never a *Bookmark* button; with no status its empty state, *+ Bookmark*, the menu headed
 *Bookmark as*, picking a status adding it; the + (now drawn on a cover only) everywhere it is
 empty, never a grey dot (seen with `value=""`, `placeholder`, `heading` on the stage's
-`hk-status.hk-fill`, `#button?fill=on&cover=on&library=on&w=320`). **19a committed** (11-23;
-the opener rule's `:last-child` already takes a ⌄ first, LESSONS *Open*). **Next, exact:** build
-19b, its suites, its gate, its INTERFACE.md rule in its commit; then show 19a and 19b on
-`kit.html` (`#facts`, `#button`). 19b: INTERFACE.md 166–178; `kit/web/layers.js` 713–745 and
-`kit.css` (the + on a cover only); `options.js` 210 (*In the library*: off the empty picker, on a
-status) and 451; `kit/configurator/recipes/button.js` 34. Manhwara's series page (`SeriesPage.tsx`
-129–131) and search row end (`reviews/h5-2026-11-18/manhwara/`) take it with H5's carry: note it
-there, with 19a's ⌄ first in its facts (`recipes/detail.js` 29). LESSONS *Open* 11-23: a hook proposed.
+`hk-status.hk-fill`, `#button?fill=on&cover=on&library=on&w=320`). **19a and 19b committed**
+(11-23; 19b's gate 22 ran, 22 caught, 0 missed; the + now drawn on every empty picker, *Pick a
+status* too; Manhwara's carry noted in `reviews/h5-2026-11-18/manhwara/README.md`, *At the carry*
+5). **Next, exact:** show both to the owner, one a message, each link opened first and set to the
+case: 19a `kit.html#facts` (the *AniList* opener, ⌄ then its words); 19b
+`kit.html#button?fill=on&cover=on&w=320` (+ Bookmark under the main action, *Bookmark as* on
+opening it, a status picked, *Remove from library* bringing + Bookmark back), then `library=on`.
+Then 20. LESSONS *Open* 11-23: two hooks proposed, and a watcher left holding the gate's log.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

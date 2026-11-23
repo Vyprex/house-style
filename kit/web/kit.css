@@ -815,8 +815,10 @@ hk-status.hk-fill { display: flex; width: 100%; }
 .hk-status-pill > .hk-swatch { flex: none; margin: 0; background: currentColor; }
 .hk-status-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
 .hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; opacity: 0.7; }
-/* Its + icon, there while there is no status (layers.js, which alone decides it), drawn on a cover only (below). */
-.hk-status-pill > .hk-status-add { display: none; }
+/* Its + icon, there while there is no status (layers.js, which alone decides it), in the dot's place
+   and as strong as the words: an empty picker adds, it shows no grey status (19b, the owner, 2026-11-23). */
+.hk-status-pill > .hk-status-add { opacity: 1; }
+.hk-status-pill:has(> .hk-status-add) > .hk-swatch { display: none; }
 /* At a button's size (.hk-large, H5 item 12; Manhwara's on its series page): 40 high, 12 corners,
    14 px, its ends 16 and 14, so it stands in Bookmark's place and nothing under it moves. */
 hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0 14px 0 var(--space-4); border-radius: var(--radius); font-size: var(--type-body); }
@@ -1357,9 +1359,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) { opacity: 0; transition: opacity var(--motion); }
 .hk-cover-card:is(:hover, :has(:focus-visible)) hk-status.hk-corner, .hk-cover > hk-status.hk-corner:has(> [aria-expanded="true"]) { opacity: 1; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill { background: rgb(0 0 0 / 0.6); color: #fff; }
-.hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: rgb(0 0 0 / 0.72); }
-.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-status-add { display: block; opacity: 1; }
-/* A sign on a picture (Manhwara's sync mark, a change waiting to sync; H3): 26 round, black at 60 %,
+.hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: rgb(0 0 0 / 0.72); }/* A sign on a picture (Manhwara's sync mark, a change waiting to sync; H3): 26 round, black at 60 %,
    a white icon 15, the same on every theme as the picture under it is; its words its aria-label,
    shown as a tooltip, as an icon button's. On a cover in .hk-corner.hk-bottom. */
 .hk-sign { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6); color: #fff; }

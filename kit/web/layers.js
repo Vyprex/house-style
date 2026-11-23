@@ -713,8 +713,9 @@ define('hk-menu', HkMenu);
  * With no status yet (value="", as one's own answer has it, H4) it says its `placeholder` in grey
  * (*Pick a status*), its label the placeholder alone. Opened so, the menu shows the picker's
  * `heading` over the statuses (*Bookmark as*, the app's words) and none of the actions under them:
- * there is nothing to act on yet (H5, item 10). On a cover (.hk-corner.hk-start) it is a chip,
- * its + icon before the placeholder (kit.css).
+ * there is nothing to act on yet (H5, item 10). A + icon stands before the placeholder in the dot's
+ * place, wherever the picker is (19b): an empty picker is the way to add, never a grey status. On a
+ * cover (.hk-corner.hk-start) it is a chip (kit.css).
  */
 /** Each status menu's picker it was last opened from. */
 const pickerOf = new WeakMap();
@@ -742,7 +743,7 @@ class HkStatus extends HTMLElement {
         const name = item ? wordsOf(item) : unset ? this.getAttribute('placeholder') : this.value;
         const words = this.button.querySelector('.hk-status-name');
         if (words.textContent !== name) words.textContent = name;
-        // A + before the placeholder while there is no status, drawn on a cover only (kit.css).
+        // A + before the placeholder while there is no status, the dot hidden by it (kit.css).
         const add = this.button.querySelector('.hk-status-add');
         if (unset && !add) words.insertAdjacentHTML('beforebegin', iconSvg('add').replace('class="hk-icon"', 'class="hk-icon hk-status-add"'));
         else if (!unset && add) add.remove();

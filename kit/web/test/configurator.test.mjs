@@ -1039,10 +1039,16 @@ const columnOf = `JSON.stringify((() => { const k = document.querySelector('.app
         return { w: Math.round(r.width), column: Math.round(R(k).width), centred: Math.abs((w.left + w.right) / 2 - (r.left + r.right) / 2) < 1 }; });
     const cover = k.querySelector('.hk-cover-picture'), last = k.lastElementChild;
     return { buttons, bottom: Math.round(R(last).bottom - R(k).top), cover: cover && { w: Math.round(R(cover).width), radius: S(cover).borderTopLeftRadius },
-        pill: pill && { w: Math.round(R(pill).width), h: Math.round(R(pill).height), radius: S(pill).borderTopLeftRadius, size: S(pill).fontSize } }; })())`;
+        pill: pill && { w: Math.round(R(pill).width), h: Math.round(R(pill).height), radius: S(pill).borderTopLeftRadius, size: S(pill).fontSize,
+            name: pill.querySelector('.hk-status-name').textContent, dot: S(pill.querySelector('.hk-swatch')).display !== 'none',
+            add: (a => a && S(a).display !== 'none' && R(a).width > 0 ? Number(S(a).opacity) : 0)(pill.querySelector('.hk-status-add')) } }; })())`;
 const filled = JSON.parse(await p.js(columnOf));
-ok(filled.buttons.length === 2 && filled.buttons.every(b => b.w === b.column && b.column === 260 && b.centred),
-    `button stage: fill=on, each button as wide as its column of 260, its words centred (${JSON.stringify(filled.buttons)})`);
+ok(filled.buttons.length === 1 && filled.buttons.every(b => b.w === b.column && b.column === 260 && b.centred),
+    `button stage: fill=on, the main action as wide as its column of 260, its words centred, no Bookmark button (${JSON.stringify(filled.buttons)})`);
+// Not yet in the library (19b, the owner, 2026-11-23): the status picker empty under it, the one way
+// in, a button's 260 × 40 at 12 corners: + Bookmark, the + as strong as the words, no grey dot.
+ok(filled.pill?.w === 260 && filled.pill.h === 40 && filled.pill.radius === '12px' && filled.pill.name === 'Bookmark' && filled.pill.add === 1 && !filled.pill.dot,
+    `button stage: fill=on, not in the library, the status picker empty, + Bookmark, 260 × 40 at 12 corners, no dot (${JSON.stringify(filled.pill)})`);
 // Cover above (H5, item 12; the owner, 2026-11-21): the cover large, the column's width at 18
 // corners; opening nothing, it does not grow under the pointer.
 await onStage('fill=on&cover=on', 1400, 'button'); await p.drawn();
@@ -1056,12 +1062,12 @@ ok(covered.cover?.w === 260 && covered.cover.radius === '18px',
     await p.mouse('mouseMoved', 1, 1, 'none');
     ok(Number(scale) === 1, `button stage: cover=on, the large cover, opening nothing, keeps its size under the pointer (scale ${scale})`);
 }
-// In the library: the status picker large in Bookmark's place, a button's 260 × 40 at 12 corners,
-// 14 px, so the column ends where it did.
+// In the library: the same picker with its status, a button's 260 × 40 at 12 corners, 14 px, its
+// dot and no +, so the column ends where it did.
 await onStage('fill=on&library=on', 1400, 'button'); await p.drawn();
 const kept = JSON.parse(await p.js(columnOf));
-ok(kept.pill?.w === 260 && kept.pill.h === 40 && kept.pill.radius === '12px' && kept.pill.size === '14px' && kept.bottom === filled.bottom,
-    `button stage: library=on, the status picker in Bookmark's place, 260 × 40 at 12 corners, 14 px, the column ending where it did (${JSON.stringify({ pill: kept.pill, bottom: [kept.bottom, filled.bottom] })})`);
+ok(kept.pill?.w === 260 && kept.pill.h === 40 && kept.pill.radius === '12px' && kept.pill.size === '14px' && kept.pill.dot && !kept.pill.add && kept.pill.name !== 'Bookmark' && kept.bottom === filled.bottom,
+    `button stage: library=on, the status picker with its status, 260 × 40 at 12 corners, 14 px, its dot, the column ending where it did (${JSON.stringify({ pill: kept.pill, bottom: [kept.bottom, filled.bottom] })})`);
 
 // 13. kit.html itself aligned (the stages are checked in 1): every part's page, its navigation, side
 // and markup. The Turned off line is not: its words take two lines, and the check judges one-line things.

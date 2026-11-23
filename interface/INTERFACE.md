@@ -165,17 +165,23 @@ pills there — and every one of them is rebuilt once the owner sees it.
    the order's arrow, the sort's name, ⌄ (the owner's pick, 2026-11-08). A thing's status (a
    series' reading status) is a status picker: a pill 32 high in the status's own colour on a
    tint of it, a dot, the name and ⌄, opening the statuses, each with its dot; under a hairline
-   the action that takes the thing away, in red (Manhwara's, H3). With no status yet, the menu it
+   the action that takes the thing away, in red (Manhwara's, H3). With no status yet it says the
+   app's words for adding (*+ Bookmark*), a + in the dot's place, never a grey dot, and the menu it
    opens is headed by the app's words (*Bookmark as*) and holds no action under the statuses:
-   there is nothing to act on, and an action greyed there would never apply. On a cover it is a
-   chip at the top left, drawn as a badge on a cover is (22 high, 12 px 700, the badge's shadow,
-   its middle the badge's): solid in the status's colour, the dark words on a colour, no dot; with
-   no status, *+ Bookmark* on the sign's black at 60 %, seen only under the pointer, on the card's
+   there is nothing to act on, and an action greyed there would never apply. The picker is the one
+   way to put a thing in the library: it stands wherever the thing's status would show, empty
+   until the thing is in, and no *Bookmark* button stands beside or for it; picking a status adds
+   the thing (H5, item 19b; the owner, 2026-11-23). Reason: two ways in, a button in one place and
+   a picker in another, ask the owner to learn both for one act. On a cover it is a chip at the
+   top left, drawn as a badge on a cover is (22 high, 12 px 700, the badge's shadow, its middle
+   the badge's): solid in the status's colour, the dark words on a colour, no dot; with no
+   status, *+ Bookmark* on the sign's black at 60 %, seen only under the pointer, on the card's
    focus or while its menu is open, so covers not in the library stay bare (H5, item 10;
    Manhwara's Home). Reason: a cover has no row to stand in, and its status read at a glance is
    what tells the library's covers from the rest on a shelf. In a detail screen's first column
-   it stands at a button's size, 40 high with 12 corners and 14 px, in *Bookmark*'s place once
-   the thing is in the library, so nothing under it moves (H5, item 12; Manhwara's).
+   it stands at a button's size, 40 high with 12 corners and 14 px, under the main action, the
+   same before and after the thing joins the library, so nothing under it moves (H5, items 12
+   and 19b).
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so

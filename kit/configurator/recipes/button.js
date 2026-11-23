@@ -2,9 +2,10 @@
 // plain one, a quiet one, one that destroys and a greyed one saying why, at the kit's size or its one
 // small size, 32 high, beside a small icon button as they stand in a row; an action in a grey
 // sentence under them; with the option, buttons that also say how far, each as wide as a row's
-// cell; with the option, two as wide as a detail screen's first column, the cover large over them
-// and, once in the library, the status picker at a button's size in Bookmark's place (H5, item 12;
-// the owner, 2026-11-21). What was pressed or chosen is said under them. The flat buttons of the
+// cell; with the option, the main action and the status picker at a button's size as wide as a
+// detail screen's first column, the cover large over them (H5, item 12; the owner, 2026-11-21): + Bookmark
+// until the thing is in the library, then its status, the one way in (19b, the owner, 2026-11-23).
+// What was pressed or chosen is said under them. The flat buttons of the
 // selection bar and the tinted ones of a notice bar show on the list's and the notice's stages.
 
 import { library, coverOf, statuses, statusNames, swatches } from '../common.js';
@@ -25,15 +26,16 @@ function markup(o, { print = false } = {}) {
 
 /**
  * Buttons as wide as their column, a detail screen's first: the cover large over them where picked,
- * the main action, then Bookmark, or once in the library the status picker in its place.
+ * the main action, then the status picker: + Bookmark (its menu headed Bookmark as) until the thing
+ * is in the library, its status once it is.
  */
 function fill(o, c, print) {
     const s = library()[4], src = print ? `covers/${s.id}.jpg` : coverOf(s.title);
     const cover = o.cover === 'on' ? `
     <div class="hk-cover"><div class="hk-cover-picture hk-large"><img src="${src}" alt=""></div></div>` : '';
-    const keep = o.library === 'on' ? `<hk-status class="hk-fill hk-large" menu="button-status" value="${s.status}"></hk-status>` : `<button class="hk-button hk-fill${c}">Bookmark</button>`;
-    const menu = o.library === 'on' ? `
-<hk-menu id="button-status" label="Status" value="">${statuses.map(v => `<button data-value="${v}" style="--hk-swatch: ${swatches[v]}"><span class="hk-swatch"></span>${statusNames[v]}</button>`).join('')}<hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>` : '';
+    const keep = `<hk-status class="hk-fill hk-large" menu="button-status" value="${o.library === 'on' ? s.status : ''}" placeholder="Bookmark" heading="Bookmark as"></hk-status>`;
+    const menu = `
+<hk-menu id="button-status" label="Status" value="">${statuses.map(v => `<button data-value="${v}" style="--hk-swatch: ${swatches[v]}"><span class="hk-swatch"></span>${statusNames[v]}</button>`).join('')}<hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>`;
     return `
 <div class="app-column">${cover}
     <button class="hk-button primary hk-fill${c}"><svg class="hk-icon" data-icon="resume"></svg>Continue · Ch. ${s.read + 1}</button>
@@ -55,7 +57,8 @@ function setup(root, o, { said }) {
         if (b && !b.closest('hk-status, hk-menu') && b.getAttribute('aria-disabled') !== 'true') said.textContent = `Pressed: ${b.textContent.trim() || b.getAttribute('aria-label')}`;
     });
     root.addEventListener('change', e => { if (e.target.localName === 'hk-status') said.textContent = `Status: ${statusNames[e.detail.value]}`; });
-    root.addEventListener('confirm', e => { if (e.target.localName === 'hk-status') said.textContent = 'Removed from the library'; });
+    // Removed, as the app would: no status again, + Bookmark back in its place.
+    root.addEventListener('confirm', e => { if (e.target.localName === 'hk-status') { e.target.value = ''; said.textContent = 'Removed from the library'; } });
 }
 
 export default { markup, setup };

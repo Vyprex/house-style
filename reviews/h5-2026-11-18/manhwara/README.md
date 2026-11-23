@@ -45,10 +45,12 @@ place, the search popup and the key model over its rows on the shell's.
 - the art across its top (`.hk-backdrop`);
 - the button's *Cover above* (the cover large, a sign at its corner);
 - the main action, `.hk-button.primary` *As wide as its column*, the resume icon before its words;
-- under it *Bookmark*, a button *As wide as its column*, or the button's *In the library*: the
-  status picker at a button's size in its place (`hk-status.hk-fill.hk-large`);
-- the facts (`dl.hk-facts`): a small number field (*Your rating*), a menu's opener (*AniList*),
-  words.
+- under it the status picker at a button's size (`hk-status.hk-fill.hk-large`), *+ Bookmark*
+  (`value=""`, `placeholder="Bookmark"`, `heading="Bookmark as"`) until the series is in the
+  library, its status once it is: never a *Bookmark* button (H5, item 19b; the owner,
+  2026-11-23). `SeriesPage.tsx` 129–131 draws a Bookmark button today and changes at the carry;
+- the facts (`dl.hk-facts`): a small number field (*Your rating*), a menu's opener (*AniList*,
+  ⌄ then its words, so every value keeps the box's end edge: item 19a), words.
 
 Its second column is the app's; since H5 item 13 (2026-11-22) it places the kit's parts, 70
 down, as `patterns.css` lays them out:
@@ -82,8 +84,9 @@ heading line, and puts focus on the next row, or on the list once none is left.
   Recent first;
 - typed, the results (`role="option"` rows, the typed words in `mark`), the `.hk-list-foot`
   with how many and *Open with filter*; too short or nothing found, the `.hk-empty` line;
-- at a row's end the list's *At a row's end*: the status pill or *Bookmark*, nothing, or as a
-  picker one action marked `data-hk-act`.
+- at a row's end the list's *At a row's end*: the status picker (*+ Bookmark* where the series
+  is not in the library, item 19b; never a *Bookmark* button), nothing, or as a picker one
+  action marked `data-hk-act`.
 
 ## As `INTERFACE.md` said them
 
@@ -100,8 +103,8 @@ Taken out of its list of parts and patterns with this move:
   top; two columns, 260 and the rest, 36 apart, 120 from the shell's top. The first stays in
   place as the page scrolls, 24 under the bar that stays at the window's top, 10 between its
   parts: the cover large (the column's width, 18 corners, the kit's deep shadow; a grid's 12 stay
-  the grid's), 18 after it the main action as wide as the column, the next under it (*Bookmark*,
-  then the status picker in its place), and 20 down the facts. Reason: what one does with the
+  the grid's), 18 after it the main action as wide as the column, the status picker under it
+  (*+ Bookmark* until the thing is in the library; item 19b), and 20 down the facts. Reason: what one does with the
   thing stays in reach however far its chapters scroll. The second column is the app's.
 
 Taken out with step 2b, the kit keeping the first half of the global search's paragraph (the
@@ -112,7 +115,8 @@ button, the dialog, its field and keys) and the bell's panel's place:
   all*, the one action of each heading line), each whole or, the app's choice, so many rows in
   all, Recent first: Recent up to that number (Manhwara's 5), Trending the rest, a group with
   none left out with its heading. The typed words in the accent; at a row's end the app's choice:
-  the status pill or *Bookmark*, nothing, or as a picker one action (below). Its field is a
+  the status picker (*+ Bookmark* until in the library, item 19b), nothing, or as a picker one
+  action (below). Its field is a
   field over a list (*Keyboard*, below), the chosen row shaded with ↵ at its end as the list's
   chosen rows are; Enter opens it. Typed: at the list's foot how many and a
   link to them all (*199 results · Open with filter*); too short or nothing found, the list's
@@ -143,3 +147,7 @@ the project's own, saved in the project):
    Its bell's list fills the panel the kit's shell places, and what its search finds the kit's
    search popup's list.
 4. Manhwara's own record names what it took from here.
+5. Its Bookmark buttons give way to the empty status picker (item 19b): the series page's
+   (`SeriesPage.tsx` 129–131) and the search row's end, whose pill 128 wide
+   `kit/measure/manhwara-search-page.mjs` measures (*Bookmark a pill 128 wide*); that measure is
+   changed with them.

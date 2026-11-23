@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — The gate's log was held open by watchers no session still had.** After 19b's
+  gate, `rm faults-run.txt` failed with *Device or resource busy*: TaskStop had ended the
+  session's Monitor but left its `tail -F faults-run.txt` running, and another `tail -F` of the
+  same file had run since 09:23, from an earlier session's watch. Both ended by `Stop-Process`,
+  the file went. This may be what the entry below (*could not be deleted*) met too, under the
+  classifier's refusals. Kept: after a watch of the log, the session looks for a `tail` still
+  naming it (`Win32_Process` by command line) and ends it before deleting; proposed, the owner's
+  to decide, that `faults-detached.mjs` say so when the log is busy, naming the process.
+
 - **2026-11-23 — A plan's reading of a selector was taken on trust, and the gate showed it.**
   § Now's step for 19a said the opener rule (`> .hk-icon:last-child`) would not reach a ⌄ put
   before the words, so the facts needed a rule of their own; the session wrote one and its fault
