@@ -22,7 +22,10 @@ written (e71a6c6; its date at the tag). **The whole run is going** (11-23 evenin
 always: the owner left it to the session (11-23), which weighed running each fault through its
 check's section alone and set it aside for this tag (a change to `suite.mjs`, the harness, calls
 a whole run of its own, and the tag, which Manhwara's Round 2 waits for, would wait a day more);
-for the gate it may be weighed later, measured on the configurator. **Next, exact:** read
+for the gate it may be weighed later, measured on the configurator. **Found so far:** "no Bookmark as" WRONG, did not run: list-options' `headRoom`
+(18a, f6062d5) read the menu's absent heading and threw before the menu's check; fixed in the
+working tree, not committed (`if (!h)`, the heading said missing), to be seen once the run ends:
+list-options' clean pass, then that fault alone. **Next, exact:** read
 `faults-run.txt`'s last line (its count; without it the run was cut short) and every `WRONG`
 line; fix each WRONG and rerun those faults alone; then the tag,
 the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
