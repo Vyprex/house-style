@@ -623,7 +623,9 @@ the first built so (H5); a part built before follows when it is next changed.
 - **The facts**, built (H5, item 12): a box of names and their values, padding 14 16, 12 corners,
   the low surface, 13 px; each name faint at the start, its value full ink at its end, 6 apart. A
   value is words, a small number field (32; Manhwara's 30 gives way) or a menu's opener drawn as
-  its words and ⌄, in the accent under the pointer. The app's own: which facts.
+  ⌄ then its words, in the accent under the pointer: its words keep the box's end edge with every
+  other value's, the sign on their open side (*signs*, words set to an edge; the owner's word,
+  2026-11-23, H5 item 19a). The app's own: which facts.
 - **A line of figures**, built (H5, item 13; Manhwara's series page): what is counted of a thing,
   13 px in the muted grey, wrapping, 6 apart down and 18 across. Its lead figure, a score, 15 px
   600 in the score's gold with its star 16 before it and a faint 12 px note after it (*12K

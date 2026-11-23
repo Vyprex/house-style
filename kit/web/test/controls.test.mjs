@@ -897,6 +897,15 @@ const facts = await p.js(`(() => { const f = document.querySelector('#facts-card
         gap: Math.round((R(dds[2]).top - R(dds[1]).bottom) * 10) / 10 }; })()`);
 ok(facts.pad === '14px 16px' && facts.radius === '12px' && facts.size === '13px' && facts.faint && facts.ink && facts.end && facts.gap === 6,
     'facts: a box 14 16 at 12 corners, 13 px, names faint, values full ink at its end, 6 apart ' + JSON.stringify(facts));
+// A menu's opener among them (H5, item 19a): ⌄ then its words, the words at the box's end edge as
+// every value's, the ⌄ 16 in the muted grey before them.
+const opener = await p.js(`(() => { const f = document.querySelector('#facts-card .hk-facts'), b = f.querySelector('dd > button[data-menu]'), i = b.querySelector('.hk-icon'), R = e => e.getBoundingClientRect(), S = e => getComputedStyle(e);
+    const ink = v => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = S(e).color; e.remove(); return c; };
+    const rg = document.createRange(); rg.selectNodeContents([...b.childNodes].findLast(n => n.nodeType === 3 && n.textContent.trim()));
+    const w = rg.getBoundingClientRect();
+    return { edge: Math.round((R(f).right - 16 - w.right) * 10) / 10, before: R(i).right <= w.left, size: R(i).width, muted: S(i).color === ink('var(--text-muted)') }; })()`);
+ok(Math.abs(opener.edge) < 1 && opener.before && opener.size === 16 && opener.muted,
+    "facts: a menu's opener, ⌄ then its words, the words at the end edge, the ⌄ 16 muted " + JSON.stringify(opener));
 // The art across a screen's top (H5, item 12): 420 high from the top of what holds it, blurred 40,
 // fading down, behind what the screen shows; on its card, as a detail screen holds it, in a box that
 // isolates it.

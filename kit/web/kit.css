@@ -1557,8 +1557,11 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 }
 /* The facts (.hk-facts, a <dl>; H5 item 12): a box of names and their values, 6 apart down and 14
    across, padding 14 16, 12 corners, the low surface, 13 px; the name faint at the start, the value
-   full ink at its end. A value is words, a small number field, or a menu's opener drawn as its words
-   and the kit's ⌄ (a button with no ground, aria-haspopup), in the accent under the pointer. */
+   full ink at its end. A value is words, a small number field, or a menu's opener drawn as the kit's
+   ⌄ then its words (a button with no ground, aria-haspopup), in the accent under the pointer: its
+   words set to the box's end edge as every value's, the sign on their open side (H5 item 19a). Its
+   16 and muted grey are the opener rule's above: the ⌄ is the button's one element, so its last
+   child too (:last-child counts no text). */
 .hk-facts {
     display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin: 0; padding: 14px var(--space-4);
     border-radius: var(--radius); background: var(--surface-low); font-size: var(--type-secondary);
@@ -1566,8 +1569,7 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 .hk-facts > dt { color: var(--text-faint); }
 .hk-facts > dd { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; color: var(--text); text-align: end; }
 .hk-facts > dd > button:not([class]) { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.hk-facts > dd > button:not([class]):hover { color: var(--accent); }
-/* A line of figures (.hk-stats, H5 item 13; Manhwara's series page): what is counted of a thing,
+.hk-facts > dd > button:not([class]):hover { color: var(--accent); }/* A line of figures (.hk-stats, H5 item 13; Manhwara's series page): what is counted of a thing,
    13 px in the muted grey, wrapping, 6 apart down and 18 across, figures of one width. An item is
    words, a link (.hk-link, the accent), or the lead figure (.hk-stat-lead): the score, 15 px 600 in
    --score, its star 16 before it (an icon a step up from its words), a faint 12 px note after it

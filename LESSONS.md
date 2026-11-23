@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — A plan's reading of a selector was taken on trust, and the gate showed it.**
+  § Now's step for 19a said the opener rule (`> .hk-icon:last-child`) would not reach a ⌄ put
+  before the words, so the facts needed a rule of their own; the session wrote one and its fault
+  (*facts opener's ⌄ unsized*), and the gate missed it (18 ran, 17 caught, 1 missed):
+  `:last-child` counts elements only, and the ⌄ is the button's one element. The rule was
+  dropped, its comment says why, and the fault now plants the old order itself (`row-reverse`).
+  Kept: a claim about what a selector reaches, in a plan or a comment, is asked of the page
+  (`matches`) before a rule is written on it.
+
 - **2026-11-23 — A check pressed a point a layer covered, and passed for the wrong reason.** 13b's
   check of a press outside a menu and the panel beneath it pressed the panel's button where the
   status menu stood over it: the press picked *Ready*, the menu closed, the panel stayed, and the

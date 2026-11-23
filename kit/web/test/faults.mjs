@@ -128,6 +128,7 @@ const faults = [
     { name: 'facts padded 12', file: css, text: 'padding: 14px var(--space-4);', with: 'padding: var(--space-3) var(--space-4);', suite: 'controls', check: 'facts: a box' },
     { name: 'facts names in ink', file: css, text: '.hk-facts > dt { color: var(--text-faint); }', with: '', suite: 'controls', check: 'facts: a box' },
     { name: 'facts values at the start', file: css, text: '.hk-facts > dd { display: flex; justify-content: flex-end;', with: '.hk-facts > dd { display: flex; justify-content: flex-start;', suite: 'controls', check: 'facts: a box' },
+    { name: 'facts opener\'s words before its ⌄', file: css, text: '.hk-facts > dd > button:not([class]) { display: inline-flex; align-items: center;', with: '.hk-facts > dd > button:not([class]) { display: inline-flex; flex-direction: row-reverse; align-items: center;', suite: 'controls', check: "facts: a menu's opener" },
     { name: 'facts rows 8 apart', file: css, text: 'grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px;', with: 'grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) 14px;', suite: 'controls', check: 'facts: a box' },
     // What a detail screen's second column shows (H5, item 13): the title split evenly, a line of
     // figures, tags, a long text folded, and the score's gold held to its floor.
