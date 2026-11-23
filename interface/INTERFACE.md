@@ -773,7 +773,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).
   What it finds is the app's, written into the list as a list in a layer's rows; its field is a
   field over a list (*Keyboard*, below), the chosen row shaded with ↵ at its end as the list's
-  chosen rows are; Enter opens it, or presses a row's one action where it has one. Manhwara's
+  chosen rows are; Enter opens it, or presses a row's one action where it has one; with none
+  chosen, Enter goes to the app's search page with the words, the link in the list's foot (its
+  count before it), or with none leaves the field (*Keyboard*). Manhwara's
   (its groups while empty, its results typed, at each row's end) waits for its carry in
   `reviews/h5-2026-11-18/manhwara/`.
 - **The bell's panel** (H5, items 5 and 20; *What needs the owner*), the shell's: the bell opens
@@ -789,8 +791,12 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   the global search, a menu's search over its facets, the stepper's over its steps): the field
   keeps focus; ↓ ↑ choose a row, shaded as under the pointer, never wrapping: ↓ stays on the
   last, ↑ from the first goes back to the field with none chosen (the owner's, 2026-11-19);
-  Enter acts on the chosen one, or the first with none chosen; typing still types, refining the
-  list, and starts over with none chosen; the pointer over a row chooses it. A row that takes
+  Enter acts on the chosen one, and with none chosen confirms the words, never acting on a row
+  not chosen (the owner, 2026-11-23): where the search has a page of its own (the global search,
+  as Manhwara's) it goes there with them, else the field is left for what holds it, open, so
+  typing types nowhere while ↓ ↑ Enter choose and act as before, ↑ from the first back into the
+  field; typing still types, refining the list, and starts over with none chosen; the pointer
+  over a row chooses it. A row that takes
   keys of its own (a slider of one's own) takes focus as ↓ ↑ reach it, and ↓ ↑ from it go back.
 - **Everything that leads somewhere is a real link**, so a middle-click opens it in a new tab
   (in a browser-drawn interface).

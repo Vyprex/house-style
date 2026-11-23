@@ -13,7 +13,8 @@
 // so a key's focus is seen to go to the link (an app's own passes its panel, as Manhwara's bell.js).
 // What the search popup finds is the app's too, here a stand-in (an app's own says finds: false and
 // writes its own, as Manhwara's global-search.js): the series whose title holds the words,
-// rows chosen from the field (topbar.js), nothing typed or found leaving the list empty.
+// rows chosen from the field (topbar.js), nothing typed or found leaving the list empty; at its foot
+// the link to the search page with the words, where Enter with no row chosen goes.
 // The page under it is long enough to scroll, so what stays in place is seen to. What was pressed
 // is written under the stage.
 
@@ -36,7 +37,8 @@ const panel = (o, print) => o.panel ?? `
 const foundRow = s => `<div class="hk-row" role="option" aria-selected="false" data-series="${s.id}"><a class="hk-row-main" href="#series/${s.id}"><img class="hk-picture" src="${coverOf(s.title)}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span><span>${s.total} chapters</span></span></a></div>`;
 function found(words) {
     const hits = words ? library().filter(s => s.title.toLowerCase().includes(words.toLowerCase())) : [];
-    return hits.length ? `<div class="hk-scroll"><div class="hk-scroll-area"><div role="listbox" aria-label="Found">${hits.map(foundRow).join('')}</div></div><hk-scrollbar></hk-scrollbar></div>` : '';
+    return hits.length ? `<div class="hk-scroll"><div class="hk-scroll-area"><div role="listbox" aria-label="Found">${hits.map(foundRow).join('')}</div></div><hk-scrollbar></hk-scrollbar></div>`
+        + `<div class="hk-list-foot"><a href="#search" data-search-page><span>${hits.length} found ·</span>Open the search page</a></div>` : '';
 }
 
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
@@ -124,6 +126,8 @@ function act(root, o, { said }) {
     const body = search.querySelector('.hk-in-layer'), words = search.querySelector('.hk-search > input');
     words.addEventListener('input', () => { body.innerHTML = found(words.value.trim()); });
     body.addEventListener('click', e => {
+        const page = e.target instanceof Element && e.target.closest('a[data-search-page]');
+        if (page) { e.preventDefault(); said.textContent = `The search page: ${words.value.trim()}`; closeDialog(search); return; }
         const open = e.target instanceof Element && e.target.closest('a.hk-row-main');
         if (!open) return;
         e.preventDefault();

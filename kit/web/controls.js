@@ -281,8 +281,8 @@ define('hk-themes', HkThemes);
  * With el.items, [{ value, number, name, heading }] in their order (heading by default the step and the
  * number: Chapter 56), the arrows move through them, greyed at an end, their tooltip then saying why;
  * the middle opens the whole list under it: a pill search field, focused at once, over the rows,
- * the list scrolled to the current one in its middle, the page not moved. A row picked, or Enter in the field on the first one found, chooses and
- * closes it; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
+ * the list scrolled to the current one in its middle, the page not moved. A row picked, or Enter on the one chosen from the field, chooses and
+ * closes it; Enter with none chosen leaves the field, the list kept open; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
  * items the app keeps the place: heading and line say it, first and last grey an arrow, each arrow says
  * step (detail.value -1 or 1), and a click on the middle is the app's. The rows are made when the list
  * first opens and found by hiding the rest, so a list of thousands stays quick.
@@ -316,9 +316,10 @@ class HkStepper extends HTMLElement {
             if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); }
         });
         // Its search over the steps: the one key model of a field over a list (choosing.js), the
-        // field keeping focus, ↓ ↑ choosing a step, Enter picking it, or the first found.
+        // field keeping focus, ↓ ↑ choosing a step, Enter picking the chosen one; with none chosen
+        // Enter leaves the field for the box, the steps found kept and the list open.
         chooseFrom(this.field, { within: this.list, row: '.hk-stepper-list > button', rows: () => [...this.list.querySelectorAll(':scope > button:not([hidden])')],
-            act: b => this.pick(b.dataset.value) });
+            act: b => this.pick(b.dataset.value), leaveTo: this.box });
         this.sync();
     }
     /** The steps, in their order: [{ value, number, name, heading }]; null for a stepper whose place the app keeps. */

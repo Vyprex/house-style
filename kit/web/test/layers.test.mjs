@@ -459,6 +459,18 @@ const pointed = await creatorKeys();
 await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 ok(pointed.field && pointed.at === 1 && pointed.named, `facets with a field: the pointer over a facet chooses it (${JSON.stringify(pointed)})`);
 await p.key('Backspace'); await settled();
+// Enter with none chosen picks nothing (the owner, 2026-11-23, item 13a): it leaves the field for
+// the menu, open, no ring, typing typing nowhere; ↓ ↑ still choose, ↑ from the first back into the field.
+const creatorLeft = () => p.js(`(() => { const m = document.querySelector('#f-creator'); return document.activeElement === m && m.hasAttribute('data-hk-quiet') && getComputedStyle(m).outlineStyle === 'none'; })()`);
+await p.key('Enter'); await settled();
+const leftMenu = { ...(await creatorKeys()), on: await creatorLeft(), open: await shown('f-creator') };
+await p.key('x'); await p.key('ArrowDown'); await p.key('ArrowDown'); await settled();
+const leftDown = { ...(await creatorKeys()), on: await creatorLeft() };
+await p.key('ArrowUp'); await p.key('ArrowUp'); await settled();
+const leftBack = await creatorKeys();
+ok(leftMenu.on && leftMenu.open && leftMenu.at === -1 && leftMenu.typed === 'an' && leftMenu.n === 8 && leftDown.on && leftDown.at === 1 && leftDown.typed === 'an' && leftDown.shaded === '1'
+    && leftBack.field && leftBack.at === -1 && leftBack.named,
+    `facets with a field: Enter with none chosen picks nothing, the field left for the menu, open, no ring; typing types nowhere; ↓ ↑ still choose, ↑ from the first back into the field (${JSON.stringify({ leftMenu, leftDown, leftBack })})`);
 await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('f-creator') && await p.js(`document.querySelector(${q(chip('f-creator'))}).textContent.trim()`) === 'Blue Lantern', 'facets with a field: a facet picked from the keyboard sets the chip');
 await p.click(chip('f-creator')); await settled();

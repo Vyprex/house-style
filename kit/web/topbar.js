@@ -207,17 +207,21 @@ addEventListener('keydown', e => {
 // What the popup finds (H5, items 3 and 20): the app writes into its list in a layer (.hk-in-layer)
 // groups of rows (a div role=listbox, each row div.hk-row role=option), a heading line over each
 // where it has one. Its field over them keeps the one key model of a field over a list
-// (choosing.js): ↓ ↑ choose a row, shaded with ↵ at its end; Enter acts on the chosen row, or on
-// the first with none chosen: its [data-hk-act] where the popup is a picker (each row's one
-// action), else its .hk-row-main, which opens it. Wired as its field first takes focus.
+// (choosing.js): ↓ ↑ choose a row, shaded with ↵ at its end; Enter acts on the chosen row: its
+// [data-hk-act] where the popup is a picker (each row's one action), else its .hk-row-main, which
+// opens it. With none chosen Enter confirms the words (the owner, 2026-11-23, item 13a: as
+// Manhwara's): the link in the list's foot, the app's search page with them, where there is one
+// (.hk-list-foot > a, its count before it); else the field is left for the popup, ↓ ↑ choosing
+// still. Wired as its field first takes focus.
 const fieldOf = popup => popup.querySelector(':scope > .hk-search > input');
 const foundRows = popup => [...popup.querySelectorAll(':scope > .hk-in-layer .hk-row[role="option"]')].filter(r => r.checkVisibility());
 const actOf = row => row.querySelector('[data-hk-act]') ?? row.querySelector('.hk-row-main');
+const searchPageOf = popup => [...popup.querySelectorAll(':scope > .hk-in-layer > .hk-list-foot > a')].find(a => a.checkVisibility());
 document.addEventListener('focusin', e => {
     const popup = e.target instanceof Element && e.target.closest('.hk-search-popup');
     if (!popup || e.target !== fieldOf(popup)) return;
     chooseFrom(e.target, { within: popup, controls: popup.querySelector(':scope > .hk-in-layer') ?? popup, row: '.hk-in-layer .hk-row[role="option"]',
-        rows: () => foundRows(popup), act: row => actOf(row)?.click() });
+        rows: () => foundRows(popup), act: row => actOf(row)?.click(), confirm: () => { const page = searchPageOf(popup); page?.click(); return !!page; } });
 });
 
 // The field open across the bar closes when focus leaves it; Esc closes it, focus back on its icon

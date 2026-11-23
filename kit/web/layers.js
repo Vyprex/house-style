@@ -643,8 +643,9 @@ class HkMenu extends HkPopover {
     }
     /**
      * A field at its head over the facets: the one key model of a field over a list (choosing.js),
-     * the field keeping focus, ↓ ↑ choosing a facet, Enter picking it; a slider of one's own takes
-     * focus as they reach it.
+     * the field keeping focus, ↓ ↑ choosing a facet, Enter picking the chosen one; with none chosen
+     * Enter leaves the field for the menu, the facets found kept; a slider of one's own takes focus
+     * as they reach it.
      */
     chooser() {
         return chooseFrom(this.field, { within: this, row: '.hk-menu-item', rows: () => this.stops.filter(s => s.checkVisibility()),
@@ -655,9 +656,10 @@ class HkMenu extends HkPopover {
         const move = i => { e.preventDefault(); stops[(i + stops.length) % stops.length]?.focus(); };
         // On a slider of one's own, ↑↓ and Tab are the menu's; the other keys move the slider.
         if (e.target instanceof HTMLInputElement && e.target.type === 'range' && stops.includes(e.target) && !['ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) return;
-        // In the field the keys type, and ↓ ↑ Enter are its chooser's; from a slider ↑ ↓ go back to
-        // the field, choosing the stop before or after it, never wrapping.
-        if (this.field && e.target === this.field) return;
+        // In the field the keys type, and ↓ ↑ Enter are its chooser's, as on the menu itself once
+        // Enter has left the field (choosing.js), where nothing types and Tab still closes it; from a
+        // slider ↑ ↓ go back to the field, choosing the stop before or after it, never wrapping.
+        if (this.field && (e.target === this.field || (e.target === this && e.key !== 'Tab'))) return;
         if (this.field && at >= 0 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
             e.preventDefault();
             const to = stops[e.key === 'ArrowUp' ? at - 1 : at + 1];

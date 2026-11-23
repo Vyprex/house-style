@@ -431,8 +431,17 @@ await p.key('Enter'); await settled();
 const reopened = await stOpenLook(), reopenedKeys = await stKeys();
 for (const k of '300') await p.key(k);
 await p.key('Enter'); await settled();
-ok(reopened.shown && reopened.field[2] && reopened.rows === 300 && reopened.current[0] === '9' && reopenedKeys.at === -1 && reopenedKeys.named && await attr(stp, 'value') === '300' && !(await stOpenLook()).shown,
-    `stepper: opened again its search empty, none chosen; Enter in the field picks the first found (${await attr(stp, 'value')}, ${JSON.stringify(reopenedKeys)})`);
+// Enter with none chosen picks nothing (the owner, 2026-11-23, item 13a): it leaves the field for
+// the box, the list open, typing typing nowhere; ↓ ↑ still choose, Enter picks the chosen.
+const stLeft = () => p.js(`(() => { const b = document.querySelector('${stp} .hk-stepper-box'); return document.activeElement === b && b.hasAttribute('data-hk-quiet') && getComputedStyle(b).outlineStyle === 'none'; })()`);
+const leftBox = { ...(await stKeys()), on: await stLeft(), open: (await stOpenLook()).shown, value: await attr(stp, 'value') };
+await p.key('4'); await p.key('ArrowDown'); await settled();
+const leftDown = { ...(await stKeys()), on: await stLeft(), typed: await p.js(`document.querySelector('${stp} .hk-stepper-box input').value`) };
+await p.key('Enter'); await settled();
+ok(reopened.shown && reopened.field[2] && reopened.rows === 300 && reopened.current[0] === '9' && reopenedKeys.at === -1 && reopenedKeys.named
+    && leftBox.on && leftBox.open && !leftBox.field && leftBox.value === '9' && leftDown.on && leftDown.at === 0 && leftDown.value === '300' && leftDown.typed === '300'
+    && await attr(stp, 'value') === '300' && !(await stOpenLook()).shown,
+    `stepper: opened again its search empty, none chosen; Enter in the field with none chosen picks nothing, the field left for the box, the list open, typing nowhere; ↓ chooses from there and Enter picks it (${await attr(stp, 'value')}, ${JSON.stringify({ reopenedKeys, leftBox, leftDown })})`);
 await p.click(stp + ' .hk-stepper-middle'); await settled();
 await p.key('Escape'); await settled();
 ok(!(await stOpenLook()).shown && await attr(stp, 'value') === '300' && await p.js(`document.activeElement === document.querySelector('${stp} .hk-stepper-middle')`),

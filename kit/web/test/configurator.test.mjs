@@ -698,8 +698,11 @@ ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus 
 // shaded and its ↵ shown as a key sign with nothing moving; the pointer chooses too, one row shaded.
 // The rows 6 in from the dialog's edges, shortened inside it where it is short, the dialog itself
 // unscrolled. Typing starts over with none chosen, the field naming none; Enter with none chosen
-// opens the first. Nothing found: the field no longer expanded, Enter doing nothing. A row's own
-// action ([data-hk-act]) is what Enter presses on it.
+// opens no row (the owner, 2026-11-23, item 13a) but the search page its foot links to, with the
+// words. With no such page, or nothing found (the field no longer expanded), Enter leaves the field
+// for the popup, open, with no ring: typing types nowhere, ↓ ↑ still choose (the popup naming the
+// row), Enter opens the chosen one, ↑ from the first back into the field. A row's own action
+// ([data-hk-act]) is what Enter presses on it.
 {
 await onStage('', 1400, 'shell');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after, ::backdrop { transition: none !important; }</style>')`);
@@ -745,21 +748,48 @@ await p.js(`document.querySelector('.hk-search-popup .hk-search > input').value 
 for (const k of 'moon') await p.key(k);
 await settled();
 const typed = { ...(await foundNow()), inset: await p.js(`(() => { const d = document.querySelector('.hk-search-popup'), r = d.getBoundingClientRect(), s = getComputedStyle(d), b = parseFloat(s.borderLeftWidth);
-    return [Math.round(d.querySelector('.hk-in-layer .hk-row').getBoundingClientRect().left - r.left - b), Math.round(r.bottom - b - d.querySelector('.hk-in-layer > .hk-scroll').getBoundingClientRect().bottom)].join(); })()`) };
+    const foot = d.querySelector('.hk-in-layer > .hk-list-foot').getBoundingClientRect();
+    return [Math.round(d.querySelector('.hk-in-layer .hk-row').getBoundingClientRect().left - r.left - b), Math.round(foot.top - d.querySelector('.hk-in-layer > .hk-scroll').getBoundingClientRect().bottom),
+        Math.round(r.bottom - b - foot.bottom), Math.round(foot.left - r.left - b), Math.round(r.right - b - foot.right)].join(); })()`) };
 const typedAudit = await p.js(alignAudit);
 ok(typedAudit.off.length === 0, `shell stage, search, typed: ${typedAudit.compared} pairs aligned${typedAudit.off.length ? '\n' + report(typedAudit.off) : ''}`);
 await p.key('Enter'); await settled();
 const entered = await foundNow();
-ok(typed.at === -1 && typed.named && typed.n === 2 && typed.inset === '6,6' && !entered.open && entered.said === 'Opened: Under the Ninth Moon',
-    `shell stage, search, typed: none chosen again, the field naming none (the rows redrawn, its old one gone); the rows 6 in from the dialog's edges; Enter with none chosen opens the first (${JSON.stringify({ typed, entered })})`);
+ok(typed.at === -1 && typed.named && typed.n === 2 && typed.inset === '6,6,0,0,0' && !entered.open && entered.said === 'The search page: moon',
+    `shell stage, search, typed: none chosen again, the field naming none (the rows redrawn, its old one gone); the rows 6 in from the dialog's side and 6 above the foot, the foot the dialog's whole width at its foot; Enter with none chosen goes to the search page with the words, no row opened (${JSON.stringify({ typed, entered })})`);
+const leftNow = () => p.js(`JSON.stringify((() => { const d = document.querySelector('.hk-search-popup'), i = d.querySelector('.hk-search > input'), c = d.querySelector('.hk-row[aria-selected="true"]');
+    return { open: d.matches(':modal'), on: document.activeElement === d, typed: i.value, ring: getComputedStyle(d).outlineStyle, chosen: [...d.querySelectorAll('.hk-in-layer .hk-row')].indexOf(c),
+        named: c ? d.getAttribute('aria-activedescendant') === c.id : !d.hasAttribute('aria-activedescendant'), said: document.getElementById('said').textContent }; })())`).then(JSON.parse);
+await p.click('.hk-opens'); await settled();
+await p.js(`document.querySelector('.hk-search-popup .hk-search > input').value = ''`);
+for (const k of 'moon') await p.key(k);
+await settled();
+await p.js(`document.querySelector('.hk-search-popup .hk-list-foot').remove()`);
+await p.key('Enter'); await settled();
+const leftFor = await leftNow();
+await p.key('x'); await settled();
+const leftTyped = await leftNow();
+await p.key('ArrowDown'); await p.key('ArrowDown'); await settled();
+const leftDown = await leftNow();
+await p.key('ArrowUp'); await p.key('ArrowUp'); await settled();
+const leftBack = { ...(await leftNow()), field: await p.js(`document.activeElement === document.querySelector('.hk-search-popup .hk-search > input')`) };
+await p.key('Enter'); await settled();
+const leftAgain = await leftNow();
+await p.key('ArrowDown'); await p.key('Enter'); await settled();
+const leftOpened = await leftNow();
+ok(leftFor.open && leftFor.on && leftFor.typed === 'moon' && leftFor.ring === 'none' && leftFor.chosen === -1 && leftTyped.typed === 'moon' && leftTyped.on
+    && leftDown.on && leftDown.chosen === 1 && leftDown.named && leftDown.ring === 'none' && leftBack.field && leftBack.chosen === -1 && leftBack.named
+    && leftAgain.on && !leftOpened.open && leftOpened.said === 'Opened: Under the Ninth Moon',
+    `shell stage, search, no search page: Enter with none chosen leaves the field for the popup, open, no ring, typing typing nowhere; ↓ ↑ still choose, the popup naming the row; ↑ from the first back into the field; Enter there opens the chosen (${JSON.stringify({ leftFor, leftTyped, leftDown, leftBack, leftAgain, leftOpened })})`);
 await p.click('.hk-opens'); await settled();
 await p.js(`document.querySelector('.hk-search-popup .hk-search > input').value = ''`);
 await p.key('z'); await p.key('z'); await settled();
 const nothing = await foundNow();
 await p.key('Enter'); await settled();
-const enterNothing = await foundNow();
-ok(nothing.n === 0 && nothing.expanded === 'false' && enterNothing.open,
-    `shell stage, search: nothing found, the field no longer expanded; Enter does nothing (${JSON.stringify({ nothing, enterNothing })})`);
+const enterNothing = await leftNow();
+ok(nothing.n === 0 && nothing.expanded === 'false' && enterNothing.open && enterNothing.on && enterNothing.typed === 'zz',
+    `shell stage, search: nothing found, the field no longer expanded; Enter leaves the field, the popup open (${JSON.stringify({ nothing, enterNothing })})`);
+await p.click('.hk-search-popup .hk-search > input'); await settled();
 await p.js(`document.querySelector('.hk-search-popup .hk-search > input').value = ''`);
 for (const k of 'moon') await p.key(k);
 await settled();
