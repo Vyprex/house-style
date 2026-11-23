@@ -17,27 +17,19 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
-(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 14
-item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
-empty line, the side by tiers; 15 857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
+(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 15
+857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
 and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
 switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13's look found three
-faults** (11-23; 13c 7f836f9). **13a** (39998c4, Enter in a search, none chosen) and **13d**
-(21635a8, the stepper's search to its top) seen, *"works"*; 13d emptied centres the current
-(mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's to
-change by keeping its search-page link at 0 found. **(13e)** the owner's: are the stepper rows' words centred? They sat 3.8 high
-(baseline in a taller row); centred (04caefb), seen (*"works"*). **(13b)** *"When a
-menu [...] is open and you click on something clickable [...] the click should also go through
-and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
-Agreed (*"sure"*) and committed: a press outside a menu or panel goes on, but for its own button
-and outside a layer beneath still open; a dialog's dimmed screen only closes it (the gate 5 ran,
-5 caught, 0 missed, after a first that missed 1, LESSONS 11-23); seen (`kit.html#list?filters=facets`,
-Genres open, then Type or the field), *"works"*. **Next, exact:** 14's link for the owner's look,
-opened first; 15 on. LESSONS *Open* 11-23: a hook proposed.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13** (its look found
+13a–13e: 39998c4, 7f836f9, 21635a8, 04caefb, d20322c) **and 14 seen**, each *"works"*; 13b a
+press outside a menu going on to its act. Open from 13d: emptied, the stepper's search centres the
+current (mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's
+to change by keeping its search-page link at 0 found. **Next, exact:** 15's
+link for the owner's look, opened first; 16 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
