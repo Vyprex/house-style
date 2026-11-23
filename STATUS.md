@@ -16,9 +16,11 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 **(1)–(3) committed** (02da0f7, gate 51 ran, 50 caught, 1 missed, its check rewritten: 1 ran, 1
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
 `#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
-360: "works"). **Next, exact:** (3) *A group of settings* (click *Folder*). Then H5's paragraph
-(`INTERFACE.md` 927), the whole run (1128), the tag, the carry (Rose, the status rule, the Android
-kit's theme to the new table). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log.
+360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). **Next, exact:**
+H5's paragraph (`INTERFACE.md` 927), then the whole run (1128 faults by then more: `--whole tag`,
+detached, ~5 h 1 at once; its watch ends also on the process gone and on `nothing run`), the tag,
+the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
+two hooks, a watcher left on the gate's log, a watch that waited on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
