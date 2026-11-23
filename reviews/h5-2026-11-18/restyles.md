@@ -70,10 +70,11 @@ else), it asks every selector whose subject names no part's root what it reaches
 A part reached under another part's name is held as above, and it has a `stillToGo` of its own.
 Both halves share `parts-css.mjs`. Its placing also counts where a part stops when scrolled to
 (`scroll-margin`, the row's `*`) and a least height or width of 0 (the top dialog's `> *`).
-Listed there: the search popup's `> .hk-in-layer` (the shell pattern) sets the list's padding and
-direction, which check 8 counts as a pattern's layout and this one as the list's own. **For the
-owner:** a list's inset of its own, as the slider's, or a pattern's padding on what it holds
-allowed.
+Listed there until 11-23: the search popup's `> .hk-in-layer` (the shell pattern) set the list's
+padding and direction, which check 8 counted as a pattern's layout and this one as the list's
+own. **The owner's word (walk-through item 7, 11-23): "give it the inset".** A list in a layer
+is a column of its own, set in by `--hk-list-inset` (its padding, 0 by itself), as the slider's;
+the popup sets that alone, and the list still to go is empty.
 
 ## How a batch goes
 

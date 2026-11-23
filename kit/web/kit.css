@@ -1480,6 +1480,9 @@ hk-sort-direction { display: inline-flex; flex: none; }
    layer (.hk-empty.hk-in-layer). */
 .hk-popover[popover]:has(> .hk-list.hk-in-layer) { background: var(--surface); }
 .hk-in-layer { --hk-layer-inset: 6px; }
+/* A column, so its rows' scroll gives way to what holds it; set in by --hk-list-inset (its padding,
+   0 by itself), which what holds it sets where its own edge gives no room (the search popup). */
+.hk-list.hk-in-layer { display: flex; flex-direction: column; padding: var(--hk-list-inset, 0); }
 .hk-in-layer > .hk-list-title { align-items: baseline; gap: var(--space-2); padding: 10px var(--space-2) 12px var(--space-3); }
 .hk-in-layer > .hk-list-title > :first-child { flex: none; min-width: 0; margin: 0; font-weight: var(--weight-strong); font-size: var(--type-heading); }
 .hk-in-layer > .hk-list-title > .hk-list-count { font-size: var(--type-heading); color: var(--text-muted); }
@@ -1674,11 +1677,12 @@ hk-more:not([cut]) > .hk-button.inline { display: none; }
 /* The shell's search popup (H5, items 2 and 20; the shell, a pattern): in the bar's field the search
    field drawn as a button (.hk-search.hk-pill.hk-opens) opening a dialog at the top
    (.hk-dialog.hk-wide.hk-top, .hk-search-popup), the large field its head and under it a list in a
-   layer (.hk-in-layer, what it finds the app's to write), 6 in as a menu's items are, its rows in
-   their own scroll. What the field, the dialog and the list look like are theirs. Layout alone
-   here. The bell's panel (hk-popover) is placed by layers.js; what it holds is the app's. */
+   layer (.hk-in-layer, what it finds the app's to write), set 6 in as a menu's items are by the
+   list's own inset (--hk-list-inset), its rows in their own scroll. What the field, the dialog and
+   the list look like are theirs. Layout alone here. The bell's panel (hk-popover) is placed by
+   layers.js; what it holds is the app's. */
 .hk-search-popup > .hk-search { flex: none; margin: var(--space-2); }
-.hk-search-popup > .hk-in-layer { display: flex; flex-direction: column; padding: 0 6px 6px; }
+.hk-search-popup > .hk-in-layer { --hk-list-inset: 0 6px 6px; }
 
 /* A row's end that gives way (.hk-row-end-swap, H5; a list in a layer's): a column 104 wide on
    every row, what it says (.hk-row-end-words: its first words 12 px faint beside what follows, the

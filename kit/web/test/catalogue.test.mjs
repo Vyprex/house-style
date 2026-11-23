@@ -108,11 +108,12 @@ ok(astray.length === 0, `lines: no part's INTERFACE.md line names another part (
 
 // 8. A pattern places parts and owns no look (INTERFACE.md, the screen patterns): every rule of
 //    kit.css whose selector names a pattern's class (its classes, or one in its options' how) sets
-//    layout alone — where its parts stand, how big, how far apart. A colour, a font, a border or
-//    a radius there is a part's, reached by the part's option.
+//    layout alone — where its parts stand, how big, how far apart, and a part's inset by the part's
+//    own --hk-…-inset (the owner's word, 11-23). A colour, a font, a border or a radius there is a
+//    part's, reached by the part's option.
 const rules = rulesOf(css);   // [selector, [property, ...], [[property, value], ...]] for every rule
 ok(rules.length > 300 && rules.some(([s, p]) => s === '.hk-shell' && p.includes('display')), `patterns: kit.css read as ${rules.length} rules (more than 300, .hk-shell's among them)`);
-const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing|isolation)$/;
+const layout = /^(display|grid(-[a-z-]+)?|flex(-[a-z-]+)?|(row-|column-)?gap|(min-|max-)?(width|height|inline-size|block-size)|margin(-[a-z-]+)?|padding(-[a-z-]+)?|position|inset(-[a-z-]+)?|top|right|bottom|left|order|(align|justify|place)-(items|self|content)|overflow(-[a-z]+)?|box-sizing|isolation|--hk-[a-z-]+-inset)$/;
 const patterns = parts.filter(p => tierOf(p) === 'pattern');
 const dressed = [];
 for (const p of patterns) {

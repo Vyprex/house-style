@@ -16,9 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { p, ok, base, opened, onStage, settled, finish } from './suite.mjs';
 import { rulesOf, roots, rootOf, ownName, namesIn, tokensOf, selectorsOf, lookOf } from './parts-css.mjs';
 
-const stillToGo = [
-    '.hk-search-popup → list: .hk-search-popup > .hk-in-layer',
-];
+const stillToGo = [];
 const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'kit.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
 // Each selector whose subject names no part's root, as the page is asked it.
