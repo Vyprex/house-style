@@ -33,8 +33,8 @@ empty, never a grey dot (seen with `value=""`, `placeholder`, `heading` on the s
 `hk-status.hk-fill`, `#button?fill=on&cover=on&library=on&w=320`). **19a and 19b committed**
 (11-23; 19b's gate 22 ran, 22 caught, 0 missed; the + now drawn on every empty picker, *Pick a
 status* too; Manhwara's carry noted in `reviews/h5-2026-11-18/manhwara/README.md`, *At the carry*
-5). **Next, exact:** show both to the owner, one a message, each link opened first and set to the
-case: 19a `kit.html#facts` (the *AniList* opener, ⌄ then its words); 19b
+5). **19a seen** (11-23): `kit.html#facts`, the four values ending on one edge, *"works"*.
+**Next, exact:** show 19b to the owner, its link opened first and set to the case:
 `kit.html#button?fill=on&cover=on&w=320` (+ Bookmark under the main action, *Bookmark as* on
 opening it, a status picked, *Remove from library* bringing + Bookmark back), then `library=on`.
 Then 20. LESSONS *Open* 11-23: two hooks proposed, and a watcher left holding the gate's log.
