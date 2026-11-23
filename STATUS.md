@@ -9,35 +9,21 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The patterns, agreed 11-21** (54fcdb8): steps 1–5 done (listed still: the bar's ⌄, the search
 popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 19 committed.**
-**In flight, the owner's walk-through** (11-22, *"one at a time and tell me where I can actually
-find it"*): one item a message, its link opened first (`checks/browser.mjs`; the stage is
-`.kc-stage iframe`) and set to the case, with what to click. **Decided:** (1) `--warn` the amber
+**The owner's walk-through is done** (11-22 to 11-23, *"one at a time and tell me where I can
+actually find it"*: one item a message, its link opened first, `checks/browser.mjs`, the stage
+`.kc-stage iframe`, set to the case, with what to click); every item seen or decided, each the
+owner's word in its commit (2fb8f8e to the 20b STATUS commit). **Decided, not built yet:** (1) `--warn` the amber
 unless the accent is within ~0.1 OKLab, then a yellow (about `#f2e05a`), never red nor orange;
 Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row hides a column by
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
-owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
-(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** 20 the stage-bar rule
-(`kit.html` 46), a row's ⋮ lit while its menu is out. Then the decisions built together, one
-gate, the looks agreed on `kit.html`; H5's paragraph, the tag's whole run (1113 faults), the tag,
-the carry. **13–18 seen**, each the owner's word in its commit (13a–13e d20322c and before, 15
-7535732, 16 783cbe9, 17 ce72a2e, 18a f6062d5). Open from 13d: emptied, the stepper's search
-centres the current (mine, put to the owner: or the top). **19 seen** (11-23): `#backdrop`
-*"alright"*. **Decided** (the owner's *"sounds good"*, 11-23, on 41afe5f's two): (19a) the facts'
-opener is ⌄ then its words, so every value keeps the box's end edge (INTERFACE.md's signs line,
-*words set to an edge … sign on the open side*; its 11-08 *nothing mirrored* is a lone control,
-not a column of values). (19b) one way into the library: the status picker wherever a status
-shows, never a *Bookmark* button; with no status its empty state, *+ Bookmark*, the menu headed
-*Bookmark as*, picking a status adding it; the + (now drawn on a cover only) everywhere it is
-empty, never a grey dot (seen with `value=""`, `placeholder`, `heading` on the stage's
-`hk-status.hk-fill`, `#button?fill=on&cover=on&library=on&w=320`). **19a and 19b committed**
-(11-23; 19b's gate 22 ran, 22 caught, 0 missed; the + now drawn on every empty picker, *Pick a
-status* too; Manhwara's carry noted in `reviews/h5-2026-11-18/manhwara/README.md`, *At the carry*
-5). **19a seen** (11-23): `kit.html#facts`, the four values ending on one edge, *"works"*.
-**19b seen** (11-23): `kit.html#button?fill=on&cover=on&w=320`, + Bookmark, *Bookmark as*, a
-status picked, *Remove from library* bringing + Bookmark back, then `library=on`: *"works"*.
-**20a seen** (11-23): the stage bar's buttons at its 13 px and grey (`kit.html` 46), *"works"*.
-**Next, exact:** 20b, a row's ⋮ lit while its menu is out (`kit.css` 222). LESSONS *Open* 11-23: two hooks proposed, and a watcher left holding the gate's log.
+owner's words in de4bdad, e2204b2. Manhwara's carry of 19b noted in
+`reviews/h5-2026-11-18/manhwara/README.md`, *At the carry* 5. **Next, exact:** the owner's word
+on 13d's open question (emptied, the stepper's search centres the current, mine, or goes to the
+top), put 11-23; then (1)–(3) and 13d's answer built together, each its INTERFACE.md rule, one
+gate, each shown to the owner on `kit.html` as the walk-through did; then H5's paragraph
+(`INTERFACE.md` 927), the tag's whole run (1113 faults), the tag, the carry. LESSONS *Open*
+11-23: two hooks proposed, and a watcher left holding the gate's log.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
