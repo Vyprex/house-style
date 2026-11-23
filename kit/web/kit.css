@@ -583,8 +583,10 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
    list's hover is the low surface, the group's own ground). It reaches into the group's padding
    by the rows' own, 12 at its start and 8 at its end, so what a row holds starts on the heading's
    line and its switch ends with the setting rows'. A row switched off keeps its place and its
-   handle: the app keeps the order and which are off apart. */
-.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3)) calc(-1 * var(--space-2)); --hk-row-height: 48px; --hk-row-hover: var(--hover); }
+   handle: the app keeps the order and which are off apart. A line between its rows, none over
+   the first: with no head row it would be a line under the group's heading, which no group has
+   (the owner's, 2026-11-23). */
+.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3)) calc(-1 * var(--space-2)); --hk-row-height: 48px; --hk-row-hover: var(--hover); --hk-first-line: 0; }
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers
@@ -1120,8 +1122,10 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-group-title { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
 .hk-group-title > .hk-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A line between rows, none under the last: each row's line at its top (the first's under the
-   head row). */
+   head row). With no head row, a part that holds the list may take the first row's line away
+   (--hk-first-line: 0; a group of settings, whose heading has no line under it). */
 .hk-row { border-top: 1px solid var(--hairline); }
+.hk-list > .hk-row:first-child { border-top-width: var(--hk-first-line, 1px); }
 /* Two kinds of list. On the page, scrolled with it: each row rounded, so its line curves down at
    its ends and the hover (a surface) and a picked row's tint are rounded too. In a scrolling box of
    its own (.hk-scroll): the box on a ground of its own, the head row on it, the rows square from

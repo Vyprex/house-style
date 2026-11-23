@@ -583,7 +583,9 @@ the first built so (H5); a part built before follows when it is next changed.
   stands one above the page (the owner's, 2026-11-22); in a panel it keeps the low one, darker
   than its card. It may hold a list of the app's own among its rows (H5, item 19; Manhwara's
   Home shelves, each with *Drag to reorder* and *Switch on each row*): on the group's ground, no
-  box or head row of its own, its rows 48 (a setting row's least) with the faint ink under the
+  box or head row of its own, a hairline between its rows and none over the first (it would be a
+  line under the group's heading, which no group has; the owner's, 2026-11-23), its rows 48 (a
+  setting row's least) with the faint ink under the
   pointer (the low surface, a page list's, is the group's own ground), reaching into the group's
   padding by the rows' own, so what a row holds starts on the heading's line and its switch ends
   with the setting rows'. A row switched off goes faint and keeps its place and its handle: the

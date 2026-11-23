@@ -576,7 +576,7 @@ export const parts = [
         fixed: ['Padding 18 20, 12 corners; its heading 13 px 600, an icon 16 in the accent 8 before it, 16 under it',
             'Its rows 16 apart, never a hairline between them',
             'On a page the low surface, the pills\' bar in it one step up on the middle surface; in a panel the high surface, the bar keeping the low one',
-            'A list in it on the group\'s ground, no box or head row of its own: rows 48, the faint ink under the pointer, what a row holds on the heading\'s line, its switch ending with the setting rows\''],
+            'A list in it on the group\'s ground, no box or head row of its own: a hairline between its rows, none over the first; rows 48, the faint ink under the pointer, what a row holds on the heading\'s line, its switch ending with the setting rows\''],
         classes: ['hk-setting-group', 'hk-setting-group-head', 'hk-in-layer'],
         use: ['<section class="hk-setting-group" aria-labelledby="<its heading\'s id>"> holding first its <h3 class="hk-setting-group-head" id="…"> (an <svg class="hk-icon"> then its words), then its setting rows (.hk-setting-row, stacked or not).',
             'In a panel (a reader panel\'s cards): .hk-in-layer on the .hk-setting-group.',

@@ -984,14 +984,16 @@ const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElem
 }
 
 // A list in a group of settings (H5, item 19; Manhwara's Home shelves): on the group's ground with
-// no box of its own; rows 48, the faint ink under the pointer; what a row holds on the heading's
+// no box of its own; a hairline between its rows, none over the first (no line under the group's
+// heading); rows 48, the faint ink under the pointer; what a row holds on the heading's
 // line, its switch ending with the setting rows'. A row switched off goes faint and keeps its place
 // and its handle: ↑ moves it, the app writing the rows so.
 {
     const listLook = () => p.js(`(() => { ${tokenColour} const g = document.getElementById('group-list'), l = g.querySelector(':scope > .hk-list'), r1 = n => Math.round(n * 10) / 10;
         const rows = [...l.querySelectorAll(':scope > .hk-row')], head = g.querySelector('.hk-setting-group-head').getBoundingClientRect();
         const end = g.querySelector(':scope > .hk-setting-row hk-switch').getBoundingClientRect(), off = l.querySelector('[data-key="popular"]');
-        return { keys: rows.map(e => e.dataset.key).join(), heights: [...new Set(rows.map(e => r1(e.getBoundingClientRect().height)))].join(),
+        const hair = ink('var(--hairline)'), line = e => { const s = getComputedStyle(e); return s.borderTopWidth === '0px' ? 'none' : s.borderTopColor === hair ? 'hairline' : s.borderTopColor; };
+        return { keys: rows.map(e => e.dataset.key).join(), lines: rows.map(line).join(), heights: [...new Set(rows.map(e => r1(e.getBoundingClientRect().height)))].join(),
             ground: getComputedStyle(l).backgroundColor === 'rgba(0, 0, 0, 0)' && !l.closest('.hk-scroll'), headRow: !!l.querySelector('.hk-list-head'),
             start: r1(rows[0].querySelector('hk-handle').getBoundingClientRect().left - head.left), end: r1(rows[0].querySelector('hk-switch').getBoundingClientRect().right - end.right),
             hover: rows.map(e => getComputedStyle(e).backgroundColor), faint: ink('color-mix(in srgb, var(--text) 60%, transparent)'), hoverInk: ground('var(--hover)'),
@@ -1001,13 +1003,14 @@ const groupLook = id => p.js(`(() => { ${tokenColour} const g = document.getElem
     const a = await listLook();
     await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
     ok(a.ground && !a.headRow && a.heights === '48', 'group of settings, a list: on the group\'s ground, no box or head row, rows 48 ' + JSON.stringify(a));
+    ok(a.lines === 'none,hairline,hairline,hairline', 'group of settings, a list: a hairline between its rows, none over the first ' + JSON.stringify(a.lines));
     ok(a.hover[1] === a.hoverInk && a.hover[0] === 'rgba(0, 0, 0, 0)', 'group of settings, a list: the faint ink under the pointer ' + JSON.stringify(a.hover));
     ok(a.start === 0 && a.end === 0, 'group of settings, a list: a row\'s handle on the heading\'s line, its switch ending with the setting rows\' ' + JSON.stringify(a));
     ok(a.offInk === a.faint && a.onInk !== a.faint && a.offHandle === null, 'group of settings, a list: a row switched off faint, its handle not greyed ' + JSON.stringify(a));
     await p.js(`document.querySelector('#group-list [data-key="popular"] .hk-order-handle').focus()`);
     await p.key('ArrowUp'); await settled();
     const b = await listLook();
-    ok(b.keys === 'continue,popular,new,added' && b.offInk === b.faint && b.offHandle === null && await p.js(`document.activeElement.closest('hk-handle')?.value`) === 'popular',
+    ok(b.keys === 'continue,popular,new,added' && b.lines === 'none,hairline,hairline,hairline' && b.offInk === b.faint && b.offHandle === null && await p.js(`document.activeElement.closest('hk-handle')?.value`) === 'popular',
         'group of settings, a list: ↑ moves a row switched off, still off and faint, its handle kept and focused ' + JSON.stringify(b));
     await p.key('ArrowDown'); await settled();
 }
