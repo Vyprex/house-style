@@ -177,6 +177,16 @@ function endTree(child) {
 }
 
 /**
+ * A copy's temp emptied after each of its runs, once clearUp has ended what used it. A suite ended at
+ * its check never deletes its Chrome's profile (about 30 MB): a whole run kept 678 of them, and on
+ * 2026-11-24 the disk was full and the run cut short. What a Chrome still ending holds stays, tried
+ * again after the next run; discard deletes the rest.
+ */
+export function emptyTemp(temp) {
+    for (const e of readdirSync(temp)) { try { rmSync(join(temp, e), { recursive: true, force: true }); } catch { /* held: tried again after the next run */ } }
+}
+
+/**
  * Runs a suite from the copy, as far as `limit` lets it and, given a `check`, only until that check
  * has failed: what it printed, how long it took, and what it left.
  */
@@ -204,6 +214,7 @@ export async function run(copy, suite, limit, check, clearing = clearLimit) {
     const failed = lines.filter(l => l.startsWith('FAIL  ')).map(l => l.slice(6));
     const passed = lines.filter(l => l.startsWith('ok    ')).map(l => l.slice(6));
     const took = Date.now() - started, cleared = await clearUp(copy, clearing);
+    emptyTemp(temp);
     return { finished, failed, passed, lines, timedOut, stuck, took, left: cleared.found, cleared: cleared.took, ending: cleared.ending.length };
 }
 

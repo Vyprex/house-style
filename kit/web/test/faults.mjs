@@ -405,7 +405,8 @@ const faults = [
     // As wide as what it holds (H3, step 5): the line does not fill the heading's line.
     { name: 'state line fills the title', file: css, text: 'display: flex; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);', with: 'display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);', suite: 'list', check: 'state line: as wide as what it holds' },
     // The continue button and the rating on each item (H3, step 5).
-    { name: 'continue column narrow', file: recipe, text: "continued = 'minmax(136px, 144px)'", with: "continued = 'minmax(96px, 104px)'", suite: lo, check: 'continue and rating: in rows' },
+    // Its 144 is held by the one-width check (H5 item 11): in rows the button only matches its column, narrowed with it.
+    { name: 'continue column narrow', file: recipe, text: "continued = 'minmax(136px, 144px)'", with: "continued = 'minmax(96px, 104px)'", suite: lo, check: "continue: a list's buttons" },
     { name: 'rating column wide', file: recipe, text: "rated = '56px'", with: "rated = '80px'", suite: lo, check: 'continue and rating: in rows' },
     { name: 'rating before the status', file: recipe, text: "${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}", with: "${readCell(o, s)}${o.rating === 'on' ? ratingBox(s) : ''}${state}", suite: lo, check: 'continue and rating: in rows' },
     { name: 'rating says nothing', file: recipe, text: 'if (s) said.textContent = `The rating said change:', with: 'if (false) said.textContent = `The rating said change:', suite: lo, check: 'continue and rating: each says' },
@@ -1625,6 +1626,13 @@ const toolProof = [
             : over.n !== half || over.said ? `with 2.6 GB free: ${over.n} at once, not ${half}${over.said ? `, said "${over.said}"` : ''}`
             : given.n !== 3 ? `--at-once 3 with 2.4 GB free ran ${given.n}`
             : !/^3 at once, as given: 2\.4 GB free/.test(given.said) ? `--at-once 3 with 2.4 GB free said: "${given.said}"` : '';
+    } },
+    { name: "a run's temp is emptied after it", async run(copy) {
+        // A profile left in the copy's temp, as a Chrome ended at its check leaves one: gone once a run has ended.
+        mkdirSync(join(copy.temp, 'left-profile'), { recursive: true });
+        writeFileSync(join(copy.temp, 'left-profile', 'planted'), 'x');
+        const r = await run(copy, 'catalogue', 60000), left = readdirSync(copy.temp);
+        return !r.finished ? 'the run did not finish' : left.length ? `left in its temp: ${left.join(', ')}` : '';
     } },
     { name: 'what a run left is waited for as long as the slowest measured', async run(copy) {
         // A process naming no mark starts one that names the copy's, again every 200 ms for as long as the

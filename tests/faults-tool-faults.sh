@@ -38,6 +38,7 @@ slow='what a run left is waited for as long as the slowest measured'
 ending='what its kill cannot end is set aside at the limit'
 due='a whole run only when due'
 low='under low memory one run at a time, said'
+emptied="a run's temp is emptied after it"
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
@@ -46,6 +47,7 @@ fault "a suite not ended at all"             "$goes"   "$runs" 'function endTree
 fault "jobs given out after a throw"         "$throws" "$runs" 'while (!threw && next < jobs.length)' 'while (next < jobs.length)'
 fault "a throw passed on under the jobs going" "$throws" "$runs" 'catch (e) { threw ??= { e }; }' 'catch (e) { threw ??= { e }; throw e; }'
 fault "what a run left given 3 s to go"      "$slow"   "$runs" 'export const clearLimit = ' 'export const clearLimit = 3000; const was = '
+fault "a run's temp kept"                    "$emptied" "$runs" '    emptyTemp(temp);' ''
 fault "one past its kill stops the run"      "$ending" "$runs" "const live = now.filter(pid => !answered.get(pid)?.failed);" 'const live = now;'
 fault "one past its kill set aside at once"  "$ending" "$runs" 'if (Date.now() - began > limit) {' 'if (Date.now() - began > limit || now.some(pid => answered.get(pid)?.failed)) {'
 fault "one past its kill forgotten"          "$ending" "$runs" 'ending = copy.ending ??= new Map()' 'ending = new Map()'

@@ -949,7 +949,9 @@ const menuOf = `JSON.stringify({ open: document.getElementById('list-status').ma
 await p.key('Enter'); await eased();
 const bareMenu = JSON.parse(await p.js(menuOf));
 // Its heading's room its padding alone, 6 above and 2 below: its box at the menu's padding, the first status at its end (a <p>'s own 12 around it was the owner's "way too much space", 11-23).
+// No heading is said so, never thrown: a throw here would end the suite before the menu's check is read.
 const headRoom = JSON.parse(await p.js(`(() => { const m = document.getElementById('list-status'), h = m.querySelector(':scope > .hk-menu-head'), s = getComputedStyle(m);
+    if (!h) return JSON.stringify({ head: 'none' });
     const first = [...m.children].find(e => e !== h && e.checkVisibility()), mr = m.getBoundingClientRect(), hr = h.getBoundingClientRect();
     return JSON.stringify({ margin: getComputedStyle(h).margin, padding: getComputedStyle(h).padding, above: Math.round(hr.top - mr.top - m.clientTop - parseFloat(s.paddingTop)), below: Math.round(first.getBoundingClientRect().top - hr.bottom) }); })()`));
 await p.key('ArrowUp'); await settled();
