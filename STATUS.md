@@ -35,8 +35,9 @@ menu [...] is open and you click on something clickable [...] the click should a
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
 Agreed (*"sure"*) and committed: a press outside a menu or panel goes on, but for its own button
 and outside a layer beneath still open; a dialog's dimmed screen only closes it (the gate 5 ran,
-5 caught, 0 missed, after a first that missed 1, LESSONS 11-23). **Next, exact:** 13b's link for the
-owner's look (`kit.html`, a menu open, a click on another ⋮ or a field), opened first; 14 on. LESSONS *Open* 11-23: a hook proposed.
+5 caught, 0 missed, after a first that missed 1, LESSONS 11-23); seen (`kit.html#list?filters=facets`,
+Genres open, then Type or the field), *"works"*. **Next, exact:** 14's link for the owner's look,
+opened first; 15 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
