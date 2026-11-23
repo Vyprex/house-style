@@ -30,11 +30,10 @@ faults** (11-23; 13c 7f836f9). **13a** (39998c4, Enter in a search, none chosen)
 (21635a8, the stepper's search to its top) seen, *"works"*; 13d emptied centres the current
 (mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's to
 change by keeping its search-page link at 0 found. **(13e)** the owner's: are the stepper rows' words centred? They sat 3.8 high
-(baseline in a taller row); centred, committed, to be seen on `#stepper`. **(13b)** *"When a
+(baseline in a taller row); centred (04caefb), seen (*"works"*). **(13b)** *"When a
 menu [...] is open and you click on something clickable [...] the click should also go through
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
-**Next, exact:** the owner's look at 13e on `http://localhost:5394/kit.html#stepper`; then
-13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
+**Next, exact:** 13b's proposal (one plan, what it rests on, the alternatives); 14 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
