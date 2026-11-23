@@ -938,8 +938,22 @@ never edits this file, the kit or its copy of it.
   picker (`hk-place`) and the stepper (`hk-stepper`); a dialog's title with ×, a wide dialog
   (560), and the key editor in one (`hk-keys`). Recipes for the answer lines, chips, notice bar,
   setting row, slider and dialog. Carried into Manhwara when the owner chooses.
-- **H5** — not tagged yet — The third batch (`reviews/h5-2026-11-18/concept.md`); its
-  paragraph is written at its tag. Decided in it (the owner's word, 2026-11-21): the kit shares
+- **H5** — not tagged yet — The third batch: what Manhwara's top bar, bell, global search, Home,
+  series page and Settings need, measured in its app (`reviews/h5-2026-11-18/concept.md`). The
+  catalogue in tiers, the look, the parts and the patterns, a pattern built only of parts. The
+  shell in two forms, the top bar and the rail, each project's pick, with what gives way and folds
+  first the app's own; the bell, its count on the icon's corner, opening a list in a layer (the
+  list's third kind, its rows as the page list's, each row's end giving way to Mark read); the
+  global search a popup the shell's search button opens, one key model for a field over a list in
+  a layer; See all one quiet look in its three places; moving around kept by step
+  (`places.js`). Covers and cards in one row, a status picker on a cover, Continue reading's row
+  of cards with one continue width; the art across the top, the facts, a large cover, a button as
+  wide as its column; a line of figures, tags, a long text folded; upright tabs, each a link; the
+  group of settings, the Settings pattern, the theme picker (`hk-themes`) and a group holding a
+  list. Sub-rows give way by the row's rule; a status stands apart from the accent (Rose's moved
+  toward orchid); a field's ground on a surface and in a panel. A smaller part's size, flatness,
+  tint and forms are its own options, which a larger part picks. Carried into Manhwara when the
+  owner chooses. Decided in it (the owner's word, 2026-11-21): the kit shares
   parts, icons, rules and motion, and each project lays out its own screens; a pattern is the
   kit's only where the owner decides it, for a kind several projects show or screens the owner
   wants alike, never because they show one kind, else the project's own;
