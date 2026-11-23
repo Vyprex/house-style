@@ -438,6 +438,8 @@ const stMany = await p.js(`(() => { const el = document.querySelector('${stp}');
     const row = getComputedStyle(el.querySelector('.hk-stepper-list > button'));
     el.open = false; return JSON.stringify([Math.round(opened), Math.round(searched), row.contentVisibility, row.containIntrinsicSize]); })()`).then(JSON.parse);
 // Measured on a loaded device (0.9 GB free): 110 and 43 ms; 195 to open with every row laid out.
+// At 0.78 GB free it once took 272: failing on this line alone at low memory, run controls again
+// alone before reading anything into it. The limit kept on the owner's word (LESSONS.md, 11-23).
 ok(stMany[0] < 250 && stMany[1] < 150 && stMany[2] === 'auto' && stMany[3] === 'auto 36px',
     `stepper: 5000 rows open and are searched quickly, a row off screen not laid out (${stMany})`);
 

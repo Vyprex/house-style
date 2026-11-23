@@ -211,17 +211,6 @@ A lesson is lifted only when all three hold:
   the two differ. Before a new rule or line gets its fault, grep for what already does its work,
   and plant the fault in the head first: from where it is read, does the wrong ending look different?
 
-- **2026-11-21 — Controls' stepper timing fails a clean pass under low memory even 1 at once.**
-  § Now had it failing once 4 at once. The gate for H5 item 10, 1 at once with 0.78 GB free (1.9
-  GB in Windows' memory compression), stopped at controls' clean pass: *5000 rows open … quickly*
-  took 272 ms to open, its limit 250 (110 measured at 0.9 GB free); the rows off screen were not
-  laid out, as they should not be. Controls alone straight after, 3 runs one after another: 3 of 3
-  passed, 172 checks each, 22–24 s. So a clean pass of controls that fails on that line alone, at
-  low memory, is run again alone before anything is read into it; and the gate, started again,
-  kept the other clean passes. Not changed: the limit. It is not what catches every row laid
-  out (that took 195 ms, under it; the `auto` reads catch it), only a gross slowness, so a
-  higher limit, or its reading of free memory, is the owner's to weigh.
-
 - **2026-11-21 — An edit made through a script slipped where the editor would not have.** A
   session changed `faults.mjs` and `tests/faults-tool-faults.sh` by a Python heredoc, its every
   replacement asserted once, against `CLAUDE.md`'s *edits are made with the editor tools*. The
@@ -1368,3 +1357,15 @@ out a path off this machine that § Now had named; it stays in that project's hi
   `--at-once`, goes 1 at once under 2.5 GB, saying so on its first line; a number given is kept
   and said as under it. Its proof (*under low memory one run at a time, said*) and five faults in
   `tests/faults-tool-faults.sh`. The rule left § Now.
+- **2026-11-21 — Controls' stepper timing fails a clean pass under low memory even 1 at once.**
+  § Now had it failing once 4 at once. The gate for H5 item 10, 1 at once with 0.78 GB free (1.9
+  GB in Windows' memory compression), stopped at controls' clean pass: *5000 rows open … quickly*
+  took 272 ms to open, its limit 250 (110 measured at 0.9 GB free); the rows off screen were not
+  laid out, as they should not be. Controls alone straight after, 3 runs one after another: 3 of 3
+  passed, 172 checks each, 22–24 s. The limit catches no planted fault (*stepper rows all laid
+  out* opens in 195 ms and is caught by the `auto` reads), only a gross slowness. **Kept** at 250,
+  on the owner's word (2026-11-23, *"I'll trust you about it"*): one failure at an extreme of
+  memory, and since item 8a a run under 2.5 GB goes 1 at once by itself; a higher limit, tuned to
+  that moment, would let a real slowing from 110 to 300 ms pass unheard. So a clean pass of
+  controls that fails on that line alone, at low memory, is run again alone before anything is
+  read into it; the check's comment says so.
