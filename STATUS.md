@@ -26,7 +26,8 @@ of settings has no line over its first row, under the heading (`--hk-first-line:
 (*Decided*). (8b) *"I'll trust you about it"*: the stepper's 250 ms kept (*Decided*). (8c) *"if
 that's the right thing to do, go for it"*: `--changed` by entry not built, replayed (*Decided*).
 (8d) *"I'll trust you about it"*: the pre-commit proves *a change's faults* on a suite commit.
-**Left:** 9 Context7's account. Looks on `kit.html`:
+(9) *"I'll trust you about it"*: Context7 waits for the older device's figures, signed out here.
+**Left:** looks on `kit.html`:
 10 item 19's card (*A group of settings, holding a list*); 11 *Upright tabs*; 12 *A line of
 figures*, *Tags*, *A long text, folded*; 13 item 21's chosen facet or step shaded as under the
 pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
@@ -36,7 +37,7 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 9 (Context7's account, put to the owner), then 10 on, one a message.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 10 (item 19's card, its link opened first and set to the case), then 11 on, one a message.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -71,8 +72,9 @@ chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch 
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
-**Waiting on the owner:** whether to make a Context7 account, the older device's figures to
-help; until then the newer device stays signed out, and its one message at a start is harmless.
+**Context7's account** waits for the older device's figures (the owner's word, 11-23, on the
+recommendation: deciding unmeasured either way weighed); until then the newer device stays signed
+out, and its one message at a start is harmless. Then put to the owner with them.
 
 ---
 
