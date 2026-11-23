@@ -338,7 +338,7 @@ hk-themes > button[aria-checked="true"] .hk-themes-pills > .hk-icon { visibility
    the reader panel's): on a .hk-card that shade is the card's own; where it opens a list ⌄ 18 at its
    end, turning ⌃.
    Open: 10 under it the pill search field, 8 under that the list, 260 high at most in its own scroll
-   (the bar's 14 kept clear); rows 36, padding 6 10, radius 8, the number 14 px 600 in 42 at least, 12
+   (the bar's 14 kept clear); rows 36, their words centred, padding 6 10, radius 8, the number 14 px 600 in 42 at least, 12
    after it the name in the muted grey; the current row shaded by the menu's rule; nothing found,
    centred in the faint grey. A row off screen is not laid out (content-visibility), so thousands of
    rows open as fast as a few. */
@@ -363,8 +363,11 @@ hk-stepper { display: block; min-width: 0; contain: inline-size; }
 .hk-stepper-box > .hk-scroll { max-height: 260px; }
 .hk-stepper-list { display: flex; flex-direction: column; padding-right: 14px; }
 .hk-stepper-list > button {
-    display: flex; align-items: baseline; gap: var(--space-3); flex: none; min-height: 36px; padding: 6px 10px;
+    display: flex; align-items: center; gap: var(--space-3); flex: none; min-height: 36px; padding: 6px 10px;
     border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text); text-align: left; outline: 0;
+    /* Its words centred in its height, the number and the name level as both are 14 px (the owner,
+       2026-11-23, item 13e: by their baseline a row taller than its line held them at its top, the
+       digits 12.6 under its top and 16.4 over its foot). */
     /* The size a row not laid out is taken at is its content box's: 36 less the padding, so the
        list is as long before its rows are drawn as after, and the current row centred on opening
        stays there (item 13c; at 36 each such row took 48). */

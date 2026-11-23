@@ -26,18 +26,15 @@ switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
 H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Item 13's look found three
-faults** (11-23; 13c built and seen, 7f836f9). **(13a)** Enter in a search, none chosen; the owner:
-*"the same way as in Manhwara, [...] you press enter while not having selected any of the results
-and you are redirected to the actual searchpage with your search. If there is nothing to be
-redirected to it should just somehow exit the searchfield so you cannot type into it anymore, but
-arrow keys should still do the same"*. Turned down: a plain blur; picking the only row left.
-Committed (39998c4). **(13d)** the owner's: the stepper's search kept the list's scroll (at 50,
-*1* showed 133 first). Committed (21635a8), seen (*"works"*): words typed, the list to its top; emptied, the
-current centred (mine, put to the owner: or the top). **(13b)** *"When a
+faults** (11-23; 13c 7f836f9). **13a** (39998c4, Enter in a search, none chosen) and **13d**
+(21635a8, the stepper's search to its top) seen, *"works"*; 13d emptied centres the current
+(mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's to
+change by keeping its search-page link at 0 found. **(13e)** the owner's: are the stepper rows' words centred? They sat 3.8 high
+(baseline in a taller row); centred, committed, to be seen on `#stepper`. **(13b)** *"When a
 menu [...] is open and you click on something clickable [...] the click should also go through
 and do the intended action."* (`INTERFACE.md` 696; `layers.js`; a dialog's backdrop weighed.)
-**Next, exact:** give the owner `http://localhost:5394/kit.html#shell`,
-`#menu` (Creator), `#stepper`; then 13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
+**Next, exact:** the owner's look at 13e on `http://localhost:5394/kit.html#stepper`; then
+13b's proposal; 14 on. LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

@@ -313,8 +313,9 @@ ok(await attr(pp, 'value') === 'bc' && (await ppLook()).value === 'Bottom centre
 // lines (the heading 14 px 600 over its line 12 px muted) or 40 with one, radius 12, padding 0 12 0 14,
 // on --surface, --surface-low under the pointer and open; ⌄ 18 at its end where it opens a list,
 // turned when open. Open: 10 under it the pill search 40, focused; 8 under that the list, 260 at most,
-// the current row in view and shaded by the menu's rule; rows 36, padding 6 10, radius 8, the number
-// 600 in 42, the name 12 after it, muted; nothing found centred in the faint grey.
+// the current row in view and shaded by the menu's rule; rows 36, their words centred in them (within
+// 1 px), padding 6 10, radius 8, the number 600 in 42, the name 12 after it, muted; nothing found
+// centred in the faint grey.
 const stp = '#st', stw = '#st-week';
 const stLook = sel => p.js(`JSON.stringify((() => { const probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
     const el = document.querySelector('${sel}'), r = e => e.getBoundingClientRect(), cs = e => getComputedStyle(e);
@@ -335,7 +336,8 @@ const stOpenLook = () => p.js(`JSON.stringify((() => { const probe = (k, v) => {
     return { shown: cs(box).display !== 'none', under: Math.round(r(field).top - r(mid).bottom), field: [r(field).height, cs(field).borderRadius, document.activeElement === field, field.placeholder],
         list: [Math.round(r(area).top - r(field).bottom), r(area).height], rows: rows.length, names: rows.slice(0, 3).map(b => b.textContent),
         current: cur ? [cur.dataset.value, r(cur).top >= r(area).top && r(cur).bottom <= r(area).bottom, cs(cur).backgroundColor === probe('backgroundColor', 'var(--hairline-strong)')] : null,
-        row: row ? [r(row).height, cs(row).padding, cs(row).borderRadius, r(n).width >= 42 && Math.round(r(nm).left - r(n).right) === 12 && cs(n).width === '42px', cs(n).fontWeight, cs(nm).color === probe('color', 'var(--text-muted)')] : null,
+        row: row ? [r(row).height, cs(row).padding, cs(row).borderRadius, r(n).width >= 42 && Math.round(r(nm).left - r(n).right) === 12 && cs(n).width === '42px', cs(n).fontWeight, cs(nm).color === probe('color', 'var(--text-muted)'),
+            [n, nm].every(e => Math.abs((r(e).top - r(row).top) - (r(row).bottom - r(e).bottom)) <= 1)] : null,
         empty: cs(empty).display === 'none' ? null : [empty.textContent, cs(empty).textAlign, cs(empty).color === probe('color', 'var(--text-faint)')] }; })())`).then(JSON.parse);
 await p.js(`document.querySelector('${stp}').scrollIntoView({ block: 'start' })`); await p.drawn();
 const stRow = await box(stp + ' .hk-stepper-row');
@@ -392,8 +394,8 @@ ok(so.shown && s2.mid[5] === 'true' && s2.mid[4] === 'low' && /^matrix\(-1, .*-1
     `stepper: open, the middle --surface-low and ⌄ turned (${JSON.stringify([s2.mid, s2.chevron])})`);
 ok(so.under === 10 && so.field.join() === '40,999px,true,Find a chapter' && so.list[0] === 8 && so.list[1] <= 260 && so.list[1] > 200 && so.rows === 300,
     `stepper: 10 under it the pill search 40, focused; 8 under that the list, 260 at most, all 300 rows (${JSON.stringify([so.under, so.field, so.list, so.rows])})`);
-ok(JSON.stringify(so.current) === '["56",true,true]' && JSON.stringify(so.row) === '[36,"6px 10px","8px",true,"600",true]',
-    `stepper: the current row in view, shaded by the menu's rule; rows 36, padding 6 10, radius 8, the number 600 in 42, the name 12 after it, muted (${JSON.stringify([so.current, so.row])})`);
+ok(JSON.stringify(so.current) === '["56",true,true]' && JSON.stringify(so.row) === '[36,"6px 10px","8px",true,"600",true,true]',
+    `stepper: the current row in view, shaded by the menu's rule; rows 36, their words centred, padding 6 10, radius 8, the number 600 in 42, the name 12 after it, muted (${JSON.stringify([so.current, so.row])})`);
 const stTop = () => p.js(`document.querySelector('${stp} .hk-stepper-list').scrollTop`);
 const openedTop = await stTop();
 await type('night');
