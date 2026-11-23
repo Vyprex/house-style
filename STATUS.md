@@ -18,10 +18,11 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. Manhwara's carry of 19b noted in
-`reviews/h5-2026-11-18/manhwara/README.md`, *At the carry* 5. **Next, exact:** the owner's word
-on 13d's open question (emptied, the stepper's search centres the current, mine, or goes to the
-top), put 11-23; then (1)–(3) and 13d's answer built together, each its INTERFACE.md rule, one
-gate, each shown to the owner on `kit.html` as the walk-through did; then H5's paragraph
+`reviews/h5-2026-11-18/manhwara/README.md`, *At the carry* 5. 13d's open question decided (the
+owner, 11-23, *"your recommendation"*): emptied, the stepper's search centres the current again,
+as on opening; already built (`controls.js` 316), nothing changes. **Next, exact:** (1)–(3)
+built together, each its INTERFACE.md rule, one gate, each shown to the owner on `kit.html` as
+the walk-through did (kit server: `node kit/web/tools/serve.mjs 5394`); then H5's paragraph
 (`INTERFACE.md` 927), the tag's whole run (1113 faults), the tag, the carry. LESSONS *Open*
 11-23: two hooks proposed, and a watcher left holding the gate's log.
 

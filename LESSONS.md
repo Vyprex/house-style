@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-23 — Three decisions sat unbuilt in § Now for a day, read as done.** The walk-through's
+  (1)–(3) were written *Decided* at its start (de4bdad, e2204b2), beside items that were built
+  each in its own commit; the plan to build them together at the end was one clause in a growing
+  paragraph, and three handovers carried *Decided* without saying *not built*. Found only when
+  the walk-through ended and the commits were asked (`git log` for a commit of each). Kept: a
+  decision waiting to be built is written *decided, not built yet* in § Now, and a session that
+  closes a run of items asks the log for each decision's build commit before naming the next step.
+
 - **2026-11-23 — The gate's log was held open by watchers no session still had.** After 19b's
   gate, `rm faults-run.txt` failed with *Device or resource busy*: TaskStop had ended the
   session's Monitor but left its `tail -F faults-run.txt` running, and another `tail -F` of the
