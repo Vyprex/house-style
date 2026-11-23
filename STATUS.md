@@ -17,11 +17,14 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
 `#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
 360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). H5's paragraph
-written (e71a6c6; its date at the tag). **Next, exact:** the owner's answer on a shorter whole
-run (11-23: "the full run would take too much time, we'll have to find a better way"; proposed:
-a fault runs only its check's section of the suite, measured on the configurator first), then
-the whole run (1156 faults now, ~16 s each as things stand: `--whole tag`, detached, ~5 h; its
-watch ends also on the process gone and on `nothing run`), the tag,
+written (e71a6c6; its date at the tag). **The whole run is going** (11-23 evening, `tools/faults-detached.mjs --whole tag`, process
+15788 (cmd), 1156 faults, 1 at once at 1.7 GB free, about 5 h, into `faults-run.txt`), run as
+always: the owner left it to the session (11-23), which weighed running each fault through its
+check's section alone and set it aside for this tag (a change to `suite.mjs`, the harness, calls
+a whole run of its own, and the tag, which Manhwara's Round 2 waits for, would wait a day more);
+for the gate it may be weighed later, measured on the configurator. **Next, exact:** read
+`faults-run.txt`'s last line (its count; without it the run was cut short) and every `WRONG`
+line; fix each WRONG and rerun those faults alone; then the tag,
 the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
 two hooks, a watcher left on the gate's log, a watch that waited on a gate already stopped.
 
