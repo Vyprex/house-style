@@ -17,8 +17,7 @@ Amber alone changes; Forest's `--good` (0.050) by the same rule. (2) A sub-row h
 the main row's rule (`kit.html#list?picks=off&sub-rows=on&w=400`). (3) A field in a group's box
 on `--surface` as the pills' bar, focus `--surface-high` (`taste.html`'s last section). The
 owner's words in de4bdad, e2204b2. (4)–(12) settled, each the owner's word in its commit
-(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 16 item 7's *Back, Forward
-and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
+(2fb8f8e to f88a6e1; 4–7 built, 8–9 *Decided*, 10–12 seen). **Left:** looks on `kit.html`: 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
 switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
@@ -29,9 +28,13 @@ press outside a menu going on to its act. Open from 13d: emptied, the stepper's 
 current (mine, put to the owner: or the top); with nothing found Enter leaves the field, the app's
 to change by keeping its search-page link at 0 found. **15 seen** (*"looks good"*, 11-23): See
 all (`#link`) *"sure"*; 15a the bell's count 16 high, 15b a row's end the badge first, the time at
-the end (7535732). **Next, exact:** 16, item 7's *Back, Forward and a reload*: find it in
-`kit.html`'s list, open its link headless first (`checks/browser.mjs`, the stage `.kc-stage
-iframe`, the case read and pictured), then give the owner the link and what to click; 17 on.
+the end (7535732). **16 seen** (*"seems to work"*, 11-23): item 7's *Back, Forward and a reload*
+on `web/test/places.html` direct (in the stage a reload is `kit.html`'s); its links only at a
+screen's top, so a screen is left scrolled by Back or Forward; links that stay at the top offered,
+not taken. **Next, exact:** 17, item 8's shelf page: find it in `kit.html`'s list, open its link
+headless first (`checks/browser.mjs`, the stage `.kc-stage iframe`, the case read and pictured;
+`click` scrolls to its target first, so press in place by `.click()` where the place matters),
+then give the owner the link and what to click; 18 on.
 LESSONS *Open* 11-23: a hook proposed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
