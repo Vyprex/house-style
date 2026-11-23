@@ -20,16 +20,15 @@ owner's words in de4bdad, e2204b2. (4) *Rows in a layer* as `layer-list.html`'s 
 a"*, committed (2fb8f8e); 4b committed. (5) *"No line in a group"* (392c7b4). (6) *"delete"*
 (55c7b7d). (7) *"give it the inset"* (3d2a11f); 7b (5c7d209). (8a–8d, 9): b38a5b3, ec8f6a0,
 04bbeac, 6d322f3, cf0d3ef, each the owner's word in its commit. (10), (11) *"works"*: item 19's
-card, *Upright tabs* seen (5c4a87a, this commit).
-**Left:** looks on `kit.html`: 12 *A line of figures*, *Tags*, *A long text, folded*;
-13 item 21's chosen facet or step shaded as under the pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
+card, *Upright tabs* seen (5c4a87a, 403eb2f). (12) *"sure"*, figures the app's own (this commit).
+**Left:** looks on `kit.html`: 13 item 21's chosen facet or step shaded as under the pointer, no ↵; 14 item 20 (9fc01a3–5dd08f7): the popup 560, its rows 400 at most, its centred
 empty line, the side by tiers; 15 857eb80, 2a5d02d, 1096873, item 6; 16 item 7's *Back, Forward
 and a reload*; 17 item 8's shelf page (*Patterns › Screens*), its heading 1.5 lower with a
 switch; 18 item 10's chips (+ Bookmark, *Bookmark as*) and *Status on the cover*; 19 item 12's
 `#facts` (the opener accent on hover), `#backdrop`, `#button` *As wide as its column* with
 *Cover above* and *In the library*; 20 the stage-bar rule (`kit.html` 46), a row's ⋮ lit while
 its menu is out. Then the decisions built together, one gate, the looks agreed on `kit.html`;
-H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 12 (*A line of figures*, *Tags*, *A long text, folded*, each link opened first and set to the case), then 13 on, one a message.
+H5's paragraph, the tag's whole run (1113 faults), the tag, the carry. **Next, exact:** 13 (`kit.html#menu`'s Creator, `#stepper`; links opened first, keys tried), then 14 on, one a message.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
