@@ -30,11 +30,14 @@ the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A commit
 `kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). **Item B
 committed** (cf5d0e1, INTERFACE.md *What appears fades*; seen, *"works"*, 11-24; gate 34 ran,
 33 caught, 1 missed, the missed one a fault written wrong, then alone 1 ran, 1 caught, 0 missed).
-**The exact next step:** item C, what opens in a fade and a drop of 4 (240): read its part of
-`concept.md` and `taste.html`, then rule, code, tests, the owner's look on `kit.html`, the gate.
-Then D, the kinds; tag H7. Manhwara's carry takes H3–H7 (§ Next: *H5*).
-LESSONS *Open* 11-24: the gate's header, a whole run unasked, a covers drag, a slide read early,
-a fault written twice wrong (a fault is run alone, about a minute, before the gate again).
+**Item C built, uncommitted** (`git diff`: sub-rows and `hk-more` unfold on a mark set at the
+press; the tags have no *Show N more*; list-options' covers tick-box check fixed, broken since B).
+Suites clean: controls 244, list-options 185, configurator 227 alone, pick-menu 38, reorder 63,
+list 192. **Its gate started** (32 faults, about 32 minutes; log `gate-h7c.log` in
+`%TEMP%\claude\7dd17ef56055dd87\3860efd7-ac29-4901-b30a-a1ee062e512c\scratchpad\`).
+**The exact next step:** that log's end (ran, caught, missed; gone or cut: `faults.mjs --changed`
+again, detached); the owner's look (asked: `kit.html#list?sub-rows=on&picks=off&picture=cover`,
+`#more`); commit C with the numbers, push. Then D, the kinds; tag H7; Manhwara's carry H3–H7.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

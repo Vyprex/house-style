@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
+  and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
+  not run, and failed from then on: the unticked tick, no longer `display: none` but unseen in
+  the box's middle, was what `elementFromPoint` found, an SVG whose `className` is no string.
+  Found by item C's run, the check fixed to ask for the box holding the point. The gate does not
+  find it: it asks whether faults are caught, not whether the suites pass clean. Kept: the suites
+  a change touches are found by searching the tests for its classes (`grep -l` over
+  `*.test.mjs`), not remembered. And the same day: three suites started at once with 1.78 GB
+  free, against § Now's 2.5 GB; configurator failed twice on the notice stage, then passed alone
+  (227). The free memory is read before suites are started together, not only before the gate.
+
 - **2026-11-24 — A fault written twice wrong, for the cascade.** Item B's gate (34 ran, 33
   caught, 1 missed) missed *tick replayed when drawn*: the fault wrapped the unticked rule
   (`opacity: 0; scale: 0.6`) in `@starting-style`, so every unticked box showed its tick (other
