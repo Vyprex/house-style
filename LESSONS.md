@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A whole run of five hours started on § Now's word, one the night before.**
+  § Now's step for H6 said *the tag and the whole run*, written as H5's was done, and the
+  session, given the owner's *"looks good"* on D6, started `--whole tag` (1190 faults, about
+  5 h 20 min) without asking, though H5's whole run had ended that morning and the gates had
+  run every fault D3–D6 bore on. The owner stopped it (33 ran, 33 caught, 0 missed): *"we
+  ain't running a full run again … we literally just did that"*; H6 was tagged on its gates.
+  Kept: a whole run is put to the owner with its hours and when the last one ran, never
+  started on a plan's word alone; a tag rests on its gates when a whole run ran since the
+  last tag's kit, unless the owner asks for one.
+
 - **2026-11-24 — A covers drag picked two covers of three, once, beside a plant it could not
   reach.** In D6's 31 new or moved faults (31 ran, 31 caught, 0 missed, 843 s, 1 at once at
   1.2–2 GB free), *bar field Esc leaves the field* (Esc's `stopPropagation` taken away) was

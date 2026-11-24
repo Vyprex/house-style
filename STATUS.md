@@ -25,19 +25,12 @@ should set *Animations* to Off is the owner's, kit-wide.
 **D6 committed** (e5834a9; its 31 new or moved faults 31 ran, 31 caught, 0 missed, 843 s; the
 gate 64 ran, 64 caught, 0 missed, 1775 s; both 1 at once, started outside Claude Code and
 watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-number
-icon="score"` in the bar, the confirm where Delete stood. H6's D3, D5 and D6 are all in.
-**The owner's look at D6** on `kit.html#list`: *"looks good"* (11-24). **H6's whole run
-started** (11-24, `tools/faults-detached.mjs --whole tag`, process 19236, 1190 faults, 1 at once
-at 0.9 GB free; about 5 h 20 min by 16 s a fault), its lines in `faults-run.txt`. **The exact
-next step:** a run still going is watched with Monitor (only lines not *as it should* or
-*clean*, and the process gone); once ended, its closing line read and its numbers said (ran,
-caught, missed, did not run); one not as it should is fixed and run alone, as H5's was. Then,
-as H5 (0f8ca1a): an **H6** entry in INTERFACE.md *Changes* (2026-11-24; chikari's D3, D5, D6:
-the facets menu's three states, a menu or panel closing in 90 ms, the selection bar counting of
-all with *Clear*, a rating field and the confirm in place; D4 out, D10's motion after the
-carry), committed as *H6: tagged, its whole run as it should be* with the run's numbers,
-`git tag H6` on it, both pushed (`git push origin H6`); `faults-run.txt` deleted after.
-LESSONS *Open* 11-24: a covers drag failed once beside a plant it could not reach (watch for a
+icon="score"` in the bar, the confirm where Delete stood. The owner's look: *"looks good"*.
+**H6 tagged** (f7910e8, 11-24) on its gates, **no whole run**, the owner's word: *"we ain't
+running a full run again … we literally just did that"* (H5's, the night before; the one
+started was stopped at 33 ran, 33 caught, 0 missed). **The exact next step:** the owner's to
+choose. Manhwara's § Next still says *up to H5*; at its carry it takes H3–H6 (a line there, in
+its repository, when the owner says). LESSONS *Open* 11-24: a whole run started unasked; a covers drag failed once beside a plant it could not reach (watch for a
 second). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch on a gate
 already stopped.
 
