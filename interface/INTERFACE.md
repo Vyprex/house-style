@@ -938,7 +938,7 @@ never edits this file, the kit or its copy of it.
   picker (`hk-place`) and the stepper (`hk-stepper`); a dialog's title with ×, a wide dialog
   (560), and the key editor in one (`hk-keys`). Recipes for the answer lines, chips, notice bar,
   setting row, slider and dialog. Carried into Manhwara when the owner chooses.
-- **H5** — not tagged yet — The third batch: what Manhwara's top bar, bell, global search, Home,
+- **H5** — 2026-11-24 — The third batch: what Manhwara's top bar, bell, global search, Home,
   series page and Settings need, measured in its app (`reviews/h5-2026-11-18/concept.md`). The
   catalogue in tiers, the look, the parts and the patterns, a pattern built only of parts. The
   shell in two forms, the top bar and the rail, each project's pick, with what gives way and folds
