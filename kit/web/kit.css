@@ -283,6 +283,35 @@ hk-icon { display: inline-flex; flex: none; }
    line's height than they do (34 of its 38), so the line is theirs and it is centred in it. */
 .hk-list-top.hk-one-line > .hk-end { margin-left: auto; align-self: center; }
 .hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) > .hk-segmented.hk-end { margin-block: -2px; }
+/* The marker that slides (H7, chikari's D10; marker.js): in pills joined in one bar, the top bar's
+   places, upright tabs and the rail's places, the chosen one's ground is one block under the group
+   (data-hk-marked, its place in --hk-marker-*), sliding to the next chosen on the marker's time,
+   the one chosen standing clear on it. The words' colour and thickening and the icon's colour change
+   on the same time: an icon without its own snapped from the accent to the tab's ink and then went
+   grey (the owner saw it flicker, 11-24). The rail's places and its foot are each a group: only
+   what stands next to each other slides (the owner, 11-24). The pointer's shade under a place
+   or tab eases in and out (120, as a row's): it had snapped, the colour change felt abrupt (the
+   owner, 11-24), in a group with none chosen too (the rail's places while its foot's is shown);
+   the one chosen goes clear at once, the block coming under it. Without marker.js each keeps its
+   own ground. */
+:is(.hk-segmented:not(.hk-apart), .hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot) { position: relative; isolation: isolate; }
+[data-hk-marked]::before {
+    content: ''; position: absolute; z-index: -1; left: 0; top: 0; pointer-events: none;
+    width: var(--hk-marker-w); height: var(--hk-marker-h); translate: var(--hk-marker-x) var(--hk-marker-y);
+    transition: translate var(--motion) var(--ease), width var(--motion) var(--ease), height var(--motion) var(--ease);
+}
+[data-hk-marked][data-hk-still]::before { transition: none; }
+.hk-segmented[data-hk-marked]::before { border-radius: 9px; background: var(--surface-variant); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+.hk-segmented.hk-icons[data-hk-marked]::before { box-shadow: none; }
+.hk-place-switch[data-hk-marked]::before { border-radius: var(--radius-pill); background: var(--surface-variant); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+.hk-tabs[data-hk-marked]::before { border-radius: var(--radius-small); background: var(--surface-high); }
+:is(.hk-rail-places, .hk-rail-foot)[data-hk-marked]::before { border-radius: var(--radius); background: var(--surface-high); }
+.hk-segmented[data-hk-marked] > button[aria-checked="true"], .hk-place-switch[data-hk-marked] > a[aria-current="page"],
+.hk-tabs[data-hk-marked] > .hk-tab[aria-current="page"], :is(.hk-rail-places, .hk-rail-foot)[data-hk-marked] > .hk-place[aria-current="page"] { background: transparent; box-shadow: none; transition-property: color, text-shadow, opacity; }
+:is(.hk-segmented[data-hk-marked], .hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot) > * {
+    transition: color var(--motion) var(--ease), text-shadow var(--motion) var(--ease), opacity var(--motion), background var(--motion-quick);
+}
+:is(.hk-segmented[data-hk-marked], .hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot) > * .hk-icon { transition: color var(--motion) var(--ease); }
 
 /* A place picker (hk-place, H4; Manhwara's reader panel): where a thing stands on the screen, one of
    six small screens in a grid of three, 6 apart, each 40 high, radius 8, the strong hairline; a mark

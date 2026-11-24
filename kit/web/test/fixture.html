@@ -601,6 +601,7 @@
     import { closeDialog, say } from '../layers.js';
     import '../scrollbar.js';
     import '../picks.js';
+import '../marker.js';
 
     // Icons named in the markup by meaning.
     for (const s of document.querySelectorAll('svg[data-icon]')) s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', `class="${s.getAttribute('class')}"`);

@@ -339,11 +339,15 @@ const shellAt = () => p.js(`JSON.stringify((() => {
     const ends = [...document.querySelectorAll('.hk-topbar-end > *')].map(e => e.getBoundingClientRect());
     const places = [...document.querySelectorAll('.hk-rail-places > .hk-place')].map(e => e.getBoundingClientRect());
     const cur = document.querySelector('.hk-rail [aria-current="page"], .hk-place-switch [aria-current="page"]');
+    // The ground under it: the marker's (H7, marker.js), standing on it, the place itself clear.
+    const under = e => { const g = e.parentElement, m = getComputedStyle(g, '::before'), [x, y = '0px'] = m.translate.split(' '), at = [parseFloat(x), parseFloat(y), parseFloat(m.width), parseFloat(m.height)];
+        return g.hasAttribute('data-hk-marked') && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'
+            && [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight].every((v, i) => Math.abs(v - at[i]) < 1) ? m.backgroundColor : 'no marker on it'; };
     return { bar: r('.hk-topbar'), field: r('.hk-topbar-field'), mid: Math.round(innerWidth / 2), barMid: (() => { const b = document.querySelector('.hk-topbar').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
         fieldMid: (() => { const b = document.querySelector('.hk-topbar-field').getBoundingClientRect(); return Math.round(b.x + b.width / 2); })(),
         name: cs('.hk-app-name') && [cs('.hk-app-name').fontSize, cs('.hk-app-name').fontWeight, cs('.hk-app-name').color === tok('var(--text)', 'color')].join(),
-        sw: r('.hk-place-switch'), cur: cur && { h: Math.round(cur.getBoundingClientRect().height), w: Math.round(cur.getBoundingClientRect().width), ground: getComputedStyle(cur).backgroundColor,
-            raised: getComputedStyle(cur).backgroundColor === tok('var(--surface-variant)'), high: getComputedStyle(cur).backgroundColor === tok('var(--surface-high)'),
+        sw: r('.hk-place-switch'), cur: cur && { h: Math.round(cur.getBoundingClientRect().height), w: Math.round(cur.getBoundingClientRect().width), ground: under(cur),
+            raised: under(cur) === tok('var(--surface-variant)'), high: under(cur) === tok('var(--surface-high)'),
             ink: getComputedStyle(cur).color === tok('var(--text)', 'color'), icon: getComputedStyle(cur.querySelector('.hk-icon')).color === tok('var(--accent)', 'color'),
             iconSize: Math.round(cur.querySelector('.hk-icon').getBoundingClientRect().width), word: [getComputedStyle(cur).fontSize, getComputedStyle(cur).fontWeight].join(), text: cur.textContent.trim() },
         ends: ends.map(b => Math.round(b.width)).join(), gaps: ends.slice(1).map((b, i) => Math.round(b.left - ends[i].right)).join(), endRight: ends.length ? Math.round(innerWidth - ends.at(-1).right) : null,
@@ -390,16 +394,38 @@ ok(railShell.cur.high && railShell.cur.ink && railShell.cur.icon && railShell.cu
 ok(railShell.bar.x === 80 && railShell.bar.h === 60 && railShell.field.w === 480 && railShell.fieldMid === railShell.barMid && railShell.ends === '',
     `rail stage: beside it the top line, the search alone at its middle (${JSON.stringify([railShell.bar, railShell.field, railShell.barMid])})`);
 const other = await p.centre('.hk-rail-places > .hk-place:not([aria-current])');
-await p.mouse('mouseMoved', other.x, other.y, 'none'); await settled();
+await p.mouse('mouseMoved', other.x, other.y, 'none'); await eased();
 const railHover = await shellAt();
 ok(railHover.hover.shade && railHover.hover.ink, `rail stage: the pointer's shade and ink on another place (${JSON.stringify(railHover.hover)})`);
 await p.mouse('mouseMoved', 700, 400, 'none');
 await p.js(`scrollTo(0, 300)`); await settled();
 const railScrolled = await shellAt();
 ok(railScrolled.rail?.y === 0 && railScrolled.bar?.y === 0, `rail stage: it and the top line stay as the page scrolls (${JSON.stringify([railScrolled.rail, railScrolled.bar])})`);
-await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail-places > .hk-place:not([aria-current])'); await settled();
+await p.js(`scrollTo(0, 0)`); await p.click('.hk-rail-places > .hk-place:not([aria-current])'); await eased();
 const railPressed = await shellAt();
 ok(railPressed.cur.text === 'Library' && railPressed.said === 'Library shown', `rail stage: pressing the Library shows it alone, said (${JSON.stringify([railPressed.cur?.text, railPressed.said])})`);
+// The rail's places and its foot each a group (the owner, 11-24: only what stands next to each
+// other slides). Slowed and read a frame after each press: from the Library to Settings the block
+// leaves the places and stands under Settings at once; from Settings to Downloads it slides.
+const railGroups = () => p.js(`(() => { const sliding = g => g.getAnimations({ subtree: true }).filter(a => a.effect?.target === g && a.effect.pseudoElement === '::before' && a.playState === 'running').length;
+    const places = document.querySelector('.hk-rail-places'), foot = document.querySelector('.hk-rail-foot');
+    return { places: places.hasAttribute('data-hk-marked'), foot: foot.hasAttribute('data-hk-marked'), sliding: sliding(places) + sliding(foot) }; })()`);
+const unslowRail = await slowed(`document.querySelector('.hk-rail')`);
+await p.click('.hk-rail-foot > a[data-place="settings"]'); await p.drawn();
+const crossed = await railGroups(); await eased();
+const footPressed = await shellAt();
+await p.click('.hk-rail-foot > a[data-place="downloads"]'); await p.drawn();
+const within = await railGroups(); await eased();
+// The pointer's shade on a place still eases in where its group has none chosen (the places, while
+// the foot's is shown).
+const home = await p.centre('.hk-rail-places > .hk-place:first-child');
+await p.mouse('mouseMoved', home.x, home.y, 'none'); await p.drawn();
+within.hoverEases = await p.js(`document.querySelector('.hk-rail-places > .hk-place:first-child').getAnimations().filter(a => a.playState === 'running').map(a => a.transitionProperty).includes('background-color')`);
+await p.mouse('mouseMoved', 700, 400, 'none'); await eased();
+await unslowRail();
+ok(railPressed.cur.high && footPressed.cur.high && footPressed.cur.text === 'Settings' && !crossed.places && crossed.foot && crossed.sliding === 0 && within.sliding > 0 && within.hoverEases,
+    `rail stage: its places and its foot each a group, the block from the Library under Settings at once, from there sliding to Downloads; the shade on Home easing in (${JSON.stringify({ library: railPressed.cur?.ground, settings: [footPressed.cur?.text, footPressed.cur?.ground], crossed, within })})`);
+await p.click('.hk-rail-places > .hk-place:first-child'); await eased();
 // The places in the middle: centred in the window's height, as much room above the first as under
 // the last to the window's end, the foot staying 12 above the end; without the option the first
 // place is 12 from the top. As the window grows shorter they rise once 24 is all that is left to

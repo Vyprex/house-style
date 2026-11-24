@@ -126,7 +126,7 @@ export const parts = [
         fixture: { section: 'controls', cards: ['2 · A switch'] } },
     { id: 'pills', name: 'A row of pills', group: 'controls', state: built, line: 'Which control for what, 3',
         content: 'The choices and their words, as many as fit one line at the narrowest width.',
-        fixed: ['The chosen pill grey unless the project says why the accent', 'Nothing moves when another is chosen'],
+        fixed: ['The chosen pill grey unless the project says why the accent', 'Nothing moves when another is chosen but its ground, which slides there (joined in one bar; apart, it fades)'],
         options: [
             { id: 'look', name: 'Pill style', says: 'One shared grey bar, or apart with the chosen filled.', group: 'Shape', default: 'joined', values: [
                 { id: 'joined', name: 'Joined in one bar', how: 'hk-segmented' },
@@ -677,7 +677,7 @@ export const parts = [
     // of them and the main column (H5, item 20).
     { id: 'topbar', name: 'The top bar', group: 'rail', state: built, line: 'On the desktop',
         content: 'The app\'s name; its places, two at most, each a name and an icon; the field, where it has one; the icons at its end, the bell\'s count; below its least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
-        fixed: ['The places are links; the place shown says so (aria-current)', 'The name in ink leading to the start, the places one switch, the icons at the end 40, 4 apart',
+        fixed: ['The places are links; the place shown says so (aria-current)', 'The name in ink leading to the start, the places one switch, its ground sliding to the place shown, the icons at the end 40, 4 apart',
             '60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut'],
         classes: ['hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch'],
         use: ['<header class="hk-topbar"> first in the main column, holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch" aria-label="Places"> of two <a> places at most, each an <svg class="hk-icon"> then its word), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label). Beside a rail it holds its .hk-topbar-field alone (the shell).',
@@ -708,7 +708,7 @@ export const parts = [
         holds: { in: '.hk-topbar-field', says: 'Its field: the shell\'s search, or the app\'s own (an address).' } },
     { id: 'rail', name: 'The rail', group: 'rail', state: built, line: 'On the desktop',
         content: 'Its places, three to five, each a name and an icon; at its foot what stays in sight and what is no place, the bell\'s count.',
-        fixed: ['The places are links; the place shown says so (aria-current)', '80 wide, the window\'s whole height, staying as the page scrolls; its places 64 × 56, 4 apart, the place shown with its icon in the accent',
+        fixed: ['The places are links; the place shown says so (aria-current)', '80 wide, the window\'s whole height, staying as the page scrolls; its places 64 × 56, 4 apart, the place shown with its icon in the accent, its ground sliding to the next shown',
             'Its places in the middle centred in the window\'s height, at least 24 above the foot'],
         classes: ['hk-rail', 'hk-rail-places', 'hk-rail-foot', 'hk-place'],
         use: ['<nav class="hk-rail" aria-label="Places"> first in the .hk-shell, holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here).',
@@ -724,7 +724,7 @@ export const parts = [
         content: 'Its sections, each a name, an icon and its address; which is shown.',
         fixed: ['Each tab a link to its section\'s address, so a middle click opens it in a new tab; the one shown says so (aria-current)',
             'A column, 2 apart; each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its word, 14 px in the muted grey',
-            'The one shown lit as the rail\'s place: the highest surface, full ink thickened, its icon in the accent; nothing moves'],
+            'The one shown lit as the rail\'s place: the highest surface, full ink thickened, its icon in the accent; nothing moves but its ground, which slides to the next shown'],
         classes: ['hk-tabs', 'hk-upright', 'hk-tab'],
         use: ['<nav class="hk-tabs hk-upright" aria-label="<the screen>"> of <a class="hk-tab" href="<the section\'s address>">, each an <svg class="hk-icon"> then its word. Tabs across wait for a project that shows them.',
             'The app sets aria-current="page" on the tab shown. A plain click shows its section in place: the app scrolls to the top and replaces the step (replaceWith in places.js), so Back leaves the screen; a middle or modified click is the browser\'s.'],
@@ -793,7 +793,7 @@ export const parts = [
 export const loading = [
     'theme-early.js as a classic script at the top of <head>, data-app naming the app: it paints the kept theme before the first frame.',
     'kit.css before the app\'s own stylesheet. The app styles its own content and arrangement, never a kit part, and never defines a kit token (--motion, --accent …) again: checks/tokens.mjs finds one.',
-    'The modules before the app\'s first render, each defining its elements: controls.js, tooltip.js, layers.js, scrollbar.js, picks.js; icons.js for iconSvg and fillIcons.',
+    'The modules before the app\'s first render, each defining its elements: controls.js, tooltip.js, layers.js, scrollbar.js, picks.js, marker.js (the marker that slides under the pills, the places and the tabs); icons.js for iconSvg and fillIcons.',
     'elements.d.ts for TypeScript: each element\'s properties, its attributes for a framework\'s JSX (HkAttributes), its events.',
     'topbar.js where the app has a top bar: it fits the bar to its width, what gives way below its least.',
     'places.js for moving around: startPlaces(app) before the first screen is drawn; each step of history keeps its own place (Back, Forward and a reload).',

@@ -25,6 +25,11 @@ const resetShown = sel => p.js(`!document.querySelector(${JSON.stringify(sel)}).
 const type = async text => { for (const k of text) await p.key(k); };
 // The tooltip comes on its own timer (500 ms under the pointer): waited for by what it describes.
 const tipOver = sel => until(`document.querySelector(${JSON.stringify(sel)}).getAttribute('aria-describedby') === document.querySelector('.hk-tooltip.shown')?.id`);
+// In the page, the ground under a chosen pill, tab or place: its own, or where marker.js draws one
+// (H7, A) the marker's, which must stand on it.
+const groundUnder = `const groundUnder = e => { const g = e.parentElement; if (!g.hasAttribute('data-hk-marked')) return getComputedStyle(e).backgroundColor;
+    const m = getComputedStyle(g, '::before'), [x, y = '0px'] = m.translate.split(' '), at = [parseFloat(x), parseFloat(y), parseFloat(m.width), parseFloat(m.height)];
+    return [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight].every((v, i) => Math.abs(v - at[i]) < 1) ? m.backgroundColor : 'none under it'; };`;
 
 // 3. Pills
 const seg = '#s-day';
@@ -46,9 +51,9 @@ const unslow = await slowed(`document.querySelector('${seg}')`); // the read tha
 await p.click('hk-reset[for="s-day"] button'); await settled();
 ok(await attr(seg, 'value') === 'auto' && !await resetShown('hk-reset[for="s-day"] button') && (await said()).includes('"auto"'), 'pills: the arrow puts the default back and says change');
 await eased();
-const chosenLook = await p.js(`(() => { const c = getComputedStyle(document.querySelector('${seg} [aria-checked="true"]'));
+const chosenLook = await p.js(`(() => { ${groundUnder} const e = document.querySelector('${seg} [aria-checked="true"]'), c = getComputedStyle(e);
     const s = document.createElement('span'); s.style.color = 'var(--text)'; s.style.backgroundColor = 'var(--surface-variant)'; document.body.append(s);
-    const v = getComputedStyle(s), r = { grey: c.backgroundColor === v.backgroundColor, ink: c.color === v.color }; s.remove(); return r; })()`);
+    const v = getComputedStyle(s), r = { grey: groundUnder(e) === v.backgroundColor, ink: c.color === v.color }; s.remove(); return r; })()`);
 await unslow();
 ok(chosenLook.grey && chosenLook.ink, `pills: the chosen one grey, a lighter surface in the text's colour, not the accent (${JSON.stringify(chosenLook)})`);
 const ownWidths = await p.js(`[...document.querySelectorAll('hk-segmented.hk-own-widths button')].map(b => Math.round(b.getBoundingClientRect().width))`);
@@ -971,7 +976,7 @@ ok(moreWhole.lines > 3 && moreWhole.lines < 6 && moreWhole.lines === moreWhole.w
 // Upright tabs (H5, item 15; Manhwara's Settings): a column of links, the one shown aria-current;
 // each 40 high, padding 0 12, 8 corners, its icon 18 then 12 apart its word, 14 px muted, 2 apart;
 // the one shown lit as the rail's place, under the pointer the hover shade; nothing moves.
-const tabLook = n => p.js(`(() => { ${tokenColour} const all = [...document.querySelectorAll('#tabs-upright > .hk-tab')], t = all[${n}], s = getComputedStyle(t), r = t.getBoundingClientRect(),
+const tabLook = n => p.js(`(() => { ${tokenColour} ${groundUnder} const all = [...document.querySelectorAll('#tabs-upright > .hk-tab')], t = all[${n}], s = getComputedStyle(t), r = t.getBoundingClientRect(),
         i = t.querySelector('.hk-icon'), ir = i.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(t); rg.setStartAfter(i);
     return { h: r.height, pad: s.paddingLeft + ' ' + s.paddingRight, radius: s.borderTopLeftRadius, size: s.fontSize, weight: s.fontWeight, line: s.textDecorationLine,
         icon: ir.width + 'x' + ir.height, word: Math.round((rg.getBoundingClientRect().left - ir.right) * 10) / 10, iconAt: Math.round((ir.left - r.left) * 10) / 10,
@@ -979,7 +984,7 @@ const tabLook = n => p.js(`(() => { ${tokenColour} const all = [...document.quer
         upright: all.every(b => Math.abs(b.getBoundingClientRect().left - r.left) < 0.5), boxes: all.map(b => { const q = b.getBoundingClientRect(), o = t.parentElement.getBoundingClientRect(); return [q.x - o.x, q.y - o.y, q.width, q.height].map(v => Math.round(v * 10) / 10).join(); }).join(' '),
         links: all.every(b => b.localName === 'a' && b.getAttribute('href')) && t.closest('nav') !== null, shownCount: all.filter(b => b.getAttribute('aria-current') === 'page').length,
         muted: s.color === ink('var(--text-muted)'), inkOn: s.color === ink('var(--text)'), clear: s.backgroundColor === 'rgba(0, 0, 0, 0)',
-        high: s.backgroundColor === ground('var(--surface-high)'), hover: s.backgroundColor === ground('var(--hover)'), thick: s.textShadow.includes('0.6px'),
+        high: groundUnder(t) === ground('var(--surface-high)'), hover: s.backgroundColor === ground('var(--hover)'), thick: s.textShadow.includes('0.6px'),
         iconAccent: getComputedStyle(i).color === ink('var(--accent)'), iconMuted: getComputedStyle(i).color === ink('var(--text-muted)') }; })()`);
 {
     const plain = await tabLook(1);
@@ -993,10 +998,88 @@ const tabLook = n => p.js(`(() => { ${tokenColour} const all = [...document.quer
     const at = await p.centre('#tabs-upright > .hk-tab:nth-child(2)'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
     const over = await tabLook(1); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
     ok(over.hover && over.inkOn && !over.thick && !over.iconAccent && over.line === 'none', 'tabs: under the pointer the hover shade and full ink, not underlined ' + JSON.stringify(over));
-    await p.click('#tabs-upright > .hk-tab:nth-child(2)'); await settled();
+    await p.click('#tabs-upright > .hk-tab:nth-child(2)'); await eased();
     const moved = await tabLook(1); await p.mouse('mouseMoved', 5, 5, 'none');
     await p.click('#tabs-upright > .hk-tab:nth-child(1)'); await settled(); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
     ok(moved.shownCount === 1 && moved.high && moved.iconAccent && moved.boxes === plain.boxes, 'tabs: another shown, nothing moves ' + JSON.stringify({ before: plain.boxes, after: moved.boxes }));
+}
+
+// The marker that slides (H7, chikari's D10; marker.js): under pills joined in one bar, each its own
+// width or not, and upright tabs, one block stands on the chosen one, which keeps no ground of its
+// own; pills apart have none. The rail's and the top bar's: the configurator suite.
+const markerOf = sel => p.js(`(() => { const g = document.querySelector(${JSON.stringify(sel)}), on = g.querySelector(':scope > [aria-checked="true"], :scope > [aria-current="page"]');
+    const m = getComputedStyle(g, '::before'), [x, y = '0px'] = m.translate.split(' '), r = v => Math.round(parseFloat(v) * 10) / 10;
+    return { marked: g.hasAttribute('data-hk-marked'), at: [r(x), r(y), r(m.width), r(m.height)], on: [on.offsetLeft, on.offsetTop, on.offsetWidth, on.offsetHeight],
+        own: getComputedStyle(on).backgroundColor, sliding: g.getAnimations({ subtree: true }).filter(a => a.effect?.pseudoElement === '::before' && a.playState === 'running').map(a => a.transitionProperty).sort().join() }; })()`);
+const standsOn = m => m.marked && m.at.every((v, i) => Math.abs(v - m.on[i]) < 1) && m.own === 'rgba(0, 0, 0, 0)';
+{
+    const at = {};
+    for (const sel of ['#s-day', '#controls hk-segmented.hk-own-widths', '#tabs-upright']) at[sel] = await markerOf(sel);
+    const apart = await p.js(`(() => { const g = document.getElementById('lib-status'); return { marked: g.hasAttribute('data-hk-marked'), shown: getComputedStyle(g, '::before').content }; })()`);
+    ok(Object.values(at).every(standsOn) && !apart.marked && apart.shown === 'none',
+        `marker: one block on the chosen pill or tab, the chosen one clear on it; pills apart none (${JSON.stringify({ ...at, apart })})`);
+    // Another chosen: the block slides there, slowed to 2 s and read after a frame. Where it stood
+    // and where it goes, the word's ink and the icon's accent leaving the old tab on its time (its
+    // icon never full ink: the flicker the owner saw), the new one clear at once: the pointer rests
+    // on it first, its shade in, as a hand's does (a press landing as the pointer arrives brought no
+    // shade to clear, and one clearing slowly went unseen).
+    const tabs = '#tabs-upright', third = await p.centre(`${tabs} > .hk-tab:nth-child(3)`);
+    await p.mouse('mouseMoved', third.x, third.y, 'none'); await eased();
+    const from = await markerOf(tabs), unslow = await slowed(`document.querySelector('${tabs}')`);
+    // Read once it has left where it stood: the house curve starts slowly, and two frames into the
+    // slowed 2 s it had not moved a whole pixel yet.
+    await p.click(`${tabs} > .hk-tab:nth-child(3)`); await p.drawn();
+    await until(`parseFloat(getComputedStyle(document.querySelector('${tabs}'), '::before').translate.split(' ')[1] ?? '0') > 1`);
+    const mid = await markerOf(tabs);
+    const fading = await p.js(`(() => { ${tokenColour} const old = document.querySelector('${tabs} > .hk-tab:nth-child(1)'), i = old.querySelector('.hk-icon');
+        const eases = e => e.getAnimations().filter(a => a.playState === 'running').map(a => a.transitionProperty).sort().join();
+        return { word: eases(old), icon: eases(i), iconInk: getComputedStyle(i).color === ink('var(--text)') }; })()`);
+    await eased(); const to = await markerOf(tabs);
+    await unslow();
+    ok(mid.sliding === 'height,translate,width' || mid.sliding === 'translate',
+        `marker: another chosen, the block slides (${JSON.stringify(mid.sliding)})`);
+    ok(mid.at[1] > from.at[1] && mid.at[1] < to.at[1] && standsOn(to) && mid.own === 'rgba(0, 0, 0, 0)',
+        `marker: slowed, between where it stood and the one chosen, then on it; the one chosen clear at once (${JSON.stringify({ from: from.at, mid: mid.at, to: to.at, own: mid.own })})`);
+    ok(fading.word === 'color,text-shadow' && fading.icon === 'color' && !fading.iconInk,
+        `marker: the old tab's word and icon fade on its time, the icon from the accent to grey, never full ink (${JSON.stringify(fading)})`);
+    // The pointer's shade on a tab not chosen eases in, never snaps (the owner found the tabs' colour
+    // changes abrupt, 11-24), and settles on the hover's shade.
+    const tab2 = await p.centre(`${tabs} > .hk-tab:nth-child(2)`);
+    await p.mouse('mouseMoved', tab2.x, tab2.y, 'none'); await p.drawn();
+    const hoverEases = await p.js(`document.querySelector('${tabs} > .hk-tab:nth-child(2)').getAnimations().filter(a => a.playState === 'running').map(a => a.transitionProperty).sort().join()`);
+    await eased();
+    const hoverShade = await p.js(`(() => { ${tokenColour} return getComputedStyle(document.querySelector('${tabs} > .hk-tab:nth-child(2)')).backgroundColor === ground('var(--hover)'); })()`);
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(hoverEases.split(',').includes('background-color') && hoverShade,
+        `marker: the pointer's shade on another tab eases in, then is the hover's (${JSON.stringify({ hoverEases, hoverShade })})`);
+    // Its time is the marker's (--motion): 240 at Normal, 120 at Fast, none under Off.
+    const timeOf = () => p.js(`getComputedStyle(document.querySelector('${tabs}'), '::before').transitionDuration`);
+    const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+    const times = { normal: await timeOf() };
+    await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); times.fast = await timeOf();
+    await p.js(`document.documentElement.dataset.motion = 'off'`); times.off = await timeOf();
+    await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
+        if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+        if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+    ok(times.normal === '0.24s, 0.24s, 0.24s' && times.fast === '0.12s, 0.12s, 0.12s' && times.off === '0s',
+        `marker: 240 ms at Normal, 120 at Fast, none under Off (${JSON.stringify(times)})`);
+    // The group resized, in a box scaled to a half (a dialog growing in): the block follows at once,
+    // no slide, placed as it will stand.
+    const unslow2 = await slowed(`document.querySelector('${tabs}')`);
+    await p.js(`document.getElementById('tabs-card').style.scale = '0.5'; document.querySelector('${tabs}').style.width = '260px'`); await settled();
+    const resized = await markerOf(tabs);
+    await p.js(`document.getElementById('tabs-card').style.scale = ''; document.querySelector('${tabs}').style.width = '230px'`); await settled();
+    await unslow2();
+    ok(standsOn(resized) && resized.at[2] === 260 && resized.sliding === '',
+        `marker: the group resized, scaled to a half, the block on the chosen one at once, no slide (${JSON.stringify(resized)})`);
+    // Pills made apart: the block gone, the chosen one's own ground back; joined again, back on it.
+    await p.js(`document.getElementById('s-day').classList.add('hk-apart')`); await settled();
+    const madeApart = await p.js(`(() => { const g = document.getElementById('s-day'); return { marked: g.hasAttribute('data-hk-marked'), own: getComputedStyle(g.querySelector('[aria-checked="true"]')).backgroundColor }; })()`);
+    await p.js(`document.getElementById('s-day').classList.remove('hk-apart')`); await settled();
+    const joined = await markerOf('#s-day');
+    ok(!madeApart.marked && madeApart.own !== 'rgba(0, 0, 0, 0)' && standsOn(joined),
+        `marker: pills made apart lose it and take their own ground; joined again, it is back (${JSON.stringify({ madeApart, joined })})`);
+    await p.click(`${tabs} > .hk-tab:nth-child(1)`); await eased();
 }
 
 // A group of settings (H5, item 16; Manhwara's Settings box): padding 18 20, 12 corners; its heading

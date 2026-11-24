@@ -142,6 +142,15 @@ pills there — and every one of them is rebuilt once the owner sees it.
   closes in a fade of 90 ms where it stood (H6, chikari's D5; the owner's word, 2026-11-24), a
   press meanwhile landing on what is beneath it; both on the *Animations* scale, none under Off.
   Reason: a menu gone without a trace reads as a fault when the pointer was not on it.
+- **The marker that slides** (H7, chikari's D10; the owner's word, 2026-11-24): where one of a row
+  or column is chosen or shown — pills joined in one bar, the top bar's places, upright tabs, the
+  rail's places, those at its foot a group of their own — its ground is one block, which slides
+  to the next one chosen in 240 ms, its width and height following; from one group to another
+  it stands under the new one at once. The words' colour and thickening and the icon's colour
+  change on its time, so an icon goes from the accent straight to grey, and the pointer's shade
+  on one eases in and out (120). Only the marker travels: the screen it names changes at once.
+  Pills apart keep their fade. On the *Animations* scale, none under Off. Reason: a ground that vanishes in one place and appears in another reads as two changes;
+  one that travels shows where the choice went.
 
 ### Which control for what
 

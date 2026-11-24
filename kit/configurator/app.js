@@ -14,6 +14,7 @@ import '../web/tooltip.js';
 import '../web/layers.js';
 import '../web/scrollbar.js';
 import '../web/order.js';
+import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
