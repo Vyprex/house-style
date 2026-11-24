@@ -27,10 +27,17 @@ page waiting with the chapter's title. Then four kit kinds under *Animations* (s
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A committed** (c89cf68,
-`kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). The shade's
-~25 ms was a misread: read each frame (`tools/shade.mjs`) it runs its 120 both ways, the
-default curve front-loaded, as a row's. **The exact next step:** item B, the fades (the
-concept's B first), then C, D, the kinds; tag H7. Manhwara's carry takes H3–H7 (§ Next: *H5*).
+`kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). **Item B
+built, seen** (*"works"*, 11-24), **not committed**: in the working tree (kit.css, controls.js,
+options.js, INTERFACE.md *What appears fades*, three suites, faults.mjs 31 new and 4 rewritten).
+Beyond the survey: the tick out of the box's flow (a ticked box by a heading no longer jumps 3 px),
+the reset arrow letting the focus go at once (held while fading, it ended a tooltip), Off covering
+`::backdrop`. Suites controls 240, layers 212, list 192 passed; `--planted` all 1239. **Its gate
+started 11-24 16:17** (`Start-Process`, `faults-run.txt` and `.err.txt` at the top, uncommitted):
+34 faults, one at a time, about 45 min. **The exact next step:** read its closing line (running:
+Monitor, a loop ending on its last line); all caught → commit B with its numbers, push, delete the
+logs; one missed → its check made to fail, the gate again. Then C, D, the kinds; tag H7.
+Manhwara's carry takes H3–H7 (§ Next: *H5*).
 LESSONS *Open* 11-24: the gate's header, a whole run unasked, a covers drag, a slide read early.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
