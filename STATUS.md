@@ -28,17 +28,13 @@ unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A committed** (c89cf68,
 `kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). **Item B
-built, seen** (*"works"*, 11-24), **not committed**: in the working tree (kit.css, controls.js,
-options.js, INTERFACE.md *What appears fades*, three suites, faults.mjs 31 new and 4 rewritten).
-Beyond the survey: the tick out of the box's flow (a ticked box by a heading no longer jumps 3 px),
-the reset arrow letting the focus go at once (held while fading, it ended a tooltip), Off covering
-`::backdrop`. Suites controls 240, layers 212, list 192 passed; `--planted` all 1239. **Its gate
-started 11-24 16:17** (`Start-Process`, `faults-run.txt` and `.err.txt` at the top, uncommitted):
-34 faults, one at a time, about 45 min. **The exact next step:** read its closing line (running:
-Monitor, a loop ending on its last line); all caught → commit B with its numbers, push, delete the
-logs; one missed → its check made to fail, the gate again. Then C, D, the kinds; tag H7.
-Manhwara's carry takes H3–H7 (§ Next: *H5*).
-LESSONS *Open* 11-24: the gate's header, a whole run unasked, a covers drag, a slide read early.
+committed** (cf5d0e1, INTERFACE.md *What appears fades*; seen, *"works"*, 11-24; gate 34 ran,
+33 caught, 1 missed, the missed one a fault written wrong, then alone 1 ran, 1 caught, 0 missed).
+**The exact next step:** item C, what opens in a fade and a drop of 4 (240): read its part of
+`concept.md` and `taste.html`, then rule, code, tests, the owner's look on `kit.html`, the gate.
+Then D, the kinds; tag H7. Manhwara's carry takes H3–H7 (§ Next: *H5*).
+LESSONS *Open* 11-24: the gate's header, a whole run unasked, a covers drag, a slide read early,
+a fault written twice wrong (a fault is run alone, about a minute, before the gate again).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
