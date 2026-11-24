@@ -35,12 +35,9 @@ it to 2–11. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP
 63–144 ms, 1097–2038 before, the same with motion or none. A row kept before it is drawn keeps its
 height (content-visibility sizes the content box, inside a row's line). With every `:has()` rule
 taken out (`unfold.mjs fade-has`) 30–124: the `:has()` rules still on the press cost about 30–70.
-**Found:** `configurator.test.mjs`'s two notice-stage checks fail (bars 40.0000038 high, compared
-as exact strings), the same at 18ece40 in a worktree, Chrome unchanged; not 2466d0b's doing.
-Rounding the heights the likely fix, **its own commit, first** (the owner left it to the session,
-11-24: a suite failing every run hides a new failure, and the next items' gates run it).
-**The exact next step:** those checks fixed (seen to fail, then pass; the gate), committed. Then
-which `:has()` rules remain on a press (a trace of style on `unfold.mjs`'s list, or its `noHas`
+**The configurator's notice checks fixed** (c1e2639; gate 2 ran, 2 caught, 0 missed): a bar read
+while it eases in (item C) was 40.0000038 high; heights now read to a tenth, a new fault 0.4 taller.
+**The exact next step:** which `:has()` rules remain on a press (a trace of style on `unfold.mjs`'s list, or its `noHas`
 dropping one rule at a time), and whether moving them off `:has` is worth it; then the FLIP
 unfold for the owner's look, then item D.
 
