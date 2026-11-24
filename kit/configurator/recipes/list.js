@@ -260,20 +260,19 @@ function markup(o, { print = false } = {}) {
 ${list}
 </div><hk-scrollbar></hk-scrollbar></div>` : list;
     const bar = o.picks === 'on' ? `
-<hk-selection-bar for="list" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
+<hk-selection-bar for="list" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="Selected {n} / {all}"></span>
+    <button class="hk-button inline" data-pick-none>Clear</button>
     <button class="hk-button small flat" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>${o['bar-menu'] === 'on' ? `
     <button class="hk-button small flat" data-menu="list-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
-    <button class="hk-button small flat" value="rate" data-field="list-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>` : ''}
-    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-    <button class="hk-icon-button small" data-pick-none></button></hk-selection-bar>` : '';
+    <hk-number id="list-rate" icon="score" min="1" max="10" step="0.5" placeholder="1–10" label="Rate the picked series, 1 to 10"></hk-number>` : ''}
+    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button></hk-selection-bar>` : '';
     const menu = hasSortMenu(o, kind) ? `
 <hk-menu id="list-sort" label="Sort" value="updated" order="descending">
     ${sortsOf(o).map(([v, n]) => `<button data-value="${v}"${firstOf(v) === 'descending' ? ' data-first="descending"' : ''} data-orders="${ordersOf[v]}">${n}</button>`).join('')}</hk-menu>` : '';
     // The pick menu: the app writes its own rules; the kit puts All, None and Invert before them.
-    // An action opening a menu and one asking for a value: the statuses, and the field's template.
+    // An action opening a menu: the statuses.
     const barAsks = o.picks === 'on' && o['bar-menu'] === 'on' ? `
-<hk-menu id="list-set-status" label="Set status">${['Reading', 'Plan to read', 'On hold', 'Completed', 'Dropped'].map(s => `<button data-status="${s}">${s}</button>`).join('')}</hk-menu>
-<template id="list-rate"><hk-number min="1" max="10" step="0.5" placeholder="1–10"></hk-number></template>` : '';
+<hk-menu id="list-set-status" label="Set status">${['Reading', 'Plan to read', 'On hold', 'Completed', 'Dropped'].map(s => `<button data-status="${s}">${s}</button>`).join('')}</hk-menu>` : '';
     // The status pickers' one menu: the statuses in their colours, then the way out of the library.
     const statusMenu = pickers(o) ? `
 <hk-menu id="list-status" label="Status" value="">${statuses.map(s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`).join('')}<hr><button class="danger" value="remove"><svg class="hk-icon" data-icon="delete"></svg>Remove from library</button></hk-menu>` : '';
@@ -493,9 +492,9 @@ function setup(root, o, { demo, said }) {
         const bar = root.querySelector('hk-selection-bar');
         for (const b of bar.querySelectorAll('[data-act]')) b.addEventListener('click', () => { said.textContent = `${b.dataset.act}: ${list.value.length} series`; });
         for (const b of root.querySelectorAll('#list-set-status [data-status]')) b.addEventListener('click', () => { said.textContent = `Set to ${b.dataset.status}: ${list.value.length} series`; });
-        // One listener on the bar, the actions told apart by the button's value.
+        // One listener on the bar: the rating field's Enter rates every row picked; the actions told apart by the button's value.
         bar.addEventListener('confirm', e => {
-            if (e.detail.value === 'rate') { said.textContent = `Rated ${e.detail.answer}: ${list.value.length} series`; return; }
+            if (e.target.id === 'list-rate') { said.textContent = `Rated ${e.detail.value}: ${list.value.length} series`; return; }
             const gone = new Set(list.value);
             series = series.filter(s => !gone.has(s.id));
             for (const id of gone) list.querySelector(`[data-pick="${id}"]`).remove();

@@ -882,12 +882,14 @@ export function readNumber(text, unit = '') {
  * clears it (value null) unless `required`; what is no number puts the old value back, as Esc does.
  * From empty an arrow gives its lowest (`min`, or 0). Its figures centred and of one width, in
  * English form (1,500, −3), `unit` after them as the slider's; `format` (a property) writes the value
- * otherwise. 40 high; .small, 32, in a row, and so in the selection bar by the bar itself. `change`
- * (detail.value: a number or null) for each typed value kept and each step, `confirm` on Enter,
- * `leave` on Esc (which in a menu, panel or dialog leaves that too, as from any field).
+ * otherwise. 40 high; .small, 32, in a row, and so in the selection bar by the bar itself. `icon`
+ * names the field's own icon, at its start in the faint grey (H6): the score's star turns --score
+ * while something is typed. `change` (detail.value: a number or null) for each typed value kept
+ * and each step, `confirm` on Enter, `leave` on Esc (which in a menu, panel or dialog leaves that
+ * too, as from any field).
  */
 class HkNumber extends HTMLElement {
-    static observedAttributes = ['min', 'max', 'step', 'decimals', 'value', 'unit', 'placeholder', 'label', 'required'];
+    static observedAttributes = ['min', 'max', 'step', 'decimals', 'value', 'unit', 'placeholder', 'label', 'required', 'icon'];
     connectedCallback() {
         if (!this.box) {
             this.box = document.createElement('input');
@@ -895,7 +897,7 @@ class HkNumber extends HTMLElement {
             Object.assign(this.box, { inputMode: 'decimal', spellcheck: false, autocomplete: 'off' });
             this.box.setAttribute('role', 'spinbutton');
             this.box.addEventListener('focus', () => this.box.select()); // what it holds, so typing replaces it
-            this.box.addEventListener('input', e => e.stopPropagation());
+            this.box.addEventListener('input', e => { e.stopPropagation(); this.markTyped(); });
             this.box.addEventListener('change', e => e.stopPropagation());
             this.box.addEventListener('keydown', e => {
                 const dir = { ArrowUp: 1, ArrowDown: -1 }[e.key];
@@ -931,12 +933,14 @@ class HkNumber extends HTMLElement {
         const read = readNumber(this.box.value, this.getAttribute('unit') ?? '');
         if (read !== undefined && !(read === null && this.hasAttribute('required'))) this.keep(read === null ? null : this.fit(read));
         this.box.value = this.show(this.value);
+        this.markTyped();
     }
     stepBy(dir) {
         const read = readNumber(this.box.value, this.getAttribute('unit') ?? '');
         const from = typeof read === 'number' ? read : this.value;
         this.keep(this.fit(from === null ? (Number.isFinite(this.min) ? this.min : 0) : from + dir * this.step));
         this.box.value = this.show(this.value);
+        this.markTyped();
     }
     show(v) {
         if (v === null) return '';
@@ -955,7 +959,14 @@ class HkNumber extends HTMLElement {
         if (this.value === null) this.box.removeAttribute('aria-valuetext'); else this.box.setAttribute('aria-valuetext', this.show(this.value));
         if (this.hasAttribute('required')) this.box.setAttribute('aria-required', 'true'); else this.box.removeAttribute('aria-required');
         if (document.activeElement !== this.box) this.box.value = this.show(this.value);
+        // Its own icon at its start, drawn again only when another is named.
+        const name = this.getAttribute('icon'), sign = this.querySelector(':scope > .hk-icon');
+        if (sign && sign.dataset.hkIcon !== name) sign.remove();
+        if (name && (!sign || sign.dataset.hkIcon !== name)) { this.box.insertAdjacentHTML('beforebegin', iconSvg(name)); this.box.previousElementSibling.dataset.hkIcon = name; }
+        this.markTyped();
     }
+    /** Whether the box holds anything, for the icon's colour. */
+    markTyped() { this.toggleAttribute('data-hk-typed', this.box.value.trim() !== ''); }
 }
 resettable(HkNumber, {
     same: (el, d) => el.show(el.value) === el.show(readNumber(d) ?? null),

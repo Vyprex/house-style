@@ -186,24 +186,39 @@ ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
 const deleteText = () => p.js(`document.querySelector('#bar-foot [value="delete"]').textContent.trim()`);
-ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === '1 picked' && await deleteText() === 'Delete', 'bar: shown, "1 picked"; its Delete names no count');
+ok(await visible('#bar-foot') && await barText('bar-foot', '.hk-selection-count') === 'Selected 1 / 24' && await deleteText() === 'Delete', 'bar: shown, "Selected 1 / 24"; its Delete names no count');
 ok((await rect('#lib .hk-row')).t === rowTop0, 'bar: nothing in the list moves as it comes');
 const bar1 = await rect('#bar-foot'), x1 = await rect('#bar-foot [data-pick-none]');
 await press(await boxAt(5), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify(keys.slice(1, 6)), 'pick: Shift-click picks the run from the last one ticked');
-ok(await barText('bar-foot', '.hk-selection-count') === '5 picked' && await deleteText() === 'Delete', 'bar: "5 picked", the count once: Delete still names none');
+ok(await barText('bar-foot', '.hk-selection-count') === 'Selected 5 / 24' && await deleteText() === 'Delete', 'bar: "Selected 5 / 24", the count once: Delete still names none');
 const bar5 = await rect('#bar-foot'), x5 = await rect('#bar-foot [data-pick-none]');
-ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its × kept as the count changes (${bar1.w} → ${bar5.w})`);
-// Its buttons .small.flat, each 32 high at radius 8 with no ground of its own; its × .small, 32
-// square; the bar 50 high round them (H3, item 1; the patterns' step 3).
+ok(bar1.w === bar5.w && bar1.l === bar5.l && x1.l === x5.l, `bar: its width and its Clear kept as the count changes (${bar1.w} → ${bar5.w})`);
+// The count of all, the owner's third look (H6, D6): Selected and / 24 muted at the regular weight,
+// only the figure bold in ink, of one width; Clear next, filled in, the accent, 8 after the count and
+// 16 before the first action; no × anywhere; Delete last.
+const barLook = await p.js(`(() => { const bar = document.getElementById('bar-foot'), c = bar.querySelector('.hk-selection-count'), b = c.querySelector('.hk-fit-shown b'), clear = bar.querySelector('[data-pick-none]');
+    const probe = v => { const s = document.createElement('span'); s.style.color = v; s.style.fontWeight = v; bar.append(s); const cs = getComputedStyle(s); const r = [cs.color, cs.fontWeight]; s.remove(); return r; };
+    const cs = getComputedStyle(c), bs = b && getComputedStyle(b), ks = getComputedStyle(clear), r = e => e.getBoundingClientRect(), kids = [...bar.children];
+    return { words: cs.color === probe('var(--text-muted)')[0] && cs.fontWeight === '400', figure: b ? b.textContent + ' ' + (bs.color === probe('var(--text)')[0]) + ' ' + bs.fontWeight + ' ' + bs.fontVariantNumeric : 'no figure apart',
+        strong: getComputedStyle(document.documentElement).getPropertyValue('--weight-strong').trim(),
+        clear: [clear.textContent, clear.getAttribute('aria-keyshortcuts'), ks.color === probe('var(--accent)')[0]].join(' '),
+        gaps: [r(clear).left - r(c).right, r(kids[2]).left - r(clear).right].map(Math.round).join(),
+        order: kids.map(k => k.matches('.hk-selection-count') ? 'count' : k.matches('[data-pick-none]') ? 'clear' : k.getAttribute('value') ?? k.localName).join(),
+        x: bar.querySelectorAll('.hk-icon-button').length }; })()`);
+ok(barLook.words && barLook.figure === `5 true ${barLook.strong} tabular-nums` && barLook.clear === 'Clear Escape true' && barLook.gaps === '8,16'
+    && barLook.order === 'count,clear,button,button,button,hk-number,delete' && barLook.x === 0,
+    `bar: Selected and / 24 muted, only the count bold in ink, then Clear in the accent, 8 and 16 apart, Delete last, no × ${JSON.stringify(barLook)}`);
+// Its buttons .small.flat, each 32 high at radius 8 with no ground of its own; its field small by
+// the bar; the bar 50 high round them (H3, item 1; the patterns' step 3).
 const barSizes = await p.js(`(() => { const bar = document.getElementById('bar-foot');
     const size = b => { const r = b.getBoundingClientRect(); return [r.width, r.height, getComputedStyle(b).borderTopLeftRadius]; };
     return { bar: bar.getBoundingClientRect().height, marked: bar.querySelectorAll('.small').length,
-        buttons: [...bar.querySelectorAll('.hk-button')].map(b => size(b).slice(1).join(' ')), x: size(bar.querySelector('[data-pick-none]')).join(' '),
+        buttons: [...bar.querySelectorAll('.hk-button.small')].map(b => size(b).slice(1).join(' ')),
         grounds: [...new Set([...bar.querySelectorAll('.hk-button')].map(b => getComputedStyle(b).backgroundColor))] }; })()`);
-ok(barSizes.bar === 50 && barSizes.marked === 6 && barSizes.buttons.length === 5 && barSizes.buttons.every(b => b === '32 8px') && barSizes.x === '32 32 8px'
+ok(barSizes.bar === 50 && barSizes.marked === 5 && barSizes.buttons.length === 4 && barSizes.buttons.every(b => b === '32 8px')
     && barSizes.grounds.join() === 'rgba(0, 0, 0, 0)',
-    `bar: its buttons small, 32 at radius 8, no ground of their own, its × 32 square, the bar 50 high ${JSON.stringify(barSizes)}`);
+    `bar: its buttons small, 32 at radius 8, no ground of their own, its field small, the bar 50 high ${JSON.stringify(barSizes)}`);
 await press(await boxAt(3), SHIFT); await settled();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1], keys[2], keys[4], keys[5]]), 'pick: a Shift-click straight after a Shift-click is a plain click: its row alone');
 await press(await boxAt(7), SHIFT); await settled();
@@ -811,12 +826,27 @@ await tick(1); await tick(2); await settled();
 const asking = () => p.js(`(() => { const b = document.getElementById('bar-foot'), q = b.querySelector('.hk-bar-question');
     return q && q.checkVisibility() ? { ask: q.querySelector('.hk-bar-ask').textContent, buttons: [...q.querySelectorAll('button')].map(x => x.textContent.trim()),
         own: [...b.children].filter(c => c !== q && c.checkVisibility()).length, focus: document.activeElement?.textContent.trim() } : null; })()`);
-const barWide = (await rect('#bar-foot')).w;
+const barWide = (await rect('#bar-foot')).w, deleteAt = await rect('#bar-foot [value="delete"]');
+// Delete under the pointer: the danger red's tint, not the grey.
+{ const at = { x: deleteAt.l + deleteAt.w / 2, y: deleteAt.t + deleteAt.h / 2 };
+  await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+  const tint = await p.js(`(() => { const b = document.querySelector('#bar-foot [value="delete"]'), s = document.createElement('span'); s.style.background = 'color-mix(in srgb, var(--danger) 12%, transparent)'; document.getElementById('bar-foot').append(s);
+      const want = getComputedStyle(s).backgroundColor; s.remove(); return [getComputedStyle(b).backgroundColor, want]; })()`);
+  ok(tint[0] === tint[1], `bar: Delete under the pointer takes the danger red's tint (${tint.join(' want ')})`);
+  await p.mouse('mouseMoved', 5, 5, 'none'); await eased(); }
 await p.click('#bar-foot [value="delete"]'); await settled();
 const q1 = await asking();
 ok(q1?.ask === 'Delete 2 series?' && q1.buttons.join() === 'Cancel,Delete' && q1.own === 0 && q1.focus === 'Cancel' && (await shownKeys()).length === 24,
     `ask: Delete asks inside the bar, the bar's own content away, focus on Cancel, nothing deleted (${JSON.stringify(q1)})`);
 ok((await rect('#bar-foot')).w >= barWide, `ask: the bar no narrower while it asks (${barWide} → ${(await rect('#bar-foot')).w})`);
+// The confirm where Delete stood (the owner's word, 11-24): a second press needs no aim. The
+// question as the count: muted, its figure bold in ink.
+const yesAt = await rect('#bar-foot [data-hk-answer]');
+const askLook = await p.js(`(() => { const a = document.querySelector('#bar-foot .hk-bar-ask'), b = a.querySelector('b'), s = document.createElement('span'); s.style.color = 'var(--text-muted)'; a.append(s);
+    const muted = getComputedStyle(s).color; s.remove(); return [getComputedStyle(a).color === muted, getComputedStyle(a).fontWeight, b?.textContent, b && getComputedStyle(b).fontWeight].join(' '); })()`);
+// Its right edge Delete's, and it covers all Delete covered (its weight may make it a pixel wider).
+ok(Math.abs(yesAt.r - deleteAt.r) < 0.5 && yesAt.l <= deleteAt.l + 0.5 && yesAt.w - deleteAt.w < 4 && askLook === `true 400 2 ${await p.js(`getComputedStyle(document.documentElement).getPropertyValue('--weight-strong').trim()`)}`,
+    `ask: the confirming Delete where Delete stood, the question muted with its figure bold (${JSON.stringify({ deleteAt, yesAt, askLook })})`);
 const askedHeights = await p.js(`[...document.querySelectorAll('#bar-foot .hk-bar-question button')].map(b => b.getBoundingClientRect().height).join() + ' in ' + document.getElementById('bar-foot').getBoundingClientRect().height`);
 ok(askedHeights === '32,32 in 50', `ask: Cancel and the action again small as the bar's own, the bar still 50 high (${askedHeights})`);
 await p.key('Escape'); await settled();
@@ -837,6 +867,12 @@ ok(afterAnswer.rows === 22 && afterAnswer.picked === 0 && !afterAnswer.bar && af
     `ask: its answer acts — the rows gone, the picks with them, focus kept on the list's tick boxes (${JSON.stringify(afterAnswer)})`);
 // Esc with focus in the bar: the bar goes, focus back on the list without the ring.
 await tick(1); await settled();
+// {all}, the rows the list holds, shown or not: two fewer once two are deleted, none fewer for one hidden.
+const allNow = await barText('bar-foot', '.hk-selection-count');
+await p.js(`[...document.querySelectorAll('#lib [data-pick]')].at(-1).hidden = true`); await settled();
+const allHidden = await barText('bar-foot', '.hk-selection-count');
+await p.js(`[...document.querySelectorAll('#lib [data-pick]')].at(-1).hidden = false`); await settled();
+ok(allNow === 'Selected 1 / 22' && allHidden === 'Selected 1 / 22', `bar: {all} the rows the list holds, shown or not (${allNow}; one hidden, ${allHidden})`);
 await p.js(`document.querySelector('#bar-foot [data-act="Marked read"]').focus()`);
 await p.key('Escape'); await settled();
 const barGone = await p.js(`JSON.stringify({ box: document.activeElement?.matches('#lib .hk-check') ?? false, ring: getComputedStyle(document.activeElement).outlineStyle })`);
@@ -854,37 +890,36 @@ await p.click('#lib-set-status [data-status="On hold"]'); await settled();
 ok(await said() === 'Set to On hold: 2 series' && (await picked()).length === 2 && !await p.js(`document.getElementById('lib-set-status').matches(':popover-open')`),
     `bar menu: an item acts on the picked, the menu closed, the picks kept (${await said()})`);
 
-// A bar action asking for a value: Rate gives way to its words, a small number field focused, Cancel and Rate.
-const rating = () => p.js(`(() => { const q = document.querySelector('#bar-foot .hk-bar-question'); if (!q || !q.checkVisibility()) return null;
-    const f = q.querySelector('hk-number'), yes = q.querySelector('[data-hk-answer]'), r = f?.querySelector('input').getBoundingClientRect(), cs = f && getComputedStyle(f.querySelector('input'));
-    return { ask: q.querySelector('.hk-bar-ask').textContent, order: [...q.children].map(c => c.localName === 'button' ? c.textContent.trim() : c.localName).join(),
-        focus: document.activeElement?.closest('hk-number') === f, w: r?.width, h: r?.height, size: cs?.fontSize, round: cs?.borderTopLeftRadius, label: f?.querySelector('input').getAttribute('aria-label'),
-        greyed: yes.getAttribute('aria-disabled') === 'true' && yes.dataset.tip === 'Nothing typed yet' }; })()`);
-const rateWide = (await rect('#bar-foot')).w;
-await p.click('#bar-foot [value="rate"]'); await settled();
+// The rating standing in the bar (H6, D6): a small number field, its star at its start, faint, gold
+// once something is typed; Enter rates every row picked, the field emptied and focus kept in it.
+const rating = () => p.js(`(() => { const f = document.querySelector('#bar-foot-rate'), i = f.querySelector('input'), star = f.querySelector(':scope > .hk-icon'), r = i.getBoundingClientRect(), s = star?.getBoundingClientRect(), cs = getComputedStyle(i);
+    const probe = v => { const e = document.createElement('span'); e.style.color = v; f.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+    const star_ = star && getComputedStyle(star).color;
+    return { w: r.width, h: r.height, size: cs.fontSize, round: cs.borderTopLeftRadius, pad: cs.paddingLeft, holder: i.placeholder, label: i.getAttribute('aria-label'), value: i.value,
+        star: s ? [Math.round(s.left - r.left), s.width, Math.round(s.top + s.height / 2 - r.top - r.height / 2)].join() : 'none', colour: !star ? 'none' : star_ === probe('var(--text-faint)') ? 'faint' : star_ === probe('var(--score)') ? 'score' : star_,
+        focus: document.activeElement === i }; })()`);
 const r1 = await rating();
-ok(r1?.ask === 'Rate 2 series' && r1.order === 'span,hk-number,Cancel,Rate' && r1.focus && r1.w === 56 && r1.h === 32 && r1.size === '13px' && r1.round === '8px' && r1.label === 'Rate 2 series' && r1.greyed,
-    `bar field: Rate gives way to its words, a small number field focused, Cancel and Rate greyed while it is empty (${JSON.stringify(r1)})`);
-ok((await rect('#bar-foot')).w >= rateWide && (await rect('#bar-foot')).h === 50, `bar field: the bar no narrower and still 50 high (${rateWide} → ${JSON.stringify(await rect('#bar-foot'))})`);
+ok(r1.w === 76 && r1.h === 32 && r1.size === '13px' && r1.round === '8px' && r1.pad === '28px' && r1.holder === '1–10' && r1.label === 'Rate the picked series, 1 to 10' && r1.star === '9,14,0' && r1.colour === 'faint',
+    `bar field: a small number field 76 × 32, its star 14 at its start 9 in, faint, its figures after it, 1–10 (${JSON.stringify(r1)})`);
+await p.click('#bar-foot-rate input'); await settled();
 await p.key('Enter'); await settled();
-ok((await rating())?.focus === true && await said() === 'Set to On hold: 2 series', 'bar field: Enter on nothing does nothing, the field kept');
+ok((await rating()).focus === true && await said() === 'Set to On hold: 2 series', 'bar field: Enter on nothing does nothing, focus kept in the field');
 await p.key('8'); await settled();
-ok((await rating())?.greyed === false, 'bar field: Rate no longer greyed once something is typed');
+ok((await rating()).colour === 'score', 'bar field: the star gold once something is typed');
 await p.key('ArrowUp'); await p.key('Enter'); await settled();
-ok(await said() === 'Rated 8.5: 2 series' && !await rating() && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',
-    `bar field: Enter says confirm from Rate with the answer, the bar back, the picks kept, focus on Rate (${await said()})`);
-ok(await p.js(`getComputedStyle(document.activeElement).outlineStyle`) === 'none', 'bar field: focus put back on Rate without the ring');
-await p.click('#bar-foot [value="rate"]'); await settled();
+const r2 = await rating();
+ok(await said() === 'Rated 8.5: 2 series' && (await picked()).length === 2 && r2.value === '' && r2.focus && r2.colour === 'faint',
+    `bar field: Enter rates every row picked, the field emptied, focus kept in it, the star faint again (${await said()}, ${JSON.stringify(r2)})`);
 await p.key('7'); await p.key('Escape'); await settled();
-ok(!await rating() && await said() === 'Rated 8.5: 2 series' && (await picked()).length === 2 && await p.js(`document.activeElement?.getAttribute('value')`) === 'rate',
-    'bar field: Esc in the field leaves it unanswered, the picks kept, focus back on Rate');
-await p.click('#bar-foot [value="rate"]'); await settled();
-ok((await rating())?.ask === 'Rate 2 series' && await p.js(`document.querySelector('#bar-foot hk-number input').value`) === '', 'bar field: asked again, the field empty');
-await p.key('7'); await p.click('#bar-foot [data-hk-answer]'); await settled();
-ok(await said() === 'Rated 7: 2 series' && !await rating(), `bar field: Rate pressed keeps what was typed and answers with it (${await said()})`);
-await p.click('#bar-foot [value="rate"]'); await settled();
-await p.click('#bar-foot [data-hk-cancel]'); await settled();
-ok(!await rating() && await said() === 'Rated 7: 2 series', 'bar field: Cancel leaves it unanswered');
+const r3 = await rating();
+ok(await said() === 'Rated 8.5: 2 series' && (await picked()).length === 2 && r3.value === '' && r3.focus, `bar field: Esc empties it unrated, the picks kept, focus kept (${JSON.stringify(r3)})`);
+await p.key('Escape'); await settled();
+ok((await picked()).length === 0 && !await visible('#bar-foot') && await p.js(`document.activeElement?.matches('#lib .hk-check')`), 'bar field: Esc on an empty field picks none, focus back on the list');
+await tick(1); await settled();
+await p.click('#bar-foot-rate input'); await p.key('6'); await settled();
+await p.js(`document.getElementById('lib').value = []`); await settled();
+await tick(1); await settled();
+ok((await rating()).value === '' && await said() !== 'Rated 6: 1 series', 'bar field: what was typed goes with the bar, not kept for the next picks');
 await p.js(`document.getElementById('lib').value = []`); await settled();
 
 // --- A state line beside a heading (H3, item 8; Manhwara's Downloads queue) ----------------------

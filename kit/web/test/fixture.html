@@ -472,17 +472,15 @@
                         <div class="hk-empty" id="lib-empty" hidden><p>No series in the library has these words in its title, with these filters on.</p>
                             <button class="hk-button quiet" id="lib-empty-clear"><svg class="hk-icon" data-icon="close"></svg>Clear filters</button></div>
                     </hk-picks>
-                <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
+                <hk-selection-bar for="lib" id="bar-foot" hidden aria-label="The picked series"><span class="hk-selection-count" data-count="Selected {n} / {all}"></span>
+                    <button class="hk-button inline" id="bar-foot-none" data-pick-none></button>
                     <button class="hk-button small flat" data-act="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
                     <button class="hk-button small flat" data-act="Downloading"><svg class="hk-icon" data-icon="download"></svg>Download</button>
                     <button class="hk-button small flat" data-menu="lib-set-status">Set status<svg class="hk-icon" data-icon="opens-here"></svg></button>
-                    <button class="hk-button small flat" value="rate" data-field="lib-rate" data-ask="Rate {n} series" data-ask-one="Rate 1 series">Rate</button>
-                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-                    <button class="hk-icon-button small" id="bar-foot-none" data-pick-none></button></hk-selection-bar>
+                    <hk-number id="bar-foot-rate" icon="score" min="1" max="10" step="0.5" placeholder="1–10" label="Rate the picked series, 1 to 10"></hk-number>
+                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} series?" data-ask-one="Delete 1 series?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button></hk-selection-bar>
                 <hk-menu id="lib-set-status" label="Set status"><button data-status="Reading">Reading</button><button data-status="Plan to read">Plan to read</button>
-                    <button data-status="On hold">On hold</button><button data-status="Completed">Completed</button><button data-status="Dropped">Dropped</button></hk-menu>
-                <template id="lib-rate"><hk-number min="1" max="10" step="0.5" placeholder="1–10"></hk-number></template>
-                <hk-menu id="lib-sort" label="Sort" value="updated" order="descending">
+                    <button data-status="On hold">On hold</button><button data-status="Completed">Completed</button><button data-status="Dropped">Dropped</button></hk-menu>                <hk-menu id="lib-sort" label="Sort" value="updated" order="descending">
                     <button data-value="title" data-orders="A to Z|Z to A">Title</button><button data-value="chapter" data-first="descending" data-orders="Most read|Least read">Read</button>
                     <button data-value="status">Status</button><button data-value="updated" data-first="descending" data-orders="Newest first|Oldest first">Updated</button></hk-menu>
                 <p class="kp-said hk-note" id="list-said" aria-live="polite">&nbsp;</p>
@@ -501,10 +499,10 @@
                             <span>Chapter</span><span class="hk-end">Released</span></div>
                         <div id="chapter-rows"></div>
                     </hk-picks></div><hk-scrollbar></hk-scrollbar></div>
-                <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
+                <hk-selection-bar for="chapters" id="bar-chapters" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="Selected {n} / {all}"></span>
+                    <button class="hk-button inline" data-pick-none></button>
                     <button class="hk-button small flat" data-act-chapters="Marked read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button>
-                    <button class="hk-icon-button small" data-pick-none></button></hk-selection-bar>
+                    <button class="hk-button small flat danger" value="delete" data-ask="Delete {n} chapters?" data-ask-one="Delete 1 chapter?"><svg class="hk-icon" data-icon="delete"></svg>Delete</button></hk-selection-bar>
             </div>
             <div class="kp-list">
                 <div class="hk-list-top"><div class="hk-list-title"><h3 class="hk-title">New chapters</h3></div></div>
@@ -521,9 +519,9 @@
                         <div id="up-seen"></div>
                     </section>
                 </hk-picks>
-                <hk-selection-bar for="updates" id="bar-updates" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="{n} picked"></span><span class="hk-bar-gap"></span>
-                    <button class="hk-button small flat" id="up-read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button>
-                    <button class="hk-icon-button small" data-pick-none></button></hk-selection-bar>
+                <hk-selection-bar for="updates" id="bar-updates" hidden aria-label="The picked chapters"><span class="hk-selection-count" data-count="Selected {n} / {all}"></span>
+                    <button class="hk-button inline" data-pick-none></button>
+                    <button class="hk-button small flat" id="up-read"><svg class="hk-icon" data-icon="done"></svg>Mark read</button></hk-selection-bar>
                 <p class="hk-note">In groups, each with its own pick-all in its heading line; Shift, a drag and Ctrl+A run over the whole list, one bar acts on them all. Mark read moves the picked to Seen; a group with nothing to pick has its box greyed.</p>
             </div>
             <div class="kp-control" id="pictures"><h3>A letter at a row's start</h3>
@@ -807,9 +805,10 @@
     for (const b of document.querySelectorAll('#lib-set-status [data-status]')) b.addEventListener('click', () => {
         listSaid.textContent = `Set to ${b.dataset.status}: ${lib.value.length} series`;
     });
-    // Delete asks inside the bar, Rate for its value; only the answer acts, told apart by the button's value.
+    // The rating field's Enter rates every row picked; Delete asks inside the bar, only its answer
+    // acting, told apart by the button's value.
     document.getElementById('bar-foot').addEventListener('confirm', e => {
-        if (e.detail.value === 'rate') { listSaid.textContent = `Rated ${e.detail.answer}: ${lib.value.length} series`; return; }
+        if (e.target.id === 'bar-foot-rate') { listSaid.textContent = `Rated ${e.detail.value}: ${lib.value.length} series`; return; }
         const picked = lib.value, n = picked.length;
         series = series.filter(s => !picked.includes(s.id));
         for (const id of picked) libRows.querySelector(`[data-pick="${id}"]`).remove();

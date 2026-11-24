@@ -79,6 +79,8 @@ class HkPicks extends HTMLElement {
     rows() { return [...this.querySelectorAll('[data-pick]')].filter(r => !r.closest('[hidden]')); }
     /** The keys of the rows shown, in order. */
     get keys() { return this.rows().map(r => r.dataset.pick); }
+    /** How many rows the list holds, shown or not: the selection bar's {all}. */
+    get held() { return this.querySelectorAll('[data-pick]').length; }
     /** What a pick-all box acts on: its group, or the whole list. */
     scopeOf(all) { const g = all.closest('[data-pick-group]'); return g && this.contains(g) ? g : this; }
     /** The keys of the rows shown in a scope, in order. */
@@ -338,22 +340,24 @@ document.addEventListener('click', e => {
 
 /**
  * <hk-selection-bar for="list-id">…</hk-selection-bar>: what acts on the rows picked, shown while
- * any are. Its content is the app's: a text with data-count="{n} picked" (and data-count-one for
- * one) is filled with the count, each as wide as its longest form so nothing moves as the count
- * changes; a button with data-pick-none (the leave sign, if it has no content) leaves picking. It
- * floats at the window's foot. Picking every row is the head's tick box, or Ctrl+A.
+ * any are (H6, chikari's D6). Its content is the app's: first a text with data-count="Selected {n}
+ * / {all}" (data-count-one for one), filled with the count — {n} the rows picked, the one figure in
+ * full ink and bold, {all} the rows the list holds, shown or not — each form as wide as its longest
+ * so nothing moves as the count changes; then a button with data-pick-none (*Clear*, if it has no
+ * content), which leaves picking, as Esc does; then the actions. It floats at the window's foot.
+ * Picking every row is the head's tick box, or Ctrl+A.
  *
- * An action that asks first carries data-ask="Delete {n} entries?" (and data-ask-one): its press
- * puts the question in the bar's place — the question, *Cancel*, then the action again, the bar no
- * narrower — and only the second press acts: the button says `confirm` with its `value`. Cancel,
- * Esc, or the picks changing meanwhile leave the question unanswered.
+ * An action that asks first carries data-ask="Delete {n} series?" (and data-ask-one), and stands
+ * last: its press puts the question in the bar's place — the question at its start, *Cancel*, then
+ * the action again where it stood, the bar no narrower — and only the second press acts: the button
+ * says `confirm` with its `value`. Cancel, Esc, or the picks changing meanwhile leave the question
+ * unanswered.
  *
- * An action that asks for a value carries data-field naming a <template> that holds its field (an
- * hk-number) beside data-ask: its press puts in the bar's place its words, the field, focused,
- * *Cancel* and the action again, greyed while the field is empty. Enter in the field, or the
- * action, says `confirm` from the button, `detail.answer` the field's value; Esc in the field leaves
- * as Cancel does. The field's own change, confirm and leave stay in the bar. An action opening a
- * menu is the kit's menu (data-menu), which opens above the bar; its ⌄ turns up there.
+ * A field standing in the bar (an hk-number, made small by the bar; icon="score" its star): Enter on
+ * a number says `confirm` from the field, `detail.value` the number, for the app to act on every row
+ * picked; the field is then emptied, focus kept in it. Enter on nothing says nothing past the bar.
+ * Esc empties it, and on an empty field picks none, as Esc anywhere in the bar does. An action
+ * opening a menu is the kit's menu (data-menu), which opens above the bar; its ⌄ turns up there.
  */
 class HkSelectionBar extends HTMLElement {
     static observedAttributes = ['for'];
@@ -362,9 +366,27 @@ class HkSelectionBar extends HTMLElement {
             this.ready = true;
             this.setAttribute('role', 'toolbar');
             for (const b of this.querySelectorAll('[data-pick-none]')) {
-                if (!b.innerHTML.trim()) b.innerHTML = iconSvg('close');
-                if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Pick none (Esc)');
+                if (!b.innerHTML.trim()) b.textContent = 'Clear';
+                b.setAttribute('aria-keyshortcuts', 'Escape');
             }
+            // A field standing in the bar is small: the bar picks the option.
+            for (const f of this.querySelectorAll('hk-number')) f.classList.add('small');
+            // Its Enter, heard first here: on nothing it goes no further; on a number it goes on to
+            // the app, and the field is emptied after, focus kept in it.
+            this.addEventListener('confirm', e => {
+                const field = this.fieldOf(e.target);
+                if (!field) return;
+                if (e.detail.value == null) { e.stopPropagation(); queueMicrotask(() => field.querySelector('input')?.focus()); return; }
+                queueMicrotask(() => { this.empty(field); field.querySelector('input')?.focus(); });
+            }, true);
+            this.addEventListener('keydown', e => {
+                const field = e.key === 'Escape' && this.fieldOf(e.target);
+                if (!field) return;
+                e.preventDefault(); e.stopPropagation();
+                const input = field.querySelector('input');
+                if (input?.value.trim() || field.value != null) this.empty(field);
+                else this.list()?.pickNone();
+            }, true);
             this.addEventListener('click', e => {
                 const list = this.list();
                 const b = e.target instanceof Element && e.target.closest('button');
@@ -378,46 +400,31 @@ class HkSelectionBar extends HTMLElement {
         this.sync();
     }
 
-    /** Asks before `b` acts, or for its value, in the bar's own place. */
+    /** The field standing in the bar that `t` is in, if any. */
+    fieldOf(t) { const f = t instanceof Element && t.closest('hk-number'); return f && this.contains(f) && !f.closest('.hk-bar-question') ? f : null; }
+    /** A field emptied, saying nothing: what was typed is let go, not kept. */
+    empty(field) {
+        const input = field.querySelector('input');
+        if (input) input.value = '';
+        field.value = null;
+        field.sync?.();
+    }
+
+    /** Asks before `b` acts, in the bar's own place: the question at its start, the action again where it stood. */
     ask(b, byPointer) {
         const n = this.list()?.value.length ?? 0;
-        const question = (n === 1 && b.dataset.askOne ? b.dataset.askOne : b.dataset.ask).replaceAll('{n}', n.toLocaleString('en'));
-        const template = b.dataset.field ? document.getElementById(b.dataset.field) : null;
-        const field = template instanceof HTMLTemplateElement ? template.content.firstElementChild?.cloneNode(true) : null;
-        if (b.dataset.field && !field) return;
-        field?.classList.add('small');   // the bar's field is small: the bar picks the option
         this.style.minWidth = `${this.getBoundingClientRect().width}px`;
-        this.asking = { button: b, n, field };
+        this.asking = { button: b, n };
         const box = document.createElement('span');
         box.className = 'hk-bar-question';
-        box.innerHTML = '<span class="hk-bar-ask"></span><button class="hk-button small flat" data-hk-cancel>Cancel</button><button class="hk-button small primary" data-hk-answer></button>';
-        box.firstElementChild.textContent = question;
+        box.innerHTML = `<span class="hk-bar-ask">${withCount(n === 1 && b.dataset.askOne ? b.dataset.askOne : b.dataset.ask, n)}</span><button class="hk-button small flat" data-hk-cancel>Cancel</button><button class="hk-button small primary" data-hk-answer></button>`;
         const yes = box.lastElementChild;
         yes.innerHTML = b.innerHTML;
         if (b.classList.contains('danger')) yes.classList.add('danger');
-        if (field) {
-            if (!field.hasAttribute('label')) field.setAttribute('label', question);
-            box.firstElementChild.after(field);
-            // Greyed while the field is empty: what is typed counts before it is kept.
-            const empty = () => !field.querySelector('input')?.value.trim() && field.value == null;
-            const grey = () => { if (empty()) { yes.setAttribute('aria-disabled', 'true'); yes.dataset.tip = 'Nothing typed yet'; } else { yes.removeAttribute('aria-disabled'); delete yes.dataset.tip; } };
-            box.addEventListener('input', grey, true);
-            field.addEventListener('change', e => { e.stopPropagation(); grey(); });
-            field.addEventListener('confirm', e => {
-                e.stopPropagation();
-                // Enter on nothing, or on what is no number: still asking, back in the field once it
-                // has left itself (it leaves after saying confirm).
-                if (e.detail.value == null) queueMicrotask(() => { grey(); field.querySelector('input')?.focus(); });
-                else this.answer();
-            });
-            field.addEventListener('leave', e => { e.stopPropagation(); this.stopAsking(true); });
-            grey();
-        }
         this.append(box);
         this.setAttribute('data-asking', '');
         const cancel = box.querySelector('[data-hk-cancel]');
-        if (field) field.querySelector('input')?.focus();
-        else if (byPointer) quietFocus(cancel); else cancel.focus();
+        if (byPointer) quietFocus(cancel); else cancel.focus();
     }
     /**
      * Leaves the question unanswered; focus back on the action that asked, if the bar is still there:
@@ -433,13 +440,10 @@ class HkSelectionBar extends HTMLElement {
         if (focusBack && button.isConnected && !this.hidden) quietFocus(button);
     }
     answer() {
-        const { button, field } = this.asking ?? {};
+        const { button } = this.asking ?? {};
         if (!button) return;
-        const answer = field?.value ?? null;
-        if (field && answer === null) return;
         this.stopAsking(true);
-        if (field) button.dispatchEvent(new CustomEvent('confirm', { bubbles: true, detail: { value: button.value, answer } }));
-        else say(button, 'confirm', button.value);
+        say(button, 'confirm', button.value);
     }
     attributeChangedCallback() { if (this.ready) this.sync(); }
     list() { const l = document.getElementById(this.getAttribute('for') ?? ''); return l instanceof HkPicks ? l : null; }
@@ -451,17 +455,28 @@ class HkSelectionBar extends HTMLElement {
         // the list, never lost to the page.
         if (n === 0 && !this.hidden && this.contains(document.activeElement)) list?.keepFocus();
         if (this.hidden !== (n === 0)) this.hidden = n === 0;
+        // Gone, what was typed in its field goes with it: it was for the rows picked then.
+        if (n === 0) for (const f of this.querySelectorAll('hk-number')) if (this.fieldOf(f)) this.empty(f);
         if (!list) return;
-        // The longest a count can be: every row shown.
-        const most = list.keys.length;
+        // The longest a count can be: every row shown. Each form drawn in one place, the one shown
+        // seen, so the count is as wide as its longest (as hk-fit, with the figure in bold).
+        const most = list.keys.length, all = list.held;
         for (const t of this.querySelectorAll('[data-count]')) {
-            const form = c => (c === 1 && t.dataset.countOne ? t.dataset.countOne : t.dataset.count).replaceAll('{n}', c.toLocaleString('en'));
-            const values = [...new Set([form(1), form(most), form(n)])].join('|');
+            const form = c => withCount(c === 1 && t.dataset.countOne ? t.dataset.countOne : t.dataset.count, c, all);
+            const shown = form(n), forms = [...new Set([form(1), form(most), shown])];
             let fit = t.querySelector(':scope > hk-fit');
             if (!fit) { fit = document.createElement('hk-fit'); t.replaceChildren(fit); }
-            if (fit.getAttribute('values') !== values) fit.setAttribute('values', values);
-            if (fit.getAttribute('value') !== form(n)) fit.setAttribute('value', form(n));
+            const drawn = forms.join('|') + '#' + shown;
+            if (fit.dataset.hkForms === drawn) continue;
+            fit.dataset.hkForms = drawn;
+            fit.innerHTML = forms.map(v => `<span${v === shown ? ' class="hk-fit-shown"' : ' aria-hidden="true"'}>${v}</span>`).join('');
         }
     }
+}
+
+const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** The app's words with the count in them: {n} in bold, {all} as it is, figures in English form. */
+function withCount(words, n, all = 0) {
+    return escapeHtml(words ?? '').replaceAll('{all}', all.toLocaleString('en')).replaceAll('{n}', `<b>${n.toLocaleString('en')}</b>`);
 }
 define('hk-selection-bar', HkSelectionBar);

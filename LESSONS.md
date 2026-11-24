@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A covers drag picked two covers of three, once, beside a plant it could not
+  reach.** In D6's 31 new or moved faults (31 ran, 31 caught, 0 missed, 843 s, 1 at once at
+  1.2–2 GB free), *bar field Esc leaves the field* (Esc's `stopPropagation` taken away) was
+  caught with *covers: a drag along a line of covers picks the run (s1,s12)* failed before it;
+  nothing presses Esc before that check, and it passed its clean pass and the other list runs
+  that went past it. The drag picks by the keys' range, so a lost middle move would not show;
+  two of three says the end landed on another cover, as if the covers moved under the drag.
+  Not chased: seen once. Kept: if it fails again, the check waits for the covers' boxes to stand
+  still (`settled` after `value = []`, asked twice) before the drag, and the second failure is
+  written here.
+
 - **2026-11-24 — A plant that made two lines disagree hung the page, and read as "did not run".**
   D3 added a line taking the facets' ✓ room away where the menu is not *several*; the old fault
   *one keeps a tick room* draws it there. Planted together, one line drew it and the next sync

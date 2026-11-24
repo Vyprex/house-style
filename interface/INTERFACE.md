@@ -201,7 +201,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
    A button may be small, 32 high, the kit's one small size: in the selection bar, a state line
    and a notice bar, among a list's tools (*Clear filters*, as high as the chips), and on one
    line with a row's small controls. On a raised bar (the
-   selection bar) it is flat, no ground but under the pointer; on a tinted line (a notice, a
+   selection bar) it is flat, no ground but under the pointer (a danger one the red's tint); on a tinted line (a notice, a
    stopped state line) it takes the line's tint over its own ground; in a heading's line (a
    group's in a list in a layer) a quiet button is 32 high, 14 px, in *See all*'s look. A button that also
    says how far (Manhwara's continue button: *141 / 144*, *Start*) is a progress button: its
@@ -264,7 +264,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
     number field, its figures centred, stepped by ↑ and ↓ within its range and no spinner arrows;
     a click selects what it holds, Enter or leaving keeps it, what is no number puts the old value
     back (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar, the bar
-    making the field it asks with small. A field
+    making its field small. A number field may have its own icon at its start, faint (the
+    rating's star, in the score's gold once something is typed; H6). A field
     with focus, the search field too, has its border in the muted grey, never the accent: the
     caret says where (Manhwara's accent focus gives way, and its search fields' 38 and 36 and
     icon 18 the kit's 40 and 16; H3).
@@ -403,9 +404,18 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
   row, faint until its row is hovered or one is ticked) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
-  picked, the actions on them (*Delete* — the count stands once, at the bar's start), and
-  leaving it, last. An action that must ask first asks inside the bar (*Remove 5 series? ·
-  Remove · Cancel*), never in a dialog over the list. On the desktop the head
+  picked of all (*Selected 3 / 54*: *Selected* and */ 54* muted at the regular weight, only the
+  count bold in full ink, its figures of one width), then *Clear* in the accent, which leaves
+  picking as Esc does, then the actions on them, flat (*Delete* — the count stands once, at the
+  bar's start; red, its tint under the pointer); a rating stands in the bar as a small number
+  field, its star at its start (faint, gold once something is typed), *1–10*: Enter rates every
+  row picked, says so with Undo and empties it (H6, chikari's D6; the owner's third look,
+  2026-11-24). Reason: each action applies by itself, so nothing gives way to a field and back;
+  the count of all says how much of the list a press reaches. An action that must ask first
+  stands last and asks inside the bar (*Delete 5 series? · Cancel · Delete*), never in a dialog
+  over the list: the question at its start, the bar no narrower, the confirm where the action
+  stood, so a second press needs no aim. Reason: one press that removes three hundred series
+  with only an Undo in a message that fades is the one place a second press earns its place. On the desktop the head
   row's tick box picks every row shown; Shift-click does to the run from the last box clicked
   what that click did (ticks after a tick, unticks after an untick), and is a plain click with
   no click before it or straight after another Shift-click; a press on a tick box dragged over
@@ -584,7 +594,7 @@ the first built so (H5); a part built before follows when it is next changed.
   click (*All · None · Invert*, a line, the app's own rules, each picking the rows shown that fit
   it and only them; each greyed with its reason where it would change nothing; the box's column
   36, head and rows alike, so names and titles keep one line); a
-  selection-bar action opening a menu upward or turning into a field. *One row* (H5, a
+  selection-bar action opening a menu upward; a rating field standing in the bar (H6). *One row* (H5, a
   shelf's): covers or cards in one line, as many as fit at the app's cover or card width (a
   card 340 at least, Manhwara's *Continue reading*), 20 apart, at that width whether the line is
   full or not; the rest not drawn, and so not reached by Tab. A card there has its own controls

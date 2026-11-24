@@ -199,6 +199,8 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button.tint:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--hk-button-tint, var(--accent) 12%), var(--surface-variant)); }
 .hk-button.danger { color: var(--danger); }
 .hk-button.danger.primary { background: var(--danger); color: var(--on-accent); }
+/* A flat danger button (the selection bar's Delete; H6): the danger red's tint under the pointer. */
+.hk-button.flat.danger:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
 .hk-button .hk-icon { width: 18px; height: 18px; }
 /* An action in running text (Manhwara's Log in at the foot of its Downloads; H3): a button in the
    sentence, the accent and 600, no ground or padding, the line's own height, underlined under the
@@ -661,12 +663,19 @@ hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
 hk-field[aria-invalid="true"] input { border-color: var(--danger); }
 /* A number field (hk-number): a field, its figures centred and of one width, no spinner arrows (↑ and
    ↓ step it). 40 high and 80 wide; small (.small), 32 × 56 in 13 px, in a row and in the selection
-   bar, which gives the field it asks with the class. Its width is the app's where its figures want
+   bar, which gives its field the class. Its width is the app's where its figures want
    more (--hk-number-width). */
 hk-number { display: inline-flex; flex: none; width: var(--hk-number-width, 80px); }
 hk-number .hk-input { width: 100%; padding: 0 var(--space-2); text-align: center; font-variant-numeric: tabular-nums; }
 hk-number.small { width: var(--hk-number-width, 56px); }
 hk-number.small .hk-input { height: var(--control-small); border-radius: var(--radius-small); font-size: var(--type-secondary); }
+/* Its own icon (icon="…"; H6): 14 at its start, 9 in, the faint grey; the score's star --score
+   while something is typed. The field 20 wider for it, its figures centred in what is left. */
+hk-number[icon] { position: relative; width: var(--hk-number-width, 100px); }
+hk-number[icon].small { width: var(--hk-number-width, 76px); }
+hk-number > .hk-icon { position: absolute; left: 9px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; color: var(--text-faint); pointer-events: none; }
+hk-number[icon] .hk-input { padding-left: 28px; }
+hk-number[icon="score"][data-hk-typed] > .hk-icon { color: var(--score); }
 .hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); }
 ::placeholder { color: var(--text-faint); }
 
@@ -1549,7 +1558,7 @@ hk-sort-direction { display: inline-flex; flex: none; }
 .hk-list-foot > a:not(.hk-see-all):hover { background: var(--hover); }
 .hk-list-foot > a:not(.hk-see-all) > span:first-child { color: var(--text-muted); }
 
-/* The selection bar, while rows are picked: how many, the actions on them, and ×, floating at the
+/* The selection bar, while rows are picked: how many, Clear, the actions on them, floating at the
    window's foot over whatever is there; nothing in the list moves as it comes or goes. */
 hk-selection-bar {
     display: flex; align-items: center; gap: var(--space-1); font-size: var(--type-body); color: var(--text);
@@ -1559,15 +1568,18 @@ hk-selection-bar {
     transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease);
 }
 @starting-style { hk-selection-bar { opacity: 0; translate: 0 8px; } }
-hk-selection-bar .hk-selection-count { margin-right: var(--space-2); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
-hk-selection-bar .hk-bar-gap { width: var(--space-3); }
-/* Asking first, inside the bar: the question at its start and Cancel, then the action, at its end,
-   in place of the bar's own content; the bar no narrower (picks.js keeps its width). */
+/* The count of all (H6, chikari's D6; the owner's third look, 2026-11-24): *Selected 3 / 54*, its
+   words muted at the regular weight and only the figure picked bold in full ink, 8 before Clear (an
+   inline button, the accent), Clear 16 before the actions. */
+hk-selection-bar .hk-selection-count { margin-right: var(--space-1); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+:is(hk-selection-bar .hk-selection-count, .hk-bar-ask) b { color: var(--text); font-weight: var(--weight-strong); }
+hk-selection-bar > [data-pick-none] { margin-right: var(--space-3); }
+/* Asking first, inside the bar: the question at its start, Cancel, then the action again at its end,
+   where it stood (an action that asks stands last), in place of the bar's own content; the bar no
+   narrower (picks.js keeps its width). The question as the count: muted, its figure bold in ink. */
 hk-selection-bar[data-asking] > :not(.hk-bar-question) { display: none; }
 .hk-bar-question { display: flex; flex: 1; align-items: center; gap: var(--space-1); }
-.hk-bar-question > .hk-bar-ask { margin-right: auto; padding-right: var(--space-3); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
-/* An action asking for a value: its field after the words, a step before Cancel. */
-.hk-bar-question > hk-number { margin-right: var(--space-2); }
+.hk-bar-question > .hk-bar-ask { margin-right: auto; padding-right: var(--space-3); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 /* A menu from the bar opens above it, so its ⌄ (opens-here, known by its shape once drawn) turns up. */
 hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) { rotate: 180deg; }
 
