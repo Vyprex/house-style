@@ -19,23 +19,22 @@ the owner's word (*"we literally just did that"*, H5's the night before).
 *"can't we just include that motion pass and everything else we are doing until Manhwara is
 ready"*; so its Round 2 takes H3–H7 in one). Its survey, answers and picks:
 `reviews/h7-2026-11-24/concept.md` (read it whole first), its looks `taste.html` beside it.
-Bounded by Manhwara's agreed movement rules 1, 2, 4, 8 (its `PROJECT_MANIFEST.md`, *Movement*).
-Taken, all four groups: **A** a marker that slides (pills, upright tabs, the rail) at 240, the
-icon's and word's colour and thickening on the marker's time (the owner saw the icon flicker;
-`reviews/h7-2026-11-24/tools/icon-fade.mjs` reads it); **B** fades for a dialog closing (90), the tick, the reset arrow,
-a field's error, the notice bar, the cycle button (120); **C** sub-rows, a folded long text and
-*Show N more* open in a fade and a drop of 4 (240), no true unfold; **D** the placeholder a
-**shimmer** (the owner's pick over the pulse), shown after 300 ms and only while loading, and
-Manhwara's reader page waiting with the chapter's title and *Loading…*. The central options:
-four kit kinds under *Animations* (slides, fades, unfolds, loading), an app adding its own.
-**Reduced motion** (the owner, 11-24): the system's setting starts *Animations* at Off, the
-person can turn it back on. Declined: motion between screens, rows animating in and out with a
-search or filter, pictures fading in (Round 19's picture part, Manhwara's).
-**The exact next step:** build H7 as H6 was, one item a commit (A, B, C, D, then the kinds with
-reduced motion), each with its `INTERFACE.md` rule (*Changes* H7), the kit's code in
-`kit/web/`, its tests, shown on `kit.html` for the owner's look, and the gate (`faults.mjs
---changed`, a fault run told by its numbers). Then tag H7. Manhwara's § Next still says *up to
-H5*; at its carry it takes H3–H7 (a line there, in its repository, when the owner says).
+Bounded by Manhwara's movement rules 1, 2, 4, 8. Taken, all four groups (the survey's
+*picks*): **A** the marker that slides; **B** fades (a dialog closing 90; the tick, the reset
+arrow, a field's error, the notice bar, the cycle button 120); **C** what opens in a fade and a
+drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading, Manhwara's reader
+page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
+unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
+One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
+the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A built, uncommitted on
+the newer device** (11-24): `kit/web/marker.js` (the block a group's `::before`; only a change
+of choice slides it), its CSS, imports, `loading`; five `marker:` checks, the configurator's
+rail and switch reading the marker's ground; 15 faults new or moved, 1206 planted; all 11 suites
+pass. Beyond the owner's word: **the top bar's place switch** slides too (the pills' look), put
+to the owner at the look. **The exact next step:** the gate (`faults.mjs --changed`, by
+`Start-Process`, watched with Monitor, told by its numbers), the owner's look at
+`http://localhost:5394/kit.html` (pills, rail, tabs, top bar), commit A, then B; then tag H7.
+Manhwara's § Next still says *up to H5*; its carry takes H3–H7 (a line there, at the owner's word).
 LESSONS *Open*: 11-24 a whole run started unasked, a covers drag failed once (watch for a
 second); 11-23 two hooks, a watcher left on the gate's log, a watch on a gate already stopped.
 
