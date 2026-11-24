@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A slide read two frames in had not moved.** The marker's check read the block
+  two frames after a press, its ease slowed to 2 s, to find it between where it stood and where
+  it goes; it passed until the press came with the pointer already resting, then read the block
+  still at its start (`[0,0]`): the house curve starts slowly, and two frames of 2 s moved it
+  under a pixel. Now it waits with `until()` for the block to have left (over 1 px), still well
+  inside the 2 s. Proposed: a read of an ease in progress waits for it to have begun, never a
+  count of frames; worth looking for the same in the other slowed reads.
+  The same session, a `cat >` with no input before a script hung the shell for two minutes:
+  a script is a file the editor writes (house-style's rule), never a heredoc after another command.
+
 - **2026-11-24 — A watch ending on *as they should be* ended on the gate's header.** Item A's
   gate (34 faults) was watched by a loop ending on the first line holding *as they should be*,
   the watch 11-22's lesson proposed; `--changed` prints, before any fault runs, *the last whole
