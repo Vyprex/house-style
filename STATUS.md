@@ -28,16 +28,16 @@ dialog, with the Android form). **The owner's answers** (11-24) end
 44 caught, 0 missed). **D5 committed** (3cd5905; the gate 6 ran, 6 caught, 0 missed). **For
 the owner:** nothing in the kit reads `prefers-reduced-motion`; whether the system's setting
 should set *Animations* to Off is the owner's, kit-wide.
-**D6 built, not committed** (11-24, the working tree): *Selected 3 / 54* (`{all}` the rows the
-list holds), *Clear* after it (no ×), flat buttons, the rating an `hk-number icon="score"`
-standing in the bar, the confirm where Delete stood; H3's `data-field` gone. All 11 suites
-pass, all 1190 faults planted. **The exact next step:** its 31 new or moved faults (by name:
-*bar count*, *bar Clear*, *bar field*, *number star*, *confirm after*, *question*, *small icon
-button at 40*; about 30 min one at a time), the gate, its commit; then the owner's look on
-`kit.html`, the tag and the whole run. D6's runs: the owner left them to the session (11-24),
-which chose to run them now, one at a time; started as `CLAUDE.md` says (outside Claude Code,
-watched with Monitor) by the next session. LESSONS *Open* 11-23: two hooks, a
-watcher left on the gate's log, a watch on a gate already stopped.
+**D6 committed** (e5834a9; its 31 new or moved faults 31 ran, 31 caught, 0 missed, 843 s; the
+gate 64 ran, 64 caught, 0 missed, 1775 s; both 1 at once, started outside Claude Code and
+watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-number
+icon="score"` in the bar, the confirm where Delete stood. H6's D3, D5 and D6 are all in.
+**The exact next step:** the owner's look at D6 on `kit.html` (the list's selection bar:
+pick rows, *Clear*, rate, Delete and its confirm); on their word, the tag H6 and its whole run
+(`--whole tag`, 1190 faults, about 5 h 20 min by 16 s a fault; outside Claude Code, watched).
+LESSONS *Open* 11-24: a covers drag failed once beside a plant it could not reach (watch for a
+second). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch on a gate
+already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
