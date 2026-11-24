@@ -23,18 +23,19 @@ Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists 
 **Batch H6, chikari's D3–D6 alone** (the owner's *go*, 11-24, on the plan put to them: built
 while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10's motion pass
 after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
-dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
-`reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
-narrower, its confirm where Delete stood, H3's Rate field dropped; D6's third look (ab26183):
-no borders, *Selected* muted. D4 out of H6. **Step 4: D3 committed** (3a04bc1; the gate 44
-ran, 44 caught, 0 missed). **D5 committed** (11-24): a 90 ms fade on closing, `--motion-close`
-(the gate 6 ran, 6 caught, 0 missed; its commit says the rest). **For the owner:** the concept said *none under
-reduced motion*, but nothing in the kit reads `prefers-reduced-motion` (its opening neither);
-whether the system's setting should set *Animations* to Off is the owner's, kit-wide.
-**The exact next step:** D6 (the owner's third look, ab26183), read from the end of
-`reviews/h6-2026-11-24/concept.md`, built as D3 and D5 were; then the owner's look on
-`kit.html`, the tag and the whole run. A gate or whole run not while
-Round 19 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a
+dialog, with the Android form). **The owner's answers** (11-24) end
+`reviews/h6-2026-11-24/concept.md`; D4 out of H6. **D3 committed** (3a04bc1; the gate 44 ran,
+44 caught, 0 missed). **D5 committed** (3cd5905; the gate 6 ran, 6 caught, 0 missed). **For
+the owner:** nothing in the kit reads `prefers-reduced-motion`; whether the system's setting
+should set *Animations* to Off is the owner's, kit-wide.
+**D6 built, not committed** (11-24, the working tree): *Selected 3 / 54* (`{all}` the rows the
+list holds), *Clear* after it (no ×), flat buttons, the rating an `hk-number icon="score"`
+standing in the bar, the confirm where Delete stood; H3's `data-field` gone. All 11 suites
+pass, all 1190 faults planted. **The exact next step:** its 31 new or moved faults (by name:
+*bar count*, *bar Clear*, *bar field*, *number star*, *confirm after*, *question*, *small icon
+button at 40*; about 30 min one at a time), the gate, its commit; then the owner's look on
+`kit.html`, the tag and the whole run. A gate or whole run not while Round 19 times its
+movement on this laptop: ask first (asked 11-24, D6's runs). LESSONS *Open* 11-23: two hooks, a
 watcher left on the gate's log, a watch on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
