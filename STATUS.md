@@ -28,18 +28,18 @@ unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A built, uncommitted**
 (newer device): `kit/web/marker.js` (a group's `::before`; only a change of choice slides it);
-first gate 34 ran, 34 caught, 0 missed. At the look (11-24) the owner kept the top bar's slide
-and asked for two more, built: the rail one group (`.hk-rail`, Library to Settings slides) and
-the pointer's shade easing (120, the chosen clear at once); controls, configurator pass; 1210
-planted. Its second gate (38 faults) left running at the handover: *marker chosen clears
-slowly* ended **not caught** (the slide check's `p.click` lands as the pointer arrives, no shade
-begun). **The exact next step:** read `faults-run.txt` (its closing line, not the header's *last
-whole run*), delete it; in `controls.test.mjs`'s slide check rest the pointer on the third tab
-(`eased()`) before the click; the suite, the faults not as they should (`faults.mjs <name>`),
-the gate; the owner's look at `kit.html#rail` and `#tabs` (asked); commit A, then B; tag H7.
-Manhwara's § Next still says *up to H5*; its carry takes H3–H7 (a line there, at the owner's word).
-LESSONS *Open*: 11-24 a watch ended on the gate's header, a whole run unasked, a covers drag
-failed once; 11-23 two hooks, a watcher left on the gate's log, a watch on a gate stopped.
+first gate 34 ran, 34 caught, 0 missed. The owner's look (11-24): the top bar's slide kept; the
+pointer's shade on tabs and places now eases (120, the chosen clear at once), built; the rail
+built as one group, **misread**: *"only tabs that are actually visually next to each other"*,
+so the places and the foot each a group (Home ↔ Library, Downloads ↔ Settings; between, none).
+And *"you should be able to check what is easing and how fast"*: measure the tabs' word, icon
+and shade frame by frame, entering and leaving (`#tabs-upright`), and report it. A second gate
+was left running; in it *marker chosen clears slowly* ended not caught (`p.click` lands as the
+pointer arrives). **The exact next step:** read and delete `faults-run.txt` (its closing line,
+not the header's); the rail's two groups (`marker.js`, kit.css, the configurator's check);
+the slide check resting the pointer on the tab first; the measure; suites, faults, the gate;
+the owner's look; commit A, then B; tag H7. Manhwara's carry takes H3–H7 (its § Next: *H5*).
+LESSONS *Open* 11-24: a watch ended on the gate's header, a whole run unasked, a covers drag.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
