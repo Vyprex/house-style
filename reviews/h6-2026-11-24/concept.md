@@ -137,11 +137,14 @@ asked first. Then the owner's look on `kit.html`, the tag and the whole run.
   one source behind it, which leaves a merge nothing to reconcile. **Recommended:** D4 out of H6,
   back under *What waits for a project* until a project shows a screen it serves (the guard: a
   batch names its screens); Manhwara's *every change shown before a merge* entry weighed in its
-  own session. Waiting for the owner's word.
+  own session. **The owner (11-24): left out**, as recommended.
 - **D5:** *Now, with a close*: the kit's opening as it is, a 90 ms fade on closing; no unfold
   option.
 - **D6:** (1) Delete still asks, but the bar never narrows and the question's confirming button
   stands where Delete stood (today's asking bar puts its question at the start and the action at
   the end). (2) H3's field giving way to *Rate* is dropped. (3) Another look to see: the buttons
   without borders, and *Selected* in the muted grey at the regular weight, as the *54* is, only
-  the count bold; drawn as a third pane in `taste.html` (the next session's first step).
+  the count bold; drawn as a third pane in `taste.html` (ab26183). **The owner (11-24): that
+  third look**: the buttons flat, *Selected* and */ 54* muted and regular, only the count bold.
+
+**H6 is D3, D5 and D6**, built in that order (step 4).

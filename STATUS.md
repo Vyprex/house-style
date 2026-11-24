@@ -32,11 +32,8 @@ while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10
 after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
 dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
 `reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
-narrower, its confirm where Delete stood, H3's Rate field dropped. **Open:** D4 (the owner asks
-whether Manhwara needs a merge at all; recommended out of H6, written there, to be put to them).
-**D6's third look drawn** in `taste.html` (and the asking bar, its width kept), put to the owner
-with D4's recommendation (11-24). **The exact next step:** their word on D6 (bordered or not) and
-D4; then step 4, an item a commit
+narrower, its confirm where Delete stood, H3's Rate field dropped; D6's third look (ab26183):
+no borders, *Selected* muted. D4 out of H6. **The exact next step:** step 4, D3 then D5 then D6, an item a commit
 (this session: 0 commits to parts, 0 to tests and tools). A gate or whole run not while Round 19
 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
 the gate's log, a watch on a gate already stopped.
@@ -215,14 +212,15 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   the ranked bar) go with the Android form, built there first.
 - **From chikari.moe, agreed 2026-11-19** (`reviews/chikari-2026-11-18/weighed.html`; D1 and
   D2 are H5's items 2, 3 and 19), the next batch after H5: **the facet of three states** (D3:
-  include, leave out, off; the button counting both; its look drawn first: a grey × and the name
-  struck through, or chikari's red); **the change list** (D4, a screen pattern: one row per
+  include, leave out, off; the left out a grey × and the name struck through); **menus** (D5: the
+  kit's opening, a 90 ms fade on closing; no unfold); **the selection bar's look** (D6:
+  *Selected 2 / 54 · Clear*, its buttons flat, *Selected* muted and regular, the rating a field
+  with its star and no Rate button; each action applies by itself, the rating on Enter, the
+  status once picked; Delete asks in the bar at its width, the confirm where Delete stood): batch
+  H6 (`reviews/h6-2026-11-24/concept.md`). **The change list** (D4, a screen pattern: one row per
   change as old → new, those left alone folded with why, the button counting what it does;
-  confirmed whole *or* each change decided on its own); **menus that unfold** (D5: drawn on
-  `kit.html` beside the current first, and if taken a choice, never forced); **the selection
-  bar's look** (D6: *Selected 2 / 54 · Clear*, its buttons bordered, the rating a field with its
-  star and no Rate button; each action applies by itself, the rating on Enter, the status once
-  picked). **A motion pass** (D10, widened by the owner): the sliding pill and motion wherever
+  confirmed whole *or* each change decided) waits, out of H6 (the owner, 11-24), until a project
+  shows a screen it serves (Manhwara's merge has nothing to reconcile). **A motion pass** (D10, widened by the owner): the sliding pill and motion wherever
   else it looks good, built as central animation options every project can use (the kit's
   *Animations* setting, its kinds and timings); first a survey of where motion is missing,
   proposed with variants on `kit.html`. D11 and D12 are Manhwara's (its `STATUS.md`).
