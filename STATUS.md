@@ -13,15 +13,8 @@ popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 
 `checks/browser.mjs`, the stage `.kc-stage iframe`, with what to click); each the owner's word in
 its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its README *At the carry* 5.
 
-**(1)–(3) committed** (02da0f7, gate 51 ran, 50 caught, 1 missed, its check rewritten: 1 ran, 1
-caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
-`#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
-360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). H5's paragraph
-written (e71a6c6). **H5 tagged** (0f8ca1a, 11-24, pushed). Its whole run (`--whole tag`, 1156
-faults, 1 at once, 28366 s, ended 08:38): 1155 caught, 0 missed, 1 did not run, "held change
-heard": its plant emptied the facet menu at an earlier check, which then threw; the fault now
-names that check, which no fault named (2ab5e3e): alone 1 ran, 1 caught, 0 missed; gate 1 ran,
-1 caught, 0 missed. **The carry** (the owner's word, 11-24, *"sure"*): not
+**H5 tagged** (0f8ca1a, 11-24; its whole run: 1156 ran, 1155 caught, 0 missed, 1 did not run,
+its check renamed, 2ab5e3e). **The carry** (the owner's word, 11-24, *"sure"*): not
 now. Manhwara is at H0, H3–H5 together are no mechanical adaptation and its Round 19 is under
 way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), what it lacks
 listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
@@ -33,8 +26,15 @@ after that carry; Manhwara's request, the reader's loading state, with D10; Sono
 dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
 `reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
 narrower, its confirm where Delete stood, H3's Rate field dropped; D6's third look (ab26183):
-no borders, *Selected* muted. D4 out of H6. **The exact next step:** step 4, D3 then D5 then D6, an item a commit
-(this session: 0 commits to parts, 0 to tests and tools). A gate or whole run not while Round 19
+no borders, *Selected* muted. D4 out of H6. **Step 4, D3 half-done, uncommitted** (11-24, handed
+over at 196k): `layers.js` (`facets="three"`, `out`, `change` { in, out }, the strike a
+`::highlight(hk-left-out)`: a strike on the facet reached its count, measured), `kit.css`,
+`options.js`, `elements.d.ts`, the list recipe's Genres three, `INTERFACE.md`'s two rules, 12 new
+checks in `layers.test.mjs` (the suite passes) and 12 faults, run 1 at once in the background to a
+log in the old session's scratchpad (first: caught). **The exact next step:** read that run's end
+in `faults.mjs` terms or run the 12 again (`--list` names them: *three…*, *left out…*, *x…*,
+*space not a press*, *chip counts the ticked*); run list, list-options, configurator and catalogue
+(the recipe changed); ask the owner before the gate; commit D3; then D5, D6. A gate or whole run not while Round 19
 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
 the gate's log, a watch on a gate already stopped.
 
