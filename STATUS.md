@@ -39,10 +39,11 @@ its own H7 item, recommended to the owner, 11-24. **The long text's unfold built
 3 lines to whole in 240, folding back on Less, the "…" off until folded; the rule; 10 faults).
 Suites controls 246, configurator 227, catalogue 126, all passed (tabs hover failed 1 of 4 runs).
 **Its gate:** 36 ran, 36 caught, 0 missed (1195 s, 1 at once; *text cut at four* moved to the
-`3lh` height first, its old text gone). **The exact next step:** the owner's look on `kit.html`
-(*A long text, folded*; a list's sub-rows) and word on the guard, asked 11-24; then commit C with
-`kit/measure/unfold.mjs` (a change after the look: its gate again), push. Then the guard if
-taken, D, the kinds; tag H7.
+`3lh` height first, its old text gone). **The owner asked** (11-24) whether the sub-rows' unfold
+can be made fast enough. **The exact next step:** measure with `unfold.mjs` the width guard and
+`content-visibility: auto` (+ `contain-intrinsic-size`, rows one height) on the list's rows
+together; well under 34: both unfold, the two fixes their own H7 item (check Ctrl+F, scroll
+anchoring, `columns.js`'s title measuring); else the fade. Tell the owner; commit C, push.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
