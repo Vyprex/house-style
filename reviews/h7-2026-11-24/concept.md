@@ -89,3 +89,10 @@ the menus', dialogs', tooltips' and messages' that move now), **unfolds** (C), *
 An app may add its own beside them. Off stops all; the system's *reduce motion* starts the
 setting at Off (`theme.js`, `setMotion`), the person's own choice kept over it once made. The
 Motion part on `kit.html` gains one switch per kind and a line saying what each moves.
+
+## The owner's answers (11-24)
+
+All four groups taken, A to D, as recommended; the central options as four kit kinds under
+*Animations* (slides, fades, unfolds, loading), an app adding its own beside them. Next: the
+looks that are a matter of taste drawn as variants in `taste.html` — C's fade or true unfold, D's
+still, pulse or shimmer, and the reader's page waiting.

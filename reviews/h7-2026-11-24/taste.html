@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H7 Matters of Taste</title>
+<!-- A review page for batch H7, D10's motion pass (concept.md): open it from the disk. The kit's own
+     tokens and parts (kit/web/kit.css, Midnight Blue, its default); the motion the kit does not have
+     yet drawn for this page only with the concept's figures, nothing of it in the kit yet. Every
+     pane can be pressed: watching it move is what is picked. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 18px; max-width: 80ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 44px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 84ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1100px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.screen { position: relative; border-radius: 8px; background: var(--bg); padding: 16px; display: grid; gap: 16px; align-content: start; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 10px 0 12px; margin-bottom: 18px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--hairline); }
+.bar label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; cursor: pointer; }
+.go { justify-self: start; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* A. The marker that slides: one block under the row, the buttons' own ground gone. */
+.slides { position: relative; isolation: isolate; }
+.slides > .marker { position: absolute; z-index: -1; left: 0; top: 0; border-radius: 9px; background: var(--surface-variant); pointer-events: none;
+    transition: translate var(--slide-time) var(--ease), width var(--slide-time) var(--ease), height var(--slide-time) var(--ease); }
+.slides > button[aria-checked="true"], .slides > .hk-tab[aria-current="page"], .slides > .hk-place[aria-current="page"] { background: transparent; }
+.hk-segmented > button { transition: color var(--motion) var(--ease); }
+.now .hk-segmented > button { transition: background var(--motion) var(--ease), color var(--motion) var(--ease); }
+.tabs-marker { background: var(--surface-high); border-radius: var(--radius-small); }
+.rail-marker { background: var(--surface-high); border-radius: var(--radius); }
+.hk-tab, .hk-place { cursor: pointer; transition: color var(--motion) var(--ease); }
+.now :is(.hk-tab, .hk-place) { transition: none; }
+.columns { display: flex; gap: 24px; align-items: flex-start; }
+.mini-rail { display: flex; flex-direction: column; gap: var(--space-1); padding: 8px; border-right: 1px solid var(--hairline); }
+.hk-tabs.hk-upright { width: 200px; }
+
+/* B. Fades. */
+.hk-check .hk-tick { display: block; }
+.prop .hk-check .hk-tick { transition: scale var(--motion-quick) var(--ease), opacity var(--motion-quick); }
+.hk-check:not([aria-checked="true"]) .hk-tick { display: none; }
+.prop .hk-check:not([aria-checked="true"]) .hk-tick { display: block; opacity: 0; scale: 0.6; }
+.hk-check { transition: background var(--motion-quick), border-color var(--motion-quick); }
+.reset { visibility: hidden; }
+.reset.shown { visibility: visible; }
+.prop .reset { visibility: visible; opacity: 0; pointer-events: none; transition: opacity var(--motion-quick); }
+.prop .reset.shown { opacity: 1; pointer-events: auto; }
+.prop .hk-field-error { transition: opacity var(--motion-quick); }
+.prop .hk-field-error.empty { opacity: 0; }
+.notice-room { min-height: 48px; }
+.prop .hk-notice { animation: notice-in var(--motion-quick) var(--ease); }
+@keyframes notice-in { from { opacity: 0; translate: 0 -4px; } }
+.cycle { display: inline-grid; }
+.cycle > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; }
+.cycle > span.off { visibility: hidden; }
+.prop .cycle > span { transition: opacity var(--motion-quick); }
+.prop .cycle > span.off { visibility: visible; opacity: 0; }
+.hk-dialog .body { padding: 20px 20px 16px; display: grid; gap: 14px; }
+.hk-dialog h4 { margin: 0; font-size: 16px; font-weight: 650; }
+.hk-dialog p { margin: 0; color: var(--text-muted); }
+.hk-dialog .acts { display: flex; justify-content: end; gap: 8px; }
+.prop-dialog.hk-dialog { transition: opacity var(--motion), transform var(--motion) var(--ease), display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete; }
+.prop-dialog.hk-dialog:not([open]) { opacity: 0; transition-duration: var(--motion-close); transition-timing-function: ease-in; }
+.prop-dialog.hk-dialog::backdrop { transition: opacity var(--motion), display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete; }
+.prop-dialog.hk-dialog:not([open])::backdrop { opacity: 0; transition-duration: var(--motion-close); }
+
+/* C. Unfolds. */
+.fold-row { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 8px; border-top: 1px solid var(--hairline); }
+.fold-row .title { flex: 1; font-weight: var(--weight-strong); }
+.fold-row .grey { color: var(--text-muted); font-size: 13px; }
+.fold-row .hk-icon-button .hk-icon { transition: rotate var(--motion-quick); }
+.fold-row [aria-expanded="true"] .hk-icon { rotate: 90deg; }
+.subs { margin-left: 44px; border-left: 2px solid var(--hairline); }
+.subs .sub { display: flex; justify-content: space-between; height: 40px; align-items: center; padding: 0 12px; color: var(--text-muted); font-size: 13px; }
+.after { padding: 10px 8px; border-top: 1px solid var(--hairline); color: var(--text-faint); font-size: 13px; }
+.subs[hidden] { display: none; }
+.u-fade .subs:not([hidden]) { animation: drop-in var(--motion) var(--ease); }
+@keyframes drop-in { from { opacity: 0; translate: 0 -4px; } }
+.u-grow .subs-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion) var(--ease); }
+.u-grow .subs-wrap.open { grid-template-rows: 1fr; }
+.u-grow .subs-wrap > .subs { overflow: hidden; min-height: 0; }
+.u-grow .subs-wrap > .subs[hidden] { display: block; }
+.long { max-width: 820px; color: var(--text-muted); line-height: 1.45; }
+.long p { margin: 0; overflow: hidden; }
+.long:not(.open) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.u-fade .long.open p { animation: drop-in var(--motion) var(--ease); }
+.u-grow .long p { display: block; max-height: calc(3 * 1.45em); transition: max-height var(--motion) var(--ease); }
+.u-grow .long.open p { max-height: var(--full, 20em); }
+
+/* D. Waiting. */
+.list { display: grid; gap: 8px; min-height: 236px; align-content: start; }
+.item { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 10px; border-radius: var(--radius-small); }
+.item .pic { width: 34px; height: 44px; border-radius: 6px; background: linear-gradient(160deg, #3d5a80, #1d2d44); flex: none; }
+.item .t { font-weight: var(--weight-strong); }
+.item .g { color: var(--text-muted); font-size: 13px; }
+.hk-waiting.item { background: var(--surface-low); }
+.hk-waiting.item > * { visibility: hidden; }
+.pulse .hk-waiting { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+.shimmer .hk-waiting { position: relative; overflow: hidden; }
+.shimmer .hk-waiting::after { content: ''; position: absolute; inset: 0; translate: -100% 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent); animation: sweep 1.6s ease-in-out infinite; }
+@keyframes sweep { to { translate: 100% 0; } }
+[data-motion="off"] .hk-waiting, [data-motion="off"] .hk-waiting::after { animation: none !important; }
+.reader { display: grid; justify-items: center; min-height: 380px; align-content: start; }
+.page { width: min(100%, 300px); aspect-ratio: 0.7; border-radius: 4px; display: grid; place-content: center; text-align: center; gap: 6px; }
+.page.hk-waiting { background: var(--surface-low); }
+.page.hk-waiting > * { visibility: visible; }
+.page .pt { font-weight: var(--weight-strong); }
+.page .pl { color: var(--text-faint); font-size: 13px; }
+.page .done { width: 100%; height: 100%; border-radius: 4px; background: linear-gradient(170deg, #e9e4da 0 18%, #f6f3ee 18% 64%, #d8d2c8 64%); }
+.said { min-height: 20px; color: var(--text-muted); font-size: 13px; }
+</style>
+
+<div class="wrap">
+<h1>H7: what moves, and how</h1>
+<p class="lede">Batch H7, D10's motion pass. The owner took all four groups (<code>concept.md</code>). Press inside every pane:
+<b>the motion is what you're picking</b>. Use <b>Four times slower</b> to watch each one. Every pane runs on the kit's own
+timings (120, 240, 90 and the kit's ease), and every motion stops when Animations is Off.</p>
+
+<div class="bar">
+  <label><input type="checkbox" id="slow"> Four times slower, to see each</label>
+  <label><input type="checkbox" id="off"> Animations Off</label>
+</div>
+
+<section>
+<h2>A. A marker that slides: pills, upright tabs, the rail</h2>
+<p class="how">Today the chosen pill's ground fades out where it was and fades in on the pill pressed. In the new version <b>one ground slides</b>
+to the pill pressed, and with pills of their own widths its width follows too. Upright tabs and the rail work the same way: only the lit block travels, and the
+screen itself would still change at once (Manhwara's 50 ms rule). Pills set apart (<code>hk-apart</code>) keep their fade.</p>
+<div class="panes" style="--n: 3">
+  <div class="pane now"><h3>The kit now</h3><p class="figs">the ground fades in place, 240</p><div class="screen" data-a="now"></div></div>
+  <div class="pane"><h3>Slides, 240 <span class="rec">recommended</span></h3><p class="figs">one marker, 240 on the kit's ease (--motion)</p><div class="screen" data-a="240"></div></div>
+  <div class="pane"><h3>Slides, 120</h3><p class="figs">quicker, the menus' time (--motion-quick)</p><div class="screen" data-a="120"></div></div>
+</div>
+</section>
+
+<section>
+<h2>B. A fade instead of a snap</h2>
+<p class="how">These parts snap into place today. With the change, each fades in 120, or 90 for a dialog closing (the same as a menu since H6). There is nothing to choose here:
+this shows the change, the kit as it is on the left and with the fades on the right. Tick the box, flip the switch (its reset arrow appears),
+clear the field (its error line), show the notice, press the cycle button, and open the dialog, then close it.</p>
+<div class="panes">
+  <div class="pane"><h3>The kit now</h3><p class="figs">each appears or goes at once</p><div class="screen" data-b="now"></div></div>
+  <div class="pane prop"><h3>With the fades <span class="rec">recommended</span></h3><p class="figs">tick grows from 0.6 · reset arrow, error, cycle fade 120 · notice fades and drops 4 · dialog closes in 90</p><div class="screen" data-b="prop"></div></div>
+</div>
+</section>
+
+<section>
+<h2>C. What opens: sub-rows, a long text folded</h2>
+<p class="how">Today it opens at once and only the chevron turns. <b>Fade and drop</b> takes its full room at once and fades in, so the page is laid out
+only once and it stays cheap on any list. A <b>true unfold</b> grows its height, which is smoother, but the page is laid out again on every frame, and on a long list that
+risks Manhwara's 34 ms frames. The recommendation is to fade and drop by default, and allow the unfold only where what opens is short (a long text).</p>
+<div class="panes" style="--n: 3">
+  <div class="pane"><h3>The kit now</h3><p class="figs">at once</p><div class="screen" data-c="now"></div></div>
+  <div class="pane u-fade"><h3>Fade and drop <span class="rec">recommended</span></h3><p class="figs">its room at once, a fade and a drop of 4, 240</p><div class="screen" data-c="fade"></div></div>
+  <div class="pane u-grow"><h3>A true unfold</h3><p class="figs">its height grows, 240</p><div class="screen" data-c="grow"></div></div>
+</div>
+</section>
+
+<section>
+<h2>D. Waiting: the placeholder</h2>
+<p class="how">A placeholder stands where each row will come, so nothing moves when the rows arrive. With the change, it <b>shows only after 300 ms</b>, so a fast load shows
+nothing at all, and it moves only while something is loading (Manhwara's "idle is quiet" rule). Press <b>A slow load</b> (1.5 s) and <b>A fast load</b> (0.2 s).</p>
+<div class="panes" style="--n: 3">
+  <div class="pane still"><h3>Still</h3><p class="figs">the kit now, plus the 300 ms wait</p><div class="screen" data-d="still"></div></div>
+  <div class="pane pulse"><h3>A slow pulse <span class="rec">recommended</span></h3><p class="figs">its surface breathes to half and back, 1.6 s</p><div class="screen" data-d="pulse"></div></div>
+  <div class="pane shimmer"><h3>A shimmer</h3><p class="figs">a faint light passes over it, 1.6 s</p><div class="screen" data-d="shimmer"></div></div>
+</div>
+</section>
+
+<section>
+<h2>D. Waiting: the reader's page (Manhwara's request)</h2>
+<p class="how">When a chapter is opened cold, the reader shows a plain blank until its pages' sizes come in. The change adds <b>a page waiting</b>: the reader's width, a page's usual
+height, and the same 300 ms wait and pulse. The question is whether it says what is coming. Press <b>Open a chapter</b> (it loads in 2 s).</p>
+<div class="panes" style="--n: 3">
+  <div class="pane"><h3>Manhwara now</h3><p class="figs">a plain blank</p><div class="screen" data-r="now"></div></div>
+  <div class="pane pulse"><h3>With the chapter's title <span class="rec">recommended</span></h3><p class="figs">the title and "Loading…" on a pulsing page</p><div class="screen" data-r="words"></div></div>
+  <div class="pane pulse"><h3>The page alone</h3><p class="figs">a pulsing page, no words</p><div class="screen" data-r="bare"></div></div>
+</div>
+</section>
+</div>
+
+<script>
+const root = document.documentElement;
+const paths = {
+    tick: '<path d="M20 6 9 17l-5-5"/>', next: '<path d="m9 18 6-6-6-6"/>', reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    swap: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    lib: '<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>', search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    dl: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+const icon = (n, size = 18) => `<svg class="hk-icon" viewBox="0 0 24 24" width="${size}" height="${size}">${paths[n]}</svg>`;
+
+document.getElementById('slow').addEventListener('change', e => root.style.setProperty('--motion-scale', e.target.checked ? '4' : '1'));
+document.getElementById('off').addEventListener('change', e => {
+    if (e.target.checked) { root.dataset.motion = 'off'; root.style.setProperty('--motion-scale', '0'); }
+    else { delete root.dataset.motion; root.style.setProperty('--motion-scale', document.getElementById('slow').checked ? '4' : '1'); }
+});
+
+/* A */
+for (const screen of document.querySelectorAll('[data-a]')) {
+    const kind = screen.dataset.a, slide = kind !== 'now';
+    if (slide) screen.style.setProperty('--slide-time', kind === '240' ? 'var(--motion)' : 'var(--motion-quick)');
+    const pills = (cls, words, on) => `<div class="hk-segmented ${cls}${slide ? ' slides' : ''}" role="radiogroup">${slide ? '<span class="marker"></span>' : ''}${
+        words.map((w, i) => `<button role="radio" aria-checked="${i === on}">${w}</button>`).join('')}</div>`;
+    const tabs = [['gear', 'General'], ['lib', 'Library'], ['dl', 'Downloads'], ['search', 'Sources'], ['info', 'About']];
+    const places = [['home', 'Home'], ['lib', 'Library'], ['search', 'Search'], ['dl', 'Downloads']];
+    screen.innerHTML = `${pills('', ['Day', 'Night', 'Auto'], 1)}${pills('hk-own-widths', ['All', 'Reading', 'Plan to read', 'Completed', 'Dropped'], 0)}
+        <div class="columns">
+          <nav class="mini-rail${slide ? ' slides' : ''}">${slide ? '<span class="marker rail-marker"></span>' : ''}${places.map(([i, w], n) => `<button class="hk-place"${n === 0 ? ' aria-current="page"' : ''}>${icon(i, 22)}${w}</button>`).join('')}</nav>
+          <nav class="hk-tabs hk-upright${slide ? ' slides' : ''}">${slide ? '<span class="marker tabs-marker"></span>' : ''}${tabs.map(([i, w], n) => `<a class="hk-tab"${n === 0 ? ' aria-current="page"' : ''}>${icon(i)}${w}</a>`).join('')}</nav>
+        </div>`;
+    const place = (group, now) => {
+        const m = group.querySelector(':scope > .marker'), on = group.querySelector('[aria-checked="true"], [aria-current="page"]');
+        if (!m || !on) return;
+        if (now) { m.style.transition = 'none'; }
+        m.style.translate = `${on.offsetLeft}px ${on.offsetTop}px`; m.style.width = on.offsetWidth + 'px'; m.style.height = on.offsetHeight + 'px';
+        if (now) { m.offsetWidth; m.style.transition = ''; }
+    };
+    for (const g of screen.querySelectorAll('.hk-segmented, nav')) place(g, true);
+    screen.addEventListener('click', e => {
+        const b = e.target.closest('.hk-segmented > button, .hk-tab, .hk-place');
+        if (!b) return;
+        const g = b.parentElement;
+        for (const x of g.children) { if (x.matches('button[role="radio"]')) x.setAttribute('aria-checked', x === b); else if (!x.classList.contains('marker')) x.toggleAttribute('aria-current', x === b), x === b && x.setAttribute('aria-current', 'page'); }
+        place(g);
+    });
+    addEventListener('resize', () => { for (const g of screen.querySelectorAll('.slides')) place(g, true); });
+}
+
+/* B */
+for (const screen of document.querySelectorAll('[data-b]')) {
+    const prop = screen.dataset.b === 'prop';
+    screen.innerHTML = `
+      <div class="line"><button class="hk-check" role="checkbox" aria-checked="false" aria-label="Pick"><svg class="hk-icon hk-tick" viewBox="0 0 24 24">${paths.tick}</svg></button>
+        <span>Pick this row</span></div>
+      <div class="hk-setting-row"><div class="hk-setting-label">Hide the cursor while reading</div>
+        <button class="hk-icon-button small reset" aria-label="Back to its default">${icon('reset', 16)}</button>
+        <button class="hk-switch" role="switch" aria-checked="false" aria-label="Hide the cursor"></button></div>
+      <hk-field><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"></div><p class="hk-field-error empty"></p></hk-field>
+      <div class="line"><button class="hk-button go-notice">Show the notice</button>
+        <button class="hk-button cycle"><span>${icon('swap', 16)}Newest first</span><span class="off">${icon('swap', 16)}Oldest first</span></button>
+        <button class="hk-button go-dialog">Open the dialog</button></div>
+      <div class="notice-room"></div>
+      <dialog class="hk-dialog${prop ? ' prop-dialog' : ''}"><div class="body"><h4>Delete 3 series?</h4><p>Their downloads go too. This can't be undone.</p>
+        <div class="acts"><button class="hk-button close">Cancel</button><button class="hk-button danger close">Delete</button></div></div></dialog>`;
+    const q = s => screen.querySelector(s);
+    q('.hk-check').addEventListener('click', e => e.currentTarget.setAttribute('aria-checked', e.currentTarget.getAttribute('aria-checked') !== 'true'));
+    const sw = q('.hk-switch'), reset = q('.reset');
+    sw.addEventListener('click', () => { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on); reset.classList.toggle('shown', on); });
+    reset.addEventListener('click', () => { sw.setAttribute('aria-checked', 'false'); reset.classList.remove('shown'); });
+    const input = q('input'), err = q('.hk-field-error'), field = q('hk-field');
+    input.addEventListener('input', () => {
+        const bad = !input.value.trim();
+        field.setAttribute('aria-invalid', bad);
+        if (bad) err.textContent = 'A preset needs a name.';
+        err.classList.toggle('empty', !bad);
+        if (!bad && !prop) err.textContent = '';
+    });
+    q('.go-notice').addEventListener('click', () => {
+        const room = q('.notice-room');
+        room.innerHTML = room.innerHTML ? '' : `<div class="hk-notice">${icon('info')}<span class="hk-notice-text" role="status">3 new chapters came while you were away.</span><button class="hk-button small">Show them</button></div>`;
+    });
+    q('.cycle').addEventListener('click', e => { for (const s of e.currentTarget.children) s.classList.toggle('off'); });
+    const dlg = q('dialog');
+    q('.go-dialog').addEventListener('click', () => dlg.showModal());
+    for (const b of screen.querySelectorAll('.close')) b.addEventListener('click', () => dlg.close());
+}
+
+/* C */
+const longText = 'A swordsman who lost everything in one night wakes ten years earlier, in the body he had at fifteen, with every wound and every lesson of the decade that broke him still in his hands. He knows who will betray the sect, which mountain pass the enemy takes, and which friend he failed to save. This time he trains in secret, plays the fool before the elders, and lets the ones who wronged him believe he is still the boy they remember, until the night the gates burn again and he is the one waiting.';
+for (const screen of document.querySelectorAll('[data-c]')) {
+    const kind = screen.dataset.c;
+    const subs = [1, 2, 3, 4].map(n => `<div class="sub"><span>Chapter ${128 - n}</span><span>${n} day${n > 1 ? 's' : ''} ago</span></div>`).join('');
+    screen.innerHTML = `<div>
+        <div class="fold-row"><button class="hk-icon-button small" aria-expanded="false" aria-label="Show its chapters">${icon('next')}</button>
+          <span class="title">Return of the Mount Hua Sect</span><span class="grey">4 new</span></div>
+        <div class="subs-wrap"><div class="subs" hidden>${subs}</div></div>
+        <div class="after">The next row, pushed down</div></div>
+      <div class="long"><p>${longText}</p><button class="hk-button inline">More</button></div>`;
+    const t = screen.querySelector('[aria-expanded]'), s = screen.querySelector('.subs'), wrap = screen.querySelector('.subs-wrap');
+    t.addEventListener('click', () => {
+        const open = t.getAttribute('aria-expanded') !== 'true';
+        t.setAttribute('aria-expanded', open);
+        if (kind === 'grow') { wrap.classList.toggle('open', open); s.hidden = !open; }
+        else s.hidden = !open;
+    });
+    const long = screen.querySelector('.long'), more = long.querySelector('button');
+    more.addEventListener('click', () => {
+        const p = long.querySelector('p');
+        if (kind === 'grow') long.style.setProperty('--full', p.scrollHeight + 'px');
+        const open = long.classList.toggle('open');
+        more.textContent = open ? 'Less' : 'More';
+    });
+}
+
+/* D: the list */
+const rows = [['Solo Leveling', 'Chapter 179 · 2 h ago'], ['Omniscient Reader', 'Chapter 210 · yesterday'], ['The Greatest Estate Developer', 'Chapter 155 · 3 days ago'], ['Nano Machine', 'Chapter 201 · last week']];
+for (const screen of document.querySelectorAll('[data-d]')) {
+    screen.innerHTML = `<div class="line"><button class="hk-button go-slow">A slow load</button><button class="hk-button go-fast">A fast load</button></div>
+      <div class="list" aria-busy="false"></div><div class="said"></div>`;
+    const list = screen.querySelector('.list'), said = screen.querySelector('.said');
+    const full = () => rows.map(([t, g]) => `<div class="item"><span class="pic"></span><div><div class="t">${t}</div><div class="g">${g}</div></div></div>`).join('');
+    list.innerHTML = full();
+    let timers = [];
+    const load = ms => {
+        timers.forEach(clearTimeout); timers = [];
+        list.innerHTML = ''; said.textContent = `Loading, ${ms} ms…`;
+        timers.push(setTimeout(() => { list.innerHTML = rows.map(() => '<div class="item hk-waiting"><span class="pic"></span><div><div class="t">x</div><div class="g">x</div></div></div>').join(''); said.textContent = 'Past 300 ms: the placeholders show'; }, 300));
+        timers.push(setTimeout(() => { timers.forEach(clearTimeout); list.innerHTML = full(); said.textContent = ms < 300 ? 'Came in under 300 ms: no placeholder was shown' : 'Came in'; }, ms));
+    };
+    screen.querySelector('.go-slow').addEventListener('click', () => load(1500));
+    screen.querySelector('.go-fast').addEventListener('click', () => load(200));
+}
+
+/* D: the reader */
+for (const screen of document.querySelectorAll('[data-r]')) {
+    const kind = screen.dataset.r;
+    screen.innerHTML = `<button class="hk-button go">Open a chapter</button><div class="reader"><div class="page"><div class="done"></div></div></div>`;
+    const reader = screen.querySelector('.reader');
+    let timers = [];
+    screen.querySelector('.go').addEventListener('click', () => {
+        timers.forEach(clearTimeout); timers = [];
+        reader.innerHTML = '';
+        timers.push(setTimeout(() => {
+            if (kind === 'now') return;
+            reader.innerHTML = `<div class="page hk-waiting" role="status">${kind === 'words' ? '<span class="pt">Solo Leveling · Chapter 180</span><span class="pl">Loading…</span>' : '<span class="pl" style="position:absolute;width:1px;height:1px;overflow:hidden">Loading</span>'}</div>`;
+        }, 300));
+        timers.push(setTimeout(() => { timers.forEach(clearTimeout); reader.innerHTML = '<div class="page"><div class="done"></div></div>'; }, 2000));
+    });
+}
+</script>
