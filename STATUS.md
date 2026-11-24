@@ -29,8 +29,10 @@ watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-n
 icon="score"` in the bar, the confirm where Delete stood. The owner's look: *"looks good"*.
 **H6 tagged** (f7910e8, 11-24) on its gates, **no whole run**, the owner's word: *"we ain't
 running a full run again … we literally just did that"* (H5's, the night before; the one
-started was stopped at 33 ran, 33 caught, 0 missed). **The exact next step:** the owner's to
-choose. Manhwara's § Next still says *up to H5*; at its carry it takes H3–H6 (a line there, in
+started was stopped at 33 ran, 33 caught, 0 missed). **Batch H7, D10's motion pass**
+(the owner's *sure*, 11-24, before Manhwara's carry, so it takes H3–H7 in one): the survey is
+`reviews/h7-2026-11-24/concept.md`, bounded by Manhwara's agreed movement rules 1, 2, 4 and 8.
+**The exact next step:** the owner's word on the survey; then its variants drawn in `taste.html`. Manhwara's § Next still says *up to H5*; at its carry it takes H3–H6 (a line there, in
 its repository, when the owner says). LESSONS *Open* 11-24: a whole run started unasked; a covers drag failed once beside a plant it could not reach (watch for a
 second). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch on a gate
 already stopped.
