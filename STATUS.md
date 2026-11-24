@@ -7,12 +7,6 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The patterns, agreed 11-21** (54fcdb8): steps 1–5 done (listed still: the bar's ⌄, the search
-popup's list); later, on the owner's look, the list split. **Items 13, 15–17, 19 committed.**
-**The owner's walk-through is done** (11-22 to 11-23: one item a message, its link opened first,
-`checks/browser.mjs`, the stage `.kc-stage iframe`, with what to click); each the owner's word in
-its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its README *At the carry* 5.
-
 **H5 tagged** (0f8ca1a, 11-24; its whole run: 1156 ran, 1155 caught, 0 missed, 1 did not run,
 its check renamed, 2ab5e3e). **The carry** (the owner's word, 11-24, *"sure"*): not
 now. Manhwara is at H0, H3–H5 together are no mechanical adaptation and its Round 19 is under
@@ -32,9 +26,17 @@ should set *Animations* to Off is the owner's, kit-wide.
 gate 64 ran, 64 caught, 0 missed, 1775 s; both 1 at once, started outside Claude Code and
 watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-number
 icon="score"` in the bar, the confirm where Delete stood. H6's D3, D5 and D6 are all in.
-**The exact next step:** the owner's look at D6 on `kit.html` (the list's selection bar:
-pick rows, *Clear*, rate, Delete and its confirm); on their word, the tag H6 and its whole run
-(`--whole tag`, 1190 faults, about 5 h 20 min by 16 s a fault; outside Claude Code, watched).
+**The owner's look at D6** on `kit.html#list`: *"looks good"* (11-24). **H6's whole run
+started** (11-24, `tools/faults-detached.mjs --whole tag`, process 19236, 1190 faults, 1 at once
+at 0.9 GB free; about 5 h 20 min by 16 s a fault), its lines in `faults-run.txt`. **The exact
+next step:** a run still going is watched with Monitor (only lines not *as it should* or
+*clean*, and the process gone); once ended, its closing line read and its numbers said (ran,
+caught, missed, did not run); one not as it should is fixed and run alone, as H5's was. Then,
+as H5 (0f8ca1a): an **H6** entry in INTERFACE.md *Changes* (2026-11-24; chikari's D3, D5, D6:
+the facets menu's three states, a menu or panel closing in 90 ms, the selection bar counting of
+all with *Clear*, a rating field and the confirm in place; D4 out, D10's motion after the
+carry), committed as *H6: tagged, its whole run as it should be* with the run's numbers,
+`git tag H6` on it, both pushed (`git push origin H6`); `faults-run.txt` deleted after.
 LESSONS *Open* 11-24: a covers drag failed once beside a plant it could not reach (watch for a
 second). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch on a gate
 already stopped.
