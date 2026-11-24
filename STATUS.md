@@ -28,8 +28,14 @@ way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), 
 listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
 changes now (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface
 Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists (§ Next).
-**Next:** none set; the owner chooses (§ Next: the next batch, chikari's D3–D6 and D10's
-motion; Manhwara's and Sonora's open request each, `check-shared.sh`). LESSONS *Open* 11-23: two hooks, a watcher left on the
+**Next, put to the owner (11-24), waiting for the word:** H6 as chikari's D3–D6 alone (the facet
+of three states, the change list, menus that unfold, the selection bar's look; § Next), built
+while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10's motion pass
+after that carry, as Round 19 is writing Manhwara's movement rules, meant for house-style;
+Manhwara's request (the reader's loading state) with D10, the reader being Round 19's; Sonora's
+(a one-value dialog) with the Android form. A gate or whole run not while Round 19 times its
+movement on this laptop. Weighed: building nothing until the carry proves H3–H5 (safest, idle
+here meanwhile); D3–D6 with D10 now (collides with Round 19's rules). LESSONS *Open* 11-23: two hooks, a watcher left on the
 gate's log, a watch that waited on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
