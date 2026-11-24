@@ -26,24 +26,22 @@ drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading,
 page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
-the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B committed**
-(c89cf68, cf5d0e1; both seen; gates 40 ran, 40 caught, 0 missed; 34 ran, 33 caught, 1 missed,
-a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C committed** (the commit after
-this § Now's; gate 36 ran, 36 caught, 0 missed; the long text seen, *"more looks good"*): the
-sub-rows fade in and come down 4, the long text unfolds from three lines and folds back.
-**The sub-rows' unfold** (`kit/measure/unfold.mjs`, 500 rows, CPU 4×; 18ece40, 2f8f6b5): a press
-draws a frame of 1.0–2.7 s, motion or not, and it is **style**: `fitColumns` writes inherited
-custom properties on the list, `:has()` rules span it. Three fixes (refit on width alone; rows
-`content-visibility: auto`; the open state an attribute) bring style 313–460 → 2–11. **FLIP**
-(layout once, the rows in the window `translate`) moves at 16–17 a frame, its start 47–336, the
-fade's 36–81. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** for the
-owner's look (taken if its start stays near the fade's, measured in the kit), then item D.
-**The exact next step:** the fixes item, its commit and rule (rule 2): `columns.js`'s observer
-refits only on a new width (rows written still refit); `kit.css` the list's rows
-`content-visibility: auto`, `contain-intrinsic-size: auto` a row's height; picks.js sets
-`data-open` on the group, the `:has()` rules over it rewritten. Tests first: Ctrl+F finds a
-skipped row, scroll anchoring holds, `titleWidths` right on skipped rows, keys reaching a row
-off the window. `unfold.mjs fade none` before and after; suites; the gate.
+the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C committed**
+(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits). The press's cost
+(`kit/measure/unfold.mjs`, 500 rows, CPU 4×; 2f8f6b5) is **style**, 313–460 ms; three fixes bring
+it to 2–11. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** (start
+47–336 against the fade's 36–81) for the owner's look, then item D.
+**The fixes item, half-done, uncommitted on the newer device** (handed over at 150k). *Before*
+(`unfold.mjs fade none`): a press's frame 1097–2038 ms as built, 1067–1477 with no motion (5 opens,
+5 closes each). Seven checks in `list-options.test.mjs` (after *their list keeps its own gap*):
+run before the code, six failed as meant, Find passed; two since corrected (the row's eased ground;
+the drawn row's height, 67 under a cover), not run again. Eight faults in `faults.mjs` (three moved,
+five new). The code, **never run**: `columns.js` refits only on a new `contentRect.width`;
+`picks.js` keeps the group's `data-open` from its toggle (a MutationObserver); `kit.css` the sub-row
+`:has()` rules over `data-open`, and a list's rows and groups `content-visibility: auto`.
+**The exact next step:** `git diff`; `list-options.test.mjs` until it passes; `all.mjs`;
+`unfold.mjs fade none` after; `INTERFACE.md` *What opens unfolds* with the after figures (rule 2);
+the gate; commit. Style well above 2–11 after: measure which `:has()` rules remain on the press.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
