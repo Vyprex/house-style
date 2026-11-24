@@ -39,7 +39,7 @@ its own H7 item, recommended to the owner, 11-24. **The long text's unfold built
 3 lines to whole in 240, folding back on Less, the "…" off until folded; the rule; 10 faults).
 Suites controls 246, configurator 227, catalogue 126, all passed (tabs hover failed 1 of 4 runs).
 **Its gate:** 36 ran, 36 caught, 0 missed (1195 s, 1 at once; *text cut at four* moved to the
-`3lh` height first, its old text gone). **The owner asked** (11-24) whether the sub-rows' unfold
+`3lh` height first, its old text gone). The long text seen (*"more looks good"*, 11-24). **The owner asked** whether the sub-rows' unfold
 can be made fast enough. **The exact next step:** measure with `unfold.mjs` the width guard and
 `content-visibility: auto` (+ `contain-intrinsic-size`, rows one height) on the list's rows
 together; well under 34: both unfold, the two fixes their own H7 item (check Ctrl+F, scroll
