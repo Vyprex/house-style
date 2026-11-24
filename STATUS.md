@@ -32,18 +32,19 @@ a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C built as the fa
 (`git diff`: sub-rows and `hk-more` fade in on a mark set at the press; the tags have no *Show N
 more*; list-options' covers tick-box check fixed, broken since B); suites were clean.
 **The owner, on seeing it:** a true unfold instead, if it holds rule 2 (`concept.md` picks, 5).
-**Measured** (`kit/measure/unfold.mjs`, uncommitted; 500 rows, 5240 with their sub-rows, CPU 4×,
-11-24): it does not. Every press, with no motion at all, draws one frame of 1–2 s: `columns.js`'s
-ResizeObserver refits the columns on any change of the list's size, its height too, each fit
-reading styles over every row. A true unfold changes the height each frame, so each of its frames
-is that refit (1.3–1.8 s). Tried, then taken out: refitting only when the width changed brings a
-press's frame to about 140, and the true unfold still 130–200 a frame. **So, by the owner's
-rule: the sub-rows keep the fade (as built), the long text alone unfolds**, its "…" going at the
-press. **Put to the owner at C's look:** the width guard in `columns.js` as its own fix (a press
-on a long list breaks rules 1 and 2 now, motion or not).
-**The exact next step:** the long text's true unfold (height from 3 lines to whole in 240, folding
-back on Less, the cut kept until it has folded), its rule, CSS, checks, faults; the owner's look,
-with the guard put to them; the gate; commit C, push. Then D, the kinds; tag H7.
+**Measured** (`kit/measure/unfold.mjs`; 500 rows, CPU 4×): it does not. A press, motion or not,
+draws a frame of 1–2 s (`columns.js`'s ResizeObserver refits on the list's height too); each
+frame of a true unfold is that refit. Refitting only on a width change (tried, taken out): a
+press about 140, the unfold still 130–200 a frame. **So the sub-rows keep the fade, the long text
+alone unfolds.** The width guard, as its own fix, is put to the owner at C's look.
+**The long text's true unfold built** (uncommitted: height 3 lines to whole in 240,
+`interpolate-size`, folding back on Less, the "…" kept off until folded, a mark from the press to
+the ease's end; INTERFACE.md's rule rewritten; 10 text faults). Suites: controls 246, configurator
+227, catalogue 126, all passed (controls' tabs hover failed once of four runs, then passed).
+**Its gate started** (36 faults, about 36 minutes; `gate-h7c2.log`, this session's scratchpad).
+**The exact next step:** the owner's look on `kit.html` (*A long text, folded*; a list's sub-rows),
+with the width guard put to them; the gate's numbers; commit C with `kit/measure/unfold.mjs`,
+push. Then D, the kinds; tag H7.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
