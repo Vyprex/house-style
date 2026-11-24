@@ -27,21 +27,21 @@ page waiting with the chapter's title. Then four kit kinds under *Animations* (s
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C committed**
-(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits). The press's cost
+(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits), and the press's fixes (2466d0b). The press's cost
 (`kit/measure/unfold.mjs`, 500 rows, CPU 4×; 2f8f6b5) is **style**, 313–460 ms; three fixes bring
 it to 2–11. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** (start
 47–336 against the fade's 36–81) for the owner's look, then item D.
-**The fixes item, half-done, uncommitted on the newer device** (handed over at 150k). *Before*
-(`unfold.mjs fade none`): a press's frame 1097–2038 ms as built, 1067–1477 with no motion (5 opens,
-5 closes each). Seven checks in `list-options.test.mjs` (after *their list keeps its own gap*):
-run before the code, six failed as meant, Find passed; two since corrected (the row's eased ground;
-the drawn row's height, 67 under a cover), not run again. Eight faults in `faults.mjs` (three moved,
-five new). The code, **never run**: `columns.js` refits only on a new `contentRect.width`;
-`picks.js` keeps the group's `data-open` from its toggle (a MutationObserver); `kit.css` the sub-row
-`:has()` rules over `data-open`, and a list's rows and groups `content-visibility: auto`.
-**The exact next step:** `git diff`; `list-options.test.mjs` until it passes; `all.mjs`;
-`unfold.mjs fade none` after; `INTERFACE.md` *What opens unfolds* with the after figures (rule 2);
-the gate; commit. Style well above 2–11 after: measure which `:has()` rules remain on the press.
+**The fixes item committed** (2466d0b; gate 16 ran, 16 caught, 0 missed): a press's frame
+63–144 ms, 1097–2038 before, the same with motion or none. A row kept before it is drawn keeps its
+height (content-visibility sizes the content box, inside a row's line). With every `:has()` rule
+taken out (`unfold.mjs fade-has`) 30–124: the `:has()` rules still on the press cost about 30–70.
+**Found, left for its own fix:** `configurator.test.mjs`'s two notice-stage checks fail (bars
+40.0000038 high, compared as exact strings); the same at 18ece40 in a worktree, Chrome unchanged
+(158.0.8127.37), passed at 18ece40's own commit: it is not this change. Rounding the heights is
+the likely fix; the owner's word on whether it is its own commit before item D.
+**The exact next step:** find which `:has()` rules remain on a press (a trace of style on
+`unfold.mjs`'s list, or its `noHas` dropping one rule at a time), and whether moving them off
+`:has` is worth it; then the FLIP unfold for the owner's look, then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
