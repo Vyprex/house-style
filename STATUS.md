@@ -20,7 +20,10 @@ caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen
 written (e71a6c6; its date at the tag). **The whole run is going again** (11-24 about 01:00, `tools/faults-detached.mjs --whole tag`,
 process 10520 (cmd), 1156 faults, 1 at once at about 1 GB free, into `faults-run.txt`; the start
 before it, process 7504, stopped at places' clean pass, 4 Back checks "home at 1916" not 1600,
-which then passed alone 3 times of 3: one-off, at 1.1 GB free; seen again, it is looked into), run as
+which then passed alone 3 times of 3: one-off, at 1.1 GB free; seen again, it is looked into).
+At the handover (11-24 about 04:45, 146k): 500 ran, 500 caught, 0 missed, 0 WRONG, C: 35 GB free
+and steady; about 120 to 165 faults an hour, so it ends about 09:00 to 10:00. No watcher is left
+running: the next session arms its own (the script in § Now's words below), run as
 always: the owner left it to the session (11-23), which set aside running each fault through its
 check's section alone for this tag (for the gate it may be weighed later). **The first run was
 cut short** (98c1867): 677 ran, 675 caught, 0 missed, 2 WRONG, then the disk full: each run left
