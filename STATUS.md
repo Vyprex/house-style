@@ -26,17 +26,11 @@ drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading,
 page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
-the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A built, uncommitted**
-(newer device): `kit/web/marker.js` (a group's `::before`; only a change of choice slides it).
-Gates: 34 ran, 34 caught, 0 missed; 38 ran, 37 caught, 1 missed (its check since changed). Built
-on the owner's look (11-24): the rail's places and foot each a group (*"only tabs … next to each
-other"*; between, the block stands under the new one at once); the shade eases (120), also with
-none chosen. Suites pass. **Measured** (`#tabs-upright`, each frame, all straight): pointer in,
-word and icon ~200 ms, the shade only ~25 (its time 120, **unexplained**); out, ~200 and ~117; a
-press, the block 233, the old icon accent → grey ~200, the new shade clear at once (told the
-owner). **Third gate, on this code: 40 ran, 40 caught, 0 missed.** **The exact next step:** the
-owner's look (rail groups, shade; the 25 ms asked about); commit A with that gate's numbers
-(nothing changed since), then B; tag H7. Manhwara's carry takes H3–H7 (its § Next: *H5*).
+the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A committed** (c89cf68,
+`kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). The shade's
+~25 ms was a misread: read each frame (`tools/shade.mjs`) it runs its 120 both ways, the
+default curve front-loaded, as a row's. **The exact next step:** item B, the fades (the
+concept's B first), then C, D, the kinds; tag H7. Manhwara's carry takes H3–H7 (§ Next: *H5*).
 LESSONS *Open* 11-24: the gate's header, a whole run unasked, a covers drag, a slide read early.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
