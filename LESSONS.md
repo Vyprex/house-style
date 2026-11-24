@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A watch ending on *as they should be* ended on the gate's header.** Item A's
+  gate (34 faults) was watched by a loop ending on the first line holding *as they should be*,
+  the watch 11-22's lesson proposed; `--changed` prints, before any fault runs, *the last whole
+  run: …; 1 not as they should be*, and the watch ended there with the run going on. Seen at
+  once from the log (no closing count, the process alive) and re-armed on faults.mjs's closing
+  line alone (a count of endings, then *; all as they should be* or *; n not as they should
+  be*, the header line left out). Proposed: `faults-detached.mjs` prints the watch to use, a
+  loop on that closing line or the process's end, so no session writes its own.
+
 - **2026-11-24 — A whole run of five hours started on § Now's word, one the night before.**
   § Now's step for H6 said *the tag and the whole run*, written as H5's was done, and the
   session, given the owner's *"looks good"* on D6, started `--whole tag` (1190 faults, about

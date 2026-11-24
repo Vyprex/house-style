@@ -26,17 +26,20 @@ drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading,
 page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
-the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A built, uncommitted on
-the newer device** (11-24): `kit/web/marker.js` (the block a group's `::before`; only a change
-of choice slides it), its CSS, imports, `loading`; five `marker:` checks, the configurator's
-rail and switch reading the marker's ground; 15 faults new or moved, 1206 planted; all 11 suites
-pass. Beyond the owner's word: **the top bar's place switch** slides too (the pills' look), put
-to the owner at the look. **The exact next step:** the gate (`faults.mjs --changed`, by
-`Start-Process`, watched with Monitor, told by its numbers), the owner's look at
-`http://localhost:5394/kit.html` (pills, rail, tabs, top bar), commit A, then B; then tag H7.
+the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A built, uncommitted**
+(newer device): `kit/web/marker.js` (a group's `::before`; only a change of choice slides it);
+first gate 34 ran, 34 caught, 0 missed. At the look (11-24) the owner kept the top bar's slide
+and asked for two more, built: the rail one group (`.hk-rail`, Library to Settings slides) and
+the pointer's shade easing (120, the chosen clear at once); controls, configurator pass; 1210
+planted. Its second gate (38 faults) left running at the handover: *marker chosen clears
+slowly* ended **not caught** (the slide check's `p.click` lands as the pointer arrives, no shade
+begun). **The exact next step:** read `faults-run.txt` (its closing line, not the header's *last
+whole run*), delete it; in `controls.test.mjs`'s slide check rest the pointer on the third tab
+(`eased()`) before the click; the suite, the faults not as they should (`faults.mjs <name>`),
+the gate; the owner's look at `kit.html#rail` and `#tabs` (asked); commit A, then B; tag H7.
 Manhwara's § Next still says *up to H5*; its carry takes H3–H7 (a line there, at the owner's word).
-LESSONS *Open*: 11-24 a whole run started unasked, a covers drag failed once (watch for a
-second); 11-23 two hooks, a watcher left on the gate's log, a watch on a gate already stopped.
+LESSONS *Open*: 11-24 a watch ended on the gate's header, a whole run unasked, a covers drag
+failed once; 11-23 two hooks, a watcher left on the gate's log, a watch on a gate stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
