@@ -72,6 +72,33 @@ const drawnLate = await p.js(`(() => { const b = document.getElementById('late-o
 await p.js(`document.getElementById('late-opener').remove()`);
 ok(drawnLate === '{"shown":"Title","popup":"menu","controls":"m-sort"}', `menu: an opener drawn after it shows the current value and says what it opens (${drawnLate})`);
 
+// Closing, a menu fades (H6, chikari's D5): its ease read while it is closed, at Normal, Fast and
+// Off; then a close slowed to 2 s, read while it fades: where it stood, still in the top layer (its
+// overlay auto: the browser's word), a press at its middle landing beneath it, and then gone.
+const closeEase = () => p.js(`(() => { const s = getComputedStyle(document.getElementById('m-sort')); return s.transitionProperty + ' / ' + s.transitionDuration; })()`);
+const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+const closeEases = { normal: await closeEase() };
+await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); closeEases.fast = await closeEase();
+await p.js(`document.documentElement.dataset.motion = 'off'`); closeEases.off = await closeEase();
+await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
+    if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+const fadeOf = s => `opacity, display, overlay / ${s}, ${s}, ${s}`;
+ok(closeEases.normal === fadeOf('0.09s') && closeEases.fast === fadeOf('0.045s') && closeEases.off === 'opacity, display, overlay / 0s',
+    `menu: it closes in a fade of 90 ms, scaled by Animations, none under Off (${JSON.stringify(closeEases)})`);
+await p.click(sortButton); await eased();
+const openAt = await rect('#m-sort');
+await p.js(`document.getElementById('m-sort').style.setProperty('--motion-close', '2s')`);
+await p.key('Escape');
+const fading = await p.js(`(() => { const m = document.getElementById('m-sort'), r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const fade = m.getAnimations().find(a => a.transitionProperty === 'opacity'), pressed = m.contains(document.elementFromPoint(x, y));
+    return { open: m.matches(':popover-open'), drawn: m.checkVisibility(), fading: fade?.playState === 'running', pressed, over: getComputedStyle(m).overlay === 'auto', moved: Math.round(Math.abs(r.left - ${openAt.l}) + Math.abs(r.top - ${openAt.t})) }; })()`);
+await eased();
+const fadedOut = await p.js(`!document.getElementById('m-sort').checkVisibility()`);
+await p.js(`document.getElementById('m-sort').style.removeProperty('--motion-close')`);
+ok(!fading.open && fading.drawn && fading.fading && fading.moved === 0 && fading.over && !fading.pressed && fadedOut,
+    `menu: closing, it fades where it stood, in the top layer, a press going beneath it, then is gone (${JSON.stringify({ ...fading, fadedOut })})`);
+
 await p.click(sortButton); await settled();
 await p.key('Escape'); await settled();
 ok(!await shown('m-sort') && (await said()).includes('leave: "escape"') && await focused() === 'm-sort', 'menu: Esc closes it, says leave, focus back on the button');

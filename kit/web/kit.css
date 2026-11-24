@@ -77,6 +77,7 @@
     --motion-quick: calc(120ms * var(--motion-scale));
     --motion: calc(240ms * var(--motion-scale));
     --motion-slow: calc(400ms * var(--motion-scale));
+    --motion-close: calc(90ms * var(--motion-scale));   /* a menu or panel leaving (H6, D5) */
     --ease: cubic-bezier(0.2, 0, 0, 1);
 
     color-scheme: dark;
@@ -784,6 +785,12 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu { min-width: 180px; }
 :is(.hk-menu, .hk-popover):focus { outline: none; }
 .hk-menu:not(:popover-open), .hk-popover:not(:popover-open) { display: none; }
+/* Closing, it fades in --motion-close where it stood, kept in the top layer and drawn until the
+   fade ends (H6, chikari's D5): one gone without a trace reads as a fault. A press just after lands
+   on what is under it: the browser takes none on a popover closing. */
+:is(.hk-menu, .hk-popover)[popover]:not(:popover-open) {
+    opacity: 0; transition: opacity var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete;
+}
 .hk-menu:popover-open { display: flex; flex-direction: column; }
 .hk-menu-item {
     display: flex; align-items: center; gap: 10px; flex: none; height: 34px; padding: 0 10px;

@@ -138,6 +138,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - Rounded: large cards 18, controls 12, small parts 8 (px on the desktop, dp on Android).
 - **Animations** are one setting, Off / Fast / Normal / Slow, with a switch for each kind of
   movement the app has; Off overrides every switch.
+- **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 120 ms, and
+  closes in a fade of 90 ms where it stood (H6, chikari's D5; the owner's word, 2026-11-24), a
+  press meanwhile landing on what is beneath it; both on the *Animations* scale, none under Off.
+  Reason: a menu gone without a trace reads as a fault when the pointer was not on it.
 
 ### Which control for what
 

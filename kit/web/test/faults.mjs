@@ -384,6 +384,11 @@ const faults = [
     // The layer stack (fixture.html, layers): a press outside goes no further.
     { name: 'current as the hover', file: css, text: '.hk-menu-item[aria-checked="true"] { background: var(--hairline-strong);', with: '.hk-menu-item[aria-checked="true"] { background: var(--hover);', suite: 'layers', check: 'menu: the current item shaded stronger' },
     { name: 'current item words under floor', file: css, text: '.hk-menu-item[aria-checked="true"]:not(.hk-facet):is(:hover, :focus-visible, [data-hk-chosen]) { color: rgb(var(--ink)); }', with: '', suite: 'layers', check: "menu: the current item's words under the pointer" },
+    // A menu closing fades (H6, D5).
+    { name: 'close off the scale', file: css, text: '--motion-close: calc(90ms * var(--motion-scale));', with: '--motion-close: 90ms;', suite: 'layers', check: 'menu: it closes in a fade of 90 ms' },
+    { name: 'close unfaded', file: css, text: 'opacity: 0; transition: opacity var(--motion-close) ease-in,', with: 'opacity: 1; transition: opacity var(--motion-close) ease-in,', suite: 'layers', check: 'menu: closing, it fades where it stood' },
+    { name: 'close gone at once', file: css, text: 'display var(--motion-close) allow-discrete, overlay', with: 'display var(--motion-close), overlay', suite: 'layers', check: 'menu: closing, it fades where it stood' },
+    { name: 'close out of the top layer', file: css, text: 'overlay var(--motion-close) allow-discrete;', with: 'overlay var(--motion-close);', suite: 'layers', check: 'menu: closing, it fades where it stood' },
     { name: 'tooltip under its menu', file: 'kit/web/tooltip.js', text: "tip.popover = 'manual';", with: "tip.showPopover = () => {}; tip.hidePopover = () => {};", suite: 'layers', check: "tooltip: a greyed item's reason" },
     // The sign on a picture: 26 round, black at 60 %, a white icon 15, 7 in from the bottom right; its label its tooltip.
     { name: 'sign square', file: css, text: 'width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6);', with: 'width: 26px; height: 26px; background: rgb(0 0 0 / 0.6);', suite: 'list', check: 'covers: a sign 7 in' },

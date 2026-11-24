@@ -26,12 +26,14 @@ after that carry; Manhwara's request, the reader's loading state, with D10; Sono
 dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
 `reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
 narrower, its confirm where Delete stood, H3's Rate field dropped; D6's third look (ab26183):
-no borders, *Selected* muted. D4 out of H6. **Step 4, D3 committed** (11-24, the owner's *sure*
-to the gate): `facets="three"`, `out`, `change` { in, out }, the strike a
-`::highlight(hk-left-out)`; the gate 44 ran, 44 caught, 0 missed (989 s), after a first gate's 1
-did not run (*one keeps a tick room* planted a loop: LESSONS *Open* 11-24). Handed over at 100k.
-**The exact next step:** D5 (*now, with a close*), read from the end of
-`reviews/h6-2026-11-24/concept.md`, built as D3 was; then D6. A gate or whole run not while
+no borders, *Selected* muted. D4 out of H6. **Step 4: D3 committed** (3a04bc1; the gate 44
+ran, 44 caught, 0 missed). **D5 committed** (11-24): a 90 ms fade on closing, `--motion-close`
+(the gate 6 ran, 6 caught, 0 missed; its commit says the rest). **For the owner:** the concept said *none under
+reduced motion*, but nothing in the kit reads `prefers-reduced-motion` (its opening neither);
+whether the system's setting should set *Animations* to Off is the owner's, kit-wide.
+**The exact next step:** D6 (the owner's third look, ab26183), read from the end of
+`reviews/h6-2026-11-24/concept.md`, built as D3 and D5 were; then the owner's look on
+`kit.html`, the tag and the whole run. A gate or whole run not while
 Round 19 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a
 watcher left on the gate's log, a watch on a gate already stopped.
 
