@@ -31,16 +31,19 @@ the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B co
 a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C committed** (the commit after
 this § Now's; gate 36 ran, 36 caught, 0 missed; the long text seen, *"more looks good"*): the
 sub-rows fade in and come down 4, the long text unfolds from three lines and folds back.
-**Whether the sub-rows could truly unfold** (the owner's question; `kit/measure/unfold.mjs`, 500
-rows, CPU 4×; numbers in 18ece40 and the commit after): every press draws one frame of 1.0–2.7 s,
-motion or not, and it is **style**, not drawing: `fitColumns` writes inherited custom properties
-on the list (every row's style again) and `:has()` rules span it. Three fixes (refit on width
-alone; `content-visibility: auto` on the rows; the open state an attribute, not `:has()`) bring
-its style from 313–460 to 2–11. A height unfold still 2–6 frames of 35–62; **FLIP** (layout once,
-the rows in the window slide by `translate`) moves at 16–17 a frame, its start 2–4 frames of
-47–336, the fade's 36–81. So **the sub-rows keep the fade** (*What opens unfolds*). Told to the
-owner, not yet answered: the **three fixes one H7 item** (recommended), and the FLIP unfold on top.
-**The exact next step:** the owner's answer; then item D (the shimmer).
+**The sub-rows' unfold** (`kit/measure/unfold.mjs`, 500 rows, CPU 4×; 18ece40, 2f8f6b5): a press
+draws a frame of 1.0–2.7 s, motion or not, and it is **style**: `fitColumns` writes inherited
+custom properties on the list, `:has()` rules span it. Three fixes (refit on width alone; rows
+`content-visibility: auto`; the open state an attribute) bring style 313–460 → 2–11. **FLIP**
+(layout once, the rows in the window `translate`) moves at 16–17 a frame, its start 47–336, the
+fade's 36–81. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** for the
+owner's look (taken if its start stays near the fade's, measured in the kit), then item D.
+**The exact next step:** the fixes item, its commit and rule (rule 2): `columns.js`'s observer
+refits only on a new width (rows written still refit); `kit.css` the list's rows
+`content-visibility: auto`, `contain-intrinsic-size: auto` a row's height; picks.js sets
+`data-open` on the group, the `:has()` rules over it rewritten. Tests first: Ctrl+F finds a
+skipped row, scroll anchoring holds, `titleWidths` right on skipped rows, keys reaching a row
+off the window. `unfold.mjs fade none` before and after; suites; the gate.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
