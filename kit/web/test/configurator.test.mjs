@@ -249,10 +249,11 @@ ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs align
 
 // 7b. The notice bar: three stacked at the stage's whole width, plain on the accent's tint and one
 // amber; Answer says it is answered in place, the heading under them unmoved; another button is said.
+// Heights are read to a tenth: a bar still easing in is moved by a fraction, its box 40.0000038 high.
 await opened('#notice');
 const notices = () => inStage(`JSON.stringify((() => { const stage = d.querySelector('#stage .hk-heading').getBoundingClientRect(), bars = [...d.querySelectorAll('#stage .hk-notice')];
     const probe = d.createElement('span'); probe.style.background = 'var(--accent-soft)'; d.body.append(probe); const soft = getComputedStyle(probe).backgroundColor; probe.remove();
-    return { n: bars.length, full: bars.every(b => Math.round(b.getBoundingClientRect().width) === Math.round(stage.width)), heights: bars.map(b => b.getBoundingClientRect().height).join(),
+    return { n: bars.length, full: bars.every(b => Math.round(b.getBoundingClientRect().width) === Math.round(stage.width)), heights: bars.map(b => Math.round(b.getBoundingClientRect().height * 10) / 10).join(),
         soft: getComputedStyle(bars[0]).backgroundColor === soft, warn: bars[1]?.classList.contains('warn') && getComputedStyle(bars[1]).backgroundColor !== soft,
         words: bars[0]?.querySelector('.hk-notice-text').textContent, buttons: bars[0]?.querySelectorAll('.hk-button').length,
         heading: Math.round(d.querySelector('#stage .hk-heading').getBoundingClientRect().top), said: d.getElementById('said').textContent }; })())`).then(JSON.parse);

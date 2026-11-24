@@ -529,7 +529,9 @@ const faults = [
     { name: 'notice comes up', file: css, text: '@starting-style { .hk-notice { opacity: 0; translate: 0 -4px; } }', with: '@starting-style { .hk-notice { opacity: 0; translate: 0 4px; } }', suite: 'list', check: 'notice bar: drawn, it fades in' },
     { name: 'notice off its time', file: css, text: '.hk-notice { transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease); }', with: '.hk-notice { transition: opacity 120ms, translate 120ms var(--ease); }', suite: 'list', check: 'notice bar: its fade in 120 ms' },
     { name: 'notice words cut', file: css, text: 'padding: var(--space-1) 0; overflow-wrap: anywhere; }', with: 'padding: var(--space-1) 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }', suite: 'list', check: 'notice bar: narrowed' },
-    { name: 'notice stage answer keeps its button', file: 'kit/configurator/recipes/notice.js', text: '        e.currentTarget.remove();', with: '', suite: 'configurator', check: 'notice stage: answered' },
+    // Read to a tenth (a bar easing in is 40.0000038 high), a bar 0.4 taller is still seen.
+    { name: 'notice stage bars a little high', file: css, text: 'min-height: var(--control-height); box-sizing: border-box;', with: 'min-height: calc(var(--control-height) + 0.4px); box-sizing: border-box;', suite: 'configurator', check: 'notice stage: three bars' },
+    { name: 'notice stage answer keeps its button',file: 'kit/configurator/recipes/notice.js', text: '        e.currentTarget.remove();', with: '', suite: 'configurator', check: 'notice stage: answered' },
     { name: 'notice stage buttons unsaid', file: 'kit/configurator/recipes/notice.js', text: "said.textContent = `The notice's ${b.textContent} pressed`;", with: '', suite: 'configurator', check: 'notice stage: answered' },
     // The stacked setting row (H4, item 10).
     { name: 'stacked row on one line', file: css, text: '.hk-setting-row.hk-stacked { flex-wrap: wrap; min-height: 0;', with: '.hk-setting-row.hk-stacked { min-height: 0;', suite: 'controls', check: 'stacked setting: the control 8 under' },
