@@ -1340,6 +1340,11 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
 .hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }
 /* A sub-row's words stay on one line, cut with "…" where its column is narrower than they are. */
 .hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Opened by its toggle, the sub-rows take their room at once and fade in, coming down 4, in --motion
+   (H7, C): picks.js marks the group (data-hk-unfolding) at the press, so sub-rows the app writes in
+   only then unfold too, and a list drawn again with a group open shows it still. */
+.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: hk-unfold var(--motion) var(--ease); }
+@keyframes hk-unfold { from { opacity: 0; translate: 0 -4px; } }
 
 /* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
    on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
@@ -1687,9 +1692,16 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
    it; a shorter one is whole and has no button, so More never hides a line or two. */
 hk-more { display: block; max-width: 820px; color: var(--text-muted); font-size: var(--type-body); }
 hk-more > p { margin: 0; }
-hk-more[cut]:not([open]) > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+hk-more[cut] > p { overflow: hidden; interpolate-size: allow-keywords; }
+hk-more[cut]:not([open]) > p { height: 3lh; }
+hk-more[cut]:not([open]):not([data-hk-unfolding]) > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 hk-more > .hk-button.inline { margin-top: var(--space-1); }
 hk-more:not([cut]) > .hk-button.inline { display: none; }
+/* It unfolds (H7, C): More pressed, its room grows from three lines to the whole text in --motion,
+   the "…" gone at the press; Less folds it back, the "…" back once folded. controls.js marks it
+   (data-hk-unfolding) from the press until its height has eased, so only a press moves it: a text
+   measured again, or drawn open, shows still. A height eased, as its words are the page's last. */
+hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
 /* === 5. The shell (On the desktop), each project's pick, named in its manifest (H5) ===========
    The shell, a pattern (H5, item 20): .hk-shell holds the window, a narrow rail and the main
    column beside it, or the main column alone, its top bar first. The rail and the top bar are

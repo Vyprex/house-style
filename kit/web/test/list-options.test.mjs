@@ -146,12 +146,13 @@ const coverOpens = JSON.parse(await p.js(`JSON.stringify((() => { const pic = do
 ok(coverOpens.ground && coverOpens.picCursor === 'pointer' && coverOpens.weight === '600' && coverOpens.clamp === '2' && Math.abs(coverOpens.room - 18.2) < 0.2,
     `opens on covers: the picture a link keeping its ground, the title a link keeping its weight, as tall as its one line (${JSON.stringify(coverOpens)})`);
 // The pointer on what stands over the picture (a tick box here; Manhwara's status picker): the cover
-// is still under it, so its title is in the accent and its picture a little larger.
+// is still under it, so its title is in the accent and its picture a little larger. What the point
+// finds may be the box's unseen tick (in its middle since H7, B), so the box is the one holding it.
 const overAt = await p.centre('#stage .hk-cover-card .hk-check');
 await p.mouse('mouseMoved', overAt.x, overAt.y, 'none'); await eased();
 const overCover = JSON.parse(await p.js(`JSON.stringify((() => { const on = document.elementFromPoint(${overAt.x}, ${overAt.y}), card = on.closest('.hk-cover-card'), probe = document.createElement('span');
     probe.style.color = 'var(--accent)'; document.body.append(probe); const accent = getComputedStyle(probe).color; probe.remove();
-    return { on: on.className, accent: getComputedStyle(card.querySelector('.hk-cover-title')).color === accent, scale: new DOMMatrix(getComputedStyle(card.querySelector('.hk-cover-picture > img')).transform).a }; })())`));
+    return { on: on.closest('.hk-check')?.className ?? String(on.className?.baseVal ?? on.className), accent: getComputedStyle(card.querySelector('.hk-cover-title')).color === accent, scale: new DOMMatrix(getComputedStyle(card.querySelector('.hk-cover-picture > img')).transform).a }; })())`));
 await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
 ok(/hk-check/.test(overCover.on) && overCover.accent && overCover.scale > 1.02,
     `opens on covers: the pointer on a tick box over the picture, the title still in the accent and the picture larger (${JSON.stringify(overCover)})`);
@@ -255,6 +256,52 @@ await eased();
 const shutAt = JSON.parse(await p.js(toggleState));
 ok(shutAt.expanded === 'false' && !shutAt.shown && shutAt.label === 'Show its chapters' && shutAt.turned === 'none', `sub-rows: the toggle closes it again (${JSON.stringify(shutAt)})`);
 ok(shutAt.said === 'The toggle said change: false' && Math.abs(shutAt.nextTop - closedAt.nextTop) < 0.5, `sub-rows: change said with false, the rows below back (${shutAt.said})`);
+// Opened by the toggle, the sub-rows take their room at once and fade in, coming down 4, in --motion
+// (H7, C): its time at Normal, Fast and Off; slowed to 2 s, read while they move and where they end,
+// the next row where it will stand from the first frame, the mark gone once done; closed, at once.
+// Sub-rows the app writes in only on change unfold too; a group drawn again open shows them still.
+{
+const group = `document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)')`;
+const unfoldLook = () => p.js(`(() => { const g = ${group}, b = g.querySelector('.hk-sub-rows'), s = b && getComputedStyle(b), [, y = '0px'] = !s || s.translate === 'none' ? [] : s.translate.split(' ');
+    return { shown: !!b?.checkVisibility(), opacity: s ? Number(s.opacity) : null, y: parseFloat(y), next: Math.round(g.nextElementSibling.getBoundingClientRect().top), marked: g.hasAttribute('data-hk-unfolding'), running: !!b?.getAnimations().length }; })()`);
+const along = () => until(`${group}.querySelector('.hk-sub-rows')?.getAnimations().some(a => a.currentTime > 200)`);
+const was = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+// Marked again in the read: under Off the unfold ends, and its mark goes, before a later read.
+const timeOf = () => p.js(`(() => { const g = ${group}; g.setAttribute('data-hk-unfolding', ''); const s = getComputedStyle(g.querySelector('.hk-sub-rows')); return s.animationName + '/' + s.animationDuration; })()`);
+await p.click('#stage .hk-row-toggle'); await p.drawn();
+const unfoldTime = [await timeOf()];
+await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); unfoldTime.push(await timeOf());
+await p.js(`document.documentElement.dataset.motion = 'off'`); unfoldTime.push(await timeOf());
+await p.js(`(() => { const was = ${was}, r = document.documentElement; if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+await eased(); await p.click('#stage .hk-row-toggle'); await eased();
+ok(unfoldTime.join(' ') === 'hk-unfold/0.24s hk-unfold/0.12s hk-unfold/0s', `sub-rows: they unfold in 240 ms at Normal, scaled by Animations, none under Off (${unfoldTime.join(' ')})`);
+const unslowGroup = await slowed(group);
+await p.click('#stage .hk-row-toggle'); await p.drawn(); await along();
+const unfolding = await unfoldLook();
+await eased();
+const unfolded = await unfoldLook();
+await p.click('#stage .hk-row-toggle'); await p.drawn();
+const folded = await unfoldLook();
+await eased();
+ok(unfolding.running && unfolding.opacity > 0 && unfolding.opacity < 1 && unfolding.y > -4 && unfolding.y < 0 && unfolded.opacity === 1 && unfolded.y === 0 && !unfolded.marked && unfolding.next === unfolded.next,
+    `sub-rows: opened, they take their room at once and fade in, coming down 4 (${JSON.stringify({ unfolding, unfolded })})`);
+ok(!folded.shown && !folded.marked && !folded.running, `sub-rows: closed, they go at once (${JSON.stringify(folded)})`);
+// Written in by the app only on change, 100 ms after the press.
+await p.js(`(() => { const g = ${group}, b = g.querySelector('.hk-sub-rows'); b.remove();
+    g.querySelector('.hk-row-toggle').addEventListener('change', e => { if (e.detail.value) setTimeout(() => g.append(b), 100); }, { once: true }); })()`);
+await p.click('#stage .hk-row-toggle'); await p.drawn(); await along();
+const writtenIn = await unfoldLook();
+await eased();
+// Drawn again, open: the group written anew.
+await p.js(`(() => { const g = ${group}; window.hkGroupWas = g; g.replaceWith(g.cloneNode(true)); })()`); await p.drawn();
+const drawnAgain = await unfoldLook();
+await p.js(`${group}.replaceWith(window.hkGroupWas); delete window.hkGroupWas`); await p.drawn();
+await unslowGroup();
+await p.click('#stage .hk-row-toggle'); await eased();
+ok(writtenIn.shown && writtenIn.running && writtenIn.opacity > 0 && writtenIn.opacity < 1, `sub-rows: written in by the app only on change, they unfold too (${JSON.stringify(writtenIn)})`);
+ok(drawnAgain.shown && !drawnAgain.running && drawnAgain.opacity === 1 && !drawnAgain.marked, `sub-rows: a group drawn again open shows them still (${JSON.stringify(drawnAgain)})`);
+}
 // A row partly scrolled off the window's top, where the browser's scroll anchoring would hold what is
 // below it instead: opening, and closing, still moves that row by 0.
 await p.js(`(() => { const groups = [...document.querySelectorAll('#stage .hk-row-group:has(.hk-row-toggle)')]; window.g = groups[4]; scrollTo(0, scrollY + g.getBoundingClientRect().top + 20); })()`); await settled();

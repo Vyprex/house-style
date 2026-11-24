@@ -268,9 +268,15 @@ function rowToggled(e) {
     toggle.setAttribute('aria-expanded', String(open));
     const other = toggle.dataset.otherLabel;
     if (other) { toggle.dataset.otherLabel = toggle.getAttribute('aria-label') ?? ''; toggle.setAttribute('aria-label', other); }
+    // Opened, its group is marked until its sub-rows have unfolded (kit.css, H7 C): marked at the
+    // press, so sub-rows written in only then unfold too, and a list drawn again shows them still.
+    toggle.closest('.hk-row-group')?.toggleAttribute('data-hk-unfolding', open);
     say(toggle, 'change', open);
 }
 document.addEventListener('click', rowToggled, true);
+for (const type of ['animationend', 'animationcancel']) document.addEventListener(type, e => {
+    if (e.animationName === 'hk-unfold' && e.target.matches('.hk-sub-rows')) e.target.parentElement.removeAttribute('data-hk-unfolding');
+});
 
 const mainList = () => document.querySelector('hk-picks[main]');
 

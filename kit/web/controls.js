@@ -670,6 +670,14 @@ class HkMore extends HTMLElement {
             this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'hk-button inline', textContent: 'More' });
             this.button.setAttribute('aria-expanded', 'false');
             this.button.addEventListener('click', () => this.toggleAttribute('open'));
+            // Marked while it unfolds or folds back (kit.css, H7 C): its height eased, the mark goes.
+            // One cancelled by a press back while it ran: the mark kept for the ease that replaced it.
+            const done = e => {
+                if (e.propertyName !== 'height' || e.target.parentElement !== this) return;
+                if (!e.target.getAnimations().some(a => a.transitionProperty === 'height')) this.removeAttribute('data-hk-unfolding');
+            };
+            this.addEventListener('transitionend', done);
+            this.addEventListener('transitioncancel', done);
         }
         this.append(this.button);
         const measure = () => this.measure();
@@ -682,8 +690,15 @@ class HkMore extends HTMLElement {
     disconnectedCallback() { this.watch?.disconnect(); this.words?.disconnect(); }
     static observedAttributes = ['open'];
     attributeChangedCallback() {
-        if (!this.button) return;
+        // Only a change of a cut text moves it: drawn open, it has no button yet and shows still.
+        if (!this.button) return; // drawn open
         const open = this.hasAttribute('open');
+        // Under Off no ease runs, and none ends to take the mark away: it goes at once.
+        const p = this.querySelector(':scope > p');
+        if (p && this.hasAttribute('cut')) {
+            this.setAttribute('data-hk-unfolding', '');
+            if (!getComputedStyle(p).transitionDuration.split(',').some(d => parseFloat(d) > 0)) this.removeAttribute('data-hk-unfolding');
+        }
         this.button.textContent = open ? 'Less' : 'More';
         this.button.setAttribute('aria-expanded', String(open));
     }

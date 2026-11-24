@@ -28,22 +28,20 @@ unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B committed**
 (c89cf68, cf5d0e1; both seen; gates 40 ran, 40 caught, 0 missed; 34 ran, 33 caught, 1 missed,
-a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C built as the fade, uncommitted**
-(`git diff`: sub-rows and `hk-more` fade in on a mark set at the press; the tags have no *Show N
-more*; list-options' covers tick-box check fixed, broken since B); suites were clean.
-**A true unfold, if it holds rule 2** (`concept.md` 5): measured (500 rows, CPU 4×), it does not.
-A press draws a frame of 1–2 s, motion or not (`columns.js` refits on the list's height too);
-each frame of a true unfold is that refit; refitting on width alone (tried): about 140, the
-unfold 130–200. **So the sub-rows keep the fade, the long text alone unfolds**; the width guard,
-its own H7 item, recommended to the owner, 11-24. **The long text's unfold built** (uncommitted:
-3 lines to whole in 240, folding back on Less, the "…" off until folded; the rule; 10 faults).
-Suites controls 246, configurator 227, catalogue 126, all passed (tabs hover failed 1 of 4 runs).
-**Its gate:** 36 ran, 36 caught, 0 missed (1195 s, 1 at once; *text cut at four* moved to the
-`3lh` height first, its old text gone). The long text seen (*"more looks good"*, 11-24). **The owner asked** whether the sub-rows' unfold
-can be made fast enough. **The exact next step:** measure with `unfold.mjs` the width guard and
-`content-visibility: auto` (+ `contain-intrinsic-size`, rows one height) on the list's rows
-together; well under 34: both unfold, the two fixes their own H7 item (check Ctrl+F, scroll
-anchoring, `columns.js`'s title measuring); else the fade. Tell the owner; commit C, push.
+a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C committed** (the commit after
+this § Now's; gate 36 ran, 36 caught, 0 missed; the long text seen, *"more looks good"*): the
+sub-rows fade in and come down 4, the long text unfolds from three lines and folds back.
+**Whether the sub-rows could truly unfold** (the owner's question), `kit/measure/unfold.mjs`
+(500 rows, CPU 4×, 5 presses each way, 11-24): as the kit stands, every press draws one frame of
+1.0–2.7 s, motion or not (`columns.js` refits on the list's height too). With both fixes (the
+width guard, `content-visibility: auto` on the rows): the press's own frame 60–110 ms in every
+way; then the fade none over 34 but one of 36–49 closing (none, no motion: the same 33–43); the
+true unfold 4 or 5 frames of 40–96 closing, 1 or 2 opening. Not well under 34: **the sub-rows
+keep the fade**, the rule says why (*What opens unfolds*). **Recommended to the owner, not yet
+answered: the two fixes, one H7 item of their own** (the press's 1–2.7 s frame breaks rule 2 in
+every list of many rows, motion or not); before it, check Ctrl+F finding skipped rows, scroll
+anchoring, `columns.js`'s title measuring of skipped rows. **The exact next step:** the owner's
+answer on that item; then item D (the shimmer).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

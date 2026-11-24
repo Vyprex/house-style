@@ -966,10 +966,10 @@ const moreLook = id => p.js(`(() => { ${tokenColour} const m = document.getEleme
 const moreCut = await moreLook('more-long');
 ok(moreCut.lines === 3 && moreCut.whole >= 6 && moreCut.size === '14px' && moreCut.muted && moreCut.button === 'More false' && moreCut.below,
     'long text: six lines or more cut at three, 14 px muted, More under it ' + JSON.stringify(moreCut));
-await p.click('#more-long > .hk-button.inline'); await settled();
+await p.click('#more-long > .hk-button.inline'); await eased();
 const moreOpen = await moreLook('more-long');
 ok(moreOpen.lines === moreOpen.whole && moreOpen.button === 'Less true', 'long text: More shows it whole, the button Less ' + JSON.stringify(moreOpen));
-await p.click('#more-long > .hk-button.inline'); await settled();
+await p.click('#more-long > .hk-button.inline'); await eased();
 const moreWhole = await moreLook('more-short');
 ok(moreWhole.lines > 3 && moreWhole.lines < 6 && moreWhole.lines === moreWhole.whole && moreWhole.button === null, 'long text: four lines whole, no More ' + JSON.stringify(moreWhole));
 
@@ -1385,6 +1385,66 @@ await unslow();
 await nameIt('My blue'); await eased();
 ok(none.text === '' && none.opacity === 0 && telling.text === 'A preset needs a name' && telling.running && between(telling.opacity, 0, 1) && told.opacity === 1,
     `fades: a field's reason fades in where its room is kept (${JSON.stringify({ none, telling, told })})`);
+
+// A long text unfolds (H7, C): More pressed, its room grows from three lines to the whole text in
+// --motion, the "…" gone at the press: its time read at Normal, Fast and Off; then slowed to 2 s and
+// read while it moves and where it ends, the mark gone once done. Less folds it back, the "…" back
+// once folded. Under Off both at once, no mark left. A text drawn open, or cut once its words come,
+// shows still.
+const ml = `document.getElementById('more-long')`;
+const moreLook = m => `(() => { const m = ${m}, t = m.querySelector(':scope > p'), s = getComputedStyle(t);
+    return { height: Math.round(t.getBoundingClientRect().height), lines: Math.round(parseFloat(s.lineHeight) * 3), whole: t.scrollHeight, clamped: s.getPropertyValue('-webkit-line-clamp') !== 'none',
+        button: Math.round(m.querySelector(':scope > .hk-button.inline').getBoundingClientRect().top - m.getBoundingClientRect().top), marked: m.hasAttribute('data-hk-unfolding'), running: t.getAnimations().length > 0 }; })()`;
+const unfoldLook = async () => JSON.parse(await p.js(`JSON.stringify(${moreLook(ml)})`));
+const pressMore = () => p.click(`#more-long > .hk-button.inline`);
+// Marked by hand for the read, and the mark taken away after it: no ease runs to end it.
+const unfoldTime = await atLevels(`(() => { ${ml}.setAttribute('data-hk-unfolding', ''); return ${durOf(`${ml}.querySelector(':scope > p')`, 'height')}; })()`);
+await p.js(`${ml}.removeAttribute('data-hk-unfolding')`); await eased();
+ok(unfoldTime === '0.24s 0.12s 0s', `long text: it unfolds in 240 ms at Normal, scaled by Animations, none under Off (${unfoldTime})`);
+const cut = await unfoldLook();
+unslow = await slowed(ml);
+await pressMore(); await p.drawn(); await along(ml);
+const unfolding = await unfoldLook();
+await eased();
+const unfolded = await unfoldLook();
+await pressMore(); await p.drawn(); await along(ml);
+const folding = await unfoldLook();
+await eased();
+const folded = await unfoldLook();
+await unslow(); await eased();
+ok(cut.clamped && cut.height === cut.lines && unfolding.running && unfolding.marked && !unfolding.clamped && between(unfolding.height, cut.lines, cut.whole) && between(unfolding.button, cut.button, unfolded.button)
+    && !unfolded.running && !unfolded.marked && !unfolded.clamped && unfolded.height === unfolded.whole,
+    `long text: More pressed, its room grows from three lines to the whole text, the "…" gone at the press (${JSON.stringify({ cut, unfolding, unfolded })})`);
+ok(folding.running && folding.marked && !folding.clamped && between(folding.height, cut.lines, cut.whole) && !folded.running && !folded.marked && folded.clamped && folded.height === cut.lines && folded.button === cut.button,
+    `long text: Less folds it back, the "…" back once folded (${JSON.stringify({ folding, folded })})`);
+// Pressed back while it moves: it folds back from where it stood, still marked, the "…" once folded.
+unslow = await slowed(ml);
+// Pressed from the page: the button moves with the text, under where a pointer's press would land.
+await pressMore(); await p.drawn(); await along(ml);
+await p.js(`${ml}.querySelector(':scope > .hk-button.inline').click()`); await p.drawn(); await along(ml);
+const turned = await unfoldLook();
+await eased();
+const turnedBack = await unfoldLook();
+await unslow(); await eased();
+ok(turned.running && turned.marked && !turned.clamped && between(turned.height, cut.lines, cut.whole) && !turnedBack.marked && turnedBack.clamped && turnedBack.height === cut.lines,
+    `long text: pressed back while it moves, it folds back from where it stood (${JSON.stringify({ turned, turnedBack })})`);
+await p.js(`document.documentElement.dataset.motion = 'off'`);
+await pressMore(); await p.drawn();
+const offOpen = await unfoldLook();
+await pressMore(); await p.drawn();
+const offCut = await unfoldLook();
+await p.js(`delete document.documentElement.dataset.motion`); await eased();
+ok(!offOpen.running && !offOpen.marked && offOpen.height === offOpen.whole && !offCut.running && !offCut.marked && offCut.clamped && offCut.height === cut.lines,
+    `long text: under Off, More and Less at once, no mark left (${JSON.stringify({ offOpen, offCut })})`);
+// Drawn open; and drawn short, its words written in later, so it is cut by its measuring.
+await p.js(`(() => { const m = document.createElement('div'); m.id = 'more-drawn'; m.innerHTML = '<hk-more open><p></p></hk-more><hk-more><p>Short.</p></hk-more>';
+    m.querySelector('p').textContent = ${ml}.querySelector(':scope > p').textContent; ${ml}.after(m); })()`); await p.drawn();
+await p.js(`document.querySelector('#more-drawn > hk-more:last-child > p').textContent = ${ml}.querySelector(':scope > p').textContent`); await p.drawn();
+const drawnOpen = JSON.parse(await p.js(`JSON.stringify(${moreLook(`document.querySelector('#more-drawn > hk-more')`)})`));
+const cutLater = JSON.parse(await p.js(`JSON.stringify({ ...${moreLook(`document.querySelector('#more-drawn > hk-more:last-child')`)}, cut: document.querySelector('#more-drawn > hk-more:last-child').hasAttribute('cut') })`));
+await p.js(`document.getElementById('more-drawn').remove()`); await settled();
+ok(!drawnOpen.marked && !drawnOpen.running && drawnOpen.height === drawnOpen.whole && cutLater.cut && !cutLater.marked && !cutLater.running && cutLater.clamped && cutLater.height === cutLater.lines,
+    `long text: one drawn open, or cut once its words come, shows still (${JSON.stringify({ drawnOpen, cutLater })})`);
 }
 
 // Alignment over the whole page

@@ -158,6 +158,17 @@ pills there — and every one of them is rebuilt once the owner sees it.
   once; a cycle button's words cross-fade. Each 120 ms but the dialog's, on the *Animations*
   scale, none under Off. Only a change moves them: a list drawn again shows its ticks still.
   Reason: what is there at once where nothing was reads as a jump; a fade says it came.
+- **What opens unfolds** (H7; the owner's word, 2026-11-24): a row's sub-rows opened by its
+  toggle take their room at once and fade in, coming down 4, in 240 ms, as the row's chevron
+  turns; closing is at once. A long text, More pressed, grows from its three lines to the whole
+  text in 240 ms, its "…" gone at the press; Less folds it back, the "…" back once folded. A
+  height grows only where nothing long stands below it: on a list it lays every row out each
+  frame (500 rows, the CPU slowed 4×, measured: over a second a frame; refitted only as the
+  list's width changes and its rows off the window skipped, still 4 or 5 frames of 40 to 96 ms
+  folding, where a fade has none past the press's own). On the *Animations*
+  scale, none under Off; only the press moves them, so what is drawn open, or cut once its words
+  come, shows still. Reason: what opens at once reads as a jump the chevron alone does not
+  explain; a fade, or a fold, says where it came from.
 
 ### Which control for what
 
