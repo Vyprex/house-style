@@ -31,10 +31,11 @@ over at 196k): `layers.js` (`facets="three"`, `out`, `change` { in, out }, the s
 `::highlight(hk-left-out)`: a strike on the facet reached its count, measured), `kit.css`,
 `options.js`, `elements.d.ts`, the list recipe's Genres three, `INTERFACE.md`'s two rules, 12 new
 checks in `layers.test.mjs` (the suite passes) and 12 faults: 12 ran, 11 caught, 0 missed, 1
-did not run (331 s): *three keeps its xs* threw, likely at the left-out check reading a × its
-plant never drew. **The exact next step:** make that check say a missing × rather than throw (or
-name it in the fault), run that fault alone; run list, list-options, configurator and catalogue
-(the recipe changed); ask the owner before the gate; commit D3; then D5, D6. A gate or whole run not while Round 19
+did not run (331 s): *three keeps its xs* threw, its plant drawing no ×. Since: the checks say a
+missing ×; it is *three draws no xs*, its check the left-out one, and *several keeps three's xs*
+added: 2 ran, 2 caught, 0 missed (78 s). List, list-options, configurator, catalogue pass
+(`hk-facet-out` named internal). **The exact next step:** the owner's word on the gate (44
+faults, about 45 min, 1 at once; put to them 11-24); the gate, commit D3; then D5, D6. A gate or whole run not while Round 19
 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
 the gate's log, a watch on a gate already stopped.
 
