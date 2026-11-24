@@ -452,6 +452,59 @@ await p.key('Escape'); await settled();
 ok(await p.js(`document.querySelector(${q(chip('f-genres'))}).textContent.trim()`) === 'Genres · 2' && await p.js(`document.querySelector(${q(chip('f-genres'))}).dataset.tip`) === 'Genres: Fantasy, Drama',
     'filter chip, several: the filter and how many, the picked in its tooltip');
 await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settled();
+// Three states (H6, D3): the genres' menu set to three from a script, then back to several.
+await p.js(`document.getElementById('f-genres').facets = 'three'`); await settled();
+await p.click(chip('f-genres')); await settled();
+const pressed = [];
+for (let i = 0; i < 3; i++) { await p.click('#f-genres [data-value="romance"]'); await settled(); pressed.push(await said(), await p.js(`document.querySelector('#f-genres [data-value="romance"]').getAttribute('aria-checked')`)); }
+ok(await shown('f-genres') && JSON.stringify(pressed) === JSON.stringify(['f-genres said change: {"in":["romance"],"out":[]}', 'true', 'f-genres said change: {"in":[],"out":["romance"]}', 'mixed', 'f-genres said change: {"in":[],"out":[]}', 'false']),
+    `facets, three: a press ticks, the next leaves out, the next clears, the menu open, change saying { in, out } (${JSON.stringify(pressed)})`);
+await p.click('#f-genres [data-value="fantasy"]'); await settled();
+await p.click('#f-genres [data-value="romance"]'); await settled(); await p.click('#f-genres [data-value="romance"]'); await settled();
+const leftOut = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="romance"]'), [tick, x] = b.querySelectorAll('.hk-facet-tick > .hk-icon'), s = getComputedStyle(b);
+    const muted = document.createElement('span'); muted.style.color = 'var(--text-muted)'; b.parentElement.append(muted); const want = getComputedStyle(muted).color; muted.remove();
+    const said = b.querySelector('.hk-facet-out');
+    return { role: b.getAttribute('role'), tick: getComputedStyle(tick).display, x: x ? getComputedStyle(x).visibility : 'missing', xColour: !!x && getComputedStyle(x).color === want, words: s.color === want,
+        read: said?.textContent, seen: said ? Math.round(said.getBoundingClientRect().width) : null }; })()`);
+ok(leftOut.role === 'menuitemcheckbox' && leftOut.tick === 'none' && leftOut.x === 'visible' && leftOut.xColour && leftOut.words,
+    `facets, three: left out, a × in the ✓'s place, it and the words in the muted grey (${JSON.stringify(leftOut)})`);
+// The strike seen in the pixels, the pointer away: the facet's words differ with its highlight taken
+// off; its count is as it is with the facet off (a strike on the facet would reach it).
+const romance = `document.querySelector('#f-genres [data-value="romance"]')`;
+const facetPixels = async () => {
+    await p.drawn();
+    const shot = await p.send('Page.captureScreenshot', { format: 'png' });
+    return p.js(`new Promise(done => { const i = new Image(); i.onload = () => {
+        const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+        const b = ${romance}, n = b.querySelector('.hk-count').getBoundingClientRect(), t = b.querySelector('.hk-facet-tick').getBoundingClientRect(), r = b.getBoundingClientRect();
+        const at = (x0, x1) => [...g.getImageData(Math.round(x0), Math.round(r.top), Math.max(1, Math.round(x1 - x0)), Math.round(r.height)).data].join(',');
+        done(JSON.stringify({ words: at(t.right, n.left), count: at(n.left, n.right) }));
+    }; i.src = 'data:image/png;base64,${shot.result.data}'; })`).then(JSON.parse);
+};
+await p.mouse('mouseMoved', 1, 1); await p.js(`document.getElementById('f-genres').focus()`);
+const withStrike = await facetPixels();
+await p.js(`(() => { window.hkStruck = CSS.highlights.get('hk-left-out'); CSS.highlights.delete('hk-left-out'); })()`);
+const unhighlighted = await facetPixels();
+await p.js(`CSS.highlights.set('hk-left-out', window.hkStruck)`);
+await p.js(`document.getElementById('f-genres').out = []`); await settled();
+const off = await facetPixels();
+await p.js(`document.getElementById('f-genres').out = ['romance']`); await settled();
+ok(withStrike.words !== unhighlighted.words && withStrike.count === off.count,
+    `facets, three: left out, its words struck in the pixels and its count not (words ${withStrike.words === unhighlighted.words ? 'unstruck' : 'struck'}, count ${withStrike.count === off.count ? 'as when off' : 'changed'})`);
+ok(leftOut.read === ', left out' && leftOut.seen <= 1, `facets, three: left out, its name read with ", left out", not seen (${JSON.stringify([leftOut.read, leftOut.seen])})`);
+const tickedThree = await p.js(`(() => { const [tick, x] = document.querySelectorAll('#f-genres [data-value="fantasy"] .hk-facet-tick > .hk-icon'); return [getComputedStyle(tick).visibility, x ? getComputedStyle(x).display : 'missing']; })()`);
+ok(JSON.stringify(tickedThree) === '["visible","none"]', `facets, three: ticked, the ✓ alone (${tickedThree})`);
+await p.js(`document.querySelector('#f-genres [data-value="drama"]').focus()`);
+await p.key(' '); await settled(); await p.key('Enter'); await settled();
+ok(await said() === 'f-genres said change: {"in":["fantasy"],"out":["romance","drama"]}', 'facets, three: Space and Enter go round as a press');
+await p.key('Escape'); await settled();
+const chipThree = await p.js(`(() => { const c = document.querySelector(${q(chip('f-genres'))}); return [c.textContent.trim(), c.dataset.tip]; })()`);
+ok(JSON.stringify(chipThree) === JSON.stringify(['Genres · 3', 'Genres: Fantasy · left out: Drama, Romance']), `filter chip, three: counting both, the left out named after the ticked in its tooltip (${chipThree})`);
+await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settled();
+ok(await said() === 'f-genres said change: {"in":[],"out":[]}' && await p.js(`!document.getElementById('f-genres').hasAttribute('out') && document.querySelectorAll('#f-genres [aria-checked="mixed"]').length === 0`),
+    'filter chip, three: its × clears the left out too');
+await p.js(`document.getElementById('f-genres').facets = 'several'`); await settled();
+ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-facet-tick')].every(t => t.childElementCount === 1)`), 'facets, three: set back to several, the ×s gone from the ✓\'s rooms');
 await p.click(chip('f-creator')); await settled();
 ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: opened by the pointer, the field takes focus');
 const w0 = (await rect('#f-creator')).w;

@@ -391,7 +391,11 @@ define('hk-popover', HkPopover);
  * each item its count at its end (<span class="hk-count">), `value` the picked ones joined by "|".
  * "one": each item one of the menu's, with no tick room, the picked in the accent; a pick picks it
  * alone, or unpicks it, and closes the menu. "several": each item ticks (✓ in a room of its own); a
- * pick ticks or unticks it and the menu stays open, its items in columns by --hk-menu-columns. Either says `change` (detail: { value: [the picked] }). A facet that would
+ * pick ticks or unticks it and the menu stays open, its items in columns by --hk-menu-columns. Either says `change` (detail: { value: [the picked] }).
+ * "three" (H6): as several, and a pick goes off → ticked → left out → off; left out, aria-checked
+ * "mixed", a × in the ✓'s room, the words struck through in the muted grey, its name read with
+ * ", left out"; `out` the left out joined by "|", and `change` says { value: { in, out } }. A
+ * facet of one's own ticks as in several. A facet that would
  * leave nothing (a count of 0) is aria-disabled with the app's data-tip. A search field
  * (label.hk-search) at its head, for a set too long to list, takes focus on opening, ↓ leaving it
  * for the facets; the app writes the facets found, and the menu takes them as they come.
@@ -421,13 +425,33 @@ const ordersOf = item => {
 const lowerFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
 /** A facet menu's picked values, from its `value`. */
 const valuesOf = menu => (menu.getAttribute('value') ?? '').split('|').filter(Boolean);
+/**
+ * A facet left out: its words struck through, its count not. The words are the app's bare text,
+ * which the kit never moves (a framework holds those nodes), and a strike on the facet reaches its
+ * count too (measured, 11-24), so they are struck as a highlight (::highlight(hk-left-out)): ranges
+ * over the facet's own text, the DOM unchanged.
+ */
+const struckRanges = new WeakMap();
+const strike = (b, on) => {
+    if (!globalThis.CSS?.highlights) return;
+    let h = CSS.highlights.get('hk-left-out');
+    if (!h) { h = new Highlight(); CSS.highlights.set('hk-left-out', h); }
+    for (const r of struckRanges.get(b) ?? []) h.delete(r);
+    struckRanges.delete(b);
+    if (!on) return;
+    const ranges = [...b.childNodes].filter(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).map(n => { const r = new Range(); r.selectNode(n); return r; });
+    for (const r of ranges) h.add(r);
+    struckRanges.set(b, ranges);
+};
+/** A facet menu's left out values (three states), from its `out`. */
+const outOf = menu => (menu.getAttribute('out') ?? '').split('|').filter(Boolean);
 /** Whether a button in a menu is a control's the menu holds: inside a field, or inside an hk-* element. */
 const heldIn = (button, menu) => {
     for (let e = button.parentElement; e && e !== menu; e = e.parentElement) if (e.localName === 'label' || e.localName.startsWith('hk-')) return true;
     return false;
 };
 /** An item's words, its count left out. */
-const wordsOf = item => [...item.childNodes].filter(n => !(n instanceof Element && n.matches('.hk-count, .hk-icon'))).map(n => n.textContent).join('').trim();
+const wordsOf = item => [...item.childNodes].filter(n => !(n instanceof Element && n.matches('.hk-count, .hk-icon, .hk-facet-out'))).map(n => n.textContent).join('').trim();
 /** A facet of a value of one's own: the hk-slider after it, or null. */
 const sliderOf = item => { const s = item?.nextElementSibling; return item?.hasAttribute('data-own') && s?.localName === 'hk-slider' ? s : null; };
 const ownValue = v => v.startsWith('own:');
@@ -436,10 +460,10 @@ const slid = slider => { const v = parseFloat(slider.getAttribute('value')); ret
 const ownWords = (item, n) => item.dataset.own.replaceAll('{n}', String(n));
 
 class HkMenu extends HkPopover {
-    static observedAttributes = ['value', 'order', 'facets'];
+    static observedAttributes = ['value', 'order', 'facets', 'out'];
     get kind() { return 'menu'; }
     connectedCallback() {
-        upgrade(this, 'facets', 'values', 'value', 'order');
+        upgrade(this, 'facets', 'values', 'value', 'order', 'out');
         super.connectedCallback();
         this.setAttribute('role', 'menu');
         if (!this.wired) {
@@ -452,10 +476,19 @@ class HkMenu extends HkPopover {
                     // A facet of one's own is picked while any value of its own is.
                     const v = item.dataset.value, was = valuesOf(this), own = Boolean(sliderOf(item));
                     const has = own ? was.some(ownValue) : was.includes(v), rest = was.filter(x => (own ? !ownValue(x) : x !== v));
-                    const now = this.facets === 'several' ? (has ? rest : [...rest, v]) : has ? [] : [v];
+                    if (this.facets === 'three' && !own) {
+                        // Off → ticked → left out → off.
+                        const out = outOf(this), left = out.includes(v);
+                        const now = has || left ? rest : [...rest, v], nowOut = has ? [...out, v] : out.filter(x => x !== v);
+                        this.setAttribute('out', nowOut.join('|'));
+                        this.setAttribute('value', now.join('|'));
+                        say(this, 'change', { in: now, out: nowOut });
+                        return;
+                    }
+                    const now = this.facets !== 'one' ? (has ? rest : [...rest, v]) : has ? [] : [v];
                     if (this.facets === 'one') close(this, 'pick');
                     this.setAttribute('value', now.join('|'));
-                    say(this, 'change', now);
+                    say(this, 'change', this.told(now));
                     return;
                 }
                 close(this, 'pick');
@@ -501,11 +534,13 @@ class HkMenu extends HkPopover {
     pickOwn(item) {
         this.sync();
         const v = item.dataset.value, was = valuesOf(this);
-        const now = this.facets === 'several' ? [...was.filter(x => !ownValue(x)), v] : [v];
+        const now = this.facets !== 'one' ? [...was.filter(x => !ownValue(x)), v] : [v];
         if (now.join('|') === was.join('|')) return;
         this.setAttribute('value', now.join('|'));
-        say(this, 'change', now);
+        say(this, 'change', this.told(now));
     }
+    /** What `change` says of the picked `now`: the list, or with three states { in, out }. */
+    told(now) { return this.facets === 'three' ? { in: now, out: outOf(this) } : now; }
     /** A value of one's own set on the menu: its slider moved there. */
     followOwn() {
         const own = this.facets && valuesOf(this).find(ownValue);
@@ -513,11 +548,14 @@ class HkMenu extends HkPopover {
         const n = own.slice(4);
         for (const b of this.items) { const s = sliderOf(b); if (s && s.getAttribute('value') !== n) s.setAttribute('value', n); }
     }
-    get facets() { const f = this.getAttribute('facets'); return f === 'one' || f === 'several' ? f : null; }
+    get facets() { const f = this.getAttribute('facets'); return f === 'one' || f === 'several' || f === 'three' ? f : null; }
     set facets(f) { if (f) this.setAttribute('facets', f); else this.removeAttribute('facets'); }
     /** A facet menu's picked values; set, the menu shows them and says nothing. */
     get values() { return valuesOf(this); }
     set values(list) { this.setAttribute('value', list.join('|')); }
+    /** A facet menu's left out values (three states); set, as values. */
+    get out() { return outOf(this); }
+    set out(list) { if (list.length) this.setAttribute('out', list.join('|')); else this.removeAttribute('out'); }
     get field() { return this.querySelector('.hk-search input'); }
     get value() { return this.getAttribute('value') ?? ''; }
     set value(v) { this.setAttribute('value', v); }
@@ -612,18 +650,27 @@ class HkMenu extends HkPopover {
      * picking one, each one of the menu's, with no tick room. The hk-filters opening it told.
      */
     syncFacets() {
-        const picked = valuesOf(this), several = this.facets === 'several';
+        const picked = valuesOf(this), three = this.facets === 'three', out = three ? outOf(this) : [], several = this.facets !== 'one';
         for (const b of this.items) {
             b.classList.add('hk-menu-item', 'hk-facet');
             b.tabIndex = -1;
             b.setAttribute('role', several ? 'menuitemcheckbox' : 'menuitemradio');
             const slider = sliderOf(b);
             if (slider) this.writeOwn(b, slider);
-            const on = String(slider ? picked.some(ownValue) : picked.includes(b.dataset.value));
+            const left = !slider && out.includes(b.dataset.value);
+            const on = left ? 'mixed' : String(slider ? picked.some(ownValue) : picked.includes(b.dataset.value));
             if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
-            const tick = b.querySelector(':scope > .hk-facet-tick');
-            if (!several) tick?.remove();
-            else if (!tick) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}</span>`);
+            // The ✓'s room, with three states a × beside it, shown in its place when left out: the
+            // icons it holds counted once, so what is taken away and what is drawn never disagree.
+            const icons = several ? (three ? 2 : 1) : 0;
+            let tick = b.querySelector(':scope > .hk-facet-tick');
+            if (tick && tick.childElementCount !== icons) { tick.remove(); tick = null; }
+            if (icons && !tick) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}${three ? iconSvg('close') : ''}</span>`);
+            // Left out, its name read with it: aria-checked="mixed" alone reads as partly.
+            const said = b.querySelector(':scope > .hk-facet-out');
+            if (left && !said) b.insertBefore(Object.assign(document.createElement('span'), { className: 'hk-facet-out', textContent: ', left out' }), b.querySelector(':scope > .hk-count'));
+            else if (!left) said?.remove();
+            strike(b, left);
         }
         for (const f of document.querySelectorAll(`hk-filter[menu="${CSS.escape(this.id)}"]`)) f.sync?.();
     }
@@ -645,6 +692,8 @@ class HkMenu extends HkPopover {
         const picked = valuesOf(this), own = picked.find(ownValue);
         return this.items.flatMap(b => (sliderOf(b) ? (own ? [ownWords(b, own.slice(4))] : []) : picked.includes(b.dataset.value) ? [wordsOf(b)] : []));
     }
+    /** The words of the facets left out (three states), in the menu's order. */
+    get outWords() { const out = this.facets === 'three' ? outOf(this) : []; return this.items.filter(b => !sliderOf(b) && out.includes(b.dataset.value)).map(wordsOf); }
     /** Where ↑↓ stop: the items not hidden, and after a facet of one's own, its slider. */
     get stops() { return this.items.filter(b => !b.hidden).flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
     /** The item a key starts from: the current value, or the first that acts. */
@@ -827,8 +876,9 @@ class HkFilter extends HTMLElement {
                 const menu = this.menu;
                 if (!menu) return;
                 menu.values = [];
+                menu.out = [];
                 this.chip.focus();
-                say(menu, 'change', []);
+                say(menu, 'change', menu.told([]));
             });
         }
         this.sync();
@@ -853,14 +903,16 @@ class HkFilter extends HTMLElement {
         const panel = this.panel;
         this.draw(Boolean(panel));
         if (panel) return this.syncPanel(panel);
-        const label = this.getAttribute('label') ?? '', menu = this.menu, words = menu ? menu.pickedWords : [];
-        const several = menu?.facets === 'several';
-        const text = !words.length ? label : several ? `${label} · ${words.length}` : words[0];
+        const label = this.getAttribute('label') ?? '', menu = this.menu, picked = menu ? menu.pickedWords : [], out = menu ? menu.outWords : [];
+        const several = menu?.facets === 'several' || menu?.facets === 'three', n = picked.length + out.length;
+        // Three states count both, the left out named after the ticked in the tooltip.
+        const text = !n ? label : several ? `${label} · ${n}` : picked[0];
         this.chip.querySelector('.hk-chip-text').textContent = text;
-        this.toggleAttribute('set', words.length > 0);
-        this.chip.classList.toggle('hk-chosen', words.length > 0);
-        this.querySelector('.hk-filter-clear').hidden = !words.length;
-        if (words.length) this.chip.dataset.tip = `${label}: ${words.join(', ')}`; else delete this.chip.dataset.tip;
+        this.toggleAttribute('set', n > 0);
+        this.chip.classList.toggle('hk-chosen', n > 0);
+        this.querySelector('.hk-filter-clear').hidden = !n;
+        const said = [picked.join(', '), out.length ? `left out: ${out.join(', ')}` : ''].filter(Boolean).join(' · ');
+        if (n) this.chip.dataset.tip = `${label}: ${said}`; else delete this.chip.dataset.tip;
     }
     /** More: its name, and how many of the panel's filters are set, followed as they change, by a script too. */
     syncPanel(panel) {

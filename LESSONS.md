@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A plant that made two lines disagree hung the page, and read as "did not run".**
+  D3 added a line taking the facets' ✓ room away where the menu is not *several*; the old fault
+  *one keeps a tick room* draws it there. Planted together, one line drew it and the next sync
+  (a MutationObserver over the menu) took it away, without end: the page never loaded, and the
+  gate said *did not run* (44 ran, 43 caught, 0 missed, 1 did not run). Kept: what is drawn and
+  what is taken away read one count (`icons`), and each plant changes that count or one side's
+  test in a way the other side agrees with, so a fault ends at its check (3 ran, 3 caught, 0
+  missed). A fault that edits a line other lines answer is planted with them in mind.
+
 - **2026-11-23 — A gate stopped in its first second, and its watch waited 30 minutes.** The
   gate for (1)–(3) ended at `--planted`: (2)'s new `.hk-sub-rows` hide line holds *second rank
   shown*'s text a second time (fixed: its text now starts at the `:is(`). The session's Monitor

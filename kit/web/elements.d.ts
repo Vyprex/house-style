@@ -61,9 +61,10 @@ export interface HkSortElement extends HTMLElement { readonly value: string; rea
 export interface HkPopoverElement extends HTMLElement { close(reason?: string): void }
 /**
  * A menu: of actions (no value), one of many (value, says change), a sort menu (order, says sort), or
- * a filter's facets (facets; values the picked, says change with them as its value).
+ * a filter's facets (facets; values the picked, says change with them as its value; with three states,
+ * out the left out too, and change says { in, out }).
  */
-export interface HkMenuElement extends HkPopoverElement { value: string; order: Order; readonly facets: 'one' | 'several' | null; values: string[] }
+export interface HkMenuElement extends HkPopoverElement { value: string; order: Order; readonly facets: 'one' | 'several' | 'three' | null; values: string[]; out: string[] }
 /**
  * A filter's chip opening its menu of facets (menu its id): its name, or once set its value, with its own ×.
  * Its menu an hk-popover holding the rarer filters' chips, it is More: a badge counting those set.
@@ -116,7 +117,7 @@ export interface HkAttributes {
     'hk-reset': { for?: string };
     'hk-sort': { value: string; first?: Order; order?: Order | 'none' };
     'hk-popover': { id: string; label?: string };
-    'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' };
+    'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' | 'three'; out?: string };
     'hk-filter': { menu: string; label: string };
     'hk-status': { menu: string; value?: string };
     'hk-sort-direction': { order?: Order; first?: Order; orders?: string };

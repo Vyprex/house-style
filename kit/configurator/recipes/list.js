@@ -16,11 +16,13 @@ const sortsOf = o => Object.entries(sortNames).filter(([v]) => v !== 'rating' ||
 const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', rating: 'Highest first|Lowest first', updated: 'Newest first|Oldest first' };
 /**
  * The filters that open facets: one of them, or several in columns under a grey line, or names found
- * by a field. The rare ones stand behind More where the list has it.
+ * by a field; the genres in three states (H6), each ticked, left out or off, the grey line telling of
+ * the second press. The rare ones stand behind More where the list has it.
  */
+const hasGenre = (s, g) => s.genres.some(x => x.toLowerCase() === g);
 const facetFilters = [
-    { id: 'f-genres', label: 'Genres', facets: 'several', values: genres.map(g => [g.toLowerCase(), g]), head: 'A series must have every genre picked',
-        test: (s, v) => v.every(g => s.genres.some(x => x.toLowerCase() === g)) },
+    { id: 'f-genres', label: 'Genres', facets: 'three', values: genres.map(g => [g.toLowerCase(), g]), head: 'A series has every genre ticked and none crossed out · press again to leave one out',
+        test: (s, v, out = []) => v.every(g => hasGenre(s, g)) && !out.some(g => hasGenre(s, g)) },
     { id: 'f-type', label: 'Type', facets: 'one', values: types.map(t => [t.toLowerCase(), t]), test: (s, v) => v.includes(s.type.toLowerCase()) },
     { id: 'f-status', label: 'Status', facets: 'one', values: statuses.map(s => [s, statusNames[s]]), test: (s, v) => v.includes(s.status) },
     { id: 'f-creator', label: 'Creator', facets: 'one', rare: true, field: 'Find an author or artist', test: (s, v) => v.includes(s.author) || v.includes(s.artist) },
@@ -284,7 +286,7 @@ ${list}
     const facetMenus = o.filters === 'facets' ? facetFilters.map(f => `
 <hk-menu id="${f.id}" label="${f.label}" facets="${f.facets}" style="--hk-count-digits: 2">${f.field
         ? `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${f.field}" aria-label="${f.field}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label><div class="hk-menu-list"></div>`
-        : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets === 'several' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets === 'several' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
+        : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets !== 'one' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets !== 'one' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
     return `${appBar}${topOf(o, kind)}\n${placed}${bar}${barAsks}${menu}${statusMenu}${pickMenu}${morePanel}${facetMenus}`;
@@ -310,13 +312,16 @@ function setup(root, o, { demo, said }) {
         rating: (a, b) => (ratingOf(b) ?? 0) - (ratingOf(a) ?? 0) || a.title.localeCompare(b.title) };
     const words = () => (search()?.value ?? '').trim().toLowerCase();
     /** Whether a series passes the facets picked, one filter's taken as `instead` where it is `skip`: what picking there would leave. */
-    const facetsPass = (s, skip, instead) => facetMenus.every(f => { const v = f === skip ? instead : f.menu.values; return !v.length || f.test(s, v); })
-        && !(freshOnly?.value?.length && !s.fresh);
-    /** A facet's count, the series picking it would leave; 0, it is greyed, saying why. */
-    const countOf = (f, v, matching) => series.filter(s => matching.has(s.id) && facetsPass(s, f, f.facets === 'several' ? [...new Set([...f.menu.values, v])] : [v])).length;
+    // Three states: a facet's own counted as ticked, the others left out as they are.
+    const facetsPass = (s, skip, instead) => facetMenus.every(f => {
+        const v = f === skip ? instead : f.menu.values, out = f.facets === 'three' ? f.menu.out.filter(x => !(f === skip && instead.includes(x))) : [];
+        return (!v.length && !out.length) || f.test(s, v, out);
+    }) && !(freshOnly?.value?.length && !s.fresh);
+    /** A facet's count, the series ticking it would leave, a facet left out keeping its own; 0, it is greyed, saying why. */
+    const countOf = (f, v, matching) => series.filter(s => matching.has(s.id) && facetsPass(s, f, f.facets !== 'one' ? [...new Set([...f.menu.values, v])] : [v])).length;
     function countFacets(f, matching) {
         for (const b of f.menu.querySelectorAll('button[data-value]')) {
-            const n = countOf(f, b.dataset.value, matching), picked = f.menu.values.includes(b.dataset.value);
+            const n = countOf(f, b.dataset.value, matching), picked = f.menu.values.includes(b.dataset.value) || (f.facets === 'three' && f.menu.out.includes(b.dataset.value));
             b.querySelector('.hk-count').textContent = n;
             if (n || picked) { b.removeAttribute('aria-disabled'); delete b.dataset.tip; }
             else { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = 'Picked, it would leave no series'; }

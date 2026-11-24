@@ -26,18 +26,14 @@ after that carry; Manhwara's request, the reader's loading state, with D10; Sono
 dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
 `reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
 narrower, its confirm where Delete stood, H3's Rate field dropped; D6's third look (ab26183):
-no borders, *Selected* muted. D4 out of H6. **Step 4, D3 half-done, uncommitted** (11-24, handed
-over at 196k): `layers.js` (`facets="three"`, `out`, `change` { in, out }, the strike a
-`::highlight(hk-left-out)`: a strike on the facet reached its count, measured), `kit.css`,
-`options.js`, `elements.d.ts`, the list recipe's Genres three, `INTERFACE.md`'s two rules, 12 new
-checks in `layers.test.mjs` (the suite passes) and 12 faults: 12 ran, 11 caught, 0 missed, 1
-did not run (331 s): *three keeps its xs* threw, its plant drawing no ×. Since: the checks say a
-missing ×; it is *three draws no xs*, its check the left-out one, and *several keeps three's xs*
-added: 2 ran, 2 caught, 0 missed (78 s). List, list-options, configurator, catalogue pass
-(`hk-facet-out` named internal). **The exact next step:** the owner's word on the gate (44
-faults, about 45 min, 1 at once; put to them 11-24); the gate, commit D3; then D5, D6. A gate or whole run not while Round 19
-times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
-the gate's log, a watch on a gate already stopped.
+no borders, *Selected* muted. D4 out of H6. **Step 4, D3 committed** (11-24, the owner's *sure*
+to the gate): `facets="three"`, `out`, `change` { in, out }, the strike a
+`::highlight(hk-left-out)`; the gate 44 ran, 44 caught, 0 missed (989 s), after a first gate's 1
+did not run (*one keeps a tick room* planted a loop: LESSONS *Open* 11-24). Handed over at 100k.
+**The exact next step:** D5 (*now, with a close*), read from the end of
+`reviews/h6-2026-11-24/concept.md`, built as D3 was; then D6. A gate or whole run not while
+Round 19 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a
+watcher left on the gate's log, a watch on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

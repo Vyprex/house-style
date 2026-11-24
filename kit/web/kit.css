@@ -836,7 +836,18 @@ hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0
    its bottom: 18 where rows are (the panel's 6, a row's own 12 to the words), a grey line padded to
    stand as a row does, a field at the head 12 round. Under the pointer a facet is shaded at the
    hairline's strength, rounded, 6 in; a picked one at the hover's, so its accent words keep their
-   floor (theme.js measures them on that shade, not the stronger). */
+   floor (theme.js measures them on that shade, not the stronger).
+   Three states (H6): left out, a × in the ✓'s place and the words struck through, 1 px, both in the
+   muted grey (red is kept for what destroys); the count unstruck, so the strike is a highlight over
+   the words alone (layers.js, strike); under the pointer the hover's shade, as a picked one. Its
+   ", left out" read, not seen. */
+.hk-facet-tick > .hk-icon + .hk-icon { display: none; }
+.hk-facet[aria-checked="mixed"] { background: transparent; color: var(--text-muted); }
+::highlight(hk-left-out) { text-decoration: line-through; text-decoration-thickness: 1px; }
+.hk-facet[aria-checked="mixed"]:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hover); }
+.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon:first-child { display: none; }
+.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon + .hk-icon { display: block; visibility: visible; }
+.hk-facet-out { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hk-facet { gap: 8px; padding: 0 6px; }
 .hk-facet-tick { display: inline-flex; flex: none; width: 16px; }
 .hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }

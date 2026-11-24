@@ -495,7 +495,8 @@ the first built so (H5); a part built before follows when it is next changed.
   label line's end, the control 8 under them at the whole width; H4). The label and value are 13
   px; the control keeps its own type, the body's (pills, chips, a slider, the place picker).
 - **Text cut short** shows whole in a tooltip.
-- **A menu item:** with a detail or a count at its end. **A dialog:** a title with × at its end,
+- **A menu item:** with a detail or a count at its end. **A filter's facets:** one picked, several
+  ticked, or three states, ticked or left out (H6). **A dialog:** a title with × at its end,
   a hint under it in the faint grey; the × closes it as Cancel does and is never where focus
   starts, as Enter there would close what was just opened; 560 wide for what is wide, as a table
   of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4);
@@ -555,7 +556,15 @@ the first built so (H5); a part built before follows when it is next changed.
   cut short whole in its tooltip); a facet with a count at its end (a count of 0 greyed, saying
   why), several ticked in columns under a grey line, each with a ✓ in a room of its own and,
   ticked, the ✓ and its words in the accent (Manhwara's, on the owner's word, 2026-11-08, over
-  tick boxes), or one picked, in the accent with no tick room, and the menu closed; the menu's
+  tick boxes), or one picked, in the accent with no tick room, and the menu closed; **three
+  states** (H6, chikari's D3; the owner's word, 2026-11-24), several where a thing can be left out
+  (genres): a press goes off → ticked → left out → off, the menu open, and Space and Enter the
+  same; left out, a × in the ✓'s room and the words struck through, both in the muted grey, the
+  count unstruck, and its name read with *left out* (ARIA's *mixed* alone reads as *partly*);
+  the chip counts both, its tooltip naming the left out after the ticked; the grey line says
+  the rule and the second press (*A series has every genre ticked and none crossed out · press
+  again to leave one out*). Reason: red is kept for what destroys, and leaving a genre out
+  destroys nothing; a second press no one is told of is never found. The menu's
   content 12 from its sides, measured to what is seen (the words, the ✓'s room, the count), and
   as far from its top as from its bottom, 18 where rows are (the panel's 6 round them; a field at
   the head 12, as from the sides); a facet under the pointer shaded as in a menu, rounded and 6 in
