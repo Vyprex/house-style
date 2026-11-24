@@ -26,20 +26,24 @@ drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading,
 page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
-the tag), code, tests, the owner's look on `kit.html`, the gate. **Item A committed** (c89cf68,
-`kit/web/marker.js`; seen by the owner, 11-24; gate 40 ran, 40 caught, 0 missed). **Item B
-committed** (cf5d0e1, INTERFACE.md *What appears fades*; seen, *"works"*, 11-24; gate 34 ran,
-33 caught, 1 missed, the missed one a fault written wrong, then alone 1 ran, 1 caught, 0 missed).
-**Item C built, uncommitted** (`git diff`: sub-rows and `hk-more` unfold on a mark set at the
-press; the tags have no *Show N more*; list-options' covers tick-box check fixed, broken since B).
-Suites clean: controls 244, list-options 185, configurator 227 alone, pick-menu 38, reorder 63,
-list 192. **Its gate started** (32 faults, about 32 minutes; log `gate-h7c.log` in
-`%TEMP%\claude\7dd17ef56055dd87\3860efd7-ac29-4901-b30a-a1ee062e512c\scratchpad\`).
+the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B committed**
+(c89cf68, cf5d0e1; both seen; gates 40 ran, 40 caught, 0 missed; 34 ran, 33 caught, 1 missed,
+a fault written wrong, then 1 ran, 1 caught, 0 missed). **Item C built as the fade, uncommitted**
+(`git diff`: sub-rows and `hk-more` fade in on a mark set at the press; the tags have no *Show N
+more*; list-options' covers tick-box check fixed, broken since B); suites were clean.
 **The owner, on seeing it:** a true unfold instead, if it holds rule 2 (`concept.md` picks, 5).
-**The exact next step:** measure: the sub-rows unfolding (height in 240, `interpolate-size`) on a
-list of about 500 rows, CPU slowed 4×, the longest frame. Under 34 ms well: both unfold, closing
-too; else the long text alone. Rewrite C's rule, CSS, checks and faults to that (the running
-gate, of the fade, is moot); the owner's look; the gate; commit C, push. Then D, the kinds; tag H7.
+**Measured** (`kit/measure/unfold.mjs`, uncommitted; 500 rows, 5240 with their sub-rows, CPU 4×,
+11-24): it does not. Every press, with no motion at all, draws one frame of 1–2 s: `columns.js`'s
+ResizeObserver refits the columns on any change of the list's size, its height too, each fit
+reading styles over every row. A true unfold changes the height each frame, so each of its frames
+is that refit (1.3–1.8 s). Tried, then taken out: refitting only when the width changed brings a
+press's frame to about 140, and the true unfold still 130–200 a frame. **So, by the owner's
+rule: the sub-rows keep the fade (as built), the long text alone unfolds**, its "…" going at the
+press. **Put to the owner at C's look:** the width guard in `columns.js` as its own fix (a press
+on a long list breaks rules 1 and 2 now, motion or not).
+**The exact next step:** the long text's true unfold (height from 3 lines to whole in 240, folding
+back on Less, the cut kept until it has folded), its rule, CSS, checks, faults; the owner's look,
+with the guard put to them; the gate; commit C, push. Then D, the kinds; tag H7.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -66,11 +70,7 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes
 1 at once by itself (item 8a); there, run controls alone first (its stepper timing failed a clean
-pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b). **H3, H4:** tagged (021c31a); Manhwara's word on them, § Next. **Batch H5**
-(`reviews/h5-2026-11-18/concept.md`), item by item, each item's INTERFACE.md rule in its commit:
-items 1–8 and 10 committed (10: 15be85b, gate 48 ran, 48 caught, 0 missed), 1–3 seen, 9 declined;
-chikari's D1–D12 into items 2, 3, 19, D3–D6 and D10's motion the next batch (§ Next). **Item
-11 seen** (8ea626d). **Item 12 committed.**
+pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
