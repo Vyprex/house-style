@@ -96,3 +96,21 @@ All four groups taken, A to D, as recommended; the central options as four kit k
 *Animations* (slides, fades, unfolds, loading), an app adding its own beside them. Next: the
 looks that are a matter of taste drawn as variants in `taste.html` — C's fade or true unfold, D's
 still, pulse or shimmer, and the reader's page waiting.
+
+## The owner's picks on `taste.html` (11-24)
+
+1. **The marker's time: 240** (`--motion`). The owner: *"Isn't that just the speed that is
+   adjustable?"* — it is: *Animations* scales it, so this sets Normal alone; 120 turned down.
+   And: *"something … feels unclean … when you switch away from a tab that had an icon … the icon
+   flickers more than just the accent to white"*. Found: the icon had no transition of its own,
+   so it snapped from the accent to the tab's colour, still full ink while that faded, then went
+   grey. Fixed on the page (the icon's colour and the word's thickening on the marker's time),
+   read by `reviews/h7-2026-11-24/tools/icon-fade.mjs`: before, the left icon at 0 ms rgb(242, 242, 242); after, it
+   goes from the accent straight to grey. **The kit must do the same**: the icon's colour, the
+   word's colour and its thickening all on the marker's time, in pills, tabs and the rail.
+2. **What opens: fade and drop** (*"fade and drop"*); the true unfold turned down, the long text
+   included.
+3. **The placeholder: a shimmer** (*"go with a shimmer"*), not the recommended pulse; still
+   turned down. After 300 ms, only while loading.
+4. **The reader's page waiting: with the chapter's title** and *Loading…* (*"go with 'With the
+   chapter's title'"*); the bare page turned down.

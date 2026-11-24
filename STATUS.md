@@ -7,35 +7,37 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**H5 tagged** (0f8ca1a, 11-24; its whole run: 1156 ran, 1155 caught, 0 missed, 1 did not run,
-its check renamed, 2ab5e3e). **The carry** (the owner's word, 11-24, *"sure"*): not
-now. Manhwara is at H0, H3–H5 together are no mechanical adaptation and its Round 19 is under
-way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), what it lacks
-listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
-changes now (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface
-Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists (§ Next).
-**Batch H6, chikari's D3–D6 alone** (the owner's *go*, 11-24, on the plan put to them: built
-while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10's motion pass
-after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
-dialog, with the Android form). **The owner's answers** (11-24) end
-`reviews/h6-2026-11-24/concept.md`; D4 out of H6. **D3 committed** (3a04bc1; the gate 44 ran,
-44 caught, 0 missed). **D5 committed** (3cd5905; the gate 6 ran, 6 caught, 0 missed). **Reduced
-motion** (the owner, 11-24): nothing in the kit reads `prefers-reduced-motion` yet; the system's
-setting starts the kit's *Animations* at Off, kit-wide, and the person can still turn it back on
-(not forced). Built with D10's *Animations* setting.
-**D6 committed** (e5834a9; its 31 new or moved faults 31 ran, 31 caught, 0 missed, 843 s; the
-gate 64 ran, 64 caught, 0 missed, 1775 s; both 1 at once, started outside Claude Code and
-watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-number
-icon="score"` in the bar, the confirm where Delete stood. The owner's look: *"looks good"*.
-**H6 tagged** (f7910e8, 11-24) on its gates, **no whole run**, the owner's word: *"we ain't
-running a full run again … we literally just did that"* (H5's, the night before; the one
-started was stopped at 33 ran, 33 caught, 0 missed). **Batch H7, D10's motion pass**
-(the owner's *sure*, 11-24, before Manhwara's carry, so it takes H3–H7 in one): the survey is
-`reviews/h7-2026-11-24/concept.md`, bounded by Manhwara's agreed movement rules 1, 2, 4 and 8.
-All four groups taken and the four kit kinds (the owner, 11-24). **The exact next step:** the owner's picks on `reviews/h7-2026-11-24/taste.html` (A 240 or 120, C fade or unfold, D still / pulse / shimmer, the reader's page with words or bare); then H7 built. Manhwara's § Next still says *up to H5*; at its carry it takes H3–H7 (a line there, in
-its repository, when the owner says). LESSONS *Open* 11-24: a whole run started unasked; a covers drag failed once beside a plant it could not reach (watch for a
-second). LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch on a gate
-already stopped.
+**H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run). **The
+carry** waits: Manhwara is at H0 in its Round 19, its § Next holds *Bring the interface up to H5*
+(d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
+`AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
+**H6 tagged** (f7910e8, 11-24): chikari's D3, D5, D6 (D4 out, waiting for a screen it serves),
+each on its gate (D3 44 ran, 44 caught, 0 missed; D5 6 ran, 6 caught, 0 missed; D6 64 ran, 64
+caught, 0 missed, and its 31 new or moved faults 31 ran, 31 caught, 0 missed); **no whole run**,
+the owner's word (*"we literally just did that"*, H5's the night before).
+**Batch H7, D10's motion pass, being built before Manhwara's carry** (the owner's *sure*, 11-24:
+*"can't we just include that motion pass and everything else we are doing until Manhwara is
+ready"*; so its Round 2 takes H3–H7 in one). Its survey, answers and picks:
+`reviews/h7-2026-11-24/concept.md` (read it whole first), its looks `taste.html` beside it.
+Bounded by Manhwara's agreed movement rules 1, 2, 4, 8 (its `PROJECT_MANIFEST.md`, *Movement*).
+Taken, all four groups: **A** a marker that slides (pills, upright tabs, the rail) at 240, the
+icon's and word's colour and thickening on the marker's time (the owner saw the icon flicker;
+`reviews/h7-2026-11-24/tools/icon-fade.mjs` reads it); **B** fades for a dialog closing (90), the tick, the reset arrow,
+a field's error, the notice bar, the cycle button (120); **C** sub-rows, a folded long text and
+*Show N more* open in a fade and a drop of 4 (240), no true unfold; **D** the placeholder a
+**shimmer** (the owner's pick over the pulse), shown after 300 ms and only while loading, and
+Manhwara's reader page waiting with the chapter's title and *Loading…*. The central options:
+four kit kinds under *Animations* (slides, fades, unfolds, loading), an app adding its own.
+**Reduced motion** (the owner, 11-24): the system's setting starts *Animations* at Off, the
+person can turn it back on. Declined: motion between screens, rows animating in and out with a
+search or filter, pictures fading in (Round 19's picture part, Manhwara's).
+**The exact next step:** build H7 as H6 was, one item a commit (A, B, C, D, then the kinds with
+reduced motion), each with its `INTERFACE.md` rule (*Changes* H7), the kit's code in
+`kit/web/`, its tests, shown on `kit.html` for the owner's look, and the gate (`faults.mjs
+--changed`, a fault run told by its numbers). Then tag H7. Manhwara's § Next still says *up to
+H5*; at its carry it takes H3–H7 (a line there, in its repository, when the owner says).
+LESSONS *Open*: 11-24 a whole run started unasked, a covers drag failed once (watch for a
+second); 11-23 two hooks, a watcher left on the gate's log, a watch on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

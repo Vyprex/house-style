@@ -36,12 +36,16 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 .slides > .marker { position: absolute; z-index: -1; left: 0; top: 0; border-radius: 9px; background: var(--surface-variant); pointer-events: none;
     transition: translate var(--slide-time) var(--ease), width var(--slide-time) var(--ease), height var(--slide-time) var(--ease); }
 .slides > button[aria-checked="true"], .slides > .hk-tab[aria-current="page"], .slides > .hk-place[aria-current="page"] { background: transparent; }
-.hk-segmented > button { transition: color var(--motion) var(--ease); }
+.slides.hk-segmented > button { transition: color var(--slide-time) var(--ease), text-shadow var(--slide-time) var(--ease); }
 .now .hk-segmented > button { transition: background var(--motion) var(--ease), color var(--motion) var(--ease); }
 .tabs-marker { background: var(--surface-high); border-radius: var(--radius-small); }
 .rail-marker { background: var(--surface-high); border-radius: var(--radius); }
-.hk-tab, .hk-place { cursor: pointer; transition: color var(--motion) var(--ease); }
-.now :is(.hk-tab, .hk-place) { transition: none; }
+/* The word, its thickening and the icon's accent change together on the marker's time: an icon
+   without its own transition snapped from the accent to the tab's colour, still the full ink while
+   that faded, and only then went grey (the owner saw it flicker, 11-24). */
+.hk-tab, .hk-place { cursor: pointer; transition: color var(--slide-time) var(--ease), text-shadow var(--slide-time) var(--ease); }
+:is(.hk-tab, .hk-place) .hk-icon { transition: color var(--slide-time) var(--ease); }
+.now :is(.hk-tab, .hk-place), .now :is(.hk-tab, .hk-place) .hk-icon { transition: none; }
 .columns { display: flex; gap: 24px; align-items: flex-start; }
 .mini-rail { display: flex; flex-direction: column; gap: var(--space-1); padding: 8px; border-right: 1px solid var(--hairline); }
 .hk-tabs.hk-upright { width: 200px; }
