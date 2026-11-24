@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H6 Matters of Taste</title>
+<!-- A review page for batch H6, step 3 (concept.md, The proposal): open it from the disk. The kit's
+     own tokens, facets, buttons, tick boxes and fields (kit/web/kit.css, Midnight Blue, its
+     default); what the kit does not have yet (the third state, the change list, the unfolding menu,
+     the bordered bar) drawn for this page only with the concept's figures, nothing of it in the
+     kit yet. Every pane can be pressed: that is half of what is picked. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 80ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 40px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 84ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1100px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+.screen { position: relative; border-radius: 8px; background: var(--bg); padding: 16px; min-height: 120px; }
+.hk-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); } .c4 { background: linear-gradient(160deg, #8a6a3a, #2e2414); }
+.said { min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+
+/* A menu drawn open in place (the kit's .hk-menu figures: padding 6, the strong hairline, 12 corners). */
+.panel { display: inline-flex; flex-direction: column; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+    background: var(--surface-high); box-shadow: var(--shadow); }
+.panel .hk-menu-head { padding: 7px 6px 8px; max-width: 330px; white-space: normal; }
+.panel .hk-menu-columns { --hk-menu-columns: 2; }
+.hk-facet .x { display: none; }
+/* D3: the third state, left out (aria-checked="mixed"). */
+.hk-facet[aria-checked="mixed"] { background: transparent; }
+.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon.tick { display: none; }
+.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon.x { display: inline; visibility: visible; }
+.hk-facet[aria-checked="mixed"] .name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.grey .hk-facet[aria-checked="mixed"] { color: var(--text-muted); }
+.red .hk-facet[aria-checked="mixed"] { color: var(--danger); }
+.red .hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon.x { color: var(--danger); }
+.hk-facet[aria-checked="mixed"] .hk-count { text-decoration: none; }
+.chipline { display: flex; gap: 8px; margin-bottom: 10px; }
+.chipline .hk-chip { max-width: 240px; }
+.chipline s { text-decoration-thickness: 1px; }
+.grey .chipline s { color: var(--text-muted); } .red .chipline s { color: var(--danger); }
+
+/* D5: a button opening a menu under it, each pane its own motion. */
+.opener { position: relative; display: inline-block; }
+.opener .panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; min-width: 200px; }
+.opener .panel[hidden] { display: none !important; }
+.slow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--text-muted); font-size: 13px; cursor: pointer; }
+.d5 .screen { min-height: 290px; }
+
+/* D6: the bar as it stands at a list's foot (the kit's: 50 high, padding 8 8 8 16, 18 corners). */
+.bar { display: flex; align-items: center; gap: 4px; width: max-content; max-width: 100%; margin: 14px auto 0; padding: 8px 8px 8px 16px;
+    border: 1px solid var(--hairline-strong); border-radius: var(--radius-large); background: var(--surface-high); box-shadow: var(--shadow); flex-wrap: wrap; }
+.bar .count { margin-right: 8px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .count .of { font-weight: var(--weight-regular); color: var(--text-muted); }
+.bar .gap { width: 12px; }
+.bar.new .count { margin-right: 4px; }
+.bar.new .hk-button.inline { margin-right: 12px; font-size: 14px; }
+.bar.new .hk-button.small.flat { border: 1px solid var(--hairline-strong); }
+.bar.new .hk-button.small.flat.danger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.bar.new .hk-button.small.flat.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.rate { position: relative; display: inline-flex; }
+.rate .hk-icon { position: absolute; left: 9px; top: 9px; width: 14px; height: 14px; color: var(--text-faint); pointer-events: none; }
+.rate input { width: 76px; height: 32px; padding: 0 8px 0 28px; border-radius: var(--radius-small); font-size: 13px; font-variant-numeric: tabular-nums; }
+.rate input:not(:placeholder-shown) + .hk-icon, .rate:has(input:not(:placeholder-shown)) .hk-icon { color: var(--score); fill: var(--score); }
+.rows { display: flex; flex-direction: column; gap: 2px; }
+.row { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border-radius: 8px; }
+.row:has([aria-checked="true"]) { background: var(--hairline); }
+.row .pic { width: 24px; height: 32px; border-radius: 4px; flex: none; }
+.row .t { flex: 1; min-width: 0; }
+.row .m { color: var(--text-faint); font-size: 13px; }
+
+/* D4: the change list. */
+.changes { display: flex; flex-direction: column; gap: 2px; }
+.sum { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
+.thing { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding: 10px; border-radius: 12px; }
+.thing .pic { grid-row: span 3; width: 32px; height: 44px; border-radius: 6px; }
+.thing .t { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.ch { display: flex; align-items: center; gap: 8px; font-size: 13px; min-height: 24px; }
+.ch .what { color: var(--text-faint); min-width: 58px; }
+.ch .old { color: var(--text-muted); }
+.ch .arrow { color: var(--text-faint); }
+.ch .new { color: var(--text); font-weight: 600; }
+.ch .hk-check { flex: none; }
+.ch:has(.hk-check[aria-checked="false"]) :is(.old, .new) { color: var(--text-faint); font-weight: var(--weight-regular); }
+.ch .why { color: var(--text-faint); }
+.badge { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+.fold { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--text-muted); font-size: 13px; cursor: pointer; }
+.fold:hover { background: var(--hover); color: var(--text); }
+.fold .hk-icon { width: 14px; height: 14px; transition: rotate var(--motion-quick); }
+.fold[aria-expanded="true"] .hk-icon { rotate: 90deg; }
+.foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+</style>
+
+<div class="wrap">
+<h1>H6, the matters of taste</h1>
+<p class="lede">Batch H6 (<code>concept.md</code>), chikari's D3–D6. Each section draws the <b>recommended</b> look beside the other, in the kit's
+own tokens and parts; press them. Nothing here is in the kit yet: your word on <code>concept.md</code> and on each pick here comes first.</p>
+
+<section>
+<h2>D3 · Leave a genre out: the third state's look</h2>
+<p class="how">A press ticks a genre, the next leaves it out, the next clears it. Ticked stays as the kit has it (✓ and words in the accent).
+Left out: <b>a grey × and the name struck through</b> (red is kept for what destroys), or chikari's red. The chip above says what is set; the menu's grey line tells of the second press.</p>
+<div class="panes">
+  <div class="pane grey" data-facets><h3>The muted grey <span class="rec">recommended</span></h3>
+    <p class="figs">× in the ✓'s room, 14; the name struck through, 1 px; both --text-muted; the count unstruck.</p>
+    <div class="screen"></div></div>
+  <div class="pane red" data-facets><h3>chikari's red</h3>
+    <p class="figs">× and the struck-through name in --danger, the kit's colour for what destroys.</p>
+    <div class="screen"></div></div>
+</div>
+</section>
+
+<section>
+<h2>D4 · The change list: one pattern, two forms</h2>
+<p class="how">Before a merge, every change as <b>old → new</b>, those left as they are folded with why, the button counting what it does.
+Decided by the owner on 11-19: <b>confirmed whole</b>, or <b>each change decided</b>, the app's pick per place. Drawn here as Manhwara would merge with AniList after a long gap.</p>
+<div class="panes">
+  <div class="pane" data-changes="whole"><h3>Confirmed whole</h3>
+    <p class="figs">No ticks; one press. The fold's reasons on their grey line.</p><div class="screen"></div></div>
+  <div class="pane" data-changes="each"><h3>Each change decided</h3>
+    <p class="figs">A tick box before every change, ticked where the rule would take it; the fold's unticked and takeable; the button recounts, greyed at 0.</p><div class="screen"></div></div>
+</div>
+</section>
+
+<section class="d5">
+<h2>D5 · Menus that unfold</h2>
+<p class="how">Open each menu (a click; Esc or a click outside closes it). <b>Pick by eye</b> among the kit now, the kit with a 90 ms close
+(recommended whichever opening you pick), and chikari's unfolding: a clip from the trigger's side, the rows rising one after another. If unfold is taken it is a project's pick, never forced.</p>
+<label class="slow"><input type="checkbox" class="hk-check-native" id="slow"> Four times slower, to see each</label>
+<div class="panes" style="--n: 3">
+  <div class="pane" data-motion-kind="now"><h3>The kit now</h3>
+    <p class="figs">Fades in and rises 4 px, 120 ms, --ease; gone at once on closing.</p><div class="screen"></div></div>
+  <div class="pane" data-motion-kind="close"><h3>Now, with a close</h3>
+    <p class="figs">As now; on closing fades out in 90 ms.</p><div class="screen"></div></div>
+  <div class="pane" data-motion-kind="unfold"><h3>Unfold</h3>
+    <p class="figs">A clip from the top, 160 ms, cubic-bezier(0.22, 1, 0.36, 1); each row rises 4 px and fades, 140 ms, 12 ms apart, at most 60; folds back in 90 ms.</p><div class="screen"></div></div>
+</div>
+</section>
+
+<section>
+<h2>D6 · The selection bar's look</h2>
+<p class="how"><b>chikari's look, each action applying by itself</b> (11-19): the count of all, <b>Clear</b> beside it in place of the ×, the buttons bordered,
+the rating a field with its star (type a number, Enter). <i>Delete</i> still asks inside the bar in both; press it to see.</p>
+<div class="panes" style="--n: 1">
+  <div class="pane" data-bar="now"><h3>The kit now (H3)</h3>
+    <p class="figs">3 picked; small flat buttons; Rate gives way to a field; × last.</p><div class="screen"></div></div>
+  <div class="pane" data-bar="new"><h3>chikari's look <span class="rec">agreed 11-19, drawn</span></h3>
+    <p class="figs">Selected 3 / 54 · Clear; 1 px --hairline-strong borders, Delete's --danger at 45 %; the field 76 × 32, its star faint, gold once typed.</p><div class="screen"></div></div>
+</div>
+</section>
+</div>
+
+<script>
+const paths = {
+    tick: '<path d="M20 6 9 17l-5-5"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', down: '<path d="m6 9 6 6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+    star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>', del: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+    done: '<path d="M20 6 9 17l-5-5"/>', dl: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'
+};
+const icon = (n, cls = '') => `<svg class="hk-icon ${cls}" viewBox="0 0 24 24" width="16" height="16">${paths[n]}</svg>`;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+/* D3 */
+const genres = [['Action', 142], ['Adventure', 98], ['Comedy', 61], ['Drama', 77], ['Fantasy', 155], ['Isekai', 40], ['Martial arts', 52], ['Romance', 66], ['Slice of life', 18], ['Tragedy', 0]];
+for (const pane of document.querySelectorAll('[data-facets]')) {
+    const state = { Action: 'true', Romance: 'mixed' };
+    const screen = pane.querySelector('.screen');
+    const draw = () => {
+        const inc = genres.filter(([g]) => state[g] === 'true').map(([g]) => esc(g));
+        const out = genres.filter(([g]) => state[g] === 'mixed').map(([g]) => `<s>${esc(g)}</s>`);
+        const value = [...inc, ...out].join(', ');
+        screen.innerHTML = `<div class="chipline"><button class="hk-chip${value ? ' hk-chosen' : ''}" data-menu title="${esc(value.replace(/<[^>]+>/g, ''))}">
+            <span class="hk-chip-text">${value || 'Genres'}</span>${icon('down')}</button></div>
+            <div class="panel" role="menu" aria-label="Genres"><p class="hk-menu-head">A series has every genre ticked and none crossed out · press again to leave one out</p>
+            <div class="hk-menu-columns">${genres.map(([g, n]) => {
+                const s = state[g] ?? 'false';
+                return `<button class="hk-menu-item hk-facet" role="menuitemcheckbox" aria-checked="${s}" ${n ? '' : 'aria-disabled="true"'} data-g="${esc(g)}"
+                    aria-label="${esc(g)}${s === 'mixed' ? ', left out' : ''}"><span class="hk-facet-tick">${icon('tick', 'tick')}${icon('x', 'x')}</span>
+                    <span class="name">${esc(g)}</span><span class="hk-count">${n}</span></button>`;
+            }).join('')}</div></div>`;
+    };
+    screen.addEventListener('click', e => {
+        const f = e.target.closest('.hk-facet');
+        if (!f || f.getAttribute('aria-disabled') === 'true') return;
+        const g = f.dataset.g, s = state[g] ?? 'false';
+        state[g] = s === 'false' ? 'true' : s === 'true' ? 'mixed' : 'false';
+        draw();
+        screen.querySelector(`[data-g="${CSS.escape(g)}"]`).focus();
+    });
+    draw();
+}
+
+/* D4 */
+const things = [
+    { t: 'Solo Leveling', c: 'c1', changes: [['Chapter', '200', '201', true]] },
+    { t: 'Omniscient Reader', c: 'c2', changes: [['Status', 'Reading', 'Completed', true], ['Rating', '8', '9', true]] },
+    { t: 'Lord of Mysteries', c: 'c3', isNew: true, changes: [['Status', null, 'Plan to read', true]] },
+];
+const kept = [
+    { t: 'The Infinite Mage', c: 'c4', changes: [['Rating', '9', '8', false, 'AniList has 8, you have 9: yours was changed later']] },
+    { t: 'Nano Machine', c: 'c5', changes: [['Status', 'Reading', 'On hold', false, 'Changed here since the last push']] },
+];
+for (const pane of document.querySelectorAll('[data-changes]')) {
+    const each = pane.dataset.changes === 'each';
+    const screen = pane.querySelector('.screen');
+    let open = false;
+    const all = [...things, ...kept].flatMap(t => t.changes);
+    const ch = (c) => `<div class="ch">${each ? `<button class="hk-check" role="checkbox" aria-checked="${c[3]}" aria-label="Take ${esc(c[0])}"><svg class="hk-icon hk-tick" viewBox="0 0 24 24">${paths.tick}</svg></button>` : ''}
+        <span class="what">${c[0]}</span>${c[1] ? `<span class="old">${esc(c[1])}</span><span class="arrow">→</span>` : ''}<span class="new">${esc(c[2])}</span>
+        ${c[4] ? `<span class="why">· ${esc(c[4])}</span>` : ''}</div>`;
+    const thing = t => `<div class="thing"><span class="pic ${t.c}"></span><span class="t">${esc(t.t)}${t.isNew ? '<span class="badge">New</span>' : ''}</span>${t.changes.map(ch).join('')}</div>`;
+    const draw = () => {
+        const n = each ? all.filter(c => c[3]).length : things.flatMap(t => t.changes).length;
+        const word = each ? (n === 1 ? 'change' : 'changes') : 'series';
+        const count = each ? n : things.length;
+        screen.innerHTML = `<p class="sum">${things.length} series to change · ${kept.length} left as they are · 48 match already</p>
+            <div class="changes">${things.map(thing).join('')}</div>
+            <button class="fold" aria-expanded="${open}">${icon('right')}${kept.length} left as they are</button>
+            ${open ? `<div class="changes">${kept.map(thing).join('')}</div>` : ''}
+            <div class="foot"><button class="hk-button quiet">Cancel</button><button class="hk-button primary" ${n ? '' : 'aria-disabled="true" data-tip="Nothing is ticked"'}>Push ${count} ${each ? word : count === 1 ? 'series' : 'series'}</button></div>`;
+    };
+    screen.addEventListener('click', e => {
+        if (e.target.closest('.fold')) { open = !open; draw(); return; }
+        const b = e.target.closest('.hk-check');
+        if (!b) return;
+        const i = [...screen.querySelectorAll('.hk-check')].indexOf(b);
+        const visible = open ? all : things.flatMap(t => t.changes);
+        visible[i][3] = !visible[i][3];
+        draw();
+    });
+    draw();
+}
+
+/* D5 */
+const slow = () => document.getElementById('slow').checked ? 4 : 1;
+const items = ['Updated', 'Last read', 'Title', 'Rating', 'Chapters left', 'Added'];
+let shown = null;
+const closeShown = () => { if (shown) { const s = shown; shown = null; s.close(); } };
+for (const pane of document.querySelectorAll('[data-motion-kind]')) {
+    const kind = pane.dataset.motionKind;
+    const screen = pane.querySelector('.screen');
+    screen.innerHTML = `<span class="opener"><button class="hk-button small" aria-haspopup="menu" aria-expanded="false">Updated${icon('down')}</button>
+        <div class="panel" role="menu" hidden>${items.map((t, i) => `<button class="hk-menu-item" role="menuitemradio" aria-checked="${i === 0}">${t}</button>`).join('')}</div></span>`;
+    const btn = screen.querySelector('button'), menu = screen.querySelector('.panel');
+    const rows = [...menu.children];
+    let anims = [];
+    const stop = () => { anims.forEach(a => a.cancel()); anims = []; };
+    const ctl = {
+        open() {
+            stop(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
+            const k = slow();
+            if (kind === 'unfold') {
+                anims.push(menu.animate([{ clipPath: 'inset(0 0 100% 0 round 12px)' }, { clipPath: 'inset(-24px -24px -24px -24px)' }],
+                    { duration: 160 * k, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }));
+                rows.forEach((r, i) => anims.push(r.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 140 * k, delay: Math.min(i * 12, 60) * k, easing: 'ease-out', fill: 'backwards' })));
+            } else {
+                anims.push(menu.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 120 * k, easing: 'cubic-bezier(0.2, 0, 0, 1)' }));
+            }
+            rows[0].focus();
+        },
+        close() {
+            stop(); btn.setAttribute('aria-expanded', 'false');
+            const k = slow();
+            if (kind === 'now') { menu.hidden = true; return; }
+            const a = kind === 'unfold'
+                ? menu.animate([{ clipPath: 'inset(-24px -24px -24px -24px)' }, { clipPath: 'inset(0 0 100% 0 round 12px)' }], { duration: 90 * k, easing: 'ease-in', fill: 'forwards' })
+                : menu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90 * k, easing: 'ease-in', fill: 'forwards' });
+            anims.push(a);
+            a.onfinish = () => { menu.hidden = true; a.cancel(); };
+        }
+    };
+    btn.addEventListener('click', e => { e.stopPropagation(); const was = shown === ctl; closeShown(); if (!was) { shown = ctl; ctl.open(); } });
+    menu.addEventListener('click', e => {
+        const r = e.target.closest('.hk-menu-item'); if (!r) return;
+        rows.forEach(x => x.setAttribute('aria-checked', String(x === r)));
+        btn.firstChild.textContent = r.textContent; closeShown(); btn.focus();
+    });
+    menu.addEventListener('keydown', e => {
+        const i = rows.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { rows[(i + 1) % rows.length].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowUp') { rows[(i - 1 + rows.length) % rows.length].focus(); e.preventDefault(); }
+    });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.opener')) closeShown(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { const b = document.activeElement.closest('.opener')?.querySelector('button'); closeShown(); b?.focus(); } });
+
+/* D6 */
+const series = [['Solo Leveling', 'c1', true], ['Omniscient Reader', 'c2', true], ['Lord of Mysteries', 'c3', false], ['The Infinite Mage', 'c4', true]];
+for (const pane of document.querySelectorAll('[data-bar]')) {
+    const isNew = pane.dataset.bar === 'new';
+    const screen = pane.querySelector('.screen');
+    const picks = series.map(s => s[2]);
+    let asking = null;
+    const say = t => { screen.querySelector('.said').innerHTML = t; };
+    const draw = () => {
+        const n = picks.filter(Boolean).length;
+        const rows = `<div class="rows">${series.map((s, i) => `<div class="row"><button class="hk-check" role="checkbox" aria-checked="${picks[i]}" aria-label="Pick ${esc(s[0])}" data-i="${i}">
+            <svg class="hk-icon hk-tick" viewBox="0 0 24 24">${paths.tick}</svg></button><span class="pic ${s[1]}"></span><span class="t">${esc(s[0])}</span><span class="m">Reading</span></div>`).join('')}
+            <div class="row"><span class="m">… 50 more in the library</span></div></div>`;
+        let bar = '';
+        if (n && asking) {
+            bar = `<div class="bar${isNew ? ' new' : ''}"><span class="count">${esc(asking.q)}</span>${asking.field ? '<input class="hk-input" style="width:56px;height:32px;font-size:13px;text-align:center" placeholder="1–10" autofocus>' : ''}
+                <button class="hk-button small flat" data-cancel>Cancel</button><button class="hk-button small ${asking.field ? 'primary' : 'flat danger primary'}" data-do>${esc(asking.act)}</button></div>`;
+        } else if (n) {
+            const acts = `<button class="hk-button small flat">${icon('done')}Mark read</button><button class="hk-button small flat">${icon('dl')}Download</button>
+                <button class="hk-button small flat">Set status${icon('down')}</button>`;
+            bar = isNew
+                ? `<div class="bar new"><span class="count">Selected ${n} <span class="of">/ 54</span></span><button class="hk-button inline" data-none>Clear</button>${acts}
+                    <span class="rate"><input class="hk-input" placeholder="1–10" aria-label="Rate ${n} series, 1 to 10" inputmode="decimal">${icon('star')}</span>
+                    <button class="hk-button small flat danger" data-del>${icon('del')}Delete</button></div>`
+                : `<div class="bar"><span class="count">${n} picked</span><span class="gap"></span>${acts}<button class="hk-button small flat" data-rate>Rate</button>
+                    <button class="hk-button small flat danger" data-del>${icon('del')}Delete</button><button class="hk-icon-button small" data-none aria-label="Pick none (Esc)">${icon('x')}</button></div>`;
+        }
+        screen.innerHTML = rows + bar + '<div class="said"></div>';
+        screen.querySelector('[autofocus]')?.focus();
+    };
+    screen.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        const n = picks.filter(Boolean).length;
+        if (b.dataset.i) { picks[b.dataset.i] = !picks[b.dataset.i]; asking = null; draw(); return; }
+        if ('none' in b.dataset) { picks.fill(false); draw(); say('Picking left'); return; }
+        if ('del' in b.dataset) { asking = { q: `Delete ${n} series?`, act: 'Delete' }; draw(); return; }
+        if ('rate' in b.dataset) { asking = { q: `Rate ${n} series`, act: 'Rate', field: true }; draw(); return; }
+        if ('cancel' in b.dataset) { asking = null; draw(); return; }
+        if ('do' in b.dataset) { const a = asking; asking = null; draw(); say(`${a.act === 'Delete' ? `Deleted ${n} series` : `Rated ${n} series`} · <button class="hk-button inline">Undo</button>`); return; }
+        if (b.classList.contains('flat')) say(`${b.textContent.trim()}: ${n} series`);
+    });
+    screen.addEventListener('keydown', e => {
+        const f = e.target.closest('.rate input, .bar input');
+        if (!f) return;
+        if (e.key === 'Enter' && f.value.trim()) {
+            const n = picks.filter(Boolean).length, v = f.value.trim();
+            if (asking) { asking = null; draw(); } else f.value = '';
+            say(`Rated ${n} series ${esc(v)} · <button class="hk-button inline">Undo</button>`);
+        }
+        if (e.key === 'Escape' && asking) { asking = null; draw(); }
+    });
+    draw();
+}
+</script>

@@ -28,15 +28,18 @@ way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), 
 listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
 changes now (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface
 Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists (§ Next).
-**Next, put to the owner (11-24), waiting for the word:** H6 as chikari's D3–D6 alone (the facet
-of three states, the change list, menus that unfold, the selection bar's look; § Next), built
+**Batch H6, chikari's D3–D6 alone** (the owner's *go*, 11-24, on the plan put to them: built
 while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10's motion pass
-after that carry, as Round 19 is writing Manhwara's movement rules, meant for house-style;
-Manhwara's request (the reader's loading state) with D10, the reader being Round 19's; Sonora's
-(a one-value dialog) with the Android form. A gate or whole run not while Round 19 times its
-movement on this laptop. Weighed: building nothing until the carry proves H3–H5 (safest, idle
-here meanwhile); D3–D6 with D10 now (collides with Round 19's rules). LESSONS *Open* 11-23: two hooks, a watcher left on the
-gate's log, a watch that waited on a gate already stopped.
+after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
+dialog, with the Android form). **Step 3 proposed, waiting for the owner's word:**
+`reviews/h6-2026-11-24/concept.md` (the four items, what each changes, the alternatives) and its
+taste drawn in `taste.html` there (open it from the disk): D3's left-out look (muted grey
+recommended, or chikari's red), D4's two forms, D5 by eye (now · now with a 90 ms close,
+recommended either way · unfold), D6 the bar drawn beside H3's, Delete still asking (the owner
+may say Undo is enough). **The exact next step:** the owner's word on the concept and each pick;
+then step 4, an item a commit. A gate or whole run not while Round 19 times its movement on this
+laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch
+that waited on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
