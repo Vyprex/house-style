@@ -68,6 +68,13 @@ h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
 .bar.new .hk-button.small.flat { border: 1px solid var(--hairline-strong); }
 .bar.new .hk-button.small.flat.danger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
 .bar.new .hk-button.small.flat.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+/* D6's third look (the owner, 11-24): no borders; Selected and / 54 muted and regular, only the count bold. */
+.bar.plain .hk-button.small.flat { border: 0; }
+.bar.plain .count { font-weight: var(--weight-regular); color: var(--text-muted); }
+.bar.plain .count b { font-weight: 700; color: var(--text); }
+/* Asking (both new looks): the bar keeps its width, the question at its start, the confirm where Delete stood. */
+.bar .ask { flex: 1; margin-right: 8px; white-space: nowrap; }
+.bar.plain .ask { color: var(--text-muted); } .bar.plain .ask b { color: var(--text); }
 .rate { position: relative; display: inline-flex; }
 .rate .hk-icon { position: absolute; left: 9px; top: 9px; width: 14px; height: 14px; color: var(--text-faint); pointer-events: none; }
 .rate input { width: 76px; height: 32px; padding: 0 8px 0 28px; border-radius: var(--radius-small); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -150,12 +157,16 @@ Decided by the owner on 11-19: <b>confirmed whole</b>, or <b>each change decided
 <section>
 <h2>D6 · The selection bar's look</h2>
 <p class="how"><b>chikari's look, each action applying by itself</b> (11-19): the count of all, <b>Clear</b> beside it in place of the ×, the buttons bordered,
-the rating a field with its star (type a number, Enter). <i>Delete</i> still asks inside the bar in both; press it to see.</p>
+the rating a field with its star (type a number, Enter). <b>Your answers (11-24)</b> are in the two new looks: <i>Delete</i> asks, the bar keeps its width
+and the confirming <i>Delete</i> stands where <i>Delete</i> stood (press it to see; the kit now narrows and starts over); <i>Rate</i> giving way to a field is gone.
+The third pane is the look you asked to see.</p>
 <div class="panes" style="--n: 1">
   <div class="pane" data-bar="now"><h3>The kit now (H3)</h3>
-    <p class="figs">3 picked; small flat buttons; Rate gives way to a field; × last.</p><div class="screen"></div></div>
-  <div class="pane" data-bar="new"><h3>chikari's look <span class="rec">agreed 11-19, drawn</span></h3>
+    <p class="figs">3 picked; small flat buttons; Rate gives way to a field; × last; asking, the bar narrows to its question.</p><div class="screen"></div></div>
+  <div class="pane" data-bar="new"><h3>chikari's look, bordered <span class="rec">agreed 11-19, drawn</span></h3>
     <p class="figs">Selected 3 / 54 · Clear; 1 px --hairline-strong borders, Delete's --danger at 45 %; the field 76 × 32, its star faint, gold once typed.</p><div class="screen"></div></div>
+  <div class="pane" data-bar="plain"><h3>Without borders, Selected muted <span class="rec">asked 11-24</span></h3>
+    <p class="figs">The buttons flat (--hover under the pointer, Delete's red tint); <i>Selected</i> and <i>/ 54</i> --text-muted at the regular weight, only the 3 bold in full ink; the field as above.</p><div class="screen"></div></div>
 </div>
 </section>
 </div>
@@ -298,7 +309,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { c
 /* D6 */
 const series = [['Solo Leveling', 'c1', true], ['Omniscient Reader', 'c2', true], ['Lord of Mysteries', 'c3', false], ['The Infinite Mage', 'c4', true]];
 for (const pane of document.querySelectorAll('[data-bar]')) {
-    const isNew = pane.dataset.bar === 'new';
+    const isNew = pane.dataset.bar !== 'now', look = pane.dataset.bar === 'plain' ? ' new plain' : isNew ? ' new' : '';
     const screen = pane.querySelector('.screen');
     const picks = series.map(s => s[2]);
     let asking = null;
@@ -309,14 +320,17 @@ for (const pane of document.querySelectorAll('[data-bar]')) {
             <svg class="hk-icon hk-tick" viewBox="0 0 24 24">${paths.tick}</svg></button><span class="pic ${s[1]}"></span><span class="t">${esc(s[0])}</span><span class="m">Reading</span></div>`).join('')}
             <div class="row"><span class="m">… 50 more in the library</span></div></div>`;
         let bar = '';
-        if (n && asking) {
-            bar = `<div class="bar${isNew ? ' new' : ''}"><span class="count">${esc(asking.q)}</span>${asking.field ? '<input class="hk-input" style="width:56px;height:32px;font-size:13px;text-align:center" placeholder="1–10" autofocus>' : ''}
+        if (n && asking && isNew) {
+            bar = `<div class="bar${look}" style="min-width:${asking.w}px"><span class="ask">Delete <b>${n}</b> series?</span>
+                <button class="hk-button small flat" data-cancel>Cancel</button><button class="hk-button small danger primary" data-do>${icon('del')}Delete</button></div>`;
+        } else if (n && asking) {
+            bar = `<div class="bar"><span class="count">${esc(asking.q)}</span>${asking.field ? '<input class="hk-input" style="width:56px;height:32px;font-size:13px;text-align:center" placeholder="1–10" autofocus>' : ''}
                 <button class="hk-button small flat" data-cancel>Cancel</button><button class="hk-button small ${asking.field ? 'primary' : 'flat danger primary'}" data-do>${esc(asking.act)}</button></div>`;
         } else if (n) {
             const acts = `<button class="hk-button small flat">${icon('done')}Mark read</button><button class="hk-button small flat">${icon('dl')}Download</button>
                 <button class="hk-button small flat">Set status${icon('down')}</button>`;
             bar = isNew
-                ? `<div class="bar new"><span class="count">Selected ${n} <span class="of">/ 54</span></span><button class="hk-button inline" data-none>Clear</button>${acts}
+                ? `<div class="bar${look}"><span class="count">Selected <b>${n}</b> <span class="of">/ 54</span></span><button class="hk-button inline" data-none>Clear</button>${acts}
                     <span class="rate"><input class="hk-input" placeholder="1–10" aria-label="Rate ${n} series, 1 to 10" inputmode="decimal">${icon('star')}</span>
                     <button class="hk-button small flat danger" data-del>${icon('del')}Delete</button></div>`
                 : `<div class="bar"><span class="count">${n} picked</span><span class="gap"></span>${acts}<button class="hk-button small flat" data-rate>Rate</button>
@@ -330,7 +344,7 @@ for (const pane of document.querySelectorAll('[data-bar]')) {
         const n = picks.filter(Boolean).length;
         if (b.dataset.i) { picks[b.dataset.i] = !picks[b.dataset.i]; asking = null; draw(); return; }
         if ('none' in b.dataset) { picks.fill(false); draw(); say('Picking left'); return; }
-        if ('del' in b.dataset) { asking = { q: `Delete ${n} series?`, act: 'Delete' }; draw(); return; }
+        if ('del' in b.dataset) { asking = { q: `Delete ${n} series?`, act: 'Delete', w: screen.querySelector('.bar').offsetWidth }; draw(); return; }
         if ('rate' in b.dataset) { asking = { q: `Rate ${n} series`, act: 'Rate', field: true }; draw(); return; }
         if ('cancel' in b.dataset) { asking = null; draw(); return; }
         if ('do' in b.dataset) { const a = asking; asking = null; draw(); say(`${a.act === 'Delete' ? `Deleted ${n} series` : `Rated ${n} series`} · <button class="hk-button inline">Undo</button>`); return; }

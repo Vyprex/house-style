@@ -21,8 +21,7 @@ written (e71a6c6). **H5 tagged** (0f8ca1a, 11-24, pushed). Its whole run (`--who
 faults, 1 at once, 28366 s, ended 08:38): 1155 caught, 0 missed, 1 did not run, "held change
 heard": its plant emptied the facet menu at an earlier check, which then threw; the fault now
 names that check, which no fault named (2ab5e3e): alone 1 ran, 1 caught, 0 missed; gate 1 ran,
-1 caught, 0 missed. (The first run, cut short at 677 by a full disk, 98c1867; the second stopped
-at places' clean pass once, a one-off.) **The carry** (the owner's word, 11-24, *"sure"*): not
+1 caught, 0 missed. **The carry** (the owner's word, 11-24, *"sure"*): not
 now. Manhwara is at H0, H3–H5 together are no mechanical adaptation and its Round 19 is under
 way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), what it lacks
 listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
@@ -35,8 +34,9 @@ dialog, with the Android form). **Step 3: the owner answered (11-24),** written 
 `reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
 narrower, its confirm where Delete stood, H3's Rate field dropped. **Open:** D4 (the owner asks
 whether Manhwara needs a merge at all; recommended out of H6, written there, to be put to them).
-**The exact next step:** draw D6's third look in `taste.html` (no borders, *Selected* muted and
-regular like the *54*), show it with D4's recommendation, wait; then step 4, an item a commit
+**D6's third look drawn** in `taste.html` (and the asking bar, its width kept), put to the owner
+with D4's recommendation (11-24). **The exact next step:** their word on D6 (bordered or not) and
+D4; then step 4, an item a commit
 (this session: 0 commits to parts, 0 to tests and tools). A gate or whole run not while Round 19
 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
 the gate's log, a watch on a gate already stopped.
