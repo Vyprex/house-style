@@ -127,3 +127,21 @@ Each item its own commit with its INTERFACE.md rule, recipe, catalogue entry, co
 and checks, each check seen to fail on a planted fault; the gate (`faults.mjs --changed`) before
 each commit, **not while Manhwara's Round 19 times its movement on this laptop** (STATUS § Now):
 asked first. Then the owner's look on `kit.html`, the tag and the whole run.
+
+## The owner's answers (2026-11-24)
+
+- **D3:** the muted grey, as recommended.
+- **D4:** questioned: is a merge needed in Manhwara at all, its data only on AniList (and queued
+  while there is no connection)? Manhwara's STATUS has a merge of Asura's side with AniList (run
+  2026-11-18 at the move to the owner's accounts) and aims at AniList as the one list with Asura
+  one source behind it, which leaves a merge nothing to reconcile. **Recommended:** D4 out of H6,
+  back under *What waits for a project* until a project shows a screen it serves (the guard: a
+  batch names its screens); Manhwara's *every change shown before a merge* entry weighed in its
+  own session. Waiting for the owner's word.
+- **D5:** *Now, with a close*: the kit's opening as it is, a 90 ms fade on closing; no unfold
+  option.
+- **D6:** (1) Delete still asks, but the bar never narrows and the question's confirming button
+  stands where Delete stood (today's asking bar puts its question at the start and the action at
+  the end). (2) H3's field giving way to *Rate* is dropped. (3) Another look to see: the buttons
+  without borders, and *Selected* in the muted grey at the regular weight, as the *54* is, only
+  the count bold; drawn as a third pane in `taste.html` (the next session's first step).

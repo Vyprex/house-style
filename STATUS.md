@@ -31,15 +31,15 @@ Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists 
 **Batch H6, chikari's D3–D6 alone** (the owner's *go*, 11-24, on the plan put to them: built
 while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10's motion pass
 after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
-dialog, with the Android form). **Step 3 proposed, waiting for the owner's word:**
-`reviews/h6-2026-11-24/concept.md` (the four items, what each changes, the alternatives) and its
-taste drawn in `taste.html` there (open it from the disk): D3's left-out look (muted grey
-recommended, or chikari's red), D4's two forms, D5 by eye (now · now with a 90 ms close,
-recommended either way · unfold), D6 the bar drawn beside H3's, Delete still asking (the owner
-may say Undo is enough). **The exact next step:** the owner's word on the concept and each pick;
-then step 4, an item a commit. A gate or whole run not while Round 19 times its movement on this
-laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on the gate's log, a watch
-that waited on a gate already stopped.
+dialog, with the Android form). **Step 3: the owner answered (11-24),** written at the end of
+`reviews/h6-2026-11-24/concept.md`: D3 grey; D5 *now, with a close*; D6 Delete asks, the bar no
+narrower, its confirm where Delete stood, H3's Rate field dropped. **Open:** D4 (the owner asks
+whether Manhwara needs a merge at all; recommended out of H6, written there, to be put to them).
+**The exact next step:** draw D6's third look in `taste.html` (no borders, *Selected* muted and
+regular like the *54*), show it with D4's recommendation, wait; then step 4, an item a commit
+(this session: 0 commits to parts, 0 to tests and tools). A gate or whole run not while Round 19
+times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
+the gate's log, a watch on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
