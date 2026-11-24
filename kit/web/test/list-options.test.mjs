@@ -391,6 +391,79 @@ const ownGap = JSON.parse(await p.js(`(async () => { const g = document.querySel
     inner.style.setProperty('--hk-columns', '140px 88px 76px'); fitColumns(inner); const untitled = gapOf();
     return JSON.stringify({ outer: getComputedStyle(g.querySelector('.hk-row')).columnGap, fitted, untitled }); })()`));
 ok(ownGap.fitted === '30px' && ownGap.untitled === '30px' && parseFloat(ownGap.outer) < 24, `sub-rows: their list keeps its own gap while the outer one is narrowed (${JSON.stringify(ownGap)})`);
+// A press on a long list is quick (H7; 500 rows, the CPU slowed 4×, a press drew a frame of 1 to 2 s,
+// nearly all of it working out every row's style again): the list fitted again only when its width
+// changes, not when a row opening makes it taller (its style written at the press reached every
+// row); the sub-rows shown by the group's data-open, which follows its toggle, not by :has; the
+// rows off the window not laid out (content-visibility).
+const frames2 = 'new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))';
+await onStage('sub-rows=on&picks=off&picture=cover&gap=24');
+const refits = JSON.parse(await p.js(`(async () => { const l = document.getElementById('list'), t = document.querySelector('#stage .hk-row-toggle');
+    let n = 0; const o = new MutationObserver(rs => { n += rs.length; }); o.observe(l, { attributes: true, attributeFilter: ['style'] });
+    t.click(); await ${frames2}; t.click(); await ${frames2}; const pressed = n;
+    document.getElementById('stage').style.marginRight = '200px'; await ${frames2}; o.disconnect(); document.getElementById('stage').style.marginRight = '';
+    return JSON.stringify({ pressed, narrowed: n - pressed }); })()`));
+ok(refits.pressed === 0 && refits.narrowed > 0, `sub-rows: a row opened and closed fits its list again not at all, a new width does (${JSON.stringify(refits)})`);
+// The app draws a group open, or shut, by its toggle's aria-expanded alone, no press; and writes one
+// anew from its markup, open.
+await park(); await settled();
+const openByApp = JSON.parse(await p.js(`(async () => { const g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'), t = g.querySelector('.hk-row-toggle');
+    // Read once the row's ground has eased.
+    const look = async g => { await ${frames2}; await Promise.all(g.querySelector('.hk-row').getAnimations().map(a => a.finished));
+        return [g.querySelector('.hk-sub-rows').checkVisibility(), getComputedStyle(g.querySelector('.hk-row')).backgroundColor]; };
+    t.setAttribute('aria-expanded', 'true'); const opened = await look(g);
+    t.setAttribute('aria-expanded', 'false'); const shut = await look(g);
+    g.insertAdjacentHTML('afterend', g.outerHTML.replace('aria-expanded="false"', 'aria-expanded="true"')); const written = g.nextElementSibling;
+    const fresh = await look(written); written.remove();
+    return JSON.stringify({ opened, shut, fresh }); })()`));
+ok(openByApp.opened[0] && openByApp.opened[1] === surfaceLow && !openByApp.shut[0] && openByApp.shut[1] !== surfaceLow && openByApp.fresh[0] && openByApp.fresh[1] === surfaceLow,
+    `sub-rows: a group the app draws open or shut by aria-expanded alone, or writes anew open, shows as a press leaves it (${JSON.stringify(openByApp)})`);
+// Rows off the window not laid out: kept at a row's height until drawn, so the page is as long before;
+// still found by the browser's Find, measured for the title's width, reached by the keys. With no
+// picture or a letter a row's 64, with a cover 67, rows alone or each a group with its sub-rows (a
+// row's line is outside what is kept, a group has none); the rest on the covers' groups.
+const items = `[...document.querySelectorAll('#stage :is(.hk-row-group, .hk-row):not(.hk-sub-rows *, .hk-row-group > .hk-row)')]`;
+for (const subRows of ['off', 'on']) for (const picture of ['', 'letter', 'cover']) {
+    await onStage(`sub-rows=${subRows}&picks=off&gap=24${picture && '&picture=' + picture}`);
+    const drawn = await p.js(`(() => { const all = ${items}, parent = all[0].parentElement;
+        for (let i = 0; i < 3; i++) for (const g of all) parent.append(g.cloneNode(true)); scrollTo(0, 0); return all.length; })()`); await settled();
+    const skipped = JSON.parse(await p.js(`JSON.stringify((() => { const all = ${items}, first = all[0], last = all.at(-1), h = g => g.getBoundingClientRect().height, row = g => g.matches('.hk-row') ? g : g.querySelector('.hk-row');
+        // Drawn: what is inside the row is (a skipped row itself is not hidden, its insides are).
+        const drawnOf = g => row(g).firstElementChild.checkVisibility({ contentVisibilityAuto: true });
+        return { items: all.length, firstDrawn: drawnOf(first), lastDrawn: drawnOf(last), heights: [h(row(first)), h(first), h(last)] }; })())`));
+    ok(skipped.items === drawn * 4 && drawn > 12 && skipped.firstDrawn && !skipped.lastDrawn && skipped.heights[0] === (picture === 'cover' ? 67 : 64) && skipped.heights.every(x => x === skipped.heights[0]),
+        `sub-rows: rows off the window not laid out, each kept at a row's height (${subRows === 'on' ? 'groups' : 'rows'}${picture ? ', ' + picture : ''}) (${JSON.stringify(skipped)})`);
+}
+// The longest title written into the last row, off the window, and then into the first instead: the
+// title's column fitted the same both ways.
+const titleFit = JSON.parse(await p.js(`(async () => { const all = [...document.querySelectorAll('#stage .hk-row-group')], l = document.getElementById('list'), title = g => g.querySelector('.hk-row-text > :first-child');
+    const columns = () => l.style.getPropertyValue('--hk-columns-shown'), before = columns(), was = [title(all[0]).textContent, title(all.at(-1)).textContent], long = 'The Longest Title of Them All by Far';
+    title(all.at(-1)).textContent = long; await ${frames2}; const far = columns(), farDrawn = all.at(-1).querySelector('.hk-row').checkVisibility({ contentVisibilityAuto: true });
+    title(all.at(-1)).textContent = was[1]; title(all[0]).textContent = long; await ${frames2}; const near = columns();
+    title(all[0]).textContent = was[0]; await ${frames2};
+    return JSON.stringify({ before, far, near, farDrawn }); })()`));
+ok(titleFit.far === titleFit.near && titleFit.far !== titleFit.before && !titleFit.farDrawn, `sub-rows: a title in a row off the window measured as one drawn (${JSON.stringify(titleFit)})`);
+const found = await p.js(`(() => { const last = [...document.querySelectorAll('#stage .hk-row-group')].at(-1), title = last.querySelector('.hk-row-text > :first-child'), was = title.textContent;
+    title.textContent = 'Words Found Far Down'; getSelection().removeAllRanges(); const hit = window.find('Words Found Far Down'), sel = getSelection();
+    const at = sel.rangeCount && last.contains(sel.anchorNode); getSelection().removeAllRanges(); title.textContent = was; scrollTo(0, 0); return hit + ' ' + at; })()`);
+await settled();
+ok(found === 'true true', `sub-rows: a row off the window found by the browser's Find (${found})`);
+// From the row before the last, both far below the window, Tab goes on to the last, now on the window.
+await p.js(`(() => { const all = [...document.querySelectorAll('#stage .hk-row-group')], prev = all.at(-2);
+    window.lastGroup = all.at(-1); window.lastWas = lastGroup.querySelector('.hk-row').checkVisibility({ contentVisibilityAuto: true });
+    [...prev.querySelectorAll('button, a[href], [tabindex]')].filter(e => e.tabIndex >= 0 && e.checkVisibility()).at(-1).focus({ preventScroll: true }); })()`);
+await p.key('Tab'); await settled();
+const tabbed = JSON.parse(await p.js(`JSON.stringify((() => { const r = document.activeElement.getBoundingClientRect();
+    return { was: lastWas, in: lastGroup.contains(document.activeElement), onWindow: r.top >= 0 && r.bottom <= innerHeight, drawn: lastGroup.querySelector('.hk-row').checkVisibility({ contentVisibilityAuto: true }) }; })())`));
+ok(!tabbed.was && tabbed.in && tabbed.onWindow && tabbed.drawn, `sub-rows: Tab reaches a row off the window, brought onto it (${JSON.stringify(tabbed)})`);
+// Opening a row with rows not laid out above it, its top held where it was (scroll anchoring): from
+// the page's end, rows above it skipped.
+await p.js(`(() => { scrollTo(0, document.documentElement.scrollHeight); window.g = [...document.querySelectorAll('#stage .hk-row-group:has(.hk-row-toggle)')].at(-3); scrollBy(0, g.getBoundingClientRect().top - 300); })()`); await settled();
+const held = JSON.parse(await p.js(`(async () => { const top = () => g.querySelector('.hk-row').getBoundingClientRect().top, above = [...document.querySelectorAll('#stage .hk-row-group')][3];
+    const before = top(), skippedAbove = !above.querySelector('.hk-row').checkVisibility({ contentVisibilityAuto: true });
+    g.querySelector('.hk-row-toggle').click(); await ${frames2}; const opened = top(); g.querySelector('.hk-row-toggle').click(); await ${frames2};
+    return JSON.stringify({ skippedAbove, before, opened, shut: top() }); })()`));
+ok(held.skippedAbove && Math.abs(held.opened - held.before) < 0.5 && Math.abs(held.shut - held.before) < 0.5, `sub-rows: a row opened under rows not laid out keeps its top (${JSON.stringify(held)})`);
 // A figure in a row may be faint (Manhwara's *when* cell): .hk-faint over the figures' muted.
 const faintFigure = await p.js(`(() => { const s = document.createElement('span'), probe = document.createElement('span'); s.className = 'hk-figures hk-faint'; s.textContent = '3 h ago';
     probe.style.color = 'var(--text-faint)'; document.querySelector('#stage .hk-row').lastElementChild.append(s); document.body.append(probe);

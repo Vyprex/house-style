@@ -165,7 +165,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
   height grows only where nothing long stands below it: on a list it lays every row out each
   frame (500 rows, the CPU slowed 4×, measured: over a second a frame; refitted only as the
   list's width changes and its rows off the window skipped, still 4 or 5 frames of 40 to 96 ms
-  folding, where a fade has none past the press's own). On the *Animations*
+  folding, where a fade has none past the press's own). The press itself stays quick on a long
+  list: the list refitted only as its width changes, its rows off the window not laid out (each
+  kept at its height, still found, measured and reached by the keys), a group's sub-rows shown by
+  its own mark, not by what its toggle says (500 rows, the CPU slowed 4×, measured: a press's frame
+  63 to 144 ms, 1 to 2 s before; with motion or none the same). On the *Animations*
   scale, none under Off; only the press moves them, so what is drawn open, or cut once its words
   come, shows still. Reason: what opens at once reads as a jump the chevron alone does not
   explain; a fade, or a fold, says where it came from.

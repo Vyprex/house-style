@@ -277,6 +277,18 @@ document.addEventListener('click', rowToggled, true);
 for (const type of ['animationend', 'animationcancel']) document.addEventListener(type, e => {
     if (e.animationName === 'hk-unfold' && e.target.matches('.hk-sub-rows')) e.target.parentElement.removeAttribute('data-hk-unfolding');
 });
+// A group's data-open follows its toggle's aria-expanded, whoever turns it, a press or the app
+// drawing it open or shut, before the frame is drawn (kit.css shows the sub-rows by it: :has() over
+// the toggle made a press work out the list's rows' style again, H7).
+const openOf = toggle => toggle.closest('.hk-row-group')?.toggleAttribute('data-open', toggle.getAttribute('aria-expanded') === 'true');
+const toggles = n => (n.matches('.hk-row-toggle') ? [n] : n.querySelectorAll('.hk-row-toggle'));
+new MutationObserver(records => {
+    for (const r of records) {
+        if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); }
+        else for (const n of r.addedNodes) if (n instanceof Element) for (const t of toggles(n)) openOf(t);
+    }
+}).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-expanded'] });
+for (const t of document.querySelectorAll('.hk-row-toggle')) openOf(t);
 
 const mainList = () => document.querySelector('hk-picks[main]');
 

@@ -1161,6 +1161,21 @@ hk-picks, .hk-list {
     contain: inline-size; --hk-title: minmax(var(--hk-title-floor, 200px), 1fr); --hk-columns-shown: initial; --hk-gap-shown: initial;
     --hk-gap: var(--hk-gap-shown, var(--hk-column-gap, var(--space-3)));
 }
+/* A row off the window is not laid out (content-visibility), so a press on a long list is quick
+   (H7; 500 rows, the CPU slowed 4×): each row or row group kept at a row's height until drawn, then
+   at the height it was drawn (auto), so the page is as long before as after. Still found by the
+   browser's Find, measured by columns.js, reached by the keys. A group's own row and its sub-rows
+   go with the group. Of no weight (:where), so a row's own size kept, below, is what holds. */
+:where(hk-picks, .hk-list) :where(.hk-row-group, .hk-row):where(:not(.hk-sub-rows *, .hk-row-group > .hk-row)) {
+    content-visibility: auto; contain-intrinsic-block-size: auto var(--hk-row-height, 64px);
+}
+/* What is kept is the size inside a row's line: a row of a fixed height keeps that height; one with a
+   picture (height auto, below) its min-height, nothing inside it, or with a cover the cover and 8
+   above and below it, 66, its line making it 67. A group has no line of its own: a row's 64, or 67
+   with a cover. */
+.hk-row:has(> .hk-row-main > .hk-picture) { contain-intrinsic-block-size: auto 0px; }
+.hk-row:has(> .hk-row-main > .hk-picture:not(.hk-letter)) { contain-intrinsic-block-size: auto 66px; }
+.hk-row-group:has(> .hk-row > .hk-row-main > .hk-picture:not(.hk-letter)) { contain-intrinsic-block-size: auto max(var(--hk-row-height, 64px), 67px); }
 :is([data-hk-hiding~="1"] [data-hk-hide="1"], [data-hk-hiding~="2"] [data-hk-hide="2"], [data-hk-hiding~="3"] [data-hk-hide="3"],
     [data-hk-hiding~="4"] [data-hk-hide="4"], [data-hk-hiding~="5"] [data-hk-hide="5"], [data-hk-hiding~="6"] [data-hk-hide="6"]):not(.hk-sub-rows *),
 .hk-sub-rows [data-hk-hiding~="1"] [data-hk-hide="1"], .hk-sub-rows [data-hk-hiding~="2"] [data-hk-hide="2"], .hk-sub-rows [data-hk-hiding~="3"] [data-hk-hide="3"],
@@ -1330,8 +1345,10 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
    are its own stop at the box. */
 .hk-row-toggle > .hk-icon { transition: rotate var(--motion-quick); }
 .hk-row-toggle[aria-expanded="true"] > .hk-icon { rotate: 90deg; }
-.hk-row:has(> .hk-row-toggle[aria-expanded="true"]) { background: var(--surface-low); }
-.hk-row-group:has(> .hk-row > .hk-row-toggle[aria-expanded="false"]) > .hk-sub-rows { display: none; }
+/* Open by the group's data-open, which follows the toggle whoever turns it (picks.js): :has() over
+   the toggle made a press work out the list's rows' style again (H7). */
+.hk-row-group[data-open] > .hk-row { background: var(--surface-low); }
+.hk-row-group:not([data-open]) > .hk-sub-rows { display: none; }
 .hk-sub-rows {
     max-height: var(--hk-sub-rows-height, 360px); margin: var(--space-1) 0 var(--space-2) calc(32px + var(--hk-column-gap, var(--space-3)));
     --hk-head-top: 0px;

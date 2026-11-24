@@ -195,12 +195,16 @@ export function fitOneRow(grid) {
 }
 
 const watched = new WeakSet();
+// A list is fitted again by a resize only when its width is a new one: a row opening makes it
+// taller, and what a fit writes on the list reaches every row's style (H7: 500 rows, the CPU slowed
+// 4×, a press drew a frame of 1 to 2 s).
+const widths = new WeakMap();
 // A list of cards is measured for its continue buttons by its resizes until it has been (a list of
 // rows, by its first fit): one first seen before it is drawn is measured once it is.
 const resized = new ResizeObserver(entries => {
-    for (const { target } of entries) {
+    for (const { target, contentRect } of entries) {
         if (target.matches('.hk-card-list') && !target.style.getPropertyValue('--hk-continue')) fitContinue(target);
-        if (target.matches(oneRows)) fitOneRow(target); else if (target.matches(lists)) fitColumns(target);
+        if (target.matches(oneRows)) fitOneRow(target); else if (target.matches(lists) && widths.get(target) !== contentRect.width) { widths.set(target, contentRect.width); fitColumns(target); }
     }
 });
 function watchAll() {
