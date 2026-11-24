@@ -17,27 +17,15 @@ its commit (2fb8f8e to the 20b STATUS commit). Manhwara's carry of 19b: its READ
 caught, 0 missed). The owner's look on `kit.html` (`serve.mjs 5394`): **(1) seen** (11-23, on
 `#colours`, Amber, Forest, Rose: "sure"); **(2) seen** (`#list?picks=off&sub-rows=on`, 400 and
 360: "works"); **(3) seen** (`#setting-group`, the *Folder* fields: "works"). H5's paragraph
-written (e71a6c6; its date at the tag). **The whole run is going again** (11-24 about 01:00, `tools/faults-detached.mjs --whole tag`,
-process 10520 (cmd), 1156 faults, 1 at once at about 1 GB free, into `faults-run.txt`; the start
-before it, process 7504, stopped at places' clean pass, 4 Back checks "home at 1916" not 1600,
-which then passed alone 3 times of 3: one-off, at 1.1 GB free; seen again, it is looked into).
-At the handover (11-24 about 04:45, 146k): 500 ran, 500 caught, 0 missed, 0 WRONG, C: 35 GB free
-and steady; about 120 to 165 faults an hour, so it ends about 09:00 to 10:00. No watcher is left
-running: the next session arms its own (the script in § Now's words below), run as
-always: the owner left it to the session (11-23), which set aside running each fault through its
-check's section alone for this tag (for the gate it may be weighed later). **The first run was
-cut short** (98c1867): 677 ran, 675 caught, 0 missed, 2 WRONG, then the disk full: each run left
-its Chrome's profile, about 30 MB, in the copy's temp; `run()` now empties it. Both WRONG fixed
-and each seen caught alone ("no Bookmark as": `headRoom` said a missing heading; "continue column
-narrow": now names the one-width check). The pace was 25 to 50 s a fault, so this run ends some
-9 to 10 h after its start, mid-morning 11-24. The next session watches it with Monitor, re-armed
-every 30 min (the script: each new `WRONG` / `nothing run` / `not started` / clean pass failed
-line once, a count every 100, C: under 5 GB free, ending on the closing line or on process 10520
-gone, `tasklist /FI "PID eq 10520"`). **Next, exact:** read
-`faults-run.txt`'s last line (its count; without it the run was cut short) and every `WRONG`
-line; fix each WRONG and rerun those faults alone; then the tag,
-the carry (Rose, the status rule, the Android kit's theme to the new table). LESSONS *Open* 11-23:
-two hooks, a watcher left on the gate's log, a watch that waited on a gate already stopped.
+written (e71a6c6). **H5 tagged** (0f8ca1a, 11-24, pushed). Its whole run (`--whole tag`, 1156
+faults, 1 at once, 28366 s, ended 08:38): 1155 caught, 0 missed, 1 did not run, "held change
+heard": its plant emptied the facet menu at an earlier check, which then threw; the fault now
+names that check, which no fault named (2ab5e3e): alone 1 ran, 1 caught, 0 missed; gate 1 ran,
+1 caught, 0 missed. (The first run, cut short at 677 by a full disk, 98c1867; the second stopped
+at places' clean pass once, a one-off.) **Next, exact:** the carry (Rose, the status rule, the
+Android kit's theme to the new table): what it carries where is put to the owner first, as
+*How it changes* 3 says (into Manhwara when the owner chooses). LESSONS *Open* 11-23: two hooks,
+a watcher left on the gate's log, a watch that waited on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
