@@ -985,3 +985,10 @@ never edits this file, the kit or its copy of it.
   are Manhwara's own, not the kit's: their rules, checks and paragraphs wait for its carry in
   `reviews/h5-2026-11-18/manhwara/`. The shell keeps the bell, its panel's place and the search
   popup.
+- **H6** — 2026-11-24 — chikari's D3, D5 and D6 (`reviews/h6-2026-11-24/concept.md`; D4 out,
+  D10's motion after Manhwara's carry). A facets menu in three states (`facets="three"`: ticked,
+  left out with a × and the words struck, clear), the filter chip counting both. A menu or panel
+  closing in a fade of 90 ms (`--motion-close`, none under Off). The selection bar counting of
+  all (*Selected 3 / 54*), *Clear* after it, its actions flat, a rating as a small number field
+  with its star, and an action that asks first asking in the bar, its confirm where it stood.
+  Carried into Manhwara with H3–H5 when the owner chooses.
