@@ -114,3 +114,9 @@ still, pulse or shimmer, and the reader's page waiting.
    turned down. After 300 ms, only while loading.
 4. **The reader's page waiting: with the chapter's title** and *Loading…* (*"go with 'With the
    chapter's title'"*); the bare page turned down.
+5. **C again, once built as the fade** (the owner, 11-24: *"how hard would it be replace these two
+   … with real animations?"*, then *"go with that"* on the recommendation): measure first. A row's
+   sub-rows opened with a true unfold (its height growing in 240, a fade with it; closing folds
+   back) on a list of about 500 rows, the CPU slowed 4×, its longest frame read. Well under 34 ms:
+   both the sub-rows and the long text unfold, closing too. Not: the long text unfolds (nothing
+   long below it), the sub-rows keep the fade. The long text's "…" goes at the press.

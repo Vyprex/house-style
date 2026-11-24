@@ -35,9 +35,11 @@ press; the tags have no *Show N more*; list-options' covers tick-box check fixed
 Suites clean: controls 244, list-options 185, configurator 227 alone, pick-menu 38, reorder 63,
 list 192. **Its gate started** (32 faults, about 32 minutes; log `gate-h7c.log` in
 `%TEMP%\claude\7dd17ef56055dd87\3860efd7-ac29-4901-b30a-a1ee062e512c\scratchpad\`).
-**The exact next step:** that log's end (ran, caught, missed; gone or cut: `faults.mjs --changed`
-again, detached); the owner's look (asked: `kit.html#list?sub-rows=on&picks=off&picture=cover`,
-`#more`); commit C with the numbers, push. Then D, the kinds; tag H7; Manhwara's carry H3–H7.
+**The owner, on seeing it:** a true unfold instead, if it holds rule 2 (`concept.md` picks, 5).
+**The exact next step:** measure: the sub-rows unfolding (height in 240, `interpolate-size`) on a
+list of about 500 rows, CPU slowed 4×, the longest frame. Under 34 ms well: both unfold, closing
+too; else the long text alone. Rewrite C's rule, CSS, checks and faults to that (the running
+gate, of the fade, is moot); the owner's look; the gate; commit C, push. Then D, the kinds; tag H7.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
