@@ -32,14 +32,18 @@ the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C
 it to 2–11. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** (start
 47–336 against the fade's 36–81) for the owner's look, then item D.
 **The fixes item committed** (2466d0b; gate 16 ran, 16 caught, 0 missed): a press's frame
-63–144 ms, 1097–2038 before, the same with motion or none. A row kept before it is drawn keeps its
-height (content-visibility sizes the content box, inside a row's line). With every `:has()` rule
-taken out (`unfold.mjs fade-has`) 30–124: the `:has()` rules still on the press cost about 30–70.
-**The configurator's notice checks fixed** (c1e2639; gate 2 ran, 2 caught, 0 missed): a bar read
-while it eases in (item C) was 40.0000038 high; heights now read to a tenth, a new fault 0.4 taller.
-**The exact next step:** which `:has()` rules remain on a press (a trace of style on `unfold.mjs`'s list, or its `noHas`
-dropping one rule at a time), and whether moving them off `:has` is worth it; then the FLIP
-unfold for the owner's look, then item D.
+63–144 ms, 1097–2038 before, the same with motion or none; with no `:has()` rule (`unfold.mjs
+fade-has`) 30–124.
+**The `:has()` cost found** (`kit/measure/has-cost.mjs`, selector stats in a trace; 11-24): a press
+restyles every one of the list's ~500 rows (5 opens 6447 elements, 5 closes 5101; with no `:has`
+rule 1469 and 86). No rule alone does it (`--each`: each 364–389 / 24–30): the toggle's
+`aria-expanded` is in two rules' `:has()` (`.hk-own:has([aria-expanded="true"])`, `.hk-cover >
+hk-status.hk-corner:has(> [aria-expanded="true"])`), so the ancestors `:has` rules anchor on are
+checked again, and the list's (`:is(hk-picks, .hk-list):has(…) …`) restyles all its rows. Those
+two out: 1436 and 71 elements, style 6976→1409 ms open, 5046→117 close (stats on).
+**The exact next step:** a proposal to the owner (rule 10): those two rules off `aria-expanded` in a
+`:has()` (an attribute the script sets, as `data-open`, 2466d0b; measured first, `has-cost.mjs`
+and `unfold.mjs fade`'s frames), one H7 commit; then the FLIP unfold for the owner's look, item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
