@@ -38,11 +38,11 @@ unfold 130–200. **So the sub-rows keep the fade, the long text alone unfolds**
 its own H7 item, recommended to the owner, 11-24. **The long text's unfold built** (uncommitted:
 3 lines to whole in 240, folding back on Less, the "…" off until folded; the rule; 10 faults).
 Suites controls 246, configurator 227, catalogue 126, all passed (tabs hover failed 1 of 4 runs).
-**Its gate started** 11-24 (36 faults, about 36 minutes), its log:
-`%TEMP%\claude\7dd17ef56055dd87\3bb0ee46-5db3-45cc-b9ca-14c2e86918ae\scratchpad\gate-h7c2.log`.
-**The exact next step:** the gate's numbers from that log; the owner's look on `kit.html` (*A long
-text, folded*; a list's sub-rows) and word on the guard, asked 11-24; commit C with
-`kit/measure/unfold.mjs`, push. Then the guard if taken, D, the kinds; tag H7.
+**Its gate:** 36 ran, 36 caught, 0 missed (1195 s, 1 at once; *text cut at four* moved to the
+`3lh` height first, its old text gone). **The exact next step:** the owner's look on `kit.html`
+(*A long text, folded*; a list's sub-rows) and word on the guard, asked 11-24; then commit C with
+`kit/measure/unfold.mjs` (a change after the look: its gate again), push. Then the guard if
+taken, D, the kinds; tag H7.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
