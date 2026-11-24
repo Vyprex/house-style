@@ -19,9 +19,10 @@ while Manhwara finishes Round 19, so its Round 2 takes H3–H6 in one carry; D10
 after that carry; Manhwara's request, the reader's loading state, with D10; Sonora's, a one-value
 dialog, with the Android form). **The owner's answers** (11-24) end
 `reviews/h6-2026-11-24/concept.md`; D4 out of H6. **D3 committed** (3a04bc1; the gate 44 ran,
-44 caught, 0 missed). **D5 committed** (3cd5905; the gate 6 ran, 6 caught, 0 missed). **For
-the owner:** nothing in the kit reads `prefers-reduced-motion`; whether the system's setting
-should set *Animations* to Off is the owner's, kit-wide.
+44 caught, 0 missed). **D5 committed** (3cd5905; the gate 6 ran, 6 caught, 0 missed). **Reduced
+motion** (the owner, 11-24): nothing in the kit reads `prefers-reduced-motion` yet; the system's
+setting starts the kit's *Animations* at Off, kit-wide, and the person can still turn it back on
+(not forced). Built with D10's *Animations* setting.
 **D6 committed** (e5834a9; its 31 new or moved faults 31 ran, 31 caught, 0 missed, 843 s; the
 gate 64 ran, 64 caught, 0 missed, 1775 s; both 1 at once, started outside Claude Code and
 watched): *Selected 3 / 54*, *Clear* after it, flat buttons, the rating an `hk-number
