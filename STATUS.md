@@ -22,10 +22,15 @@ faults, 1 at once, 28366 s, ended 08:38): 1155 caught, 0 missed, 1 did not run, 
 heard": its plant emptied the facet menu at an earlier check, which then threw; the fault now
 names that check, which no fault named (2ab5e3e): alone 1 ran, 1 caught, 0 missed; gate 1 ran,
 1 caught, 0 missed. (The first run, cut short at 677 by a full disk, 98c1867; the second stopped
-at places' clean pass once, a one-off.) **Next, exact:** the carry (Rose, the status rule, the
-Android kit's theme to the new table): what it carries where is put to the owner first, as
-*How it changes* 3 says (into Manhwara when the owner chooses). LESSONS *Open* 11-23: two hooks,
-a watcher left on the gate's log, a watch that waited on a gate already stopped.
+at places' clean pass once, a one-off.) **The carry** (the owner's word, 11-24, *"sure"*): not
+now. Manhwara is at H0, H3–H5 together are no mechanical adaptation and its Round 19 is under
+way, so it got *Bring the interface up to H5* in its § Next, Part 2 (d8e3383), what it lacks
+listed, *At the carry* 1–5 included: Round 2 going on, when the owner chooses. No other project
+changes now (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface
+Round); `kit/android/`'s theme passes the new `theme-table.json` when it exists (§ Next).
+**Next:** none set; the owner chooses (§ Next: the next batch, chikari's D3–D6 and D10's
+motion; Manhwara's and Sonora's open request each, `check-shared.sh`). LESSONS *Open* 11-23: two hooks, a watcher left on the
+gate's log, a watch that waited on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
