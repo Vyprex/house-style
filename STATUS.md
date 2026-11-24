@@ -34,8 +34,9 @@ standing in the bar, the confirm where Delete stood; H3's `data-field` gone. All
 pass, all 1190 faults planted. **The exact next step:** its 31 new or moved faults (by name:
 *bar count*, *bar Clear*, *bar field*, *number star*, *confirm after*, *question*, *small icon
 button at 40*; about 30 min one at a time), the gate, its commit; then the owner's look on
-`kit.html`, the tag and the whole run. A gate or whole run not while Round 19 times its
-movement on this laptop: ask first (asked 11-24, D6's runs). LESSONS *Open* 11-23: two hooks, a
+`kit.html`, the tag and the whole run. D6's runs: the owner left them to the session (11-24),
+which chose to run them now, one at a time; started as `CLAUDE.md` says (outside Claude Code,
+watched with Monitor) by the next session. LESSONS *Open* 11-23: two hooks, a
 watcher left on the gate's log, a watch on a gate already stopped.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
