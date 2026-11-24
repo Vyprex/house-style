@@ -30,10 +30,10 @@ no borders, *Selected* muted. D4 out of H6. **Step 4, D3 half-done, uncommitted*
 over at 196k): `layers.js` (`facets="three"`, `out`, `change` { in, out }, the strike a
 `::highlight(hk-left-out)`: a strike on the facet reached its count, measured), `kit.css`,
 `options.js`, `elements.d.ts`, the list recipe's Genres three, `INTERFACE.md`'s two rules, 12 new
-checks in `layers.test.mjs` (the suite passes) and 12 faults, run 1 at once in the background to a
-log in the old session's scratchpad (first: caught). **The exact next step:** read that run's end
-in `faults.mjs` terms or run the 12 again (`--list` names them: *three…*, *left out…*, *x…*,
-*space not a press*, *chip counts the ticked*); run list, list-options, configurator and catalogue
+checks in `layers.test.mjs` (the suite passes) and 12 faults: 12 ran, 11 caught, 0 missed, 1
+did not run (331 s): *three keeps its xs* threw, likely at the left-out check reading a × its
+plant never drew. **The exact next step:** make that check say a missing × rather than throw (or
+name it in the fault), run that fault alone; run list, list-options, configurator and catalogue
 (the recipe changed); ask the owner before the gate; commit D3; then D5, D6. A gate or whole run not while Round 19
 times its movement on this laptop: ask first. LESSONS *Open* 11-23: two hooks, a watcher left on
 the gate's log, a watch on a gate already stopped.
