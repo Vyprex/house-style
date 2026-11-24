@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-24 — A fault written twice wrong, for the cascade.** Item B's gate (34 ran, 33
+  caught, 1 missed) missed *tick replayed when drawn*: the fault wrapped the unticked rule
+  (`opacity: 0; scale: 0.6`) in `@starting-style`, so every unticked box showed its tick (other
+  checks failed) while a box drawn ticked still stood at 1, its own check rightly passing. Its
+  first rewrite added a `@starting-style` for the ticked state, but before the ticked rule, of
+  the same specificity: in the starting style the later rule won, nothing replayed, missed again
+  (1 ran, 0 caught, 1 missed). Placed after the ticked rule, it was caught (1 ran, 1 caught, 0
+  missed). Kept: a fault in `@starting-style` comes after the rule it starts, as rules of the
+  same weight are ordered there too; and a fault planted alone (`faults.mjs "<name>"`, about a
+  minute) before the gate is run again, so a fault's own mistake costs a minute, not a gate.
+
 - **2026-11-24 — A slide read two frames in had not moved.** The marker's check read the block
   two frames after a press, its ease slowed to 2 s, to find it between where it stood and where
   it goes; it passed until the press came with the pointer already resting, then read the block

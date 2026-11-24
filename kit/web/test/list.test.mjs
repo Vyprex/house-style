@@ -1021,6 +1021,32 @@ const narrowed = await noticeOf('#notice-warn');
 await p.js(`document.getElementById('notices').style.maxWidth = '760px'`); await settled();
 ok(narrowed.full && narrowed.whole && narrowed.h > 40 && narrowed.centred === 0 && narrowed.buttons.join() === '32,14px,4',
     `notice bar: narrowed, its words wrap whole and the bar grows, its button still 4 from its end (${JSON.stringify(narrowed)})`);
+// Drawn, or shown again, it fades in and comes down 4 in --motion-quick (H7, B), its room taken at
+// once: its ease at Normal, Fast and Off; then one drawn at the stack's end and shown again, slowed
+// to 2 s, read while it moves and where it ends, and what is below it where it will stand.
+const noticeEase = () => p.js(`(() => { const s = getComputedStyle(document.getElementById('notice-plain')); return s.transitionProperty + ' / ' + s.transitionDuration; })()`);
+const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+const noticeEases = [await noticeEase()];
+await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); noticeEases.push(await noticeEase());
+await p.js(`document.documentElement.dataset.motion = 'off'`); noticeEases.push(await noticeEase());
+await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
+    if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+ok(noticeEases.join(' | ') === 'opacity, translate / 0.12s, 0.12s | opacity, translate / 0.06s, 0.06s | opacity, translate / 0s',
+    `notice bar: its fade in 120 ms at Normal, scaled by Animations, none under Off (${noticeEases.join(' | ')})`);
+const unslow = await slowed(`document.getElementById('notice-stack')`);
+const arriving = async how => {
+    await p.js(how); await p.drawn();
+    await until(`document.getElementById('notice-new').getAnimations().some(a => a.currentTime > 200)`);
+    const look = `(() => { const n = document.getElementById('notice-new'), s = getComputedStyle(n), [, y = '0px'] = s.translate === 'none' ? [] : s.translate.split(' ');
+        return { opacity: Number(s.opacity), y: parseFloat(y), below: Math.round(document.getElementById('notice-below').getBoundingClientRect().top + scrollY) }; })()`;
+    const mid = await p.js(look); await eased(); return { mid, end: await p.js(look) };
+};
+const drawn = await arriving(`(() => { const n = document.getElementById('notice-plain').cloneNode(true); n.id = 'notice-new'; n.querySelector('[id]')?.removeAttribute('id'); document.getElementById('notice-stack').append(n); })()`);
+const again = await arriving(`(() => { const n = document.getElementById('notice-new'); n.hidden = true; n.offsetWidth; n.hidden = false; })()`);
+await p.js(`document.getElementById('notice-new').remove()`); await unslow(); await settled();
+const comes = ({ mid, end }) => mid.opacity > 0 && mid.opacity < 1 && mid.y > -4 && mid.y < 0 && end.opacity === 1 && end.y === 0 && mid.below === end.below;
+ok(comes(drawn) && comes(again), `notice bar: drawn, it fades in and comes down 4, what is below it in place at once; shown again, the same (${JSON.stringify({ drawn, again })})`);
 }
 await p.js(`document.getElementById('lib').value = ['s1', 's3']`); await eased();
 const aA = await p.js(alignAudit.replace(`'body *'`, `'#lists *, #bar-foot *'`));

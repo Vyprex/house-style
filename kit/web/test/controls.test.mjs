@@ -102,7 +102,7 @@ const chipLook = sel => p.js(`(() => { const t = document.documentElement, round
         const tick = box.querySelector('.hk-tick'), middle = e => round((e.top + e.bottom) / 2 - (r.top + r.bottom) / 2);
         Object.assign(out, { box: [round(br.width), round(br.height), round(br.left - r.left - 1), middle(br)], first: b.firstElementChild === box, hidden: box.getAttribute('aria-hidden'),
             boxFill: name(bs.backgroundColor, 'background-color', { accent: 'var(--accent)', none: 'transparent' }), boxEdge: name(bs.borderTopColor, 'color', { accent: 'var(--accent)', ink: 'var(--text)', outline: 'var(--outline)' }),
-            ticked: Boolean(tick) && getComputedStyle(tick).display !== 'none',
+            ticked: Boolean(tick) && getComputedStyle(tick).opacity === '1',
             picture: [round(pr.width), round(pr.height), getComputedStyle(pic).borderRadius, round(pr.left - br.right), middle(pr)],
             toTitle: round(tr.left - pr.right), size: getComputedStyle(title).fontSize,
             cut: title.scrollWidth > title.clientWidth && getComputedStyle(title).textOverflow === 'ellipsis', inside: tr.right <= r.right - 1 - 12 + 0.5 });
@@ -1274,6 +1274,117 @@ const fieldLook = async id => {
     const t3 = await look();
     const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.firstElementChild; el.presets = el.presets.map(x => ({ ...x })); return first === el.firstElementChild; })()`);
     ok(t3.cards.length === 8 && t3.cards[0].checked === 'true' && kept, `themes: the app writing its presets and choice back: Midnight Blue on, the eight; the same list keeps its cards (${kept})`);
+}
+
+// Fades (H7, B): a tick box's tick grows in from 0.6, the reset arrow comes and goes, a field's
+// reason and a cycle button's words fade, each in --motion-quick: their ease read at Normal, Fast
+// and Off; then slowed to 2 s and read while they move, and where they end.
+{
+const durOf = (el, prop) => `(() => { const s = getComputedStyle(${el}), ps = s.transitionProperty.split(', '), ds = s.transitionDuration.split(', '), i = ps.indexOf(${JSON.stringify(prop)}); return i < 0 ? 'none' : ds[i % ds.length]; })()`;
+/** What `expr` (in the page) reads at Normal, Fast and Off, joined by spaces. */
+const atLevels = async expr => {
+    const was = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+    const out = [await p.js(expr)];
+    await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); out.push(await p.js(expr));
+    await p.js(`document.documentElement.dataset.motion = 'off'`); out.push(await p.js(expr));
+    await p.js(`(() => { const was = ${was}, r = document.documentElement; if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+        if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+    return out.join(' ');
+};
+const between = (v, a, b) => v > Math.min(a, b) && v < Math.max(a, b);
+/** Waits until what moves in `el` (slowed to 2 s) is 200 ms along, so a read finds it on its way. */
+const along = el => until(`(${el}).getAnimations({ subtree: true }).some(a => a.currentTime > 200)`);
+const quick = '0.12s 0.06s 0s';
+
+// The tick box.
+const tb = `document.querySelector('.kp-control .hk-check')`;
+const markOf = cls => p.js(`(() => { const b = ${tb}, m = b.querySelector('.hk-${cls}'), s = getComputedStyle(m), br = b.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    return { opacity: Number(s.opacity), scale: s.scale === 'none' ? 1 : Number(s.scale), running: m.getAnimations().length > 0,
+        middle: Math.round(Math.abs((mr.top + mr.bottom - br.top - br.bottom) / 2) * 10) / 10 }; })()`);
+await p.js(`${tb}.setAttribute('aria-checked', 'true')`); await eased();
+const tickEase = await atLevels(`${durOf(`${tb}.querySelector('.hk-tick')`, 'opacity')} + '/' + ${durOf(`${tb}.querySelector('.hk-tick')`, 'scale')}`);
+ok(tickEase === '0.12s/0.12s 0.06s/0.06s 0s/0s', `fades: the tick in 120 ms at Normal, scaled by Animations, none under Off (${tickEase})`);
+await p.js(`${tb}.setAttribute('aria-checked', 'false')`); await p.drawn();
+const untickedNow = await markOf('tick');
+ok(untickedNow.opacity === 0 && !untickedNow.running, `fades: unticked, the tick goes at once (${JSON.stringify(untickedNow)})`);
+await eased();
+let unslow = await slowed(tb);
+await p.js(`${tb}.setAttribute('aria-checked', 'true')`); await p.drawn(); await along(tb);
+const growing = await markOf('tick');
+await eased();
+const grown = await markOf('tick');
+ok(growing.running && between(growing.opacity, 0, 1) && between(growing.scale, 0.6, 1) && grown.opacity === 1 && grown.scale === 1 && grown.middle === 0,
+    `fades: the tick grows in from 0.6 as the box is ticked, and stands in its middle (${JSON.stringify({ growing, grown })})`);
+await p.js(`${tb}.setAttribute('aria-checked', 'mixed')`); await p.drawn(); await along(tb);
+const dash = await markOf('some'), tickGone = await markOf('tick');
+await eased();
+const dashEnd = await markOf('some');
+ok(dash.running && between(dash.scale, 0.6, 1) && tickGone.opacity === 0 && dashEnd.opacity === 1 && dashEnd.middle === 0,
+    `fades: some of a set, the dash grows in as the tick does, the tick gone at once (${JSON.stringify({ dash, tickGone, dashEnd })})`);
+await unslow();
+await p.js(`${tb}.setAttribute('aria-checked', 'false')`); await eased();
+// A box drawn ticked (a list written again) shows its tick still: only a change of state moves it.
+const drawnTicked = await p.js(`(async () => { const b = ${tb}.cloneNode(true); b.setAttribute('aria-checked', 'true'); ${tb}.parentElement.append(b);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const m = b.querySelector('.hk-tick'), s = getComputedStyle(m), out = { opacity: s.opacity, scale: s.scale, running: m.getAnimations().length }; b.remove(); return JSON.stringify(out); })()`);
+ok(drawnTicked === '{"opacity":"1","scale":"1","running":0}', `fades: a box drawn ticked shows its tick still (${drawnTicked})`);
+
+// The reset arrow and the cycle button's words, both moved by one press of the cycle button.
+const arrow = `document.querySelector('hk-reset[for="s-key"] button')`;
+const cycleLook = () => p.js(`JSON.stringify((() => { const a = ${arrow}, as = getComputedStyle(a);
+    return { arrow: [Number(as.opacity), as.visibility], words: [...document.querySelectorAll('#s-key hk-fit > span')].map(s => [s.textContent, Number(getComputedStyle(s).opacity), getComputedStyle(s).visibility, s.dataset.was ?? '']) }; })())`).then(JSON.parse);
+await p.js(`document.getElementById('s-key').value = 'Toggle'`); await eased();
+const arrowEase = await atLevels(durOf(arrow, 'opacity')), wordsEase = await atLevels(durOf(`document.querySelector('#s-key .hk-fit-shown')`, 'opacity'));
+ok(arrowEase === quick, `fades: the reset arrow in 120 ms at Normal, scaled by Animations, none under Off (${arrowEase})`);
+ok(wordsEase === quick, `fades: a cycle button's words in 120 ms at Normal, scaled by Animations, none under Off (${wordsEase})`);
+await p.js(`document.getElementById('s-key').value = 'Hold'`); await eased();
+await p.js(`document.querySelectorAll('#s-key hk-fit > span').forEach(s => { s.dataset.was = s.textContent; })`);
+unslow = await slowed(`document.getElementById('s-key')`);
+const unslowArrow = await slowed(arrow);
+await p.click('#s-key button'); await p.drawn(); await along(`document.getElementById('s-key')`);
+const coming = await cycleLook();
+await eased();
+const came = await cycleLook();
+await p.click('#s-key button'); await p.drawn(); await along(`document.getElementById('s-key')`);
+const going = await cycleLook();
+await eased();
+const gone = await cycleLook();
+await unslow(); await unslowArrow();
+ok(between(coming.arrow[0], 0, 1) && coming.arrow[1] === 'visible' && came.arrow.join() === '1,visible',
+    `fades: the reset arrow comes in a fade (${JSON.stringify({ coming: coming.arrow, came: came.arrow })})`);
+ok(between(going.arrow[0], 0, 1) && going.arrow[1] === 'visible' && gone.arrow.join() === '0,hidden',
+    `fades: the reset arrow goes in a fade, and is hidden then (${JSON.stringify({ going: going.arrow, gone: gone.arrow })})`);
+// Pressed, it puts the default back and goes, letting the focus go at once: not as its fade ends
+// (slowed, so a browser that took it at the end would still hold it here).
+await p.js(`document.getElementById('s-key').value = 'Toggle'`); await eased();
+const unslowPressed = await slowed(arrow);
+await p.click('hk-reset[for="s-key"] button'); await p.drawn();
+const letGo = await p.js(`JSON.stringify({ value: document.getElementById('s-key').value, away: ${arrow}.classList.contains('away'), focused: document.activeElement === ${arrow} })`);
+await eased(); await unslowPressed();
+ok(letGo === '{"value":"Hold","away":true,"focused":false}', `fades: the reset arrow pressed goes, letting the focus go at once (${letGo})`);
+const kept = w => w.every(([text, , , was]) => was === text);
+ok(kept(coming.words) && coming.words.every(([, o, v]) => between(o, 0, 1) && v === 'visible')
+    && JSON.stringify(came.words.map(([t, o, v]) => [t, o, v])) === '[["Hold",0,"hidden"],["Toggle",1,"visible"]]',
+    `fades: a cycle button's words cross-fade, both seen while they do, the same words kept (${JSON.stringify({ coming: coming.words, came: came.words })})`);
+
+// A field's reason.
+const reason = `document.querySelector('#folder-field .hk-field-error')`;
+const nameIt = v => p.js(`(() => { const i = document.querySelector('#folder-field input'); i.value = ${JSON.stringify(v)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+const reasonLook = () => p.js(`(() => { const e = ${reason}; return { text: e.textContent, opacity: Number(getComputedStyle(e).opacity), running: e.getAnimations().length > 0 }; })()`);
+await nameIt(''); await eased();
+const reasonEase = await atLevels(durOf(reason, 'opacity'));
+ok(reasonEase === quick, `fades: a field's reason in 120 ms at Normal, scaled by Animations, none under Off (${reasonEase})`);
+await nameIt('My blue'); await eased();
+const none = await reasonLook();
+unslow = await slowed(`document.getElementById('folder-field')`);
+await nameIt(''); await p.drawn(); await along(`document.getElementById('folder-field')`);
+const telling = await reasonLook();
+await eased();
+const told = await reasonLook();
+await unslow();
+await nameIt('My blue'); await eased();
+ok(none.text === '' && none.opacity === 0 && telling.text === 'A preset needs a name' && telling.running && between(telling.opacity, 0, 1) && told.opacity === 1,
+    `fades: a field's reason fades in where its room is kept (${JSON.stringify({ none, telling, told })})`);
 }
 
 // Alignment over the whole page

@@ -151,6 +151,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
   on one eases in and out (120). Only the marker travels: the screen it names changes at once.
   Pills apart keep their fade. On the *Animations* scale, none under Off. Reason: a ground that vanishes in one place and appears in another reads as two changes;
   one that travels shows where the choice went.
+- **What appears fades** (H7; the owner's word, 2026-11-24): a dialog closes in a fade of 90 ms
+  where it stood, its dimming with it, as a menu does; a tick box's tick grows in from 0.6 as it
+  is ticked and goes at once; the reset arrow comes and goes in a fade; a field's reason fades in
+  where its room is kept; the notice bar, drawn, fades in and comes down 4, its room taken at
+  once; a cycle button's words cross-fade. Each 120 ms but the dialog's, on the *Animations*
+  scale, none under Off. Only a change moves them: a list drawn again shows its ticks still.
+  Reason: what is there at once where nothing was reads as a jump; a fade says it came.
 
 ### Which control for what
 

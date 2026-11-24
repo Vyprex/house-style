@@ -83,7 +83,7 @@
     color-scheme: dark;
 }
 
-[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after, [data-motion="off"] *::backdrop {
     transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important;
 }
 
@@ -465,6 +465,10 @@ hk-keys { display: grid; gap: var(--space-3); }
 
 /* 4. A cycle button: names the mode on, with the swap sign; a press switches. As wide as its longest mode. */
 .hk-cycle .hk-icon { color: var(--text-muted); }
+/* Its words cross-fade in --motion-quick as the mode changes (H7, B): hk-fit keeps its words and
+   moves which one shows. */
+.hk-cycle hk-fit > span { transition: opacity var(--motion-quick), visibility var(--motion-quick); }
+.hk-cycle hk-fit > span:not(.hk-fit-shown) { opacity: 0; }
 
 /* 5. Chips: any number of a set. A chosen one is coloured, never wider. */
 .hk-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--type-body); }
@@ -526,15 +530,23 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
    while it is pressed. */
 :not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover > .hk-check.hk-in-control { border-color: var(--text); }
 [aria-pressed="true"] > .hk-check.hk-in-control { border-color: var(--accent); background: var(--accent); }
-[aria-pressed="true"] > .hk-check.hk-in-control > .hk-tick { display: block; }
+[aria-pressed="true"] > .hk-check.hk-in-control > .hk-tick { opacity: 1; scale: 1; transition: opacity var(--motion-quick), scale var(--motion-quick) var(--ease); }
 /* Beside a heading (.hk-on-heading: a group's pick-all), in a line set on the baseline: on the
    heading's letters, its foot on that baseline raised by its half less half the heading's capitals
    (cap, in the heading's size). */
 .hk-check.hk-on-heading { font-size: var(--type-heading); translate: 0 calc(10px - 0.5cap); }
 .hk-check:not(:disabled, [aria-disabled="true"]):hover { border-color: var(--text); }
 .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { border-color: var(--accent); background: var(--accent); }
-.hk-check .hk-icon { width: 14px; height: 14px; stroke-width: 3; }
-.hk-check:not([aria-checked="true"]) .hk-tick, .hk-check:not([aria-checked="mixed"]) .hk-some { display: none; }
+.hk-check { position: relative; }
+.hk-check .hk-icon { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; stroke-width: 3; }
+/* Its tick, or the dash of some, grows in from 0.6 in --motion-quick as the box is ticked, and goes
+   at once (H7, B). Both stand in its middle, out of its flow so its baseline is its own edge ticked
+   or not, unseen while not theirs, so a box drawn again ticked shows its tick still: only a change
+   of state moves it. */
+.hk-check :is(.hk-tick, .hk-some) { opacity: 0; scale: 0.6; }
+.hk-check[aria-checked="true"] .hk-tick, .hk-check[aria-checked="mixed"] .hk-some {
+    opacity: 1; scale: 1; transition: opacity var(--motion-quick), scale var(--motion-quick) var(--ease);
+}
 /* On a picture (.hk-on-picture: a cover's): a dark ground and a white edge, so it reads on any art,
    its edge in ink under the pointer; ticked, the accent, under the pointer too. */
 .hk-check.hk-on-picture { background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
@@ -580,8 +592,13 @@ hk-slider .hk-slider-value {
 hk-slider span.hk-slider-value { display: flex; align-items: center; justify-content: end; cursor: default; }
 hk-slider input.hk-slider-value:hover { border-color: var(--hairline-strong); }
 hk-slider input.hk-slider-value:focus { border-color: var(--accent); background: var(--surface-high); color: var(--text); }
-/* The reset arrow (hk-reset): away, it keeps its place. */
-.hk-reset.away { visibility: hidden; }
+/* The reset arrow (hk-reset): away, it keeps its place; it comes and goes in a fade of
+   --motion-quick (H7, B). */
+.hk-reset {
+    transition: background var(--motion) var(--ease), color var(--motion) var(--ease), border-color var(--motion) var(--ease),
+        opacity var(--motion-quick), visibility var(--motion-quick);
+}
+.hk-reset.away { visibility: hidden; opacity: 0; }
 
 /* A setting's row: its label (and at most one grey line) at the start, its reset arrow and control at the end. */
 .hk-setting-row { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; }
@@ -705,7 +722,10 @@ hk-number[icon].small { width: var(--hk-number-width, 76px); }
 hk-number > .hk-icon { position: absolute; left: 9px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; color: var(--text-faint); pointer-events: none; }
 hk-number[icon] .hk-input { padding-left: 28px; }
 hk-number[icon="score"][data-hk-typed] > .hk-icon { color: var(--score); }
-.hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); }
+.hk-field-error { min-height: 1.45em; margin: 0; font-size: var(--type-small); color: var(--danger); transition: opacity var(--motion-quick); }
+/* A reason fades in, in --motion-quick, where its room is kept (H7, B); one changed for another
+   is rewritten at once. */
+.hk-field-error:empty { opacity: 0; }
 ::placeholder { color: var(--text-faint); }
 
 /* The search field: the icon inside, and × at its right while it holds text (it needs a placeholder:
@@ -954,6 +974,10 @@ hk-fit[data-menu-value] { text-align: left; }
     .hk-dialog[open] { opacity: 0; transform: scale(0.97); }
     .hk-dialog[open]::backdrop { opacity: 0; }
 }
+/* Closing, it and the dimming fade in --motion-close where they stood, kept in the top layer until
+   the fade ends (H7, B), as a menu does (H6). */
+.hk-dialog:not([open]) { opacity: 0; transition: opacity var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete; }
+.hk-dialog:not([open])::backdrop { opacity: 0; transition: opacity var(--motion-close) ease-in; }
 .hk-dialog-body { display: grid; gap: var(--space-4); padding: var(--space-5); }
 .hk-dialog-title { font: var(--weight-strong) var(--type-heading)/1.3 var(--font); }
 .hk-dialog-body > p { margin: 0; color: var(--text-muted); }
@@ -1090,6 +1114,9 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
     padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); border-radius: var(--radius);
     background: var(--accent-soft); color: var(--text); font-size: var(--type-body); font-variant-numeric: tabular-nums;
 }
+/* Drawn, or shown again, it fades in and comes down 4 in --motion-quick, its room taken at once (H7, B). */
+.hk-notice { transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease); }
+@starting-style { .hk-notice { opacity: 0; translate: 0 -4px; } }
 .hk-notice:not(:has(> .hk-button)) { padding-right: var(--space-3); }
 .hk-notice + .hk-notice { margin-top: var(--space-2); }
 .hk-notice > .hk-icon { flex: none; width: 18px; height: 18px; color: var(--accent); }

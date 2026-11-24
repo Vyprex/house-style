@@ -644,6 +644,15 @@ class HkFit extends HTMLElement {
         const all = (this.getAttribute('values') ?? '').split('|');
         const shown = this.getAttribute('value') ?? all[0];
         if (!all.includes(shown)) all.push(shown);
+        // The same words: only which one shows moves, so a cycle button's can cross-fade (H7, B).
+        const had = [...this.children];
+        if (had.length === all.length && had.every((s, i) => s.localName === 'span' && s.textContent === all[i])) {
+            had.forEach((s, i) => {
+                if (all[i] === shown) { s.className = 'hk-fit-shown'; s.removeAttribute('aria-hidden'); }
+                else { s.removeAttribute('class'); s.setAttribute('aria-hidden', 'true'); }
+            });
+            return;
+        }
         this.innerHTML = all.map(v => `<span${v === shown ? ' class="hk-fit-shown"' : ' aria-hidden="true"'}>${escapeHtml(v)}</span>`).join('');
     }
 }
@@ -1155,6 +1164,10 @@ class HkReset extends HTMLElement {
         if (!this.button) return;
         const t = this.target, shown = t?.atDefault?.() === false;
         this.button.classList.toggle('away', !shown);
+        // Going away with the focus, it lets it go at once, as when it was hidden at once: hidden
+        // only as its fade ends (H7, B), the browser takes it then, at the pointer's next move, and
+        // the tooltip begun meanwhile was ended by that focusout.
+        if (!shown && this.button.matches(':focus')) this.button.blur();
         this.button.tabIndex = shown ? 0 : -1;
         this.button.toggleAttribute('aria-hidden', !shown);
         const label = shown ? `Reset to ${t.defaultLabel()}` : 'Reset to default';

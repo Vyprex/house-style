@@ -232,6 +232,38 @@ ok(await caretAtEnd(), 'dialog: opened again, the caret after the whole new text
 await p.key('Escape'); await settled();
 ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
 
+// Closing, a dialog fades as a menu does (H7, B): its ease and its dimming's read while it is
+// closed, at Normal, Fast and Off; then a close slowed to 2 s, read while it fades: where it stood,
+// still in the top layer, its dimming fading with it, a press at its middle landing beneath it, and
+// then gone.
+{
+const dialogEase = () => p.js(`(() => { const d = document.getElementById('d-rename'), s = getComputedStyle(d), b = getComputedStyle(d, '::backdrop');
+    return s.transitionProperty + ' / ' + s.transitionDuration + ' | ' + b.transitionProperty + ' / ' + b.transitionDuration; })()`);
+const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+const eases = { normal: await dialogEase() };
+await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); eases.fast = await dialogEase();
+await p.js(`document.documentElement.dataset.motion = 'off'`); eases.off = await dialogEase();
+await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
+    if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+const fadeOf = s => `opacity, display, overlay / ${s}, ${s}, ${s} | opacity / ${s}`;
+ok(eases.normal === fadeOf('0.09s') && eases.fast === fadeOf('0.045s') && eases.off === 'opacity, display, overlay / 0s | opacity / 0s',
+    `dialog: it closes in a fade of 90 ms, its dimming with it, scaled by Animations, none under Off (${JSON.stringify(eases)})`);
+await p.click('[data-dialog="d-rename"]'); await eased();
+const openAt = await rect('#d-rename');
+await p.js(`document.getElementById('d-rename').style.setProperty('--motion-close', '2s')`);
+await p.key('Escape');
+await until(`document.getElementById('d-rename').getAnimations().some(a => a.currentTime > 200)`);
+const fading = await p.js(`(() => { const d = document.getElementById('d-rename'), r = d.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const fade = d.getAnimations().find(a => a.transitionProperty === 'opacity'), dim = Number(getComputedStyle(d, '::backdrop').opacity);
+    return { open: d.open, drawn: d.checkVisibility(), fading: fade?.playState === 'running', dim: dim > 0 && dim < 1, pressed: d.contains(document.elementFromPoint(x, y)), over: getComputedStyle(d).overlay === 'auto', moved: Math.round(Math.abs(r.left - ${openAt.l}) + Math.abs(r.top - ${openAt.t})) }; })()`);
+await eased();
+const fadedOut = await p.js(`!document.getElementById('d-rename').checkVisibility()`);
+await p.js(`document.getElementById('d-rename').style.removeProperty('--motion-close')`);
+ok(!fading.open && fading.drawn && fading.fading && fading.dim && fading.moved === 0 && fading.over && !fading.pressed && fadedOut,
+    `dialog: closing, it fades where it stood with its dimming, in the top layer, a press going beneath it, then is gone (${JSON.stringify({ ...fading, fadedOut })})`);
+}
+
 // A dialog with a title and ×, wide (H4, item 15): the title 18 px 600 with the small × at its end
 // on its line, the hint 8 under them, 13 px faint, 14 above what follows; 560 wide where the
 // rename is 440; padded 24; Reset all to default at the foot's start, Done at its end; no blur.
