@@ -11,39 +11,31 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 carry** waits: Manhwara is at H0 in its Round 19, its § Next holds *Bring the interface up to H5*
 (d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
 `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-**H6 tagged** (f7910e8, 11-24): chikari's D3, D5, D6 (D4 out, waiting for a screen it serves),
-each on its gate (D3 44 ran, 44 caught, 0 missed; D5 6 ran, 6 caught, 0 missed; D6 64 ran, 64
-caught, 0 missed, and its 31 new or moved faults 31 ran, 31 caught, 0 missed); **no whole run**,
-the owner's word (*"we literally just did that"*, H5's the night before).
-**Batch H7, D10's motion pass, being built before Manhwara's carry** (the owner's *sure*, 11-24:
-*"can't we just include that motion pass and everything else we are doing until Manhwara is
-ready"*; so its Round 2 takes H3–H7 in one). Its survey, answers and picks:
-`reviews/h7-2026-11-24/concept.md` (read it whole first), its looks `taste.html` beside it.
-Bounded by Manhwara's movement rules 1, 2, 4, 8. Taken, all four groups (the survey's
-*picks*): **A** the marker that slides; **B** fades (a dialog closing 90; the tick, the reset
-arrow, a field's error, the notice bar, the cycle button 120); **C** what opens in a fade and a
-drop of 4 (240); **D** the placeholder's **shimmer** after 300 ms while loading, Manhwara's reader
-page waiting with the chapter's title. Then four kit kinds under *Animations* (slides, fades,
-unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
-One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
-the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C committed**
-(c89cf68, cf5d0e1, 18ece40). **The press on a long list** (`kit/measure/unfold.mjs`,
-`has-cost.mjs`; 500 rows, CPU 4×): the fixes (2466d0b) and the `:has()` rules (54abc46) committed.
-Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
-**The FLIP unfold** (`kit/measure/flip-unfold.js`, `flip-trace.mjs`, the look `flip.html`; the
-figures in its commits). The owner (11-25): *"flips look way cleaner, if its withing our rules, go
-with that"*, and a clean way for both. Both ways now within rule 2 as no motion is: the closings'
-heavy frames were the folding box shown as a block, its bar set `hidden`, and a `hidden` in the
-list sets off the kit's `[hidden]`-in-`:has()` rules, the whole list restyled (this commit).
-**Seen, not measured:** the kit may pay the same: `scrollbar.js` `draw()` sets a box not shown
-`hidden=false` (0/0), so a group whose sub-rows fit would flip its bar at each open (the stage's
-all overflow). To the owner with the next kit item.
-**The exact next step:** the owner's word on closing by `margin` (put 11-25): **taken** (11-25,
-*Margin*, as recommended). FLIP both ways into the kit, closing by `margin` (nothing
-pinned, no content-visibility undone, a lighter press, 65–91 ms against 98–114, the frames the
-same); the folding box hidden by `.hk-row-group:not([data-open], [data-folding])`, so it keeps
-its own display (its `INTERFACE.md` rule, picks.js, `kit.css`, list-options, the look, the
-gate). Then item D.
+**H6 tagged** (f7910e8, 11-24; each item on its gate, no whole run, the owner's word).
+**Batch H7, D10's motion pass, before Manhwara's carry** (the owner's *sure*, 11-24; its Round 2
+takes H3–H7 in one): `reviews/h7-2026-11-24/concept.md` (read it whole first), looks in
+`taste.html`; bounded by Manhwara's movement rules 1, 2, 4, 8. **A** the sliding marker, **B**
+fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms and the reader's
+page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
+loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
+(*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A, B, C committed**
+(c89cf68, cf5d0e1, 18ece40); the press on a long list fixed (2466d0b, 54abc46). Not yet measured:
+six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
+not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
+restyling the list (52fcc94's cause). To the owner with the FLIP.
+**The FLIP in the kit, closing by margin** (the owner's word, 11-25): **built, NOT committed** —
+in the newer device's working tree only, 9 files (handed over past 150k). `picks.js` `unfold`,
+`fold`, `settle`; a press or the app turning `aria-expanded` ends a fold; sub-rows written in later
+unfold by the observer; its time the group's `transition: none var(--motion) var(--ease)`
+(`kit.css`). Changed from the look the owner saw: the row's ground eases back from the press, not
+after the fold (else 480 ms in all) — tell the owner. list-options rewritten for it; 19 new faults
+for the six fade ones, three stale fixed; `--planted`: all 1286 would be planted; `all.mjs` 11
+runs, all passed. `INTERFACE.md` rewritten with **`FIGURES` a placeholder**; `unfold.mjs` has
+ways `kit` and `off`; `flip.html` shows the kit against Off.
+**The exact next step:** `node kit/measure/unfold.mjs kit off` with nothing else running (about 3
+min), its figures for `FIGURES`; the gate (`faults.mjs --changed` by `Start-Process`, watched with
+Monitor; about 25 faults, about 25 min); commit with its numbers, push; the owner's look on
+`flip.html` (`node kit/web/tools/serve.mjs 0`), with the ground and the scrollbar. Then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
