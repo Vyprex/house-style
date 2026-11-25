@@ -19,28 +19,28 @@ fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms
 page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
-committed** (c89cf68, cf5d0e1, 18ece40, 8ec3609, 4792cdc; the messages hold the measures and the
-gates' numbers; the kinds' parts seen and kept by the owner, 11-25); the press on a long list
-fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
-six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
-not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
-restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The closing layout fixed and committed** (f663789; the owner kept it, 11-25; its gate 22 ran,
-22 caught, 0 missed): a menu opens in 150, closes in 120 with its 4 px sliding back.
-**The empty stage at a part's tab fixed and committed** (f5c9e92, kept; gate 8 ran, 8 caught,
-0 missed): the page before stays in sight until the new one is drawn and fitted. 1343 faults.
-**The exact next step: the stage drawn in place** (the owner's *sure*, 11-25), before the whole
-run. **Measured** (11-25, every part pressed once): each press loads a new page in a new iframe,
-17 files, ~520–600 KB (serve.mjs `no-store`; kit.css 157 KB, options.js 125 KB, the kit's modules
-in rounds, then the recipe): a recipe's stage whole at ~70 ms on average (slowest notice 216), a
-checks' part ~130 ms (fixture.html, every section, loaded then cut down); the recipes redrawn in
-one stage.html already loaded ~23 ms (chips 86, list 57, answers 54: their own setup). Agreed:
-keep the stage's page loaded and draw the next part in it (a recipe imported, drawn, set up; a
-checks' part's section shown in the fixture.html loaded), f5c9e92's swap kept for the slow few;
-weighed: caching the files, as it is. `stage-frames.mjs` before and after; its check, faults, the
-gate, the owner's look, the commit.
+committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
+six `:has()` rules over `aria-checked`; `scrollbar.js` `draw()` setting a box not shown
+`hidden=false` (52fcc94's cause; with the FLIP, 11-25, nothing seen by eye).
+The closing layout (f663789) and the empty stage at a part's tab (f5c9e92) committed, kept.
+**The stage drawn in place** (the owner's *sure*, 11-25): **done, not committed, its gate not yet
+run.** Why a part took a while: each press loaded a new page in a new iframe, 17 files, ~520–600
+KB, ~70 ms a recipe's, ~130 a checks' part. Now `stage.html` has
+`drawPart(search)` (recipe fetched, then at once the layers closed `fromHistory`, drawn, address
+`replaceState`d), `fixture.html` `showPart` (`cut`: what was cut away shown again, then cut);
+`app.js` `keptFrame` (the stage in sight of the same kind), `drawIn`, `around` (the page round the
+kept stage row, never moved: a moved iframe loads anew), `fitTo`, `pageHtml`, `markNav`,
+`wireStage`; `repick` draws in place too. `stage-frames.mjs` (taught in-place): 44 parts, 0 frames
+empty, 0 heights changed, 0 frames heading and stage apart, 25 drawn in place (10–38 ms), drawn
+54 ms on average (122 before); the 19 between a recipe's and a checks' stage still load anew,
+until those parts have recipes. Check 16 (4 parts; cards after another's cut; a dialog closed,
+the hash kept; a pick in place, its address), 8 new faults (1351, all planted); four checks read
+the stage's address from its page, not `src` (configurator ×3, list-options ×1). Suites: 11 runs,
+all passed (316 s, 1 at once). **Exact next step: the gate** (`faults.mjs --changed`, 33 faults,
+about 35 min one at a time; Start-Process, a log, Monitor); the owner's look (kit.html between
+parts of a kind, a pick); kept, commit (the measures, check 16, its faults, the gate, the suites).
 Then H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor):
-1343 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
+1351 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
 push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
 hook's false sends-back (`LESSONS.md`, 11-25, five that day).
 
