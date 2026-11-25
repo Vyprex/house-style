@@ -38,7 +38,8 @@ list sets off the kit's `[hidden]`-in-`:has()` rules, the whole list restyled (t
 **Seen, not measured:** the kit may pay the same: `scrollbar.js` `draw()` sets a box not shown
 `hidden=false` (0/0), so a group whose sub-rows fit would flip its bar at each open (the stage's
 all overflow). To the owner with the next kit item.
-**The exact next step:** FLIP both ways into the kit, closing by `margin` (recommended: nothing
+**The exact next step:** the owner's word on closing by `margin` (put 11-25, not yet answered;
+a session asks it first), then FLIP both ways into the kit, closing by `margin` (recommended: nothing
 pinned, no content-visibility undone, a lighter press, 65–91 ms against 98–114, the frames the
 same); the folding box hidden by `.hk-row-group:not([data-open], [data-folding])`, so it keeps
 its own display (its `INTERFACE.md` rule, picks.js, `kit.css`, list-options, the look, the
