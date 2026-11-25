@@ -25,19 +25,18 @@ fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not 
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The closing layout fault, fixed, not yet committed** (11-25, in the working tree): a menu's
-column, the filter panel's grid and the top dialog's column now on the part, only display tied to
-open; `--motion-open` 150 ms for a menu or panel, `--motion-close` 120 (a dialog's too), the
-close sliding the 4 px back (`[data-side="up"]` the other way); `layers.test.mjs` reads each mid-fade
-(the menu down and opened up, a panel, a top dialog, built and opened by `layers.js`) and the
-eases open and closed; 10 faults new, 3 retexted (1338, all planted); `INTERFACE.md` *A menu or
-panel* and *What appears fades*, `options.js`'s dialog line, at 120. Seen failing before the fix (the
-8 new or changed checks alone), passing after. **The owner kept it** (11-25, at the look). The
-gate (`faults.mjs --changed`, 22 faults, ~20 min) was started as the session handed over; its
-`faults-run.txt` holds the numbers. **The exact next step:** read them (all 22 caught, or mend a
-miss and run it again), then commit the kit change with them, push. Then H7's whole run,
-`node kit/web/test/faults.mjs --whole tag` (Start-Process, its output to a log, Monitor): 1338
-faults, about 6 hours (16 s a fault); under 2.5 GB free it goes 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
+**The closing layout fixed, uncommitted** (working tree; the owner kept it, 11-25): the layouts
+on the part, only display tied to open; `--motion-open` 150, `--motion-close` 120 (a dialog's too),
+the 4 px sliding back; `layers.test.mjs` reads each mid-fade, seen failing before the fix; 10
+faults new, 3 retexted (1338); `INTERFACE.md` and `options.js` at 120. **The exact next step:** the
+gate's numbers in `faults-run.txt` (22 faults, started at the handover), then the kit commit with
+them, push. **Then two flashes the owner saw** opening a part's tab (11-25): (1) every hk-menu
+drawn an instant as a fading column. Read, not shown: drawn in the flow before its script makes it
+a popover, it is then hidden through the closing fade. Likely fix: `:is(hk-menu, hk-popover):not([popover])
+{ display: none }`, a check of a part's first frames, a fault. (2) kit.html's own heading (*The
+house kit*) an instant on most tabs: cause not looked for. Each with the look and the gate.
+Then H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor):
+1338 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
 push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
 hook's false sends-back (`LESSONS.md`, 11-25, a third that day).
 
