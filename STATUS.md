@@ -25,7 +25,13 @@ fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not 
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The exact next step:** H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process,
+**First, a fault the owner saw** (11-25): closing the sort menu or a chapter's options, the fade
+shows the items run together in one row. Cause found, not fixed: a layout set only while open is
+lost as closing begins, the fade keeping it drawn 90 ms: `kit.css` `.hk-menu:popover-open`'s
+`flex-direction: column` (870), `.hk-filter-panel:popover-open`'s grid (974), `.hk-dialog.hk-top[open]`'s
+column (1008). Fix: the layout on the part itself, only display tied to open; a check reading the
+items' places mid-fade, a fault for each; the owner's look; the gate. Then, **the exact next
+step:** H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process,
 its output to a log, Monitor): 1328 faults, about 6 hours (16 s a fault); under 2.5 GB free it
 goes 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
 push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
