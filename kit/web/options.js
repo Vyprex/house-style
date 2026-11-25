@@ -350,7 +350,7 @@ export const parts = [
             'Rows of one height in a list', 'A line at each row\'s top, none under the last',
             'As the list narrows, what gives way: the title\'s room past its longest title, the columns to their floors, the gaps toward 12 only as far as that brings a cut title whole, the title to its floor (200, or its longest title), the gaps to 12 to keep that floor, then a column hides',
             'A list whose rows open ends its rows 24 in, as its sub-rows',
-            'Opened by its toggle, a row\'s sub-rows take their room at once and fade in, coming down 4, in 240; closed, they go at once',
+            'Opened by its toggle, a row\'s sub-rows take their room at once, the rows below sliding down from where they stood and the box uncovered with them, in 240; closed, the rows slide back up over the box, then it goes',
             'The head row lower than a row, its names small, capital, faint',
             'Tick boxes 20, 12 from the list\'s edge, faint until hovered or one is ticked',
             'Shift-click, a drag over tick boxes, Ctrl+A, Esc', 'The selection bar at the window\'s foot: Selected 3 / 54, Clear, the actions, the buttons flat',

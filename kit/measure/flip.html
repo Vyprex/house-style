@@ -6,9 +6,10 @@
 <title>Sub-rows: fade or FLIP</title>
 <link rel="icon" href="data:,">
 <!-- The owner's look at H7 item C's FLIP unfold (concept.md picks 5; unfold.mjs measures it): the
-     configurator's list stage twice, as built (a fade and a drop of 4) and with flip-unfold.js run
-     in it. Served from kit/: node kit/web/tools/serve.mjs 0, then /measure/flip.html. Nothing of
-     the FLIP is in the kit. -->
+     configurator's list stage twice. Until 11-25 as built (a fade and a drop of 4) and with
+     flip-unfold.js run in it; since the FLIP went into the kit (closing by margin), as built and
+     under Animations Off, the press alone. Served from kit/: node kit/web/tools/serve.mjs 0, then
+     /measure/flip.html. -->
 <script src="../web/theme-early.js" data-app="house-kit"></script>
 <link rel="stylesheet" href="../web/kit.css">
 <style>
@@ -25,24 +26,23 @@
 </head>
 <body>
 <header>
-    <h1>A row's sub-rows: fade or FLIP</h1>
+    <h1>A row's sub-rows: the kit's FLIP</h1>
     <label><input type="checkbox" id="slow"> slower (720 ms, to watch it)</label>
     <label><input type="checkbox" id="long"> a long list (500 rows)</label>
 </header>
 <div class="panes">
-    <div class="pane"><h2>Fade and drop (as built)</h2><p>the sub-rows take their room at once, fading in and dropping 4; the rows below jump</p><iframe id="fade" title="Fade and drop"></iframe></div>
-    <div class="pane"><h2>FLIP</h2><p>the rows below slide down and the sub-rows are uncovered top down; closing runs it back</p><iframe id="flip" title="FLIP"></iframe></div>
+    <div class="pane"><h2>FLIP (as built)</h2><p>opened, the rows below slide down and the sub-rows are uncovered top down; closed, the rows slide up over them, the box kept in the flow by a margin</p><iframe id="flip" title="FLIP"></iframe></div>
+    <div class="pane"><h2>Animations Off</h2><p>the press alone: the sub-rows there, and gone, at once</p><iframe id="off" title="Animations Off"></iframe></div>
 </div>
 <script type="module">
 const stage = '../configurator/stage.html?part=list&sub-rows=on&picks=off&picture=cover&gap=24';
-const flipJs = await (await fetch('./flip-unfold.js')).text();
 const slow = document.getElementById('slow'), long = document.getElementById('long');
 const timed = d => d.documentElement.style.setProperty('--motion', slow.checked ? '720ms' : '');
 // The list grown to about 500 rows as unfold.mjs grows it: its groups cloned in turn.
 const grown = d => { const groups = [...d.querySelectorAll('#stage .hk-row-group')], parent = groups[0]?.parentElement;
     if (!parent) return; let n = 0;
     while (parent.querySelectorAll(':scope > .hk-row-group, :scope > .hk-row').length < 500) parent.append(groups[n++ % groups.length].cloneNode(true)); };
-for (const id of ['fade', 'flip']) {
+for (const id of ['flip', 'off']) {
     const frame = document.getElementById(id);
     frame.addEventListener('load', () => {
         const d = frame.contentDocument;
@@ -50,7 +50,7 @@ for (const id of ['fade', 'flip']) {
         const ready = () => { if (!d.querySelector('#stage .hk-row-group')) { requestAnimationFrame(ready); return; }
             if (long.checked) grown(d);
             timed(d);
-            if (id === 'flip') { const j = d.createElement('script'); j.textContent = `globalThis.FLIP = { close: 'flip' };` + flipJs; d.body.append(j); } };
+            if (id === 'off') d.documentElement.dataset.motion = 'off'; };
         ready();
     });
     frame.src = stage;

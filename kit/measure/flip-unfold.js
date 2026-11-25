@@ -1,3 +1,5 @@
+// The trial, kept as the record: since 11-25 the kit unfolds by FLIP itself (picks.js, closing by
+// margin), and this file run in a page holding it moves the rows twice.
 // A row's sub-rows unfolded by FLIP (H7 item C, concept.md picks 5), not in the kit: the layout
 // changed once, at the press; then only the rows in the window move, by translate (the
 // compositor's), and the sub-rows' box is revealed by a clip, top down. Closing runs it back, the

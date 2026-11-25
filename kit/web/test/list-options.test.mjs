@@ -262,41 +262,104 @@ await eased();
 const shutAt = JSON.parse(await p.js(toggleState));
 ok(shutAt.expanded === 'false' && !shutAt.shown && shutAt.label === 'Show its chapters' && shutAt.turned === 'none', `sub-rows: the toggle closes it again (${JSON.stringify(shutAt)})`);
 ok(shutAt.said === 'The toggle said change: false' && Math.abs(shutAt.nextTop - closedAt.nextTop) < 0.5, `sub-rows: change said with false, the rows below back (${shutAt.said})`);
-// Opened by the toggle, the sub-rows take their room at once and fade in, coming down 4, in --motion
-// (H7, C): its time at Normal, Fast and Off; slowed to 2 s, read while they move and where they end,
-// the next row where it will stand from the first frame, the mark gone once done; closed, at once.
-// Sub-rows the app writes in only on change unfold too; a group drawn again open shows them still.
+// Opened by the toggle, the sub-rows unfold by FLIP in --motion (H7, C; the owner's word,
+// 2026-11-25): the list laid out once, at the press; the rows below slide down from where they stood
+// and the box is uncovered top down with them; closed, the box is kept and covered as the rows slide
+// up, then it goes with nothing below moving. Its time at Normal, Fast and Off; slowed to 2 s, read
+// while they move and where they end. A press while they fold ends the fold first, and so does the
+// app turning the toggle. Sub-rows the app writes in only on change unfold too; a group drawn again open shows them
+// still. Pressed by a click in the page, the pointer kept away, so the row's ground is its own.
 {
 const group = `document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)')`;
-const unfoldLook = () => p.js(`(() => { const g = ${group}, b = g.querySelector('.hk-sub-rows'), s = b && getComputedStyle(b), [, y = '0px'] = !s || s.translate === 'none' ? [] : s.translate.split(' ');
-    return { shown: !!b?.checkVisibility(), opacity: s ? Number(s.opacity) : null, y: parseFloat(y), next: Math.round(g.nextElementSibling.getBoundingClientRect().top), marked: g.hasAttribute('data-hk-unfolding'), running: !!b?.getAnimations().length }; })()`);
+const press = async () => { await p.js(`${group}.querySelector('.hk-row-toggle').click()`); await p.drawn(); };
+// How much of the box its clip shows (1, all), the next row's drawn top and where it is laid out, and
+// the room between that row and the box's shown foot. Of the rows below, those in the window at the
+// press or after it that do not move (missed), and those moving that are in it at neither (needless).
+const unfoldLook = () => p.js(`(() => { const g = ${group}, b = g.querySelector('.hk-sub-rows'), next = g.nextElementSibling, s = b && getComputedStyle(b);
+    const yOf = r => { const t = getComputedStyle(r).translate; return t === 'none' ? 0 : parseFloat(t.split(' ')[1] ?? '0'); };
+    const v = (s?.clipPath.match(/inset\\(([^)]*)\\)/)?.[1] ?? '0').trim().split(/\\s+/).map(parseFloat), cut = (v[2] ?? v[0]) / 100;
+    const y = yOf(next), top = next.getBoundingClientRect().top, bb = b?.getBoundingClientRect(), folding = g.hasAttribute('data-folding');
+    const h = bb ? bb.height + parseFloat(s.marginTop) + parseFloat(s.marginBottom) : 0;
+    let missed = 0, needless = 0;
+    for (let r = next; r; r = r.nextElementSibling) {
+        const rb = r.getBoundingClientRect(), laid = rb.top - yOf(r), at = laid + (folding ? h : -h), moving = r.getAnimations().length > 0;
+        const seen = [at, laid].some(t => t < innerHeight && t + rb.height > 0);
+        if (seen && !moving) missed++; if (!seen && moving) needless++;
+    }
+    return { shown: !!b?.checkVisibility(), showing: Math.round((1 - cut) * 1000) / 1000, y: Math.round(y * 10) / 10, top: Math.round(top), laid: Math.round(top - y),
+        gap: bb?.height ? Math.round(top - (bb.top + (1 - cut) * bb.height)) : null, marked: g.hasAttribute('data-hk-unfolding'), folding, margin: g.style.marginBottom,
+        running: !!b?.getAnimations().length || !!next.getAnimations().length, missed, needless,
+        ease: (b?.getAnimations()[0]?.effect.getTiming().easing ?? '').replace(/\\s/g, '') === getComputedStyle(document.documentElement).getPropertyValue('--ease').replace(/\\s/g, ''),
+        ground: getComputedStyle(g.querySelector('.hk-row')).backgroundColor }; })()`);
 const along = () => until(`${group}.querySelector('.hk-sub-rows')?.getAnimations().some(a => a.currentTime > 200)`);
+// The time of the box's and the next row's animations, opening and closing, at Normal, Fast and Off.
+const timesOf = () => p.js(`(() => { const g = ${group}, d = a => a ? Math.round(a.effect.getTiming().duration) : 'none'; return d(g.querySelector('.hk-sub-rows').getAnimations()[0]) + '/' + d(g.nextElementSibling.getAnimations()[0]); })()`);
 const was = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
-// Marked again in the read: under Off the unfold ends, and its mark goes, before a later read.
-const timeOf = () => p.js(`(() => { const g = ${group}; g.setAttribute('data-hk-unfolding', ''); const s = getComputedStyle(g.querySelector('.hk-sub-rows')); return s.animationName + '/' + s.animationDuration; })()`);
-await p.click('#stage .hk-row-toggle'); await p.drawn();
-const unfoldTime = [await timeOf()];
-await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); unfoldTime.push(await timeOf());
-await p.js(`document.documentElement.dataset.motion = 'off'`); unfoldTime.push(await timeOf());
+await park(); await eased();
+const unfoldTime = [], started = [];
+// Each animation the presses start counted: under Off none is started at all, not one of 0 ms that
+// ends before a frame and so is never seen by getAnimations.
+await p.js(`(() => { const a = Element.prototype.animate; window.hkAnimate = a; window.hkStarted = 0;
+    Element.prototype.animate = function (...x) { window.hkStarted++; return a.apply(this, x); }; })()`);
+for (const set of ['', `document.documentElement.style.setProperty('--motion-scale', '0.5')`, `document.documentElement.dataset.motion = 'off'`]) {
+    if (set) await p.js(set);
+    await p.js(`window.hkStarted = 0`);
+    await press(); const opening = await timesOf(); await press(); unfoldTime.push(opening + ' ' + await timesOf());
+    started.push(await p.js(`window.hkStarted`));
+}
 await p.js(`(() => { const was = ${was}, r = document.documentElement; if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
-    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
-await eased(); await p.click('#stage .hk-row-toggle'); await eased();
-ok(unfoldTime.join(' ') === 'hk-unfold/0.24s hk-unfold/0.12s hk-unfold/0s', `sub-rows: they unfold in 240 ms at Normal, scaled by Animations, none under Off (${unfoldTime.join(' ')})`);
+    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level;
+    Element.prototype.animate = window.hkAnimate; delete window.hkAnimate; delete window.hkStarted; })()`);
+await eased();
+ok(unfoldTime.join(', ') === '240/240 240/240, 120/120 120/120, none/none none/none' && started[0] > 0 && started[2] === 0, `sub-rows: they unfold and fold back in 240 ms at Normal, scaled by Animations, none under Off, none started (${unfoldTime.join(', ')}; started ${started.join(', ')})`);
 const unslowGroup = await slowed(group);
-await p.click('#stage .hk-row-toggle'); await p.drawn(); await along();
+const shutLook = await unfoldLook();
+await press(); await along();
 const unfolding = await unfoldLook();
 await eased();
 const unfolded = await unfoldLook();
-await p.click('#stage .hk-row-toggle'); await p.drawn();
-const folded = await unfoldLook();
+await press(); await along();
+const folding = await unfoldLook();
 await eased();
-ok(unfolding.running && unfolding.opacity > 0 && unfolding.opacity < 1 && unfolding.y > -4 && unfolding.y < 0 && unfolded.opacity === 1 && unfolded.y === 0 && !unfolded.marked && unfolding.next === unfolded.next,
-    `sub-rows: opened, they take their room at once and fade in, coming down 4 (${JSON.stringify({ unfolding, unfolded })})`);
-ok(!folded.shown && !folded.marked && !folded.running, `sub-rows: closed, they go at once (${JSON.stringify(folded)})`);
+const folded = await unfoldLook();
+ok(unfolding.running && unfolding.showing > 0 && unfolding.showing < 1 && unfolding.top > shutLook.top && unfolding.top < unfolded.top && Math.abs(unfolding.laid - unfolded.top) <= 1
+    && unfolding.gap >= -4 && unfolding.gap <= 8 && unfolding.missed === 0 && unfolding.needless === 0 && unfolding.ease && !unfolded.running && unfolded.showing === 1 && unfolded.y === 0 && !unfolded.marked,
+    `sub-rows: opened, the list laid out at once, the rows below slide down from where they stood, the box uncovered with them (${JSON.stringify({ shutLook, unfolding, unfolded })})`);
+ok(folding.shown && folding.folding && folding.running && folding.showing > 0 && folding.showing < 1 && folding.top > shutLook.top && folding.top < unfolded.top && Math.abs(folding.laid - shutLook.top) <= 1
+    && folding.gap >= -4 && folding.gap <= 8 && folding.missed === 0 && folding.needless === 0 && folding.ease,
+    `sub-rows: closed, the box kept and covered as the rows below slide up (${JSON.stringify(folding)})`);
+ok(!folded.shown && !folded.folding && !folded.marked && !folded.running && folded.margin === '' && folded.y === 0 && Math.abs(folded.top - shutLook.top) <= 1 && folded.ground !== surfaceLow,
+    `sub-rows: folded, the box goes with its margin, nothing below moving (${JSON.stringify(folded)})`);
+// Opened, closed, and pressed again while it folds.
+await press(); await eased(); await press(); await along(); await press();
+const again = await unfoldLook();
+await eased();
+const againEnd = await unfoldLook();
+await press(); await eased();
+ok(again.shown && !again.folding && again.margin === '' && again.running && againEnd.showing === 1 && Math.abs(againEnd.top - unfolded.top) <= 1 && !againEnd.marked,
+    `sub-rows: a press while they fold ends the fold first, then they unfold (${JSON.stringify({ again, againEnd })})`);
+// Opened, and pressed again while they unfold: the unfold ends first, so the box and the next row
+// each run the fold alone, not the unfold's animation left beside it.
+await press(); await along(); await press();
+const shutUnfolding = { ...await unfoldLook(), ...JSON.parse(await p.js(`(() => { const g = ${group};
+    return JSON.stringify({ box: g.querySelector('.hk-sub-rows').getAnimations().length, next: g.nextElementSibling.getAnimations().length }); })()`)) };
+await eased();
+const shutUnfolded = await unfoldLook();
+ok(shutUnfolding.folding && shutUnfolding.box === 1 && shutUnfolding.next === 1 && !shutUnfolded.shown && !shutUnfolded.running && shutUnfolded.margin === '' && Math.abs(shutUnfolded.top - shutLook.top) <= 1,
+    `sub-rows: a press while they unfold ends the unfold first, then they fold (${JSON.stringify({ shutUnfolding, shutUnfolded })})`);
+// The app turning the toggle against a fold under way, no press: the fold ends, the group as drawn.
+const drawnAs = async v => { await p.js(`${group}.querySelector('.hk-row-toggle').setAttribute('aria-expanded', '${v}')`); await p.drawn(); return unfoldLook(); };
+await press(); await along();
+const shutMidway = await drawnAs(false);
+await eased(); await press(); await eased(); await press(); await along();
+const openMidway = await drawnAs(true);
+await eased(); await press(); await eased();
+ok(!shutMidway.shown && !shutMidway.marked && !shutMidway.running && openMidway.shown && !openMidway.folding && !openMidway.running && openMidway.margin === '' && openMidway.showing === 1,
+    `sub-rows: the app turning the toggle while they fold ends the fold, the group as drawn (${JSON.stringify({ shutMidway, openMidway })})`);
 // Written in by the app only on change, 100 ms after the press.
 await p.js(`(() => { const g = ${group}, b = g.querySelector('.hk-sub-rows'); b.remove();
     g.querySelector('.hk-row-toggle').addEventListener('change', e => { if (e.detail.value) setTimeout(() => g.append(b), 100); }, { once: true }); })()`);
-await p.click('#stage .hk-row-toggle'); await p.drawn(); await along();
+await press(); await along();
 const writtenIn = await unfoldLook();
 await eased();
 // Drawn again, open: the group written anew.
@@ -304,9 +367,9 @@ await p.js(`(() => { const g = ${group}; window.hkGroupWas = g; g.replaceWith(g.
 const drawnAgain = await unfoldLook();
 await p.js(`${group}.replaceWith(window.hkGroupWas); delete window.hkGroupWas`); await p.drawn();
 await unslowGroup();
-await p.click('#stage .hk-row-toggle'); await eased();
-ok(writtenIn.shown && writtenIn.running && writtenIn.opacity > 0 && writtenIn.opacity < 1, `sub-rows: written in by the app only on change, they unfold too (${JSON.stringify(writtenIn)})`);
-ok(drawnAgain.shown && !drawnAgain.running && drawnAgain.opacity === 1 && !drawnAgain.marked, `sub-rows: a group drawn again open shows them still (${JSON.stringify(drawnAgain)})`);
+await press(); await eased();
+ok(writtenIn.shown && writtenIn.running && writtenIn.showing > 0 && writtenIn.showing < 1 && writtenIn.gap >= -4 && writtenIn.gap <= 8, `sub-rows: written in by the app only on change, they unfold too (${JSON.stringify(writtenIn)})`);
+ok(drawnAgain.shown && !drawnAgain.running && drawnAgain.showing === 1 && !drawnAgain.marked, `sub-rows: a group drawn again open shows them still (${JSON.stringify(drawnAgain)})`);
 }
 // A row partly scrolled off the window's top, where the browser's scroll anchoring would hold what is
 // below it instead: opening, and closing, still moves that row by 0.
@@ -358,7 +421,8 @@ ok(byEnter === 'true true' && bySpace === 'false true', `sub-rows: Enter and Spa
 // box by whole rows, and from its end goes on to the page.
 await onStage('sub-rows=on&picks=off');
 await p.js(`window.g = document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)'); window.area = g.querySelector('.hk-scroll-area')`);
-await p.click('#stage .hk-row-toggle'); await settled();
+// Unfolded: while it unfolds, the rows below and its clip are over where the wheel goes.
+await p.click('#stage .hk-row-toggle'); await eased();
 const scrollbar = JSON.parse(await p.js(`JSON.stringify((() => { const b = g.querySelector('.hk-sub-rows hk-scrollbar'); return { shown: b.checkVisibility() && !b.hidden, handle: b.querySelector('.hk-scroll-handle').getBoundingClientRect().height, track: b.querySelector('.hk-scroll-track').clientHeight, part: area.clientHeight / area.scrollHeight }; })())`));
 ok(scrollbar.shown && scrollbar.part < 1 && Math.abs(scrollbar.handle - scrollbar.part * scrollbar.track) < 1, `sub-rows: once opened, the box's scrollbar shows, its handle in proportion (${JSON.stringify(scrollbar)})`);
 const inBox = await p.js(`(() => { const r = g.querySelector('.hk-sub-rows').getBoundingClientRect(); return { x: r.left + 200, y: r.top + 150 }; })()`);

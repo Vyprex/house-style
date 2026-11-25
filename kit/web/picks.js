@@ -268,19 +268,84 @@ function rowToggled(e) {
     toggle.setAttribute('aria-expanded', String(open));
     const other = toggle.dataset.otherLabel;
     if (other) { toggle.dataset.otherLabel = toggle.getAttribute('aria-label') ?? ''; toggle.setAttribute('aria-label', other); }
-    // Opened, its group is marked until its sub-rows have unfolded (kit.css, H7 C): marked at the
-    // press, so sub-rows written in only then unfold too, and a list drawn again shows them still.
-    toggle.closest('.hk-row-group')?.toggleAttribute('data-hk-unfolding', open);
+    const group = toggle.closest('.hk-row-group');
+    if (group) {
+        // A fold under way ends first; closing, the box is kept shown (data-folding) to be measured.
+        if (folds.has(group)) settle(group);
+        if (!open) group.setAttribute('data-folding', '');
+        // Opened, its group is marked until its sub-rows have unfolded: marked at the press, so
+        // sub-rows written in only then unfold too, and a list drawn again shows them still.
+        group.toggleAttribute('data-hk-unfolding', open);
+        openOf(toggle);
+    }
     say(toggle, 'change', open);
+    // After change, so sub-rows the app writes in at once are there to unfold.
+    if (group) (open ? unfold : fold)(group);
 }
 document.addEventListener('click', rowToggled, true);
-for (const type of ['animationend', 'animationcancel']) document.addEventListener(type, e => {
-    if (e.animationName === 'hk-unfold' && e.target.matches('.hk-sub-rows')) e.target.parentElement.removeAttribute('data-hk-unfolding');
-});
+// The sub-rows unfold by FLIP (H7, C; the owner's word, 2026-11-25): the list laid out once, at the
+// press, as with no motion; then only what is in the window moves, by what the compositor moves
+// cheaply (rule 2): the rows below by translate, the box uncovered or covered by a clip, top down.
+// Its time is the group's transition (kit.css): --motion and --ease, 0 under Off.
+const folds = new WeakMap(); // a group → its fold's animations, while they run
+const timingOf = group => { const s = getComputedStyle(group); return { duration: parseFloat(s.transitionDuration) * 1000 || 0, easing: s.transitionTimingFunction }; };
+const boxOf = group => group.querySelector(':scope > .hk-sub-rows');
+/** The room the box takes in the list: its height and its margins. */
+const roomOf = box => { const s = getComputedStyle(box); return box.getBoundingClientRect().height + parseFloat(s.marginTop) + parseFloat(s.marginBottom); };
+/** The rows after the group that a fold of `h` shows: from the window's top to its foot and `h` past it. */
+const below = (group, h) => {
+    const rows = [];
+    for (let n = group.nextElementSibling; n; n = n.nextElementSibling) {
+        const r = n.getBoundingClientRect();
+        if (r.top > innerHeight + h) break;
+        if (r.bottom > 0) rows.push(n);
+    }
+    return rows;
+};
+const shut = 'inset(0 0 100% 0)', whole = 'inset(0 0 0% 0)';
+/** A fold ended where it would end: its animations gone, its marks and margin with them. */
+function settle(group) {
+    for (const a of folds.get(group) ?? []) a.cancel();
+    folds.delete(group);
+    group.removeAttribute('data-folding');
+    group.style.marginBottom = '';
+}
+const played = (group, all) => all.at(-1).finished.then(() => { if (folds.get(group) === all) { settle(group); group.removeAttribute('data-hk-unfolding'); } }, () => {});
+/** Opened: the box has its room at once; the rows below slide down from where they were and the box is uncovered with them. */
+function unfold(group) {
+    const box = boxOf(group), timing = timingOf(group);
+    if (!box) return; // the app writes it in later: unfolded then (the observer below)
+    if (!timing.duration) { group.removeAttribute('data-hk-unfolding'); return; }
+    const h = roomOf(box), all = below(group, h).map(r => r.animate({ translate: [`0 ${-h}px`, '0 0'] }, timing));
+    all.push(box.animate({ clipPath: [shut, whole] }, timing));
+    folds.set(group, all);
+    played(group, all);
+}
+/** Closed: the box kept in the flow, the group's room taken back by a margin of minus its own, so the
+    list is laid out at the press and the group not changed (its containment, its place); the rows
+    below slide up from where they were and the box is covered with them; at the end the box and the
+    margin go together, and nothing below moves. */
+function fold(group) {
+    const box = boxOf(group), timing = timingOf(group);
+    if (!box || !timing.duration || !box.checkVisibility()) { settle(group); return; }
+    const h = roomOf(box), rows = below(group, h);
+    group.style.marginBottom = parseFloat(getComputedStyle(group).marginBottom) - h + 'px';
+    const all = rows.map(r => r.animate({ translate: [`0 ${h}px`, '0 0'] }, timing));
+    all.push(box.animate({ clipPath: [whole, shut] }, { ...timing, fill: 'forwards' }));
+    folds.set(group, all);
+    played(group, all);
+}
 // A group's data-open follows its toggle's aria-expanded, whoever turns it, a press or the app
 // drawing it open or shut, before the frame is drawn (kit.css shows the sub-rows by it: :has() over
 // the toggle made a press work out the list's rows' style again, H7).
-const openOf = toggle => toggle.closest('.hk-row-group')?.toggleAttribute('data-open', toggle.getAttribute('aria-expanded') === 'true');
+// The app turning it against a fold under way (opening one that folds, closing one that unfolds) ends
+// the fold, so it shows as it is drawn.
+const openOf = toggle => {
+    const group = toggle.closest('.hk-row-group'), open = toggle.getAttribute('aria-expanded') === 'true';
+    if (!group) return;
+    if (group.hasAttribute(open ? 'data-folding' : 'data-hk-unfolding')) { settle(group); group.removeAttribute('data-hk-unfolding'); }
+    group.toggleAttribute('data-open', open);
+};
 const toggles = n => (n.matches('.hk-row-toggle') ? [n] : n.querySelectorAll('.hk-row-toggle'));
 // A list holding a row that opens is marked data-hk-sub-rows while it does (kit.css ends its rows
 // 24 in by it: :has(.hk-row-toggle) over the list was tried again for each row a press showed, most
@@ -291,7 +356,11 @@ const found = t => { openOf(t); const list = listOf(t); if (list && !list.hasAtt
 new MutationObserver(records => {
     for (const r of records) {
         if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); continue; }
-        for (const n of r.addedNodes) if (n instanceof Element) for (const t of toggles(n)) found(t);
+        for (const n of r.addedNodes) if (n instanceof Element) {
+            for (const t of toggles(n)) found(t);
+            // Sub-rows written in after the press, while their group waits for them: unfolded now.
+            if (n.matches('.hk-sub-rows') && n.parentElement?.matches('.hk-row-group[data-hk-unfolding][data-open]') && !folds.has(n.parentElement)) unfold(n.parentElement);
+        }
         if ([...r.removedNodes].some(n => n instanceof Element && toggles(n).length) && r.target instanceof Element) marked(listOf(r.target));
     }
 }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-expanded'] });

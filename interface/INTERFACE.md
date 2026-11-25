@@ -158,9 +158,19 @@ pills there — and every one of them is rebuilt once the owner sees it.
   once; a cycle button's words cross-fade. Each 120 ms but the dialog's, on the *Animations*
   scale, none under Off. Only a change moves them: a list drawn again shows its ticks still.
   Reason: what is there at once where nothing was reads as a jump; a fade says it came.
-- **What opens unfolds** (H7; the owner's word, 2026-11-24): a row's sub-rows opened by its
-  toggle take their room at once and fade in, coming down 4, in 240 ms, as the row's chevron
-  turns; closing is at once. A long text, More pressed, grows from its three lines to the whole
+- **What opens unfolds** (H7; the owner's word, 2026-11-24, and on FLIP 2026-11-25): a row's
+  sub-rows opened by its toggle take their room at once, the list laid out once, at the press, as
+  with no motion; then only what is in the window moves, in 240 ms as the row's chevron turns: the
+  rows below slide down from where they stood and the box is uncovered top down with them. Closed,
+  the box stays in the flow and the group's room is taken back by a margin of minus its own, so the
+  list is again laid out once, at the press: the rows below slide up from where they stood,
+  covering the box, and at the end the box and the margin go together, nothing below moving; the
+  row's ground eases back from the press. A press while they fold ends the fold first, and so does
+  the app turning the toggle. Only `translate` and a clip move, so no frame lays the list out
+  (500 rows, the CPU slowed 4×, measured 2026-11-25: past the press's own frame, opening 1 or 2
+  frames of 35 to 39 ms, as with no motion; closing 1 of 36 to 41 ms, where with no motion none is
+  over 34; the first press, cold, 90 ms opening and 65 closing; the motion's other frames 8 to 25
+  ms). A long text, More pressed, grows from its three lines to the whole
   text in 240 ms, its "…" gone at the press; Less folds it back, the "…" back once folded. A
   height grows only where nothing long stands below it: on a list it lays every row out each
   frame (500 rows, the CPU slowed 4×, measured: over a second a frame; refitted only as the
@@ -176,7 +186,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   at all). On the *Animations*
   scale, none under Off; only the press moves them, so what is drawn open, or cut once its words
   come, shows still. Reason: what opens at once reads as a jump the chevron alone does not
-  explain; a fade, or a fold, says where it came from.
+  explain; rows that make way, or a fold, say where it came from.
 
 ### Which control for what
 

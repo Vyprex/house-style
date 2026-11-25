@@ -12,7 +12,9 @@
 // row's height), so the rows off the window are not laid out.
 // Later ways: no :has (its rules taken out, the state an attribute), and FLIP (flip, below).
 // Since 2466d0b and 54abc46 the kit holds the guard, the skipped rows and data-open itself: the
-// ways that add them measure them twice; flip (11-25) adds nothing but its own.
+// ways that add them measure them twice; flip (11-25) adds nothing but its own. Since the FLIP went
+// into the kit (11-25, closing by margin), fade and none measure the kit's FLIP, and the flip ways
+// run flip-unfold.js over it: they stay as the record. The kit as it stands is kit, no motion off.
 // node kit/measure/unfold.mjs   (every way, about fifteen minutes; a way named after it, that one alone)
 import { readFile } from 'node:fs/promises';
 import { launch, wait } from '../../checks/browser.mjs';
@@ -59,6 +61,9 @@ const ways = {
     'fade-has': { css: skipped, guard: true, noHas: true },
     'fade+': { css: skipped, guard: true },
     'none+': { css: `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }` + skipped, guard: true },
+    // The kit as it stands, and the same under Animations Off, the press alone.
+    kit: { css: '' },
+    off: { css: '', page: `document.documentElement.dataset.motion = 'off';` },
 };
 // One or more ways by name, the rest left out: node kit/measure/unfold.mjs fade+ none+
 for (const way of Object.keys(ways)) if (process.argv.length > 2 && !process.argv.includes(way)) delete ways[way];
