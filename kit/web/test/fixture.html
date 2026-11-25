@@ -6,6 +6,9 @@
 <title>The house kit</title>
 <link rel="icon" href="data:,">
 <script src="../theme-early.js" data-app="house-kit"></script>
+<!-- One part framed (?only=): the page unseen until its script has cut it down to that part.
+     Drawn whole first, its heading and every section showed an instant on kit.html's stage (H7). -->
+<script>if (new URLSearchParams(location.search).has('only')) document.documentElement.classList.add('kp-only', 'kp-pruning');</script>
 <link rel="stylesheet" href="../kit.css">
 <style>
     /* The checks' page (once kit.html, before the configurator took that name): its frame is
@@ -94,6 +97,7 @@
     .kp-only .kp-section > h2, .kp-only .kp-section > p:not(.kp-said) { display: none; }
     /* The cards kept, one under another at the stage's width: the width handle alone narrows them. */
     .kp-only .kp-controls { grid-template-columns: minmax(0, 1fr); }
+    .kp-pruning body { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -1021,10 +1025,10 @@ import '../marker.js';
     renderMotion();
 
     // The configurator (kit.html) frames one part of this page, until the part has a recipe there:
-    // ?only=<section id>, with &card=<the start of a card's heading> for each card to keep.
+    // ?only=<section id>, with &card=<the start of a card's heading> for each card to keep. Unseen
+    // until cut down here (kp-pruning, in its head).
     const only = new URLSearchParams(location.search);
     if (only.has('only')) {
-        document.documentElement.classList.add('kp-only');
         for (const s of document.querySelectorAll('.kp > *')) s.hidden = s.id !== only.get('only');
         // Everything but the cards kept, what holds them, the said lines and the layers they open.
         const cards = only.getAll('card');
@@ -1035,6 +1039,7 @@ import '../marker.js';
             if (keep.some(k => c.contains(k))) prune(c); else c.hidden = true;
         } };
         if (cards.length) prune(document.getElementById(only.get('only')));
+        document.documentElement.classList.remove('kp-pruning');
     }
 </script>
 </body>

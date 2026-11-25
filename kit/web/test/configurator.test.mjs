@@ -1150,4 +1150,36 @@ for (const { id } of parts) {
 }
 ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, ${parts.length} pages, ${pairs} pairs` + (off.length ? '\n' + report(off) : ''));
 
+// 14. A part's first frames (H7, the two flashes the owner saw, 11-25; kit/measure/first-frames.mjs):
+// from the first frame of kit.html and of each stage, no menu or panel drawn while not open (drawn in
+// the flow before its script, then faded as a closing one), and the checks' page framing a part never
+// drawn whole (its own heading, The house kit). Read each frame by a watcher put into every page
+// before its own scripts; kit.html opened anew, then parts pressed: three framed from the checks'
+// page (one holding a menu), one from its recipe.
+{
+    const watcher = `(() => { const seen = top.__flashes ??= [];
+        const look = () => {
+            for (const l of document.querySelectorAll('hk-menu, hk-popover')) {
+                const r = l.getBoundingClientRect();
+                if (!l.matches(':popover-open') && r.width && r.height && l.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+                    seen.push(location.pathname + ' ' + (l.id || l.localName) + ' drawn, not open');
+            }
+            if (location.search.includes('only=') && document.querySelector('.kp-head')?.checkVisibility({ visibilityProperty: true })) seen.push(location.pathname + location.search + ' drawn whole');
+            requestAnimationFrame(look);
+        };
+        look(); })()`;
+    const { result: { identifier } } = await p.send('Page.addScriptToEvaluateOnNewDocument', { source: watcher });
+    await opened('#badge');
+    let frames = 0;
+    for (const id of ['facts', 'settings', 'tabs', 'list']) {
+        await p.js(`document.querySelector('#kc-nav a[href="#${id}"]').click()`);
+        await until(`document.documentElement.dataset.ready === 'true' && document.querySelector('#kc-nav a[aria-current]')?.hash === '#${id}'`);
+        await p.drawn(20);
+        frames++;
+    }
+    const flashes = [...new Set(await p.js('top.__flashes ?? []'))];
+    await p.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    ok(frames === 4 && flashes.length === 0, `a part's first frames: no menu or panel drawn before it opens, the checks' page never drawn whole on the stage (kit.html and ${frames} parts pressed${flashes.length ? '; ' + flashes.join('; ') : ''})`);
+}
+
 await finish();

@@ -864,6 +864,9 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
 .hk-menu { min-width: 180px; flex-direction: column; }
 :is(.hk-menu, .hk-popover):focus { outline: none; }
 .hk-menu:not(:popover-open), .hk-popover:not(:popover-open) { display: none; }
+/* Before its script makes it a popover, a menu or panel is not drawn: drawn in the flow, it was
+   then faded out as a closing one, a column of its items an instant (H7, the owner's look, 11-25). */
+:is(hk-menu, hk-popover):not([popover]) { display: none; }
 /* Closing, it fades in --motion-close where it stood, its rise going back, kept in the top layer and
    drawn until the fade ends (H6, chikari's D5; the rise and 120 the owner's word, 11-25): one gone
    without a trace reads as a fault. A press just after lands on what is under it: the browser takes

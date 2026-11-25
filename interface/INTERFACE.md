@@ -153,8 +153,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
   closes where it stood in 120 ms, the fade and the rise going back (H6, chikari's D5; the times
   and the rise back the owner's word, 2026-11-25), a press meanwhile landing on what is beneath
   it; both on the *Animations* scale, none under Off. Closing, it keeps its layout to the end:
-  its items where they were, one opened up its foot at its button. Reason: a menu gone without a
-  trace reads as a fault when the pointer was not on it.
+  its items where they were, one opened up its foot at its button. Never drawn before it opens,
+  not a frame of it as the page loads (H7, the owner's look, 2026-11-25). Reason: a menu gone
+  without a trace reads as a fault when the pointer was not on it.
 - **The marker that slides** (H7, chikari's D10; the owner's word, 2026-11-24): where one of a row
   or column is chosen or shown — pills joined in one bar, the top bar's places, upright tabs, the
   rail's places, those at its foot a group of their own — its ground is one block, which slides
