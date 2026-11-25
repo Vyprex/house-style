@@ -27,21 +27,22 @@ not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar a
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
 **The closing layout fixed and committed** (f663789; the owner kept it, 11-25; its gate 22 ran,
 22 caught, 0 missed): a menu opens in 150, closes in 120 with its 4 px sliding back.
-**The exact next step: the owner's ask (11-25)**, before the whole run: opening a part's tab shows
-an empty stage first, then everything laid out; can it show the page at once? Read, not measured:
-`renderPart` (configurator/app.js) replaces the part's page at once, its stage a new empty iframe
-(min-height 120) that loads its page, drawn by its module (a framed fixture part unseen until cut
-down, 6d091b1), then `fitStage` grows it. Recommended to the owner (not yet agreed): keep the
-previous part's page in sight until the new one is whole (`data-ready`), then swap in one frame.
-Weighed: one frame navigated (its first paint still empty until its module), the page hidden
-until ready (still blank). First measure it (first-frames.mjs counts frames to whole), put it to
-the owner, then a check, a fault, the look, the gate.
-**The two flashes** opening a part's tab **committed** (6d091b1, the owner kept it; its message
-holds the measure; its gate 18 ran, 18 caught, 0 missed): 1340 faults.
+**The empty stage at a part's tab fixed and committed** (f5c9e92, kept; gate 8 ran, 8 caught,
+0 missed): the page before stays in sight until the new one is drawn and fitted. 1343 faults.
+**The exact next step: the stage drawn in place** (the owner's *sure*, 11-25), before the whole
+run. **Measured** (11-25, every part pressed once): each press loads a new page in a new iframe,
+17 files, ~520–600 KB (serve.mjs `no-store`; kit.css 157 KB, options.js 125 KB, the kit's modules
+in rounds, then the recipe): a recipe's stage whole at ~70 ms on average (slowest notice 216), a
+checks' part ~130 ms (fixture.html, every section, loaded then cut down); the recipes redrawn in
+one stage.html already loaded ~23 ms (chips 86, list 57, answers 54: their own setup). Agreed:
+keep the stage's page loaded and draw the next part in it (a recipe imported, drawn, set up; a
+checks' part's section shown in the fixture.html loaded), f5c9e92's swap kept for the slow few;
+weighed: caching the files, as it is. `stage-frames.mjs` before and after; its check, faults, the
+gate, the owner's look, the commit.
 Then H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor):
-1340 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
+1343 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
 push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
-hook's false sends-back (`LESSONS.md`, 11-25, a third that day).
+hook's false sends-back (`LESSONS.md`, 11-25, five that day).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
