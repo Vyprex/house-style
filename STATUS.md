@@ -22,16 +22,19 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 (c89cf68, cf5d0e1, 18ece40); the press on a long list fixed (2466d0b, 54abc46). Not yet measured:
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
-restyling the list (52fcc94's cause). To the owner with the FLIP.
+restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
 **The FLIP in the kit, closing by margin** (the owner's word, 11-25): **committed** (115eee1;
 its message says what and how). Measured (`unfold.mjs kit off`, in `INTERFACE.md`): past the
 press's own frame, opening 1–2 frames of 35–39 ms as Off; closing 1 of 36–41 where Off has none
 over 34; first press cold 90/65. The gate: 39 ran, 36 caught, 2 caught by other checks, 1 missed;
 those 3 fixed (two checks added to list-options: nothing started under Off, a press while they
 unfold) and run again: 3 ran, 3 caught, 0 missed; `--planted` all 1286. Told the owner (11-25):
-the row's ground eases back from the press, not after the fold (else 480 ms in all).
-**The exact next step:** the owner's look on `flip.html` (`node kit/web/tools/serve.mjs 0`), with
-the ground and the scrollbar. Then item D.
+the row's ground eases back from the press, not after the fold (else 480 ms in all). **The
+owner's look** on `flip.html`, the ground and the scrollbar with it: *looks good to my bare eyes*
+(11-25). **Item C closed.**
+**The exact next step:** item D (the placeholder's shimmer after 300 ms, the reader's page waiting
+with the chapter's title): `concept.md`'s D and `taste.html`'s look first, then its
+`INTERFACE.md` rule, code, tests, the owner's look, the gate, one commit.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
