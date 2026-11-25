@@ -27,23 +27,13 @@ page waiting with the chapter's title. Then four kit kinds under *Animations* (s
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C committed**
-(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits), and the press's fixes (2466d0b). The press's cost
-(`kit/measure/unfold.mjs`, 500 rows, CPU 4×; 2f8f6b5) is **style**, 313–460 ms; three fixes bring
-it to 2–11. **The owner's *sure* (11-24): the fixes one H7 item, then the FLIP unfold** (start
-47–336 against the fade's 36–81) for the owner's look, then item D.
-**The fixes item committed** (2466d0b; gate 16 ran, 16 caught, 0 missed): a press's frame
-63–144 ms, 1097–2038 before, the same with motion or none; with no `:has()` rule (`unfold.mjs
-fade-has`) 30–124.
-**The `:has()` cost found** (`kit/measure/has-cost.mjs`, selector stats in a trace; 11-24): a press
-restyles every one of the list's ~500 rows (5 opens 6447 elements, 5 closes 5101; with no `:has`
-rule 1469 and 86). No rule alone does it (`--each`: each 364–389 / 24–30): the toggle's
-`aria-expanded` is in two rules' `:has()` (`.hk-own:has([aria-expanded="true"])`, `.hk-cover >
-hk-status.hk-corner:has(> [aria-expanded="true"])`), so the ancestors `:has` rules anchor on are
-checked again, and the list's (`:is(hk-picks, .hk-list):has(…) …`) restyles all its rows. Those
-two out: 1436 and 71 elements, style 6976→1409 ms open, 5046→117 close (stats on).
-**The exact next step:** a proposal to the owner (rule 10): those two rules off `aria-expanded` in a
-`:has()` (an attribute the script sets, as `data-open`, 2466d0b; measured first, `has-cost.mjs`
-and `unfold.mjs fade`'s frames), one H7 commit; then the FLIP unfold for the owner's look, item D.
+(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits). **The press on
+a long list** (`kit/measure/unfold.mjs`, `has-cost.mjs`; 500 rows, CPU 4×) is two H7 items, both
+committed: the fixes (2466d0b) and the `:has()` rules (the owner's *sure*, 11-25; their numbers in
+their commits): a press styles the opened group's rows alone, its frames those with no `:has()`.
+Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
+**The exact next step:** the FLIP unfold for the owner's look (`unfold.mjs flip`; start 47–336
+against the fade's 36–81, before the fixes), then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

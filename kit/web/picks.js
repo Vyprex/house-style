@@ -282,13 +282,20 @@ for (const type of ['animationend', 'animationcancel']) document.addEventListene
 // the toggle made a press work out the list's rows' style again, H7).
 const openOf = toggle => toggle.closest('.hk-row-group')?.toggleAttribute('data-open', toggle.getAttribute('aria-expanded') === 'true');
 const toggles = n => (n.matches('.hk-row-toggle') ? [n] : n.querySelectorAll('.hk-row-toggle'));
+// A list holding a row that opens is marked data-hk-sub-rows while it does (kit.css ends its rows
+// 24 in by it: :has(.hk-row-toggle) over the list was tried again for each row a press showed, most
+// of the press's style, H7).
+const listOf = n => n.closest('hk-picks, .hk-list');
+const marked = list => list?.toggleAttribute('data-hk-sub-rows', !!list.querySelector('.hk-row-toggle'));
+const found = t => { openOf(t); const list = listOf(t); if (list && !list.hasAttribute('data-hk-sub-rows')) marked(list); };
 new MutationObserver(records => {
     for (const r of records) {
-        if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); }
-        else for (const n of r.addedNodes) if (n instanceof Element) for (const t of toggles(n)) openOf(t);
+        if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); continue; }
+        for (const n of r.addedNodes) if (n instanceof Element) for (const t of toggles(n)) found(t);
+        if ([...r.removedNodes].some(n => n instanceof Element && toggles(n).length) && r.target instanceof Element) marked(listOf(r.target));
     }
 }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-expanded'] });
-for (const t of document.querySelectorAll('.hk-row-toggle')) openOf(t);
+for (const t of document.querySelectorAll('.hk-row-toggle')) found(t);
 
 const mainList = () => document.querySelector('hk-picks[main]');
 

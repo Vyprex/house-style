@@ -235,6 +235,12 @@ const ends = JSON.parse(await p.js(`JSON.stringify((() => { const g = document.q
 ok(Math.abs(ends.row - ends.sub) < 0.5 && ends.rowEnd === 24 && ends.headEnd === 24 && Math.abs(ends.subEnd - 24) < 0.5,
     `sub-rows: the rows, the head row and the sub-rows end 24 in, their last columns at one line (${JSON.stringify(ends)})`);
 const openAudit = await p.js(alignAudit);
+// Its rows that open taken away (their toggles), the list's rows end 8 in again (its mark gone, picks.js).
+const unmarked = JSON.parse(await p.js(`(async () => { const list = document.querySelector('#stage .hk-row-toggle').closest('hk-picks, .hk-list'), had = list.hasAttribute('data-hk-sub-rows');
+    for (const t of list.querySelectorAll('.hk-row-toggle')) t.remove();
+    await new Promise(r => requestAnimationFrame(r));
+    const row = list.querySelector('.hk-row'); return JSON.stringify({ had, has: list.hasAttribute('data-hk-sub-rows'), end: getComputedStyle(row).paddingRight }); })()`));
+ok(unmarked.had && !unmarked.has && unmarked.end === '8px', `sub-rows: a list left with no row that opens ends its rows 8 in again (${JSON.stringify(unmarked)})`);
 // With the gap narrowed, the cover and title keep the written 24 after the toggle's column, in the
 // rows and the head row (sub-rows are built only without picking); the box still starts where the
 // title does.

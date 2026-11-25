@@ -673,12 +673,13 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
    wrong, the detail saying why; or two small pill search fields (.small), 230 wide unless the app says; or
    a status picker (hk-status, *Pick a status* until one is), a pick answering at once.
    While anything in it has focus its border is the muted grey, by the kit's focus rule, and while
-   its picker's menu is open, which takes the focus out of the line. */
+   its picker's menu is open, which takes the focus out of the line (the picker's data-hk-open,
+   layers.js: a :has() over aria-expanded restyled a whole list at a row's press, H7). */
 .hk-answer.hk-own { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-4); font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-own > :first-child { flex: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); color: var(--text); }
 .hk-own > :first-child > .hk-note { margin-left: var(--space-3); }
 .hk-own:focus-within { border-color: var(--text-muted); }
-.hk-own:has([aria-expanded="true"]) { border-color: var(--text-muted); }
+.hk-own:has(> hk-status[data-hk-open]) { border-color: var(--text-muted); }
 .hk-own > .hk-search { flex: 0 1 230px; }
 /* A grid of answers with a picture (.hk-grid; H4): two columns 8 apart in a question, an app's own
    columns elsewhere. Each an answer line, its picture 28 × 40 radius 4 and 12 after it the kit's row
@@ -1132,8 +1133,10 @@ hk-picks, .hk-list { display: block; --hk-head-height: 40px; --hk-columns: 20px 
     height: var(--hk-row-height, 64px); padding: 0 var(--space-2) 0 var(--space-3);
 }
 /* A list whose rows open ends its rows 24 in from its end, the room its sub-rows' box keeps for
-   its bar, so the last column of both ends at one line. */
-:is(hk-picks, .hk-list):has(.hk-row-toggle) :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
+   its bar, so the last column of both ends at one line. Known by its data-hk-sub-rows (picks.js):
+   a :has() over the whole list (.hk-row-toggle) was tried again for each row a press showed, most
+   of the press's style (H7). */
+:is(hk-picks, .hk-list)[data-hk-sub-rows] :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }
 /* Columns 24 apart where the list says so (--hk-column-gap: the configurator's default since the
    columns hold no more than their words, which left 12 the only room between them beside the
    title's wide one), else 12, a dense list's; --hk-gap the gap in use (below); the tick box keeps 12
@@ -1469,7 +1472,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-swatch { display: none; }
 .hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-icon { width: 12px; height: 12px; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) { opacity: 0; transition: opacity var(--motion); }
-.hk-cover-card:is(:hover, :has(:focus-visible)) hk-status.hk-corner, .hk-cover > hk-status.hk-corner:has(> [aria-expanded="true"]) { opacity: 1; }
+.hk-cover-card:is(:hover, :has(:focus-visible)) hk-status.hk-corner, .hk-cover > hk-status.hk-corner[data-hk-open] { opacity: 1; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill { background: rgb(0 0 0 / 0.6); color: #fff; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: rgb(0 0 0 / 0.72); }/* A sign on a picture (Manhwara's sync mark, a change waiting to sync; H3): 26 round, black at 60 %,
    a white icon 15, the same on every theme as the picture under it is; its words its aria-label,

@@ -338,7 +338,7 @@ class HkPopover extends HTMLElement {
     syncOpeners(expanded = false) {
         for (const b of this.openers) {
             b.setAttribute('aria-haspopup', this.kind === 'menu' ? 'menu' : 'dialog');
-            b.setAttribute('aria-expanded', String(expanded));
+            expand(b, expanded);
             if (this.id) b.setAttribute('aria-controls', this.id);
         }
     }
@@ -349,7 +349,7 @@ class HkPopover extends HTMLElement {
         // Expanded: the button it opened from, where one menu serves many (a row's ⋮, each status picker).
         const openers = this.openers, from = openers.includes(opener) ? [opener] : openers;
         this.syncOpeners(false);
-        if (where.anchor) for (const b of from) b.setAttribute('aria-expanded', 'true');
+        if (where.anchor) for (const b of from) expand(b, true);
         this.opened();
     }
     close(reason = 'done') { close(this, reason); }
@@ -766,6 +766,13 @@ define('hk-menu', HkMenu);
  * place, wherever the picker is (19b): an empty picker is the way to add, never a grey status. On a
  * cover (.hk-corner.hk-start) it is a chip (kit.css).
  */
+/** A layer's opener expanded or not; a status picker whose button it is marked too (data-hk-open),
+ *  so kit.css lights the picker and its line by that, not by a :has() over aria-expanded: a row's
+ *  toggle turns that too, and a :has() over it restyled a whole list at each press (H7). */
+function expand(b, on) {
+    b.setAttribute('aria-expanded', String(on));
+    if (b.parentElement?.localName === 'hk-status') b.parentElement.toggleAttribute('data-hk-open', on);
+}
 /** Each status menu's picker it was last opened from. */
 const pickerOf = new WeakMap();
 class HkStatus extends HTMLElement {
