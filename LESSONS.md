@@ -45,7 +45,9 @@ A lesson is lifted only when all three hold:
   replayed later on the same transcript, the hook was silent, so the likeliest cause is that the
   turn's last text was not yet in the transcript when Stop ran. Proposed: `CLOSING` is anchored to
   a line's start (the header's line begins *the last whole run:*), and the hook is tested on a
-  transcript whose last text came in after Stop fired. Not changed yet; the owner's to take.
+  transcript whose last text came in after Stop fired. Not changed yet; the owner's to take. The
+  first kind again the same day: the gate's header, come in as a Monitor event and repeated in the
+  turn's text, sent back a turn whose gate had only just begun.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
