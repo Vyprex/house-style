@@ -26,14 +26,20 @@ six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
 **The closing layout fixed and committed** (f663789; the owner kept it, 11-25; its gate 22 ran,
-22 caught, 0 missed): a menu opens in 150, closes in 120 with its 4 px sliding back; 1338 faults.
-**The exact next step: two flashes the owner saw** opening a part's tab (11-25): (1) every hk-menu
-drawn an instant as a fading column. Read, not shown: drawn in the flow before its script makes it
-a popover, it is then hidden through the closing fade. Likely fix: `:is(hk-menu, hk-popover):not([popover])
-{ display: none }`, a check of a part's first frames, a fault. (2) kit.html's own heading (*The
-house kit*) an instant on most tabs: cause not looked for. Each with the look and the gate.
+22 caught, 0 missed): a menu opens in 150, closes in 120 with its 4 px sliding back.
+**The exact next step: the owner's ask (11-25)**, before the whole run: opening a part's tab shows
+an empty stage first, then everything laid out; can it show the page at once? Read, not measured:
+`renderPart` (configurator/app.js) replaces the part's page at once, its stage a new empty iframe
+(min-height 120) that loads its page, drawn by its module (a framed fixture part unseen until cut
+down, 6d091b1), then `fitStage` grows it. Recommended to the owner (not yet agreed): keep the
+previous part's page in sight until the new one is whole (`data-ready`), then swap in one frame.
+Weighed: one frame navigated (its first paint still empty until its module), the page hidden
+until ready (still blank). First measure it (first-frames.mjs counts frames to whole), put it to
+the owner, then a check, a fault, the look, the gate.
+**The two flashes** opening a part's tab **committed** (6d091b1, the owner kept it; its message
+holds the measure; its gate 18 ran, 18 caught, 0 missed): 1340 faults.
 Then H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor):
-1338 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
+1340 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
 push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
 hook's false sends-back (`LESSONS.md`, 11-25, a third that day).
 
