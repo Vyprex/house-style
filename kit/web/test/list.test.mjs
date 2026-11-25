@@ -818,6 +818,59 @@ const busy = await p.js(`(() => { const g = document.getElementById('popular'); 
 await until(answeredYet); await eased();
 const answered = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), faint: [...g.children].some(c => getComputedStyle(c).opacity !== '1') }; })()`);
 ok(busy.busy === 'true' && busy.n === 6 && busy.faint && answered.busy === null && !answered.faint, `loading: asked again, the covers shown stay, faint, until the answer comes (${JSON.stringify(busy)} → ${JSON.stringify(answered)})`);
+// A placeholder shows at once, fading in (120), and a faint light passes over it every 1.6 s while
+// it stands (H7, D; at once, the owner's word, 11-25). Read by seeking its animations, so a late
+// read on a busy device neither passes nor fails it: at 0 ms not yet seen, at 60 part-way, after
+// the fade whole, the busy list's faint leaving it be; the light, at its middle, across the
+// block's middle. Only opacity and translate move. No wait before the fade or the light at any
+// level; both scaled, none under Off. Read in one go, while the load (1200 ms) still runs.
+const atTime = `((el, name, ms, read) => { const a = el.getAnimations({ subtree: true }).find(x => x.animationName === name); if (!a) return null;
+    const was = a.currentTime; a.pause(); a.currentTime = ms; const v = read(); a.currentTime = was; a.play(); return v; })`;
+await p.click('#load-anew'); await settled();
+const waitRead = await p.js(`(() => { const all = document.querySelectorAll('#popular > .hk-waiting'), w = all[0]; if (all.length !== 6) return null; const at = ${atTime};
+    // The fade (120) is over before a read can come, so it is read on a copy set beside it now, in the same busy list.
+    const c = w.cloneNode(true); w.after(c);
+    const op = ms => at(c, 'hk-waiting-in', ms, () => Number(getComputedStyle(c).opacity));
+    const light = at(w, 'hk-shimmer', 800, () => Math.round(parseFloat(getComputedStyle(w, '::after').translate)));
+    const keys = (name, e = w) => { const a = e.getAnimations({ subtree: true }).find(x => x.animationName === name); return a ? [...new Set(a.effect.getKeyframes().flatMap(k => Object.keys(k).filter(x => !['offset', 'computedOffset', 'easing', 'composite'].includes(x))))].join() : null; };
+    const r = document.documentElement, times = [], wasScale = r.style.getPropertyValue('--motion-scale'), wasLevel = r.dataset.motion;
+    for (const [scale, level] of [['1', 'normal'], ['0.5', 'fast'], ['0', 'off']]) {
+        r.style.setProperty('--motion-scale', scale); r.dataset.motion = level;
+        const s = getComputedStyle(w), a = getComputedStyle(w, '::after');
+        times.push([s.animationDelay, s.animationDuration, a.animationDelay, a.animationDuration, a.animationIterationCount].join(' '));
+    }
+    if (wasScale) r.style.setProperty('--motion-scale', wasScale); else r.style.removeProperty('--motion-scale');
+    if (wasLevel === undefined) delete r.dataset.motion; else r.dataset.motion = wasLevel;
+    const s = getComputedStyle(w), fade = [op(0), op(60), op(200)], moves = keys('hk-waiting-in', c) + ' / ' + keys('hk-shimmer');
+    c.remove();
+    return { before: fade[0], mid: fade[1], after: fade[2], light, held: s.position !== 'static' && s.overflow === 'hidden', h: w.getBoundingClientRect().height,
+        moves, times: times.join(' | ') }; })()`);
+await until(answeredYet); await eased();
+ok(waitRead && waitRead.before === 0 && waitRead.mid > 0 && waitRead.mid < waitRead.after && waitRead.after === 1 && Math.abs(waitRead.h - waiting.h) < 0.5,
+    `loading: a placeholder shows at once, fading in, its room kept, whole in the busy list (${JSON.stringify(waitRead)})`);
+ok(waitRead && waitRead.light !== null && Math.abs(waitRead.light) <= 1 && waitRead.held && waitRead.moves === 'opacity / translate',
+    `loading: a faint light passes over it, held inside it, only its opacity and the light's translate moving (${waitRead?.light}%, ${waitRead?.held}, ${waitRead?.moves})`);
+ok(waitRead?.times === '0s 0.12s 0s 1.6s infinite | 0s 0.06s 0s 0.8s infinite | 0s 0s 0s 0s 1',
+    `loading: no wait at any level, the fade and the light on the Animations scale, none under Off (${waitRead?.times})`);
+// A page waiting (H7, D, Manhwara's reader): where the reader's pages will stand, its width and a
+// page's height (0.7), on the low surface; the chapter's title, strong, and Loading… on it, centred
+// and seen, a status; as every placeholder, seen at once (part-way in its fade at 60 ms, read on a
+// copy, the fade over by the read) and its light passing.
+await p.js(`document.getElementById('page-waiting-card').scrollIntoView()`);
+await p.click('#open-chapter'); await settled();
+const pageWaiting = await p.js(`(() => { const r = document.getElementById('reader'), w = r.querySelector('.hk-page-waiting'); if (!w) return null; const at = ${atTime}, b = w.getBoundingClientRect(), t = w.querySelector('strong'), l = w.querySelector('.hk-note');
+    // Where the words themselves stand (a range's box: the grid stretches its items, so their own boxes say nothing of it).
+    const box = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+    const tb = box(t), lb = box(l), across = c => Math.round(c.left + c.width / 2 - (b.left + b.width / 2));
+    return { w: Math.round(b.width), reader: r.clientWidth, h: Math.round(b.height), role: w.getAttribute('role'), seen: [t, l].every(e => getComputedStyle(e).visibility === 'visible'),
+        words: t.textContent + ' | ' + l.textContent, weight: getComputedStyle(t).fontWeight, strong: getComputedStyle(w).getPropertyValue('--weight-strong').trim(),
+        centred: [across(tb), across(lb), Math.round((tb.top + lb.bottom) / 2 - (b.top + b.height / 2))].join(),
+        ground: getComputedStyle(w).backgroundColor, early: (() => { const c = w.cloneNode(true); w.after(c); const v = at(c, 'hk-waiting-in', 60, () => Number(getComputedStyle(c).opacity)); c.remove(); return v; })(), light: w.getAnimations({ subtree: true }).some(a => a.animationName === 'hk-shimmer') }; })()`);
+await until(`document.querySelector('#reader > img') !== null`);
+ok(pageWaiting && pageWaiting.w === pageWaiting.reader && pageWaiting.h === Math.round(pageWaiting.reader / 0.7) && pageWaiting.ground === surfaceLow && pageWaiting.early > 0 && pageWaiting.early < 1 && pageWaiting.light,
+    `page waiting: the reader's width and a page's height, on the low surface, seen at once, its light passing (${JSON.stringify(pageWaiting)})`);
+ok(pageWaiting && pageWaiting.role === 'status' && pageWaiting.seen && /^.+ · Chapter 180 \| Loading…$/.test(pageWaiting.words) && pageWaiting.weight === pageWaiting.strong && pageWaiting.centred.split(',').every(v => Math.abs(v) <= 1),
+    `page waiting: the chapter's title, strong, and Loading… on it, centred and seen, a status (${pageWaiting?.words}, ${pageWaiting?.weight}, ${pageWaiting?.centred})`);
 
 // --- The bar's actions, and the alignment ------------------------------------------------------------
 await reset();

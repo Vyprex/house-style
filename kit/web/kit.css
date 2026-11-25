@@ -78,6 +78,7 @@
     --motion: calc(240ms * var(--motion-scale));
     --motion-slow: calc(400ms * var(--motion-scale));
     --motion-close: calc(90ms * var(--motion-scale));   /* a menu or panel leaving (H6, D5) */
+    --motion-shimmer: calc(1600ms * var(--motion-scale));   /* the light passing over a placeholder (H7, D) */
     --ease: cubic-bezier(0.2, 0, 0, 1);
 
     color-scheme: dark;
@@ -1496,7 +1497,25 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-waiting > * { visibility: hidden; }
 .hk-row.hk-waiting { border-top-color: transparent; border-radius: var(--radius-small); }
 .hk-card.hk-waiting { border-radius: var(--radius-large); }
-[aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card) { opacity: 0.5; }
+/* It shows at once as the load starts, fading in (120), and a faint light passes over it every
+   1.6 s for as long as it stands, which is only while loading (H7, D; the owner's word, 2026-11-24;
+   at once, not after a 300 ms wait, 11-25). Only opacity and the light's translate move. Under
+   Off it shows still. A busy list's faint leaves it be (below): it is pale enough. */
+.hk-waiting { position: relative; overflow: hidden; animation: hk-waiting-in var(--motion-quick) var(--ease); }
+.hk-waiting::after { content: ""; position: absolute; inset: 0; translate: -100% 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 6%, transparent), transparent);
+    animation: hk-shimmer var(--motion-shimmer) ease-in-out infinite; }
+@keyframes hk-waiting-in { from { opacity: 0; } }
+@keyframes hk-shimmer { to { translate: 100% 0; } }
+/* A page waiting (H7, D, Manhwara's ask): where a reader's pages will stand, a chapter opened cold
+   shows one page as a placeholder, the reader's width and a page's usual height (--hk-page-ratio,
+   its width over its height, 0.7 unless the app says), with what is coming on it: the chapter's
+   title (strong) and a .hk-note, "Loading…", centred. role="status" on it. */
+.hk-waiting.hk-page-waiting { display: grid; place-content: center; gap: var(--space-1); width: 100%; aspect-ratio: var(--hk-page-ratio, 0.7);
+    padding: var(--space-4); border-radius: var(--radius-small); text-align: center; }
+.hk-waiting.hk-page-waiting > * { visibility: visible; }
+.hk-page-waiting > strong { font-weight: var(--weight-strong); }
+[aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }
 
 /* A badge: a count or a word on a thing, in the accent's tint; on a picture (.hk-on-picture), the
    accent itself; in a button, a chip or a grey line smaller (.small), so it keeps its height; grey

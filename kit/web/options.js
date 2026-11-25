@@ -496,7 +496,7 @@ export const parts = [
                 how: '.hk-group[data-pick-group] on one grid, each with .hk-group-head: its tick box first, data-pick-all, where the list picks; .hk-group-title holding .hk-heading and a .hk-note of facts on its baseline; the group\'s own actions (a .hk-button.quiet) after it, at the end. Without picking, groups still share one grid, the heading at the list\'s edge. In a layer, the .hk-group-head holds its heading and at most one action at the end in its heading-line form (.hk-button.quiet.hk-on-heading, or .hk-see-all.hk-on-heading)' },
             { id: 'loading', name: 'While loading', says: 'What the list shows while its items are on their way.', group: 'Groups and loading', default: 'none', values: [
                 { id: 'none', name: 'Nothing' },
-                { id: 'placeholders', name: 'Placeholder rows', how: '.hk-waiting on a row, card or cover card' },
+                { id: 'placeholders', name: 'Placeholder rows', how: '.hk-waiting on a row, card or cover card, set as the load starts: it shows at once, fading in, its room the room of what replaces it, and a faint light passes over it while it stands; a busy list\'s faint leaves it be' },
                 { id: 'faint', name: 'The last rows, faint', how: 'aria-busy="true" on what holds the rows' }],
                 needs: { kind: notLayer }, why: 'built so far for a list on the screen' },
             // --- In a layer
@@ -565,6 +565,13 @@ export const parts = [
             'In a list in a layer (nothing in it): <div class="hk-empty hk-in-layer"> where its rows would be.'],
         places: [{ part: 'button', marks: ['.quiet'], where: 'quiet, the one action that fills it, as Clear filters' }],
         fixture: { section: 'lists', cards: ['An empty list'] } },
+    { id: 'page-waiting', name: 'A page waiting', group: 'parts', state: built, line: 'The parts every app has, a page waiting',
+        content: 'What is coming: the chapter\'s title, and Loading….',
+        fixed: ['Where the reader\'s pages will stand, its width; a page\'s usual height', 'Shown at once as the chapter starts to load',
+            'A faint light passing over it while it stands', 'Its words centred, read aloud as a status'],
+        classes: ['hk-waiting', 'hk-page-waiting'],
+        use: ['Set as a chapter opened cold starts to load, in the reader\'s column: <div class="hk-waiting hk-page-waiting" role="status"><strong>its title</strong><span class="hk-note">Loading…</span></div>; replaced by the pages when they come. --hk-page-ratio on it (or above it), a page\'s width over its height, where the app\'s pages are not 0.7.'],
+        fixture: { section: 'lists', cards: ['A page waiting'] } },
     { id: 'setting', name: 'A setting and its reset arrow', group: 'parts', state: built, line: 'The parts every app has, a setting',
         fixed: ['Applies at once, no Save', 'Its row says what it holds', 'The reset arrow on the control\'s open side while off its default (before it set right, after it set left), its place kept'],
         classes: ['hk-setting-row', 'hk-setting-label', 'hk-stacked', 'hk-setting-value', 'hk-in-foot'],

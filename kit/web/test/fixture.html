@@ -78,6 +78,9 @@
     .kp-updates { --hk-columns: 20px minmax(0, 1fr) 88px; }
     .kp-plain { --hk-columns: minmax(0, 1fr) 88px; --hk-list-bg: var(--surface-low); }
     .kp-downloads { --hk-columns: 20px minmax(0, 1fr) 64px; --hk-list-bg: var(--surface-low); }
+    /* The reader's column, as Manhwara's, and its page once it came: the page waiting takes its width. */
+    .kp-reader { width: 300px; }
+    .kp-reader > img { display: block; width: 100%; aspect-ratio: 0.7; object-fit: cover; border-radius: var(--radius-small); }
 
     .kp-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
     .kp-icons > div > span { display: grid; }
@@ -544,6 +547,10 @@
                 <div class="hk-list kp-downloads"><div class="hk-list-head"><span></span><span>Chapter</span><span class="hk-end">Size</span></div>
                     <div class="hk-empty"><p>Nothing downloading: chapters you download wait here.</p></div></div>
                 <p class="hk-note">The heading and the head row stay; one centred line says what would be here and how it gets here, with a button where that is one action.</p></div>
+            <div class="kp-control" id="page-waiting-card"><h3>A page waiting</h3>
+                <div class="kp-row"><button class="hk-button" id="open-chapter">Open a chapter</button></div>
+                <div class="kp-reader" id="reader" style="margin-top: var(--space-3)"></div>
+                <p class="hk-note">A chapter opened cold, as Manhwara's reader: at once, one page waiting where its pages will stand, the reader's width and a page's height, the chapter's title and Loading… on it, a faint light passing over it until the page comes.</p></div>
             <div class="kp-control" id="facts-card"><h3>The facts</h3>
                 <dl class="hk-facts" style="width: 260px">
                     <dt>Your rating</dt><dd><hk-number class="small" min="1" max="10" step="0.5" value="8.5" label="Your rating"></hk-number></dd>
@@ -905,6 +912,19 @@ import '../marker.js';
     document.getElementById('load-anew').addEventListener('click', () => load(true));
     document.getElementById('load-again').addEventListener('click', () => load(false));
     load(true);
+
+    // A page waiting, as Manhwara's reader opening a chapter cold: the page waiting at once, the
+    // chapter's first page when it comes; a later open wins.
+    const reader = document.getElementById('reader');
+    const pageOf = () => { reader.innerHTML = `<img src="${coverOf(titles[0])}" alt="Page 1">`; };
+    let opens = 0;
+    const openChapter = ms => {
+        const n = ++opens;
+        reader.innerHTML = `<div class="hk-waiting hk-page-waiting" role="status"><strong>${titles[0]} · Chapter 180</strong><span class="hk-note">Loading…</span></div>`;
+        setTimeout(() => { if (n === opens) pageOf(); }, ms);
+    };
+    document.getElementById('open-chapter').addEventListener('click', () => openChapter(2000));
+    pageOf();
 
     // A letter in a circle, where a thing has no picture of its own (Prospera's entries).
     document.getElementById('pic-letters').insertAdjacentHTML('beforeend', [['Northside Grocers', '−42.18'], ['City Transit', '−2.90'], ['Wages', '2,400.00'], ['Harbour Rent', '−860.00']]

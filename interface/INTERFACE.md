@@ -187,6 +187,15 @@ pills there — and every one of them is rebuilt once the owner sees it.
   scale, none under Off; only the press moves them, so what is drawn open, or cut once its words
   come, shows still. Reason: what opens at once reads as a jump the chevron alone does not
   explain; rows that make way, or a fold, say where it came from.
+- **What waits shimmers** (H7; the owner's word, 2026-11-24; at once, 11-25): a placeholder (a
+  row, card or cover card left blank, a page waiting) shows at once as the load starts, fading in
+  (120), and a faint light passes over it every 1.6 s for as long as it stands, which is only
+  while loading. A busy list's faint leaves it be. The fade and the light are on the
+  *Animations* scale, none under Off, where it shows still. Only its opacity and the light's
+  `translate` move. Reason: a still block reads as stuck, a light passing says something is
+  coming; shown at once, the load is answered at the press (a 300 ms wait, so a quick load showed
+  nothing, was seen beside it and turned down), and a placeholder is pale enough without the
+  faint.
 
 ### Which control for what
 
@@ -475,6 +484,11 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   it gets there, with a button under it where the how is one action (*Import a book*). It has
   its own smaller forms: under a group's heading line 24 above and below; in a list in a layer 22
   above and 26 below, the line faint.
+- **A page waiting** (H7, Manhwara's ask; the owner's word, 2026-11-24): a chapter opened cold
+  shows, where its pages will stand, one page as a placeholder, the reader's width and a page's
+  usual height, with what is coming on it: the chapter's title and *Loading…*, centred, read
+  aloud as a status. It shimmers as every placeholder does. The reader stays the app's
+  own screen; the kit gives the page waiting.
 - **A setting** applies at once; there is no Save. Its row in the settings list says what it
   currently holds, never what the screen is for. Every setting the app has lives in Settings;
   it may also stand where it is used — the same control on the same value (the reader's text
@@ -645,7 +659,8 @@ the first built so (H5); a part built before follows when it is next changed.
   full or not; the rest not drawn, and so not reached by Tab. A card there has its own controls
   under its text, 6 below the grey line, so its title has the card's width: a card a third of
   the line wide has no room for a column at its end (H5, item 11). *While loading:*
-  placeholders, each the thing it stands for left blank, so nothing moves when the list comes;
+  placeholders, each the thing it stands for left blank, so nothing moves when the list comes,
+  shown at once (*What waits*);
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
   the keyboard, one row each; or a click on it, opening a menu (*Move up, Move down, Move to top,

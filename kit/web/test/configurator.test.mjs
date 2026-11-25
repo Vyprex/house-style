@@ -869,6 +869,17 @@ const h3Seen = await p.js(`JSON.stringify((() => { const s = document.querySelec
 ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'AniList refused the sync: its login has run out.', button: 'Log in', signs: true }),
     `list stage: the state line by the heading, amber, 40 high, its sign, words and button; the sync sign on the waiting covers alone (${h3Seen})`);
 
+// 9c. While loading, placeholders (H7, D), where the owner sees them: Load again (1200 ms) shows
+// them at once, whole, until the rows come back. The placeholders' opacity read each frame from
+// the press until they are gone: seen in the first frames, whole before they go.
+await onStage('loading=placeholders', 1400, 'list');
+const loadSeen = await p.js(`new Promise(done => { document.getElementById('load').click(); const began = performance.now(); let most = 0, first = null;
+    const look = () => { const w = [...document.querySelectorAll('#stage .hk-waiting')]; if (!w.length) return done({ most, first });
+        const now = Math.max(...w.map(e => Number(getComputedStyle(e).opacity))); if (first === null && now > 0) first = Math.round(performance.now() - began);
+        most = Math.max(most, now); requestAnimationFrame(look); }; look(); })`);
+ok(loadSeen.most === 1 && loadSeen.first !== null && loadSeen.first < 250,
+    `list stage: Load again shows its placeholders at once, whole (${JSON.stringify(loadSeen)})`);
+
 // 10. Opening a part: at a window whose top bar takes two rows, the page stays at its top, the part's
 // heading under the bar; the side navigation shows the part's own link whole, its group's heading
 // with it. Full width is offered only while the stage is narrower than its room.
