@@ -18,31 +18,18 @@ takes H3–H7 in one): `reviews/h7-2026-11-24/concept.md` (read it whole first),
 fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms and the reader's
 page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
-(*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D committed** (c89cf68,
-cf5d0e1, 18ece40, 8ec3609; the messages hold the measures and the gates' numbers); the press on a
-long list fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
+(*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
+committed** (c89cf68, cf5d0e1, 18ece40, 8ec3609, 4792cdc; the messages hold the measures and the
+gates' numbers; the kinds' parts seen and kept by the owner, 11-25); the press on a long list
+fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The kinds, built, not committed** (11-25, uncommitted in the tree): `theme.js` `motionKinds`
-(slides, fades, unfolds, loading, each with what it moves) and `motionStore(app)` ({ level, off };
-no choice saved, Off under the system's reduced motion, else Normal); `kit.css` one block after
-the Off rule, each kind stilling its parts as Off does (slides keeps the pointer's shade at 120,
-fades keeps the reset arrow's colours); the Motion part on `fixture.html` a switch a kind with its
-line, held off under Off, kept by the store; the configurator keeps the kinds (`paintStage` no
-longer wipes them) and starts from the store; `options.js` Motion; the `INTERFACE.md`
-*Animations* rule rewritten (which parts are of which kind, which of none). Checks: controls
-(*kinds:* lines, and *long text: unfolds switched off*) and configurator (*motion stage:* kinds,
-*motion: the system asking for reduced motion*) pass; 23 new faults (`faults.mjs`, *The kinds
-under Animations*), all 1328 planted. Every suite passed on these files (`all.mjs`, 11 runs,
-376 s, 1 at once). The gate: 39 ran, 38 caught, 0 missed, 1 not caught (1482 s, 1 at once):
-*stage painted without the kinds* named a check after the one that finds it (the stage wiped at
-fades switched off there, `configurator.test.mjs` 159); renamed, run again: 1 ran, 1 caught, 0
-missed (114 s). Put to the owner (11-25): the look at `kit.html#motion` (served on 5178), and
-the parts' kinds (chevron unfolds, words' colour slides, progress and knob none; recommended kept).
-**The exact next step:** the owner's answer; then commit the kinds with the gate's numbers and
-the one fault's run, push; then H7's whole run and the tag (*Changes* H7 then). Also open, the
-owner's to take: the fault-run hook's false sends-back (`LESSONS.md`, 11-25, a third today).
+**The exact next step:** H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process,
+its output to a log, Monitor): 1328 faults, about 6 hours (16 s a fault); under 2.5 GB free it
+goes 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
+push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
+hook's false sends-back (`LESSONS.md`, 11-25, a third that day).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
