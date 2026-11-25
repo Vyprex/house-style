@@ -26,12 +26,13 @@ The closing layout (f663789), the empty stage at a part's tab (f5c9e92) and **th
 place** (the owner's *sure*, 11-25; its commit has the measures, check 16, the gate: 33 ran, 32
 caught, 1 missed, the check made to catch it, 2 ran, 2 caught, 0 missed) committed. No owner's
 look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
-**H7's whole run**, started 11-25 on 243a94a, **cancelled by the owner** a minute in (one clean
-pass, list-options; 0 faults ran). **Put to the owner, never started
-unasked** (`LESSONS.md` 11-24, 11-25): a whole run for H7 or the tag on its gates (1351 faults,
-about 6 hours; the last whole run 11-24 08:38, before H6's kit). Then *Changes*
-H7 in `INTERFACE.md`, the tag with the run's numbers, push; then Manhwara's carry (its Round 2,
-H3–H7). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
+**H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
+yet). H7's whole run was cancelled a minute in (0 ran, 0 caught, 0 missed); the tag, *Changes*
+H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 hours; never
+started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
+**Exact next step: the owner picks the next kit work.** On hand: recipes for the 19 parts that
+still load their stage anew (each then drawn in place, `stage-frames.mjs` says which); the six
+`:has()` rules over `aria-checked` and `scrollbar.js` `draw()`, not yet measured (above). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
 11-25, six that day).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
