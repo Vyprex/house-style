@@ -32,16 +32,17 @@ a long list** (`kit/measure/unfold.mjs`, `has-cost.mjs`; 500 rows, CPU 4×) is t
 committed: the fixes (2466d0b) and the `:has()` rules (the owner's *sure*, 11-25; their numbers in
 their commits): a press styles the opened group's rows alone, its frames those with no `:has()`.
 Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
-**The FLIP unfold** (`kit/measure/flip-unfold.js`, run by `unfold.mjs flip…` and the owner's look
-`kit/measure/flip.html`; figures in 30d8510 and its successor). **The owner (11-25): "flips look
-way cleaner, if its withing our rules, go with that".** Beside no motion (open 34–45, close
-25–35): FLIP opening 32–50; closing slid back 70–83 breaks rule 2; closed at once 25–31. **So: FLIP opening, clip
-reveal (no costlier than opacity, and the rows sliding over a fading box would show through it),
-closing at once as now** (the fade opens only, too).
-**The exact next step:** build that into the kit in place of the fade (item C again):
-`INTERFACE.md`'s *What opens unfolds*, picks.js (`flip-unfold.js`'s open path, `close: 'none'`,
-no page CSS: the kit's `hk-unfold` fade goes), `kit.css`, list-options' checks, the owner's look on
-`kit.html`, the gate; then item D.
+**The FLIP unfold** (`kit/measure/flip-unfold.js`; `unfold.mjs flip…`; the look `flip.html`; the
+figures in its commits). The owner (11-25): *"flips look way cleaner, if its withing our rules, go
+with that"*, then: one way only would be unsatisfying, find the clean way for both. Opening is
+within rule 2 (as no motion); the true FLIP closings, `flip` (box pinned out of the flow) and
+`margin` (a negative margin), look right but drew a heavy frame at the start (90–190) and the
+end (95–210) against no motion's 53–88, at 1.5 GB free: something both share.
+**The exact next step:** on a quiet machine, trace those two frames (ways `flip-both`,
+`flip-margin`; Chrome's trace as `has-cost.mjs`): style, layout, paint or raster (guesses: ~10
+rows with covers put on layers; the fill-forwards clip cancelled). Within rule 2, FLIP both ways
+into the kit (its `INTERFACE.md` rule, picks.js, `kit.css`, list-options, the look, the gate);
+else to the owner with the figures. Then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

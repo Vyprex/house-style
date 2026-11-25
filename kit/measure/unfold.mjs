@@ -51,6 +51,10 @@ const ways = {
     'flip-fade': { css: '', page: `globalThis.FLIP = { reveal: 'fade' };` + flip },
     'flip-open': { css: '', page: `globalThis.FLIP = { close: 'none' };` + flip },
     'flip-fade-open': { css: '', page: `globalThis.FLIP = { reveal: 'fade', close: 'none' };` + flip },
+    // Closing a true FLIP (the owner, 11-25): the layout changed at the press, the box pinned.
+    'flip-both': { css: '', page: `globalThis.FLIP = { close: 'flip' };` + flip },
+    // The same with the box kept in the flow, the group's room taken back by a negative margin.
+    'flip-margin': { css: '', page: `globalThis.FLIP = { close: 'margin' };` + flip },
     'flip-has': { css: skipped, guard: true, noHas: true, page: flip },
     'fade-has': { css: skipped, guard: true, noHas: true },
     'fade+': { css: skipped, guard: true },

@@ -50,7 +50,7 @@ for (const id of ['fade', 'flip']) {
         const ready = () => { if (!d.querySelector('#stage .hk-row-group')) { requestAnimationFrame(ready); return; }
             if (long.checked) grown(d);
             timed(d);
-            if (id === 'flip') { const j = d.createElement('script'); j.textContent = flipJs; d.body.append(j); } };
+            if (id === 'flip') { const j = d.createElement('script'); j.textContent = `globalThis.FLIP = { close: 'flip' };` + flipJs; d.body.append(j); } };
         ready();
     });
     frame.src = stage;
