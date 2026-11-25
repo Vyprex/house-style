@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-25 — The fault-run hook sent back two turns that had said the numbers.** First: a
+  turn read `faults-run.txt` mid-run, and its header (*the last whole run: … 1155 caught, 1 did
+  not run; 1 not as they should be*) matched `CLOSING` in `fault-run.mjs`, so a run still going
+  counted as ended (the same header had stopped a watch at once, § Now 11-25). Second: after item
+  D's gate, the turn's last words held *43 ran, 43 caught, 0 missed* and were sent back anyway;
+  replayed later on the same transcript, the hook was silent, so the likeliest cause is that the
+  turn's last text was not yet in the transcript when Stop ran. Proposed: `CLOSING` is anchored to
+  a line's start (the header's line begins *the last whole run:*), and the hook is tested on a
+  transcript whose last text came in after Stop fired. Not changed yet; the owner's to take.
+
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
   not run, and failed from then on: the unticked tick, no longer `display: none` but unseen in

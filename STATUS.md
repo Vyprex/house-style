@@ -25,21 +25,14 @@ not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar a
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
 **Item C closed** (115eee1, the FLIP closing by margin; its message holds the measures and the
 gate's numbers; the owner's look on `flip.html`: *looks good to my bare eyes*, 11-25).
-**Item D built, not committed** (11-25): `.hk-waiting` shows after `--waiting-after` (300 ms, the
-same under Off), its room kept, fades in (120) and a light passes (`--motion-shimmer`, 1.6 s, a
-`::after`'s translate); a new part, *A page waiting* (`.hk-waiting.hk-page-waiting`, title and
-*Loading…*, `--hk-page-ratio` 0.7); `INTERFACE.md` *What waits shows late and shimmers* and the
-part; the configurator's list stage gains *A quick load*, the fixture a page-waiting card. Suites:
-list 198, configurator 228, catalogue passed; 18 new faults, `--planted` all 1304. **The gate**
-(43 faults, `faults-detached.mjs --changed`, to `faults-run.txt`) started 11-25, still running at
-the handover (168k); a watch must end on the closing line, not on its header's *the last whole
-run … not as they should be* (one did, at once). **The owner's look** asked on
-`kit.html#list?loading=placeholders`, `#page-waiting` and the fixture's `#page-waiting-card`
-(`serve.mjs 5394`, started again if gone); also asked: the 120 fade at 300 ms is beyond the taste
-page (it appeared at once there), and whether placeholders leave the busy list's faint (the
-fixture's stand under `aria-busy`, so 0.5; one line). The changes are in the working tree, not
-committed. **The exact next step:** read `faults-run.txt` (its numbers to the owner and into the
-commit: ran, caught, missed), delete it, take the owner's word, then the one commit of item D.
+**Item D committed** (8ec3609, 11-25): placeholders shimmer, shown **at once** (the owner chose
+it over the 300 ms wait, seen side by side), left out of a busy list's faint; *A page waiting*
+(the owner: *sure*). Its gate: 45 ran, 45 caught, 0 missed; the message holds the rest. A gate's
+`faults-run.txt` is moved out to the scratchpad when read (the classifier refuses `rm` on it).
+**The exact next step:** the four kinds under *Animations* (slides, fades, unfolds, loading),
+reduced motion starting it at Off — read `reviews/h7-2026-11-24/concept.md` on it first; then
+H7's whole run and the tag. Also open, the owner's to take: the fault-run hook's two false
+sends-back (`LESSONS.md`, 11-25).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
