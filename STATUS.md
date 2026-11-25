@@ -23,15 +23,27 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**Item C closed** (115eee1, the FLIP closing by margin; its message holds the measures and the
-gate's numbers; the owner's look on `flip.html`: *looks good to my bare eyes*, 11-25).
-**Item D committed** (8ec3609, 11-25): placeholders shimmer, shown **at once** (the owner chose
-it over the 300 ms wait, seen side by side), left out of a busy list's faint; *A page waiting*
-(the owner: *sure*). Its gate: 45 ran, 45 caught, 0 missed; the message holds the rest. A gate's
-`faults-run.txt` is moved out to the scratchpad when read (the classifier refuses `rm` on it).
-**The exact next step:** the four kinds under *Animations* (slides, fades, unfolds, loading),
-reduced motion starting it at Off — read `reviews/h7-2026-11-24/concept.md` on it first; then
-H7's whole run and the tag. Also open, the owner's to take: the fault-run hook's two false
+**Items C and D closed** (115eee1, 8ec3609; their messages hold the measures and the gates'
+numbers). A gate's `faults-run.txt` is moved out to the scratchpad when read (the classifier
+refuses `rm` on it).
+**The kinds, built, not committed** (11-25, uncommitted in the tree): `theme.js` `motionKinds`
+(slides, fades, unfolds, loading, each with what it moves) and `motionStore(app)` ({ level, off };
+no choice saved, Off under the system's reduced motion, else Normal); `kit.css` one block after
+the Off rule, each kind stilling its parts as Off does (slides keeps the pointer's shade at 120,
+fades keeps the reset arrow's colours); the Motion part on `fixture.html` a switch a kind with its
+line, held off under Off, kept by the store; the configurator keeps the kinds (`paintStage` no
+longer wipes them) and starts from the store; `options.js` Motion; the `INTERFACE.md`
+*Animations* rule rewritten (which parts are of which kind, which of none). Checks: controls
+(*kinds:* lines, and *long text: unfolds switched off*) and configurator (*motion stage:* kinds,
+*motion: the system asking for reduced motion*) pass; 23 new faults (`faults.mjs`, *The kinds
+under Animations*), all 1328 planted. `all.mjs` was started at the handover (log in that session's
+scratchpad, lost with it).
+**The exact next step:** `node kit/web/test/all.mjs` (every suite); then the gate (`faults.mjs
+--changed`, Start-Process, Monitor; 23+ faults, about a minute each); the owner's look at
+`kit.html#motion` (the switches, and the mapping of parts to kinds in the rule: chevron with
+unfolds, words' colour with slides, progress and the knob in none, are this session's call, put
+to the owner); then commit with the gate's numbers, push; then H7's whole run and the tag
+(*Changes* H7 then). Also open, the owner's to take: the fault-run hook's two false
 sends-back (`LESSONS.md`, 11-25).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
