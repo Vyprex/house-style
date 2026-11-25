@@ -47,6 +47,10 @@ const ways = {
     'both-has': { css: unfold.replace('.hk-row-group:has(> .hk-row > .hk-row-toggle[aria-expanded="false"])', '.hk-row-group:not([data-open])') + skipped, guard: true, noHas: true },
     // FLIP (flip-unfold.js, its CSS with it).
     flip: { css: '', page: flip },
+    // Its variants (11-25): the box revealed by its opacity, not a clip; closing at once.
+    'flip-fade': { css: '', page: `globalThis.FLIP = { reveal: 'fade' };` + flip },
+    'flip-open': { css: '', page: `globalThis.FLIP = { close: 'none' };` + flip },
+    'flip-fade-open': { css: '', page: `globalThis.FLIP = { reveal: 'fade', close: 'none' };` + flip },
     'flip-has': { css: skipped, guard: true, noHas: true, page: flip },
     'fade-has': { css: skipped, guard: true, noHas: true },
     'fade+': { css: skipped, guard: true },

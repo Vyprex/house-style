@@ -14,6 +14,10 @@
         .hk-row-group[data-folding] > .hk-row { background: var(--surface-low); }`;
     document.head.append(style);
     const root = getComputedStyle(document.documentElement);
+    // Variants (unfold.mjs sets globalThis.FLIP before): reveal 'clip' (the box uncovered top down)
+    // or 'fade' (its opacity, rule 2's own list); close 'slide' (run back) or 'none' (at once).
+    const { reveal = 'clip', close = 'slide' } = globalThis.FLIP ?? {};
+    const shows = reveal === 'clip' ? ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] : [0, 1], prop = reveal === 'clip' ? 'clipPath' : 'opacity';
     // The group's following rows from the window's top down to its foot and past it by 'extra'.
     const shown = (group, extra) => { const out = []; for (let n = group.nextElementSibling; n; n = n.nextElementSibling) {
         const r = n.getBoundingClientRect(); if (r.top > innerHeight + extra) break; if (r.bottom > 0) out.push(n); } return out; };
@@ -29,11 +33,11 @@
         if (open) {
             const h = room(box);
             for (const r of shown(group, 0)) r.animate({ translate: ['0 ' + -h + 'px', '0 0'] }, timing);
-            box.animate({ clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] }, timing);
-        } else {
+            box.animate({ [prop]: shows }, timing);
+        } else if (close === 'slide') {
             group.setAttribute('data-folding', '');
             const h = room(box), all = shown(group, h).map(r => r.animate({ translate: ['0 0', '0 ' + -h + 'px'] }, { ...timing, fill: 'forwards' }));
-            all.push(box.animate({ clipPath: ['inset(0 0 0 0)', 'inset(0 0 100% 0)'] }, { ...timing, fill: 'forwards' }));
+            all.push(box.animate({ [prop]: [...shows].reverse() }, { ...timing, fill: 'forwards' }));
             Promise.all(all.map(a => a.finished)).then(() => { group.removeAttribute('data-folding'); for (const a of all) a.cancel(); }, () => {});
         }
     }, true);

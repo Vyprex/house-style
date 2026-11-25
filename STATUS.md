@@ -32,13 +32,16 @@ a long list** (`kit/measure/unfold.mjs`, `has-cost.mjs`; 500 rows, CPU 4×) is t
 committed: the fixes (2466d0b) and the `:has()` rules (the owner's *sure*, 11-25; their numbers in
 their commits): a press styles the opened group's rows alone, its frames those with no `:has()`.
 Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
-**The FLIP unfold, measured after the fixes and put to the owner (11-25):** `kit/measure/flip-unfold.js`,
-run by `unfold.mjs flip` and by `kit/measure/flip.html` (the look: the list stage as built beside
-it; `serve.mjs 0`, then `/measure/flip.html`). The longest frame after the press's first, 5 each:
-no motion open 52–68, close 40–64; the fade 49–81, 40–47; FLIP 38–96, **76–135** (its fold's end
-lays the list out again), its moving frames 13–37. Recommended: keep the fade (picks 5's own
-test, not well under 34); also offered, FLIP opening only, closing at once.
-**The exact next step:** the owner's word on the FLIP; then item D.
+**The FLIP unfold** (`kit/measure/flip-unfold.js`, run by `unfold.mjs flip…` and the owner's look
+`kit/measure/flip.html`; figures in 30d8510 and its successor). **The owner (11-25): "flips look
+way cleaner, if its withing our rules, go with that".** Beside no motion (open 34–45, close
+25–35): FLIP opening 32–50; closing slid back 70–83 breaks rule 2; closed at once 25–31. **So: FLIP opening, clip
+reveal (no costlier than opacity, and the rows sliding over a fading box would show through it),
+closing at once as now** (the fade opens only, too).
+**The exact next step:** build that into the kit in place of the fade (item C again):
+`INTERFACE.md`'s *What opens unfolds*, picks.js (`flip-unfold.js`'s open path, `close: 'none'`,
+no page CSS: the kit's `hk-unfold` fade goes), `kit.css`, list-options' checks, the owner's look on
+`kit.html`, the gate; then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
