@@ -32,7 +32,9 @@ the owner wants.
   reaches it, and watched with Monitor (the owner's word). Tools hold these: a Stop hook
   (`.claude/hooks/fault-run.mjs`) sends a turn back that started or read a run without them, the
   commit-msg hook refuses a message without them, and `faults.mjs` runs every fault only with
-  `--whole tag|harness|major`, each checked.
+  `--whole tag|harness|major`, each checked. A whole run is the owner's to start, never on a
+  plan's word: put to them with its hours and when the last ran, it starts once their own latest
+  message asks for a whole run, which a hook before each command holds (`.claude/hooks/whole-run.mjs`).
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/CLAUDE.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
