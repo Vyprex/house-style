@@ -27,9 +27,9 @@ place** (the owner's *sure*, 11-25; its commit has the measures, check 16, the g
 caught, 1 missed, the check made to catch it, 2 ran, 2 caught, 0 missed) committed. No owner's
 look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7's whole run**, started 11-25 on 243a94a, **cancelled by the owner** a minute in (one clean
-pass, list-options; 0 faults ran). **Next: the whole run when the owner says**,
-`node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor): 1351 faults, about 6
-hours, 1 at once under 2.5 GB free. Then *Changes*
+pass, list-options; 0 faults ran). **Put to the owner, never started
+unasked** (`LESSONS.md` 11-24, 11-25): a whole run for H7 or the tag on its gates (1351 faults,
+about 6 hours; the last whole run 11-24 08:38, before H6's kit). Then *Changes*
 H7 in `INTERFACE.md`, the tag with the run's numbers, push; then Manhwara's carry (its Round 2,
 H3–H7). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
 11-25, six that day).
