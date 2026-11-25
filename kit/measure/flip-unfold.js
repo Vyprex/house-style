@@ -10,13 +10,18 @@
     // The kit's fade off; a folding group's sub-rows and its row's ground kept until the fold ends.
     const style = document.createElement('style');
     style.textContent = `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }
+        /* Its own display kept (a box that scrolls is a flex column): as a block its area grows to
+           all its rows, the bar finds nothing to scroll and hides, and that hidden, read by the
+           kit's :has(... :not([hidden])) rules, restyles the whole list (flip-trace.mjs). */
         .hk-row-group[data-folding] > .hk-sub-rows { display: block; }
+        .hk-row-group:is([data-folding], [data-folded]) > .hk-sub-rows.hk-scroll { display: flex; }
         .hk-row-group[data-folding] > .hk-row { background: var(--surface-low); }
         /* close 'flip': the box out of the flow, pinned where it was (the group its containing
            block, and not paint-contained, which would clip it, while it folds). */
         .hk-row-group[data-folded] { position: relative; content-visibility: visible; }
         .hk-row-group[data-folded] > .hk-row { background: var(--surface-low); }
-        .hk-row-group[data-folded] > .hk-sub-rows { display: block; position: absolute; margin: 0;
+        .hk-row-group[data-folded] > .hk-sub-rows:not(.hk-scroll) { display: block; }
+        .hk-row-group[data-folded] > .hk-sub-rows { position: absolute; margin: 0;
             top: var(--fold-top); left: var(--fold-left); width: var(--fold-width); height: var(--fold-height); }`;
     document.head.append(style);
     // A fold under way, its animations, so a press on the group again ends it first.
@@ -29,7 +34,9 @@
     // or 'fade' (its opacity, rule 2's own list); close 'slide' (run back, the layout changed at its
     // end), 'flip' (the layout changed at the press, then the rows slid up from where they were) or
     // 'none' (at once).
-    const { reveal = 'clip', close = 'slide' } = globalThis.FLIP ?? {};
+    // 'still' (flip-trace.mjs's probes): closing 'margin' with the rows not moved ('rows') or the box
+    // not uncovered ('box').
+    const { reveal = 'clip', close = 'slide', still } = globalThis.FLIP ?? {};
     const shows = reveal === 'clip' ? ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] : [0, 1], prop = reveal === 'clip' ? 'clipPath' : 'opacity';
     // The group's following rows from the window's top down to its foot and past it by 'extra'.
     const shown = (group, extra) => { const out = []; for (let n = group.nextElementSibling; n; n = n.nextElementSibling) {
@@ -75,8 +82,8 @@
             group.setAttribute('data-folding', '');
             const h = room(box), rows = shown(group, h);
             group.style.marginBottom = parseFloat(getComputedStyle(group).marginBottom) - h + 'px';
-            const all = rows.map(r => r.animate({ translate: ['0 ' + h + 'px', '0 0'] }, timing));
-            const clip = box.animate({ [prop]: [...shows].reverse() }, { ...timing, fill: 'forwards' });
+            const all = still === 'rows' ? [] : rows.map(r => r.animate({ translate: ['0 ' + h + 'px', '0 0'] }, timing));
+            const clip = box.animate(still === 'box' ? { [prop]: [shows[1], shows[1]] } : { [prop]: [...shows].reverse() }, { ...timing, fill: 'forwards' });
             folds.set(group, [...all, clip]);
             clip.finished.then(() => { if (folds.get(group)?.includes(clip)) folded(group); }, () => {});
         }

@@ -27,22 +27,22 @@ page waiting with the chapter's title. Then four kit kinds under *Animations* (s
 unfolds, loading) and **reduced motion** starting it at Off (the owner, 11-24).
 One item a commit (A, B, C, D, the kinds), each with its `INTERFACE.md` rule (*Changes* H7 at
 the tag), code, tests, the owner's look on `kit.html`, the gate. **Items A, B, C committed**
-(c89cf68, cf5d0e1, 18ece40; all seen; gates clean, the numbers in their commits). **The press on
-a long list** (`kit/measure/unfold.mjs`, `has-cost.mjs`; 500 rows, CPU 4×) is two H7 items, both
-committed: the fixes (2466d0b) and the `:has()` rules (the owner's *sure*, 11-25; their numbers in
-their commits): a press styles the opened group's rows alone, its frames those with no `:has()`.
+(c89cf68, cf5d0e1, 18ece40). **The press on a long list** (`kit/measure/unfold.mjs`,
+`has-cost.mjs`; 500 rows, CPU 4×): the fixes (2466d0b) and the `:has()` rules (54abc46) committed.
 Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
-**The FLIP unfold** (`kit/measure/flip-unfold.js`; `unfold.mjs flip…`; the look `flip.html`; the
+**The FLIP unfold** (`kit/measure/flip-unfold.js`, `flip-trace.mjs`, the look `flip.html`; the
 figures in its commits). The owner (11-25): *"flips look way cleaner, if its withing our rules, go
-with that"*, then: one way only would be unsatisfying, find the clean way for both. Opening is
-within rule 2 (as no motion); the true FLIP closings, `flip` (box pinned out of the flow) and
-`margin` (a negative margin), look right but drew a heavy frame at the start (90–190) and the
-end (95–210) against no motion's 53–88, at 1.5 GB free: something both share.
-**The exact next step:** on a quiet machine, trace those two frames (ways `flip-both`,
-`flip-margin`; Chrome's trace as `has-cost.mjs`): style, layout, paint or raster (guesses: ~10
-rows with covers put on layers; the fill-forwards clip cancelled). Within rule 2, FLIP both ways
-into the kit (its `INTERFACE.md` rule, picks.js, `kit.css`, list-options, the look, the gate);
-else to the owner with the figures. Then item D.
+with that"*, and a clean way for both. Both ways now within rule 2 as no motion is: the closings'
+heavy frames were the folding box shown as a block, its bar set `hidden`, and a `hidden` in the
+list sets off the kit's `[hidden]`-in-`:has()` rules, the whole list restyled (this commit).
+**Seen, not measured:** the kit may pay the same: `scrollbar.js` `draw()` sets a box not shown
+`hidden=false` (0/0), so a group whose sub-rows fit would flip its bar at each open (the stage's
+all overflow). To the owner with the next kit item.
+**The exact next step:** FLIP both ways into the kit, closing by `margin` (recommended: nothing
+pinned, no content-visibility undone, a lighter press, 65–91 ms against 98–114, the frames the
+same); the folding box hidden by `.hk-row-group:not([data-open], [data-folding])`, so it keeps
+its own display (its `INTERFACE.md` rule, picks.js, `kit.css`, list-options, the look, the
+gate). Then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
