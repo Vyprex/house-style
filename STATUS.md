@@ -23,19 +23,15 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). To the owner with the FLIP.
-**The FLIP in the kit, closing by margin** (the owner's word, 11-25): **built, NOT committed** —
-in the newer device's working tree only, 9 files (handed over past 150k). `picks.js` `unfold`,
-`fold`, `settle`; a press or the app turning `aria-expanded` ends a fold; sub-rows written in later
-unfold by the observer; its time the group's `transition: none var(--motion) var(--ease)`
-(`kit.css`). Changed from the look the owner saw: the row's ground eases back from the press, not
-after the fold (else 480 ms in all) — tell the owner. list-options rewritten for it; 19 new faults
-for the six fade ones, three stale fixed; `--planted`: all 1286 would be planted; `all.mjs` 11
-runs, all passed. `INTERFACE.md` rewritten with **`FIGURES` a placeholder**; `unfold.mjs` has
-ways `kit` and `off`; `flip.html` shows the kit against Off.
-**The exact next step:** `node kit/measure/unfold.mjs kit off` with nothing else running (about 3
-min), its figures for `FIGURES`; the gate (`faults.mjs --changed` by `Start-Process`, watched with
-Monitor; about 25 faults, about 25 min); commit with its numbers, push; the owner's look on
-`flip.html` (`node kit/web/tools/serve.mjs 0`), with the ground and the scrollbar. Then item D.
+**The FLIP in the kit, closing by margin** (the owner's word, 11-25): **committed** (115eee1;
+its message says what and how). Measured (`unfold.mjs kit off`, in `INTERFACE.md`): past the
+press's own frame, opening 1–2 frames of 35–39 ms as Off; closing 1 of 36–41 where Off has none
+over 34; first press cold 90/65. The gate: 39 ran, 36 caught, 2 caught by other checks, 1 missed;
+those 3 fixed (two checks added to list-options: nothing started under Off, a press while they
+unfold) and run again: 3 ran, 3 caught, 0 missed; `--planted` all 1286. Told the owner (11-25):
+the row's ground eases back from the press, not after the fold (else 480 ms in all).
+**The exact next step:** the owner's look on `flip.html` (`node kit/web/tools/serve.mjs 0`), with
+the ground and the scrollbar. Then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
