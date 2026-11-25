@@ -25,12 +25,9 @@ fixed (2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not 
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The closing layout fixed, uncommitted** (working tree; the owner kept it, 11-25): the layouts
-on the part, only display tied to open; `--motion-open` 150, `--motion-close` 120 (a dialog's too),
-the 4 px sliding back; `layers.test.mjs` reads each mid-fade, seen failing before the fix; 10
-faults new, 3 retexted (1338); `INTERFACE.md` and `options.js` at 120. **The exact next step:** the
-gate's numbers in `faults-run.txt` (22 faults, started at the handover), then the kit commit with
-them, push. **Then two flashes the owner saw** opening a part's tab (11-25): (1) every hk-menu
+**The closing layout fixed and committed** (f663789; the owner kept it, 11-25; its gate 22 ran,
+22 caught, 0 missed): a menu opens in 150, closes in 120 with its 4 px sliding back; 1338 faults.
+**The exact next step: two flashes the owner saw** opening a part's tab (11-25): (1) every hk-menu
 drawn an instant as a fading column. Read, not shown: drawn in the flow before its script makes it
 a popover, it is then hidden through the closing fade. Likely fix: `:is(hk-menu, hk-popover):not([popover])
 { display: none }`, a check of a part's first frames, a fault. (2) kit.html's own heading (*The
