@@ -32,8 +32,13 @@ a long list** (`kit/measure/unfold.mjs`, `has-cost.mjs`; 500 rows, CPU 4×) is t
 committed: the fixes (2466d0b) and the `:has()` rules (the owner's *sure*, 11-25; their numbers in
 their commits): a press styles the opened group's rows alone, its frames those with no `:has()`.
 Not yet measured: six `:has()` rules over `aria-checked`, a tick on a list may cost the same.
-**The exact next step:** the FLIP unfold for the owner's look (`unfold.mjs flip`; start 47–336
-against the fade's 36–81, before the fixes), then item D.
+**The FLIP unfold, measured after the fixes and put to the owner (11-25):** `kit/measure/flip-unfold.js`,
+run by `unfold.mjs flip` and by `kit/measure/flip.html` (the look: the list stage as built beside
+it; `serve.mjs 0`, then `/measure/flip.html`). The longest frame after the press's first, 5 each:
+no motion open 52–68, close 40–64; the fade 49–81, 40–47; FLIP 38–96, **76–135** (its fold's end
+lays the list out again), its moving frames 13–37. Recommended: keep the fade (picks 5's own
+test, not well under 34); also offered, FLIP opening only, closing at once.
+**The exact next step:** the owner's word on the FLIP; then item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

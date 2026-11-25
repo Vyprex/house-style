@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub-rows: fade or FLIP</title>
+<link rel="icon" href="data:,">
+<!-- The owner's look at H7 item C's FLIP unfold (concept.md picks 5; unfold.mjs measures it): the
+     configurator's list stage twice, as built (a fade and a drop of 4) and with flip-unfold.js run
+     in it. Served from kit/: node kit/web/tools/serve.mjs 0, then /measure/flip.html. Nothing of
+     the FLIP is in the kit. -->
+<script src="../web/theme-early.js" data-app="house-kit"></script>
+<link rel="stylesheet" href="../web/kit.css">
+<style>
+    body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+    header { padding: 16px 16px 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+    header h1 { font-size: 18px; font-weight: 650; margin: 0; }
+    header label { display: inline-flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: 13px; cursor: pointer; }
+    .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 8px 16px 16px; }
+    @media (width < 1000px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+    .pane h2 { font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+    .pane p { font-size: 12px; color: var(--text-faint); margin: 0 0 8px; }
+    iframe { width: 100%; height: calc(100vh - 140px); min-height: 480px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--bg); }
+</style>
+</head>
+<body>
+<header>
+    <h1>A row's sub-rows: fade or FLIP</h1>
+    <label><input type="checkbox" id="slow"> slower (720 ms, to watch it)</label>
+    <label><input type="checkbox" id="long"> a long list (500 rows)</label>
+</header>
+<div class="panes">
+    <div class="pane"><h2>Fade and drop (as built)</h2><p>the sub-rows take their room at once, fading in and dropping 4; the rows below jump</p><iframe id="fade" title="Fade and drop"></iframe></div>
+    <div class="pane"><h2>FLIP</h2><p>the rows below slide down and the sub-rows are uncovered top down; closing runs it back</p><iframe id="flip" title="FLIP"></iframe></div>
+</div>
+<script type="module">
+const stage = '../configurator/stage.html?part=list&sub-rows=on&picks=off&picture=cover&gap=24';
+const flipJs = await (await fetch('./flip-unfold.js')).text();
+const slow = document.getElementById('slow'), long = document.getElementById('long');
+const timed = d => d.documentElement.style.setProperty('--motion', slow.checked ? '720ms' : '');
+// The list grown to about 500 rows as unfold.mjs grows it: its groups cloned in turn.
+const grown = d => { const groups = [...d.querySelectorAll('#stage .hk-row-group')], parent = groups[0]?.parentElement;
+    if (!parent) return; let n = 0;
+    while (parent.querySelectorAll(':scope > .hk-row-group, :scope > .hk-row').length < 500) parent.append(groups[n++ % groups.length].cloneNode(true)); };
+for (const id of ['fade', 'flip']) {
+    const frame = document.getElementById(id);
+    frame.addEventListener('load', () => {
+        const d = frame.contentDocument;
+        // The stage draws its part after its modules load: wait for its rows.
+        const ready = () => { if (!d.querySelector('#stage .hk-row-group')) { requestAnimationFrame(ready); return; }
+            if (long.checked) grown(d);
+            timed(d);
+            if (id === 'flip') { const j = d.createElement('script'); j.textContent = flipJs; d.body.append(j); } };
+        ready();
+    });
+    frame.src = stage;
+}
+slow.addEventListener('change', () => { for (const f of document.querySelectorAll('iframe')) timed(f.contentDocument); });
+long.addEventListener('change', () => { for (const f of document.querySelectorAll('iframe')) f.contentWindow.location.reload(); });
+</script>
+</body>
+</html>

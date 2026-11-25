@@ -11,7 +11,10 @@
 // and with it content-visibility: auto on the list's rows (contain-intrinsic-size: auto, a closed
 // row's height), so the rows off the window are not laid out.
 // Later ways: no :has (its rules taken out, the state an attribute), and FLIP (flip, below).
+// Since 2466d0b and 54abc46 the kit holds the guard, the skipped rows and data-open itself: the
+// ways that add them measure them twice; flip (11-25) adds nothing but its own.
 // node kit/measure/unfold.mjs   (every way, about fifteen minutes; a way named after it, that one alone)
+import { readFile } from 'node:fs/promises';
 import { launch, wait } from '../../checks/browser.mjs';
 import { serveKit } from '../web/test/server.mjs';
 
@@ -32,31 +35,9 @@ const guard = `{ const RO = window.ResizeObserver;
         super((entries, o) => { const kept = entries.filter(e => { if (!e.target.matches('hk-picks, .hk-list')) return true;
             const w = e.contentRect.width; if (last.get(e.target) === w) return false; last.set(e.target, w); return true; });
             if (kept.length) callback(kept, o); }); } }; }`;
-// Run in the page for the flip way: after picks.js has turned the toggle (both listen on the
-// document, picks.js first).
-const flip = `{
-    const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim() || 'ease';
-    const time = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--motion')) || 240;
-    // The group's following rows from the window's top down to its foot and past it by 'extra'.
-    const shown = (group, extra) => { const out = []; for (let n = group.nextElementSibling; n; n = n.nextElementSibling) {
-        const r = n.getBoundingClientRect(); if (r.top > innerHeight + extra) break; if (r.bottom > 0) out.push(n); } return out; };
-    const room = box => { const s = getComputedStyle(box); return box.getBoundingClientRect().height + parseFloat(s.marginTop) + parseFloat(s.marginBottom); };
-    document.addEventListener('click', e => {
-        const t = e.target.closest('#stage .hk-row-toggle'); if (!t) return;
-        const group = t.closest('.hk-row-group'), box = group.querySelector(':scope > .hk-sub-rows');
-        const timing = { duration: time, easing: ease };
-        if (t.getAttribute('aria-expanded') === 'true') {
-            const h = room(box);
-            for (const r of shown(group, 0)) r.animate({ translate: ['0 ' + -h + 'px', '0 0'] }, timing);
-            box.animate({ clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] }, timing);
-        } else {
-            group.setAttribute('data-folding', '');
-            const h = room(box), all = shown(group, h).map(r => r.animate({ translate: ['0 0', '0 ' + -h + 'px'] }, { ...timing, fill: 'forwards' }));
-            all.push(box.animate({ clipPath: ['inset(0 0 0 0)', 'inset(0 0 100% 0)'] }, { ...timing, fill: 'forwards' }));
-            Promise.all(all.map(a => a.finished)).then(() => { group.removeAttribute('data-folding'); for (const a of all) a.cancel(); });
-        }
-    }, true);
-}`;
+// Run in the page for the flip way (flip-unfold.js, which says how; the owner's look, flip.html,
+// runs the same file).
+const flip = await readFile(new URL('./flip-unfold.js', import.meta.url), 'utf8');
 const ways = {
     fade: { css: '' },
     unfold: { css: unfold },
@@ -64,13 +45,9 @@ const ways = {
     both: { css: unfold + skipped, guard: true },
     none: { css: `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }` },
     'both-has': { css: unfold.replace('.hk-row-group:has(> .hk-row > .hk-row-toggle[aria-expanded="false"])', '.hk-row-group:not([data-open])') + skipped, guard: true, noHas: true },
-    // FLIP: the layout changed once, at the press; then only the rows in the window move, by
-    // translate (the compositor's), and the sub-rows' box is revealed by a clip, top down. Closing
-    // runs it back, the box kept shown (data-folding) until the rows have slid up, then closed at once.
-    flip: { css: `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }
-        .hk-row-group[data-folding]:has(> .hk-row > .hk-row-toggle) > .hk-sub-rows { display: block; }` + skipped, guard: true, page: flip },
-    'flip-has': { css: `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }
-        .hk-row-group[data-folding] > .hk-sub-rows { display: block; }` + skipped, guard: true, noHas: true, page: flip },
+    // FLIP (flip-unfold.js, its CSS with it).
+    flip: { css: '', page: flip },
+    'flip-has': { css: skipped, guard: true, noHas: true, page: flip },
     'fade-has': { css: skipped, guard: true, noHas: true },
     'fade+': { css: skipped, guard: true },
     'none+': { css: `.hk-row-group[data-hk-unfolding] > .hk-sub-rows { animation: none; }` + skipped, guard: true },
