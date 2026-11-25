@@ -81,7 +81,7 @@ placed.verdict(ok);
 // 2. The address holds the state; an option not allowed with the others stays at its default, greyed.
 const side = `(() => { const s = id => document.getElementById('opt-' + id);
     return JSON.stringify({ kind: s('kind').getAttribute('value'), views: s('views').hasAttribute('checked'), viewsGreyed: s('views').hasAttribute('disabled'),
-        frame: document.querySelector('.kc-stage iframe').getAttribute('src'), tip: s('views').dataset.tip ?? '' }); })()`;
+        frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument), tip: s('views').dataset.tip ?? '' }); })()`;
 await opened('#list?kind=cards&views=on&one-line=on');
 const shown = JSON.parse(await p.js(side));
 ok(shown.kind === 'cards' && shown.views && !shown.viewsGreyed && /kind=cards/.test(shown.frame) && /views=on/.test(shown.frame),
@@ -979,7 +979,7 @@ ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[3]) && /^wa
     `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[3]} ; ${waits})`);
 
 const line = `JSON.stringify({ said: document.getElementById('kc-changed').textContent, reset: document.getElementById('kc-reset-all').getAttribute('aria-disabled'), hash: location.hash,
-    frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`;
+    frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`;
 await opened('#list');
 const clean = JSON.parse(await p.js(line));
 await opened('#list?count=on&gap=12&w=500');
@@ -1089,7 +1089,7 @@ const turned = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, said
 if (await p.js(`!!document.getElementById('kc-undo')`)) { await p.click('#kc-undo'); await until(`/sub-rows=on/.test(location.hash)`); }
 const undone = JSON.parse(await p.js(`JSON.stringify({ q: [...new URLSearchParams(location.hash.split('?')[1] ?? '')].sort().join(' '), said: !!document.getElementById('kc-turned'),
     focus: document.activeElement.closest('[data-option]')?.dataset.option, picks: document.getElementById('opt-picks').hasAttribute('checked'),
-    frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`));
+    frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`));
 ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && turned.moved === 0 && undone.q === 'picks,off sub-rows,on' && !undone.said && undone.focus === 'picks' && !undone.picks
     && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
     `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
@@ -1221,6 +1221,71 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
         }
     }
     ok(pressed === 5 && off.length === 0, `a part's tab shows its page at once: the stage before until the new one is drawn at its height (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
+}
+
+// 16. A part drawn in the stage as it stands (the owner's sure, 11-25; a page loaded anew is ~70 ms
+// for a recipe, ~130 for the checks' page): pressed from a part with a stage of its kind, the same
+// page draws it, and each frame the page's heading and its stage are the same part's, the stage
+// never empty nor growing to its height. Then what the part before left: its cards cut away shown
+// again (a part of the checks' page, to another and back), a dialog open on it closed (and the
+// page not taken back a step), and a pick drawn in place too, its address followed.
+{
+    const press = (id, act = `document.querySelector('#kc-nav a[href="#${id}"]').click()`) => p.js(`new Promise(done => {
+        const frame = () => document.querySelector('#kc-page > .kc-shown .kc-stage iframe');
+        const f = frame(), heading = () => document.querySelector('#kc-page > .kc-shown h1')?.textContent;
+        f.contentWindow.__kept = true;
+        const was = f.contentDocument.location.search, before = heading(), log = [];
+        let after = -1;
+        const look = () => {
+            const g = frame(), d = g?.contentDocument;
+            const moved = d?.location.search !== was;
+            const empty = !d?.body || d.documentElement.classList.contains('kp-pruning') || (/stage\\.html/.test(d.URL) && !d.getElementById('stage')?.childElementCount);
+            log.push({ moved, empty, same: moved === (heading() !== before) || ${act.includes('kc-nav') ? 'false' : 'true'}, h: Math.round(g?.getBoundingClientRect().height ?? 0) });
+            if (after < 0 && moved && document.documentElement.dataset.ready === 'true') after = log.length;
+            // Ended 20 frames after whole, or at 300 where it never is (the suite's until says that).
+            if ((after >= 0 && log.length - after >= 20) || log.length >= 300) return done({ log, kept: g === f && g.contentWindow.__kept === true, inert: document.querySelector('#kc-page > .kc-shown')?.inert });
+            requestAnimationFrame(look);
+        };
+        ${act};
+        look();
+    })`);
+    const off = [];
+    const judge = (id, r) => {
+        if (!r.kept) off.push(`${id}: its stage loaded anew`);
+        if (r.inert) off.push(`${id}: the page left inert`);
+        const end = r.log.at(-1).h;
+        for (const [n, f] of r.log.entries()) {
+            if (f.empty) off.push(`${id} frame ${n}: an empty stage`);
+            if (!f.same) off.push(`${id} frame ${n}: the heading and the stage of different parts`);
+            if (f.moved && f.h !== end) off.push(`${id} frame ${n}: ${f.h} px, then ${end}`);
+        }
+    };
+    let pressed = 0;
+    await opened('#badge');
+    for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
+    await opened('#tick-boxes');
+    for (const id of ['switch', 'tick-boxes']) { judge(id, await press(id)); pressed++; }
+    ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
+
+    const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
+    ok(cards.length === 1 && cards[0].startsWith('1 · Tick boxes'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+
+    await opened('#dialog');
+    await openStageDialog();
+    const opening = await inStage(`!!d.querySelector(':modal')`);
+    const r = await press('button');
+    await p.drawn(10);
+    const left = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, open: !!document.querySelector('.kc-stage iframe').contentDocument.querySelector(':modal, :popover-open') })`));
+    // Closed, not only gone: the new stage drops the dialog from the page, but a layer still held
+    // (layers.js's stack) spends the next Esc and the next press on a dialog no longer there.
+    left.escSpent = await inStage(`(() => { const e = new d.defaultView.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }); d.body.dispatchEvent(e); return e.defaultPrevented; })()`);
+    ok(opening && r.kept && !left.open && !left.escSpent && left.hash === '#button', `a part drawn in place: a dialog open on the part before closed, the page left where it is (${JSON.stringify({ opening, kept: r.kept, ...left })})`);
+
+    const picked = await press('button', `document.querySelector('#opt-small button').click()`);
+    const shows = await inStage(`JSON.stringify({ address: d.location.search, drawn: !!d.querySelector('#stage .hk-button') })`).then(JSON.parse);
+    off.length = 0;
+    judge('a pick', picked);
+    ok(picked.kept && /small=on/.test(shows.address) && shows.drawn && off.length === 0, `a part drawn in place: a pick drawn in the stage as it stands, its address followed (${JSON.stringify({ kept: picked.kept, ...shows, off })})`);
 }
 
 await finish();

@@ -22,27 +22,15 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
 six `:has()` rules over `aria-checked`; `scrollbar.js` `draw()` setting a box not shown
 `hidden=false` (52fcc94's cause; with the FLIP, 11-25, nothing seen by eye).
-The closing layout (f663789) and the empty stage at a part's tab (f5c9e92) committed, kept.
-**The stage drawn in place** (the owner's *sure*, 11-25): **done, not committed, its gate not yet
-run.** Why a part took a while: each press loaded a new page in a new iframe, 17 files, ~520–600
-KB, ~70 ms a recipe's, ~130 a checks' part. Now `stage.html` has
-`drawPart(search)` (recipe fetched, then at once the layers closed `fromHistory`, drawn, address
-`replaceState`d), `fixture.html` `showPart` (`cut`: what was cut away shown again, then cut);
-`app.js` `keptFrame` (the stage in sight of the same kind), `drawIn`, `around` (the page round the
-kept stage row, never moved: a moved iframe loads anew), `fitTo`, `pageHtml`, `markNav`,
-`wireStage`; `repick` draws in place too. `stage-frames.mjs` (taught in-place): 44 parts, 0 frames
-empty, 0 heights changed, 0 frames heading and stage apart, 25 drawn in place (10–38 ms), drawn
-54 ms on average (122 before); the 19 between a recipe's and a checks' stage still load anew,
-until those parts have recipes. Check 16 (4 parts; cards after another's cut; a dialog closed,
-the hash kept; a pick in place, its address), 8 new faults (1351, all planted); four checks read
-the stage's address from its page, not `src` (configurator ×3, list-options ×1). Suites: 11 runs,
-all passed (316 s, 1 at once). **Exact next step: the gate** (`faults.mjs --changed`, 33 faults,
-about 35 min one at a time; Start-Process, a log, Monitor); the owner's look (kit.html between
-parts of a kind, a pick); kept, commit (the measures, check 16, its faults, the gate, the suites).
-Then H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a log, Monitor):
-1351 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
-push; then Manhwara's carry (its Round 2, H3–H7). Also open, the owner's to take: the fault-run
-hook's false sends-back (`LESSONS.md`, 11-25, five that day).
+The closing layout (f663789), the empty stage at a part's tab (f5c9e92) and **the stage drawn in
+place** (the owner's *sure*, 11-25; its commit has the measures, check 16, the gate: 33 ran, 32
+caught, 1 missed, the check made to catch it, 2 ran, 2 caught, 0 missed) committed. No owner's
+look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
+**Exact next step: H7's whole run**, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a
+log, Monitor): 1351 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes*
+H7 in `INTERFACE.md`, the tag with the run's numbers, push; then Manhwara's carry (its Round 2,
+H3–H7). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
+11-25, six that day).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

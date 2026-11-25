@@ -611,7 +611,7 @@
     import { iconNames, iconSvg, lucideNames } from '../icons.js';
     import { keyOf } from '../controls.js';
     import '../tooltip.js';
-    import { closeDialog, say } from '../layers.js';
+    import { close, closeDialog, say, topLayer } from '../layers.js';
     import '../scrollbar.js';
     import '../picks.js';
 import '../marker.js';
@@ -1027,19 +1027,32 @@ import '../marker.js';
     // The configurator (kit.html) frames one part of this page, until the part has a recipe there:
     // ?only=<section id>, with &card=<the start of a card's heading> for each card to keep. Unseen
     // until cut down here (kp-pruning, in its head).
-    const only = new URLSearchParams(location.search);
-    if (only.has('only')) {
-        for (const s of document.querySelectorAll('.kp > *')) s.hidden = s.id !== only.get('only');
+    // Framed, kit.html shows each next such part here (showPart), not in a page loaded anew (~130 ms,
+    // 11-25): what one part cut away is shown again before the next is cut, its layers closed; what
+    // was done in a card stays done, as on this page unframed.
+    let cutAway = [];
+    const cut = search => {
+        const only = new URLSearchParams(search);
+        while (topLayer()) close(topLayer(), 'away', { fromHistory: true });
+        for (const el of cutAway) el.hidden = false;
+        cutAway = [];
+        const hide = el => { if (!el.hidden) { el.hidden = true; cutAway.push(el); } };
+        for (const s of document.querySelectorAll('.kp > *')) if (s.id !== only.get('only')) hide(s);
         // Everything but the cards kept, what holds them, the said lines and the layers they open.
         const cards = only.getAll('card');
         const keep = [...document.querySelectorAll(`#${only.get('only')} .kp-control`)]
             .filter(c => cards.some(t => c.querySelector(':scope > h3')?.textContent.startsWith(t)));
         const prune = el => { for (const c of el.children) {
             if (keep.includes(c) || c.matches('.kp-said, dialog, hk-menu, hk-popover, hk-selection-bar')) continue;
-            if (keep.some(k => c.contains(k))) prune(c); else c.hidden = true;
+            if (keep.some(k => c.contains(k))) prune(c); else hide(c);
         } };
         if (cards.length) prune(document.getElementById(only.get('only')));
+        if (location.search !== '?' + only) history.replaceState(history.state, '', '?' + only);
+    };
+    if (new URLSearchParams(location.search).has('only')) {
+        cut(location.search);
         document.documentElement.classList.remove('kp-pruning');
+        window.showPart = cut;
     }
 </script>
 </body>

@@ -37,6 +37,19 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-25 — What a measure can say is measured, not put to the owner's look** (the owner's
+  word). After the stage drawn in place had its gate, the session asked the owner to try kit.html
+  between parts, with a dialog open and a pick; the owner: checking such things is not theirs,
+  the session measures. Kept: behaviour a figure or a check settles — drawn in place or loaded
+  anew, a frame empty, a height moved, a dialog closed, an address followed — is measured
+  (`kit/measure/`, a suite's check seen to fail) and the figures reported; the owner's look stays
+  for what is taste (variants in `taste.html`), which the 11-07 entry below is about.
+- **2026-11-25 — A check that reads what is in sight missed a state kept in a module.** Check 16
+  (a part drawn in place) found a dialog open on the part before closed by no `:modal` in the
+  stage; with the close loop taken out the old stage's dialog went with its markup, and the check
+  passed while `layers.js` still held the layer (the next Esc and press spent on it). The gate:
+  33 ran, 32 caught, 1 missed. Kept: a check of closing looks for what the closing is for (an Esc
+  not spent), not only for nothing in sight.
 - **2026-11-25 — A check's frame loop in the page waited for *whole* without end, and an old
   fault read as "did not run".** Check 15 of `configurator.test.mjs` (a part's tab shows its page
   at once) watched each frame in kit.html until the page said whole, then 20 more. The old fault
@@ -60,7 +73,9 @@ A lesson is lifted only when all three hold:
   a line's start (the header's line begins *the last whole run:*), and the hook is tested on a
   transcript whose last text came in after Stop fired. Not changed yet; the owner's to take. The
   first kind again the same day: the gate's header, come in as a Monitor event and repeated in the
-  turn's text, sent back a turn whose gate had only just begun.
+  turn's text, sent back a turn whose gate had only just begun. A sixth, the same kind: the stage
+  drawn in place's gate, its log's first lines read with `cat` (that header among them), sent back
+  the turn that started it.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was

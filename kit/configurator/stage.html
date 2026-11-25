@@ -72,19 +72,40 @@
     import '../web/picks.js';
     import '../web/marker.js';
     import '../web/topbar.js';
+    import { topLayer, close } from '../web/layers.js';
     import { partOf, pickedOf } from '../web/options.js';
     import { fillIcons } from './common.js';
 
-    const q = new URLSearchParams(location.search);
-    const part = partOf(q.get('part'));
-    const picked = pickedOf(part, id => q.get(id));
-    const recipe = (await import(`./recipes/${part.id}.js`)).default;
-    const stage = document.getElementById('stage');
-    stage.innerHTML = recipe.markup(picked);
-    fillIcons(stage);
-    recipe.setup?.(stage, picked, { demo: document.getElementById('demo'), said: document.getElementById('said') });
-    fillIcons(document.getElementById('demo'));
-    document.documentElement.dataset.ready = 'true';
+    const stage = document.getElementById('stage'), demo = document.getElementById('demo'), said = document.getElementById('said');
+    let latest = 0;
+    /**
+     * Draws the part its address names (`?part=<id>&<option>=<value>…`) in this page as it stands:
+     * kit.html draws each next part, and each pick, here, not in a new page (a page loaded anew is
+     * ~70 ms of its modules, 11-25). The recipe is fetched first, the part before kept in sight
+     * meanwhile; then, at once, its layers closed (their history entries left, as a page left
+     * leaves them), the stage, its buttons and its words drawn anew, the address set. Resolves
+     * true once drawn; false where a later call came meanwhile (that one draws).
+     */
+    async function drawPart(search) {
+        const n = ++latest;
+        const q = new URLSearchParams(search);
+        const part = partOf(q.get('part'));
+        const picked = pickedOf(part, id => q.get(id));
+        const recipe = (await import(`./recipes/${part.id}.js`)).default;
+        if (n !== latest) return false;
+        while (topLayer()) close(topLayer(), 'away', { fromHistory: true });
+        demo.replaceChildren();
+        said.textContent = '';
+        stage.innerHTML = recipe.markup(picked);
+        fillIcons(stage);
+        recipe.setup?.(stage, picked, { demo, said });
+        fillIcons(demo);
+        if (location.search !== '?' + q) history.replaceState(history.state, '', '?' + q);
+        document.documentElement.dataset.ready = 'true';
+        return true;
+    }
+    window.drawPart = drawPart;
+    await drawPart(location.search);
     // Opened as a window of its own (kit.html's Open as a window): the page that opened it paints it
     // as it paints its frame, the animations picked there.
     opener?.postMessage({ stageShown: true }, location.origin);

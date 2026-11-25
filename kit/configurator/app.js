@@ -343,14 +343,93 @@ const whole = is => { if (is) document.documentElement.dataset.ready = 'true'; e
  * the place of the page before in one frame: a part's tab never shows an empty stage, nor one
  * growing to its height (the owner, 11-25). Pressed again meanwhile, the page coming is dropped.
  * Drawn first, it is the first .kc-stage, #kc-side… of the document, which the code below reads.
+ * Where the stage in sight is of the new part's kind (a recipe's, or the checks' page), the part is
+ * drawn in that stage's page as it stands (keptFrame, ~70 and ~130 ms a page loaded anew, 11-25):
+ * the page around it drawn unseen, apart, and put round the stage in the same frame as it is drawn.
  */
 let coming = null;
+/** Counts each part or pick asked for: a stage drawn in place for one asked before it is left as it is. */
+let drawing = 0;
+
+/** The stage in sight, where its page can draw `part` in place: stage.html's drawPart, fixture.html's showPart. */
+function keptFrame(part) {
+    if (part.state !== 'built') return null;
+    const frame = page.querySelector(':scope > .kc-shown .kc-stage iframe'), w = frame?.contentWindow;
+    return (configurable.has(part.id) ? w?.drawPart : w?.showPart) ? frame : null;
+}
+/** Asks `frame`'s page to draw the part at `url` in place: a promise of true once drawn, false where a later one came. */
+function drawIn(frame, url) {
+    const w = frame.contentWindow, search = url.slice(url.indexOf('?'));
+    if (w.drawPart) return w.drawPart(search);
+    w.showPart(search);
+    return Promise.resolve(true);
+}
+/** Puts the page `next` round the stage kept in `shown`: all but the stage's row, which stays where it is (moved, its frame would load anew). */
+function around(shown, next) {
+    const keep = shown.querySelector('.kc-stage-row'), drop = next.querySelector('.kc-stage-row');
+    const kids = [...drop.parentElement.children], at = kids.indexOf(drop);
+    for (const c of [...keep.parentElement.children]) if (c !== keep) c.remove();
+    keep.before(...kids.slice(0, at));
+    keep.after(...kids.slice(at + 1));
+    shown.querySelector('.kc-side-box').replaceWith(next.querySelector('.kc-side-box'));
+}
+/** The stage's own buttons: Open as a window, its width, Copy. */
+function wireStage() {
+    const asWindow = document.getElementById('kc-window');
+    if (asWindow) asWindow.onclick = openStageWindow;
+    wireWidth();
+    document.getElementById('kc-copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(document.getElementById('kc-code').textContent); document.getElementById('kc-copied').textContent = 'Copied'; }
+        catch { document.getElementById('kc-copied').textContent = 'The browser kept the clipboard closed: select the markup and copy it'; }
+    };
+}
+let watchingStage = null;
+/**
+ * Once the stage is drawn: the stage as tall as what it holds, up to the window's room (stageRoom),
+ * and where it holds a menu, a panel or a dialog, tall enough for that to open in (a layer stays
+ * inside the stage's frame); the markup it shows written beside.
+ */
+function fitTo(frame) {
+    const doc = frame.contentDocument;
+    const content = doc.querySelector('.kp') ?? doc.body;
+    const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
+    frame.style.minHeight = layered ? roomForLayers + 'px' : '';
+    fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
+    watchingStage?.disconnect();
+    watchingStage = new ResizeObserver(fitStage);
+    watchingStage.observe(content);
+    fitStage();
+    showMarkup();
+}
 
 function renderPart() {
     const { part, picked } = state;
     shownPart = part;
     whole(false);
+    const asked = ++drawing;
     coming?.remove();
+    coming = null;
+    const kept = keptFrame(part);
+    if (kept) {
+        const shownPage = kept.closest('.kc-shown'), next = document.createElement('div');
+        next.innerHTML = pageHtml(part, picked);
+        fillIcons(next);
+        shownPage.inert = true;
+        markNav(part);
+        drawIn(kept, stageUrl(state)).then(drawn => {
+            if (!drawn || asked !== drawing) return;
+            around(shownPage, next);
+            shownPage.inert = false;
+            kept.title = part.name;
+            wireOrders(shownPage);
+            underHead();
+            wireStage();
+            fitTo(kept);
+            whole(true);
+        });
+        followStage();
+        return;
+    }
     const next = coming = document.createElement('div');
     next.className = 'kc-coming';
     for (const before of page.children) before.inert = true;
@@ -364,6 +443,34 @@ function renderPart() {
         }
         whole(true);
     };
+    next.innerHTML = pageHtml(part, picked);
+    fillIcons(next);
+    wireOrders(next);
+    underHead();
+    markNav(part);
+    if (part.state !== 'built') { shown(); return; }
+
+    const frame = stageFrame();
+    frame.addEventListener('load', () => {
+        paintStage();
+        const doc = frame.contentDocument;
+        // The frame's first load, of nothing, before its address is set, says nothing.
+        if (doc.URL === 'about:blank') return;
+        // Fitted before it is shown, so it is seen at its height from its first frame; then the page whole.
+        const fit = () => { fitTo(frame); shown(); };
+        // Drawn once the stage says so: a recipe's stage says it itself, after this load where its
+        // recipe came late; a section of the checks' page is drawn by the time it has loaded.
+        const stage = doc.documentElement;
+        if (!configurable.has(part.id) || stage.dataset.ready === 'true') fit();
+        else new MutationObserver((_, o) => { o.disconnect(); fit(); }).observe(stage, { attributeFilter: ['data-ready'] });
+    });
+    frame.src = stageUrl(state);
+    followStage();
+    wireStage();
+}
+
+/** A part's page: its heading, its stage (or what it waits for), its options beside. */
+function pageHtml(part, picked) {
     const stage = part.state === 'built'
         ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
            <button class="hk-button quiet" id="kc-full">Full width</button>${configurable.has(part.id)
@@ -373,51 +480,15 @@ function renderPart() {
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
            <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
         : `<div class="kc-unbuilt">${esc(laterOf(part).says)}${part.options ? ' Its options beside are agreed.' : ''}</div>`;
-    next.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
+    return `<div class="kc-layout"><div class="kc-stage-wrap">
         <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
-    fillIcons(next);
-    wireOrders(next);
-    underHead();
+}
+
+/** The part's link in the navigation marked as the page shown, and brought into sight. */
+function markNav(part) {
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     showLink();
-    if (part.state !== 'built') { shown(); return; }
-
-    const frame = stageFrame();
-    frame.addEventListener('load', () => {
-        paintStage();
-        const doc = frame.contentDocument;
-        // The frame's first load, of nothing, before its address is set, says nothing.
-        if (doc.URL === 'about:blank') return;
-        // Once the stage is drawn: the stage as tall as what it holds, up to the window's room
-        // (stageRoom), and where it holds a menu, a panel or a dialog, tall enough for that to open
-        // in (a layer stays inside the stage's frame); fitted before it is shown, so it is seen at
-        // its height from its first frame; then the page whole.
-        const fit = () => {
-            const content = doc.querySelector('.kp') ?? doc.body;
-            const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
-            frame.style.minHeight = layered ? roomForLayers + 'px' : '';
-            fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
-            new ResizeObserver(fitStage).observe(content);
-            fitStage();
-            showMarkup();
-            shown();
-        };
-        // Drawn once the stage says so: a recipe's stage says it itself, after this load where its
-        // recipe came late; a section of the checks' page is drawn by the time it has loaded.
-        const stage = doc.documentElement;
-        if (!configurable.has(part.id) || stage.dataset.ready === 'true') fit();
-        else new MutationObserver((_, o) => { o.disconnect(); fit(); }).observe(stage, { attributeFilter: ['data-ready'] });
-    });
-    frame.src = stageUrl(state);
-    followStage();
-    const asWindow = document.getElementById('kc-window');
-    if (asWindow) asWindow.onclick = openStageWindow;
-    wireWidth();
-    document.getElementById('kc-copy').onclick = async () => {
-        try { await navigator.clipboard.writeText(document.getElementById('kc-code').textContent); document.getElementById('kc-copied').textContent = 'Copied'; }
-        catch { document.getElementById('kc-copied').textContent = 'The browser kept the clipboard closed: select the markup and copy it'; }
-    };
 }
 
 /**
@@ -569,7 +640,11 @@ function repick(picked, focus, changed) {
     if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;
     now?.focus({ preventScroll: true });
     whole(false);
-    stageFrame().src = stageUrl(state);
+    // Drawn in the stage's page as it stands (a page loaded anew: ~70 ms, 11-25); loaded anew only
+    // where its page cannot yet, its load then fitting it as a part's first.
+    const asked = ++drawing, frame = stageFrame();
+    if (frame.contentWindow?.drawPart) drawIn(frame, stageUrl(state)).then(drawn => { if (drawn && asked === drawing) { fitTo(frame); whole(true); } });
+    else frame.src = stageUrl(state);
     followStage();
 }
 

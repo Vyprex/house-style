@@ -395,7 +395,7 @@ ok(moved2.kinds.length === 1 && moved2.kinds[0] === 'hk-row-group' && moved2.cou
 ok(bothAudit.off.length === 0, `bar and sub-rows both on: ${bothAudit.compared} pairs aligned${bothAudit.off.length ? '\n' + report(bothAudit.off) : ''}`);
 // Not with picking, nor in a box: greyed on the side, saying why.
 await opened('#list?sub-rows=on');
-const refusedSub = JSON.parse(await p.js(`JSON.stringify({ greyed: document.getElementById('opt-sub-rows').hasAttribute('disabled'), tip: document.getElementById('opt-sub-rows').dataset.tip ?? '', frame: document.querySelector('.kc-stage iframe').getAttribute('src') })`));
+const refusedSub = JSON.parse(await p.js(`JSON.stringify({ greyed: document.getElementById('opt-sub-rows').hasAttribute('disabled'), tip: document.getElementById('opt-sub-rows').dataset.tip ?? '', frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`));
 ok(refusedSub.greyed && /does not pick/.test(refusedSub.tip) && !/sub-rows=on/.test(refusedSub.frame), `sub-rows: with picking on, greyed, saying why, and off on the stage (${JSON.stringify(refusedSub)})`);
 // An app's own click listener whose framework renders in a microtask: that runs between the listeners
 // of a real click, and writes aria-expanded before a later listener could read it. One turn each click.
