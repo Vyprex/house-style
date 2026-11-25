@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-25 — Two edits by inline `node -e` again.** The session cut § Now with a splice and
+  changed `tests/whole-run.sh`'s ending with a regex replace, both in inline scripts, against
+  *edits are made with the editor tools* (CLAUDE.md; the 11-14 entry). Both read right after;
+  the rule held from the next edit on. Seen again where an edit spans many lines: the editor's
+  Edit takes those as well.
+
 - **2026-11-25 — A whole run started on § Now's word again, a day after the entry against it.**
   § Now read *Then H7's whole run*, and the session, after committing the stage drawn in place,
   started `--whole tag` (1351 faults, about 6 hours) without asking; the owner had it cancelled
