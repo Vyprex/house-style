@@ -26,8 +26,9 @@ The closing layout (f663789), the empty stage at a part's tab (f5c9e92) and **th
 place** (the owner's *sure*, 11-25; its commit has the measures, check 16, the gate: 33 ran, 32
 caught, 1 missed, the check made to catch it, 2 ran, 2 caught, 0 missed) committed. No owner's
 look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
-**Exact next step: H7's whole run**, `node kit/web/test/faults.mjs --whole tag` (Start-Process, a
-log, Monitor): 1351 faults, about 6 hours; under 2.5 GB free 1 at once by itself. Then *Changes*
+**H7's whole run started** 11-25 (243a94a; `faults.mjs --whole tag` by Start-Process, its log in
+that session's scratchpad, Monitor): 1351 faults, about 6 hours, 1 at once (under 2.5 GB free).
+**Exact next step: its numbers**, from the log or its `faults-run.txt`. Then *Changes*
 H7 in `INTERFACE.md`, the tag with the run's numbers, push; then Manhwara's carry (its Round 2,
 H3–H7). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
 11-25, six that day).
