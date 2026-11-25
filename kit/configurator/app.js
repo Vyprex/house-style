@@ -337,10 +337,33 @@ function sideHtml(part, picked) {
  */
 const whole = is => { if (is) document.documentElement.dataset.ready = 'true'; else delete document.documentElement.dataset.ready; };
 
+/**
+ * A part's page drawn unseen (.kc-coming, kit.html), laid out where it will stand, while the page
+ * before stays in sight, set aside (inert); once the new one is whole (its stage drawn), it takes
+ * the place of the page before in one frame: a part's tab never shows an empty stage, nor one
+ * growing to its height (the owner, 11-25). Pressed again meanwhile, the page coming is dropped.
+ * Drawn first, it is the first .kc-stage, #kc-side… of the document, which the code below reads.
+ */
+let coming = null;
+
 function renderPart() {
     const { part, picked } = state;
     shownPart = part;
     whole(false);
+    coming?.remove();
+    const next = coming = document.createElement('div');
+    next.className = 'kc-coming';
+    for (const before of page.children) before.inert = true;
+    page.prepend(next);
+    const shown = () => {
+        if (!next.isConnected) return;
+        if (coming === next) {
+            for (const before of [...page.children]) if (before !== next) before.remove();
+            next.className = 'kc-shown';
+            coming = null;
+        }
+        whole(true);
+    };
     const stage = part.state === 'built'
         ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
            <button class="hk-button quiet" id="kc-full">Full width</button>${configurable.has(part.id)
@@ -350,36 +373,41 @@ function renderPart() {
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
            <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
         : `<div class="kc-unbuilt">${esc(laterOf(part).says)}${part.options ? ' Its options beside are agreed.' : ''}</div>`;
-    page.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
+    next.innerHTML = `<div class="kc-layout"><div class="kc-stage-wrap">
         <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
         <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
-    fillIcons(page);
-    wireOrders(page);
+    fillIcons(next);
+    wireOrders(next);
     underHead();
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     showLink();
-    if (part.state !== 'built') { whole(true); return; }
+    if (part.state !== 'built') { shown(); return; }
 
     const frame = stageFrame();
     frame.addEventListener('load', () => {
         paintStage();
         const doc = frame.contentDocument;
-        // Whole once the stage is: a recipe's stage says so itself, after this load where its recipe
-        // came late; a section of the checks' page is drawn by the time it has loaded. The frame's
-        // first load, of nothing, before its address is set, says nothing.
+        // The frame's first load, of nothing, before its address is set, says nothing.
+        if (doc.URL === 'about:blank') return;
+        // Once the stage is drawn: the stage as tall as what it holds, up to the window's room
+        // (stageRoom), and where it holds a menu, a panel or a dialog, tall enough for that to open
+        // in (a layer stays inside the stage's frame); fitted before it is shown, so it is seen at
+        // its height from its first frame; then the page whole.
+        const fit = () => {
+            const content = doc.querySelector('.kp') ?? doc.body;
+            const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
+            frame.style.minHeight = layered ? roomForLayers + 'px' : '';
+            fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
+            new ResizeObserver(fitStage).observe(content);
+            fitStage();
+            showMarkup();
+            shown();
+        };
+        // Drawn once the stage says so: a recipe's stage says it itself, after this load where its
+        // recipe came late; a section of the checks' page is drawn by the time it has loaded.
         const stage = doc.documentElement;
-        if (doc.URL !== 'about:blank') {
-            if (!configurable.has(part.id) || stage.dataset.ready === 'true') whole(true);
-            else new MutationObserver((_, o) => { o.disconnect(); whole(true); }).observe(stage, { attributeFilter: ['data-ready'] });
-        }
-        // The stage as tall as what it holds, up to the window's room (stageRoom), and where it holds a
-        // menu, a panel or a dialog, tall enough for that to open in: a layer stays inside the stage's frame.
-        const content = doc.querySelector('.kp') ?? doc.body;
-        const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
-        frame.style.minHeight = layered ? roomForLayers + 'px' : '';
-        fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
-        new ResizeObserver(fitStage).observe(content);
-        showMarkup();
+        if (!configurable.has(part.id) || stage.dataset.ready === 'true') fit();
+        else new MutationObserver((_, o) => { o.disconnect(); fit(); }).observe(stage, { attributeFilter: ['data-ready'] });
     });
     frame.src = stageUrl(state);
     followStage();

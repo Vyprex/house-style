@@ -33,7 +33,10 @@
     .kc-nav a.kc-agreed { color: var(--text-faint); }
     .kc-nav a small { margin-left: auto; font-size: var(--type-caption); color: var(--text-faint); white-space: nowrap; }
 
-    .kc-main { padding: var(--space-5) var(--space-5) var(--space-7); min-width: 0; }
+    .kc-main { position: relative; padding: var(--space-5) var(--space-5) var(--space-7); min-width: 0; }
+    /* A part's page being drawn (app.js renderPart): laid out where it will stand, unseen and adding
+       nothing to the page's height, until it is whole and takes the place of the page before. */
+    .kc-coming { position: absolute; inset: var(--space-5) var(--space-5) auto; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
     .kc-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
     .kc-state { font-size: var(--type-secondary); color: var(--text-muted); }
     .kc-line { margin: var(--space-1) 0 var(--space-4); color: var(--text-faint); font-size: var(--type-secondary); }

@@ -37,6 +37,19 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-25 — A check's frame loop in the page waited for *whole* without end, and an old
+  fault read as "did not run".** Check 15 of `configurator.test.mjs` (a part's tab shows its page
+  at once) watched each frame in kit.html until the page said whole, then 20 more. The old fault
+  *a page with no stage never whole* keeps that from ever being said for an unbuilt part: the
+  page's promise never settled, the suite ran out of time (243 s, then 249 s alone), and the gate
+  said *did not run* (8 ran, 7 caught, 0 missed, 1 did not run) where *no wait ran out* should
+  have failed. Kept: a loop in the page that waits on what a fault can take away ends by a count
+  of its own (300 frames) and leaves the saying to the suite's `until`. The header line of the
+  gate (*the last whole run: … 1155 caught*) also sent a turn back again (a fourth, see below).
+  A fifth the same day: a turn that read § Now (the gate's numbers in it) and gave them to the
+  owner as *8 faults ran, 8 were caught, 0 were missed* was sent back; the hook knows only *8 ran,
+  8 caught, 0 missed*.
+
 - **2026-11-25 — The fault-run hook sent back two turns that had said the numbers.** First: a
   turn read `faults-run.txt` mid-run, and its header (*the last whole run: … 1155 caught, 1 did
   not run; 1 not as they should be*) matched `CLOSING` in `fault-run.mjs`, so a run still going

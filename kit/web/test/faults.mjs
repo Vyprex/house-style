@@ -513,6 +513,10 @@ const faults = [
     // A part's first frames (H7, the owner's look 11-25): no menu drawn before its script, nor the checks' page whole on a stage.
     { name: 'menu drawn before its script', file: css, text: ':is(hk-menu, hk-popover):not([popover]) { display: none; }', with: '', suite: 'configurator', check: "a part's first frames" },
     { name: 'framed part seen uncut', file: 'kit/web/test/fixture.html', text: "document.documentElement.classList.add('kp-only', 'kp-pruning');", with: "document.documentElement.classList.add('kp-only');", suite: 'configurator', check: "a part's first frames" },
+    // A part's tab shows its page at once (H7, the owner's ask 11-25): the page before kept until the new one is drawn at its height.
+    { name: 'coming page in sight', file: 'kit/kit.html', text: 'height: 0; overflow: hidden; visibility: hidden;', with: 'height: 0; overflow: hidden;', suite: 'configurator', check: "a part's tab shows its page at once" },
+    { name: 'page before dropped at once', file: 'kit/configurator/app.js', text: 'for (const before of page.children) before.inert = true;', with: 'for (const before of [...page.children]) before.remove();', suite: 'configurator', check: "a part's tab shows its page at once" },
+    { name: 'stage shown before fitted', file: 'kit/configurator/app.js', text: 'fitStage();', with: '', suite: 'configurator', check: "a part's tab shows its page at once" },
     // A dialog closing fades too (H7, B), in the same 120.
     { name: 'dialog close off the scale', file: css, text: '.hk-dialog:not([open]) { opacity: 0; transition: opacity var(--motion-close) ease-in,', with: '.hk-dialog:not([open]) { opacity: 0; transition: opacity 120ms ease-in,', suite: 'layers', check: 'dialog: it closes in a fade of 120 ms' },
     { name: 'dialog close unfaded', file: css, text: '.hk-dialog:not([open]) { opacity: 0;', with: '.hk-dialog:not([open]) { opacity: 1;', suite: 'layers', check: 'dialog: closing, it fades where it stood' },
@@ -1480,7 +1484,7 @@ const faults = [
     { name: 'a part\'s id twice', file: 'kit/web/options.js', text: "{ id: 'back', name: 'Back, Forward and a reload', group: 'rail',", with: "{ id: 'tabs', name: 'Back, Forward and a reload', group: 'rail',", suite: 'catalogue', check: 'ids: every part\'s id and name its own' },
     { name: 'a part\'s name twice', file: 'kit/web/options.js', text: "{ id: 'back', name: 'Back, Forward and a reload', group: 'rail',", with: "{ id: 'back', name: 'Upright tabs', group: 'rail',", suite: 'catalogue', check: 'ids: every part\'s id and name its own' },
     { name: 'agreed said as a round', file: 'kit/web/options.js', text: "const when = 'a project needs it';", with: "const when = 'round 6 builds it';", suite: 'configurator', check: 'heading: the state a word' },
-    { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { whole(true); return; }", with: "if (part.state !== 'built') return;", suite: 'configurator', check: 'no wait ran out' },
+    { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { shown(); return; }", with: "if (part.state !== 'built') { for (const b of [...page.children]) if (b !== next) b.remove(); next.className = 'kc-shown'; coming = null; return; }", suite: 'configurator', check: 'no wait ran out' },
     // The settle: an eased value read before its transition is over, and a page whose history never comes to rest.
     { name: 'an eased value read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: lo, check: 'sub-rows: the toggle opens the row' },
     { name: 'a layer opened leaves the history as it was', file: lay, text: 'pushEntry(stack.length);', with: '', suite: lo, check: 'no wait ran out' },

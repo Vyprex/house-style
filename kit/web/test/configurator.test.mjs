@@ -1182,4 +1182,45 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     ok(frames === 4 && flashes.length === 0, `a part's first frames: no menu or panel drawn before it opens, the checks' page never drawn whole on the stage (kit.html and ${frames} parts pressed${flashes.length ? '; ' + flashes.join('; ') : ''})`);
 }
 
+// 15. A part's tab shows its page at once (H7, the owner's ask 11-25; kit/measure/stage-frames.mjs):
+// each frame after a part's link is pressed, the stage in sight is the part's before, or the new
+// part's drawn at its height: never an empty one (no page yet, the checks' page still cut down, a
+// recipe not yet drawn), none at all, nor one growing to its height. Parts pressed from a recipe's
+// to the checks' page and back, a stage short and tall, one not built last.
+{
+    const off = [];
+    let pressed = 0;
+    await opened('#badge');
+    for (const id of ['facts', 'list', 'settings', 'slider', 'tile']) {
+        const r = await p.js(`new Promise(done => {
+            const inSight = () => [...document.querySelectorAll('#kc-page .kc-stage iframe')].find(f => f.checkVisibility({ visibilityProperty: true }));
+            const old = inSight(), log = [];
+            let after = -1;
+            const look = () => {
+                const f = inSight(), d = f?.contentDocument;
+                let shows = 'none';
+                if (f === old && f) shows = 'before';
+                else if (f) shows = !d || d.URL === 'about:blank' || !d.body ? 'empty (no page)'
+                    : d.documentElement.classList.contains('kp-pruning') ? 'empty (cut down)'
+                    : /stage\\.html/.test(d.URL) && !d.getElementById('stage')?.childElementCount ? 'empty (recipe)' : 'drawn';
+                log.push({ shows, h: f ? Math.round(f.getBoundingClientRect().height) : 0 });
+                if (after < 0 && shows !== 'before' && document.documentElement.dataset.ready === 'true') after = log.length;
+                // Ended 20 frames after whole, or at 300 frames where it never is: a wait of the suite's
+                // own (until) says that, this one never hangs it.
+                if ((after >= 0 && log.length - after >= 20) || log.length >= 300) return done(log);
+                requestAnimationFrame(look);
+            };
+            document.querySelector('#kc-nav a[href="#${id}"]').click();
+            look();
+        })`);
+        pressed++;
+        const built = r.at(-1).shows !== 'none', end = r.at(-1).h;
+        for (const [n, f] of r.entries()) {
+            if (f.shows === 'before') continue;
+            if (!built ? f.shows !== 'none' : f.shows !== 'drawn' || f.h !== end) off.push(`${id} frame ${n}: ${f.shows}${f.shows === 'drawn' ? ` ${f.h} px, then ${end}` : ''}`);
+        }
+    }
+    ok(pressed === 5 && off.length === 0, `a part's tab shows its page at once: the stage before until the new one is drawn at its height (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
+}
+
 await finish();
