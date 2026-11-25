@@ -7,7 +7,7 @@
 // is drawn by configurator/stage.html from that state; a part without one yet frames its section
 // of the checks' page (web/test/fixture.html?only=…) as it is, marked not yet configurable.
 
-import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, setMotion } from '../web/theme.js';
+import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, motionStore, setMotion } from '../web/theme.js';
 import { fillIcons } from '../web/icons.js';
 import '../web/controls.js';
 import '../web/tooltip.js';
@@ -50,7 +50,10 @@ function addressOf({ part, picked, w }) {
 
 const store = themeStore('house-kit');
 let themes = store.load();
-let motion = 'normal';
+// The animations, kept by the kit's store: the level, and the kinds switched off on the Motion stage.
+const motionKept = motionStore('house-kit');
+let { level: motion, off: motionOff } = motionKept.load();
+setMotion(motion, motionOff);
 const themeMenu = document.getElementById('kc-theme');
 const motionPick = document.getElementById('kc-motion');
 
@@ -64,7 +67,7 @@ function paintStage() {
     const p = chosenPreset(themes);
     for (const root of [stageFrame()?.contentDocument, shownWindow()?.document].map(d => d?.documentElement).filter(Boolean)) {
         paint(paletteOf(p.background, p.accent), root);
-        setMotion(motion, [], root);
+        setMotion(motion, motionOff, root);
     }
 }
 themeMenu.addEventListener('change', e => { themes = choose(themes, e.detail.value); store.save(themes); paintStage(); });
@@ -77,17 +80,19 @@ addEventListener('storage', e => {
     showThemes();
 });
 motionPick.innerHTML = motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('');
+motionPick.setAttribute('value', motion);
 motionPick.sync();
 motionPick.addEventListener('change', e => {
-    motion = e.detail.value; setMotion(motion); paintStage();
-    stageFrame()?.contentWindow.postMessage({ motion }, location.origin);
+    motion = e.detail.value; motionKept.save({ level: motion, off: motionOff }); setMotion(motion, motionOff); paintStage();
+    stageFrame()?.contentWindow.postMessage({ motion, off: motionOff }, location.origin);
 });
-// The animations chosen on the stage (the Motion part) reach the top bar as a message.
+// The animations chosen on the stage (the Motion part) reach the top bar as a message, and the page shown in its own window.
 addEventListener('message', e => {
     if (e.origin !== location.origin) return;
     if (e.data?.stageShown && e.source === shownWindow()) paintStage();
     if (!e.data?.motion) return;
-    motion = e.data.motion; motionPick.value = motion; setMotion(motion);
+    motion = e.data.motion; if (Array.isArray(e.data.off)) motionOff = e.data.off;
+    motionPick.value = motion; setMotion(motion, motionOff); paintStage();
 });
 fillIcons(document.querySelector('.kc-top'));
 

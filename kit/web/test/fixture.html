@@ -39,6 +39,7 @@
     .kp-motion-dot { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: var(--radius-small); background: var(--accent);
         transition: left var(--motion-slow) var(--ease); }
     .kp-motion-track.end .kp-motion-dot { left: calc(100% - 40px); }
+    .kp-motion-kinds { display: grid; gap: var(--space-2); max-width: 520px; margin-top: var(--space-3); }
     .kp-pick { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius); background: var(--surface-low); border: 1px solid var(--hairline); }
     .kp-pick button { border: 0; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 10px; }
     .kp-pick button[aria-checked="true"] { background: var(--surface-high); color: var(--text); }
@@ -143,9 +144,10 @@
 
     <section class="kp-section" id="motion">
         <h2>Motion</h2>
-        <p>One setting, Off / Fast / Normal / Slow, scales every movement. Off stops them all.</p>
+        <p>One setting, Off / Fast / Normal / Slow, scales every movement. Off stops them all; it starts at Off where the system asks for reduced motion. Each kind is switched on its own.</p>
         <div class="kp-pick" role="radiogroup" aria-label="Animations" id="motion-levels"></div>
         <button class="kp-bare kp-motion-track" id="motion-track" aria-label="Move"><span class="kp-motion-dot"></span></button>
+        <div class="kp-motion-kinds" id="motion-kinds"></div>
     </section>
 
     <section class="kp-section" id="controls">
@@ -601,7 +603,7 @@
 <hk-scrollbar page></hk-scrollbar>
 
 <script type="module">
-    import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, setMotion } from '../theme.js';
+    import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, motionKinds, motionStore, setMotion } from '../theme.js';
     import { iconNames, iconSvg, lucideNames } from '../icons.js';
     import { keyOf } from '../controls.js';
     import '../tooltip.js';
@@ -963,14 +965,35 @@ import '../marker.js';
     document.getElementById('spaces').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
         `<div><span class="kp-space" style="width: var(--space-${n})"></span><code>${getComputedStyle(document.documentElement).getPropertyValue('--space-' + n).trim()}</code></div>`).join('');
 
-    let motion = 'normal';
+    // The animations: the level and the kinds switched off, kept by the kit's store, so the system's
+    // reduced motion starts them at Off until one is chosen here or on the configurator's top bar.
+    const motionKept = motionStore('house-kit');
+    let { level: motion, off: motionOff } = motionKept.load();
+    const motionChosen = () => { motionKept.save({ level: motion, off: motionOff }); renderMotion(); if (parent !== window) parent.postMessage({ motion, off: motionOff }, location.origin); };
     function renderMotion() {
+        setMotion(motion, motionOff);
         document.getElementById('motion-levels').innerHTML = '';
         for (const m of motionLevels) {
             const b = document.createElement('button');
             b.role = 'radio'; b.textContent = m.label; b.setAttribute('aria-checked', String(m.id === motion));
-            b.onclick = () => { motion = m.id; setMotion(motion); renderMotion(); if (parent !== window) parent.postMessage({ motion }, location.origin); };
+            b.onclick = () => { motion = m.id; motionChosen(); };
             document.getElementById('motion-levels').append(b);
+        }
+        // One switch a kind, with what it moves; Off overrides every switch, so they are held off under it.
+        const kinds = document.getElementById('motion-kinds');
+        if (!kinds.childElementCount) {
+            kinds.innerHTML = motionKinds.map(k => `<div class="hk-setting-row"><span class="hk-setting-label">${k.label}<span class="hk-note">${k.moves}</span></span>
+                <hk-switch data-kind="${k.id}" label="${k.label}"></hk-switch></div>`).join('');
+            kinds.addEventListener('change', e => {
+                const k = e.target.dataset.kind;
+                motionOff = e.detail.value ? motionOff.filter(o => o !== k) : [...motionOff, k];
+                motionChosen();
+            });
+        }
+        for (const s of kinds.querySelectorAll('hk-switch')) {
+            s.checked = !motionOff.includes(s.dataset.kind);
+            s.toggleAttribute('disabled', motion === 'off');
+            if (motion === 'off') s.dataset.tip = 'Animations are Off'; else delete s.dataset.tip;
         }
     }
     document.getElementById('motion-track').onclick = e => e.currentTarget.classList.toggle('end');

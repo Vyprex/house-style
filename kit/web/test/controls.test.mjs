@@ -1436,6 +1436,15 @@ const offCut = await unfoldLook();
 await p.js(`delete document.documentElement.dataset.motion`); await eased();
 ok(!offOpen.running && !offOpen.marked && offOpen.height === offOpen.whole && !offCut.running && !offCut.marked && offCut.clamped && offCut.height === cut.lines,
     `long text: under Off, More and Less at once, no mark left (${JSON.stringify({ offOpen, offCut })})`);
+// Unfolds alone switched off (H7): the same, the level left at Normal.
+await p.js(`document.documentElement.dataset.motionOff = 'unfolds'`);
+await pressMore(); await p.drawn();
+const kindOpen = await unfoldLook();
+await pressMore(); await p.drawn();
+const kindCut = await unfoldLook();
+await p.js(`document.documentElement.dataset.motionOff = ''`); await eased();
+ok(!kindOpen.running && !kindOpen.marked && kindOpen.height === kindOpen.whole && !kindCut.running && !kindCut.marked && kindCut.clamped && kindCut.height === cut.lines,
+    `long text: unfolds switched off, More and Less at once, no mark left (${JSON.stringify({ kindOpen, kindCut })})`);
 // Drawn open; and drawn short, its words written in later, so it is cut by its measuring.
 await p.js(`(() => { const m = document.createElement('div'); m.id = 'more-drawn'; m.innerHTML = '<hk-more open><p></p></hk-more><hk-more><p>Short.</p></hk-more>';
     m.querySelector('p').textContent = ${ml}.querySelector(':scope > p').textContent; ${ml}.after(m); })()`); await p.drawn();
@@ -1445,6 +1454,48 @@ const cutLater = JSON.parse(await p.js(`JSON.stringify({ ...${moreLook(`document
 await p.js(`document.getElementById('more-drawn').remove()`); await settled();
 ok(!drawnOpen.marked && !drawnOpen.running && drawnOpen.height === drawnOpen.whole && cutLater.cut && !cutLater.marked && !cutLater.running && cutLater.clamped && cutLater.height === cutLater.lines,
     `long text: one drawn open, or cut once its words come, shows still (${JSON.stringify({ drawnOpen, cutLater })})`);
+}
+
+// The kinds under Animations (H7): each switched off on its own stills its parts, as Off does, and
+// leaves the others' times as they were; all four together still them all. The pointer's shade on a
+// pill and the reset arrow's colours are of no kind: they keep their ease. Read from each part's
+// computed times, which is what its motion runs on (picks.js and controls.js read them too).
+{
+await p.js(`(() => { const pr = document.createElement('div'); pr.id = 'kinds-probe'; pr.hidden = true;
+    pr.innerHTML = '<div class="hk-menu" popover></div><dialog class="hk-dialog"></dialog><div class="hk-tooltip"></div><div class="hk-message"></div><div class="hk-notice"></div>'
+        + '<button class="hk-check" aria-checked="true"><svg class="hk-icon hk-tick"></svg></button><p class="hk-field-error"></p><button class="hk-reset"></button>'
+        + '<div class="hk-row-group"><button class="hk-row-toggle"><svg class="hk-icon"></svg></button></div><div class="hk-waiting"></div>';
+    document.body.append(pr); })()`);
+const kindsRead = `JSON.stringify((() => { const q = s => document.querySelector(s), pr = q('#kinds-probe');
+    const d = (el, prop, pseudo) => { const s = getComputedStyle(el, pseudo), ps = s.transitionProperty.split(', '), ds = s.transitionDuration.split(', '), i = ps.indexOf(prop); return i < 0 ? 'none' : ds[i % ds.length]; };
+    const a = (el, pseudo) => { const s = getComputedStyle(el, pseudo); return s.animationDuration + ' x' + s.animationIterationCount; };
+    const marked = q('.hk-segmented[data-hk-marked]'), word = marked.querySelector(':scope > button:not([aria-checked="true"])'), more = q('#more-long');
+    more.setAttribute('data-hk-unfolding', ''); const text = d(more.querySelector(':scope > p'), 'height'); more.removeAttribute('data-hk-unfolding');
+    return {
+        'slides: the marker': d(marked, 'translate', '::before'), 'slides: a word\\'s colour': d(word, 'color'),
+        'slides: an icon\\'s colour': d(q(':is(.hk-segmented[data-hk-marked], .hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot) > * .hk-icon'), 'color'),
+        'fades: a menu': d(pr.querySelector('.hk-menu'), 'opacity'), 'fades: a dialog': d(pr.querySelector('.hk-dialog'), 'opacity'),
+        'fades: its dimming': d(pr.querySelector('.hk-dialog'), 'opacity', '::backdrop'), 'fades: the tooltip': d(pr.querySelector('.hk-tooltip'), 'opacity'),
+        'fades: the message': d(pr.querySelector('.hk-message'), 'opacity'), 'fades: the selection bar': d(q('hk-selection-bar'), 'opacity'),
+        'fades: the notice bar': d(pr.querySelector('.hk-notice'), 'opacity'), 'fades: a tick': d(pr.querySelector('.hk-tick'), 'scale'),
+        'fades: a field\\'s reason': d(pr.querySelector('.hk-field-error'), 'opacity'), 'fades: the reset arrow': d(pr.querySelector('.hk-reset'), 'opacity'),
+        'fades: a cycle button\\'s words': d(q('.hk-cycle hk-fit > span'), 'opacity'),
+        'unfolds: the sub-rows': getComputedStyle(pr.querySelector('.hk-row-group')).transitionDuration, 'unfolds: the chevron': d(pr.querySelector('.hk-row-toggle > .hk-icon'), 'rotate'),
+        'unfolds: a long text': text,
+        'loading: the placeholder': a(pr.querySelector('.hk-waiting')), 'loading: its light': a(pr.querySelector('.hk-waiting'), '::after'),
+        'kept: the pointer\\'s shade on a pill': d(word, 'background'), 'kept: the reset arrow\\'s colours': d(pr.querySelector('.hk-reset'), 'background'),
+    }; })())`;
+const still = v => v === 'none' || v.split(/[ ,]+/).filter(x => /^[\d.]+m?s$/.test(x)).every(x => parseFloat(x) === 0);
+const readOff = async off => { await p.js(`document.documentElement.dataset.motionOff = ${JSON.stringify(off)}`); return JSON.parse(await p.js(kindsRead)); };
+const moving = await readOff('');
+const notMoving = Object.entries(moving).filter(([, v]) => still(v)).map(([k]) => k);
+ok(notMoving.length === 0, `kinds: none switched off, every part moves (${notMoving.length ? 'still: ' + notMoving.join('; ') : Object.keys(moving).length + ' read'})`);
+for (const off of ['slides', 'fades', 'unfolds', 'loading', 'slides fades unfolds loading']) {
+    const kinds = off.split(' '), r = await readOff(off);
+    const wrong = Object.entries(r).filter(([k, v]) => kinds.includes(k.split(':')[0]) ? !still(v) : v !== moving[k]).map(([k, v]) => `${k} ${v} (${moving[k]})`);
+    ok(wrong.length === 0, `kinds: ${kinds.length > 1 ? 'all four' : off} switched off, ${kinds.length > 1 ? 'every part of them' : 'its parts'} still, the rest as they were${wrong.length ? ': ' + wrong.join('; ') : ''}`);
+}
+await p.js(`document.documentElement.dataset.motionOff = ''; document.getElementById('kinds-probe').remove()`);
 }
 
 // Alignment over the whole page

@@ -87,6 +87,22 @@
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after, [data-motion="off"] *::backdrop {
     transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important;
 }
+/* A kind switched off (theme.js, motionKinds; H7) stills its parts as Off does; the rest keep the
+   setting's scale. Slides: the marker, the words' colour and thickening and the icon's that go on
+   its time; the pointer's shade on one still eases (120). */
+[data-motion-off~="slides"] [data-hk-marked]::before,
+[data-motion-off~="slides"] :is(.hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot, .hk-segmented[data-hk-marked]) > * .hk-icon { transition-duration: 0s !important; }
+[data-motion-off~="slides"] :is(.hk-place-switch, .hk-tabs, .hk-rail-places, .hk-rail-foot, .hk-segmented[data-hk-marked]) > * { transition: background var(--motion-quick) !important; }
+/* Fades: a menu or panel, a dialog and its dimming, the tooltip, the message, the selection bar,
+   the notice bar, a tick, a field's reason, a cycle button's words; the reset arrow keeps its
+   colours' ease. */
+[data-motion-off~="fades"] :is(:is(.hk-menu, .hk-popover)[popover], .hk-dialog, .hk-tooltip, .hk-message, hk-selection-bar, .hk-notice, .hk-field-error),
+[data-motion-off~="fades"] .hk-dialog::backdrop, [data-motion-off~="fades"] .hk-check :is(.hk-tick, .hk-some),
+[data-motion-off~="fades"] .hk-cycle hk-fit > span { transition-duration: 0s !important; }
+[data-motion-off~="fades"] .hk-reset { transition-property: background, color, border-color !important; }
+/* Unfolds: the sub-rows, their row's chevron, a long text. Loading: the placeholder shows still. */
+[data-motion-off~="unfolds"] :is(.hk-row-group, .hk-row-toggle > .hk-icon, hk-more > p) { transition-duration: 0s !important; }
+[data-motion-off~="loading"] .hk-waiting, [data-motion-off~="loading"] .hk-waiting::after { animation-duration: 0s !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Hidden is hidden, whatever display a part's own rule gives it (a row a filter hides). */

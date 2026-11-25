@@ -151,6 +151,33 @@ const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion
 await unslow();
 ok(moved[0].width > 200 && Math.abs(moved[0].right - 8 - moved[1].right) < 0.5,
     `motion stage: the box moves to the track's far end, 8 from it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
+// The kinds (H7): one switched off on the stage is the stage's and the top bar's, and stays so as a
+// level is picked on the top bar; under Off the switches are held off.
+const roots = `JSON.stringify([document, document.querySelector('.kc-stage iframe').contentDocument].map(d => d.documentElement.dataset.motion + ':' + d.documentElement.dataset.motionOff))`;
+const fadesSwitch = `d.querySelector('#motion-kinds hk-switch[data-kind="fades"]')`;
+await inStage(`${fadesSwitch}.querySelector('button').click()`);
+ok(await until(`${roots} === '["normal:fades","normal:fades"]'`), `motion stage: fades switched off there, off on the stage and the top bar (${await p.js(roots)})`);
+await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
+ok(await until(`${roots} === '["slow:fades","slow:fades"]'`) && await inStage(`!${fadesSwitch}.checked`),
+    `motion stage: a level picked on the top bar, fades stay off (${await p.js(roots)})`);
+await p.js(`document.querySelector('#kc-motion [data-value="off"]').click()`);
+ok(await until(`[...document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#motion-kinds hk-switch')].every(s => s.hasAttribute('disabled'))`),
+    'motion stage: under Off every kind\'s switch is held off');
+await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
+await inStage(`${fadesSwitch}.querySelector('button').click()`);
+ok(await until(`${roots} === '["normal:","normal:"]'`), `motion stage: fades switched on again (${await p.js(roots)})`);
+// The system's reduced motion starts the animations at Off until one is chosen; a choice is kept over it.
+const levels = `JSON.stringify([document.getElementById('kc-motion').getAttribute('value'), ...[document, document.querySelector('.kc-stage iframe').contentDocument].map(d => d.documentElement.dataset.motion)])`;
+await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+await p.js(`localStorage.removeItem('house-kit.motion')`);
+await opened('#motion');
+const reduced = await p.js(levels);
+await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
+await opened('#motion');
+const chosen = await p.js(levels);
+await p.send('Emulation.setEmulatedMedia', { features: [] });
+ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
+    `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
 await opened('#cycle');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
 ok(card[0] > card[1] - 40, `cycle stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);

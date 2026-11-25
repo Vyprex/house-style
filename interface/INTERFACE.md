@@ -137,7 +137,18 @@ pills there — and every one of them is rebuilt once the owner sees it.
   ink, so the eye finds it.
 - Rounded: large cards 18, controls 12, small parts 8 (px on the desktop, dp on Android).
 - **Animations** are one setting, Off / Fast / Normal / Slow, with a switch for each kind of
-  movement the app has; Off overrides every switch.
+  movement the app has; Off overrides every switch, held off under it. The kit's kinds (H7; the
+  owner's word, 2026-11-24, their parts 11-25): **slides** (the marker, and the words' and icon's colour on its time),
+  **fades** (a menu or panel, a dialog and its dimming, the tooltip, the message, the selection
+  bar, the notice bar, a tick, the reset arrow, a field's reason, a cycle button's words),
+  **unfolds** (the sub-rows, their row's chevron, a long text) and **loading** (the placeholder's
+  fade and its light); an app names its own beside them. A kind switched off stills its parts as
+  Off does, the others keeping the setting's scale. The pointer's and a press's shades, the
+  switch's knob, progress, rows making way for one dragged, the scrollbar and the wheel's glide
+  are of no kind: the setting alone moves them. Where the system asks for reduced motion the
+  setting starts at Off; a choice, once made, is kept over it. Reason: what one person finds too
+  much is one kind, not all movement; and one who asked the system for less should not meet it
+  first.
 - **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 120 ms, and
   closes in a fade of 90 ms where it stood (H6, chikari's D5; the owner's word, 2026-11-24), a
   press meanwhile landing on what is beneath it; both on the *Animations* scale, none under Off.

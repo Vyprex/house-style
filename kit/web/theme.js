@@ -312,3 +312,34 @@ export function setMotion(level, kinds = [], root = document.documentElement) {
     root.dataset.motion = l.id;
     root.dataset.motionOff = kinds.join(' ');
 }
+/**
+ * The kit's kinds of movement, each one switch under Animations (H7): what each moves. An app adds
+ * its own beside them, named in its own CSS as `[data-motion-off~="<kind>"]`.
+ */
+export const motionKinds = Object.freeze([
+    { id: 'slides', label: 'Slides', moves: 'The marker under what is chosen travels to the next one.' },
+    { id: 'fades', label: 'Fades', moves: 'Menus, dialogs, tooltips, messages and what appears in place come and go in a fade.' },
+    { id: 'unfolds', label: 'Unfolds', moves: 'Sub-rows and a long text open from where they start.' },
+    { id: 'loading', label: 'Loading', moves: 'A light passes over what waits for its content.' },
+]);
+/**
+ * Keeps the animations an app's person chose: { level, off }, off the kinds switched off. Before
+ * any choice the level is Off where the system asks for reduced motion, else Normal; a choice,
+ * once saved, is kept over it.
+ */
+export function motionStore(app) {
+    const key = app + '.motion';
+    const initial = () => ({ level: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'normal', off: [] });
+    return {
+        load() {
+            try {
+                const chosen = JSON.parse(localStorage.getItem(key) ?? 'null');
+                return chosen && motionLevels.some(m => m.id === chosen.level) && Array.isArray(chosen.off)
+                    ? { level: chosen.level, off: chosen.off.filter(k => typeof k === 'string') } : initial();
+            } catch { return initial(); }
+        },
+        save(state) {
+            try { localStorage.setItem(key, JSON.stringify({ level: state.level, off: state.off })); } catch { /* storage unavailable: the choice lasts this visit */ }
+        },
+    };
+}
