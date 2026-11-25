@@ -77,7 +77,8 @@
     --motion-quick: calc(120ms * var(--motion-scale));
     --motion: calc(240ms * var(--motion-scale));
     --motion-slow: calc(400ms * var(--motion-scale));
-    --motion-close: calc(90ms * var(--motion-scale));   /* a menu or panel leaving (H6, D5) */
+    --motion-open: calc(150ms * var(--motion-scale));   /* a menu or panel coming (H7, the owner's word 11-25) */
+    --motion-close: calc(120ms * var(--motion-scale));   /* a menu, panel or dialog leaving (H6, D5; 120 from H7) */
     --motion-shimmer: calc(1600ms * var(--motion-scale));   /* the light passing over a placeholder (H7, D) */
     --ease: cubic-bezier(0.2, 0, 0, 1);
 
@@ -851,23 +852,28 @@ hk-color .hk-color-head input { height: 34px; font-variant-numeric: tabular-nums
     padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
     background: var(--surface-high); color: var(--text); box-shadow: var(--shadow);
     scrollbar-width: thin; scrollbar-color: var(--surface-variant) transparent;
-    opacity: 1; transform: none; transition: opacity var(--motion-quick), transform var(--motion-quick) var(--ease);
+    opacity: 1; transform: none; transition: opacity var(--motion-open), transform var(--motion-open) var(--ease);
 }
 .hk-popover[popover] { padding: var(--space-3); }
 @starting-style {
     :is(.hk-menu, .hk-popover)[popover]:popover-open { opacity: 0; transform: translateY(-4px); }
     :is(.hk-menu, .hk-popover)[popover][data-side="up"]:popover-open { transform: translateY(4px); }
 }
-.hk-menu { min-width: 180px; }
+/* Its layout is its own, only its display tied to being open: closing, the display is held while
+   it fades, and a layout set only while open was lost as the close began (H7). */
+.hk-menu { min-width: 180px; flex-direction: column; }
 :is(.hk-menu, .hk-popover):focus { outline: none; }
 .hk-menu:not(:popover-open), .hk-popover:not(:popover-open) { display: none; }
-/* Closing, it fades in --motion-close where it stood, kept in the top layer and drawn until the
-   fade ends (H6, chikari's D5): one gone without a trace reads as a fault. A press just after lands
-   on what is under it: the browser takes none on a popover closing. */
+/* Closing, it fades in --motion-close where it stood, its rise going back, kept in the top layer and
+   drawn until the fade ends (H6, chikari's D5; the rise and 120 the owner's word, 11-25): one gone
+   without a trace reads as a fault. A press just after lands on what is under it: the browser takes
+   none on a popover closing. */
 :is(.hk-menu, .hk-popover)[popover]:not(:popover-open) {
-    opacity: 0; transition: opacity var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete;
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity var(--motion-close) ease-in, transform var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete;
 }
-.hk-menu:popover-open { display: flex; flex-direction: column; }
+:is(.hk-menu, .hk-popover)[popover][data-side="up"]:not(:popover-open) { transform: translateY(4px); }
+.hk-menu:popover-open { display: flex; }
 .hk-menu-item {
     display: flex; align-items: center; gap: 10px; flex: none; height: 34px; padding: 0 10px;
     border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text);
@@ -971,7 +977,8 @@ hk-filter > .hk-chip { flex: 1; min-width: 0; }
    the others' width. */
 hk-filter[panel] { width: 32px; }
 hk-filter[panel] .hk-badge { top: -6px; right: -6px; }
-.hk-filter-panel:popover-open { display: grid; grid-template-columns: repeat(2, var(--hk-filter-width, auto)); gap: var(--space-2); }
+.hk-filter-panel { grid-template-columns: repeat(2, var(--hk-filter-width, auto)); gap: var(--space-2); }
+.hk-filter-panel:popover-open { display: grid; }
 /* A lone chip among them (Hide bookmarked) takes their width too, its words where theirs start
    (a chip's own place for them). */
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); }
@@ -1004,8 +1011,8 @@ hk-fit[data-menu-value] { text-align: left; }
 .hk-dialog.hk-wide { width: min(560px, calc(100vw - 32px)); }
 /* At the top (.hk-top, H5 item 20): 12 % of the window's height from its top, 16 short of its
    foot, a column whose parts shorten as the window does, the dialog itself never scrolling. */
-.hk-dialog.hk-top { max-height: calc(88vh - 16px); margin: 12vh auto auto; }
-.hk-dialog.hk-top[open] { display: flex; flex-direction: column; overflow: hidden; }
+.hk-dialog.hk-top { max-height: calc(88vh - 16px); margin: 12vh auto auto; flex-direction: column; overflow: hidden; }
+.hk-dialog.hk-top[open] { display: flex; }
 .hk-dialog.hk-top > * { min-height: 0; }
 /* Its head, where it has one: the title, at its end the small × that closes it (data-close), the
    line 32 high; a hint under it, 8 down, 13 px in the faint grey; 14 above what follows. */

@@ -149,10 +149,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
   setting starts at Off; a choice, once made, is kept over it. Reason: what one person finds too
   much is one kind, not all movement; and one who asked the system for less should not meet it
   first.
-- **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 120 ms, and
-  closes in a fade of 90 ms where it stood (H6, chikari's D5; the owner's word, 2026-11-24), a
-  press meanwhile landing on what is beneath it; both on the *Animations* scale, none under Off.
-  Reason: a menu gone without a trace reads as a fault when the pointer was not on it.
+- **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 150 ms, and
+  closes where it stood in 120 ms, the fade and the rise going back (H6, chikari's D5; the times
+  and the rise back the owner's word, 2026-11-25), a press meanwhile landing on what is beneath
+  it; both on the *Animations* scale, none under Off. Closing, it keeps its layout to the end:
+  its items where they were, one opened up its foot at its button. Reason: a menu gone without a
+  trace reads as a fault when the pointer was not on it.
 - **The marker that slides** (H7, chikari's D10; the owner's word, 2026-11-24): where one of a row
   or column is chosen or shown — pills joined in one bar, the top bar's places, upright tabs, the
   rail's places, those at its foot a group of their own — its ground is one block, which slides
@@ -162,11 +164,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
   on one eases in and out (120). Only the marker travels: the screen it names changes at once.
   Pills apart keep their fade. On the *Animations* scale, none under Off. Reason: a ground that vanishes in one place and appears in another reads as two changes;
   one that travels shows where the choice went.
-- **What appears fades** (H7; the owner's word, 2026-11-24): a dialog closes in a fade of 90 ms
+- **What appears fades** (H7; the owner's word, 2026-11-24): a dialog closes in a fade of 120 ms
   where it stood, its dimming with it, as a menu does; a tick box's tick grows in from 0.6 as it
   is ticked and goes at once; the reset arrow comes and goes in a fade; a field's reason fades in
   where its room is kept; the notice bar, drawn, fades in and comes down 4, its room taken at
-  once; a cycle button's words cross-fade. Each 120 ms but the dialog's, on the *Animations*
+  once; a cycle button's words cross-fade. Each 120 ms, on the *Animations*
   scale, none under Off. Only a change moves them: a list drawn again shows its ticks still.
   Reason: what is there at once where nothing was reads as a jump; a fade says it came.
 - **What opens unfolds** (H7; the owner's word, 2026-11-24, and on FLIP 2026-11-25): a row's

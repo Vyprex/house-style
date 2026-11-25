@@ -72,32 +72,83 @@ const drawnLate = await p.js(`(() => { const b = document.getElementById('late-o
 await p.js(`document.getElementById('late-opener').remove()`);
 ok(drawnLate === '{"shown":"Title","popup":"menu","controls":"m-sort"}', `menu: an opener drawn after it shows the current value and says what it opens (${drawnLate})`);
 
-// Closing, a menu fades (H6, chikari's D5): its ease read while it is closed, at Normal, Fast and
-// Off; then a close slowed to 2 s, read while it fades: where it stood, still in the top layer (its
-// overlay auto: the browser's word), a press at its middle landing beneath it, and then gone.
-const closeEase = () => p.js(`(() => { const s = getComputedStyle(document.getElementById('m-sort')); return s.transitionProperty + ' / ' + s.transitionDuration; })()`);
-const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
-const closeEases = { normal: await closeEase() };
-await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); closeEases.fast = await closeEase();
-await p.js(`document.documentElement.dataset.motion = 'off'`); closeEases.off = await closeEase();
-await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
-    if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
-    if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
-const fadeOf = s => `opacity, display, overlay / ${s}, ${s}, ${s}`;
-ok(closeEases.normal === fadeOf('0.09s') && closeEases.fast === fadeOf('0.045s') && closeEases.off === 'opacity, display, overlay / 0s',
-    `menu: it closes in a fade of 90 ms, scaled by Animations, none under Off (${JSON.stringify(closeEases)})`);
+// A menu opens in a fade and a rise of 4 in 150 ms, and closes in 120, the rise going back (H6,
+// chikari's D5; the times the owner's word, 2026-11-25): its eases read open and closed, at Normal,
+// Fast and Off.
+{
+const easeOf =() => p.js(`(() => { const s = getComputedStyle(document.getElementById('m-sort')); return s.transitionProperty + ' / ' + s.transitionDuration; })()`);
+const easesAt = async () => {
+    const motionWas = await p.js(`JSON.stringify({ scale: document.documentElement.style.getPropertyValue('--motion-scale'), level: document.documentElement.dataset.motion ?? null })`);
+    const at = { normal: await easeOf() };
+    await p.js(`document.documentElement.style.setProperty('--motion-scale', '0.5')`); at.fast = await easeOf();
+    await p.js(`document.documentElement.dataset.motion = 'off'`); at.off = await easeOf();
+    await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
+        if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
+        if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
+    return at;
+};
+const easesOf = (props, s) => `${props.join(', ')} / ${props.map(() => s).join(', ')}`;
 await p.click(sortButton); await eased();
-const openAt = await rect('#m-sort');
-await p.js(`document.getElementById('m-sort').style.setProperty('--motion-close', '2s')`);
-await p.key('Escape');
-const fading = await p.js(`(() => { const m = document.getElementById('m-sort'), r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const fade = m.getAnimations().find(a => a.transitionProperty === 'opacity'), pressed = m.contains(document.elementFromPoint(x, y));
-    return { open: m.matches(':popover-open'), drawn: m.checkVisibility(), fading: fade?.playState === 'running', pressed, over: getComputedStyle(m).overlay === 'auto', moved: Math.round(Math.abs(r.left - ${openAt.l}) + Math.abs(r.top - ${openAt.t})) }; })()`);
-await eased();
-const fadedOut = await p.js(`!document.getElementById('m-sort').checkVisibility()`);
-await p.js(`document.getElementById('m-sort').style.removeProperty('--motion-close')`);
-ok(!fading.open && fading.drawn && fading.fading && fading.moved === 0 && fading.over && !fading.pressed && fadedOut,
-    `menu: closing, it fades where it stood, in the top layer, a press going beneath it, then is gone (${JSON.stringify({ ...fading, fadedOut })})`);
+const openEases = await easesAt();
+await p.key('Escape'); await eased();
+const closeEases = await easesAt();
+const opening = ['opacity', 'transform'], closing = ['opacity', 'transform', 'display', 'overlay'];
+ok(openEases.normal === easesOf(opening, '0.15s') && openEases.fast === easesOf(opening, '0.075s') && openEases.off === opening.join(', ') + ' / 0s',
+    `menu: it opens in 150 ms, scaled by Animations, none under Off (${JSON.stringify(openEases)})`);
+ok(closeEases.normal === easesOf(closing, '0.12s') && closeEases.fast === easesOf(closing, '0.06s') && closeEases.off === closing.join(', ') + ' / 0s',
+    `menu: it closes in 120 ms, scaled by Animations, none under Off (${JSON.stringify(closeEases)})`);
+
+// A close slowed to 2 s, read halfway into its fade: still drawn, in the top layer (its overlay
+// auto: the browser's word), a press at its middle landing beneath it; where it stood but for the
+// rise going back; its parts where they were, in a box of its size (a layout set only while open
+// was lost as the close began, the menu's items run together in one row); then gone.
+const shapeOf = `(el => { const r = el.getBoundingClientRect(); return { w: el.offsetWidth, h: el.offsetHeight,
+    parts: [...el.children].map(c => { const k = c.getBoundingClientRect(); return [k.left - r.left, k.top - r.top, k.width, k.height].map(Math.round).join(' '); }).join(', ') }; })`;
+/** Closes the part `id`, open and at rest, by `close` slowed to 2 s; what it is 1 s into the fade beside what it was open. */
+const midFade = async (id, close) => {
+    const el = `document.getElementById(${q(id)})`;
+    const was = { ...await rect('#' + id), shape: await p.js(`${shapeOf}(${el})`) };
+    await p.js(`${el}.style.setProperty('--motion-close', '2s')`);
+    await close();
+    await until(`${el}.getAnimations().some(a => a.transitionProperty === 'opacity' && a.currentTime > 1000)`);
+    const now = await p.js(`(() => { const m = ${el}, r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const fade = m.getAnimations().find(a => a.transitionProperty === 'opacity');
+        return { open: m.matches(':popover-open') || m.open === true, drawn: m.checkVisibility(), fading: fade?.playState === 'running', pressed: m.contains(document.elementFromPoint(x, y)),
+            over: getComputedStyle(m).overlay === 'auto', dx: r.left - ${was.l}, dy: r.top - ${was.t}, shape: ${shapeOf}(m) }; })()`);
+    await eased();
+    const gone = await p.js(`!${el}.checkVisibility()`);
+    await p.js(`${el}.style.removeProperty('--motion-close')`);
+    return { ...now, gone, was, kept: JSON.stringify(now.shape) === JSON.stringify(was.shape) };
+};
+await p.click(sortButton); await eased();
+const down = await midFade('m-sort', () => p.key('Escape'));
+ok(!down.open && down.drawn && down.fading && down.over && !down.pressed && down.gone && down.dx === 0 && down.dy < -0.5 && down.dy >= -4,
+    `menu: closing, it fades where it stood, its rise going back, in the top layer, a press going beneath it, then is gone (${JSON.stringify({ ...down, was: undefined, shape: undefined })})`);
+ok(down.kept, `menu: closing, its items stay where they were, in a box of its size (${JSON.stringify({ was: down.was.shape, fading: down.shape })})`);
+// Opened up, where there is no room under its button: closing, it keeps its height, its foot at the
+// button, the rise going back toward it (one shrunk to a row stood far up, where its top item was).
+await p.js(`document.querySelector(${q(sortButton)}).scrollIntoView({ block: 'end' })`); await settled();
+await p.click(sortButton); await eased();
+const upFrom = { side: await p.js(`document.getElementById('m-sort').dataset.side`), foot: Math.round((await rect(sortButton)).t - (await rect('#m-sort')).b) };
+const up = await midFade('m-sort', () => p.key('Escape'));
+ok(upFrom.side === 'up' && upFrom.foot === 6 && up.drawn && up.kept && up.dx === 0 && up.dy > 0.5 && up.dy <= 4,
+    `menu: opened up, closing, it keeps its height and its items, its foot 6 over its button, the rise going back toward it (${JSON.stringify({ upFrom, dy: up.dy, was: up.was.shape, fading: up.shape })})`);
+await middle(sortButton);
+// A filter panel's grid and a top dialog's column are theirs too, not their open state's.
+await p.js(`(() => { const d = document.createElement('div'); d.id = 'fading-panel'; d.className = 'hk-popover hk-filter-panel'; d.popover = 'manual';
+    d.style.cssText = 'left: 100px; top: 100px; --hk-filter-width: 120px'; d.innerHTML = '<button class="hk-chip">One</button><button class="hk-chip">Two</button><button class="hk-chip">Three</button>';
+    const g = document.createElement('dialog'); g.id = 'fading-top'; g.className = 'hk-dialog hk-top'; g.innerHTML = '<p>One</p><p>Two</p><p>Three</p>';
+    document.body.append(d, g); })()`);
+// Opened as the layers open them, closed by Esc.
+const openLayer = (id, kind) => p.js(`import('../layers.js').then(l => l.open(document.getElementById(${q(id)}), { kind: ${q(kind)} }))`);
+await openLayer('fading-panel', 'panel'); await eased();
+const panel = await midFade('fading-panel', () => p.key('Escape'));
+await openLayer('fading-top', 'dialog'); await eased();
+const top = await midFade('fading-top', () => p.key('Escape'));
+await p.js(`(() => { document.getElementById('fading-panel').remove(); document.getElementById('fading-top').remove(); })()`);
+ok(panel.drawn && panel.kept && panel.was.shape.parts.split(', ').length === 3, `filter panel: closing, its chips stay where they were, two to a line (${JSON.stringify({ was: panel.was.shape, fading: panel.shape })})`);
+ok(top.drawn && top.kept, `dialog at the top: closing, its parts stay where they were, a column (${JSON.stringify({ was: top.was.shape, fading: top.shape })})`);
+}
 
 await p.click(sortButton); await settled();
 await p.key('Escape'); await settled();
@@ -247,8 +298,8 @@ await p.js(`(() => { const was = ${motionWas}, r = document.documentElement;
     if (was.scale) r.style.setProperty('--motion-scale', was.scale); else r.style.removeProperty('--motion-scale');
     if (was.level === null) delete r.dataset.motion; else r.dataset.motion = was.level; })()`);
 const fadeOf = s => `opacity, display, overlay / ${s}, ${s}, ${s} | opacity / ${s}`;
-ok(eases.normal === fadeOf('0.09s') && eases.fast === fadeOf('0.045s') && eases.off === 'opacity, display, overlay / 0s | opacity / 0s',
-    `dialog: it closes in a fade of 90 ms, its dimming with it, scaled by Animations, none under Off (${JSON.stringify(eases)})`);
+ok(eases.normal === fadeOf('0.12s') && eases.fast === fadeOf('0.06s') && eases.off === 'opacity, display, overlay / 0s | opacity / 0s',
+    `dialog: it closes in a fade of 120 ms, its dimming with it, scaled by Animations, none under Off (${JSON.stringify(eases)})`);
 await p.click('[data-dialog="d-rename"]'); await eased();
 const openAt = await rect('#d-rename');
 await p.js(`document.getElementById('d-rename').style.setProperty('--motion-close', '2s')`);

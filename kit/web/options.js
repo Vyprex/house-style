@@ -325,7 +325,7 @@ export const parts = [
         fixture: { section: 'layers', cards: ['A panel'] } },
     { id: 'dialog', name: 'A dialog', group: 'layers', state: built, line: 'The parts every app has, ask first',
         content: 'Its question, one sentence of what will happen; its button naming it.',
-        fixed: ['Never OK', 'A layer over it closes first', 'Opens in a fade and a growth of 240; closes in a fade of 90 where it stood'],
+        fixed: ['Never OK', 'A layer over it closes first', 'Opens in a fade and a growth of 240; closes in a fade of 120 where it stood'],
         classes: ['hk-dialog', 'hk-dialog-body', 'hk-dialog-title', 'hk-dialog-actions'],
         options: [
             { id: 'close', name: 'Title with ×', says: 'A title line at the top, with a × that closes the dialog.', group: 'Its frame', onoff: true, default: 'off',
