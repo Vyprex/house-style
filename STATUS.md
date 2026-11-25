@@ -29,8 +29,10 @@ restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen 
 shows the items run together in one row. Cause found, not fixed: a layout set only while open is
 lost as closing begins, the fade keeping it drawn 90 ms: `kit.css` `.hk-menu:popover-open`'s
 `flex-direction: column` (870), `.hk-filter-panel:popover-open`'s grid (974), `.hk-dialog.hk-top[open]`'s
-column (1008). Fix: the layout on the part itself, only display tied to open; a check reading the
-items' places mid-fade, a fault for each; the owner's look; the gate. Then, **the exact next
+column (1008). A menu opened up (`#menu`'s Status) shows the one row far from its selector, where
+its top option was: placed by its top (`layers.js` 255), the box shrinks to a row. Fix: the layout
+on the part itself, only display tied to open; a check reading the items' places mid-fade (one
+opened up keeping its height, its foot at the selector), a fault for each; the owner's look; the gate. Then, **the exact next
 step:** H7's whole run, `node kit/web/test/faults.mjs --whole tag` (Start-Process,
 its output to a log, Monitor): 1328 faults, about 6 hours (16 s a fault); under 2.5 GB free it
 goes 1 at once by itself. Then *Changes* H7 in `INTERFACE.md`, the tag with the run's numbers,
