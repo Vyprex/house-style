@@ -23,18 +23,23 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 six `:has()` rules over `aria-checked`. **Seen, not measured:** `scrollbar.js` `draw()` sets a box
 not shown `hidden=false` (0/0), so a group whose sub-rows fit may flip its bar at each open,
 restyling the list (52fcc94's cause). Shown with the FLIP (11-25): nothing seen by eye.
-**The FLIP in the kit, closing by margin** (the owner's word, 11-25): **committed** (115eee1;
-its message says what and how). Measured (`unfold.mjs kit off`, in `INTERFACE.md`): past the
-press's own frame, opening 1–2 frames of 35–39 ms as Off; closing 1 of 36–41 where Off has none
-over 34; first press cold 90/65. The gate: 39 ran, 36 caught, 2 caught by other checks, 1 missed;
-those 3 fixed (two checks added to list-options: nothing started under Off, a press while they
-unfold) and run again: 3 ran, 3 caught, 0 missed; `--planted` all 1286. Told the owner (11-25):
-the row's ground eases back from the press, not after the fold (else 480 ms in all). **The
-owner's look** on `flip.html`, the ground and the scrollbar with it: *looks good to my bare eyes*
-(11-25). **Item C closed.**
-**The exact next step:** item D (the placeholder's shimmer after 300 ms, the reader's page waiting
-with the chapter's title): `concept.md`'s D and `taste.html`'s look first, then its
-`INTERFACE.md` rule, code, tests, the owner's look, the gate, one commit.
+**Item C closed** (115eee1, the FLIP closing by margin; its message holds the measures and the
+gate's numbers; the owner's look on `flip.html`: *looks good to my bare eyes*, 11-25).
+**Item D built, not committed** (11-25): `.hk-waiting` shows after `--waiting-after` (300 ms, the
+same under Off), its room kept, fades in (120) and a light passes (`--motion-shimmer`, 1.6 s, a
+`::after`'s translate); a new part, *A page waiting* (`.hk-waiting.hk-page-waiting`, title and
+*Loading…*, `--hk-page-ratio` 0.7); `INTERFACE.md` *What waits shows late and shimmers* and the
+part; the configurator's list stage gains *A quick load*, the fixture a page-waiting card. Suites:
+list 198, configurator 228, catalogue passed; 18 new faults, `--planted` all 1304. **The gate**
+(43 faults, `faults-detached.mjs --changed`, to `faults-run.txt`) started 11-25, still running at
+the handover (168k); a watch must end on the closing line, not on its header's *the last whole
+run … not as they should be* (one did, at once). **The owner's look** asked on
+`kit.html#list?loading=placeholders`, `#page-waiting` and the fixture's `#page-waiting-card`
+(`serve.mjs 5394`, started again if gone); also asked: the 120 fade at 300 ms is beyond the taste
+page (it appeared at once there), and whether placeholders leave the busy list's faint (the
+fixture's stand under `aria-busy`, so 0.5; one line). The changes are in the working tree, not
+committed. **The exact next step:** read `faults-run.txt` (its numbers to the owner and into the
+commit: ran, caught, missed), delete it, take the owner's word, then the one commit of item D.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
