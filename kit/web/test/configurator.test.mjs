@@ -72,7 +72,7 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
         }
     }
 }
-for (const id of ['badge', 'notice']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
+for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
 await opened(''); await placed.take('kit.html');
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
@@ -178,9 +178,9 @@ const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
-await opened('#cycle');
+await opened('#link');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `cycle stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+ok(card[0] > card[1] - 40, `link stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
@@ -335,6 +335,27 @@ const unmarkedStage = await marksAt();
 await opened('#slider?mark=on');
 const markedStage = await marksAt();
 ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider stage: the mark on each track at its default with it, none without (${JSON.stringify({ unmarkedStage, markedStage })})`);
+
+// 7g. The controls drawn by a recipe as the checks' page drew them (11-25): the tick boxes one of
+// each state, a press ticking one and saying so; the switch on, off its default with its arrow, a
+// press saying it; the cycle button at Hold with no arrow, a press moving it to Toggle, its arrow
+// showing, said, the second cycle with no arrow at all.
+{
+    await opened('#tick-boxes');
+    const ticks = JSON.parse(await inStage(`(() => { const b = [...d.querySelectorAll('#stage .hk-check')], was = b.map(x => x.getAttribute('aria-checked')).join();
+        b[0]?.click(); return JSON.stringify({ was, now: b[0]?.getAttribute('aria-checked'), drawn: b.length === 3 && b.every(x => x.querySelector('svg.hk-tick path, svg.hk-tick polyline')), said: d.getElementById('said').textContent }); })()`));
+    ok(ticks.was === 'false,true,mixed' && ticks.now === 'true' && ticks.drawn && /ticked/.test(ticks.said), `tick-boxes stage: off, on and some, a press ticks one, said (${JSON.stringify(ticks)})`);
+    await opened('#switch');
+    const sw = JSON.parse(await inStage(`(() => { const s = d.querySelector('#stage hk-switch'), arrow = () => !d.querySelector('#stage hk-reset > .hk-reset').classList.contains('away');
+        const was = [s.checked, arrow()]; s.querySelector('button').click(); return JSON.stringify({ was, now: [s.checked, arrow()], said: d.getElementById('said').textContent }); })()`));
+    ok(sw.was.join() === 'true,true' && sw.now.join() === 'false,false' && /switch said change: false/.test(sw.said), `switch stage: on, off its default with its arrow; a press turns it off at its default, said (${JSON.stringify(sw)})`);
+    await opened('#cycle');
+    const cy = JSON.parse(await inStage(`(() => { const [c, other] = d.querySelectorAll('#stage hk-cycle'), arrow = () => !d.querySelector('#stage hk-reset > .hk-reset').classList.contains('away');
+        const was = [c.value, arrow()]; c.querySelector('button').click();
+        return JSON.stringify({ was, now: [c.value, arrow()], said: d.getElementById('said').textContent, otherArrow: !!other.closest('.hk-setting-row').querySelector('hk-reset') }); })()`));
+    ok(cy.was.join() === 'Hold,false' && cy.now.join() === 'Toggle,true' && /Push to talk said change: Toggle/.test(cy.said) && !cy.otherArrow,
+        `cycle stage: at Hold with no arrow, a press moves to Toggle, its arrow shown, said; the second with none (${JSON.stringify(cy)})`);
+}
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
 // the × at the title line's end closing it as Cancel does, said, and focus past it on opening.
@@ -952,7 +973,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #badge #button #chips #dialog #field #list #notice #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #button #chips #dialog #field #list #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
 // The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
 // the patterns' links under theirs alone; group headings under a tier of more than one group.
 const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
@@ -967,16 +988,17 @@ ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The loo
     && tiered.Patterns.links.join(' ') === 'shell settings steps editor figures' && tiered.bigger,
     `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
-for (const hash of ['#list', '#scrollbar', '#picker', '#tile']) {
+for (const hash of ['#list', '#scrollbar', '#picker', '#badge', '#tile']) {
     await opened(hash);
     states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
 }
-ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Agreed \| .*built when a project needs it/.test(states[2]),
-    `heading: the state a word, Options, Built or Agreed, its sentence in the tooltip (${states.join(' ; ')})`);
+ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Agreed \| .*built when a project needs it/.test(states[2])
+    && /^Built \| .*no options/.test(states[3]),
+    `heading: the state a word, Options, Built or Agreed, its sentence in the tooltip; a recipe with no options Built (${states.join(' ; ')})`);
 // A part left until a project wants it says so, and which project, in place of a round.
 const waits = await p.js(`document.querySelector('#kc-nav a[href="#tile"] small').textContent + ' | ' + document.querySelector('.kc-unbuilt').textContent`);
-ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[3]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),
-    `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[3]} ; ${waits})`);
+ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[4]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),
+    `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[4]} ; ${waits})`);
 
 const line = `JSON.stringify({ said: document.getElementById('kc-changed').textContent, reset: document.getElementById('kc-reset-all').getAttribute('aria-disabled'), hash: location.hash,
     frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`;
@@ -1263,12 +1285,12 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     let pressed = 0;
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#tick-boxes');
-    for (const id of ['switch', 'tick-boxes']) { judge(id, await press(id)); pressed++; }
+    await opened('#link');
+    for (const id of ['progress', 'link']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('1 · Tick boxes'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    ok(cards.length === 1 && cards[0].startsWith('9 · Links'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
 
     await opened('#dialog');
     await openStageDialog();

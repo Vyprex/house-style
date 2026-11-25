@@ -18,8 +18,10 @@ import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
+const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
+/** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
+const withOptions = p => configurable.has(p.id) && p.options?.length > 0;
 
 const nav = document.getElementById('kc-nav');
 const page = document.getElementById('kc-page');
@@ -110,7 +112,7 @@ new ResizeObserver(underTop).observe(top);
 // built, so the few worth opening for their options are found among the many.
 const navLink = p => p.state !== 'built'
     ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>${esc(laterOf(p).word)}</small></a></li>`
-    : configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
+    : withOptions(p) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
     : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`;
 nav.innerHTML = tiers.map(t => {
     const own = groups.filter(g => g.tier === t.id);
@@ -165,7 +167,8 @@ function stageUrl({ part, picked }) {
 /** The part's state in a word beside its heading, the sentence behind it in its tooltip. */
 function stateHtml(part) {
     const [label, tip] = part.state !== 'built' ? [sentence(laterOf(part).word), laterOf(part).tip]
-        : configurable.has(part.id) ? ['Options', 'Built, with its options beside: each one changes the stage']
+        : withOptions(part) ? ['Options', 'Built, with its options beside: each one changes the stage']
+        : configurable.has(part.id) ? ['Built', 'Built, with no options: the stage draws it as an app does']
         : ['Built', 'Not yet configurable: the stage shows its section of the checks\' page as it is'];
     return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
 }
