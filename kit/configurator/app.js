@@ -18,7 +18,7 @@ import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu', 'themes', 'colours', 'type', 'space', 'motion', 'icons', 'scrollbar', 'empty', 'page-waiting', 'backdrop', 'facts', 'stats', 'tags', 'more', 'theme-picker'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
+const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu', 'themes', 'colours', 'type', 'space', 'motion', 'icons', 'scrollbar', 'empty', 'page-waiting', 'backdrop', 'facts', 'stats', 'tags', 'more', 'theme-picker', 'tabs'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
 /** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
 const withOptions = p => configurable.has(p.id) && p.options?.length > 0;
@@ -345,26 +345,24 @@ const whole = is => { if (is) document.documentElement.dataset.ready = 'true'; e
  * the place of the page before in one frame: a part's tab never shows an empty stage, nor one
  * growing to its height (the owner, 11-25). Pressed again meanwhile, the page coming is dropped.
  * Drawn first, it is the first .kc-stage, #kc-side… of the document, which the code below reads.
- * Where the stage in sight is of the new part's kind (a recipe's, or the checks' page), the part is
- * drawn in that stage's page as it stands (keptFrame, ~70 and ~130 ms a page loaded anew, 11-25):
- * the page around it drawn unseen, apart, and put round the stage in the same frame as it is drawn.
+ * Where the stage in sight is a recipe's and so is the new part, the part is drawn in that stage's
+ * page as it stands (keptFrame, ~70 ms a page loaded anew, 11-25): the page around it drawn unseen,
+ * apart, and put round the stage in the same frame as it is drawn. The one part still framed from
+ * the checks' page (back) is loaded anew, as is any part pressed from it.
  */
 let coming = null;
 /** Counts each part or pick asked for: a stage drawn in place for one asked before it is left as it is. */
 let drawing = 0;
 
-/** The stage in sight, where its page can draw `part` in place: stage.html's drawPart, fixture.html's showPart. */
+/** The stage in sight, where its page can draw `part` in place: stage.html's drawPart. */
 function keptFrame(part) {
     if (part.state !== 'built') return null;
-    const frame = page.querySelector(':scope > .kc-shown .kc-stage iframe'), w = frame?.contentWindow;
-    return (configurable.has(part.id) ? w?.drawPart : w?.showPart) ? frame : null;
+    const frame = page.querySelector(':scope > .kc-shown .kc-stage iframe');
+    return configurable.has(part.id) && frame?.contentWindow?.drawPart ? frame : null;
 }
 /** Asks `frame`'s page to draw the part at `url` in place: a promise of true once drawn, false where a later one came. */
 function drawIn(frame, url) {
-    const w = frame.contentWindow, search = url.slice(url.indexOf('?'));
-    if (w.drawPart) return w.drawPart(search);
-    w.showPart(search);
-    return Promise.resolve(true);
+    return frame.contentWindow.drawPart(url.slice(url.indexOf('?')));
 }
 /** Puts the page `next` round the stage kept in `shown`: all but the stage's row, which stays where it is (moved, its frame would load anew). */
 function around(shown, next) {

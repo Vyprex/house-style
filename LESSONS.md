@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A part leaving the checks' page took a fault's only check with it.** Tabs'
+  recipe left back alone framed from the checks' page. Check 14 (*a part's first frames*) said
+  it pressed three parts framed there; the facts and Settings had long had recipes, so tabs was
+  its one, and *framed part seen uncut* would have gone missed from tabs' commit on, the gate
+  finding it only because the fixture changed too. It presses back now. Kept: a part given a
+  recipe is looked for in the checks that press parts (14, 15, 16), their comments read against
+  `isBuilt` parts without a recipe, not trusted. Also: the turn that started the gate said
+  *about 45–50 minutes* and was sent back; the hook's `TIME` takes one figure, not a range (a
+  true send-back, not a fourteenth false one). And a 48-fault gate outlived its 30-minute Monitor,
+  re-armed from the line it had reached: a run over 30 minutes is watched in two.
+
 - **2026-11-26 — *Open* read after the gate started, a thirteenth false send-back.** The theme
   picker's session read § Now and the last commit, not *Open*, before its run: `app.js`'s recipe
   list edited by `sed -i` (a sixth time, read back by a grep's count and the suite), and the gate's

@@ -611,7 +611,7 @@
     import { iconNames, iconSvg, lucideNames } from '../icons.js';
     import { keyOf } from '../controls.js';
     import '../tooltip.js';
-    import { close, closeDialog, say, topLayer } from '../layers.js';
+    import { closeDialog, say } from '../layers.js';
     import '../scrollbar.js';
     import '../picks.js';
 import '../marker.js';
@@ -1026,17 +1026,11 @@ import '../marker.js';
 
     // The configurator (kit.html) frames one part of this page, until the part has a recipe there:
     // ?only=<section id>, with &card=<the start of a card's heading> for each card to keep. Unseen
-    // until cut down here (kp-pruning, in its head).
-    // Framed, kit.html shows each next such part here (showPart), not in a page loaded anew (~130 ms,
-    // 11-25): what one part cut away is shown again before the next is cut, its layers closed; what
-    // was done in a card stays done, as on this page unframed.
-    let cutAway = [];
+    // until cut down here (kp-pruning, in its head). A part pressed from here is loaded anew in
+    // kit.html: the parts it frames from here are too few to draw one in place of another (11-26).
     const cut = search => {
         const only = new URLSearchParams(search);
-        while (topLayer()) close(topLayer(), 'away', { fromHistory: true });
-        for (const el of cutAway) el.hidden = false;
-        cutAway = [];
-        const hide = el => { if (!el.hidden) { el.hidden = true; cutAway.push(el); } };
+        const hide = el => { el.hidden = true; };
         for (const s of document.querySelectorAll('.kp > *')) if (s.id !== only.get('only')) hide(s);
         // Everything but the cards kept, what holds them, the said lines and the layers they open.
         const cards = only.getAll('card');
@@ -1052,7 +1046,6 @@ import '../marker.js';
     if (new URLSearchParams(location.search).has('only')) {
         cut(location.search);
         document.documentElement.classList.remove('kp-pruning');
-        window.showPart = cut;
     }
 </script>
 </body>

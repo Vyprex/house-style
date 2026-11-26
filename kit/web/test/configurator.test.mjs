@@ -713,6 +713,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         return JSON.stringify(s); })()`));
     ok(tp.join() === '8,true,117,12,midnight,ringed,midnight,slate,slate,Theme said change: slate,midnight,Theme said change: midnight',
         `theme-picker stage: eight cards 168 at least, 117 high, 12 apart; Midnight Blue on, ringed, its tick alone; → Slate chosen and said, ← Midnight Blue again (${JSON.stringify(tp)})`);
+    // Upright tabs (11-26), as their card: four, 230 wide, each 40 high and 2 apart, Themes shown
+    // and marked; a plain click on About shows it and says so, the stage's address kept; a click
+    // with Ctrl left to the browser, the tab shown unchanged.
+    await opened('#tabs');
+    const tb = JSON.parse(await inStage(`(() => { const nav = d.querySelector('#stage > .hk-tabs.hk-upright'), tabs = [...(nav?.querySelectorAll(':scope > .hk-tab') ?? [])], r = tabs.map(a => a.getBoundingClientRect()), hash = d.location.hash;
+        const shown = () => tabs.filter(a => a.getAttribute('aria-current') === 'page').map(a => a.textContent).join();
+        const s = [tabs.length, nav && Math.round(nav.getBoundingClientRect().width), [...new Set(r.map(b => Math.round(b.height)))].join('/'), r[1] && Math.round(r[1].top - r[0].bottom), shown(), !!nav?.hasAttribute('data-hk-marked')];
+        tabs[3]?.click(); s.push(shown(), ${saidNow}, d.location.hash === hash);
+        let left = null; const look = e => { left = !e.defaultPrevented; e.preventDefault(); };
+        d.addEventListener('click', look); tabs[1]?.dispatchEvent(new d.defaultView.MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); d.removeEventListener('click', look);
+        s.push(left, shown());
+        return JSON.stringify(s); })()`));
+    ok(tb.join() === '4,230,40,2,Themes,true,About,The tab shown: About,true,true,About',
+        `tabs stage: four, 230 wide, 40 high, 2 apart, Themes shown and marked; About clicked shown and said, the address kept; a Ctrl click the browser's (${JSON.stringify(tb)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1536,8 +1550,8 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
 // from the first frame of kit.html and of each stage, no menu or panel drawn while not open (drawn in
 // the flow before its script, then faded as a closing one), and the checks' page framing a part never
 // drawn whole (its own heading, The house kit). Read each frame by a watcher put into every page
-// before its own scripts; kit.html opened anew, then parts pressed: three framed from the checks'
-// page (one holding a menu), one from its recipe.
+// before its own scripts; kit.html opened anew, then parts pressed: one framed from the checks'
+// page (back, the last there), three from their recipes (the facts holding a menu).
 {
     const watcher = `(() => { const seen = top.__flashes ??= [];
         const look = () => {
@@ -1553,7 +1567,7 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     const { result: { identifier } } = await p.send('Page.addScriptToEvaluateOnNewDocument', { source: watcher });
     await opened('#badge');
     let frames = 0;
-    for (const id of ['facts', 'settings', 'tabs', 'list']) {
+    for (const id of ['facts', 'back', 'settings', 'list']) {
         await p.js(`document.querySelector('#kc-nav a[href="#${id}"]').click()`);
         await until(`document.documentElement.dataset.ready === 'true' && document.querySelector('#kc-nav a[aria-current]')?.hash === '#${id}'`);
         await p.drawn(20);
@@ -1608,9 +1622,9 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
 // 16. A part drawn in the stage as it stands (the owner's sure, 11-25; a page loaded anew is ~70 ms
 // for a recipe, ~130 for the checks' page): pressed from a part with a stage of its kind, the same
 // page draws it, and each frame the page's heading and its stage are the same part's, the stage
-// never empty nor growing to its height. Then what the part before left: its cards cut away shown
-// again (a part of the checks' page, to another and back), a dialog open on it closed (and the
-// page not taken back a step), and a pick drawn in place too, its address followed.
+// never empty nor growing to its height. Then what the part before left: a dialog open on it closed
+// (and the page not taken back a step), and a pick drawn in place too, its address followed. The
+// checks' page frames one part alone since tabs' recipe (11-26), so it draws none in place.
 {
     const press = (id, act = `document.querySelector('#kc-nav a[href="#${id}"]').click()`) => p.js(`new Promise(done => {
         const frame = () => document.querySelector('#kc-page > .kc-shown .kc-stage iframe');
@@ -1644,13 +1658,8 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     };
     let pressed = 0;
     await opened('#badge');
-    for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#tabs');
-    for (const id of ['back', 'tabs']) { judge(id, await press(id)); pressed++; }
-    ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
-
-    const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('Upright tabs'),`a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    for (const id of ['button', 'list', 'tabs']) { judge(id, await press(id)); pressed++; }
+    ok(pressed === 3 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     await opened('#dialog');
     await openStageDialog();
