@@ -33,15 +33,15 @@ recipe in `kit/configurator/recipes/`, so each press draws in place, drawing wha
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
 a list's `]`. **Done** to Settings (ff84250). For the owner: the ranked bar's own `width: 120px`
 on the checks' page; the group in a panel on the card's `--surface-low` (`.app-card`).
-**Panel, message, key editor committed** (41db24e: suite 254 checks passed, 89 s; gate 23 ran,
-23 caught, 0 missed, 1204 s, 1 at once; 1391 faults, every one planted). Nothing on disk.
-**Exact next step:** the menu, one commit: 6 options (`options.js` line 165: sort, facets one /
-several / three, columns, field, own, detail) and four cards on the checks' page, so it is drawn
-like the lists' parts (options on the side, as `list.js`), not like a layer with none; read its
-cards on the checks' page first, then its recipe, 7g checks and faults, the suite, the gate
-(`tools/faults-detached.mjs --changed --at-once 1`; a watch reads past the file's first five
-lines, whose header holds *as they should be*, `LESSONS.md` 11-25). 18 parts left after it. Also on hand: the `:has()` rules and `draw()`, unmeasured;
-the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; three more 11-26).
+**The menu committed** (options on the side; suite passed, 92 s; gate 22 ran, 22 caught, 0
+missed, 1204 s, 1 at once; 1402 faults, all planted). For the owner: with Count and no filter,
+each status's series counted, the one thing not on the cards. Nothing on disk.
+**Exact next step:** the next part in the nav's order, one commit as the menu's (cards first,
+recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`,
+watched past the file's first five lines). 17 built parts without a recipe (`options.js`): themes,
+colours, type, space, motion, icons, scrollbar, empty, page-waiting, backdrop, facts, stats, tags,
+more, theme-picker, tabs, back. Also on hand: the `:has()` rules and `draw()`, unmeasured;
+the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; four more 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

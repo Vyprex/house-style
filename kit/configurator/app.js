@@ -18,7 +18,7 @@ import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
+const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
 /** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
 const withOptions = p => configurable.has(p.id) && p.options?.length > 0;
@@ -304,8 +304,8 @@ function optionsHtml(part, picked) {
  * What the part places (options.js `places`; INTERFACE.md, The house kit 4): each line the part's
  * name, a link to its page with those options picked (the marks it sets in the link's tooltip, as
  * an option's markup is: no code on the side), then the picks in words and where it stands; what it
- * holds last. On a part with a recipe an entry needing other picks is left out; on one without,
- * where nothing is picked, each says what it needs. A part placing nothing has no section.
+ * holds last. On a part with a recipe an entry needing other picks is left out; on one without, every
+ * entry is listed. A part placing nothing has no section.
  */
 function partsHtml(part, picked) {
     const picks = configurable.has(part.id);
@@ -316,8 +316,7 @@ function partsHtml(part, picked) {
         const to = partOf(e.part), q = new URLSearchParams(e.picks ?? {}).toString();
         const tip = e.marks?.length ? ` data-tip="${esc(`In the markup: ${e.marks.join('')}`)}"` : '';
         const what = picksText(e).join(', ');
-        const needs = !picks && e.needs ? `, with ${setsText(part, [needsOf({ needs: e.needs }, {})])}` : '';
-        return `<li><a class="hk-link" href="#${to.id}${q ? '?' + q : ''}"${tip}>${esc(to.name)}</a>${what ? `: ${esc(what)}` : ''} — ${esc(e.where + needs)}</li>`;
+        return `<li><a class="hk-link" href="#${to.id}${q ? '?' + q : ''}"${tip}>${esc(to.name)}</a>${what ? `: ${esc(what)}` : ''} — ${esc(e.where)}</li>`;
     };
     return `<section id="kc-parts"><h2>Its parts</h2><ul>${shown.map(line).join('')}${part.holds ? `<li>${esc(part.holds.says)}</li>` : ''}</ul></section>`;
 }

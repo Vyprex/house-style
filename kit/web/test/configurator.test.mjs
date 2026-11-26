@@ -472,6 +472,51 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(ke.was.open && ke.was.width === 560 && ke.was.rows === 'next:2,previous:2,controls:1,settings:1,fullscreen:0' && ke.acted === 'Acted on H'
         && ke.removed.join() === '0,true' && ke.reset.join() === '1,Shortcuts reset to default' && ke.done.join() === 'false,Shortcuts done',
         `key-editor stage: 560 wide, five actions, Fullscreen with no key; a key it holds heard by the app; one removed, then Reset all to default, said; Done closes it, said (${JSON.stringify(ke)})`);
+    // The menu (11-26), its options on the side. Not a filter: Sort's menu one of many, a pick said
+    // and shown on its button; the row's actions, Sync greyed, Edit's press said; the status pickers,
+    // one menu each kind, no counts. With Sort menu, the sorts and their orders, a sort said with its
+    // own order; with Count, each status's series. A filter: Genres in three states and in columns
+    // under its grey line, a second press leaving one out, said; Creator's names found as typed;
+    // Length's slider writing its count, said; Type picking one, Novel greyed with its count of 0.
+    const pickIn = (menu, value) => `d.querySelector('#${menu} [data-value="${value}"]')?.click()`;
+    const saidNow = `d.getElementById('said').textContent`;
+    await opened('#menu');
+    const mn = JSON.parse(await inStage(`(() => { const r = [];
+        r.push(d.querySelectorAll('#stage .app-place').length, d.getElementById('app-sort')?.hasAttribute('order'));
+        ${pickIn('app-sort', 'title')}; r.push(${saidNow}, d.querySelector('[data-menu="app-sort"] [data-menu-value]')?.getAttribute('value'));
+        const row = [...(d.getElementById('app-row')?.querySelectorAll('button') ?? [])];
+        r.push(row.length, row.filter(b => b.getAttribute('aria-disabled') === 'true').map(b => b.textContent).join(), !!d.querySelector('[data-context-menu="app-row"]'));
+        row[0]?.click(); r.push(${saidNow});
+        r.push(d.querySelectorAll('#stage hk-status').length, d.querySelectorAll('#app-status .hk-count').length);
+        return JSON.stringify(r); })()`));
+    ok(mn.join('|') === '3|false|Sort said change: title|Title|5|Sync now|true|Pressed: Edit|4|0',
+        `menu stage: not a filter, Sort's menu one of many, a pick said and on its button; the row's actions, Sync greyed, Edit said; four status pickers, no counts (${JSON.stringify(mn)})`);
+    await opened('#menu?order=on&detail=on');
+    const ms2 = JSON.parse(await inStage(`(() => { const m = d.getElementById('app-sort'), r = [m?.getAttribute('order'), m?.querySelectorAll(':scope > [data-orders]').length, !!d.querySelector('[data-menu="app-sort"] .hk-sort-sign')];
+        ${pickIn('app-sort', 'title')}; r.push(${saidNow});
+        r.push([...d.querySelectorAll('#app-status .hk-count')].map(c => c.textContent).join());
+        return JSON.stringify(r); })()`));
+    ok(ms2.join('|') === 'descending|4|true|Sort said sort: title, ascending|23,41,7,58,4',
+        `menu stage: with Sort menu, four sorts with their orders, its button's sign; Title said in its own order; with Count, each status's series (${JSON.stringify(ms2)})`);
+    await opened('#menu?facets=three&columns=on&field=on&own=on&detail=on');
+    const mf = JSON.parse(await inStage(`(() => { const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join()];
+        const g = d.getElementById('app-genres');
+        r.push(g?.getAttribute('facets'), g?.querySelectorAll('.hk-menu-columns > [data-value]').length, g?.querySelector('.hk-menu-head')?.textContent.includes('press again to leave one out'));
+        ${pickIn('app-genres', 'action')}; r.push(${saidNow}); ${pickIn('app-genres', 'action')}; r.push(${saidNow});
+        const i = d.querySelector('#app-creator input'); if (i) { i.value = 'kang'; i.dispatchEvent(new Event('input', { bubbles: true })); }
+        r.push([...d.querySelectorAll('#app-creator .hk-menu-list [data-value]')].map(b => b.dataset.value).join());
+        const s = d.querySelector('#app-length hk-slider'); s?.setAttribute('value', '120'); s?.dispatchEvent(new Event('input', { bubbles: true }));
+        r.push(d.querySelector('#app-length [data-own] .hk-count')?.textContent, ${saidNow});
+        return JSON.stringify(r); })()`));
+    ok(mf.join('|') === 'Genres,Creator,Length|three|6|true|Genres said change: in action, out none|Genres said change: in none, out action|Kang Bo-ra,Kang Ji-hoon|94|Length said slide: 120',
+        `menu stage: a filter, Genres in three states in columns under its grey line, a second press leaving one out, said; Creator's names found as typed; Length's slider writing its count, said (${JSON.stringify(mf)})`);
+    await opened('#menu?facets=one&detail=on');
+    const mo = JSON.parse(await inStage(`(() => { const t = d.getElementById('app-type'), novel = t?.querySelector('[data-value="novel"]');
+        const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join(), t?.getAttribute('facets'), novel?.getAttribute('aria-disabled'), novel?.querySelector('.hk-count')?.textContent];
+        ${pickIn('app-type', 'manga')}; r.push(${saidNow});
+        return JSON.stringify(r); })()`));
+    ok(mo.join('|') === 'Type|one|true|0|Type said change: manga',
+        `menu stage: Type picks one, Novel greyed with its count of 0, a pick said (${JSON.stringify(mo)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1090,7 +1135,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #button #chips #dialog #field #icon-button #list #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #button #chips #dialog #field #icon-button #list #menu #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
 // The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
 // the patterns' links under theirs alone; group headings under a tier of more than one group.
 const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
@@ -1186,13 +1231,15 @@ await opened('#dialog?close=on');
 const closeParts = JSON.parse(await p.js(partsOn));
 await opened('#menu');
 const menuParts = JSON.parse(await p.js(partsOn));
+await opened('#menu?facets=one&field=on');
+const fieldParts = JSON.parse(await p.js(partsOn));
 await opened('#pills');
 const noParts = await p.js(`document.getElementById('kc-parts') === null`);
 await opened('#list');   // where the next checks start
 ok(dialogParts.length === 2 && closeParts.length === 3 && closeParts[0][0] === '#icon-button?small=on' && closeParts[0][1] === 'In the markup: [data-close]'
     && closeParts[2][0] === '' && closeParts[2][2] === partOf('dialog').holds.says
-    && menuParts.length === partOf('menu').places.length && menuParts.some(l => l[2].endsWith(', with Search box over the choices on')) && noParts,
-    `parts: a page lists its parts as its picks allow, each a link with its picks (dialog ${JSON.stringify(dialogParts.map(l => l[0]))}, with × ${JSON.stringify(closeParts.map(l => l[0] + ' ' + l[1]))}; menu ${menuParts.length} of ${partOf('menu').places.length}; pills none ${noParts})`);
+    && menuParts.length === 2 && fieldParts.length === 3 && fieldParts[2][0] === '#search?shape=pill' && noParts,
+    `parts: a page lists its parts as its picks allow, each a link with its picks (dialog ${JSON.stringify(dialogParts.map(l => l[0]))}, with × ${JSON.stringify(closeParts.map(l => l[0] + ' ' + l[1]))}; menu ${menuParts.length} of ${partOf('menu').places.length}, with its field ${JSON.stringify(fieldParts.map(l => l[0]))}; pills none ${noParts})`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its
 // tooltip and a button setting it; the focus comes back to the option.
