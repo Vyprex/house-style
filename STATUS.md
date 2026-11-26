@@ -42,7 +42,7 @@ faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`, watch
 +1 -F faults-run.txt | awk 'NR>5 && …'`, `LESSONS.md` 11-25). 8 parts left (`options.js`):
 backdrop, facts, stats, tags, more, theme-picker (near Themes'), tabs, back (`#back`
 two checks frame). On hand: the `:has()` rules and `draw()`, unmeasured; the fault-run hook's
-false sends-back, the owner's (`LESSONS.md`; seven 11-26).
+false sends-back, the owner's (`LESSONS.md`; eight 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

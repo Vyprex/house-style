@@ -44,7 +44,9 @@ A lesson is lifted only when all three hold:
   same, the day's two entries on it read only after. The gate's watch was a Monitor counting from
   the file's first line; a background `until … sleep` beside it, which nothing needed, was ended
   by Claude Code at low memory (1.3 GB free) while the gate, started outside it, ran on. Kept: one
-  watch per run, the Monitor; LESSONS' latest *Open* entries read before the first edit.
+  watch per run, the Monitor; LESSONS' latest *Open* entries read before the first edit. A fourth
+  the same session, minutes after this entry was written: § Now's count of the hook's false
+  sends-back changed by `sed -i`. The habit outlasts the entry; the owner's to weigh a hook.
 
 - **2026-11-26 — A push chained after a commit that could be refused.** The empty list's commit,
   refused by pre-commit (§ Now over its budget), was retried with `-F .git/COMMIT_EDITMSG`, which
@@ -158,7 +160,10 @@ A lesson is lifted only when all three hold:
   watch, past line 5, was not fooled. Again 11-26 (the empty list's gate): a watch `tail -n +6 -F`
   started before the file was written read the header as new lines past its fifth, ended on it, and
   the turn was sent back with 0 of 24 faults finished; re-armed counting from the file's first
-  line (`tail -n +1 -F … | awk 'NR>5 && …'`).
+  line (`tail -n +1 -F … | awk 'NR>5 && …'`). Again 11-26 (a page waiting's gate, ended): the
+  file read once done with `grep -E "caught|…"`, which printed the header among its lines; the
+  turn after the commit, saying *25 ran, 25 caught, 0 missed*, was sent back. A finished file is
+  read past its header too (`tail -n +6`).
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
