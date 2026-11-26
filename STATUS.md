@@ -31,15 +31,16 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to Icons (Motion 32ac70b; Icons 11-26, gate 23 ran, 23 caught, 0 missed, 1121 s; its two cards, the
-grid and an icon in a line of words, the latter's measure as the controls suite's). For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
+a list's `]`. **Done** to the scrollbar (11-26, gate 23 ran, 23 caught, 0 missed, 1413 s). For
+the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
 panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
-status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf).
-**Exact next step:** the scrollbar, the next part in the nav's order, one commit as the menu's (cards first,
+status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf);
+the scrolling boxes 520 at most (framed, the stage's width).
+**Exact next step:** the empty list, the next part in the nav's order, one commit as the menu's (cards first,
 recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`,
-its watch's end judged past the file's first five lines, `tail -n +6`). 11 built parts without a
-recipe (`options.js`): scrollbar, empty, page-waiting, backdrop, facts, stats, tags, more,
-theme-picker (Themes' section, so near the same), tabs, back. Also on hand: the `:has()` rules and
+its watch's end judged past the file's first five lines, `tail -n +6`). 10 built parts without a
+recipe (`options.js`): empty, page-waiting, backdrop, facts, stats, tags, more, theme-picker
+(Themes' section, so near the same), tabs, back (`#back` the framed part two checks use). Also on hand: the `:has()` rules and
 `draw()`, unmeasured; the fault-run hook's false sends-back, the owner's (`LESSONS.md`; six 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style

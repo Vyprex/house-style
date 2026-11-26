@@ -591,6 +591,19 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(ic[0] === iconNames.length && ic[1] === ic[0] && ic[2] === iconNames.map(n => n + ':' + lucideNames[n]).join() && ic[3] > 1 && ic[4] >= 150
         && ic[5] === '13px,15x15,true,6,true' && ic[6] === '12px,14x14,true,6,true',
         `icons stage: every icon drawn with its meaning and Lucide's name, in columns 150 wide at least; in words 15 beside 13 px, 14 beside 12, in their colour, 6 before them, the line no higher (${JSON.stringify(ic.filter((_, i) => i !== 2))})`);
+    // The scrollbar (11-26): two boxes 220 high on --surface, forty chapters and two; the first's bar
+    // shown over its edge, the box keeping its whole width, the handle as long as the part in sight
+    // (36 at least); the second's bar not there.
+    await opened('#scrollbar');
+    await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#app-scroll-area + hk-scrollbar .hk-scroll-handle')?.getBoundingClientRect().height > 0`);
+    const sb = JSON.parse(await inStage(`(() => { const boxes = [...d.querySelectorAll('#stage .app-scroll')], a = d.getElementById('app-scroll-area'), bar = a?.nextElementSibling;
+        const probe = d.createElement('span'); probe.style.background = 'var(--surface)'; d.body.append(probe); const surface = getComputedStyle(probe).backgroundColor; probe.remove();
+        const t = bar?.querySelector('.hk-scroll-track')?.getBoundingClientRect().height, h = bar?.querySelector('.hk-scroll-handle')?.getBoundingClientRect().height;
+        return JSON.stringify([boxes.map(b => b.getBoundingClientRect().height + ':' + (getComputedStyle(b).backgroundColor === surface) + ':' + b.querySelectorAll('.app-line').length).join(),
+            !!bar && !bar.hidden, d.querySelector('#app-scroll-short + hk-scrollbar')?.hidden, a?.clientWidth === a?.parentElement.clientWidth,
+            a && Math.abs(h - Math.max(36, a.clientHeight / a.scrollHeight * t)) < 1]); })()`));
+    ok(sb.join() === '220:true:40,220:true:2,true,true,true,true',
+        `scrollbar stage: two boxes 220 high on --surface, forty chapters and two; the first's bar over its edge, the box its whole width, the handle as long as the part in sight; none on the second (${JSON.stringify(sb)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1224,7 +1237,7 @@ ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The loo
     && tiered.Patterns.links.join(' ') === 'shell settings steps editor figures' && tiered.bigger,
     `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
-for (const hash of ['#list', '#scrollbar', '#picker', '#badge', '#tile']) {
+for (const hash of ['#list', '#back', '#picker', '#badge', '#tile']) {
     await opened(hash);
     states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
 }

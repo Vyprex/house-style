@@ -87,6 +87,11 @@
     .app-icons code { font-size: var(--type-caption); color: var(--text-faint); }
     .app-words { display: grid; gap: var(--space-3); max-width: 520px; }
     .app-words > p { margin: 0; }
+    /* The checks' page's scrolling boxes: 220 high on --surface, rounded, 520 at most; a line each
+       chapter with a hairline under it; the note 12 under its box. */
+    .app-scroll { height: 220px; max-width: 520px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .app-line { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--hairline); }
+    .app-scroll + .hk-note { margin: var(--space-3) 0 0; }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }
