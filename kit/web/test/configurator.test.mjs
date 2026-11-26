@@ -559,6 +559,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ty.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.getElementById('app-count-even')?.textContent !== ${JSON.stringify(ty[5])}`));
     ok(ty.slice(0, 5).join('|') === '10|8||tabular-nums|normal' && ty[6],
         `type stage: ten steps, the eight named set in their size and weight; the counts changing, in figures of one width with .hk-figures alone (${JSON.stringify(ty)})`);
+    // Space and radii (11-26): seven bars, each as wide as its name, in the accent; three squares,
+    // each rounded as its name; the radii under the steps.
+    await opened('#space');
+    const sp = JSON.parse(await inStage(`(() => { const [steps, radii] = d.querySelectorAll('#stage .app-measure');
+        const px = el => parseFloat(el.querySelector('code').textContent.match(/(\\d+)(px)?$/)?.[1]);
+        const bars = [...steps?.children ?? []].map(r => [r.querySelector('.app-space').getBoundingClientRect().width, px(r)]);
+        const corners = [...radii?.children ?? []].map(r => [parseFloat(getComputedStyle(r.querySelector('.app-radius')).borderTopLeftRadius), px(r)]);
+        const probe = d.body.appendChild(d.createElement('span')); probe.style.color = 'var(--accent)';
+        const accent = getComputedStyle(probe).color; probe.remove();
+        const filled = bars.length > 0 && [...steps.querySelectorAll('.app-space')].every(s => getComputedStyle(s).backgroundColor === accent);
+        return JSON.stringify([bars.map(b => b[1]).join(), bars.filter(([w, n]) => Math.abs(w - n) > 0.5).length, corners.map(c => c[1]).join(), corners.filter(([r, n]) => r !== n).length,
+            filled, radii && steps && radii.getBoundingClientRect().top - steps.getBoundingClientRect().bottom]); })()`));
+    ok(sp.slice(0, 6).join('|') === '4,8,12,16,24,32,48|0|18,12,8|0|true|24',
+        `space stage: seven steps 4 to 48, each bar as wide as its name, in the accent; three radii 18, 12, 8, each square rounded as its name; 24 under the steps (${JSON.stringify(sp)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,

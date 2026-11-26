@@ -56,6 +56,14 @@
     .app-scale code { font-size: var(--type-small); color: var(--text-faint); }
     .app-counts { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
     .app-counter { display: inline-block; padding: 2px 8px; border-radius: var(--radius-small); background: var(--surface); }
+    /* The checks' page's space and radii: each step a bar in the accent, each radius a square on
+       --surface-high, its name in faint small code under it; the radii 24 under the steps. */
+    .app-measure { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end; }
+    .app-measure > div { display: grid; justify-items: center; gap: var(--space-2); }
+    .app-measure code { font-size: var(--type-small); color: var(--text-faint); }
+    .app-space { background: var(--accent); height: 24px; border-radius: 2px; }
+    .app-radius { width: 72px; height: 72px; background: var(--surface-high); border: 1px solid var(--hairline-strong); }
+    .app-radii { margin-top: var(--space-5); }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }
