@@ -31,24 +31,24 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to the backdrop (11-26, gate 26 ran, 26 caught, 0 missed, 1296 s). For
-the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
-panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
-status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf);
-the scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on
-`--bg`, not its card's ground; Open a chapter among the stage's own buttons, not in the part.
-**Exact next step:** the facts, as the backdrop's commit (cards first, recipe, 7g checks and
-faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`, watched by a loop
-that ends by itself, not `tail -F` (`LESSONS.md` 11-26, the watch that outlived the gate). 7 parts left (`options.js`):
-facts, stats, tags, more, theme-picker (near Themes'), tabs, back (`#back`
-two checks frame). On hand: the `:has()` rules and `draw()`, unmeasured; the fault-run hook's
-false sends-back, the owner's (`LESSONS.md`; eight 11-26).
+a list's `]`. **Done** to the facts (11-26, gate 27 ran, 27 caught, 0 missed, 1353 s). For
+the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a panel on the
+card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each status's
+series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf); the
+scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on `--bg`,
+not its card's ground; Open a chapter among the stage's own buttons, not in the part; the facts'
+rating and menu said under the stage, as the menu's are. **Exact next step:** stats, as the facts'
+commit (cards first, recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs
+--changed --at-once 1`, watched by a loop that ends by itself, `LESSONS.md` 11-26). 6 parts left
+(`options.js`): stats, tags, more, theme-picker (near Themes'), tabs, back (`#back` two checks
+frame); *a part drawn in place* presses tags then stats, framed from the checks' page: with
+stats', two others. On hand: the `:has()` rules, `draw()`; the hook's false sends-back (ten 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
-then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new
-device*, says (anything needed may be installed); a value that differs from the block is asked of
-the owner. The settings the newer device sets beyond the block
+then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new device*, says
+(anything needed may be installed); a value that differs from the block is asked of the owner.
+The settings the newer device sets beyond the block
 (`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
 word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
 only `authenticate` and `complete_authentication`, so no lookup can happen, and not being used

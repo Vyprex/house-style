@@ -167,7 +167,10 @@ A lesson is lifted only when all three hold:
   faults … about 26 minutes* said in the turn's text before the run was started, the turn's last
   text (waiting on the watch) without them, and the turn sent back: the hook reads the last text
   alone. Kept until the owner takes the hook: the turn that starts a run says its numbers again
-  in its last words.
+  in its last words. A tenth 11-26 (the facts' gate): the turn that started it ended saying *27
+  faults, one at a time, about 25 minutes*, and was sent back as if a run had *ended*, the file
+  still at its 5-line header; the same turn had printed `--planted`'s *all 1462 would be planted*
+  and the suite's *1 run, all passed*, either of which the hook may take for a run's close.
 
 - **2026-11-26 — The gate's watch outlived the gate** (the owner asked why it was still running).
   `tail -n +1 -F faults-run.txt | awk '… { exit }'`: awk ended on the closing line, but `tail`

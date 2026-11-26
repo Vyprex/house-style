@@ -18,7 +18,7 @@ import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
 /** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu', 'themes', 'colours', 'type', 'space', 'motion', 'icons', 'scrollbar', 'empty', 'page-waiting', 'backdrop'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
+const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu', 'themes', 'colours', 'type', 'space', 'motion', 'icons', 'scrollbar', 'empty', 'page-waiting', 'backdrop', 'facts'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
 /** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
 const withOptions = p => configurable.has(p.id) && p.options?.length > 0;

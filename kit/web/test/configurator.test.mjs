@@ -643,6 +643,22 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
             h?.textContent, hr && Math.round(hr.top + parseFloat(hs.paddingTop) - R.top) + ':' + Math.round(hr.left + parseFloat(hs.paddingLeft) - R.left)]); })()`));
     ok(bd.join() === '300:520:isolate,hk-backdrop,420:0,true:true:-1:none:true,The Lantern Keeper,120:16',
         `backdrop stage: a box 300 high, 520 at most, that isolates it; the art first, 420 high from its top, blurred 40, fading down, behind, no pointer; the title 120 from the top, 16 in (${JSON.stringify(bd)})`);
+    // The facts (11-26): a column 260 wide holding the box, padding 14 16; four names, every value at
+    // its end edge; Your rating a small number field; AniList's opener, ⌄ then Linked, opening its
+    // menu of two; Open on AniList pressed, said, the menu closed.
+    await opened('#facts');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-facts > .hk-facts')`);
+    const fc = JSON.parse(await inStage(`(() => { const c = d.querySelector('#stage .app-facts'), f = c?.querySelector('.hk-facts'), R = f?.getBoundingClientRect(), b = f?.querySelector('dd > button[data-menu]');
+        const end = f && [...f.querySelectorAll('dd')].every(e => { const rg = d.createRange(); rg.selectNodeContents(e); return Math.abs(rg.getBoundingClientRect().right - (R.right - 16)) < 1; });
+        const r = [c && c.getBoundingClientRect().width, f && getComputedStyle(f).padding, f && [...f.querySelectorAll('dt')].map(t => t.textContent).join('|'), end,
+            !!f?.querySelector('dd > hk-number.small'), b && b.firstElementChild?.matches('svg.hk-icon') + ':' + b.textContent];
+        b?.click(); return JSON.stringify(r); })()`));
+    fc.push(await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#app-anilist:popover-open')`));
+    fc.push(...JSON.parse(await inStage(`(() => { const items = [...d.querySelectorAll('#app-anilist > button')];
+        const r = [items.map(i => i.textContent).join('|')]; items[0]?.click();
+        return JSON.stringify([...r, d.getElementById('said').textContent, d.getElementById('app-anilist')?.matches(':popover-open')]); })()`)));
+    ok(fc.join() === '260,14px 16px,Your rating|Progress|Latest|AniList,true,true,true:Linked,true,Open on AniList|Unlink,Pressed: Open on AniList,false',
+        `facts stage: a column 260 wide, the box 14 16; four names, every value at its end; the rating a small number field; AniList's opener, ⌄ then Linked, opening its menu of two; Open on AniList said, the menu closed (${JSON.stringify(fc)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1576,7 +1592,7 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
     await opened('#stats');
-    for (const id of ['facts', 'stats']) { judge(id, await press(id)); pressed++; }
+    for (const id of ['tags', 'stats']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
