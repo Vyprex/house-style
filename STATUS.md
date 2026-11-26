@@ -30,10 +30,20 @@ look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 yet). H7's whole run was cancelled a minute in (0 ran, 0 caught, 0 missed); the tag, *Changes*
 H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 hours; never
 started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
-**Exact next step: the owner picks the next kit work.** On hand: recipes for the 19 parts that
-still load their stage anew (each then drawn in place, `stage-frames.mjs` says which); the six
-`:has()` rules over `aria-checked` and `scrollbar.js` `draw()`, not yet measured (above). Also open, the owner's to take: the fault-run hook's false sends-back (`LESSONS.md`,
-11-25, six that day).
+**Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
+second stage kept beside the first, which recipes would leave dead): every built part drawn by a
+recipe in `kit/configurator/recipes/`, so each press draws in place. **Done:** tick boxes, the
+switch, the cycle button (0068b9d; 27 drawn in place, 17 presses still loading anew; a recipe
+with no options now Built, not "options" in the nav). Each recipe draws what its card on the
+checks' page shows, nothing new (a new place or look is the owner's); its id in `app.js`'s
+recipes list and in check 1b's no-options loop; a check under 7g of `configurator.test.mjs`
+(`b[0]?.`, so a framed stage fails it rather than throwing) and faults beside it; check 16 and
+the card width check use links and progress, so move them on when those get recipes.
+**Exact next step:** the next few controls, one commit: link, progress, stepper, colour, place
+picker (cards in fixture.html's `controls`, its wiring there from line 609). 30 left in all,
+the token parts (themes, colours, type, space, motion, icons) last. Also on hand: the `:has()`
+rules and `draw()`, unmeasured (above); the fault-run hook's false sends-back, the owner's to
+take (`LESSONS.md`, 11-25; two more, the gate's line of the last whole run read as an end).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
