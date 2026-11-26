@@ -604,6 +604,19 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
             a && Math.abs(h - Math.max(36, a.clientHeight / a.scrollHeight * t)) < 1]); })()`));
     ok(sb.join() === '220:true:40,220:true:2,true,true,true,true',
         `scrollbar stage: two boxes 220 high on --surface, forty chapters and two; the first's bar over its edge, the box its whole width, the handle as long as the part in sight; none on the second (${JSON.stringify(sb)})`);
+    // The empty list (11-26): Downloads over its count, 0 at the grey line's size, 12 over the list,
+    // 520 at most; the head row kept, 40 high, Chapter and Size; one line in muted ink, centred in
+    // the list, 48 above and below it.
+    await opened('#empty');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-empty > p')`);
+    const em = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage .hk-list-title'), l = d.querySelector('#stage .hk-list'), h = l?.querySelector('.hk-list-head'), e = l?.querySelector('.hk-empty'), q = e?.querySelector('p');
+        const probe = d.createElement('span'); probe.style.color = 'var(--text-muted)'; d.body.append(probe); const muted = getComputedStyle(probe).color; probe.remove();
+        const r = x => x.getBoundingClientRect(), mid = x => r(x).left + r(x).width / 2, c = t?.querySelector('.hk-list-count');
+        return JSON.stringify([t?.querySelector('.hk-heading')?.textContent + ':' + c?.textContent + ':' + (c && getComputedStyle(c).fontSize),
+            l && Math.round(r(l).top - r(t).bottom), l && r(l).width <= 520, h && r(h).height + ':' + [...h.children].map(s => s.textContent).join('|'),
+            q && getComputedStyle(q).color === muted, q && Math.abs(mid(q) - mid(l)) < 1 && getComputedStyle(q).textAlign, e && getComputedStyle(e).paddingTop + ':' + getComputedStyle(e).paddingBottom]); })()`));
+    ok(em.join() === 'Downloads:0:13px,12,true,40:|Chapter|Size,true,center,48px:48px',
+        `empty stage: Downloads over its count, 0 at 13, 12 over a list 520 at most; the head row kept, 40 high; one line in muted ink centred in the list, 48 above and below (${JSON.stringify(em)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,

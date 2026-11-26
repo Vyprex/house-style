@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A push chained after a commit that could be refused.** The empty list's commit,
+  refused by pre-commit (§ Now over its budget), was retried with `-F .git/COMMIT_EDITMSG`, which
+  held the commit before's message, so 9ba6ccf went in as *the scrollbar drawn by a recipe*. Its
+  reword carried the Co-Authored-By line, which commit-msg refuses, and the `git push` after it,
+  joined by `;`, pushed the wrong message anyway; reworded and force-pushed with the lease, on the
+  owner's word. Kept: a push is chained with `&&` to the commit it follows, a retried commit is
+  given its message again from a file of its own, and a message carries no trailer (*Commits*).
+
 - **2026-11-26 — A check's next home taken from § Now, not from the page.** § Now had the card
   width check move to the facts; there it failed at once (420 of 750): the lists' cards keep 420
   (`.kp-lists > .kp-control`), and only a card in a `.kp-controls` grid fills a framed stage. It
@@ -138,7 +146,10 @@ A lesson is lifted only when all three hold:
   stopped on the header's own line, re-armed past line 5; the turn that read the header (`cat`)
   was sent back, the run at none of its 15 faults reported. Again 11-26 (the icons' gate): its
   header read with `head` as it began, the turn sent back with 0 of its 23 faults finished; the
-  watch, past line 5, was not fooled.
+  watch, past line 5, was not fooled. Again 11-26 (the empty list's gate): a watch `tail -n +6 -F`
+  started before the file was written read the header as new lines past its fifth, ended on it, and
+  the turn was sent back with 0 of 24 faults finished; re-armed counting from the file's first
+  line (`tail -n +1 -F … | awk 'NR>5 && …'`).
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
