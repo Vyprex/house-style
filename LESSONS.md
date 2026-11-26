@@ -104,7 +104,8 @@ A lesson is lifted only when all three hold:
   gate (*the last whole run: … 1155 caught*) also sent a turn back again (a fourth, see below).
   A fifth the same day: a turn that read § Now (the gate's numbers in it) and gave them to the
   owner as *8 faults ran, 8 were caught, 0 were missed* was sent back; the hook knows only *8 ran,
-  8 caught, 0 missed*.
+  8 caught, 0 missed*. Again 11-26: *13 faults ran, 13 caught, 0 missed* sent back (ff84250's
+  gate); the one word between the count and *ran* is enough.
 
 - **2026-11-25 — The fault-run hook sent back two turns that had said the numbers.** First: a
   turn read `faults-run.txt` mid-run, and its header (*the last whole run: … 1155 caught, 1 did
