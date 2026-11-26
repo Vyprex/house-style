@@ -134,7 +134,9 @@ A lesson is lifted only when all three hold:
   should be` ended with that header, the run at its first fault, and was re-armed past the file's
   first five lines on `(all|N not) as they should be`; the turn that read the header was sent
   back. The watch's own pattern is the same fault as `CLOSING`'s: a closing line told by its last
-  words alone.
+  words alone. Both a third time 11-26 (the themes' gate): a watch ending on `as they should be$`
+  stopped on the header's own line, re-armed past line 5; the turn that read the header (`cat`)
+  was sent back, the run at none of its 15 faults reported.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was

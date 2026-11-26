@@ -31,17 +31,17 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to Settings (ff84250). For the owner: the ranked bar's own `width: 120px`
-on the checks' page; the group in a panel on the card's `--surface-low` (`.app-card`).
-**The menu committed** (options on the side; suite passed, 92 s; gate 22 ran, 22 caught, 0
-missed, 1204 s, 1 at once; 1402 faults, all planted). For the owner: with Count and no filter,
-each status's series counted, the one thing not on the cards. Nothing on disk.
+a list's `]`. **Done** to Themes (the menu 2fb1190; Themes 11-26, gate 15 ran, 15 caught, 0
+missed). For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
+panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
+status's series, the one thing not on the cards. Nothing on disk.
 **Exact next step:** the next part in the nav's order, one commit as the menu's (cards first,
 recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`,
-watched past the file's first five lines). 17 built parts without a recipe (`options.js`): themes,
-colours, type, space, motion, icons, scrollbar, empty, page-waiting, backdrop, facts, stats, tags,
-more, theme-picker, tabs, back. Also on hand: the `:has()` rules and `draw()`, unmeasured;
-the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; four more 11-26).
+its watch's end judged past the file's first five lines, `tail -n +6`). 16 built parts without a
+recipe (`options.js`): colours, type, space, motion, icons, scrollbar, empty, page-waiting,
+backdrop, facts, stats, tags, more, theme-picker (Themes' section, so near the same), tabs, back.
+Also on hand: the `:has()` rules and `draw()`, unmeasured;
+the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; five more 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

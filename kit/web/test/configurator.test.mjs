@@ -6,6 +6,7 @@
 // every part's page of kit.html itself passes the alignment check.
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
+import { existsSync } from 'node:fs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../options.js';
 import { p, ok, base, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
@@ -517,6 +518,22 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         return JSON.stringify(r); })()`));
     ok(mo.join('|') === 'Type|one|true|0|Type said change: manga',
         `menu stage: Type picks one, Novel greyed with its count of 0, a pick said (${JSON.stringify(mo)})`);
+    // The themes (11-26): the eight shipped presets, the one the top bar chose on; a card chosen said,
+    // painting the stage, and through the browser's storage the page and its top bar; the top bar's
+    // choice then the one on, on the stage.
+    await opened('#themes');
+    const accentOf = `getComputedStyle(d.documentElement).getPropertyValue('--accent').trim()`;
+    const th = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll(':scope > button') ?? [])];
+        const r = [cards.length, cards.filter(c => c.getAttribute('aria-checked') === 'true').map(c => c.dataset.value).join(), ${accentOf}];
+        t?.querySelector('[data-value="purple"]')?.click(); r.push(${saidNow}, ${accentOf});
+        return JSON.stringify(r); })()`));
+    th.push(await until(`document.getElementById('kc-theme').getAttribute('value') === 'purple'`));
+    th.push(await p.js(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`));
+    await p.click('[data-menu="kc-theme"]'); await settled();
+    await p.js(`document.querySelector('#kc-theme [data-value="midnight"]').click()`);
+    th.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage hk-themes > [aria-checked="true"]')?.dataset.value === 'midnight'`));
+    ok(th[0] === 8 && th[1] === 'midnight' && th[3] === 'Theme said change: purple' && th[4] !== th[2] && th[5] && th[6] === th[4] && th[7],
+        `themes stage: eight presets, Midnight Blue on; Deep Purple chosen, said, painting the stage, the page and its top bar; the top bar's Midnight Blue then on, on the stage (${JSON.stringify(th)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -862,7 +879,7 @@ ok(shown && shown.width === shown.stage && shown.part === 'topbar' && shown.give
     && followed?.gives === 'search more words' && followed.painted,
     `configurator, Open as a window: the stage in its own window, as wide, as picked and painted; a pick follows it (${JSON.stringify({ shown, followed })})`);
 await p.js(`open('', 'house-kit-stage').close()`);
-const plain = parts.find(x => x.state === 'built' && !x.options);
+const plain = parts.find(x => x.state === 'built' && !x.options && !existsSync(new URL(`../../configurator/recipes/${x.id}.js`, import.meta.url)));
 await opened('#' + plain.id);
 ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open as a window: none on a part with no recipe (${plain.id})`);
 }

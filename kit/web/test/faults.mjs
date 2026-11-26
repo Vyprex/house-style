@@ -1403,6 +1403,11 @@ const faults = [
     { name: 'Creator\'s names not found as typed', file: 'kit/configurator/recipes/menu.js', text: "field.addEventListener('input', find);", with: '', suite: 'configurator', check: 'menu stage: a filter' },
     { name: 'Length\'s count unwritten', file: 'kit/configurator/recipes/menu.js', text: 'if (c) c.textContent = atLeast(e.detail.value);', with: '', suite: 'configurator', check: 'menu stage: a filter' },
     { name: 'Novel not greyed', file: 'kit/configurator/recipes/menu.js', text: "c === 0 && o.detail === 'on'", with: 'false', suite: 'configurator', check: 'menu stage: Type picks one' },
+    // The themes (11-26).
+    { name: 'themes framed from the checks\' page', file: 'kit/configurator/app.js', text: "'menu', 'themes'", with: "'menu'", suite: 'configurator', check: 'themes stage: eight presets' },
+    { name: 'a theme chosen on the stage unsaid', file: 'kit/configurator/recipes/themes.js', text: 'said.textContent = `Theme said change: ${e.detail.value}`;', with: '', suite: 'configurator', check: 'themes stage: eight presets' },
+    { name: 'a theme chosen on the stage not kept', file: 'kit/configurator/recipes/themes.js', text: '        store.save(themes);', with: '', suite: 'configurator', check: 'themes stage: eight presets' },
+    { name: 'the top bar\'s theme not followed on the stage', file: 'kit/configurator/recipes/themes.js', text: "if (e.key === 'house-kit.theme') { themes = store.load(); show(); }", with: '', suite: 'configurator', check: 'themes stage: eight presets' },
     { name: 'a recipe with no options marked options',file: 'kit/configurator/app.js', text: ': withOptions(p) ? `<li><a href="#${p.id}" class="kc-has-options">', with: ': configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">', suite: 'configurator', check: 'nav: the parts with options' },
     { name: 'a recipe with no options said Options', file: 'kit/configurator/app.js', text: ": withOptions(part) ? ['Options',", with: ": configurable.has(part.id) ? ['Options',", suite: 'configurator', check: 'heading: the state a word' },
     { name: 'what a panel holds undeclared', file: 'kit/web/options.js', text: "holds: { in: 'hk-popover > *',", with: "holds: { in: 'hk-popover > .hk-nothing',", suite: 'configurator', check: "parts: every kit part inside another's own elements" },
