@@ -1481,6 +1481,11 @@ const faults = [
     { name: 'a figure left out', file: 'kit/configurator/recipes/stats.js', text: '<span>38K bookmarks</span>', with: '', suite: 'configurator', check: 'stats stage' },
     { name: 'the lead figure without its star', file: 'kit/configurator/recipes/stats.js', text: '<svg class="hk-icon" data-icon="score"></svg>4.9', with: '4.9', suite: 'configurator', check: 'stats stage' },
     { name: 'the figures\' link not said', file: 'kit/configurator/recipes/stats.js', text: "a.addEventListener('click', e => { e.preventDefault(); said.textContent = `The link would open: ${a.textContent}`; });", with: 'void a;', suite: 'configurator', check: 'stats stage' },
+    // Tags (11-26).
+    { name: 'the tags framed from the checks\' page', file: 'kit/configurator/app.js', text: "'stats', 'tags'", with: "'stats'", suite: 'configurator', check: 'tags stage' },
+    { name: 'a tag left out', file: 'kit/configurator/recipes/tags.js', text: '<a class="hk-tag" href="#fantasy">Fantasy</a>', with: '', suite: 'configurator', check: 'tags stage' },
+    { name: 'a tag drawn as a plain link', file: 'kit/configurator/recipes/tags.js', text: '<a class="hk-tag" href="#regression">', with: '<a class="hk-link" href="#regression">', suite: 'configurator', check: 'tags stage' },
+    { name: 'the tags\' search not said', file: 'kit/configurator/recipes/tags.js', text: "a.addEventListener('click', e => { e.preventDefault(); said.textContent = `The link would open: a search by ${a.textContent}`; });", with: 'void a;', suite: 'configurator', check: 'tags stage' },
     { name: 'a recipe with no options marked options',file: 'kit/configurator/app.js', text: ': withOptions(p) ? `<li><a href="#${p.id}" class="kc-has-options">', with: ': configurable.has(p.id) ? `<li><a href="#${p.id}" class="kc-has-options">', suite: 'configurator', check: 'nav: the parts with options' },
     { name: 'a recipe with no options said Options', file: 'kit/configurator/app.js', text: ": withOptions(part) ? ['Options',", with: ": configurable.has(part.id) ? ['Options',", suite: 'configurator', check: 'heading: the state a word' },
     { name: 'what a panel holds undeclared', file: 'kit/web/options.js', text: "holds: { in: 'hk-popover > *',", with: "holds: { in: 'hk-popover > .hk-nothing',", suite: 'configurator', check: "parts: every kit part inside another's own elements" },

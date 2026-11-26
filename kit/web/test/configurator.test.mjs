@@ -673,6 +673,15 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         a?.click(); return JSON.stringify([...r, d.getElementById('said').textContent]); })()`));
     ok(fg.join() === '420px,2,true,12,span.hk-stat-lead|span|span|a.hk-link|strong,true:12K votes,The link would open: Manhwa',
         `stats stage: the title over it, 420 at most, on two lines split evenly; the line 12 under it; the lead figure, two figures, the type a link, the rank; where the link would go said (${JSON.stringify(fg)})`);
+    // Tags (11-26): a series' four genres, each a link drawn as a pill, 24 high, 6 apart; one
+    // pressed, the search it would open said.
+    await opened('#tags');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-tags > .hk-tag')`);
+    const tg = JSON.parse(await inStage(`(() => { const t = [...d.querySelectorAll('#stage .hk-tags > *')], r = t.map(e => e.getBoundingClientRect());
+        const s = [t.map(e => (e.matches('a.hk-tag[href]') ? '' : e.localName + ':') + e.textContent).join('|'), [...new Set(r.map(b => Math.round(b.height)))].join('/'), r[1] && Math.round(r[1].left - r[0].right)];
+        t[2]?.click(); return JSON.stringify([...s, d.getElementById('said').textContent]); })()`));
+    ok(tg.join() === 'Action|Fantasy|Martial arts|Regression,24,6,The link would open: a search by Martial arts',
+        `tags stage: four genres, each a link drawn as a pill 24 high, 6 apart; one pressed, the search it would open said (${JSON.stringify(tg)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1606,7 +1615,7 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
     await opened('#more');
-    for (const id of ['tags', 'more']) { judge(id, await press(id)); pressed++; }
+    for (const id of ['tabs', 'more']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);

@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — The fault-run hook's twelfth false send-back; the entries kept this time.** Tags'
+  commit made every edit with the editor tools and kept one watch, the Monitor ending by itself
+  (no second watch, the loop of the entry below, header 3 lines). The hook sent the turn that
+  started the gate back although it said *27 faults, about 25–27 minutes*: no run had ended, and
+  what had (the suite's `1 run, all passed`, `--planted`, `--list`) ran no fault. The twelfth of
+  the day, a suite's end or a count taken for a run's: the hook's reading of a turn is the
+  owner's to weigh, beside the entry below. Also: a part given a recipe leaves the checks' page,
+  so *a part drawn in place*, pressing parts still framed from it, takes another pair (tabs, more).
+
 - **2026-11-26 — Edits by `sed -i` a fifth time, the *Open* entries read after.** The line of
   figures' commit made four edits by `sed -i`: the recipes list in `app.js`, the cards check's
   heading and a clashing name (`st`, already declared) in `configurator.test.mjs`, then the star

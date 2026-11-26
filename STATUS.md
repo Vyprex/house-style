@@ -31,18 +31,18 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to the line of figures (11-26, its gate in its commit). For
+a list's `]`. **Done** to tags (11-26, each gate in its commit). For
 the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a panel on the
 card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each status's
 series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf); the
 scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on `--bg`,
 not its card's ground; Open a chapter among the stage's own buttons, not in the part; the facts'
-rating, menu and the figures' link said under the stage, as the menu's are. **Exact next step:**
-tags, as the figures' commit (cards first, recipe, 7g checks and faults, suite, the gate
-`tools/faults-detached.mjs --changed --at-once 1`, `LESSONS.md` 11-26; no stage rule kit.css
-already sets). 5 parts left (`options.js`): tags, more, theme-picker (near Themes'), tabs, back
-(`#back` two checks frame); *a part drawn in place* presses tags then more, framed from the checks'
-page: with tags', two others. On hand: `:has()`, `draw()`; the hook's false sends-back (eleven).
+rating, menu, figures' and tags' links said under the stage. **Exact next step:** more, as tags'
+commit (cards first, recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs
+--changed --at-once 1`, `LESSONS.md`; no stage rule kit.css already sets). 4 parts left: more,
+theme-picker (near Themes'), tabs, back (`#back` two checks frame); *a part drawn in place*
+presses tabs then more: with more's, two others still on the checks' page (across its sections
+untried). On hand: `:has()`, `draw()`; the hook's false sends-back (twelve).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
