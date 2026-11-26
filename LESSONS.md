@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A check's next home taken from § Now, not from the page.** § Now had the card
+  width check move to the facts; there it failed at once (420 of 750): the lists' cards keep 420
+  (`.kp-lists > .kp-control`), and only a card in a `.kp-controls` grid fills a framed stage. It
+  went to Back, Forward and a reload, and a fault now plants the one-column rule it reads. Also
+  seen: `stage-frames.mjs` says *no stage (not built)* of a part pressed straight after one with
+  no stage (the panel after the tile, the message after the presets), nothing being in sight at
+  its first frame; pressed after recipes' parts, both drew in place. Its totals hold only the
+  parts it saw, so a part's count can stay put while the part itself improved.
+
 - **2026-11-26 — A Monitor over PowerShell's `*>` log sent nothing.** The suite and the gate,
   started by a scratch `.ps1` through `Start-Process`, `*>` to a log, wrote it in UTF-16
   (Windows PowerShell 5.1); the Monitor read it through `tail -f | tr -d '\000' | grep

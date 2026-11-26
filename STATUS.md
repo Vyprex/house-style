@@ -31,15 +31,18 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to Settings (ff84250: suite 251 checks passed; gate 13 ran, 13 caught,
-0 missed, 727 s; 1378 faults, every one planted). A gate is started by `tools/faults-detached.mjs`
-and watched by an `until` loop on its last line (`LESSONS.md`, 11-26).
-For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a panel
-drawn on the card's `--surface-low` (`.app-card`), a real panel being the group's `--surface-high`.
-**Exact next step:** the layers, one commit (menu, panel, message, key editor; check 16 and the
-card width check, on facts, stats and the message, move on with them); 21 left, the token parts
-last. Also on hand: the `:has()` rules and `draw()`, unmeasured (above); the
-fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; two more 11-26).
+a list's `]`. **Done** to Settings (ff84250). For the owner: the ranked bar's own `width: 120px`
+on the checks' page; the group in a panel on the card's `--surface-low` (`.app-card`).
+**On disk, not committed:** panel, message, key editor (the menu alone next: 6 options, four
+cards); `drawPart` clears a message; the card width check on Back, Forward and a reload (lists'
+cards keep 420), with a fault; 1391 faults planted. Suite 254 checks passed; gate 23 ran, 21
+caught, 0 missed, 2 did not run (1331 s): *panel* and *key editor framed from the checks' page*,
+the test's `.click()` throwing, since `?.click()`, not yet run. stage-frames: 32 in place (32
+before; panel, message *no stage* after a part with none, `LESSONS.md` 11-26).
+**Exact next step:** the suite, then the gate (`tools/faults-detached.mjs --changed --at-once 1`,
+about 23 faults, 23 minutes; an `until` loop on its last line), commit and push with both numbers;
+then the menu, one commit; 18 left. Also on hand: the `:has()` rules and `draw()`, unmeasured;
+the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; three more 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
