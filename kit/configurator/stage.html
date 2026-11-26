@@ -97,6 +97,10 @@
     /* The checks' page's reader: a column 300 wide, a page in it at 0.7, small-rounded. */
     .app-reader { width: 300px; }
     .app-reader > img { display: block; width: 100%; aspect-ratio: 0.7; object-fit: cover; border-radius: var(--radius-small); }
+    /* The checks' page's series screen: a box 300 high that isolates the art, 520 at most; the title
+       over it 120 from the top, 16 in. */
+    .app-detail { position: relative; isolation: isolate; height: 300px; max-width: 520px; overflow: hidden; }
+    .app-detail > .hk-heading { margin: 0; padding: 120px var(--space-4) 0; }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }

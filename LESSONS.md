@@ -163,7 +163,11 @@ A lesson is lifted only when all three hold:
   line (`tail -n +1 -F … | awk 'NR>5 && …'`). Again 11-26 (a page waiting's gate, ended): the
   file read once done with `grep -E "caught|…"`, which printed the header among its lines; the
   turn after the commit, saying *25 ran, 25 caught, 0 missed*, was sent back. A finished file is
-  read past its header too (`tail -n +6`).
+  read past its header too (`tail -n +6`). A ninth 11-26, a new kind (the backdrop's gate): *26
+  faults … about 26 minutes* said in the turn's text before the run was started, the turn's last
+  text (waiting on the watch) without them, and the turn sent back: the hook reads the last text
+  alone. Kept until the owner takes the hook: the turn that starts a run says its numbers again
+  in its last words.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was

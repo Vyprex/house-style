@@ -31,16 +31,17 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to a page waiting (11-26, gate 25 ran, 25 caught, 0 missed, 1474 s). For
+a list's `]`. **Done** to the backdrop (11-26, gate 26 ran, 26 caught, 0 missed, 1296 s). For
 the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
 panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
 status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf);
 the scrolling boxes and the empty list 520 at most; the empty list on `--bg`, not its card's ground;
-Open a chapter among the stage's own buttons over the reader, not in the part as on its card.
-**Exact next step:** the backdrop, as a page waiting's commit (cards first, recipe, 7g checks and
+Open a chapter among the stage's own buttons over the reader, not in the part as on its card;
+the backdrop's series screen 520 at most on the stage, its card's the card's width.
+**Exact next step:** the facts, as the backdrop's commit (cards first, recipe, 7g checks and
 faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`, watched with `tail -n
-+1 -F faults-run.txt | awk 'NR>5 && …'`, `LESSONS.md` 11-25). 8 parts left (`options.js`):
-backdrop, facts, stats, tags, more, theme-picker (near Themes'), tabs, back (`#back`
++1 -F faults-run.txt | awk 'NR>5 && …'`, `LESSONS.md` 11-25). 7 parts left (`options.js`):
+facts, stats, tags, more, theme-picker (near Themes'), tabs, back (`#back`
 two checks frame). On hand: the `:has()` rules and `draw()`, unmeasured; the fault-run hook's
 false sends-back, the owner's (`LESSONS.md`; eight 11-26).
 

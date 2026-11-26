@@ -631,6 +631,18 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     pw.push(await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-reader > img')`));
     ok(pw.join() === '300,429,Open a chapter,300:429,status,strong:The Lantern Keeper · Chapter 180|span:Loading…,true,true',
         `page waiting stage: the reader 300 wide, its page at 0.7; Open a chapter sets the page waiting there, its width and a page's height, a status with the title and Loading…, its light passing; the page back after (${JSON.stringify(pw)})`);
+    // The art across a screen's top (11-26): a box 300 high, 520 at most, that isolates it; the art
+    // first in it, 420 high from its top, blurred 40, fading down, behind, taking no pointer; the
+    // title over it, 120 from the box's top, 16 in.
+    await opened('#backdrop');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-detail > .hk-backdrop')`);
+    const bd = JSON.parse(await inStage(`(() => { const box = d.querySelector('#stage .app-detail'), b = box?.firstElementChild, h = box?.querySelector('.hk-heading');
+        const bs = b && getComputedStyle(b), R = box?.getBoundingClientRect(), r = b?.getBoundingClientRect(), hs = h && getComputedStyle(h), hr = h?.getBoundingClientRect();
+        return JSON.stringify([box && Math.round(R.height) + ':' + Math.round(R.width) + ':' + getComputedStyle(box).isolation, b?.className, b && Math.round(r.height) + ':' + Math.round(r.top - R.top),
+            bs && [bs.filter.includes('blur(40px)'), bs.maskImage.includes('linear-gradient'), bs.zIndex, bs.pointerEvents, bs.backgroundImage.startsWith('url(')].join(':'),
+            h?.textContent, hr && Math.round(hr.top + parseFloat(hs.paddingTop) - R.top) + ':' + Math.round(hr.left + parseFloat(hs.paddingLeft) - R.left)]); })()`));
+    ok(bd.join() === '300:520:isolate,hk-backdrop,420:0,true:true:-1:none:true,The Lantern Keeper,120:16',
+        `backdrop stage: a box 300 high, 520 at most, that isolates it; the art first, 420 high from its top, blurred 40, fading down, behind, no pointer; the title 120 from the top, 16 in (${JSON.stringify(bd)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
