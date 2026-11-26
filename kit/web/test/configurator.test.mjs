@@ -548,6 +548,17 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     await themeOnTop('midnight');
     ok(tk[0].slice(0, 4).join() === '14,9,0,true' && tk[1] && tk[2].slice(0, 4).join() === '14,9,0,true',
         `colours stage: fourteen tokens of the theme on, nine clearing their floors, the accent's the stage's; Deep Purple on the top bar drawing them anew (${JSON.stringify(tk)})`);
+    // The type (11-26): ten steps, the eight named with a size and weight each set in them; the
+    // counts in figures of one width, the one with .hk-figures alone, changing as the stage stands.
+    await opened('#type');
+    const ty = JSON.parse(await inStage(`(() => { const rows = [...d.querySelectorAll('#stage .app-scale > div')];
+        const named = rows.map(r => [r.querySelector(':scope > code')?.textContent.match(/(\\d+) \\/ (\\d+)/), r.querySelector(':scope > span')]).filter(([m]) => m);
+        const wrong = named.filter(([m, s]) => getComputedStyle(s).fontSize !== m[1] + 'px' || getComputedStyle(s).fontWeight !== m[2]).map(([m]) => m[0]);
+        const even = d.getElementById('app-count-even'), plain = d.getElementById('app-count-plain');
+        return JSON.stringify([rows.length, named.length, wrong.join(), even && getComputedStyle(even).fontVariantNumeric, plain && getComputedStyle(plain).fontVariantNumeric, even?.textContent]); })()`));
+    ty.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.getElementById('app-count-even')?.textContent !== ${JSON.stringify(ty[5])}`));
+    ok(ty.slice(0, 5).join('|') === '10|8||tabular-nums|normal' && ty[6],
+        `type stage: ten steps, the eight named set in their size and weight; the counts changing, in figures of one width with .hk-figures alone (${JSON.stringify(ty)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
