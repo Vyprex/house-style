@@ -697,6 +697,22 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     mr.push(await inStage(looks));
     ok(mr.join() === '420px,3 long More|whole 4 none,28,whole long Less|whole 4 none',
         `more stage: 420 at most; the long text cut at three, More under it; the short, four lines, whole and no button; 28 apart; More pressed, the long whole, Less (${JSON.stringify(mr)})`);
+    // The theme picker (11-26), the Themes section as its card: eight cards 168 at least, 117 high,
+    // 12 apart; Midnight Blue on, ringed in the accent, its tick alone shown; → on it chooses
+    // Slate, said, ← Midnight Blue again, said.
+    await opened('#theme-picker');
+    await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#stage hk-themes > button').length > 0`);
+    const tp = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll(':scope > button') ?? [])], r = cards.map(c => c.getBoundingClientRect());
+        const on = cards.find(c => c.getAttribute('aria-checked') === 'true'), arrow = key => d.activeElement?.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+        const probe = d.body.appendChild(d.createElement('i')); probe.style.color = 'var(--accent)'; const accent = getComputedStyle(probe).color; probe.remove();
+        const s = [cards.length, Math.min(...r.map(b => Math.round(b.width))) >= 168, [...new Set(r.map(b => Math.round(b.height)))].join('/'), r[1] && Math.round(r[1].left - r[0].right),
+            on?.dataset.value, on && getComputedStyle(on).borderTopColor === accent ? 'ringed' : on && getComputedStyle(on).borderTopColor,
+            cards.filter(c => getComputedStyle(c.querySelector('.hk-themes-pills > .hk-icon')).visibility === 'visible').map(c => c.dataset.value).join()];
+        on?.focus(); arrow('ArrowRight'); s.push(t?.value, d.activeElement?.dataset.value, ${saidNow});
+        arrow('ArrowLeft'); s.push(t?.value, ${saidNow});
+        return JSON.stringify(s); })()`));
+    ok(tp.join() === '8,true,117,12,midnight,ringed,midnight,slate,slate,Theme said change: slate,midnight,Theme said change: midnight',
+        `theme-picker stage: eight cards 168 at least, 117 high, 12 apart; Midnight Blue on, ringed, its tick alone; → Slate chosen and said, ← Midnight Blue again (${JSON.stringify(tp)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,

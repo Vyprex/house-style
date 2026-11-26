@@ -37,6 +37,18 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — *Open* read after the gate started, a thirteenth false send-back.** The theme
+  picker's session read § Now and the last commit, not *Open*, before its run: `app.js`'s recipe
+  list edited by `sed -i` (a sixth time, read back by a grep's count and the suite), and the gate's
+  watch armed from the 11-26 loop below, `seen=5` and its filter without *did not pass* and *no
+  fault was planted*, the entry above it adds. Its first two lines past a 3-line header could have
+  been a clean pass that failed, unseen, the watch never ending; they were not (*all 1479 would be
+  planted*, the clean pass kept), and the watch was re-armed with both. The turn that started the
+  gate, ending *28 faults, one at a time, about 25 minutes, 0 ran so far*, was sent back as if a
+  run had ended. Kept: *Open* is read before a kit change, not at its gate; the hook's reading is
+  the owner's to weigh, beside the twelfth. A seventh `sed -i` came minutes after this entry was
+  written (§ Now's count of send-backs): a habit the entries alone do not hold.
+
 - **2026-11-26 — A check that threw where it should fail.** The long text's stage check read
   `getComputedStyle(c)` of a column the fault *framed from the checks' page* leaves undrawn: the
   suite threw, and the gate said *did not run* (28 ran, 27 caught, 0 missed, 1 did not run, 1635
