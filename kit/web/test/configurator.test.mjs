@@ -136,33 +136,34 @@ await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySele
 ok(await until(`document.getElementById('kc-theme').getAttribute('value') === 'midnight'`), 'top bar: a theme chosen on the stage is the top bar\'s');
 await opened('#motion');
 await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
-ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#motion-levels [aria-checked="true"]')?.textContent === 'Slow'`),
+ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#app-motion-levels [aria-checked="true"]')?.textContent === 'Slow'`),
     'top bar: the animations picked there are the Motion stage\'s');
-await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#motion-levels button').click()`);
+await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#app-motion-levels button').click()`);
 ok(await until(`document.getElementById('kc-motion').getAttribute('value') === 'off'`), 'top bar: the animations picked on the stage are the top bar\'s');
+ok(await p.js(`JSON.parse(localStorage.getItem('house-kit.motion') ?? 'null')?.level === 'off'`), 'motion stage: the animations picked there kept');
 await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
-const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot'), d.getElementById('motion-levels')].map(e => e.getBoundingClientRect()))`));
+const track = JSON.parse(await inStage(`JSON.stringify([d.getElementById('app-motion-track'), d.querySelector('.app-motion-dot'), d.getElementById('app-motion-levels')].map(e => e.getBoundingClientRect()))`));
 ok(Math.abs((track[0].top + track[0].bottom) - (track[1].top + track[1].bottom)) < 1 && track[0].top >= track[2].bottom,
     `motion stage: the moving box in the middle of its track, the track under the pills (${track.map(r => Math.round(r.top) + '–' + Math.round(r.bottom)).join(', ')})`);
 // At its end, 8 from the track's edge as at its start: past the middle alone was true a fifth of the
 // way into the ease, so a read that did not wait for the stage could still pass.
-const unslow = await slowed(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.kp-motion-dot')`); // the read that needs stageEased() (waits.mjs)
-await inStage(`d.getElementById('motion-track').click()`); await stageEased();
-const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('motion-track'), d.querySelector('.kp-motion-dot')].map(e => e.getBoundingClientRect()))`));
+const unslow = await slowed(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('.app-motion-dot')`); // the read that needs stageEased() (waits.mjs)
+await inStage(`d.getElementById('app-motion-track').click()`); await stageEased();
+const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('app-motion-track'), d.querySelector('.app-motion-dot')].map(e => e.getBoundingClientRect()))`));
 await unslow();
 ok(moved[0].width > 200 && Math.abs(moved[0].right - 8 - moved[1].right) < 0.5,
     `motion stage: the box moves to the track's far end, 8 from it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
 // The kinds (H7): one switched off on the stage is the stage's and the top bar's, and stays so as a
 // level is picked on the top bar; under Off the switches are held off.
 const roots = `JSON.stringify([document, document.querySelector('.kc-stage iframe').contentDocument].map(d => d.documentElement.dataset.motion + ':' + d.documentElement.dataset.motionOff))`;
-const fadesSwitch = `d.querySelector('#motion-kinds hk-switch[data-kind="fades"]')`;
+const fadesSwitch = `d.querySelector('#app-motion-kinds hk-switch[data-kind="fades"]')`;
 await inStage(`${fadesSwitch}.querySelector('button').click()`);
 ok(await until(`${roots} === '["normal:fades","normal:fades"]'`), `motion stage: fades switched off there, off on the stage and the top bar (${await p.js(roots)})`);
 await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
 ok(await until(`${roots} === '["slow:fades","slow:fades"]'`) && await inStage(`!${fadesSwitch}.checked`),
     `motion stage: a level picked on the top bar, fades stay off (${await p.js(roots)})`);
 await p.js(`document.querySelector('#kc-motion [data-value="off"]').click()`);
-ok(await until(`[...document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#motion-kinds hk-switch')].every(s => s.hasAttribute('disabled'))`),
+ok(await until(`[...document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#app-motion-kinds hk-switch')].every(s => s.hasAttribute('disabled'))`),
     'motion stage: under Off every kind\'s switch is held off');
 await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
 await inStage(`${fadesSwitch}.querySelector('button').click()`);

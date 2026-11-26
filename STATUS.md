@@ -31,13 +31,14 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to Space (Type 45820b4; Space 11-26, gate 19 ran, 19 caught, 0 missed, 942 s). For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
+a list's `]`. **Done** to Motion (Space d691fc3; Motion 11-26, gate 22 ran, 22 caught, 0 missed, 924 s; its stage's checks read the
+recipe's elements, the Off fault moved there from the checks' page). For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
 panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
 status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf).
-**Exact next step:** the next part in the nav's order, one commit as the menu's (cards first,
+**Exact next step:** Icons, the next part in the nav's order, one commit as the menu's (cards first,
 recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`,
-its watch's end judged past the file's first five lines, `tail -n +6`). 13 built parts without a
-recipe (`options.js`): motion, icons, scrollbar, empty, page-waiting,
+its watch's end judged past the file's first five lines, `tail -n +6`). 12 built parts without a
+recipe (`options.js`): icons, scrollbar, empty, page-waiting,
 backdrop, facts, stats, tags, more, theme-picker (Themes' section, so near the same), tabs, back.
 Also on hand: the `:has()` rules and `draw()`, unmeasured;
 the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; five more 11-26).
