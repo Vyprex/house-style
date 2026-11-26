@@ -43,6 +43,13 @@
     /* The ground the checks' page drew a group of settings in a panel on: its card's, --surface-low. */
     .app-card { background: var(--surface-low); border-radius: var(--radius-large); padding: var(--space-4); }
     .app-place > .hk-heading { margin: 0 0 var(--space-3); }
+    /* The checks' page's swatches: each token a square on its card's --surface-low, its name, value
+       and contrast beside it, the contrast good where it clears its floor, danger where it falls short. */
+    .app-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+    .app-swatch { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2); border-radius: var(--radius); background: var(--surface-low); }
+    .app-swatch > span:first-child { width: 40px; height: 40px; border-radius: var(--radius-small); border: 1px solid var(--hairline-strong); flex: none; }
+    .app-swatch code { font-size: var(--type-small); color: var(--text-muted); }
+    .app-swatch .app-clears { color: var(--good); } .app-swatch .app-short { color: var(--danger); }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }

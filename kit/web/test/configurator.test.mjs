@@ -534,6 +534,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     th.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage hk-themes > [aria-checked="true"]')?.dataset.value === 'midnight'`));
     ok(th[0] === 8 && th[1] === 'midnight' && th[3] === 'Theme said change: purple' && th[4] !== th[2] && th[5] && th[6] === th[4] && th[7],
         `themes stage: eight presets, Midnight Blue on; Deep Purple chosen, said, painting the stage, the page and its top bar; the top bar's Midnight Blue then on, on the stage (${JSON.stringify(th)})`);
+    // The colours (11-26): the fourteen tokens of the theme on, nine with a floor, each clearing it,
+    // the accent's swatch the stage's accent; Deep Purple chosen on the top bar drawing them anew,
+    // then Midnight Blue again.
+    await opened('#colours');
+    const swatchesNow = `(() => { const s = [...d.querySelectorAll('#stage .app-swatch')], a = d.querySelector('#stage [data-token="--accent"] code')?.textContent;
+        return JSON.stringify([s.length, d.querySelectorAll('#stage .app-clears').length, d.querySelectorAll('#stage .app-short').length, a === '--accent ' + ${accentOf}, a]); })()`;
+    const tk = [JSON.parse(await inStage(swatchesNow))];
+    const themeOnTop = async id => { await p.click('[data-menu="kc-theme"]'); await settled(); await p.js(`document.querySelector('#kc-theme [data-value="${id}"]').click()`); };
+    await themeOnTop('purple');
+    tk.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage [data-token="--accent"] code')?.textContent !== ${JSON.stringify(tk[0][4])}`));
+    tk.push(JSON.parse(await inStage(swatchesNow)));
+    await themeOnTop('midnight');
+    ok(tk[0].slice(0, 4).join() === '14,9,0,true' && tk[1] && tk[2].slice(0, 4).join() === '14,9,0,true',
+        `colours stage: fourteen tokens of the theme on, nine clearing their floors, the accent's the stage's; Deep Purple on the top bar drawing them anew (${JSON.stringify(tk)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
