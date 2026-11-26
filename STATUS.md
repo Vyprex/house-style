@@ -29,20 +29,19 @@ H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 
 started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
 **Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
-recipe in `kit/configurator/recipes/`, so each press draws in place. **Done:** tick boxes, the
-switch, the cycle button (0068b9d); link, progress, stepper, colour, place picker (11-26).
-Each recipe draws what its card on the checks' page shows, nothing new (a new place or look is
-the owner's); its id in `app.js`'s recipes list and in check 1b's no-options loop; a check under
-7g of `configurator.test.mjs` (`?.` throughout, so a framed stage fails rather than throws) and
-faults beside it, their text never ending at the list's `]`. Check 16 and the card width check
-use icon buttons and the group of settings: move them on when those get recipes. For the owner:
-the checks' page's ranked bar sets its own `width: 120px`, drawn whole whatever its value (the
-recipe gives it a room of 120); the fixture card is left until the H7 whole run.
-**Exact next step:** the rest of the controls, one commit: icon buttons, the group of settings,
-settings (cards in fixture.html's `controls`), then the layers (menu, panel, message, key
-editor). 25 left in all, the token parts (themes, colours, type, space, motion, icons) last.
-Also on hand: the `:has()` rules and `draw()`, unmeasured (above); the fault-run hook's false
-sends-back, the owner's to take (`LESSONS.md`, 11-25; one more 11-26, as the gate began).
+recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
+checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
+a list's `]`. **Done** to place picker (ce61559). **On disk, not committed:** icon buttons, the
+group of settings, Settings (suite 251 checks passed; gate 14 ran, 13 caught, 1 missed, 729 s:
+*a greyed icon button said*, a guard the kit makes dead, `controls.js:49`; both since dropped).
+For the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a panel
+drawn on the card's `--surface-low` (`.app-card`), a real panel being the group's `--surface-high`.
+**Exact next step:** the suite and the gate again (about 13 faults, 13 minutes, outside Claude
+Code), then commit and push them with both numbers (stage-frames: 32 drawn in place, 28 before;
+12 loading anew; 0 empty). Then the layers, one commit (menu, panel, message, key editor; check 16
+and the card width check, on facts, stats and the message, move on with them); 21 left, the
+token parts last. Also on hand: the `:has()` rules and `draw()`, unmeasured (above); the
+fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; two more 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

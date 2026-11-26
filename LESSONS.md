@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A check read the first `:not([hidden])` card, and a moved check met it.** The
+  card width check took `.kp-control:not([hidden])`; moved to the facts, it read a card inside a
+  holder the cut had hidden, 0 wide, and failed on the fixture, not the part. The checks' page
+  hides what holds a card as often as the card itself: the shown card is the one
+  `checkVisibility()` finds, as check 16 already read it. Also seen: a part drawn alone shows
+  what its card never could, Settings' side sticking 8 under the section's heading at the
+  stage's 16 from the top (the checks' page put the screen far down); a check moved to a new
+  stage is run there before it is trusted.
+
 - **2026-11-26 — Edits by `sed -i` again, a day after the `node -e` entry.** The five recipes'
   commit made six of its edits by `sed -i` in the shell (the recipes list in `app.js`, the raised
   card in `stage.html`, two recipes, three checks of `configurator.test.mjs` moved, a fault's
