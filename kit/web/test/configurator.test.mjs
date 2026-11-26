@@ -48,7 +48,7 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
 // 1b. What a part places (placed.mjs), read on every stage this loop draws, the stages of the parts
 //     with no options, kit.html and the fixture.
 const placed = placedReader(p);
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'icon-button']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -72,7 +72,7 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
         }
     }
 }
-for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
+for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'setting-group', 'settings']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
 await opened(''); await placed.take('kit.html');
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
@@ -178,9 +178,9 @@ const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
-await opened('#icon-button');
-const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `icon-button stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+await opened('#message');
+const card = JSON.parse(await inStage(`JSON.stringify([[...d.querySelectorAll('.kp-control')].find(c => c.checkVisibility())?.getBoundingClientRect().width ?? 0, d.querySelector('.kp').clientWidth])`));
+ok(card[0] > card[1] - 40, `message stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
@@ -395,6 +395,41 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(stp.raised && stp.was.join() === 'Chapter 56,300,This week,true' && stp.chapter.join() === '57,The chapters said change: 57'
         && stp.week.join() === 'Next week,false,The weeks said step: 1',
         `stepper stage: on raised cards, chapter 56 of 300 stepped to 57, said; the week's with none before it, stepped to next week, said (${JSON.stringify(stp)})`);
+    // And three more (11-26): icon buttons, Filter lit, Delete red, More small, Sync greyed, a press
+    // said and a greyed one not, with the option all small; the group of settings on a page and in
+    // a panel, each on a ground not its own, the shelves rewritten in a move's order, a switch said;
+    // Settings, the section beside the side, its heading level with the title, a tab's press said
+    // and not followed, a setting said.
+    await opened('#icon-button');
+    const ib = JSON.parse(await inStage(`(() => { const b = [...d.querySelectorAll('#stage .hk-icon-button')], by = l => b.find(x => x.getAttribute('aria-label') === l), hash = d.location.hash;
+        const was = { drawn: b.every(x => (${drawn})(x)), lit: by('Filter')?.getAttribute('aria-pressed'), red: by('Delete')?.classList.contains('danger'), small: b.filter(x => x.classList.contains('small')).map(x => x.getAttribute('aria-label')) };
+        by('Edit')?.click(); const edit = d.getElementById('said').textContent; by('Sync')?.click();
+        return JSON.stringify({ n: b.length, was, edit, sync: d.getElementById('said').textContent, kept: d.location.hash === hash }); })()`));
+    await onStage('small=on', 1400, 'icon-button');
+    const ibSmall = await p.js(`[...document.querySelectorAll('#stage .hk-icon-button')].filter(x => !x.classList.contains('small')).length`);
+    ok(ib.n === 6 && ib.was.drawn && ib.was.lit === 'true' && ib.was.red && ib.was.small.join() === 'More actions' && ib.edit === 'Pressed: Edit' && ib.sync === 'Pressed: Edit' && ibSmall === 0,
+        `icon-button stage: six, Filter lit, Delete red, More actions small; Edit's press said, greyed Sync's not; with Smaller size all small (${JSON.stringify(ib)} ${ibSmall})`);
+    await opened('#setting-group');
+    const sg = JSON.parse(await inStage(`(() => { const bg = x => x && getComputedStyle(x).backgroundColor, [page, panel, shelves] = d.querySelectorAll('#stage .hk-setting-group');
+        const grounds = [bg(page) !== bg(d.body), panel?.classList.contains('hk-in-layer') && bg(panel) !== bg(panel.parentElement) && bg(panel) !== bg(page)];
+        const keys = () => [...(shelves?.querySelectorAll('.hk-row[data-key]') ?? [])].map(r => r.dataset.key).join();
+        const was = keys(), order = ['new', 'continue', 'popular', 'added'];
+        shelves?.querySelector('hk-handle')?.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: order } })); const moved = [keys(), d.getElementById('said').textContent];
+        d.getElementById('app-covers')?.querySelector('button')?.click();
+        return JSON.stringify({ groups: d.querySelectorAll('#stage .hk-setting-group').length, grounds, was, moved, covers: d.getElementById('said').textContent }); })()`));
+    ok(sg.groups === 3 && sg.grounds.every(Boolean) && sg.was === 'continue,new,popular,added' && sg.moved.join() === 'new,continue,popular,added,Shelves: new, continue, popular, added'
+        && /^Larger covers said change: true$/.test(sg.covers),
+        `setting-group stage: on a page and in a panel, each on a ground not its own; the shelves rewritten in a move's order, said; a switch said (${JSON.stringify(sg)})`);
+    await opened('#settings');
+    const st = JSON.parse(await inStage(`(() => { const r = s => d.querySelector('#stage ' + s)?.getBoundingClientRect(), side = r('.hk-settings-side'), section = r('.hk-settings-section'), hash = d.location.hash;
+        const level = Math.abs((r('.hk-settings-side > .hk-title')?.top ?? -99) - (r('.hk-settings-section > .hk-heading')?.top ?? 99));
+        const tabs = [...d.querySelectorAll('#stage .hk-tab')], current = tabs.filter(a => a.getAttribute('aria-current') === 'page').map(a => a.textContent);
+        tabs[0]?.click(); const tab = [d.getElementById('said').textContent, d.location.hash === hash];
+        d.getElementById('app-sg-cursor')?.querySelector('button')?.click();
+        return JSON.stringify({ beside: !!side && !!section && section.left >= side.right, level: Math.round(level), tabs: tabs.length, current, groups: d.querySelectorAll('#stage .hk-settings-section > .hk-setting-group').length, tab, cursor: d.getElementById('said').textContent }); })()`));
+    ok(st.beside && st.level === 0 && st.tabs === 3 && st.current.join() === 'Reader' && st.groups === 2 && st.tab.join() === 'The tab would open: Themes,true'
+        && st.cursor === 'Hide the cursor said change: false',
+        `settings stage: the section beside the side, its heading level with the title, Reader picked of three, two groups; a tab's press said, not followed; a setting said (${JSON.stringify(st)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1013,7 +1048,7 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // click each, as wide as the stage really is in such a window.
 await opened('#list');
 const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #button #chips #dialog #field #list #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
+ok(marked === '#answers #button #chips #dialog #field #icon-button #list #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
 // The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
 // the patterns' links under theirs alone; group headings under a tier of more than one group.
 const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
@@ -1325,12 +1360,12 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     let pressed = 0;
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#icon-button');
-    for (const id of ['setting-group', 'icon-button']) { judge(id, await press(id)); pressed++; }
+    await opened('#stats');
+    for (const id of ['facts', 'stats']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('8 · Icon buttons'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    ok(cards.length === 1 && cards[0].startsWith('A line of figures'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
 
     await opened('#dialog');
     await openStageDialog();

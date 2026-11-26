@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A Monitor over PowerShell's `*>` log sent nothing.** The suite and the gate,
+  started by a scratch `.ps1` through `Start-Process`, `*>` to a log, wrote it in UTF-16
+  (Windows PowerShell 5.1); the Monitor read it through `tail -f | tr -d '\000' | grep
+  --line-buffered`, and `tr`, not a terminal, held every line in its buffer: 0 events in 14
+  minutes, the ending seen only by an `until` loop on `== END`. Its `tail` and `tr` lived on
+  after the Monitor was stopped (as 2026-11-22) and were ended by hand.
+  `tools/faults-detached.mjs` already starts a gate outside Claude Code, its file ending on the
+  run's count; a gate is started by it, and watched by an `until` loop on its last line.
+
 - **2026-11-26 — A check read the first `:not([hidden])` card, and a moved check met it.** The
   card width check took `.kp-control:not([hidden])`; moved to the facts, it read a card inside a
   holder the cut had hidden, 0 wide, and failed on the fixture, not the part. The checks' page
