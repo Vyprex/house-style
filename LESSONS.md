@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — Edits by `sed -i` again, a day after the `node -e` entry.** The five recipes'
+  commit made six of its edits by `sed -i` in the shell (the recipes list in `app.js`, the raised
+  card in `stage.html`, two recipes, three checks of `configurator.test.mjs` moved, a fault's
+  text): the harness's own note that the shell may edit was read over CLAUDE.md's *edits are made
+  with the editor tools*, which overrides it. Each was read back by a grep and the suite passed
+  over them; one (`s/…\n…/X/`) matched nothing and did no harm only by luck. Also seen: a fault
+  whose text ends at a list's `]` goes stale when the list grows (*tick boxes framed*, found by
+  `--planted`); a fault's text ends inside the list.
+
 - **2026-11-25 — Two edits by inline `node -e` again.** The session cut § Now with a splice and
   changed `tests/whole-run.sh`'s ending with a regex replace, both in inline scripts, against
   *edits are made with the editor tools* (CLAUDE.md; the 11-14 entry). Both read right after;

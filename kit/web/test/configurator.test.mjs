@@ -72,7 +72,7 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
         }
     }
 }
-for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
+for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
 await opened(''); await placed.take('kit.html');
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
@@ -178,9 +178,9 @@ const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
-await opened('#link');
+await opened('#icon-button');
 const card = JSON.parse(await inStage(`JSON.stringify([d.querySelector('.kp-control:not([hidden])').getBoundingClientRect().width, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `link stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+ok(card[0] > card[1] - 40, `icon-button stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
@@ -355,6 +355,46 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         return JSON.stringify({ was, now: [c.value, arrow()], said: d.getElementById('said').textContent, otherArrow: !!other.closest('.hk-setting-row').querySelector('hk-reset') }); })()`));
     ok(cy.was.join() === 'Hold,false' && cy.now.join() === 'Toggle,true' && /Push to talk said change: Toggle/.test(cy.said) && !cy.otherArrow,
         `cycle stage: at Hold with no arrow, a press moves to Toggle, its arrow shown, said; the second with none (${JSON.stringify(cy)})`);
+    // The next five (11-26): links, a press on one within the app said, the page kept where it is;
+    // progress at the share each says; the colour at its default, off it the arrow bringing it
+    // back, said; the place picker at Bottom right, a press on Bottom centre at its default, the
+    // row's value and the arrow following, said; the steppers, the chapters stepped, the week's.
+    const drawn = `x => !!x?.querySelector('svg.hk-icon > *')`;
+    await opened('#link');
+    const ln = JSON.parse(await inStage(`(() => { const a = [...d.querySelectorAll('#stage a.hk-link')], all = d.querySelector('#stage a.hk-see-all'), out = a.find(x => x.target === '_blank'), hash = d.location.hash;
+        a[0]?.click(); return JSON.stringify({ links: a.length, all: (${drawn})(all), out: (${drawn})(out), kept: d.location.hash === hash, said: d.getElementById('said').textContent }); })()`));
+    ok(ln.links === 4 && ln.all && ln.out && ln.kept && /would open: Settings › Accounts$/.test(ln.said),
+        `link stage: four links and See all, the one leaving with its ↗; a press within the app said, the page kept (${JSON.stringify(ln)})`);
+    await opened('#progress');
+    const pr = JSON.parse(await inStage(`(() => { const bars = [...d.querySelectorAll('#stage .hk-progress')], fill = b => getComputedStyle(b.firstElementChild).backgroundColor;
+        const rings = [...d.querySelectorAll('#stage hk-ring')], rank = d.querySelector('#stage .hk-rank');
+        return JSON.stringify({ shares: bars.map(b => Math.round(100 * b.firstElementChild.getBoundingClientRect().width / b.getBoundingClientRect().width)), halted: bars.length === 2 && fill(bars[0]) !== fill(bars[1]),
+            rings: rings.map(r => (r.hasAttribute('halted') ? 'halted ' : '') + !!r.querySelector('.hk-ring-fill')?.getAttribute('stroke-dasharray')), rank: Math.round(rank?.getBoundingClientRect().width ?? 0) }); })()`));
+    ok(pr.shares.join() === '42,70' && pr.halted && pr.rings.join() === 'true,halted true' && pr.rank === 60,
+        `progress stage: the bars at 42 and 70, the halted one in its own colour; a ring and a ring halted; the ranked bar at half (${JSON.stringify(pr)})`);
+    await opened('#colour');
+    const co = JSON.parse(await inStage(`new Promise(done => { const c = d.querySelector('#stage hk-color'), r = d.querySelector('#stage hk-reset'), arrow = () => !!r && !r.querySelector('.hk-reset')?.classList.contains('away');
+        const was = [c?.value, arrow(), !!c?.square]; c?.setAttribute('value', '#e86e6e');
+        requestAnimationFrame(() => { const off = arrow(); r?.querySelector('button')?.click();
+            done(JSON.stringify({ was, off, now: [c?.value, arrow()], said: d.getElementById('said').textContent })); }); })`));
+    ok(co.was.join() === '#6e9be8,false,true' && co.off && co.now.join() === '#6e9be8,false' && /accent said change: #6e9be8/.test(co.said),
+        `colour stage: the accent at its default with no arrow; off it the arrow brings it back, said (${JSON.stringify(co)})`);
+    await opened('#place-picker');
+    const pp = JSON.parse(await inStage(`(() => { const p = d.querySelector('#stage hk-place'), row = p?.closest('.hk-setting-row'), arrow = () => !row?.querySelector('hk-reset > .hk-reset')?.classList.contains('away');
+        const at = () => [p?.value, row?.querySelector('.hk-setting-value')?.textContent, arrow()];
+        const was = at(), six = p?.querySelectorAll('button[data-value]').length; p?.querySelector('button[data-value="bc"]')?.click();
+        return JSON.stringify({ was, six, now: at(), said: d.getElementById('said').textContent }); })()`));
+    ok(pp.was.join() === 'br,Bottom right,true' && pp.six === 6 && pp.now.join() === 'bc,Bottom centre,false' && /Label position said change: bc/.test(pp.said),
+        `place-picker stage: six places, at Bottom right off its default; a press on Bottom centre, at its default, the row's value following, said (${JSON.stringify(pp)})`);
+    await opened('#stepper');
+    const stp = JSON.parse(await inStage(`(() => { const [c, w] = d.querySelectorAll('#stage hk-stepper'), raised = [c, w].every(s => s?.parentElement.classList.contains('app-raised'));
+        const heading = s => s?.querySelector('.hk-stepper-heading')?.textContent, back = s => s?.querySelector('.hk-stepper-previous')?.getAttribute('aria-disabled') === 'true';
+        const was = [heading(c), c?.items?.length, heading(w), back(w)]; c?.querySelector('.hk-stepper-next')?.click(); const chapter = [c?.value, d.getElementById('said').textContent];
+        w?.querySelector('.hk-stepper-next')?.click();
+        return JSON.stringify({ raised, was, chapter, week: [heading(w), back(w), d.getElementById('said').textContent] }); })()`));
+    ok(stp.raised && stp.was.join() === 'Chapter 56,300,This week,true' && stp.chapter.join() === '57,The chapters said change: 57'
+        && stp.week.join() === 'Next week,false,The weeks said step: 1',
+        `stepper stage: on raised cards, chapter 56 of 300 stepped to 57, said; the week's with none before it, stepped to next week, said (${JSON.stringify(stp)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1285,12 +1325,12 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     let pressed = 0;
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#link');
-    for (const id of ['progress', 'link']) { judge(id, await press(id)); pressed++; }
+    await opened('#icon-button');
+    for (const id of ['setting-group', 'icon-button']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('9 · Links'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    ok(cards.length === 1 && cards[0].startsWith('8 · Icon buttons'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
 
     await opened('#dialog');
     await openStageDialog();

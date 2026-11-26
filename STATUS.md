@@ -22,10 +22,7 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
 six `:has()` rules over `aria-checked`; `scrollbar.js` `draw()` setting a box not shown
 `hidden=false` (52fcc94's cause; with the FLIP, 11-25, nothing seen by eye).
-The closing layout (f663789), the empty stage at a part's tab (f5c9e92) and **the stage drawn in
-place** (the owner's *sure*, 11-25; its commit has the measures, check 16, the gate: 33 ran, 32
-caught, 1 missed, the check made to catch it, 2 ran, 2 caught, 0 missed) committed. No owner's
-look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
+No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). H7's whole run was cancelled a minute in (0 ran, 0 caught, 0 missed); the tag, *Changes*
 H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 hours; never
@@ -33,17 +30,19 @@ started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then it
 **Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
 second stage kept beside the first, which recipes would leave dead): every built part drawn by a
 recipe in `kit/configurator/recipes/`, so each press draws in place. **Done:** tick boxes, the
-switch, the cycle button (0068b9d; 27 drawn in place, 17 presses still loading anew; a recipe
-with no options now Built, not "options" in the nav). Each recipe draws what its card on the
-checks' page shows, nothing new (a new place or look is the owner's); its id in `app.js`'s
-recipes list and in check 1b's no-options loop; a check under 7g of `configurator.test.mjs`
-(`b[0]?.`, so a framed stage fails it rather than throwing) and faults beside it; check 16 and
-the card width check use links and progress, so move them on when those get recipes.
-**Exact next step:** the next few controls, one commit: link, progress, stepper, colour, place
-picker (cards in fixture.html's `controls`, its wiring there from line 609). 30 left in all,
-the token parts (themes, colours, type, space, motion, icons) last. Also on hand: the `:has()`
-rules and `draw()`, unmeasured (above); the fault-run hook's false sends-back, the owner's to
-take (`LESSONS.md`, 11-25; two more, the gate's line of the last whole run read as an end).
+switch, the cycle button (0068b9d); link, progress, stepper, colour, place picker (11-26).
+Each recipe draws what its card on the checks' page shows, nothing new (a new place or look is
+the owner's); its id in `app.js`'s recipes list and in check 1b's no-options loop; a check under
+7g of `configurator.test.mjs` (`?.` throughout, so a framed stage fails rather than throws) and
+faults beside it, their text never ending at the list's `]`. Check 16 and the card width check
+use icon buttons and the group of settings: move them on when those get recipes. For the owner:
+the checks' page's ranked bar sets its own `width: 120px`, drawn whole whatever its value (the
+recipe gives it a room of 120); the fixture card is left until the H7 whole run.
+**Exact next step:** the rest of the controls, one commit: icon buttons, the group of settings,
+settings (cards in fixture.html's `controls`), then the layers (menu, panel, message, key
+editor). 25 left in all, the token parts (themes, colours, type, space, motion, icons) last.
+Also on hand: the `:has()` rules and `draw()`, unmeasured (above); the fault-run hook's false
+sends-back, the owner's to take (`LESSONS.md`, 11-25; one more 11-26, as the gate began).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
