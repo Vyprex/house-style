@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — Edits by the shell a third time; a second watch beside the Monitor.** A page
+  waiting's commit made three edits outside the editor tools: the recipes list in `app.js` by
+  `sed -i`, the check's closing lines in `configurator.test.mjs` and § Now by inline Python, each
+  with an exact-once assert and read back (grep, the suite, the gate), the rule broken all the
+  same, the day's two entries on it read only after. The gate's watch was a Monitor counting from
+  the file's first line; a background `until … sleep` beside it, which nothing needed, was ended
+  by Claude Code at low memory (1.3 GB free) while the gate, started outside it, ran on. Kept: one
+  watch per run, the Monitor; LESSONS' latest *Open* entries read before the first edit.
+
 - **2026-11-26 — A push chained after a commit that could be refused.** The empty list's commit,
   refused by pre-commit (§ Now over its budget), was retried with `-F .git/COMMIT_EDITMSG`, which
   held the commit before's message, so 9ba6ccf went in as *the scrollbar drawn by a recipe*. Its

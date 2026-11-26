@@ -617,6 +617,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
             q && getComputedStyle(q).color === muted, q && Math.abs(mid(q) - mid(l)) < 1 && getComputedStyle(q).textAlign, e && getComputedStyle(e).paddingTop + ':' + getComputedStyle(e).paddingBottom]); })()`));
     ok(em.join() === 'Downloads:0:13px,12,true,40:|Chapter|Size,true,center,48px:48px',
         `empty stage: Downloads over its count, 0 at 13, 12 over a list 520 at most; the head row kept, 40 high; one line in muted ink centred in the list, 48 above and below (${JSON.stringify(em)})`);
+    // A page waiting (11-26): the reader's column 300 wide, its first page in it at 0.7; Open a
+    // chapter, the stage's own button, sets the page waiting there at once, the column's width and a
+    // page's height, a status with the chapter's title and Loading…, its light passing; the first
+    // page back after it.
+    await opened('#page-waiting');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-reader > img')`);
+    const pw = JSON.parse(await inStage(`(() => { const r = d.querySelector('#stage .app-reader'), img = r?.querySelector('img'), b = d.querySelector('#demo #open-chapter');
+        const before = [r && r.clientWidth, img && Math.round(img.getBoundingClientRect().height), b?.textContent];
+        b?.click(); const w = r?.querySelector('.hk-page-waiting'), wb = w?.getBoundingClientRect();
+        return JSON.stringify([...before, w && Math.round(wb.width) + ':' + Math.round(wb.height), w?.getAttribute('role'),
+            w && [...w.children].map(c => c.localName + ':' + c.textContent).join('|'), !!w?.getAnimations({ subtree: true }).some(a => a.animationName === 'hk-shimmer')]); })()`));
+    pw.push(await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-reader > img')`));
+    ok(pw.join() === '300,429,Open a chapter,300:429,status,strong:The Lantern Keeper · Chapter 180|span:Loading…,true,true',
+        `page waiting stage: the reader 300 wide, its page at 0.7; Open a chapter sets the page waiting there, its width and a page's height, a status with the title and Loading…, its light passing; the page back after (${JSON.stringify(pw)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,

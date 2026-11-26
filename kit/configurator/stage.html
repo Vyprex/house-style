@@ -94,6 +94,9 @@
     .app-scroll + .hk-note { margin: var(--space-3) 0 0; }
     /* The checks' page's empty list: its heading 12 over the list, 520 at most. */
     .app-empty { display: grid; gap: var(--space-3); max-width: 520px; }
+    /* The checks' page's reader: a column 300 wide, a page in it at 0.7, small-rounded. */
+    .app-reader { width: 300px; }
+    .app-reader > img { display: block; width: 100%; aspect-ratio: 0.7; object-fit: cover; border-radius: var(--radius-small); }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }
