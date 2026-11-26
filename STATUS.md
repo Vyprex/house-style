@@ -35,12 +35,11 @@ a list's `]`. **Done** to the backdrop (11-26, gate 26 ran, 26 caught, 0 missed,
 the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a
 panel on the card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each
 status's series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf);
-the scrolling boxes and the empty list 520 at most; the empty list on `--bg`, not its card's ground;
-Open a chapter among the stage's own buttons over the reader, not in the part as on its card;
-the backdrop's series screen 520 at most on the stage, its card's the card's width.
+the scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on
+`--bg`, not its card's ground; Open a chapter among the stage's own buttons, not in the part.
 **Exact next step:** the facts, as the backdrop's commit (cards first, recipe, 7g checks and
-faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`, watched with `tail -n
-+1 -F faults-run.txt | awk 'NR>5 && …'`, `LESSONS.md` 11-25). 7 parts left (`options.js`):
+faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`, watched by a loop
+that ends by itself, not `tail -F` (`LESSONS.md` 11-26, the watch that outlived the gate). 7 parts left (`options.js`):
 facts, stats, tags, more, theme-picker (near Themes'), tabs, back (`#back`
 two checks frame). On hand: the `:has()` rules and `draw()`, unmeasured; the fault-run hook's
 false sends-back, the owner's (`LESSONS.md`; eight 11-26).

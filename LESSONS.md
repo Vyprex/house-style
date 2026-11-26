@@ -169,6 +169,17 @@ A lesson is lifted only when all three hold:
   alone. Kept until the owner takes the hook: the turn that starts a run says its numbers again
   in its last words.
 
+- **2026-11-26 — The gate's watch outlived the gate** (the owner asked why it was still running).
+  `tail -n +1 -F faults-run.txt | awk '… { exit }'`: awk ended on the closing line, but `tail`
+  ends only when its next write finds the pipe shut, and the file, read, was deleted, so it never
+  wrote again; the Monitor stayed armed, and its `tail` stayed after `TaskStop` until killed. Kept:
+  a watch that ends by itself, a loop over the file with no `tail -F`, tried on a stand-in file
+  first (header skipped, a miss and the closing line said, the loop ended at 7 s): `seen=5; while
+  sleep 10; do n=$(wc -l < faults-run.txt 2>/dev/null) || n=$seen; if [ "$n" -gt "$seen" ]; then
+  sed -n "$((seen+1)),${n}p" faults-run.txt | grep -E 'missed|not caught|did not run|not
+  planted|WRONG|Error|(all|[0-9]+ not) as they should be'; seen=$n; fi; tail -n +6 faults-run.txt
+  2>/dev/null | grep -qE '(all|[0-9]+ not) as they should be' && break; done`.
+
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was
   not run, and failed from then on: the unticked tick, no longer `display: none` but unseen in
