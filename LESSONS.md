@@ -128,7 +128,11 @@ A lesson is lifted only when all three hold:
   first kind again the same day: the gate's header, come in as a Monitor event and repeated in the
   turn's text, sent back a turn whose gate had only just begun. A sixth, the same kind: the stage
   drawn in place's gate, its log's first lines read with `cat` (that header among them), sent back
-  the turn that started it.
+  the turn that started it. Both again 11-26 (the layers' gate): a watch waiting on `as they
+  should be` ended with that header, the run at its first fault, and was re-armed past the file's
+  first five lines on `(all|N not) as they should be`; the turn that read the header was sent
+  back. The watch's own pattern is the same fault as `CLOSING`'s: a closing line told by its last
+  words alone.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was

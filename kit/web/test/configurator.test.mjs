@@ -72,7 +72,7 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
         }
     }
 }
-for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'setting-group', 'settings']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
+for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'setting-group', 'settings', 'panel', 'message', 'key-editor']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
 await opened(''); await placed.take('kit.html');
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
@@ -178,12 +178,13 @@ const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
-await opened('#message');
+// On a part whose card stands in a .kp-controls grid: the lists' cards keep 420 (.kp-lists).
+await opened('#back');
 const card = JSON.parse(await inStage(`JSON.stringify([[...d.querySelectorAll('.kp-control')].find(c => c.checkVisibility())?.getBoundingClientRect().width ?? 0, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `message stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
+ok(card[0] > card[1] - 40, `back stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
-await inStage(`d.querySelector('[data-menu="p-filter"]').click()`); await stageEased();
-const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('p-filter').getBoundingClientRect().bottom, wanted: d.getElementById('p-filter').scrollHeight })`));
+await inStage(`d.querySelector('[data-menu="app-filters"]')?.click()`); await stageEased();
+const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('app-filters')?.getBoundingClientRect().bottom ?? Infinity, wanted: d.getElementById('app-filters')?.scrollHeight })`));
 ok(room.frame >= 560 && room.bottom <= room.frame, `panel stage: tall enough for the panel it opens, which stands whole inside it (${JSON.stringify(room)})`);
 await opened('#list');
 // The page's scroll never moves the options: at the top, part way and at the end alike they stand
@@ -430,6 +431,47 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(st.beside && st.level === 0 && st.tabs === 3 && st.current.join() === 'Reader' && st.groups === 2 && st.tab.join() === 'The tab would open: Themes,true'
         && st.cursor === 'Hide the cursor said change: false',
         `settings stage: the section beside the side, its heading level with the title, Reader picked of three, two groups; a tab's press said, not followed; a setting said (${JSON.stringify(st)})`);
+    // The layers (11-26): the panel opened by Filters, Reading pressed, a press inside it said and
+    // leaving it open, Esc closing it, said; the messages at the window's top, one at a time, Undo
+    // said, a fault with its ×, gone with its part when the next is drawn in place; the key
+    // editor's dialog 560 wide, five actions, Fullscreen with no key, a key removed and Reset all
+    // to default said, a key it holds heard by the app, Done closing it, said.
+    await opened('#panel');
+    await inStage(`d.querySelector('#stage [data-menu="app-filters"]')?.click()`); await stageEased();
+    const pn = JSON.parse(await inStage(`(() => { const panel = d.getElementById('app-filters'), chips = [...(panel?.querySelectorAll('hk-chips button') ?? [])];
+        if (!panel) return JSON.stringify({ panel: null });
+        const was = [panel.matches(':popover-open'), chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent).join()];
+        chips[1]?.click(); const chip = [panel.matches(':popover-open'), d.getElementById('said').textContent];
+        d.body.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+        return JSON.stringify({ was, chip, closed: !panel.matches(':popover-open'), leave: d.getElementById('said').textContent }); })()`));
+    ok(pn.was?.join() === 'true,Reading' && pn.chip?.join() === 'true,The chips said change: reading, planning' && pn.closed && /^The panel said leave: /.test(pn.leave),
+        `panel stage: Filters opens it, Reading pressed; a press inside said, the panel left open; Esc closes it, said (${JSON.stringify(pn)})`);
+    await opened('#message');
+    const ms = JSON.parse(await inStage(`(() => { const m = () => [...d.querySelectorAll('.hk-message')], words = () => m().map(x => x.querySelector('.hk-message-text')?.textContent).join('|');
+        d.getElementById('app-say-plain')?.click(); const plain = [words(), !!m()[0]?.querySelector('.hk-message-undo')];
+        d.getElementById('app-say-undo')?.click(); const undo = [words(), !!m()[0]?.querySelector('.hk-message-undo')];
+        m()[0]?.querySelector('.hk-message-undo')?.click(); const undone = [m().length, d.getElementById('said').textContent];
+        d.getElementById('app-say-fault')?.click(); const fault = [m().length, m()[0]?.classList.contains('fault'), !!m()[0]?.querySelector('.hk-message-close')];
+        return JSON.stringify({ plain, undo, undone, fault }); })()`));
+    await p.js(`document.querySelector('#kc-nav a[href="#key-editor"]').click()`);
+    await until(`document.documentElement.dataset.ready === 'true' && document.querySelector('#kc-nav a[aria-current]')?.hash === '#key-editor'`);
+    ms.left = Number(await inStage(`d.querySelectorAll('.hk-message').length`));
+    ok(ms.plain.join() === 'Link copied,false' && ms.undo.join() === 'Marked read: Solo Leveling, chapter 56,true' && ms.undone.join() === '0,Undone: Solo Leveling, chapter 56'
+        && ms.fault.join() === '1,true,true' && ms.left === 0,
+        `message stage: one at a time, Undo said; a fault with its ×, gone with its part when the next is drawn in place (${JSON.stringify(ms)})`);
+    await inStage(`d.querySelector('#stage [data-dialog="app-keys"]')?.click()`); await stageEased();
+    const ke = JSON.parse(await inStage(`(() => { const g = d.getElementById('app-keys'), said = () => d.getElementById('said').textContent, row = a => g.querySelector('.hk-keys-row[data-action="' + a + '"]');
+        if (!g) return JSON.stringify({ was: {}, removed: [], reset: [], done: [] });
+        const rows = [...g.querySelectorAll('.hk-keys-row')].map(r => r.dataset.action + ':' + r.querySelectorAll('.hk-key').length).join();
+        const was = { open: g.open, width: g.offsetWidth, rows };
+        d.body.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { key: 'h', code: 'KeyH', bubbles: true, cancelable: true })); const acted = said();
+        row('controls')?.querySelector('.hk-key-remove')?.click(); const removed = [row('controls')?.querySelectorAll('.hk-key').length, /"controls":\\[\\]/.test(said())];
+        d.getElementById('app-reset')?.click(); const reset = [row('controls')?.querySelectorAll('.hk-key').length, said()];
+        d.getElementById('app-done')?.click();
+        return JSON.stringify({ was, acted, removed, reset, done: [g.open, said()] }); })()`));
+    ok(ke.was.open && ke.was.width === 560 && ke.was.rows === 'next:2,previous:2,controls:1,settings:1,fullscreen:0' && ke.acted === 'Acted on H'
+        && ke.removed.join() === '0,true' && ke.reset.join() === '1,Shortcuts reset to default' && ke.done.join() === 'false,Shortcuts done',
+        `key-editor stage: 560 wide, five actions, Fullscreen with no key; a key it holds heard by the app; one removed, then Reset all to default, said; Done closes it, said (${JSON.stringify(ke)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
