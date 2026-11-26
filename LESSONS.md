@@ -37,6 +37,21 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — Edits by `sed -i` a fifth time, the *Open* entries read after.** The line of
+  figures' commit made four edits by `sed -i`: the recipes list in `app.js`, the cards check's
+  heading and a clashing name (`st`, already declared) in `configurator.test.mjs`, then the star
+  check there. Each read back (a grep's count, `node --check`, the diff) and the suite passed over
+  them; the entries above were read only at the gate, as the last entry warned they would be. The
+  rule has not held from an entry five times in a day: a hook refusing `sed -i`, `node -e` and
+  inline Python writes over a tracked file is the owner's to weigh (recommended). The same gate
+  had a second watch again, a background `until` beside its Monitor, started after this entry
+  was written and stopped a minute in (the gate, outside Claude Code, ran on); its stopping drew
+  the fault-run hook's eleventh false send-back of the day, a watch's end taken for the run's.
+  Also: the gate missed *the figures' title its own margins*, the stage's `margin: 0` on a title
+  kit.css's `h1, h2, h3, h4 { margin: 0 }` already gives, so the rule did nothing; the card was
+  then told to the owner as 35 apart, from the browser's default, never measured. Removed with its
+  fault and the gate run again. A stage rule is looked for in kit.css before it is written.
+
 - **2026-11-26 — Edits by the shell a third time; a second watch beside the Monitor.** A page
   waiting's commit made three edits outside the editor tools: the recipes list in `app.js` by
   `sed -i`, the check's closing lines in `configurator.test.mjs` and § Now by inline Python, each

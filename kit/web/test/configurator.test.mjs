@@ -659,6 +659,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         return JSON.stringify([...r, d.getElementById('said').textContent, d.getElementById('app-anilist')?.matches(':popover-open')]); })()`)));
     ok(fc.join() === '260,14px 16px,Your rating|Progress|Latest|AniList,true,true,true:Linked,true,Open on AniList|Unlink,Pressed: Open on AniList,false',
         `facts stage: a column 260 wide, the box 14 16; four names, every value at its end; the rating a small number field; AniList's opener, ⌄ then Linked, opening its menu of two; Open on AniList said, the menu closed (${JSON.stringify(fc)})`);
+    // A line of figures (11-26): the title over it, 420 at most, on two lines split evenly; the line
+    // 12 under it; the lead figure first, its star and its votes, then bookmarks, views, the type a
+    // link, the rank; the link pressed, where it would go said.
+    await opened('#stats');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-stats > .hk-stats')`);
+    const fg = JSON.parse(await inStage(`(() => { const c = d.querySelector('#stage .app-stats'), t = c?.querySelector(':scope > .hk-title'), s = c?.querySelector(':scope > .hk-stats'), rg = d.createRange();
+        t && rg.selectNodeContents(t);
+        const lines = t ? [...rg.getClientRects()].reduce((a, r) => { const l = a.find(x => Math.abs(x.top - r.top) < 4); if (l) l.w += r.width; else a.push({ top: r.top, w: r.width }); return a; }, []) : [];
+        const lead = s?.firstElementChild, a = s?.querySelector('a.hk-link');
+        const r = [c && getComputedStyle(c).maxWidth, lines.length, lines.length === 2 && lines[1].w / lines[0].w >= 0.6, t && s && Math.round(s.getBoundingClientRect().top - t.getBoundingClientRect().bottom),
+            s && [...s.children].map(e => e.localName + (e.className ? '.' + e.className : '')).join('|'), lead?.firstElementChild?.matches('svg.hk-icon') + ':' + lead?.querySelector('small')?.textContent];
+        a?.click(); return JSON.stringify([...r, d.getElementById('said').textContent]); })()`));
+    ok(fg.join() === '420px,2,true,12,span.hk-stat-lead|span|span|a.hk-link|strong,true:12K votes,The link would open: Manhwa',
+        `stats stage: the title over it, 420 at most, on two lines split evenly; the line 12 under it; the lead figure, two figures, the type a link, the rank; where the link would go said (${JSON.stringify(fg)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1591,12 +1605,12 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     let pressed = 0;
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#stats');
-    for (const id of ['tags', 'stats']) { judge(id, await press(id)); pressed++; }
+    await opened('#more');
+    for (const id of ['tags', 'more']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('A line of figures'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    ok(cards.length === 1 && cards[0].startsWith('A long text, folded'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
 
     await opened('#dialog');
     await openStageDialog();
