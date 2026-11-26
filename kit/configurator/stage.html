@@ -106,6 +106,9 @@
     /* The checks' page's line of figures: the title over it, 420 at most, the line 12 under it. */
     .app-stats { max-width: 420px; }
     .app-stats > .hk-stats { margin-top: var(--space-3); }
+    /* The checks' page's long texts: the card's column, 420 at most, 12 apart and the second its 16 more. */
+    .app-more { display: grid; gap: var(--space-3); max-width: 420px; }
+    .app-more > hk-more + hk-more { margin-top: var(--space-4); }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }

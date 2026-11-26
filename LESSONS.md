@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-26 — A check that threw where it should fail.** The long text's stage check read
+  `getComputedStyle(c)` of a column the fault *framed from the checks' page* leaves undrawn: the
+  suite threw, and the gate said *did not run* (28 ran, 27 caught, 0 missed, 1 did not run, 1635
+  s). The suite had passed over it clean. Guarded as the figures' check is (`c && …`) and the gate
+  run again. Kept: a stage check reads every element through `?.` or `&&`, the column first, since
+  a recipe's first fault takes the column away. The gate again then ended at once, its clean pass
+  of configurator failed (the list's *turned off … Undo puts both back*, 2.0 GB free; 0 ran, 0
+  caught, 0 missed), the suite passing over it right after; the watch's filter, from the entry
+  below, matched no line of a clean pass that failed, so it stayed armed 30 minutes over nothing.
+  Kept: the watch ends on *did not pass* and *no fault was planted* too.
+
 - **2026-11-26 — The fault-run hook's twelfth false send-back; the entries kept this time.** Tags'
   commit made every edit with the editor tools and kept one watch, the Monitor ending by itself
   (no second watch, the loop of the entry below, header 3 lines). The hook sent the turn that

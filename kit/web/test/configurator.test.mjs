@@ -682,6 +682,21 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         t[2]?.click(); return JSON.stringify([...s, d.getElementById('said').textContent]); })()`));
     ok(tg.join() === 'Action|Fantasy|Martial arts|Regression,24,6,The link would open: a search by Martial arts',
         `tags stage: four genres, each a link drawn as a pill 24 high, 6 apart; one pressed, the search it would open said (${JSON.stringify(tg)})`);
+    // A long text, folded (11-26): the card's column, 420 at most; the long text cut at three, More
+    // under it; the short one, four lines, whole, no button; 28 apart; More pressed, the long whole
+    // and the button Less.
+    await opened('#more');
+    await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-more > hk-more[cut]')`);
+    const looks = `[...d.querySelectorAll('#stage .app-more > hk-more')].map(m => { const t = m.querySelector(':scope > p'), b = m.querySelector(':scope > .hk-button.inline'), lh = parseFloat(getComputedStyle(t).lineHeight);
+        const h = t.getBoundingClientRect().height;
+        return [h >= t.scrollHeight - 1 ? 'whole' : Math.round(h / lh), Math.round(t.scrollHeight / lh) >= 6 ? 'long' : Math.round(t.scrollHeight / lh), b && getComputedStyle(b).display !== 'none' ? b.textContent : 'none'].join(' '); }).join('|')`;
+    const mr = JSON.parse(await inStage(`(() => { const c = d.querySelector('#stage .app-more'), m = c ? [...c.children] : [];
+        return JSON.stringify([c && getComputedStyle(c).maxWidth, ${looks}, m[1] && Math.round(m[1].getBoundingClientRect().top - m[0].getBoundingClientRect().bottom)]); })()`));
+    await inStage(`d.querySelector('#stage .app-more > hk-more > .hk-button.inline')?.click()`);
+    await until(`(() => { const m = document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .app-more > hk-more'); return !!m?.hasAttribute('open') && !m.hasAttribute('data-hk-unfolding'); })()`);
+    mr.push(await inStage(looks));
+    ok(mr.join() === '420px,3 long More|whole 4 none,28,whole long Less|whole 4 none',
+        `more stage: 420 at most; the long text cut at three, More under it; the short, four lines, whole and no button; 28 apart; More pressed, the long whole, Less (${JSON.stringify(mr)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1614,12 +1629,12 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     let pressed = 0;
     await opened('#badge');
     for (const id of ['button', 'list']) { judge(id, await press(id)); pressed++; }
-    await opened('#more');
-    for (const id of ['tabs', 'more']) { judge(id, await press(id)); pressed++; }
+    await opened('#tabs');
+    for (const id of ['back', 'tabs']) { judge(id, await press(id)); pressed++; }
     ok(pressed === 4 && off.length === 0, `a part drawn in place: the stage's page kept, the heading and the stage one part's each frame (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 
     const cards = await inStage(`JSON.stringify([...d.querySelectorAll('.kp-control')].filter(c => c.checkVisibility()).map(c => c.querySelector(':scope > h3')?.textContent))`).then(JSON.parse);
-    ok(cards.length === 1 && cards[0].startsWith('A long text, folded'), `a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
+    ok(cards.length === 1 && cards[0].startsWith('Upright tabs'),`a part drawn in place: its cards shown again after another part's cut (${JSON.stringify(cards)})`);
 
     await opened('#dialog');
     await openStageDialog();
