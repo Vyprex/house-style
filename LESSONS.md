@@ -136,7 +136,9 @@ A lesson is lifted only when all three hold:
   back. The watch's own pattern is the same fault as `CLOSING`'s: a closing line told by its last
   words alone. Both a third time 11-26 (the themes' gate): a watch ending on `as they should be$`
   stopped on the header's own line, re-armed past line 5; the turn that read the header (`cat`)
-  was sent back, the run at none of its 15 faults reported.
+  was sent back, the run at none of its 15 faults reported. Again 11-26 (the icons' gate): its
+  header read with `head` as it began, the turn sent back with 0 of its 23 faults finished; the
+  watch, past line 5, was not fooled.
 
 - **2026-11-24 — A suite the change touched, left unrun.** Item B (cf5d0e1) ran controls, layers
   and list, and its gate passed; list-options, which also points at a tick box (on a cover), was

@@ -6,7 +6,7 @@
 // every part's page of kit.html itself passes the alignment check.
 // Usage: node kit/web/test/configurator.test.mjs. Exit status 1 when any check fails.
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { alignAudit, report } from '../../../checks/align.mjs';
 import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue, pickedOf } from '../options.js';
 import { p, ok, base, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
@@ -574,6 +574,23 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
             filled, radii && steps && radii.getBoundingClientRect().top - steps.getBoundingClientRect().bottom]); })()`));
     ok(sp.slice(0, 6).join('|') === '4,8,12,16,24,32,48|0|18,12,8|0|true|24',
         `space stage: seven steps 4 to 48, each bar as wide as its name, in the accent; three radii 18, 12, 8, each square rounded as its name; 24 under the steps (${JSON.stringify(sp)})`);
+    // Icons and signs (11-26): every house icon drawn, in the order and with the names icons.js gives,
+    // Lucide's under each, in columns 150 wide at least; an icon in a line of words 15 beside 13 px,
+    // 14 beside 12, in their colour, 6 before them, the line no higher than one without.
+    await opened('#icons');
+    // icons.js defines an element as it loads, so its table is read as text: its names in its order.
+    const lucideNames = JSON.parse(readFileSync(new URL('../icons.js', import.meta.url), 'utf8').match(/^export const lucideNames = (\{.*\});$/m)[1]), iconNames = Object.keys(lucideNames);
+    const ic = JSON.parse(await inStage(`(() => { const tiles = [...d.querySelectorAll('#stage .app-icons > div')];
+        const drawn = tiles.filter(t => t.querySelector(':scope > svg.hk-icon:not([data-icon]) :is(path, circle, rect)')).length;
+        const names = tiles.map(t => t.querySelector('b')?.textContent + ':' + t.querySelector('code')?.textContent).join();
+        const columns = new Set(tiles.map(t => Math.round(t.getBoundingClientRect().left))).size, narrowest = Math.min(...tiles.map(t => t.getBoundingClientRect().width));
+        const inWords = id => { const l = d.getElementById(id), i = l?.querySelector(':scope > .hk-icon'); if (!i) return null; const ir = i.getBoundingClientRect(), s = getComputedStyle(l);
+            const rg = d.createRange(); rg.selectNodeContents(i.nextSibling); const w = rg.getBoundingClientRect();
+            return [s.fontSize, ir.width + 'x' + ir.height, getComputedStyle(i).color === s.color, Math.round((w.left - ir.right) * 10) / 10, l.getBoundingClientRect().height === d.getElementById(id + '-plain').getBoundingClientRect().height].join(); };
+        return JSON.stringify([tiles.length, drawn, names, columns, Math.floor(narrowest), inWords('app-words-secondary'), inWords('app-words-note')]); })()`));
+    ok(ic[0] === iconNames.length && ic[1] === ic[0] && ic[2] === iconNames.map(n => n + ':' + lucideNames[n]).join() && ic[3] > 1 && ic[4] >= 150
+        && ic[5] === '13px,15x15,true,6,true' && ic[6] === '12px,14x14,true,6,true',
+        `icons stage: every icon drawn with its meaning and Lucide's name, in columns 150 wide at least; in words 15 beside 13 px, 14 beside 12, in their colour, 6 before them, the line no higher (${JSON.stringify(ic.filter((_, i) => i !== 2))})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,

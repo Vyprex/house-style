@@ -77,6 +77,16 @@
         transition: left var(--motion-slow) var(--ease); }
     .app-motion-track.end .app-motion-dot { left: calc(100% - 40px); }
     .app-motion-kinds { display: grid; gap: var(--space-2); max-width: 520px; margin-top: var(--space-3); }
+    /* The checks' page's icons: a grid of columns 150 at least, 12 apart, each icon in muted ink on
+       --surface-low, its meaning in ink at the grey line's size and Lucide's name in faint caption
+       under it; the lines of words in a card, 12 apart. */
+    .app-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+    .app-icons > div { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-low); color: var(--text-muted); }
+    .app-icons > div > span { display: grid; }
+    .app-icons b { color: var(--text); font-weight: var(--weight-regular); font-size: var(--type-secondary); }
+    .app-icons code { font-size: var(--type-caption); color: var(--text-faint); }
+    .app-words { display: grid; gap: var(--space-3); max-width: 520px; }
+    .app-words > p { margin: 0; }
     /* What the checks' page's panel held: a heading over its chips, 12 apart. */
     .app-filters { display: grid; gap: var(--space-3); }
     .app-page { padding: var(--space-5) 28px 80px; }
