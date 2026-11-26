@@ -33,15 +33,14 @@ recipe in `kit/configurator/recipes/`, so each press draws in place, drawing wha
 checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
 a list's `]`. **Done** to Settings (ff84250). For the owner: the ranked bar's own `width: 120px`
 on the checks' page; the group in a panel on the card's `--surface-low` (`.app-card`).
-**On disk, not committed:** panel, message, key editor (the menu alone next: 6 options, four
-cards); `drawPart` clears a message; the card width check on Back, Forward and a reload (lists'
-cards keep 420), with a fault; 1391 faults planted. Suite 254 checks passed; gate 23 ran, 21
-caught, 0 missed, 2 did not run (1331 s): *panel* and *key editor framed from the checks' page*,
-the test's `.click()` throwing, since `?.click()`, not yet run. stage-frames: 32 in place (32
-before; panel, message *no stage* after a part with none, `LESSONS.md` 11-26).
-**Exact next step:** the suite, then the gate (`tools/faults-detached.mjs --changed --at-once 1`,
-about 23 faults, 23 minutes; an `until` loop on its last line), commit and push with both numbers;
-then the menu, one commit; 18 left. Also on hand: the `:has()` rules and `draw()`, unmeasured;
+**Panel, message, key editor committed** (41db24e: suite 254 checks passed, 89 s; gate 23 ran,
+23 caught, 0 missed, 1204 s, 1 at once; 1391 faults, every one planted). Nothing on disk.
+**Exact next step:** the menu, one commit: 6 options (`options.js` line 165: sort, facets one /
+several / three, columns, field, own, detail) and four cards on the checks' page, so it is drawn
+like the lists' parts (options on the side, as `list.js`), not like a layer with none; read its
+cards on the checks' page first, then its recipe, 7g checks and faults, the suite, the gate
+(`tools/faults-detached.mjs --changed --at-once 1`; a watch reads past the file's first five
+lines, whose header holds *as they should be*, `LESSONS.md` 11-25). 18 parts left after it. Also on hand: the `:has()` rules and `draw()`, unmeasured;
 the fault-run hook's false sends-back, the owner's to take (`LESSONS.md`; three more 11-26).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
