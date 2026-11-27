@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kit.html Variants</title>
 <!-- The kit.html rework's looks (concept.md, The plan): open it from the disk. The page is the new
-     kit.html drawn three ways, switched at the foot (or keys 1, 2, 3); the kit's own tokens and parts
+     kit.html drawn three ways, switched at the foot (or keys 1, 2, 3); C is the owner's pick with
+     their three changes, its well's ground drawn three ways (Ground, at the foot on C); the kit's own tokens and parts
      (kit/web/kit.css, Midnight Blue), the frame the configurator's. Three parts are drawn whole
      (List, Button, Switch); the stage is a rough drawing of each, not the part's recipe. What the
      plan settles (one line of bar, the groups and names, the tabs, the width as one menu, stage
@@ -119,9 +120,12 @@ a { color: inherit; }
 [data-v="b"] .work { padding-top: var(--space-3); }
 [data-v="b"] .stage { border-color: var(--hairline-strong); }
 
-/* --- C. Well: the stage on a well, the side's options compact, its tabs apart ---------------- */
-[data-v="c"] .work { background: var(--surface-low) radial-gradient(circle, rgb(var(--ink) / .09) 1px, transparent 1.4px) 0 0 / 20px 20px; }
-[data-v="c"] .work h1 { text-shadow: 0 0 12px var(--surface-low); }
+/* --- C. Well, as the owner picked it (concept.md's end): the stage on a well of one ground, not
+   dots; the side's options compact; the tabs A's joined pills; the groups apart from the parts. --- */
+/* The well's ground, three to choose from (the review bar, on C): Plain is recommended. */
+[data-v="c"] .work { background: var(--surface-low); }
+[data-v="c"][data-ground="sunk"] .work { background: color-mix(in srgb, var(--bg) 55%, black); box-shadow: inset 0 10px 18px -10px rgb(0 0 0 / .7); }
+[data-v="c"][data-ground="light"] .work { background: radial-gradient(ellipse 75% 60% at 50% 40%, rgb(var(--ink) / .09), transparent 80%), var(--surface-low); }
 [data-v="c"] .stage { box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .25); border-color: var(--hairline-strong); }
 [data-v="c"] .bar-find { flex-basis: 420px; margin: 0 auto; }
 [data-v="c"] .bar-end { margin-left: 0; }
@@ -129,7 +133,16 @@ a { color: inherit; }
 [data-v="c"] .opt .says { display: none; }
 [data-v="c"] .opt .name { cursor: help; }
 [data-v="c"] .group-name { margin-top: var(--space-5); padding-bottom: var(--space-1); border-bottom: 1px solid var(--hairline); }
-[data-v="c"] .side-head .hk-segmented { display: inline-flex; width: auto; }
+/* The groups on the left: a heading in the text's own colour and size, its parts indented under it
+   along a guide line, the part shown marked on that line in the accent. */
+[data-v="c"] .parts h2, [data-v="c"] .parts summary { margin: var(--space-5) var(--space-3) var(--space-2); padding: 0; font-size: var(--type-body);
+    font-weight: var(--weight-strong); text-transform: none; letter-spacing: 0; color: var(--text); }
+[data-v="c"] .parts summary { margin: 0; padding: 5px var(--space-3); }
+[data-v="c"] .parts h2:first-of-type { margin-top: var(--space-4); }
+[data-v="c"] .parts ul:not(.using) { margin-left: var(--space-3); border-left: 1px solid var(--hairline-strong); }
+[data-v="c"] .parts ul:not(.using) a { margin-left: -1px; padding-left: var(--space-3); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; }
+[data-v="c"] .parts ul:not(.using) a[aria-current="page"] { border-left-color: var(--accent); }
+[data-v="c"] .parts .using a { color: var(--text); font-weight: var(--weight-strong); font-size: var(--type-body); }
 
 /* --- Narrow windows: the parts fold into a button at the bar's start (the plan, 7) ----------- */
 @media (width < 1200px) {
@@ -170,7 +183,10 @@ a { color: inherit; }
 .review { position: fixed; z-index: 100; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: var(--space-3);
     padding: 6px 6px 6px 16px; border-radius: var(--radius-pill); background: var(--surface-variant); box-shadow: var(--shadow); font-size: var(--type-secondary); }
 .review .hk-segmented { --hk-pills-ground: var(--surface-high); }
-.review .says-v { color: var(--text-muted); max-width: 420px; }
+.review { width: max-content; max-width: calc(100vw - 32px); }
+.review .says-v { color: var(--text-muted); max-width: 340px; }
+.review .ground { display: none; align-items: center; gap: var(--space-2); padding-left: var(--space-3); border-left: 1px solid var(--hairline-strong); }
+[data-v="c"] .review .ground { display: flex; }
 @media (width < 1200px) { .review .says-v { display: none; } }
 .tip { position: fixed; z-index: 200; }
 .hk-menu.open { display: flex; }
@@ -200,9 +216,12 @@ a { color: inherit; }
 <div class="review" role="group" aria-label="Variant">
     <span>Variant</span>
     <div class="hk-segmented" id="variant">
-        <button data-v="a" aria-checked="true">A · Lines</button><button data-v="b">B · Panels</button><button data-v="c">C · Well</button>
+        <button data-v="a" aria-checked="true">A · Lines</button><button data-v="b">B · Panels</button><button data-v="c">C · The pick</button>
     </div>
     <span class="says-v" id="says-v"></span>
+    <span class="ground"><span>Ground</span><div class="hk-segmented" id="ground">
+        <button data-g="plain" data-tip="One flat tone, a step lighter than the page (recommended)">Plain</button><button data-g="sunk" data-tip="Darker than the page, a shadow under the bar's edge">Sunk</button><button data-g="light" data-tip="Plain, with a soft light behind the stage">Soft light</button>
+    </div></span>
 </div>
 
 <script>
@@ -316,7 +335,7 @@ const parts = {
 const variants = {
     a: 'One ground, hairlines between the columns; the search in the bar; each option a row, its sentence a grey line.',
     b: 'The parts and the side on raised panels; the search over the parts; each option a row, its sentence a grey line.',
-    c: 'The stage on a well; the search in the bar\'s middle; options compact, each sentence in the name\'s tooltip.',
+    c: 'C with your three changes: A\'s joined tabs, a well of one ground, the groups set apart from their parts.',
 };
 let v = 'a', partName = 'List', tab = 'Options', notice = true;
 const widths = [null, 1100, 1400];
@@ -439,7 +458,6 @@ const tabsEl = document.getElementById('tabs'), body = document.getElementById('
 function drawSide() {
     const p = parts[partName];
     const tabs = ['Options', 'Its parts', 'About', 'Markup'];
-    tabsEl.className = 'hk-segmented' + (v === 'c' ? ' hk-apart' : '');
     tabsEl.innerHTML = tabs.map(t => `<button role="tab" aria-checked="${t === tab}" data-tab="${t}">${t}</button>`).join('');
     if (!p) { body.innerHTML = `<p class="empty-note">${partName === 'Using the kit' ? 'Nothing to pick: a page of how to load the kit.' : notBuilt.some(([n]) => n === partName) ? 'Nothing to pick until it is built.' : 'Drawn on the real page; this review draws three parts.'}</p>`; return; }
     if (tab === 'Options') body.innerHTML = optionsHtml(p);
@@ -607,7 +625,10 @@ function pickVariant(x) {
     drawSide(); sizeStage();
 }
 vEl.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) pickVariant(b.dataset.v); });
+const gEl = document.getElementById('ground');
+function pickGround(g) { document.documentElement.dataset.ground = g; for (const b of gEl.children) b.setAttribute('aria-checked', b.dataset.g === g); }
+gEl.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) pickGround(b.dataset.g); });
 
 fill(document);
-drawParts(); drawWork(); pickVariant('a');
+drawParts(); drawWork(); pickGround('plain'); pickVariant('c');
 </script>

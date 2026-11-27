@@ -202,3 +202,20 @@ ground than dots; the groups' headings on the left set apart from the part links
 too like (now 11 px faint capitals over 13 px muted links, both in one column). The next step
 draws those three in `taste.html` (as C, the others left for comparison) and shows the owner,
 before the build.
+
+**The three drawn** (`taste.html` opens on C, now *C · The pick*; A and B kept to compare):
+- *The tabs:* A's joined pills across the column's width (C's `hk-apart` gone).
+- *The well's ground,* drawn three ways under *Ground* at the foot (on C only): **Plain**, one flat
+  `--surface-low`, a step lighter than the page; **Sunk**, darker than the page with a shadow under
+  the bar's edge; **Soft light**, Plain with a faint light behind the stage. **Recommended: Plain**:
+  the kit's surfaces are flat tones, and nothing under the stage competes with the part drawn on
+  it; Soft light shows mostly round the stage's edges, Sunk makes the stage the lightest thing on
+  the page beside the side column.
+- *The groups on the left:* the heading 14 px 600 in the text's own colour, normal case (was 11 px
+  faint capitals); its parts 13 px muted, indented 12 under it along a hairline guide, the part shown
+  marked on that line in the accent; *Using the kit* as a heading, *Not built yet* as one too.
+
+Seen in headless Chrome at 1400 and 1000: no page error, the bar 56 high, the page never scrolls,
+the tabs 327 wide at 1400 (307 at 1000) in one joined row, the folded parts at 1000 the same
+headings. The review bar's sentence had been squeezed into a column (a fixed box at `left: 50%`
+gets half the window): it now takes its content's width.
