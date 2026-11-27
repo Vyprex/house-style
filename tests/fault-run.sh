@@ -67,12 +67,52 @@ silent "fault-run: ... and with its numbers"
 asks "fault-run: ... with no count of how many ran" "$report"
 { owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Gate: 19 ran, 19 caught.'; } > "$fr_t"; fr_ask
 asks "fault-run: ... with none missed left unsaid" "$report"
-{ owner; words 'Last time 19 ran, 19 caught, 0 missed.'; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Done.'; } > "$fr_t"; fr_ask
-asks "fault-run: ... the numbers said only before the end was read" "$report"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Gate: 19 ran, 0 missed.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... with how many were caught left unsaid" "$report"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Gate: 19 ran, 18 caught, 0 missed.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... how many were caught not the run's own" "$report"
+{ owner; runs a 'tail -1 gate.log'; answer a '19 caught, 1 did not run; 1 not as they should be (900 s, 1 at once)'; words 'Gate: 19 ran, 19 caught, 0 missed.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... how many ran not the run's own, one that did not run left out" "$report"
+{ owner; words 'Last time 18 ran, 18 caught, 0 missed.'; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Done.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... only another run's figures said" "$report"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Gate: 18 ran, 18 caught, 0 missed.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... figures that are not the run's own" "$report"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'Gate: 19 ran, 19 caught, 0 missed.'; runs b 'tail -1 gate.log'; answer b '19 caught; all as they should be (840 s, 1 at once)'; words 'Committing.'; } > "$fr_t"; fr_ask
+silent "fault-run: ... the same log read again after its figures were said"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; runs c 'tail -1 one.log'; answer c '2 caught; all as they should be (60 s, 1 at once)'; words 'Gate: 19 ran, 19 caught, 0 missed.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... two runs ended, one told" "$report"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; words 'The gate: **19 faults ran, 19 were caught, 0 were missed** (`840 s`).'; } > "$fr_t"; fr_ask
+silent "fault-run: ... told in emphasis, faults ran and were caught"
+{ owner; runs a 'tail -2 faults-run.txt'; answer a '1155 caught, 1 did not run; 1 not as they should be (28366 s, 1 at once)'; words 'The whole run: 1,156 ran, 1,155 caught, 0 missed, 1 did not run.'; } > "$fr_t"; fr_ask
+silent "fault-run: ... with thousands commas, every verdict counted as ran"
+{ owner; runs a 'tail -3 gate.log'; answer a "$closing"; } > "$fr_t"; fr_ask '"last_assistant_message":"Gate: 19 ran, 19 caught, 0 missed."'
+silent "fault-run: ... told in the last text, not yet in the transcript"
+{ owner; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask '"last_assistant_message":"The gate: 19 faults, about 20 minutes."'
+silent "fault-run: a start told in the last text, not yet in the transcript"
+{ owner; runs a 'head -4 faults-run.txt'; answer a 'clean     controls (9 s)\nthe last whole run: 2026-11-24 08:38, 1155 caught, 1 did not run; 1 not as they should be'; words 'Running.'; } > "$fr_t"; fr_ask
+silent "fault-run: a run's header, its last whole run, is no closing line"
+{ owner; runs a 'cat whole-run.json'; answer a '{\"on\":\"2026-11-24 08:38\",\"result\":\"1155 caught, 1 did not run; 1 not as they should be\"}'; words 'Read.'; } > "$fr_t"; fr_ask
+silent "fault-run: the record of a whole run is no closing line"
+{ owner; runs a 'grep -n should tests/fault-run.sh'; answer a "52:{ owner 'gate.log: 19 caught; all as they should be (840 s, 1 at once)'"; words 'Found.'; } > "$fr_t"; fr_ask
+silent "fault-run: a closing line quoted inside another line"
+{ owner; runs a 'git log -1'; answer a 'The gate ran clean:\n19 caught; all as they should be, as before.'; words 'Read.'; } > "$fr_t"; fr_ask
+silent "fault-run: prose wrapped to begin like a closing line, without its time"
+{ owner; runs a 'cat STATUS.md'; answer a 'Seen failing first on each of its plants (`faults.mjs`:\n8 ran, 8 caught, 0 missed); the suites ok.'; words 'Read.'; } > "$fr_t"; fr_ask
+silent "fault-run: prose wrapped to begin like a script's closing line"
+{ owner '<task-notification><event>7 ran, 7 caught, 0 missed</event></task-notification>'; words 'Ended.'; } > "$fr_t"; fr_ask
+asks "fault-run: a script's closing line in a Monitor event" "$report"
 { owner; runs a 'cat run.txt'; answer a 'caught  a\n7 ran, 7 caught, 0 missed'; words 'Every fault caught.'; } > "$fr_t"; fr_ask
 asks "fault-run: a script's closing line" "$report"
-{ owner '<task-notification>gate.log: 19 caught; all as they should be (840 s, 1 at once)</task-notification>'; words 'The gate ended.'; } > "$fr_t"; fr_ask
-asks "fault-run: a closing line in the notification that opens the turn" "$report"
+{ owner '<task-notification><summary>Monitor event: gate</summary><event>19 caught; all as they should be (840 s, 1 at once)</event></task-notification>'; words 'The gate ended.'; } > "$fr_t"; fr_ask
+asks "fault-run: a closing line in the Monitor event that opens the turn" "$report"
+{ owner; words 'The gate: 22 faults, about 20–25 minutes.'; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask
+silent "fault-run: a start told with a range of minutes"
+{ owner; words 'The gate: **8 faults**, about **10 minutes**.'; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask
+silent "fault-run: ... in emphasis"
+{ owner; words 'One fault, about a minute.'; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask
+silent "fault-run: ... in words"
+{ owner; runs a "$gate"; answer a 'all 1472 would be planted\nno faults to plant'; words 'Nothing to run.'; } > "$fr_t"; fr_ask
+silent "fault-run: a run with no faults to plant"
 { owner; runs a "$gate"; answer a 'clean'; words 'Running.'; } > "$fr_t"; fr_ask '"stop_hook_active":true'
 silent "fault-run: a turn it already sent back ends"
 out="$(printf '{"transcript_path":"%s"}' "$(fr_path "$tmp/fault-run-gone.jsonl")" | node "$(fr_path "$fr_hook")" 2>&1)"; code=$?

@@ -37,6 +37,22 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — The fault-run hook's send-backs counted: 104 of 129 false, not 20.** Every
+  send-back in this device's transcripts (11-21 to 11-27) was replayed on the transcript as it
+  stood: 25 true, 104 false. § Now had counted 20, each judged as it came. The false ones came
+  from five places, each seen in the replay: the run's header (*the last whole run: … 1155
+  caught; 1 not as they should be*) read as its end, the closing told by its last words alone;
+  a log read again after its figures were said, the words counted only after the last read;
+  the turn's last text not yet in the transcript when Stop ran (17; each sent back again once
+  that text is taken out); emphasis (`**8 faults**`, `about **10 minutes**`) and thousands
+  commas; and figures in forms the patterns lacked (*about 20–25 minutes*, *about a minute*,
+  *19 were caught*, a gate with *no faults to plant*). The hook now reads a closing line only
+  as the tool prints it, wants that run's own figures anywhere in the turn, takes the last text
+  from Stop's `last_assistant_message`, and drops those marks; replayed, it sends back the 25
+  true ones and one false: a kept record of an old run (`kit/measure/fault-run-h2.txt`) read
+  for its format, which no text tells from a live run's end. Kept: a hook's false alarms are
+  counted from the transcripts, where each one sits whole, before the hook is weighed.
+
 - **2026-11-27 — A share of the stats is not a cost, and one rule out shows only itself.** A Tab
   on a 500-item list gave `:has()` 79% of the selector time, nearly all one rule's; taken out,
   its neighbour of the same shape took the same share and the time did not move. The family out

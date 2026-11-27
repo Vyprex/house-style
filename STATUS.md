@@ -39,11 +39,11 @@ No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Exact next step:** the `:has()` measures are done; no kit item is queued. Ask the owner for
-the next kit work, or whether Manhwara is ready for H7's whole run. places.html is a harness
-now (two suites load it). On hand: the hook's 20 false sends-back (the last five, 11-27: the
-gate's header's count, twice, the whole run's "1155 caught" in it, a `--list` read as a run
-ended, and a 0-fault gate said as "0 faults, seconds", not in its form).
+**The fault-run hook fixed** (11-27; `LESSONS.md`): of 129 send-backs 104 were false; its faults
+**30 ran, 30 caught, 0 missed**. Manhwara (11-27): "I'd wait with the Kit a bit more".
+**Exact next step:** `tests/tooling.sh` fails *house hooks: refuse a suite commit the proof's
+lists do not say*, at c6a0a23 too (places.html now in two suites); fix it, then ask the owner
+for kit work (recommended next: the pre-commit hook's speed, *Left by the closed round*).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
