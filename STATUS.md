@@ -29,20 +29,21 @@ No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
-**The fault-run hook fixed** (11-27; `LESSONS.md`; `<event>` read only in a turn's opening): its
-faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230).
-**The pre-commit hook's speed** (11-27, the owner's *go* to commit it and carry it): the shared
-hook one process a step over all files or lines; `bash tools/hook-time.sh <old> <new> <files>`:
-3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s; `tooling.sh` not faster (git's own work).
-Its faults **8 ran, 8 caught, 0 missed**. Committed (e1d09ca) and carried into all 9 projects.
-**The commit-msg hooks' speed** (11-27, the owner's pick): each one awk (the shared 0.37–0.47 →
-0.09–0.12 s, house-style's 0.56–0.79 → 0.15–0.18 s), 0 of 1408 outputs differ; `tooling.sh` 231
-pass, `house-hooks-faults.sh` 14 ran, 14 caught, 0 missed, `shared-hook-faults.sh commit-msg` 11
-ran, 11 caught, 0 missed (the rest in 0003889's message). Committed (0003889) and **carried** word for word into all 9 projects, a commit each, pushed (MacroManager 3218c47,
-Manhwara d7b8f1c, Novara 1cce032, Prospera ee6efd6, Sonora e743140, Ventura 8f5f34b, Vocara
-0b99fa5, justmymodig 4fa61ef, skyblocktorei 45b32a3). `check-shared.sh`: both hooks in sync in
-all 9; each still differs only by rule 14's *where one fits* (b8284bc), carried in each
-project's own Round. **Next:** ask the owner for kit work (Manhwara waits).
+**Hooks, 11-27, done** (each commit holds its figures): the fault-run hook fixed (its faults 32
+ran, 32 caught, 0 missed); the shared pre-commit (e1d09ca; 8 ran, 8 caught, 0 missed) and
+commit-msg (0003889; 11 ran, 11 caught, 0 missed) one process a step, both carried into all 9
+projects (b00fbf7 lists the commits). `check-shared.sh`: hooks in sync; each project differs
+only by rule 14's *where one fits* (b8284bc), carried in its own Round.
+**What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
+Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
+blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
+filling a screen whose content does not come, full ink 16 px 600, buttons under (a9a370e,
+f6d0363); 3. *from Asura*, an outlined muted pill (`SourceMark`), no such badge; 4. the tags'
+look, the owner finding a better one in Manhwara (kit: pills); 5. the reader's comments and their
+composer (since 11-02; H5 called them Manhwara's own, chikari thought it had none: unweighed);
+6. its *Movement* request still open (H7 only bounded by it). At the carry: its list part
+(11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
+and H7's marks. **Next:** wait for Manhwara's tags Round; then that pass, from Manhwara's code.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
