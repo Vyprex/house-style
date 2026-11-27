@@ -36,14 +36,13 @@ hook one process a step over all files or lines; `bash tools/hook-time.sh <old> 
 3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s; `tooling.sh` not faster (git's own work).
 Its faults **8 ran, 8 caught, 0 missed**. Committed (e1d09ca) and carried into all 9 projects.
 **The commit-msg hooks' speed** (11-27, the owner's pick): each one awk (the shared 0.37–0.47 →
-0.09–0.12 s, house-style's 0.56–0.79 → 0.15–0.18 s; `tools/hook-time.sh` now times commit-msg
-too); old and new alike on 704 messages, 1408 compared, 0 differ. `tests/pre-commit-faults.sh` is
-now `tests/shared-hook-faults.sh pre-commit|commit-msg`, its clones taking `tests/` from disk.
-Git for Windows' awk drops a line-ending CR itself, so `tooling.sh` gained a CR inside a subject
-(231 pass). `house-hooks-faults.sh` 14 ran, 14 caught, 0 missed.
-`shared-hook-faults.sh commit-msg` 11 ran, 11 caught, 0 missed. Committed, pushed.
-**Next:** carry `templates/githooks/commit-msg` word for word into the 9 projects' `.githooks/`,
-a commit each, pushed, as e1d09ca's carry (`check-shared.sh` then clean); then ask the owner.
+0.09–0.12 s, house-style's 0.56–0.79 → 0.15–0.18 s), 0 of 1408 outputs differ; `tooling.sh` 231
+pass, `house-hooks-faults.sh` 14 ran, 14 caught, 0 missed, `shared-hook-faults.sh commit-msg` 11
+ran, 11 caught, 0 missed (the rest in 0003889's message). Committed (0003889) and **carried** word for word into all 9 projects, a commit each, pushed (MacroManager 3218c47,
+Manhwara d7b8f1c, Novara 1cce032, Prospera ee6efd6, Sonora e743140, Ventura 8f5f34b, Vocara
+0b99fa5, justmymodig 4fa61ef, skyblocktorei 45b32a3). `check-shared.sh`: both hooks in sync in
+all 9; each still differs only by rule 14's *where one fits* (b8284bc), carried in each
+project's own Round. **Next:** ask the owner for kit work (Manhwara waits).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
