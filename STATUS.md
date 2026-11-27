@@ -41,9 +41,9 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27: *"I do not like the way the
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
-and just generally make it better"*). **Next, exactly:** `KIT.md` from step 1; read `kit/kit.html`,
-`kit/configurator/` and their tests whole, open it in a browser, list what each of those words
-finds, and propose one plan (rule 10) before any change; looks as variants side by side.
+and just generally make it better"*; those only examples: go through everything, think it all
+through). **Next, exactly:** `KIT.md` step 1; read `kit/kit.html`, `kit/configurator/`, their tests
+whole, use it in a browser, find every fault, propose one plan (rule 10); looks as variants.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
