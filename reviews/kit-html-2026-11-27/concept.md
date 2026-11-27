@@ -300,3 +300,46 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
 5. **The faults**: each of the 76 whose text is gone re-pointed at the code doing that job now, or
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
+
+## The build, where it stands (2026-11-27, handed over at 236k)
+
+Nothing committed yet; on disk, uncommitted:
+- **Step 1 done.** `kit/web/tools/icons.mjs` and `icons.js` regenerated from lucide-static 1.56.0
+  (only additions): eight group icons, `the-look` droplet, `controls` sliders-vertical, `layers`
+  panel-right, `lists` rows-3 (not `list`: that is the view switch's rows, one icon one meaning),
+  `messages` message-square, `content` file-text, `moving-around` compass, `patterns`
+  panels-top-left; the Settings group draws `settings`, Not built yet `waiting`. Their rows added
+  to INTERFACE.md's table. `options.js`: the nine groups, each with its `icon`; the 44 names as
+  taste.html's; ids kept; within a group the parts stand in the catalogue's order, not taste.html's.
+  `catalogue.test.mjs` passes.
+- **Step 2 half.** `kit/kit.html` written whole for the new frame (its ids: `#kc-find`,
+  `#kc-find-popup`, `#kc-found`, `#kc-parts-button`, `#kc-nav-col`, `#kc-version`, `#kc-theme`,
+  `#kc-motion` now an `hk-menu`); `app.js` **not yet rewritten, so kit.html is broken until it is.**
+
+Settled while reading the code, for the rest of step 2:
+- `kit/web/tools/serve.mjs` serves `kit/` alone, so INTERFACE.md cannot be linked: the version
+  (*H6 · H7 in progress*, from a new `export const version = { tagged: 'H6', open: 'H7' }` in
+  options.js, set at each tag) and About's INTERFACE.md line are words with a tooltip.
+- A part's page stays in `#kc-page` as `.kc-layout`: `.kc-work-col` (an `hk-scroll-area` `.kc-work`:
+  h1, `.kc-stage-line`, `.kc-stage-row`) and `.kc-side-box` (`#kc-tabs`, an `hk-segmented`
+  Options · Its parts · About · Markup; one `.kc-pane` each, its own scroll area, `#kc-side` the
+  Options pane's), so `around()` and the coming page keep working. Its parts' tab absent where
+  `partsHtml` is empty; Markup only on a built part. A new part opens on Options; the Options
+  pane's scroll kept per part (a Map).
+- Options as C: the name alone, `says` (and *In the markup:* its `how`) in the name's tooltip;
+  a switch the setting row; pills under the name, the reset after them; a menu at the line's end.
+  Pills or a menu measured after drawing: pills whose buttons overflow become the menu.
+- The six *On the stage only* in `#kc-on-stage` on the stage's line, never counted nor reset,
+  kept in the address (the address is the state, as `w` is).
+- The width: an `hk-menu` (`full`, `1100`, `1400`, `custom`, greyed unless dragged), its button
+  `#kc-width` written by apply(), not by `data-menu-value`; `roomAt` with the columns beside the
+  stage, 248 (from 1200) + 360 (340 under 1200).
+- Put back by a pick: the kit's `say(text, { undo })` (layers.js), `--hk-message-top` under the bar.
+  A link naming a value its needs rule out: an `hk-notice warn` over the options with *Set*
+  (fixOf for each condition), gone at the next pick.
+- Find a part: `chooseFrom` over `.hk-row[role=option]` rows of every part (and *Using the kit*),
+  filtered by the words; Ctrl K opens it (`openDialog`); a row opened closes it.
+- Folding: `house-kit.folded` (JSON list) in try/catch, `['later']` when nothing is kept; the
+  shown part's group heading `aria-disabled`, saying it holds the part shown. *Using the kit* a
+  page of its own (`#using`), the loading list, no stage.
+- Under 900 (the side as a panel) taste.html never drew: left out unless the owner asks.
