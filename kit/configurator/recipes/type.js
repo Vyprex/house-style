@@ -1,7 +1,7 @@
 // The type, as its card on the checks' page drew it: each step of the scale named with its size and
 // weight beside a line set in it, then two counts changing every 700 ms, one in figures of one width
 // (.hk-figures) whose box holds still, one without whose box shifts. No options on the stage: the
-// scale is the kit's. The heading is named 18, as kit.css sets it since 482d1bf (the card still says 16).
+// scale is the kit's. The heading is named 18, as kit.css sets it since 482d1bf.
 
 /** The part's markup; nothing differs for the markup shown to copy. */
 function markup() {

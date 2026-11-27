@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — Four edits made by a script typed into the shell, not the editor tools.** For
+  the status menu's count (2bdb3bb) four files were changed by a Python heredoc, each
+  replacement asserted once: it stopped at a first failure, but it was no file, and it wrote the
+  CRLF files back with LF (git stores LF either way, so no diff showed it). The rule
+  (`CLAUDE.md`, *How the work is done here*) was not hard to keep; a run of small replacements
+  across files looked like a script's job. Kept: the editor tools for every edit, however many;
+  the ranked bar's change the next hour was made so. The owner told of it the same turn.
+
 - **2026-11-27 — A watch that waited for the good ending alone, and a fault named at a check
   that saw it by timing.** *Stage shown before fitted* (`fitStage();` gone, the ResizeObserver
   fitting alone) was caught by check 15 in one gate and missed in two. Read, not guessed: check

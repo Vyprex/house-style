@@ -32,11 +32,10 @@ second stage kept beside the first, which recipes would leave dead): **closed 11
 0 missed): every built part drawn by a recipe, the checks' page framing nothing. **The owner's
 look** (11-27): of what the recipes kept from the cards, only what a project would copy is put
 to the owner; the stage's own framing (widths, grounds, where a note is said) kept as built.
-Asked one at a time: the status menu's count, **taken out** (Count needs a filter); the ranked
-bar's `width: 120px` in the markup to copy, asked (recommended: a stage rule, as tabs' 230).
-Then, unasked: the checks' page's Type card says the heading 16, kit.css's 18 (482d1bf), its
-words set right. **Exact next step:** the ranked bar as the owner says; the Type card's words;
-then H7's *Not yet measured* (`:has()`,
+Asked one at a time: the status menu's count, **taken out** (Count needs a filter, 2bdb3bb);
+the ranked bar's 120, **a stage rule** (`.app-rank`), the markup to copy without it; and,
+unasked, the checks' page's Type card says the heading 18, as kit.css. **The look is closed.**
+**Exact next step:** H7's *Not yet measured* (`:has()`,
 `draw()`), a fix before H7's whole run so it covers it. places.html is a harness now (two suites
 load it). On hand: the hook's 16 false sends-back (the last, 11-27: the gate's header's count).
 
