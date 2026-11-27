@@ -26,8 +26,7 @@ No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Hooks, 11-27, done** (figures in e1d09ca, 0003889, b00fbf7): both shared hooks carried into all
-9; `check-shared.sh` differs only by rule 14's *where one fits* (b8284bc), each project's Round.
+**Hooks** in all 9 (11-27); rule 14's *where one fits* (b8284bc) reaches each at its Round.
 **What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
 Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
 blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
@@ -41,9 +40,9 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27: *"I do not like the way the
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
-and just generally make it better"*; those only examples: go through everything, think it all
-through). **Plan agreed** (`reviews/kit-html-2026-11-27/concept.md`). **Next, exactly:** 1.
-looks as variants there, the owner's pick; 2. build, its suite's 76 faults re-pointed, the gate.
+and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
+(`reviews/kit-html-2026-11-27/`, A recommended). **Next, exactly:** 1. the owner's pick; 2. build,
+its suite's 76 faults re-pointed, the gate.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

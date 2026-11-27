@@ -160,3 +160,37 @@ kit unchanged, so no other suite moves.
 **The owner's answer** (2026-11-27, to the report of all four): *"sounds good"*. Taken as the plan
 recommended, the groups and names as written and *compatibility* as read, each still open to
 change when the variants are seen. Next: the variants, then the build.
+
+## The variants
+
+`taste.html` here, opened from the disk: the new page drawn whole, three ways, switched at its
+foot or by the keys 1, 2, 3. Everything the plan settles is the same in all three and works as it
+will: Find a part (Ctrl K), the parts in their groups with *Not built yet* closed, the width menu
+and the grip, the stage's own content apart, the four tabs, *Reset all* with the message's Undo,
+a greyed option's *Set*, and the notice for a link that asked for *Rows that open* (fault 18).
+Three parts are drawn (List, Button, Switch), their options the catalogue's; the stage is a rough
+drawing, not the recipe.
+
+**Settled by measure while drawing, not put to the owner** (headless Chrome, 1400, 1100, 1000):
+- *The parts fold under 1200, not 1100.* Folding at 1100 left the stage 428 px in a 1100 window
+  (248 parts, 360 side): a list's columns cut. Folded under 1200 it is 696 (B 660), and 680–728
+  at 1400.
+- *An option's sentence runs under its name and its control*, the row's whole width: beside a
+  menu it was cut at about 25 characters, under both it shows about 50.
+- The bar is 56 high at 1000 and up, one line; the page never scrolls, each column does; one
+  *Find a part* in sight at every width.
+
+**What is taste, the three ways:**
+- **A · Lines** — one ground, hairlines between the columns; *Find a part* in the bar after the
+  name; each option a row with its sentence a grey line; the tabs joined pills.
+- **B · Panels** — the parts and the side on raised panels (`--surface-low`, 18 corners) inset
+  12 from the window; *Find a part* over the parts; options as A. The panels cost the stage 48 px
+  at every width.
+- **C · Well** — the stage on a dotted well; *Find a part* wide in the bar's middle; options
+  compact, the name alone, its sentence in its tooltip; the tabs pills apart. The List's 20 drawn
+  options run 1,432 px against A's 1,883 (−24%).
+
+**Recommended: A**, the kit's own frame (hairlines, one ground) and the stage's full room, every
+option's sentence in sight. C if the options are to be scanned rather than read. The three
+differences (the frame, where *Find a part* stands, the sentence shown or in a tooltip) mix
+freely: a pick can take one from each.
