@@ -1,0 +1,158 @@
+# kit.html reworked — the survey and the plan
+
+**The Round** (STATUS § Now; the owner, 11-27): *"I do not like the way the html is organized, be
+it the tabs, names, topbar, the options in general, be it the way they are integrated, the names,
+the compatability, etc. Just a rework to improve its usablity, organization and just generally make
+it better"*, those only examples. This file is step 1: every fault found, then one plan (rule 10).
+Nothing is built before the owner's word; the looks are drawn next as variants side by side.
+
+**What was read and used.** `kit/kit.html`, `kit/configurator/` (`app.js`, `stage.html`,
+`common.js`, the recipes' shape), `web/options.js`'s catalogue (53 parts: 47 built, 5 agreed, 1
+waiting; 88 options), the configurator's suite and its 76 planted faults. Used in headless Chrome
+(`checks/browser.mjs`, the extension not connected) at 1400 × 900 and 1000 × 800: Themes, A list
+of things, The top bar, A button with words, Settings, Motion. No page error on any.
+
+**What it touches.** The configurator alone (`kit.html`, `kit/configurator/`), which no project
+copies (`copy-kit.sh` copies `web/` alone), so no `H<n>` and no carry; only a few words of
+`web/options.js` (the catalogue's names and groups, which a project reads) go into H7.
+
+## The faults
+
+### The top bar
+
+1. **It says the wrong version.** *web · draft of H2* on a kit tagged H6 with H7 open; nothing
+   says which change the page shows or what is new since the last.
+2. **A choice of one.** *Form: Desktop · Android*, Android greyed until `kit/android/` exists:
+   a control that can never be used, a third of the bar.
+3. **It takes two lines below about 1180.** At 1000 the bar is 145 high (73 at 1400), the name,
+   Theme, Animations and Form wrapping, so every sticky column under it starts lower.
+
+### The list of parts on the left
+
+4. **53 links, no way to find one.** No search; at 900 high about 22 show, the patterns a long
+   scroll down. A part is found by knowing its group.
+5. **What is not built stands among what is.** *A picker*, *Presets*, *The tile* and the three
+   screens are links in faint words with *agreed* or *waiting* beside: the process's words, and a
+   page that only says it is not built.
+6. **The tag *options* says nothing useful.** On 16 of 47: whether a part has options is the
+   kit's bookkeeping; the owner looking for a part does not choose by it.
+7. **The names read unevenly.** *A switch*, *The badge*, *Tags*, *Progress and the ranked bar*,
+   *Back, Forward and a reload*, *A setting and its reset arrow* (on two lines): articles, plurals
+   and descriptions mixed, so the column is hard to scan.
+8. **The groups do not sort.** *The parts every app has* holds 17 unlike things (the list, the
+   message, the badge, the facts, tags, the key editor, the theme picker); *The bars and moving
+   around* mixes the top bar with Back; *Screens* holds one built screen and four not built.
+
+### A part's page
+
+9. **The heading's line repeats the left.** *Options* or *Built* beside the title says what the
+   link's tag said; *INTERFACE.md › Which control for what, 7* points at a file's section and is
+   not a link.
+10. **The stage's line is width jargon.** *752 px wide · as in a 1400 window · the full width*,
+    *As at 1100*, *As at 1400*, *Full width*, *Open as a window*: five pieces for one setting,
+    the width. The handle that sets it is a bare 4 × 40 bar between the stage and the side, read
+    as a scrollbar.
+11. **Two scrollbars side by side.** The side's own and the page's stand together at the window's
+    right edge.
+12. **The side is one long column.** Options, *Its parts*, *Content*, *Fixed*, *Using it* and
+    *Loading the kit* in one 320-wide box: on the list 8,497 px of it (38 options in 9 groups), so
+    *Content* and *Fixed* are about 8,000 px down and never found. *Loading the kit* is the same
+    text on every page.
+13. **Every option a sentence long.** Each control has a line under it, up to 263 characters;
+    the controls, which are what is used, are far apart.
+14. **The same kind of option looks different part to part.** Pills or a menu is chosen by
+    counting characters (`values × longest ≤ 30`), not by what fits.
+15. **Stage content is counted as options.** The six *On the stage only* (the bell's count,
+    *Cover above*, *In the library* …) are the sample's content, not a project's choice, yet stand
+    among the options, count in *N changed* and go back with *Reset all*.
+16. **What is not built stands among the controls,** greyed, under *Not built yet* at the end of
+    a long column.
+17. **The markup is hidden.** Under a closed *Markup* under the stage, past its foot on a tall
+    part, behind a comment line.
+
+### Options that do not go together (the owner's *compatibility*)
+
+18. **A link with an option ruled out shows nothing and says nothing.** `pickedOf` puts an option
+    its `needs` rules out back to its default silently: `kit.html#list?sub-rows=on` draws no
+    sub-rows (`LESSONS.md` 2026-11-22, its proposal never built).
+19. **A greyed option takes two lines to say why.** *Needs Layout: Cards or Cover grid* · *Set*
+    under the option's own sentence; setting one sets others back, said in a line with *Undo*
+    over the column, out of sight once the column is scrolled.
+
+### A narrow window
+
+20. **Below 1100 the options go under the stage.** At 1000 they start under the stage and run
+    1,400 to 8,500 px down, so a pick and what it does are never in sight together.
+
+## The plan (recommended)
+
+One frame, three columns, each doing one thing, and the configurator built of the kit's own
+parts wherever one does the job (it is the kit's first user).
+
+1. **The top bar, one line at every width down to 900.** The name and the version read from the
+   catalogue (*H6 · H7 in progress*, a link to INTERFACE.md's *Changes*); the kit's search field
+   drawn as a button, *Find a part*, Ctrl K, opening the kit's search popup over the parts (the
+   global search's own part); Theme and Animations as two menus. *Form* goes until the Android
+   form exists (faults 1–3).
+2. **The parts on the left: built ones alone, in plain groups.** Groups by what a part is for:
+   *The look*; *Controls*; *Menus, panels and dialogs*; *Lists*; *Messages and states*; *Content*
+   (facts, figures, tags, long text, badge, art); *Settings*; *Moving around and the bars*;
+   *Patterns*. Names as nouns without articles, each on one line (*Switch*, *Pills*, *Setting
+   row*, *Back and reload*). No tags; a part with options marked by nothing, as every part may
+   have them. What is not built goes into one closed group at the foot, *Not built yet*, and its
+   page says what builds it (faults 4–8). The names and groups change in `options.js`, whose ids
+   stay, so every link keeps working.
+3. **A part's page: the stage, then its tabs.** The heading alone (no state word, no file
+   breadcrumb; INTERFACE.md's section a link in *About*). Over the stage one line: the width as
+   a menu (*Full width*, *As in a 1100 window*, *As in a 1400 window*, *Custom* when dragged)
+   with the px figure in it, *Open in a window* as an icon button with its tooltip, and the
+   stage's own content (the six *On the stage only*) as small controls there, apart from the
+   options and never counted. The handle drawn as the kit's grip, with a tooltip (faults 9, 10,
+   15).
+4. **The right column: tabs, each short.** *Options · Its parts · About · Markup*, the kit's
+   pills joined. *Options*: the controls close together, each option's sentence a muted line cut
+   at one line, whole in its tooltip (the kit's rule for text cut short); *N changed · Reset all
+   · Copy link* stays in sight over them; options not built in a closed *Not built yet* at the
+   end. *About*: content, fixed, using it. *Markup*: the code, with Copy. *Loading the kit*
+   leaves the parts for a page of its own at the top of the left column, *Using the kit* (faults
+   11–13, 16, 17). One scrollbar per column, the page's own gone: the page no longer scrolls, its
+   columns do.
+5. **One rule for an option's control,** measured, not counted: a switch for on or off; pills
+   where every value fits side by side in the column, measured as the kit's pills do; else a menu
+   (fault 14).
+6. **Options that do not go together.** A link naming an option its `needs` rules out opens
+   with the kit's notice bar over the options: *Rows that open is off: it needs Tick boxes off*,
+   with *Set* doing that. A greyed option says what it needs in one line with *Set* beside it, its
+   sentence then in the tooltip; what a pick set back says so in the message, the kit's toast
+   with Undo, where it is seen whatever the column's scroll (faults 18, 19).
+7. **Narrow windows.** Under 1100 the left column folds into a menu button at the bar's start
+   (the parts and the search stay), so the stage and the right column stay side by side down to
+   900; under 900 the right column comes over the stage as the kit's panel from a button, the
+   stage still behind it (fault 20).
+
+**What it rests on.** Faults 12 and 20 are the largest: the options are the page's purpose and
+are where they cannot be seen with their effect; tabs and a fixed frame answer both. Using the
+kit's own parts (search popup, pills, notice, message, panel) shows them in use and costs no new
+code of the configurator's own.
+
+**The cost.** `app.js` mostly rewritten and `kit.html`'s frame styles; the configurator's suite
+reads 30 `kc-` names in 148 places, its checks of the frame rewritten; its 76 planted faults
+re-pointed, the gate about 76 minutes one at a time. The stage, the recipes and every part of the
+kit unchanged, so no other suite moves.
+
+**Weighed and not recommended.**
+- *Mend in place* (the version, Form, names, groups, the side's sections in tabs): an hour's
+  work, faults 1–8 and 12 answered, but the frame, the width line, the stage content among the
+  options and the narrow window stay (10, 11, 15, 18–20).
+- *One long page a part* (the stage, then the options under it, then the rest, as a design
+  system's docs): simplest to read, but a pick is made out of sight of the stage on any part with
+  more than a few options, the one thing the configurator is for.
+
+## For the owner
+
+1. The plan above, or one of the two weighed?
+2. The groups and the names in 2: as written, or others you prefer?
+3. *Compatibility*: read here as which options go together (faults 18–19). If you meant the
+   browsers it works in, or something else, say which.
+4. Then the looks: two or three variants of the page drawn side by side (the frame, the tabs, the
+   width line) for your pick, before any of it is built.
