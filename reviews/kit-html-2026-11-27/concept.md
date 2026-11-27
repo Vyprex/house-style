@@ -156,3 +156,7 @@ kit unchanged, so no other suite moves.
    browsers it works in, or something else, say which.
 4. Then the looks: two or three variants of the page drawn side by side (the frame, the tabs, the
    width line) for your pick, before any of it is built.
+
+**The owner's answer** (2026-11-27, to the report of all four): *"sounds good"*. Taken as the plan
+recommended, the groups and names as written and *compatibility* as read, each still open to
+change when the variants are seen. Next: the variants, then the build.
