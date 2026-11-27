@@ -29,16 +29,14 @@ H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 
 started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
 **Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
 second stage kept beside the first, which recipes would leave dead): **closed 11-27** (back the last; its gate 38 ran, 38 caught,
-0 missed): every built part drawn by a recipe, the checks' page framing nothing. For the owner's look: the ranked bar's own `width: 120px` on the checks' page; the group in a panel on the
-card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each status's
-series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf); the
-scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on `--bg`,
-not its card's ground; Open a chapter among the stage's own buttons, not in the part; the facts'
-rating, menu, figures' and tags' links said under the stage; the long texts 420 (the card's, its
-text 386) and 28 apart (its gap 12, the second's 16); tabs' click said under the stage, their
-230 a stage rule; back's two lines in `.app-words`, 520 at most (framed, the card was the stage's
-width). **Exact next step** (recommended 11-27, the owner to say): the owner's look above, on
-the kit served (`node kit/web/tools/serve.mjs`, 5178); then H7's *Not yet measured* (`:has()`,
+0 missed): every built part drawn by a recipe, the checks' page framing nothing. **The owner's
+look** (11-27): of what the recipes kept from the cards, only what a project would copy is put
+to the owner; the stage's own framing (widths, grounds, where a note is said) kept as built.
+Asked one at a time: the status menu's count, **taken out** (Count needs a filter); the ranked
+bar's `width: 120px` in the markup to copy, asked (recommended: a stage rule, as tabs' 230).
+Then, unasked: the checks' page's Type card says the heading 16, kit.css's 18 (482d1bf), its
+words set right. **Exact next step:** the ranked bar as the owner says; the Type card's words;
+then H7's *Not yet measured* (`:has()`,
 `draw()`), a fix before H7's whole run so it covers it. places.html is a harness now (two suites
 load it). On hand: the hook's 16 false sends-back (the last, 11-27: the gate's header's count).
 

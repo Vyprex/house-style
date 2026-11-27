@@ -4,9 +4,8 @@
 // first, and the status pickers, one menu for each kind. A filter: its chips over a list, Type
 // picking one, Genres several (in three states, left out on a second press), in columns with that
 // option; with Search box, Creator's names found as they are typed; with Slider, Length's value of
-// its own. With Count, each facet's count at its end, the series picking it would leave (a facet
-// leaving none greyed, saying why), and, not a filter, each status's series. What each said is
-// written under it; opening, choosing and closing are the kit's.
+// its own. With Count (a filter's alone), each facet's count at its end, the series picking it
+// would leave (a facet leaving none greyed, saying why). What each said is written under it; opening, choosing and closing are the kit's.
 
 import { creators, esc, statuses, statusNames, swatches } from '../common.js';
 
@@ -19,8 +18,6 @@ const search = words => `<label class="hk-search hk-pill"><svg class="hk-icon" d
 /** The Sort setting's sorts: its value, its words, its own order first and the two orders' words. */
 const sorts = [['added', 'Recently added', 'descending', 'Newest first|Oldest first'], ['title', 'Title', 'ascending', 'A to Z|Z to A'],
     ['read', 'Last read', 'descending', 'Newest first|Oldest first'], ['unread', 'Unread chapters', 'descending', 'Most first|Fewest first']];
-/** Each status's series in the library, for its count. */
-const inStatus = { reading: 23, planning: 41, paused: 7, completed: 58, dropped: 4 };
 const genreCounts = [['action', 'Action', 35], ['fantasy', 'Fantasy', 44], ['adventure', 'Adventure', 21], ['drama', 'Drama', 18], ['comedy', 'Comedy', 9], ['romance', 'Romance', 12]];
 const typeCounts = [['manhwa', 'Manhwa', 153], ['manhua', 'Manhua', 35], ['manga', 'Manga', 11], ['novel', 'Novel', 0]];
 const heads = { several: 'A series must have every genre picked', three: 'A series has every genre ticked and none crossed out · press again to leave one out' };
@@ -35,7 +32,7 @@ function notFilter(o) {
     <hk-menu id="app-sort" label="Sort" value="added" order="descending">${sorts.map(([v, n, first, orders]) => `<button data-value="${v}"${first === 'descending' ? ' data-first="descending"' : ''} data-orders="${orders}">${n}</button>`).join('')}</hk-menu>`
         : `<button class="hk-button" data-menu="app-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
     <hk-menu id="app-sort" label="Sort" value="added">${sorts.map(([v, n]) => `<button data-value="${v}">${n}</button>`).join('')}</hk-menu>`;
-    const statusItem = s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}${count(o, inStatus[s])}</button>`;
+    const statusItem = s => `<button data-value="${s}" style="--hk-swatch: ${swatches[s]}"><span class="hk-swatch"></span>${statusNames[s]}</button>`;
     return [place('app-sort-name', 'One of many', `<div class="hk-setting-row"><span class="hk-setting-label">Sort</span>
     ${sort}`),
     place('app-row-name', 'Actions on a row', `<div class="hk-list" style="--hk-columns: minmax(0, 1fr) 40px">

@@ -478,7 +478,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     // The menu (11-26), its options on the side. Not a filter: Sort's menu one of many, a pick said
     // and shown on its button; the row's actions, Sync greyed, Edit's press said; the status pickers,
     // one menu each kind, no counts. With Sort menu, the sorts and their orders, a sort said with its
-    // own order; with Count, each status's series. A filter: Genres in three states and in columns
+    // own order; Count greyed, as only a filter has one, and no status counted. A filter: Genres in three states and in columns
     // under its grey line, a second press leaving one out, said; Creator's names found as typed;
     // Length's slider writing its count, said; Type picking one, Novel greyed with its count of 0.
     const pickIn = (menu, value) => `d.querySelector('#${menu} [data-value="${value}"]')?.click()`;
@@ -497,10 +497,11 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     await opened('#menu?order=on&detail=on');
     const ms2 = JSON.parse(await inStage(`(() => { const m = d.getElementById('app-sort'), r = [m?.getAttribute('order'), m?.querySelectorAll(':scope > [data-orders]').length, !!d.querySelector('[data-menu="app-sort"] .hk-sort-sign')];
         ${pickIn('app-sort', 'title')}; r.push(${saidNow});
-        r.push([...d.querySelectorAll('#app-status .hk-count')].map(c => c.textContent).join());
+        r.push(d.querySelectorAll('#stage .hk-count').length);
         return JSON.stringify(r); })()`));
-    ok(ms2.join('|') === 'descending|4|true|Sort said sort: title, ascending|23,41,7,58,4',
-        `menu stage: with Sort menu, four sorts with their orders, its button's sign; Title said in its own order; with Count, each status's series (${JSON.stringify(ms2)})`);
+    ms2.push(await p.js(`document.getElementById('opt-detail')?.hasAttribute('disabled')`));
+    ok(ms2.join('|') === 'descending|4|true|Sort said sort: title, ascending|0|true',
+        `menu stage: with Sort menu, four sorts with their orders, its button's sign; Title said in its own order; Count greyed, no status counted (${JSON.stringify(ms2)})`);
     await opened('#menu?facets=three&columns=on&field=on&own=on&detail=on');
     const mf = JSON.parse(await inStage(`(() => { const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join()];
         const g = d.getElementById('app-genres');

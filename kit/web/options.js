@@ -175,7 +175,8 @@ export const parts = [
             { id: 'own', name: 'Slider for a value of one\'s own', says: 'A slider under the choices for a value of one\'s own.', group: 'The choices', onoff: true, default: 'off',
                 how: 'a facet button[data-own="{n}+ chapters"] holding only its .hk-count, then an hk-slider bare, set in by the menu\'s --hk-slider-inset; the menu writes the facet\'s words and value ("own:{n}") as the slider moves and says slide (detail: { value: n }) for the app to write the count; let go, it is picked and the menu stays open; the menu\'s value set to "own:{n}" moves the slider there',
                 needs: { facets: ['one', 'several', 'three'] }, why: 'a value of one\'s own is a filter\'s, beside its facets' },
-            { id: 'detail', name: 'Count at an item\'s end', says: 'A number at an item\'s end: how many it would leave.', group: 'Each item', onoff: true, default: 'off', how: '.hk-count last in the item' },
+            { id: 'detail', name: 'Count at an item\'s end', says: 'A number at an item\'s end: how many it would leave.', group: 'Each item', onoff: true, default: 'off', how: '.hk-count last in the item',
+                needs: { facets: ['one', 'several', 'three'] }, why: 'a count says what picking a facet would leave, so only a filter has one' },
         ],
         places: [
             { part: 'chips', marks: ['[data-menu]'], where: 'a filter\'s chip, opening the menu (hk-filter draws it)' },
