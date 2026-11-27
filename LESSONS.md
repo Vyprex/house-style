@@ -37,6 +37,20 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — A gate's watch ended on its header.** `draw()`'s gate, started by
+  `faults-detached.mjs`, was watched by a loop ending on `as they should be|not as they should`;
+  the header's line on the last whole run (*1 not as they should be*) matched it in the first
+  seconds, and the watch said END over a run just begun. Re-armed on the process alone (its pid,
+  from the starter's line). Proposed: the starter prints the line its file ends on, or a watch
+  waits on the pid it gives, never on words the header can hold.
+
+- **2026-11-27 — What § Now said a fault did was not measured.** It said the sub-rows bar's
+  `hidden` *flips each close and open*; measured, on the stage it never did (every box holds 12
+  rows and scrolls, so the bar shows closed and open alike): only a box that fits its rows turns
+  it, so `has-cost.mjs` was given `--short`. And the measure found a second cause the reading had
+  not: the same value written again on every open. A cause read from code is measured before it
+  is said as fact.
+
 - **2026-11-27 — A fault planted on a line that never runs, and the shell slip a third time.**
   *switch moved leaves its row faint* broke hk-switch's `if (row !== this.row)` branch, which no
   check could reach: moving an element calls its `disconnectedCallback` before its

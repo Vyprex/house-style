@@ -5,7 +5,8 @@
 // turns on). Prints, for opening and for closing, the style recalculations the press caused, the
 // elements they styled and their time, and the selectors that took the most of it, each one's time
 // (as timed with the stats on, which slows matching: the shares count, not the sums), how often it
-// was tried and matched; :has() ones marked. Read 2026-11-24: STATUS.md § Now.
+// was tried and matched; :has() ones marked; and how many scrollbars' hidden the presses turned
+// (a sub-rows box not drawn read 0/0, 2026-11-27). Read 2026-11-24: STATUS.md § Now.
 // browser.mjs does not pass on the browser's events, so this finds its own Chrome's port (the one
 // house-chrome- profile launch() made) and opens a second connection to the page for the trace.
 // node kit/measure/has-cost.mjs   (about a minute)
@@ -14,6 +15,8 @@
 // node kit/measure/has-cost.mjs --each   every :has() rule taken out but one, each in turn, the CPU
 //   not slowed and no stats: how many elements one open and one close style with it alone (with
 //   none, the opened group's; about five minutes)
+// --short with any of these: the pressed row's sub-rows cut to three, so its box fits them, as a
+//   series of few chapters does (every box on the stage holds 12 and scrolls)
 import { readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -21,7 +24,8 @@ import { launch, wait } from '../../checks/browser.mjs';
 import { serveKit } from '../web/test/server.mjs';
 
 const ROWS = 500, TIMES = 5, RATE = 4;
-const each = process.argv[2] === '--each', words = each ? [] : process.argv.slice(2), TOP = words.length ? 6 : 25;
+const args = process.argv.slice(2), short = args.includes('--short'), each = args.includes('--each');
+const words = each ? [] : args.filter(a => a !== '--short'), TOP = words.length ? 6 : 25;
 const profiles = () => readdirSync(tmpdir()).filter(n => n.startsWith('house-chrome-'));
 const had = new Set(profiles());
 const { server, port } = await serveKit();
@@ -61,16 +65,21 @@ try {
             return parent.querySelectorAll(':scope > .hk-row-group, :scope > .hk-row').length + ' rows, ' + document.querySelectorAll('#stage .hk-row').length + ' with the sub-rows'
                 + (out.length && !kept.length ? '; taken out: ' + (dropped.join(' | ') || 'nothing') : ''); })()`);
         await wait(800);
+        if (short) await p.js(`[...document.getElementById(document.querySelector('#stage .hk-row-toggle').getAttribute('aria-controls')).querySelectorAll('.hk-row')].slice(3).forEach(r => r.remove())`);
         await p.js(`document.querySelector('#stage .hk-row-group:has(.hk-row-toggle)').scrollIntoView({ block: 'start' })`);
+        await p.js(`(() => { window.hkFlips = 0; new MutationObserver(rs => { for (const r of rs) if (r.target.matches('hk-scrollbar')) window.hkFlips++; })
+            .observe(document.getElementById('stage'), { attributes: true, attributeFilter: ['hidden'], subtree: true }); })()`);
         await p.send('Emulation.setCPUThrottlingRate', { rate });
-        const ways = { rows, open: { recalcs: 0, elements: 0, ms: 0, selectors: new Map() }, close: { recalcs: 0, elements: 0, ms: 0, selectors: new Map() } };
+        const ways = { rows, open: { recalcs: 0, elements: 0, ms: 0, flips: 0, selectors: new Map() }, close: { recalcs: 0, elements: 0, ms: 0, flips: 0, selectors: new Map() } };
         for (let i = 0; i < times * 2; i++) {
             const way = ways[i % 2 === 0 ? 'open' : 'close'];
             events = [];
             await send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['devtools.timeline', ...(stats ? ['disabled-by-default-blink.debug'] : [])] } });
             await wait(150);
+            await p.js('window.hkFlips = 0');
             await p.click('#stage .hk-row-toggle');
             await wait(rate > 1 ? 2500 : 800);
+            way.flips += await p.js('window.hkFlips');
             await new Promise(r => { done = r; send('Tracing.end'); });
             // The recalculations after the click (the trace's own clock), each one's elements and time.
             const click = events.find(e => e.name === 'EventDispatch' && e.args?.data?.type === 'click')?.ts ?? 0;
@@ -90,14 +99,14 @@ try {
     }
 
     console.log(`Chrome ${(await p.send('Browser.getVersion')).result.product}; ${ROWS} rows wanted, `
-        + (each ? 'one open and one close each way, the CPU not slowed' : `CPU ${RATE}× slower, ${TIMES} presses each way`));
+        + (each ? 'one open and one close each way, the CPU not slowed' : `CPU ${RATE}× slower, ${TIMES} presses each way`) + (short ? '; the pressed row\'s sub-rows cut to 3' : ''));
     if (each) {
         await p.load(`http://localhost:${port}/configurator/stage.html?part=list&sub-rows=on&picks=off&picture=cover&gap=24`);
         const all = await p.js(`(() => { const out = new Set();
             const walk = list => { for (const r of list) { if (r.cssRules && !r.selectorText) walk(r.cssRules); else if (r.selectorText?.includes(':has(')) out.add(r.selectorText); } };
             for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch { /* not ours */ } }
             return [...out]; })()`);
-        const line = (w, what) => console.log(`  open ${String(w.open.elements).padStart(5)}  close ${String(w.close.elements).padStart(5)}  ${what}`);
+        const line = (w, what) => console.log(`  open ${String(w.open.elements).padStart(5)}  close ${String(w.close.elements).padStart(5)}  bars ${w.open.flips}/${w.close.flips}  ${what}`);
         line(await press({ out: [':has('], times: 1, rate: 1, stats: false }), '(no :has() rule)');
         for (const s of all) line(await press({ out: [':has('], kept: [s], times: 1, rate: 1, stats: false }), s.slice(0, 150));
         line(await press({ times: 1, rate: 1, stats: false }), '(every rule, as built)');
@@ -107,7 +116,7 @@ try {
         for (const name of ['open', 'close']) {
             const w = ways[name], all = [...w.selectors].sort((a, b) => b[1].us - a[1].us), sum = all.reduce((n, [, k]) => n + k.us, 0);
             const has = all.filter(([s]) => s.includes(':has(')).reduce((n, [, k]) => n + k.us, 0);
-            console.log(`\n${name}, ${TIMES} presses: ${w.recalcs} recalculations, ${w.elements} elements styled, ${Math.round(w.ms)} ms (stats on); `
+            console.log(`\n${name}, ${TIMES} presses: ${w.recalcs} recalculations, ${w.elements} elements styled, ${Math.round(w.ms)} ms (stats on), ${w.flips} scrollbars' hidden turned; `
                 + `${all.length} selectors timed, ${Math.round(sum / 1000)} ms, of it :has() ${Math.round(has / 1000)} ms (${Math.round(100 * has / (sum || 1))}%)`);
             for (const [s, k] of all.slice(0, TOP))
                 console.log(`  ${(k.us / 1000).toFixed(1).padStart(7)} ms ${String(Math.round(100 * k.us / (sum || 1))).padStart(3)}%  tried ${String(k.tried).padStart(7)}  matched ${String(k.matched).padStart(6)}  ${s.includes(':has(') ? 'HAS ' : '    '}${s.slice(0, 140)}`);

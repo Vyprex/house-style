@@ -856,6 +856,15 @@ const area = '#scroll-area', bar = '#scroll-area + hk-scrollbar';
 await p.centre(area);
 ok(await p.js(`(() => { const a = document.querySelector(${q(area)}); return a.clientWidth === a.parentElement.clientWidth; })()`), 'scrollbar: the box keeps its whole width, the bar over its edge');
 ok(await p.js(`!document.querySelector(${q(bar)}).hidden`) && await p.js(`document.querySelector('#scroll-short + hk-scrollbar').hidden`), 'scrollbar: shown with something to scroll, absent with nothing');
+// A box taken out of sight (a row's sub-rows closed) and back: its bar's hidden never written, so
+// no :has() over [hidden] is set off (H7: a box not drawn read 0 of 0 and turned it each time).
+await p.js(`(() => { const b = document.querySelector('#scroll-short + hk-scrollbar'); window.barWrites = 0;
+    new MutationObserver(rs => { window.barWrites += rs.length; }).observe(b, { attributes: true, attributeFilter: ['hidden'] });
+    b.parentElement.style.display = 'none'; })()`);
+await settled();
+await p.js(`document.querySelector('#scroll-short').parentElement.style.display = ''`);
+await settled();
+ok(await p.js(`window.barWrites === 0 && document.querySelector('#scroll-short + hk-scrollbar').hidden`), `scrollbar: a box hidden and shown again leaves its bar's hidden unwritten (${await p.js('window.barWrites')} writes)`);
 const hRect = await rect(bar + ' .hk-scroll-handle'), tRect = await rect(bar + ' .hk-scroll-track');
 const expect = await p.js(`(() => { const a = document.querySelector(${q(area)}); return Math.max(36, a.clientHeight / a.scrollHeight * ${tRect.h}); })()`);
 ok(Math.abs(hRect.h - expect) < 1, 'scrollbar: the handle as long as the part in sight');

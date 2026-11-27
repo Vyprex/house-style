@@ -144,9 +144,12 @@ class HkScrollbar extends HTMLElement {
     handleHeight(m, trackHeight) { return Math.max(minHandle, m.size * trackHeight); }
     draw() {
         const el = this.scroller;
-        if (!el) return;
+        // A box not drawn (a row's sub-rows closed) reads 0 of 0, which is not its size: the bar
+        // stays as it was, so opening and closing do not turn its hidden each time, and every
+        // :has() over [hidden] with it (H7: a press styled thousands of rows more).
+        if (!el || (!this.hasAttribute('page') && !el.getClientRects().length)) return;
         const m = this.measure();
-        this.hidden = m.size >= 1;
+        if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;
         if (this.hidden) return;
         // A list's head row stays at the top of the box as the rows scroll under it: the bar starts below it.
         const head = this.hasAttribute('page') ? null : el.querySelector('.hk-list-head');

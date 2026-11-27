@@ -197,7 +197,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
   list at a press: a list with rows that open, and a status picker whose menu is open, carry the
   kit's own marks (measured: a press styles the opened group's rows alone, 6529 elements over 5
   opens and 5101 over 5 closes before, 1479 and 89 after; its frames those with no `:has()` rule
-  at all). On the *Animations*
+  at all). A box out of sight leaves its scrollbar as it was, so one whose rows fit sets off no
+  look of the list at each press (measured 2026-11-27, a box of three rows: 6393 elements over 5
+  opens and 5920 over 5 closes before, 2261 and 858 after). On the *Animations*
   scale, none under Off; only the press moves them, so what is drawn open, or cut once its words
   come, shows still. Reason: what opens at once reads as a jump the chevron alone does not
   explain; rows that make way, or a fold, say where it came from.

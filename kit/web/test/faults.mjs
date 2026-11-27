@@ -423,6 +423,8 @@ const faults = [
     { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
     // The box's scrollbar and wheel.
     { name: 'scrollbar not drawn', file: bars, text: 'const read = () => this.draw();', with: 'const read = () => {};', suite: lo, check: "sub-rows: once opened, the box's scrollbar" },
+    { name: 'scrollbar drawn from a box not drawn', file: bars, text: "if (!el || (!this.hasAttribute('page') && !el.getClientRects().length)) return;", with: 'if (!el) return;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
+    { name: 'scrollbar hidden written again', file: bars, text: 'if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;', with: 'this.hidden = m.size >= 1;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'wheel the browser\'s', file: bars, text: "if (!page) el.addEventListener('wheel', wheel, { passive: false });", with: '', suite: lo, check: 'sub-rows: the wheel moves the box' },
     { name: 'wheel stops at the end', file: bars, text: 'if (!this.glide && (dir > 0 ? el.scrollTop >= max - 0.5 : el.scrollTop <= 0.5)) return;', with: '', suite: lo, check: "sub-rows: from the box's end" },
     { name: 'wheel glides on an uncancelable turn', file: bars, text: 'if (!e.cancelable || !rows.length', with: 'if (!rows.length', suite: 'list', check: "wheel: a turn the browser will not let be stopped is the browser's" },

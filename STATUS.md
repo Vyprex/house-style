@@ -22,18 +22,20 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
 **`:has()` over `aria-checked` fixed and committed** (11-27, `kit/measure/check-cost.mjs`; the
 commit says what and how): a press styles its own row, 60–470 elements, not 1306–9500. Its gate
-**42 ran, 42 caught, 0 missed** (1274 s). **`draw()`**: a box not drawn reads 0/0, so a
-sub-rows bar's `hidden` flips each close and open (`[hidden]` in three `:has()`); fix: return
-when `!el.getClientRects().length` (not `page`), measured first (bar flips, `has-cost.mjs`).
-Unmeasured: `:hover`, `:focus-visible` inside `:has()` (kit.css 1362, 1405, 1460, 1504, 1889–90).
+**42 ran, 42 caught, 0 missed** (1274 s). **The scrollbar's `draw()` fixed and committed**
+(11-27): a box not drawn reads 0 of 0 and is left as it was, and `hidden` is written only when it
+changes. Measured (`has-cost.mjs --short`, a box that fits its rows; every box on the stage
+scrolls and never turned it): 5 presses each way styled 6393/5920 elements, now 2261/858. Its
+gate **3 ran, 3 caught, 0 missed** (115 s). Unmeasured: `:hover`, `:focus-visible` inside `:has()` (kit.css 1362, 1405, 1460, 1504, 1889–90).
 No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults,
 about 6 hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Exact next step:** `draw()` (above: measured first, then the fix, its check, the gate), then
-`:hover`; all before H7's whole run. places.html is a harness
-now (two suites load it). On hand: the hook's 18 false sends-back (the last three, 11-27: the gate's header's count,
-twice, the whole run's "1155 caught" in it).
+**Exact next step:** `:hover` and `:focus-visible` inside `:has()` (above), measured first with
+`has-cost.mjs` (a hover is no press: a way to trace one is to be made), then any fix, its check, the
+gate; all before H7's whole run. places.html is a harness
+now (two suites load it). On hand: the hook's 19 false sends-back (the last four, 11-27: the gate's header's count,
+twice, the whole run's "1155 caught" in it, and a `--list` read as a run ended).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
