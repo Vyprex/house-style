@@ -301,7 +301,36 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
 
-## The build, where it stands (2026-11-27, handed over at 236k)
+## The build, where it stands (2026-11-27, second session, handed over at ~175k)
+
+**Steps 1–4 done, uncommitted.** `app.js` rewritten whole as settled below (and the version export
+in `options.js`); `kit.html` working, seen in headless Chrome at 1400 and 1000 (no page error, the
+bar 56, the page never scrolls, the notice for `#list?sub-rows=on`, Find a part, the tabs). Found
+while building: the stage's 1 px edge took 2 px from the part's window (the frame drew 438 for 440):
+the stage is now set to the width plus its edge. The stage's line is one height (36), so a part
+drawn in place keeps its stage where it was (a 1 px growth failed check 16). Pills measured: on
+the list 2 of 14 value options stay pills, the rest are menus (a menu's button at most 176, its
+value cut with …). In a 1000 window *As in a 1100 window* is greyed: the stage has more room in
+1100 than in 1000 now the side no longer goes under it.
+
+**The suite** (`configurator.test.mjs`): 4, 5, 10, 11 and 12 rewritten as step 4 says; new checks
+for the notice (fault 18), Find a part (Ctrl K, typed, ↓ Enter) and the tabs (About alone; a part
+opened again on Options, its scroll kept). **277 ran, 277 passed**; `catalogue.test.mjs` passes.
+
+**Next, step 5:** `faults.mjs --planted` says **25 of 1472 stale**, all the configurator's: says
+unshown, put back unsaid, undo restores one, control moves under the pointer, link shown by the
+page's scroll, full width always offered, markup breaks words, options unmarked, a dressed part
+called a pattern, a pattern called a part, a group out of its tier, a group in no tier, a part in
+no group, the side without its tiers, a lone group's heading repeated, a tier's heading a group's
+size, reset all drops the width, preset forgets the side, coming page in sight, a built part
+without its recipe, a recipe with no options marked options, a recipe with no options said
+Options, needs line at its top, a part's id twice, a part's name twice. Each re-pointed at the code
+doing that job now, or replaced by one of the new behaviour (the tags' two by folding's; new ones
+for the notice, Find a part, the tabs, the width menu, the stage's edge). Then the owner's look
+(`kit.html` served, the steps of this Round's plan), then the gate (`faults.mjs --changed`,
+started outside Claude Code, watched), its numbers in the commit.
+
+### The first session's handover (kept for what it settled)
 
 Nothing committed yet; on disk, uncommitted:
 - **Step 1 done.** `kit/web/tools/icons.mjs` and `icons.js` regenerated from lucide-static 1.56.0
