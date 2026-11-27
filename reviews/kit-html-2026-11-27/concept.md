@@ -194,3 +194,11 @@ drawing, not the recipe.
 option's sentence in sight. C if the options are to be scanned rather than read. The three
 differences (the frame, where *Find a part* stands, the sentence shown or in a tooltip) mix
 freely: a pick can take one from each.
+
+**The owner's pick** (2026-11-27): *"Go with C, but with A's way of doing the tabs on the right
+(Options, its parts, etc) and with a different background (not dotted) and the categories on the
+left look to much like the part tabs, yk?"* So: C, its tabs A's joined pills; its well another
+ground than dots; the groups' headings on the left set apart from the part links, which they read
+too like (now 11 px faint capitals over 13 px muted links, both in one column). The next step
+draws those three in `taste.html` (as C, the others left for comparison) and shows the owner,
+before the build.
