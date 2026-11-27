@@ -2,8 +2,8 @@
 // is pressed, the stage is in sight with nothing drawn in it, and how many frames until it stands at
 // its height. kit.html loaded at one part, then each part's link pressed in turn; for each frame
 // until the page is whole and 30 frames on, a recorder in kit.html notes the stage's frame: its
-// height, and what it shows: blank (no page yet, or about:blank), hidden (the checks' page still
-// cut down, kp-pruning), unready (stage.html before its recipe has drawn #stage), or drawn.
+// height, and what it shows: blank (no page yet, or about:blank), unready (stage.html before its
+// recipe has drawn #stage), or drawn.
 // The frames still showing the previous part's stage, before kit.html redraws at its hashchange,
 // are counted apart and the rest counted from the first new one; a stage drawn in place (the
 // same frame, 11-25) is the previous part's until its address changes, and each frame the page's
@@ -30,7 +30,7 @@ try {
             // The stage in sight: not one of a page drawn unseen (.kc-coming) while the page before stays.
             const inSight = () => [...document.querySelectorAll('.kc-stage iframe')].find(f => !f.closest('.kc-coming'));
             const t0 = performance.now(), old = inSight(), was = old?.contentDocument?.location.search;
-            // Which part a stage shows: from its address (stage.html?part=, fixture.html?only=&card=), set as it draws one.
+            // Which part a stage shows: from its address (stage.html?part=), set as it draws one.
             const heading = () => document.querySelector('#kc-page > .kc-shown h1')?.textContent;
             const headingBefore = heading();
             const look = () => {
@@ -42,7 +42,6 @@ try {
                 if (f && f === old && d?.location.search === was && !(drawing && document.documentElement.dataset.ready === 'true')) shows = 'previous';
                 else if (f) {
                     if (!d || d.URL === 'about:blank' || !d.body) shows = 'blank';
-                    else if (d.documentElement.classList.contains('kp-pruning')) shows = 'hidden';
                     else if (d.getElementById('stage') && !d.getElementById('stage').childElementCount && /stage\\.html/.test(d.URL)) shows = 'unready';
                     else shows = 'drawn';
                 }

@@ -6,9 +6,6 @@
 <title>The house kit</title>
 <link rel="icon" href="data:,">
 <script src="../theme-early.js" data-app="house-kit"></script>
-<!-- One part framed (?only=): the page unseen until its script has cut it down to that part.
-     Drawn whole first, its heading and every section showed an instant on kit.html's stage (H7). -->
-<script>if (new URLSearchParams(location.search).has('only')) document.documentElement.classList.add('kp-only', 'kp-pruning');</script>
 <link rel="stylesheet" href="../kit.css">
 <style>
     /* The checks' page (once kit.html, before the configurator took that name): its frame is
@@ -90,14 +87,6 @@
     .kp-icons > div > span { display: grid; }
     .kp-icons b { color: var(--text); font-weight: var(--weight-regular); font-size: var(--type-secondary); }
     .kp-icons code { font-size: var(--type-caption); color: var(--text-faint); }
-
-    /* One part framed on the configurator's stage: its own heading and words are the configurator's. */
-    .kp-only .kp { max-width: none; padding: var(--space-4); }
-    .kp-only .kp-section { margin-top: 0; }
-    .kp-only .kp-section > h2, .kp-only .kp-section > p:not(.kp-said) { display: none; }
-    /* The cards kept, one under another at the stage's width: the width handle alone narrows them. */
-    .kp-only .kp-controls { grid-template-columns: minmax(0, 1fr); }
-    .kp-pruning body { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -973,7 +962,7 @@ import '../marker.js';
     // reduced motion starts them at Off until one is chosen here or on the configurator's top bar.
     const motionKept = motionStore('house-kit');
     let { level: motion, off: motionOff } = motionKept.load();
-    const motionChosen = () => { motionKept.save({ level: motion, off: motionOff }); renderMotion(); if (parent !== window) parent.postMessage({ motion, off: motionOff }, location.origin); };
+    const motionChosen = () => { motionKept.save({ level: motion, off: motionOff }); renderMotion(); };
     function renderMotion() {
         setMotion(motion, motionOff);
         document.getElementById('motion-levels').innerHTML = '';
@@ -1018,35 +1007,9 @@ import '../marker.js';
 
     store.save(themes);
     render();
-    // Framed by the configurator, the page follows its top bar: a theme through the browser's
-    // storage, the animations by a message (and the other way, a message to it above).
+    // A theme chosen in another tab (the configurator's top bar) followed through the browser's storage.
     addEventListener('storage', e => { if (e.key === 'house-kit.theme') { themes = store.load(); render(); } });
-    addEventListener('message', e => { if (e.origin === location.origin && e.data?.motion) { motion = e.data.motion; renderMotion(); } });
     renderMotion();
-
-    // The configurator (kit.html) frames one part of this page, until the part has a recipe there:
-    // ?only=<section id>, with &card=<the start of a card's heading> for each card to keep. Unseen
-    // until cut down here (kp-pruning, in its head). A part pressed from here is loaded anew in
-    // kit.html: the parts it frames from here are too few to draw one in place of another (11-26).
-    const cut = search => {
-        const only = new URLSearchParams(search);
-        const hide = el => { el.hidden = true; };
-        for (const s of document.querySelectorAll('.kp > *')) if (s.id !== only.get('only')) hide(s);
-        // Everything but the cards kept, what holds them, the said lines and the layers they open.
-        const cards = only.getAll('card');
-        const keep = [...document.querySelectorAll(`#${only.get('only')} .kp-control`)]
-            .filter(c => cards.some(t => c.querySelector(':scope > h3')?.textContent.startsWith(t)));
-        const prune = el => { for (const c of el.children) {
-            if (keep.includes(c) || c.matches('.kp-said, dialog, hk-menu, hk-popover, hk-selection-bar')) continue;
-            if (keep.some(k => c.contains(k))) prune(c); else hide(c);
-        } };
-        if (cards.length) prune(document.getElementById(only.get('only')));
-        if (location.search !== '?' + only) history.replaceState(history.state, '', '?' + only);
-    };
-    if (new URLSearchParams(location.search).has('only')) {
-        cut(location.search);
-        document.documentElement.classList.remove('kp-pruning');
-    }
 </script>
 </body>
 </html>

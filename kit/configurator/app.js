@@ -3,9 +3,8 @@
 // house allows beside it, what a project fills in freely, what is fixed, and the markup shown.
 //
 // The state is in the address, kit.html#<part>?<option>=<value>&w=<stage width>, so what is on
-// screen can be sent and the checks can open it. A part with a recipe (configurator/recipes/<id>.js)
-// is drawn by configurator/stage.html from that state; a part without one yet frames its section
-// of the checks' page (web/test/fixture.html?only=…) as it is, marked not yet configurable.
+// screen can be sent and the checks can open it. Each built part has a recipe
+// (configurator/recipes/<id>.js), drawn by configurator/stage.html from that state.
 
 import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, motionStore, setMotion } from '../web/theme.js';
 import { fillIcons } from '../web/icons.js';
@@ -17,8 +16,9 @@ import '../web/order.js';
 import '../web/marker.js';
 import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
 
-/** The parts with a recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }. */
-const recipes = Object.fromEntries(await Promise.all(['list', 'badge', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'notice', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'icon-button', 'setting-group', 'settings', 'panel', 'message', 'key-editor', 'menu', 'themes', 'colours', 'type', 'space', 'motion', 'icons', 'scrollbar', 'empty', 'page-waiting', 'backdrop', 'facts', 'stats', 'tags', 'more', 'theme-picker', 'tabs'].map(async id => [id, (await import(`./recipes/${id}.js`)).default])));
+/** Each built part's recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }.
+ *  Every built part has one (11-26): no list kept beside the catalogue. */
+const recipes = Object.fromEntries(await Promise.all(parts.filter(p => p.state === 'built').map(async ({ id }) => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
 /** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
 const withOptions = p => configurable.has(p.id) && p.options?.length > 0;
@@ -153,23 +153,16 @@ const stageRoom = frame => Math.max(320, Math.floor(innerHeight - (frame.getBoun
 let fitStage = () => {};
 addEventListener('resize', () => fitStage());
 
-/** Where the stage's page is: the part's recipe, or its section of the checks' page. */
+/** Where the stage's page is: stage.html, drawing the part's recipe. */
 function stageUrl({ part, picked }) {
-    if (configurable.has(part.id)) {
-        const q = new URLSearchParams({ part: part.id, ...picked });
-        return 'configurator/stage.html?' + q;
-    }
-    const q = new URLSearchParams({ only: part.fixture.section });
-    for (const c of part.fixture.cards ?? []) q.append('card', c);
-    return 'web/test/fixture.html?' + q;
+    return 'configurator/stage.html?' + new URLSearchParams({ part: part.id, ...picked });
 }
 
 /** The part's state in a word beside its heading, the sentence behind it in its tooltip. */
 function stateHtml(part) {
     const [label, tip] = part.state !== 'built' ? [sentence(laterOf(part).word), laterOf(part).tip]
         : withOptions(part) ? ['Options', 'Built, with its options beside: each one changes the stage']
-        : configurable.has(part.id) ? ['Built', 'Built, with no options: the stage draws it as an app does']
-        : ['Built', 'Not yet configurable: the stage shows its section of the checks\' page as it is'];
+        : ['Built', 'Built, with no options: the stage draws it as an app does'];
     return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
 }
 
@@ -345,10 +338,10 @@ const whole = is => { if (is) document.documentElement.dataset.ready = 'true'; e
  * the place of the page before in one frame: a part's tab never shows an empty stage, nor one
  * growing to its height (the owner, 11-25). Pressed again meanwhile, the page coming is dropped.
  * Drawn first, it is the first .kc-stage, #kc-side… of the document, which the code below reads.
- * Where the stage in sight is a recipe's and so is the new part, the part is drawn in that stage's
- * page as it stands (keptFrame, ~70 ms a page loaded anew, 11-25): the page around it drawn unseen,
- * apart, and put round the stage in the same frame as it is drawn. The one part still framed from
- * the checks' page (back) is loaded anew, as is any part pressed from it.
+ * Where the stage in sight can draw a part, the new part is drawn in that stage's page as it stands
+ * (keptFrame, ~70 ms a page loaded anew, 11-25): the page around it drawn unseen, apart, and put
+ * round the stage in the same frame as it is drawn. A stage gone to another page (back's link to
+ * places.html) is loaded anew.
  */
 let coming = null;
 /** Counts each part or pick asked for: a stage drawn in place for one asked before it is left as it is. */
@@ -358,7 +351,7 @@ let drawing = 0;
 function keptFrame(part) {
     if (part.state !== 'built') return null;
     const frame = page.querySelector(':scope > .kc-shown .kc-stage iframe');
-    return configurable.has(part.id) && frame?.contentWindow?.drawPart ? frame : null;
+    return frame?.contentWindow?.drawPart ? frame : null;
 }
 /** Asks `frame`'s page to draw the part at `url` in place: a promise of true once drawn, false where a later one came. */
 function drawIn(frame, url) {
@@ -458,10 +451,10 @@ function renderPart() {
         if (doc.URL === 'about:blank') return;
         // Fitted before it is shown, so it is seen at its height from its first frame; then the page whole.
         const fit = () => { fitTo(frame); shown(); };
-        // Drawn once the stage says so: a recipe's stage says it itself, after this load where its
-        // recipe came late; a section of the checks' page is drawn by the time it has loaded.
+        // Drawn once the stage says so, after this load where its recipe came late (places.html,
+        // opened by back's link, says so too, once its screen has arranged itself).
         const stage = doc.documentElement;
-        if (!configurable.has(part.id) || stage.dataset.ready === 'true') fit();
+        if (stage.dataset.ready === 'true') fit();
         else new MutationObserver((_, o) => { o.disconnect(); fit(); }).observe(stage, { attributeFilter: ['data-ready'] });
     });
     frame.src = stageUrl(state);
@@ -473,8 +466,8 @@ function renderPart() {
 function pageHtml(part, picked) {
     const stage = part.state === 'built'
         ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
-           <button class="hk-button quiet" id="kc-full">Full width</button>${configurable.has(part.id)
-        ? '<button class="hk-button quiet" id="kc-window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app\'s window. It follows what is picked here.">Open as a window</button>' : ''}</div>
+           <button class="hk-button quiet" id="kc-full">Full width</button>
+           <button class="hk-button quiet" id="kc-window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app\'s window. It follows what is picked here.">Open as a window</button></div>
            <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
            <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
            <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
@@ -513,21 +506,12 @@ function showLink() {
 /** The markup as text, each piece with a hyphen kept whole, so a line breaks between attributes, never inside a class. */
 const markupHtml = s => esc(s).replace(/\S*-\S*/g, w => `<span class="kc-whole">${w}</span>`);
 
-/** The markup of exactly what the stage shows: the recipe's, or the framed section without what it hides. */
+/** The markup of exactly what the stage shows: the recipe's. */
 function showMarkup() {
-    const doc = stageFrame()?.contentDocument;
     const code = document.getElementById('kc-code');
-    if (!doc || !code) return;
-    if (configurable.has(shownPart.id)) {
-        code.innerHTML = markupHtml('<!-- Each svg[data-icon] is iconSvg(<its name>) from web/icons.js; the rows are the app\'s, written from its data. -->\n'
-            + recipes[shownPart.id].markup(state.picked, { print: true }));
-        return;
-    }
-    const shown = doc.getElementById('stage') ?? doc.getElementById(shownPart.fixture?.section);
-    if (!shown) { code.textContent = ''; return; }
-    const copy = shown.cloneNode(true);
-    for (const h of copy.querySelectorAll('[hidden]')) h.remove();
-    code.innerHTML = markupHtml((copy.id === 'stage' ? copy.innerHTML : copy.outerHTML).trim());
+    if (!code) return;
+    code.innerHTML = markupHtml('<!-- Each svg[data-icon] is iconSvg(<its name>) from web/icons.js; the rows are the app\'s, written from its data. -->\n'
+        + recipes[shownPart.id].markup(state.picked, { print: true }));
 }
 
 // --- The stage's width ------------------------------------------------------------------------

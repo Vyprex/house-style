@@ -37,6 +37,38 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — A watch that waited for the good ending alone, and a fault named at a check
+  that saw it by timing.** *Stage shown before fitted* (`fitStage();` gone, the ResizeObserver
+  fitting alone) was caught by check 15 in one gate and missed in two. Read, not guessed: check
+  15 takes every frame of a stage kept as *before*, so it judges only a page loaded anew, where
+  the observer mostly fits before paint; check 16 looks at the kept stage each frame, and a draw
+  (an import, no frame of its own) always lands between two looks, the observer only after the
+  next. Pointed at check 16: 1 ran, 1 caught, 0 missed. Its first run did not plant it: the clean
+  pass threw at check 15's new wait on places.html, `d.documentElement.dataset` read while the
+  page loading had no root yet (`until` retries a false, not a throw; both new waits now read
+  `documentElement?.`). The Monitor over it waited only for the closing count, so the run ended
+  at 07:18 and the watch sat silent until it expired 15 minutes on. Kept: a watch on a run ends
+  on its process gone and on an error line too, not on the good line alone. The gate's next watch,
+  so widened, ended at once: *as they should be* matched the header's last whole run (*1 not as
+  they should be*); the closing line is matched by its own end, `(n s, n at once)`.
+
+- **2026-11-26 — Faults whose path went with the code.** Back's recipe left nothing framed from
+  the checks' page, and the 26 faults *X framed from the checks' page* (an id out of app.js's
+  recipe list) lost their meaning: stage.html imports the recipe itself, so the part would still
+  be drawn, only the Markup panel throwing. Seen by reading what each would now do, not by a
+  run; the list was derived on the owner's word and the faults went. Kept: when a path is
+  removed, the faults that sent a part down it are read for what they now plant. That read
+  missed one whose path stayed: the gate (37 ran, 36 caught, 1 missed) found *page before
+  dropped at once* unseen, as check 15's presses were all drawn in place now and the page loaded
+  anew is reached from a built part only by back's stage gone to places.html; check 15 presses
+  one part from there, after its own (started there instead, it lost *stage shown before
+  fitted*, which its first press from badge catches). So the read takes in the paths left too:
+  which check still reaches each. Also: the
+  edits spanning 38 and 30 lines went by script files that stop at a count that differs, as
+  CLAUDE.md allows, none by `sed -i`; a stray `cat >` waiting on input hung a command 2
+  minutes; and a Monitor armed beside a background command's own notice was a second watch,
+  stopped at once (the 11-26 entry below).
+
 - **2026-11-26 — A part leaving the checks' page took a fault's only check with it.** Tabs'
   recipe left back alone framed from the checks' page. Check 14 (*a part's first frames*) said
   it pressed three parts framed there; the facts and Settings had long had recipes, so tabs was

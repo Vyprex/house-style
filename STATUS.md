@@ -28,22 +28,19 @@ yet). H7's whole run was cancelled a minute in (0 ran, 0 caught, 0 missed); the 
 H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 hours; never
 started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
 **Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
-second stage kept beside the first, which recipes would leave dead): every built part drawn by a
-recipe in `kit/configurator/recipes/`, so each press draws in place, drawing what its card on the
-checks' page shows, nothing new; 7g checks and faults beside each, a fault's text never ending at
-a list's `]`. **Done** to tabs (11-26, each gate in its commit). For
-the owner: the ranked bar's own `width: 120px` on the checks' page; the group in a panel on the
+second stage kept beside the first, which recipes would leave dead): **closed 11-27** (back the last; its gate 38 ran, 38 caught,
+0 missed): every built part drawn by a recipe, the checks' page framing nothing. For the owner's look: the ranked bar's own `width: 120px` on the checks' page; the group in a panel on the
 card's `--surface-low` (`.app-card`); the menu with Count and no filter counting each status's
 series, the one thing not on the cards; the Type card's heading 16, kit.css's 18 (482d1bf); the
 scrolling boxes, the empty list and the backdrop's screen 520 at most; the empty list on `--bg`,
 not its card's ground; Open a chapter among the stage's own buttons, not in the part; the facts'
 rating, menu, figures' and tags' links said under the stage; the long texts 420 (the card's, its
 text 386) and 28 apart (its gap 12, the second's 16); tabs' click said under the stage, their
-230 a stage rule. **Exact next step:** back, the last, as tabs' commit (*Open* first, then cards,
-recipe, 7g checks and faults, suite, the gate `tools/faults-detached.mjs --changed --at-once 1`).
-`#back`'s two checks frame it, check 14 too (*framed part seen uncut*); then the checks' page
-frames nothing: its `?only=` cut, `kp-pruning`, check 14's part and check 15's *to the checks'
-page* go, weighed then. On hand: `:has()`, `draw()`; the hook's 13 false sends-back.
+230 a stage rule; back's two lines in `.app-words`, 520 at most (framed, the card was the stage's
+width). **Exact next step:** put the owner's look above to the owner and ask what kit work comes
+next. On hand: `:has()`,
+`draw()`; the hook's 16 false sends-back (the last, 11-27: the gate's header quoting the last whole
+run's count taken as its ending).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

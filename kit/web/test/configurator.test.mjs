@@ -12,6 +12,11 @@ import { parts, partOf, valuesOf, orderOf, isBuilt, whyNot, whyNotValue, pickedO
 import { p, ok, base, until, settled, eased, slowed, resize, opened, onStage, finish } from './suite.mjs';
 import { placedReader } from './placed.mjs';
 
+// 0. Every built part drawn by a recipe (back the last, 11-26): kit.html loads one for each built
+// part of the catalogue, none framed from the checks' page. First, as kit.html loads none without it.
+const unrecipied = parts.filter(x => x.state === 'built' && !existsSync(new URL(`../../configurator/recipes/${x.id}.js`, import.meta.url))).map(x => x.id);
+ok(unrecipied.length === 0, `configurator: every built part drawn by a recipe (${unrecipied.join(', ') || 'none without'})`);
+
 // What the stage shows, as the eye would tell two states apart: each visible element's kind, place
 // and size, its corners, ground (a drawn one too, as the slider's mark) and edge, and the words of
 // each leaf. Class names are left out, so an option that only adds a class changes nothing here.
@@ -180,10 +185,6 @@ const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
-// On a part whose card stands in a .kp-controls grid: the lists' cards keep 420 (.kp-lists).
-await opened('#back');
-const card = JSON.parse(await inStage(`JSON.stringify([[...d.querySelectorAll('.kp-control')].find(c => c.checkVisibility())?.getBoundingClientRect().width ?? 0, d.querySelector('.kp').clientWidth])`));
-ok(card[0] > card[1] - 40, `back stage: the part's card as wide as the stage, not one column of the checks' page's grid (${card.map(Math.round)})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="app-filters"]')?.click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('app-filters')?.getBoundingClientRect().bottom ?? Infinity, wanted: d.getElementById('app-filters')?.scrollHeight })`));
@@ -727,6 +728,20 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         return JSON.stringify(s); })()`));
     ok(tb.join() === '4,230,40,2,Themes,true,About,The tab shown: About,true,true,About',
         `tabs stage: four, 230 wide, 40 high, 2 apart, Themes shown and marked; About clicked shown and said, the address kept; a Ctrl click the browser's (${JSON.stringify(tb)})`);
+    // Back, Forward and a reload (11-26), as its card: no look, so its two lines, 12 apart, 520 at
+    // most on a wider stage, the markup shown the same; its link opens places.html in the stage
+    // itself, Home drawn there, and the next part pressed draws its own stage again.
+    await opened('#back?w=900');
+    const bk = JSON.parse(await inStage(`(() => { const w = d.querySelector('#stage > .app-words'), ps = [...(w?.querySelectorAll(':scope > p') ?? [])], r = ps.map(x => x.getBoundingClientRect()), a = w?.querySelector('a.hk-link');
+        return JSON.stringify([ps.length, w && Math.round(w.getBoundingClientRect().width), r[1] && Math.round(r[1].top - r[0].bottom), a?.textContent, a && new URL(a.href).pathname,
+            document.getElementById('kc-code').textContent.includes('Open it here</a>')]); })()`));
+    await inStage(`d.querySelector('#stage a.hk-link')?.click()`);
+    const placesShown = await until(`(d => d?.location.pathname.endsWith('/web/test/places.html') && d.documentElement?.dataset.ready === 'true' && d.querySelector('.hk-title')?.textContent === 'Home')(document.querySelector('.kc-stage iframe').contentDocument)`);
+    await p.js(`document.querySelector('#kc-nav a[href="#badge"]').click()`);
+    const backAfter = await until(`document.documentElement.dataset.ready === 'true' && !!document.querySelector('.kc-stage iframe').contentDocument?.querySelector('#stage .hk-badge')`);
+    bk.push(placesShown, backAfter);
+    ok(bk.join() === '2,520,12,Open it here,/web/test/places.html,true,true,true',
+        `back stage: two lines, 520 wide, 12 apart, the markup the same; Open it here opens places.html in the stage, Home drawn; the next part's stage drawn again (${JSON.stringify(bk)})`);
 }
 
 // 7e. A dialog, opened by its button: without its options 440 wide, the title alone; with them 560,
@@ -1072,9 +1087,6 @@ ok(shown && shown.width === shown.stage && shown.part === 'topbar' && shown.give
     && followed?.gives === 'search more words' && followed.painted,
     `configurator, Open as a window: the stage in its own window, as wide, as picked and painted; a pick follows it (${JSON.stringify({ shown, followed })})`);
 await p.js(`open('', 'house-kit-stage').close()`);
-const plain = parts.find(x => x.state === 'built' && !x.options && !existsSync(new URL(`../../configurator/recipes/${x.id}.js`, import.meta.url)));
-await opened('#' + plain.id);
-ok(!(await p.js(`!!document.getElementById('kc-window')`)), `configurator, Open as a window: none on a part with no recipe (${plain.id})`);
 }
 
 // The search popup, the shell's (H5, items 2 and 20): in the bar a button drawn as the pill search
@@ -1360,17 +1372,17 @@ ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The loo
     && tiered.Patterns.links.join(' ') === 'shell settings steps editor figures' && tiered.bigger,
     `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
 const states = [];
-for (const hash of ['#list', '#back', '#picker', '#badge', '#tile']) {
+for (const hash of ['#list', '#picker', '#badge', '#tile']) {
     await opened(hash);
     states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
 }
-ok(/^Options \| /.test(states[0]) && /^Built \| .*checks' page/.test(states[1]) && /^Agreed \| .*built when a project needs it/.test(states[2])
-    && /^Built \| .*no options/.test(states[3]),
+ok(/^Options \| /.test(states[0]) && /^Agreed \| .*built when a project needs it/.test(states[1])
+    && /^Built \| .*no options/.test(states[2]),
     `heading: the state a word, Options, Built or Agreed, its sentence in the tooltip; a recipe with no options Built (${states.join(' ; ')})`);
 // A part left until a project wants it says so, and which project, in place of a round.
 const waits = await p.js(`document.querySelector('#kc-nav a[href="#tile"] small').textContent + ' | ' + document.querySelector('.kc-unbuilt').textContent`);
-ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[4]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),
-    `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[4]} ; ${waits})`);
+ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[3]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),
+    `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[3]} ; ${waits})`);
 
 const line = `JSON.stringify({ said: document.getElementById('kc-changed').textContent, reset: document.getElementById('kc-reset-all').getAttribute('aria-disabled'), hash: location.hash,
     frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`;
@@ -1548,10 +1560,9 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
 
 // 14. A part's first frames (H7, the two flashes the owner saw, 11-25; kit/measure/first-frames.mjs):
 // from the first frame of kit.html and of each stage, no menu or panel drawn while not open (drawn in
-// the flow before its script, then faded as a closing one), and the checks' page framing a part never
-// drawn whole (its own heading, The house kit). Read each frame by a watcher put into every page
-// before its own scripts; kit.html opened anew, then parts pressed: one framed from the checks'
-// page (back, the last there), three from their recipes (the facts holding a menu).
+// the flow before its script, then faded as a closing one). Read each frame by a watcher put into
+// every page before its own scripts; kit.html opened anew, then four parts pressed (the facts
+// holding a menu). The checks' page frames none since back's recipe (11-26).
 {
     const watcher = `(() => { const seen = top.__flashes ??= [];
         const look = () => {
@@ -1560,7 +1571,6 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
                 if (!l.matches(':popover-open') && r.width && r.height && l.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
                     seen.push(location.pathname + ' ' + (l.id || l.localName) + ' drawn, not open');
             }
-            if (location.search.includes('only=') && document.querySelector('.kp-head')?.checkVisibility({ visibilityProperty: true })) seen.push(location.pathname + location.search + ' drawn whole');
             requestAnimationFrame(look);
         };
         look(); })()`;
@@ -1575,19 +1585,26 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
     }
     const flashes = [...new Set(await p.js('top.__flashes ?? []'))];
     await p.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
-    ok(frames === 4 && flashes.length === 0, `a part's first frames: no menu or panel drawn before it opens, the checks' page never drawn whole on the stage (kit.html and ${frames} parts pressed${flashes.length ? '; ' + flashes.join('; ') : ''})`);
+    ok(frames === 4 && flashes.length === 0, `a part's first frames: no menu or panel drawn before it opens (kit.html and ${frames} parts pressed${flashes.length ? '; ' + flashes.join('; ') : ''})`);
 }
 
 // 15. A part's tab shows its page at once (H7, the owner's ask 11-25; kit/measure/stage-frames.mjs):
 // each frame after a part's link is pressed, the stage in sight is the part's before, or the new
-// part's drawn at its height: never an empty one (no page yet, the checks' page still cut down, a
-// recipe not yet drawn), none at all, nor one growing to its height. Parts pressed from a recipe's
-// to the checks' page and back, a stage short and tall, one not built last.
+// part's drawn at its height: never an empty one (no page yet, a recipe not yet drawn), none at
+// all, nor one growing to its height. Parts pressed: a stage short and tall, one not built; then
+// one from back's stage gone to places.html by its link: since back's recipe (11-26) the one stage
+// of a built part that cannot draw the next in place, so loaded anew, the page before kept.
 {
     const off = [];
-    let pressed = 0;
+    let pressed = 0, gone = false;
     await opened('#badge');
-    for (const id of ['facts', 'list', 'settings', 'slider', 'tile']) {
+    for (const id of ['facts', 'list', 'settings', 'slider', 'tile', 'places', 'facts']) {
+        if (id === 'places') {
+            await opened('#back');
+            await inStage(`d.querySelector('#stage a.hk-link')?.click()`);
+            gone = await until(`(d => d?.location.pathname.endsWith('/web/test/places.html') && d.documentElement?.dataset.ready === 'true')(document.querySelector('.kc-stage iframe').contentDocument)`);
+            continue;
+        }
         const r = await p.js(`new Promise(done => {
             const inSight = () => [...document.querySelectorAll('#kc-page .kc-stage iframe')].find(f => f.checkVisibility({ visibilityProperty: true }));
             const old = inSight(), log = [];
@@ -1597,7 +1614,6 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
                 let shows = 'none';
                 if (f === old && f) shows = 'before';
                 else if (f) shows = !d || d.URL === 'about:blank' || !d.body ? 'empty (no page)'
-                    : d.documentElement.classList.contains('kp-pruning') ? 'empty (cut down)'
                     : /stage\\.html/.test(d.URL) && !d.getElementById('stage')?.childElementCount ? 'empty (recipe)' : 'drawn';
                 log.push({ shows, h: f ? Math.round(f.getBoundingClientRect().height) : 0 });
                 if (after < 0 && shows !== 'before' && document.documentElement.dataset.ready === 'true') after = log.length;
@@ -1616,15 +1632,14 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
             if (!built ? f.shows !== 'none' : f.shows !== 'drawn' || f.h !== end) off.push(`${id} frame ${n}: ${f.shows}${f.shows === 'drawn' ? ` ${f.h} px, then ${end}` : ''}`);
         }
     }
-    ok(pressed === 5 && off.length === 0, `a part's tab shows its page at once: the stage before until the new one is drawn at its height (${pressed} parts pressed${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
+    ok(gone && pressed === 6 && off.length === 0, `a part's tab shows its page at once: the stage before until the new one is drawn at its height (${pressed} parts pressed, the last from places.html${gone ? '' : ', which never came in the stage'}${off.length ? '; ' + [...new Set(off)].slice(0, 6).join('; ') : ''})`);
 }
 
-// 16. A part drawn in the stage as it stands (the owner's sure, 11-25; a page loaded anew is ~70 ms
-// for a recipe, ~130 for the checks' page): pressed from a part with a stage of its kind, the same
-// page draws it, and each frame the page's heading and its stage are the same part's, the stage
-// never empty nor growing to its height. Then what the part before left: a dialog open on it closed
-// (and the page not taken back a step), and a pick drawn in place too, its address followed. The
-// checks' page frames one part alone since tabs' recipe (11-26), so it draws none in place.
+// 16. A part drawn in the stage as it stands (the owner's sure, 11-25; a page loaded anew is ~70 ms):
+// pressed from a part's stage, the same page draws it, and each frame the page's heading and its
+// stage are the same part's, the stage never empty nor growing to its height. Then what the part
+// before left: a dialog open on it closed (and the page not taken back a step), and a pick drawn in
+// place too, its address followed.
 {
     const press = (id, act = `document.querySelector('#kc-nav a[href="#${id}"]').click()`) => p.js(`new Promise(done => {
         const frame = () => document.querySelector('#kc-page > .kc-shown .kc-stage iframe');
@@ -1635,7 +1650,7 @@ ok(off.length === 0 && pairs > 1000, `alignment on kit.html: every part's page, 
         const look = () => {
             const g = frame(), d = g?.contentDocument;
             const moved = d?.location.search !== was;
-            const empty = !d?.body || d.documentElement.classList.contains('kp-pruning') || (/stage\\.html/.test(d.URL) && !d.getElementById('stage')?.childElementCount);
+            const empty = !d?.body || (/stage\\.html/.test(d.URL) && !d.getElementById('stage')?.childElementCount);
             log.push({ moved, empty, same: moved === (heading() !== before) || ${act.includes('kc-nav') ? 'false' : 'true'}, h: Math.round(g?.getBoundingClientRect().height ?? 0) });
             if (after < 0 && moved && document.documentElement.dataset.ready === 'true') after = log.length;
             // Ended 20 frames after whole, or at 300 where it never is (the suite's until says that).
