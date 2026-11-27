@@ -253,3 +253,50 @@ pills; the groups' headings *Icons* (the nine group icons taken into the kit's s
 signs*), folding on, the shown part's group always open; Find a part centred on the window
 (`minmax(max-content, 1fr) minmax(180px, 420px) minmax(max-content, 1fr)`), filling the room between
 the brand and the menus under 1200. Everything else as the plan and `taste.html` draw it.
+
+**The owner's word at the build** (2026-11-27): *"go, but make it so that the categories are
+unfolded by default"*. So folding stays (each heading folds its group, the shown part's group
+always open), but every group starts open; *Not built yet* still starts folded. What is folded by
+hand is kept for the viewer (the browser's storage, a convenience: lost, every group is open again).
+
+## The build, as settled from reading the code (2026-11-27)
+
+Read before starting: `kit/kit.html`, `kit/configurator/app.js` (whole), `taste.html` here (the
+look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs` 87–235 and
+1316–1698 (the frame's checks), and the configurator's faults in `faults.mjs` (`grep "suite:
+'configurator'"`, those on `kit.html`, `app.js`, `options.js`).
+
+1. **The catalogue** (`web/options.js`, so it goes into H7's *Changes*): `groups` becomes the
+   plan's nine, each with its `icon` (nine new icons in `web/icons.js`, drawn from taste.html's
+   `g-*` paths, Lucide's), `tier` kept on each (the look; the seven part groups; Patterns), so
+   `catalogue.test.mjs`'s rule that a pattern group holds patterns alone stands. Each part's
+   `group` and `name` as taste.html's `nav` list; every `id` kept, so every link works. A part
+   not built keeps its group in the catalogue; the left column lists it under *Not built yet*.
+2. **The frame**: the names the suite reads kept where the role is the same, so it moves least:
+   `#kc-nav`, `#kc-page`, `.kc-shown`/`.kc-coming`, `.kc-stage iframe`, `.kc-handle` (drawn as the
+   grip), `#kc-width` (the width menu's button), `#kc-side` (the Options tab's body), `#kc-parts`
+   (Its parts), `#kc-code` (Markup), `#kc-changed`, `#kc-reset-all`, `#kc-copy-link`,
+   `#kc-theme`, `#kc-motion` (now an `hk-menu`, `value` as before). Gone: `.kc-side-box`'s sticky
+   (the page never scrolls; each column does), `#kc-full` and `[data-window]` (items of the width
+   menu), `#kc-state` and `.kc-line` (About says both, INTERFACE.md a link), `.kc-markup`'s
+   details (the Markup tab), `#kc-turned`/`#kc-undo` (the kit's message with Undo),
+   `.kc-has-options` and the links' `<small>`, the tiers' `h2`/`h3`, Form.
+3. **The groups fold, all open at first** (the owner's word above): a heading is a button with
+   `aria-expanded`, its press folds or opens its group; the shown part's group never folds (Find a
+   part opening a part opens its group); *Not built yet* starts folded; the folded ones kept in
+   `localStorage` `house-kit.folded`, every read and write in try/catch.
+4. **The suite's checks rewritten** (the rest unchanged): 4's width labels (*Full width · N px*,
+   *As in a 1100 window · N px*, *Custom · N px*); 5's *the options stay one gap under the top bar*
+   becomes *the page never scrolls, each column scrolls on its own*; 6's *no option under the
+   side's scrollbar*; 10 (the frame at 1000 and 1400: the bar one line 56 high, the parts folded
+   into their button under 1200; Full width an item, not offered at the full width); 11 (*nav: the
+   parts with options* goes; the tiers become the nine groups with their icons, all open, a fold
+   kept, the shown part's group never folded; the heading's state word goes; *waiting* read in
+   *Not built yet* and the page); *turned off* read from the message; *As at 1100/1400* from the
+   width menu; 15 and 16 as they are, their selectors kept. New: Find a part (Ctrl K, typed,
+   ↓ Enter opens the part); the tabs (the Options tab's scroll kept per part, Its parts absent
+   where it places nothing); a link naming an option its needs rule out opens with the notice and
+   its *Set* (fault 18).
+5. **The faults**: each of the 76 whose text is gone re-pointed at the code doing that job now, or
+   replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
+   (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
