@@ -37,10 +37,10 @@ not its card's ground; Open a chapter among the stage's own buttons, not in the 
 rating, menu, figures' and tags' links said under the stage; the long texts 420 (the card's, its
 text 386) and 28 apart (its gap 12, the second's 16); tabs' click said under the stage, their
 230 a stage rule; back's two lines in `.app-words`, 520 at most (framed, the card was the stage's
-width). **Exact next step:** put the owner's look above to the owner and ask what kit work comes
-next. On hand: `:has()`,
-`draw()`; the hook's 16 false sends-back (the last, 11-27: the gate's header quoting the last whole
-run's count taken as its ending).
+width). **Exact next step** (recommended 11-27, the owner to say): the owner's look above, on
+the kit served (`node kit/web/tools/serve.mjs`, 5178); then H7's *Not yet measured* (`:has()`,
+`draw()`), a fix before H7's whole run so it covers it. places.html is a harness now (two suites
+load it). On hand: the hook's 16 false sends-back (the last, 11-27: the gate's header's count).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
