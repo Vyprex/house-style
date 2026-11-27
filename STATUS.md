@@ -20,20 +20,14 @@ page waiting with the chapter's title; then four kinds under *Animations* (slide
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
-**Committed 11-27** (each commit says what, how and its gate): `:has()` over `aria-checked` (gate
-42 ran, 42 caught, 0 missed), the scrollbar's `draw()` (3 ran, 3 caught, 0 missed), and
-`:hover`/`:focus-visible` inside `:has()` measured cheap (c6a0a23). The list-wide
-`:is(hk-picks, .hk-list):has(…)` rules, about 1.5 ms a Tab at full speed, are **left as they are**
-(the owner, 11-27: bounding them would bind the projects' markup to a depth).
+**Committed 11-27**: `:has()` over `aria-checked` (gate 42 ran, 42 caught, 0 missed), the
+scrollbar's `draw()` (3 ran, 3 caught, 0 missed); the list-wide `:has()` rules left (c6a0a23).
 No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Hooks, 11-27, done** (each commit holds its figures): the fault-run hook fixed (its faults 32
-ran, 32 caught, 0 missed); the shared pre-commit (e1d09ca; 8 ran, 8 caught, 0 missed) and
-commit-msg (0003889; 11 ran, 11 caught, 0 missed) one process a step, both carried into all 9
-projects (b00fbf7 lists the commits). `check-shared.sh`: hooks in sync; each project differs
-only by rule 14's *where one fits* (b8284bc), carried in its own Round.
+**Hooks, 11-27, done** (figures in e1d09ca, 0003889, b00fbf7): both shared hooks carried into all
+9; `check-shared.sh` differs only by rule 14's *where one fits* (b8284bc), each project's Round.
 **What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
 Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
 blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
@@ -43,7 +37,13 @@ look, the owner finding a better one in Manhwara (kit: pills); 5. the reader's c
 composer (since 11-02; H5 called them Manhwara's own, chikari thought it had none: unweighed);
 6. its *Movement* request still open (H7 only bounded by it). At the carry: its list part
 (11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
-and H7's marks. **Next:** wait for Manhwara's tags Round; then that pass, from Manhwara's code.
+and H7's marks. That pass waits for Manhwara's tags Round.
+**Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27: *"I do not like the way the
+html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
+integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
+and just generally make it better"*). **Next, exactly:** `KIT.md` from step 1; read `kit/kit.html`,
+`kit/configurator/` and their tests whole, open it in a browser, list what each of those words
+finds, and propose one plan (rule 10) before any change; looks as variants side by side.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
