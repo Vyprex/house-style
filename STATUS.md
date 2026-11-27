@@ -41,8 +41,8 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
-(`reviews/kit-html-2026-11-27/`); **C on Plain picked**; the groups' look, folding and the search's
-place drawn (concept.md's end). **Next, exactly:** the owner's picks; build, 76 faults, the gate.
+(`reviews/kit-html-2026-11-27/`); **every look picked** (concept.md's end: C on Plain, Icons with
+Fold on, search at the window's centre). **Next, exactly:** build it; re-point 76 faults; the gate.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

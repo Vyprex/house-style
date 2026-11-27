@@ -246,3 +246,10 @@ three things to the owner:
 
 Seen in headless Chrome at 1400 and 1000: no page error, the bar 56 high, the page never scrolls,
 the field's place measured in each with both theme names, folding opening and closing by hand.
+
+**The owner's picks** (2026-11-27): *"Go with Icons with Fold on, and go with the Searchbar -
+Window's centre"*. So the build takes: C, its well Plain (`--surface-low`); the tabs A's joined
+pills; the groups' headings *Icons* (the nine group icons taken into the kit's set, *Icons and
+signs*), folding on, the shown part's group always open; Find a part centred on the window
+(`minmax(max-content, 1fr) minmax(180px, 420px) minmax(max-content, 1fr)`), filling the room between
+the brand and the menus under 1200. Everything else as the plan and `taste.html` draw it.
