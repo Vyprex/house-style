@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — A check that acts by a synthetic click passes what a pointer breaks.** Find a
+  part's check picked a row by ↓ Enter, which clicks the link from script; a real pointer click
+  on the same row went nowhere (the link went to the part, then the popup's close took
+  `history.back()` to the part before). Missed by the gate as *a part found leaves the popup
+  open*; found only once the check pressed a row with the pointer. Where a part is picked both
+  ways, a check presses it both ways. And a step of a check that needs the step before it to have
+  held (a row only there with the popup closed, a Back only after a move) goes inside an `if` on
+  that, or the fault throws before the check and *did not run*: two re-runs went on this.
+
 - **2026-11-27 — The fault-run hook's send-backs counted: 104 of 129 false, not 20.** Every
   send-back in this device's transcripts (11-21 to 11-27) was replayed on the transcript as it
   stood: 25 true, 104 false. § Now had counted 20, each judged as it came. The false ones came

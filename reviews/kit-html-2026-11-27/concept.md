@@ -301,7 +301,28 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
 
-## The build, where it stands (2026-11-27, third session)
+## The build, where it stands (2026-11-27, fourth session)
+
+**The gate ended:** 73 ran, 67 caught, 5 missed, 1 did not run (5316 s, 1 at once). Each dealt
+with, the check sharpened, not the code: *control moves under the pointer* (the `turned off:`
+check now also presses Set under Rows that open on `#list`, the two options over it that need tick
+boxes each gaining a needs line, 88 px in all); *a group without its icon* (the check found the
+chevron, an `svg.hk-icon` too: `:not(.kc-chevron)`); *a refused link unsaid*, did not run (Set
+clicked only where it is); *search line the list's* and *page waiting astray* (the names lost
+their a, an, the in the rework, the lines kept them: `lines:` drops one before it looks a name up;
+the search's fault now plants *a list*). **One fault in the code, found by sharpening *a part
+found leaves the popup open*** (Enter picks by a synthetic click; the check now also clicks a row
+with the pointer): a pointer click on a found row went nowhere, the link going to the part and the
+popup's close then taking `history.back()` to the part before. Fixed in `app.js`: the row's click
+turns the popup's history entry into the part's (`hkLayer: 0`, `replaceState`), closes it, draws
+the part; with a key held, the browser's. The check reads Back returning to the part before. New
+fault *a part found taken back by the popup*. Re-run by name: 7 ran, 5 caught, 0 missed, 2 did not
+run (876 s), the two Find faults each step guarded since; their re-run follows. *Not this Round,
+for the owner*: an `hk-menu`'s link item (`layers.js`, `items`) may meet the same Back.
+**Next:** the owner's look (`kit.html` served, this Round's plan), then commit with the gate's
+numbers and the re-runs'.
+
+## The build, where it stood (2026-11-27, third session)
 
 **Step 5 done, uncommitted.** The 25 stale faults re-pointed or replaced, and three more whose text
 stood but whose check the rewrite renamed (`--planted` passes a check with `: ` in it against any

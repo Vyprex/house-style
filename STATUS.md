@@ -42,7 +42,7 @@ html is organized, be it the tabs, names, topbar, the options in general, be it 
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
 (`reviews/kit-html-2026-11-27/`); every look picked. **Steps 1–5 built, uncommitted**; the gate
-(73 faults, ~2 h) runs detached into `faults-run.txt`. **Next:** concept.md's *where it stands*.
+and its re-runs in concept.md's *where it stands*. **Next:** the owner's look, then the commit.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -64,7 +64,7 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 (8ba4b0d turned it down unmeasured: the handover waits for the owner anyway). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
-2.1.303; `serve.mjs` on 5394; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
+2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes
