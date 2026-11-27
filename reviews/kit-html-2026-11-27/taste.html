@@ -4,12 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kit.html Variants</title>
 <!-- The kit.html rework's looks (concept.md, The plan): open it from the disk. The page is the new
-     kit.html drawn three ways, switched at the foot (or keys 1, 2, 3); C is the owner's pick with
-     their three changes, its well's ground drawn three ways (Ground, at the foot on C); the kit's own tokens and parts
-     (kit/web/kit.css, Midnight Blue), the frame the configurator's. Three parts are drawn whole
-     (List, Button, Switch); the stage is a rough drawing of each, not the part's recipe. What the
-     plan settles (one line of bar, the groups and names, the tabs, the width as one menu, stage
-     content apart, a ruled-out link said) is the same in all three: only what is taste differs. -->
+     kit.html as the owner picked it (C, its well Plain); at the foot, what is still put to them: the
+     groups' look on the left, their folding, and where Find a part stands. The kit's own tokens and
+     parts (kit/web/kit.css, Midnight Blue), the frame the configurator's. Three parts are drawn whole
+     (List, Button, Switch); the stage is a rough drawing of each, not the part's recipe. -->
 <link rel="stylesheet" href="../../kit/web/kit.css">
 <style>
 html, body { height: 100%; overflow: hidden; }
@@ -20,13 +18,26 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 a { color: inherit; }
 
 /* --- The bar ------------------------------------------------------------------------------- */
-.bar { display: flex; align-items: center; gap: var(--space-4); height: 56px; padding: 0 var(--space-4) 0 var(--space-5); border-bottom: 1px solid var(--hairline); min-width: 0; }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4); height: 56px;
+    padding: 0 var(--space-4) 0 var(--space-5); border-bottom: 1px solid var(--hairline); min-width: 0; }
+.bar-start { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .brand { display: flex; align-items: baseline; gap: var(--space-3); white-space: nowrap; }
 .brand b { font-size: 16px; font-weight: var(--weight-strong); }
 .brand a { font-size: var(--type-secondary); color: var(--text-muted); text-decoration: none; }
 .brand a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.bar-find { flex: 0 1 340px; min-width: 180px; }
-.bar-end { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.bar .bar-find { width: min(420px, 100%); }   /* .bar: over the kit's .hk-search.hk-opens, 100% wide */
+.bar-end { display: flex; align-items: center; gap: var(--space-3); }
+/* Where Find a part stands (Search, at the foot). Between: equal room to the brand and the menus, so
+   it moves when a menu's word changes width (the theme's name). Window's centre: the bar's two ends
+   take equal shares, the field centred on the window while they fit. Over the stage: the bar's first
+   column is the parts column's 248, the field starting where the stage and its title start. */
+[data-find-at="between"] .bar-find { justify-self: center; }
+[data-find-at="window"] .bar { grid-template-columns: minmax(max-content, 1fr) minmax(180px, 420px) minmax(max-content, 1fr); }
+[data-find-at="window"] .bar-find { width: 100%; }
+[data-find-at="window"] .bar-end { justify-self: end; }
+[data-find-at="stage"] .bar { grid-template-columns: 248px minmax(0, 1fr) auto; column-gap: 0; padding-left: 0; }
+[data-find-at="stage"] .bar-start { padding-left: var(--space-5); }
+[data-find-at="stage"] .bar-find { margin-left: var(--space-5); width: min(420px, 100% - 40px); }
 .bar-end .label { font-size: var(--type-secondary); color: var(--text-muted); }
 .pick { justify-content: space-between; }
 .pick .hk-icon { width: 14px; height: 14px; color: var(--text-muted); }
@@ -38,25 +49,49 @@ a { color: inherit; }
 
 /* The parts. */
 .parts { padding: var(--space-4) var(--space-3) var(--space-6); border-right: 1px solid var(--hairline); }
-.parts .nav-find { display: none; margin: 0 0 var(--space-4); }
-.parts h2 { margin: var(--space-4) var(--space-3) var(--space-1); font-size: var(--type-caption); font-weight: var(--weight-strong);
-    text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
 .parts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .parts a { display: block; padding: 5px var(--space-3); border-radius: var(--radius-small); color: var(--text-muted); text-decoration: none;
     font-size: var(--type-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .parts a:hover { background: var(--hover); color: var(--text); }
 .parts a[aria-current="page"] { background: var(--surface-high); color: var(--text); text-shadow: 0 0 0.6px currentColor; }
-.parts .using { margin-bottom: var(--space-2); }
-.parts details { margin-top: var(--space-5); border-top: 1px solid var(--hairline); padding-top: var(--space-3); }
-.parts summary { display: flex; align-items: center; gap: var(--space-2); padding: 5px var(--space-3); list-style: none; cursor: pointer;
-    font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
-.parts summary::-webkit-details-marker { display: none; }
-.parts summary .hk-icon { width: 14px; height: 14px; transition: rotate var(--motion-quick) var(--ease); }
-.parts details[open] summary .hk-icon { rotate: 90deg; }
-.parts details a { color: var(--text-faint); }
+.parts .using a { color: var(--text); font-weight: var(--weight-strong); font-size: var(--type-body); }
+/* A group: its heading a button (it folds with Fold on; Not built yet always folds), its parts under it. */
+.grp { margin-top: var(--space-4); }
+.grp-head { margin: 0 0 var(--space-1); font: inherit; }
+.grp-head button { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: 5px var(--space-3); border: 0; border-radius: var(--radius-small);
+    background: none; color: var(--text); font: var(--weight-strong) var(--type-body)/1.3 var(--font); text-align: left; cursor: default; }
+.grp-head .gname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grp-head .gi, .grp-head .gcount, .grp-head .chev { display: none; }
+.grp-head .chev { width: 14px; height: 14px; color: var(--text-faint); transition: rotate var(--motion-quick) var(--ease); }
+.grp.open .chev { rotate: 90deg; }
+:is([data-fold="on"] .grp, .grp.later) .grp-head button { cursor: pointer; }
+:is([data-fold="on"] .grp, .grp.later) .grp-head button:hover { background: var(--hover); }
+:is([data-fold="on"] .grp, .grp.later) .chev { display: block; }
+:is([data-fold="on"] .grp, .grp.later):not(.open) > ul { display: none; }
+.grp.later { margin-top: var(--space-5); border-top: 1px solid var(--hairline); padding-top: var(--space-3); }
+.grp.later .grp-head button { color: var(--text-muted); }
+.grp.later a { color: var(--text-faint); }
+/* The groups' four looks (Groups, at the foot). Guide line: the heading in the text's colour, its
+   parts indented along a line, the part shown marked on it in the accent. */
+[data-groups="guide"] .grp > ul { margin-left: var(--space-3); border-left: 1px solid var(--hairline-strong); }
+[data-groups="guide"] .grp > ul a { margin-left: -1px; padding-left: var(--space-3); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; }
+[data-groups="guide"] .grp > ul a[aria-current="page"] { border-left-color: var(--accent); }
+/* Icons: an icon before each heading, the parts' words starting under the heading's. */
+[data-groups="icons"] .grp-head .gi { display: block; width: 16px; height: 16px; color: var(--text-muted); }
+[data-groups="icons"] .grp > ul a { padding-left: calc(var(--space-3) + 16px + var(--space-2)); }
+/* Divider: the heading small and grey on a rule across the column, the parts in the text's colour. */
+[data-groups="divider"] .grp-head button { font-size: var(--type-small); color: var(--text-muted); }
+[data-groups="divider"] .grp-head .gname { flex: none; }
+[data-groups="divider"] .grp-head button::after { content: ''; flex: 1; height: 1px; background: var(--hairline-strong); }
+[data-groups="divider"] .grp-head .chev { order: 1; }
+[data-groups="divider"] .grp:not(.later) > ul a { color: var(--text); }
+/* Band: the heading on a band of ground with its count, the parts under it. */
+[data-groups="band"] .grp-head button { background: var(--surface); }
+[data-groups="band"] :is([data-fold="on"] .grp, .grp.later) .grp-head button:hover { background: var(--surface-high); }
+[data-groups="band"] .grp-head .gcount { display: block; font-weight: var(--weight-regular); font-size: var(--type-small); color: var(--text-faint); }
 
 /* The stage's column. */
-.work { padding: var(--space-5) var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.work { padding: var(--space-5) var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); background: var(--surface-low); }
 .work h1 { margin: 0; font: var(--weight-title) var(--type-title)/1.2 var(--font-display); }
 .stage-line { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; min-height: var(--control-small); }
 .stage-line .sep { width: 1px; height: 20px; background: var(--hairline-strong); margin: 0 var(--space-2); }
@@ -64,8 +99,8 @@ a { color: inherit; }
 .stage-line .hk-segmented { font-size: var(--type-secondary); }
 .stage-line .hk-segmented > button { height: 26px; padding: 0 10px; }
 .stage-row { display: flex; align-items: stretch; flex: 1 0 auto; min-height: 0; }
-.stage { flex: none; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--bg); overflow: auto; padding: var(--space-5);
-    max-width: calc(100% - 16px); min-height: 420px; }
+.stage { flex: none; border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--bg); overflow: auto; padding: var(--space-5);
+    max-width: calc(100% - 16px); min-height: 420px; box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .25); }
 .grip { flex: none; width: 16px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; color: var(--text-faint); border-radius: var(--radius-small); }
 .grip .hk-icon { width: 16px; height: 16px; }
 .grip:hover { color: var(--text); background: var(--hover); }
@@ -81,14 +116,13 @@ a { color: inherit; }
 .changed .end { margin-left: auto; display: flex; gap: var(--space-1); }
 .changed .hk-button.quiet { height: 28px; font-size: var(--type-secondary); }
 .side-body .hk-notice { margin: var(--space-1) 0 var(--space-2); font-size: var(--type-secondary); }
-.group-name { margin: var(--space-4) 0 0; font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
-/* An option: its name, the reset arrow while changed, its control at the line's end; under them its
-   sentence across the whole width, cut at one line and whole in its tooltip; pills under it all. */
+.group-name { margin: var(--space-5) 0 0; padding-bottom: var(--space-1); border-bottom: 1px solid var(--hairline); font-size: var(--type-caption);
+    font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
+/* An option, compact: its name (its sentence in the name's tooltip), the reset arrow while changed,
+   its control at the line's end; pills under it all. */
 .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--space-2); row-gap: 2px;
-    min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
-.opt:last-child { border-bottom: 0; }
-.opt .name { min-width: 0; font-size: var(--type-body); }
-.opt .says { grid-column: 1 / -1; font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    min-height: 40px; padding: 4px 0; }
+.opt .name { min-width: 0; font-size: var(--type-body); cursor: help; }
 .opt.stack > .hk-segmented { grid-column: 1 / -1; display: grid; margin-top: 6px; }
 .opt .hk-button.small { max-width: 168px; }
 .opt .hk-button.small > span { overflow: hidden; text-overflow: ellipsis; }
@@ -111,48 +145,17 @@ a { color: inherit; }
 .not-built summary { cursor: pointer; font-size: var(--type-secondary); color: var(--text-muted); padding: var(--space-2) 0; }
 .not-built p { margin: 0 0 var(--space-2); }
 
-/* --- B. Panels: the parts and the side on raised panels, the stage on the page's ground ------- */
-[data-v="b"] .bar { border-bottom: 0; }
-[data-v="b"] .bar-find { display: none; }
-[data-v="b"] .parts .nav-find { display: flex; }
-[data-v="b"] .frame { gap: var(--space-3); padding: 0 var(--space-3) var(--space-3); }
-[data-v="b"] .parts, [data-v="b"] .side { --side-ground: var(--surface-low); background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); }
-[data-v="b"] .work { padding-top: var(--space-3); }
-[data-v="b"] .stage { border-color: var(--hairline-strong); }
-
-/* --- C. Well, as the owner picked it (concept.md's end): the stage on a well of one ground, not
-   dots; the side's options compact; the tabs A's joined pills; the groups apart from the parts. --- */
-/* The well's ground, three to choose from (the review bar, on C): Plain is recommended. */
-[data-v="c"] .work { background: var(--surface-low); }
-[data-v="c"][data-ground="sunk"] .work { background: color-mix(in srgb, var(--bg) 55%, black); box-shadow: inset 0 10px 18px -10px rgb(0 0 0 / .7); }
-[data-v="c"][data-ground="light"] .work { background: radial-gradient(ellipse 75% 60% at 50% 40%, rgb(var(--ink) / .09), transparent 80%), var(--surface-low); }
-[data-v="c"] .stage { box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .25); border-color: var(--hairline-strong); }
-[data-v="c"] .bar-find { flex-basis: 420px; margin: 0 auto; }
-[data-v="c"] .bar-end { margin-left: 0; }
-[data-v="c"] .opt { min-height: 40px; padding: 4px 0; border-bottom: 0; }
-[data-v="c"] .opt .says { display: none; }
-[data-v="c"] .opt .name { cursor: help; }
-[data-v="c"] .group-name { margin-top: var(--space-5); padding-bottom: var(--space-1); border-bottom: 1px solid var(--hairline); }
-/* The groups on the left: a heading in the text's own colour and size, its parts indented under it
-   along a guide line, the part shown marked on that line in the accent. */
-[data-v="c"] .parts h2, [data-v="c"] .parts summary { margin: var(--space-5) var(--space-3) var(--space-2); padding: 0; font-size: var(--type-body);
-    font-weight: var(--weight-strong); text-transform: none; letter-spacing: 0; color: var(--text); }
-[data-v="c"] .parts summary { margin: 0; padding: 5px var(--space-3); }
-[data-v="c"] .parts h2:first-of-type { margin-top: var(--space-4); }
-[data-v="c"] .parts ul:not(.using) { margin-left: var(--space-3); border-left: 1px solid var(--hairline-strong); }
-[data-v="c"] .parts ul:not(.using) a { margin-left: -1px; padding-left: var(--space-3); border-left: 2px solid transparent; border-radius: 0 var(--radius-small) var(--radius-small) 0; }
-[data-v="c"] .parts ul:not(.using) a[aria-current="page"] { border-left-color: var(--accent); }
-[data-v="c"] .parts .using a { color: var(--text); font-weight: var(--weight-strong); font-size: var(--type-body); }
-
 /* --- Narrow windows: the parts fold into a button at the bar's start (the plan, 7) ----------- */
 @media (width < 1200px) {
-    .frame, [data-v] .frame { grid-template-columns: minmax(0, 1fr) 340px; }
+    .frame { grid-template-columns: minmax(0, 1fr) 340px; }
     .parts-button { display: inline-flex; }
     .parts { display: none; }
     .parts.open { display: block; position: fixed; z-index: 50; top: 60px; left: 8px; width: 280px; max-height: calc(100vh - 72px);
         background: var(--surface-high); border: 1px solid var(--hairline-strong); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .bar-find, [data-v="b"] .bar-find { display: flex; flex-basis: 240px; }
-    [data-v="b"] .parts .nav-find { display: none; }
+    /* Over the stage has no parts column here: the field follows the brand. */
+    [data-find-at="stage"] .bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-4); padding-left: var(--space-5); }
+    [data-find-at="stage"] .bar-start { padding-left: 0; }
+    [data-find-at="stage"] .bar-find { margin-left: 0; width: min(420px, 100%); }
 }
 
 /* --- The stage's rough drawings --------------------------------------------------------------- */
@@ -179,22 +182,22 @@ a { color: inherit; }
 .st-switches .hk-setting-row { border-top: 1px solid var(--hairline); }
 .st-none { display: grid; place-items: center; height: 100%; min-height: 300px; color: var(--text-muted); text-align: center; line-height: 1.6; }
 
-/* --- The review's own: the variant switch at the foot, the tooltip ------------------------------ */
+/* --- The review's own: what is put to the owner, at the foot; the tooltip ------------------------ */
 .review { position: fixed; z-index: 100; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: var(--space-3);
     padding: 6px 6px 6px 16px; border-radius: var(--radius-pill); background: var(--surface-variant); box-shadow: var(--shadow); font-size: var(--type-secondary); }
 .review .hk-segmented { --hk-pills-ground: var(--surface-high); }
-.review { width: max-content; max-width: calc(100vw - 32px); }
-.review .says-v { color: var(--text-muted); max-width: 340px; }
-.review .ground { display: none; align-items: center; gap: var(--space-2); padding-left: var(--space-3); border-left: 1px solid var(--hairline-strong); }
-[data-v="c"] .review .ground { display: flex; }
-@media (width < 1200px) { .review .says-v { display: none; } }
+.review { width: max-content; max-width: calc(100vw - 32px); padding-right: 12px; }
+.review .sep { width: 1px; height: 20px; background: var(--hairline-strong); }
+.review .hk-segmented > button { padding: 0 10px; }
 .tip { position: fixed; z-index: 200; }
 .hk-menu.open { display: flex; }
 </style>
 
 <header class="bar">
-    <button class="hk-button small parts-button" id="parts-button">Parts<svg class="hk-icon" data-i="opens-here"></svg></button>
-    <div class="brand"><b>The house kit</b><a href="../../interface/INTERFACE.md" data-tip="INTERFACE.md, Changes: H6 is the latest tag; H7 (motion) is committed piece by piece and waits for its tag">H6 · H7 in progress</a></div>
+    <div class="bar-start">
+        <button class="hk-button small parts-button" id="parts-button">Parts<svg class="hk-icon" data-i="opens-here"></svg></button>
+        <div class="brand"><b>The house kit</b><a href="../../interface/INTERFACE.md" data-tip="INTERFACE.md, Changes: H6 is the latest tag; H7 (motion) is committed piece by piece and waits for its tag">H6 · H7 in progress</a></div>
+    </div>
     <button class="hk-search hk-opens bar-find" data-find><svg class="hk-icon" data-i="search"></svg><span>Find a part</span><kbd class="hk-key-sign">Ctrl K</kbd></button>
     <div class="bar-end">
         <span class="label">Theme</span>
@@ -213,15 +216,17 @@ a { color: inherit; }
     </aside>
 </div>
 
-<div class="review" role="group" aria-label="Variant">
-    <span>Variant</span>
-    <div class="hk-segmented" id="variant">
-        <button data-v="a" aria-checked="true">A · Lines</button><button data-v="b">B · Panels</button><button data-v="c">C · The pick</button>
+<div class="review" role="group" aria-label="To look at">
+    <span>Groups</span>
+    <div class="hk-segmented" id="looks">
+        <button data-g="guide" data-tip="The heading in the text's colour; its parts indented along a line, the part shown marked on it">Guide line</button><button data-g="icons" data-tip="An icon before each heading; the parts' words start under the heading's">Icons</button><button data-g="divider" data-tip="The heading small and grey on a rule across the column; the parts in the text's colour">Divider</button><button data-g="band" data-tip="The heading on a band of ground, its count at the end">Band</button>
     </div>
-    <span class="says-v" id="says-v"></span>
-    <span class="ground"><span>Ground</span><div class="hk-segmented" id="ground">
-        <button data-g="plain" data-tip="One flat tone, a step lighter than the page (recommended)">Plain</button><button data-g="sunk" data-tip="Darker than the page, a shadow under the bar's edge">Sunk</button><button data-g="light" data-tip="Plain, with a soft light behind the stage">Soft light</button>
-    </div></span>
+    <span>Fold</span><button class="hk-switch" role="switch" id="fold" aria-checked="false" data-tip="Each heading folds its group; the group of the part shown stays open"></button>
+    <span class="sep"></span>
+    <span>Search</span>
+    <div class="hk-segmented" id="find-at">
+        <button data-at="between" data-tip="Equal room to the brand and the menus (as now): it moves when the theme's name changes width">Between</button><button data-at="window" data-tip="Centred on the window while the bar's two ends fit">Window's centre</button><button data-at="stage" data-tip="Starting where the stage and its title start; under 1200 it follows the brand">Over the stage</button>
+    </div>
 </div>
 
 <script>
@@ -235,7 +240,19 @@ const icons = {
     'move-handle': '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
     done: '<path d="M20 6 9 17l-5-5"/>',
     download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+    // The groups' icons, for the Icons look only: drawn here, not the kit's (it would take them in if picked).
+    'g-look': '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+    'g-controls': '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    'g-panels': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/>',
+    'g-lists': '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    'g-messages': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    'g-content': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+    'g-settings': '<circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M1 12h4M19 12h4M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"/>',
+    'g-moving': '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+    'g-patterns': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    'g-later': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 };
+const groupIcons = ['g-look', 'g-controls', 'g-panels', 'g-lists', 'g-messages', 'g-content', 'g-settings', 'g-moving', 'g-patterns'];
 const icon = (n, cls = '') => `<svg class="hk-icon ${cls}" viewBox="0 0 24 24">${icons[n]}</svg>`;
 const fill = root => root.querySelectorAll('svg[data-i]').forEach(s => { s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = icons[s.dataset.i]; s.removeAttribute('data-i'); });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -332,12 +349,8 @@ const parts = {
 };
 
 // --- The state ------------------------------------------------------------------------------------
-const variants = {
-    a: 'One ground, hairlines between the columns; the search in the bar; each option a row, its sentence a grey line.',
-    b: 'The parts and the side on raised panels; the search over the parts; each option a row, its sentence a grey line.',
-    c: 'C with your three changes: A\'s joined tabs, a well of one ground, the groups set apart from their parts.',
-};
-let v = 'a', partName = 'List', tab = 'Options', notice = true;
+let partName = 'List', tab = 'Options', notice = true;
+const opened = new Set();   // with Fold on, the groups opened by hand (the shown part's is always open)
 const widths = [null, 1100, 1400];
 let stageW = null;   // null: the full width; else px
 const values = {};   // per part: { id: index or bool }
@@ -351,12 +364,24 @@ const asked = { 'sub-rows': true };
 // --- The parts column ---------------------------------------------------------------------------
 const partsEl = document.getElementById('parts');
 function drawParts() {
-    partsEl.innerHTML = `<button class="hk-search hk-opens nav-find" data-find>${icon('search')}<span>Find a part</span><kbd class="hk-key-sign">Ctrl K</kbd></button>
-        <ul class="using"><li><a data-part="Using the kit"${partName === 'Using the kit' ? ' aria-current="page"' : ''}>Using the kit</a></li></ul>` +
-        nav.map(([g, ps]) => `<h2>${esc(g)}</h2><ul>${ps.map(p => `<li><a data-part="${esc(p)}"${p === partName ? ' aria-current="page"' : ''}>${esc(p)}</a></li>`).join('')}</ul>`).join('') +
-        `<details${notBuilt.some(([p]) => p === partName) ? ' open' : ''}><summary>${icon('next')}Not built yet · ${notBuilt.length}</summary><ul>${notBuilt.map(([p]) => `<li><a data-part="${esc(p)}"${p === partName ? ' aria-current="page"' : ''}>${esc(p)}</a></li>`).join('')}</ul></details>`;
+    const link = p => `<li><a data-part="${esc(p)}"${p === partName ? ' aria-current="page"' : ''}>${esc(p)}</a></li>`;
+    const group = (key, name, ps, ico, later) => {
+        const open = ps.includes(partName) || opened.has(key);
+        return `<section class="grp${later ? ' later' : ''}${open ? ' open' : ''}"><h2 class="grp-head"><button data-grp="${esc(key)}" aria-expanded="${open}">${icon(ico, 'gi')}<span class="gname">${esc(name)}</span><span class="gcount">${ps.length}</span>${icon('next', 'chev')}</button></h2><ul>${ps.map(link).join('')}</ul></section>`;
+    };
+    partsEl.innerHTML = `<ul class="using">${link('Using the kit')}</ul>` +
+        nav.map(([g, ps], i) => group(g, g, ps, groupIcons[i])).join('') +
+        group('later', `Not built yet · ${notBuilt.length}`, notBuilt.map(([p]) => p), 'g-later', true);
 }
-partsEl.addEventListener('click', e => { const a = e.target.closest('[data-part]'); if (a) go(a.dataset.part); });
+partsEl.addEventListener('click', e => {
+    const a = e.target.closest('[data-part]'); if (a) return go(a.dataset.part);
+    const h = e.target.closest('[data-grp]');
+    if (h && (document.documentElement.dataset.fold === 'on' || h.dataset.grp === 'later')) {
+        const k = h.dataset.grp, sec = h.closest('.grp');
+        if (sec.classList.contains('open')) { opened.delete(k); sec.classList.remove('open'); h.setAttribute('aria-expanded', 'false'); }
+        else { opened.add(k); sec.classList.add('open'); h.setAttribute('aria-expanded', 'true'); }
+    }
+});
 
 function go(name) {
     partName = name; tab = 'Options'; notice = name === 'List' && notice;
@@ -392,7 +417,7 @@ const roomOf = () => { const row = document.querySelector('.stage-row'); return 
 function roomAt(w) {
     const here = document.documentElement.clientWidth;
     // The columns beside the stage at width x: the parts (folded under 1200), the side, B's gaps.
-    const beside = x => (x >= 1200 ? 248 + (v === 'b' ? 12 : 0) : 0) + (x >= 1200 ? 360 : 340);
+    const beside = x => (x >= 1200 ? 248 : 0) + (x >= 1200 ? 360 : 340);
     return roomOf() + (w - here) - (beside(w) - beside(here));
 }
 function widthLabel() {
@@ -479,15 +504,14 @@ function optionsHtml(p) {
     if (!all.length) return `<p class="empty-note">${esc(partName)} has no options: every project draws it the same.</p>`;
     const row = x => {
         const off = x.needs && !x.needs.ok(o), changed = o[x.id] !== x.d;
-        const name = `<span class="name"${v === 'c' ? ` data-tip="${esc(x.says)}"` : ''}>${esc(x.name)}</span>`;
-        const says = off ? '' : `<span class="says" data-tip="${esc(x.says)}">${esc(x.says)}</span>`;
+        const name = `<span class="name" data-tip="${esc(x.says)}">${esc(x.name)}</span>`;
         const reset = `<button class="hk-icon-button small hk-reset-mini" data-reset="${x.id}" data-tip="Back to its default">${icon('reset')}</button>`;
         let ctl;
         if (x.type === 'switch') ctl = `<button class="hk-switch" role="switch" aria-checked="${!!o[x.id]}" data-opt="${x.id}"${off ? ' aria-disabled="true"' : ''}></button>`;
         else if (x.type === 'menu') ctl = `<button class="hk-button small pick" data-menu="opt" data-opt="${x.id}"><span>${esc(x.values[o[x.id]])}</span>${icon('opens-here')}</button>`;
         else ctl = `<div class="hk-segmented" data-opt="${x.id}">${x.values.map((w, i) => `<button aria-checked="${o[x.id] === i}" data-i="${i}">${esc(w)}</button>`).join('')}</div>`;
         const needs = off ? `<div class="needs"><span>Needs ${esc(x.needs.says)}</span><button class="hk-button tint" data-set="${x.id}">Set</button></div>` : '';
-        return `<div class="opt${x.type === 'pills' ? ' stack' : ''}${off ? ' off' : ''}${changed ? ' changed-here' : ''}">${name}${reset}${x.type === 'pills' ? '' : ctl}${says}${x.type === 'pills' ? ctl : ''}${needs}</div>`;
+        return `<div class="opt${x.type === 'pills' ? ' stack' : ''}${off ? ' off' : ''}${changed ? ' changed-here' : ''}">${name}${reset}${x.type === 'pills' ? '' : ctl}${x.type === 'pills' ? ctl : ''}${needs}</div>`;
     };
     const ruled = notice && partName === 'List' && asked['sub-rows'] && o.picks
         ? `<div class="hk-notice warn">${icon('info')}<span class="hk-notice-text">The link asked for <b>Rows that open</b>: it needs Tick boxes off.</span><button class="hk-button small tint" data-notice-set>Set</button></div>` : '';
@@ -592,7 +616,6 @@ find.addEventListener('click', e => { if (e.target === find) find.close(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-find]')) openFind(); });
 addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openFind(); }
-    if (!e.ctrlKey && !e.metaKey && !e.altKey && ['1', '2', '3'].includes(e.key) && !e.target.closest('input')) pickVariant('abc'[e.key - 1]);
 });
 
 // --- Narrow: the parts from a button ----------------------------------------------------------------
@@ -616,19 +639,19 @@ document.addEventListener('pointerover', e => {
     }, 450);
 });
 
-// --- The variant ---------------------------------------------------------------------------------
-const vEl = document.getElementById('variant');
-function pickVariant(x) {
-    v = x; document.documentElement.dataset.v = x;
-    for (const b of vEl.children) b.setAttribute('aria-checked', b.dataset.v === x);
-    document.getElementById('says-v').textContent = variants[x];
-    drawSide(); sizeStage();
+// --- What the review puts to the owner: the groups' look, folding, where Find a part stands ---------
+const root = document.documentElement, looksEl = document.getElementById('looks'), atEl = document.getElementById('find-at'), foldEl = document.getElementById('fold');
+function look({ groups = root.dataset.groups, fold = root.dataset.fold, at = root.dataset.findAt } = {}) {
+    Object.assign(root.dataset, { groups, fold, findAt: at });
+    for (const b of looksEl.children) b.setAttribute('aria-checked', b.dataset.g === groups);
+    for (const b of atEl.children) b.setAttribute('aria-checked', b.dataset.at === at);
+    foldEl.setAttribute('aria-checked', fold === 'on');
+    sizeStage();
 }
-vEl.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) pickVariant(b.dataset.v); });
-const gEl = document.getElementById('ground');
-function pickGround(g) { document.documentElement.dataset.ground = g; for (const b of gEl.children) b.setAttribute('aria-checked', b.dataset.g === g); }
-gEl.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) pickGround(b.dataset.g); });
+looksEl.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) look({ groups: b.dataset.g }); });
+atEl.addEventListener('click', e => { const b = e.target.closest('[data-at]'); if (b) look({ at: b.dataset.at }); });
+foldEl.addEventListener('click', () => { opened.clear(); look({ fold: root.dataset.fold === 'on' ? 'off' : 'on' }); drawParts(); });
 
 fill(document);
-drawParts(); drawWork(); pickGround('plain'); pickVariant('c');
+drawParts(); drawWork(); drawSide(); look({ groups: 'guide', fold: 'off', at: 'between' });
 </script>

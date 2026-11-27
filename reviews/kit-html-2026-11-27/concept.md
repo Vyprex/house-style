@@ -219,3 +219,30 @@ Seen in headless Chrome at 1400 and 1000: no page error, the bar 56 high, the pa
 the tabs 327 wide at 1400 (307 at 1000) in one joined row, the folded parts at 1000 the same
 headings. The review bar's sentence had been squeezed into a column (a fixed box at `left: 50%`
 gets half the window): it now takes its content's width.
+
+**The owner's answer** (2026-11-27): *"Go with "Plain". You can remove the other options, (Lines,
+Panels, Sunk, Soft Light). But I am not quite sure about the way the categories on the left look,
+maybe give me a few options and maybe option to make it collapsable (only as prototype for me to
+look at). Also, how does the top search bar work? Is it centred above the main area? Centred from
+full width? Forced equeal space to the next left and right element? Also think if the way it
+currently works is the cleanest one"*. So `taste.html` is now C on Plain alone, and its foot puts
+three things to the owner:
+- **Groups**, four looks: *Guide line* (as drawn before), *Icons* (an icon before each heading, the
+  parts' words under the heading's), *Divider* (the heading small and grey on a rule across the
+  column, the parts in the text's colour), *Band* (the heading on a band of `--surface`, its count
+  at the end). **Fold**, a switch: each heading folds its group, the shown part's group always open
+  (Find a part opens it too); *Not built yet* folds in every look. **Recommended: Icons with Fold
+  on**: the headings are unmistakably not parts, and folded the 53 parts stand as 9 headings, the
+  one open group in sight (fault 4). Its cost: nine icons drawn here that the kit's icon set does not
+  have (*Icons and signs*), taken in with the build. Without new icons, Guide line.
+- **Search**, three places. *Between*, as it was: equal room to the brand and the menus (178 px each
+  side at 1400), its middle at 631, neither the window's (700) nor the stage's (644), and it moves
+  29 px when the theme's name changes width (Midnight Blue to Rose). *Window's centre*: the bar's
+  ends take equal shares, the field at 704, still with the theme. *Over the stage*: the bar's first
+  column the parts column's 248, the field starting at 272, the line the title and the stage start
+  on, still with the theme. **Recommended: Over the stage**: the field stands on the frame's own
+  line, as the columns under it do, and nothing in the bar moves it. Under 1200 (the parts folded)
+  the three are one: the field fills the room between the brand and the menus, up to 420.
+
+Seen in headless Chrome at 1400 and 1000: no page error, the bar 56 high, the page never scrolls,
+the field's place measured in each with both theme names, folding opening and closing by hand.
