@@ -35,9 +35,11 @@ faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230).
 hook one process a step over all files or lines; `bash tools/hook-time.sh <old> <new> <files>`:
 3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s; `tooling.sh` not faster (git's own work).
 `tests/pre-commit-faults.sh` **8 ran, 8 caught, 0 missed** (about 20 min, 2 at once). The shared
-commit-msg (0.4 s; house-style's 0.75) takes the same cure, left alone. **Next:** the carry, the
-hook word for word into each of the 9 projects' `.githooks/pre-commit`, a commit each, pushed
-(Manhwara's untracked `tools/checks/anilist-images.mjs` is not this session's: left as it is).
+commit-msg (0.4 s; house-style's 0.75) takes the same cure, left alone. Committed (e1d09ca) and
+**carried** word for word into all 9 projects, a commit each, pushed (MacroManager 3ab9daf,
+Manhwara 995d64e, Novara d7eed10, Prospera 755a821, Sonora 8b8879a, Ventura 3a08116, Vocara
+196d3ae, justmymodig f206a56, skyblocktorei 840e43a). **Next:** ask the owner for kit work
+(Manhwara waits), or the commit-msg hooks' speed.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
