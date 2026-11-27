@@ -301,7 +301,35 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
 
-## The build, where it stands (2026-11-27, second session, handed over at ~175k)
+## The build, where it stands (2026-11-27, third session)
+
+**Step 5 done, uncommitted.** The 25 stale faults re-pointed or replaced, and three more whose text
+stood but whose check the rewrite renamed (`--planted` passes a check with `: ` in it against any
+`${id}: …` template, so it did not say them): *preset the window itself* (now `width: "As in a
+1100 window"`), *waiting said as agreed* and *agreed said as a round* (now `waiting: the tile under
+Not built yet`). The heading's state word is gone, and with it the only check of an agreed part's
+words: the `waiting:` check now also opens `#picker`, which must say *Not built yet: built when a
+project needs it*. Replaced: the nav's *options* mark's two by folding's (*a folded group kept for
+no one*, *the shown part's group folded*); the tiers' three by the groups' (*a group without its
+icon*, *Not built yet open at first*, *a folded group's links shown*); *link shown by the page's
+scroll* (the page no longer scrolls) by *link left out of sight* (1400) and *folded parts opened
+without their link* (1000); *full width always offered* by *full width named in the address*;
+*a recipe with no options said Options* by *a part with no recipe given Markup*; *a recipe with no
+options marked options* dropped. New: *the stage's edge taken from the part*; the tabs' three;
+Find a part's four; the notice's three. `--planted`: all 1484 would be planted. **The gate**
+(`--changed`, 73 faults, 41 new or edited) started detached, its lines in `faults-run.txt`; about
+100 s a fault (the configurator's clean pass 119 s), so about 2 hours. Handed over at ~191k with
+10 ended: 9 caught, **1 missed: *control moves under the pointer*** (the `turned off:` check). With
+the scroll's correction gone, nothing above the Tick boxes switch changes height when it is
+pressed on `#list?picks=off&sub-rows=on`, so the switch stays put and `moved === 0` holds anyway:
+the check, not the code, is what to sharpen. Either a pick whose lines above the control come or
+go (a needs line above it vanishing, or the notice over the options), or the check scrolled so
+the side's content above changes; seen failing with the fault, passing without, before it is
+trusted. **Next:** read `faults-run.txt` whole (its last line the count; move it out once read),
+deal with each miss as above, re-run those faults by name, then the owner's look (`kit.html`
+served, this Round's plan), then commit with the gate's numbers.
+
+## The build, where it stood (2026-11-27, second session, handed over at ~175k)
 
 **Steps 1–4 done, uncommitted.** `app.js` rewritten whole as settled below (and the version export
 in `options.js`); `kit.html` working, seen in headless Chrome at 1400 and 1000 (no page error, the
