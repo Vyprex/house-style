@@ -3,8 +3,8 @@
 # repositories under a temporary folder, with real git commits:
 #
 #   - the commit-msg hook: a trailer or a missing body behind a subject that only looks like
-#     one git writes, a subject-only `git commit -v` whose diff counted as a body, and CRLF
-#     line endings; beside them every message the hook has always refused, and the messages
+#     one git writes, a subject-only `git commit -v` whose diff counted as a body, CRLF line
+#     endings and a carriage return inside a line; beside them every message the hook has always refused, and the messages
 #     git writes itself, which it must accept;
 #   - the hooks' own mode in the index: without the executable bit git on Linux and macOS
 #     skips them;
@@ -91,6 +91,9 @@ if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='The parser reads tabs\n\nBody.\n' commi
 printf '%s\r\n\r\nBody.\r\n' "$long72" > "$tmp/crlf-msg"
 accepted "a 72-character subject in CRLF"            -F "$tmp/crlf-msg"
 accepted "a 72-character subject holding a dash"     -m "$long72" -m "Body."
+# A carriage return inside a line, which awk on Windows keeps though it drops one ending a line.
+printf '%s\r%s\n\nBody.\n' "${long73:0:36}" "${long73:0:36}" > "$tmp/cr-inside-msg"
+accepted "a 72-character subject holding a carriage return" -F "$tmp/cr-inside-msg"
 if git -C "$repo" revert --no-edit HEAD > /dev/null 2>&1; then
   pass "accepts git revert"; else fail "accepts git revert"; fi
 git -C "$repo" checkout -q -b side

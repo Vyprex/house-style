@@ -4,22 +4,28 @@
 # caught") says how many ran, how many were caught and how many missed (CLAUDE.md, "A fault run
 # is told by its numbers"): a rule held only in words slipped (LESSONS.md, 2026-11-20).
 # Turned on in a clone with `git config core.hooksPath .githooks`, as in a project.
+# Its own folder by the shell and its check in one awk: a process costs tens of milliseconds
+# under Git Bash.
 
-here=$(dirname "$0")
+case "$0" in */*) here=${0%/*} ;; *) here=. ;; esac
 sh "$here/../templates/githooks/commit-msg" "$@" || exit 1
 
-# One line, as a message wraps its sentences anywhere.
-msg=$(tr -d '\r' < "$1" | sed '/^# -\{24\} >8 -\{24\}$/,$d' | grep -v '^#' | tr '\n' ' ')
-told() { printf '%s\n' "$msg" | grep -qiE "$1"; }
-a='(^|[^[:alnum:]])' z='([^[:alnum:]]|$)' w='( [[:alnum:]]+)'
-
-if told "$a([0-9]+|all|every|none)$w{0,3} (caught|missed)$z"; then
-  if ! told "$a[0-9]+$w{0,3} ran$z|${a}ran [0-9]+|$a[0-9]+$w{0,2} run$z" ||
-     ! told "$a[0-9]+ caught$z" || ! told "$a[0-9]+ missed$z"; then
-    echo "commit-msg: the message tells a fault run's ending: say how many ran, how many were caught" >&2
-    echo "commit-msg: and how many missed (\"19 ran, 19 caught, 0 missed\"), never \"all caught\" alone." >&2
-    echo "commit-msg: fix the message rather than bypass the hook." >&2
-    exit 1
-  fi
-fi
-exit 0
+awk '
+  { gsub(/\r/, "") }
+  $0 == "# ------------------------ >8 ------------------------" { exit }
+  /^#/ { next }
+  # One line, as a message wraps its sentences anywhere.
+  { msg = msg $0 " " }
+  END {
+    m = tolower(msg)
+    a = "(^|[^[:alnum:]])"; z = "([^[:alnum:]]|$)"; w = "( [[:alnum:]]+)"
+    if (m ~ (a "([0-9]+|all|every|none)" w "{0,3} (caught|missed)" z) &&
+        (m !~ (a "[0-9]+" w "{0,3} ran" z "|" a "ran [0-9]+|" a "[0-9]+" w "{0,2} run" z) ||
+         m !~ (a "[0-9]+ caught" z) || m !~ (a "[0-9]+ missed" z))) {
+      print "commit-msg: the message tells a fault run'"'"'s ending: say how many ran, how many were caught"
+      print "commit-msg: and how many missed (\"19 ran, 19 caught, 0 missed\"), never \"all caught\" alone."
+      print "commit-msg: fix the message rather than bypass the hook."
+      exit 1
+    }
+  }
+' "$1" >&2

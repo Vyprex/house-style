@@ -32,9 +32,9 @@ EOF
 
 plant "the shared commit-msg not run"   commit-msg 'sh "$here/../templates/githooks/commit-msg" "$@" || exit 1' ':'
 plant "all and every not heard"         commit-msg '([0-9]+|all|every|none)' '([0-9]+)'
-plant "how many ran not asked"          commit-msg 'if ! told "$a[0-9]+$w{0,3} ran$z|${a}ran [0-9]+|$a[0-9]+$w{0,2} run$z" ||' 'if false ||'
-plant "how many missed not asked"       commit-msg ' || ! told "$a[0-9]+ missed$z"' ''
-plant "a wrapped message not joined"    commit-msg " | tr '\n' ' ')" ')'
+plant "how many ran not asked"          commit-msg '(m !~ (a "[0-9]+" w "{0,3} ran" z "|" a "ran [0-9]+|" a "[0-9]+" w "{0,2} run" z) ||' '(0 ||'
+plant "how many missed not asked"       commit-msg ' || m !~ (a "[0-9]+ missed" z)' ''
+plant "a wrapped message read by its last line" commit-msg 'msg = msg $0 " "' 'msg = $0 " "'
 plant "the shared pre-commit not run"   pre-commit 'sh "$here/../templates/githooks/pre-commit" "$@" || exit 1' ':'
 plant "a kit commit not checked"        pre-commit "grep -q '^kit/'; then" "grep -q '^kits/'; then"
 plant "every commit checked"            pre-commit "grep -q '^kit/'; then" 'true; then'

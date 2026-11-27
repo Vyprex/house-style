@@ -5,38 +5,29 @@
 # subject, but never a trailer.
 # Shared, word for word, by every project: a copy lives at .githooks/commit-msg and is
 # turned on per clone with `git config core.hooksPath .githooks`.
+# One awk reads the message and says the refusal: a process costs tens of milliseconds under
+# Git Bash, and a pipeline a step took a third of a second.
 
-# git commit -v puts the diff below a scissors line and cuts it off only after this hook.
-msg=$(tr -d '\r' < "$1" | sed '/^# -\{24\} >8 -\{24\}$/,$d' | grep -v '^#')
-subject=$(printf '%s\n' "$msg" | sed -n '/[^[:space:]]/{p;q;}')
-
-refuse() {
-  echo "commit-msg: $1" >&2
-  echo "commit-msg: see Commits in CLAUDE.md; fix the message rather than bypass the hook." >&2
-  exit 1
-}
-
-if printf '%s\n' "$msg" | grep -qiE '^[[:space:]]*(Co-Authored-By|Claude-Session):'; then
-  refuse "no trailers: remove the Co-Authored-By / Claude-Session line."
-fi
-
-# Messages git writes itself, in git's own words: a hand-written "Revert the parser change"
-# is held to the rules below.
-case "$subject" in
-  "Merge branch '"*|"Merge remote-tracking branch '"*|"Merge tag '"*|"Merge commit '"*) exit 0 ;;
-  "Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
-esac
-
-body=$(printf '%s\n' "$msg" | awk 'seen { print } !seen && /[^[:space:]]/ { seen = 1 }' | tr -d '[:space:]')
-if [ -z "$body" ]; then
-  refuse "the message has no body: say what the situation was, what changed, and how it was verified."
-fi
-
-# Characters, not bytes: a UTF-8 character has exactly one byte outside 0x80-0xBF.
-length=$(printf '%s' "$subject" | LC_ALL=C tr -d '\200-\277' | wc -c)
-length=$((length + 0))
-if [ "$length" -gt 72 ]; then
-  refuse "the subject is $length characters; at most 72."
-fi
-
-exit 0
+# In bytes (LC_ALL=C), so the length counts a UTF-8 character by its one byte outside 0x80-0xBF.
+LC_ALL=C awk '
+  function refuse(why) {
+    print "commit-msg: " why
+    print "commit-msg: see Commits in CLAUDE.md; fix the message rather than bypass the hook."
+    exit 1
+  }
+  { gsub(/\r/, "") }
+  # git commit -v puts the diff below a scissors line and cuts it off only after this hook.
+  $0 == "# ------------------------ >8 ------------------------" { exit }
+  /^#/ { next }
+  tolower($0) ~ /^[[:space:]]*(co-authored-by|claude-session):/ { trailer = 1 }
+  /[^[:space:]]/ { if (seen) body = 1; else { seen = 1; subject = $0 } }
+  END {
+    if (trailer) refuse("no trailers: remove the Co-Authored-By / Claude-Session line.")
+    # Messages git writes itself, in the words git writes: a hand-written "Revert the parser
+    # change" is held to the rules below.
+    if (subject ~ /^(Merge (branch|remote-tracking branch|tag|commit) \047|Revert "|(fixup|squash|amend)! )/) exit 0
+    if (!body) refuse("the message has no body: say what the situation was, what changed, and how it was verified.")
+    chars = subject; gsub(/[\200-\277]/, "", chars)
+    if (length(chars) > 72) refuse("the subject is " length(chars) " characters; at most 72.")
+  }
+' "$1" >&2

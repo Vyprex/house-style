@@ -34,12 +34,16 @@ faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230).
 **The pre-commit hook's speed** (11-27, the owner's *go* to commit it and carry it): the shared
 hook one process a step over all files or lines; `bash tools/hook-time.sh <old> <new> <files>`:
 3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s; `tooling.sh` not faster (git's own work).
-`tests/pre-commit-faults.sh` **8 ran, 8 caught, 0 missed** (about 20 min, 2 at once). The shared
-commit-msg (0.4 s; house-style's 0.75) takes the same cure, left alone. Committed (e1d09ca) and
-**carried** word for word into all 9 projects, a commit each, pushed (MacroManager 3ab9daf,
-Manhwara 995d64e, Novara d7eed10, Prospera 755a821, Sonora 8b8879a, Ventura 3a08116, Vocara
-196d3ae, justmymodig f206a56, skyblocktorei 840e43a). **Next:** ask the owner for kit work
-(Manhwara waits), or the commit-msg hooks' speed.
+Its faults **8 ran, 8 caught, 0 missed**. Committed (e1d09ca) and carried into all 9 projects.
+**The commit-msg hooks' speed** (11-27, the owner's pick): each one awk (the shared 0.37–0.47 →
+0.09–0.12 s, house-style's 0.56–0.79 → 0.15–0.18 s; `tools/hook-time.sh` now times commit-msg
+too); old and new alike on 704 messages, 1408 compared, 0 differ. `tests/pre-commit-faults.sh` is
+now `tests/shared-hook-faults.sh pre-commit|commit-msg`, its clones taking `tests/` from disk.
+Git for Windows' awk drops a line-ending CR itself, so `tooling.sh` gained a CR inside a subject
+(231 pass). `house-hooks-faults.sh` 14 ran, 14 caught, 0 missed.
+`shared-hook-faults.sh commit-msg` 11 ran, 11 caught, 0 missed. Committed, pushed.
+**Next:** carry `templates/githooks/commit-msg` word for word into the 9 projects' `.githooks/`,
+a commit each, pushed, as e1d09ca's carry (`check-shared.sh` then clean); then ask the owner.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
