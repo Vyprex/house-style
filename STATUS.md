@@ -20,28 +20,27 @@ page waiting with the chapter's title; then four kinds under *Animations* (slide
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
-**`:has()` over `aria-checked` fixed and committed** (11-27, `kit/measure/check-cost.mjs`; the
-commit says what and how): a press styles its own row, 60–470 elements, not 1306–9500. Its gate
-**42 ran, 42 caught, 0 missed** (1274 s). **The scrollbar's `draw()` fixed and committed**
-(11-27): a box not drawn reads 0 of 0 and is left as it was, and `hidden` is written only when it
-changes. Measured (`has-cost.mjs --short`, a box that fits its rows; every box on the stage
-scrolls and never turned it): 5 presses each way styled 6393/5920 elements, now 2261/858. Its
-gate **3 ran, 3 caught, 0 missed** (115 s). **`:hover`, `:focus-visible` inside `:has()`
-measured** (11-27, `has-cost.mjs --hover`/`--tab`/`--stage=`/`--no-stats`, rows with tick boxes,
-one-row cards, covers, a layer's swapping ends; 500 items, CPU 4×): cheap. A pointer's move styles
-48–88 elements, a Tab 28–85 (2 with no `:has()` rule), each rule ≤0.2 ms of the stats. A Tab pays
-for the list-wide `:is(hk-picks, .hk-list):has(<descendant>)` rules (kit.css 1179 and its kin) where
-they match nothing, each test walking the whole list: 66–75% of the stats, the page's own time
-15 ms a Tab to 9 with them out (rows; covers 16 to 8), about 1.5 ms at full speed. **Left as
-they are** (the owner, 11-27, on the recommendation: bounding each `:has()` to the depth rows sit
-at would bind the projects' markup to it, groups and scroll areas between, for that 1.5 ms).
+**Committed 11-27** (each commit says what, how and its gate): `:has()` over `aria-checked` (gate
+42 ran, 42 caught, 0 missed), the scrollbar's `draw()` (3 ran, 3 caught, 0 missed), and
+`:hover`/`:focus-visible` inside `:has()` measured cheap (c6a0a23). The list-wide
+`:is(hk-picks, .hk-list):has(…)` rules, about 1.5 ms a Tab at full speed, are **left as they are**
+(the owner, 11-27: bounding them would bind the projects' markup to a depth).
 No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
 **The fault-run hook fixed** (11-27; `LESSONS.md`; `<event>` read only in a turn's opening): its
-faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230). **Next:** ask the
-owner for kit work (Manhwara waits; recommended: the pre-commit hook's speed).
+faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230).
+**The pre-commit hook's speed** (11-27, the owner's *go*): the shared hook rewritten to one
+process a step over all files or lines (not one per file or hit), findings to files, not `$(…)`:
+on disk in `templates/githooks/pre-commit`, **uncommitted**. The old one's exit and output in 9
+cases (hits, `text`, `find`, `skip`, `large`, STATUS over, clean, a rename, nothing staged);
+`tests/tooling.sh` 230 pass with it. `bash tools/hook-time.sh <old> <new> <files>` (uncommitted
+too): 3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s. `tooling.sh` **not** faster (235–249 s
+either way; its pre-commit section 66 → 55 s, within the noise of the sections it leaves alone):
+its time is git's own commits and clones. The shared commit-msg takes 0.4 s, house-style's 0.75 s,
+the same cure, left alone. **Next:** the owner's word on the plan put to them: commit the hook
+and `hook-time.sh` here, then carry the hook word for word into the 9 projects' `.githooks/`.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -317,10 +316,8 @@ session designs for every project from it, each project moves its share at its i
   `getOrCreateCategory(Text)`, `Mouse.releaseMouse`); Manhwara's *Non-goals* "Comments" waits
   for their build, as its STATUS says.
 - **The pre-commit hook is slow under Git Bash** (the owner asked why the checks take so long,
-  2026-11-06; measured): a process starts in about
-  68 ms under Git Bash here, and the pre-commit hook starts about 30, so a commit through the
-  hooks takes 2.4 s against 0.2 s, and `tests/tooling.sh` about 4½ minutes. Fewer processes in
-  the hook (one `awk` for what `sed`, `tr` and `grep` do now) would cut both — measured first.
+  2026-11-06; measured): a process starts in about 68 ms under Git Bash here. Its rewrite is
+  in § Now (11-27); `tests/tooling.sh`'s 4 minutes are git's own work, not the hook's.
 - **Separately, later: spending context with care** — measured on how sessions in the projects
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail) before
