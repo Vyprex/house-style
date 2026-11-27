@@ -892,6 +892,29 @@ const heldTip = JSON.parse(await p.js(`JSON.stringify({ on: document.activeEleme
 ok(heldKeyed > 0 && heldTip.on && heldTip.tip === 'A completed series has nothing new to follow', `faint: a held-off switch says why from the keys (${JSON.stringify(heldTip)})`);
 await p.click('#stage .hk-row[data-held] .hk-switch'); await settled();
 ok(await p.js(`document.querySelector('#stage .hk-row[data-held] .hk-switch').getAttribute('aria-checked')`) === 'false', 'faint: a held-off switch: a click changes nothing');
+// H7: the marks standing in for a :has() over aria-checked follow what the app writes, not only a
+// press. A picked row written again with its box ticked, as a framework draws the state it holds:
+// tinted, every box in the list shown. Its box taken away (a whole row removed would not tell: the
+// pick-all box changing reads the list again): its tint goes, the list's boxes faint again.
+await onStage('picks=on');
+await p.mouse('mouseMoved', 1, 1, 'none');
+const pickLooks = `(() => { const l = document.querySelector('#stage hk-picks'), r = l.querySelector('.hk-row[data-redrawn]') ?? l.querySelector('.hk-row[data-pick]:not([aria-disabled])'), far = [...l.querySelectorAll('.hk-row[data-pick]')].at(-1);
+    const probe = document.createElement('span'); probe.style.backgroundColor = 'var(--accent-soft)'; document.body.append(probe); const tint = getComputedStyle(probe).backgroundColor; probe.remove();
+    return JSON.stringify({ tinted: getComputedStyle(r).backgroundColor === tint, far: getComputedStyle(far.querySelector('.hk-check')).opacity }); })()`;
+await p.js(`(() => { const l = document.querySelector('#stage hk-picks'), r = l.querySelector('.hk-row[data-pick]:not([aria-disabled])'); l.value = [r.dataset.pick]; })()`); await settled();
+await p.js(`(() => { const r = document.querySelector('#stage hk-picks .hk-row[data-pick]:not([aria-disabled])'); r.dataset.redrawn = ''; r.outerHTML = r.outerHTML.replace(' data-hk-picked=""', ''); })()`); await settled(); await eased();
+const redrawn = JSON.parse(await p.js(pickLooks));
+ok(redrawn.tinted && redrawn.far === '1', `pick: a row the app writes again with its box ticked stays tinted, every box shown (${JSON.stringify(redrawn)})`);
+await p.js(`document.querySelector('#stage .hk-row[data-redrawn] .hk-check').remove()`); await settled(); await eased();
+const boxGone = JSON.parse(await p.js(pickLooks));
+ok(!boxGone.tinted && boxGone.far === '0.35', `pick: a picked row's box taken away: its tint goes, the list's boxes faint again (${JSON.stringify(boxGone)})`);
+// A switched-off switch moved to another row: the faint leaves the row it left and comes onto the one it joins.
+await onStage('switch=on&unavailable=on&secondary=on&picture=cover&opens=on');
+const moved = JSON.parse(await p.js(`JSON.stringify((() => { ${rowOf} const sw = off.querySelector('hk-switch'); off.dataset.left = ''; on.dataset.joined = ''; on.querySelector('hk-switch').after(sw); return true; })())`));
+await settled(); await eased();
+const faintMoved = JSON.parse(await p.js(`JSON.stringify((() => { const t = r => getComputedStyle(r.querySelector('.hk-row-text > :first-child')).color;
+    return { left: t(document.querySelector('#stage .hk-row[data-left]')), joined: t(document.querySelector('#stage .hk-row[data-joined]')) }; })())`));
+ok(moved && faintMoved.left === fullInk && faintMoved.joined === faintInk, `faint: the faint follows a switched-off switch, off the row it leaves, onto the row it joins (${JSON.stringify(faintMoved)})`);
 
 // H3, step 5: the continue button and the rating on each item, as Manhwara's library has them. In rows each
 // a column: continue in place of the figures, as wide as its cell, its figures whole; the rating 56 after

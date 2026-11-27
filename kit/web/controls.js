@@ -632,8 +632,14 @@ class HkSwitch extends HTMLElement {
         this.button.setAttribute('aria-label', this.getAttribute('label') ?? '');
         if (this.hasAttribute('disabled')) this.button.setAttribute('aria-disabled', 'true'); else this.button.removeAttribute('aria-disabled');
         if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;
+        // Its row marked data-hk-off while a switch in it is off (kit.css makes it faint by that: a
+        // :has() over aria-checked made each press work out the whole list's style again, H7). Moved
+        // to another row, it is disconnected first: the row it leaves is read again there.
+        offIn(this.row = this.closest('.hk-row'));
     }
+    disconnectedCallback() { offIn(this.row); this.row = null; }
 }
+const offIn = row => row?.toggleAttribute('data-hk-off', !!row.querySelector('.hk-switch[aria-checked="false"]'));
 resettable(HkSwitch, { apply: (el, d) => { el.checked = d === 'on'; say(el, 'change', el.checked); } });
 define('hk-switch', HkSwitch);
 

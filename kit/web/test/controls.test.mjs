@@ -16,6 +16,14 @@ await p.drawn();
 
 let failures = 0;
 const ok = (c, what) => { if (!c) failures++; console.log((c ? 'ok    ' : 'FAIL  ') + what); };
+// A row ticked in the page's HTML, before picks.js loaded: marked and tinted once the page is up, as
+// the :has() over aria-checked drew it by itself before its marks stood in for it (H7). picks.js, a
+// module, runs after the first frame, so the tint eases in; read where it ends.
+await eased();
+const tickedEarly = JSON.parse(await p.js(`JSON.stringify((() => { const r = document.querySelector('#ticked-early .hk-row'), probe = document.createElement('span');
+    probe.style.backgroundColor = 'var(--accent-soft)'; document.body.append(probe); const tint = getComputedStyle(probe).backgroundColor; probe.remove();
+    return { marked: r.hasAttribute('data-hk-picked'), ground: getComputedStyle(r).backgroundColor, tint }; })())`));
+ok(tickedEarly.marked && tickedEarly.ground === tickedEarly.tint, `pick: a row ticked in the page's HTML is tinted once the page is up (${JSON.stringify(tickedEarly)})`);
 /** Size and place inside its card, so the page scrolling to it is not taken for movement. */
 const box = sel => p.js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); const r = e.getBoundingClientRect(); const c = e.closest('.kp-control').getBoundingClientRect();
     return [r.x - c.x, r.y - c.y, r.width, r.height].map(v => Math.round(v * 10) / 10).join(','); })()`);

@@ -37,6 +37,24 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — A fault planted on a line that never runs, and the shell slip a third time.**
+  *switch moved leaves its row faint* broke hk-switch's `if (row !== this.row)` branch, which no
+  check could reach: moving an element calls its `disconnectedCallback` before its
+  `connectedCallback`, and the disconnect had already read the row it left and cleared
+  `this.row`. The branch is gone and the fault with it; the check of the move catches the
+  disconnect's fault instead. Before a fault is written, it is asked how the line it breaks is
+  reached; a line nothing reaches is removed, not given a check. And a test block was moved by
+  a `node -e` script in the shell, the slip of the two entries below; one Edit cut and one Edit
+  paste were at hand.
+- **2026-11-27 — A check passed by the hover, and a gate started over faults gone stale.** The
+  `aria-checked` fix's gate missed *picked row untinted*: `pick: a picked row is marked` asked only
+  that row 2's ground differ from row 5's, and the pointer, still on row 2 after its click, gave it
+  the hover's. A check of a look compares with the look itself (now `var(--accent-soft)`), never
+  with a neighbour's. And the first gate was started before `--planted`: eight faint-row faults
+  still named the `:has()` text the change removed, so it was stopped (13 faults, 0 run).
+  `faults.mjs --planted` goes before every gate of a change that rewrites a kit line. The two
+  faults it then found stale were fixed by a `node -e` replacement in the shell, the same slip
+  as the entry below; the editor tools were at hand.
 - **2026-11-27 — Four edits made by a script typed into the shell, not the editor tools.** For
   the status menu's count (2bdb3bb) four files were changed by a Python heredoc, each
   replacement asserted once: it stopped at a first failure, but it was no file, and it wrote the

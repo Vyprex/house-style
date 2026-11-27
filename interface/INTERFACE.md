@@ -489,7 +489,11 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   no click before it or straight after another Shift-click; a press on a tick box dragged over
   others picks the run (or gives it back, from a picked box), a row moved back over — the
   first too — as it was, the list scrolling at its edges; Ctrl+A picks every row shown, Esc
-  none.
+  none. A press on a tick box, or on a row's switch, styles its own row and not the whole list
+  (H7): a row, card or cover picked, the list holding one and a row switched off carry the kit's
+  own marks, which the look reads, not the box's or the switch's state (500 rows, cards or
+  covers, measured 2026-11-27: a press styles 60 to 470 elements, as with no `:has()` rule at all;
+  1306 to 9500 before). Reason: a long list answers a press as quickly as a short one.
 - **A picker is that list.** Choosing one or several things of a kind opens the same list the
   app shows for that kind — its search, its filters, its sort — in a sheet or a dialog, with
   the current choice marked. A picker is never a bare list of names when the app has a screen

@@ -63,8 +63,8 @@ const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js
 const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
 const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
 const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
-const faintEnd = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }';
-const faintStart = '.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])),';
+const faintEnd = '.hk-row.hk-row:is([aria-disabled="true"], [data-hk-off]) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }';
+const faintStart = '.hk-row.hk-row:is([aria-disabled="true"], [data-hk-off]),';
 const faults = [
     // The bar in a row's cell.
     { name: 'bar gap', file: css, text: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-3)', with: '.hk-row-bar { display: flex; align-items: center; gap: var(--space-2)', suite: lo, check: 'bar: progress 4 high' },
@@ -85,7 +85,7 @@ const faults = [
     { name: 'box always shown', file: css, text: '.hk-row-group:not([data-open], [data-folding]) > .hk-sub-rows { display: none; }', with: '', suite: lo, check: 'sub-rows: the toggle opens the row' },
     // A press on a long list quick (H7): data-open follows the toggle, whoever turns it; the list
     // refitted only on a new width; the rows off the window not laid out, yet measured.
-    { name: 'open not followed', file: picks, text: "if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); continue; }", with: "if (r.type === 'attributes') { continue; }", suite: lo, check: 'sub-rows: a group the app draws open or shut by aria-expanded alone' },
+    { name: 'open not followed', file: picks, text: "if (r.target.matches('.hk-row-toggle')) openOf(r.target);", with: "if (r.target.matches('.hk-row-toggle')) {}", suite: lo, check: 'sub-rows: a group the app draws open or shut by aria-expanded alone' },
     { name: 'open written unseen', file: picks, text: 'for (const t of toggles(n)) found(t);', with: '', suite: lo, check: 'sub-rows: a group the app draws' },
     { name: 'refit on every resize', file: cols, text: ' && widths.get(target) !== contentRect.width', with: '', suite: lo, check: 'sub-rows: a row opened and closed fits' },
     { name: 'rows all laid out', file: css, text: 'content-visibility: auto; contain-intrinsic-block-size: auto var(--hk-row-height, 64px);', with: '', suite: lo, check: 'sub-rows: rows off the window not laid out' },
@@ -127,7 +127,7 @@ const faults = [
     { name: 'head row follows the gap after the toggle', file: css, text: ':is(hk-picks, .hk-list):has(.hk-row-group) .hk-list-head:not(.hk-sub-rows *) > :first-child + * {', with: '.hk-never {', suite: lo, check: 'sub-rows: with the gap narrowed, the cover' },
     { name: 'rows end 8 in', file: css, text: ':is(hk-picks, .hk-list)[data-hk-sub-rows] :is(.hk-list-head, .hk-row) { padding-right: var(--space-5); }', with: '', suite: lo, check: 'sub-rows: the rows, the head row' },
     { name: 'list never marked as opening', file: picks, text: "const marked = list => list?.toggleAttribute('data-hk-sub-rows', !!list.querySelector('.hk-row-toggle'));", with: 'const marked = () => {};', suite: lo, check: 'sub-rows: the rows, the head row' },
-    { name: 'list mark kept with no row that opens', file: picks, text: "&& r.target instanceof Element) marked(listOf(r.target));", with: '&& r.target instanceof Element) {}', suite: lo, check: 'sub-rows: a list left with no row that opens' },
+    { name: 'list mark kept with no row that opens', file: picks, text: 'if (gone.some(n => toggles(n).length)) marked(listOf(r.target));', with: '', suite: lo, check: 'sub-rows: a list left with no row that opens' },
     { name: 'line over first', file: css, text: '.hk-sub-rows .hk-row:first-child { border-top: 0; }', with: '', suite: lo, check: 'sub-rows: their words' },
     { name: 'first cell weight', file: css, text: '.hk-sub-rows .hk-row > :first-child { font-weight: var(--weight-strong); }', with: '', suite: lo, check: 'sub-rows: their words' },
     // Sub-rows give way by the row's rule (the owner's, 2026-11-22): their own title and ranks, the outer list's hiding stopping at the box.
@@ -1528,8 +1528,8 @@ const faults = [
     // Batch (4), point 1: the faint row.
     { name: 'faint row too weak', file: css, text: faintEnd, with: faintEnd.replace('60%', '50%'), suite: 'theme', check: "a faint row's words:" },
     { name: 'faint row too strong', file: css, text: faintEnd, with: faintEnd.replace('60%', '70%'), suite: lo, check: 'faint: a switched-off row: its words at 60 %' },
-    { name: 'off row not faint', file: css, text: faintStart, with: '.hk-row:is([aria-disabled="true"]),', suite: lo, check: 'faint: a switched-off row: its words at 60 %' },
-    { name: 'unavailable row not faint', file: css, text: faintStart, with: '.hk-row:has(.hk-switch[aria-checked="false"]),', suite: lo, check: 'faint: an unavailable row: its words at 60 %' },
+    { name: 'off row not faint', file: css, text: faintStart, with: '.hk-row.hk-row:is([aria-disabled="true"]),', suite: lo, check: 'faint: a switched-off row: its words at 60 %' },
+    { name: 'unavailable row not faint', file: css, text: faintStart, with: '.hk-row.hk-row:is([data-hk-off]),', suite: lo, check: 'faint: an unavailable row: its words at 60 %' },
     { name: 'faint row fades grey words', file: css, text: faintEnd, with: faintEnd.replace('.hk-ink {', ':is(.hk-ink, .hk-secondary) {'), suite: lo, check: 'faint: a switched-off row: grey words stay' },
     { name: 'faint row leaves full ink', file: css, text: faintEnd, with: faintEnd.replace('.hk-ink {', '.hk-never {'), suite: lo, check: 'faint: full ink set on a cell' },
     { name: 'faint row fades whole', file: css, text: faintEnd, with: faintEnd.replace('transparent); }', 'transparent); opacity: 0.6; }'), suite: lo, check: 'faint: a switched-off row: the picture' },
@@ -1537,6 +1537,21 @@ const faults = [
     { name: 'click guard takes the row', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]')`, suite: lo, check: 'faint: what an unavailable row holds' },
     { name: 'held switch clicks through', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]:not(.hk-row, .hk-switch)')`, suite: lo, check: 'faint: a held-off switch: a click changes nothing' },
     { name: 'held reason off the button', file: ctl, text: 'if (this.dataset.tip) this.button.dataset.tip = this.dataset.tip; else delete this.button.dataset.tip;', with: '', suite: lo, check: 'faint: a held-off switch says why' },
+    // H7: the marks that stand in for the :has() rules over aria-checked (a press restyled the whole
+    // list, kit/measure/check-cost.mjs): picks.js's data-hk-picked and data-hk-any-picked, hk-switch's
+    // data-hk-off, and the kit.css rules that read them.
+    { name: 'picked row untinted', file: css, text: '.hk-row.hk-row[data-hk-picked] { background: var(--accent-soft); }', with: '', suite: 'list', check: 'pick: a picked row is marked' },
+    { name: 'picked card edge gone', file: css, text: '.hk-card-list > .hk-card.hk-card[data-hk-picked] { border-color: var(--accent); }', with: '', suite: 'list', check: 'cards: the pick kept from the rows' },
+    { name: 'picked cover unringed', file: css, text: '.hk-cover-card.hk-cover-card[data-hk-picked] .hk-cover-picture {', with: '.hk-cover-card.hk-cover-card[data-hk-never] .hk-cover-picture {', suite: 'list', check: 'covers: a picked cover ringed' },
+    { name: 'boxes hidden with one picked', file: css, text: 'hk-picks[data-hk-any-picked] :is(.hk-row, .hk-card, .hk-cover-card) .hk-check.hk-check.hk-check { opacity: 1; }', with: 'hk-picks[data-hk-never] :is(.hk-row, .hk-card, .hk-cover-card) .hk-check.hk-check.hk-check { opacity: 1; }', suite: 'list', check: 'covers: a picked cover ringed' },
+    { name: 'tick leaves its row unmarked', file: picks, text: "else if (r.target.matches('.hk-check')) { pickedIn(r.target.closest(items)); lists.add(r.target.closest('hk-picks')); }", with: "else if (r.target.matches('.hk-check')) lists.add(r.target.closest('hk-picks'));", suite: 'list', check: 'pick: a picked row is marked' },
+    { name: 'tick not watched', file: picks, text: "attributeFilter: ['aria-expanded', 'aria-checked'] });", with: "attributeFilter: ['aria-expanded'] });", suite: 'list', check: 'pick: a picked row is marked' },
+    { name: 'box drawn ticked unmarked', file: picks, text: "for (const b of boxes(n)) { pickedIn(b.closest(items)); lists.add(b.closest('hk-picks')); }", with: "for (const b of boxes(n)) lists.add(b.closest('hk-picks'));", suite: lo, check: 'pick: a row the app writes again with its box ticked stays tinted' },
+    { name: 'box gone keeps its mark', file: picks, text: "if (gone.some(n => boxes(n).length)) { pickedIn(r.target.closest(items)); lists.add(r.target.closest('hk-picks')); }", with: '', suite: lo, check: "pick: a picked row's box taken away" },
+    { name: 'list mark never kept', file: picks, text: 'for (const l of lists) anyPicked(l);', with: '', suite: 'list', check: 'covers: a picked cover ringed' },
+    { name: 'boxes ticked at the start unmarked', file: picks, text: "for (const b of document.querySelectorAll('.hk-check')) pickedIn(b.closest(items));", with: '', suite: 'controls', check: "pick: a row ticked in the page's HTML is tinted once the page is up" },
+    { name: 'switch leaves its row unmarked', file: ctl, text: "offIn(this.row = this.closest('.hk-row'));", with: "this.row = this.closest('.hk-row');", suite: lo, check: 'faint: a switched-off row: the switch alone turns the words faint and back' },
+    { name: 'switch gone leaves its row faint', file: ctl, text: 'disconnectedCallback() { offIn(this.row); this.row = null; }', with: 'disconnectedCallback() { this.row = null; }', suite: lo, check: 'faint: the faint follows a switched-off switch, off the row it leaves' },
     // Batch (4), point 2: rows moved by hand.
     { name: 'drag at once', file: ord, text: 'const dragAfter = 4;', with: 'const dragAfter = 1;', suite: ro, check: 'order: a press moved under 4 px' },
     { name: 'drag late', file: ord, text: 'const dragAfter = 4;', with: 'const dragAfter = 9;', suite: ro, check: 'order: past 4 px the row lifts' },

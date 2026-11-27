@@ -181,7 +181,10 @@ const rowTop0 = (await rect('#lib .hk-row')).t;
 // The row's mark, the boxes' opacity and the bar, which fades in from 8 px lower, are read where they end.
 await tick(1); await eased();
 ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: a click on a box picks its row');
-ok(await p.js(`document.querySelector('#lib .hk-row:nth-child(2)').matches(':has(.hk-check[aria-checked="true"])')`) && await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor !== getComputedStyle(document.querySelector('#lib .hk-row:nth-child(5)')).backgroundColor`), 'pick: a picked row is marked');
+// The pointer still on the row from its click: the tint, not the hover, is what marks it (a check by
+// another row's ground alone was passed by the hover with no tint at all, H7).
+const pickedGround = await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor`), softTint = await colourOf('var(--accent-soft)');
+ok(pickedGround === softTint, `pick: a picked row is marked, in the accent's tint under the pointer too (${pickedGround}, ${softTint})`);
 ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box in full');
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');

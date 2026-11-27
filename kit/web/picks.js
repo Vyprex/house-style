@@ -353,18 +353,38 @@ const toggles = n => (n.matches('.hk-row-toggle') ? [n] : n.querySelectorAll('.h
 const listOf = n => n.closest('hk-picks, .hk-list');
 const marked = list => list?.toggleAttribute('data-hk-sub-rows', !!list.querySelector('.hk-row-toggle'));
 const found = t => { openOf(t); const list = listOf(t); if (list && !list.hasAttribute('data-hk-sub-rows')) marked(list); };
+// A row, card or cover is marked data-hk-picked while a tick box in it is ticked, and a list holding
+// one data-hk-any-picked, whoever ticks it, before the frame is drawn (kit.css tints the row and shows
+// every box by them: any :has() over aria-checked made each press work out the whole list's style
+// again, H7, kit/measure/check-cost.mjs).
+const items = '.hk-row, .hk-card, .hk-cover-card';
+const boxes = n => (n.matches('.hk-check') ? [n] : n.querySelectorAll('.hk-check'));
+const pickedIn = item => item?.toggleAttribute('data-hk-picked', !!item.querySelector('.hk-check[aria-checked="true"]'));
+const anyPicked = picks => picks?.toggleAttribute('data-hk-any-picked', !!picks.querySelector('[data-hk-picked]'));
 new MutationObserver(records => {
+    const lists = new Set();
     for (const r of records) {
-        if (r.type === 'attributes') { if (r.target.matches('.hk-row-toggle')) openOf(r.target); continue; }
+        if (r.type === 'attributes') {
+            if (r.target.matches('.hk-row-toggle')) openOf(r.target);
+            else if (r.target.matches('.hk-check')) { pickedIn(r.target.closest(items)); lists.add(r.target.closest('hk-picks')); }
+            continue;
+        }
         for (const n of r.addedNodes) if (n instanceof Element) {
             for (const t of toggles(n)) found(t);
+            for (const b of boxes(n)) { pickedIn(b.closest(items)); lists.add(b.closest('hk-picks')); }
             // Sub-rows written in after the press, while their group waits for them: unfolded now.
             if (n.matches('.hk-sub-rows') && n.parentElement?.matches('.hk-row-group[data-hk-unfolding][data-open]') && !folds.has(n.parentElement)) unfold(n.parentElement);
         }
-        if ([...r.removedNodes].some(n => n instanceof Element && toggles(n).length) && r.target instanceof Element) marked(listOf(r.target));
+        if (!(r.target instanceof Element)) continue;
+        const gone = [...r.removedNodes].filter(n => n instanceof Element);
+        if (gone.some(n => toggles(n).length)) marked(listOf(r.target));
+        if (gone.some(n => boxes(n).length)) { pickedIn(r.target.closest(items)); lists.add(r.target.closest('hk-picks')); }
     }
-}).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-expanded'] });
+    for (const l of lists) anyPicked(l);
+}).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-expanded', 'aria-checked'] });
 for (const t of document.querySelectorAll('.hk-row-toggle')) found(t);
+for (const b of document.querySelectorAll('.hk-check')) pickedIn(b.closest(items));
+for (const l of document.querySelectorAll('hk-picks')) anyPicked(l);
 
 const mainList = () => document.querySelector('hk-picks[main]');
 

@@ -1079,7 +1079,11 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 /* === 4. A list of things: its head, its rows, picking several, the selection bar ===============
    A list's head row and every row share one set of columns, --hk-columns, the tick boxes' first,
    12 px in from the list's edge in every list. A row is picked when its tick box is
-   (aria-checked, kept by picks.js); nothing else marks it. */
+   (aria-checked, kept by picks.js); nothing else marks it. The styles read picks.js's marks of it,
+   data-hk-picked on the row, card or cover and data-hk-any-picked on the list, and a row's switch
+   off by hk-switch's data-hk-off on the row: any :has() over aria-checked made each press work out
+   the whole list's style again (H7). Each such rule weighs what the :has() it replaced did, its
+   class written twice where needed, so what wins over it is as before. */
 
 /* Above the list: the heading with the count, then its tools — search, filters, sort; 16 above the
    head row, more than the 12 inside it, so the top reads as one group and the list as another. */
@@ -1282,15 +1286,15 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 .hk-scroll :is(hk-picks, .hk-list) { --hk-list-bg: var(--surface-low); }
 .hk-scroll .hk-row { border-radius: 0; }
 .hk-scroll .hk-row:hover { background: var(--hover); }
-.hk-row:has(.hk-check[aria-checked="true"]) { background: var(--accent-soft); }
+.hk-row.hk-row[data-hk-picked] { background: var(--accent-soft); }
 /* A row faint: its switch off (by itself, no app code), or its thing unavailable (aria-disabled on
    the row, its words saying so, each greyed control its reason). Its words in full ink at 60 %, the
    lowest tried that keeps 4.5:1 on a row's every ground in the shipped themes and a pale one: such a
    row still opens and switches back, so WCAG 1.4.3 does not excuse it (50 % is 4.04). Only the colour,
    so the picture, the switch, the buttons and the hover stay as they are; grey words set their own
    and stay too (faded, they fall under 3:1). */
-.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])),
-.hk-row:is([aria-disabled="true"], :has(.hk-switch[aria-checked="false"])) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }
+.hk-row.hk-row:is([aria-disabled="true"], [data-hk-off]),
+.hk-row.hk-row:is([aria-disabled="true"], [data-hk-off]) .hk-ink { color: color-mix(in srgb, var(--text) 60%, transparent); }
 /* A row moved by hand (order.js): its handle in a column of 24 after the tick box, 8 from what
    follows it, the head row keeping the room (.hk-order-room). Faint at rest, full under the pointer.
    Lifted, the row stands on the raised surface over the others and under the head row; while one
@@ -1403,7 +1407,7 @@ hk-picks :is(.hk-row, .hk-card, .hk-cover-card) .hk-check { opacity: 0.35; user-
 hk-picks .hk-card .hk-check { opacity: 0.5; }
 hk-picks .hk-cover-card .hk-check { opacity: 0; }
 hk-picks :is(.hk-row, .hk-card, .hk-cover-card):is(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check,
-hk-picks:has(:is(.hk-row, .hk-card, .hk-cover-card) .hk-check:is([aria-checked="true"])) :is(.hk-row, .hk-card, .hk-cover-card) .hk-check { opacity: 1; }
+hk-picks[data-hk-any-picked] :is(.hk-row, .hk-card, .hk-cover-card) .hk-check.hk-check.hk-check { opacity: 1; }
 /* While a drag picks rows, nothing on the page is selected as text. */
 html.hk-picking, html.hk-picking * { user-select: none !important; }
 
@@ -1424,7 +1428,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 }
 /* A list that does not pick has no tick box: the picture first, at the card's inset. */
 .hk-card-list > .hk-card:not(:has(> .hk-check)) { grid-template-columns: minmax(0, 1fr) auto; }
-.hk-card-list > .hk-card:has(.hk-check[aria-checked="true"]) { border-color: var(--accent); }
+.hk-card-list > .hk-card.hk-card[data-hk-picked] { border-color: var(--accent); }
 .hk-card .hk-row-main { gap: 18px; padding-block: 0; }
 .hk-card .hk-picture { width: 64px; height: 90px; border-radius: 9px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.45); }
 .hk-card .hk-row-text { gap: 6px; }
@@ -1481,7 +1485,7 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover-picture.hk-large { border-radius: var(--radius-large); box-shadow: var(--shadow); }
 .hk-cover-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion); }
 .hk-cover:hover > .hk-cover-picture:not(.hk-large) > img { transform: scale(1.03); }
-.hk-cover-card:has(.hk-check[aria-checked="true"]) .hk-cover-picture { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hk-cover-card.hk-cover-card[data-hk-picked] .hk-cover-picture { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hk-cover > .hk-check { position: absolute; top: 9px; left: var(--space-2); }
 .hk-corner { position: absolute; top: var(--space-2); right: var(--space-2); }
 .hk-corner.hk-bottom { top: auto; right: 7px; bottom: 7px; }

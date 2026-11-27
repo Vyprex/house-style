@@ -20,12 +20,9 @@ page waiting with the chapter's title; then four kinds under *Animations* (slide
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
 committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
-**`:has()` over `aria-checked` fixed, uncommitted** (11-27, `kit/measure/check-cost.mjs [--each]`):
-any one of the six alone made a tick-box or switch press restyle the whole list (500 items:
-1350, 1306, cards 9500, covers 7700 elements); now picks.js marks `data-hk-picked` and
-`data-hk-any-picked`, hk-switch `data-hk-off`, kit.css reads them at the old specificity: 150–360,
-60–170, 340–470, 240–360, as with no `:has()`. Suites 10 of 11 (list-options failed 4 at once,
-120 ms fold gone when read; alone it passed, 202). **`draw()`**: a box not drawn reads 0/0, so a
+**`:has()` over `aria-checked` fixed and committed** (11-27, `kit/measure/check-cost.mjs`; the
+commit says what and how): a press styles its own row, 60–470 elements, not 1306–9500. Its gate
+**42 ran, 42 caught, 0 missed** (1274 s). **`draw()`**: a box not drawn reads 0/0, so a
 sub-rows bar's `hidden` flips each close and open (`[hidden]` in three `:has()`); fix: return
 when `!el.getClientRects().length` (not `page`), measured first (bar flips, `has-cost.mjs`).
 Unmeasured: `:hover`, `:focus-visible` inside `:has()` (kit.css 1362, 1405, 1460, 1504, 1889–90).
@@ -33,12 +30,10 @@ No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults,
 about 6 hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Recipes, part by part: closed 11-27**, every built part drawn by a recipe; the owner's look at
-them closed too (2bdb3bb, `.app-rank`).
-**Exact next step:** the gate for the `aria-checked` fix (checks where a fault is missed;
-`INTERFACE.md`'s line if one names the `:has()`), its commit; then `draw()`, then `:hover`;
-all before H7's whole run. places.html is a harness now (two suites
-load it). On hand: the hook's 16 false sends-back (the last, 11-27: the gate's header's count).
+**Exact next step:** `draw()` (above: measured first, then the fix, its check, the gate), then
+`:hover`; all before H7's whole run. places.html is a harness
+now (two suites load it). On hand: the hook's 18 false sends-back (the last three, 11-27: the gate's header's count,
+twice, the whole run's "1155 caught" in it).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

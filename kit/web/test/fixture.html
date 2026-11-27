@@ -153,7 +153,10 @@
                     <button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
                     <button class="hk-check" role="checkbox" aria-checked="mixed" aria-label="Pick all"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
                     <span class="hk-note">off · on · some</span>
-                </div></div>
+                </div>
+                <!-- A row ticked in the HTML, as a page served whole writes it: tinted once the page is up (picks.js marks it as it loads). -->
+                <div class="hk-list" id="ticked-early"><div class="hk-row"><button class="hk-check" role="checkbox" aria-checked="true" aria-label="Pick"><svg class="hk-icon hk-tick"></svg><svg class="hk-icon hk-some"></svg></button>
+                    <span class="hk-row-main"><span class="hk-row-text"><span>A row ticked as the page loads</span></span></span></div></div></div>
             <div class="kp-control"><h3>2 · A switch</h3>
                 <div class="hk-setting-row"><span class="hk-setting-label">Only series I'm caught up on</span>
                     <hk-reset for="s-caught"></hk-reset><hk-switch id="s-caught" label="Only series I'm caught up on" default="off" checked data-say></hk-switch></div></div>
