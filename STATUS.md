@@ -39,10 +39,8 @@ No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
-**The fault-run hook fixed** (11-27; `LESSONS.md`): of 129 send-backs 104 were false; its faults
-**30 ran, 30 caught, 0 missed**. **Next:** `tests/tooling.sh` fails *house hooks: refuse a suite
-commit the proof's lists do not say*, at c6a0a23 too (places.html now in two suites); fix it,
-and the hook's `<event>` read mid-line (old events printed sent a turn back); then ask the
+**The fault-run hook fixed** (11-27; `LESSONS.md`; `<event>` read only in a turn's opening): its
+faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230). **Next:** ask the
 owner for kit work (Manhwara waits; recommended: the pre-commit hook's speed).
 
 **The older device, at its next session, before anything else:** pull everything (house-style

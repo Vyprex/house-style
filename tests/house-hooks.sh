@@ -59,12 +59,13 @@ if hs_commit kit/web/kit.css -m "Kit" -m "A body."; then fail "house hooks: refu
   git -C "$hs" reset -q --hard
 fi
 # The proof "a change's faults", on a commit touching what a suite is made of: list.test.mjs coming
-# to name /places.html makes list a suite of places' page, which the proof's list does not say.
+# to name /places.html makes list one more suite of that page, which the proof's list does not say
+# (which of its cases says so follows who loads the page: named by list among those it is part of).
 hs_accepted "a suite commit, the proof's lists right"     kit/web/test/list.test.mjs -m "Suite" -m "A body."
 if HS_LINE='// /places.html' hs_commit kit/web/test/list.test.mjs -m "Suite" -m "A body."; then
   fail "house hooks: refuse a suite commit the proof's lists do not say"; git -C "$hs" reset -q --hard HEAD~1
 else
-  grep -q "the proof \"a change's faults\" fails" "$tmp/hs-out" && grep -q "a suite's own page: part of list, places" "$tmp/hs-out" &&
+  grep -q "the proof \"a change's faults\" fails" "$tmp/hs-out" && grep -Eq "a change's faults: [^:]*: part of ([a-z]+, )*list(, [a-z]+)*, not " "$tmp/hs-out" &&
     pass "house hooks: refuse a suite commit the proof's lists do not say, named" ||
     { fail "house hooks: refuse a suite commit the proof's lists do not say, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
   git -C "$hs" reset -q --hard

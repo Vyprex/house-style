@@ -50,7 +50,11 @@ A lesson is lifted only when all three hold:
   as the tool prints it, wants that run's own figures anywhere in the turn, takes the last text
   from Stop's `last_assistant_message`, and drops those marks; replayed, it sends back the 25
   true ones and one false: a kept record of an old run (`kit/measure/fault-run-h2.txt`) read
-  for its format, which no text tells from a live run's end. Kept: a hook's false alarms are
+  for its format, which no text tells from a live run's end. A sixth, found by the send-back of
+  the turn that fixed it: old events printed by a command (`…</summary><event>19 caught; …`),
+  read as a Monitor's. A Monitor's event comes only in the turn's opening; of the tool results
+  in the transcripts holding `<event>`, none was one. Output now gives a closing only at a
+  line's start. Kept: a hook's false alarms are
   counted from the transcripts, where each one sits whole, before the hook is weighed.
 
 - **2026-11-27 — A share of the stats is not a cost, and one rule out shows only itself.** A Tab

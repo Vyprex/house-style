@@ -24,9 +24,14 @@ const ONLY_ASKED = /--(?:list|planted|proof)\b/;
 const REFUSED = /^(?:not run|not started): |^no faults to plant$/m;
 // A closing line is a whole line, as the tool prints it: faults.mjs's ends on its time and how
 // many at once, which its header ("the last whole run: …") and its record of one do not; a
-// script's is the line alone, not prose wrapped to begin with its words. A Monitor's event
-// starts its line after "<event>".
-const CLOSING = /(?:^|<event>)\d+ (?:caught|missed|not caught|did not run|not planted)\b[^\n]*; (?:all as they should be|\d+ not as they should be) \(\d+ s, \d+ at once\)|(?:^|<event>)\d+ ran, \d+ caught, \d+ missed(?:\r?$|<\/event>)/m;
+// script's is the line alone, not prose wrapped to begin with its words. In a command's output
+// it starts its line. Only in the turn's opening, a Monitor's event, does it start after
+// "<event>" (after "</summary>", on its line or the next): an "<event>" in a command's output is
+// a printout of old events, a transcript's or a log's (LESSONS.md, 2026-11-27).
+const FAULTS_END = String.raw`\d+ (?:caught|missed|not caught|did not run|not planted)\b[^\n]*; (?:all as they should be|\d+ not as they should be) \(\d+ s, \d+ at once\)`;
+const SCRIPT_END = String.raw`\d+ ran, \d+ caught, \d+ missed(?:\r?$|<\/event>)`;
+const closing = at => new RegExp(`${at}(?:${FAULTS_END}|${SCRIPT_END})`, 'gm');
+const IN_OUTPUT = closing('^'), IN_EVENT = closing('(?:^|<event>)');
 const COUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (?:\w+ ){0,2}faults?\b/i;
 const FIGURE = String.raw`(?:\d+(?:[.,]\d+)?½?|½|an?|half an?|a few|a couple of)`;
 const TIME = new RegExp(String.raw`(?:\babout|\baround|\broughly|\bunder|\bover|\bnearly|\balmost|~)\s*${FIGURE}(?:\s*(?:–|-|to|or)\s*${FIGURE})?\s*(?:s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?)\b`, 'i');
@@ -81,7 +86,7 @@ function unsaid(entries, last) {
         out.push('a fault run was started: say how many faults it runs and about how long that takes ("19 faults, about 20 minutes"), from the rule of thumb in CLAUDE.md');
     }
     // Each run whose closing line the turn read has its own figures said somewhere in the turn.
-    const closings = [opening, ...results.map(r => r.text)].flatMap(t => [...t.matchAll(new RegExp(CLOSING.source, 'gm'))].map(m => m[0]));
+    const closings = [[opening, IN_EVENT], ...results.map(r => [r.text, IN_OUTPUT])].flatMap(([t, read]) => [...t.matchAll(read)].map(m => m[0]));
     if (closings.some(line => { const f = figures(line); return !(ranSaid(f.ran).test(words) && caughtSaid(f.caught).test(words) && MISSED.test(words)); })) {
         out.push('a fault run ended: say how many faults ran, how many were caught and how many missed ("19 ran, 19 caught, 0 missed"), never "all caught" alone');
     }

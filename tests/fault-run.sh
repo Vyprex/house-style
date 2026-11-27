@@ -105,6 +105,12 @@ asks "fault-run: a script's closing line in a Monitor event" "$report"
 asks "fault-run: a script's closing line" "$report"
 { owner '<task-notification><summary>Monitor event: gate</summary><event>19 caught; all as they should be (840 s, 1 at once)</event></task-notification>'; words 'The gate ended.'; } > "$fr_t"; fr_ask
 asks "fault-run: a closing line in the Monitor event that opens the turn" "$report"
+{ owner '<task-notification>\n<summary>Monitor event: \"gate\"</summary>\n<event>7 ran, 7 caught, 0 missed</event>\n</task-notification>'; words 'Ended.'; } > "$fr_t"; fr_ask
+asks "fault-run: ... its event on the line after its summary" "$report"
+{ owner; runs a 'grep -c event *.jsonl'; answer a "     11 r '<task-notification><summary>Monitor event: gate</summary><event>19 caught; all as they should be (840 s, 1 at once)\n#12 closings: <event>7 ran, 7 caught, 0 missed</event>"; words 'Counted.'; } > "$fr_t"; fr_ask
+silent "fault-run: old events printed in a command's output, mid-line"
+{ owner; runs a 'node replay.mjs'; answer a '<event>19 caught; all as they should be (840 s, 1 at once)\n<event>7 ran, 7 caught, 0 missed</event>'; words 'Replayed.'; } > "$fr_t"; fr_ask
+silent "fault-run: ... starting their lines"
 { owner; words 'The gate: 22 faults, about 20–25 minutes.'; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask
 silent "fault-run: a start told with a range of minutes"
 { owner; words 'The gate: **8 faults**, about **10 minutes**.'; runs a "$gate"; answer a 'clean'; } > "$fr_t"; fr_ask

@@ -44,13 +44,15 @@ plant "how many missed not asked"           ' && MISSED.test(words)' ''
 plant "any run's figure for how many ran"   'ranSaid(f.ran)' "ranSaid('\\\\d+')"
 plant "any run's figure for how many caught" 'caughtSaid(f.caught)' "caughtSaid('\\\\d+')"
 plant "only the first closing held"         'closings.some(line =>' 'closings.slice(0, 1).some(line =>'
-plant "the opening message not read"        '[opening, ...results' '[...results'
-plant "a Monitor's event not read"          '(?:^|<event>)\d+ (?:caught' '^\d+ (?:caught'
-plant "a script's closing line not read"    '|(?:^|<event>)\d+ ran, \d+ caught, \d+ missed(?:\r?$|<\/event>)/m' '/m'
-plant "a script's closing read in prose"    'missed(?:\r?$|<\/event>)/m' 'missed\b/m'
-plant "a script's closing in an event not read" '(?:\r?$|<\/event>)/m' '\r?$/m'
+plant "the opening message not read"        '[[opening, IN_EVENT], ...results' '[...results'
+plant "a Monitor's event not read"          "IN_EVENT = closing('(?:^|<event>)')" "IN_EVENT = closing('^')"
+plant "a script's closing line not read"    '|${SCRIPT_END}' ''
+plant "a script's closing read in prose"    'missed(?:\r?$|<\/event>)' 'missed\b'
+plant "a script's closing in an event not read" '(?:\r?$|<\/event>)' '\r?$'
 plant "the header taken as a closing"       ' \(\d+ s, \d+ at once\)' ''
-plant "a closing read anywhere in a line"   '(?:^|<event>)\d+ (?:caught' '\d+ (?:caught'
+plant "a closing read anywhere in a line"   "IN_OUTPUT = closing('^')" "IN_OUTPUT = closing('')"
+plant "an event in output read as a closing" "IN_OUTPUT = closing('^')" "IN_OUTPUT = closing('(?:^|<event>)')"
+plant "output read as the opening is"       '[r.text, IN_OUTPUT]' '[r.text, IN_EVENT]'
 plant "the last text Stop gives not read"   'unsaid(entries, hook.last_assistant_message)' 'unsaid(entries)'
 plant "emphasis left in the words"          ".replace(/[*\`]/g, '')" ''
 plant "thousands commas left in the words"  ".replace(/(\\d),(?=\\d{3}\\b)/g, '\$1')" ''
