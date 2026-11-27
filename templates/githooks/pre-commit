@@ -30,17 +30,20 @@ top=$(git rev-parse --show-toplevel) || exit 1
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 list="$top/.githooks/accepted"
-if [ -f "$list" ]; then tr -d '\r' < "$list" > "$tmp/list"; else : > "$tmp/list"; fi
-sed -n 's/^find //p'  "$tmp/list" > "$tmp/find"
-sed -n 's/^text //p'  "$tmp/list" > "$tmp/text"
-sed -n 's/^skip //p'  "$tmp/list" > "$tmp/skip"
-sed -n 's/^large //p' "$tmp/list" > "$tmp/large"
+# A process costs tens of milliseconds under Git Bash, so each step is one process over all the
+# files or lines, never one per file or per line, and what a step finds goes to a file, not
+# through a command substitution (another process).
+: > "$tmp/find"; : > "$tmp/text"; : > "$tmp/skip"; : > "$tmp/large"
+[ -f "$list" ] && awk -v d="$tmp" '
+  { sub(/\r$/, "") }
+  match($0, /^(find|text|skip|large) ./) { print substr($0, RLENGTH) > (d "/" substr($0, 1, RLENGTH - 2)) }
+' "$list"
 
 # Every added line, its text in one file and its "file:line" in another, line for line.
 git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-prefix --diff-filter=AMR |
-  tr -d '\r' |
   awk -v where="$tmp/where" -v text="$tmp/content" -v skip="$tmp/skip" '
     BEGIN { while ((getline s < skip) > 0) skipped[s] = 1; printf "" > where; printf "" > text }
+    { sub(/\r$/, "") }
     /^diff --git / { head = 1; next }
     head && /^\+\+\+ / { file = substr($0, 5); next }
     /^@@ / { head = 0; split($3, a, ","); line = substr(a[1], 2) + 0; next }
@@ -48,29 +51,32 @@ git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-pref
     /^\+/ { if (!(file in skipped) && file !~ /githooks\/pre-commit$/) { print file ":" line > where; print substr($0, 2) > text }; line++ }
   '
 
-: > "$tmp/hits"
-grep -n -i -E "$device" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
-grep -n -E "$exact" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
-while IFS= read -r p; do
-  [ -n "$p" ] && grep -n -i -E -- "$p" "$tmp/content" | cut -d: -f1 >> "$tmp/hits"
-done < "$tmp/find"
+# The numbers of the lines found and of those a listed text lets through, then their places.
+{ grep -n -i -E -e "$device" -f "$tmp/find" "$tmp/content"
+  grep -n -E -e "$exact" "$tmp/content"; } > "$tmp/found"
 : > "$tmp/ok"
-[ -s "$tmp/text" ] && grep -n -F -f "$tmp/text" "$tmp/content" | cut -d: -f1 > "$tmp/ok"
-hits=$(sort -un "$tmp/hits" | while read -r n; do
-  grep -qx "$n" "$tmp/ok" || sed -n "${n}p" "$tmp/where"
-done)
+[ -s "$tmp/text" ] && grep -n -F -f "$tmp/text" "$tmp/content" > "$tmp/ok"
+awk -v ok="$tmp/ok" -v found="$tmp/found" '
+  BEGIN { while ((getline s < ok) > 0) { split(s, a, ":"); passed[a[1]] = 1 }
+          while ((getline s < found) > 0) { split(s, a, ":"); hit[a[1]] = 1 } }
+  FNR in hit && !(FNR in passed) { print "  " $0 }
+' "$tmp/where" > "$tmp/hits"
 
-big=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | tr -d '\r' |
-  while IFS= read -r f; do
-    size=$(git cat-file -s ":$f" 2> /dev/null) || continue
-    if [ "$size" -gt "$limit" ] && ! grep -qxF -- "$f" "$tmp/large"; then echo "$f ($size bytes)"; fi
-  done)
+# Each staged file's size, asked of git once for all of them.
+git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR > "$tmp/names"
+awk '{ sub(/\r$/, ""); print ":" $0 }' "$tmp/names" |
+  git cat-file --batch-check='%(objectsize)' |
+  awk -v names="$tmp/names" -v large="$tmp/large" -v limit="$limit" '
+    BEGIN { while ((getline s < large) > 0) listed[s] = 1 }
+    { getline f < names; sub(/\r$/, "", f) }
+    /^[0-9]+$/ && $0 + 0 > limit && !(f in listed) { print "  " f " (" $0 " bytes)" }
+  ' > "$tmp/big"
 
-over=""
-if git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | tr -d '\r' | grep -qx 'STATUS.md'; then
+: > "$tmp/over"
+if grep -qx 'STATUS.md' "$tmp/names"; then
   # Characters, not bytes: a UTF-8 character has exactly one byte outside 0x80-0xBF, so with
   # the others taken out awk counts bytes under C, whatever the device's own locale.
-  over=$(git show :STATUS.md | tr -d '\r' | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk '
+  git show :STATUS.md | tr -d '\r' | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk '
     function weight(s) { n = int((length(s) + 99) / 100); return n < 1 ? 1 : n }
     function close_entry() {
       if (open && w > 3) print "  STATUS.md:" at ": a § Done entry of " w " lines; at most 3"
@@ -94,26 +100,26 @@ if git -c core.quotePath=false diff --cached --name-only --diff-filter=AMR | tr 
       close_entry()
       if (sec == "now" && now > 80) print "  STATUS.md: § Now is " now " lines; at most 80"
     }
-  ')
+  ' > "$tmp/over"
 fi
 
-[ -z "$hits" ] && [ -z "$big" ] && [ -z "$over" ] && exit 0
-if [ -n "$hits" ]; then
+[ -s "$tmp/hits" ] || [ -s "$tmp/big" ] || [ -s "$tmp/over" ] || exit 0
+if [ -s "$tmp/hits" ]; then
   echo "pre-commit: an added line holds what is bound to one device, network or account, or a" >&2
   echo "pre-commit: token's value (rule 4); not printed here:" >&2
-  printf '%s\n' "$hits" | sed 's/^/  /' >&2
+  cat "$tmp/hits" >&2
   echo "pre-commit: reword it; where it belongs, add 'text <the part>' to .githooks/accepted under" >&2
   echo "pre-commit: a comment saying why." >&2
 fi
-if [ -n "$big" ]; then
+if [ -s "$tmp/big" ]; then
   echo "pre-commit: over 1 MB — reduce it to what the work uses, or add 'large <path>' to" >&2
   echo "pre-commit: .githooks/accepted under a comment saying why:" >&2
-  printf '%s\n' "$big" | sed 's/^/  /' >&2
+  cat "$tmp/big" >&2
 fi
-if [ -n "$over" ]; then
+if [ -s "$tmp/over" ]; then
   echo "pre-commit: STATUS.md is over its budget. Git is the archive: delete what has done its" >&2
   echo "pre-commit: work or move it to its home (the comment in house-style's templates/STATUS.md):" >&2
-  printf '%s\n' "$over" >&2
+  cat "$tmp/over" >&2
 fi
 echo "pre-commit: never bypass the hook." >&2
 exit 1

@@ -31,16 +31,13 @@ yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
 **The fault-run hook fixed** (11-27; `LESSONS.md`; `<event>` read only in a turn's opening): its
 faults **32 ran, 32 caught, 0 missed**; `tests/tooling.sh` all pass again (230).
-**The pre-commit hook's speed** (11-27, the owner's *go*): the shared hook rewritten to one
-process a step over all files or lines (not one per file or hit), findings to files, not `$(…)`:
-on disk in `templates/githooks/pre-commit`, **uncommitted**. The old one's exit and output in 9
-cases (hits, `text`, `find`, `skip`, `large`, STATUS over, clean, a rename, nothing staged);
-`tests/tooling.sh` 230 pass with it. `bash tools/hook-time.sh <old> <new> <files>` (uncommitted
-too): 3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s. `tooling.sh` **not** faster (235–249 s
-either way; its pre-commit section 66 → 55 s, within the noise of the sections it leaves alone):
-its time is git's own commits and clones. The shared commit-msg takes 0.4 s, house-style's 0.75 s,
-the same cure, left alone. **Next:** the owner's word on the plan put to them: commit the hook
-and `hook-time.sh` here, then carry the hook word for word into the 9 projects' `.githooks/`.
+**The pre-commit hook's speed** (11-27, the owner's *go* to commit it and carry it): the shared
+hook one process a step over all files or lines; `bash tools/hook-time.sh <old> <new> <files>`:
+3 files 0.95 → 0.6 s, 30 files 3.2–4.7 → 0.7 s; `tooling.sh` not faster (git's own work).
+`tests/pre-commit-faults.sh` **8 ran, 8 caught, 0 missed** (about 20 min, 2 at once). The shared
+commit-msg (0.4 s; house-style's 0.75) takes the same cure, left alone. **Next:** the carry, the
+hook word for word into each of the 9 projects' `.githooks/pre-commit`, a commit each, pushed
+(Manhwara's untracked `tools/checks/anilist-images.mjs` is not this session's: left as it is).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
