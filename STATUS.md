@@ -26,16 +26,24 @@ commit says what and how): a press styles its own row, 60–470 elements, not 13
 (11-27): a box not drawn reads 0 of 0 and is left as it was, and `hidden` is written only when it
 changes. Measured (`has-cost.mjs --short`, a box that fits its rows; every box on the stage
 scrolls and never turned it): 5 presses each way styled 6393/5920 elements, now 2261/858. Its
-gate **3 ran, 3 caught, 0 missed** (115 s). Unmeasured: `:hover`, `:focus-visible` inside `:has()` (kit.css 1362, 1405, 1460, 1504, 1889–90).
+gate **3 ran, 3 caught, 0 missed** (115 s). **`:hover`, `:focus-visible` inside `:has()`
+measured** (11-27, `has-cost.mjs --hover`/`--tab`/`--stage=`/`--no-stats`, rows with tick boxes,
+one-row cards, covers, a layer's swapping ends; 500 items, CPU 4×): cheap. A pointer's move styles
+48–88 elements, a Tab 28–85 (2 with no `:has()` rule), each rule ≤0.2 ms of the stats. A Tab pays
+for the list-wide `:is(hk-picks, .hk-list):has(<descendant>)` rules (kit.css 1179 and its kin) where
+they match nothing, each test walking the whole list: 66–75% of the stats, the page's own time
+15 ms a Tab to 9 with them out (rows; covers 16 to 8), about 1.5 ms at full speed. **Left as
+they are** (the owner, 11-27, on the recommendation: bounding each `:has()` to the depth rows sit
+at would bind the projects' markup to it, groups and scroll areas between, for that 1.5 ms).
 No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
-yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults,
-about 6 hours; never started unasked) wait until Manhwara is ready, then its carry.
-**Exact next step:** `:hover` and `:focus-visible` inside `:has()` (above), measured first with
-`has-cost.mjs` (a hover is no press: a way to trace one is to be made), then any fix, its check, the
-gate; all before H7's whole run. places.html is a harness
-now (two suites load it). On hand: the hook's 19 false sends-back (the last four, 11-27: the gate's header's count,
-twice, the whole run's "1155 caught" in it, and a `--list` read as a run ended).
+yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
+about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
+**Exact next step:** the `:has()` measures are done; no kit item is queued. Ask the owner for
+the next kit work, or whether Manhwara is ready for H7's whole run. places.html is a harness
+now (two suites load it). On hand: the hook's 20 false sends-back (the last five, 11-27: the
+gate's header's count, twice, the whole run's "1155 caught" in it, a `--list` read as a run
+ended, and a 0-fault gate said as "0 faults, seconds", not in its form).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

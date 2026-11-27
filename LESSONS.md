@@ -37,6 +37,19 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-27 — A share of the stats is not a cost, and one rule out shows only itself.** A Tab
+  on a 500-item list gave `:has()` 79% of the selector time, nearly all one rule's; taken out,
+  its neighbour of the same shape took the same share and the time did not move. The family out
+  together, timed without the stats (`--no-stats`): 15 ms a Tab to 9, the CPU slowed 4×, about
+  1.5 ms at full speed. A cost is said from the page's own time, the stats only pointing; and a
+  rule taken out is taken out with the rules that would stand in for it. Also the shell slip a
+  fourth time: the measure's edits were first written as a Python script in a heredoc (it failed
+  to parse, nothing written); the Edits followed. And the commit, refused by pre-commit (§ Now
+  over budget), was made again with `-F .git/COMMIT_EDITMSG`: a refused commit never writes it,
+  so it carried the commit before's message and gate, and was pushed so; amended and
+  force-pushed on the owner's word. A commit made again is given its message again, never the
+  file.
+
 - **2026-11-27 — A gate's watch ended on its header.** `draw()`'s gate, started by
   `faults-detached.mjs`, was watched by a loop ending on `as they should be|not as they should`;
   the header's line on the last whole run (*1 not as they should be*) matched it in the first
