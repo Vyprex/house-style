@@ -19,24 +19,25 @@ fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms
 page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
-committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read. Not yet measured:
-six `:has()` rules over `aria-checked`; `scrollbar.js` `draw()` setting a box not shown
-`hidden=false` (52fcc94's cause; with the FLIP, 11-25, nothing seen by eye).
+committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
+**`:has()` over `aria-checked` fixed, uncommitted** (11-27, `kit/measure/check-cost.mjs [--each]`):
+any one of the six alone made a tick-box or switch press restyle the whole list (500 items:
+1350, 1306, cards 9500, covers 7700 elements); now picks.js marks `data-hk-picked` and
+`data-hk-any-picked`, hk-switch `data-hk-off`, kit.css reads them at the old specificity: 150–360,
+60–170, 340–470, 240–360, as with no `:has()`. Suites 10 of 11 (list-options failed 4 at once,
+120 ms fold gone when read; alone it passed, 202). **`draw()`**: a box not drawn reads 0/0, so a
+sub-rows bar's `hidden` flips each close and open (`[hidden]` in three `:has()`); fix: return
+when `!el.getClientRects().length` (not `page`), measured first (bar flips, `has-cost.mjs`).
+Unmeasured: `:hover`, `:focus-visible` inside `:has()` (kit.css 1362, 1405, 1460, 1504, 1889–90).
 No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
-yet). H7's whole run was cancelled a minute in (0 ran, 0 caught, 0 missed); the tag, *Changes*
-H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults, about 6 hours; never
-started unasked, `whole-run.mjs` holds it) wait until Manhwara is ready, then its carry.
-**Recipes, part by part** (the owner, 11-25: the long way, what is better long-term; not a
-second stage kept beside the first, which recipes would leave dead): **closed 11-27** (back the last; its gate 38 ran, 38 caught,
-0 missed): every built part drawn by a recipe, the checks' page framing nothing. **The owner's
-look** (11-27): of what the recipes kept from the cards, only what a project would copy is put
-to the owner; the stage's own framing (widths, grounds, where a note is said) kept as built.
-Asked one at a time: the status menu's count, **taken out** (Count needs a filter, 2bdb3bb);
-the ranked bar's 120, **a stage rule** (`.app-rank`), the markup to copy without it; and,
-unasked, the checks' page's Type card says the heading 18, as kit.css. **The look is closed.**
-**Exact next step:** H7's *Not yet measured* (`:has()`,
-`draw()`), a fix before H7's whole run so it covers it. places.html is a harness now (two suites
+yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1351 faults,
+about 6 hours; never started unasked) wait until Manhwara is ready, then its carry.
+**Recipes, part by part: closed 11-27**, every built part drawn by a recipe; the owner's look at
+them closed too (2bdb3bb, `.app-rank`).
+**Exact next step:** the gate for the `aria-checked` fix (checks where a fault is missed;
+`INTERFACE.md`'s line if one names the `:has()`), its commit; then `draw()`, then `:hover`;
+all before H7's whole run. places.html is a harness now (two suites
 load it). On hand: the hook's 16 false sends-back (the last, 11-27: the gate's header's count).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
