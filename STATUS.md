@@ -39,10 +39,11 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
 it fails again. The kit's next work waits for Manhwara's tags Round. **Commits, agreed (owner,
-11-28, d8865de):** 1. kit code committed once its suites pass; the gate after, `--changed <rev>`
-from the commit before the change's first (**built**, after d8865de). 2. A subject says what
-changed. **Put to the owner:** the pre-commit also running the proof *faults edited since the
-last commit* (`LESSONS.md`, 11-28). **Next:** *Commits* in `templates/CLAUDE.md`, rule 11, § Next.
+11-28, d8865de):** 1. code committed once its tests pass, a slower check after; 2. a subject says
+what changed. **Done:** `--changed <rev>`, then the rules (`templates/CLAUDE.md`, `CLAUDE.md`,
+§ Next), reaching each project as it is carried, with rule 14's. **Put to the owner:** the
+pre-commit also running the proof *faults edited since the last commit* (`LESSONS.md`, 11-28).
+`touchedBy`'s comment still says *before a kit commit*: fixed with faults.mjs's next change.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -108,8 +109,8 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   3. Proposed: the projects that show it and one design for all, variants side by side on
   `kit.html` where it is taste; **the owner agrees it once.** Where a Manhwara screen it comes
   from is not yet agreed there (H4: the sync screens), that agreement settles the screen's parts
-  too, and Manhwara's session is told so. 4. Built: `kit/web/`, catalogue,
-  configurator, its checks; each commit its own suite and `--changed`, pushed. 5. The owner sees
+  too, and Manhwara's session is told so. 4. Built: `kit/web/`, catalogue, configurator, its
+  checks; each committed once its suites pass, pushed, then `--changed <rev>`. 5. The owner sees
   the batch on `kit.html`; a change goes back to 4. 6. Tagged `H<n>`, pushed; the whole fault
   run detached, waited on by no one.
 - **A project onto the kit:** Manhwara and Vocara, in work, take each `H<n>` as it is tagged, in
@@ -165,7 +166,7 @@ for those; `--times <n>`, each n times; `--at-once <n>`), each run from a scratc
 fault's is (`runs.mjs`), a run that passed kept as that suite's clean pass for `faults.mjs`.
 `node kit/web/test/faults.mjs` plants every fault, half the logical cores
 at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a change reruns only the faults it bears on: before its commit the gate, `faults.mjs --changed` (new or edited faults, those planted in a changed test file, a kit fault in the rule or function of a changed line; a changed harness, how a suite runs, waits or reads, says a whole run is due, started detached; a suite's changed test file or page is left to the H<n> whole run), or by name (`faults.mjs <name> …`; the method in `LESSONS.md`; a suite's, `bash tools/suite-faults.sh <suite>`). A clean pass that passed is kept by the content of `kit/` and `checks/` and not run again (`--fresh` runs it). After a change to `faults.mjs`, `runs.mjs` or `all.mjs`: `faults.mjs --proof`, then `bash tests/faults-tool-faults.sh` and `bash tests/all-suites-faults.sh`, which plant faults in the tools for their proofs to find. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a change reruns only the faults it bears on: after its commit the gate, `faults.mjs --changed <rev>` from the commit before the change's first (new or edited faults, those planted in a changed test file, a kit fault in the rule or function of a changed line; a changed harness, how a suite runs, waits or reads, says a whole run is due, started detached; a suite's changed test file or page is left to the H<n> whole run), or by name (`faults.mjs <name> …`; the method in `LESSONS.md`; a suite's, `bash tools/suite-faults.sh <suite>`). A clean pass that passed is kept by the content of `kit/` and `checks/` and not run again (`--fresh` runs it). After a change to `faults.mjs`, `runs.mjs` or `all.mjs`: `faults.mjs --proof`, then `bash tests/faults-tool-faults.sh` and `bash tests/all-suites-faults.sh`, which plant faults in the tools for their proofs to find. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.

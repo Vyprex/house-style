@@ -155,7 +155,8 @@ to start.
     `.claude/hooks/context.mjs` tells it with each of the owner's messages. A handover is
     § Now rewritten as at a wind-down (rule 12, step 3), the owner's answers in their words
     and the alternatives turned down in a line; every script the next step needs moved
-    into the repository; finished work committed and what is left uncommitted named; then
+    into the repository; finished work committed (*Commits*: once its tests pass, never
+    waiting on a slower check) and what is left uncommitted named; then
     the owner types `/clear` and `go`. `/compact` is not used: its summary is checked by no
     one, lives outside git and costs no less.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
@@ -234,7 +235,15 @@ thing it touches**, so `git log --oneline` triages fast. Capitalised, no trailin
 Mood follows the kind of change: a change to existing behaviour is stated as the new state it
 produces ("The reader's bars take no window insets") — the same present-tense voice the
 manifest uses — while a pure addition or removal is imperative ("Add X", "Remove Y"). The very
-first commit of a repo is the project's name, a colon and a one-line tagline.
+first commit of a repo is the project's name, a colon and a one-line tagline. A subject says
+**what changed, never where the work stands**: *handed over*, *its check started*, *the owner's
+look next* are said in § Now; a commit that changes only § Now names what it records there.
+
+**Code is committed once its tests pass**, not held back for a slower check after them: that
+check runs on what was committed, from the commit before the change's first, which § Now names
+until it has run; what it finds is fixed in a commit of its own, and its outcome is told in the
+commit after it. So no work waits uncommitted on a check, where a step that undoes something
+with git can lose it and the next session can read it as not done.
 
 The body is prose paragraphs, not bullets. Say what the situation was, what the change does
 and its mechanism — name the functions and files — and, where re-trying the wrong thing is

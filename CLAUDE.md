@@ -45,6 +45,8 @@ the owner wants.
 - **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks and then
   house-style's own (`.githooks/`, turned on by `git config core.hooksPath .githooks` in a clone,
   as in a project): a fault run's numbers in the message, and `faults.mjs --planted` for a commit
-  touching `kit/` (the owner's word, 2026-11-20); what its pre-commit lets through is in
-  `.githooks/accepted`. Each commit is pushed as soon as it is made, on the
+  touching `kit/` (the owner's word, 2026-11-20); kit code is committed once its suites pass and
+  the gate run after it, `faults.mjs --changed <rev>` from the commit before the change's first,
+  its numbers in the commit after (the owner's word, 2026-11-28); what its pre-commit lets
+  through is in `.githooks/accepted`. Each commit is pushed as soon as it is made, on the
   owner's standing word; nothing waits to be pushed in a batch.
