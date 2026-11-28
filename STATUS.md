@@ -35,14 +35,13 @@ composer (since 11-02; H5 called them Manhwara's own, chikari thought it had non
 6. its *Movement* request still open (H7 only bounded by it). At the carry: its list part
 (11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
 and H7's marks. That pass waits for Manhwara's tags Round.
-**Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27: *"I do not like the way the
-html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
-integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
-and just generally make it better"*, those only examples). **Committed** 11-28 after the owner's
-look (*"looks normal"*; `reviews/kit-html-2026-11-27/`); then, one item a commit (the order left
-to the session), **the groups' fold** as the sub-rows' (`kit/web/folding.js`, 11-28; gate 38 ran,
-37 caught, 1 missed, its check sharpened, re-run 2 ran, 2 caught, 0 missed). **Next:** a height
-where a part scrolls or flips, then the menu link's Back.
+**Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27), committed 11-28 after the
+owner's look (`reviews/kit-html-2026-11-27/`); then one item a commit, the order the session's:
+the groups' fold (e9ba049). **A height in the window sizes built, uncommitted** (`concept.md`, *A
+height in the window sizes*); **its gate started detached** (`--changed --at-once 1`, 18 faults,
+about 18 minutes), handed over at ~162k as it began. **Next:** read `faults-run.txt` whole, deal
+with any miss, move it out; the owner's look (`kit.html#list` on 5178: each window in the size
+menu, the grip, `#dialog?w=694&h=700`); commit with the gate's numbers, push; the menu link's Back.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

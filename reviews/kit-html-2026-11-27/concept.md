@@ -418,6 +418,24 @@ checks 3b (5); faults *kept list read as kept*, *a changed Nord replaced*, *choi
 *Teal twice*, *Teal put last*: 5 ran, 5 caught, 0 missed (9 s); `--planted` all 1498. Seen in the
 page: a kept list with Nord chosen opens on Teal, chosen, in Nord's place.
 
+## A height in the window sizes (2026-11-28, after the Round)
+
+The owner's question (11-28): *would making the height adjustable too be better?* Answered: not for
+everything, only where something scrolls or flips; a height in the window sizes, not a second
+grip. Built so: the width menu's windows are **As in a 1100 × 700 window** (a laptop's short one)
+and **As in a 1400 × 900 window** (the reviews' height); a pick sets the stage as wide and as tall
+as this page gives it in such a window (`stageRoom(frame, high)`: the column grows or shrinks with
+the window, the stage's top stays), the height in the address as `h` (the window's, `#list?w=694&h=700`),
+kept by the grip (*Custom · 594 px · 700 high*), dropped by *Full width*. As in such a window a
+stage holding a layer is that whole room, not grown to 560 for it: what scrolls or flips there does
+so here (a dialog's stage 502 high as in 1100 × 700, the dialogs still whole in it). The stage as
+tall as what it holds otherwise, as before. Measured: picked in a 1400 × 1000 window, the list's
+stage is 694 × 502 and 726 × 702, exactly what real 1100 × 700 and 1400 × 900 windows give.
+Check *size: "As in a 1100 × 700 window"* (measured in both windows, the grip, Full width, a
+dialog); faults *window height* not its room, left out, not named, not read, dropped by the grip,
+kept by Full width, grown for a layer, unsaid; *stage taller than the window* and *stage shown
+before fitted* re-anchored. Configurator 281 checks, catalogue passing; `--planted` all 1512.
+
 ## The build, where it stood (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**
