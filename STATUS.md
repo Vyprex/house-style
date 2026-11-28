@@ -7,6 +7,11 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
+**The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
+plan.md`, read whole first — its figures, its budget, five steps (the whole picture with the
+projects' code sampled, the lessons pruned, the collection, the projects' groundwork, the carry
+once). **Next: step 1, in a fresh session.**
+
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run). **The
 carry** waits: Manhwara is at H0 in its Round 19, its § Next holds *Bring the interface up to H5*
 (d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
@@ -38,12 +43,8 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
-it fails again. The kit's next work waits for Manhwara's tags Round. **Commits (owner, 11-28,
-d8865de):** code committed once its tests pass, a slower check after; a subject says what changed.
-Done: `--changed <rev>`, the rules (`templates/CLAUDE.md`, `CLAUDE.md`, § Next; each project as
-it is carried), the pre-commit's second proof (the owner's *your decision*) and its fault run
-(`bash tests/house-hooks-faults.sh`, 11-28: 15 ran, 15 caught, 0 missed; detached by Git's
-`bin\bash.exe`, `usr\bin`'s ran nothing). `touchedBy`'s comment: with faults.mjs's next change.
+it fails again. The kit's next work waits for Manhwara's tags Round. *Commits* (§ Done) reaches
+each project at the carry. `touchedBy`'s comment: with faults.mjs's next change.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -74,9 +75,8 @@ pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
-**Context7's account** waits for the older device's figures (the owner's word, 11-23, on the
-recommendation: deciding unmeasured either way weighed); until then the newer device stays signed
-out, and its one message at a start is harmless. Then put to the owner with them.
+**Context7's account** waits for the older device's figures (the owner, 11-23), then goes to the
+owner with them; until then the newer device stays signed out (its start message is harmless).
 
 ---
 
@@ -330,6 +330,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-11-28 — Commits** (d8865de): committed once tests pass, a slower check after; subjects
+  say what changed. `--changed <rev>` (8108863), the rules (3469cad), the pre-commit's second proof
+  (ec72793), its fault run by Git's `bin\bash.exe`: 15 ran, 15 caught, 0 missed (b95b4a8).
 - **2026-11-27 to 11-28 — `kit.html` reworked** (`reviews/kit-html-2026-11-27/`), Nord and
   Dracula made Teal and Lime, after the owner's look (90e8778); then the groups' fold (e9ba049),
   the window sizes' height (d31c1e7), the menu link's Back (ebf4bd7), each after its gate.
