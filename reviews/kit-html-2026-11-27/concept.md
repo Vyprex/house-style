@@ -317,10 +317,32 @@ popup's close then taking `history.back()` to the part before. Fixed in `app.js`
 turns the popup's history entry into the part's (`hkLayer: 0`, `replaceState`), closes it, draws
 the part; with a key held, the browser's. The check reads Back returning to the part before. New
 fault *a part found taken back by the popup*. Re-run by name: 7 ran, 5 caught, 0 missed, 2 did not
-run (876 s), the two Find faults each step guarded since; their re-run follows. *Not this Round,
-for the owner*: an `hk-menu`'s link item (`layers.js`, `items`) may meet the same Back.
-**Next:** the owner's look (`kit.html` served, this Round's plan), then commit with the gate's
-numbers and the re-runs'.
+run (876 s), the two Find faults each step guarded since; their re-run follows. *After this Round's
+commit* (the owner left it to the session, 11-28): whether an `hk-menu`'s link item (`layers.js`,
+`items`) meets the same Back, probed with a pointer click; fixed in `layers.js` if it does.
+**The owner's questions (11-28) and what follows them.** Answered with recommendations; the
+owner: *"do the order the way you think would be best"*. So, before the owner's look and this
+Round's commit, in this order, each with its checks, faults and the gate:
+1. **A bare `kit.html` opens Using the kit** (not `parts[0]`, Themes: `app.js` `readAddress`).
+2. **The shown part's group folds too**: no `aria-disabled` heading; folded, its heading marked
+   as holding the shown part; going to another part of a folded group unfolds it.
+3. **Search's size one option**: *Large* and *Smaller size*, two switches kept apart by a needs
+   rule, become **Size**: Smaller (32) · Standard · Large (48) (`options.js` search, its recipe,
+   `.hk-search.small` / `.hk-large` unchanged). The only such pair in the catalogue.
+4. **The three kinds told apart in the parts column**: a gap or thin rule between The look, the
+   seven part groups and Patterns (`groups[].tier`), no words added.
+5. **Nord replaced** (the owner left the pick to the session): Nord's accent `#88c0d0` is Slate's
+   `#8ab4c8` at 6° of hue. Nord goes (Slate is the generic name); in its place a hue the eight
+   lack, not red (`--danger`): a teal about 165–170°, its value picked against the others in
+   `kit.html` and checked by `theme-table.json`'s rows (`kit/web/theme.js`, the table, the Android
+   kit's presets alike: *both kits ship*). A project's saved `nord` falls back at its carry.
+   **Put to the owner**: Deep Purple `#b18af0` and Dracula `#bd93f9` are as close; not replaced
+   unasked.
+After this Round, each its own item: the groups' fold given the sub-lists' animation (`picks.js`
+`fold`/`unfold` lifted into a helper the list keeps using); a height in the window sizes where a
+part scrolls or flips (the list, the screen patterns, dialogs, a menu opening up); the menu link's
+Back (below). Kept as they are, the owner asked only: Motion's order Off · Fast · Normal · Slow
+(shortest to longest, `INTERFACE.md`'s one setting).
 
 ## The build, where it stood (2026-11-27, third session)
 
