@@ -41,8 +41,8 @@ the groups' fold (e9ba049), a height in the window sizes (d31c1e7), the menu lin
 (`concept.md`, *The menu link's Back*; committed 11-28 after its gate: 17 ran, 17 caught, 0 missed,
 its check's Back made to wait on the address, `LESSONS.md`). The tabs check that failed one clean
 pass (*A press made while what is above it still folds*) passed both of 11-28's since: cause
-still unseen, watched. **Next:** the owner told; the next item of the kit Round chosen by the
-session from `reviews/kit-html-2026-11-27/concept.md`, or the owner's word.
+still unseen, watched. The concept's items after the Round all done (11-28: none left in it).
+**Next:** the owner's word — closing this kit Round into § Done (recommended), or another item.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
