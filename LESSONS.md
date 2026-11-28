@@ -37,6 +37,12 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A handover called a gate cut short that was still running.** § Now said the
+  kit.html gate's log had *no count last: cut short*; the next session found its `faults.mjs` alive
+  (started 07:06, 4 of 90 done) and watched it to its end, 90 ran, 90 caught, 0 missed. A log
+  without its closing line is a run in progress until no process runs it. Kept: before a log is
+  called cut short, `Win32_Process` is asked for a `faults.mjs` still naming it.
+
 - **2026-11-27 — A check that acts by a synthetic click passes what a pointer breaks.** Find a
   part's check picked a row by ↓ Enter, which clicks the link from script; a real pointer click
   on the same row went nowhere (the link went to the part, then the popup's close took

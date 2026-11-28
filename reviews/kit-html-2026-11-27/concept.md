@@ -404,6 +404,9 @@ it*. `--planted`: all 1493 would be planted. **Suites:** catalogue all passing, 
 controls 254, list options 205. **The gate** started detached (`--changed --at-once 1`, 90 faults,
 60 new or edited, `faults-run.txt`); handed over at ~202k as it began. Next as STATUS § Now says.
 
+**The gate ended** (2026-11-28, eighth session): 90 ran, 90 caught, 0 missed (6292 s, 1 at once,
+0.8 GB free); the four suites clean before it. Next: the owner's look, then the commit.
+
 ## The build, where it stood (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**

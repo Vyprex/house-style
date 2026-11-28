@@ -41,9 +41,9 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
-(`reviews/kit-html-2026-11-27/`). **All built, uncommitted**; suites pass. **The gate started**
-11-28 (detached, 90 faults, 1 at once, ~2 h). **Next:** read `faults-run.txt` whole (no count last:
-cut short), misses dealt with and re-run, the file moved out; the owner's look; the Round's commit.
+(`reviews/kit-html-2026-11-27/`). **All built, uncommitted**; suites pass. **The gate ended**
+11-28: 90 ran, 90 caught, 0 missed (6292 s); log moved out. **Next:** the owner's look
+(`localhost:5178/kit.html`), then the Round's commit.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
