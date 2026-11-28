@@ -149,3 +149,16 @@ Alternatives weighed:
 7. **Sonora's logging:** none, as it is now, or a minimal log of failures?
 
 If 1–4 are taken, step 2 can close most of the 58 fault-machinery lessons as moot, not one by one.
+
+## Decided
+
+On 2026-11-28 the owner left all seven decisions to the session's judgment. 1–6 are taken as
+recommended. For 7, Sonora gets a minimal log of failures (a caught failure is written once,
+where it is handled), done at its health pass in its own Round, not now.
+
+**Putting 2–5 into effect comes first and leaves things shorter.** The whole-run hook and its
+tests go. So does the fault-run Stop hook, with its tests and its `.claude/settings.json` entry.
+`faults.mjs` keeps `--whole`, run only by hand. The rules in `CLAUDE.md` (*A fault run is told by
+its numbers*, the whole-run sentences and the gate's timing) are cut to what still holds, and
+`templates/CLAUDE.md` *Commits* takes decision 5. H7 is tagged on its gates when Manhwara is
+ready. Then step 2 runs, with decisions 1–4 closing the fault-machinery lessons together.

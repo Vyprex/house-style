@@ -8,14 +8,15 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
-plan.md`, read whole first (five steps, its budget). **Step 1 done** (`step1.md`). **Next: the
-owner's answers to its seven decisions; step 2 starts from them.**
+plan.md`, read whole first (five steps, its budget). **Step 1 done and decided** (`step1.md`,
+*Decided*: the owner left all seven to the session, 11-28; the kit holds at H7, no whole runs,
+one gate an item, no fault-run Stop hook, § Now in the work's commit). **Next, in a fresh
+session: put 2–5 into effect as *Decided* says (hooks and rules out, shorter), then step 2.**
 
-**H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run). **The
-carry** waits: Manhwara is at H0 in its Round 19, its § Next holds *Bring the interface up to H5*
-(d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
-`AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-**H6 tagged** (f7910e8, 11-24; each item on its gate, no whole run, the owner's word).
+**H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
+(f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
+*Bring the interface up to H5* (d8e3383, *At the carry* 1–5); no other project changes now
+(Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
 **Batch H7, D10's motion pass, before Manhwara's carry** (the owner's *sure*, 11-24; its Round 2
 takes H3–H7 in one): `reviews/h7-2026-11-24/concept.md` (read it whole first), looks in
 `taste.html`; bounded by Manhwara's movement rules 1, 2, 4, 8. **A** the sliding marker, **B**
@@ -26,8 +27,8 @@ loading), reduced motion starting it at Off. One item a commit, each with its `I
 committed** (c89cf68 … 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No
 owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
-yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
-about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
+yet). The tag (on its gates, `step1.md` decision 2) and *Changes* H7 in `INTERFACE.md` wait
+until Manhwara is ready, then its carry.
 **Hooks** in all 9 (11-27); rule 14's *where one fits* (b8284bc) reaches each at its Round.
 **What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
 Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
