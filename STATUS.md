@@ -38,7 +38,13 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
-it fails again. **Next:** the owner's word; the kit's next work waits for Manhwara's tags Round.
+it fails again. The kit's next work waits for Manhwara's tags Round. **Commits, agreed (owner,
+11-28):** 1. kit code committed once its suites pass, nothing uncommitted across a handover; the
+gate after, `faults.mjs --changed` given the commit it starts from (now `HEAD`, `:1812`), § Now
+naming it (safe: projects copy the kit only at `H<n>`, `KIT.md`). 2. A subject says what
+changed, never the work's stage. Turned down (the commit's body says why): Round branches,
+trailers, rewriting old commits. **Next:** build 1 (`--changed <rev>`, its proofs, a whole run
+due?), then *Commits* in `templates/CLAUDE.md`, rule 11, § Next *Kit work*.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

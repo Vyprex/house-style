@@ -37,6 +37,15 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A recommendation is tried against how the work runs before it is made.** Asked
+  whether the commits are done well, the session first recommended a branch per Round, the
+  common advice for a team; told to think again, it measured the transcripts and found the
+  branch's gains (a Round reverted or bisected whole) never used, and a Round parked for weeks
+  that a branch fits badly. The owner: the session often does not go the best way unasked (the
+  house interface began only when they asked about one). Kept: a proposal about how the work is
+  done is checked against the record (transcripts, history, the documents) before it is made,
+  and what it costs is weighed against what the record shows it would be used for.
+
 - **2026-11-28 — A check's next step, taken when its fault stopped the first, left the page.**
   The menu link's Back gate ran 17, caught 15, missed 0; its 2 new faults did not run: *menu: a
   link item…* pressed Back after the link, and with the link not taking the address (the planted
