@@ -407,6 +407,17 @@ controls 254, list options 205. **The gate** started detached (`--changed --at-o
 **The gate ended** (2026-11-28, eighth session): 90 ran, 90 caught, 0 missed (6292 s, 1 at once,
 0.8 GB free); the four suites clean before it. Next: the owner's look, then the commit.
 
+**A kept list keeps Nord** (2026-11-28, the owner's look): the owner's browser still showed Nord
+and Dracula; clearing the site's data mended it. `themeStore` keeps the owner's whole list, so the
+note above (*a project's saved `nord` falls back at its carry*) was wrong: every project where a
+theme was ever picked kept both, Restore adding Teal and Lime beside them. The owner's *sure* to
+the recommendation: `withReplaced` (`theme.js`, the `replaced` table) puts a kept Nord or Dracula
+still as shipped (name and colours) back as Teal or Lime where it stood, the choice following; a
+changed one stays; a Teal already there leaves one. `INTERFACE.md`'s presets rule says so. Theme
+checks 3b (5); faults *kept list read as kept*, *a changed Nord replaced*, *choice left on Nord*,
+*Teal twice*, *Teal put last*: 5 ran, 5 caught, 0 missed (9 s); `--planted` all 1498. Seen in the
+page: a kept list with Nord chosen opens on Teal, chosen, in Nord's place.
+
 ## The build, where it stood (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**

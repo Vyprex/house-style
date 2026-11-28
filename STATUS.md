@@ -42,8 +42,8 @@ html is organized, be it the tabs, names, topbar, the options in general, be it 
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
 (`reviews/kit-html-2026-11-27/`). **All built, uncommitted**; suites pass. **The gate ended**
-11-28: 90 ran, 90 caught, 0 missed (6292 s); log moved out. **Next:** the owner's look
-(`localhost:5178/kit.html`), then the Round's commit.
+11-28: 90 ran, 90 caught, 0 missed; then *A kept list* (concept; 5, 5, 0). **Next:** the owner's
+look; the fold animation before or after the commit (asked); the Round's commit.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
