@@ -37,11 +37,11 @@ composer (since 11-02; H5 called them Manhwara's own, chikari thought it had non
 and H7's marks. That pass waits for Manhwara's tags Round.
 **Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27), committed 11-28 after the
 owner's look (`reviews/kit-html-2026-11-27/`); then one item a commit, the order the session's:
-the groups' fold (e9ba049). **A height in the window sizes built, uncommitted** (`concept.md`, *A
-height in the window sizes*); **its gate started detached** (`--changed --at-once 1`, 18 faults,
-about 18 minutes), handed over at ~162k as it began. **Next:** read `faults-run.txt` whole, deal
-with any miss, move it out; the owner's look (`kit.html#list` on 5178: each window in the size
-menu, the grip, `#dialog?w=694&h=700`); commit with the gate's numbers, push; the menu link's Back.
+the groups' fold (e9ba049). **A height in the window sizes committed** (`concept.md`, *A
+height in the window sizes*; its gate 18 ran, 18 caught, 0 missed; looked at by the session in
+shots against real 1100 × 700 and 1400 × 900 windows, on the owner's *if you're sure, that's
+fine*). **Next:** the menu link's Back (`concept.md`, *After this Round's commit*: whether an
+`hk-menu`'s link item meets the popup's Back, probed with a pointer click; fixed in `layers.js`).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

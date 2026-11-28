@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A command given to the owner for `!` was written for PowerShell, and bash ran
+  it.** To end 11 `tail` processes left by earlier sessions' Monitors (the classifier refusing the
+  session), the session gave `! powershell -c "… | % { Stop-Process -Id $_.ProcessId }"`: the
+  `!` prompt runs Git Bash, which put its own `$_` (*unsetenv*) into the double quotes before
+  PowerShell saw them, and all 11 failed. Kept: a command handed to the owner for `!` is written
+  for bash, without a `$` inside double quotes (`powershell -c 'Stop-Process -Name tail'`).
+
 - **2026-11-28 — A time written fixed is seen only at a scaled level.** The gate missed *a parts
   group off its time* (`.kc-group`'s `var(--motion)` made `240ms`): its check read the fold under
   Off and with Unfolds off, which both force `0s !important` however the time is written, and at

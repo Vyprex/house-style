@@ -1493,7 +1493,7 @@ const widthTo = async v => { await p.click('#kc-width'); await settled(); await 
 await resize(1000);
 await opened('#list');
 const from1000 = await p.js(`(b => b.getAttribute('aria-disabled') + ' | ' + b.dataset.tip)(document.querySelector('#kc-width-menu [data-value="1100"]'))`);
-ok(/^true \| Wider than the stage's room here \(\d+ px\): the window is narrower than 1100$/.test(from1000), `width: in a 1000 window "As in a 1100 window" greyed, saying why (${from1000})`);
+ok(/^true \| Wider than the stage's room here \(\d+ px\): the window is narrower than 1100$/.test(from1000), `width: in a 1000 window "As in a 1100 × 700 window" greyed, saying why (${from1000})`);
 await resize(1400);
 await opened('#list');
 await widthTo(1100);
@@ -1502,8 +1502,40 @@ const as1100 = await p.js(`location.hash + ' | ' + Math.round(document.querySele
 await widthTo(1400);
 await until(`!/w=/.test(location.hash)`);
 const as1400 = await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent + ' | ' + document.querySelector('#kc-width-menu [data-value="1400"]').textContent`);
-ok(as1100 === `#list?w=${real} | ${real} | As in a 1100 window · ${real} px` && /^#list \| Full width · (\d+) px \| As in a 1400 window · \1 px$/.test(as1400) && wider === 'true',
-    `width: "As in a 1100 window" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As in a 1400 window" is the full width; in a 1100 window it is greyed (${as1100} ; ${as1400} ; ${wider})`);
+ok(as1100 === `#list?w=${real}&h=700 | ${real} | As in a 1100 × 700 window · ${real} px` && /^#list\?h=900 \| As in a 1400 × 900 window · (\d+) px \| As in a 1400 × 900 window · \1 × \d+ px$/.test(as1400) && wider === 'true',
+    `width: "As in a 1100 × 700 window" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As in a 1400 × 900 window" is the full width; in a 1100 window it is greyed (${as1100} ; ${as1400} ; ${wider})`);
+// The windows' heights (11-28), where a part scrolls or flips: a window picked sets the stage as wide
+// and as tall as this page gives it there, measured in such a window; the height in the address and
+// kept by the grip; a stage holding a layer that whole room, not grown for the layer as it is
+// otherwise (560); Full width this window's room again.
+const windowed = async (width, height) => { await p.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }); await until(`innerWidth === ${width} && innerHeight === ${height}`); };
+const sized = () => p.js(`(r => Math.round(r.width) + ' × ' + Math.round(r.height))(document.querySelector('.kc-stage iframe').getBoundingClientRect())`);
+const sizedIn = {};
+for (const [w, h] of [[1100, 700], [1400, 900]]) { await windowed(w, h); await opened('#list'); sizedIn[w] = await sized(); }
+await resize(1400);
+await opened('#list');
+const own = await sized();
+await widthTo(1100);
+await until(`/h=700/.test(location.hash)`);
+const short = `${await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent`)} | ${await sized()}`;
+await p.js(`document.querySelector('.kc-handle').focus()`);
+await p.key('ArrowLeft', 8);
+await until(`/w=\\d+&h=700$/.test(location.hash) && !/w=${sizedIn[1100].split(' ')[0]}/.test(location.hash)`);
+const dragged = `${await p.js(`document.getElementById('kc-width').textContent`)} | ${(await sized()).split(' × ')[1]}`;
+await widthTo(1400);
+await until(`/h=900/.test(location.hash)`);
+const tallish = `${await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent`)} | ${await sized()}`;
+await widthTo('full');
+await until(`!/h=/.test(location.hash)`);
+const ownAgain = await sized();
+await opened('#dialog?w=' + sizedIn[1100].split(' ')[0] + '&h=700');
+const layered = await sized();
+const [w1100, h1100] = sizedIn[1100].split(' × '), [w1400] = sizedIn[1400].split(' × ');
+ok(short === `#list?w=${w1100}&h=700 | As in a 1100 × 700 window · ${w1100} px | ${sizedIn[1100]}`
+    && dragged === `Custom · ${w1100 - 100} px · 700 high | ${h1100}`
+    && tallish === `#list?h=900 | As in a 1400 × 900 window · ${w1400} px | ${sizedIn[1400]}`
+    && ownAgain === own && own !== sizedIn[1400] && layered === sizedIn[1100] && h1100 < 560,
+    `size: "As in a 1100 × 700 window" sets the stage as in that window, the grip keeping its height; "1400 × 900" too; Full width this window's; a dialog's stage that room, not grown (${JSON.stringify({ sizedIn, own, short, dragged, tallish, ownAgain, layered })})`);
 
 // 12. The options, compact (the owner's pick C, 11-27): each its name, what it does and the markup
 // that switches it on in the name's tooltip, no code in the tab; grouped as the list reads, top to

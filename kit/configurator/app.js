@@ -39,9 +39,11 @@ const onStage = o => o.group === stageGroup;
 // --- The state in the address -----------------------------------------------------------------
 
 /**
- * { part, picked: each option's value (its default unless the address names another), w, asked }:
- * `asked`, each option the address names at a built value its needs rule out ({ o, v }), which the
- * options' notice says (a link that would otherwise show nothing and say nothing).
+ * { part, picked: each option's value (its default unless the address names another), w, h, asked }:
+ * `w`, the stage's width in px; `h`, the height of the window the stage is as in (700: as tall as
+ * this page gives it in a window 700 high), from the width menu's windows; `asked`, each option the
+ * address names at a built value its needs rule out ({ o, v }), which the options' notice says (a
+ * link that would otherwise show nothing and say nothing).
  */
 function readAddress() {
     const [id, query = ''] = decodeURIComponent(location.hash.slice(1)).split('?');
@@ -49,17 +51,18 @@ function readAddress() {
     const part = partOf(id) ?? usingPage;
     const q = new URLSearchParams(query);
     const picked = pickedOf(part, o => q.get(o));
-    const w = Number(q.get('w')) || null;
+    const w = Number(q.get('w')) || null, h = Number(q.get('h')) || null;
     const asked = (part.options ?? []).filter(o => q.has(o.id) && picked[o.id] !== q.get(o.id) && valuesOf(o).some(v => v.id === q.get(o.id) && isBuilt(o, v)))
         .map(o => ({ o, v: q.get(o.id) }));
-    return { part, picked, w, asked };
+    return { part, picked, w, h, asked };
 }
 
 /** The address of a state: only what differs from the defaults is named. */
-function addressOf({ part, picked, w }) {
+function addressOf({ part, picked, w, h }) {
     const q = new URLSearchParams();
     for (const o of part.options ?? []) if (picked[o.id] !== o.default) q.set(o.id, picked[o.id]);
     if (w) q.set('w', w);
+    if (h) q.set('h', h);
     const s = q.toString();
     return '#' + part.id + (s ? '?' + s : '');
 }
@@ -263,11 +266,13 @@ function followStage() {
 const roomForLayers = 560;
 /** A stage is never taller than its column shows it, from its top to a gap above the column's foot
  *  (and never under 320): it is the app's window, what it holds scrolling inside it, so what floats
- *  at a window's foot (the selection bar) stands at the foot of the stage in sight. */
-function stageRoom(frame) {
+ *  at a window's foot (the selection bar) stands at the foot of the stage in sight. In a window
+ *  `high` px high, the room is what this page gives the stage there: the column grows or shrinks
+ *  with the window, the stage's top stays. */
+function stageRoom(frame, high = document.documentElement.clientHeight) {
     const work = frame.closest('.kc-work');
     const top = frame.getBoundingClientRect().top - work.getBoundingClientRect().top + work.scrollTop;
-    return Math.max(320, Math.floor(work.clientHeight - top - 24));
+    return Math.max(320, Math.floor(work.clientHeight + high - document.documentElement.clientHeight - top - 24));
 }
 /** Fits the shown stage to what it holds and the column's room; set as each stage loads. */
 let fitStage = () => {};
@@ -569,19 +574,25 @@ let watchingStage = null;
 /**
  * Once the stage is drawn: the stage as tall as what it holds, up to the column's room (stageRoom),
  * and where it holds a menu, a panel or a dialog, tall enough for that to open in (a layer stays
- * inside the stage's frame); the markup it shows written beside.
+ * inside the stage's frame); the markup it shows written beside. As in a window of a set height
+ * (`state.h`, the width menu's windows), the room is that window's, never grown for a layer, and a
+ * stage holding one is that whole room: what scrolls or flips in such a window does so here.
  */
 function fitTo(frame) {
     const doc = frame.contentDocument;
     const content = doc.querySelector('.kp') ?? doc.body;
     const layered = [...doc.querySelectorAll('hk-menu, hk-popover, dialog')].some(l => !l.closest('[hidden]'));
-    frame.style.minHeight = layered ? roomForLayers + 'px' : '';
-    fitStage = () => { frame.style.height = Math.min(Math.ceil(content.getBoundingClientRect().height), stageRoom(frame)) + 'px'; };
+    fitStage = () => {
+        if (!frame.isConnected) return;
+        const tall = Math.ceil(content.getBoundingClientRect().height);
+        frame.style.minHeight = layered && !state.h ? roomForLayers + 'px' : '';
+        const room = stageRoom(frame, state.h ?? undefined);
+        frame.style.height = (state.h && layered ? room : Math.min(tall, room)) + 'px';
+    };
     watchingStage?.disconnect();
     watchingStage = new ResizeObserver(fitStage);
     watchingStage.observe(content);
-    fitStage();
-    showMarkup();
+    fitStage(); showMarkup();
 }
 
 /** The Options tab's scroll kept for the part shown, before another is drawn. */
@@ -674,8 +685,8 @@ function pageHtml(part, picked) {
     }
     const stage = part.state === 'built'
         ? `<div class="kc-stage-line">
-               <button class="hk-button small" data-menu="kc-width-menu" id="kc-width" data-tip="The stage's width: as this page gives it in a window that wide, or dragged by its grip"><span id="kc-width-label"></span><svg class="hk-icon" data-icon="opens-here"></svg></button>
-               <hk-menu id="kc-width-menu" label="The stage's width" value="full"><button data-value="full"></button>${reviewWindows.map(w => `<button data-value="${w}"></button>`).join('')}<button data-value="custom" aria-disabled="true" data-tip="Dragged by the stage's grip">Custom</button></hk-menu>
+               <button class="hk-button small" data-menu="kc-width-menu" id="kc-width" data-tip="The stage's size: as this page gives it in a window that size, or its width dragged by its grip"><span id="kc-width-label"></span><svg class="hk-icon" data-icon="opens-here"></svg></button>
+               <hk-menu id="kc-width-menu" label="The stage's size" value="full"><button data-value="full"></button>${reviewWindows.map(x => `<button data-value="${x.w}"></button>`).join('')}<button data-value="custom" aria-disabled="true" data-tip="Dragged by the stage's grip">Custom</button></hk-menu>
                <button class="hk-icon-button small" id="kc-window" aria-label="Open in a window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app's window. It follows what is picked here."><svg class="hk-icon" data-icon="leaves-app"></svg></button>
                ${onStageHtml(part, picked)}</div>
            <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
@@ -723,14 +734,19 @@ function showMarkup() {
 // --- The stage's width ------------------------------------------------------------------------
 
 const narrowest = 320;
-/** The windows the reviews look at: one pick sets the stage as wide as this page gives it in such a window. */
-const reviewWindows = [1100, 1400];
+/**
+ * The windows the reviews look at: one pick sets the stage as wide and as tall as this page gives it
+ * in such a window. Their heights, where a part scrolls or flips (the list, the screen patterns,
+ * dialogs, a menu opening up): 700 a laptop's short window, 900 the reviews' own.
+ */
+const reviewWindows = [{ w: 1100, h: 700 }, { w: 1400, h: 900 }];
 /** The columns beside the stage in a window `x` wide (kit.html): the parts (folded under 1200) and the side. */
 const besideAt = x => (x >= 1200 ? 248 + 360 : 340);
 let watchingWidth = null;
 function wireWidth() {
     const row = page.querySelector('.kc-stage-row'), stage = page.querySelector('.kc-stage'), handle = page.querySelector('.kc-handle');
     if (!row) return;
+    const frame = stage.querySelector('iframe');
     const button = document.getElementById('kc-width'), label = document.getElementById('kc-width-label'), menu = document.getElementById('kc-width-menu');
     // The part's window is the frame inside the stage's edge: its width is what the stage is set to, the edge beside it.
     const edge = () => stage.offsetWidth - stage.clientWidth;
@@ -746,29 +762,32 @@ function wireWidth() {
         handle.setAttribute('aria-valuenow', String(w));
         handle.setAttribute('aria-valuemin', String(narrowest));
         handle.setAttribute('aria-valuemax', String(room()));
-        const as = reviewWindows.find(x => roomAt(x) === w);
-        const now = !state.w || w >= room() ? 'full' : as ? String(as) : 'custom';
-        label.textContent = now === 'full' ? `Full width · ${w} px` : as ? `As in a ${as} window · ${w} px` : `Custom · ${w} px`;
-        button.setAttribute('aria-label', `The stage's width: ${label.textContent}`);
+        // A window picked is its width and its height; the grip then sets the width alone, the height kept.
+        const as = reviewWindows.find(x => roomAt(x.w) === w && x.h === state.h);
+        const now = !state.h && (!state.w || w >= room()) ? 'full' : as ? String(as.w) : 'custom';
+        label.textContent = now === 'full' ? `Full width · ${w} px` : as ? `As in a ${as.w} × ${as.h} window · ${w} px` : `Custom · ${w} px${state.h ? ` · ${state.h} high` : ''}`;
+        button.setAttribute('aria-label', `The stage's size: ${label.textContent}`);
         item('full').textContent = `Full width · ${room()} px`;
         for (const x of reviewWindows) {
-            const at = roomAt(x), b = item(x);
-            b.textContent = `As in a ${x} window · ${at} px`;
-            if (at > room()) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = `Wider than the stage's room here (${room()} px): the window is narrower than ${x}`; }
-            else { b.removeAttribute('aria-disabled'); b.dataset.tip = `The stage as this page gives it in a ${x} px window`; }
+            const at = roomAt(x.w), b = item(x.w);
+            b.textContent = `As in a ${x.w} × ${x.h} window · ${at} × ${stageRoom(frame, x.h)} px`;
+            if (at > room()) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = `Wider than the stage's room here (${room()} px): the window is narrower than ${x.w}`; }
+            else { b.removeAttribute('aria-disabled'); b.dataset.tip = `The stage as this page gives it in a ${x.w} × ${x.h} window: what scrolls or flips there does here`; }
         }
-        item('custom').textContent = now === 'custom' ? `Custom · ${w} px` : 'Custom: drag the grip';
+        item('custom').textContent = now === 'custom' ? label.textContent : 'Custom: drag the grip';
         menu.setAttribute('value', now);
+        fitStage();
     };
-    const set = (w, keep) => {
+    const set = (w, keep, h = state.h) => {
         state.w = w >= room() ? null : Math.max(narrowest, Math.round(w));
+        state.h = h;
         apply();
         if (keep) history.replaceState(null, '', addressOf(state));
     };
     menu.addEventListener('change', e => {
-        const v = e.detail.value;
-        if (v === 'full') set(Infinity, true);
-        else if (v !== 'custom') set(roomAt(Number(v)), true);
+        const v = e.detail.value, x = reviewWindows.find(x => String(x.w) === v);
+        if (v === 'full') set(Infinity, true, null);
+        else if (x) set(roomAt(x.w), true, x.h);
     });
     handle.onpointerdown = e => {
         handle.setPointerCapture(e.pointerId);
