@@ -25,16 +25,22 @@
 //
 // Usage, from anywhere:
 //   node kit/web/test/faults.mjs --whole <why>  every fault, a whole run, only when one is due (d9203b1), <why> saying
-//                                               which and checked: tag, commits since the last H<n> tag; harness,
-//                                               harness lines in no function changed (harnessIn); major, Chrome or
-//                                               Node a major on since the last (wholeRunDue). With no fault named and
-//                                               no --whole, nothing runs: a whole run started by habit took hours
+//                                               which and checked: tag, commits since the last H<n> tag; harness <rev>,
+//                                               harness lines in no function changed since that commit (harnessIn);
+//                                               major, Chrome or Node a major on since the last (wholeRunDue). With no
+//                                               fault named and no --whole, nothing runs: a whole run started by habit
+//                                               took hours
 //   node kit/web/test/faults.mjs <what> ...     the faults with that name, or whose check starts so
-//   node kit/web/test/faults.mjs --changed      the gate before a kit commit: every fault's --planted first, then the
-//                                               faults a change from the last commit bears on (touchedBy, and through a
-//                                               changed harness function harnessIn, with the clean passes over it), and
-//                                               whether a whole run is due: harness lines in no function (harnessIn), or
-//                                               on this device a Chrome or Node major on since the last (wholeRunDue)
+//   node kit/web/test/faults.mjs --changed <rev>  the gate of a kit change: every fault's --planted first, then the
+//                                               faults the change bears on (touchedBy, and through a changed harness
+//                                               function harnessIn, with the clean passes over it), and whether a whole
+//                                               run is due: harness lines in no function (harnessIn), or on this device
+//                                               a Chrome or Node major on since the last (wholeRunDue). The change is
+//                                               everything since <rev>, committed or not: kit code is committed once its
+//                                               suites pass and the gate run after it (the owner, 11-28), so <rev> is
+//                                               the commit before the change's first, or HEAD for one not yet committed
+//                                               (startOf); it is never assumed, as a gate after the commit would weigh
+//                                               nothing
 //   node kit/web/test/faults.mjs --proof        proves this tool on faults whose ending is known (or the named ones);
 //                                               tests/faults-tool-faults.sh plants faults in this file for the proof to find
 //   ... --list                                  those faults named, nothing run
@@ -1778,14 +1784,39 @@ const proof = [
     { name: 'a suite that goes on after its check failed', file: shared, text: 'let failures = 0;', with: "let failures = 0; console.log('FAIL  no page errors'); await new Promise(() => {});", suite: 'list-options', check: 'no page errors', expect: 'caught', timeout: 90000, within: 30000 },
 ];
 
-/** The files that differ from the last commit, new ones too, from the repository's top: a moved file under both its names. */
-function changedFiles(top) {
+/**
+ * The commit a change starts from, `rev` as git names one, given after `flag`: `{ hash, said }`, or
+ * `{ refused }` when there is none, git has no such commit, or it is not HEAD nor before it (a
+ * commit on another line would weigh that line's work as this change's).
+ */
+function startOf(top, rev, flag) {
+    if (rev === undefined) return { refused: `${flag} takes the commit the change starts from: the one before its first commit, or HEAD for a change not yet committed` };
+    const git = (...a) => spawnSync('git', ['-C', top, ...a], { encoding: 'utf8' });
+    const r = git('rev-parse', '--verify', '--quiet', `${rev}^{commit}`);
+    if (r.status !== 0) return { refused: `${flag} ${rev}: git has no such commit` };
+    const hash = r.stdout.trim();
+    if (git('merge-base', '--is-ancestor', hash, 'HEAD').status !== 0) return { refused: `${flag} ${rev}: not HEAD nor a commit before it` };
+    const on = git('rev-list', '--count', `${hash}..HEAD`).stdout.trim();
+    return { hash, said: `from ${hash.slice(0, 7)}, ${on} commit${on === '1' ? '' : 's'} on, and what is not yet committed` };
+}
+
+/** This file as it was at the commit `base`, from the repository's top; null where it was not. */
+function faultsAt(top, base) {
+    const r = spawnSync('git', ['-C', top, 'show', `${base}:kit/web/test/faults.mjs`], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    return r.status === 0 ? r.stdout : null;
+}
+
+/**
+ * The files that differ from the commit `base`, committed since or not, new ones too, from the
+ * repository's top: a moved file under both its names.
+ */
+function changedFiles(top, base) {
     const git = (...a) => {
         const r = spawnSync('git', ['-C', top, ...a], { encoding: 'utf8' });
         if (r.status !== 0) throw new Error(`git ${a[0]} did not run: ${(r.stderr ?? '').trim() || r.error?.message}`);
         return r.stdout.split('\0').filter(Boolean);
     };
-    return [...new Set([...git('diff', '--name-only', '--no-renames', '-z', 'HEAD'), ...git('ls-files', '--others', '--exclude-standard', '-z')])];
+    return [...new Set([...git('diff', '--name-only', '--no-renames', '-z', base), ...git('ls-files', '--others', '--exclude-standard', '-z')])];
 }
 
 /**
@@ -1805,11 +1836,11 @@ function madeOf(suite, top) {
 }
 
 /**
- * The lines of `file`, from the repository's top, that differ from the last commit, numbered as they
- * are now (a line taken out marks those either side); null for a file git does not have.
+ * The lines of `file`, from the repository's top, that differ from the commit `base`, numbered as
+ * they are now (a line taken out marks those either side); null for a file git does not have.
  */
-function changedLines(top, file) {
-    const r = spawnSync('git', ['-C', top, 'diff', '-U0', '--no-color', '--no-ext-diff', 'HEAD', '--', file], { encoding: 'utf8', maxBuffer: 1 << 26 });
+function changedLines(top, file, base) {
+    const r = spawnSync('git', ['-C', top, 'diff', '-U0', '--no-color', '--no-ext-diff', base, '--', file], { encoding: 'utf8', maxBuffer: 1 << 26 });
     if (r.status !== 0) throw new Error(`git diff did not run: ${(r.stderr ?? '').trim() || r.error?.message}`);
     if (!r.stdout) return spawnSync('git', ['-C', top, 'ls-files', '--error-unmatch', '--', file]).status === 0 ? new Set() : null;
     const lines = new Set();
@@ -1854,7 +1885,7 @@ function blockOf(text, file, at, length) {
 }
 
 /**
- * The faults of `list` new or edited since `head`, the last commit's faults.mjs: each compared whole,
+ * The faults of `list` new or edited since `head`, faults.mjs as the change began: each compared whole,
  * by its name, with the faults `head` makes. When `head` cannot be read so, every one.
  */
 async function editedOf(head, list) {
@@ -1863,7 +1894,8 @@ async function editedOf(head, list) {
     const dir = mkdtempSync(join(tmpdir(), 'house-faults-head-'));
     try {
         const file = join(dir, 'head.mjs');
-        writeFileSync(file, head.slice(0, end).replace(/from '\.\/([\w.-]+)'/g, (_, f) => `from '${pathToFileURL(join(repo, 'kit/web/test', f)).href}'`) + '\nexport { faults };\n');
+        // Only its own imports are pointed home: a fault's text may hold a `from './…'` of a kit file.
+        writeFileSync(file, head.slice(0, end).replace(/^(import [^'\n]* from )'\.\/([\w.-]+)'/gm, (_, at, f) => `${at}'${pathToFileURL(join(repo, 'kit/web/test', f)).href}'`) + '\nexport { faults };\n');
         const was = new Map((await import(pathToFileURL(file).href)).faults.map(f => [f.name, JSON.stringify(f)]));
         return list.filter(f => was.get(f.name) !== JSON.stringify(f));
     } catch { return list; } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -1967,19 +1999,19 @@ function wholeRefused(why, { sinceTag = 0, harnessNone = 0, majorMoved = false }
     const rule = 'a whole run comes only for a tag, harness lines in no function or a Chrome or Node major (d9203b1)';
     if (why === undefined) return `no fault named: that is every fault, a whole run, and ${rule}; when one is due, say which with --whole tag|harness|major`;
     if (why === 'tag') return sinceTag > 0 ? '' : 'nothing since the last H<n> tag, so no tag is coming';
-    if (why === 'harness') return harnessNone > 0 ? '' : 'no harness line in no function has changed since the last commit';
+    if (why === 'harness') return harnessNone > 0 ? '' : 'no harness line in no function has changed since the commit given';
     if (why === 'major') return majorMoved ? '' : 'Chrome and Node are on the majors of the last whole run, or none is recorded';
     return `--whole takes tag, harness or major, not "${why}": ${rule}`;
 }
 
-/** The facts wholeRefused weighs for `why`, only that one's: the others can take seconds. */
-function wholeFacts(why) {
+/** The facts wholeRefused weighs for `why`, only that one's: the others can take seconds; `base`, the commit a harness change starts from. */
+function wholeFacts(why, base) {
     if (why === 'tag') {
         const tag = spawnSync('git', ['-C', repo, 'describe', '--tags', '--abbrev=0', '--match', 'H[0-9]*'], { encoding: 'utf8' });
         const since = spawnSync('git', ['-C', repo, 'rev-list', '--count', tag.status === 0 ? `${tag.stdout.trim()}..HEAD` : 'HEAD'], { encoding: 'utf8' });
         return { sinceTag: since.status === 0 ? Number(since.stdout.trim()) : 0 };
     }
-    if (why === 'harness') return { harnessNone: harnessIn(changedFiles(repo), faults, repo, f => changedLines(repo, f)).none.length };
+    if (why === 'harness') return { harnessNone: harnessIn(changedFiles(repo, base), faults, repo, f => changedLines(repo, f, base)).none.length };
     if (why === 'major') return { majorMoved: wholeRunDue().due };
     return {};
 }
@@ -1988,8 +2020,11 @@ const args = process.argv.slice(2);
 const atOnce = atOnceOf(args);
 const flag = name => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
 const valueOf = name => { const at = args.indexOf(name); if (at < 0) return undefined; const v = args[at + 1] ?? ''; args.splice(at, 2); return v; };
-const wholeWhy = valueOf('--whole');
-const onlyPlanted = flag('--planted'), byChange = flag('--changed'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
+// The commit a change starts from, at `at`, where its flag was: what follows the flag, unless another flag does.
+const revAt = at => at >= 0 && at < args.length && !args[at].startsWith('--') ? args.splice(at, 1)[0] : undefined;
+const wholeAt = args.indexOf('--whole'), wholeWhy = valueOf('--whole'), harnessFrom = wholeWhy === 'harness' ? revAt(wholeAt) : undefined;
+const changedAt = args.indexOf('--changed'), byChange = flag('--changed'), changedFrom = byChange ? revAt(changedAt) : undefined;
+const onlyPlanted = flag('--planted'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
 
 /**
  * What the tool does beyond planting, proved with `--proof` as the faults are: each has a store for
@@ -2171,16 +2206,48 @@ const toolProof = [
             if (r.status !== 0) throw new Error(`git ${a[0]}: ${r.stderr}`);
         };
         const write = (name, text) => writeFileSync(join(top, name), text);
+        const head = () => spawnSync('git', ['-C', top, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
         git('init', '-q');
-        for (const n of ['edited', 'staged', 'moved', 'deleted', 'same']) write(n, n + '\n');
+        for (const n of ['edited', 'staged', 'moved', 'deleted', 'same', 'committed']) write(n, n + '\n');
+        write('lines', 'one\ntwo\nthree\n');
+        const tool = 'kit/web/test/faults.mjs';
+        mkdirSync(join(top, 'kit/web/test'), { recursive: true });
+        write(tool, 'as the change began\n');
         git('add', '.');
         git('commit', '-q', '-m', 'proof');
+        const start = head();
+        // A commit on another line, not before HEAD.
+        git('checkout', '-q', '-b', 'aside'); write('aside', 'aside\n'); git('add', 'aside'); git('commit', '-q', '-m', 'aside');
+        const aside = head();
+        git('checkout', '-q', '-');
+        // The change's first commit, made before its gate: a file edited and one added, a line of lines.
+        write('committed', 'now\n'); write('added', 'added\n'); write('lines', 'one\n2\nthree\n'); write(tool, 'as committed\n');
+        git('add', '.');
+        git('commit', '-q', '-m', 'the change');
+        const second = head();
         write('edited', 'now\n'); write('staged', 'now\n'); write('new', 'new\n'); write('.gitignore', 'ignored\n'); write('ignored', '');
         git('add', 'staged');
         git('mv', 'moved', 'named anew');
         rmSync(join(top, 'deleted'));
-        const got = changedFiles(top).sort().join(', '), want = ['.gitignore', 'deleted', 'edited', 'moved', 'named anew', 'new', 'staged'].sort().join(', ');
-        return got === want ? '' : `git said: ${got}`;
+        const uncommitted = ['.gitignore', 'deleted', 'edited', 'moved', 'named anew', 'new', 'staged'];
+        const got = changedFiles(top, start).sort().join(', '), want = [...uncommitted, 'added', 'committed', 'lines', tool].sort().join(', ');
+        if (got !== want) return `from the change's start, git said: ${got}`;
+        const now = changedFiles(top, 'HEAD').sort().join(', ');
+        if (now !== uncommitted.sort().join(', ')) return `from HEAD, git said: ${now}`;
+        const lines = [...changedLines(top, 'lines', start) ?? []].join(', ');
+        if (lines !== '2') return `the lines of a file committed since the start: ${lines || 'none'}, not 2`;
+        // The faults edited are weighed against this file as the change began, not as last committed.
+        const was = faultsAt(top, start)?.trim();
+        if (was !== 'as the change began') return `faults.mjs from the change's start read as: ${was}`;
+        if (faultsAt(top, aside.replace(/./g, '0')) !== null) return 'faults.mjs read at a commit git has not';
+        // The start itself: given, a commit, and HEAD or before it.
+        const cases = [[undefined, false], ['no-such-commit', false], [aside, false], [start, true], ['HEAD', true], [second.slice(0, 7), true]];
+        for (const [rev, taken] of cases) {
+            const s = startOf(top, rev, '--changed');
+            if (!s.refused !== taken) return `--changed ${rev ?? '(none)'}: ${taken ? `refused: ${s.refused}` : 'taken'}`;
+        }
+        const said = startOf(top, start, '--changed').said;
+        return said.startsWith(`from ${start.slice(0, 7)}, 1 commit on`) ? '' : `the start said as: ${said}`;
     } },
     { name: 'a whole run only when due', async run(copy) {
         // Each case: what --whole was given, the facts, and whether it runs.
@@ -2196,9 +2263,11 @@ const toolProof = [
         }
         // The tool itself, with nothing named: it stops before a copy or a clean pass, and says why.
         const tool = join(copy.scratch, 'kit/web/test/faults.mjs');
-        for (const extra of [[], ['--fresh'], ['--whole', 'nightly']]) {
+        // And --changed or --whole harness with no commit to start from: a flag after it is not one.
+        const none = /^not run: (--changed|--whole harness) takes the commit/m;
+        for (const [extra, said = /^not run: /m] of [[[]], [['--fresh']], [['--whole', 'nightly']], [['--changed'], none], [['--changed', '--fresh'], none], [['--whole', 'harness'], none]]) {
             const r = spawnSync(process.execPath, [tool, '--list', ...extra], { encoding: 'utf8' });
-            if (r.status !== 1 || !/^not run: /m.test(r.stdout)) return `--list ${extra.join(' ')}: exit ${r.status}, ${r.stdout.trim().split('\n').at(-1)}`;
+            if (r.status !== 1 || !said.test(r.stdout)) return `--list ${extra.join(' ')}: exit ${r.status}, ${r.stdout.trim().split('\n').at(-1)}`;
         }
         const named = spawnSync(process.execPath, [tool, '--list', '--whole', 'tag', faults[0].name], { encoding: 'utf8' });
         return named.status === 1 ? '' : '--whole with a fault named was taken';
@@ -2210,27 +2279,28 @@ const called = a => f => f.name === a || f.check?.startsWith(a);
 for (const a of args) {
     if (![...every, ...(proving ? toolProof : [])].some(called(a))) { console.log(`no fault and no check called "${a}"; --list says what there is`); process.exit(1); }
 }
+// Every fault planted is a whole run; --planted plants nothing and --proof proves the tool.
+if (wholeWhy !== undefined && (args.length || byChange || proving || onlyPlanted)) { console.log('--whole runs every fault: it takes no fault named, --changed, --proof or --planted'); process.exit(1); }
+const from = byChange && !proving ? startOf(repo, changedFrom, '--changed') : wholeWhy === 'harness' ? startOf(repo, harnessFrom, '--whole harness') : {};
+if (from.refused) { console.log(`not run: ${from.refused}`); process.exit(1); }
 let touched = [], cleanAlso = [];
 if (byChange && !proving) {
-    const files = changedFiles(repo);
-    const head = spawnSync('git', ['-C', repo, 'show', 'HEAD:kit/web/test/faults.mjs'], { encoding: 'utf8', maxBuffer: 1 << 26 });
-    const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head.status === 0 ? await editedOf(head.stdout, faults) : faults;
-    touched = touchedBy(files, faults, repo, f => changedLines(repo, f), edited);
-    const harness = harnessIn(files, faults, repo, f => changedLines(repo, f));
+    const base = from.hash, files = changedFiles(repo, base), head = faultsAt(repo, base);
+    const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head !== null ? await editedOf(head, faults) : faults;
+    touched = touchedBy(files, faults, repo, f => changedLines(repo, f, base), edited);
+    const harness = harnessIn(files, faults, repo, f => changedLines(repo, f, base));
     const through = harness.faults.filter(f => !touched.includes(f));
     touched.push(...through);
     cleanAlso = harness.suites;
-    console.log(`--changed: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function; the others planted in a changed test file, or in the rule or function of a changed kit line`);
+    console.log(`--changed: ${from.said}: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function; the others planted in a changed test file, or in the rule or function of a changed kit line`);
     if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
-    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, with --whole harness, before this commit`);
+    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, with --whole harness ${changedFrom}`);
     console.log(wholeRunDue().said);
 }
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
 const tools = !proving ? [] : args.length ? toolProof.filter(t => args.some(a => called(a)(t))) : toolProof;
-// Every fault planted is a whole run; --planted plants nothing and --proof proves the tool.
-if (wholeWhy !== undefined && (args.length || byChange || proving || onlyPlanted)) { console.log('--whole runs every fault: it takes no fault named, --changed, --proof or --planted'); process.exit(1); }
 if (!args.length && !byChange && !proving && !onlyPlanted) {
-    const refused = wholeRefused(wholeWhy, wholeFacts(wholeWhy));
+    const refused = wholeRefused(wholeWhy, wholeFacts(wholeWhy, from.hash));
     if (refused) { console.log(`not run: ${refused}`); process.exit(1); }
     console.log(`a whole run (--whole ${wholeWhy}): ${chosen.length} faults`);
 }

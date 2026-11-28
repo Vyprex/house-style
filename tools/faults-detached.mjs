@@ -3,7 +3,7 @@
 // waits for it; the next one reads the file, whose last line is the run's count ("… all as they
 // should be" or how many were not; without that line the run was cut short), writes what it found
 // where it belongs and deletes the file.
-//   node tools/faults-detached.mjs [what faults.mjs takes: names, --changed, --whole <why>, --fresh, --at-once <n>]
+//   node tools/faults-detached.mjs [what faults.mjs takes: names, --changed <rev>, --whole <why>, --fresh, --at-once <n>]
 // It will not start over a faults-run.txt that is still there, nor a run faults.mjs refuses (asked with --list
 // first, which says the count).
 //

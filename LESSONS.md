@@ -37,6 +37,17 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A tool proof failed for two days, and nothing ran it.** *Faults edited since
+  the last commit* (`faults.mjs --proof`) had failed since 110401a (11-26): to load the last
+  commit's faults, `editedOf` pointed every `from './…'` home, a fault's own text too (*the theme
+  picker drawn as another part*, `import themes from './themes.js'`), so that fault read as edited
+  at every change to faults.mjs, one fault rerun for nothing at each gate. Found building
+  `--changed <rev>`; now only the file's own import lines are rewritten, and a planted fault in
+  `tests/faults-tool-faults.sh` holds it. The second of its kind (11-23: a proof's lists of suites
+  stale for a day): the pre-commit runs one tool proof, and the others hang on the fault list too.
+  Put to the owner: the pre-commit running *faults edited since the last commit* beside *a
+  change's faults* in the same call (its copy already made, under a second more).
+
 - **2026-11-28 — A recommendation is tried against how the work runs before it is made.** Asked
   whether the commits are done well, the session first recommended a branch per Round, the
   common advice for a team; told to think again, it measured the transcripts and found the

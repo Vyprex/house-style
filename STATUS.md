@@ -39,12 +39,10 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
 it fails again. The kit's next work waits for Manhwara's tags Round. **Commits, agreed (owner,
-11-28):** 1. kit code committed once its suites pass, nothing uncommitted across a handover; the
-gate after, `faults.mjs --changed` given the commit it starts from (now `HEAD`, `:1812`), § Now
-naming it (safe: projects copy the kit only at `H<n>`, `KIT.md`). 2. A subject says what
-changed, never the work's stage. Turned down (the commit's body says why): Round branches,
-trailers, rewriting old commits. **Next:** build 1 (`--changed <rev>`, its proofs, a whole run
-due?), then *Commits* in `templates/CLAUDE.md`, rule 11, § Next *Kit work*.
+11-28, d8865de):** 1. kit code committed once its suites pass; the gate after, `--changed <rev>`
+from the commit before the change's first (**built**, after d8865de). 2. A subject says what
+changed. **Put to the owner:** the pre-commit also running the proof *faults edited since the
+last commit* (`LESSONS.md`, 11-28). **Next:** *Commits* in `templates/CLAUDE.md`, rule 11, § Next.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -68,7 +66,7 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
-it touches and, before its commit, **the gate** (`faults.mjs --changed`, its header); a changed
+it touches, is committed, and then **the gate** (`faults.mjs --changed <rev>`, its header); a changed
 test file or fixture waits for the H<n> whole run. Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes
 1 at once by itself (item 8a); there, run controls alone first (its stepper timing failed a clean
 pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).

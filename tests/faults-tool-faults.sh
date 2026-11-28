@@ -90,6 +90,14 @@ fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${ch
 fault "a suite's shared file not followed"   "$bears"  "$tool" 'files.add(h);' ';'
 fault "a shared file's own files not followed" "$bears" "$tool" 'for (const f of files) {' 'for (const f of [...files]) {'
 fault "untracked files left out"             "$git"    "$tool" ", ...git('ls-files', '--others', '--exclude-standard', '-z')" ''
+# The change taken from the commit it starts from (--changed <rev>), not the last.
+fault "the change's commits left out"        "$git"    "$tool" "'-z', base)" "'-z', 'HEAD')"
+fault "a committed line not counted"         "$git"    "$tool" "'--no-ext-diff', base, '--'" "'--no-ext-diff', 'HEAD', '--'"
+fault "faults.mjs read as last committed"    "$git"    "$tool" '`${base}:kit/web/test/faults.mjs`' '`HEAD:kit/web/test/faults.mjs`'
+fault "no start taken as HEAD"               "$git"    "$tool" 'if (rev === undefined) return { refused: ' "if (rev === undefined) rev = 'HEAD'; if (false) return { refused: "
+fault "a start on another line taken"        "$git"    "$tool" "if (git('merge-base', '--is-ancestor', hash, 'HEAD').status !== 0)" 'if (false)'
+fault "a flag taken as the start"            "$due"    "$tool" "!args[at].startsWith('--')" 'true'
+fault "a fault's own text pointed home"      "$edited" "$tool" "/^(import [^'\n]* from )'\.\/([\w.-]+)'/gm" "/(from )'\.\/([\w.-]+)'/g"
 # A whole run only when one is due.
 fault "whole run: a whole run with no reason given"     "$due"    "$tool" '    if (why === undefined) return `' "    if (why === undefined) return '' && \`"
 fault "whole run: a tag with nothing since"             "$due"    "$tool" "return sinceTag > 0 ? '' :" "return sinceTag >= 0 ? '' :"
