@@ -37,13 +37,12 @@ composer (since 11-02; H5 called them Manhwara's own, chikari thought it had non
 and H7's marks. That pass waits for Manhwara's tags Round.
 **Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27), committed 11-28 after the
 owner's look (`reviews/kit-html-2026-11-27/`); then one item a commit, the order the session's:
-the groups' fold (e9ba049), a height in the window sizes (d31c1e7). **The menu link's Back
-built, uncommitted** (`concept.md`, *The menu link's Back*; layers suite passing). Its gate stopped
-at the configurator's clean pass (16 faults, 0 ran, 0 caught, 0 missed), flaky checks (`LESSONS.md`,
-*A press made while what is above it still folds*: nav's race fixed, tabs' cause unknown).
-**Next:** its gate started again detached (`--changed --at-once 1`, 17 faults, ~20 min, 11-28
-~12:40): read `faults-run.txt` whole (a run ends with `… at once)`), the tabs check failing its
-clean pass again looked into first; commit with its numbers, push, to the owner.
+the groups' fold (e9ba049), a height in the window sizes (d31c1e7), the menu link's Back
+(`concept.md`, *The menu link's Back*; committed 11-28 after its gate: 17 ran, 17 caught, 0 missed,
+its check's Back made to wait on the address, `LESSONS.md`). The tabs check that failed one clean
+pass (*A press made while what is above it still folds*) passed both of 11-28's since: cause
+still unseen, watched. **Next:** the owner told; the next item of the kit Round chosen by the
+session from `reviews/kit-html-2026-11-27/concept.md`, or the owner's word.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

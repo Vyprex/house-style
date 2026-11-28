@@ -430,6 +430,8 @@ const faults = [
     { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
     // The box's scrollbar and wheel.
     { name: 'scrollbar not drawn', file: bars, text: 'const read = () => this.draw();', with: 'const read = () => {};', suite: lo, check: "sub-rows: once opened, the box's scrollbar" },
+    { name: "a menu's link taken back by its close", file: lay, text: 'historyStep(() => location.assign(to));', with: '', suite: 'layers', check: 'menu: a link item clicked with the pointer goes there' },
+    { name: "a menu's link left to the browser", file: lay, text: "if (item.localName === 'a' && !(e.ctrlKey", with: "if (false && !(e.ctrlKey", suite: 'layers', check: 'menu: a link item clicked with the pointer goes there' },
     { name: 'scrollbar drawn from a box not drawn', file: bars, text: "if (!el || (!this.hasAttribute('page') && !el.getClientRects().length)) return;", with: 'if (!el) return;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'scrollbar hidden written again', file: bars, text: 'if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;', with: 'this.hidden = m.size >= 1;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'wheel the browser\'s', file: bars, text: "if (!page) el.addEventListener('wheel', wheel, { passive: false });", with: '', suite: lo, check: 'sub-rows: the wheel moves the box' },

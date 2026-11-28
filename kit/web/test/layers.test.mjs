@@ -1039,6 +1039,24 @@ ok(k.compared > 0 && k.off.length === 0, `alignment in a dialog with a title and
 ok(m.compared > 0 && m.off.length === 0, `alignment in a menu of actions: ${m.compared} pairs, ${m.off.length} off${m.off.length ? '\n' + report(m.off) : ''}`);
 const all = await p.js(alignAudit);
 ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
+
+// --- A menu's link item, clicked with the pointer: the address goes there, Back returns -------------
+// Last: it adds a menu to the page and moves the address. Left to the link, the menu's closing took
+// its entry back and the address stayed (11-28), as Find's rows did in the configurator.
+await p.js(`(() => { const box = document.createElement('div'); box.style.cssText = 'position: fixed; top: 16px; left: 16px; z-index: 5';
+    box.innerHTML = '<button id="link-opener" data-menu="m-link">Go</button><hk-menu id="m-link" label="Go"><a href="#link-there">There</a><button>Stay</button></hk-menu>';
+    document.body.append(box); })()`);
+const hashBefore = await p.js('location.hash');
+await p.click('#link-opener'); await eased();
+const linkOpen = await shown('m-link') && await depth() === 1;
+await p.click('#m-link a'); await settled();
+await until(`location.hash === '#link-there'`, 1500);
+const went = { hash: await p.js('location.hash'), open: await shown('m-link'), depth: await depth() };
+// Back only once the address went: pressed with no entry of the page's own, it leaves the page.
+if (went.hash === '#link-there') { await back(); await until(`location.hash === ${q(hashBefore)}`, 1500); }
+const returned = went.hash === '#link-there' ? await p.js('location.hash') : null;
+ok(linkOpen && went.hash === '#link-there' && !went.open && went.depth === 0 && returned === hashBefore,
+    `menu: a link item clicked with the pointer goes there, the menu closed, and Back returns (${JSON.stringify({ linkOpen, went, returned, hashBefore })})`);
 ok(p.errors.length === 0, 'no errors in the page ' + (p.errors.length ? JSON.stringify(p.errors) : ''));
 ok(!late(), `no wait ran out${late()}`);
 

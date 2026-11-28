@@ -1384,6 +1384,8 @@ ok(first.using === '#using' && first.groups.map(g => g[0]).join(' ') === 'look c
 const ruled = await p.js(`[...document.querySelectorAll('#kc-nav .kc-group')].filter(s => parseFloat(getComputedStyle(s).borderTopWidth) > 0 && parseFloat(getComputedStyle(s).marginTop) > 16).map(s => s.dataset.group).join(' ')`);
 ok(ruled === 'controls patterns later', `nav: the kinds set apart by a rule over Controls, Patterns and Not built yet (${ruled})`);
 await p.click('.kc-group[data-group="controls"] .kc-group-head > button');
+// Controls folding slides Lists up: pressed before it rests, the press met where Lists had been (11-28).
+await eased();
 await p.click('.kc-group[data-group="lists"] .kc-group-head > button');
 await eased();
 const foldedHere = JSON.parse(await p.js(navOf));

@@ -37,6 +37,14 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A check's next step, taken when its fault stopped the first, left the page.**
+  The menu link's Back gate ran 17, caught 15, missed 0; its 2 new faults did not run: *menu: a
+  link item…* pressed Back after the link, and with the link not taking the address (the planted
+  fault), Back had no entry of the page's own and left it, so the suite's next read threw and it
+  never printed its count. Its clean pass could not show this. Now Back only once the address
+  went. Kept: a step a check takes after the thing it checks (a Back, a close, an undo) is taken
+  only when that thing happened, so a fault in it fails the check instead of ending the suite.
+
 - **2026-11-28 — A press made while what is above it still folds lands where its target was.**
   The gate for the menu link's Back stopped at the configurator's clean pass (16 faults, 0 ran);
   run alone it failed *nav: a heading folds its group…*: Lists still open, as Controls, pressed

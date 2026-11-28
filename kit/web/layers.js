@@ -492,6 +492,15 @@ class HkMenu extends HkPopover {
                     return;
                 }
                 close(this, 'pick');
+                // A link item goes once the menu's entry is taken back: left to the link, its entry
+                // came first and the menu's Back then took it away, the address unmoved (11-28). With
+                // a key held, or a link for another window or a download, the browser's.
+                if (item.localName === 'a' && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && !item.target && !item.hasAttribute('download')) {
+                    e.preventDefault();
+                    const to = item.href;
+                    historyStep(() => location.assign(to));
+                    return;
+                }
                 if (this.hasAttribute('order')) {
                     // An order: the sort kept, turned to it. Another sort: in its own order. The current one: as it is.
                     const order = item.dataset.order ?? (item.dataset.value !== this.value ? firstOf(item) : this.order);
