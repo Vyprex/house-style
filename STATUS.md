@@ -42,8 +42,8 @@ html is organized, be it the tabs, names, topbar, the options in general, be it 
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
 (`reviews/kit-html-2026-11-27/`); every look picked. **Steps 1–5 built, uncommitted**; the gate
-and its re-runs in concept.md's *where it stands*. **Next:** its five items from the owner's
-questions (11-28, there, in order; Nord replaced), then the owner's look, then the commit.
+and its re-runs in concept.md's *where it stands*. **Next:** its five items (11-28, there, in
+order), then the owner's look, then the commit.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

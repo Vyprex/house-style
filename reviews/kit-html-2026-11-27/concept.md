@@ -336,8 +336,10 @@ Round's commit, in this order, each with its checks, faults and the gate:
    lack, not red (`--danger`): a teal about 165–170°, its value picked against the others in
    `kit.html` and checked by `theme-table.json`'s rows (`kit/web/theme.js`, the table, the Android
    kit's presets alike: *both kits ship*). A project's saved `nord` falls back at its carry.
-   **Put to the owner**: Deep Purple `#b18af0` and Dracula `#bd93f9` are as close; not replaced
-   unasked.
+   **Dracula replaced too** (the owner, 11-28: *"do the same for Purple/Dracula"*): `#bd93f9` is
+   Deep Purple's `#b18af0`. Dracula goes (named after another's palette, as Nord; Deep Purple the
+   generic), in its place another hue the eight lack: a yellow-green about 80° (between Amber 38°
+   and Forest 130°; not orange, which reads as `--warn`), picked and checked as the teal.
 After this Round, each its own item: the groups' fold given the sub-lists' animation (`picks.js`
 `fold`/`unfold` lifted into a helper the list keeps using); a height in the window sizes where a
 part scrolls or flips (the list, the screen patterns, dialogs, a menu opening up); the menu link's
