@@ -8,9 +8,8 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
-plan.md`, read whole first — its figures, its budget, five steps (the whole picture with the
-projects' code sampled, the lessons pruned, the collection, the projects' groundwork, the carry
-once). **Next: step 1, in a fresh session.**
+plan.md`, read whole first (five steps, its budget). **Step 1 done** (`step1.md`). **Next: the
+owner's answers to its seven decisions; step 2 starts from them.**
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run). **The
 carry** waits: Manhwara is at H0 in its Round 19, its § Next holds *Bring the interface up to H5*
