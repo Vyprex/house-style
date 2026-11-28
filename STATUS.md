@@ -35,14 +35,10 @@ composer (since 11-02; H5 called them Manhwara's own, chikari thought it had non
 6. its *Movement* request still open (H7 only bounded by it). At the carry: its list part
 (11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
 and H7's marks. That pass waits for Manhwara's tags Round.
-**Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27), committed 11-28 after the
-owner's look (`reviews/kit-html-2026-11-27/`); then one item a commit, the order the session's:
-the groups' fold (e9ba049), a height in the window sizes (d31c1e7), the menu link's Back
-(`concept.md`, *The menu link's Back*; committed 11-28 after its gate: 17 ran, 17 caught, 0 missed,
-its check's Back made to wait on the address, `LESSONS.md`). The tabs check that failed one clean
-pass (*A press made while what is above it still folds*) passed both of 11-28's since: cause
-still unseen, watched. The concept's items after the Round all done (11-28: none left in it).
-**Next:** the owner's word — closing this kit Round into § Done (recommended), or another item.
+**The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
+configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
+made while what is above it still folds*), passed every one since, cause unseen; looked into if
+it fails again. **Next:** the owner's word; the kit's next work waits for Manhwara's tags Round.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -328,6 +324,10 @@ session designs for every project from it, each project moves its share at its i
 ---
 
 ## Done
+
+- **2026-11-27 to 11-28 — `kit.html` reworked** (`reviews/kit-html-2026-11-27/`), Nord and
+  Dracula made Teal and Lime, after the owner's look (90e8778); then the groups' fold (e9ba049),
+  the window sizes' height (d31c1e7), the menu link's Back (ebf4bd7), each after its gate.
 
 - **2026-11-13 — The plan carried into the six projects:** each § Next's *The house interface*
   now the batches and its move, the prototype rules in each manifest, *Checking the concept* in
