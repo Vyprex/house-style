@@ -65,9 +65,23 @@ hs_accepted "a suite commit, the proof's lists right"     kit/web/test/list.test
 if HS_LINE='// /places.html' hs_commit kit/web/test/list.test.mjs -m "Suite" -m "A body."; then
   fail "house hooks: refuse a suite commit the proof's lists do not say"; git -C "$hs" reset -q --hard HEAD~1
 else
-  grep -q "the proof \"a change's faults\" fails" "$tmp/hs-out" && grep -Eq "a change's faults: [^:]*: part of ([a-z]+, )*list(, [a-z]+)*, not " "$tmp/hs-out" &&
+  grep -q "a tool proof fails" "$tmp/hs-out" && grep -Eq "a change's faults: [^:]*: part of ([a-z]+, )*list(, [a-z]+)*, not " "$tmp/hs-out" &&
     pass "house hooks: refuse a suite commit the proof's lists do not say, named" ||
     { fail "house hooks: refuse a suite commit the proof's lists do not say, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
+  git -C "$hs" reset -q --hard
+fi
+# The proof "faults edited since the last commit", in the same call: editedOf pointing a fault's own
+# `from './…'` home, as it did from 110401a to 8108863 unseen, reads that fault as edited at every
+# change to faults.mjs (LESSONS.md, 2026-11-28).
+node -e 'const fs = require("node:fs"), [p, was, now] = process.argv.slice(1), t = fs.readFileSync(p, "utf8"); if (t.split(was).length !== 2) process.exit(1); fs.writeFileSync(p, t.replace(was, () => now))' \
+  "$(cygpath -m "$hs/kit/web/test/faults.mjs" 2> /dev/null || echo "$hs/kit/web/test/faults.mjs")" \
+  "/^(import [^'\n]* from )'\.\/([\w.-]+)'/gm" "/(from )'\.\/([\w.-]+)'/g" || fail "house hooks: the edited faults' fault planted"
+if HS_LINE='// a change' hs_commit kit/web/test/faults.mjs -m "Tool" -m "A body."; then
+  fail "house hooks: refuse a tool commit whose edited faults are misread"; git -C "$hs" reset -q --hard HEAD~1
+else
+  grep -q "not proved.*faults edited since the last commit: 1 edited against itself" "$tmp/hs-out" &&
+    pass "house hooks: refuse a tool commit whose edited faults are misread, named" ||
+    { fail "house hooks: refuse a tool commit whose edited faults are misread, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
   git -C "$hs" reset -q --hard
 fi
 # The same list stale on disk: a commit to checks/browser.mjs is proved, one to a kit file alone not.

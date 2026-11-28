@@ -45,8 +45,9 @@ A lesson is lifted only when all three hold:
   `--changed <rev>`; now only the file's own import lines are rewritten, and a planted fault in
   `tests/faults-tool-faults.sh` holds it. The second of its kind (11-23: a proof's lists of suites
   stale for a day): the pre-commit runs one tool proof, and the others hang on the fault list too.
-  Put to the owner: the pre-commit running *faults edited since the last commit* beside *a
-  change's faults* in the same call (its copy already made, under a second more).
+  Kept (the owner left it to the session, 11-28): the pre-commit runs *faults edited since the
+  last commit* beside *a change's faults* in the same call, on a commit touching what a suite is
+  made of; `tests/house-hooks.sh` plants this very fault for it to refuse.
 
 - **2026-11-28 — A recommendation is tried against how the work runs before it is made.** Asked
   whether the commits are done well, the session first recommended a branch per Round, the

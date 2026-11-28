@@ -38,12 +38,12 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
-it fails again. The kit's next work waits for Manhwara's tags Round. **Commits, agreed (owner,
-11-28, d8865de):** 1. code committed once its tests pass, a slower check after; 2. a subject says
-what changed. **Done:** `--changed <rev>`, then the rules (`templates/CLAUDE.md`, `CLAUDE.md`,
-§ Next), reaching each project as it is carried, with rule 14's. **Put to the owner:** the
-pre-commit also running the proof *faults edited since the last commit* (`LESSONS.md`, 11-28).
-`touchedBy`'s comment still says *before a kit commit*: fixed with faults.mjs's next change.
+it fails again. The kit's next work waits for Manhwara's tags Round. **Commits (owner, 11-28,
+d8865de):** code committed once its tests pass, a slower check after; a subject says what changed.
+Done: `--changed <rev>`, the rules (`templates/CLAUDE.md`, `CLAUDE.md`, § Next; each project as
+it is carried), the pre-commit's second proof (the owner's *your decision*). **Next:** its fault
+run from 3469cad, `bash tests/house-hooks-faults.sh`, 15 faults, ~14 min, detached by Git's
+`bin\bash.exe` (`usr\bin`'s ran nothing). `touchedBy`'s comment: with faults.mjs's next change.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
