@@ -41,9 +41,9 @@ the groups' fold (e9ba049), a height in the window sizes (d31c1e7). **The menu l
 built, uncommitted** (`concept.md`, *The menu link's Back*; layers suite passing). Its gate stopped
 at the configurator's clean pass (16 faults, 0 ran, 0 caught, 0 missed), flaky checks (`LESSONS.md`,
 *A press made while what is above it still folds*: nav's race fixed, tabs' cause unknown).
-**Next:** once `faults-run.txt` is gone (the owner's `! rm faults-run.txt`), the gate again
-(`node tools/faults-detached.mjs --changed --at-once 1`, ~16 faults, ~20 min), watched by polling;
-the tabs check failing again is looked into first; commit with its numbers, push, to the owner.
+**Next:** its gate started again detached (`--changed --at-once 1`, 17 faults, ~20 min, 11-28
+~12:40): read `faults-run.txt` whole (a run ends with `… at once)`), the tabs check failing its
+clean pass again looked into first; commit with its numbers, push, to the owner.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
