@@ -301,7 +301,40 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
 
-## The build, where it stands (2026-11-27, fourth session)
+## The build, where it stands (2026-11-28, fifth session, handed over at ~155k)
+
+**The five items built, uncommitted, their suites run; no gate yet.**
+1. *Using the kit first:* `readAddress` takes `partOf(id) ?? usingPage`, so a bare `kit.html` and a
+   part no longer in the catalogue open it. Check *Using the kit: a bare kit.html opens it*; the
+   suite's `placed.take` now reads `kit.html#themes` too, the Themes page no longer the first.
+2. *The shown part's group folds:* `aria-disabled` gone; folded, its heading carries
+   `data-holds-shown` (drawn as the shown link, its icon in the accent; tooltip naming the part).
+   `unfoldFor(part)` in `renderPart` whenever the part shown changes, a page's first draw too: the
+   suite showed a link straight to `#tile` leaving *Not built yet* folded, the part out of sight.
+   So a page loaded anew keeps its folds but for its own part's group.
+3. *Search's Size:* `size` Smaller · Standard · Large (`small` needs `opens` off, as before);
+   the four `places` entries and the recipe follow; faults 938–939 re-pointed (`search: size=…`).
+4. *The kinds told apart:* a group whose `tier` differs from the one before gets `.kc-kind`, the
+   rule and gap `.kc-later` has (over Controls, Patterns, Not built yet). Check *nav: the kinds set
+   apart*.
+5. *Nord and Dracula replaced* by **Teal `#81e4d4`** (170°) and **Lime `#b7e170`** (82°), probed
+   against the theme engine for the largest smallest distance: each at least 0.119 (OKLab) from
+   every other accent (Nord 0.032 from Slate, Dracula 0.015 from Deep Purple; Midnight–Slate, the
+   nearest pair kept, 0.076) and 0.142 from good, warn and danger, no status swapped. `theme.js`,
+   the table regenerated (`tools/theme-table.mjs`: only those two presets' rows), INTERFACE.md's
+   list, controls' names and arrow walk, the Manhwara measure. New theme check 1c: *the shipped
+   accents stand apart*, every pair 0.07. No Android kit in this repository: its presets follow at
+   a project's carry, as a saved `nord` does.
+
+New faults: *a bare kit.html opens the first part*, *the shown part's group unmarked*, *a folded
+group left folded for its part*, *the kinds run together*, *the kinds unruled*, *Nord's accent
+back*; *the shown part's group folded* gone; *a part opened anew on the tab left* re-pointed.
+`--planted`: all 1490 would be planted. Suites, all passing: theme (13 cases, 1715 palettes),
+catalogue 127 checks, configurator 279, controls 254. **Next:** the gate (`faults.mjs --changed`, outside Claude Code, watched; with
+the two Find faults' re-run from the fourth session), then the owner's look, then this Round's
+commit. Free memory was 0.5–1.1 GB: the gate runs 1 at once.
+
+## The build, where it stood (2026-11-27, fourth session)
 
 **The gate ended:** 73 ran, 67 caught, 5 missed, 1 did not run (5316 s, 1 at once). Each dealt
 with, the check sharpened, not the code: *control moves under the pointer* (the `turned off:`
