@@ -370,7 +370,41 @@ line's needs), then 4–15's names, the suites run (catalogue, configurator, con
 re-pointed (`grep` the old names and `menu-tools`, `order` in the menu's), `faults.mjs --planted`;
 then the gate (`--changed`, outside Claude Code, watched), the owner's look, the Round's commit.
 
-## The build, where it stands (2026-11-28, fifth session, handed over at ~155k)
+## The options gone through, built (2026-11-28, seventh session)
+
+**The check** (`catalogue.test.mjs` 11, *draws:*): each built part's recipe draws the stage's
+markup in Node, the page's globals stubbed (setup never runs); 400 combinations a part as
+`pickedOf` settles them, a fixed seed, each option switched through its values; any two values
+drawing alike fail. About 4 s. Seen failing on the catalogue as it was, naming exactly 1, 2 and 3
+(*menu: order off = on*, *list: sort names = menu*, *list: secondary off = on*). Two things it
+settles that the probe had not said: it draws with `print: false` (the printed markup cuts the rows
+to two, so *Faint while unavailable*, on every sixth, looked idle); and an option is switched with
+the options *On the stage only* at their defaults (with no items in a layer, what a row holds
+draws nothing: the sample's content, not the option's fault). *Highlight search matches* and
+*While loading* are named as acting in the stage's script, and the names must be exactly what is
+found.
+
+**Built:** 1. the menu's **What it is for** (`facets`: Choices `none` · Sorts `sort` · Filter, pick
+one · Filter, pick several · Filter, pick or leave out), `order` gone; 2. the list's **Sorting**
+(None · In the header row `names` · After the filters `menu-tools` · A direction button alone;
+`menu` gone, a link naming it falls back to the default), *Header row: None* needing it not
+`names` in each of its sets, the recipe's `sortsByMenu`/`menuInHead` read so; 3. the grey line
+needs rows (a card always has it, a cover none: read in the recipe); 4–15 the names as written
+(13: both search options under *Shape and size*; the shell's own two references to *Opens a
+dialog* follow; 15: the rail's line gone). 16 noted, nothing built. The list suite's four *one
+row:* check labels kept: they are the suite's words, and renaming them would pull ten list faults
+into a changed test file, which waits for the whole run.
+
+**Checks moved:** the menu's two (*menu stage: as Choices*, *as Sorts*, `#menu?facets=sort`), the
+outlined sort's needs line (*After the filters*), *Header row: None*'s tooltip (each set now names
+the sort too), the head-row-none stage (`&sort=menu-tools`). **Faults:** 4 re-pointed at the
+renamed checks, *Sorts drawn as one of many* re-pointed, *says missing* re-pointed; new: *Sorts
+drawn as a filter*, *a card offered a grey line* (the draws check), *no head row with the sort in
+it*. `--planted`: all 1493 would be planted. **Suites:** catalogue all passing, configurator 278,
+controls 254, list options 205. **The gate** started detached (`--changed --at-once 1`, 90 faults,
+60 new or edited, `faults-run.txt`); handed over at ~202k as it began. Next as STATUS § Now says.
+
+## The build, where it stood (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**
 1. *Using the kit first:* `readAddress` takes `partOf(id) ?? usingPage`, so a bare `kit.html` and a
