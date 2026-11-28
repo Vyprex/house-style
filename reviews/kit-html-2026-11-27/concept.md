@@ -358,7 +358,17 @@ combination its needs allow; the options acting in the stage's script named.
 
 **Cost:** `options.js` (into H7's *Changes*), the list's and the menu's recipes, a few checks
 (*menu-tools* in 8 places, *Sort menu* in 7), the faults on them re-pointed; the renames touch
-no check but *One row*'s 4. **Waits for the owner's word**, then built, then the gate.
+no check but *One row*'s 4.
+
+**The owner's word** (2026-11-28): *"go with your recommendation"*: all of 1–16 and the check, as
+written above, names as given. Handed over at ~158k before building. **Next session, in order:**
+the check first, seen failing on today's catalogue (it must name 1, 2 and 3); then 1–3 (the menu's
+*What it is for* with `facets` its id and value `sort`, its recipe's `o.order` read from it; the
+list's *Sorting* four values, *Header row: None*'s needs sets each adding `sort` not `names`, the
+recipe's `sortsByMenu`/`menuInHead`, *Sort button outlined* needing *After the filters*; the grey
+line's needs), then 4–15's names, the suites run (catalogue, configurator, controls), faults
+re-pointed (`grep` the old names and `menu-tools`, `order` in the menu's), `faults.mjs --planted`;
+then the gate (`--changed`, outside Claude Code, watched), the owner's look, the Round's commit.
 
 ## The build, where it stands (2026-11-28, fifth session, handed over at ~155k)
 

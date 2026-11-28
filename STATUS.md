@@ -43,7 +43,7 @@ integrated, the names, the compatability, etc. Just a rework to improve its usab
 and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
 (`reviews/kit-html-2026-11-27/`); every look picked. **Steps 1–5 built, uncommitted**; the gate
 and the five items, built, and *Every option gone through* (put to the owner) in concept.md.
-**Next:** what the owner takes of the last, built; the gate (`--changed`, 1 at once), the commit.
+**Next:** build all of it (the owner: *"go with your recommendation"*; its order there), the gate.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
