@@ -19,10 +19,8 @@ fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms
 page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
 loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
 (*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
-committed** (c89cf68 … 4792cdc, kept; the press on a long list 2466d0b, 54abc46). A gate's `faults-run.txt` is moved out when read.
-**Committed 11-27**: `:has()` over `aria-checked` (gate 42 ran, 42 caught, 0 missed), the
-scrollbar's `draw()` (3 ran, 3 caught, 0 missed); the list-wide `:has()` rules left (c6a0a23).
-No owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
+committed** (c89cf68 … 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No
+owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
 yet). The tag, *Changes* H7 in `INTERFACE.md` and one whole run over all of it (now 1472 faults,
 about 6½ hours; never started unasked) wait until Manhwara is ready, then its carry.
@@ -41,9 +39,10 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
 and just generally make it better"*, those only examples). **Committed** 11-28 after the owner's
-look (*"looks normal"*; `reviews/kit-html-2026-11-27/`). **Next, one item a commit** (the
-owner left the order to the session): the groups' fold given the sub-lists' animation (`picks.js`
-`fold`/`unfold` lifted into a helper); a height where a part scrolls or flips; the menu link's Back.
+look (*"looks normal"*; `reviews/kit-html-2026-11-27/`); then, one item a commit (the order left
+to the session), **the groups' fold** as the sub-rows' (`kit/web/folding.js`, 11-28; gate 38 ran,
+37 caught, 1 missed, its check sharpened, re-run 2 ran, 2 caught, 0 missed). **Next:** a height
+where a part scrolls or flips, then the menu link's Back.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

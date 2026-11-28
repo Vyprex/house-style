@@ -17,6 +17,7 @@ import '../web/scrollbar.js';
 import '../web/order.js';
 import '../web/marker.js';
 import '../web/topbar.js';
+import { settle, fold, unfold } from '../web/folding.js';
 import { groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading, version } from '../web/options.js';
 
 /** Each built part's recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }.
@@ -198,12 +199,14 @@ function drawNav() {
 }
 /**
  * Each group open or folded by hand, the one holding the part shown too (the owner, 11-28); folded,
- * that one's heading is marked as holding it, and says which in its tooltip.
+ * that one's heading is marked as holding it, and says which in its tooltip. One turned against its
+ * fold under way (going to a part of a group folding) ends the fold, so it shows as it is drawn.
  */
 function showGroups() {
     const shownGroup = state.part === usingPage ? null : groupOf(state.part);
     for (const s of nav.querySelectorAll('.kc-group')) {
         const id = s.dataset.group, b = s.querySelector('.kc-group-head > button'), open = !folded.has(id);
+        if (String(open) !== b.getAttribute('aria-expanded')) settle(s);
         b.setAttribute('aria-expanded', String(open));
         if (!open && id === shownGroup) { b.dataset.holdsShown = ''; b.dataset.tip = `It holds the part shown, ${state.part.name}`; }
         else { delete b.dataset.holdsShown; delete b.dataset.tip; }
@@ -217,10 +220,12 @@ function unfoldFor(part) {
 nav.addEventListener('click', e => {
     const b = e.target.closest?.('.kc-group-head > button');
     if (b) {
-        const id = b.closest('.kc-group').dataset.group;
-        if (folded.has(id)) folded.delete(id); else folded.add(id);
+        // Folded and opened as a list's sub-rows are (folding.js), in the same time.
+        const s = b.closest('.kc-group'), id = s.dataset.group, open = folded.has(id);
+        if (open) folded.delete(id); else folded.add(id);
         keepFolded();
         showGroups();
+        (open ? unfold : fold)(s, s.querySelector(':scope > ul'));
         return;
     }
     if (e.target.closest?.('a')) showParts(false);

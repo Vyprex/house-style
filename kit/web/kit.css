@@ -1395,7 +1395,7 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
 /* A sub-row's words stay on one line, cut with "…" where its column is narrower than they are. */
 .hk-sub-rows .hk-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Opened or closed by its toggle, the sub-rows unfold or fold back by FLIP in --motion (H7, C;
-   picks.js moves them): its time held here, as the group's transition of nothing, so Off, and a kind
+   folding.js moves them): its time held here, as the group's transition of nothing, so Off, and a kind
    switched off, reach it as any other. */
 .hk-row-group { transition: none var(--motion) var(--ease); }
 

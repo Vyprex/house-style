@@ -1385,6 +1385,7 @@ const ruled = await p.js(`[...document.querySelectorAll('#kc-nav .kc-group')].fi
 ok(ruled === 'controls patterns later', `nav: the kinds set apart by a rule over Controls, Patterns and Not built yet (${ruled})`);
 await p.click('.kc-group[data-group="controls"] .kc-group-head > button');
 await p.click('.kc-group[data-group="lists"] .kc-group-head > button');
+await eased();
 const foldedHere = JSON.parse(await p.js(navOf));
 await opened('#list');
 const foldKept = JSON.parse(await p.js(navOf));
@@ -1397,6 +1398,55 @@ const foldedWith = (n, g, holds) => groupIn(n, g)[3] === 'false' && !groupIn(n, 
 ok(foldedWith(foldedHere, 'controls', false) && foldedWith(foldedHere, 'lists', true) && foldedWith(foldKept, 'controls', false) && groupIn(foldKept, 'lists')[3] === 'true'
     && groupIn(wentTo, 'controls')[3] === 'true' && groupIn(wentTo, 'controls')[5] && !groupIn(wentTo, 'controls')[4] && groupIn(wentTo, 'lists')[3] === 'true',
     `nav: a heading folds its group, the shown part's too, marked as holding it; kept as the page loads anew, but for the group of the part it opens; going to a part of a folded group opens it (${JSON.stringify([groupIn(foldedHere, 'lists'), groupIn(foldKept, 'lists'), groupIn(wentTo, 'controls'), groupIn(wentTo, 'lists')])})`);
+// A group folds and opens as a list's sub-rows do (folding.js, whose motion list-options reads
+// whole), in the same time: its parts kept shown and covered while it folds, the groups below
+// sliding up from where they stood, and gone at the end with its margin; opened, they slide down.
+// At Fast in half the time; under Off, and with Unfolds switched off, at once, nothing started. Going to a part of a group
+// still folding ends the fold, the group drawn open. Each press and its read in one step, so the
+// read is of the fold just started, whatever the device's load.
+{
+const g = `document.querySelector('#kc-nav .kc-group[data-group="controls"]')`;
+const look = `(() => { const s = ${g}, ul = s.querySelector(':scope > ul'), next = s.nextElementSibling, t = e => e.getAnimations()[0], d = a => a ? Math.round(a.effect.getTiming().duration) : 'none';
+    return { open: s.querySelector('.kc-group-head > button').getAttribute('aria-expanded'), shown: ul.checkVisibility(), folding: s.hasAttribute('data-folding'), margin: s.style.marginBottom,
+        times: d(t(ul)) + '/' + d(t(next)), clip: t(ul)?.effect.getKeyframes().map(k => k.clipPath).join(' > ') ?? '', top: Math.round(next.getBoundingClientRect().top) }; })()`;
+const press = () => p.js(`JSON.stringify((() => { ${g}.querySelector('.kc-group-head > button').click(); return ${look}; })())`).then(JSON.parse);
+const rest = async () => { await eased(); return JSON.parse(await p.js(`JSON.stringify(${look})`)); };
+// On a part of the first group, the column at its top: Controls and the groups below in the window.
+await opened('#themes'); await p.js(`document.getElementById('kc-nav').scrollTop = 0`); await eased();
+const before = await rest();
+const folding = await press(), folded = await rest(), opening = await press(), opened2 = await rest();
+const root = `document.documentElement`, was = await p.js(`JSON.stringify({ motion: ${root}.dataset.motion ?? null, off: ${root}.dataset.motionOff ?? null, scale: ${root}.style.getPropertyValue('--motion-scale') })`);
+// At Fast, its time halved with every other's (--motion, not a time of its own); under Off and with
+// Unfolds off, none (both stop it however its time is written, so only a scaled level shows that).
+const scaled = [];
+for (const set of [`${root}.dataset.motion = 'off'`, `(${root}.dataset.motion = 'normal', ${root}.dataset.motionOff = 'unfolds')`,
+    `(${root}.dataset.motion = 'fast', ${root}.dataset.motionOff = '', ${root}.style.setProperty('--motion-scale', '0.5'))`]) {
+    await p.js(set);
+    const shut = await press(), open = await press();
+    scaled.push([shut.shown, shut.times, open.shown, open.times].join(' '));
+}
+await eased();
+await p.js(`(() => { const was = ${was}, r = ${root}; for (const [k, v] of [['motion', was.motion], ['motionOff', was.off]]) { if (v === null) delete r.dataset[k]; else r.dataset[k] = v; } r.style.setProperty('--motion-scale', was.scale); })()`);
+const other = parts.find(x => x.group === 'controls' && x.state === 'built' && x.id !== 'themes').id;
+// Its fold slowed to 2 s, so the part is gone to while it runs, however long the going takes.
+const unslow = await slowed(g);
+await press();
+await p.js(`location.hash = '#${other}'`);
+await until(`document.querySelector('#kc-nav a[aria-current]')?.hash === '#${other}'`);
+const wentWhileFolding = JSON.parse(await p.js(`JSON.stringify(${look})`));
+await unslow(); await eased();
+await p.js(`localStorage.removeItem('house-kit.folded')`);
+ok(before.open === 'true' && folding.open === 'false' && folding.shown && folding.folding && parseFloat(folding.margin) < 0 && folding.times === '240/240' && folding.top === before.top
+    && folding.clip === 'inset(0px 0px 0%) > inset(0px 0px 100%)'
+    && !folded.shown && !folded.folding && folded.margin === '' && folded.times === 'none/none' && folded.top < before.top
+    && opening.open === 'true' && opening.shown && opening.times === '240/240' && opening.top === folded.top && opening.clip === 'inset(0px 0px 100%) > inset(0px 0px 0%)'
+    && opened2.shown && opened2.times === 'none/none' && opened2.top === before.top,
+    `nav: a group folds as the sub-rows do, in 240 ms at Normal: kept shown and covered as the groups below slide up from where they stood, then gone with its margin; opened, uncovered as they slide down (${JSON.stringify({ before, folding, folded, opening, opened2 })})`);
+ok(scaled.join(', ') === 'false none/none true none/none, false none/none true none/none, true 120/120 true 120/120',
+    `nav: a group's fold scaled by Animations: at once under Off and with Unfolds off, in 120 ms at Fast (${scaled.join(', ')})`);
+ok(wentWhileFolding.open === 'true' && wentWhileFolding.shown && !wentWhileFolding.folding && wentWhileFolding.margin === '' && wentWhileFolding.times === 'none/none',
+    `nav: going to a part of a group still folding ends the fold, the group drawn open (${JSON.stringify(wentWhileFolding)})`);
+}
 // A part not built: its link under Not built yet, its page saying what builds it, a part left until
 // a project wants it naming which project.
 // A part agreed but not built says what builds it, without a project's name.

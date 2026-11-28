@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A time written fixed is seen only at a scaled level.** The gate missed *a parts
+  group off its time* (`.kc-group`'s `var(--motion)` made `240ms`): its check read the fold under
+  Off and with Unfolds off, which both force `0s !important` however the time is written, and at
+  Normal 240 ms is right as well. Only Fast or Slow tells a time of its own from `--motion`; the
+  sub-rows' check, reading every level, had caught the same fault. Kept: a check that a part moves
+  in the house's time reads it at a scaled level too, not only at Normal and at Off.
+
 - **2026-11-28 — A handover called a gate cut short that was still running.** § Now said the
   kit.html gate's log had *no count last: cut short*; the next session found its `faults.mjs` alive
   (started 07:06, 4 of 90 done) and watched it to its end, 90 ran, 90 caught, 0 missed. A log
