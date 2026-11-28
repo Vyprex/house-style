@@ -92,12 +92,14 @@ pills there — and every one of them is rebuilt once the owner sees it.
   is a surface step and the accent is the content on top of it. The default is Midnight Blue,
   `#6E9BE8`.
 - **Every app has the themes, and they are presets the owner keeps.** The app ships eight as
-  starting points: Midnight Blue (the default, first), Slate, Deep Purple, Forest, Nord, Dracula,
+  starting points: Midnight Blue (the default, first), Slate, Deep Purple, Forest, Teal, Lime,
   Rose and Amber, an accent each on the shared base; an even number, so their cards fill the
   rows. A preset is a name, a background and an accent, nothing more — every other colour is
   derived. Any preset can be chosen, edited, renamed, duplicated or deleted (all but the last
   one), and new ones added, as many as wanted; *Restore the shipped presets* brings back any of
-  the eight that were deleted or changed. There is no separate Custom slot: an own theme is a
+  the eight that were deleted or changed. A shipped preset the kit takes back, kept still as it
+  shipped, becomes the one that took its place, where it stood, when the app next reads the
+  list; changed, it is the owner's and stays. There is no separate Custom slot: an own theme is a
   preset like the others.
 - **Contrast is enforced, not picked:** text 8:1, muted text, the accent and the status colours
   4.5:1, faint text and outlines 3:1, on every ground text stands on, the nearest to it in
@@ -368,6 +370,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | a row moved by hand, its handle | `grip-vertical` | | |
   | paused, pause (work the owner holds) | `pause` | resume | `play` |
   | a score, a rating (in `--score`; H5, item 13) | `star` | | |
+  | the kit's groups of parts (the configurator; H7): the look | `droplet` | controls | `sliders-vertical` |
+  | menus, panels and dialogs | `panel-right` | lists | `rows-3` |
+  | messages and states | `message-square` | content | `file-text` |
+  | moving around and the bars | `compass` | patterns | `panels-top-left` |
 
   A meaning not in the table is added here before an app uses it, so two apps never pick two
   icons for it.

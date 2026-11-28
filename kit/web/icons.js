@@ -40,13 +40,21 @@ const shapes = {
     'previous': '<path d="m15 18-6-6 6-6"/>',
     'next': '<path d="m9 18 6-6-6-6"/>',
     'some': '<path d="M5 12h14"/>',
+    'the-look': '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    'controls': '<path d="M10 8h4"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M17 16h4"/><path d="M19 12V3"/><path d="M19 21v-5"/><path d="M3 14h4"/><path d="M5 10V3"/><path d="M5 21v-7"/>',
+    'layers': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',
+    'lists': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/>',
+    'messages': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
+    'content': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'moving-around': '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+    'patterns': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
 };
 
 /** The names of every icon the kit has. */
 export const iconNames = Object.keys(shapes);
 
 /** The Lucide icon drawn for each. */
-export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","library":"library","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","move-handle":"grip-vertical","pause":"pause","resume":"play","score":"star","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus"};
+export const lucideNames = {"done":"check","back":"arrow-left","waiting":"clock","close":"x","syncing":"refresh-cw","add":"plus","fault":"triangle-alert","reset":"rotate-ccw","delete":"trash-2","switch-mode":"arrow-left-right","edit":"pencil","download":"download","settings":"settings","home":"house","library":"library","needs-you":"bell","info":"info","search":"search","locked":"lock","filter":"sliders-horizontal","theme":"palette","more":"ellipsis-vertical","leaves-app":"external-link","view-rows":"list","view-cards":"image","view-covers":"layout-grid","highest-first":"arrow-down-wide-narrow","lowest-first":"arrow-up-narrow-wide","move-handle":"grip-vertical","pause":"pause","resume":"play","score":"star","opens-here":"chevron-down","opens-screen":"chevron-right","previous":"chevron-left","next":"chevron-right","some":"minus","the-look":"droplet","controls":"sliders-vertical","layers":"panel-right","lists":"rows-3","messages":"message-square","content":"file-text","moving-around":"compass","patterns":"panels-top-left"};
 
 /** An icon as SVG markup, for a framework that writes markup itself. */
 export function iconSvg(name) {

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
-    editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped,
+    editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped, withReplaced, themeStore,
 } from '../theme.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,6 +33,12 @@ for (const p of shippedPresets) {
         const d = apart(a, parseHex(t[k]));
         check(d >= nearAccent, `${p.name}: its accent ${t['--accent']} and ${k} ${t[k]} stand ${d.toFixed(3)} apart, under ${nearAccent}`);
     }
+}
+// 1c. No two shipped accents alike (Nord's stood 0.032 from Slate's, Dracula's 0.015 from Deep
+// Purple's; Teal and Lime took their places, 2026-11-28): every two as painted stand 0.07 apart.
+for (const [i, p] of shippedPresets.entries()) for (const q of shippedPresets.slice(i + 1)) {
+    const d = apart(parseHex(paletteOf(p.background, p.accent)['--accent']), parseHex(paletteOf(q.background, q.accent)['--accent']));
+    check(d >= 0.07, `the shipped accents stand apart: ${p.name}'s and ${q.name}'s ${d.toFixed(3)}, under 0.07`);
 }
 const statusOf = (accent, k) => paletteOf('#141414', accent)[k];
 const plain = paletteOf('#141414', '#6e9be8');
@@ -127,6 +133,27 @@ check(deletePreset(one, one.chosen) === one, 'the last preset cannot be deleted'
 s = deletePreset(choose(s, 'purple'), 'purple');
 check(s.chosen === 'slate', 'deleting the chosen preset chooses the one before it');
 check(shippedPresets.every(p => Object.isFrozen(p)), 'the shipped presets cannot be changed in place');
+
+// 3b. Nord and Dracula taken back (2026-11-28): a browser keeps the owner's whole list, so one still
+// as it shipped becomes its successor where it stood; one the owner changed stays theirs.
+const nord = { id: 'nord', name: 'Nord', background: '#141414', accent: '#88c0d0' };
+const dracula = { id: 'dracula', name: 'Dracula', background: '#141414', accent: '#BD93F9' };
+const head = shippedPresets.slice(0, 4).map(p => ({ ...p }));
+const kept = { presets: [...head, nord, dracula, { id: 'own-x', name: 'Mine', background: '#101010', accent: '#ff8800' }], chosen: 'dracula' };
+let r = withReplaced(kept);
+check(r.presets.map(p => p.id).join() === 'midnight,slate,purple,forest,teal,lime,own-x' && r.presets[4].accent === '#81e4d4'
+    && r.presets[5].accent === '#b7e170' && r.chosen === 'lime', `a kept Nord and Dracula as shipped: Teal and Lime in their places, the choice following (${r.presets.map(p => p.id)}, ${r.chosen})`);
+r = withReplaced({ presets: [...head, { ...nord, name: 'My Nord' }, { ...dracula, accent: '#c0a0ff' }], chosen: 'nord' });
+check(r.presets[4].name === 'My Nord' && r.presets[5].id === 'dracula' && r.chosen === 'nord', "a Nord renamed and a Dracula recoloured are the owner's and stay");
+r = withReplaced({ presets: [...head, nord, { ...shippedPresets[4] }], chosen: 'nord' });
+check(r.presets.filter(p => p.id === 'teal').length === 1 && !r.presets.some(p => p.id === 'nord') && r.chosen === 'teal', 'a kept Nord beside a Teal already there goes, one Teal left');
+const untouched = initialThemes();
+check(withReplaced(untouched) === untouched, 'a list without them is left as it is');
+const store = new Map([['t.theme', JSON.stringify(kept)]]);
+globalThis.localStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+r = themeStore('t').load();
+check(r.chosen === 'lime' && !r.presets.some(p => p.id === 'nord' || p.id === 'dracula'), 'a kept list read from the browser has Nord and Dracula replaced');
+delete globalThis.localStorage;
 
 console.log(failures ? `${failures} failed` : 'all passed');
 process.exit(failures ? 1 : 0);

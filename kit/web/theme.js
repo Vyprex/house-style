@@ -16,13 +16,26 @@ export const shippedPresets = Object.freeze([
     { id: 'slate', name: 'Slate', background: sharedBackground, accent: '#8ab4c8' },
     { id: 'purple', name: 'Deep Purple', background: sharedBackground, accent: '#b18af0' },
     { id: 'forest', name: 'Forest', background: sharedBackground, accent: '#7fc08a' },
-    { id: 'nord', name: 'Nord', background: sharedBackground, accent: '#88c0d0' },
-    { id: 'dracula', name: 'Dracula', background: sharedBackground, accent: '#bd93f9' },
+    // Teal and Lime took Nord's and Dracula's places (2026-11-28): those were named after another's
+    // palette, and their accents stood 0.032 from Slate's and 0.015 from Deep Purple's (OKLab); these
+    // two hues the others lacked stand at least 0.119 from every other accent and 0.14 from each status.
+    { id: 'teal', name: 'Teal', background: sharedBackground, accent: '#81e4d4' },
+    { id: 'lime', name: 'Lime', background: sharedBackground, accent: '#b7e170' },
     // Rose's #e890a8 stood 0.041 from the danger red, which no other red can leave (statusApart);
     // so the accent moved toward orchid, 0.106 from it (2026-11-23).
     { id: 'rose', name: 'Rose', background: sharedBackground, accent: '#f08ad0' },
     { id: 'amber', name: 'Amber', background: sharedBackground, accent: '#e6b566' },
 ].map(p => Object.freeze(p)));
+
+/**
+ * Shipped presets taken back, each as it shipped and the one that took its place. A browser keeps
+ * the owner's whole list, so a kept one still as it shipped (name and colours) is replaced in its
+ * place when the list is read, the choice following; one the owner changed is theirs and stays.
+ */
+const replaced = Object.freeze([
+    { was: { id: 'nord', name: 'Nord', background: sharedBackground, accent: '#88c0d0' }, by: 'teal' },
+    { was: { id: 'dracula', name: 'Dracula', background: sharedBackground, accent: '#bd93f9' }, by: 'lime' },
+]);
 
 // --- Colour ---------------------------------------------------------------------------------
 
@@ -219,6 +232,21 @@ export function initialThemes() {
 const sameColours = (a, b) => a.name === b.name && a.background.toLowerCase() === b.background.toLowerCase()
     && a.accent.toLowerCase() === b.accent.toLowerCase();
 
+/** A kept list with each taken-back preset still as it shipped put back as its successor (`replaced`). */
+export function withReplaced(state) {
+    let { presets, chosen } = state;
+    for (const r of replaced) {
+        const i = presets.findIndex(p => p.id === r.was.id && sameColours(p, r.was));
+        if (i < 0) continue;
+        const by = shippedPresets.find(p => p.id === r.by);
+        presets = presets.some(p => p.id === by.id)
+            ? presets.filter((_, j) => j !== i)
+            : presets.map((p, j) => (j === i ? { ...by } : p));
+        if (chosen === r.was.id) chosen = by.id;
+    }
+    return presets === state.presets ? state : { presets, chosen };
+}
+
 /** The preset chosen, or the first one if the choice is gone. */
 export function chosenPreset(state) {
     return state.presets.find(p => p.id === state.chosen) ?? state.presets[0];
@@ -279,7 +307,7 @@ export function themeStore(app) {
                 const s = JSON.parse(localStorage.getItem(key) ?? 'null');
                 const ok = s && Array.isArray(s.presets) && s.presets.length > 0
                     && s.presets.every(p => p && typeof p.id === 'string' && typeof p.name === 'string' && parseHex(p.background) && parseHex(p.accent));
-                return ok ? { presets: s.presets, chosen: String(s.chosen) } : initialThemes();
+                return ok ? withReplaced({ presets: s.presets, chosen: String(s.chosen) }) : initialThemes();
             } catch { return initialThemes(); }
         },
         /** Keeps the state and paints its chosen preset. */

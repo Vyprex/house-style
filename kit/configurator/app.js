@@ -1,6 +1,8 @@
 // The configurator (kit.html): each part of the kit on a page of its own, built from the catalogue
-// (web/options.js) — the part live on a stage at the width its handle gives it, every option the
-// house allows beside it, what a project fills in freely, what is fixed, and the markup shown.
+// (web/options.js) — the part live on a stage at the width its grip gives it, and beside it in tabs
+// every option the house allows, the parts it places, what a project fills in and what is fixed,
+// and the markup. One bar, then three columns each scrolling on its own; the page never scrolls
+// (reviews/kit-html-2026-11-27).
 //
 // The state is in the address, kit.html#<part>?<option>=<value>&w=<stage width>, so what is on
 // screen can be sent and the checks can open it. Each built part has a recipe
@@ -10,33 +12,46 @@ import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, motio
 import { fillIcons } from '../web/icons.js';
 import '../web/controls.js';
 import '../web/tooltip.js';
-import '../web/layers.js';
+import { say, openDialog, closeDialog, topLayer } from '../web/layers.js';
 import '../web/scrollbar.js';
 import '../web/order.js';
 import '../web/marker.js';
-import { tiers, groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading } from '../web/options.js';
+import '../web/topbar.js';
+import { groups, parts, partOf, valuesOf, orderOf, isBuilt, laterOf, needsOf, needsOfValue, pickedOf, loading, version } from '../web/options.js';
 
 /** Each built part's recipe, drawn from the catalogue's options: { markup(picked, { print }), setup }.
  *  Every built part has one (11-26): no list kept beside the catalogue. */
 const recipes = Object.fromEntries(await Promise.all(parts.filter(p => p.state === 'built').map(async ({ id }) => [id, (await import(`./recipes/${id}.js`)).default])));
 const configurable = new Set(Object.keys(recipes));
-/** A part with a recipe and options to pick on its side; one with a recipe and none is only drawn by it. */
-const withOptions = p => configurable.has(p.id) && p.options?.length > 0;
 
 const nav = document.getElementById('kc-nav');
+const navCol = document.getElementById('kc-nav-col');
 const page = document.getElementById('kc-page');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+/** Using the kit: a page of its own at the top of the parts, how a project loads the kit. */
+const usingPage = { id: 'using', name: 'Using the kit', state: 'page' };
+/** The group of the options that are the sample's content, not a project's choice: set on the stage's line, never counted nor reset. */
+const stageGroup = 'On the stage only';
+const onStage = o => o.group === stageGroup;
+
 // --- The state in the address -----------------------------------------------------------------
 
-/** { part, picked: each option's value (its default unless the address names another), w }. */
+/**
+ * { part, picked: each option's value (its default unless the address names another), w, asked }:
+ * `asked`, each option the address names at a built value its needs rule out ({ o, v }), which the
+ * options' notice says (a link that would otherwise show nothing and say nothing).
+ */
 function readAddress() {
     const [id, query = ''] = decodeURIComponent(location.hash.slice(1)).split('?');
-    const part = partOf(id) ?? parts[0];
+    // A bare kit.html, or a part no longer in the catalogue, opens Using the kit (the owner, 11-28).
+    const part = partOf(id) ?? usingPage;
     const q = new URLSearchParams(query);
     const picked = pickedOf(part, o => q.get(o));
     const w = Number(q.get('w')) || null;
-    return { part, picked, w };
+    const asked = (part.options ?? []).filter(o => q.has(o.id) && picked[o.id] !== q.get(o.id) && valuesOf(o).some(v => v.id === q.get(o.id) && isBuilt(o, v)))
+        .map(o => ({ o, v: q.get(o.id) }));
+    return { part, picked, w, asked };
 }
 
 /** The address of a state: only what differs from the defaults is named. */
@@ -48,7 +63,11 @@ function addressOf({ part, picked, w }) {
     return '#' + part.id + (s ? '?' + s : '');
 }
 
-// --- The top bar: what the app's user sets ----------------------------------------------------
+// --- The top bar: the version, Find a part, what the app's user sets ---------------------------
+
+const versionSign = document.getElementById('kc-version');
+versionSign.textContent = version.open ? `${version.tagged} · ${version.open} in progress` : version.tagged;
+versionSign.dataset.tip = `INTERFACE.md, Changes: ${version.tagged} is the latest tag${version.open ? `; ${version.open} is committed piece by piece and waits for its tag` : ''}`;
 
 const store = themeStore('house-kit');
 let themes = store.load();
@@ -83,7 +102,7 @@ addEventListener('storage', e => {
 });
 motionPick.innerHTML = motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('');
 motionPick.setAttribute('value', motion);
-motionPick.sync();
+motionPick.sync?.();
 motionPick.addEventListener('change', e => {
     motion = e.detail.value; motionKept.save({ level: motion, off: motionOff }); setMotion(motion, motionOff); paintStage();
     stageFrame()?.contentWindow.postMessage({ motion, off: motionOff }, location.origin);
@@ -97,36 +116,128 @@ addEventListener('message', e => {
     motionPick.value = motion; setMotion(motion, motionOff); paintStage();
 });
 fillIcons(document.querySelector('.kc-top'));
+fillIcons(document.getElementById('kc-find-popup'));
+// The message after a pick (layers.js say) stands under the bar.
+document.documentElement.style.setProperty('--hk-message-top', '64px');
 
-// The side navigation sits under the top bar, whatever its height: known before the first part is
-// drawn, else the navigation reaches below the window and bringing its link into sight scrolls the page.
-const top = document.querySelector('.kc-top');
-const underTop = () => document.documentElement.style.setProperty('--kc-top', top.offsetHeight + 'px');
-underTop();
-new ResizeObserver(underTop).observe(top);
+// Under 1200 the parts fold into a button at the bar's start, opening them over the page; a part
+// opened, a press outside or Esc closes them.
+const partsButton = document.getElementById('kc-parts-button');
+const showParts = open => { navCol.classList.toggle('kc-open', open); partsButton.setAttribute('aria-expanded', String(open)); if (open) showLink(); };
+partsButton.addEventListener('click', () => showParts(!navCol.classList.contains('kc-open')));
+document.addEventListener('pointerdown', e => { if (navCol.classList.contains('kc-open') && !e.target.closest?.('#kc-nav-col, #kc-parts-button')) showParts(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && navCol.classList.contains('kc-open') && !topLayer()) { showParts(false); partsButton.focus(); } });
 
-// --- The side navigation, in INTERFACE.md's order ---------------------------------------------
+// --- Find a part: the kit's search popup over every part --------------------------------------
 
-// The catalogue's tiers, the look, the parts and the patterns, each its heading over its groups'
-// (a tier of one group its own heading alone). A part with options says so where the others are only
-// built, so the few worth opening for their options are found among the many.
-const navLink = p => p.state !== 'built'
-    ? `<li><a href="#${p.id}" class="kc-agreed">${esc(p.name)}<small>${esc(laterOf(p).word)}</small></a></li>`
-    : withOptions(p) ? `<li><a href="#${p.id}" class="kc-has-options">${esc(p.name)}<small>options</small></a></li>`
-    : `<li><a href="#${p.id}">${esc(p.name)}</a></li>`;
-nav.innerHTML = tiers.map(t => {
-    const own = groups.filter(g => g.tier === t.id);
-    return `<h2>${esc(t.name)}</h2>` + own.map(g => `${own.length > 1 ? `<h3>${esc(g.name)}</h3>` : ''}<ul>${parts.filter(p => p.group === g.id).map(navLink).join('')}</ul>`).join('');
-}).join('');
+const findButton = document.getElementById('kc-find');
+const findPopup = document.getElementById('kc-find-popup');
+const findField = findPopup.querySelector('.hk-search > input');
+const found = document.getElementById('kc-found');
+const groupName = p => (p === usingPage ? '' : p.state !== 'built' ? 'Not built yet' : groups.find(g => g.id === p.group)?.name ?? '');
+/** Every part the words find (all of them with none), Using the kit first; each a row of the popup's list, opening its page. */
+function showFound() {
+    const words = findField.value.trim().toLowerCase();
+    const all = [usingPage, ...parts.filter(p => p.state === 'built'), ...parts.filter(p => p.state !== 'built')];
+    const hits = all.filter(p => !words || p.name.toLowerCase().includes(words) || groupName(p).toLowerCase().includes(words));
+    const row = p => `<div class="hk-row" role="option" aria-selected="false"><a class="hk-row-main" href="#${p.id}"><span class="hk-row-text"><span>${esc(p.name)}</span><span>${esc(groupName(p))}</span></span></a></div>`;
+    found.innerHTML = hits.length
+        ? `<div class="hk-scroll"><div class="hk-scroll-area"><div role="listbox" aria-label="Parts">${hits.map(row).join('')}</div></div><hk-scrollbar></hk-scrollbar></div>`
+        : '<div class="hk-empty hk-in-layer">No part by that name</div>';
+}
+function openFind() {
+    findField.value = '';
+    showFound();
+    openDialog(findPopup, findButton);
+}
+findButton.addEventListener('click', openFind);
+findField.addEventListener('input', showFound);
+// A part opened from the list closes the popup and goes there. The popup's history entry becomes the
+// part's (its address, no layer: layers.js's hkLayer), so closing takes nothing back: left to the
+// link, the layer's Back came after it and returned to the part before (a row clicked with the
+// pointer went nowhere, 11-27). Back then returns to the part before. With a key held, the browser's.
+found.addEventListener('click', e => {
+    const link = e.target.closest?.('a.hk-row-main');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const moved = link.hash !== location.hash;
+    history.replaceState({ ...history.state, hkLayer: 0 }, '', link.hash);
+    closeDialog(findPopup, 'pick');
+    if (moved) { state = readAddress(); renderPart(); }
+});
+// Ctrl K (⌘K) opens it, over no other layer (topbar.js keeps it in the field once open).
+addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.shiftKey || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k' || topLayer()) return;
+    e.preventDefault();
+    openFind();
+});
+
+// --- The parts column: Using the kit, each group under its heading, Not built yet --------------
+
+/**
+ * The groups folded by hand, kept for the viewer in the browser's storage (a convenience: lost,
+ * every group is open again). Every group opens at first but Not built yet (the owner, 11-27).
+ */
+const foldedKey = 'house-kit.folded';
+let folded;
+try { folded = new Set(JSON.parse(localStorage.getItem(foldedKey) ?? '["later"]')); } catch { folded = new Set(['later']); }
+const keepFolded = () => { try { localStorage.setItem(foldedKey, JSON.stringify([...folded])); } catch { /* kept for this visit only */ } };
+
+const groupOf = p => (p.state !== 'built' ? 'later' : p.group);
+function drawNav() {
+    const link = p => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`;
+    // A group starting another kind (the look, the parts, the patterns; Not built yet) stands under a rule.
+    const group = (id, name, icon, list, later, kind) => `<section class="kc-group${later ? ' kc-later' : ''}${kind ? ' kc-kind' : ''}" data-group="${id}">
+        <h2 class="kc-group-head"><button type="button" aria-expanded="true" aria-controls="kc-g-${id}"><svg class="hk-icon" data-icon="${icon}"></svg><span>${esc(name)}</span><svg class="hk-icon kc-chevron" data-icon="next"></svg></button></h2>
+        <ul id="kc-g-${id}">${list.map(link).join('')}</ul></section>`;
+    const later = parts.filter(p => p.state !== 'built');
+    nav.innerHTML = `<ul class="kc-using">${link(usingPage)}</ul>`
+        + groups.map((g, i) => group(g.id, g.name, g.icon, parts.filter(p => p.group === g.id && p.state === 'built'), false, i > 0 && g.tier !== groups[i - 1].tier)).join('')
+        + (later.length ? group('later', `Not built yet · ${later.length}`, 'waiting', later, true) : '');
+    fillIcons(nav);
+}
+/**
+ * Each group open or folded by hand, the one holding the part shown too (the owner, 11-28); folded,
+ * that one's heading is marked as holding it, and says which in its tooltip.
+ */
+function showGroups() {
+    const shownGroup = state.part === usingPage ? null : groupOf(state.part);
+    for (const s of nav.querySelectorAll('.kc-group')) {
+        const id = s.dataset.group, b = s.querySelector('.kc-group-head > button'), open = !folded.has(id);
+        b.setAttribute('aria-expanded', String(open));
+        if (!open && id === shownGroup) { b.dataset.holdsShown = ''; b.dataset.tip = `It holds the part shown, ${state.part.name}`; }
+        else { delete b.dataset.holdsShown; delete b.dataset.tip; }
+    }
+}
+/** Going to a part, by a link from outside too, opens its group, were it folded. */
+function unfoldFor(part) {
+    if (part === usingPage || !folded.delete(groupOf(part))) return;
+    keepFolded();
+}
+nav.addEventListener('click', e => {
+    const b = e.target.closest?.('.kc-group-head > button');
+    if (b) {
+        const id = b.closest('.kc-group').dataset.group;
+        if (folded.has(id)) folded.delete(id); else folded.add(id);
+        keepFolded();
+        showGroups();
+        return;
+    }
+    if (e.target.closest?.('a')) showParts(false);
+});
 
 // --- A part's page ----------------------------------------------------------------------------
 
 let state = readAddress();
 let shownPart = null;
+/** The tab shown beside the stage; a part opened anew opens on Options. */
+let tab = 'options';
+/** The Options tab's scroll, kept for each part, so a part opened again is where it was left. */
+const optionsScroll = new Map();
 
 const stageFrame = () => page.querySelector('.kc-stage iframe');
 
-// The stage opened as a window of its own (Open as a window), for a part drawn by its recipe: as
+// The stage opened as a window of its own (Open in a window), for a part drawn by its recipe: as
 // wide as the stage, then a real window to narrow and widen, what gives way at the window's edge
 // seen as an app shows it. It follows the page: each pick, and each part with a recipe, is shown
 // in it too; painted by the page as the frame is (the stage says when it is shown).
@@ -145,25 +256,21 @@ function followStage() {
 }
 /** A stage holding a layer is at least this tall, in px: the tallest layer on any stage opens whole in it. */
 const roomForLayers = 560;
-/** A stage is never taller than the window shows it, from its top at the page's top to a gap above
- *  the window's foot (and never under 320): it is the app's window, what it holds scrolling inside
- *  it, so what floats at a window's foot (the selection bar) stands at the foot of the stage in sight. */
-const stageRoom = frame => Math.max(320, Math.floor(innerHeight - (frame.getBoundingClientRect().top + scrollY) - 24));
-/** Fits the shown stage to what it holds and the window's room; set as each stage loads. */
+/** A stage is never taller than its column shows it, from its top to a gap above the column's foot
+ *  (and never under 320): it is the app's window, what it holds scrolling inside it, so what floats
+ *  at a window's foot (the selection bar) stands at the foot of the stage in sight. */
+function stageRoom(frame) {
+    const work = frame.closest('.kc-work');
+    const top = frame.getBoundingClientRect().top - work.getBoundingClientRect().top + work.scrollTop;
+    return Math.max(320, Math.floor(work.clientHeight - top - 24));
+}
+/** Fits the shown stage to what it holds and the column's room; set as each stage loads. */
 let fitStage = () => {};
 addEventListener('resize', () => fitStage());
 
 /** Where the stage's page is: stage.html, drawing the part's recipe. */
 function stageUrl({ part, picked }) {
     return 'configurator/stage.html?' + new URLSearchParams({ part: part.id, ...picked });
-}
-
-/** The part's state in a word beside its heading, the sentence behind it in its tooltip. */
-function stateHtml(part) {
-    const [label, tip] = part.state !== 'built' ? [sentence(laterOf(part).word), laterOf(part).tip]
-        : withOptions(part) ? ['Options', 'Built, with its options beside: each one changes the stage']
-        : ['Built', 'Built, with no options: the stage draws it as an app does'];
-    return `<span class="kc-state" id="kc-state" data-tip="${esc(tip)}">${esc(label)}</span>`;
 }
 
 // --- What an option needs, in words ------------------------------------------------------------
@@ -197,11 +304,10 @@ function fixOf(part, picked, c) {
 
 /**
  * Under a greyed option, every condition it needs, one line each, the house's reason in its tooltip;
- * on a configurable part a quiet button beside it setting that condition. Under one not built yet,
- * the round that builds it.
+ * on a configurable part a quiet Set beside it setting that condition.
  */
 function needsHtml(part, o, picked, live) {
-    if (!isBuilt(o)) return `<p class="kc-needs">${esc(laterOf(o).says)}</p>`;
+    if (!isBuilt(o)) return '';
     return needsOf(o, picked).map(c => {
         const other = optionOf(part, c.option), to = live ? fixOf(part, picked, c) : null;
         const sets = esc(other.onoff ? `Turn ${other.name} ${to}` : `Set ${other.name} to ${valueName(other, to)}`);
@@ -210,13 +316,13 @@ function needsHtml(part, o, picked, live) {
     }).join('');
 }
 
-/** What an option does, in one plain line; the markup that switches it on in its tooltip (the Markup section shows it whole). */
-function saysHtml(o, picked) {
+/** What an option does, said in its name's tooltip, with the markup that switches it on (the Markup tab shows it whole). */
+function saysTip(o, picked) {
     const how = o.onoff ? o.how : valuesOf(o).find(v => v.id === picked[o.id])?.how;
-    return `<p class="kc-says"${how ? ` data-tip="${esc('In the markup: ' + how)}"` : ''}>${esc(o.says)}</p>`;
+    return o.says + (how ? ` In the markup: ${how}` : '');
 }
 
-/** One option of a part without a recipe: its name, its values (the picked one marked, the agreed ones dashed), what it does and needs. */
+/** One option of a part without a recipe: its name, its values (the picked one marked, the agreed ones dashed), what it needs. */
 function optionHtml(part, o, picked) {
     const needs = needsOf(o, picked);
     const values = valuesOf(o).map(v => {
@@ -224,19 +330,23 @@ function optionHtml(part, o, picked) {
         const tip = !isBuilt(o, v) ? ` data-tip="${esc(laterOf(o, v).tip)}"` : '';
         return `<span class="kc-value ${cls}"${tip}>${esc(v.name)}</span>`;
     }).join('');
-    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name">${esc(o.name)}</span>
-        <div class="kc-values">${values}</div>${saysHtml(o, picked)}${needsHtml(part, o, picked, false)}</div>`;
+    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}"><span class="kc-option-name" data-tip="${esc(saysTip(o, picked))}">${esc(o.name)}</span>
+        <div class="kc-values">${values}</div>${needsHtml(part, o, picked, false)}</div>`;
 }
 
+/** Whether an option of values is drawn as pills: two to four values, and (once measured, fitPills) they fit. */
+const asMenu = new Set();
+const pillsFor = (part, o) => !asMenu.has(part.id + ' ' + o.id) && valuesOf(o).length <= 4;
+
 /**
- * One option of a configurable part as the kit's own control: a switch for on or off, pills for a
- * few short values, else a menu; greyed where it is agreed but not built or needs what is not picked,
- * a greyed value saying what it needs in its tooltip; the reset arrow while it is off its default,
- * on its open side — before a switch set right, after pills set left under their name (a menu has
- * none, as in the kit).
+ * One option of a configurable part as the kit's own control, compact: its name, what it does in the
+ * name's tooltip; a switch the setting row's; pills under the name, their reset arrow after them;
+ * else a menu at the line's end (a menu has no reset arrow, as in the kit). Greyed where it is
+ * agreed but not built or needs what is not picked, a greyed value saying what it needs in its
+ * tooltip.
  */
 function controlHtml(part, o, picked) {
-    const id = 'opt-' + o.id, name = esc(o.name);
+    const id = 'opt-' + o.id, name = esc(o.name), says = esc(saysTip(o, picked));
     const needs = needsOf(o, picked);
     const tip = needs.length ? esc(needsTip(part, [needs])) : !isBuilt(o) ? esc(laterOf(o).tip) : '';
     const greyed = tip ? ` aria-disabled="true" data-tip="${tip}"` : '';
@@ -248,57 +358,104 @@ function controlHtml(part, o, picked) {
         const off = tip ? ` disabled data-tip="${tip}"` : '';
         const rows = orderOf(o, picked[o.id]).map(i => `<div class="hk-row" data-key="${i.id}"><hk-handle value="${i.id}" name="${esc(i.name)}"${off || (i.on ? '' : ' disabled data-tip="Switched off: in no order"')}></hk-handle>
             <span>${esc(i.name)}</span><hk-switch label="${esc(i.name)}"${i.on ? ' checked' : ''}${off}></hk-switch></div>`).join('');
-        control = `<div class="kc-control"><span class="kc-option-name" id="${id}-name">${name}</span><hk-reset for="${id}"></hk-reset></div>
+        control = `<span class="kc-option-name" id="${id}-name" data-tip="${says}">${name}</span><hk-reset for="${id}"></hk-reset>
             <div class="hk-list kc-order" id="${id}" data-value="${picked[o.id]}" data-default="${o.default}" role="group" aria-labelledby="${id}-name">${rows}</div>`;
     } else if (o.onoff) {
-        control = `<div class="hk-setting-row"><span class="hk-setting-label">${name}</span><hk-reset for="${id}"></hk-reset>
+        control = `<div class="hk-setting-row"><span class="hk-setting-label" data-tip="${says}">${name}</span><hk-reset for="${id}"></hk-reset>
             <hk-switch id="${id}" label="${name}" default="${o.default}"${picked[o.id] === 'on' ? ' checked' : ''}${tip ? ` disabled data-tip="${tip}"` : ''}></hk-switch></div>`;
     } else {
-        const values = valuesOf(o);
-        const items = values.map(v => {
+        const items = valuesOf(o).map(v => {
             const sets = needsOfValue(v, picked);
             const later = !isBuilt(o, v) ? ` aria-disabled="true" data-tip="${esc(laterOf(o, v).tip)}"`
                 : sets.length && !greyed ? ` aria-disabled="true" data-tip="${esc(needsTip(part, sets))}"` : greyed;
             return `<button data-value="${v.id}"${later}>${esc(v.name)}</button>`;
         }).join('');
-        // Pills where every value fits one pill's width side by side in the column, else a menu.
-        const short = values.length * Math.max(...values.map(v => v.name.length)) <= 30;
-        control = `<span class="kc-option-name" id="${id}-name">${name}</span><div class="kc-control">` + (short
-            ? `<hk-segmented id="${id}" value="${picked[o.id]}" default="${o.default}" aria-labelledby="${id}-name">${items}</hk-segmented><hk-reset for="${id}"></hk-reset>`
-            : `<button class="hk-button" data-menu="${id}" id="${id}-open" aria-labelledby="${id}-name ${id}-open"${greyed}><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
-                <hk-menu id="${id}" label="${name}" value="${picked[o.id]}">${items}</hk-menu>`) + '</div>';
+        const label = `<span class="kc-option-name" id="${id}-name" data-tip="${says}">${name}</span>`;
+        control = pillsFor(part, o)
+            ? `${label}<div class="kc-control kc-stack"><hk-segmented id="${id}" value="${picked[o.id]}" default="${o.default}" aria-labelledby="${id}-name">${items}</hk-segmented><hk-reset for="${id}"></hk-reset></div>`
+            : `${label}<div class="kc-control"><button class="hk-button small" data-menu="${id}" id="${id}-open" aria-labelledby="${id}-name ${id}-open"${greyed}><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+                <hk-menu id="${id}" label="${name}" value="${picked[o.id]}">${items}</hk-menu></div>`;
     }
-    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}">${control}${saysHtml(o, picked)}${needsHtml(part, o, picked, true)}</div>`;
+    return `<div class="kc-option${needs.length ? ' kc-off' : ''}" data-option="${o.id}">${control}${needsHtml(part, o, picked, true)}</div>`;
 }
 
 /**
- * Over a configurable part's options: how many are off their default, Reset all, Copy link (the
- * address is the state); and after a pick that put others back to their default, which and why,
- * with Undo. It stays in sight as the options scroll under it.
+ * Pills or a menu, measured, not counted: pills whose words do not fit their column become the
+ * menu, and stay one for that part. Measured once the options are laid out.
  */
-function changedHtml(part, picked) {
-    const n = (part.options ?? []).filter(o => picked[o.id] !== o.default).length;
-    const none = n ? '' : ' aria-disabled="true" data-tip="Every option is at its default"';
-    const undo = state.undo ? `<p class="kc-turned" id="kc-turned"><span>${esc(state.undo.said.join('; '))}</span><button class="hk-button quiet" id="kc-undo">Undo</button></p>` : '';
-    return `<div class="kc-options-head"><div class="kc-changed"><span id="kc-changed">${n ? `${n} changed` : 'Nothing changed'}</span><span aria-hidden="true">·</span>
-        <button class="hk-button quiet" id="kc-reset-all"${none}>Reset all</button><span aria-hidden="true">·</span>
-        <button class="hk-button quiet" id="kc-copy-link">Copy link</button><span class="hk-note" id="kc-link-copied" role="status"></span></div>${undo}</div>`;
+function fitPills(side) {
+    if (!side?.clientWidth) return;
+    let changed = false;
+    for (const seg of side.querySelectorAll('.kc-option > .kc-stack > hk-segmented')) {
+        const over = seg.scrollWidth > seg.clientWidth + 1 || [...seg.querySelectorAll('button')].some(b => b.scrollWidth > b.clientWidth + 1);
+        if (!over) continue;
+        asMenu.add(state.part.id + ' ' + seg.closest('[data-option]').dataset.option);
+        changed = true;
+    }
+    if (!changed) return;
+    const top = side.scrollTop;
+    writeOptions(side);
+    side.scrollTop = top;
 }
 
-/** The options under their groups' headings, in the order the part reads; those not built yet last, under one. */
+/** The stage's own content (the options On the stage only): small controls on the stage's line, never counted nor reset. */
+function onStageHtml(part, picked) {
+    const own = configurable.has(part.id) ? (part.options ?? []).filter(onStage) : [];
+    if (!own.length) return '';
+    const one = o => {
+        const id = 'opt-' + o.id, needs = needsOf(o, picked);
+        const tip = needs.length ? ` disabled data-tip="${esc(needsTip(part, [needs]))}"` : '';
+        if (o.onoff) return `<div data-option="${o.id}"${needs.length ? ' class="kc-off"' : ''}><span data-tip="${esc(o.says)}">${esc(o.name)}</span><hk-switch id="${id}" label="${esc(o.name)}"${picked[o.id] === 'on' ? ' checked' : ''}${tip}></hk-switch></div>`;
+        return `<div data-option="${o.id}"><span id="${id}-name" data-tip="${esc(o.says)}">${esc(o.name)}</span><hk-segmented id="${id}" value="${picked[o.id]}" aria-labelledby="${id}-name">${valuesOf(o).map(v => `<button data-value="${v.id}">${esc(v.name)}</button>`).join('')}</hk-segmented></div>`;
+    };
+    return `<div class="kc-on-stage" id="kc-on-stage" data-tip="What the app puts on the screen, not a project's choice: never counted as changed, never reset">${own.map(one).join('')}</div>`;
+}
+
+/** The options a project picks: all but the stage's own content. */
+const choices = part => (part.options ?? []).filter(o => !onStage(o));
+
+/**
+ * Over a configurable part's options, in sight as they scroll: how many are off their default,
+ * Reset all, Copy link (the address is the state); and where the link asked for a value its needs
+ * rule out, the notice saying so, with Set.
+ */
+function changedHtml(part, picked) {
+    const n = choices(part).filter(o => picked[o.id] !== o.default).length;
+    const none = n ? '' : ' aria-disabled="true" data-tip="Every option is at its default"';
+    const asked = (state.asked ?? []).map(({ o, v }) => {
+        const what = o.onoff ? o.name : `${o.name}: ${valueName(o, v)}`;
+        const own = needsOf(o, picked), sets = own.length ? [own] : needsOfValue(valuesOf(o).find(x => x.id === v), picked);
+        return `<div class="hk-notice warn" data-asked="${o.id}"><svg class="hk-icon" data-icon="info"></svg><span class="hk-notice-text">The link asked for ${esc(what)}: it needs ${esc(setsText(part, sets.slice(0, 1)))}.</span>
+            <button class="hk-button small tint" data-asked-set="${o.id}" data-to="${esc(v)}">Set</button></div>`;
+    }).join('');
+    return `<div class="kc-options-head"><div class="kc-changed"><span id="kc-changed">${n ? `${n} changed` : 'Nothing changed'}</span>
+        <button class="hk-button quiet" id="kc-reset-all"${none}>Reset all</button>
+        <button class="hk-button quiet" id="kc-copy-link" data-tip="Copy the link to this part with these options">Copy link</button><span class="hk-note" id="kc-link-copied" role="status"></span></div>${asked}</div>`;
+}
+
+/** The options under their groups' headings, in the order the part reads; those not built yet last, folded under one. */
 function optionsHtml(part, picked) {
     const one = o => (configurable.has(part.id) ? controlHtml : optionHtml)(part, o, picked);
-    const options = part.options ?? [], now = options.filter(o => isBuilt(o)), later = options.filter(o => !isBuilt(o));
+    const options = configurable.has(part.id) ? choices(part) : part.options ?? [];
+    const now = options.filter(o => isBuilt(o)), later = options.filter(o => !isBuilt(o));
     return [...new Set(now.map(o => o.group))].map(g => `<h3>${esc(g)}</h3>${now.filter(o => o.group === g).map(one).join('')}`).join('')
-        + (later.length ? `<h3>Not built yet</h3>${later.map(one).join('')}` : '');
+        + (later.length ? `<details class="kc-not-built"><summary>Not built yet · ${later.length}</summary>${later.map(one).join('')}</details>` : '');
+}
+
+/** The Options tab. */
+function optionsPaneHtml(part, picked) {
+    const byGroup = optionsHtml(part, picked);
+    if (!byGroup) return `<p class="kc-empty">${part.state === 'built' ? 'None: every project uses it as it is.' : esc(laterOf(part).says)}</p>`;
+    const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: not built yet</p>';
+    return legend + byGroup;
 }
 
 /**
  * What the part places (options.js `places`; INTERFACE.md, The house kit 4): each line the part's
- * name, a link to its page with those options picked (the marks it sets in the link's tooltip, as
- * an option's markup is: no code on the side), then the picks in words and where it stands; what it
- * holds last. On a part with a recipe an entry needing other picks is left out; on one without, every
- * entry is listed. A part placing nothing has no section.
+ * name, a link to its page with those options picked (the marks it sets in the link's tooltip),
+ * then the picks in words and where it stands; what it holds last. On a part with a recipe an entry
+ * needing other picks is left out; on one without, every entry is listed. A part placing nothing
+ * has no such tab.
  */
 function partsHtml(part, picked) {
     const picks = configurable.has(part.id);
@@ -311,19 +468,37 @@ function partsHtml(part, picked) {
         const what = picksText(e).join(', ');
         return `<li><a class="hk-link" href="#${to.id}${q ? '?' + q : ''}"${tip}>${esc(to.name)}</a>${what ? `: ${esc(what)}` : ''} — ${esc(e.where)}</li>`;
     };
-    return `<section id="kc-parts"><h2>Its parts</h2><ul>${shown.map(line).join('')}${part.holds ? `<li>${esc(part.holds.says)}</li>` : ''}</ul></section>`;
+    return `<section id="kc-parts"><p class="kc-lead">The kit's parts it places; each opens its page.</p><ul>${shown.map(line).join('')}${part.holds ? `<li>${esc(part.holds.says)}</li>` : ''}</ul></section>`;
 }
 
-function sideHtml(part, picked) {
-    const byGroup = optionsHtml(part, picked);
+/** The About tab: what a project fills in, what is fixed, using it, and its place in INTERFACE.md. */
+function aboutHtml(part) {
     const later = part.state === 'built' ? '' : `Written when ${esc(laterOf(part).when)}.`;
-    const legend = configurable.has(part.id) ? changedHtml(part, picked) : '<p class="kc-how">Solid: the house\'s default · dashed: not built yet</p>';
-    return `<section><h2>Options</h2>${byGroup ? legend + byGroup :`<p>${later || 'None: every project uses it as it is.'}</p>`}</section>
-        ${partsHtml(part, picked)}
-        <section><h2>Content</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p></section>
-        <section><h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}</section>
-        ${part.use?.length ? `<section><h2>Using it</h2><ul>${part.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>` : ''}
-        <section><details><summary>Loading the kit</summary><ol>${loading.map(l => `<li>${esc(l)}</li>`).join('')}</ol></details></section>`;
+    return `<h2>What a project fills in</h2><p>${esc(part.content ?? '') || later || 'Nothing of its own beyond its words.'}</p>
+        <h2>Fixed</h2>${part.fixed?.length ? `<ul>${part.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p>${later || 'Nothing beyond the house\'s rules for every part.'}</p>`}
+        ${part.use?.length ? `<h2>Using it</h2><ul>${part.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
+        <h2>In INTERFACE.md</h2><p><span data-tip="interface/INTERFACE.md, outside the kit this page serves">${esc(part.line)}</span></p>`;
+}
+
+/** The Markup tab: the markup of exactly what the stage shows, with Copy. */
+const markupPaneHtml = () => `<div class="kc-markup-head"><span>As the options draw it</span><span class="hk-note" id="kc-copied" role="status"></span><button class="hk-button small" id="kc-copy">Copy</button></div>
+    <pre><code id="kc-code"></code></pre>`;
+
+/** The tabs a part has: Options and About always, Its parts where it places something, Markup where a recipe draws it. */
+function tabsOf(part, picked) {
+    return [['options', 'Options'], ...(partsHtml(part, picked) ? [['parts', 'Its parts']] : []), ['about', 'About'], ...(configurable.has(part.id) ? [['markup', 'Markup']] : [])];
+}
+const tabsHtml = (part, picked, shown) => `<hk-segmented id="kc-tab" value="${shown}" aria-label="Beside the stage">${tabsOf(part, picked).map(([id, name]) => `<button data-value="${id}">${name}</button>`).join('')}</hk-segmented>`;
+const pane = (id, html, shown, own = '') => `<div class="kc-col kc-pane" data-pane="${id}"${id === shown ? '' : ' hidden'}><div class="kc-side hk-scroll-area"${own}>${html}</div><hk-scrollbar></hk-scrollbar></div>`;
+
+/** The right column: the tabs, then each tab's own scroll. */
+function sideBoxHtml(part, picked, shown) {
+    const placed = partsHtml(part, picked);
+    return `<div class="kc-side-box"><div class="kc-tabs" id="kc-tabs">${tabsHtml(part, picked, shown)}</div>
+        ${pane('options', optionsPaneHtml(part, picked), shown, ' id="kc-side"')}
+        ${placed ? pane('parts', placed, shown) : ''}
+        ${pane('about', aboutHtml(part), shown)}
+        ${configurable.has(part.id) ? pane('markup', markupPaneHtml(), shown) : ''}</div>`;
 }
 
 /**
@@ -364,21 +539,30 @@ function around(shown, next) {
     for (const c of [...keep.parentElement.children]) if (c !== keep) c.remove();
     keep.before(...kids.slice(0, at));
     keep.after(...kids.slice(at + 1));
+    keep.closest('.kc-work').scrollTop = 0;
     shown.querySelector('.kc-side-box').replaceWith(next.querySelector('.kc-side-box'));
 }
-/** The stage's own buttons: Open as a window, its width, Copy. */
+/** The stage's own buttons: Open in a window, its width, Copy; the options measured. */
 function wireStage() {
     const asWindow = document.getElementById('kc-window');
     if (asWindow) asWindow.onclick = openStageWindow;
     wireWidth();
-    document.getElementById('kc-copy').onclick = async () => {
+    const copy = document.getElementById('kc-copy');
+    if (copy) copy.onclick = async () => {
         try { await navigator.clipboard.writeText(document.getElementById('kc-code').textContent); document.getElementById('kc-copied').textContent = 'Copied'; }
         catch { document.getElementById('kc-copied').textContent = 'The browser kept the clipboard closed: select the markup and copy it'; }
     };
 }
+/** The options written into the Options tab, wired, their icons filled. */
+function writeOptions(side) {
+    side.innerHTML = optionsPaneHtml(state.part, state.picked);
+    fillIcons(side);
+    wireOrders(side);
+    underHead();
+}
 let watchingStage = null;
 /**
- * Once the stage is drawn: the stage as tall as what it holds, up to the window's room (stageRoom),
+ * Once the stage is drawn: the stage as tall as what it holds, up to the column's room (stageRoom),
  * and where it holds a menu, a panel or a dialog, tall enough for that to open in (a layer stays
  * inside the stage's frame); the markup it shows written beside.
  */
@@ -395,8 +579,18 @@ function fitTo(frame) {
     showMarkup();
 }
 
+/** The Options tab's scroll kept for the part shown, before another is drawn. */
+function keepScroll() {
+    const side = document.getElementById('kc-side');
+    if (side && shownPart) optionsScroll.set(shownPart.id, side.scrollTop);
+}
+/** The Options tab where it was left for this part, once the page is in sight. */
+const restoreScroll = () => { const side = document.getElementById('kc-side'); if (side) side.scrollTop = optionsScroll.get(state.part.id) ?? 0; };
+
 function renderPart() {
     const { part, picked } = state;
+    keepScroll();
+    if (shownPart !== part) { tab = 'options'; unfoldFor(part); }
     shownPart = part;
     whole(false);
     const asked = ++drawing;
@@ -417,6 +611,8 @@ function renderPart() {
             wireOrders(shownPage);
             underHead();
             wireStage();
+            fitPills(document.getElementById('kc-side'));
+            restoreScroll();
             fitTo(kept);
             whole(true);
         });
@@ -434,6 +630,7 @@ function renderPart() {
             next.className = 'kc-shown';
             coming = null;
         }
+        restoreScroll();
         whole(true);
     };
     next.innerHTML = pageHtml(part, picked);
@@ -441,6 +638,7 @@ function renderPart() {
     wireOrders(next);
     underHead();
     markNav(part);
+    fitPills(next.querySelector('#kc-side'));
     if (part.state !== 'built') { shown(); return; }
 
     const frame = stageFrame();
@@ -462,39 +660,42 @@ function renderPart() {
     wireStage();
 }
 
-/** A part's page: its heading, its stage (or what it waits for), its options beside. */
+/** A part's page: its heading, the stage's line and the stage (or what it waits for); the tabs beside. */
 function pageHtml(part, picked) {
+    if (part === usingPage) {
+        return `<div class="kc-layout kc-alone"><div class="kc-col kc-work-col"><div class="kc-work hk-scroll-area"><h1 class="hk-title">${esc(part.name)}</h1>
+            <p class="kc-lead">How a project loads the kit, in this order; a project copies web/ by kit/copy-kit.sh and never edits it.</p>
+            <ol class="kc-loading">${loading.map(l => `<li>${esc(l)}</li>`).join('')}</ol></div><hk-scrollbar></hk-scrollbar></div></div>`;
+    }
     const stage = part.state === 'built'
-        ? `<div class="kc-stage-bar"><span id="kc-width"></span>${reviewWindows.map(w => `<button class="hk-button quiet" data-window="${w}">As at ${w}</button>`).join('')}
-           <button class="hk-button quiet" id="kc-full">Full width</button>
-           <button class="hk-button quiet" id="kc-window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app\'s window. It follows what is picked here.">Open as a window</button></div>
+        ? `<div class="kc-stage-line">
+               <button class="hk-button small" data-menu="kc-width-menu" id="kc-width" data-tip="The stage's width: as this page gives it in a window that wide, or dragged by its grip"><span id="kc-width-label"></span><svg class="hk-icon" data-icon="opens-here"></svg></button>
+               <hk-menu id="kc-width-menu" label="The stage's width" value="full"><button data-value="full"></button>${reviewWindows.map(w => `<button data-value="${w}"></button>`).join('')}<button data-value="custom" aria-disabled="true" data-tip="Dragged by the stage's grip">Custom</button></hk-menu>
+               <button class="hk-icon-button small" id="kc-window" aria-label="Open in a window" data-tip="The stage in a window of its own, as wide as here: narrow it as an app's window. It follows what is picked here."><svg class="hk-icon" data-icon="leaves-app"></svg></button>
+               ${onStageHtml(part, picked)}</div>
            <div class="kc-stage-row"><div class="kc-stage"><iframe title="${esc(part.name)}"></iframe></div>
-           <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0"></div></div>
-           <details class="kc-markup"><summary>Markup</summary><div class="kc-stage-bar" style="margin-top: var(--space-2)"><button class="hk-button" id="kc-copy">Copy</button>
-           <span class="hk-note" id="kc-copied"></span></div><pre><code id="kc-code"></code></pre></details>`
+           <div class="kc-handle" role="separator" aria-orientation="vertical" aria-label="The stage's width" tabindex="0" data-tip="Drag to set the stage's width; ← → move it by 10, with Shift by 100"><svg class="hk-icon" data-icon="move-handle"></svg></div></div>`
         : `<div class="kc-unbuilt">${esc(laterOf(part).says)}${part.options ? ' Its options beside are agreed.' : ''}</div>`;
-    return `<div class="kc-layout"><div class="kc-stage-wrap">
-        <div class="kc-head"><h1 class="hk-title">${esc(part.name)}</h1>${stateHtml(part)}</div>
-        <p class="kc-line">INTERFACE.md › ${esc(part.line)}</p>${stage}</div><div class="kc-side-box"><aside class="kc-side hk-scroll-area" id="kc-side">${sideHtml(part, picked)}</aside><hk-scrollbar></hk-scrollbar></div></div>`;
+    return `<div class="kc-layout"><div class="kc-col kc-work-col"><div class="kc-work hk-scroll-area"><h1 class="hk-title">${esc(part.name)}</h1>${stage}</div><hk-scrollbar></hk-scrollbar></div>
+        ${sideBoxHtml(part, picked, tab)}</div>`;
 }
 
-/** The part's link in the navigation marked as the page shown, and brought into sight. */
+/** The part's link in the parts column marked as the page shown, its group open, and brought into sight. */
 function markNav(part) {
     for (const a of nav.querySelectorAll('a')) if (a.hash === '#' + part.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    showGroups();
     showLink();
 }
 
 /**
- * The part's own link in sight in the side navigation, scrolling the navigation alone, never the
- * page. A link already whole in sight stays where it is, so a click there moves nothing under the
- * pointer; else its group's heading comes to the top with it, or, in a group too long for that, the
- * link to the middle.
+ * The part's own link in sight in the parts column, scrolling the column alone. A link already
+ * whole in sight stays where it is, so a click there moves nothing under the pointer; else its
+ * group's heading comes to the top with it, or, in a group too long for that, the link to the middle.
  */
 function showLink() {
     const a = nav.querySelector('a[aria-current]');
-    if (!a) return;
+    if (!a || !nav.clientHeight) return;
     const n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
-    // Its group's heading, or its tier's where the group has none; with neither, the list's top.
     const list = a.closest('ul'), link = a.getBoundingClientRect(), heading = (list.previousElementSibling ?? list).getBoundingClientRect();
     if (link.top >= n.top && link.bottom <= bottom) return;
     const gap = 8;
@@ -517,44 +718,53 @@ function showMarkup() {
 // --- The stage's width ------------------------------------------------------------------------
 
 const narrowest = 320;
-/** The windows the reviews look at: one click sets the stage as wide as this page gives it in such a window. */
+/** The windows the reviews look at: one pick sets the stage as wide as this page gives it in such a window. */
 const reviewWindows = [1100, 1400];
-/** The side's column and its gap, beside the stage from a 1100 window up (kit.html's .kc-layout). */
-const sideColumn = 320 + 24, twoColumns = 1100;
+/** The columns beside the stage in a window `x` wide (kit.html): the parts (folded under 1200) and the side. */
+const besideAt = x => (x >= 1200 ? 248 + 360 : 340);
 let watchingWidth = null;
 function wireWidth() {
     const row = page.querySelector('.kc-stage-row'), stage = page.querySelector('.kc-stage'), handle = page.querySelector('.kc-handle');
-    const label = document.getElementById('kc-width');
-    const room = () => row.clientWidth - handle.offsetWidth;
-    // The stage's room in another window: the page's own room, what the window adds, and the side's
-    // column where one of the two windows has it beside the stage and the other under it.
+    if (!row) return;
+    const button = document.getElementById('kc-width'), label = document.getElementById('kc-width-label'), menu = document.getElementById('kc-width-menu');
+    // The part's window is the frame inside the stage's edge: its width is what the stage is set to, the edge beside it.
+    const edge = () => stage.offsetWidth - stage.clientWidth;
+    const room = () => row.clientWidth - handle.offsetWidth - edge();
+    // The stage's room in another window: the page's own room, what the window adds, less what the
+    // columns beside the stage take there more than here.
     const windowWidth = () => document.documentElement.clientWidth;
-    const roomAt = w => room() + (w - windowWidth()) - ((w >= twoColumns) - (windowWidth() >= twoColumns)) * sideColumn;
-    const presets = [...page.querySelectorAll('[data-window]')];
+    const roomAt = w => room() + (w - windowWidth()) - (besideAt(w) - besideAt(windowWidth()));
+    const item = v => menu.querySelector(`[data-value="${v}"]`);
     const apply = () => {
         const w = state.w ? Math.min(Math.max(state.w, narrowest), room()) : room();
-        stage.style.width = w + 'px';
+        stage.style.width = w + edge() + 'px';
         handle.setAttribute('aria-valuenow', String(w));
         handle.setAttribute('aria-valuemin', String(narrowest));
         handle.setAttribute('aria-valuemax', String(room()));
         const as = reviewWindows.find(x => roomAt(x) === w);
-        label.textContent = `${w} px wide${as ? ` · as in a ${as} window` : ''}${state.w ? '' : ' · the full width'}`;
-        full.hidden = w >= room();
-        for (const b of presets) {
-            const at = roomAt(Number(b.dataset.window));
-            const tip = at > room() ? `Wider than the stage's room here (${room()} px): the window is narrower than ${b.dataset.window}`
-                : `The stage as this page gives it in a ${b.dataset.window} px window: ${at} px`;
-            b.dataset.tip = tip;
-            if (at > room()) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
-            b.onclick = () => { if (at <= room()) set(at, true); };
+        const now = !state.w || w >= room() ? 'full' : as ? String(as) : 'custom';
+        label.textContent = now === 'full' ? `Full width · ${w} px` : as ? `As in a ${as} window · ${w} px` : `Custom · ${w} px`;
+        button.setAttribute('aria-label', `The stage's width: ${label.textContent}`);
+        item('full').textContent = `Full width · ${room()} px`;
+        for (const x of reviewWindows) {
+            const at = roomAt(x), b = item(x);
+            b.textContent = `As in a ${x} window · ${at} px`;
+            if (at > room()) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = `Wider than the stage's room here (${room()} px): the window is narrower than ${x}`; }
+            else { b.removeAttribute('aria-disabled'); b.dataset.tip = `The stage as this page gives it in a ${x} px window`; }
         }
+        item('custom').textContent = now === 'custom' ? `Custom · ${w} px` : 'Custom: drag the grip';
+        menu.setAttribute('value', now);
     };
-    const full = document.getElementById('kc-full');
     const set = (w, keep) => {
         state.w = w >= room() ? null : Math.max(narrowest, Math.round(w));
         apply();
         if (keep) history.replaceState(null, '', addressOf(state));
     };
+    menu.addEventListener('change', e => {
+        const v = e.detail.value;
+        if (v === 'full') set(Infinity, true);
+        else if (v !== 'custom') set(roomAt(Number(v)), true);
+    });
     handle.onpointerdown = e => {
         handle.setPointerCapture(e.pointerId);
         document.body.classList.add('kc-dragging');
@@ -572,8 +782,6 @@ function wireWidth() {
         e.preventDefault();
         set((state.w ?? room()) + step * (e.shiftKey ? 100 : 10), true);
     };
-    // Gone once used, so the focus goes on to the handle, which now stands at the stage's edge.
-    full.onclick = () => { set(Infinity, true); handle.focus(); };
     watchingWidth?.disconnect();
     watchingWidth = new ResizeObserver(apply);
     watchingWidth.observe(row);
@@ -581,47 +789,59 @@ function wireWidth() {
 
 // --- Going between states ---------------------------------------------------------------------
 
-/** What is brought into sight on the side (a control focused, a check's click) comes out from under the line that stays over the options. */
+/** What is brought into sight in the Options tab (a control focused, a check's click) comes out from under the line that stays over the options. */
 function underHead() {
     const side = document.getElementById('kc-side'), head = side?.querySelector('.kc-options-head');
     if (side) side.style.scrollPaddingTop = head ? head.offsetHeight + 'px' : '';
 }
 
-/** The selector of an option's own control on the side. */
-const controlOf = id => `[data-option="${id}"] :is(hk-segmented button[aria-checked="true"], .hk-setting-row hk-switch button, [data-menu], .kc-order > .hk-row:first-child hk-handle button)`;
+/** The selector of an option's own control, in the Options tab or on the stage's line. */
+const controlOf = id => `[data-option="${id}"] :is(hk-segmented button[aria-checked="true"], hk-switch button, [data-menu], .kc-order > .hk-row:first-child hk-handle button)`;
 
 /**
  * What a pick of `changed` put back to its default beside it, each in words with what it needs:
- * "Turned off: Rows that open (needs Tick boxes off)".
+ * "Rows that open turned off: it needs Tick boxes off".
  */
 function putBack(part, before, after, changed) {
     return part.options.filter(o => !changed.includes(o.id) && before[o.id] !== o.default && after[o.id] === o.default).map(o => {
         const own = needsOf(o, after);
         const needs = setsText(part, own.length ? [own] : needsOfValue(valuesOf(o).find(v => v.id === before[o.id]), after));
-        return (o.onoff ? `Turned ${o.default}: ${o.name}` : `Set back: ${o.name} to ${valueName(o, o.default)}`) + ` (needs ${needs})`;
+        return (o.onoff ? `${o.name} turned ${o.default}` : `${o.name} set back to ${valueName(o, o.default)}`) + `: it needs ${needs}`;
     });
 }
 
 /**
- * New options picked: the address and the stage follow, the side is written again, `focus` the
+ * New options picked: the address and the stage follow, the options are written again, `focus` the
  * control focused after. Where `changed` (the options the owner set) put others back to their
- * default, the side says which, and Undo restores the whole state before.
+ * default, the message says which and why, with Undo restoring the whole state before; `said`, a
+ * message of the caller's own (Reset all's), with that Undo too.
  */
-function repick(picked, focus, changed) {
+function repick(picked, focus, changed, said) {
     const before = state.picked;
-    const said = changed ? putBack(state.part, before, picked, changed) : [];
-    state.undo = said.length ? { before, said, focus } : null;
+    const back = changed ? putBack(state.part, before, picked, changed) : [];
     state.picked = picked;
+    state.asked = [];
     history.replaceState(null, '', addressOf(state));
+    const words = said ?? (back.length ? back.join('; ') : '');
+    if (words) say(words, { undo: () => repick(before, focus) });
     const side = document.getElementById('kc-side');
     // The control focused after stays where it was on the screen, whatever lines came or went above it.
-    const was = side.querySelector(focus)?.getBoundingClientRect().top;
-    side.innerHTML = sideHtml(state.part, state.picked);
-    fillIcons(side);
-    wireOrders(side);
-    underHead();
-    const now = side.querySelector(focus);
-    if (now && was !== undefined) side.scrollTop += now.getBoundingClientRect().top - was;
+    const was = document.querySelector(focus)?.getBoundingClientRect().top;
+    writeOptions(side);
+    fitPills(side);
+    const onStageLine = document.getElementById('kc-on-stage');
+    if (onStageLine) { const fresh = document.createElement('div'); fresh.innerHTML = onStageHtml(state.part, picked); onStageLine.replaceWith(fresh.firstElementChild); }
+    // Its parts follow the picks: an entry needing other picks comes and goes, and the tab with it.
+    const box = side.closest('.kc-side-box'), placed = partsHtml(state.part, picked), partsPane = box.querySelector('[data-pane="parts"]');
+    if (!placed && tab === 'parts') tab = 'options';
+    if (Boolean(placed) !== Boolean(partsPane)) {
+        partsPane?.remove();
+        if (placed) box.querySelector('[data-pane="options"]').insertAdjacentHTML('afterend', pane('parts', placed, tab));
+        document.getElementById('kc-tabs').innerHTML = tabsHtml(state.part, picked, tab);
+    } else if (placed) partsPane.querySelector('.kc-side').innerHTML = placed;
+    showTab(tab);
+    const now = document.querySelector(focus);
+    if (now && was !== undefined && side.contains(now)) side.scrollTop += now.getBoundingClientRect().top - was;
     now?.focus({ preventScroll: true });
     whole(false);
     // Drawn in the stage's page as it stands (a page loaded anew: ~70 ms, 11-25); loaded anew only
@@ -632,11 +852,22 @@ function repick(picked, focus, changed) {
     followStage();
 }
 
+/** The tab `id` shown beside the stage, the others hidden. */
+function showTab(id) {
+    tab = id;
+    for (const p of page.querySelectorAll(':scope > .kc-shown .kc-pane')) p.hidden = p.dataset.pane !== id;
+    const tabs = document.getElementById('kc-tab');
+    if (tabs && tabs.value !== id) tabs.value = id;
+    if (id === 'options') fitPills(document.getElementById('kc-side'));
+}
+
 // An option picked: focus kept on the option's control. In an order, a row moved (the handle says
 // the keys in their new order) or switched: those switched on, in the rows' order, are its value;
 // focus stays on the handle or the switch that changed, in its row wherever the row now stands.
+// A tab picked shows it.
 page.addEventListener('change', e => {
-    const row = e.target.closest?.('#kc-side [data-option]');
+    if (e.target.id === 'kc-tab') { showTab(e.detail.value); return; }
+    const row = e.target.closest?.('#kc-side [data-option], #kc-on-stage [data-option]');
     if (!row || !configurable.has(state.part.id)) return;
     const o = state.part.options.find(x => x.id === row.dataset.option);
     let v = o.onoff ? e.target.value : e.detail?.value, focus = controlOf(o.id);
@@ -665,21 +896,34 @@ function wireOrders(side) {
     }
 }
 
-// A condition's button sets what a greyed option needs; the focus goes back to that option, where the
-// owner was. Undo restores the state before the last pick that put others back.
+// A condition's Set sets what a greyed option needs; the focus goes back to that option, where the
+// owner was. The notice's Set sets what the link asked for and what it needs.
 page.addEventListener('click', e => {
     const fix = e.target.closest?.('#kc-side [data-fix]');
     if (fix) {
         const wanted = fix.closest('[data-option]').dataset.option, before = state.picked;
         repick(pickedOf(state.part, id => (id === fix.dataset.fix ? fix.dataset.to : before[id])), controlOf(wanted), [fix.dataset.fix]);
-    } else if (e.target.closest?.('#kc-undo')) repick(state.undo.before, state.undo.focus);
+        return;
+    }
+    const askedSet = e.target.closest?.('#kc-side [data-asked-set]');
+    if (askedSet) {
+        const part = state.part, o = optionOf(part, askedSet.dataset.askedSet), v = askedSet.dataset.to, before = state.picked;
+        const own = needsOf(o, before), sets = own.length ? [own] : needsOfValue(valuesOf(o).find(x => x.id === v), before);
+        const fixes = Object.fromEntries((sets[0] ?? []).map(c => [c.option, fixOf(part, before, c)]).filter(([, to]) => to));
+        repick(pickedOf(part, id => (id === o.id ? v : fixes[id] ?? before[id])), controlOf(o.id), [o.id, ...Object.keys(fixes)]);
+    }
 });
 
-// Reset all puts every option at its default, the stage's width kept; Copy link copies the address.
+// Reset all puts every option a project picks at its default, the stage's width and content kept,
+// said with Undo; Copy link copies the address.
 page.addEventListener('click', async e => {
     const b = e.target.closest?.('#kc-reset-all, #kc-copy-link');
     if (!b || b.getAttribute('aria-disabled') === 'true') return;
-    if (b.id === 'kc-reset-all') { repick(pickedOf(state.part, () => null), '#kc-reset-all'); return; }
+    if (b.id === 'kc-reset-all') {
+        const before = state.picked;
+        repick(pickedOf(state.part, id => (onStage(optionOf(state.part, id)) ? before[id] : null)), '#kc-reset-all', null, 'Every option back to its default');
+        return;
+    }
     const said = document.getElementById('kc-link-copied');
     try { await navigator.clipboard.writeText(location.href); said.textContent = 'Copied'; }
     catch { said.textContent = 'The browser kept the clipboard closed: copy the address bar'; }
@@ -690,5 +934,6 @@ addEventListener('hashchange', () => {
     renderPart();
 });
 
+drawNav();
 showThemes();
 renderPart();

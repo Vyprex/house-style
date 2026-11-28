@@ -1217,7 +1217,7 @@ const fieldLook = async id => {
                     tick: [t.w, t.h, Math.round(a.right - t.right), getComputedStyle(tick).visibility, getComputedStyle(tick).color === probe(b, 'color', 'var(--hk-theme-accent)')].join() }; }) }; })())`).then(JSON.parse);
     const t0 = await look(), C = t0.cards;
     ok(t0.role === 'radiogroup' && t0.label === 'Theme' && C.length === 8 && C.every(c => c.role === 'radio')
-        && C.map(c => c.name).join() === 'Midnight Blue,Slate,Deep Purple,Forest,Nord,Dracula,Rose,Amber',
+        && C.map(c => c.name).join() === 'Midnight Blue,Slate,Deep Purple,Forest,Teal,Lime,Rose,Amber',
         `themes: a card for each preset, in their order, radios in a group named Theme (${JSON.stringify(C.map(c => c.name))})`);
     const floor = await p.js(`(() => { const el = document.querySelector('${th}'), n = w => { el.style.maxWidth = w + 'px'; return getComputedStyle(el).gridTemplateColumns.split(' ').length; };
         const r = [n(527), n(528)]; el.style.maxWidth = '720px'; return r.join(); })()`);
@@ -1248,7 +1248,7 @@ const fieldLook = async id => {
         await p.key(k); await settled();
         moves.push(await p.js(`[document.querySelector('${th}').value, document.activeElement.dataset.value].join('/')`));
     }
-    ok(moves.join() === 'nord/nord,midnight/midnight,nord/nord,midnight/midnight,amber/amber,rose/rose,purple/purple,forest/forest',
+    ok(moves.join() === 'teal/teal,midnight/midnight,teal/teal,midnight/midnight,amber/amber,rose/rose,purple/purple,forest/forest',
         `themes: → ← a card, wrapping; ↓ ↑ a row, within its column, round to its other end; each choosing, the focus with it (${moves.join()})`);
     const t2 = await look();
     ok(t2.cards.map(c => [c.x, c.y, c.w, c.h].join()).join(' ') === before && t2.root === t2.cards[3].accent, 'themes: nothing moves as the choice moves; the page in each');

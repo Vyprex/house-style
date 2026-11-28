@@ -1,5 +1,5 @@
 // A menu, from the options picked (web/options.js, part `menu`), as its four cards on the checks'
-// page drew it. Not a filter: the Sort setting's menu, one of many (with Sort menu, the sorts, then
+// page drew it. Choices: the Sort setting's menu, one of many (as Sorts, the sorts, then
 // the two orders of the one chosen), the actions on a row from its ⋮ or a right-click, Delete asking
 // first, and the status pickers, one menu for each kind. A filter: its chips over a list, Type
 // picking one, Genres several (in three states, left out on a second press), in columns with that
@@ -27,7 +27,7 @@ const atLeast = n => { const i = lengths.findIndex(([m]) => m >= n), [[a, x], [b
     return b === a ? x : Math.floor(x + ((y - x) * (n - a)) / (b - a)); };
 
 function notFilter(o) {
-    const sort = o.order === 'on'
+    const sort = o.facets === 'sort'
         ? `<button class="hk-sort-menu" data-menu="app-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
     <hk-menu id="app-sort" label="Sort" value="added" order="descending">${sorts.map(([v, n, first, orders]) => `<button data-value="${v}"${first === 'descending' ? ' data-first="descending"' : ''} data-orders="${orders}">${n}</button>`).join('')}</hk-menu>`
         : `<button class="hk-button" data-menu="app-sort"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button></div>
@@ -80,7 +80,7 @@ function filter(o) {
 
 /** The part's markup; nothing differs for the markup shown to copy. */
 function markup(o) {
-    return o.facets === 'none' ? notFilter(o) : filter(o);
+    return o.facets === 'none' || o.facets === 'sort' ? notFilter(o) : filter(o);
 }
 
 function setup(root, o, { said }) {

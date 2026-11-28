@@ -25,7 +25,7 @@ const hover = async sel => { const at = await page.centre(sel); if (at) await pa
 
 const light = (background, accent) => ({ preset: 'custom', background, accent, customSet: true });
 const themes = [
-    ...['midnight', 'slate', 'purple', 'forest', 'nord', 'dracula', 'rose', 'amber'].map(preset => [preset, { preset }]),
+    ...['midnight', 'slate', 'purple', 'forest', 'teal', 'lime', 'rose', 'amber'].map(preset => [preset, { preset }]),
     ['light-paper', light('#f4f1ea', '#6e9be8')],
     ['light-white', light('#ffffff', '#e6b566')],
 ];

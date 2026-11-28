@@ -26,16 +26,16 @@
       "accent": "#7fc08a"
     },
     {
-      "id": "nord",
-      "name": "Nord",
+      "id": "teal",
+      "name": "Teal",
       "background": "#141414",
-      "accent": "#88c0d0"
+      "accent": "#81e4d4"
     },
     {
-      "id": "dracula",
-      "name": "Dracula",
+      "id": "lime",
+      "name": "Lime",
       "background": "#141414",
-      "accent": "#bd93f9"
+      "accent": "#b7e170"
     },
     {
       "id": "rose",
@@ -152,17 +152,17 @@
       }
     },
     {
-      "case": "Nord",
+      "case": "Teal",
       "background": "#141414",
-      "accent": "#88c0d0",
+      "accent": "#81e4d4",
       "expect": {
         "--bg": "#141414",
         "--surface-low": "#1b1b1b",
         "--surface": "#222222",
         "--surface-high": "#2c2c2c",
         "--surface-variant": "#353535",
-        "--accent": "#88c0d0",
-        "--on-accent": "#131b1d",
+        "--accent": "#81e4d4",
+        "--on-accent": "#12201e",
         "--text": "#f2f2f2",
         "--text-muted": "#a8a8a8",
         "--text-faint": "#8a8a8a",
@@ -177,17 +177,17 @@
       }
     },
     {
-      "case": "Dracula",
+      "case": "Lime",
       "background": "#141414",
-      "accent": "#bd93f9",
+      "accent": "#b7e170",
       "expect": {
         "--bg": "#141414",
         "--surface-low": "#1b1b1b",
         "--surface": "#222222",
         "--surface-high": "#2c2c2c",
         "--surface-variant": "#353535",
-        "--accent": "#bd93f9",
-        "--on-accent": "#1a1523",
+        "--accent": "#b7e170",
+        "--on-accent": "#1a2010",
         "--text": "#f2f2f2",
         "--text-muted": "#a8a8a8",
         "--text-faint": "#8a8a8a",

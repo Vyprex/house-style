@@ -81,6 +81,7 @@ for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chip
 for (const id of ['badge', 'notice', 'tick-boxes', 'switch', 'cycle', 'link', 'progress', 'stepper', 'colour', 'place-picker', 'setting-group', 'settings', 'panel', 'message', 'key-editor']) { await onStage('', 1400, id); await placed.take(`${id}:`, id, pickedOf(partOf(id), () => undefined)); }
 await resize(1400);
 await opened(''); await placed.take('kit.html');
+await opened('#themes'); await placed.take('kit.html#themes');
 await p.load(`${base}/web/test/fixture.html`); await p.drawn(); await placed.take('the fixture');
 placed.verdict(ok);
 
@@ -115,16 +116,16 @@ await opened('#list?w=440');
 const narrow = await p.js(`(() => { const f = document.querySelector('.kc-stage iframe'), d = f.contentDocument, shown = r => [...d.querySelectorAll('#stage [data-hk-hide="' + r + '"]')].map(e => e.checkVisibility());
     return JSON.stringify({ frame: Math.round(f.getBoundingClientRect().width), label: document.getElementById('kc-width').textContent,
         hidden: shown(1).length > 0 && shown(1).every(v => !v), kept: shown(2).length > 0 && shown(2).every(v => v) }); })()`);
-ok(/"frame":438.*"label":"440 px wide".*"hidden":true,"kept":true/.test(narrow), `width: #list?w=440 draws the stage 440 wide, Updated hidden and Status kept (${narrow})`);
+ok(/"frame":440.*"label":"Custom · 440 px".*"hidden":true,"kept":true/.test(narrow), `width: #list?w=440 draws the stage 440 wide, Updated hidden and Status kept (${narrow})`);
 // The handle, from 500.
 await opened('#list?w=500');
 await p.js(`document.querySelector('.kc-handle').focus()`);
 await p.key('ArrowLeft', 8);
 await until(`/w=400/.test(location.hash)`);
-ok(await p.js(`/w=400/.test(location.hash) && document.getElementById('kc-width').textContent.startsWith('400')`), 'width: Shift+← on the handle narrows the stage by 100, into the address');
+ok(await p.js(`/w=400/.test(location.hash) && document.getElementById('kc-width').textContent === 'Custom · 400 px'`), 'width: Shift+← on the handle narrows the stage by 100, into the address');
 for (let i = 0; i < 4; i++) await p.key('ArrowRight', 8);
 await until(`!/w=/.test(location.hash)`);
-ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').textContent.endsWith('the full width')`), 'width: widened past the room it has, the stage is at the full width, and the address names no width');
+ok(await p.js(`!/w=/.test(location.hash) && document.getElementById('kc-width').textContent.startsWith('Full width · ')`), 'width: widened past the room it has, the stage is at the full width, and the address names no width');
 
 // 5. The top bar and the frame around a stage.
 const inStage = expr => p.js(`(() => { const d = document.querySelector('.kc-stage iframe').contentDocument; return ${expr}; })()`);
@@ -190,16 +191,14 @@ await inStage(`d.querySelector('[data-menu="app-filters"]')?.click()`); await st
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('app-filters')?.getBoundingClientRect().bottom ?? Infinity, wanted: d.getElementById('app-filters')?.scrollHeight })`));
 ok(room.frame >= 560 && room.bottom <= room.frame, `panel stage: tall enough for the panel it opens, which stands whole inside it (${JSON.stringify(room)})`);
 await opened('#list');
-// The page's scroll never moves the options: at the top, part way and at the end alike they stand
-// one gap under the top bar and end inside the window.
-const held = [];
-for (const y of [0, 150, 99999]) {
-    await p.js(`scrollTo(0, ${y})`); await settled();
-    held.push(JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), s = document.getElementById('kc-side');
-        return { y: scrollY, top: Math.round(b.top - document.querySelector('.kc-top').offsetHeight), bottom: Math.round(innerHeight - b.bottom), own: s.scrollHeight > s.clientHeight }; })())`)));
-}
-ok(held.every(h => h.top === 24 && h.bottom >= 0 && h.own) && held.at(-1).y > 0,
-    `side: the options stay one gap under the top bar however far the page is scrolled, and scroll on their own (${JSON.stringify(held)})`);
+// The page never scrolls; each column scrolls on its own: the parts, the stage's, the options. The
+// side's column stands from the bar to the window's foot.
+await p.js(`scrollTo(0, 99999)`); await settled();
+const held = JSON.parse(await p.js(`JSON.stringify((() => { const b = document.querySelector('.kc-side-box').getBoundingClientRect(), own = e => e.scrollHeight > e.clientHeight;
+    return { y: scrollY, page: document.scrollingElement.scrollHeight - innerHeight, top: Math.round(b.top - document.querySelector('.kc-top').offsetHeight), bottom: Math.round(innerHeight - b.bottom),
+        side: own(document.getElementById('kc-side')), nav: own(document.getElementById('kc-nav')), work: getComputedStyle(document.querySelector('.kc-work')).overflowY }; })())`));
+ok(held.y === 0 && held.page <= 0 && held.top === 0 && held.bottom === 0 && held.side && held.nav && held.work === 'auto',
+    `frame: the page never scrolls, each column scrolls on its own, the side from the bar to the window's foot (${JSON.stringify(held)})`);
 // The stage is the app's window: no taller than the window shows it, a long list scrolling inside
 // it, so the selection bar, at a window's foot, stands in sight with the page at its top.
 await p.js(`scrollTo(0, 0)`); await settled();
@@ -212,7 +211,7 @@ ok(pinned.frame <= pinned.window && pinned.scrolls && pinned.bar !== null && pin
     `list stage: no taller than the window, the list scrolling inside it, the selection bar in sight once a row is picked (${JSON.stringify(pinned)})`);
 
 // 6. A list with no head row, and the reset arrow on its control's open side.
-await opened('#list?groups=on&head=none');
+await opened('#list?groups=on&head=none&sort=menu-tools');
 const headless = JSON.parse(await inStage(`JSON.stringify({ head: !!d.querySelector('#stage .hk-list-head'), groupAlls: d.querySelectorAll('#stage .hk-group-head [data-pick-all]').length,
     menu: !!d.querySelector('#stage .hk-list-tools .hk-sort-menu') })`));
 ok(!headless.head && headless.groupAlls === 3 && headless.menu,
@@ -475,9 +474,9 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(ke.was.open && ke.was.width === 560 && ke.was.rows === 'next:2,previous:2,controls:1,settings:1,fullscreen:0' && ke.acted === 'Acted on H'
         && ke.removed.join() === '0,true' && ke.reset.join() === '1,Shortcuts reset to default' && ke.done.join() === 'false,Shortcuts done',
         `key-editor stage: 560 wide, five actions, Fullscreen with no key; a key it holds heard by the app; one removed, then Reset all to default, said; Done closes it, said (${JSON.stringify(ke)})`);
-    // The menu (11-26), its options on the side. Not a filter: Sort's menu one of many, a pick said
+    // The menu (11-26), its options on the side. As Choices: Sort's menu one of many, a pick said
     // and shown on its button; the row's actions, Sync greyed, Edit's press said; the status pickers,
-    // one menu each kind, no counts. With Sort menu, the sorts and their orders, a sort said with its
+    // one menu each kind, no counts. As Sorts, the sorts and their orders, a sort said with its
     // own order; Count greyed, as only a filter has one, and no status counted. A filter: Genres in three states and in columns
     // under its grey line, a second press leaving one out, said; Creator's names found as typed;
     // Length's slider writing its count, said; Type picking one, Novel greyed with its count of 0.
@@ -493,15 +492,15 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         r.push(d.querySelectorAll('#stage hk-status').length, d.querySelectorAll('#app-status .hk-count').length);
         return JSON.stringify(r); })()`));
     ok(mn.join('|') === '3|false|Sort said change: title|Title|5|Sync now|true|Pressed: Edit|4|0',
-        `menu stage: not a filter, Sort's menu one of many, a pick said and on its button; the row's actions, Sync greyed, Edit said; four status pickers, no counts (${JSON.stringify(mn)})`);
-    await opened('#menu?order=on&detail=on');
+        `menu stage: as Choices, Sort's menu one of many, a pick said and on its button; the row's actions, Sync greyed, Edit said; four status pickers, no counts (${JSON.stringify(mn)})`);
+    await opened('#menu?facets=sort&detail=on');
     const ms2 = JSON.parse(await inStage(`(() => { const m = d.getElementById('app-sort'), r = [m?.getAttribute('order'), m?.querySelectorAll(':scope > [data-orders]').length, !!d.querySelector('[data-menu="app-sort"] .hk-sort-sign')];
         ${pickIn('app-sort', 'title')}; r.push(${saidNow});
         r.push(d.querySelectorAll('#stage .hk-count').length);
         return JSON.stringify(r); })()`));
     ms2.push(await p.js(`document.getElementById('opt-detail')?.hasAttribute('disabled')`));
     ok(ms2.join('|') === 'descending|4|true|Sort said sort: title, ascending|0|true',
-        `menu stage: with Sort menu, four sorts with their orders, its button's sign; Title said in its own order; Count greyed, no status counted (${JSON.stringify(ms2)})`);
+        `menu stage: as Sorts, four sorts with their orders, its button's sign; Title said in its own order; Count greyed, no status counted (${JSON.stringify(ms2)})`);
     await opened('#menu?facets=three&columns=on&field=on&own=on&detail=on');
     const mf = JSON.parse(await inStage(`(() => { const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join()];
         const g = d.getElementById('app-genres');
@@ -1313,19 +1312,24 @@ const loadSeen = await p.js(`new Promise(done => { document.getElementById('load
 ok(loadSeen.most === 1 && loadSeen.first !== null && loadSeen.first < 250,
     `list stage: Load again shows its placeholders at once, whole (${JSON.stringify(loadSeen)})`);
 
-// 10. Opening a part: at a window whose top bar takes two rows, the page stays at its top, the part's
-// heading under the bar; the side navigation shows the part's own link whole, its group's heading
-// with it. Full width is offered only while the stage is narrower than its room.
+// 10. Opening a part: the bar one line 56 high at every width; the part's heading under it; the
+// parts column showing the part's own link whole, its group's heading with it (from 1200), or folded
+// into the Parts button at the bar's start (under it, the button opening them with the link in
+// sight). The width menu at Full width while the stage has its whole room.
 const frame = `JSON.stringify((() => { const nav = document.getElementById('kc-nav'), n = nav.getBoundingClientRect(), bottom = Math.min(n.bottom, innerHeight);
     const a = nav.querySelector('a[aria-current]').getBoundingClientRect(), h = nav.querySelector('a[aria-current]').closest('ul').previousElementSibling?.getBoundingClientRect() ?? { top: -1, bottom: -1 };
-    return { y: Math.round(scrollY), head: Math.round(document.querySelector('.kc-head').getBoundingClientRect().top - document.querySelector('.kc-top').getBoundingClientRect().bottom),
-        link: a.top >= n.top && a.bottom <= bottom, group: h.top >= n.top && h.bottom <= bottom, full: document.getElementById('kc-full').checkVisibility() }; })())`;
-for (const [width, hash] of [[1000, '#badge'], [1000, '#list'], [1400, '#scrollbar']]) {
+    return { y: Math.round(scrollY), bar: document.querySelector('.kc-top').offsetHeight, head: Math.round(document.querySelector('.kc-work h1').getBoundingClientRect().top - document.querySelector('.kc-top').getBoundingClientRect().bottom),
+        folded: document.getElementById('kc-parts-button').checkVisibility() && !nav.checkVisibility(),
+        link: a.top >= n.top && a.bottom <= bottom, group: h.top >= n.top && h.bottom <= bottom, width: document.getElementById('kc-width-menu').getAttribute('value') }; })())`;
+for (const [width, hash] of [[1000, '#badge'], [1000, '#list'], [1400, '#scrollbar'], [1400, '#back']]) {
     await resize(width);
     await opened(hash);
-    const at = JSON.parse(await p.js(frame));
-    ok(at.y === 0 && at.head > 0 && at.link && at.group && !at.full,
-        `frame at ${width}, ${hash} opened: the page at its top, the heading under the bar, the part's link and its group's heading in the nav, no Full width at the full width (${JSON.stringify(at)})`);
+    const folded = JSON.parse(await p.js(frame)).folded;
+    if (width < 1200) { await p.click('#kc-parts-button'); await settled(); }
+    const seen = { ...JSON.parse(await p.js(frame)), folded };
+    if (width < 1200) await p.click('#kc-parts-button');
+    ok(seen.y === 0 && seen.bar === 56 && seen.head > 0 && seen.link && seen.group && seen.width === 'full' && seen.folded === width < 1200,
+        `frame at ${width}, ${hash} opened: the bar one line, the heading under it, the parts ${width < 1200 ? 'folded into their button, opened by it' : 'beside'} with the part's link and its group's heading in sight, the stage at its full width (${JSON.stringify(seen)})`);
 }
 // A link clicked in the navigation stays under the pointer, the navigation scrolled part way first.
 await opened('#themes');
@@ -1339,11 +1343,13 @@ await until(`document.documentElement.dataset.ready === 'true' && document.query
 ok(await p.js(under) === was, `frame: a link clicked in the navigation, ${target}, stays where it was (${was} → ${await p.js(under)})`);
 await resize(1400);
 await opened('#list?w=500');
-ok(await p.js(`document.getElementById('kc-full').checkVisibility()`), 'frame: at 500 wide the stage offers Full width');
-await p.click('#kc-full');
-ok(await until(`!document.getElementById('kc-full').checkVisibility() && !/w=/.test(location.hash)`), 'frame: Full width widens the stage and is no longer offered');
+ok(await p.js(`document.getElementById('kc-width-menu').getAttribute('value') === 'custom'`), 'frame: at 500 wide the width menu says Custom');
+await p.click('#kc-width'); await settled();
+await p.click('#kc-width-menu [data-value="full"]');
+ok(await until(`document.getElementById('kc-width-menu').getAttribute('value') === 'full' && !/w=/.test(location.hash)`), 'frame: Full width from the menu widens the stage, the address naming no width');
 // The printed markup breaks its lines between words where it can, never inside class or aria-label.
-const broken = await p.js(`(() => { const code = document.getElementById('kc-code'); document.querySelector('.kc-markup').open = true;
+await p.click('#kc-tab [data-value="markup"]'); await settled();
+const broken = await p.js(`(() => { const code = document.getElementById('kc-code');
     const texts = [], walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT); let at = 0, cut = 0;
     while (walk.nextNode()) { texts.push({ node: walk.currentNode, at }); at += walk.currentNode.length; }
     const point = i => { const t = texts.findLast(t => t.at <= i); return [t.node, i - t.at]; };
@@ -1356,34 +1362,58 @@ ok(broken === 0, `markup: no word of six letters or more is broken across two li
 // 11. Finding one's way: the parts with options marked in the navigation; the state a word beside
 // the heading; over the options, what is changed, Reset all and Copy link; the reviews' windows one
 // click each, as wide as the stage really is in such a window.
+// The parts column: Using the kit, then the catalogue's groups by what a part is for, each heading its
+// icon and name over its built parts, every group open at first (the owner, 11-27); what is not built
+// under Not built yet at the foot, folded at first. A heading folds its group, kept for the viewer;
+// the group of the part shown too, its heading then marked as holding it; going to a part opens its group.
+await p.js(`localStorage.removeItem('house-kit.folded')`);
 await opened('#list');
-const marked = await p.js(`[...document.querySelectorAll('#kc-nav a')].filter(a => a.querySelector('small')?.textContent === 'options').map(a => a.hash).sort().join(' ')`);
-ok(marked === '#answers #button #chips #dialog #field #icon-button #list #menu #pills #rail #search #setting #shell #slider #topbar',`nav: the parts with options, and only they, marked "options" (${marked})`);
-// The catalogue's tiers (H5, item 20): the look, the parts and the patterns, each under its heading,
-// the patterns' links under theirs alone; group headings under a tier of more than one group.
-const tiered = await p.js(`JSON.stringify((() => { const nav = document.getElementById('kc-nav'), heads = [...nav.querySelectorAll('h2')];
-    const under = h => { const seen = { groups: [], links: [] }; for (let e = h?.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling)
-        if (e.tagName === 'H3') seen.groups.push(e.textContent); else seen.links.push(...[...e.querySelectorAll('a')].map(a => a.hash.slice(1)));
-        return seen; };
-    return { tiers: heads.map(h => h.textContent), ...Object.fromEntries(heads.map(h => [h.textContent, under(h)])),
-        bigger: heads.length > 1 && parseFloat(getComputedStyle(heads[1]).fontSize) > parseFloat(getComputedStyle(nav.querySelector('h3') ?? heads[1]).fontSize) }; })())`).then(JSON.parse);
-ok(tiered.tiers.join(' | ') === 'The look | Parts | Patterns' && tiered['The look'].groups.length === 0 && tiered['The look'].links[0] === 'themes'
-    && tiered.Parts.groups.join(' | ') === 'Controls | Menus, panels and dialogs | The parts every app has | The bars and moving around'
-    && tiered.Patterns.groups.join(' | ') === 'The shell and its layers | Screens'
-    && tiered.Patterns.links.join(' ') === 'shell settings steps editor figures' && tiered.bigger,
-    `nav: three tiers, the look, the parts and the patterns, each heading larger than its groups', the patterns alone under theirs (${JSON.stringify(tiered)})`);
-const states = [];
-for (const hash of ['#list', '#picker', '#badge', '#tile']) {
-    await opened(hash);
-    states.push(await p.js(`(s => s.textContent + ' | ' + s.dataset.tip)(document.getElementById('kc-state'))`));
-}
-ok(/^Options \| /.test(states[0]) && /^Agreed \| .*built when a project needs it/.test(states[1])
-    && /^Built \| .*no options/.test(states[2]),
-    `heading: the state a word, Options, Built or Agreed, its sentence in the tooltip; a recipe with no options Built (${states.join(' ; ')})`);
-// A part left until a project wants it says so, and which project, in place of a round.
-const waits = await p.js(`document.querySelector('#kc-nav a[href="#tile"] small').textContent + ' | ' + document.querySelector('.kc-unbuilt').textContent`);
-ok(/^Waiting \| .*project wants it \(Sonora and Ventura/.test(states[3]) && /^waiting \| Not built: waiting until a project wants it \(Sonora/.test(waits),
-    `waiting: the tile says it waits for its project, in its heading, the side's list and its stage (${states[3]} ; ${waits})`);
+const navOf = `JSON.stringify((() => { const nav = document.getElementById('kc-nav');
+    return { using: nav.querySelector('.kc-using a')?.hash, groups: [...nav.querySelectorAll('.kc-group')].map(s => { const b = s.querySelector('.kc-group-head > button');
+        return [s.dataset.group, b.textContent.trim(), !!b.querySelector('svg.hk-icon:not(.kc-chevron)')?.childElementCount, b.getAttribute('aria-expanded'), b.hasAttribute('data-holds-shown'), s.querySelector('ul').checkVisibility(),
+            [...s.querySelectorAll('a')].map(a => a.hash.slice(1)).join(' ')]; }) }; })())`;
+const first = JSON.parse(await p.js(navOf));
+const builtIn = g => parts.filter(x => x.group === g && x.state === 'built').map(x => x.id).join(' ');
+const notBuilt = parts.filter(x => x.state !== 'built').map(x => x.id).join(' ');
+ok(first.using === '#using' && first.groups.map(g => g[0]).join(' ') === 'look controls layers lists messages content settings moving patterns later'
+    && first.groups.every(g => g[2]) && first.groups.slice(0, -1).every(g => g[3] === 'true' && g[5] && g[6] === builtIn(g[0]))
+    && first.groups.at(-1)[1] === `Not built yet · ${notBuilt.split(' ').length}` && first.groups.at(-1)[3] === 'false' && !first.groups.at(-1)[5] && first.groups.at(-1)[6] === notBuilt
+    && first.groups.every(g => !g[4]),
+    `nav: Using the kit, the nine groups each with its icon over its built parts, all open, none marked; Not built yet folded at the foot (${JSON.stringify(first)})`);
+// The three kinds (the look, the seven groups of parts, the patterns) and Not built yet each start under a rule, no words added.
+const ruled = await p.js(`[...document.querySelectorAll('#kc-nav .kc-group')].filter(s => parseFloat(getComputedStyle(s).borderTopWidth) > 0 && parseFloat(getComputedStyle(s).marginTop) > 16).map(s => s.dataset.group).join(' ')`);
+ok(ruled === 'controls patterns later', `nav: the kinds set apart by a rule over Controls, Patterns and Not built yet (${ruled})`);
+await p.click('.kc-group[data-group="controls"] .kc-group-head > button');
+await p.click('.kc-group[data-group="lists"] .kc-group-head > button');
+const foldedHere = JSON.parse(await p.js(navOf));
+await opened('#list');
+const foldKept = JSON.parse(await p.js(navOf));
+await p.js(`location.hash = '#button'`);
+await until(`document.querySelector('#kc-nav a[aria-current]')?.hash === '#button'`);
+const wentTo = JSON.parse(await p.js(navOf));
+await p.js(`localStorage.removeItem('house-kit.folded')`);
+const groupIn = (n, g) => n.groups.find(x => x[0] === g);
+const foldedWith = (n, g, holds) => groupIn(n, g)[3] === 'false' && !groupIn(n, g)[5] && groupIn(n, g)[4] === holds;
+ok(foldedWith(foldedHere, 'controls', false) && foldedWith(foldedHere, 'lists', true) && foldedWith(foldKept, 'controls', false) && groupIn(foldKept, 'lists')[3] === 'true'
+    && groupIn(wentTo, 'controls')[3] === 'true' && groupIn(wentTo, 'controls')[5] && !groupIn(wentTo, 'controls')[4] && groupIn(wentTo, 'lists')[3] === 'true',
+    `nav: a heading folds its group, the shown part's too, marked as holding it; kept as the page loads anew, but for the group of the part it opens; going to a part of a folded group opens it (${JSON.stringify([groupIn(foldedHere, 'lists'), groupIn(foldKept, 'lists'), groupIn(wentTo, 'controls'), groupIn(wentTo, 'lists')])})`);
+// A part not built: its link under Not built yet, its page saying what builds it, a part left until
+// a project wants it naming which project.
+// A part agreed but not built says what builds it, without a project's name.
+await opened('#tile');
+const waits = JSON.parse(await p.js(`JSON.stringify({ open: document.querySelector('.kc-group[data-group="later"] ul').checkVisibility(), current: document.querySelector('#kc-nav a[aria-current]')?.hash,
+    says: document.querySelector('.kc-unbuilt').textContent, tabs: [...document.querySelectorAll('#kc-tab button')].map(b => b.dataset.value).join(' ') })`));
+await opened('#picker');
+const agreedSays = await p.js(`document.querySelector('.kc-unbuilt').textContent`);
+ok(waits.open && waits.current === '#tile' && /^Not built: waiting until a project wants it \(Sonora and Ventura/.test(waits.says) && waits.tabs === 'options about'
+    && /^Not built yet: built when a project needs it\./.test(agreedSays),
+    `waiting: the tile under Not built yet, opened for it, its page saying it waits for its project; Options and About alone; the picker, agreed, saying what builds it (${JSON.stringify(waits)} ; ${agreedSays})`);
+await opened('#using');
+const using = JSON.parse(await p.js(`JSON.stringify({ current: document.querySelector('#kc-nav a[aria-current]')?.hash, items: document.querySelectorAll('.kc-loading li').length, side: !!document.querySelector('.kc-side-box') })`));
+ok(using.current === '#using' && using.items > 0 && !using.side, `Using the kit: a page of its own, how a project loads the kit, no tabs beside (${JSON.stringify(using)})`);
+const firstPage = async hash => { await opened(hash); return p.js(`document.querySelector('#kc-nav a[aria-current]')?.hash + ' ' + document.querySelector('#kc-page h1')?.textContent`); };
+const bare = await firstPage(''), gone = await firstPage('#no-such-part');
+ok(bare === '#using Using the kit' && gone === '#using Using the kit', `Using the kit: a bare kit.html opens it, and so does a part no longer in the catalogue (${bare} ; ${gone})`);
 
 const line = `JSON.stringify({ said: document.getElementById('kc-changed').textContent, reset: document.getElementById('kc-reset-all').getAttribute('aria-disabled'), hash: location.hash,
     frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`;
@@ -1405,44 +1435,47 @@ ok(await p.js(`window.copied === location.href && /#list\\?w=500$/.test(window.c
 
 await resize(1100);
 await opened('#list');
-const real = await p.js(`Math.round(document.querySelector('.kc-stage').getBoundingClientRect().width)`);
-const wider = await p.js(`document.querySelector('[data-window="1400"]').getAttribute('aria-disabled')`);
-// From a 1000 window, where the side stands under the stage, the same width.
+const real = await p.js(`Math.round(document.querySelector('.kc-stage iframe').getBoundingClientRect().width)`);
+const wider = await p.js(`document.querySelector('#kc-width-menu [data-value="1400"]').getAttribute('aria-disabled')`);
+/** A width picked from the stage's width menu. */
+const widthTo = async v => { await p.click('#kc-width'); await settled(); await p.click(`#kc-width-menu [data-value="${v}"]`); await settled(); };
+// In a 1000 window, the parts folded, the stage is narrower than in a 1100 one: that window greyed, saying why.
 await resize(1000);
 await opened('#list');
-await p.click('[data-window="1100"]');
-await until(`/w=/.test(location.hash)`);
-const from1000 = await p.js(`location.hash`);
-ok(from1000 === `#list?w=${real}`, `width: from a 1000 window, the side under the stage, "As at 1100" is the same ${real} (${from1000})`);
+const from1000 = await p.js(`(b => b.getAttribute('aria-disabled') + ' | ' + b.dataset.tip)(document.querySelector('#kc-width-menu [data-value="1100"]'))`);
+ok(/^true \| Wider than the stage's room here \(\d+ px\): the window is narrower than 1100$/.test(from1000), `width: in a 1000 window "As in a 1100 window" greyed, saying why (${from1000})`);
 await resize(1400);
 await opened('#list');
-await p.click('[data-window="1100"]');
+await widthTo(1100);
 await until(`/w=/.test(location.hash)`);
-const as1100 = await p.js(`location.hash + ' | ' + Math.round(document.querySelector('.kc-stage').getBoundingClientRect().width) + ' | ' + document.getElementById('kc-width').textContent`);
-await p.click('[data-window="1400"]');
+const as1100 = await p.js(`location.hash + ' | ' + Math.round(document.querySelector('.kc-stage iframe').getBoundingClientRect().width) + ' | ' + document.getElementById('kc-width').textContent`);
+await widthTo(1400);
 await until(`!/w=/.test(location.hash)`);
-const as1400 = await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent`);
-ok(as1100 === `#list?w=${real} | ${real} | ${real} px wide · as in a 1100 window` && /^#list \| \d+ px wide · as in a 1400 window · the full width$/.test(as1400) && wider === 'true',
-    `width: "As at 1100" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As at 1400" is the full width; in a 1100 window "As at 1400" greyed (${as1100} ; ${as1400} ; ${wider})`);
+const as1400 = await p.js(`location.hash + ' | ' + document.getElementById('kc-width').textContent + ' | ' + document.querySelector('#kc-width-menu [data-value="1400"]').textContent`);
+ok(as1100 === `#list?w=${real} | ${real} | As in a 1100 window · ${real} px` && /^#list \| Full width · (\d+) px \| As in a 1400 window · \1 px$/.test(as1400) && wider === 'true',
+    `width: "As in a 1100 window" sets the stage as wide as it is in a 1100 window (${real}); at 1400 "As in a 1400 window" is the full width; in a 1100 window it is greyed (${as1100} ; ${as1400} ; ${wider})`);
 
-// 12. The options made clearer (the owner, 2026-11-10). Each says what it does in a line under its
-// control, the markup in that line's tooltip, no code on the side; grouped as the list reads, top
-// to bottom, the ones not built yet last under a heading of their own. The list has none unbuilt
-// now, so the last is seen on the setting, whose unbuilt rows are those isBuilt says.
+// 12. The options, compact (the owner's pick C, 11-27): each its name, what it does and the markup
+// that switches it on in the name's tooltip, no code in the tab; grouped as the list reads, top to
+// bottom, the ones not built yet last, folded under Not built yet. The stage's own content (On the
+// stage only) on the stage's line, never among them. The list has none unbuilt now, so the last is
+// seen on the setting, whose unbuilt rows are those isBuilt says.
 const sideOf = `JSON.stringify((() => { const side = document.getElementById('kc-side'), rows = [...side.querySelectorAll('[data-option]')];
-    const under = r => { let e = r; while ((e = e.previousElementSibling) && e.localName !== 'h3'); return e?.textContent; };
-    return { rows: rows.length, silent: rows.filter(r => !r.querySelector('.kc-says')?.textContent.trim()).map(r => r.dataset.option),
-        tip: side.querySelector('[data-option="count"] .kc-says')?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
+    const name = r => r.querySelector('.kc-option-name, .hk-setting-label');
+    return { rows: rows.length, silent: rows.filter(r => !name(r)?.dataset.tip?.trim()).map(r => r.dataset.option),
+        tip: name(side.querySelector('[data-option="count"]') ?? side)?.dataset.tip ?? '', code: side.querySelectorAll('code').length,
         heads: [...side.querySelectorAll('h3')].map(h => h.textContent).join(' | '), order: rows.map(r => r.dataset.option).join(' '),
-        later: rows.filter(r => under(r) === 'Not built yet').map(r => r.dataset.option).join(' ') }; })())`;
+        later: rows.filter(r => r.closest('details.kc-not-built:not([open])')).map(r => r.dataset.option).join(' '),
+        stage: [...document.querySelectorAll('#kc-on-stage [data-option]')].map(r => r.dataset.option).join(' ') }; })())`;
 await opened('#setting');
 const setting = JSON.parse(await p.js(sideOf));
 await opened('#list');
 const told = JSON.parse(await p.js(sideOf)), unbuilt = partOf('setting').options.filter(o => !isBuilt(o)).map(o => o.id).join(' ');
-ok(told.rows === partOf('list').options.length && told.silent.length === 0 && /^In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
-    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | In a layer | On the stage only' && told.later === ''
-    && unbuilt !== '' && setting.later === unbuilt && setting.order.endsWith(` ${unbuilt}`) && setting.heads.endsWith(' | Not built yet') && setting.silent.length === 0,
-    `side: each option says what it does, the markup in its tooltip; grouped as the list reads, the unbuilt last (${JSON.stringify(told)} ; setting ${JSON.stringify(setting)}, unbuilt "${unbuilt}")`);
+const ownStage = partOf('list').options.filter(o => o.group === 'On the stage only').map(o => o.id).join(' ');
+ok(told.rows === partOf('list').options.length - ownStage.split(' ').length && told.silent.length === 0 && /^.+ In the markup: .*hk-list-count/.test(told.tip) && told.code === 0
+    && told.heads === 'Layout | Above the list | Header row | Selecting rows | Rows | Columns | Groups and loading | In a layer' && told.later === '' && told.stage === ownStage
+    && unbuilt !== '' && setting.later === unbuilt && setting.order.endsWith(` ${unbuilt}`) && setting.silent.length === 0,
+    `side: each option says what it does in its name's tooltip, the markup there too; grouped as the list reads, the unbuilt last and folded, the stage's own on its line (${JSON.stringify(told)} ; setting ${JSON.stringify(setting)}, unbuilt "${unbuilt}")`);
 
 // 12b. A part's page lists its parts (options.js `places`): those its picks allow, each a link to the
 //      part's page with its picks, the marks in the link's tooltip, what it holds last; on a part
@@ -1476,7 +1509,7 @@ const one = JSON.parse(await p.js(needsOn));
 await p.click('[data-option="sort-outlined"] [data-fix="filters"]');
 await until(`/filters=chips/.test(location.hash)`);
 const met = JSON.parse(await p.js(needsOn));
-ok(both.greyed && both.lines.length === 2 && both.lines[0].join(' | ') === "Needs Sorting: A sort menu after the filters | It is the menu's button among the tools that is outlined | Set Sorting to A sort menu after the filters"
+ok(both.greyed && both.lines.length === 2 && both.lines[0].join(' | ') === "Needs Sorting: After the filters | It is the menu's button among the tools that is outlined | Set Sorting to After the filters"
     && both.lines[1].join(' | ') === 'Needs Filters: Chips, pick several or Chips that open a menu | It is outlined as the chips beside it | Set Filters to Chips, pick several'
     && one.hash === '#list?sort=menu-tools' && one.focus === 'sort-outlined' && one.greyed && one.lines.length === 1
     && /^#list\?(?=.*filters=chips)(?=.*sort=menu-tools)/.test(met.hash) && met.focus === 'sort-outlined' && !met.greyed && met.lines.length === 0,
@@ -1484,7 +1517,7 @@ ok(both.greyed && both.lines.length === 2 && both.lines[0].join(' | ') === "Need
 // A greyed value says every set of conditions it could have in its tooltip.
 await opened('#list');
 const value = await p.js(`document.querySelector('#opt-head [data-value="none"]').dataset.tip`);
-ok(/^Needs Groups under headings on, or Tick boxes off: with no head row/.test(value), `needs: a greyed value's tooltip says each way to have it (${value})`);
+ok(/^Needs Groups under headings on and Sorting: None, After the filters or A direction button alone, or Tick boxes off and Sorting: None, After the filters or A direction button alone: with no head row/.test(value), `needs: a greyed value's tooltip says each way to have it (${value})`);
 
 // A pick that puts others back to their default says which and why; Undo restores the state before.
 // The line comes in over the options, and the switch stays under the pointer.
@@ -1494,14 +1527,79 @@ await p.js(`document.querySelector('#opt-picks button').scrollIntoView({ block: 
 const atFirst = await p.js(switchAt);
 await p.click('#opt-picks button');
 await until(`location.hash === '#list'`);
-const turned = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, said: document.getElementById('kc-turned')?.textContent ?? '', moved: ${switchAt} - ${atFirst} })`));
-if (await p.js(`!!document.getElementById('kc-undo')`)) { await p.click('#kc-undo'); await until(`/sub-rows=on/.test(location.hash)`); }
-const undone = JSON.parse(await p.js(`JSON.stringify({ q: [...new URLSearchParams(location.hash.split('?')[1] ?? '')].sort().join(' '), said: !!document.getElementById('kc-turned'),
+const turned = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, said: document.querySelector('.hk-message')?.textContent ?? '', moved: ${switchAt} - ${atFirst} })`));
+if (await p.js(`!!document.querySelector('.hk-message-undo')`)) { await p.click('.hk-message-undo'); await until(`/sub-rows=on/.test(location.hash)`); }
+await settled();
+const undone = JSON.parse(await p.js(`JSON.stringify({ q: [...new URLSearchParams(location.hash.split('?')[1] ?? '')].sort().join(' '), said: !!document.querySelector('.hk-message .hk-message-undo')?.checkVisibility(),
     focus: document.activeElement.closest('[data-option]')?.dataset.option, picks: document.getElementById('opt-picks').hasAttribute('checked'),
     frame: (d => d.location.pathname.slice(1) + d.location.search)(document.querySelector('.kc-stage iframe').contentDocument) })`));
-ok(turned.said === 'Turned off: Rows that open (needs Tick boxes off)Undo' && turned.moved === 0 && undone.q === 'picks,off sub-rows,on' && !undone.said && undone.focus === 'picks' && !undone.picks
-    && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame),
-    `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])})`);
+// Lines coming above it: Set under Rows that open turns tick boxes off, and the two options over it
+// that need them each gain a needs line (44 each); the option stays where it was all the same.
+await opened('#list');
+const rowsAt = `Math.round(document.querySelector('[data-option="sub-rows"]').getBoundingClientRect().top)`;
+await p.js(`document.querySelector('[data-option="sub-rows"]').scrollIntoView({ block: 'center' })`);
+const rowsFirst = await p.js(rowsAt);
+await p.click('[data-option="sub-rows"] [data-fix="picks"]');
+await until(`/picks=off/.test(location.hash)`); await settled();
+const rowsMoved = (await p.js(rowsAt)) - rowsFirst;
+ok(/^Rows that open turned off: it needs Tick boxes offUndo/.test(turned.said) && turned.moved === 0 && undone.q === 'picks,off sub-rows,on' && !undone.said && undone.focus === 'picks' && !undone.picks
+    && /picks=off/.test(undone.frame) && /sub-rows=on/.test(undone.frame) && rowsMoved === 0,
+    `turned off: tick boxes on turn off Rows that open, said with why; Undo puts both back, the stage too, the focus on the switch (${JSON.stringify([turned, undone])}); Rows that open stays put as lines come above it (moved ${rowsMoved})`);
+
+// A link naming a value its needs rule out (the rework's fault 18): the notice over the options says
+// what it asked for and what that needs; its Set sets both; gone at the pick.
+await opened('#list?sub-rows=on');
+const askedFor = JSON.parse(await p.js(`JSON.stringify({ said: document.querySelector('#kc-side .hk-notice')?.textContent ?? '', hash: location.hash })`));
+// Set clicked only where it is: with no notice the check still says what was missing.
+if (await p.js(`!!document.querySelector('#kc-side [data-asked-set]')`)) { await p.click('#kc-side [data-asked-set]'); await until(`/sub-rows=on/.test(location.hash)`); }
+const askedSet = JSON.parse(await p.js(`JSON.stringify({ hash: location.hash, notice: !!document.querySelector('#kc-side .hk-notice'), sub: document.getElementById('opt-sub-rows').hasAttribute('checked') })`));
+ok(askedFor.said.replace(/\s+/g, ' ').trim() === 'The link asked for Rows that open: it needs Tick boxes off. Set' && askedFor.hash === '#list?sub-rows=on'
+    && /picks=off/.test(askedSet.hash) && /sub-rows=on/.test(askedSet.hash) && askedSet.sub && !askedSet.notice,
+    `asked: a link asking for Rows that open with Tick boxes on says so over the options; Set turns tick boxes off and the rows on (${JSON.stringify([askedFor, askedSet])})`);
+
+// Find a part: Ctrl K opens the kit's search popup over every part; typed words narrow it, ↓ and
+// Enter open the part chosen, the popup closed.
+await opened('#list');
+await p.key('k', 2);
+await until(`document.getElementById('kc-find-popup').open && document.activeElement === document.querySelector('#kc-find-popup input')`);
+const everyPart = await p.js(`document.querySelectorAll('#kc-found .hk-row').length`);
+await p.js(`(f => { f.value = 'badg'; f.dispatchEvent(new Event('input', { bubbles: true })); })(document.querySelector('#kc-find-popup input'))`);
+const foundRows = await p.js(`[...document.querySelectorAll('#kc-found .hk-row')].map(r => r.querySelector('a').hash).join(' ')`);
+await p.key('ArrowDown'); await p.key('Enter');
+await until(`location.hash === '#badge' && document.documentElement.dataset.ready === 'true'`); await settled();
+const foundOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
+// A row clicked with the pointer opens its part too, the popup closed (Enter closes it another way);
+// Back returns to the part before, the popup's entry gone with it. Each step only where the one
+// before held: the popup left open keeps "badg" (no list row), a click gone nowhere has no Back.
+let clickedOpen = '', backTo = '';
+if (foundOpen === '#badge false') {
+    await p.key('k', 2);
+    await until(`document.getElementById('kc-find-popup').open`); await eased();
+    await p.click('#kc-found a[href="#list"]');
+    await until(`location.hash === '#list' && document.documentElement.dataset.ready === 'true'`); await settled();
+    clickedOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
+}
+if (clickedOpen === '#list false') {
+    await p.js(`history.back()`);
+    await until(`location.hash === '#badge' && document.documentElement.dataset.ready === 'true'`); await settled();
+    backTo = await p.js(`location.hash + ' ' + document.querySelector('#kc-nav [aria-current]')?.hash`);
+}
+ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#badge false' && clickedOpen === '#list false' && backTo === '#badge #badge',
+    `find: Ctrl K opens every part and Using the kit (${everyPart}); "badg" finds the badge (${foundRows}); ↓ Enter opens it, the popup closed (${foundOpen}); a row clicked too (${clickedOpen}); Back returns to the badge (${backTo})`);
+
+// The tabs beside the stage: a new part opens on Options; Its parts only where it places something;
+// the Options tab's scroll kept for each part.
+await opened('#list');
+await p.js(`document.getElementById('kc-side').scrollTop = 300`);
+await p.click('#kc-nav a[href="#button"]');
+await until(`location.hash === '#button' && document.documentElement.dataset.ready === 'true'`);
+await p.click('#kc-tab [data-value="about"]'); await settled();
+const onAbout = await p.js(`[...document.querySelectorAll('.kc-pane')].filter(p => p.checkVisibility()).map(p => p.dataset.pane).join(' ')`);
+await p.click('#kc-nav a[href="#list"]');
+await until(`location.hash === '#list' && document.documentElement.dataset.ready === 'true'`); await settled();
+const back = JSON.parse(await p.js(`JSON.stringify({ tab: document.getElementById('kc-tab').value, scroll: document.getElementById('kc-side').scrollTop })`));
+ok(onAbout === 'about' && back.tab === 'options' && back.scroll === 300,
+    `tabs: About shows its pane alone; a part opened again opens on Options where its scroll was left (${onAbout} ; ${JSON.stringify(back)})`);
 
 // 12b. The button as wide as its column (H5, item 12; Manhwara's series page, its first column), on
 // the button's stage: a column that does not stretch what it holds, so .hk-fill alone makes each

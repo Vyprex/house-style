@@ -8,115 +8,186 @@
 <script src="web/theme-early.js" data-app="house-kit"></script>
 <link rel="stylesheet" href="web/kit.css">
 <style>
-    /* The configurator's own frame (kc-): not part of the kit, and never copied into a project. */
-    body { margin: 0; }
-    .kc-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--space-5); flex-wrap: wrap;
-        padding: var(--space-3) var(--space-5); background: var(--bg); border-bottom: 1px solid var(--hairline); }
-    .kc-brand { display: flex; align-items: baseline; gap: var(--space-3); margin-right: auto; }
-    .kc-brand a { color: var(--text); text-decoration: none; font-size: var(--type-heading); font-weight: var(--weight-strong); }
-    .kc-top .hk-setting-row { gap: var(--space-3); }
+    /* The configurator's own frame (kc-): not part of the kit, and never copied into a project.
+       One bar, then three columns, the parts, the stage and the side, each scrolling on its own: the
+       page itself never scrolls (reviews/kit-html-2026-11-27, the owner's pick C on Plain). */
+    html, body { height: 100%; overflow: hidden; }
+    body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 
-    .kc-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
-    .kc-nav { position: sticky; top: var(--kc-top, 61px); max-height: calc(100vh - var(--kc-top, 61px)); overflow-y: auto;
-        padding: var(--space-4) var(--space-3) var(--space-6); border-right: 1px solid var(--hairline); box-sizing: border-box; }
-    .kc-nav h2 { font-size: var(--type-body); font-weight: var(--weight-strong); color: var(--text);
-        margin: var(--space-5) var(--space-3) var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
-    .kc-nav h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-    .kc-nav h3 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em;
-        color: var(--text-faint); margin: var(--space-4) var(--space-3) var(--space-2); }
-    .kc-nav h2 + h3 { margin-top: var(--space-3); }
-    .kc-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-    .kc-nav a { display: flex; align-items: baseline; gap: var(--space-2); padding: 6px var(--space-3); border-radius: var(--radius-small);
-        color: var(--text-muted); text-decoration: none; font-size: var(--type-secondary); }
+    /* The bar: one line, 56 high. Find a part on the window's centre while the two ends fit beside it. */
+    .kc-top { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(180px, 420px) minmax(max-content, 1fr); align-items: center;
+        column-gap: var(--space-4); height: 56px; box-sizing: border-box; padding: 0 var(--space-4) 0 var(--space-5); border-bottom: 1px solid var(--hairline); background: var(--bg); }
+    .kc-top-start, .kc-top-end { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+    .kc-top-end { justify-self: end; }
+    .kc-brand { display: flex; align-items: baseline; gap: var(--space-3); white-space: nowrap; }
+    .kc-brand a { color: var(--text); text-decoration: none; font-size: var(--type-heading); font-weight: var(--weight-strong); }
+    .kc-version { font-size: var(--type-secondary); color: var(--text-muted); cursor: help; }
+    .kc-top .kc-find { width: 100%; }
+    .kc-top-end .kc-label { font-size: var(--type-secondary); color: var(--text-muted); }
+    .kc-parts-button { display: none; }
+
+    .kc-body { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 0; }
+    /* A column that scrolls: its area, the kit's bar over its edge. */
+    .kc-col { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+
+    /* The parts: Using the kit, then each group under its heading (its icon, its name; a press folds
+       it), then Not built yet, folded at first. */
+    .kc-nav-col { border-right: 1px solid var(--hairline); }
+    .kc-nav { padding: var(--space-4) var(--space-3) var(--space-6); }
+    .kc-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+    .kc-nav a { display: block; padding: 5px var(--space-3) 5px calc(var(--space-3) + 16px + var(--space-2)); border-radius: var(--radius-small);
+        color: var(--text-muted); text-decoration: none; font-size: var(--type-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kc-nav a:hover { background: var(--hover); color: var(--text); }
     .kc-nav a[aria-current="page"] { background: var(--surface-high); color: var(--text); }
-    .kc-nav a.kc-agreed { color: var(--text-faint); }
-    .kc-nav a small { margin-left: auto; font-size: var(--type-caption); color: var(--text-faint); white-space: nowrap; }
+    .kc-nav .kc-using a { padding-left: var(--space-3); color: var(--text); font-size: var(--type-body); font-weight: var(--weight-strong); }
+    .kc-group { margin-top: var(--space-4); }
+    .kc-group-head { margin: 0 0 var(--space-1); font: inherit; }
+    .kc-group-head > button { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: 5px var(--space-3); border: 0; border-radius: var(--radius-small);
+        background: none; color: var(--text); font: var(--weight-strong) var(--type-body)/1.3 var(--font); text-align: left; cursor: pointer; }
+    .kc-group-head > button:hover { background: var(--hover); }
+    .kc-group-head > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kc-group-head .hk-icon { flex: none; width: 16px; height: 16px; color: var(--text-muted); }
+    .kc-group-head .kc-chevron { width: 14px; height: 14px; color: var(--text-faint); transition: rotate var(--motion-quick) var(--ease); }
+    .kc-group-head > button[aria-expanded="true"] > .kc-chevron { rotate: 90deg; }
+    /* Folded over the part shown: marked as its link is, its icon in the accent. */
+    .kc-group-head > button[data-holds-shown] { background: var(--surface-high); color: var(--text); }
+    .kc-group-head > button[data-holds-shown] > .hk-icon:not(.kc-chevron) { color: var(--accent); }
+    .kc-group:has(> .kc-group-head > [aria-expanded="false"]) > ul { display: none; }
+    .kc-later, .kc-kind { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--hairline); }
+    .kc-later .kc-group-head > button { color: var(--text-muted); }
+    .kc-later a { color: var(--text-faint); }
 
-    .kc-main { position: relative; padding: var(--space-5) var(--space-5) var(--space-7); min-width: 0; }
-    /* A part's page being drawn (app.js renderPart): laid out where it will stand, unseen and adding
-       nothing to the page's height, until it is whole and takes the place of the page before. */
-    .kc-coming { position: absolute; inset: var(--space-5) var(--space-5) auto; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
-    .kc-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
-    .kc-state { font-size: var(--type-secondary); color: var(--text-muted); }
-    .kc-line { margin: var(--space-1) 0 var(--space-4); color: var(--text-faint); font-size: var(--type-secondary); }
-    .kc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-5); align-items: start; }
-    @media (width < 1100px) { .kc-layout { grid-template-columns: minmax(0, 1fr); } }
+    /* A part's page: the stage's column and the side's, side by side. */
+    .kc-main { position: relative; min-height: 0; min-width: 0; }
+    .kc-main > div { height: 100%; }
+    /* A part's page being drawn (app.js renderPart): laid out where it will stand, unseen, until it
+       is whole and takes the place of the page before. */
+    .kc-coming { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+    .kc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100%; min-height: 0; }
 
-    /* The stage: the part at the width the handle gives it. */
-    .kc-stage-wrap { min-width: 0; }
-    .kc-stage-bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); color: var(--text-muted); font-size: var(--type-secondary); }
-    .kc-stage-bar > .hk-button { font-size: inherit; }   /* the configurator's own line, its buttons at its 13 px */
+    /* The stage's column, on the plain well (--surface-low): the heading, the stage's line, the stage. */
+    .kc-work-col { background: var(--surface-low); }
+    .kc-work { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
+    .kc-work h1 { margin: 0; }
+    /* One height whatever it holds, so the stage under it stands where it did as a part is drawn in place. */
+    .kc-stage-line { flex: none; display: flex; align-items: center; gap: var(--space-2); height: 36px; }
+    .kc-on-stage .hk-segmented > button { height: 28px; }
+    .kc-stage-line .hk-button { font-size: var(--type-secondary); }
+    .kc-on-stage { display: flex; align-items: center; gap: var(--space-2) var(--space-3); flex-wrap: wrap; margin-left: auto; font-size: var(--type-secondary); color: var(--text-muted); }
+    .kc-on-stage > [data-option] { display: flex; align-items: center; gap: var(--space-2); }
+    .kc-on-stage .hk-segmented { font-size: var(--type-secondary); }
+    .kc-on-stage .kc-off { opacity: .5; }
     .kc-stage-row { display: flex; align-items: stretch; }
-    .kc-stage { flex: none; max-width: calc(100% - 16px); border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--bg); overflow: hidden; box-sizing: border-box; }
+    .kc-stage { flex: none; max-width: calc(100% - 16px); border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--bg); overflow: hidden; box-sizing: border-box; }
     .kc-stage iframe { display: block; width: 100%; border: 0; min-height: 120px; }
-    .kc-handle { flex: none; width: 16px; cursor: ew-resize; display: grid; place-items: center; touch-action: none; border-radius: var(--radius-small); }
-    .kc-handle::before { content: ""; width: 4px; height: 40px; border-radius: 2px; background: var(--hairline-strong); }
-    .kc-handle:hover::before, .kc-handle:focus-visible::before { background: var(--text-muted); }
-    .kc-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    /* The stage's grip: the kit's handle, at the stage's edge. */
+    .kc-handle { flex: none; width: 16px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; color: var(--text-faint); border-radius: var(--radius-small); }
+    .kc-handle .hk-icon { width: 16px; height: 16px; }
+    .kc-handle:hover { color: var(--text); background: var(--hover); }
+    .kc-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; color: var(--text); }
     .kc-dragging iframe { pointer-events: none; }
-    .kc-unbuilt { padding: var(--space-6) var(--space-5); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); color: var(--text-muted); text-align: center; }
+    .kc-dragging, .kc-dragging * { cursor: ew-resize !important; user-select: none; }
+    .kc-unbuilt { padding: var(--space-6) var(--space-5); border: 1px dashed var(--hairline-strong); border-radius: var(--radius); background: var(--bg); color: var(--text-muted); text-align: center; }
+    .kc-loading { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); max-width: 760px; color: var(--text-muted); line-height: 1.5; }
 
-    /* The options, the content and what is fixed: held in sight beside the stage, scrolling on their own.
-       They start at the top of the page, where they stick, and the page ends one gap below them, so
-       the page's scroll never moves them: the part's heading stands in the stage's column. */
-    .kc-side-box { position: sticky; top: calc(var(--kc-top, 61px) + var(--space-5)); max-height: calc(100vh - var(--kc-top, 61px) - 2 * var(--space-5));
-        display: flex; flex-direction: column; min-width: 0; }
-    @media (width >= 1100px) { .kc-main { padding-bottom: var(--space-5); } }
-    @media (width < 1100px) { .kc-side-box { position: static; max-height: none; } }
-    .kc-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; min-width: 0; padding-right: var(--space-4); }
-    .kc-control { display: flex; align-items: center; gap: var(--space-2); }
-    .kc-side .hk-setting-row { min-height: 40px; }
-    .kc-side h2 { font-size: var(--type-heading); font-weight: var(--weight-strong); margin: 0 0 var(--space-2); }
-    .kc-side h3 { font-size: var(--type-caption); font-weight: var(--weight-strong); text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); margin: var(--space-4) 0 var(--space-2); }
-    .kc-side h2 + h3 { margin-top: 0; }
-    .kc-side p, .kc-side ul { margin: 0; color: var(--text-muted); font-size: var(--type-secondary); }
-    .kc-side ul { padding-left: 1.1em; display: grid; gap: var(--space-1); }
-    .kc-changed { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2); margin-bottom: var(--space-2);
-        color: var(--text-muted); font-size: var(--type-secondary); }
-    .kc-option { display: grid; gap: var(--space-1); padding: var(--space-2) 0; }
-    .kc-option-name { font-size: var(--type-secondary); }
-    .kc-values { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+    /* The side: its tabs, the kit's joined pills across its width, then the tab shown, scrolling on its own. */
+    .kc-side-box { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--hairline); }
+    .kc-tabs { flex: none; padding: var(--space-4) var(--space-4) 0; }
+    .kc-tabs > .hk-segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+    .kc-pane { flex: 1; }
+    .kc-pane[hidden] { display: none; }
+    .kc-side { padding: 0 var(--space-4) var(--space-6); }
+    .kc-side h2 { font-size: var(--type-body); font-weight: var(--weight-strong); margin: var(--space-5) 0 var(--space-2); }
+    .kc-side h3 { margin: var(--space-5) 0 0; padding-bottom: var(--space-1); border-bottom: 1px solid var(--hairline); font-size: var(--type-caption); font-weight: var(--weight-strong);
+        text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
+    .kc-side p, .kc-side li { font-size: var(--type-secondary); color: var(--text-muted); line-height: 1.5; }
+    .kc-side p { margin: 0; }
+    .kc-side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-1); }
+    .kc-empty { padding: var(--space-4) 0; }
+    /* Over the options, in sight as they scroll: how many are changed, Reset all, Copy link. */
+    .kc-options-head { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: var(--space-3) 0 var(--space-2); }
+    .kc-changed { display: flex; align-items: center; gap: var(--space-1); color: var(--text-muted); font-size: var(--type-secondary); }
+    .kc-changed > :first-child { margin-right: auto; }
+    .kc-changed .hk-button { font-size: var(--type-secondary); }
+    .kc-options-head .hk-notice { margin-top: var(--space-2); font-size: var(--type-secondary); }
+    /* An option, compact: its name (what it does in the name's tooltip), then its control; a switch's
+       row the kit's setting row; pills under the name, their reset arrow after them; a menu at the end. */
+    .kc-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); row-gap: var(--space-1); min-height: 40px; padding: 2px 0; }
+    .kc-option > .hk-setting-row, .kc-option > .kc-needs, .kc-option > .kc-stack, .kc-option > .kc-order { grid-column: 1 / -1; }
+    .kc-option .hk-setting-row { min-height: 40px; }
+    .kc-option-name { min-width: 0; font-size: var(--type-body); }
+    .kc-option-name[data-tip], .kc-option .hk-setting-label[data-tip] { cursor: help; }
+    .kc-control { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+    /* A menu's button at most 176 wide, its value cut with … (the menu, opened, shows it whole). */
+    .kc-control > .hk-button { max-width: 176px; min-width: 0; }
+    .kc-control > .hk-button > hk-fit { flex: 1 1 auto; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .kc-control > .hk-button > hk-fit > span { overflow: hidden; text-overflow: ellipsis; }
+    .kc-control > .hk-segmented { flex: 1; min-width: 0; }
+    .kc-whole { white-space: nowrap; }
+    /* A greyed option fades its control, never what it needs nor the buttons setting that. */
+    .kc-off > :is(.hk-setting-row, .kc-option-name, .kc-control, .kc-order) { opacity: .5; }
+    /* An order of the app's own (an option with `order`): the kit's list moved by hand, a row each. */
+    .kc-side .kc-order { --hk-columns: 24px minmax(0, 1fr) auto; --hk-row-height: 44px; --hk-list-bg: transparent; }
+    .kc-order > .hk-row { font-size: var(--type-secondary); }
+    .kc-side .kc-needs { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 28px; font-size: var(--type-small); color: var(--text); }
+    .kc-side .kc-needs > span { min-width: 0; }
+    .kc-side .kc-needs > span[data-tip] { cursor: help; }
+    .kc-not-built { margin-top: var(--space-5); border-top: 1px solid var(--hairline); }
+    .kc-not-built > summary { cursor: pointer; padding: var(--space-3) 0 var(--space-2); font-size: var(--type-secondary); color: var(--text-muted); }
+    .kc-values { display: flex; flex-wrap: wrap; gap: var(--space-1); grid-column: 1 / -1; }
     .kc-value { font-size: var(--type-small); padding: 2px 8px; border-radius: var(--radius-small); background: var(--surface-low); color: var(--text-muted); }
     .kc-value.kc-default { color: var(--text); background: var(--surface-high); }
     .kc-value.kc-agreed { color: var(--text-faint); background: none; border: 1px dashed var(--hairline-strong); }
     .kc-how { font-size: var(--type-small); color: var(--text-faint); }
-    .kc-whole { white-space: nowrap; }
-    /* A greyed option fades its control, never what it needs nor the buttons setting that. */
-    .kc-off > :is(.hk-setting-row, .kc-option-name, .kc-control, .kc-values, .kc-order) { opacity: .5; }
-    /* An order of the app's own (an option with `order`): the kit's list moved by hand, a row each. */
-    .kc-side .kc-order { --hk-columns: 24px minmax(0, 1fr) auto; --hk-row-height: 44px; --hk-list-bg: transparent; }
-    .kc-order > .hk-row { font-size: var(--type-secondary); }
-    .kc-side .kc-says { font-size: var(--type-small); }
-    .kc-side .kc-says[data-tip] { cursor: help; }
-    .kc-side .kc-needs, .kc-side .kc-turned { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--type-small); }
-    .kc-side :is(.kc-needs, .kc-turned) { flex-wrap: nowrap; justify-content: space-between; min-height: 28px; color: var(--text); }
-    .kc-side .kc-needs > span { min-width: 0; }
-    .kc-options-head { position: sticky; top: 0; z-index: 1; background: var(--bg); padding-bottom: var(--space-1); }
-    .kc-side .kc-turned { margin-bottom: var(--space-2); }
+    /* Its parts: each a line linking to the part's page with its picks. */
+    .kc-side #kc-parts ul { list-style: none; padding: 0; gap: 0; }
+    .kc-side #kc-parts li { padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline); }
+    /* The markup, with Copy. */
+    .kc-markup-head { display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-3); }
+    .kc-markup-head > :first-child { margin-right: auto; font-size: var(--type-secondary); color: var(--text-muted); }
+    .kc-side pre { margin: var(--space-3) 0 0; padding: var(--space-3); border-radius: var(--radius); background: var(--surface-low);
+        font-size: var(--type-small); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
 
-    .kc-markup { margin-top: var(--space-5); }
-    .kc-markup summary { cursor: pointer; color: var(--text-muted); }
-    .kc-markup pre { max-height: 420px; overflow: auto; margin: var(--space-2) 0 0; padding: var(--space-3); border-radius: var(--radius); background: var(--surface-low);
-        font-size: var(--type-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+    /* Find a part: the kit's search popup, the parts under its field. */
+    #kc-find-popup .hk-row-text > :last-child { font-size: var(--type-small); color: var(--text-muted); }
+
+    /* Under 1200 the parts fold into a button at the bar's start, opening them over the page. */
+    @media (width < 1200px) {
+        .kc-top { grid-template-columns: auto minmax(0, 1fr) auto; }
+        .kc-top .kc-find { width: min(420px, 100%); justify-self: center; }
+        .kc-parts-button { display: inline-flex; }
+        .kc-body { grid-template-columns: minmax(0, 1fr); }
+        .kc-nav-col { display: none; }
+        .kc-nav-col.kc-open { display: flex; position: fixed; z-index: 50; top: 60px; left: 8px; width: 280px; max-height: calc(100vh - 72px);
+            background: var(--surface-high); border: 1px solid var(--hairline-strong); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .kc-layout { grid-template-columns: minmax(0, 1fr) 340px; }
+    }
 </style>
 </head>
 <body>
 <header class="kc-top">
-    <div class="kc-brand"><a href="#">The house kit</a><span class="hk-secondary">web · draft of H2 · every part and what a project may pick</span></div>
-    <div class="hk-setting-row"><span class="hk-setting-label">Theme</span>
-        <button class="hk-button" data-menu="kc-theme"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
-        <hk-menu id="kc-theme" label="Theme"></hk-menu></div>
-    <div class="hk-setting-row"><span class="hk-setting-label">Animations</span>
-        <hk-segmented id="kc-motion" value="normal" aria-label="Animations"></hk-segmented></div>
-    <div class="hk-setting-row"><span class="hk-setting-label">Form</span>
-        <hk-segmented id="kc-form" value="desktop" aria-label="Form"><button data-value="desktop">Desktop</button><button data-value="android" aria-disabled="true" data-tip="The Android form is built with the first Android screen a project needs">Android</button></hk-segmented></div>
+    <div class="kc-top-start">
+        <button class="hk-button small kc-parts-button" id="kc-parts-button" aria-expanded="false" aria-controls="kc-nav-col">Parts<svg class="hk-icon" data-icon="opens-here"></svg></button>
+        <div class="kc-brand"><a href="#">The house kit</a><span class="kc-version" id="kc-version"></span></div>
+    </div>
+    <button class="hk-search hk-opens kc-find" id="kc-find" aria-label="Find a part" aria-keyshortcuts="Control+K"><svg class="hk-icon" data-icon="search"></svg><span>Find a part</span><kbd class="hk-key-sign">Ctrl K</kbd></button>
+    <div class="kc-top-end">
+        <span class="kc-label" id="kc-theme-name">Theme</span>
+        <button class="hk-button small" data-menu="kc-theme" aria-labelledby="kc-theme-name"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+        <hk-menu id="kc-theme" label="Theme"></hk-menu>
+        <span class="kc-label" id="kc-motion-name">Animations</span>
+        <button class="hk-button small" data-menu="kc-motion" aria-labelledby="kc-motion-name"><hk-fit data-menu-value></hk-fit><svg class="hk-icon" data-icon="opens-here"></svg></button>
+        <hk-menu id="kc-motion" label="Animations" value="normal"></hk-menu>
+    </div>
 </header>
 <div class="kc-body">
-    <nav class="kc-nav" aria-label="Parts" id="kc-nav"></nav>
+    <div class="kc-col kc-nav-col" id="kc-nav-col"><nav class="kc-nav hk-scroll-area" aria-label="Parts" id="kc-nav"></nav><hk-scrollbar></hk-scrollbar></div>
     <main class="kc-main" id="kc-page"></main>
 </div>
-<hk-scrollbar page></hk-scrollbar>
+<dialog class="hk-dialog hk-wide hk-top hk-search-popup" id="kc-find-popup" aria-label="Find a part">
+    <label class="hk-search hk-large"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Find a part" aria-label="Find a part" autofocus><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>
+    <div class="hk-list hk-in-layer" id="kc-found"></div>
+</dialog>
 <script type="module" src="configurator/app.js"></script>
 </body>
 </html>

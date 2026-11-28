@@ -35,6 +35,10 @@ export const names = {
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',
+    // The kit's groups of parts, before each group's heading in the configurator (kit.html); its
+    // Settings group draws settings, Not built yet waiting.
+    'the-look': 'droplet', controls: 'sliders-vertical', layers: 'panel-right', lists: 'rows-3',
+    messages: 'message-square', content: 'file-text', 'moving-around': 'compass', patterns: 'panels-top-left',
 };
 
 const version = JSON.parse(readFileSync(join(from, 'package.json'), 'utf8')).version;

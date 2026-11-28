@@ -40,10 +40,10 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **Meanwhile, a kit Round: `kit.html` reworked** (the owner, 11-27: *"I do not like the way the
 html is organized, be it the tabs, names, topbar, the options in general, be it the way they are
 integrated, the names, the compatability, etc. Just a rework to improve its usablity, organization
-and just generally make it better"*, those only examples). **Plan agreed, variants drawn**
-(`reviews/kit-html-2026-11-27/`). **All built, uncommitted**; suites pass. **The gate ended**
-11-28: 90 ran, 90 caught, 0 missed; then *A kept list* (concept; 5, 5, 0). **Next:** the owner's
-look; the fold animation before or after the commit (asked); the Round's commit.
+and just generally make it better"*, those only examples). **Committed** 11-28 after the owner's
+look (*"looks normal"*; `reviews/kit-html-2026-11-27/`). **Next, one item a commit** (the
+owner left the order to the session): the groups' fold given the sub-lists' animation (`picks.js`
+`fold`/`unfold` lifted into a helper); a height where a part scrolls or flips; the menu link's Back.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),

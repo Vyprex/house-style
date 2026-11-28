@@ -59,10 +59,10 @@ const ratingBox = s => { const r = ratingOf(s); return `<hk-number class="small"
 const searchField = (pill, fill = false, small = false) => `<label class="hk-search${pill ? ' hk-pill' : ''}${fill ? ' hk-fill' : ''}${small ? ' small' : ''}"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="Search the library" aria-label="Search the library"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 /** The sort menu's button: the order's arrow, the sort's name, ⌄. */
 const sortButton = () => `<button class="hk-sort-menu" data-menu="list-sort"><span class="hk-sort-sign"></span><span data-menu-value></span><svg class="hk-icon" data-icon="opens-here"></svg></button>`;
-/** The sort menu's button stands where no names sort: over cards and covers, with no head row, or wherever the project picked a menu. */
-const sortsByMenu = (o, kind) => o.sort === 'menu' || o.sort === 'menu-tools' || (o.sort === 'names' && (!isRows(kind) || o.head === 'none'));
+/** The sort menu's button: after the filters, or in the header row where no names stand to sort by (over cards and covers). */
+const sortsByMenu = (o, kind) => o.sort === 'menu-tools' || (o.sort === 'names' && !isRows(kind));
 /** Where it stands: at the head row's end over cards and covers, else over the list, at the tools' end. */
-const menuInHead = (o, kind) => o.sort !== 'menu-tools' && !isRows(kind) && o.head !== 'none';
+const menuInHead = (o, kind) => o.sort === 'names' && !isRows(kind);
 /**
  * The sort group at the end of the tools' line, on whichever line they wrap to: the menu's button,
  * or the direction button alone, ordering by when a series updated.

@@ -2,7 +2,9 @@
 // every class kit.css styles is named by an option (in its `how`), a part (`classes`) or as set by
 // the kit's own scripts (`internal`) — a class none names is an option, a piece or a mark no project
 // can learn of, and fails; every class the catalogue names is styled in kit.css (a name left behind
-// fails); each internal class is written by the script it names and claimed by no part.
+// fails); each internal class is written by the script it names and claimed by no part. Last, the
+// configurator's recipes draw each part's markup in Node (no browser either): every value of an
+// option must draw other markup than its others (11).
 // Usage: node kit/web/test/catalogue.test.mjs. Exit status 1 when any check fails.
 
 import { readFileSync } from 'node:fs';
@@ -101,9 +103,10 @@ const idsTwice = twice(p => p.id), namesTwice = twice(p => p.name.toLowerCase())
 ok(idsTwice.length + namesTwice.length === 0, `ids: every part's id and name its own${idsTwice.length + namesTwice.length ? ' — twice: ' + [...idsTwice, ...namesTwice].join(', ') : ''}`);
 
 // A part's INTERFACE.md line points to where that part is written: after its heading, never another
-// part's name (the search field once pointed to the list's).
+// part's name (the search field once pointed to the list's), with or without its a, an or the: the
+// parts' names lost theirs in the rework (A list of things, now List), the lines kept them.
 const names = new Map(parts.map(p => [p.name.toLowerCase(), p.id]));
-const astray = parts.filter(p => { const rest = p.line?.split(', ').slice(1).join(', ').toLowerCase(); return rest && names.has(rest) && names.get(rest) !== p.id; });
+const astray = parts.filter(p => { const rest = p.line?.split(', ').slice(1).join(', ').toLowerCase().replace(/^(a|an|the) /, ''); return rest && names.has(rest) && names.get(rest) !== p.id; });
 ok(astray.length === 0, `lines: no part's INTERFACE.md line names another part (${astray.map(p => `${p.id} → ${p.line}`).join('; ') || 'none'})`);
 
 // 8. A pattern places parts and owns no look (INTERFACE.md, the screen patterns): every rule of
@@ -166,6 +169,57 @@ const newRestyles = restyles.filter(r => !stillToGo.includes(r)), gone = stillTo
 ok(restyles.length > 0 || stillToGo.length === 0, `restyles: the rules read (${restyles.length} restyle a smaller part, ${stillToGo.length} listed still to go)`);
 ok(newRestyles.length === 0, `restyles: a larger part never restyles a smaller one${newRestyles.length ? ' — not: ' + newRestyles.join('; ') : ''}`);
 ok(gone.length === 0, `restyles: what is listed still to go is still there${gone.length ? ' — made an option, take off the list: ' + gone.join('; ') : ''}`);
+
+// 11. Every value of an option draws other markup than its others, in every combination its needs
+//     allow (the owner's word, 11-28: a Sort menu switch beside Filter choices did nothing once a
+//     filter was picked, and was not greyed). Each built part's recipe draws the stage's markup in
+//     Node, the page's globals stubbed (its setup, which needs them, never runs); 400 combinations a
+//     part as pickedOf settles them, from a fixed seed, each option switched through its values.
+//     The options On the stage only are the sample's content: another option is switched with them
+//     at their defaults (with no items in a layer, what a row holds draws nothing). The options that
+//     act in the stage's script, not its markup, are named, and the names are exactly what is found.
+const inScript = ['list: marked', 'list: loading'];
+{
+    const noop = () => {};
+    const any = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : any), apply: () => any, construct: () => any });
+    Object.assign(globalThis, { HTMLElement: class {}, customElements: { define: noop, get: noop, whenDefined: () => Promise.resolve() },
+        document: any, window: any, history: any, location: any, localStorage: any, addEventListener: noop, requestAnimationFrame: noop,
+        matchMedia: () => ({ matches: false, addEventListener: noop }), ResizeObserver: class { observe() {} }, MutationObserver: class { observe() {} } });
+    const { pickedOf, isBuilt, whyNot } = await import('../options.js');
+    let seed = 1;
+    const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const same = new Map();   // 'part: option' → [values drawing alike, a combination where they do]
+    for (const p of parts.filter(p => p.state === 'built' && p.options?.length)) {
+        const recipe = (await import(`../../configurator/recipes/${p.id}.js`)).default;
+        const values = new Map(p.options.map(o => [o.id, valuesOf(o).filter(v => isBuilt(o, v))]));
+        const stageOnly = o => o.group === 'On the stage only';
+        const seen = new Set();
+        for (let n = 0; n < 400; n++) {
+            const base = pickedOf(p, id => { const vs = values.get(id); return vs[Math.floor(random() * vs.length)]?.id; });
+            const key = JSON.stringify(base);
+            if (seen.has(key)) continue;
+            seen.add(key);
+            for (const o of p.options) {
+                if (values.get(o.id).length < 2 || whyNot(o, base)) continue;
+                if (!stageOnly(o) && p.options.some(s => stageOnly(s) && base[s.id] !== s.default)) continue;
+                const drawn = new Map();
+                for (const v of values.get(o.id)) {
+                    const picked = pickedOf(p, id => (id === o.id ? v.id : base[id]));
+                    if (picked[o.id] !== v.id) continue;
+                    const m = recipe.markup(picked, { print: false });
+                    drawn.set(m, [...(drawn.get(m) ?? []), v.id]);
+                }
+                for (const ids of drawn.values()) if (ids.length > 1 && !same.has(`${p.id}: ${o.id}`)) {
+                    const changed = Object.entries(base).filter(([id, v]) => id !== o.id && v !== p.options.find(x => x.id === id).default);
+                    same.set(`${p.id}: ${o.id}`, `${ids.join(' = ')}, with ${changed.map(([id, v]) => `${id}=${v}`).join('&') || 'the defaults'}`);
+                }
+            }
+        }
+    }
+    const idle = [...same].filter(([k]) => !inScript.includes(k)), notIdle = inScript.filter(k => !same.has(k));
+    ok(idle.length === 0, `draws: every value of an option draws other markup, in every combination its needs allow${idle.length ? ' — alike: ' + idle.map(([k, w]) => `${k} ${w}`).join('; ') : ''}`);
+    ok(notIdle.length === 0, `draws: the options named as acting in the stage's script draw alike (${inScript.join(', ')})${notIdle.length ? ' — they draw differently now, take off the list: ' + notIdle.join(', ') : ''}`);
+}
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);
