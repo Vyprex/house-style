@@ -301,6 +301,65 @@ look to build: its CSS and its `nav` list are the spec), `configurator.test.mjs`
    replaced by one of the new behaviour (the tags' two, 470 and 1481, by folding's); then the gate
    (`faults.mjs --changed`), started outside Claude Code and watched, its numbers in the commit.
 
+## Every option gone through (2026-11-28, sixth session), before the gate
+
+The owner: *"go through all of the Options and check if they are named correctly and make sense
+the way they work, so there isn't something else like"* search's two size switches. Read: every
+option of the catalogue against its recipe; and probed: for each part, 400 combinations of its
+options as `pickedOf` settles them, each option switched through its values, any two values
+drawing the same markup noted (the probe in the job's tmp, not kept; the suite's *every value
+changes the stage* reads the defaults alone, so none of these was caught). Highlight search
+matches and While loading draw the same markup by design (they act in the stage's script).
+
+**Options that do nothing in some combinations** (the kind of Size):
+1. *Menu · Sort menu*, a switch beside *Filter choices*: with a filter picked it changes nothing
+   and is not greyed (the recipe reads it only for a menu that is not a filter). One question,
+   what the menu is for. Recommended: one option, **What it is for**: *Choices* · *Sorts* ·
+   *Filter, pick one* · *Filter, pick several* · *Filter, pick or leave out* (`facets` its id,
+   `order` gone into it).
+2. *List · Sorting*: over rows *A sort menu* draws what *A sort menu after the filters* does;
+   over cards and covers *Click a column's name* what *A sort menu* does (no names there, it
+   becomes the menu); *Sort button outlined* offered only with the second though the first draws
+   the same button. Recommended: **Sorting**: *None* · *In the header row* (the column names over
+   rows, a menu at the row's end over cards and covers) · *After the filters* (the menu) ·
+   *A direction button alone*; *Header row: None* then needs it not in the header row, as it
+   needs the search not there now.
+3. *List · Grey line under the title*: only rows have it; a card always shows its grey line, a
+   cover none. Recommended: needs *Layout* rows (on the page, in a box, in a layer).
+
+**Names that read wrong or meet another's** (ids kept, so every link keeps working):
+4. *Status line by the heading* beside *Status picker on each item*: two things called status.
+   → **Activity line by the heading**.
+5. *Bar menu and rating* beside *Bar in a column* (and the top bar). → **Menu and rating in the
+   selection bar**.
+6. *One row*, of covers or cards, where a row is a list's row everywhere else. → **One line, as a
+   shelf**.
+7. *Filters on the heading's line*: it moves the whole tools line, the search and the sort too.
+   → **Tools on the heading's line**.
+8. *While loading: The last rows, faint*. → **The rows shown, faint**.
+9. *Menu · Search box over the choices*: the kit's word is field. → **Search field over the
+   choices**.
+10. *Answers · Typing one's own answer*: the line may be a status to pick. → **An answer of one's
+    own**.
+11. *Button · Saying how far*. → **Progress line along its foot**.
+12. *Shell · The shell*, its kind named as the part. → **Bar or rail**.
+13. *Search*: *Size* under the group *Shape* → group **Shape and size**; *A button that opens a
+    dialog* → **Opens a dialog**.
+14. *Top bar · An address in the field*. → **Wide field, for an address**.
+
+**Small, no question:** 15. the rail's `fixed` says its places stand in the middle, which is the
+option *Places in the middle* (INTERFACE.md: at its top or in the middle): that line goes.
+16. *Field*: *Number with its unit* a switch, *Several lines* and *Code type* agreed beside it as
+switches; built, they are one choice (Text · Number · Several lines) and a switch: noted for then.
+
+**So it cannot come back:** the probe kept as a check in the catalogue's suite (markup alone,
+seconds): every value of an option draws other markup than its others, in every sampled
+combination its needs allow; the options acting in the stage's script named.
+
+**Cost:** `options.js` (into H7's *Changes*), the list's and the menu's recipes, a few checks
+(*menu-tools* in 8 places, *Sort menu* in 7), the faults on them re-pointed; the renames touch
+no check but *One row*'s 4. **Waits for the owner's word**, then built, then the gate.
+
 ## The build, where it stands (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**
