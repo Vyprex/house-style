@@ -37,6 +37,16 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-28 — A press made while what is above it still folds lands where its target was.**
+  The gate for the menu link's Back stopped at the configurator's clean pass (16 faults, 0 ran);
+  run alone it failed *nav: a heading folds its group…*: Lists still open, as Controls, pressed
+  just before, folded and slid Lists up under the second press. The previous gate's log had shown
+  the same check failing beside faults it had nothing to do with (*also failed: nav: …*), unread
+  as a sign. Now `eased()` between the two. Kept: a check pressing twice where the first moves
+  the page waits for it to rest; an *also failed* that recurs across unrelated faults is a flaky
+  check, looked into. The gate's first clean pass failed *tabs: About shows its pane alone…*
+  instead (About pressed, Options still shown): one sighting, cause not yet seen.
+
 - **2026-11-28 — A command given to the owner for `!` was written for PowerShell, and bash ran
   it.** To end 11 `tail` processes left by earlier sessions' Monitors (the classifier refusing the
   session), the session gave `! powershell -c "… | % { Stop-Process -Id $_.ProcessId }"`: the

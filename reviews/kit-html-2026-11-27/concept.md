@@ -436,6 +436,20 @@ dialog); faults *window height* not its room, left out, not named, not read, dro
 kept by Full width, grown for a layer, unsaid; *stage taller than the window* and *stage shown
 before fitted* re-anchored. Configurator 281 checks, catalogue passing; `--planted` all 1512.
 
+## The menu link's Back (2026-11-28, after the Round)
+
+Probed as *After this Round's commit* asked: on the checks' page, a menu with a link item
+(`#there`) opened from its button and the item clicked with the pointer. The address stayed where
+it was: the link pushed its entry, then the menu's close (`popEntry`, `history.back()` once the
+chain reached it) took it away, as Find's rows had. Fixed in `layers.js`, for every `hk-menu`: a
+plain click on a link item holds the link back and, once the menu's entry is taken back, goes
+there (`historyStep(() => location.assign(href))`), so the history is the page, then the link's
+address, and Back returns; a navigation, so `hashchange` is said as a link's would be. With a key
+held, a `target` or `download`, the browser's own. Find's fix in `app.js` stays: a dialog, not a
+menu. Check *menu: a link item clicked with the pointer goes there, the menu closed, and Back
+returns* (last in the layers suite: it adds a menu and moves the address); faults *a menu's link
+taken back by its close*, *a menu's link left to the browser*.
+
 ## The build, where it stood (2026-11-28, fifth session, handed over at ~155k)
 
 **The five items built, uncommitted, their suites run; no gate yet.**
