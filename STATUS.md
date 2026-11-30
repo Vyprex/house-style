@@ -10,7 +10,9 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
 plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
-written (`step2.md`, 136 open lessons sorted, five decisions); waiting on the owner's word.**
+decided** (`step2.md`, *Decided*, 11-30): next, apply 1–5 (prune/archive `LESSONS.md`, 5 doc folds
+within budget, narrow `PreToolUse` shell guard proved + transcript-replayed, queue #56/#63); then
+step 3.
 
 **The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
 in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).

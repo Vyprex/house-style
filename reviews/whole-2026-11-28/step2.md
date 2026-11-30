@@ -202,3 +202,21 @@ Alternatives weighed:
 5. **Queue the 2 unbuilt kit-test checks (#56 `theme.test.mjs` key completeness, #63 `trace.mjs`
    `checkAt` wildcard fallback)** in `STATUS.md § Now` beside `faults.mjs`'s follow-ups until kit
    work resumes past H7.
+
+## Decided
+
+On 2026-11-30 the owner agreed all five decisions (*sounds good*). Alternatives turned down:
+prose-only for shell edits, blocking all `>` redirections, keeping a one-line *Decided* index
+inside `LESSONS.md`, and fixing #56/#63 now while the kit holds at H7.
+
+**Exact next step (putting 1–5 into effect; project carries wait for step 5):** (1) move all 70
+*Decided* entries to `LESSONS_ARCHIVE.md` with a summary of this pruning pass and empty
+`LESSONS.md § Open` (~2.5 KB), updating `COLLECT.md` (< 6,603 B, keyword search on the archive)
+and `AGENTS.md` (< 3,743 B, kit-internal test notes stay in commit messages); (2) apply the five
+doc folds to `templates/AGENTS.md` (< 20,539 B), `templates/DEVELOPMENT.windows.md` and
+`templates/DEVELOPMENT.md` *Testing practice*; (3) add the narrow `PreToolUse` shell guard to
+`templates/claude/` and `templates/agents/` (and house-style's `.claude/` and `.agents/`), prove
+it with planted faults in `tests/tooling.sh` and replay it on this device's transcripts; (4) queue
+#56 and #63 beside `faults.mjs`'s follow-ups in `STATUS.md § Now` (and drop stale `LESSONS.md`
+pointers there). Then step 3 (`plan.md` — the collection).
+
