@@ -236,14 +236,14 @@ Mood follows the kind of change: a change to existing behaviour is stated as the
 produces ("The reader's bars take no window insets") — the same present-tense voice the
 manifest uses — while a pure addition or removal is imperative ("Add X", "Remove Y"). The very
 first commit of a repo is the project's name, a colon and a one-line tagline. A subject says
-**what changed, never where the work stands**: *handed over*, *its check started*, *the owner's
-look next* are said in § Now; a commit that changes only § Now names what it records there.
+**what changed, never where the work stands** (*handed over*, *its check started*, *the owner's
+look next* belong in § Now). **§ Now goes into the work's own commit**, with a `STATUS.md`-only
+commit only at a handover, its subject naming what it records.
 
-**Code is committed once its tests pass**, not held back for a slower check after them: that
-check runs on what was committed, from the commit before the change's first, which § Now names
-until it has run; what it finds is fixed in a commit of its own, and its outcome is told in the
-commit after it. So no work waits uncommitted on a check, where a step that undoes something
-with git can lose it and the next session can read it as not done.
+**Code is committed once its tests pass**, not held back for a slower check: that check runs on
+committed work from the commit before the change's first (named in § Now until it runs), its
+fixes go in a commit of their own, and its outcome in the next commit. Work waiting uncommitted
+can be lost to a git undo or read as not done.
 
 The body is prose paragraphs, not bullets. Say what the situation was, what the change does
 and its mechanism — name the functions and files — and, where re-trying the wrong thing is

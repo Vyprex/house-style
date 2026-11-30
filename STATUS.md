@@ -8,10 +8,10 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
-plan.md`, read whole first (five steps, its budget). **Step 1 done and decided** (`step1.md`,
-*Decided*: the owner left all seven to the session, 11-28; the kit holds at H7, no whole runs,
-one gate an item, no fault-run Stop hook, § Now in the work's commit). **Next, in a fresh
-session: put 2–5 into effect as *Decided* says (hooks and rules out, shorter), then step 2.**
+plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
+(`step1.md`, *Decided*: the owner left all seven to the session, 11-28; the kit holds at H7,
+whole-run and fault-run hooks and tests gone, rules and `templates/CLAUDE.md` updated). **Next:
+step 2 (`plan.md` — the 135 open lessons pruned, decisions 1–4 closing fault-machinery entries).**
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
 (f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
@@ -68,10 +68,10 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
-it touches, is committed, and then **the gate** (`faults.mjs --changed <rev>`, its header); a changed
-test file or fixture waits for the H<n> whole run. Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes
-1 at once by itself (item 8a); there, run controls alone first (its stepper timing failed a clean
-pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).
+it touches and is committed; **the gate** (`faults.mjs --changed <rev>`, before the item's first
+commit) runs once per item at its end, plus by name for misses. Under 2.5 GB free `atOnceOf`
+(`runs.mjs`) goes 1 at once by itself (item 8a); there, run controls alone first (its stepper timing
+failed a clean pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 
@@ -110,9 +110,9 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   `kit.html` where it is taste; **the owner agrees it once.** Where a Manhwara screen it comes
   from is not yet agreed there (H4: the sync screens), that agreement settles the screen's parts
   too, and Manhwara's session is told so. 4. Built: `kit/web/`, catalogue, configurator, its
-  checks; each committed once its suites pass, pushed, then `--changed <rev>`. 5. The owner sees
-  the batch on `kit.html`; a change goes back to 4. 6. Tagged `H<n>`, pushed; the whole fault
-  run detached, waited on by no one.
+  checks; each committed once its suites pass and pushed, with the gate (`--changed <rev>`) once
+  per item at its end. 5. The owner sees the batch on `kit.html`; a change goes back to 4.
+  6. Tagged `H<n>` on its items' gates, pushed.
 - **A project onto the kit:** Manhwara and Vocara, in work, take each `H<n>` as it is tagged, in
   their own session (copy, build, manifest line). Manhwara works on Part 3 (the core) until H3,
   then merges `house-kit` (32 commits, clean on 2026-11-12) and its Round 2 goes on with the
@@ -164,9 +164,8 @@ browser), `list`, `configurator`, `list-options` (the first four and `list` chec
 under two minutes a suite. Every suite in one command: `node kit/web/test/all.mjs` (`<suite> …`
 for those; `--times <n>`, each n times; `--at-once <n>`), each run from a scratch copy as a
 fault's is (`runs.mjs`), a run that passed kept as that suite's clean pass for `faults.mjs`.
-`node kit/web/test/faults.mjs` plants every fault, half the logical cores
-at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy: the 38 in 461 s (the 29 in 288 s; 6 at once 323 s, 8 at once 348 s, each with one suite thrown); the 51 in 1519 s at 2 at once, for the system's memory with the kit servers up; 99 now, so a whole run
-goes in the background (107 since the configurator; the 289 in 4676 s at 4 at once), and a change reruns only the faults it bears on: after its commit the gate, `faults.mjs --changed <rev>` from the commit before the change's first (new or edited faults, those planted in a changed test file, a kit fault in the rule or function of a changed line; a changed harness, how a suite runs, waits or reads, says a whole run is due, started detached; a suite's changed test file or page is left to the H<n> whole run), or by name (`faults.mjs <name> …`; the method in `LESSONS.md`; a suite's, `bash tools/suite-faults.sh <suite>`). A clean pass that passed is kept by the content of `kit/` and `checks/` and not run again (`--fresh` runs it). After a change to `faults.mjs`, `runs.mjs` or `all.mjs`: `faults.mjs --proof`, then `bash tests/faults-tool-faults.sh` and `bash tests/all-suites-faults.sh`, which plant faults in the tools for their proofs to find. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
+`node kit/web/test/faults.mjs` plants faults, half the logical cores
+at once by default, 4 on the newer device (`--at-once <n>`; 1 for one at a time), each in its own scratch copy. A change reruns only the faults it bears on: **the gate** runs once per item at its end (`faults.mjs --changed <rev>` from the commit before the item's first: new or edited faults, those planted in a changed test file, a kit fault in the rule or function of a changed line), plus by name (`faults.mjs <name> …`; a suite's, `bash tools/suite-faults.sh <suite>`) for misses; `--whole` is run only by hand. A clean pass that passed is kept by the content of `kit/` and `checks/` and not run again (`--fresh` runs it). After a change to `faults.mjs`, `runs.mjs` or `all.mjs`: `faults.mjs --proof`, then `bash tests/faults-tool-faults.sh` and `bash tests/all-suites-faults.sh`, which plant faults in the tools for their proofs to find. Each suite takes a free port for its server and its Chrome. `bash tests/tooling.sh`; `node checks/align.mjs <url>`; `node
 checks/tokens.mjs <url> [<kit.css>]`. `kit.html` for the owner: `node kit/web/tools/serve.mjs` →
 http://localhost:5178/kit.html. Node 22 or later and Chrome (`CHROME` where it is not in its
 Windows place); no `npm install`.

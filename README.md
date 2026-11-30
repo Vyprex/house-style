@@ -101,8 +101,8 @@ work since the last collection, so a new project starts from the current style. 
 follow the same style the templates' `CLAUDE.md` describes, checked by the same hooks: its
 `.githooks/` runs `templates/githooks/`' and then house-style's own checks, and a clone turns
 them on with `git config core.hooksPath .githooks`, as a project's; its `.claude/` holds the
-same settings and start-of-session check as a project's, with one hook of its own for a fault
-run's numbers, and a lesson learnt here goes straight under *Open* in `LESSONS.md`. `bash tests/tooling.sh` plants every fault the hooks, the
+same settings and start-of-session check as a project's, and a lesson learnt here goes straight
+under *Open* in `LESSONS.md`. `bash tests/tooling.sh` plants every fault the hooks, the
 start-of-session check and `check-shared.sh` must catch and checks each is caught.
 
 ## The folders

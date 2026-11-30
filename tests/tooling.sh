@@ -14,8 +14,7 @@
 #     numbers in a message, faults.mjs --planted on a commit touching kit/, the proofs "a
 #     change's faults" and "faults edited since the last commit" on one touching kit/web/test/
 #     or checks/browser.mjs;
-#   - the context hook (tests/context.sh) and house-style's fault-run and whole-run hooks
-#     (tests/fault-run.sh, tests/whole-run.sh);
+#   - the context hook (tests/context.sh);
 #   - the start-of-session check: every fact it must say — a branch behind, commits not
 #     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
 #     a detached HEAD, auto memory left, from a worktree too — and the cases it must keep
@@ -298,36 +297,15 @@ fresh; git -C "$c" remote set-url origin "$ss/gone.git"; check
 quiet "session-start: offline, the fetch failing, it says nothing"
 c="$ss/plain"; mkdir -p "$c"; check
 quiet "session-start: outside a git repository it says nothing"
-# House-style's settings are the template's and two hooks of its own: the fault-run hook on Stop,
-# the whole-run hook before each Bash or PowerShell command.
-own_settings="$(node -e '
-  const fs = require("node:fs"), [t, h] = process.argv.slice(1).map(p => JSON.parse(fs.readFileSync(p, "utf8")));
-  const stop = JSON.stringify(h.hooks?.Stop) === JSON.stringify([{ hooks: [{ type: "command", command: "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/fault-run.mjs\"", timeout: 10 }] }]);
-  const before = JSON.stringify(h.hooks?.PreToolUse) === JSON.stringify([{ matcher: "Bash|PowerShell", hooks: [{ type: "command", command: "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/whole-run.mjs\"", timeout: 10 }] }]);
-  delete h.hooks?.Stop;
-  delete h.hooks?.PreToolUse;
-  console.log(stop && before && JSON.stringify(h) === JSON.stringify(t) ? "same" : "differs");
-' "$(cygpath -m "$here/templates/claude/settings.json" 2> /dev/null || echo "$here/templates/claude/settings.json")" \
-  "$(cygpath -m "$here/.claude/settings.json" 2> /dev/null || echo "$here/.claude/settings.json")")"
-[ "$own_settings" = same ] &&
+diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
-  pass "session-start: house-style's own .claude is the template's, with its fault-run and whole-run hooks" ||
-  fail "session-start: house-style's own .claude is the template's, with its fault-run and whole-run hooks"
+  pass "session-start: house-style's own .claude is the template's" ||
+  fail "session-start: house-style's own .claude is the template's"
 
 # --- The context hook --------------------------------------------------------------------
 # Its checks in their own file, which tests/context-faults.sh runs alone.
 
 . "$here/tests/context.sh"
-
-# --- The fault-run hook (house-style's own) ----------------------------------------------
-# Its checks in their own file, which tests/fault-run-faults.sh runs alone.
-
-. "$here/tests/fault-run.sh"
-
-# --- The whole-run hook (house-style's own) ----------------------------------------------
-# Its checks in their own file, which tests/whole-run-faults.sh runs alone.
-
-. "$here/tests/whole-run.sh"
 
 # --- check-shared.sh ---------------------------------------------------------------------
 
