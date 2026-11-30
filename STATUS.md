@@ -14,8 +14,8 @@ step 2 (`plan.md` — the 135 open lessons pruned, decisions 1–4 closing fault
 
 **The Gemini trial** (`reviews/gemini-trial-2026-11-30/`, 34 of 40) landed with 2–5; owner
 decision (`result.md`): Gemini on `main` beside Opus, no routine second-model review. Full
-`CLAUDE.md` → `AGENTS.md` rename + `agy` support built here, waiting on live `agy` + Claude Code
-smoke test before carrying. Manhwara's `trial/gemini-2` waits for its 4 items (150-run repeat).
+`CLAUDE.md` → `AGENTS.md` rename + `agy` support built and live smoke-tested (`agy` + Claude Code
+both green, ready to carry). Manhwara's `trial/gemini-2` waits for its 4 items (150-run repeat).
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
 (f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
