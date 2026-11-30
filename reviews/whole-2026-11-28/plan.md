@@ -22,7 +22,7 @@ looks at its whole now, before carrying anything more, and carries once afterwar
 
 ## The budget
 
-Each step leaves `templates/CLAUDE.md`, `LESSONS.md` and the prompts shorter in bytes than it found
+Each step leaves `templates/AGENTS.md`, `LESSONS.md` and the prompts shorter in bytes than it found
 them; anything new replaces something.
 
 ## The steps
@@ -45,8 +45,7 @@ Each about a session, each ending in numbered decisions for the owner.
    duplicated code at the pre-commit), and one prompt for a project's health pass on the list of
    step 1 (one thing in many places, logging twice, needless complexity, assumptions no longer
    true), one shape for every project, done in each project at its Round.
-5. **The carry,** once, with all of it: the trimmed rules, the hooks, *Commits*, rule 14's change,
-   the health-pass prompt, and the `agy` support (`reviews/gemini-trial-2026-11-30/`: the one-line
-   `AGENTS.md`, `.agents/hooks/agy.mjs` seen to fail in `tooling.sh` first, the 24,000-byte check),
-   after which Gemini works on `main` beside Opus with no second model by routine (the owner,
-   11-30).
+5. **The carry,** once, with what steps 2–4 produce: the trimmed rules, any new hooks or checks,
+   and the health-pass prompt. (The full `CLAUDE.md` → `AGENTS.md` rename, `.agents/` hooks,
+   24,000-byte check, rule 14's change and *Commits* were carried early on 11-30, all 9 in sync;
+   Gemini works on `main` beside Opus with no routine second-model review, per the owner, 11-30.)

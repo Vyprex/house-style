@@ -12,10 +12,8 @@ plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Next:
 step 2 (`plan.md` — the 135 open lessons pruned, decisions 1–4 closing fault-machinery entries).**
 
-**The Gemini trial** (`reviews/gemini-trial-2026-11-30/`, 34 of 40) landed with 2–5; owner
-decision (`result.md`): Gemini on `main` beside Opus, no routine second-model review. Full
-`CLAUDE.md` → `AGENTS.md` rename + `agy` support built and live smoke-tested (`agy` + Claude Code
-both green, ready to carry). Manhwara's `trial/gemini-2` waits for its 4 items (150-run repeat).
+**The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
+in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
 (f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
@@ -26,8 +24,8 @@ one): `reviews/h7-2026-11-24/concept.md`; A–D and the kinds under *Animations*
 … 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No owner's look for what a
 measure says (the owner's word, 11-25, `LESSONS.md`).
 **H7 stays open** (the owner, 11-25): its tag (on its gates) and *Changes* H7 in `INTERFACE.md`
-wait until Manhwara is ready for its carry. **Hooks** in all 9 (11-27); rule 14's *where one
-fits* (b8284bc) reaches each at its Round.
+wait until Manhwara is ready for its carry. **Hooks, `AGENTS.md`, `.agents/`, rule 14 and
+*Commits*** in all 9 (11-30).
 **What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
 Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
 blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
@@ -41,9 +39,9 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 **The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
-it fails again. The kit's next work waits for Manhwara's tags Round. *Commits* (§ Done) reaches
-each project at the carry. With faults.mjs's next change: `touchedBy`'s comment, and *a whole
-run is due … start one, detached* reworded as one the owner may ask for.
+it fails again. The kit's next work waits for Manhwara's tags Round. With faults.mjs's next change:
+`touchedBy`'s comment, and *a whole run is due … start one, detached* reworded as one the owner may
+ask for.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -330,6 +328,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-11-30 — Gemini trial, `AGENTS.md` and `agy` carry** (5522ef8, 4765e39, 170ebaa):
+  Gemini on `main` beside Opus; `AGENTS.md`, `.agents/`, rule 14 and *Commits* carried to all 9
+  (`check-shared.sh` in sync); Manhwara's `trial/gemini-2` landed (bc602f4, Round 38 closed).
 - **2026-11-28 — Commits** (d8865de): committed once tests pass, a slower check after; subjects
   say what changed. `--changed <rev>` (8108863), the rules (3469cad), the pre-commit's second proof
   (ec72793), its fault run by Git's `bin\bash.exe`: 15 ran, 15 caught, 0 missed (b95b4a8).

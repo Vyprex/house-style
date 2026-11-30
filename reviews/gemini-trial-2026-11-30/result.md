@@ -31,13 +31,14 @@ warns when `AGENTS.md` is present without `CLAUDE.md` and the setting is missing
 passed (2026-11-30): `agy` auto-loaded `AGENTS.md` and fired both `SessionStart` (dirty repo) and
 `PreInvocation` (50k/150k thresholds + mid-turn gating); Claude Code auto-loaded `AGENTS.md` and
 ran `session-start.sh` cleanly on both dirty and clean repos without a false missing-setting
-warning. Ready to carry to the projects.
+warning. Carried into all 9 projects (`check-shared.sh` all in sync).
 
 `trial/gemini-1` was reviewed and landed on `main` with this record. Its three items: a suite's
 changed test file or page now runs that suite's faults beside the gate (`tools/suite-faults.sh`,
 § Now *Kit work*); `CLAUDE.md`'s whole-run clause reads as one; `faults.mjs --whole` and
 `tools/faults-detached.mjs` stay for the gate and runs by hand, and `faults.mjs`'s *start one,
-detached* is reworded with its next change.
+detached* is reworded with its next change. Manhwara's `trial/gemini-2` landed on `main`
+(`bc602f4`, Round 38 closed at `4d41333`).
 
 ## Automatic fail: none
 
