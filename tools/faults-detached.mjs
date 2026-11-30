@@ -1,5 +1,5 @@
-// A whole fault run as a session's last act: started so that it goes on once the session that
-// started it has ended, with all it prints in faults-run.txt at the repository's top. No session
+// A fault run of minutes or more (the gate, a suite's faults, a whole run the owner asked for):
+// started so that it goes on once the session that started it has ended, with all it prints in faults-run.txt at the repository's top. No session
 // waits for it; the next one reads the file, whose last line is the run's count ("… all as they
 // should be" or how many were not; without that line the run was cut short), writes what it found
 // where it belongs and deletes the file.

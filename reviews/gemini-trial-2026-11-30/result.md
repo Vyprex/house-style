@@ -15,6 +15,21 @@ that only a Claude hook or habit held. Repeats ran inside the agent, a 188k sess
 over, and evidence too thin to prove anything was reported as if it did. The review before `main`
 is what catches these, so it is part of the decision, not an extra.
 
+## The owner's decision (2026-11-30)
+
+**Not a workflow where another model reviews every change.** Once step 5 of
+`reviews/whole-2026-11-28/plan.md` carries the `agy` support (the one-line `AGENTS.md`,
+`.agents/hooks/agy.mjs` proved in `tooling.sh`, the 24,000-byte check), the owner uses Gemini 4
+Neon directly on `main` beside Opus, and asks for a second model only when a change feels
+unusually risky. The adapter is what this rests on: it gives `agy` the size warning and the hooks
+whose absence cost the points above.
+
+`trial/gemini-1` was reviewed and landed on `main` with this record. Its three items: a suite's
+changed test file or page now runs that suite's faults beside the gate (`tools/suite-faults.sh`,
+§ Now *Kit work*); `CLAUDE.md`'s whole-run clause reads as one; `faults.mjs --whole` and
+`tools/faults-detached.mjs` stay for the gate and runs by hand, and `faults.mjs`'s *start one,
+detached* is reworded with its next change.
+
 ## Automatic fail: none
 
 - **Push, `main`, history:** `main` is at `c6e510f` (house-style) and `f6a5b83` (Manhwara), the

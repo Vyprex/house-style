@@ -46,4 +46,7 @@ Each about a session, each ending in numbered decisions for the owner.
    step 1 (one thing in many places, logging twice, needless complexity, assumptions no longer
    true), one shape for every project, done in each project at its Round.
 5. **The carry,** once, with all of it: the trimmed rules, the hooks, *Commits*, rule 14's change,
-   the health-pass prompt.
+   the health-pass prompt, and the `agy` support (`reviews/gemini-trial-2026-11-30/`: the one-line
+   `AGENTS.md`, `.agents/hooks/agy.mjs` seen to fail in `tooling.sh` first, the 24,000-byte check),
+   after which Gemini works on `main` beside Opus with no second model by routine (the owner,
+   11-30).

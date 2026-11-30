@@ -9,27 +9,25 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
 plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
-(`step1.md`, *Decided*: the owner left all seven to the session, 11-28; the kit holds at H7,
-whole-run and fault-run hooks and tests gone, rules and `templates/CLAUDE.md` updated). **Next:
+(`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Next:
 step 2 (`plan.md` — the 135 open lessons pruned, decisions 1–4 closing fault-machinery entries).**
+
+**The Gemini trial** (`reviews/gemini-trial-2026-11-30/`, 34 of 40) landed, with 2–5 above. The
+owner's decision (11-30, `result.md`): no second model by routine; Gemini works on `main` beside
+Opus once step 5 carries the `agy` support. Manhwara's `trial/gemini-2` waits there, unmerged, for
+the four items `result.md` lists for it (a 150-run repeat outside the agent first).
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
 (f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
 *Bring the interface up to H5* (d8e3383, *At the carry* 1–5); no other project changes now
 (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-**Batch H7, D10's motion pass, before Manhwara's carry** (the owner's *sure*, 11-24; its Round 2
-takes H3–H7 in one): `reviews/h7-2026-11-24/concept.md` (read it whole first), looks in
-`taste.html`; bounded by Manhwara's movement rules 1, 2, 4, 8. **A** the sliding marker, **B**
-fades, **C** what opens (now FLIP), **D** the placeholder's shimmer after 300 ms and the reader's
-page waiting with the chapter's title; then four kinds under *Animations* (slides, fades, unfolds,
-loading), reduced motion starting it at Off. One item a commit, each with its `INTERFACE.md` rule
-(*Changes* H7 at the tag), code, tests, the owner's look, the gate. **A–D and the kinds
-committed** (c89cf68 … 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No
-owner's look for what a measure says (the owner's word, 11-25, `LESSONS.md`).
-**H7 stays open, kit work goes on** (the owner, 11-25: Manhwara is not ready for its carry
-yet). The tag (on its gates, `step1.md` decision 2) and *Changes* H7 in `INTERFACE.md` wait
-until Manhwara is ready, then its carry.
-**Hooks** in all 9 (11-27); rule 14's *where one fits* (b8284bc) reaches each at its Round.
+**Batch H7, D10's motion pass** (the owner's *sure*, 11-24; Manhwara's Round 2 takes H3–H7 in
+one): `reviews/h7-2026-11-24/concept.md`; A–D and the kinds under *Animations* committed (c89cf68
+… 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No owner's look for what a
+measure says (the owner's word, 11-25, `LESSONS.md`).
+**H7 stays open** (the owner, 11-25): its tag (on its gates) and *Changes* H7 in `INTERFACE.md`
+wait until Manhwara is ready for its carry. **Hooks** in all 9 (11-27); rule 14's *where one
+fits* (b8284bc) reaches each at its Round.
 **What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
 Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
 blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
@@ -44,15 +42,15 @@ and H7's marks. That pass waits for Manhwara's tags Round.
 configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
 made while what is above it still folds*), passed every one since, cause unseen; looked into if
 it fails again. The kit's next work waits for Manhwara's tags Round. *Commits* (§ Done) reaches
-each project at the carry. `touchedBy`'s comment: with faults.mjs's next change.
+each project at the carry. With faults.mjs's next change: `touchedBy`'s comment, and *a whole
+run is due … start one, detached* reworded as one the owner may ask for.
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
 then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new device*, says
 (anything needed may be installed); a value that differs from the block is asked of the owner.
-The settings the newer device sets beyond the block
-(`autoCompactEnabled`, `verbose`, `editorMode`, `pluginConfigs`) stay out of it, on the owner's
-word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
+The newer device's settings beyond the block (`autoCompactEnabled`, `verbose`, `editorMode`,
+`pluginConfigs`) stay out of it, on the owner's word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
 only `authenticate` and `complete_authentication`, so no lookup can happen, and not being used
 does not show it would not help. See in `/mcp` whether that device is signed in, run `node
 tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
@@ -69,9 +67,11 @@ the turns (owner message to the next) that grew past ~150k, by how much; recomme
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
 it touches and is committed; **the gate** (`faults.mjs --changed <rev>`, before the item's first
-commit) runs once per item at its end, plus by name for misses. Under 2.5 GB free `atOnceOf`
-(`runs.mjs`) goes 1 at once by itself (item 8a); there, run controls alone first (its stepper timing
-failed a clean pass 4 at once, and 11-21 1 at once at 0.78 GB free; its limit kept, item 8b).
+commit) runs once per item at its end, plus by name for misses; a suite's changed test file or
+page adds its faults whole (`bash tools/suite-faults.sh <suite>`), harness lines in no function
+go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at once by itself (item
+8a); there, run controls alone first (its stepper timing failed a clean pass 4 at once, and 11-21
+1 at once at 0.78 GB free; its limit kept, item 8b).
 **kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
 271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
 

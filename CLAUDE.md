@@ -28,8 +28,8 @@ the owner wants.
   ran, how many were caught and how many missed, never "all caught" alone (the commit-msg hook
   refuses a message without them). A run of minutes or more (the gate) is started outside Claude
   Code (PowerShell `Start-Process`, its output to a log), so a stop for low memory never reaches
-  it, and watched with Monitor (the owner's word). Whole runs are no longer run: a tag is cut on
-  its items' gates (`faults.mjs --whole` stays only for running by hand).
+  it, and watched with Monitor (the owner's word). A tag is cut on its items' gates, with no
+  whole run; `faults.mjs --whole` is left for one the owner asks for.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/CLAUDE.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
