@@ -1,6 +1,6 @@
-// Claude Code status line: the model and its effort, the context in use (red with "!" from 200k;
-// the handover of rule 11 is told by .claude/hooks/context.mjs, not here) and the folder. Reads
-// the status line JSON on stdin.
+// Claude Code and Antigravity (agy) status line: the model and its effort, the context in use
+// (red with "!" from 200k; the handover of rule 11 is told by .claude/hooks/context.mjs and
+// .agents/hooks/agy.mjs, not here) and the folder. Reads the status line JSON on stdin.
 const fs = require('fs');
 const path = require('path');
 let raw = '';
@@ -9,10 +9,10 @@ process.stdin.on('end', () => {
   let j = {};
   try { j = JSON.parse(raw); } catch { /* print what can be printed */ }
 
-  // The effort level: from the input if it carries one, else from the settings files.
-  let effort = (j.effort && (j.effort.level || j.effort)) || j.effort_level || j.effortLevel || '';
+  // The effort level: from the input if it carries one, else from Claude Code's settings files.
+  let effort = (j.model && j.model.effort) || (j.effort && (j.effort.level || j.effort)) || j.effort_level || j.effortLevel || '';
   if (typeof effort !== 'string') effort = '';
-  if (!effort) {
+  if (!effort && j.product !== 'antigravity') {
     const dir = (j.workspace && j.workspace.project_dir) || (j.workspace && j.workspace.current_dir) || j.cwd || '';
     const files = [
       dir && path.join(dir, '.claude', 'settings.local.json'),
@@ -28,7 +28,8 @@ process.stdin.on('end', () => {
   }
 
   const model = (j.model && j.model.display_name) || '';
-  const modelPart = [model, effort].filter(Boolean).join(' · ');
+  const hasEffort = effort && new RegExp(`\\(${effort.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)$`, 'i').test(model);
+  const modelPart = [model, hasEffort ? '' : effort].filter(Boolean).join(' · ');
 
   const u = (j.context_window || {}).current_usage;
   let ctx = '';

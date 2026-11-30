@@ -1,6 +1,7 @@
-// Says whether this device is set up as README.md, "A new device", asks: Claude Code's user settings
-// against the block there, the plugins, each language server proved by an `initialize` it answers,
-// and what the builds need. Changes nothing. Exits 1 if anything is missing or differs.
+// Says whether this device is set up as README.md, "A new device", asks: Claude Code's and agy's
+// user settings against the blocks there, the plugins, each language server proved by an
+// `initialize` it answers, and what the builds need. Changes nothing. Exits 1 if anything is
+// missing or differs.
 //   node tools/check-device.mjs
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -26,32 +27,42 @@ const run = (command) => {
   return { code: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() };
 };
 
-// --- Settings, against the block. A value in env that is no plain flag is never printed.
-console.log('--- settings');
+// --- Settings, against the blocks. A value in env that is no plain flag is never printed.
 const readme = readFileSync(join(house, 'README.md'), 'utf8');
-const block = JSON.parse(readme.match(/Merge this into[\s\S]*?```json\r?\n([\s\S]*?)```/)[1]);
-const settingsFile = join(home, '.claude', 'settings.json');
-const here = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : {};
 const NESTED = ['env', 'enabledPlugins', 'statusLine', 'pluginConfigs'];
 const flat = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => (NESTED.includes(k) && v && typeof v === 'object'
   ? Object.entries(v).map(([n, w]) => [`${k}.${n}`, w]) : [[k, v]])));
 const shown = (k, v) => (k.startsWith('env.') && !/^(0|1|true|false)$/.test(String(v))
   ? '<masked>' : JSON.stringify(v));
-const want = flat(block), have = flat(here);
-for (const k of Object.keys(want)) {
-  if (!(k in have)) bad(`${k} is missing (the block: ${shown(k, want[k])})`);
-  else if (JSON.stringify(want[k]) !== JSON.stringify(have[k])) {
-    bad(`${k} differs (the block: ${shown(k, want[k])}, here: ${shown(k, have[k])})`);
-  } else ok(k);
-}
-for (const k of Object.keys(have)) if (!(k in want)) note(`${k} is set here and not in the block`);
+const checkSettings = (heading, target, settingsFile) => {
+  console.log(`--- ${heading}`);
+  const re = new RegExp(`Merge this into \`${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\`[\\s\\S]*?\`\`\`json\\r?\\n([\\s\\S]*?)\`\`\``);
+  const block = JSON.parse(readme.match(re)[1]);
+  const here = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : {};
+  const want = flat(block), have = flat(here);
+  for (const k of Object.keys(want)) {
+    if (!(k in have)) bad(`${k} is missing (the block: ${shown(k, want[k])})`);
+    else if (JSON.stringify(want[k]) !== JSON.stringify(have[k])) {
+      bad(`${k} differs (the block: ${shown(k, want[k])}, here: ${shown(k, have[k])})`);
+    } else ok(k);
+  }
+  for (const k of Object.keys(have)) if (!(k in want)) note(`${k} is set here and not in the block`);
+  return block;
+};
+
+const block = checkSettings('settings', '~/.claude/settings.json', join(home, '.claude', 'settings.json'));
+checkSettings('agy settings', '~/.gemini/antigravity-cli/settings.json', join(home, '.gemini', 'antigravity-cli', 'settings.json'));
 
 // --- The status line, line ends aside.
 console.log('--- status line');
 const text = (f) => readFileSync(f, 'utf8').replace(/\r/g, '');
-const line = join(home, '.claude', 'statusline.js');
-check(existsSync(line) && text(line) === text(join(house, 'tools', 'statusline.js')),
-  '~/.claude/statusline.js is tools/statusline.js');
+const src = text(join(house, 'tools', 'statusline.js'));
+for (const [label, file] of [
+  ['~/.claude/statusline.js', join(home, '.claude', 'statusline.js')],
+  ['~/.gemini/antigravity-cli/statusline.js', join(home, '.gemini', 'antigravity-cli', 'statusline.js')],
+]) {
+  check(existsSync(file) && text(file) === src, `${label} is tools/statusline.js`);
+}
 
 // --- Plugins: each one the block turns on.
 console.log('--- plugins');

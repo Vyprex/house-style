@@ -185,6 +185,24 @@ the same:
    MacroManager, and each Android project's git-ignored `local.properties`, which Android Studio
    writes on first open.
 
+**Antigravity (`agy`)'s user settings** work the same way:
+
+1. Copy `tools/statusline.js` to `~/.gemini/antigravity-cli/` (the same script Claude Code uses).
+2. Merge this into `~/.gemini/antigravity-cli/settings.json`, and change it here when it changes
+   there:
+
+   ```json
+   {
+     "statusLine": {
+       "type": "command",
+       "command": "node %USERPROFILE%\\.gemini\\antigravity-cli\\statusline.js"
+     }
+   }
+   ```
+
+   (`agy` runs `statusLine.command` through `cmd /c` on Windows, which expands `%USERPROFILE%`
+   rather than `~` in an argument.)
+
 `node tools/check-device.mjs` says whether a device is set up as these steps ask, changing nothing:
 what fails is set up as above. A value set on a device and not in the block is only noted.
 
