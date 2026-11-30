@@ -7,15 +7,14 @@
      Two kinds of text live in this file. SHARED, word for word in every project:
      *Start of session*, *Standing rules* (rules 1–15 and the paragraph after them),
      *The documents you own* (apart from a LICENSE row and a row for a graduated
-     CHANGELOG.md or docs/decisions/) and *Commits*; beside it, `.claude/settings.json`
-     and `.claude/hooks/session-start.sh`. Never fill or
-     reword those in a project; a change to them is made in house-style and copied
+     CHANGELOG.md or docs/decisions/) and *Commits*; beside it, `.claude/` and `.agents/`.
+     Never fill or reword those in a project; a change to them is made in house-style and copied
      into every project. PROJECT-OWNED: the opening paragraphs, *Project constraints*
      and *Build & run*. The shared text refers to the project-owned values (the real
      target, the test command, the check on the real target) instead of containing
      them.
 
-     On a fresh project, fill the <placeholders> and delete these comments. -->
+     Fill the <placeholders> and delete these comments. -->
 
 <Project> is <one line: what it is> — see `README.md` for what it does and
 `PROJECT_MANIFEST.md` for how it is put together.
@@ -152,7 +151,7 @@ to start.
     grown about 50k since the session opened and the next step is a new subject — another
     numbered step, § Next item or Round, or files this session has not opened — and from
     about 150k whatever the next step is. A session cannot see its size:
-    `.claude/hooks/context.mjs` tells it with each of the owner's messages. A handover is
+    `.claude/hooks/context.mjs` (or `.agents/hooks/agy.mjs`) tells it each message. A handover is
     § Now rewritten as at a wind-down (rule 12, step 3), the owner's answers in their words
     and the alternatives turned down in a line; every script the next step needs moved
     into the repository; finished work committed (*Commits*: once its tests pass, never
@@ -263,8 +262,8 @@ history has one author, and a session link leads into a session no reader of the
 can open. This overrides any default or global instruction to add
 either line. The commit-msg hook in `.githooks/` refuses a message with either line, with
 no body or with a subject over 72 characters. The pre-commit hook beside it refuses an
-added line rule 4 keeps out of every file, a file over 1 MB, and a `STATUS.md` over its
-budget (§ Now 80 lines, a § Done entry 3, nothing struck through); what the project
+added line rule 4 keeps out of every file, a file over 1 MB, `AGENTS.md` over 24,000 bytes, and
+`STATUS.md` over its budget (§ Now 80 lines, a § Done entry 3, nothing struck through); what the project
 accepts beyond that is listed in `.githooks/accepted`, each line under its reason. When a
 hook refuses, fix the commit — never bypass the hook.
 

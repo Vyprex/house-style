@@ -12,12 +12,12 @@ the owner wants.
 
 ## How the work is done here
 
-- The standing rules of `templates/CLAUDE.md` are the projects'; here these hold: decisions are
+- The standing rules of `templates/AGENTS.md` are the projects'; here these hold: decisions are
   the owner's (a prompt says where to wait for them); the repositories are private, and still
   nothing bound to one device and no secret goes into any file (rule 4); edits are made with the editor tools, a script only from
   a file that stops at its first failure (`templates/DEVELOPMENT.windows.md`); a check is seen to
   fail before it is trusted (`bash tests/tooling.sh` plants each fault).
-- **What is learnt goes into the repository** (rule 15 of `templates/CLAUDE.md`; auto memory is
+- **What is learnt goes into the repository** (rule 15 of `templates/AGENTS.md`; auto memory is
   off by `.claude/settings.json`, the same as a project's): about how the work is done, an entry
   under *Open* in `LESSONS.md`; about house-style's own work, its documents. What the
   start-of-session check finds is said first, as in a project.
@@ -31,13 +31,13 @@ the owner wants.
   it, and watched with Monitor (the owner's word). A tag is cut on its items' gates, with no
   whole run; `faults.mjs --whole` is left for one the owner asks for.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
-  `templates/CLAUDE.md`).
+  `templates/AGENTS.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
   spans more than one session — what is done, what is half-done, the exact next step — and a
-  session hands over as rule 11 of `templates/CLAUDE.md` says: at a point where it returns to the
+  session hands over as rule 11 of `templates/AGENTS.md` says: at a point where it returns to the
   owner, grown about 50k and on to a new subject, or from about 150k whatever the next step is
   (`.claude/hooks/context.mjs` tells it its size).
-- **Commits** follow *Commits* in `templates/CLAUDE.md`, checked by the same hooks and then
+- **Commits** follow *Commits* in `templates/AGENTS.md`, checked by the same hooks and then
   house-style's own (`.githooks/`, turned on by `git config core.hooksPath .githooks` in a clone,
   as in a project): a fault run's numbers in the message, and `faults.mjs --planted` for a commit
   touching `kit/` (the owner's word, 2026-11-20); kit code is committed once its suites pass, and

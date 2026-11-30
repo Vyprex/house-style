@@ -57,10 +57,10 @@ origin, its decision, where it went and which projects it is carried into. Commi
 house-style in the house commit style.
 
 **Step 6 — Carry it into the projects.** When a change touched the shared text of
-`templates/CLAUDE.md`, a hook or `templates/claude/` (see `README.md`, *Shared and
+`templates/AGENTS.md`, a hook, `templates/claude/` or `templates/agents/` (see `README.md`, *Shared and
 project-owned*), copy it into every project word for word — the shared text into its
-`CLAUDE.md`, leaving everything project-owned untouched, a hook into `.githooks/` under its own
-name, staged executable with `git add --chmod=+x`, `templates/claude/` into `.claude/`. Every
+`AGENTS.md`, leaving everything project-owned untouched, a hook into `.githooks/` under its own
+name, staged executable with `git add --chmod=+x`, `templates/claude/` into `.claude/` and `templates/agents/` into `.agents/`. Every
 `**For the house rules:**` entry decided in this collection is deleted from its project's
 § Next, `LESSONS.md` keeping the decision. Run `bash check-shared.sh` again:
 every project must show "in sync". A change to `interface/INTERFACE.md` or the kit is made and

@@ -12,10 +12,10 @@ plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Next:
 step 2 (`plan.md` — the 135 open lessons pruned, decisions 1–4 closing fault-machinery entries).**
 
-**The Gemini trial** (`reviews/gemini-trial-2026-11-30/`, 34 of 40) landed, with 2–5 above. The
-owner's decision (11-30, `result.md`): no second model by routine; Gemini works on `main` beside
-Opus once step 5 carries the `agy` support. Manhwara's `trial/gemini-2` waits there, unmerged, for
-the four items `result.md` lists for it (a 150-run repeat outside the agent first).
+**The Gemini trial** (`reviews/gemini-trial-2026-11-30/`, 34 of 40) landed with 2–5; owner
+decision (`result.md`): Gemini on `main` beside Opus, no routine second-model review. Full
+`CLAUDE.md` → `AGENTS.md` rename + `agy` support built here, waiting on live `agy` + Claude Code
+smoke test before carrying. Manhwara's `trial/gemini-2` waits for its 4 items (150-run repeat).
 
 **H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
 (f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
@@ -50,9 +50,10 @@ and every clone), `git config core.hooksPath .githooks` in house-style (its own 
 then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new device*, says
 (anything needed may be installed); a value that differs from the block is asked of the owner.
 The newer device's settings beyond the block (`autoCompactEnabled`, `verbose`, `editorMode`,
-`pluginConfigs`) stay out of it, on the owner's word. Also, for Context7, whose account the owner is deciding on: signed out, it offers a session
-only `authenticate` and `complete_authentication`, so no lookup can happen, and not being used
-does not show it would not help. See in `/mcp` whether that device is signed in, run `node
+other `pluginConfigs`) stay out of it, on the owner's word (`cc-plugin-agents-md@builtin` is in
+the block). For Context7, whose account the owner is deciding on: signed out, it offers only
+`authenticate` and `complete_authentication`, so no lookup can happen, and not being used does
+not show it would not help. See in `/mcp` whether that device is signed in, run `node
 tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
 owner how many of the web lookups were for a library's or framework's documentation, and, where
 the commits or `LESSONS.md` show it, what an outdated API cost. And run `node tools/sessions.mjs`

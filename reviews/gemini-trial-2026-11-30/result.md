@@ -17,12 +17,18 @@ is what catches these, so it is part of the decision, not an extra.
 
 ## The owner's decision (2026-11-30)
 
-**Not a workflow where another model reviews every change.** Once step 5 of
-`reviews/whole-2026-11-28/plan.md` carries the `agy` support (the one-line `AGENTS.md`,
-`.agents/hooks/agy.mjs` proved in `tooling.sh`, the 24,000-byte check), the owner uses Gemini 4
-Neon directly on `main` beside Opus, and asks for a second model only when a change feels
-unusually risky. The adapter is what this rests on: it gives `agy` the size warning and the hooks
-whose absence cost the points above.
+**Not a workflow where another model reviews every change.** The owner uses Gemini 4 Neon
+directly on `main` beside Opus, and asks for a second model only when a change feels unusually
+risky. The adapter is what this rests on: it gives `agy` the size warning and the hooks whose
+absence cost the points above.
+
+**Override on `AGENTS.md` and timing (2026-11-30):** instead of waiting for step 5 and using a
+one-line wrapper file, the owner chose the full rename `CLAUDE.md` → `AGENTS.md` built and
+proved in `house-style` now. To answer the silent-drop risk below on every device,
+`pluginConfigs.cc-plugin-agents-md@builtin` (`instructionFiles: "claude-md-or-agents-md"`) goes
+into `README.md`'s settings block and `tools/check-device.mjs`, and `.claude/hooks/session-start.sh`
+warns when `AGENTS.md` is present without `CLAUDE.md` and the setting is missing. Carrying to
+the projects waits on a live `agy` CLI + Claude Code smoke test.
 
 `trial/gemini-1` was reviewed and landed on `main` with this record. Its three items: a suite's
 changed test file or page now runs that suite's faults beside the gate (`tools/suite-faults.sh`,

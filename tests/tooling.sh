@@ -9,22 +9,24 @@
 #   - the hooks' own mode in the index: without the executable bit git on Linux and macOS
 #     skips them;
 #   - the pre-commit hook: what it must find in an added line and what it must not, a hit
-#     named and never printed, a project's own list, the size limit, and STATUS.md's budget;
+#     named and never printed, a project's own list, the size limit, AGENTS.md's 24,000-byte
+#     limit, and STATUS.md's budget;
 #   - house-style's own hooks (tests/house-hooks.sh): the shared ones run first, a fault run's
 #     numbers in a message, faults.mjs --planted on a commit touching kit/, the proofs "a
 #     change's faults" and "faults edited since the last commit" on one touching kit/web/test/
 #     or checks/browser.mjs;
-#   - the context hook (tests/context.sh);
+#   - the context hook (tests/context.sh) and the agy hook adapter (tests/agy.sh);
 #   - the start-of-session check: every fact it must say — a branch behind, commits not
 #     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
-#     a detached HEAD, auto memory left, from a worktree too — and the cases it must keep
-#     quiet: clean, a git-ignored file, the memory index alone, offline, no repository;
-#   - check-shared.sh: a folder with no git repository, a git folder with no CLAUDE.md, a
+#     a detached HEAD, auto memory left, from a worktree too, missing Claude Code AGENTS.md
+#     setting — and the cases it must keep quiet: clean, a git-ignored file, the memory index
+#     alone, offline, no repository, Claude Code setting present, or agy host;
+#   - check-shared.sh: a folder with no git repository, a git folder with no AGENTS.md, a
 #     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook missing, changed,
-#     untracked or committed without the executable bit, the settings or the start-of-session
-#     check missing, changed or never committed, the entries for the house rules counted, and
-#     a kit copy edited, with a file gone or added, missing, later than its tag, or at a number
-#     with no tag, against a house-style of its own;
+#     untracked or committed without the executable bit, the settings, the start-of-session
+#     check, or the agy hooks missing, changed or never committed, the entries for the house
+#     rules counted, and a kit copy edited, with a file gone or added, missing, later than
+#     its tag, or at a number with no tag, against a house-style of its own;
 #   - the house checks align.mjs and tokens.mjs on their planted pages.
 #
 # Usage: bash tests/tooling.sh. Exit status 1 when any check fails.
@@ -175,6 +177,18 @@ git -C "$pc" commit -q -m "Edge" -m "Body." > /dev/null 2>&1 && pass "pre-commit
 head -c 2000000 /dev/zero > "$pc/big.bin" && git -C "$pc" add -A
 git -C "$pc" commit -q -m "Big" -m "Body." > /dev/null 2>&1 && pass "pre-commit: a listed large file passes" || { fail "pre-commit: a listed large file passes"; git -C "$pc" reset -q; }
 
+# AGENTS.md size: one byte over 24,000 is refused (root or nested); exactly 24,000 passes.
+head -c 24001 /dev/zero | tr '\0' 'a' > "$pc/AGENTS.md" && git -C "$pc" add -A
+if git -C "$pc" commit -q -m "Big agents" -m "Body." > "$tmp/pc-out" 2>&1; then fail "pre-commit refuses AGENTS.md over 24,000 bytes"; else
+  grep -q 'AGENTS.md (24001 bytes; at most 24000)' "$tmp/pc-out" && pass "pre-commit refuses AGENTS.md over 24,000 bytes" || fail "pre-commit refuses AGENTS.md over 24,000 bytes (named)"
+  git -C "$pc" reset -q && rm "$pc/AGENTS.md"; fi
+head -c 24000 /dev/zero | tr '\0' 'a' > "$pc/AGENTS.md" && git -C "$pc" add -A
+git -C "$pc" commit -q -m "Edge agents" -m "Body." > /dev/null 2>&1 && pass "pre-commit passes AGENTS.md of exactly 24,000 bytes" || { fail "pre-commit passes AGENTS.md of exactly 24,000 bytes"; git -C "$pc" reset -q --hard; }
+mkdir -p "$pc/templates" && head -c 24001 /dev/zero | tr '\0' 'a' > "$pc/templates/AGENTS.md" && git -C "$pc" add -A
+if git -C "$pc" commit -q -m "Big nested agents" -m "Body." > "$tmp/pc-out" 2>&1; then fail "pre-commit refuses nested AGENTS.md over 24,000 bytes"; else
+  grep -q 'templates/AGENTS.md (24001 bytes; at most 24000)' "$tmp/pc-out" && pass "pre-commit refuses nested AGENTS.md over 24,000 bytes" || fail "pre-commit refuses nested AGENTS.md over 24,000 bytes (named)"
+  git -C "$pc" reset -q && rm -rf "$pc/templates"; fi
+
 # STATUS.md's budget: § Now at most 80 lines, a § Done entry at most 3, nothing struck through.
 lines() { local i; for i in $(seq "$1"); do printf '%s\n' "${2:-a line}"; done; }
 long() { local i; for i in $(seq "$1"); do printf '%s' "${2:-x}"; done; printf '\n'; }
@@ -297,15 +311,36 @@ fresh; git -C "$c" remote set-url origin "$ss/gone.git"; check
 quiet "session-start: offline, the fetch failing, it says nothing"
 c="$ss/plain"; mkdir -p "$c"; check
 quiet "session-start: outside a git repository it says nothing"
+# AGENTS.md auto-load guard: warns in Claude Code when AGENTS.md exists without CLAUDE.md
+# and ~/.claude/settings.json lacks cc-plugin-agents-md with claude-md-or-agents-md or agents-md.
+fresh; printf '# Rules\n' > "$c/AGENTS.md" && git -C "$c" add -A && git -C "$c" commit -q -m "Agents" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
+rm -f "$ss/home/.claude/settings.json"; check
+says "session-start: AGENTS.md with no ~/.claude/settings.json warns" 'AGENTS\.md was not auto-loaded.*read AGENTS\.md now'
+mkdir -p "$ss/home/.claude"
+printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"claude-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
+says "session-start: AGENTS.md with claude-md setting warns" 'AGENTS\.md was not auto-loaded'
+printf '{"pluginConfigs":{"other-plugin":{"options":{"instructionFiles":"agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
+says "session-start: AGENTS.md with another plugin's setting warns" 'AGENTS\.md was not auto-loaded'
+printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"claude-md-or-agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
+quiet "session-start: AGENTS.md with claude-md-or-agents-md setting says nothing"
+printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
+quiet "session-start: AGENTS.md with agents-md setting says nothing"
+rm -f "$ss/home/.claude/settings.json"
+out="$(HOME="$ss/home" CLAUDE_PROJECT_DIR="$c" HOUSE_SESSION_HOST=agy bash "$ss_hook" 2>&1)"; code=$?
+quiet "session-start: AGENTS.md under agy host skips Claude Code setting guard"
+printf '# Legacy\n' > "$c/CLAUDE.md" && git -C "$c" add -A && git -C "$c" commit -q -m "Legacy" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
+check
+quiet "session-start: when CLAUDE.md also exists, guard stays quiet"
 diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
   pass "session-start: house-style's own .claude is the template's" ||
   fail "session-start: house-style's own .claude is the template's"
 
-# --- The context hook --------------------------------------------------------------------
-# Its checks in their own file, which tests/context-faults.sh runs alone.
+# --- The context hook and agy hook adapter -----------------------------------------------
+# Their checks in their own files, which tests/context-faults.sh and tests/agy-faults.sh run alone.
 
 . "$here/tests/context.sh"
+. "$here/tests/agy.sh"
 
 # --- check-shared.sh ---------------------------------------------------------------------
 
@@ -322,9 +357,10 @@ project() {
   awk '{ print } /^\| `DEVELOPMENT.md`/ {
          print "| `CHANGELOG.md` | the published history |"
          print "| `docs/decisions/` | the decisions that need their history |" }' \
-    "$here/templates/CLAUDE.md" > "$dir/CLAUDE.md"
+    "$here/templates/AGENTS.md" > "$dir/AGENTS.md"
   cp "$here/templates/DEVELOPMENT.md" "$dir/DEVELOPMENT.md"
   cp -r "$here/templates/claude" "$dir/.claude"
+  cp -r "$here/templates/agents" "$dir/.agents"
   case "$2" in
     nopc)      rm "$dir/.githooks/pre-commit" ;;
     changedpc) printf '%s\n' '# a local edit' >> "$dir/.githooks/pre-commit" ;;
@@ -332,10 +368,13 @@ project() {
     changedss) printf '%s\n' '# a local edit' >> "$dir/.claude/hooks/session-start.sh" ;;
     nocontext) rm "$dir/.claude/hooks/context.mjs" ;;
     changedctx) printf '%s\n' '// a local edit' >> "$dir/.claude/hooks/context.mjs" ;;
+    noagyjson) rm "$dir/.agents/hooks.json" ;;
+    changedagy) printf '%s\n' '// a local edit' >> "$dir/.agents/hooks/agy.mjs" ;;
   esac
   git -C "$dir" add -A
   [ "$2" = untracked ] && git -C "$dir" rm -q --cached .githooks/pre-commit
   [ "$2" = untrackedss ] && git -C "$dir" rm -q --cached .claude/settings.json
+  [ "$2" = untrackedagy ] && git -C "$dir" rm -q --cached .agents/hooks/agy.mjs
   # Planted either way: cp keeps the template's bit on Linux and macOS, and on Windows has none.
   git -C "$dir" update-index --chmod=+x .githooks/commit-msg
   [ -f "$dir/.githooks/pre-commit" ] && [ "$2" != untracked ] && git -C "$dir" update-index --chmod=+x .githooks/pre-commit
@@ -352,8 +391,8 @@ expect() {   # expect <what> <pattern> — in the output of the last run
 all="$tmp/projects"
 project "$all/good"
 git -C "$all/good" worktree add -q "$all/wt" 2> /dev/null
-mkdir -p "$all/nogit" && cp "$here/templates/CLAUDE.md" "$all/nogit/"
-project "$all/noclaude" && rm "$all/noclaude/CLAUDE.md"
+mkdir -p "$all/nogit" && cp "$here/templates/AGENTS.md" "$all/nogit/"
+project "$all/noagents" && rm "$all/noagents/AGENTS.md"
 project "$all/nonexec" nonexec
 project "$all/nonexecpc" nonexecpc
 project "$all/nopc" nopc
@@ -364,6 +403,9 @@ project "$all/changedss" changedss
 project "$all/untrackedss" untrackedss
 project "$all/nocontext" nocontext
 project "$all/changedctx" changedctx
+project "$all/noagyjson" noagyjson
+project "$all/changedagy" changedagy
+project "$all/untrackedagy" untrackedagy
 project "$all/lessons"
 printf '%s\n' '# Lessons' '' '## Next' '' '- **For the house rules:** a correction.' \
   '  - **For the house rules:** another, nested.' '- **For the house interface:** not counted here.' > "$all/lessons/STATUS.md"
@@ -383,7 +425,7 @@ expect "check-shared: a project with graduated rows is in sync"   '^good: in syn
 expect "check-shared: a worktree is checked, and in sync"         '^wt: in sync'
 expect "check-shared: a folder with no git repository differs"    '^nogit: DIFFERS'
 expect "check-shared: ... and says so"                            'not a git repository'
-expect "check-shared: a git folder with no CLAUDE.md differs"     '^noclaude: DIFFERS'
+expect "check-shared: a git folder with no AGENTS.md differs"     '^noagents: DIFFERS'
 within() {   # within <what> <project> <pattern> — in that project's lines of the last run
   if printf '%s\n' "$out" | awk -v p="$2:" 'index($0, p) == 1 { on = 1; print; next } /^[^ ]/ { on = 0 } on' |
      grep -qE "$3"; then pass "$1"; else fail "$1"; fi
@@ -399,6 +441,9 @@ within "check-shared: a start-of-session check changed in a project differs" cha
 within "check-shared: settings never committed differ" untrackedss 'settings\.json is not committed$'
 within "check-shared: a project with no context hook differs" nocontext 'no \.claude/hooks/context\.mjs'
 within "check-shared: a context hook changed in a project differs" changedctx 'context\.mjs differs from the template'
+within "check-shared: a project with no .agents/hooks.json differs" noagyjson 'no \.agents/hooks\.json'
+within "check-shared: an agy hook changed in a project differs" changedagy 'agy\.mjs differs from the template'
+within "check-shared: an agy hook never committed differs" untrackedagy 'agy\.mjs is not committed$'
 expect "check-shared: entries for the house rules are counted, not as a difference" '^lessons: in sync \(2 entries for the house rules, for COLLECT\.md\)$'
 expect "check-shared: ... one in the singular" '^onelesson: in sync \(1 entry for the house rules, for COLLECT\.md\)$'
 [ "$code" = 1 ] && pass "check-shared: exit 1 when any differs" || fail "check-shared: exit 1 when any differs (got $code)"

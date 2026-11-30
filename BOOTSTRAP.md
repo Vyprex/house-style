@@ -12,19 +12,19 @@ is missing.
 0. **The lesson check.** Run *The check* in `C:\Coding\house-style\LESSONS.md` and act on it
    before anything else.
 
-1. **Copy the templates.** Copy CLAUDE.md, PROJECT_MANIFEST.md, README.md, STATUS.md and
+1. **Copy the templates.** Copy AGENTS.md, PROJECT_MANIFEST.md, README.md, STATUS.md and
    DEVELOPMENT.md from the templates into the repository. Paste `DEVELOPMENT.windows.md` into
    DEVELOPMENT.md (every project is developed on this machine) and, for an Android app, the
-   sections of `DEVELOPMENT.android.md` that apply. In CLAUDE.md the shared
+   sections of `DEVELOPMENT.android.md` that apply. In AGENTS.md the shared
    text (see `C:\Coding\house-style\README.md`, *Shared and project-owned*) stays exactly as
    the template has it: it is never filled, reworded or rewrapped. Only the project-owned parts
    are filled.
 
 2. **Fill what is already known**, from the spec or the description: the project name and
-   one-line purpose; the real target in CLAUDE.md's opening paragraph; the manifest's
+   one-line purpose; the real target in AGENTS.md's opening paragraph; the manifest's
    Environment table (language and build tool with the versions installed on this machine —
    read them, do not guess; no library dependency yet, each one arrives with the Round that
-   needs it); the build, test and real-target lines in CLAUDE.md's *Build & run*, the
+   needs it); the build, test and real-target lines in AGENTS.md's *Build & run*, the
    manifest's Build & run and DEVELOPMENT.md. A test command that does not exist yet is
    written as "none yet — <the part that builds it>". Ask only for facts that cannot be read
    or inferred.
@@ -39,7 +39,7 @@ is missing.
      the manifest's **Architecture rules**; Key Decisions its **Design decisions**, each with
      its rationale; Non-Goals a project section `## Non-goals`; Known Platform Limits a project
      section of that name. The two or three invariants the code is most likely to break also
-     go into CLAUDE.md's **Project constraints**, each pointing at its manifest section.
+     go into AGENTS.md's **Project constraints**, each pointing at its manifest section.
    - **The manifest and README describe only what exists.** Behaviour not yet built lives in
      STATUS.md § Next and moves into the manifest in the commit of the Round that builds it.
      README's *What it does* is one short paragraph on what the project is for and that it is
@@ -49,7 +49,7 @@ is missing.
      and the owner's check for it. Failure Behavior rows go with the part that builds them.
    - **STATUS.md § Now:** no Round in flight; the spec's Open Questions are its open
      questions, each with the part that needs it.
-   - Never: CLAUDE.md's *Build & run* "NEVER" lines, and DEVELOPMENT.md.
+   - Never: AGENTS.md's *Build & run* "NEVER" lines, and DEVELOPMENT.md.
    - The Build Order's stand-ins (*Tried first on*) and its Test material: DEVELOPMENT.md —
      the stand-ins as a section on trying a change away from the real target, the Test
      material under *Testing practice*. A git-ignored folder it names goes into .gitignore.
@@ -90,7 +90,7 @@ is missing.
    repository exists, stage both with `git add --chmod=+x .githooks/commit-msg
    .githooks/pre-commit`, or git on Linux and macOS skips them. Copy `templates/claude/` to
    `.claude/` (the settings that turn Claude Code's auto memory off, and the start-of-session
-   check) and add `.claude/hooks/* text eol=lf` to `.gitattributes`; a `.gitignore` leaves
+   check) and `templates/agents/` to `.agents/` (`agy` hooks), and add `.claude/hooks/* text eol=lf` to `.gitattributes`; a `.gitignore` leaves
    `.claude/` committed, ignoring only `.claude/settings.local.json`.
 
 10. **First commit.** Initialise the repository, run `git config core.hooksPath .githooks`, and
@@ -100,7 +100,7 @@ is missing.
     `bash C:\Coding\house-style\check-shared.sh` — the project shows "in sync" — and push to
     the given repository.
 
-No application code in this session. From here on, follow CLAUDE.md — it carries the standing
+No application code in this session. From here on, follow AGENTS.md — it carries the standing
 rules and the commit style and loads every session, so this file is never needed again for the
-project. End with CLAUDE.md's start-of-session report: where things stand, and which Round the
+project. End with AGENTS.md's start-of-session report: where things stand, and which Round the
 owner wants to start.

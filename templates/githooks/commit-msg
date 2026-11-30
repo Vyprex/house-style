@@ -12,7 +12,7 @@
 LC_ALL=C awk '
   function refuse(why) {
     print "commit-msg: " why
-    print "commit-msg: see Commits in CLAUDE.md; fix the message rather than bypass the hook."
+    print "commit-msg: see Commits in AGENTS.md; fix the message rather than bypass the hook."
     exit 1
   }
   { gsub(/\r/, "") }

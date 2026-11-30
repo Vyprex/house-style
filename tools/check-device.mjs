@@ -32,8 +32,8 @@ const readme = readFileSync(join(house, 'README.md'), 'utf8');
 const block = JSON.parse(readme.match(/Merge this into[\s\S]*?```json\r?\n([\s\S]*?)```/)[1]);
 const settingsFile = join(home, '.claude', 'settings.json');
 const here = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : {};
-const NESTED = ['env', 'enabledPlugins', 'statusLine'];
-const flat = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => (NESTED.includes(k)
+const NESTED = ['env', 'enabledPlugins', 'statusLine', 'pluginConfigs'];
+const flat = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => (NESTED.includes(k) && v && typeof v === 'object'
   ? Object.entries(v).map(([n, w]) => [`${k}.${n}`, w]) : [[k, v]])));
 const shown = (k, v) => (k.startsWith('env.') && !/^(0|1|true|false)$/.test(String(v))
   ? '<masked>' : JSON.stringify(v));

@@ -1,7 +1,7 @@
 #!/bin/sh
 # House-style's commit-msg: the shared hook (templates/githooks/commit-msg, every project's), then
 # house-style's own check. A message telling a fault run's ending ("19 caught", "1 missed", "all
-# caught") says how many ran, how many were caught and how many missed (CLAUDE.md, "A fault run
+# caught") says how many ran, how many were caught and how many missed (AGENTS.md, "A fault run
 # is told by its numbers"): a rule held only in words slipped (LESSONS.md, 2026-11-20).
 # Turned on in a clone with `git config core.hooksPath .githooks`, as in a project.
 # Its own folder by the shell and its check in one awk: a process costs tens of milliseconds

@@ -11,6 +11,9 @@
 #     repository (rule 15), and then the file goes. Claude Code names the folder after the
 #     repository's top folder, every character but a letter or a digit made a "-", the same
 #     for all its worktrees.
+#   - When AGENTS.md exists and CLAUDE.md does not (and not running under agy), checks that
+#     ~/.claude/settings.json enables cc-plugin-agents-md with claude-md-or-agents-md or
+#     agents-md; if missing, warns that AGENTS.md was not auto-loaded and must be read now.
 # Shared, word for word, by every project: a copy lives at .claude/hooks/session-start.sh.
 
 cd "${CLAUDE_PROJECT_DIR:-.}" 2> /dev/null || exit 0
@@ -48,6 +51,18 @@ out="$(
   dir="$HOME/.claude/projects/$(printf '%s' "$top" | sed 's/[^A-Za-z0-9]/-/g')/memory"
   n="$(ls "$dir" 2> /dev/null | grep -v '^MEMORY\.md$' | wc -l)"
   [ "$n" -gt 0 ] && say "$n auto memory file(s) on this device, in $dir."
+  if [ -f AGENTS.md ] && [ ! -f CLAUDE.md ] && [ "${HOUSE_SESSION_HOST:-}" != "agy" ]; then
+    cfg="$HOME/.claude/settings.json"
+    if [ ! -f "$cfg" ] || ! node -e '
+      const c = JSON.parse(require("node:fs").readFileSync(0, "utf8")).pluginConfigs || {};
+      const ok = Object.entries(c).some(([k, v]) =>
+        (k === "cc-plugin-agents-md" || k.startsWith("cc-plugin-agents-md@")) &&
+        /^(claude-md-or-agents-md|agents-md)$/.test(v?.options?.instructionFiles ?? ""));
+      process.exit(ok ? 0 : 1);
+    ' < "$cfg" 2> /dev/null; then
+      say "AGENTS.md was not auto-loaded (missing cc-plugin-agents-md instructionFiles setting in ~/.claude/settings.json): read AGENTS.md now."
+    fi
+  fi
 )"
 [ -n "$out" ] && printf 'The start-of-session check found, on this device:\n%s\n' "$out"
 exit 0

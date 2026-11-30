@@ -13,11 +13,11 @@
   | 1 Principles            | manifest Architecture rules                                    |
   | 2 Key Decisions         | manifest Design decisions; stack rows also the Environment table |
   | 3 Invariants            | manifest Architecture rules; the most easily broken also       |
-  |                         | CLAUDE.md Project constraints                                  |
+  |                         | AGENTS.md Project constraints                                  |
   | Domain sections         | STATUS.md § Next, under the Build Order part that builds them  |
   | Failure Behavior        | STATUS.md § Next, with the part that builds each row           |
   | Known Platform Limits   | manifest, a project section of the same name                   |
-  | Interface (optional)    | its Rules for every Round → Architecture rules and CLAUDE.md   |
+  | Interface (optional)    | its Rules for every Round → Architecture rules and AGENTS.md   |
   |                         | Project constraints; the concept and the kit → STATUS.md      |
   |                         | § Next with their Build Order parts                            |
   | Extensibility           | manifest Architecture rules                                    |
@@ -26,7 +26,7 @@
   |                         | Test material → DEVELOPMENT.md (Testing practice, and a        |
   |                         | section on trying a change away from the real target)          |
   | Open Questions          | STATUS.md § Now, Open questions                                |
-  | Never                   | CLAUDE.md Build & run "NEVER" lines and DEVELOPMENT.md         |
+  | Never                   | AGENTS.md Build & run "NEVER" lines and DEVELOPMENT.md         |
 
   Writing rules — the spec is read by an agent that implements it literally:
   - Every decision carries its reason; a rejected alternative is named with why it lost.

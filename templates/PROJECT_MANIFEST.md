@@ -36,7 +36,7 @@ anything anyone said; anything bound to one device, network or account (paths of
 the project, device names and ids, mail addresses), a secret, or real content. The
 reason stays; only its provenance moves. This rule applies to `README.md` and this
 file too — and, as they sit beside it, to `STATUS.md`, `DEVELOPMENT.md` and
-`CLAUDE.md`. The one licence the working documents keep is
+`AGENTS.md`. The one licence the working documents keep is
 dates and Round numbers: those are the project's own history, not anyone's personal
 detail.
 
@@ -78,7 +78,7 @@ detail.
 ## Architecture rules
 
 <!-- The load-bearing rules that keep the shape intact. Summary here; if a project
-     keeps a longer version in CLAUDE.md, say so on this line. Each rule states the
+     keeps a longer version in AGENTS.md, say so on this line. Each rule states the
      rule and its reason. Include the "recipe" for the most common change
      (e.g. "add a feature", "add a category") if there is one. -->
 

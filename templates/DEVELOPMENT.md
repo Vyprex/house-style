@@ -104,10 +104,11 @@ documents says who decided something or when (dates and Round numbers in `STATUS
 excepted), and none holds a secret or anything bound to one device, network or account: the
 work moves between several devices.
 
-Every commit passes the two hooks in `.githooks/` (`CLAUDE.md`, *Commits*). The pre-commit
+Every commit passes the two hooks in `.githooks/` (`AGENTS.md`, *Commits*). The pre-commit
 hook searches every added line for a mail address, a path on a drive or in a home folder, a
-private network, an adb serial and a token's value, refuses a file over 1 MB and measures a
-staged `STATUS.md` against its budget; it names the file and line of a hit and never prints
+private network, an adb serial and a token's value, refuses a file over 1 MB and `AGENTS.md`
+over 24,000 bytes, and measures a staged `STATUS.md` against its budget; it names the file and
+line of a hit and never prints
 the hit itself. What this project accepts beyond that is listed in `.githooks/accepted`, each
 line under a comment saying why — a pattern of its own to search for as well (`find`), a text
 that is meant (`text`), a file that plants these very texts (`skip`), a large file the work

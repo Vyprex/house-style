@@ -22,6 +22,7 @@ case "$hook" in
     'a listed large file ignored'  '!(f in listed)'                  '1'
     'find patterns dropped'        '-f "$tmp/find"'                  '-f /dev/null'
     'the 1 MB limit doubled'       '$0 + 0 > limit'                  '$0 + 0 > limit * 2'
+    'AGENTS.md 24k limit doubled'  '$0 + 0 > agents_limit'           '$0 + 0 > agents_limit * 2'
     'STATUS.md never checked'      "grep -qx 'STATUS.md' \"\$tmp/names\"" 'grep -qx NOPE "$tmp/names"'
     'skip ignored'                 'skipped[s] = 1'                  'skipped[s "x"] = 1'
     'the device pattern dropped'   '-e "$device" -f'                 '-e NOPE_NEVER -f'

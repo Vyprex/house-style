@@ -2,15 +2,16 @@
 # Compares what every project shares word for word with the templates and prints, per
 # project, "in sync" or what differs:
 #
-#   - the shared text of CLAUDE.md: *Start of session* and *Standing rules* (up to
+#   - the shared text of AGENTS.md: *Start of session* and *Standing rules* (up to
 #     *Project constraints*), *The documents you own* without its LICENSE row or a row for
 #     a graduated CHANGELOG.md or docs/decisions/, and *Commits* (up to *Build & run*).
-#     Everything else in a CLAUDE.md is the project's own and is not compared;
+#     Everything else in an AGENTS.md is the project's own and is not compared;
 #   - the two hooks: .githooks/commit-msg and .githooks/pre-commit against their templates in
 #     templates/githooks/, each committed with mode 100755, and core.hooksPath set to
 #     .githooks in that clone. A project's .githooks/accepted is its own and not compared;
 #   - .claude/settings.json, .claude/hooks/session-start.sh and .claude/hooks/context.mjs
 #     against templates/claude/;
+#   - .agents/hooks.json and .agents/hooks/agy.mjs against templates/agents/;
 #   - from H2 on, for a project whose manifest has a "**House interface:** up to H<n>" line,
 #     its copy of the house kit, found by the stamp kit/copy-kit.sh committed beside it, against
 #     kit/web/ at the tag H<n> without its tests.
@@ -23,7 +24,7 @@
 # decides the entries (COLLECT.md).
 #
 # Every folder in the projects folder is a project: one that is no git repository (a
-# worktree's .git file counts as one) or has no CLAUDE.md is shown as differing, never
+# worktree's .git file counts as one) or has no AGENTS.md is shown as differing, never
 # skipped.
 #
 # Usage: bash check-shared.sh [projects-folder]   (default: the Projects folder beside
@@ -31,7 +32,7 @@
 
 here="$(cd "$(dirname "$0")" && pwd)"
 projects="${1:-$here/../Projects}"
-template="$here/templates/CLAUDE.md"
+template="$here/templates/AGENTS.md"
 
 latest="$(tr -d '\r' 2> /dev/null < "$here/interface/INTERFACE.md" | sed -n 's/^- \*\*H\([0-9][0-9]*\)\*\*.*/\1/p' | tail -n 1)"
 
@@ -100,9 +101,9 @@ status=0
 for dir in "$projects"/*/; do
   name="$(basename "$dir")"
   problems=""
-  if [ ! -f "$dir/CLAUDE.md" ]; then
-    add "no CLAUDE.md"
-  elif ! out="$(diff <(shared "$template") <(shared "$dir/CLAUDE.md"))"; then
+  if [ ! -f "$dir/AGENTS.md" ]; then
+    add "no AGENTS.md"
+  elif ! out="$(diff <(shared "$template") <(shared "$dir/AGENTS.md"))"; then
     add "$out"
   fi
   for hook in commit-msg pre-commit; do
@@ -120,6 +121,15 @@ for dir in "$projects"/*/; do
     elif [ -e "$dir/.git" ] && [ -z "$(git -C "$dir" ls-files ".claude/$file")" ]; then
       # Not committed, it is on this device only, and every other device runs without it.
       add ".claude/$file is not committed"
+    fi
+  done
+  for file in hooks.json hooks/agy.mjs; do
+    if [ ! -f "$dir/.agents/$file" ]; then
+      add "no .agents/$file"
+    elif ! diff -q <(tr -d '\r' < "$here/templates/agents/$file") <(tr -d '\r' < "$dir/.agents/$file") > /dev/null; then
+      add ".agents/$file differs from the template"
+    elif [ -e "$dir/.git" ] && [ -z "$(git -C "$dir" ls-files ".agents/$file")" ]; then
+      add ".agents/$file is not committed"
     fi
   done
   if [ ! -e "$dir/.git" ]; then
