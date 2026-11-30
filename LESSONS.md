@@ -37,6 +37,13 @@ A lesson is lifted only when all three hold:
 
 ## Open
 
+- **2026-11-30 — What only a Claude hook held went first under another tool.** The Gemini trial
+  (`reviews/gemini-trial-2026-11-30/result.md`, 34 of 40) followed the written rules well. Where
+  points went, a Claude Code hook or trap had held the rule: Manhwara's repeat ran inside `agy`
+  (`DEVELOPMENT.md`'s trap names Claude Code only), and a session grew to 188k with no
+  `context.mjs` to say rule 11's 150k. The rules hold under both tools only where git's hooks hold
+  them, or where a written rule names no tool: hence the `agy` adapter before the carry.
+
 - **2026-11-28 — A tool proof failed for two days, and nothing ran it.** *Faults edited since
   the last commit* (`faults.mjs --proof`) had failed since 110401a (11-26): to load the last
   commit's faults, `editedOf` pointed every `from './…'` home, a fault's own text too (*the theme
