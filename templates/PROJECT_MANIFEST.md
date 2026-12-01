@@ -96,7 +96,7 @@ detail.
        ## External reflective consumers — do not rename
        ## Version-sensitive surface  (port-risk notes)
        ## Config extraction candidates (hardcoded tunables not yet persisted)
-       ### Own parts & reusable code   (local UI parts, patterns & reusable modules, one bullet each; scanned by tools/own-parts.mjs)
+       ### Own parts & reusable code   (house-interface projects: local UI parts, patterns & UI/interaction modules with repo-relative path, one bullet each; scanned by tools/own-parts.mjs)
      Keep only the ones this project actually needs. Do not force another
      project's sections onto this one.
      ============================================================================ -->

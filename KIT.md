@@ -57,6 +57,11 @@ latest at its next Round that works on its interface, and nothing is carried int
    out of its § Next, and add the named check *H<n> on the real target: <what changed>*.
    Commit only those files, in the project's own style, closing with the build and test run,
    through its hooks; then push.
+4. When `H<n>` promoted a part, pattern or UI/interaction module from another project's
+   `### Own parts & reusable code`, leave that project's code untouched for now and add one note
+   in its `STATUS.md § Next` naming the local path replaced at `H<n>` so its next interface Round
+   migrates to the kit part and removes the manifest bullet (skip and report if its `STATUS.md`
+   has uncommitted changes).
 
 Run `bash check-shared.sh` again: the carried project shows `H<n>`, every copy unedited.
 

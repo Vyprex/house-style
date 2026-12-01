@@ -17,17 +17,15 @@ bridge (dormant alone), full-size `visibility: hidden` iframes, Old/New + `Alt+X
 Sync toggle, *Open New alone*, `--proto` (in-memory prototype data over HTTP; smoke-tested on
 Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
 Turned down: same-origin iframes, manual tabs, reload swap, in-app toggle, `?proto=1`, `--api`.
-**`tools/own-parts.mjs` rollout — agreed (2026-12-01, `7119225`, outside `kit/`):** initial tool
-(16 checks; 9 ran, 9 caught, 0 missed) + `INTERFACE.md`/`KIT.md`/`templates/PROJECT_MANIFEST.md`
-done. Scope: 6 house-interface projects only (local UI parts, patterns & UI/interaction modules
-like `movement/`; no backend helpers; turned down: manual `INTERFACE.md` list, `kit/incubating/`,
+**`tools/own-parts.mjs` rollout — agreed (2026-12-01, `7119225`, outside `kit/`):** tool
+updated with `[MISSING PATH]` check & `**House interface:**` filter/header (25 checks; 15 ran,
+15 caught, 0 missed) and house-style docs updated (`templates/AGENTS.md` Rule 14, `INTERFACE.md`,
+`KIT.md`, `WRITE_SPEC.md`, `BOOTSTRAP.md`, `HEALTH.md`, `COLLECT.md`, `templates/PROJECT_MANIFEST.md`).
+Scope: 6 house-interface projects only (local UI parts, patterns & UI/interaction modules like
+`movement/`; no backend helpers; turned down: manual `INTERFACE.md` list, `kit/incubating/`,
 waiting for kit rollout, auditing Bucket 1 legacy pre-kit controls).
-**Exact next step (handover at 156k):** (1) add `[MISSING PATH]` check & `**House interface:**`
-header to `tools/own-parts.mjs` (+ `tests/own-parts.test.mjs` & faults); update `templates/AGENTS.md`
-(Rule 14, ≤20,298 B), `INTERFACE.md` (scope + cleanup), `KIT.md` (Step 5 back-migration note to
-Project A), `WRITE_SPEC.md` (Step 2), `BOOTSTRAP.md` (Step 6), `HEALTH.md` (Lens 4), `COLLECT.md`
-(Step 2); (2) read-only inventory of the 6 UI apps (parallel subagents, skipping Bucket 1 controls
-in `kit/`/`STATUS.md § Next`) and show owner proposed `### Own parts & reusable code` bullets;
+**Exact next step:** (2) read-only inventory of the 6 UI apps (skipping Bucket 1 controls in
+`kit/`/`STATUS.md § Next`) and show owner proposed `### Own parts & reusable code` bullets;
 (3) carry `AGENTS.md` to all 9 + approved manifest bullets to the 6 UI apps in one commit each
 (`check-shared.sh` all `in sync`), drop superseded waiting notes in `STATUS.md`. Next: Manhwara carry.
 

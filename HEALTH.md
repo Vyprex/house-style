@@ -32,8 +32,10 @@ commands run — rule 13):
    and optimisations not proved by normal-use readings. Never flag long Compose or Preact screens
    on line count alone.
 4. **Assumptions no longer true and broken boundaries.** Modules whose documented role no longer
-   holds (for example, production files importing `proto/`), ungated mocks, or code drifting from
-   manifest rules and *Project constraints*.
+   holds (for example, production files importing `proto/`), ungated mocks, code drifting from
+   manifest rules and *Project constraints*, and — in a house-interface project — stale or missing
+   entries in `### Own parts & reusable code` (`node ../../house-style/tools/own-parts.mjs` flags
+   `[MISSING PATH]`).
 5. **Test gaps and baseline health.** Unguarded surfaces with zero automated tests (for web and
    desktop-web UIs, adopt Playwright per `DEVELOPMENT.md` *Checking the concept* and retire stale
    ad-hoc CDP scripts), flaky or failing baseline tests (rule 5), and missing database schema

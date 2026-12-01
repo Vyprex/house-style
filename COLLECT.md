@@ -29,7 +29,10 @@ take its conclusions, each with the commit hashes that show it. Look for:
   a handoff that lost something;
 - an interface decision a project made that `interface/INTERFACE.md` lacks or contradicts and
   that is not already asked for in its § Next (`**For the house interface:**`) — the requests
-  themselves are answered in a kit session (`KIT.md`), which the report names when any are open.
+  themselves are answered in a kit session (`KIT.md`), which the report names when any are open;
+- duplicate or stale entries from `node tools/own-parts.mjs` (two house-interface projects
+  listing the same local part, pattern or UI/interaction module — candidate for `KIT.md` — or a
+  `[MISSING PATH]` left behind after a rename or removal).
 
 **Step 3 — The shared text, and who can read the repositories.** Run `bash check-shared.sh`.
 Each difference is either a change the template has and the project lacks, or a project's

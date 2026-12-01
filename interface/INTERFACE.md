@@ -839,8 +839,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
 ### Working
 
 - Before anything new is designed, the kit, the screens that already show the same kind of
-  thing, this file, and `node ../../house-style/tools/own-parts.mjs` (every other project's own
-  parts, patterns and reusable code, plus *Declined*) are searched for the part that does it.
+  thing, this file, and `node ../../house-style/tools/own-parts.mjs` (local UI parts, screen
+  patterns and UI/interaction modules of every house-interface project, plus *Declined*) are
+  searched for the part that does it.
 - A screen is made of kit parts and fills a kit screen pattern where one fits, else a pattern of
   the project's own (*The house kit* 4), which stays the project's though another shows the same
   kind, until the owner decides otherwise. What the kit lacks or does not fit is asked for (*How
@@ -971,15 +972,18 @@ never edits this file, the kit or its copy of it.
    house interface:**` — what is needed, which of those gains, on which screen, and the closest
    kit part the screen uses meanwhile. So is any interface decision the owner agrees there that
    would hold in another app. If `node ../../house-style/tools/own-parts.mjs` shows another project
-   already has that part, pattern or reusable module, do not build a second copy: file `**For the
-   house interface:**` naming both projects so `KIT.md` promotes it into the kit. Otherwise, a kind
-   of thing no other app shows asks for nothing: it is the project's own part, built from the kit's
-   look and smaller parts and listed as one bullet under `### Own parts & reusable code` in its
-   `PROJECT_MANIFEST.md` (kept current in the same commit as any change, rule 1; reusable non-UI
-   modules waiting for a second project go there too). A screen's frame is found the same way, a
-   kit pattern used where one fits; else the project lays the screen out as its own pattern, saved
-   in it and listed under that same heading, and asks for a pattern as for a part only where
-   another project's screen of the same kind would share it, naming that screen.
+   already has that part, pattern or UI/interaction module, do not build a second copy: file
+   `**For the house interface:**` naming both projects so `KIT.md` promotes it into the kit.
+   Otherwise, a kind of thing no other app shows asks for nothing: it is the project's own part,
+   built from the kit's look and smaller parts and listed as one bullet with its repo-relative
+   path under `### Own parts & reusable code` in its `PROJECT_MANIFEST.md` (house-interface
+   projects only: local UI parts, screen patterns and UI/interaction modules like scroll or
+   gesture helpers, never backend or domain helpers; kept current in the same commit as any
+   change, rule 1, and removed in the same commit when deleted or replaced by the kit —
+   `tools/own-parts.mjs` flags `[MISSING PATH]` for stale paths). A screen's frame is found the
+   same way, a kit pattern used where one fits; else the project lays the screen out as its own
+   pattern, saved in it and listed under that same heading, and asks for a pattern as for a part
+   only where another project's screen of the same kind would share it, naming that screen.
    `check-shared.sh` counts each project's open requests.
 2. **Decided, in house-style.** A kit session reads every project's open requests together, or
    the owner asks for a change directly. Each request is answered by the first of these that

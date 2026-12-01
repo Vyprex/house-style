@@ -164,8 +164,12 @@ to start.
     What the kit lacks or does not fit, and any interface decision the owner agrees that
     would hold in another app, is asked for in `STATUS.md § Next` as an entry starting
     `**For the house interface:**` — what, on which screen, why — and the screen uses the
-    closest kit part meanwhile. A part only this project has is built from the kit's look
-    and smaller parts; any departure is named in the manifest with its reason. Each
+    closest kit part meanwhile. Before building a local UI part, screen pattern or
+    UI/interaction module, run `node ../../house-style/tools/own-parts.mjs`: if another
+    project already has it, file `**For the house interface:**` naming both rather than
+    building a second copy. A part only this project has is built from the kit's look and
+    smaller parts and listed under `### Own parts & reusable code` in `PROJECT_MANIFEST.md`
+    (same commit, rule 1); any departure is named in the manifest with its reason. Each
     screen passes the house checks before the owner sees it. The house interface and its
     kit change only in house-style.
 15. **What is learnt goes into the repository.** Claude Code's own memory is off
