@@ -23,6 +23,11 @@ over HTTP; smoke-tested on Manhwara `web/dist`, 0 errors). Usage:
 `node tools/compare.mjs <old-dist> <new-dist> --proto`. Turned down: same-origin dual iframes, two
 manual tabs, single-tab reload swap, in-app toggle, `?proto=1` in Manhwara alone (misses untouched
 Old `web/dist`), `--api` proxy (needs live desktop app + `?key=`, hides prototype states).
+**`tools/own-parts.mjs` ready** (2026-12-01, outside `kit/`, `tests/own-parts.test.mjs`: 16 checks
+passing; 9 faults: 9 ran, 9 caught, 0 missed): scans sibling `PROJECT_MANIFEST.md` files for
+`### Own parts & reusable code` + `INTERFACE.md` *Declined* so a second project lifts an existing
+local part/module instead of rebuilding it (replaces manual pointers). Manhwara's H5–H7 carry lists
+its own parts and `movement/` under that heading in its manifest.
 **Exact next step:** Manhwara's carry of H5–H7 runs in Manhwara's session (using `compare.mjs` on
 Old vs New `web/dist`); house-style kit work holds at H7 until Manhwara's carry lands.
 

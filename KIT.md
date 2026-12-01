@@ -13,9 +13,11 @@ nothing changes before the owner has agreed the change in words, and a look is a
 `bash check-shared.sh`: it names every project that takes part, the change it follows and its
 open requests.
 
-**Step 2 — The requests.** For every project with open requests, read each entry starting
-`**For the house interface:**` in its `STATUS.md § Next`, and look at the screen it names. Put
-them beside the owner's own ask and group what asks for the same part.
+**Step 2 — The requests.** Run `node tools/own-parts.mjs` to see every project's listed own parts,
+patterns and reusable code beside *Declined*. For every project with open requests, read each
+entry starting `**For the house interface:**` in its `STATUS.md § Next`, and look at the screen it
+names. Put them beside the owner's own ask and group what asks for the same part (or matches
+another project's own part).
 
 **Step 3 — Propose.** First sort each piece of a request, or of a batch's item: a part used as
 it is, a part's new option or kind, or a new part named for what it is, never for the app's
