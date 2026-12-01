@@ -117,14 +117,22 @@ for step 5 so every project gets one clean carry commit.
    cross-cutting fault at the shared layer rather than patching place by place"*) and one bullet to
    `templates/DEVELOPMENT.md` *Testing practice* (judge optimizations on normal use; keep a
    mechanism only while normal-use readings prove its gain; stress runs diagnose).
-2. **Sharing reusable non-UI behaviour code (#2, e.g. `web/src/movement/`):** defer sharing
-   behaviour code in `kit/` until a **second** project actually needs it (matching step 1 decision
-   1), while keeping *Movement* as prose rules in Manhwara's open `**For the house interface:**`
-   request for `KIT.md` after H7.
-3. **Playwright for Web UI regression suites (#18):** adopt Playwright (with its CDP escape hatch
+2. **Sharing reusable non-UI behaviour code (#2, e.g. `web/src/movement/`):**
+   - **Recommended (2A — pointer now, extract on the second project):** keep *Movement* as prose
+     rules in `INTERFACE.md` (via `KIT.md` after H7) with a one-line pointer naming the first
+     implementation (`Manhwara/web/src/movement/`): *"a second web project that needs this extracts
+     it into `kit/web/` via `KIT.md` rather than rebuilding it."* Avoids building speculative kit
+     code now while ensuring a future project sees it exists and lifts it instead of writing a
+     second copy.
+   - **Alternative (2B):** lift `web/src/movement/` into `kit/web/` right after H7, ahead of a
+     second project.
+3. **Playwright for Web UI regression suites (#18):** adopt Playwright (an open-source dev-only
+   browser test runner that clicks by visible labels, auto-waits, isolates browser contexts with no
+   leaked temp profiles, and can use the machine's installed Chrome/Brave plus a CDP escape hatch
    for telemetry) as the standard UI test runner for web / desktop-web apps in
    `templates/DEVELOPMENT.md` *Checking the concept* and use it for Manhwara's web suite in step 4
-   (keeping ad-hoc CDP scripts only for specialized perf probes).
+   (keeping ad-hoc CDP scripts only for specialized perf probes). Alternative: keep zero-dependency
+   Node CDP scripts with a custom shared runner.
 4. **Per-ecosystem static analyzers (#19 — `knip`, `detekt`, `ruff`, `clippy`) in step 4:** put
    them into step 4's health-pass prompt (opted into per stack during a project's health pass),
    not mandated across all 9 repos in `AGENTS.md` or pre-commit.
