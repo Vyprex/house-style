@@ -12,7 +12,7 @@ plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
 done** (`step2.md`, *Decided*, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5 doc
 folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3
-proposed** (`step3.md`, 12-01): 22 candidates sorted, 5 decisions for the owner; carry in step 5.
+decided** (`step3.md`, *Decided*, 12-01): apply step 3 in house-style next, then step 4; carry in 5.
 
 **The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
 in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).

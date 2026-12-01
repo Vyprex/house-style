@@ -142,3 +142,27 @@ for step 5 so every project gets one clean carry commit.
 
 *(Clear lifts #1, #3–#6, #8–#13, #21 and clear rejects #14–#17, #22 are decided above per
 `COLLECT.md` step 4; say if you want any of them flipped.)*
+
+## Decided
+
+On 2026-12-01 the owner agreed all five decisions as recommended (*sounds good*, with 2A — pointer
+now, extract on the second project — and Playwright for Web UI suites) plus the clear lifts (#1,
+#3–#6, #8–#13, #21) and clear rejects (#14–#17, #22). Alternatives turned down: lifting
+`web/src/movement/` into `kit/web/` ahead of a second project (2B), keeping zero-dependency Node
+CDP scripts as the default UI regression runner, wiring multi-language linters into shared
+pre-commit, mandating an architecture-test framework across all repos, and replacing shared
+`pre-commit` with `gitleaks`.
+
+**Exact next step (applying step 3 in house-style; all 9 project carries and `LESSONS.md`'s
+*Last collected* bump wait for step 5):** (1) update `templates/githooks/commit-msg` to refuse a
+non-blank second line after the auto-message bypass (#1) and add a planted fault in
+`tests/tooling.sh` (verify `bash tests/tooling.sh` passes); (2) apply the three `templates/AGENTS.md`
+lifts (#3+#4 rule 10, #5 rule 9, #7a rule 5) and trim repetitive phrasing in rules 4, 11, and 12 so
+`templates/AGENTS.md` finishes strictly under 20,298 B; (3) apply the lifts to
+`templates/DEVELOPMENT.md` (#6, #7b, #8b, #9, #10, #11, #18, #21),
+`templates/DEVELOPMENT.windows.md` (#8a, #13), and `templates/SPEC.md` (#9, #12); (4) append the
+step 3 collection decisions (dated 2026-12-01, noting carries pending step 5) to
+`LESSONS_ARCHIVE.md` and keep `LESSONS.md` ≤ 1,939 B (do not bump *Last collected* until step 5's
+last carry commit); (5) record the 5 unfiled Manhwara interface findings and the 2A pointer note
+for `KIT.md` after H7, update `STATUS.md § Now`, commit and push. Then step 4 (`plan.md` — the
+groundwork and health-pass prompt for the projects).
