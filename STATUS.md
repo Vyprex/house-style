@@ -24,9 +24,12 @@ updated with `[MISSING PATH]` check & `**House interface:**` filter/header (25 c
 Scope: 6 house-interface projects only (local UI parts, patterns & UI/interaction modules like
 `movement/`; no backend helpers; turned down: manual `INTERFACE.md` list, `kit/incubating/`,
 waiting for kit rollout, auditing Bucket 1 legacy pre-kit controls).
-**Exact next step:** (2) read-only inventory of the 6 UI apps (skipping Bucket 1 controls in
-`kit/`/`STATUS.md § Next`) and show owner proposed `### Own parts & reusable code` bullets;
-(3) carry `AGENTS.md` to all 9 + approved manifest bullets to the 6 UI apps in one commit each
+Inventory done (`b7fcca8` tool; bullets in `reviews/own-parts-2026-12-01/proposed.md`, 0
+missing paths, all 9 clean). Owner asked (12-01 21:40) whether Manhwara's bell list and global
+search are kit items: the kit holds the frame (bell, panel place, search popup, list, keys), and
+Manhwara fills it with the content, so those two bullets were reworded to name only the content.
+**Exact next step (handover at 159k):** show the owner the reworded Manhwara bullets and the
+Novara `- None.` choice, and wait for go; then (3) carry `AGENTS.md` to all 9 + approved manifest bullets to the 6 UI apps in one commit each
 (`check-shared.sh` all `in sync`), drop superseded waiting notes in `STATUS.md`. Next: Manhwara carry.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
