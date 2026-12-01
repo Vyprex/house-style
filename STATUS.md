@@ -13,12 +13,15 @@ gone). **Step 2 done** (`step2.md`, 11-30): `LESSONS.md` pruned/archived (`LESSO
 doc folds, `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3 done in house-style**
 (`step3.md`, `84ea45c`, 12-01): `commit-msg` line-2 guard, template lifts (`templates/AGENTS.md`
 18,708 B), mid-turn `150k` / `+50k` context hooks on Claude Code + `agy` proved live & by faults,
-`LESSONS_ARCHIVE.md` updated. **Step 4 decided** (`step4.md`, *Decided*, 12-01; all 4 decisions
-agreed: `shell-guard.mjs` rule 4 `tail -f/-F` + `Monitor` matcher, no new `pre-commit` rules,
-`HEALTH.md` ~4.5 KB 7-lens prompt, seed Manhwara + Sonora `§ Next` in step 5). **Exact next step:**
-apply step 4 in house-style per `step4.md` *Decided* (`shell-guard.mjs` + `settings.json` + faults
-+ live `Monitor`/`agy` check, `HEALTH.md` + `README.md`, byte budget 0 B on existing prompts), then
-step 5 (single carry across all 9 projects + bump `LESSONS.md` *Last collected*).
+`LESSONS_ARCHIVE.md` updated. **Step 4 done in house-style** (`step4.md`, 12-01): `shell-guard.mjs`
+rule 4 (`tail -f/-F/--follow`) + `settings.json` `Monitor` matcher proved by faults
+(`shell-guard-faults.sh` 15 ran, 15 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught, 0 missed)
+and live on Claude Code `Monitor` + `agy` `run_command`; `HEALTH.md` (4,935 B) + `README.md` added
+(0 B on existing templates/prompts). **Exact next step:** **Step 5** (`plan.md`) — single carry of
+steps 2–4 across all 9 projects (`COLLECT.md` step 6: shared `AGENTS.md`, `.githooks/`, `.claude/`,
+`.agents/`, `DEVELOPMENT.windows.md` / `DEVELOPMENT.md` lifts where decided, remove decided `For
+the house rules:` entries, seed 1-line *Health pass* in Manhwara + Sonora `§ Next`, check every
+project in sync with `bash check-shared.sh`), then bump `LESSONS.md` *Last collected*.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface

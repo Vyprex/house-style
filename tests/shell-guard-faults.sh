@@ -30,13 +30,18 @@ EOF
   fi
 }
 
-plant "sed -i check dropped"              'if (SED_IN_PLACE.test(maskQuotes(shellOnly))) {' 'if (false) {'
+plant "sed -i check dropped"              'if (SED_IN_PLACE.test(unquoted)) {' 'if (false) {'
 plant "sed --in-place dropped"            '--in-place(?:[=\\s]|$)|' ''
-plant "quote masking dropped for sed"     'maskQuotes(shellOnly)' 'shellOnly'
+plant "quote masking dropped for sed"     'SED_IN_PLACE.test(unquoted)' 'SED_IN_PLACE.test(shellOnly)'
 plant "inline node write check dropped"   'if (nodeHit && NODE_WRITE.test(forNode.slice(nodeHit.index))) {' 'if (false) {'
 plant "inline python write check dropped" 'if (pyHit && PY_WRITE.test(forPy.slice(pyHit.index))) {' 'if (false) {'
 plant "python open comma guard dropped"   '\([^)]*,\s*(?:mode\s*=\s*)?' '\([^)]*(?:mode\s*=\s*)?'
 plant "COMMIT_EDITMSG check dropped"      'if (COMMIT_EDITMSG.test(shellOnly)) {' 'if (false) {'
+plant "tail -f check dropped"             'if (TAIL_FOLLOW.test(unquoted)) {' 'if (false) {'
+plant "tail --follow dropped"             '--follow(?:[=\\s]|$)|' ''
+plant "tail -F dropped"                   '[fF]' 'f'
+plant "tail flag boundary dropped"        '(?=[qvz]*(?:[\\s;&|]|$))' ''
+plant "quote masking dropped for tail"    'TAIL_FOLLOW.test(unquoted)' 'TAIL_FOLLOW.test(shellOnly)'
 plant "other heredoc bodies not stripped" "kind = INLINE_NODE.test(line) ? 'node' : INLINE_PY.test(line) ? 'py' : 'other';" "kind = 'node'; endTag = null;"
 plant "shell comments not stripped"       'if (!/^\s*#/.test(line)) shellOnly.push(line);' 'shellOnly.push(line);'
 plant "deny permissionDecision broken"    "permissionDecision: 'deny'," "permissionDecision: 'allow',"

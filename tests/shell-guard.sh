@@ -86,6 +86,25 @@ sg_allows "allows git commit -F scratch file" 'git commit -F scratch/msg.txt'
 sg_allows "allows reading COMMIT_EDITMSG" 'cat .git/COMMIT_EDITMSG'
 sg_allows "allows cat heredoc mentioning COMMIT_EDITMSG" $'cat > note.txt <<\'EOF\'\ngit commit -F .git/COMMIT_EDITMSG\nEOF'
 
+# Rule 4: tail -f / -F / --follow
+sg_denies "refuses tail -f" 'tail -f run.log' 'tail -f.*run ended: exit'
+sg_denies "refuses tail -F" 'tail -F run.log' 'tail -f.*run ended: exit'
+sg_denies "refuses tail --follow" 'tail --follow run.log' 'tail -f.*run ended: exit'
+sg_denies "refuses tail --follow=name" 'tail --follow=name run.log' 'tail -f'
+sg_denies "refuses tail -n +1 -f piped" 'tail -n +1 -f run.log | grep -E "PASS|FAIL"' 'tail -f'
+sg_denies "refuses tail -qf" 'tail -qf run.log' 'tail -f'
+sg_denies "refuses tail -50f" 'tail -50f run.log' 'tail -f'
+sg_denies "refuses chained tail -F" 'sleep 1 && /usr/bin/tail -F run.log' 'tail -f'
+sg_allows "allows bounded tail -n" 'tail -n 50 run.log'
+sg_allows "allows tail -n +1" 'tail -n +1 run.log'
+sg_allows "allows tail on filename with -file" 'tail -n 20 my-file.log'
+sg_allows "allows tail on literal -file arg" 'tail -n 20 -- -file.log'
+sg_allows "allows tail with -f inside quotes" 'tail -n 20 "foo -f bar.log"'
+sg_allows "allows grep quoting tail -f" 'grep "tail -f" tests/shell-guard.sh'
+sg_allows "allows grep tail -f pattern-file" 'grep tail -f patterns.txt'
+sg_allows "allows shell comment mentioning tail -f" $'# do not run tail -f\ntail -n 20 run.log'
+sg_allows "allows cat heredoc mentioning tail -f" $'cat > note.txt <<\'EOF\'\ntail -f run.log\nEOF'
+
 # General redirections stay allowed
 sg_allows "allows stdout redirection" 'echo hello > scratch/out.txt'
 sg_allows "allows test log redirection" 'node test.mjs > out.log 2>&1'
@@ -93,6 +112,10 @@ sg_allows "allows test log redirection" 'node test.mjs > out.log 2>&1'
 # Malformed input exits 0 silently
 out="$(printf 'not json' | node "$(sg_winpath "$sg_hook")" 2>&1)"; code=$?
 [ "$code" = 0 ] && [ -z "$out" ] && pass "shell-guard: bad JSON exits 0 silently" || fail "shell-guard: bad JSON exits 0 silently"
+
+grep -qE '"matcher":[[:space:]]*"Bash\|PowerShell\|Monitor"' "$here/templates/claude/settings.json" &&
+  pass "shell-guard: settings.json PreToolUse matcher covers Bash, PowerShell and Monitor" ||
+  fail "shell-guard: settings.json PreToolUse matcher covers Bash, PowerShell and Monitor"
 
 diff -q "$here/templates/claude/hooks/shell-guard.mjs" "$here/.claude/hooks/shell-guard.mjs" > /dev/null &&
   pass "shell-guard: house-style's own copy is the template's" ||

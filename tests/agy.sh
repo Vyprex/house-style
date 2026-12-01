@@ -210,6 +210,9 @@ agy_denies "agy: PreToolUse dispatches by hookEventName and refuses inline node 
 agy_run PreToolUse "$(agy_ptu_payload 'git commit -F .git/COMMIT_EDITMSG' "$(winpath "$as_dir/repo/sub")" "$(winpath "$as_dir/repo")")"
 agy_denies "agy: PreToolUse finds shell-guard via workspacePaths from a subdir cwd" 'COMMIT_EDITMSG'
 
+agy_run PreToolUse "$(agy_ptu_payload 'tail -f run.log' "$(winpath "$as_dir/repo")")"
+agy_denies "agy: PreToolUse refuses tail -f" 'tail -f'
+
 agy_allows() {
   if [ "$code" = 0 ] && [ "$out" = '{"decision":"allow"}' ]; then pass "$1"
   else fail "$1"; printf '      code=%s out=%s\n' "$code" "$out"; fi

@@ -26,7 +26,7 @@ mentions the template afterwards.
 | `githooks/pre-commit` | the hook every project carries at `.githooks/pre-commit`: it refuses an added line bound to one device, network or account or holding a token's value, a file over 1 MB, `AGENTS.md` over 24,000 bytes, and a `STATUS.md` over its budget; a project's own patterns, accepted texts and large files are in its `.githooks/accepted`, each under its reason |
 | `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15), the start-of-session check, the context hook and the shell guard |
 | `claude/hooks/context.mjs` | the hook every project carries at `.claude/hooks/context.mjs`: with each of the owner's messages it tells the session its context once it has grown 50k since the session opened, and from 150k to hand over at that stopping point (rule 11), as a session cannot see its own size |
-| `claude/hooks/shell-guard.mjs` | the `PreToolUse` shell guard every project carries at `.claude/hooks/shell-guard.mjs`: refuses `sed -i`, inline `node`/`python` file writes, and `git commit -F .git/COMMIT_EDITMSG` (shared with `.agents/hooks/agy.mjs`) |
+| `claude/hooks/shell-guard.mjs` | the `PreToolUse` shell guard every project carries at `.claude/hooks/shell-guard.mjs`: refuses `sed -i`, inline `node`/`python` file writes, `git commit -F .git/COMMIT_EDITMSG`, and `tail -f` / `-F` / `--follow` (shared with `.agents/hooks/agy.mjs`) |
 | `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it says what is off on this device — the branch behind its remote, what never left the device, auto memory files left from before, missing Claude Code `AGENTS.md` setting — and nothing when nothing is |
 | `agents/hooks.json` | every project's `.agents/hooks.json`, committed so every device has it: wires Antigravity (`agy`) `SessionStart`, `PreInvocation` and `PreToolUse` to `.agents/hooks/agy.mjs` |
 | `agents/hooks/agy.mjs` | the `agy` hook adapter every project carries at `.agents/hooks/agy.mjs`: runs `.claude/hooks/session-start.sh` on `SessionStart`, emits the 50k / 150k context warnings on `PreInvocation` once per owner message, and runs `.claude/hooks/shell-guard.mjs` on `PreToolUse` |
@@ -92,6 +92,10 @@ keep being worked on — wherever the collection decides they need it.
 - **Collecting lessons** — paste [`COLLECT.md`](COLLECT.md) in a session here. It reads what the
   projects did since the last collection, proposes what to lift, and carries the agreed
   changes into every project.
+- **A project health pass** — paste [`HEALTH.md`](HEALTH.md) in a project session when nothing is
+  *In flight*. It audits the repository across seven lenses (behavioural duplication, logging,
+  dead weight, broken boundaries, test gaps, build/static gates and toolchain pins, boundary
+  tests), proposes one bounded Round, and lands tests and gates before cleanup.
 
 ## Changing the style
 
