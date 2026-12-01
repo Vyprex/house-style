@@ -17,20 +17,11 @@ bridge (dormant alone), full-size `visibility: hidden` iframes, Old/New + `Alt+X
 Sync toggle, *Open New alone*, `--proto` (in-memory prototype data over HTTP; smoke-tested on
 Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
 Turned down: same-origin iframes, manual tabs, reload swap, in-app toggle, `?proto=1`, `--api`.
-**`tools/own-parts.mjs` rollout — agreed (2026-12-01, `7119225`, outside `kit/`):** tool
-updated with `[MISSING PATH]` check & `**House interface:**` filter/header (25 checks; 15 ran,
-15 caught, 0 missed) and house-style docs updated (`templates/AGENTS.md` Rule 14, `INTERFACE.md`,
-`KIT.md`, `WRITE_SPEC.md`, `BOOTSTRAP.md`, `HEALTH.md`, `COLLECT.md`, `templates/PROJECT_MANIFEST.md`).
-Scope: 6 house-interface projects only (local UI parts, patterns & UI/interaction modules like
-`movement/`; no backend helpers; turned down: manual `INTERFACE.md` list, `kit/incubating/`,
-waiting for kit rollout, auditing Bucket 1 legacy pre-kit controls).
-Inventory done (`b7fcca8` tool; bullets in `reviews/own-parts-2026-12-01/proposed.md`, 0
-missing paths, all 9 clean). Owner asked (12-01 21:40) whether Manhwara's bell list and global
-search are kit items: the kit holds the frame (bell, panel place, search popup, list, keys), and
-Manhwara fills it with the content, so those two bullets were reworded to name only the content.
-**Exact next step (handover at 159k):** show the owner the reworded Manhwara bullets and the
-Novara `- None.` choice, and wait for go; then (3) carry `AGENTS.md` to all 9 + approved manifest bullets to the 6 UI apps in one commit each
-(`check-shared.sh` all `in sync`), drop superseded waiting notes in `STATUS.md`. Next: Manhwara carry.
+**`tools/own-parts.mjs` rollout — closed (2026-12-01, § Done):** `AGENTS.md` Rule 14 carried to all
+9 (`check-shared.sh` all `in sync`), `### Own parts & reusable code` added to the 6 house-interface
+manifests (Manhwara 12, Novara 2, Prospera 6, Sonora 6, Ventura 8, Vocara `- None.`, 0 missing paths).
+**Exact next step:** Manhwara's carry of H5–H7 runs in Manhwara's session (using `compare.mjs` on Old
+vs New `web/dist`); house-style kit work holds at H7 until Manhwara's carry lands.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
@@ -182,9 +173,8 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   field.
 - **H4, Manhwara's Sync questions** (`sync/answers.tsx`, `SyncPage.tsx`, `proto/SyncSwitcher.tsx` for
   its states): answer lines' detail, danger, own answer typed, grid of pictures (its candidates);
-  chips with a picture and a tick; the number field in a sentence; the notice bar. Its strip of
-  covers stays its own until a second project shows a queue of pictures. Recipes: answer lines,
-  chips, notice bar.
+  chips with a picture and a tick; the number field in a sentence; the notice bar. Recipes: answer
+  lines, chips, notice bar.
 - **H4, Manhwara's reader and its panel** (`reader/SettingsPanel.tsx`, `KeyEditor.tsx`): the stacked
   setting row (Manhwara's `Setting`) and the place picker (*Label position*, `PlacePicker` in its
   `kit/controls.tsx`); the slider's value as a word (*The end*, the cache's sizes in Settings)
@@ -260,8 +250,7 @@ session designs for every project from it, each project moves its share at its i
   the kit's ×1.6); the eight presets kept, OLED Black and the Custom slot gone (M S P; Vt's and
   Vc's "nine shipped" is stale); icon clashes — bell for system sounds (Vc), `Refresh` for reset
   (Vt P), × to cancel a job (N); Vt's word *Look* for the map's look; Vc's engine-drawn overlays
-  read `kit/theme-table.json`. A chart palette waits for a second app that charts (P's own, four
-  hues held to 4.5:1, and its green for money, until then).
+  read `kit/theme-table.json`.
 - **The controls:** a switch in a setting row, not tick boxes (N); menus, not native selects
   (N); segmented for two to four, a menu from five, not chips (Vc S P Vt; P's own rule yields);
   the reset arrow on every setting (S Vt N; N's *Reset to the default* always shown); one filled
@@ -322,6 +311,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-12-01 — `tools/own-parts.mjs` rollout** (`7119225`, `b7fcca8`): federated manifest
+  scanner + `[MISSING PATH]` check (25 checks; 15 ran, 15 caught, 0 missed); Rule 14 carried
+  to all 9 (`check-shared.sh` in sync) and `Own parts & reusable code` added to 6 UI apps.
 - **2026-11-28 to 12-01 — The review before the carry** (`reviews/whole-2026-11-28/`, steps 1–5):
   kit held at H7, `LESSONS.md` pruned/archived, `commit-msg`, `shell-guard`, mid-turn `150k/+50k`
   context hooks and `HEALTH.md` carried to all 9 projects (`check-shared.sh` all `in sync`).
