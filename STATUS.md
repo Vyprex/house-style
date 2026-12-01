@@ -8,8 +8,20 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (`reviews/whole-2026-11-28/plan.md`, steps 1–5): **closed** (§ Done).
-All 9 projects are `in sync` (`check-shared.sh`), `LESSONS.md` *Last collected* is `2026-12-01 17:41:01`,
-and nothing is in flight in house-style. Kit work holds at H7 until Manhwara carries H5–H7 (`step1.md` dec. 1).
+All 9 projects are `in sync` (`check-shared.sh`), and `LESSONS.md` *Last collected* is `2026-12-01 17:41:01`.
+Kit work holds at H7 until Manhwara carries H5–H7 (`step1.md` dec. 1).
+
+**Exact next step — build `tools/compare.mjs` (agreed 2026-12-01, outside `kit/`):** a small
+standalone live Old/New comparison wrapper for Manhwara's carry (no shared template or rule yet —
+try it on the carry first; the common prototype bar design waits for its batch). Serves Old and New
+builds/folders on two separate local ports (keeping `localStorage`/theme state isolated), injects a
+small in-memory `postMessage` bridge into `index.html` (no files touched on disk) for route/scroll
+sync and a non-conflicting flip hotkey, keeps both iframes mounted at full size (`visibility: hidden`,
+not `display: none`, so `ResizeObserver`/`hk-list` stay valid), and provides Old/New toggle,
+Full/1400/1100 width buttons, and an Open New alone link for native Back/Forward checks. Turned down:
+same-origin dual iframes (shared `localStorage` clash on format changes), two manual tabs (tedious
+across ~10 screens and widths), single-tab reload swap (flashes and loses transient state), in-app
+toggle (pollutes app code).
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
