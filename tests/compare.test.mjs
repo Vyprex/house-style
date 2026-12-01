@@ -117,13 +117,19 @@ try {
     mkdirSync(newDir);
     const oldIndex = join(oldDir, 'index.html');
     const newIndex = join(newDir, 'index.html');
+    const oldBundle = join(oldDir, 'app.js');
+    const newBundle = join(newDir, 'app.js');
+    const sampleBundle = 'var fromApp = location.protocol === "http:" || location.protocol === "https:";\n';
     writeFileSync(oldIndex, fixtureHtml('OLD'), 'utf8');
     writeFileSync(newIndex, fixtureHtml('NEW'), 'utf8');
+    writeFileSync(oldBundle, sampleBundle, 'utf8');
+    writeFileSync(newBundle, sampleBundle, 'utf8');
     writeFileSync(join(oldDir, 'asset.txt'), 'old-asset', 'utf8');
     writeFileSync(join(newDir, 'asset.txt'), 'new-asset', 'utf8');
 
     const beforeOldHash = hashFile(oldIndex);
     const beforeNewHash = hashFile(newIndex);
+    const beforeBundleHash = hashFile(oldBundle);
 
     started = await startCompare({ oldDir, newDir, port: 0, oldLabel: 'Old', newLabel: 'New' });
 
@@ -160,6 +166,19 @@ try {
 
     const apiRes = await fetch(`${started.newUrl}api/library`, { headers: { accept: '*/*' } });
     check(apiRes.status === 404, 'extensionless API fetch returns 404, not index.html', `got ${apiRes.status}`);
+
+    const defaultJs = await (await fetch(`${started.oldUrl}app.js`)).text();
+    check(defaultJs === sampleBundle, 'with proto off (default), served JS is untouched');
+
+    const protoServer = await startCompare({ oldDir, newDir, port: 0, proto: true });
+    try {
+        const protoOldJs = await (await fetch(`${protoServer.oldUrl}app.js`)).text();
+        const protoNewJs = await (await fetch(`${protoServer.newUrl}app.js`)).text();
+        check(protoOldJs === 'var fromApp = false;\n' && protoNewJs === 'var fromApp = false;\n', 'with proto on, HTTP protocol check is rewritten to false in memory', JSON.stringify({ old: protoOldJs, new: protoNewJs }));
+        check(hashFile(oldBundle) === beforeBundleHash, 'proto rewrite does not touch JS files on disk');
+    } finally {
+        await protoServer.close();
+    }
 
     // 2. Launch Chrome and open the wrapper
     page = await launch({ width: 1600, height: 1000 });

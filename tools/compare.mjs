@@ -5,7 +5,7 @@
 // observers stay valid across flips and width changes.
 //
 // Usage:
-//   node tools/compare.mjs <old-dir> <new-dir> [--port 5180] [--old-label Old] [--new-label New]
+//   node tools/compare.mjs <old-dir> <new-dir> [--port 5180] [--old-label Old] [--new-label New] [--proto]
 
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -558,7 +558,13 @@ async function listenWithFallback(server, preferredPort, host) {
     }
 }
 
-function createStaticServer(rootDir, side, getParentOrigin) {
+const PROTO_CHECK_RE = /location\.protocol\s*===\s*["']https?:["']\s*\|\|\s*location\.protocol\s*===\s*["']https?:["']/g;
+
+function rewriteProto(js) {
+    return js.replace(PROTO_CHECK_RE, 'false');
+}
+
+function createStaticServer(rootDir, side, getParentOrigin, { proto = false } = {}) {
     const root = resolve(rootDir);
     const rootPrefix = root.endsWith(sep) ? root : root + sep;
 
@@ -604,6 +610,11 @@ function createStaticServer(rootDir, side, getParentOrigin) {
                 const body = injectBridge(raw, bridgeScript(side, getParentOrigin()));
                 res.writeHead(200, { 'content-type': contentType, 'cache-control': 'no-store' });
                 res.end(req.method === 'HEAD' ? undefined : body);
+            } else if (proto && (ext === '.js' || ext === '.mjs')) {
+                const raw = await readFile(target, 'utf8');
+                const body = rewriteProto(raw);
+                res.writeHead(200, { 'content-type': contentType, 'cache-control': 'no-store' });
+                res.end(req.method === 'HEAD' ? undefined : body);
             } else {
                 const body = await readFile(target);
                 res.writeHead(200, { 'content-type': contentType, 'cache-control': 'no-store' });
@@ -634,13 +645,14 @@ export async function startCompare({
     oldLabel = 'Old',
     newLabel = 'New',
     host = '127.0.0.1',
+    proto = false,
 }) {
     await assertDir(oldDir, oldLabel);
     await assertDir(newDir, newLabel);
 
     let wrapperOrigin = '';
-    const oldServer = createStaticServer(oldDir, 'old', () => wrapperOrigin);
-    const newServer = createStaticServer(newDir, 'new', () => wrapperOrigin);
+    const oldServer = createStaticServer(oldDir, 'old', () => wrapperOrigin, { proto });
+    const newServer = createStaticServer(newDir, 'new', () => wrapperOrigin, { proto });
 
     let oldOrigin = '';
     let newOrigin = '';
@@ -683,12 +695,13 @@ export async function startCompare({
 
 function parseArgs(argv) {
     const pos = [];
-    const opts = { port: 5180, oldLabel: 'Old', newLabel: 'New' };
+    const opts = { port: 5180, oldLabel: 'Old', newLabel: 'New', proto: false };
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--port' && i + 1 < argv.length) { opts.port = Number(argv[++i]); }
         else if (a === '--old-label' && i + 1 < argv.length) { opts.oldLabel = argv[++i]; }
         else if (a === '--new-label' && i + 1 < argv.length) { opts.newLabel = argv[++i]; }
+        else if (a === '--proto') { opts.proto = true; }
         else if (a === '-h' || a === '--help') { opts.help = true; }
         else if (a.startsWith('--')) { throw new Error(`Unknown option: ${a}`); }
         else { pos.push(a); }
@@ -702,12 +715,12 @@ function parseArgs(argv) {
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
     const args = parseArgs(process.argv.slice(2));
     if (args.help) {
-        console.log('Usage: node tools/compare.mjs <old-dir> <new-dir> [--port 5180] [--old-label Old] [--new-label New]');
+        console.log('Usage: node tools/compare.mjs <old-dir> <new-dir> [--port 5180] [--old-label Old] [--new-label New] [--proto]');
         process.exit(args.help && (process.argv.includes('-h') || process.argv.includes('--help')) ? 0 : 1);
     }
     try {
         const started = await startCompare(args);
-        console.log(`Compare wrapper: ${started.url}`);
+        console.log(`Compare wrapper: ${started.url}${args.proto ? ' (proto mode)' : ''}`);
         console.log(`  ${args.oldLabel}: ${started.oldUrl} (${resolve(args.oldDir)})`);
         console.log(`  ${args.newLabel}: ${started.newUrl} (${resolve(args.newDir)})`);
         console.log('Flip with Alt+X or the top bar. Ctrl+C to stop.');
