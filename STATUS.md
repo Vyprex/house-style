@@ -11,13 +11,13 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 its budget): **Step 1 done** (`step1.md`, *Decided*; kit holds at H7, whole-run/fault-run hooks
 gone). **Step 2 done** (`step2.md`, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5
 doc folds, `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3 done in house-style**
-(`step3.md`, 12-01): `commit-msg` non-blank line 2 guard; template lifts (`templates/AGENTS.md`
-18,708 B < 20,298 B; `DEVELOPMENT.md`, `DEVELOPMENT.windows.md`, `SPEC.md`); mid-turn `150k` / `+50k`
-context hooks on Claude Code (`PostToolUse` `additionalContext`) and `agy` (`PreInvocation`) proved
-live + by faults (`context-faults.sh` 19 ran, 19 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught,
-0 missed; `tooling.sh` all pass); `LESSONS_ARCHIVE.md` updated (`LESSONS.md` *Last collected* + 9
-project carries wait for step 5). **Exact next step:** start **step 4** (`plan.md`: tool prevention +
-health-pass prompt incl. #19 static analyzers & #20 boundary tests from `step3.md`); carry in step 5.
+(`step3.md`, `84ea45c`, 12-01): `commit-msg` line-2 guard, template lifts (`templates/AGENTS.md`
+18,708 B), mid-turn `150k` / `+50k` context hooks on Claude Code + `agy` proved live & by faults,
+`LESSONS_ARCHIVE.md` updated. **Step 4 proposed** (`step4.md`, 12-01): all 9 projects surveyed (~130k
+LOC) + 57,109 tool calls replayed; **waiting on the owner** for Decisions 1–4 (`shell-guard.mjs`
+`tail -f/-F` + `Monitor`, no new `pre-commit` rules, `HEALTH.md` 7-lens prompt, seed Manhwara +
+Sonora `§ Next` in step 5). **Exact next step:** apply agreed step 4 decisions in house-style, then
+step 5 (single carry across all 9 projects + bump `LESSONS.md` *Last collected*).
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
