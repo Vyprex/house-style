@@ -153,16 +153,36 @@ CDP scripts as the default UI regression runner, wiring multi-language linters i
 pre-commit, mandating an architecture-test framework across all repos, and replacing shared
 `pre-commit` with `gitleaks`.
 
-**Exact next step (applying step 3 in house-style; all 9 project carries and `LESSONS.md`'s
-*Last collected* bump wait for step 5):** (1) update `templates/githooks/commit-msg` to refuse a
-non-blank second line after the auto-message bypass (#1) and add a planted fault in
-`tests/tooling.sh` (verify `bash tests/tooling.sh` passes); (2) apply the three `templates/AGENTS.md`
-lifts (#3+#4 rule 10, #5 rule 9, #7a rule 5) and trim repetitive phrasing in rules 4, 11, and 12 so
+Also decided on 2026-12-01 (*sounds good*, retiring the 2026-11-07 `PostToolUse` question in
+`STATUS.md § Now`): **mid-turn context warnings at `150k` and every `+50k` after (`200k`, `250k`,
+…) on both Claude Code and `agy`**, bundled into step 3's house-style edits and carried to all 9
+projects in step 5. Measured on this device's transcripts: across 14 live `agy` sessions, 10/10
+owner messages after +50k growth fired (0 misses) while 5/14 ran past 150k inside a single `"go"`
+turn (up to 312k / 267k); across 737 Claude Code sessions (`house-style` + `Manhwara`), 300 turns
+crossed 150k (138 past 170k, 55 past 200k, max 310k), and `node .claude/hooks/context.mjs` takes
+~55 ms/call. Each crossed band (`MAX + floor((last - MAX) / STEP) * STEP`, default `STEP = 50000`)
+emits `past <milestone>k` once per band per turn, deduplicated statelessly from the transcript (`50k`
+new-subject warnings stay gated to owner messages; if an owner message already emitted `past 150k`,
+mid-turn stays silent until `200k`). Alternatives turned down: `agy`-only, one-shot at `150k`
+without `+50k` repeats, mid-turn warnings below `150k`, and restricting Claude Code's `PostToolUse`
+matcher to write/shell tools only.
+
+**Exact next step (applying step 3 + mid-turn context hooks in house-style; all 9 project carries
+and `LESSONS.md`'s *Last collected* bump wait for step 5):** (1) update
+`templates/githooks/commit-msg` to refuse a non-blank second line after the auto-message bypass
+(#1) and add a planted fault in `tests/tooling.sh` (verify `bash tests/tooling.sh` passes); (2)
+apply the three `templates/AGENTS.md` lifts (#3+#4 rule 10, #5 rule 9, #7a rule 5), clarify rule 11
+for mid-turn `150k+` handovers, and trim repetitive phrasing in rules 4, 11, and 12 so
 `templates/AGENTS.md` finishes strictly under 20,298 B; (3) apply the lifts to
 `templates/DEVELOPMENT.md` (#6, #7b, #8b, #9, #10, #11, #18, #21),
-`templates/DEVELOPMENT.windows.md` (#8a, #13), and `templates/SPEC.md` (#9, #12); (4) append the
-step 3 collection decisions (dated 2026-12-01, noting carries pending step 5) to
-`LESSONS_ARCHIVE.md` and keep `LESSONS.md` ≤ 1,939 B (do not bump *Last collected* until step 5's
-last carry commit); (5) record the 5 unfiled Manhwara interface findings and the 2A pointer note
-for `KIT.md` after H7, update `STATUS.md § Now`, commit and push. Then step 4 (`plan.md` — the
-groundwork and health-pass prompt for the projects).
+`templates/DEVELOPMENT.windows.md` (#8a, #13), and `templates/SPEC.md` (#9, #12); (4) update both
+context hooks and their `templates/` copies — `.agents/hooks/agy.mjs` (`PreInvocation`) and
+`.claude/hooks/context.mjs` + `.claude/settings.json` (`UserPromptSubmit` + `PostToolUse`, verifying
+live with `claude` that `PostToolUse` `additionalContext` is logged in the transcript for stateless
+deduplication) — to emit `past <milestone>k` at `150k` and every `+50k` after (`200k`, `250k`, …),
+and prove both with `tests/context-faults.sh`, `tests/agy-faults.sh`, `tests/tooling.sh`, and live
+checks on both hosts; (5) append the step 3 collection and mid-turn context-hook decisions (dated
+2026-12-01, noting carries pending step 5) to `LESSONS_ARCHIVE.md` and keep `LESSONS.md` ≤ 1,939 B
+(do not bump *Last collected* until step 5's last carry commit); (6) record the 5 unfiled Manhwara
+interface findings and the 2A pointer note for `KIT.md` after H7, update `STATUS.md § Now`, commit
+and push. Then step 4 (`plan.md` — the groundwork and health-pass prompt for the projects).

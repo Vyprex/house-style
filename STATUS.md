@@ -12,7 +12,9 @@ plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
 done** (`step2.md`, *Decided*, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5 doc
 folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3
-decided** (`step3.md`, *Decided*, 12-01): apply step 3 in house-style next, then step 4; carry in 5.
+decided** (`step3.md`, *Decided*, 12-01): apply step 3 plus mid-turn context warnings (`150k` and
+every `+50k` after on both Claude Code and `agy`, `step3.md`) in house-style next, then step 4;
+carry in 5.
 
 **The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
 in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
@@ -58,10 +60,7 @@ owner how many of the web lookups were for a library's or framework's documentat
 commits or `LESSONS_ARCHIVE.md` show it, what an outdated API cost. Run `node tools/sessions.mjs`
 (and with `40000`) on the projects' sessions there: if the replay differs from house-style's
 (`LESSONS_ARCHIVE.md`, 11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
-The owner's question (2026-11-07): `context.mjs` speaks only with an owner's message, so should a
-hook after each tool (`PostToolUse`) tell a turn its size too? From the same transcripts, count
-the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against
-(8ba4b0d turned it down unmeasured: the handover waits for the owner anyway). Then this leaves.
+Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
