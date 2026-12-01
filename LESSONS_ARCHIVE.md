@@ -595,3 +595,16 @@ out a path off this machine that § Now had named; it stays in that project's hi
   scripts as default UI suite), #19/#20 (mandatory linters in pre-commit or mandatory architecture
   frameworks everywhere), and mid-turn context hooks (`agy`-only, one-shot `150k`, mid-turn below
   `150k`, write/shell-only `PostToolUse` matcher).
+- **2026-12-01 — Step 4 groundwork (`reviews/whole-2026-11-28/step4.md`) and Step 5 carry across
+  all 9 projects.** Step 4 added rule 4 (`tail -f` / `tail -F` / `tail --follow`) to
+  `shell-guard.mjs` and widened Claude Code's `PreToolUse` matcher to `Bash|PowerShell|Monitor`
+  (24c544c; nothing added to shared `pre-commit`), plus `HEALTH.md` and `README.md`. Step 5
+  carried all steps 2–4 changes into all 9 projects in one commit each, pushed through their hooks
+  (0 skipped; `check-shared.sh` all 9 `in sync`): shared `AGENTS.md`, `.githooks/commit-msg`
+  (`+x`), `.claude/` (`shell-guard.mjs`, `context.mjs`, `settings.json`), `.agents/`
+  (`hooks.json`, `agy.mjs`), and `DEVELOPMENT.md` lifts (*The shells on this machine* in all 9;
+  *Testing practice* in 7; *Checking the concept* in 6), plus Manhwara's 8 decided
+  `**For the house rules:**` entries removed and 1-line *Health pass* entries seeded in Manhwara
+  and Sonora `STATUS.md § Next` (`justmymodig` e50dbea, `skyblocktorei` 0d097ef, `MacroManager`
+  43a5594, `Novara` 8a3efd8, `Prospera` 5e7d648, `Ventura` 083a9ba, `Vocara` 94dfc23, `Sonora`
+  5b6155a, `Manhwara` 6034047). `LESSONS.md` *Last collected* bumped to `2026-12-01 17:41:01`.

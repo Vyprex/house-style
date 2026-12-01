@@ -1,6 +1,6 @@
 # Lessons
 
-**Last collected:** 2026-11-05 12:19:00
+**Last collected:** 2026-12-01 17:41:01
 
 What the projects have taught that might belong in the house style. Candidates come from a
 collection (`COLLECT.md`), which reads the projects' commits and `STATUS.md § Done` since the date

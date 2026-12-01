@@ -7,27 +7,9 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, five steps): **Steps 1–4 done
-in house-style** (`step1.md`–`step4.md`): kit holds at H7; `LESSONS.md` pruned/archived
-(`LESSONS_ARCHIVE.md`); `commit-msg` line-2 guard; template lifts (`templates/AGENTS.md` 18,708 B);
-mid-turn `150k`/`+50k` context hooks (Claude Code + `agy`); `shell-guard.mjs` rules 1–4 + `Monitor`
-matcher (`shell-guard-faults.sh` 15 ran, 15 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught, 0
-missed); `HEALTH.md` (4,935 B) + `README.md` added. **Step 5 in flight (handover at 155k):** all 9
-projects clean on `main`, nothing *In flight*. **Done and uncommitted** (held for one carry commit
-per project per `COLLECT.md` step 6): shared files in all 9 (`AGENTS.md`, `.githooks/commit-msg`,
-`.claude/`, `.agents/`; `check-shared.sh` 0 content diffs, only `shell-guard.mjs is not
-committed`), plus `DEVELOPMENT.md` lifts in 5 (`justmymodig`, `skyblocktorei`, `MacroManager`,
-`Novara`, `Vocara`). **Exact next step:** finish Step 5 — (1) apply `step2.md`/`step3.md`
-`DEVELOPMENT.md` lifts via `edit_file` in the remaining 4 (read only these line ranges, not whole
-files): `Manhwara` (shells L35–85, testing L237–256, concept L545–561), `Prospera` (testing
-L205–221, shells L223–262, concept L273–289), `Sonora` (testing L588–604, shells L606–635, concept
-L668–683), `Ventura` (testing L393–406, shells L408–430, concept L462–477); (2) in
-`Manhwara/STATUS.md § Next`, delete the 8 decided `For the house rules:` entries (L704–748) and
-seed 1-line *Health pass* (`step1.md` dec. 6 / `step4.md` dec. 4); in `Sonora/STATUS.md § Next`
-(before L428), seed 1-line *Health pass* (`step1.md` dec. 7 / `step4.md` dec. 4); (3) commit
-(`git add --chmod=+x .githooks/commit-msg` + changed files only) and push all 9; (4) verify
-`bash check-shared.sh` shows all 9 `in sync`; (5) bump `LESSONS.md` *Last collected* to now,
-record step 5 in `LESSONS_ARCHIVE.md` and `STATUS.md`, commit and push house-style.
+**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, steps 1–5): **closed** (§ Done).
+All 9 projects are `in sync` (`check-shared.sh`), `LESSONS.md` *Last collected* is `2026-12-01 17:41:01`,
+and nothing is in flight in house-style. Kit work holds at H7 until Manhwara carries H5–H7 (`step1.md` dec. 1).
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
@@ -319,6 +301,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-11-28 to 12-01 — The review before the carry** (`reviews/whole-2026-11-28/`, steps 1–5):
+  kit held at H7, `LESSONS.md` pruned/archived, `commit-msg`, `shell-guard`, mid-turn `150k/+50k`
+  context hooks and `HEALTH.md` carried to all 9 projects (`check-shared.sh` all `in sync`).
 - **2026-11-30 — Gemini trial, `AGENTS.md` and `agy` carry** (5522ef8, 4765e39, 170ebaa):
   Gemini on `main` beside Opus; `AGENTS.md`, `.agents/`, rule 14 and *Commits* carried to all 9
   (`check-shared.sh` in sync); Manhwara's `trial/gemini-2` landed (bc602f4, Round 38 closed).
