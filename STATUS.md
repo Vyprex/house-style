@@ -7,21 +7,26 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, read whole first; five steps,
-its budget): **Step 1 done** (`step1.md`, *Decided*; kit holds at H7, whole-run/fault-run hooks
-gone). **Step 2 done** (`step2.md`, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5
-doc folds, `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3 done in house-style**
-(`step3.md`, `84ea45c`, 12-01): `commit-msg` line-2 guard, template lifts (`templates/AGENTS.md`
-18,708 B), mid-turn `150k` / `+50k` context hooks on Claude Code + `agy` proved live & by faults,
-`LESSONS_ARCHIVE.md` updated. **Step 4 done in house-style** (`step4.md`, 12-01): `shell-guard.mjs`
-rule 4 (`tail -f/-F/--follow`) + `settings.json` `Monitor` matcher proved by faults
-(`shell-guard-faults.sh` 15 ran, 15 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught, 0 missed)
-and live on Claude Code `Monitor` + `agy` `run_command`; `HEALTH.md` (4,935 B) + `README.md` added
-(0 B on existing templates/prompts). **Exact next step:** **Step 5** (`plan.md`) — single carry of
-steps 2–4 across all 9 projects (`COLLECT.md` step 6: shared `AGENTS.md`, `.githooks/`, `.claude/`,
-`.agents/`, `DEVELOPMENT.windows.md` / `DEVELOPMENT.md` lifts where decided, remove decided `For
-the house rules:` entries, seed 1-line *Health pass* in Manhwara + Sonora `§ Next`, check every
-project in sync with `bash check-shared.sh`), then bump `LESSONS.md` *Last collected*.
+**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, five steps): **Steps 1–4 done
+in house-style** (`step1.md`–`step4.md`): kit holds at H7; `LESSONS.md` pruned/archived
+(`LESSONS_ARCHIVE.md`); `commit-msg` line-2 guard; template lifts (`templates/AGENTS.md` 18,708 B);
+mid-turn `150k`/`+50k` context hooks (Claude Code + `agy`); `shell-guard.mjs` rules 1–4 + `Monitor`
+matcher (`shell-guard-faults.sh` 15 ran, 15 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught, 0
+missed); `HEALTH.md` (4,935 B) + `README.md` added. **Step 5 in flight (handover at 152k):** all 9
+projects in `C:\Coding\Projects` clean on `main`, nothing *In flight*. **Done and uncommitted in all
+9** (held for one carry commit per project per `COLLECT.md` step 6): `AGENTS.md` shared sections,
+`.githooks/commit-msg`, `.claude/` (`settings.json`, `context.mjs`, new `shell-guard.mjs`), and
+`.agents/` (`hooks.json`, `agy.mjs`); `check-shared.sh` shows 0 content diffs across all 9 (only
+`shell-guard.mjs is not committed`). **Exact next step:** finish Step 5 without redoing shared
+files — (1) apply `step2.md`/`step3.md` `DEVELOPMENT.md` lifts via `edit_file`: *The shells on this
+machine* in all 9, *Testing practice* in 7 (all except `justmymodig`, `skyblocktorei`), *Checking
+the concept* in 6 (all except `justmymodig`, `MacroManager`, `skyblocktorei`); (2) in
+`Manhwara/STATUS.md § Next`, delete the 8 decided `For the house rules:` entries (L699–743) and seed
+1-line *Health pass* (`step1.md` dec. 6 / `step4.md` dec. 4); in `Sonora/STATUS.md § Next`, seed
+1-line *Health pass* (`step1.md` dec. 7 / `step4.md` dec. 4); (3) commit (`git add --chmod=+x
+.githooks/commit-msg` + changed files only) and push all 9; (4) verify `bash check-shared.sh` shows
+all 9 `in sync`; (5) bump `LESSONS.md` *Last collected* to now, record step 5 in
+`LESSONS_ARCHIVE.md` and `STATUS.md`, commit and push house-style.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
