@@ -11,17 +11,19 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 All 9 projects are `in sync` (`check-shared.sh`), and `LESSONS.md` *Last collected* is `2026-12-01 17:41:01`.
 Kit work holds at H7 until Manhwara carries H5–H7 (`step1.md` dec. 1).
 
-**Exact next step — build `tools/compare.mjs` (agreed 2026-12-01, outside `kit/`):** a small
-standalone live Old/New comparison wrapper for Manhwara's carry (no shared template or rule yet —
-try it on the carry first; the common prototype bar design waits for its batch). Serves Old and New
-builds/folders on two separate local ports (keeping `localStorage`/theme state isolated), injects a
-small in-memory `postMessage` bridge into `index.html` (no files touched on disk) for route/scroll
-sync and a non-conflicting flip hotkey, keeps both iframes mounted at full size (`visibility: hidden`,
-not `display: none`, so `ResizeObserver`/`hk-list` stay valid), and provides Old/New toggle,
-Full/1400/1100 width buttons, and an Open New alone link for native Back/Forward checks. Turned down:
-same-origin dual iframes (shared `localStorage` clash on format changes), two manual tabs (tedious
-across ~10 screens and widths), single-tab reload swap (flashes and loses transient state), in-app
-toggle (pollutes app code).
+**`tools/compare.mjs` built and verified** (2026-12-01, outside `kit/`, with `tests/compare.test.mjs`:
+37 checks passing; 6 planted faults: 6 ran, 6 caught, 0 missed): serves Old and New folders on two
+separate local ports, injects an in-memory `postMessage` bridge into HTML responses (dormant when
+opened alone, no files touched on disk), keeps both iframes mounted at full size with
+`visibility: hidden`, and provides Old/New toggle + `Alt+X` flip, exact Full/1400/1100 widths,
+Sync toggle, and an *Open New alone* link tracking the active route. Turned down: same-origin dual
+iframes, two manual tabs, single-tab reload swap, in-app toggle.
+**Exact next step — waiting on owner's call for Manhwara's `fromApp` under HTTP:** smoke-testing
+`compare.mjs` on Manhwara's `web/dist` showed `api.ts` sets `fromApp = location.protocol ===
+'http:' || location.protocol === 'https:'`, so over HTTP with no desktop backend both Old and New
+render empty ("Nothing here yet.") instead of the 150-item prototype data. Options weighed for
+owner: opt-in `--proto` in `compare.mjs` (recommended for untouched Old/New `web/dist`), `--api
+<url>` proxy to a running Manhwara desktop app, or `?proto=1` in Manhwara's `api.ts` (New only).
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
