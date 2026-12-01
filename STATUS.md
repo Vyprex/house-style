@@ -12,21 +12,22 @@ in house-style** (`step1.md`–`step4.md`): kit holds at H7; `LESSONS.md` pruned
 (`LESSONS_ARCHIVE.md`); `commit-msg` line-2 guard; template lifts (`templates/AGENTS.md` 18,708 B);
 mid-turn `150k`/`+50k` context hooks (Claude Code + `agy`); `shell-guard.mjs` rules 1–4 + `Monitor`
 matcher (`shell-guard-faults.sh` 15 ran, 15 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught, 0
-missed); `HEALTH.md` (4,935 B) + `README.md` added. **Step 5 in flight (handover at 152k):** all 9
-projects in `C:\Coding\Projects` clean on `main`, nothing *In flight*. **Done and uncommitted in all
-9** (held for one carry commit per project per `COLLECT.md` step 6): `AGENTS.md` shared sections,
-`.githooks/commit-msg`, `.claude/` (`settings.json`, `context.mjs`, new `shell-guard.mjs`), and
-`.agents/` (`hooks.json`, `agy.mjs`); `check-shared.sh` shows 0 content diffs across all 9 (only
-`shell-guard.mjs is not committed`). **Exact next step:** finish Step 5 without redoing shared
-files — (1) apply `step2.md`/`step3.md` `DEVELOPMENT.md` lifts via `edit_file`: *The shells on this
-machine* in all 9, *Testing practice* in 7 (all except `justmymodig`, `skyblocktorei`), *Checking
-the concept* in 6 (all except `justmymodig`, `MacroManager`, `skyblocktorei`); (2) in
-`Manhwara/STATUS.md § Next`, delete the 8 decided `For the house rules:` entries (L699–743) and seed
-1-line *Health pass* (`step1.md` dec. 6 / `step4.md` dec. 4); in `Sonora/STATUS.md § Next`, seed
-1-line *Health pass* (`step1.md` dec. 7 / `step4.md` dec. 4); (3) commit (`git add --chmod=+x
-.githooks/commit-msg` + changed files only) and push all 9; (4) verify `bash check-shared.sh` shows
-all 9 `in sync`; (5) bump `LESSONS.md` *Last collected* to now, record step 5 in
-`LESSONS_ARCHIVE.md` and `STATUS.md`, commit and push house-style.
+missed); `HEALTH.md` (4,935 B) + `README.md` added. **Step 5 in flight (handover at 155k):** all 9
+projects clean on `main`, nothing *In flight*. **Done and uncommitted** (held for one carry commit
+per project per `COLLECT.md` step 6): shared files in all 9 (`AGENTS.md`, `.githooks/commit-msg`,
+`.claude/`, `.agents/`; `check-shared.sh` 0 content diffs, only `shell-guard.mjs is not
+committed`), plus `DEVELOPMENT.md` lifts in 5 (`justmymodig`, `skyblocktorei`, `MacroManager`,
+`Novara`, `Vocara`). **Exact next step:** finish Step 5 — (1) apply `step2.md`/`step3.md`
+`DEVELOPMENT.md` lifts via `edit_file` in the remaining 4 (read only these line ranges, not whole
+files): `Manhwara` (shells L35–85, testing L237–256, concept L545–561), `Prospera` (testing
+L205–221, shells L223–262, concept L273–289), `Sonora` (testing L588–604, shells L606–635, concept
+L668–683), `Ventura` (testing L393–406, shells L408–430, concept L462–477); (2) in
+`Manhwara/STATUS.md § Next`, delete the 8 decided `For the house rules:` entries (L704–748) and
+seed 1-line *Health pass* (`step1.md` dec. 6 / `step4.md` dec. 4); in `Sonora/STATUS.md § Next`
+(before L428), seed 1-line *Health pass* (`step1.md` dec. 7 / `step4.md` dec. 4); (3) commit
+(`git add --chmod=+x .githooks/commit-msg` + changed files only) and push all 9; (4) verify
+`bash check-shared.sh` shows all 9 `in sync`; (5) bump `LESSONS.md` *Last collected* to now,
+record step 5 in `LESSONS_ARCHIVE.md` and `STATUS.md`, commit and push house-style.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
