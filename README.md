@@ -138,7 +138,9 @@ the same:
 1. Sign in. `~/.claude/.credentials.json` is never copied.
 2. Copy `tools/statusline.js` to `~/.claude/`: the status line the projects are worked under, with
    the model and its effort, the context in use (red from 200k; the handover of rule 11 is told by
-   the session's context hook) and the folder.
+   the session's context hook) and the folder. It also keeps `~/.model-router/accounts.jsonl`, the
+   account each session ran on and a fingerprint of any key, for the model router (the
+   transcripts name neither all of it); that file stays on the device.
 3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
 
    ```json
@@ -193,7 +195,8 @@ the same:
 
 **Antigravity (`agy`)'s user settings** work the same way:
 
-1. Copy `tools/statusline.js` to `~/.gemini/antigravity-cli/` (the same script Claude Code uses).
+1. Copy `tools/statusline.js` to `~/.gemini/antigravity-cli/` (the same script Claude Code uses;
+   for `agy` it is the only place the signed-in account is told, so the ledger is kept there too).
 2. Merge this into `~/.gemini/antigravity-cli/settings.json`, and change it here when it changes
    there:
 
