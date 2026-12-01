@@ -187,3 +187,28 @@ Alternatives weighed:
 4. **Seed a 1-line *Health pass* entry in `STATUS.md § Next` for Manhwara and Sonora only during
    step 5's carry** (carrying step 1 decisions 6 and 7 into their backlogs), leaving the other 7
    projects' `§ Next` untouched until you choose to run `HEALTH.md` there.
+
+---
+
+## Decided
+
+On 2026-12-01 the owner agreed all four decisions as recommended (*go*). Alternatives turned down:
+prose-only for `tail -f/-F` log watchers, adding duplicate-code / `TODO` / BOM / `--no-verify` /
+`git checkout --` checks to shared hooks, writing separate per-language health-pass prompts, and
+seeding *Health pass* entries into all 9 projects' `STATUS.md § Next`.
+
+**Exact next step (applying step 4 in house-style; all 9 project carries, Manhwara/Sonora `§ Next`
+health-pass seeds, and `LESSONS.md`'s *Last collected* bump wait for step 5):** (1) add rule 4
+(`tail -f` / `tail -F` / `tail --follow`, unquoted via `maskQuotes` + `splitHeredocs`, advising a
+bounded poll loop ending on `run ended: exit <code>`) to `templates/claude/hooks/shell-guard.mjs`
+and `.claude/hooks/shell-guard.mjs`, and widen `PreToolUse` matcher from `Bash|PowerShell` to
+`Bash|PowerShell|Monitor` in `templates/claude/settings.json` and `.claude/settings.json`; (2) add
+planted-fault tests in `tests/shell-guard.sh` and `tests/shell-guard-faults.sh` (plus `tests/agy.sh`
+if needed), run `bash tests/shell-guard-faults.sh` (report ran/caught/missed numbers), `bash
+tests/agy-faults.sh`, and `bash tests/tooling.sh`, and verify live that Claude Code's `PreToolUse`
+intercepts `Monitor` (and `agy` `run_command` denies `tail -f`); (3) write `HEALTH.md` (~4.5 KB,
+one plan-first 7-lens health-pass prompt matching the style of `KIT.md`/`COLLECT.md`) and add one
+bullet under *Which prompt* plus the rule-4 note in `README.md`, keeping `templates/AGENTS.md`
+(18,708 B), `LESSONS.md` (1,939 B), and the five existing prompts (31,345 B) untouched; (4) update
+`STATUS.md § Now`, commit and push. Then start **step 5** (`plan.md` — single carry across all 9
+projects + bump `LESSONS.md` *Last collected*).
