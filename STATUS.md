@@ -11,8 +11,8 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
 done** (`step2.md`, *Decided*, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5 doc
-folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Next:**
-step 3 (`plan.md` — the collection; project carries wait for step 5).
+folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3
+proposed** (`step3.md`, 12-01): 22 candidates sorted, 5 decisions for the owner; carry in step 5.
 
 **The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
 in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
