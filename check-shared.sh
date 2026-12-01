@@ -9,8 +9,8 @@
 #   - the two hooks: .githooks/commit-msg and .githooks/pre-commit against their templates in
 #     templates/githooks/, each committed with mode 100755, and core.hooksPath set to
 #     .githooks in that clone. A project's .githooks/accepted is its own and not compared;
-#   - .claude/settings.json, .claude/hooks/session-start.sh and .claude/hooks/context.mjs
-#     against templates/claude/;
+#   - .claude/settings.json, .claude/hooks/session-start.sh, .claude/hooks/context.mjs and
+#     .claude/hooks/shell-guard.mjs against templates/claude/;
 #   - .agents/hooks.json and .agents/hooks/agy.mjs against templates/agents/;
 #   - from H2 on, for a project whose manifest has a "**House interface:** up to H<n>" line,
 #     its copy of the house kit, found by the stamp kit/copy-kit.sh committed beside it, against
@@ -113,7 +113,7 @@ for dir in "$projects"/*/; do
       add ".githooks/$hook differs from the template"
     fi
   done
-  for file in settings.json hooks/session-start.sh hooks/context.mjs; do
+  for file in settings.json hooks/session-start.sh hooks/context.mjs hooks/shell-guard.mjs; do
     if [ ! -f "$dir/.claude/$file" ]; then
       add "no .claude/$file"
     elif ! diff -q <(tr -d '\r' < "$here/templates/claude/$file") <(tr -d '\r' < "$dir/.claude/$file") > /dev/null; then

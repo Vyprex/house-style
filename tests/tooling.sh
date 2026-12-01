@@ -15,7 +15,8 @@
 #     numbers in a message, faults.mjs --planted on a commit touching kit/, the proofs "a
 #     change's faults" and "faults edited since the last commit" on one touching kit/web/test/
 #     or checks/browser.mjs;
-#   - the context hook (tests/context.sh) and the agy hook adapter (tests/agy.sh);
+#   - the context hook (tests/context.sh), shell guard (tests/shell-guard.sh) and agy hook
+#     adapter (tests/agy.sh);
 #   - the start-of-session check: every fact it must say — a branch behind, commits not
 #     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
 #     a detached HEAD, auto memory left, from a worktree too, missing Claude Code AGENTS.md
@@ -336,10 +337,11 @@ diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /
   pass "session-start: house-style's own .claude is the template's" ||
   fail "session-start: house-style's own .claude is the template's"
 
-# --- The context hook and agy hook adapter -----------------------------------------------
-# Their checks in their own files, which tests/context-faults.sh and tests/agy-faults.sh run alone.
+# --- The context hook, shell guard and agy hook adapter ----------------------------------
+# Their checks in their own files, which tests/*-faults.sh run alone.
 
 . "$here/tests/context.sh"
+. "$here/tests/shell-guard.sh"
 . "$here/tests/agy.sh"
 
 # --- check-shared.sh ---------------------------------------------------------------------
@@ -368,6 +370,8 @@ project() {
     changedss) printf '%s\n' '# a local edit' >> "$dir/.claude/hooks/session-start.sh" ;;
     nocontext) rm "$dir/.claude/hooks/context.mjs" ;;
     changedctx) printf '%s\n' '// a local edit' >> "$dir/.claude/hooks/context.mjs" ;;
+    noshellguard) rm "$dir/.claude/hooks/shell-guard.mjs" ;;
+    changedshellguard) printf '%s\n' '// a local edit' >> "$dir/.claude/hooks/shell-guard.mjs" ;;
     noagyjson) rm "$dir/.agents/hooks.json" ;;
     changedagy) printf '%s\n' '// a local edit' >> "$dir/.agents/hooks/agy.mjs" ;;
   esac
@@ -403,6 +407,8 @@ project "$all/changedss" changedss
 project "$all/untrackedss" untrackedss
 project "$all/nocontext" nocontext
 project "$all/changedctx" changedctx
+project "$all/noshellguard" noshellguard
+project "$all/changedshellguard" changedshellguard
 project "$all/noagyjson" noagyjson
 project "$all/changedagy" changedagy
 project "$all/untrackedagy" untrackedagy
@@ -441,6 +447,8 @@ within "check-shared: a start-of-session check changed in a project differs" cha
 within "check-shared: settings never committed differ" untrackedss 'settings\.json is not committed$'
 within "check-shared: a project with no context hook differs" nocontext 'no \.claude/hooks/context\.mjs'
 within "check-shared: a context hook changed in a project differs" changedctx 'context\.mjs differs from the template'
+within "check-shared: a project with no shell guard differs" noshellguard 'no \.claude/hooks/shell-guard\.mjs'
+within "check-shared: a shell guard changed in a project differs" changedshellguard 'shell-guard\.mjs differs from the template'
 within "check-shared: a project with no .agents/hooks.json differs" noagyjson 'no \.agents/hooks\.json'
 within "check-shared: an agy hook changed in a project differs" changedagy 'agy\.mjs differs from the template'
 within "check-shared: an agy hook never committed differs" untrackedagy 'agy\.mjs is not committed$'

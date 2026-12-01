@@ -18,18 +18,16 @@ the owner wants.
   a file that stops at its first failure (`templates/DEVELOPMENT.windows.md`); a check is seen to
   fail before it is trusted (`bash tests/tooling.sh` plants each fault).
 - **What is learnt goes into the repository** (rule 15 of `templates/AGENTS.md`; auto memory is
-  off by `.claude/settings.json`, the same as a project's): about how the work is done, an entry
-  under *Open* in `LESSONS.md`; about house-style's own work, its documents. What the
-  start-of-session check finds is said first, as in a project.
-- **A fault run is told by its numbers** (the owner's word): it is started by saying how many
-  faults it runs and about how long that takes, from this rule of thumb and not worked out each
-  time: one at a time, the gate about a minute a fault; more at once, shorter, though not by as
-  many times. Every report of one — to the owner, in § Now, in a commit — gives how many faults
-  ran, how many were caught and how many missed, never "all caught" alone (the commit-msg hook
-  refuses a message without them). A run of minutes or more (the gate) is started outside Claude
-  Code (PowerShell `Start-Process`, its output to a log), so a stop for low memory never reaches
-  it, and watched with Monitor (the owner's word). A tag is cut on its items' gates, with no
-  whole run; `faults.mjs --whole` is left for one the owner asks for.
+  off by `.claude/settings.json`): `LESSONS.md § Open` takes only short candidates meeting its
+  three criteria (general across projects); kit-internal test, CSS and fault-writing notes stay
+  in their commit messages, and house-style's own rules in its documents. Say what the
+  start-of-session check finds first, as in a project.
+- **A fault run is told by its numbers** (the owner's word): start by saying how many faults
+  it runs and about how long (rule of thumb: ~1 min/fault one at a time; shorter in parallel,
+  though not proportionally). Every report — to the owner, in § Now, in a commit — gives how
+  many ran, caught and missed, never "all caught" alone (enforced by `commit-msg`). A multi-minute
+  gate runs detached (PowerShell `Start-Process` to a log), watched with Monitor. Tags are cut on
+  their items' gates; `faults.mjs --whole` runs only when the owner asks.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/AGENTS.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that

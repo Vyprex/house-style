@@ -28,6 +28,10 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
   that no longer matches changes nothing and says nothing, and a read and a write in one line
   empty the file. A script that must edit lives in a file, stops at its first failure (an
   edit that finds nothing to replace is one), and the commit follows it only through `&&`.
+- **Pass commit messages with `git commit -F <scratch-file>`**, never PowerShell `-F -`
+  (which splits on quotes) and never `-F .git/COMMIT_EDITMSG` (a refused `pre-commit` never
+  writes it, so retrying reuses the previous commit's message). Chain `git push` and
+  `git tag` with `&&`.
 - **A command typed into a Bash tool arrives with every doubled backslash halved**:
   `printf '%s\n' 'a\\b'` prints `a\b`. A pattern that needs a backslash writes it as `[\]`;
   anything longer goes into a file the command reads.

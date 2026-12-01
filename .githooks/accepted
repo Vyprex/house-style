@@ -7,3 +7,7 @@ text C:\Coding\
 # The tests plant every text the hook must find.
 skip tests/tooling.sh
 skip tests/house-hooks.sh
+
+# Historical pre-push pattern examples moved verbatim from LESSONS.md into LESSONS_ARCHIVE.md.
+text C:\\\\
+text C:\|

@@ -62,8 +62,9 @@ git init -q --bare -b main "$as_dir/remote.git"
 git clone -q -c core.autocrlf=false "$as_dir/remote.git" "$as_dir/repo" 2> /dev/null
 git -C "$as_dir/repo" config user.name test
 git -C "$as_dir/repo" config user.email test@localhost
-mkdir -p "$as_dir/repo/.claude/hooks"
+mkdir -p "$as_dir/repo/.claude/hooks" "$as_dir/repo/sub"
 cp "$here/templates/claude/hooks/session-start.sh" "$as_dir/repo/.claude/hooks/session-start.sh"
+cp "$here/templates/claude/hooks/shell-guard.mjs" "$as_dir/repo/.claude/hooks/shell-guard.mjs"
 printf '# Rules\n' > "$as_dir/repo/AGENTS.md"
 git -C "$as_dir/repo" add -A
 git -C "$as_dir/repo" commit -q -m "Init" -m "Body."
@@ -138,6 +139,41 @@ agy_empty "agy: bad JSON input outputs {} and exits 0"
 { agy_user; agy_call 46000; agy_call 60000; agy_user; } | agy_transcript low
 out="$(printf '%s' "$(pre_input)" | HOUSE_CONTEXT_GROWN=10000 HOUSE_CONTEXT_MAX=55000 node "$(winpath "$agy_hook")" PreInvocation 2>&1)"; code=$?
 agy_injects "agy: PreInvocation reads thresholds from the environment" '^Context 60k \(opened at 46k\): past 55k'
+
+# --- PreToolUse (shell guard) ------------------------------------------------------------
+agy_ptu_payload() {   # agy_ptu_payload <cmd> <cwd> [workspace]
+  node -e 'const [cmd, cwd, ws] = process.argv.slice(1); const o = { hookEventName: "PreToolUse", cwd, toolCall: { id: "t1", name: "run_command", args: { CommandLine: cmd } } }; if (ws) o.workspacePaths = [ws]; process.stdout.write(JSON.stringify(o));' "$1" "$2" "${3:-}"
+}
+agy_denies() {   # agy_denies <label> <regex>
+  local dec reason
+  dec="$(printf '%s' "$out" | node -e 'try { process.stdout.write(JSON.parse(require("node:fs").readFileSync(0, "utf8")).decision ?? ""); } catch {}')"
+  reason="$(printf '%s' "$out" | node -e 'try { process.stdout.write(JSON.parse(require("node:fs").readFileSync(0, "utf8")).reason ?? ""); } catch {}')"
+  if [ "$code" = 0 ] && [ "$dec" = deny ] && printf '%s\n' "$reason" | grep -qE "$2"; then pass "$1"
+  else fail "$1"; printf '      code=%s out=%s\n' "$code" "$out"; fi
+}
+
+agy_run PreToolUse "$(agy_ptu_payload "sed -i 's/a/b/' file.txt" "$(winpath "$as_dir/repo")")"
+agy_denies "agy: PreToolUse refuses sed -i" 'sed -i'
+
+agy_run "" "$(agy_ptu_payload 'node -e "fs.writeFileSync(\"a\",\"b\")"' "$(winpath "$as_dir/repo")")"
+agy_denies "agy: PreToolUse dispatches by hookEventName and refuses inline node write" 'inline node'
+
+agy_run PreToolUse "$(agy_ptu_payload 'git commit -F .git/COMMIT_EDITMSG' "$(winpath "$as_dir/repo/sub")" "$(winpath "$as_dir/repo")")"
+agy_denies "agy: PreToolUse finds shell-guard via workspacePaths from a subdir cwd" 'COMMIT_EDITMSG'
+
+agy_allows() {
+  if [ "$code" = 0 ] && [ "$out" = '{"decision":"allow"}' ]; then pass "$1"
+  else fail "$1"; printf '      code=%s out=%s\n' "$code" "$out"; fi
+}
+
+agy_run PreToolUse "$(agy_ptu_payload 'echo hi > out.txt' "$(winpath "$as_dir/repo")")"
+agy_allows "agy: PreToolUse allows general redirection with decision=allow"
+
+agy_run PreToolUse '{"hookEventName":"PreToolUse","cwd":"'"$(winpath "$as_dir/repo")"'","toolCall":{"name":"run_command","args":{}}}'
+agy_allows "agy: PreToolUse with missing CommandLine outputs decision=allow"
+
+agy_run PreToolUse 'not json'
+agy_allows "agy: PreToolUse with bad JSON outputs decision=allow"
 
 diff -q "$here/templates/agents/hooks.json" "$here/.agents/hooks.json" > /dev/null &&
   diff -q "$here/templates/agents/hooks/agy.mjs" "$here/.agents/hooks/agy.mjs" > /dev/null &&

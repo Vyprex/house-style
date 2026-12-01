@@ -24,11 +24,12 @@ mentions the template afterwards.
 | `DEVELOPMENT.android.md` | not a file of its own: the sections an Android app pastes into its DEVELOPMENT.md (wireless adb, never uninstalling, the committed debug key, looking at the phone, the emulator first, Gradle, Room) |
 | `githooks/commit-msg` | the hook every project carries at `.githooks/commit-msg`: it refuses a commit message with a trailer, without a body or with a subject over 72 characters |
 | `githooks/pre-commit` | the hook every project carries at `.githooks/pre-commit`: it refuses an added line bound to one device, network or account or holding a token's value, a file over 1 MB, `AGENTS.md` over 24,000 bytes, and a `STATUS.md` over its budget; a project's own patterns, accepted texts and large files are in its `.githooks/accepted`, each under its reason |
-| `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15), the start-of-session check and the context hook |
+| `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15), the start-of-session check, the context hook and the shell guard |
 | `claude/hooks/context.mjs` | the hook every project carries at `.claude/hooks/context.mjs`: with each of the owner's messages it tells the session its context once it has grown 50k since the session opened, and from 150k to hand over at that stopping point (rule 11), as a session cannot see its own size |
+| `claude/hooks/shell-guard.mjs` | the `PreToolUse` shell guard every project carries at `.claude/hooks/shell-guard.mjs`: refuses `sed -i`, inline `node`/`python` file writes, and `git commit -F .git/COMMIT_EDITMSG` (shared with `.agents/hooks/agy.mjs`) |
 | `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it says what is off on this device — the branch behind its remote, what never left the device, auto memory files left from before, missing Claude Code `AGENTS.md` setting — and nothing when nothing is |
-| `agents/hooks.json` | every project's `.agents/hooks.json`, committed so every device has it: wires Antigravity (`agy`) `SessionStart` and `PreInvocation` to `.agents/hooks/agy.mjs` |
-| `agents/hooks/agy.mjs` | the `agy` hook adapter every project carries at `.agents/hooks/agy.mjs`: runs `.claude/hooks/session-start.sh` on `SessionStart` and emits the same 50k / 150k context warnings on `PreInvocation` once per owner message |
+| `agents/hooks.json` | every project's `.agents/hooks.json`, committed so every device has it: wires Antigravity (`agy`) `SessionStart`, `PreInvocation` and `PreToolUse` to `.agents/hooks/agy.mjs` |
+| `agents/hooks/agy.mjs` | the `agy` hook adapter every project carries at `.agents/hooks/agy.mjs`: runs `.claude/hooks/session-start.sh` on `SessionStart`, emits the 50k / 150k context warnings on `PreInvocation` once per owner message, and runs `.claude/hooks/shell-guard.mjs` on `PreToolUse` |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
 
 The templates are platform-neutral; anything true of only one kind of project goes in a block
@@ -64,7 +65,7 @@ the project's values (the real target, the test command, the real-target check) 
 containing them, and anything a project needs beyond it goes under *Project constraints*.
 The two hooks are shared the same way; a project's own pattern, accepted text or large file
 goes in its `.githooks/accepted` beside them, never into a hook; so are `.claude/settings.json`,
-`.claude/hooks/session-start.sh`, `.claude/hooks/context.mjs`, `.agents/hooks.json` and
+`.claude/hooks/session-start.sh`, `.claude/hooks/context.mjs`, `.claude/hooks/shell-guard.mjs`, `.agents/hooks.json` and
 `.agents/hooks/agy.mjs`. `bash check-shared.sh` compares every project's shared text,
 hooks and settings with the templates and shows any difference, and counts each project's open
 requests for the house interface and for the house rules.
@@ -95,8 +96,9 @@ keep being worked on — wherever the collection decides they need it.
 ## Changing the style
 
 The style changes through [`LESSONS.md`](LESSONS.md): a candidate from a project's history (or
-added by hand) is decided — lifted into a template or a block, or rejected with its reason —
-and the decision stays recorded, so the same thing is not proposed twice. What a session learns
+added by hand under *Open*) is decided — lifted into a template or a block, or rejected with its
+reason — and appended to [`LESSONS_ARCHIVE.md`](LESSONS_ARCHIVE.md) (searched by keyword, never
+read whole), so the same thing is not proposed twice. What a session learns
 about how the work is done waits in its project's § Next as an entry starting `**For the house
 rules:**` (rule 15), which the next collection reads with the history. `WRITE_SPEC.md` and
 `BOOTSTRAP.md` start with *The check* in `LESSONS.md`, which says when the projects have done

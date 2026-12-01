@@ -10,9 +10,9 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
 plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
 (`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
-decided** (`step2.md`, *Decided*, 11-30): next, apply 1–5 (prune/archive `LESSONS.md`, 5 doc folds
-within budget, narrow `PreToolUse` shell guard proved + transcript-replayed, queue #56/#63); then
-step 3.
+done** (`step2.md`, *Decided*, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5 doc
+folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Next:**
+step 3 (`plan.md` — the collection; project carries wait for step 5).
 
 **The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
 in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
@@ -24,7 +24,7 @@ in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
 **Batch H7, D10's motion pass** (the owner's *sure*, 11-24; Manhwara's Round 2 takes H3–H7 in
 one): `reviews/h7-2026-11-24/concept.md`; A–D and the kinds under *Animations* committed (c89cf68
 … 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No owner's look for what a
-measure says (the owner's word, 11-25, `LESSONS.md`).
+measure says (the owner's word, 11-25).
 **H7 stays open** (the owner, 11-25): its tag (on its gates) and *Changes* H7 in `INTERFACE.md`
 wait until Manhwara is ready for its carry. **Hooks, `AGENTS.md`, `.agents/`, rule 14 and
 *Commits*** in all 9 (11-30).
@@ -39,11 +39,10 @@ composer (since 11-02; H5 called them Manhwara's own, chikari thought it had non
 (11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
 and H7's marks. That pass waits for Manhwara's tags Round.
 **The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
-configurator's *tabs: About shows its pane alone…* failed one clean pass (`LESSONS.md`, *A press
-made while what is above it still folds*), passed every one since, cause unseen; looked into if
-it fails again. The kit's next work waits for Manhwara's tags Round. With faults.mjs's next change:
-`touchedBy`'s comment, and *a whole run is due … start one, detached* reworded as one the owner may
-ask for.
+configurator's *tabs: About shows its pane alone…* failed one clean pass, passed every one since,
+cause unseen; looked into if it fails again. When kit work resumes past H7: `faults.mjs`'s
+`touchedBy` comment and whole-run wording; `theme.test.mjs` checking every `paletteOf` key (#56);
+`trace.mjs` `checkAt` dropping `${…}` wildcard fallback (#63).
 
 **The older device, at its next session, before anything else:** pull everything (house-style
 and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
@@ -56,9 +55,9 @@ the block). For Context7, whose account the owner is deciding on: signed out, it
 not show it would not help. See in `/mcp` whether that device is signed in, run `node
 tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
 owner how many of the web lookups were for a library's or framework's documentation, and, where
-the commits or `LESSONS.md` show it, what an outdated API cost. And run `node tools/sessions.mjs`
+commits or `LESSONS_ARCHIVE.md` show it, what an outdated API cost. Run `node tools/sessions.mjs`
 (and with `40000`) on the projects' sessions there: if the replay differs from house-style's
-(`LESSONS.md`, 2026-11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
+(`LESSONS_ARCHIVE.md`, 11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
 The owner's question (2026-11-07): `context.mjs` speaks only with an owner's message, so should a
 hook after each tool (`PostToolUse`) tell a turn its size too? From the same transcripts, count
 the turns (owner message to the next) that grew past ~150k, by how much; recommend for or against

@@ -60,6 +60,8 @@
   check there. A failure there too predates the change.
 - **A fault the owner reports is a sample of its class.** A check is built for the whole
   class and run from then on, so the cases not yet seen are found too.
+- **A new diff-only check runs once over existing tracked files when introduced**, so
+  pre-existing violations are not left hidden until a later edit.
 
 ## Checking the concept
 

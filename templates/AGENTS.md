@@ -101,10 +101,10 @@ to start.
    one.
 6. **Moving state goes in STATUS.md, never in the manifest:** the current Round and
    handoff → § Now, upcoming Rounds and backlog → § Next, completed Rounds → § Done.
-7. **Search wide with a subagent, not in this context.** When the answer spans more
-   than a few files, or where the thing lives is not yet known, send a read-only
-   Explore subagent and take its conclusion. Not for a targeted read, and not for
-   code that is about to be edited — that pays twice.
+7. **Search wide with a read-only subagent, not in this context.** When the answer spans
+   more than a few files or its location is unknown, delegate to a read-only subagent, and
+   verify its findings against the repository before acting. Not for targeted reads or code
+   about to be edited.
 8. **One Round at a time.** A Round is **one** thing: a problem the owner reported, or
    a feature they asked for. Something worth doing that is not this Round's subject
    goes in `STATUS.md § Next`, not into the Round. Wait for an explicit "go" before
@@ -120,23 +120,19 @@ to start.
    carried in § Now. In a Round the owner agrees piece by piece — a concept, screen by
    screen — each piece gets its § Done line on the owner's word, under the Round, so
    § Now holds only what is still open. Those edits go into the next commit.
-10. **Explain behaviour, not code.** Explain behaviour-affecting decisions in plain
-    language *first*, and give anything the owner must do as **numbered,
-    non-technical steps**. Anything the owner judges by taste — a list, names, a
-    default, a timing — is proposed in words and agreed before it is coded. What
-    waits on the owner's answer is not built until the answer comes, except as
-    variants side by side in the prototype for the owner to choose from. A value
-    with no right answer is offered as a range to try, not one install per guess. A
-    choice or check goes to the owner only where the owner can reliably tell the
-    difference; otherwise a measurement is agreed in words, and the owner's part is what
-    only the owner can do. Before asking the owner for a check, take every reading you
-    can get yourself, confirm on the target that what the owner will open is the new
-    build or page, and say what the last install or restart reset. A proposal about how
-    the work is done comes as one recommended plan, for the owner's "go" or change: what it
-    rests on, measured or guessed, and in a line the alternatives weighed, those the owner
-    did not ask about included. A better way the session sees is said unasked, and work
-    of a kind the project has not done before starts with how it is best done elsewhere,
-    proposed before anything is built.
+10. **Explain behaviour, not code.** State behaviour-affecting decisions in plain language
+    *first*, and give anything the owner must do as **numbered, non-technical steps**. Taste
+    (lists, names, defaults, timings) is proposed in words and agreed before coding; what
+    waits on the owner is not built until answered, except side-by-side prototype variants.
+    Offer a value with no right answer as a range, not one install per guess. Ask the owner
+    only where they can reliably tell the difference; otherwise agree a measurement in words
+    and leave them only what they must do. Before asking for a check, take every reading you
+    can yourself, confirm the target holds the new build or page, and say what the install or
+    restart reset; where a choice waits on seeing a build or picture, show it and end the turn
+    before asking. A proposal on how the work is done comes as one recommended plan for "go"
+    or change: what it rests on (checked against the code or history, or stated as a guess)
+    and, in a line, the alternatives weighed, including ones unasked. Say any better way
+    unasked; work of a new kind starts with how it is best done elsewhere, proposed first.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
     feature working, a decision made, before a long build — not only at the end, so a
     cleared context or a crash loses at most the last step. Work about to be undone — a
@@ -239,10 +235,10 @@ first commit of a repo is the project's name, a colon and a one-line tagline. A 
 look next* belong in § Now). **§ Now goes into the work's own commit**, with a `STATUS.md`-only
 commit only at a handover, its subject naming what it records.
 
-**Code is committed once its tests pass**, not held back for a slower check: that check runs on
-committed work from the commit before the change's first (named in § Now until it runs), its
-fixes go in a commit of their own, and its outcome in the next commit. Work waiting uncommitted
-can be lost to a git undo or read as not done.
+**Code is committed and pushed once its tests pass**, not held back for a slower check: that
+check runs on committed work from before the change's first commit (named in § Now until run),
+its fixes in their own commit, and its outcome in the next. Uncommitted work risks loss or
+being read as undone.
 
 The body is prose paragraphs, not bullets. Say what the situation was, what the change does
 and its mechanism — name the functions and files — and, where re-trying the wrong thing is

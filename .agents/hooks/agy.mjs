@@ -6,21 +6,25 @@
 //     after the last USER_INPUT in the transcript), reads PLANNER_RESPONSE input_tokens +
 //     cache_read_tokens from transcriptPath, and emits the same 50k / 150k warnings as
 //     .claude/hooks/context.mjs wrapped as injectSteps.
+//   - PreToolUse: runs .claude/hooks/shell-guard.mjs on run_command's CommandLine and returns
+//     { decision: "deny", reason } when refused, or { decision: "allow" } otherwise (decision
+//     is required on agy PreToolUse; "allow" passes through to default policy evaluation).
 //   - Anything wrong (no input, missing transcript, failed shell): outputs {} and exits 0.
 // Shared, word for word, by every project: a copy lives at .agents/hooks/agy.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, openSync, readSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GROWN = Number(process.env.HOUSE_CONTEXT_GROWN) || 50000;
 const MAX = Number(process.env.HOUSE_CONTEXT_MAX) || 150000;
 
-function reply(text) {
-  const out = text
-    ? { injectSteps: [{ systemMessage: { systemMessage: text } }] }
-    : {};
+function writeJson(out) {
   process.stdout.write(`${JSON.stringify(out)}\n`);
+}
+
+function reply(text) {
+  writeJson(text ? { injectSteps: [{ systemMessage: { systemMessage: text } }] } : {});
 }
 
 function findBash() {
@@ -137,16 +141,41 @@ function preInvocation(data) {
   }
 }
 
+function findGuard(data) {
+  if (process.env.SHELL_GUARD && existsSync(process.env.SHELL_GUARD)) return process.env.SHELL_GUARD;
+  const fromScript = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const candidates = [data.workspacePaths?.[0], data.cwd, fromScript];
+  for (const d of candidates) {
+    if (!d) continue;
+    const hit = join(d, '.claude', 'hooks', 'shell-guard.mjs');
+    if (existsSync(hit)) return hit;
+  }
+  return '';
+}
+
+async function preToolUse(data) {
+  const cmd = data.toolCall?.args?.CommandLine;
+  if (typeof cmd !== 'string' || !cmd) return { decision: 'allow' };
+  const guard = findGuard(data);
+  if (!guard) return { decision: 'allow' };
+  const { checkCommand } = await import(pathToFileURL(guard).href);
+  const hit = checkCommand(cmd);
+  return hit ? { decision: 'deny', reason: hit.reason } : { decision: 'allow' };
+}
+
 let raw = '';
 process.stdin.on('data', (d) => { raw += d; });
-process.stdin.on('end', () => {
+process.stdin.on('end', async () => {
+  const cliEvent = process.argv[2];
   try {
     const data = JSON.parse(raw);
-    const event = process.argv[2] || data.hookEventName;
+    const event = cliEvent || data.hookEventName;
     if (event === 'SessionStart') reply(sessionStart(data));
     else if (event === 'PreInvocation') reply(preInvocation(data));
+    else if (event === 'PreToolUse') writeJson(await preToolUse(data));
     else reply('');
   } catch {
-    reply('');
+    if (cliEvent === 'PreToolUse') writeJson({ decision: 'allow' });
+    else reply('');
   }
 });

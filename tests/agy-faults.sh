@@ -38,8 +38,13 @@ plant "env thresholds ignored"              'Number(process.env.HOUSE_CONTEXT_GR
 plant "injectSteps wrapper broken"          'injectSteps: [{ systemMessage: { systemMessage: text } }]' 'text'
 plant "agy host env dropped on SessionStart" "HOUSE_SESSION_HOST: 'agy'" "HOUSE_SESSION_HOST: ''"
 plant "whole-file fallback dropped"         'if (first === undefined || last === undefined) {' 'if (false) {'
+plant "PreToolUse dispatch dropped"         "else if (event === 'PreToolUse') writeJson(await preToolUse(data));" "else if (false) writeJson(await preToolUse(data));"
+plant "PreToolUse deny decision broken"     "decision: 'deny'," "decision: 'allow',"
+plant "PreToolUse allow returns empty obj"  ": { decision: 'allow' };" ": {};"
+plant "PreToolUse workspacePaths dropped"   'const candidates = [data.workspacePaths?.[0], data.cwd, fromScript];' 'const candidates = [data.cwd, fromScript];'
 plant "error thrown out of hook"            '} catch {
-    reply('\'''\'');' '} catch (e) { throw e;'
+    if (cliEvent === '\''PreToolUse'\'')' '} catch (e) { throw e;
+    if (cliEvent === '\''PreToolUse'\'')'
 
 echo "$ran ran, $((ran - missed)) caught, $missed missed"
 [ "$missed" = 0 ]
