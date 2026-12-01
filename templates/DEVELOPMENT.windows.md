@@ -46,6 +46,12 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
 - **A command keeps running when the tool call that started it times out**; its output goes
   to the task's output file. Read that instead of starting it again, which only queues behind
   the first (a Gradle build waits on its lock).
+- **Start multi-minute runs detached to a log with a closing sentinel**
+  (`run ended: exit <code>`), never watched with `tail -f` / `tail -F` (leaked watchers
+  outlive the run). PowerShell `*>` writes UTF-16LE, so Bash readers strip `\0`.
+- **Windows open-file locks block delete, rename, and atomic replace:** close file handles as
+  soon as reads finish, and retry atomic replaces and temp-folder deletions briefly past
+  Windows scanner and helper locks.
 - **Finding where a tool is installed costs minutes if you guess.** Ask the registry rather
   than searching the disk:
   `Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object DisplayName -like "<name>*" | Select-Object DisplayName, InstallLocation, DisplayIcon`.

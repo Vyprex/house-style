@@ -562,3 +562,36 @@ out a path off this machine that § Now had named; it stays in that project's hi
   in `templates/claude/` and `templates/agents/` refuses `sed -i`, inline `node`/`python` file
   writes, and `git commit -F .git/COMMIT_EDITMSG` without blocking general `>` redirections.
   `AGENTS.md` narrows `LESSONS.md § Open` to cross-project candidates meeting the three criteria.
+- **2026-12-01 — Step 3 collection (`reviews/whole-2026-11-28/step3.md`) and mid-turn context
+  warnings.** Read commits since 2026-11-05 12:19:00 across all 9 projects (Manhwara 870, others
+  9–12; zero local shared-text edits; all 16 repos private) and decided all 8 Manhwara
+  `**For the house rules:**` entries (#1–#8), 9 history candidates (#9–#17), and 5 looked-up
+  practices (#18–#22). **Lifted in house-style (project carries and `LESSONS.md` *Last collected*
+  bump held for step 5):** (1) `templates/githooks/commit-msg` refuses a non-blank second line
+  after the auto-message bypass (#1; proved in `tests/tooling.sh` and `tests/shared-hook-faults.sh`);
+  (2) `templates/AGENTS.md` (18,708 B, under 20,298 B baseline): rule 5 shared behaviour lives
+  once / fix cross-cutting faults centrally (#7a), rule 9 agreed measurement closes a Round where
+  eyes cannot tell (#5), rule 10 look up how others handle a new kind or outside obstacle as a
+  start not a ceiling (#3+#4), rule 11 mid-turn `150k+` handover; (3) `templates/DEVELOPMENT.md`:
+  toolchain files in *The machine* (#21), audit disagreeing readings against full output / frames
+  (#6), judge optimizations on normal use (#7b), interleaved A/B timings with free memory (#8b),
+  flaky tests are real bugs until proved otherwise (#11), Playwright for repeatable Web UI suites
+  (#18), absolute `CHROME`/profile paths with shared temp-profile cleanup and unoccluded windows
+  (#10), confirm live API before sending the owner to check backend fixes on screen (#9);
+  (4) `templates/DEVELOPMENT.windows.md`: detached multi-minute runs with closing sentinel and
+  UTF-16LE `*>` note (#8a), Windows open-file lock handle-close and retry (#13);
+  (5) `templates/SPEC.md` *Interface*: one prototype switch gates mock timers/switchers/unbacked
+  sections (#9), visual treatments over media judged on a small real sample (#12);
+  (6) `.claude/hooks/context.mjs` + `.claude/settings.json` (`PostToolUse` `additionalContext`)
+  and `.agents/hooks/agy.mjs` (`PreInvocation`): mid-turn warnings at `150k` and every `+50k`
+  band (`200k`, `250k`, …), deduplicated statelessly per turn from the transcript. **Deferred /
+  queued:** reusable non-UI behaviour code (#2, 2A: keep *Movement* as prose in `INTERFACE.md`
+  with a pointer to `Manhwara/web/src/movement/` and extract into `kit/web/` on a second web
+  project); per-ecosystem static analyzers (#19) and lightweight architecture boundary tests (#20)
+  go into step 4's health-pass prompt; 5 unfiled Manhwara interface findings queued for `KIT.md`
+  after H7. **Rejected:** Manhwara-only traps (#14), domain patterns (#15), already-covered rules
+  (#16), single-project config (#17), replacing shared `pre-commit` with `gitleaks` (#22);
+  alternatives turned down for #2 (extracting ahead of a second project), #18 (keeping ad-hoc CDP
+  scripts as default UI suite), #19/#20 (mandatory linters in pre-commit or mandatory architecture
+  frameworks everywhere), and mid-turn context hooks (`agy`-only, one-shot `150k`, mid-turn below
+  `150k`, write/shell-only `PostToolUse` matcher).

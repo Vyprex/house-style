@@ -33,6 +33,7 @@ case "$hook" in
     'the diff of commit -v read as a body'  '>8 ------------------------" { exit }' '>8 ------------------------" { next }'
     'CRLF kept'                             '{ gsub(/\r/, "") }'               '{ }'
     'comment lines read'                    '/^#/ { next }'                    '/^##/ { next }'
+    'non-blank second line let through'     'if (no_blank) refuse('            'if (0) refuse('
     'no body let through'                   'if (!body) refuse('               'if (0) refuse('
     "git's merge refused"                   '(branch|remote-tracking branch'   '(remote-tracking branch'
     'any Merge subject let through'         'Merge (branch|remote-tracking branch|tag|commit) \047' 'Merge '

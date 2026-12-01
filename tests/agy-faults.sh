@@ -29,11 +29,20 @@ EOF
   fi
 }
 
-plant "mid-turn gate dropped"               'gated = !p.sawUser || p.seenResponseAfterUser;' 'gated = false;'
-plant "large-file mid-turn gate dropped"    'if (tail.seenResponseAfterUser) return '\'''\'';' 'if (false) return '\'''\'';'
+plant "mid-turn below MAX not gated"        'if (last < MAX) return '\'''\'';' 'if (false) return '\'''\'';'
+plant "150k itself not past it mid-turn"    'if (last < MAX) return '\'''\'';' 'if (last <= MAX) return '\'''\'';'
+plant "mid-turn band dedup dropped"         'if (bandK <= maxWarnedK) return '\'''\'';' 'if (false) return '\'''\'';'
+plant "SYSTEM_SDK source check dropped"     "&& o.source === 'SYSTEM_SDK'" ''
+plant "USER_INPUT does not reset dedup"     'seenResponseAfterUser = false;
+      maxWarnedK = 0;' 'seenResponseAfterUser = false;'
+plant "milestone fixed at MAX mid-turn"     'const milestone = MAX + Math.floor((last - MAX) / STEP) * STEP;' 'const milestone = MAX;'
+plant "step threshold ignored"              'Number(process.env.HOUSE_CONTEXT_STEP) || ' ''
+plant "large-file turn spanning tail skips whole read" '      } else {
+        const all = parse(readChunk(fd, 0, size));' '      } else {
+        const all = { ...tail, first: parse(readChunk(fd, 0, piece)).first, sawUser: true };'
 plant "cache_read_tokens dropped"           ' + (o.cache_read_tokens ?? 0)' ''
 plant "size compared instead of growth"     'last - first < GROWN' 'last < GROWN'
-plant "150k itself not past it"             'last >= MAX' 'last > MAX'
+plant "150k itself not past it at turn start" 'const milestone = last >= MAX ?' 'const milestone = last > MAX ?'
 plant "env thresholds ignored"              'Number(process.env.HOUSE_CONTEXT_GROWN) || ' ''
 plant "injectSteps wrapper broken"          'injectSteps: [{ systemMessage: { systemMessage: text } }]' 'text'
 plant "agy host env dropped on SessionStart" "HOUSE_SESSION_HOST: 'agy'" "HOUSE_SESSION_HOST: ''"

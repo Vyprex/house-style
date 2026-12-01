@@ -7,75 +7,56 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** (the owner's *sounds good*, 11-28): `reviews/whole-2026-11-28/
-plan.md`, read whole first (five steps, its budget). **Step 1 done, decided and 2–5 in effect**
-(`step1.md`, *Decided*; the kit holds at H7, the whole-run and fault-run hooks gone). **Step 2
-done** (`step2.md`, *Decided*, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5 doc
-folds within budget, narrow `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3
-decided** (`step3.md`, *Decided*, 12-01): apply step 3 plus mid-turn context warnings (`150k` and
-every `+50k` after on both Claude Code and `agy`, `step3.md`) in house-style next, then step 4;
-carry in 5.
+**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, read whole first; five steps,
+its budget): **Step 1 done** (`step1.md`, *Decided*; kit holds at H7, whole-run/fault-run hooks
+gone). **Step 2 done** (`step2.md`, 11-30): `LESSONS.md` pruned/archived (`LESSONS_ARCHIVE.md`), 5
+doc folds, `PreToolUse` shell guard proved + replayed, #56/#63 queued. **Step 3 done in house-style**
+(`step3.md`, 12-01): `commit-msg` non-blank line 2 guard; template lifts (`templates/AGENTS.md`
+18,708 B < 20,298 B; `DEVELOPMENT.md`, `DEVELOPMENT.windows.md`, `SPEC.md`); mid-turn `150k` / `+50k`
+context hooks on Claude Code (`PostToolUse` `additionalContext`) and `agy` (`PreInvocation`) proved
+live + by faults (`context-faults.sh` 19 ran, 19 caught, 0 missed; `agy-faults.sh` 20 ran, 20 caught,
+0 missed; `tooling.sh` all pass); `LESSONS_ARCHIVE.md` updated (`LESSONS.md` *Last collected* + 9
+project carries wait for step 5). **Exact next step:** start **step 4** (`plan.md`: tool prevention +
+health-pass prompt incl. #19 static analyzers & #20 boundary tests from `step3.md`); carry in step 5.
 
-**The Gemini trial, `AGENTS.md` rename and `agy` carry closed** (§ Done; `check-shared.sh` all 9
-in sync; Manhwara's `trial/gemini-2` landed at `bc602f4`, Round 38 closed).
+**H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
+on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
+up to H5* (d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
+`AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
+**Batch H7, D10's motion pass** (`reviews/h7-2026-11-24/concept.md`; Manhwara's Round 2 takes H3–H7
+in one): A–D and *Animations* kinds committed (c89cf68…4792cdc, kept); move `faults-run.txt` out
+when read; no owner's look for what a measure says (11-25). **H7 stays open** (11-25): its tag and
+*Changes* H7 in `INTERFACE.md` wait until Manhwara is ready for its carry.
+**What the kit lacks for Manhwara as it is** (checked 11-27; finish Manhwara's tags Round first,
+then `KIT.md` steps 2–3, good for every project): 1. sharp banner (086104e); 2. empty-screen note
+(16 px 600, buttons under, a9a370e, f6d0363); 3. outlined muted pill (`SourceMark`); 4. tags' look;
+5. reader comments + composer (unweighed); 6. *Movement* request open (H7 bounded; per `step3.md`
+2A, keep prose in `INTERFACE.md` pointing to `Manhwara/web/src/movement/`, extract on 2nd web app);
+plus 5 unfiled Manhwara interface findings in `reviews/whole-2026-11-28/step3.md` (`Folded`,
+three-tier state, optional shelf, disabled shortcuts, inline-form stillness). At the carry: its list
+part (11-26, stand-ins, row attrs) against `picks.js` `[data-pick]` and H7's marks.
+**The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
+alone…* failed one clean pass, passed since. When kit work resumes past H7: `faults.mjs` `touchedBy`
+comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56); `trace.mjs` `checkAt`
+dropping `${…}` fallback (#63).
 
-**H5 tagged** (0f8ca1a; its whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6**
-(f7910e8, on its gates). **The carry** waits: Manhwara is at H0 in its Round 19, its § Next holds
-*Bring the interface up to H5* (d8e3383, *At the carry* 1–5); no other project changes now
-(Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-**Batch H7, D10's motion pass** (the owner's *sure*, 11-24; Manhwara's Round 2 takes H3–H7 in
-one): `reviews/h7-2026-11-24/concept.md`; A–D and the kinds under *Animations* committed (c89cf68
-… 4792cdc, kept). A gate's `faults-run.txt` is moved out when read. No owner's look for what a
-measure says (the owner's word, 11-25).
-**H7 stays open** (the owner, 11-25): its tag (on its gates) and *Changes* H7 in `INTERFACE.md`
-wait until Manhwara is ready for its carry. **Hooks, `AGENTS.md`, `.agents/`, rule 14 and
-*Commits*** in all 9 (11-30).
-**What the kit lacks for Manhwara as it is** (checked 11-27; the owner: finish Manhwara's tags
-Round first, then a thorough pass by `KIT.md` steps 2–3, good for every project, nothing copied
-blindly): 1. a banner of its own drawn sharp (086104e; the kit's art only blurred); 2. a note
-filling a screen whose content does not come, full ink 16 px 600, buttons under (a9a370e,
-f6d0363); 3. *from Asura*, an outlined muted pill (`SourceMark`), no such badge; 4. the tags'
-look, the owner finding a better one in Manhwara (kit: pills); 5. the reader's comments and their
-composer (since 11-02; H5 called them Manhwara's own, chikari thought it had none: unweighed);
-6. its *Movement* request still open (H7 only bounded by it). At the carry: its list part
-(11-26, rows drawn after stand-ins, its own row attributes) against `picks.js`'s `[data-pick]`
-and H7's marks. That pass waits for Manhwara's tags Round.
-**The `kit.html` Round closed** (11-28, the owner's *sure*; § Done). Watched from it: the
-configurator's *tabs: About shows its pane alone…* failed one clean pass, passed every one since,
-cause unseen; looked into if it fails again. When kit work resumes past H7: `faults.mjs`'s
-`touchedBy` comment and whole-run wording; `theme.test.mjs` checking every `paletteOf` key (#56);
-`trace.mjs` `checkAt` dropping `${…}` wildcard fallback (#63).
-
-**The older device, at its next session, before anything else:** pull everything (house-style
-and every clone), `git config core.hooksPath .githooks` in house-style (its own hooks, 11-20),
-then `node tools/check-device.mjs`. What fails is set up as `README.md`, *A new device*, says
-(anything needed may be installed); a value that differs from the block is asked of the owner.
-The newer device's settings beyond the block (`autoCompactEnabled`, `verbose`, `editorMode`,
-other `pluginConfigs`) stay out of it, on the owner's word (`cc-plugin-agents-md@builtin` is in
-the block). For Context7, whose account the owner is deciding on: signed out, it offers only
-`authenticate` and `complete_authentication`, so no lookup can happen, and not being used does
-not show it would not help. See in `/mcp` whether that device is signed in, run `node
-tools/lookups.mjs` (the projects' transcripts are there; the newer device has none), and tell the
-owner how many of the web lookups were for a library's or framework's documentation, and, where
-commits or `LESSONS_ARCHIVE.md` show it, what an outdated API cost. Run `node tools/sessions.mjs`
-(and with `40000`) on the projects' sessions there: if the replay differs from house-style's
-(`LESSONS_ARCHIVE.md`, 11-07), tell the owner, with a recommendation for rule 11's 50k and 150k.
-Then this leaves.
+**The older device, at its next session, before anything else:** pull everything (house-style and
+every clone), `git config core.hooksPath .githooks` in house-style, then `node tools/check-device.mjs`
+(set up misses per `README.md` *A new device*; ask owner if a value differs from the block; keep
+settings beyond the block out except `cc-plugin-agents-md@builtin`). Install `kotlin-lsp` 271.2085.0+
+(Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration). For **Context7**
+(waits on older device's figures; newer device stays signed out): check `/mcp` sign-in, run `node
+tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and run `node
+tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
+differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
-**Light themes closed** (owner, 11-09) unless one ships. **Kit work:** a change runs the suites
-it touches and is committed; **the gate** (`faults.mjs --changed <rev>`, before the item's first
-commit) runs once per item at its end, plus by name for misses; a suite's changed test file or
-page adds its faults whole (`bash tools/suite-faults.sh <suite>`), harness lines in no function
-go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at once by itself (item
-8a); there, run controls alone first (its stepper timing failed a clean pass 4 at once, and 11-21
-1 at once at 0.78 GB free; its limit kept, item 8b).
-**kotlin-lsp: on in the block** (2026-11-15; `tools/lsp-trial.mjs`); the older device installs
-271.2085.0+; the Android projects take `DEVELOPMENT.android.md` *Gradle*'s new line when migrated.
-
-**Context7's account** waits for the older device's figures (the owner, 11-23), then goes to the
-owner with them; until then the newer device stays signed out (its start message is harmless).
+**Light themes closed** (11-09) unless one ships. **Kit work:** commit once touched suites pass;
+**gate** (`faults.mjs --changed <rev>`, before item's first commit) runs once per item at its end +
+by name for misses; changed test file/page adds its faults whole (`bash tools/suite-faults.sh`),
+harness lines in no function go to owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1
+at once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
 
 ---
 

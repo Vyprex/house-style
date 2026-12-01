@@ -22,7 +22,9 @@
 <!-- Toolchain and where it lives on this machine: the build JDK / interpreter, the SDK or
      runtime paths that a shell does not find on its own, the shell to use, line endings. Say
      HOW to find a path that costs time to guess, not the path itself when it identifies
-     the machine. -->
+     the machine. Where the ecosystem has a standard toolchain file (`rust-toolchain.toml`,
+     Gradle toolchains, `.python-version`, `package.json` `engines`), commit it rather than
+     naming the version only in prose. -->
 
 | | |
 |---|---|
@@ -51,10 +53,19 @@
   `git checkout -- <file>`, which throws away every uncommitted change in the file with it.
 - **An instrument is checked before a plan rests on it.** A script, a simulator or a reading
   of a log runs first on a case whose answer is known, and once on the clean tree, where it
-  must find nothing. A result that is missing means "did not run", never "passed".
+  must find nothing. A result that is missing means "did not run", never "passed". When a
+  passing reading disagrees with what the owner sees, audit it against the full output or
+  recorded frames before asking the owner to describe it.
 - **A test that builds its own input repeats its own mistakes.** A parser is checked against
   data of the real shape; a chain is proven end to end in the conditions it really runs in,
   not one half at a time with input written for it.
+- **A flaky test is a real bug until proved otherwise:** read its run time and state before
+  blaming the machine — a duration matching a wait or timeout signals a race or uncancellable
+  block.
+- **Judge speed and optimizations on normal use.** Keep a mechanism only while normal-use
+  readings prove its gain; stress runs diagnose, never judge.
+- **Take timing readings cleanly:** alternate A/B runs (`A, B, A, B`) with free memory logged
+  and instrumentation cost checked; run normal-use baselines under everyday load.
 - **An old failure is told from a new one on the commit before the change**: check it out in
   a worktree on a short path (`git worktree add --detach <path> <commit>`) and run the same
   check there. A failure there too predates the change.
@@ -73,11 +84,15 @@ refuses the kit's modules from a file), given port `0` for a free one, and opene
 address it prints, `/index.html`, in the desktop browser; a prototype that is built first is
 built and opened from its built page.
 
-The prototype is checked in a real browser, in real time: start Chrome with
-`--headless=new --remote-debugging-port=<port>` and drive it from a short Node script over the
-DevTools protocol (Node has `WebSocket` and `fetch` built in, so no package is needed) —
-`Runtime.evaluate` with `awaitPromise` runs a check inside the page and reads back any script
-error, `Page.captureScreenshot` takes the picture. `--dump-dom` and `--virtual-time-budget` are
+The prototype is checked in a real browser, in real time: for repeatable Web UI regression
+suites, use Playwright (semantic locators, auto-waiting, isolated browser contexts with no
+leaked temp profiles, installed Chrome/Brave, and `context.newCDPSession(page)` when raw CDP
+telemetry is needed); keep ad-hoc Node CDP scripts (`--headless=new --remote-debugging-port=<port>`
+with built-in `WebSocket` and `fetch`, `Runtime.evaluate` with `awaitPromise`,
+`Page.captureScreenshot`) for one-off checks and specialized perf probes. Pass absolute
+Windows paths for `CHROME` and `--user-data-dir` via one shared helper that deletes temp
+profiles on exit (retrying past Windows helper locks), and keep automated windows unoccluded
+(`--disable-backgrounding-occluded-windows`). `--dump-dom` and `--virtual-time-budget` are
 for still states only: under virtual time transitions and animation frames do not advance and a
 reply from a server never arrives, and `--dump-dom` shows a script that failed to parse as an
 empty page with no error. A check reads after it waits: each step clicks, waits, then reads and
@@ -86,7 +101,9 @@ like the page not working. It paces its input as a person does: a pause between 
 leaving the field or pressing Enter, a drag started where a finger would start it; input sent
 all at once measures nothing. A check does what the owner will do with the change and reads what
 that promises — the scroll kept after a click, the mark gone once an edit is undone, the next step
-reached; no script error and a still picture show only that the page drew. A screenshot is read
+reached; no script error and a still picture show only that the page drew. Before asking the owner
+to check a backend change on screen, confirm that screen reads the live API rather than prototype
+data. A screenshot is read
 into the session only where no number can say it, cropped to what is checked: each picture stays
 in the context for the rest of the session, and a check that measures says it in one line.
 

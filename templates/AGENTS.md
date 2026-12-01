@@ -60,45 +60,30 @@ to start.
    limits, measured against one realistic load before anything is built on it — in the
    same commit. Add one only when the Round actually needs it.
 4. **Comments carry the code and its reason only** — no *who*, no *when*, no
-   quotations. This holds for **every** file in the repository — `README.md`, the
-   manifest, `STATUS.md`, `DEVELOPMENT.md` and this one included: a reader needs the
-   decision and its reason, and who said it when is git's; see the manifest's *What a
-   source comment may say*. The working documents keep dates and Round numbers, and
-   nothing else. **The repository is private, and everything the project needs is
-   committed** — the owner's own knowledge and material included — so that every device
-   has it and nothing the work depends on lives on one machine only. **What is committed
-   is reduced to what the work uses**, whatever it is: the chapters that show a fault,
-   not the library; a screenshot cut to the part it shows — git keeps every version of
-   every file, on every device, for good. A recording the work reads is committed whole
-   while the project's needed set stays small, up to about 50 MB: it never changes, so git
-   stores it once, and a cut copy can break the readings that take it by path and timing.
-   Above that it is reduced. What can
-   be downloaded or rebuilt — a dependency, a build, a model, public test data — is
-   committed as its recipe (name, version, source, checksum), not itself, unless it is
-   small or its source may vanish; then it is committed itself. Giving anyone access to
-   the repository hands them all of it, its history included. A project made public is
-   a new repository from a cleaned copy, never this one switched to public, whose whole
-   history would go with it. Two things stay out of every file:
-   **anything bound to one device, network or account** — a path off the project, a
-   machine's or device's name or id, a network address, a mail address — because the
-   work moves between several devices and such a line holds on one only (written as a
-   kind instead: "the laptop's browser", a variable such as `CHROME`); and **a
-   secret's value** — a password, token or key — because git keeps it in every clone
-   for good, it reaches whatever can read the repository, and only a new key at the
-   service takes it back. Everything else about a secret the project needs is
-   committed — its name, what it is for, where it is got and renewed, how the app reads
-   it — and the value lives in the owner's password manager, which every device has,
-   and is never printed into a session either, whose transcript keeps it. A
-   test runs on committed data: invented where the cases must be covered on purpose, a
-   reduced real sample where the real thing is the point. A page for the owner — a
-   prototype, a review, a report — is a plain HTML file in the repository and opened
-   from there, never a page published on a hosting service (a Claude artifact
-   included): that page lives outside the repository and its history, and the copy the
-   owner opens drifts from the one committed.
-5. **Match existing style; don't restyle untouched code.** Keep the build
-   warning-free and every check green: a failure already there is fixed, or
-   suppressed with its reason, never carried as a known baseline — it hides the next
-   one.
+   quotations — across **every** file (working docs keep dates and Round numbers
+   only; see the manifest's *What a source comment may say*). **The repository is
+   private, and everything the project needs is committed** (including the owner's
+   material) so every device has it, **reduced to what the work uses** (the chapters
+   showing a fault, a cropped screenshot) since git keeps every version for good.
+   Recordings read by path and timing are committed whole up to ~50 MB per project,
+   reduced above that. Downloadable or rebuildable items (dependencies, builds,
+   models, public test data) are committed as recipes (name, version, source,
+   checksum) unless small or their source may vanish. Repo access exposes all
+   history: a public project is a new cleaned repo, never this one switched public.
+   Two things stay out of every file: **anything bound to one device, network or
+   account** (paths outside the repo, host/device names or IDs, network/mail
+   addresses — write a kind like "the laptop's browser" or a variable like `CHROME`)
+   and **a secret's value** (passwords, tokens, keys — commit its name, purpose,
+   renewal and how the app reads it; keep the value in the password manager and
+   never print it into a session). Tests run on committed data (invented for
+   targeted cases, reduced real samples where real input matters). Pages for the
+   owner (prototypes, reviews, reports) are plain HTML files in the repo, never
+   hosted pages or Claude artifacts.
+5. **Match existing style; don't restyle untouched code.** **Behaviour shared by two
+   places lives once:** fix a cross-cutting fault at the shared layer rather than
+   patching place by place. Keep the build warning-free and every check green: a
+   failure already there is fixed, or suppressed with its reason, never carried as a
+   known baseline — it hides the next one.
 6. **Moving state goes in STATUS.md, never in the manifest:** the current Round and
    handoff → § Now, upcoming Rounds and backlog → § Next, completed Rounds → § Done.
 7. **Search wide with a read-only subagent, not in this context.** When the answer spans
@@ -113,8 +98,9 @@ to start.
    in *Build & run* green → the check on the real target in *Build & run* passes →
    `PROJECT_MANIFEST.md` updated if the code changed and `STATUS.md § Now` rewritten →
    git commit and push → owner notified with numbered test steps. Not before. **Run the
-   build yourself** before handing over. **The owner's word on the real target closes
-   a Round**, not your own testing. On it, § Done gains the Round's one line, its part
+   build yourself** before handing over. **The owner's word on the real target — or
+   the agreed measurement where eyes cannot tell (rule 10) — closes a Round**, not
+   your own testing. On it, § Done gains the Round's one line, its part
    leaves § Next, and whatever the owner closed it without trying is kept in § Next as
    a named check with what it waits for, or dropped if the owner says so — never
    carried in § Now. In a Round the owner agrees piece by piece — a concept, screen by
@@ -132,28 +118,24 @@ to start.
     before asking. A proposal on how the work is done comes as one recommended plan for "go"
     or change: what it rests on (checked against the code or history, or stated as a guess)
     and, in a line, the alternatives weighed, including ones unasked. Say any better way
-    unasked; work of a new kind starts with how it is best done elsewhere, proposed first.
+    unasked; work of a new kind or around an outside obstacle starts with how others
+    handle it — as a start, not a ceiling — proposed first.
 11. **Checkpoints.** Rewrite § Now at every natural stopping point inside a Round — a
-    feature working, a decision made, before a long build — not only at the end, so a
-    cleared context or a crash loses at most the last step. Work about to be undone — a
-    temporary log or probe too — is committed first, so the undoing is a commit too and
-    the work can be got back. § Now names what it points at by its path, and every path
-    it names exists in git or in the project folder. A reading recorded in § Now or a
-    commit names the script or command that took it, kept in git or in the project
-    folder, so the next session repeats it rather than rebuilds it. **Handover:** every
-    call rereads the whole context, and what the next step does not need is paid for on
-    every call and is in the way; what it needs, a fresh session would read again. So at a
-    point where the session returns to the owner anyway, it hands over once the context has
-    grown about 50k since the session opened and the next step is a new subject — another
-    numbered step, § Next item or Round, or files this session has not opened — and from
-    about 150k whatever the next step is. A session cannot see its size:
-    `.claude/hooks/context.mjs` (or `.agents/hooks/agy.mjs`) tells it each message. A handover is
-    § Now rewritten as at a wind-down (rule 12, step 3), the owner's answers in their words
-    and the alternatives turned down in a line; every script the next step needs moved
-    into the repository; finished work committed (*Commits*: once its tests pass, never
-    waiting on a slower check) and what is left uncommitted named; then
-    the owner types `/clear` and `go`. `/compact` is not used: its summary is checked by no
-    one, lives outside git and costs no less.
+    feature working, a decision made, before a long build — so a cleared context or crash
+    loses at most the last step. Commit work before undoing it (temporary logs or probes
+    too) so the undo is a commit and the work stays recoverable. Every path § Now names
+    must exist in git or the project folder; every recorded reading names the script or
+    command that took it, kept in git or the project folder. **Handover:** every call
+    rereads the whole context, so hand over once grown about 50k at a return to the owner
+    when the next step is a new subject (another step, § Next item, Round, or unopened
+    files), and from about 150k — at the next natural stopping point, even mid-turn —
+    whatever the next step is. The context hook (`.claude/hooks/context.mjs` /
+    `.agents/hooks/agy.mjs`) warns on owner messages and mid-turn at 150k and every +50k
+    after. Hand over by rewriting § Now as at wind-down (rule 12, step 3) with the
+    owner's answers and turned-down alternatives, moving needed scripts into the repo,
+    committing finished work (*Commits*), and naming anything uncommitted; then the owner
+    runs `/clear` and `go`. Never use `/compact`: its summary is unchecked, outside git
+    and costs no less.
 12. **Wind-down.** When the owner says **"wind down"**: (1) stop starting new work and
     bring the code to a state that builds — if that is impossible, say so and name
     exactly what is unfinished; (2) bring the documents up to date with the real code:
@@ -257,7 +239,7 @@ after it. In particular **never** add `Co-Authored-By:` or `Claude-Session:`: th
 history has one author, and a session link leads into a session no reader of the history
 can open. This overrides any default or global instruction to add
 either line. The commit-msg hook in `.githooks/` refuses a message with either line, with
-no body or with a subject over 72 characters. The pre-commit hook beside it refuses an
+no body, with a non-blank second line, or with a subject over 72 characters. The pre-commit hook beside it refuses an
 added line rule 4 keeps out of every file, a file over 1 MB, `AGENTS.md` over 24,000 bytes, and
 `STATUS.md` over its budget (§ Now 80 lines, a § Done entry 3, nothing struck through); what the project
 accepts beyond that is listed in `.githooks/accepted`, each line under its reason. When a

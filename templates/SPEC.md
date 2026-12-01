@@ -128,13 +128,16 @@ adds to it, and any departure with its reason.
 Before any interface is built, a clickable prototype covers the whole app: <every screen,
 dialog, notification, overlay>. It uses invented data in realistic amounts (<the large and
 awkward cases: many entries, long names, several at once>), kept in one place and never the
-owner's own, so it is committed like code. It is made of the house kit's parts, from the
+owner's own, so it is committed like code; visual treatments over media (overlays, blur,
+contrast) are judged on a small real sample, not synthetic placeholders. It is made of the house kit's parts, from the
 project's copy of the kit, and what the kit lacks is asked for as rule 14 says. It is agreed
 with the owner screen by screen, and the agreed prototype is the specification the interface
 Rounds build.
 Where the interface is a web page (in a browser or a desktop window), the prototype is that
 interface, in its own technology: its invented data and its switches in one `proto/` folder
 beside the screens, and one place choosing invented or real data, so nothing is built twice.
+That same switch gates every mock timer, prototype switcher, and unbacked section or shortcut
+so none runs in the live app.
 Where the interface is Android, the prototype is a page in `prototype/` at the repository's
 top — the page, its scripts, its invented data and its kit copy `prototype/house-kit/` — on
 the web kit's Android form, and each screen is then built in Compose to match it.

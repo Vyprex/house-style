@@ -30,6 +30,10 @@ agy_call() {   # agy_call <total_tokens> [input_tokens]
 agy_tool() {
   printf '{"step_index":2,"source":"MODEL","type":"GENERIC","status":"DONE","content":"%s"}\n' "${1:-ok}"
 }
+agy_warn() {   # agy_warn <last_k> <band_k> [source]
+  printf '{"step_index":3,"source":"%s","type":"SYSTEM_MESSAGE","status":"DONE","content":"<SYSTEM_MESSAGE>\\nThe following system message was injected by a PreInvocation hook:\\nContext %sk (opened at 11k): past %sk, so hand over at this stopping point, whatever the next step is (rule 11).\\n</SYSTEM_MESSAGE>"}\n' \
+    "${3:-SYSTEM_SDK}" "$1" "$2"
+}
 
 at="$tmp/agy.jsonl"
 agy_transcript() { cat > "$tmp/agy-$1.jsonl" && cp "$tmp/agy-$1.jsonl" "$at"; }
@@ -99,20 +103,53 @@ agy_injects "agy: PreInvocation just under 150k warns only on a new subject" '^C
 agy_run PreInvocation "$(pre_input)"
 agy_injects "agy: PreInvocation from 150k warns whatever the next step" '^Context 150k \(opened at 11k\): past 150k, so hand over at this stopping point, whatever the next step is \(rule 11\)\.$'
 
-# Gate: once per owner message — silent mid-turn after a PLANNER_RESPONSE, fires again on next USER_INPUT.
-{ agy_user; agy_call 11000; agy_tool; agy_call 150000; agy_tool; } | agy_transcript midturn
+{ agy_user; agy_call 11000; agy_call 205000; agy_user; } | agy_transcript max200
 agy_run PreInvocation "$(pre_input)"
-agy_empty "agy: PreInvocation is silent mid-turn after a PLANNER_RESPONSE"
+agy_injects "agy: PreInvocation at turn start past 200k says past 200k" '^Context 205k \(opened at 11k\): past 200k, so hand over at this stopping point, whatever the next step is \(rule 11\)\.$'
 
-{ agy_user; agy_call 11000; agy_call 150000; agy_user; agy_call 155000; agy_tool; } | agy_transcript secondcall
+# Mid-turn: silent below 150k (50k warnings stay gated to owner messages); from 150k on, warns
+# once per crossed +50k band per turn, deduplicated from SYSTEM_SDK SYSTEM_MESSAGE records.
+{ agy_user; agy_call 11000; agy_tool; agy_call 149999; agy_tool; } | agy_transcript mid-below
 agy_run PreInvocation "$(pre_input)"
-agy_empty "agy: PreInvocation is silent on the second call of a later turn"
+agy_empty "agy: PreInvocation stays silent mid-turn below 150k"
+
+{ agy_user; agy_call 11000; agy_tool; agy_call 150000; agy_tool; } | agy_transcript mid-150
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: PreInvocation warns mid-turn on crossing 150k" '^Context 150k \(opened at 11k\): past 150k, so hand over at this stopping point, whatever the next step is \(rule 11\)\.$'
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150; agy_call 199999; agy_tool; } | agy_transcript mid-dedup
+agy_run PreInvocation "$(pre_input)"
+agy_empty "agy: PreInvocation stays silent mid-turn in the same 150k band after warning"
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_user; agy_warn 155 150; agy_call 175000; agy_tool; } | agy_transcript turn-dedup
+agy_run PreInvocation "$(pre_input)"
+agy_empty "agy: PreInvocation stays silent mid-turn when owner-message start already emitted past 150k"
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150; agy_call 200000; agy_tool; } | agy_transcript mid-200
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: PreInvocation warns mid-turn on crossing 200k" '^Context 200k \(opened at 11k\): past 200k, so hand over at this stopping point, whatever the next step is \(rule 11\)\.$'
+
+{ agy_user; agy_call 11000; agy_call 205000; agy_warn 205 200; agy_call 249999; agy_tool; } | agy_transcript mid-200-dedup
+agy_run PreInvocation "$(pre_input)"
+agy_empty "agy: PreInvocation stays silent mid-turn in the 200k band after warning"
+
+{ agy_user; agy_call 11000; agy_call 205000; agy_warn 205 200; agy_call 250000; agy_tool; } | agy_transcript mid-250
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: PreInvocation warns mid-turn on crossing 250k" '^Context 250k \(opened at 11k\): past 250k'
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150; agy_user; agy_call 160000; agy_tool; } | agy_transcript mid-newturn
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: a new USER_INPUT resets the mid-turn band counter" '^Context 160k \(opened at 11k\): past 150k'
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150 SYSTEM; agy_call 160000; agy_tool; } | agy_transcript mid-bg-task
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: a non-SYSTEM_SDK SYSTEM_MESSAGE (background task) does not suppress mid-turn warning" '^Context 160k \(opened at 11k\): past 150k'
 
 { agy_user; agy_call 11000; agy_call 120000; agy_user; printf '%s' '{"type":"GENERIC","content":"cut'; } | agy_transcript cut
 agy_run PreInvocation "$(pre_input)"
 agy_injects "agy: PreInvocation skips a last line cut mid-write" '^Context 120k \(opened at 11k\)'
 
-# Over the 1 MB piece: both ends, whole-read fallback, and mid-turn fast gate.
+# Over the 1 MB piece: both ends, whole-read fallback, mid-turn fast gate below MAX, and dedup across 1 MB.
 filler="$(head -c 4000 /dev/zero | tr '\0' 'x')"
 { agy_user; agy_call 11000; for i in $(seq 300); do agy_tool "$filler"; done; agy_call 180000; agy_user; } | agy_transcript long
 agy_run PreInvocation "$(pre_input)"
@@ -122,9 +159,17 @@ agy_injects "agy: PreInvocation over 1 MB reads both ends" '^Context 180k \(open
 agy_run PreInvocation "$(pre_input)"
 agy_injects "agy: PreInvocation over 1 MB reads whole when tail holds no response" '^Context 130k \(opened at 11k\): hand over at this stopping point if the next step is a new subject'
 
-{ agy_user; agy_call 11000; for i in $(seq 300); do agy_tool "$filler"; done; agy_user; agy_call 180000; agy_tool; } | agy_transcript longmid
+{ agy_user; agy_call 11000; for i in $(seq 300); do agy_tool "$filler"; done; agy_user; agy_call 130000; agy_tool; } | agy_transcript longmid-below
 agy_run PreInvocation "$(pre_input)"
-agy_empty "agy: PreInvocation over 1 MB stays silent mid-turn"
+agy_empty "agy: PreInvocation over 1 MB stays silent mid-turn below 150k"
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150; for i in $(seq 300); do agy_tool "$filler"; done; agy_call 180000; agy_tool; } | agy_transcript longmid-dedup
+agy_run PreInvocation "$(pre_input)"
+agy_empty "agy: PreInvocation over 1 MB reads whole when turn spans tail, keeping dedup"
+
+{ agy_user; agy_call 11000; agy_call 155000; agy_warn 155 150; for i in $(seq 300); do agy_tool "$filler"; done; agy_call 210000; agy_tool; } | agy_transcript longmid-200
+agy_run PreInvocation "$(pre_input)"
+agy_injects "agy: PreInvocation over 1 MB still warns on crossing 200k" '^Context 210k \(opened at 11k\): past 200k'
 
 { agy_user; } | agy_transcript none
 agy_run PreInvocation "$(pre_input)"
@@ -139,6 +184,10 @@ agy_empty "agy: bad JSON input outputs {} and exits 0"
 { agy_user; agy_call 46000; agy_call 60000; agy_user; } | agy_transcript low
 out="$(printf '%s' "$(pre_input)" | HOUSE_CONTEXT_GROWN=10000 HOUSE_CONTEXT_MAX=55000 node "$(winpath "$agy_hook")" PreInvocation 2>&1)"; code=$?
 agy_injects "agy: PreInvocation reads thresholds from the environment" '^Context 60k \(opened at 46k\): past 55k'
+
+{ agy_user; agy_call 46000; agy_call 75000; agy_tool; } | agy_transcript step
+out="$(printf '%s' "$(pre_input)" | HOUSE_CONTEXT_GROWN=10000 HOUSE_CONTEXT_MAX=55000 HOUSE_CONTEXT_STEP=20000 node "$(winpath "$agy_hook")" PreInvocation 2>&1)"; code=$?
+agy_injects "agy: PreInvocation reads step threshold from the environment" '^Context 75k \(opened at 46k\): past 75k'
 
 # --- PreToolUse (shell guard) ------------------------------------------------------------
 agy_ptu_payload() {   # agy_ptu_payload <cmd> <cwd> [workspace]

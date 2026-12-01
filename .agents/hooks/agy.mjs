@@ -2,10 +2,14 @@
 //   - SessionStart: runs .claude/hooks/session-start.sh through Git's bash (found via
 //     `git --exec-path` on Windows so no device path is written here) and wraps any output
 //     as injectSteps.
-//   - PreInvocation: gates to the first model call after an owner message (no PLANNER_RESPONSE
-//     after the last USER_INPUT in the transcript), reads PLANNER_RESPONSE input_tokens +
-//     cache_read_tokens from transcriptPath, and emits the same 50k / 150k warnings as
-//     .claude/hooks/context.mjs wrapped as injectSteps.
+//   - PreInvocation: reads PLANNER_RESPONSE input_tokens + cache_read_tokens from transcriptPath
+//     and emits the same context warnings as .claude/hooks/context.mjs wrapped as injectSteps:
+//       * On the first model call after an owner message (USER_INPUT with no PLANNER_RESPONSE
+//         after it): 50k new-subject warning below MAX (150k), or "past <milestone>k" from MAX on.
+//       * Mid-turn (after a PLANNER_RESPONSE): silent below MAX; from MAX on, emits
+//         "past <milestone>k" once per crossed band (MAX and every +STEP, default 50k) per turn,
+//         deduplicated statelessly from SYSTEM_MESSAGE (source SYSTEM_SDK) records in the
+//         transcript.
 //   - PreToolUse: runs .claude/hooks/shell-guard.mjs on run_command's CommandLine and returns
 //     { decision: "deny", reason } when refused, or { decision: "allow" } otherwise (decision
 //     is required on agy PreToolUse; "allow" passes through to default policy evaluation).
@@ -18,6 +22,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GROWN = Number(process.env.HOUSE_CONTEXT_GROWN) || 50000;
 const MAX = Number(process.env.HOUSE_CONTEXT_MAX) || 150000;
+const STEP = Number(process.env.HOUSE_CONTEXT_STEP) || 50000;
+const WARN_RE = /Context \d+k \(opened at \d+k\): past (\d+)k,/;
 
 function writeJson(out) {
   process.stdout.write(`${JSON.stringify(out)}\n`);
@@ -62,21 +68,23 @@ function sessionStart(data) {
   return r.status === 0 ? (r.stdout || '').trim() : '';
 }
 
-// Scans a piece of an agy transcript for USER_INPUT and PLANNER_RESPONSE records.
-// A line cut at a piece boundary is skipped.
+// Scans a piece of an agy transcript for USER_INPUT, PLANNER_RESPONSE, and hook-injected
+// SYSTEM_MESSAGE records. A line cut at a piece boundary is skipped.
 function parse(text) {
   let first;
   let last;
   let sawUser = false;
   let sawResponse = false;
   let seenResponseAfterUser = false;
+  let maxWarnedK = 0;
   for (const line of text.split('\n')) {
-    if (!line.includes('"PLANNER_RESPONSE"') && !line.includes('"USER_INPUT"')) continue;
+    if (!line.includes('"PLANNER_RESPONSE"') && !line.includes('"USER_INPUT"') && !line.includes('"SYSTEM_MESSAGE"')) continue;
     let o;
     try { o = JSON.parse(line); } catch { continue; }
     if (o.type === 'USER_INPUT') {
       sawUser = true;
       seenResponseAfterUser = false;
+      maxWarnedK = 0;
     } else if (o.type === 'PLANNER_RESPONSE') {
       sawResponse = true;
       seenResponseAfterUser = true;
@@ -85,9 +93,15 @@ function parse(text) {
         if (first === undefined) first = n;
         last = n;
       }
+    } else if (o.type === 'SYSTEM_MESSAGE' && o.source === 'SYSTEM_SDK' && typeof o.content === 'string') {
+      const m = WARN_RE.exec(o.content);
+      if (m) {
+        const band = Number(m[1]);
+        if (band > maxWarnedK) maxWarnedK = band;
+      }
     }
   }
-  return { first, last, sawUser, sawResponse, seenResponseAfterUser };
+  return { first, last, sawUser, sawResponse, seenResponseAfterUser, maxWarnedK };
 }
 
 function readChunk(fd, from, length) {
@@ -105,19 +119,25 @@ function preInvocation(data) {
     const piece = 1 << 20;
     let first;
     let last;
-    let gated;
+    let sawUser;
+    let midTurn;
+    let maxWarnedK;
     if (size <= piece) {
       const p = parse(readChunk(fd, 0, size));
-      gated = !p.sawUser || p.seenResponseAfterUser;
+      sawUser = p.sawUser;
+      midTurn = p.seenResponseAfterUser;
       first = p.first;
       last = p.last;
+      maxWarnedK = p.maxWarnedK;
     } else {
       const tail = parse(readChunk(fd, size - piece, piece));
-      if (tail.seenResponseAfterUser) return '';
+      if (tail.seenResponseAfterUser && tail.last !== undefined && tail.last < MAX) return '';
       if (tail.sawUser) {
-        gated = false;
+        sawUser = true;
+        midTurn = tail.seenResponseAfterUser;
         first = parse(readChunk(fd, 0, piece)).first;
         last = tail.last;
+        maxWarnedK = tail.maxWarnedK;
         if (first === undefined || last === undefined) {
           const all = parse(readChunk(fd, 0, size));
           first = all.first;
@@ -125,15 +145,25 @@ function preInvocation(data) {
         }
       } else {
         const all = parse(readChunk(fd, 0, size));
-        gated = !all.sawUser || all.seenResponseAfterUser;
+        sawUser = all.sawUser;
+        midTurn = all.seenResponseAfterUser;
         first = all.first;
         last = all.last;
+        maxWarnedK = all.maxWarnedK;
       }
     }
-    if (gated || first === undefined || last === undefined || last - first < GROWN) return '';
+    if (!sawUser || first === undefined || last === undefined || last - first < GROWN) return '';
     const k = (n) => `${Math.round(n / 1000)}k`;
+    if (midTurn) {
+      if (last < MAX) return '';
+      const milestone = MAX + Math.floor((last - MAX) / STEP) * STEP;
+      const bandK = Math.round(milestone / 1000);
+      if (bandK <= maxWarnedK) return '';
+      return `Context ${k(last)} (opened at ${k(first)}): past ${bandK}k, so hand over at this stopping point, whatever the next step is (rule 11).`;
+    }
+    const milestone = last >= MAX ? MAX + Math.floor((last - MAX) / STEP) * STEP : 0;
     const what = last >= MAX
-      ? `past ${k(MAX)}, so hand over at this stopping point, whatever the next step is (rule 11)`
+      ? `past ${k(milestone)}, so hand over at this stopping point, whatever the next step is (rule 11)`
       : `hand over at this stopping point if the next step is a new subject (rule 11)`;
     return `Context ${k(last)} (opened at ${k(first)}): ${what}.`;
   } finally {

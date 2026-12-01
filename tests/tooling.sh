@@ -76,6 +76,10 @@ if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='Subject only\n' commit -v; then
   fail "refuses git commit -v with only a subject"; else pass "refuses git commit -v with only a subject"; fi
 if GIT_EDITOR="sh $tmp/editor" EDIT_MSG='Subject only\n' EDIT_CRLF=1 commit -v; then
   fail "refuses git commit -v with only a subject, in CRLF"; else pass "refuses git commit -v with only a subject, in CRLF"; fi
+printf 'The parser reads tabs\nBody on line two.\n' > "$tmp/no-blank-msg"
+refused "a non-blank second line"                    -F "$tmp/no-blank-msg"
+printf 'The parser reads tabs\r\nBody on line two.\r\n' > "$tmp/no-blank-crlf-msg"
+refused "a non-blank second line, in CRLF"           -F "$tmp/no-blank-crlf-msg"
 
 # Controls: what the hook has always refused.
 long73="$(printf 'A%.0s' $(seq 73))"
@@ -97,6 +101,10 @@ accepted "a 72-character subject holding a dash"     -m "$long72" -m "Body."
 # A carriage return inside a line, which awk on Windows keeps though it drops one ending a line.
 printf '%s\r%s\n\nBody.\n' "${long73:0:36}" "${long73:0:36}" > "$tmp/cr-inside-msg"
 accepted "a 72-character subject holding a carriage return" -F "$tmp/cr-inside-msg"
+printf 'The parser reads tabs\n   \nBody.\n' > "$tmp/ws-second-msg"
+accepted "a whitespace-only second line"             -F "$tmp/ws-second-msg"
+printf "Merge branch 'side'\nSecond line.\n" > "$tmp/merge-noblank-msg"
+accepted "a git merge message with a non-blank second line" -F "$tmp/merge-noblank-msg"
 if git -C "$repo" revert --no-edit HEAD > /dev/null 2>&1; then
   pass "accepts git revert"; else fail "accepts git revert"; fi
 git -C "$repo" checkout -q -b side
