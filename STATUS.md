@@ -11,9 +11,9 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
 `C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
-**Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
-§ Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
-folder. **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
+**Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7 is
+running (12-02, its own session; the bell fix below goes into it); Agora's runs `BOOTSTRAP.md` at
+H7 in its folder. **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
 (suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
 Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
 to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
