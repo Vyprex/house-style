@@ -52,12 +52,10 @@ as it shrinks the list (stillness). Weighed: the panel keeps its opened size whi
 panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
 Settings). At the carry, check its list part (stand-ins, row attrs) against `[data-pick]`, H7's marks.
-**Quiet focus kept (12-02, for H8):** focus put back quietly showed its tooltip, its ring back after
-Esc or the window left and back (the owner, the bell); fixed in `quietFocus`, `tooltip.js` and
-`choosing.js` (5b23fed); gate `--changed 9aaa3a4`: 9 ran, 9 caught, 0 missed. Works (the owner).
-Watched: configurator *tabs: About…* failed one clean pass. Kit work past H7: `faults.mjs`
-`touchedBy` comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56);
-`trace.mjs` `checkAt` dropping `${…}` fallback (#63).
+**Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
+owner); the kit tail (f257937; 6 ran, 6 caught, 0 missed): `--planted` finds a check by a word
+after a leading `${…}`, in all its suite's scripts (#63), the theme table holds every `paletteOf`
+key (#56), whole-run wording. Watched: configurator *tabs: About…* failed one clean pass.
 
 **The older device, at its next session, before anything else:** pull everything (house-style and
 every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`
