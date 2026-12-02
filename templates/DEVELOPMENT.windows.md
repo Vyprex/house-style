@@ -49,6 +49,13 @@ endings (`core.autocrlf` is on); `.gitattributes` keeps shell scripts and `.gith
 - **Start multi-minute runs detached to a log with a closing sentinel**
   (`run ended: exit <code>`), never watched with `tail -f` / `tail -F` (leaked watchers
   outlive the run). PowerShell `*>` writes UTF-16LE, so Bash readers strip `\0`.
+- **Under `agy`, a command ends every process it started when it finishes**: a server or app
+  it starts is gone about a second later, and `agy`'s own background task lasts only for the
+  session. What stays up for the owner is started through Windows, so it is no child of the
+  command, minimized (its window in the taskbar; closing it stops it), on a fixed port, since
+  its output reaches no one:
+  `$si = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ ShowWindow = [uint16]7 }; Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "<full command>"; CurrentDirectory = "$PWD"; ProcessStartupInformation = $si }`.
+  Seen outliving the `agy` session (Agora's prototype server, 2026-12-02).
 - **Windows open-file locks block delete, rename, and atomic replace:** close file handles as
   soon as reads finish, and retry atomic replaces and temp-folder deletions briefly past
   Windows scanner and helper locks.

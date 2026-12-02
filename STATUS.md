@@ -23,13 +23,9 @@ owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-hei
 **The order after the Health Pass (agreed 12-02):** 1. H7 tagged (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
-bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
-figures and switch are its own parts (rule 14); a general gap uses the closest kit part meanwhile
-and is requested. Its message box and diffs may pull the waiting several-line and code fields
-forward; Novara's rate-limit strip is looked at before its limit figure. `tools/statusline.js`'
-ledger stays, Agora's part 7 imports it. Agora's UI suite is Playwright; its part 1 tries whether
-pages served to Chrome or WebView2's debugging port (Tauri renders there) reach it (details the
-session's, the owner, 12-02). 3. Batches one at a time: H8 (Manhwara's re-audit), then Agora's
+bootstrapped at H7 in its folder and starts part 1, the whole-app prototype (its own parts, kit
+requests, Novara's strip, `tools/statusline.js`' ledger, Playwright: in Agora's `STATUS.md`).
+3. Batches one at a time: H8 (Manhwara's re-audit), then Agora's
 general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
@@ -68,6 +64,8 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
+**`agy`'s server start through Windows** (12-02, `templates/DEVELOPMENT.windows.md`, `DEVELOPMENT.md`):
+Agora and Manhwara take it at their carries; Manhwara's *Waiting checks* then keeps only the tab.
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
