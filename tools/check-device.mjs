@@ -92,7 +92,7 @@ const answers = (command, seconds) => new Promise((done) => {
   child.stdin.write(frame);
   setTimeout(() => end(`no answer in ${seconds} s`), seconds * 1000);
 });
-for (const command of ['pyright-langserver --stdio', 'rust-analyzer', 'jdtls', 'kotlin-lsp --stdio']) {
+for (const command of ['pyright-langserver --stdio', 'rust-analyzer', 'jdtls', 'kotlin-lsp --stdio', 'typescript-language-server --stdio']) {
   const why = await answers(command, 180);
   check(!why, `${command} answers initialize`, why);
 }

@@ -55,7 +55,9 @@ tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11'
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
-2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
+2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms);
+`agy` local trials (not in `README.md` yet): `chrome-devtools-plugin` + `chrome-devtools-mcp`,
+`modern-web-guidance-plugin`.
 **Light themes closed** (11-09) unless one ships. **Kit work:** commit once touched suites pass;
 **gate** (`faults.mjs --changed <rev>`, before item's first commit) runs once per item at its end +
 by name for misses; changed test file/page adds its faults whole (`bash tools/suite-faults.sh`),

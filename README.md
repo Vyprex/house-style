@@ -156,11 +156,11 @@ the same:
      "statusLine": { "type": "command", "command": "node ~/.claude/statusline.js" },
      "enabledPlugins": {
        "context7@claude-plugins-official": true,
-       "session-report@claude-plugins-official": true,
        "jdtls-lsp@claude-plugins-official": true,
        "pyright-lsp@claude-plugins-official": true,
        "rust-analyzer-lsp@claude-plugins-official": true,
-       "kotlin-lsp@claude-plugins-official": true
+       "kotlin-lsp@claude-plugins-official": true,
+       "typescript-lsp@claude-plugins-official": true
      },
      "pluginConfigs": {
        "cc-plugin-agents-md@builtin": {
@@ -178,7 +178,7 @@ the same:
    shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
    Context7 then says it needs authentication: the owner signs in once a device through `/mcp`.
 5. The language plugins each start a server that is installed apart, and a missing one fails
-   silently: `npm install -g pyright`; `winget install -e --id Rustlang.Rustup`, then `rustup
+   silently: `npm install -g pyright typescript-language-server typescript@6` (`typescript` 7 drops `tsserver.js`); `winget install -e --id Rustlang.Rustup`, then `rustup
    component add rust-analyzer`; Eclipse JDT.LS (`download.eclipse.org/jdtls/milestones`, needs
    Java and Python) in `~/.local/share/jdtls` and the Kotlin LSP (the standalone Windows archive
    of `Kotlin/kotlin-lsp`'s latest release) in `~/.local/share/kotlin-lsp`, each started by a
