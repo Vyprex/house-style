@@ -65,7 +65,7 @@ const shared = 'kit/web/test/suite.mjs';
  * the `suite` to run; the `check` that must fail, as the start of its line.
  */
 const css = 'kit/web/kit.css', picks = 'kit/web/picks.js', folding = 'kit/web/folding.js', cols = 'kit/web/columns.js', bars = 'kit/web/scrollbar.js', recipe = 'kit/configurator/recipes/list.js';
-const lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu', cho = 'kit/web/choosing.js', pla = 'kit/web/places.js';
+const cl = 'kit/web/tools/closing-layout.mjs', lo = 'list-options', lay = 'kit/web/layers.js', ctl = 'kit/web/controls.js', ord = 'kit/web/order.js', ro = 'reorder', pm = 'pick-menu', cho = 'kit/web/choosing.js', pla = 'kit/web/places.js';
 const liftedRule = 'html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }';
 const yields = 'const passed = i > from ? foot > s.top + s.height / 2 : lead < s.top + s.height / 2;';
 const handleRule = '.hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }';
@@ -1763,6 +1763,25 @@ const faults = [
     // The configurator suite's wait for its stage's own transitions: the moving box read on its way. A wait
     // of its own running out is "a page with no stage never whole", above.
     { name: 'a place eased on the stage read at rest alone', file: inTests('configurator'), text: 'const stageEased = async () => { await p.drawn(); await until(`document', with: 'const stageEased = async () => { await p.drawn(); await until(`true || document', suite: 'configurator', check: 'motion stage: the box moves' },
+    // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets
+    // through, and the command a project's check step runs.
+    { name: 'display held no more', file: cl, text: ": subject ? properties.filter(p => p !== 'display') : [];", with: ': subject ? properties : [];', suite: 'closing-layout', check: 'display alone while open' },
+    { name: "an ancestor's open state not read", file: cl, text: 'const wrong = ancestor ? properties : subject', with: 'const wrong = subject', suite: 'closing-layout', check: 'an ancestor open' },
+    { name: ':not() read as open', file: cl, text: '/^:(not|has)\\(/i', with: '/^:(has)\\(/i', suite: 'closing-layout', check: 'the closed state: :not()' },
+    { name: ':has() read as open', file: cl, text: '/^:(not|has)\\(/i', with: '/^:(not)\\(/i', suite: 'closing-layout', check: 'elsewhere: :has()' },
+    { name: "every [open] a dialog's", file: cl, text: 'return dialog && /', with: 'return /', suite: 'closing-layout', check: "[open] not a dialog's" },
+    { name: 'a dialog by its class missed', file: cl, text: '|[.#][\\w-]*dialog/i', with: '/i', suite: 'closing-layout', check: "a dialog's [open]: a class" },
+    { name: ':open missed', file: cl, text: '|:open(?![\\w-])/i', with: '/i', suite: 'closing-layout', check: "a dialog's [open]: :open on an id" },
+    { name: ':modal missed', file: cl, text: '|:modal(?![\\w-])/i', with: '/i', suite: 'closing-layout', check: ':modal' },
+    { name: '@starting-style read', file: cl, text: 'const grouping = /^@(media|', with: 'const grouping = /^@(starting-style|media|', suite: 'closing-layout', check: '@starting-style' },
+    { name: 'comments read', file: cl, text: 'const t = blankComments(css)', with: 'const t = css', suite: 'closing-layout', check: 'the line' },
+    { name: "the line at the prelude's whitespace", file: cl, text: 'start = i + prelude.length - prelude.trimStart().length', with: 'start = i', suite: 'closing-layout', check: "Manhwara's bell: said on line 3" },
+    { name: '@media not read', file: cl, text: 'const grouping = /^@(media|', with: 'const grouping = /^@(', suite: 'closing-layout', check: 'in @media' },
+    { name: '& not its parent', file: cl, text: "s.replaceAll('&', p)", with: "s.replaceAll('&', '')", suite: 'closing-layout', check: 'nested rules: &' },
+    { name: 'a nested rule not under its parent', file: cl, text: ': `${p} ${s}`', with: ': s', suite: 'closing-layout', check: 'nested rules: no &' },
+    { name: "an @media in a rule not the rule's", file: cl, text: 'if (declared) rule(parents, start, inner); else block(...inner, parents);', with: 'block(...inner, parents);', suite: 'closing-layout', check: 'nested rules: @media in a rule' },
+    { name: 'house-kit read', file: cl, text: "'dist', 'build', 'house-kit', ", with: "'dist', 'build', ", suite: 'closing-layout', check: 'the command: a folder' },
+    { name: 'a fault ends well', file: cl, text: 'process.exit(wrong ? 1 : 0);', with: 'process.exit(0);', suite: 'closing-layout', check: 'the command: exit 1' },
 ];
 
 /**
@@ -2118,7 +2137,7 @@ const toolProof = [
             // places.html, once places' own, is loaded by configurator too since back's link opens it (11-27): no page is one suite's own now.
             ["a page two suites load", ['kit/web/test/places.html'], ['configurator', 'places'], true],
             ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
-            ['the browser', ['checks/browser.mjs'], all.filter(s => s !== 'catalogue' && s !== 'theme'), true],
+            ['the browser', ['checks/browser.mjs'], all.filter(s => !['catalogue', 'theme', 'closing-layout'].includes(s)), true],
             ['a file of neither', ['README.md', 'kit/web/test/faults.mjs'], [], false],
         ];
         for (const [what, files, suites, isHarness] of cases) {

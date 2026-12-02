@@ -13,15 +13,13 @@ with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Ago
 `C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
-folder. **Here, next (the owner's go, 12-02): the closing-layout check.** Manhwara's bell panel
-squeezes its list to 0 wide as it closes: its own `web/src/kit/kit.css:584` ties its column to
-`.hk-bell-list:popover-open`, the fault the kit fixed at H7 (`f663789`), its rule only in a comment
-(`kit/web/kit.css:862`). 1. A static check in `kit/web/tools/`, run in a project's check step: a
-project's CSS rule with `:popover-open` (or a dialog's `[open]`) setting anything but `display`
-fails, naming why; faults planted first. 2. A sentence in `interface/INTERFACE.md`'s layers part,
-the check pointing to it. 3. The bell panel as a kit part weighed at H8 too. **Manhwara's fix**
-(the owner passes it): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
+folder. **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
+(suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
+Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
+to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
+owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
 `.hk-bell-list:popover-open { display: flex; }`, tested by injection; its test freezes the close.
+`tools/suite-faults.sh` finds nothing now (`faults.mjs --list` wants names; `--list --whole tag`).
 **The order after the Health Pass (agreed 12-02):** 1. H7 tagged (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
