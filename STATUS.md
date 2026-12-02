@@ -7,18 +7,22 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** closed (§ Done); all 9 `in sync` (`attribution` carried 12-02).
-
-**`tools/compare.mjs` ready** (12-01, `tests/compare.test.mjs`; 7 faults: 7 ran, 7 caught, 0
-missed): Old/New side by side: `node tools/compare.mjs <old-dist> <new-dist> --proto`. Its top
-bar shows no address at an app's root, not a bare `/` (12-02; 2 faults: 2 ran, 2 caught, 0 missed).
+**`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
 `C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
-folder. **Here:** nothing until H8 or Agora's first request.
-**The order after the Health Pass (agreed 12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
+folder. **Here, next (the owner's go, 12-02): the closing-layout check.** Manhwara's bell panel
+squeezes its list to 0 wide as it closes: its own `web/src/kit/kit.css:584` ties its column to
+`.hk-bell-list:popover-open`, the fault the kit fixed at H7 (`f663789`), its rule only in a comment
+(`kit/web/kit.css:862`). 1. A static check in `kit/web/tools/`, run in a project's check step: a
+project's CSS rule with `:popover-open` (or a dialog's `[open]`) setting anything but `display`
+fails, naming why; faults planted first. 2. A sentence in `interface/INTERFACE.md`'s layers part,
+the check pointing to it. 3. The bell panel as a kit part weighed at H8 too. **Manhwara's fix**
+(the owner passes it): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
+`.hk-bell-list:popover-open { display: flex; }`, tested by injection; its test freezes the close.
+**The order after the Health Pass (agreed 12-02):** 1. H7 tagged (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
 bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
@@ -31,8 +35,7 @@ session's, the owner, 12-02). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
-**H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
-on its gates), **H7** (12-02, on its gates). **The carry** is Manhwara's now (at H0, § Next *Bring
+**The carry** is Manhwara's now (at H0, § Next *Bring
 the interface up to H5*, d8e3383, *At the carry* 1–5, taken to H7); no other project changes now
 (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
 H7's own changed test files (7 of 11 suites) never ran whole: the owner chose its gates (12-02).
@@ -53,8 +56,7 @@ as it shrinks the list (stillness). Weighed: the panel keeps its opened size whi
 panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
 row attrs) against `picks.js` `[data-pick]` and H7's marks.
-**The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
-alone…* failed one clean pass, passed since. Kit work past H7: `faults.mjs` `touchedBy`
+Watched: configurator *tabs: About shows its pane alone…* failed one clean pass. Kit work past H7: `faults.mjs` `touchedBy`
 comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56); `trace.mjs` `checkAt`
 dropping `${…}` fallback (#63).
 
@@ -70,11 +72,9 @@ differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
-**Light themes closed** (11-09) unless one ships. **Kit work:** commit once touched suites pass;
-**gate** (`faults.mjs --changed <rev>`, before item's first commit) runs once per item at its end +
-by name for misses; changed test file/page adds its faults whole (`bash tools/suite-faults.sh`),
-harness lines in no function go to owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1
-at once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
+**Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
+lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
+once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
 
 ---
 

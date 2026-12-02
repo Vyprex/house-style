@@ -40,3 +40,10 @@ A lesson is lifted only when all three hold:
 <!-- Only short candidates meeting all three criteria above. Kit-internal test, CSS and
      fault-writing notes stay in commit messages, not here. Decided entries go to
      LESSONS_ARCHIVE.md. -->
+
+- **A kit fix a project's own code can repeat leaves the kit as a check, not a comment**
+  (2026-12-02): the kit learnt at one batch that a panel's layout tied to its open state is lost
+  as it closes, and wrote the rule as a comment in its own stylesheet; a project then built its own
+  panel on that very kit and repeated the fault. When the kit fixes a fault, it asks whether
+  project code can make it too: if a static check can find it, the check ships with the kit for
+  the projects' own check step; if not, the rule goes into the interface document they read.
