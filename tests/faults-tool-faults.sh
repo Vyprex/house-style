@@ -39,6 +39,7 @@ ending='what its kill cannot end is set aside at the limit'
 due='a whole run only when due'
 low='under low memory one run at a time, said'
 emptied="a run's temp is emptied after it"
+words='a check found by its words'
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
@@ -84,6 +85,11 @@ fault "what rests on a change not followed"   "$harness" "$trace" 'for (const u 
 fault "a function within one known by its name" "$harness" "$trace" 'while (!v.leaves) v = v.parent; u.as = v.name;' 'u.as = v.name;'
 fault "the command line's lines read as run"  "$harness" "$trace" 'const own = file.statements.filter(' 'const own = [].filter('
 fault "a template's lines read as blank"      "$harness" "$trace" '!plainLines[l - 1].trim()' '!c.trim()'
+# Where --planted finds a fault's check (checkAt over scriptsOf).
+fault "a \${…} taking the whole check"         "$words"  "$trace" 'if (m === check.length ? word :' 'if (m === check.length ? true :'
+fault "punctuation after a \${…} a name"       "$words"  "$trace" 'from(i, 0, !begun)' 'from(i, 0, true)'
+fault "a \${…} ending inside a word"           "$words"  "$trace" '!(letter(text[after]) && letter(check[m - 1])) && ' ''
+fault "a suite's helpers not read for checks" "$words"  "$tool"  '[...madeOf(suite, top)].filter(f => /\.m?js$/.test(f))' '[inTests(suite), shared]'
 fault "an edited fault not found"             "$edited" "$tool" 'return list.filter(f => was.get(f.name) !== JSON.stringify(f));' 'return list.filter(f => !was.has(f.name));'
 fault "every fault taken as edited"           "$edited" "$tool" 'const was = new Map(' 'const was = new Map([]) ?? new Map('
 fault "Chrome left out of a pass's key"       "$chrome" "$runs" '.update(`\0${chrome}`)' ''

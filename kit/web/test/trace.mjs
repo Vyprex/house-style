@@ -193,26 +193,36 @@ export const lineFinder = text => {
 /**
  * Where a source writes a string that begins with `check`, each `${…}` in it standing for any words
  * (as faults.mjs's --planted reads it): the positions just past the quote, in comment-free text.
+ * A string that begins with a `${…}` names a check only by a word written after it: punctuation
+ * alone (`${id}: …`'s colon) or a `${…}` taking the whole check (`${failures} failed`) would let a
+ * renamed check pass as written (LESSONS_ARCHIVE, 2026-11-21, twice in a day).
  */
 export function checkAt(text, check) {
     const end = i => { for (let j = i + 2, depth = 0; j < text.length; j++) { if (text[j] === '{') depth++; else if (text[j] === '}' && depth-- === 0) return j + 1; } return text.length; };
-    const from = (i, k) => {
+    // word: whether a letter of the check has been read as written; a string that begins as words has one already.
+    const from = (i, k, word) => {
         for (; k < check.length; i++, k++) {
             if (text[i] === '\\' && `'"\``.includes(text[i + 1])) i++;
             if (text.startsWith('${', i)) {
-                const after = end(i);
-                // A string that is a ${…} alone, or begins with one, matches only by the words after it.
-                for (let m = k; m <= check.length; m++) if ((m === check.length && k > 0) || (m < check.length && from(after, m))) return true;
+                // A ${…} stands for whole words: one written before a letter ends where a word of the check does.
+                const after = end(i), letter = c => /\p{L}/u.test(c ?? '');
+                for (let m = k; m <= check.length; m++) {
+                    if (m === check.length ? word : !(letter(text[after]) && letter(check[m - 1])) && from(after, m, word)) return true;
+                }
                 return false;
             }
             if (text[i] !== check[k]) return false;
+            word ||= /\p{L}/u.test(check[k]);
         }
-        return true;
+        return word;
     };
     // Where the check's first words are written as they are; only when nowhere, where a string beginning with a ${…} could make it.
     const quoted = i => `'"\``.includes(text[i - 1]) && text[i - 2] !== '\\';
     const at = [], built = [];
-    for (let i = 1; i < text.length; i++) if (quoted(i) && from(i, 0)) (text.startsWith('${', i) ? built : at).push(i);
+    for (let i = 1; i < text.length; i++) {
+        const begun = text.startsWith('${', i);
+        if (quoted(i) && from(i, 0, !begun)) (begun ? built : at).push(i);
+    }
     return at.length ? at : built;
 }
 

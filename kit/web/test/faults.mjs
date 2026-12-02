@@ -24,7 +24,7 @@
 // another run and what one leaves running is ended by it alone.
 //
 // Usage, from anywhere:
-//   node kit/web/test/faults.mjs --whole <why>  every fault, a whole run, only when one is due (d9203b1), <why> saying
+//   node kit/web/test/faults.mjs --whole <why>  every fault, a whole run, when the owner asks and one is due (d9203b1), <why> saying
 //                                               which and checked: tag, commits since the last H<n> tag; harness <rev>,
 //                                               harness lines in no function changed since that commit (harnessIn);
 //                                               major, Chrome or Node a major on since the last (wholeRunDue). With no
@@ -55,7 +55,7 @@ import { availableParallelism, tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
-import { changedUnits, checkAt, closure, loadersOf, reach, read } from './trace.mjs';
+import { changedUnits, checkAt, closure, loadersOf, mask, reach, read } from './trace.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -210,10 +210,10 @@ const faults = [
     { name: 'text snaps', file: css, text: 'hk-more[cut] > p { overflow: hidden; interpolate-size: allow-keywords; }', with: 'hk-more[cut] > p { overflow: hidden; }', suite: 'controls', check: 'long text: More pressed' },
     { name: 'text cut kept at More', file: css, text: 'hk-more[cut]:not([open]):not([data-hk-unfolding]) > p {', with: 'hk-more[cut]:is(:not([open]), [data-hk-unfolding]) > p {', suite: 'controls', check: 'long text: More pressed' },
     { name: 'text cut at Less', file: css, text: 'hk-more[cut]:not([open]):not([data-hk-unfolding]) > p {', with: 'hk-more[cut]:not([open]) > p {', suite: 'controls', check: 'long text: Less folds it back' },
-    { name: 'score unfloored', file: 'kit/web/theme.js', text: "'--score': toHex(ensure(scoreColour, on, floors.status)),", with: "'--score': toHex(scoreColour),", suite: 'theme', check: 'a light background: --score' },
+    { name: 'score unfloored', file: 'kit/web/theme.js', text: "'--score': toHex(ensure(scoreColour, on, floors.status)),", with: "'--score': toHex(scoreColour),", suite: 'theme', check: 'a light background: --score is' },
     // A status apart from the accent (the owner's, 2026-11-22 and 11-23): the lime and the yellow within 0.1, the red none, Rose clear of it.
     { name: 'status never apart', file: 'kit/web/theme.js', text: 'return toHex(other && apart(own, accentColour) < nearAccent && apart(other, accentColour) > apart(own, accentColour) ? other : own);', with: 'return toHex(own);', suite: 'theme', check: "Amber's warn the yellow" },
-    { name: 'status apart however far', file: 'kit/web/theme.js', text: 'other && apart(own, accentColour) < nearAccent && ', with: 'other && ', suite: 'theme', check: 'Midnight Blue: --good' },
+    { name: 'status apart however far', file: 'kit/web/theme.js', text: 'other && apart(own, accentColour) < nearAccent && ', with: 'other && ', suite: 'theme', check: 'Midnight Blue: --good is' },
     { name: 'other even if nearer', file: 'kit/web/theme.js', text: ' && apart(other, accentColour) > apart(own, accentColour) ?', with: ' ?', suite: 'theme', check: 'an accent at the amber takes the yellow' },
     { name: 'Nord\'s accent back', file: 'kit/web/theme.js', text: "{ id: 'teal', name: 'Teal', background: sharedBackground, accent: '#81e4d4' },", with: "{ id: 'teal', name: 'Teal', background: sharedBackground, accent: '#88c0d0' },", suite: 'theme', check: 'the shipped accents stand apart' },
     // A kept Nord or Dracula still as shipped becomes Teal or Lime where it stood; one changed stays.
@@ -225,6 +225,7 @@ const faults = [
     { name: 'near narrowed', file: 'kit/web/theme.js', text: 'export const nearAccent = 0.1;', with: 'export const nearAccent = 0.05;', suite: 'theme', check: "Amber's warn the yellow" },
     { name: 'red given an other', file: 'kit/web/theme.js', text: 'const statusApart = { good: [180, 224, 90], warn: [242, 224, 90] };', with: 'const statusApart = { good: [180, 224, 90], warn: [242, 224, 90], danger: [229, 72, 77] };', suite: 'theme', check: 'the red has no other colour' },
     { name: 'Rose by the red', file: 'kit/web/theme.js', text: "accent: '#f08ad0' }", with: "accent: '#e890a8' }", suite: 'theme', check: 'Rose: its accent' },
+    { name: 'a token beside the table', file: 'kit/web/theme.js', text: "'--scheme': dark ? 'dark' : 'light',", with: "'--scheme': dark ? 'dark' : 'light', '--beside': '0',", suite: 'theme', check: 'Midnight Blue: every token in the table' },
     // Upright tabs (H5, item 15): a column of links, each 40, padding 0 12, 8 corners, icon 18 then
     // 12 its word, 14 px muted, 2 apart; the one shown and under the pointer the rail's place's.
     { name: 'tab 36 high', file: css, text: 'gap: var(--space-3); flex: none; height: 40px; padding: 0 var(--space-3);', with: 'gap: var(--space-3); flex: none; height: 36px; padding: 0 var(--space-3);', suite: 'controls', check: 'tabs: 40 high' },
@@ -967,9 +968,9 @@ const faults = [
     { name: 'own places all kept', file: pla, text: 'while (ownPlaces.size > ownKept)', with: 'while (false)', suite: 'places', check: "places: a screen's own places, the latest 50" },
     { name: "own places not under the app's name", file: pla, text: 'ownStoreKey = `${app}.ownPlaces`;', with: '', suite: 'places', check: "places: a screen's own places, the latest 50" },
     // The search field's and the dialog's new options (H5, item 20), each seen on its stage.
-    { name: 'search large dead', file: 'kit/configurator/recipes/search.js', text: "large: ' hk-large' }[o.size]", with: "large: '' }[o.size]", suite: 'configurator', check: 'search: size=large' },
-    { name: 'search small dead', file: 'kit/configurator/recipes/search.js', text: "${{ small: ' small',", with: "${{ small: '',", suite: 'configurator', check: 'search: size=small' },
-    { name: 'dialog top dead', file: 'kit/configurator/recipes/dialog.js', text: "${o.top === 'on' ? ' hk-top' : ''}", with: '', suite: 'configurator', check: 'dialog: top=on' },
+    { name: 'search large dead', file: 'kit/configurator/recipes/search.js', text: "large: ' hk-large' }[o.size]", with: "large: '' }[o.size]", suite: 'configurator', check: 'search: size=large changes' },
+    { name: 'search small dead', file: 'kit/configurator/recipes/search.js', text: "${{ small: ' small',", with: "${{ small: '',", suite: 'configurator', check: 'search: size=small changes' },
+    { name: 'dialog top dead', file: 'kit/configurator/recipes/dialog.js', text: "${o.top === 'on' ? ' hk-top' : ''}", with: '', suite: 'configurator', check: 'dialog: top=on changes' },
     // The key editor (H4, item 16).
     { name: 'keys box on the dialog\'s ground', file: css, text: '.hk-keys-list { border-radius: var(--radius); background: var(--surface-low); }', with: '.hk-keys-list { border-radius: var(--radius); }', suite: 'layers', check: 'key editor: the rows in a box' },
     { name: 'keys rows 40', file: css, text: 'min-height: 44px; padding: 0 var(--space-2) 0 var(--space-3); }', with: 'min-height: 40px; padding: 0 var(--space-2) 0 var(--space-3); }', suite: 'layers', check: 'key editor: the rows in a box' },
@@ -1860,6 +1861,14 @@ function madeOf(suite, top) {
 }
 
 /**
+ * The comment-free text of each script a suite is made of (madeOf): where --planted looks for a
+ * fault's check (checkAt). Exact for a name written whole; of a name built in a template, only the
+ * words before the check ends in a `${…}` are known, so a rename after them goes unseen (the run's
+ * clean pass sees it).
+ */
+const scriptsOf = (suite, top) => [...madeOf(suite, top)].filter(f => /\.m?js$/.test(f)).map(f => mask(readFileSync(join(top, f), 'utf8')).text);
+
+/**
  * The lines of `file`, from the repository's top, that differ from the commit `base`, numbered as
  * they are now (a line taken out marks those either side); null for a file git does not have.
  */
@@ -1930,10 +1939,10 @@ async function editedOf(head, list) {
  * each new or edited in faults.mjs (`edited`), and each planted in one of them: in the tests' folder
  * or checks/ always, in a kit file when a changed line (`linesOf`, null for every line) is in what
  * its text stands in (blockOf). A suite's other faults are not rerun for its changed test file or
- * page: that is left to the whole run at each H<n>, and a changed harness starts one (harnessIn).
- * Replayed over the kit's history (kit/measure/fault-selection.mjs), a fault rerun for a change
- * elsewhere in its file never found anything, and a suite's faults rerun whole for a file it is
- * made of were nine tenths of the time.
+ * page: tools/suite-faults.sh runs them whole, and a changed harness function reruns those whose
+ * check goes through it (harnessIn). Replayed over the kit's history (kit/measure/fault-selection.mjs),
+ * a fault rerun for a change elsewhere in its file never found anything, and a suite's faults
+ * rerun whole for any file it is made of took nine tenths of the gate's time.
  */
 function touchedBy(files, list, top, linesOf = () => null, edited = []) {
     const changed = new Set(files);
@@ -1999,7 +2008,7 @@ function harnessIn(files, list, top, linesOf = () => null) {
 
 /**
  * Whether a whole run is due on this device: Chrome or Node a major version on since the last
- * (wholeRun, written at its end). Said, not started: it runs detached. With none recorded, that is
+ * (wholeRun, written at its end). Said, not started: a whole run is the owner's to ask for, run detached. With none recorded, that is
  * only said: the next tag's whole run writes the record, and a change asks for none by itself.
  */
 const wholeRun = join(tmpdir(), 'house-whole-run.json');
@@ -2009,7 +2018,7 @@ function wholeRunDue() {
     const major = v => String(v).replace(/^v/, '').split('.')[0];
     const now = { Chrome: chromeVersion(), Node: process.version };
     const moved = Object.keys(now).filter(k => major(last[k]) !== major(now[k])).map(k => `${k} ${last[k]} to ${now[k]}`);
-    return moved.length ? { due: true, said: `a whole run is due: since the last, ${last.on}, ${moved.join(', ')}; start one, detached, with --whole major` }
+    return moved.length ? { due: true, said: `a whole run may be asked for: since the last, ${last.on}, ${moved.join(', ')}; the owner's to ask (--whole major, run detached)` }
         : { due: false, said: `the last whole run: ${last.on}, ${last.result}` };
 }
 
@@ -2021,7 +2030,7 @@ function wholeRunDue() {
  */
 function wholeRefused(why, { sinceTag = 0, harnessNone = 0, majorMoved = false } = {}) {
     const rule = 'a whole run comes only for a tag, harness lines in no function or a Chrome or Node major (d9203b1)';
-    if (why === undefined) return `no fault named: that is every fault, a whole run, and ${rule}; when one is due, say which with --whole tag|harness|major`;
+    if (why === undefined) return `no fault named: that is every fault, a whole run, and ${rule}; when the owner asks for one, say which with --whole tag|harness|major`;
     if (why === 'tag') return sinceTag > 0 ? '' : 'nothing since the last H<n> tag, so no tag is coming';
     if (why === 'harness') return harnessNone > 0 ? '' : 'no harness line in no function has changed since the commit given';
     if (why === 'major') return majorMoved ? '' : 'Chrome and Node are on the majors of the last whole run, or none is recorded';
@@ -2130,6 +2139,22 @@ const toolProof = [
             return first.ending.length !== 1 || first.ending[0] !== String(one.pid) ? `set aside: ${first.ending.join(', ') || 'none'}, not ${one.pid}`
                 : first.took < limit ? `set aside after ${first.took} ms, before the limit` : second.found || Date.now() - began > limit ? 'waited on again by the next clearing' : '';
         } catch (e) { return e.message.split('\n')[0]; } finally { one.kill(); }
+    } },
+    { name: 'a check found by its words', async run(copy) {
+        // Each case: a suite, a check, and whether --planted finds it in the scripts the suite is made of.
+        const cases = [
+            ['catalogue', 'every class in kit.css', true],
+            ['configurator', 'button: fill=on changes', true],                          // `${id}: ${o.id}=${v.id} changes …`
+            ['configurator', "parts: every entry of a part's places is found", true],  // in placed.mjs, which the suite loads
+            ['theme', 'Midnight Blue: --good is', true],
+            ['catalogue', 'zz nothing like it', false],                                // a ${…} taking it whole: `${failures} failed`
+            ['configurator', 'shell stage, search, what it finds:', false],            // a renamed check, `${id}: …`'s colon its only match
+            ['theme', 'Midnight Blue: --good', false],                                 // words only in the ${…}s
+        ];
+        for (const [suite, check, found] of cases) {
+            if (scriptsOf(suite, copy.scratch).some(t => checkAt(t, check).length) !== found) return `${suite}, "${check}": ${found ? 'not found' : 'found'}`;
+        }
+        return '';
     } },
     { name: "a change's faults", async run(copy) {
         // Each case: the files changed, the suites made of them (madeOf), and whether they are a harness.
@@ -2318,7 +2343,7 @@ if (byChange && !proving) {
     cleanAlso = harness.suites;
     console.log(`--changed: ${from.said}: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function; the others planted in a changed test file, or in the rule or function of a changed kit line`);
     if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
-    if (harness.none.length) console.log(`a whole run is due: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); start one, detached, with --whole harness ${changedFrom}`);
+    if (harness.none.length) console.log(`a whole run may be asked for: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); the owner's to ask (--whole harness ${changedFrom}, run detached)`);
     console.log(wholeRunDue().said);
 }
 const chosen = args.length || byChange ? every.filter(f => args.some(a => called(a)(f)) || touched.includes(f)) : every;
@@ -2334,33 +2359,12 @@ if (listed) {
     process.exit(0);
 }
 // What can be known without running anything, in seconds: each fault's text once in its file, on one
-// line, and its check's words in its suite's source or the shared one, as they read there. A commit
+// line, and its check's words in a script its suite is made of, as they read there (namedIn). A commit
 // that rewrites a line finds here the faults it left stale (LESSONS.md, 2026-11-08); --changed asks it
 // of every fault, as a change far from a fault can still make its text twice.
 if (onlyPlanted || (byChange && !proving)) {
-    const source = suite => [inTests(suite), shared].map(p => readFileSync(join(repo, p), 'utf8')).join('\n').replace(/\\(['"`])/g, '$1');
-    /**
-     * Whether the source writes a string that begins with `check`, each `${…}` in it standing for any
-     * words. Exact for a name written whole; of a name built in a template, only the words before the
-     * check ends in a `${…}` are known, so a rename after them goes unseen (the run's clean pass sees it).
-     */
-    const writes = (text, check) => {
-        const end = i => { for (let j = i + 2, depth = 0; j < text.length; j++) { if (text[j] === '{') depth++; else if (text[j] === '}' && depth-- === 0) return j + 1; } return text.length; };
-        const from = (i, k) => {
-            for (; k < check.length; i++, k++) {
-                if (text.startsWith('${', i)) {
-                    const after = end(i);
-                    for (let m = k; m <= check.length; m++) if (m === check.length || from(after, m)) return true;
-                    return false;
-                }
-                if (text[i] !== check[k]) return false;
-            }
-            return true;
-        };
-        // From each quote: a name may begin with a `${…}`, as `${id}: …` does.
-        for (let i = 1; i < text.length; i++) if (`'"\``.includes(text[i - 1]) && from(i, 0)) return true;
-        return false;
-    };
+    const scripts = new Map(), source = suite => scripts.get(suite) ?? scripts.set(suite, scriptsOf(suite, repo)).get(suite);
+    const writes = (texts, check) => texts.some(t => checkAt(t, check).length);
     let stale = 0;
     const asked = onlyPlanted ? chosen : faults;
     for (const f of asked) {

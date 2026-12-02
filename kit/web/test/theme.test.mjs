@@ -20,6 +20,9 @@ check(JSON.stringify(shippedPresets) === JSON.stringify(table.presets), 'the shi
 for (const row of table.rows) {
     const got = paletteOf(row.background, row.accent);
     for (const [k, v] of Object.entries(row.expect)) check(got[k] === v, `${row.case}: ${k} is ${got[k]}, the table says ${v}`);
+    // Every token the theme derives, so one added to theme.js alone is held by the table too (LESSONS, 11-22).
+    const missing = Object.keys(got).filter(k => !(k in row.expect));
+    check(!missing.length, `${row.case}: every token in the table${missing.length ? ' — not: ' + missing.join(', ') : ''}`);
 }
 console.log(`table: ${table.rows.length} cases`);
 
