@@ -65,9 +65,8 @@ tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11'
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
-2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms);
-`agy` local trials (not in `README.md` yet): `chrome-devtools-plugin` + `chrome-devtools-mcp`,
-`modern-web-guidance-plugin`.
+2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
+No `agy` plugins or MCP servers (the trials uninstalled 12-02, § Done).
 **Light themes closed** (11-09) unless one ships. **Kit work:** commit once touched suites pass;
 **gate** (`faults.mjs --changed <rev>`, before item's first commit) runs once per item at its end +
 by name for misses; changed test file/page adds its faults whole (`bash tools/suite-faults.sh`),
@@ -318,25 +317,17 @@ session designs for every project from it, each project moves its share at its i
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail) before
    any rule is proposed.
-- **Round: `agy` plugin trial audit** (after a few Manhwara `agy` sessions; queued 2026-12-02):
-  inspect `~/.gemini/antigravity-cli/brain/*/transcript.jsonl` from Manhwara sessions run since
-  2026-12-02 for (1) opening context cost of `chrome-devtools-mcp` (turn-1 input tokens before
-  vs after 2026-12-02), (2) actual invocations and outcomes for `chrome-devtools-plugin` +
-  `chrome-devtools-mcp` and `modern-web-guidance-plugin` (whether they helped, saved turns, or
-  clashed with `INTERFACE.md`), and (3) recommend for each whether to promote into `README.md`
-  (*A new device*) + `tools/check-device.mjs`, keep `chrome-devtools` MCP disabled by default
-  outside web Rounds, or uninstall. Trial `android-cli-plugin` the same way only when an Android
-  Round opens (checking against `DEVELOPMENT.android.md`). **Enough to run (looked 12-02):** 61
-  Manhwara `agy` sessions before 12-02 and 34 on it, each turn's `input_tokens` and
-  `cache_read_tokens` logged, so (1) can be measured; for (2), `chrome-devtools` appears in 34
-  only as its skills' file list, no devtools tool called, `modern-web-guidance` mentioned 1–16
-  times a session, maybe its listing alone. More ordinary use adds nothing: the audit runs now,
-  then one deliberate trial (an `agy` web Round told to use devtools) if (2) is still open.
+- **`android-cli-plugin`** (`agy`): trialled only when an Android Round opens, checked against
+  `DEVELOPMENT.android.md` and measured as the 12-02 audit did (§ Done): the first turn's
+  `input_tokens` + `cache_read_tokens` before and after, and its calls in the sessions since.
 
 ---
 
 ## Done
 
+- **2026-12-02 — `agy` plugin trial audit** (this commit): both plugins cost every `agy` session
+  ~1.5k tokens and were never used in 149 Manhwara web edits; uninstalled with the
+  `chrome-devtools` MCP (the owner's word), not promoted, no deliberate trial.
 - **2026-12-01 — `tools/own-parts.mjs` rollout** (`7119225`, `b7fcca8`): federated manifest
   scanner + `[MISSING PATH]` check (25 checks; 15 ran, 15 caught, 0 missed); Rule 14 carried
   to all 9 (`check-shared.sh` in sync) and `Own parts & reusable code` added to 6 UI apps.
