@@ -9,11 +9,12 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
-with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
-`C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
+with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora is bootstrapped at H7
+(`C:\Coding\Projects\Agora`, the owner, 12-02).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7 is
-running (12-02, its own session; the bell fix below goes into it); Agora's runs `BOOTSTRAP.md` at
-H7 in its folder. **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
+running (12-02, its own session, in Claude; the bell fix below goes into it); Agora's part 1 runs
+in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding checked
+here by Claude later (§ Next *Agora's Playwright reach*). **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
 (suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
 Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
 to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
@@ -320,6 +321,13 @@ session designs for every project from it, each project moves its share at its i
 - **`android-cli-plugin`** (`agy`): trialled only when an Android Round opens, checked against
   `DEVELOPMENT.android.md` and measured as the 12-02 audit did (§ Done): the first turn's
   `input_tokens` + `cache_read_tokens` before and after, and its calls in the sessions since.
+- **Agora's Playwright reach, confirmed by Claude** (the owner, 12-02): Agora's part 1 runs in
+  `agy`, and Gemini's trial lost points for reporting evidence too thin to prove what it claimed
+  (`reviews/gemini-trial-2026-11-30/result.md`). So part 1's finding on whether Playwright
+  reaches pages served to Chrome or WebView2's debugging port (where Tauri renders) is not built
+  on until a Claude session here reruns it on Agora's commit and records what it shows; part 1's
+  screens stand on the owner's screen-by-screen agreeing. Opens once part 1 reports the finding
+  and Claude's usage allows.
 
 ---
 
