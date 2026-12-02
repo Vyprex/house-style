@@ -55,7 +55,8 @@ export function chooseFrom(field, { within, controls = within, row, rows, act, c
         leaveTo.setAttribute('data-hk-quiet', '');
         leaveTo.focus({ preventScroll: true });
     };
-    leaveTo.addEventListener('blur', () => { leaveTo.removeAttribute('data-hk-quiet'); leaveTo.removeAttribute('aria-activedescendant'); });
+    // Kept while the window is left (another tab or app), the page's focus staying on it.
+    leaveTo.addEventListener('blur', () => { if (document.activeElement !== leaveTo) { leaveTo.removeAttribute('data-hk-quiet'); leaveTo.removeAttribute('aria-activedescendant'); } });
     // ↓ ↑ Enter, in the field or from what it was left for.
     const keyed = (e, inField) => {
         if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;

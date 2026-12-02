@@ -39,20 +39,24 @@ export const openedByPointer = el => stack.find(l => l.el === el)?.byPointer ?? 
 
 // --- Focus without its ring --------------------------------------------------------------------
 // Focus put back (a layer closed, a question in the selection bar left or answered, the bar gone)
-// is quiet: no keyboard ring, though the browser would draw one after the Esc or Enter that put it
-// there, opened by the pointer or by a key alike. The first key pressed on it (Tab, an arrow)
-// brings the ring back. A layer opened with the pointer also takes focus quietly into itself.
+// is quiet: no keyboard ring and no tooltip, though the browser would draw one after the Esc or
+// Enter that put it there, opened by the pointer or by a key alike. The first key pressed on it
+// (Tab, an arrow) brings the ring back. A layer opened with the pointer also takes focus quietly
+// into itself.
 let lastInput = 'key';
 addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
 addEventListener('keydown', e => { if (e.key !== 'Escape') lastInput = 'key'; }, true);
 /**
- * Focuses `el` without the keyboard's ring until a key is pressed on it; Shift, Ctrl, Alt or ⌘
- * alone are not such a key (Shift is held for Shift-click).
+ * Focuses `el` without the keyboard's ring until a key is pressed on it; Shift, Ctrl, Alt, ⌘ or
+ * Esc alone are not such a key (Shift is held for Shift-click; Esc closes, here with nothing left
+ * to close). Focus leaving it ends the quiet; the window leaving and coming back does not.
  */
 export function quietFocus(el) {
     el.setAttribute('data-hk-quiet', '');
     const loud = e => {
-        if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+        if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(e.key)) return;
+        // The window left (another tab or app): the page's focus stays on it.
+        if (e.type === 'blur' && document.activeElement === el) return;
         el.removeAttribute('data-hk-quiet'); el.removeEventListener('blur', loud); el.removeEventListener('keydown', loud);
     };
     el.addEventListener('blur', loud);

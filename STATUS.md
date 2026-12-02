@@ -19,7 +19,6 @@ Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/clo
 to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
 owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
 `.hk-bell-list:popover-open { display: flex; }`, tested by injection; its test freezes the close.
-`tools/suite-faults.sh` finds nothing now (`faults.mjs --list` wants names; `--list --whole tag`).
 **The order after the Health Pass (agreed 12-02):** 1. H7 tagged (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
@@ -29,14 +28,13 @@ and is requested. Its message box and diffs may pull the waiting several-line an
 forward; Novara's rate-limit strip is looked at before its limit figure. `tools/statusline.js`'
 ledger stays, Agora's part 7 imports it. Agora's UI suite is Playwright; its part 1 tries whether
 pages served to Chrome or WebView2's debugging port (Tauri renders there) reach it (details the
-session's, the owner, 12-02). 3. Batches one at a time: H8
-(Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
+session's, the owner, 12-02). 3. Batches one at a time: H8 (Manhwara's re-audit), then Agora's
+general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
-**The carry** is Manhwara's now (at H0, § Next *Bring
-the interface up to H5*, d8e3383, *At the carry* 1–5, taken to H7); no other project changes now
-(Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-H7's own changed test files (7 of 11 suites) never ran whole: the owner chose its gates (12-02).
+**The carry** is Manhwara's now (at H0, § Next *Bring the interface up to H5*, d8e3383,
+*At the carry* 1–5, taken to H7); no other project changes now (Sonora's and Prospera's
+`AppTheme.kt` keep `#e890a8`). H7's changed test files (7 of 11 suites) never ran whole (12-02).
 **After Manhwara's carry (re-audit fresh, 12-02):** the 11-27 gap list is stale — Manhwara has
 changed much since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
 screens, and its manifest's *Own parts & reusable code*, checking prior notes in
@@ -52,11 +50,14 @@ And `choosing.js` lets a row the pointer chose go as the pointer leaves the list
 **Open, with the owner at H8:** under six rows the bell's panel fits them, so its foot switch moves
 as it shrinks the list (stillness). Weighed: the panel keeps its opened size while open (any
 panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
-Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
-row attrs) against `picks.js` `[data-pick]` and H7's marks.
-Watched: configurator *tabs: About shows its pane alone…* failed one clean pass. Kit work past H7: `faults.mjs` `touchedBy`
-comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56); `trace.mjs` `checkAt`
-dropping `${…}` fallback (#63).
+Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
+Settings). At the carry, check its list part (stand-ins, row attrs) against `[data-pick]`, H7's marks.
+**Quiet focus kept (12-02, for H8):** focus put back quietly showed its tooltip, its ring back after
+Esc or the window left and back (the owner, the bell); fixed in `quietFocus`, `tooltip.js` and
+`choosing.js`, committed; next, its gate: `faults.mjs --changed 9aaa3a4` (9 faults, ~12 min).
+Watched: configurator *tabs: About…* failed one clean pass. Kit work past H7: `faults.mjs`
+`touchedBy` comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56);
+`trace.mjs` `checkAt` dropping `${…}` fallback (#63).
 
 **The older device, at its next session, before anything else:** pull everything (house-style and
 every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`

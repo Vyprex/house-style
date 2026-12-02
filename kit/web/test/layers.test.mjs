@@ -162,6 +162,27 @@ ok(await shown('m-sort') && await focused() === 'title' && await ring('#m-sort [
 await p.key('Escape'); await settled();
 ok(await focused() === 'm-sort' && await ring(sortButton) === 'none', 'menu: closed after a key, the button gets focus back without the ring too');
 
+// Focus put back quietly has no tooltip either, and stays quiet after an Esc with nothing left to
+// close, and as the window is left for another tab or app and come back to (the page's focus kept on
+// it: the browser's blur and focus alone). A key moving it away and back brings the ring and the tip.
+{
+const more = '[data-menu="m-row"]';
+const now = () => p.js(`(() => { const a = document.activeElement, t = document.querySelector('.hk-tooltip.shown');
+    return [a.getAttribute('data-menu'), getComputedStyle(a).outlineStyle, t ? t.textContent : 'no tip'].join(); })()`);
+await middle(more);
+await p.click(more); await settled(); await p.mouse('mouseMoved', 2, 2, 'none');
+await p.key('Escape'); await settled();
+const putBack = await now();
+await p.key('Escape'); await settled();
+const escAgain = await now();
+await p.js(`(() => { const a = document.activeElement; for (const [t, b] of [['blur', false], ['focusout', true], ['focus', false], ['focusin', true]]) a.dispatchEvent(new FocusEvent(t, { bubbles: b })); })()`); await settled();
+const windowBack = await now();
+await p.key('Tab'); await p.key('Tab', 8); await settled();
+const keyedBack = await now();
+ok(putBack === 'm-row,none,no tip' && escAgain === putBack && windowBack === putBack && keyedBack === 'm-row,solid,More actions',
+    `icon button: focus put back with no ring and no tooltip, kept so after Esc again and the window left and come back; a key away and back brings both (${JSON.stringify({ putBack, escAgain, windowBack, keyedBack })})`);
+}
+
 // A press outside closes it and goes on to what it was aimed at: the row's ⋮ beside it opens its own
 // menu (H5, item 13b). Pressed where it stands, in the window, the menu still open: a target scrolled
 // to would move the menu's button, and the menu would go before the press (as 'away').

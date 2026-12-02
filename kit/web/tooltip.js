@@ -49,7 +49,8 @@ document.addEventListener('pointerover', e => {
     if (el && e.pointerType !== 'touch') timer = setTimeout(() => show(el), delay);
 });
 document.addEventListener('pointerout', e => { if (shownFor && !shownFor.contains(e.relatedTarget)) hide(); else if (!shownFor) clearTimeout(timer); });
-document.addEventListener('focusin', e => { const el = target(e.target); hide(); if (el && el.matches(':focus-visible')) show(el); });
+// Focus put back quietly (layers.js quietFocus) has no tooltip, as it has no ring.
+document.addEventListener('focusin', e => { const el = target(e.target); hide(); if (el && el.matches(':focus-visible:not([data-hk-quiet])')) show(el); });
 document.addEventListener('focusout', hide);
 document.addEventListener('pointerdown', hide, true);
 document.addEventListener('scroll', hide, true);

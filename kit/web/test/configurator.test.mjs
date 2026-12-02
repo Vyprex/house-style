@@ -1230,6 +1230,9 @@ await p.key('x'); await settled();
 const leftTyped = await leftNow();
 await p.key('ArrowDown'); await p.key('ArrowDown'); await settled();
 const leftDown = await leftNow();
+// The window left for another tab or app and come back to: the page's focus kept, the browser's blur and focus alone.
+await p.js(`(() => { const a = document.activeElement; for (const [t, b] of [['blur', false], ['focusout', true], ['focus', false], ['focusin', true]]) a.dispatchEvent(new FocusEvent(t, { bubbles: b })); })()`); await settled();
+const leftAway = await leftNow();
 await p.key('ArrowUp'); await p.key('ArrowUp'); await settled();
 const leftBack = { ...(await leftNow()), field: await p.js(`document.activeElement === document.querySelector('.hk-search-popup .hk-search > input')`) };
 await p.key('Enter'); await settled();
@@ -1237,9 +1240,9 @@ const leftAgain = await leftNow();
 await p.key('ArrowDown'); await p.key('Enter'); await settled();
 const leftOpened = await leftNow();
 ok(leftFor.open && leftFor.on && leftFor.typed === 'moon' && leftFor.ring === 'none' && leftFor.chosen === -1 && leftTyped.typed === 'moon' && leftTyped.on
-    && leftDown.on && leftDown.chosen === 1 && leftDown.named && leftDown.ring === 'none' && leftBack.field && leftBack.chosen === -1 && leftBack.named
+    && leftDown.on && leftDown.chosen === 1 && leftDown.named && leftDown.ring === 'none' && JSON.stringify(leftAway) === JSON.stringify(leftDown) && leftBack.field && leftBack.chosen === -1 && leftBack.named
     && leftAgain.on && !leftOpened.open && leftOpened.said === 'Opened: Under the Ninth Moon',
-    `shell stage, search, no search page: Enter with none chosen leaves the field for the popup, open, no ring, typing typing nowhere; ↓ ↑ still choose, the popup naming the row; ↑ from the first back into the field; Enter there opens the chosen (${JSON.stringify({ leftFor, leftTyped, leftDown, leftBack, leftAgain, leftOpened })})`);
+    `shell stage, search, no search page: Enter with none chosen leaves the field for the popup, open, no ring, typing typing nowhere; ↓ ↑ still choose, the popup naming the row, so still once the window is left and come back to; ↑ from the first back into the field; Enter there opens the chosen (${JSON.stringify({ leftFor, leftTyped, leftDown, leftAway, leftBack, leftAgain, leftOpened })})`);
 await p.click('.hk-opens'); await settled();
 await p.js(`document.querySelector('.hk-search-popup .hk-search > input').value = ''`);
 await p.key('z'); await p.key('z'); await settled();
