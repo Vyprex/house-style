@@ -7,8 +7,7 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** (`reviews/whole-2026-11-28/plan.md`): **closed** (§ Done); all 9
-`in sync` (`attribution` carried 12-02), `LESSONS.md` *Last collected* `2026-12-01 17:41:01`.
+**The review before the carry** closed (§ Done); all 9 `in sync` (`attribution` carried 12-02).
 
 **`tools/compare.mjs` ready** (12-01, `tests/compare.test.mjs`; 7 faults: 7 ran, 7 caught, 0
 missed): Old/New side by side: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
@@ -36,8 +35,8 @@ on its gates), **H7** (12-02, on its gates). **The carry** is Manhwara's now (at
 the interface up to H5*, d8e3383, *At the carry* 1–5, taken to H7); no other project changes now
 (Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
 H7's own changed test files (7 of 11 suites) never ran whole: the owner chose its gates (12-02).
-**After Manhwara's carry (re-audit fresh, 2026-12-02):** the 11-27 gap list is stale — Manhwara has
-changed substantially since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
+**After Manhwara's carry (re-audit fresh, 12-02):** the 11-27 gap list is stale — Manhwara has
+changed much since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
 screens, and its manifest's *Own parts & reusable code*, checking prior notes in
 `reviews/whole-2026-11-28/step3.md` only to see what still applies) and decide per item whether to
 add a new kit part, edit an existing kit part, capture as house prose (`INTERFACE.md`), or keep
@@ -46,6 +45,8 @@ Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the
 over the badge on one centre, the column ~56 wide not 104, the time 13 px `--text-muted`, the
 owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order made not to matter
 (Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara: Stacked.
+And `choosing.js` lets a row the pointer chose go as the pointer leaves the list, one chosen by
+↓ ↑ staying (the search popup, a menu's search, the stepper's: the owner, 12-02), with its test.
 **Open, with the owner at H8:** under six rows the bell's panel fits them, so its foot switch moves
 as it shrinks the list (stillness). Weighed: the panel keeps its opened size while open (any
 panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
