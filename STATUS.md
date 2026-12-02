@@ -308,6 +308,15 @@ session designs for every project from it, each project moves its share at its i
    spend it, each habit's cost weighed (a part of a file read can miss what explains the code,
    rule 2; trimmed output hides what was not asked; a subagent's summary loses detail) before
    any rule is proposed.
+- **Round: `agy` plugin trial audit** (after a few Manhwara `agy` sessions; queued 2026-12-02):
+  inspect `~/.gemini/antigravity-cli/brain/*/transcript.jsonl` from Manhwara sessions run since
+  2026-12-02 for (1) opening context cost of `chrome-devtools-mcp` (turn-1 input tokens before
+  vs after 2026-12-02), (2) actual invocations and outcomes for `chrome-devtools-plugin` +
+  `chrome-devtools-mcp` and `modern-web-guidance-plugin` (whether they helped, saved turns, or
+  clashed with `INTERFACE.md`), and (3) recommend for each whether to promote into `README.md`
+  (*A new device*) + `tools/check-device.mjs`, keep `chrome-devtools` MCP disabled by default
+  outside web Rounds, or uninstall. Trial `android-cli-plugin` the same way only when an Android
+  Round opens (checking against `DEVELOPMENT.android.md`).
 
 ---
 
