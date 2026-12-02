@@ -54,7 +54,7 @@ Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chap
 Settings). At the carry, check its list part (stand-ins, row attrs) against `[data-pick]`, H7's marks.
 **Quiet focus kept (12-02, for H8):** focus put back quietly showed its tooltip, its ring back after
 Esc or the window left and back (the owner, the bell); fixed in `quietFocus`, `tooltip.js` and
-`choosing.js`, committed; next, its gate: `faults.mjs --changed 9aaa3a4` (9 faults, ~12 min).
+`choosing.js` (5b23fed); gate `--changed 9aaa3a4`: 9 ran, 9 caught, 0 missed. Owner's try waits.
 Watched: configurator *tabs: About…* failed one clean pass. Kit work past H7: `faults.mjs`
 `touchedBy` comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56);
 `trace.mjs` `checkAt` dropping `${…}` fallback (#63).
