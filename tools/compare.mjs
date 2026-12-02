@@ -340,7 +340,7 @@ button[data-side="new"][aria-pressed="true"] {
       <button type="button" data-width="1400" aria-pressed="false">1400</button>
       <button type="button" data-width="1100" aria-pressed="false">1100</button>
     </div>
-    <div class="route" id="route-label" title="/">/</div>
+    <div class="route" id="route-label"></div>
     <div class="right">
       <button type="button" id="btn-sync" class="sync-btn" aria-pressed="true" title="Keep route and scroll synced">Sync</button>
       <a id="open-new" class="link-btn" href="${escapeHtml(newOrigin)}/" target="_blank" rel="noopener">Open ${safeNew} alone ↗</a>
@@ -396,8 +396,10 @@ button[data-side="new"][aria-pressed="true"] {
   function other(side) { return side === 'old' ? 'new' : 'old'; }
 
   function updateLinks() {
-    routeLabel.textContent = state.route;
-    routeLabel.title = state.route;
+    // At an app's root a bare / says nothing and reads as a real address: show nothing there.
+    var label = state.route === '/' ? '' : state.route;
+    routeLabel.textContent = label;
+    routeLabel.title = label;
     openNew.href = ORIGINS.new + state.route;
   }
 

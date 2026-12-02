@@ -215,6 +215,8 @@ try {
     check(mount.oldDisplay !== 'none' && mount.oldVis === 'hidden' && mount.oldPE === 'none', 'hidden Old iframe uses visibility: hidden, not display: none', JSON.stringify(mount));
     check(mount.newDisplay !== 'none' && mount.newVis === 'visible' && mount.newPE === 'auto', 'active New iframe is visible and interactive', JSON.stringify(mount));
     check(mount.oldRect === 1600 && mount.newRect === 1600, 'both iframes mount at full 1600 px width', `${mount.oldRect}/${mount.newRect}`);
+    const rootLabel = await page.js(`(() => { const l = document.getElementById('route-label'); return { text: l.textContent, title: l.title }; })()`);
+    check(rootLabel.text === '' && rootLabel.title === '', "top bar shows no address at an app's root (no bare /)", JSON.stringify(rootLabel));
 
     // 4. Isolated localStorage between Old and New
     await askFrame('old', { op: 'set-storage', key: 'theme', value: 'old-theme' });
@@ -269,6 +271,8 @@ try {
     const openHref = await page.js(`document.getElementById('open-new').href`);
     check(oldS.route === '/#screen=downloads', 'hash link click syncs to hidden Old', oldS.route);
     check(openHref === `${started.newUrl}#screen=downloads`, 'Open New alone link tracks New origin + active route', openHref);
+    const deepLabel = await page.js(`document.getElementById('route-label').textContent`);
+    check(deepLabel === '/#screen=downloads', 'top bar shows the synced address away from the root', deepLabel);
 
     // 7. Scroll sync from active to hidden, and no feedback loop from hidden to active
     await askFrame('new', { op: 'scroll', y: 480 });

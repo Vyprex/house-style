@@ -10,15 +10,14 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **The review before the carry** closed (§ Done); all 9 `in sync` (`attribution` carried 12-02).
 
 **`tools/compare.mjs` ready** (12-01, `tests/compare.test.mjs`; 7 faults: 7 ran, 7 caught, 0
-missed): Old/New side by side: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
+missed): Old/New side by side: `node tools/compare.mjs <old-dist> <new-dist> --proto`. Its top
+bar shows no address at an app's root, not a bare `/` (12-02; 2 faults: 2 ran, 2 caught, 0 missed).
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
 `C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
-folder. **Here, first** (the owner, 12-02): `tools/compare.mjs`' top bar shows the synced address
-(`routeLabel`, :399) as a bare `/` at an app's root, which misleads: show nothing then, with a
-test and its fault (`tests/compare.test.mjs`). Then nothing until H8 or Agora's first request.
+folder. **Here:** nothing until H8 or Agora's first request.
 **The order after the Health Pass (agreed 12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
