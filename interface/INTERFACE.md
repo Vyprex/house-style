@@ -1089,3 +1089,19 @@ never edits this file, the kit or its copy of it.
   all (*Selected 3 / 54*), *Clear* after it, its actions flat, a rating as a small number field
   with its star, and an action that asks first asking in the bar, its confirm where it stood.
   Carried into Manhwara with H3–H5 when the owner chooses.
+- **H7** — 2026-12-02 — chikari's D10, the motion pass, as the owner widened it
+  (`reviews/h7-2026-11-24/concept.md`), with Manhwara's ask for a short loading state. Four kinds
+  under *Animations*, each to switch off alone, an app naming its own beside them, and the system's
+  reduced motion starting the setting at Off: **slides**, the marker under joined pills, the top
+  bar's places, upright tabs and the rail, sliding to the next one chosen in 240 ms; **fades**, a
+  dialog closing with its dimming, a tick growing in, the reset arrow, a field's reason, the
+  notice bar, a cycle button's words; **unfolds**, a row's sub-rows by FLIP (only `translate` and a
+  clip moving, the list laid out once at the press) and a long text growing to its whole; and
+  **loading**, a placeholder shown at once with a faint light passing, and a new part, a page
+  waiting (`.hk-page-waiting`). A menu or panel opens in 150 ms and closes in 120, keeping its
+  layout, never drawn before it opens. A press on a long list stays quick: rows off the window not
+  laid out, a press styling its own row by the kit's marks and not the whole list through `:has()`
+  (measured, 500 rows, the CPU slowed 4×). A menu's link item goes there once the menu is taken
+  back, and Back returns. Nord and Dracula replaced by Teal and Lime, a kept list carried over.
+  The configurator (`kit.html`) reworked, each part drawn by a recipe. Carried into Manhwara with
+  H3–H6 in its Round 2.

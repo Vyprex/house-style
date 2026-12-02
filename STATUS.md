@@ -15,32 +15,32 @@ faults: 7 ran, 7 caught, 0 missed): serves Old/New on two local ports, in-memory
 bridge (dormant alone), full-size `visibility: hidden` iframes, Old/New + `Alt+X`, Full/1400/1100,
 Sync toggle, *Open New alone*, `--proto` (in-memory prototype data over HTTP; smoke-tested on
 Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
-**Exact next step:** Manhwara's Health Pass runs in its session; then here, tag H7 (with *Changes*
-H7 in `INTERFACE.md`) and start the two tracks below.
-**The order after the Health Pass (agreed 2026-12-02):** 1. H7 tagged here. 2. Two tracks at once:
+**H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
+with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
+`C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it), both drafts deleted from
+`C:\Coding\Specs` (2e5a0fe, pushed).
+**Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
+§ Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
+folder. Here: nothing until H8 (the re-audit) or Agora's first general request.
+**The order after the Health Pass (agreed 2026-12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
 bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
 figures and switch are its own parts (rule 14); a general gap uses the closest kit part meanwhile
 and is requested. Its message box and diffs may pull the waiting several-line and code fields
-forward; Novara's rate-limit strip is looked at before its limit figure. The session here that
-tags H7 also prepares it (a bootstrap runs in the project's folder and never reads this file):
-`C:\Coding\Projects\Agora` made, `SPEC Agora.md` copied in as `SPEC.md`, then both it and `SPEC model
-router.md` (replaced by Agora; the owner, 2026-12-02) deleted from `C:\Coding\Specs` and committed
-there (`tools/statusline.js`' ledger stays, Agora's part 7 imports it). Agora's UI suite is
+forward; Novara's rate-limit strip is looked at before its limit figure. `SPEC model router.md`
+went with it (replaced by Agora; the owner, 2026-12-02); `tools/statusline.js`' ledger stays,
+Agora's part 7 imports it. Agora's UI suite is
 Playwright; its part 1 tries whether pages served to Chrome or WebView2's debugging port (Tauri
 renders there) reach it (details the session's, the owner, 12-02). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
-on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
-up to H5* (d8e3383, *At the carry* 1–5); no other project changes now (Sonora's and Prospera's
-`AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
-**Batch H7, D10's motion pass** (`reviews/h7-2026-11-24/concept.md`; Manhwara's Round 2 takes H3–H7
-in one): A–D and *Animations* kinds committed (c89cf68…4792cdc, kept); move `faults-run.txt` out
-when read; no owner's look for what a measure says (11-25). **H7 stays open** (11-25): its tag and
-*Changes* H7 in `INTERFACE.md` wait until Manhwara is ready for its carry.
+on its gates), **H7** (12-02, on its gates). **The carry** is Manhwara's now (at H0, § Next *Bring
+the interface up to H5*, d8e3383, *At the carry* 1–5, taken to H7); no other project changes now
+(Sonora's and Prospera's `AppTheme.kt` keep Rose's `#e890a8` until their interface Round).
+H7's own changed test files (7 of 11 suites) never ran whole: the owner chose its gates (12-02).
 **After Manhwara's carry (re-audit fresh, 2026-12-02):** the 11-27 gap list is stale — Manhwara has
 changed substantially since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
 screens, and its manifest's *Own parts & reusable code*, checking prior notes in
