@@ -326,7 +326,12 @@ session designs for every project from it, each project moves its share at its i
   clashed with `INTERFACE.md`), and (3) recommend for each whether to promote into `README.md`
   (*A new device*) + `tools/check-device.mjs`, keep `chrome-devtools` MCP disabled by default
   outside web Rounds, or uninstall. Trial `android-cli-plugin` the same way only when an Android
-  Round opens (checking against `DEVELOPMENT.android.md`).
+  Round opens (checking against `DEVELOPMENT.android.md`). **Enough to run (looked 12-02):** 61
+  Manhwara `agy` sessions before 12-02 and 34 on it, each turn's `input_tokens` and
+  `cache_read_tokens` logged, so (1) can be measured; for (2), `chrome-devtools` appears in 34
+  only as its skills' file list, no devtools tool called, `modern-web-guidance` mentioned 1–16
+  times a session, maybe its listing alone. More ordinary use adds nothing: the audit runs now,
+  then one deliberate trial (an `agy` web Round told to use devtools) if (2) is still open.
 
 ---
 
