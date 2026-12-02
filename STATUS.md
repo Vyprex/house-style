@@ -10,15 +10,11 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 **The review before the carry** (`reviews/whole-2026-11-28/plan.md`): **closed** (§ Done); all 9
 `in sync` (`attribution` carried 12-02), `LESSONS.md` *Last collected* `2026-12-01 17:41:01`.
 
-**`tools/compare.mjs` ready** (2026-12-01, outside `kit/`, `tests/compare.test.mjs`: 40 checks; 7
-faults: 7 ran, 7 caught, 0 missed): serves Old/New on two local ports, in-memory `postMessage`
-bridge (dormant alone), full-size `visibility: hidden` iframes, Old/New + `Alt+X`, Full/1400/1100,
-Sync toggle, *Open New alone*, `--proto` (in-memory prototype data over HTTP; smoke-tested on
-Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
+**`tools/compare.mjs` ready** (12-01, `tests/compare.test.mjs`; 7 faults: 7 ran, 7 caught, 0
+missed): Old/New side by side: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora prepared:
-`C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it), both drafts deleted from
-`C:\Coding\Specs` (2e5a0fe, pushed).
+`C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
 folder. Here: nothing until H8 (the re-audit) or Agora's first general request.
@@ -47,6 +43,10 @@ screens, and its manifest's *Own parts & reusable code*, checking prior notes in
 `reviews/whole-2026-11-28/step3.md` only to see what still applies) and decide per item whether to
 add a new kit part, edit an existing kit part, capture as house prose (`INTERFACE.md`), or keep
 Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the kit tail below.
+**H8 already holds** (12-02): the list's row end *swap* gets a pick, **Stacked** (default: the time
+over the badge on one centre, the column ~56 wide not 104, the time 13 px `--text-muted`, the
+owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order made not to matter
+(Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara takes Stacked.
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
 row attrs) against `picks.js` `[data-pick]` and H7's marks.
 **The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
