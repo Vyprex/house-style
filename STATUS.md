@@ -16,12 +16,20 @@ faults: 7 ran, 7 caught, 0 missed): serves Old/New on two local ports, in-memory
 bridge (dormant alone), full-size `visibility: hidden` iframes, Old/New + `Alt+X`, Full/1400/1100,
 Sync toggle, *Open New alone*, `--proto` (in-memory prototype data over HTTP; smoke-tested on
 Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-dist> --proto`.
-Turned down: same-origin iframes, manual tabs, reload swap, in-app toggle, `?proto=1`, `--api`.
-**`tools/own-parts.mjs` rollout — closed (2026-12-01, § Done):** `AGENTS.md` Rule 14 carried to all
-9 (`check-shared.sh` all `in sync`), `### Own parts & reusable code` added to the 6 house-interface
-manifests (Manhwara 12, Novara 2, Prospera 6, Sonora 6, Ventura 8, Vocara `- None.`, 0 missing paths).
-**Exact next step:** Manhwara's carry of H5–H7 runs in Manhwara's session (using `compare.mjs` on Old
-vs New `web/dist`); house-style kit work holds at H7 until Manhwara's carry lands.
+**Exact next step:** Manhwara's Health Pass runs in its session; then here, tag H7 (with *Changes*
+H7 in `INTERFACE.md`) and start the two tracks below.
+**The order after the Health Pass (agreed 2026-12-02):** 1. H7 tagged here. 2. Two tracks at once:
+**Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
+re-audit below becomes **H8**; **Agora** (`C:\Coding\Specs\SPEC Agora.md`, v1.1, finished: Rust +
+Tauri, its window on the house web kit, no Android) is bootstrapped at H7 by `BOOTSTRAP.md` in
+`C:\Coding\Projects\Agora` and starts its part 1, the whole-app prototype. Its session view, limit
+figures and switch are its own parts (rule 14); a general gap uses the closest kit part meanwhile
+and is requested. Its message box and diffs may pull the waiting several-line and code fields
+forward; Novara's rate-limit strip is looked at before its limit figure. At the bootstrap,
+`C:\Coding\Specs\SPEC model router.md` (replaced by Agora) is deleted too (the owner, 2026-12-02;
+`tools/statusline.js`' ledger stays, Agora's part 7 imports it). 3. Batches one at a time: H8
+(Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
+Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
 **H5 tagged** (0f8ca1a; whole run 1156 ran, 1155 caught, 0 missed, 1 did not run), **H6** (f7910e8,
 on its gates). **The carry** waits: Manhwara is at H0 in Round 19, § Next holds *Bring the interface
@@ -36,7 +44,8 @@ changed substantially since then. Once Manhwara's H5–H7 carry lands, inspect M
 screens, and its manifest's *Own parts & reusable code*, checking prior notes in
 `reviews/whole-2026-11-28/step3.md` only to see what still applies) and decide per item whether to
 add a new kit part, edit an existing kit part, capture as house prose (`INTERFACE.md`), or keep
-Manhwara-only (`KIT.md` steps 2–3). At the carry itself, still check Manhwara's list part (stand-ins,
+Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the kit tail below.
+Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
 row attrs) against `picks.js` `[data-pick]` and H7's marks.
 **The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
 alone…* failed one clean pass, passed since. When kit work resumes past H7: `faults.mjs` `touchedBy`
