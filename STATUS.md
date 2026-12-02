@@ -16,17 +16,19 @@ with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Ago
 `C:\Coding\Projects\Agora\SPEC.md` (no git yet; the bootstrap makes it).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
-folder. Here: nothing until H8 (the re-audit) or Agora's first general request.
+folder. **Here, first** (the owner, 12-02): `tools/compare.mjs`' top bar shows the synced address
+(`routeLabel`, :399) as a bare `/` at an app's root, which misleads: show nothing then, with a
+test and its fault (`tests/compare.test.mjs`). Then nothing until H8 or Agora's first request.
 **The order after the Health Pass (agreed 12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
 bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
 figures and switch are its own parts (rule 14); a general gap uses the closest kit part meanwhile
 and is requested. Its message box and diffs may pull the waiting several-line and code fields
-forward; Novara's rate-limit strip is looked at before its limit figure. `SPEC model router.md`
-went with it (replaced by Agora; the owner, 2026-12-02); `tools/statusline.js`' ledger stays,
-Agora's part 7 imports it. Agora's UI suite is Playwright; its part 1 tries whether pages served to Chrome or WebView2's debugging port (Tauri
-renders there) reach it (details the session's, the owner, 12-02). 3. Batches one at a time: H8
+forward; Novara's rate-limit strip is looked at before its limit figure. `tools/statusline.js`'
+ledger stays, Agora's part 7 imports it. Agora's UI suite is Playwright; its part 1 tries whether
+pages served to Chrome or WebView2's debugging port (Tauri renders there) reach it (details the
+session's, the owner, 12-02). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
@@ -53,12 +55,12 @@ panel; the owner doubts it looks clean); six rows high always; the setting by th
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
 row attrs) against `picks.js` `[data-pick]` and H7's marks.
 **The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
-alone…* failed one clean pass, passed since. When kit work resumes past H7: `faults.mjs` `touchedBy`
+alone…* failed one clean pass, passed since. Kit work past H7: `faults.mjs` `touchedBy`
 comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56); `trace.mjs` `checkAt`
 dropping `${…}` fallback (#63).
 
 **The older device, at its next session, before anything else:** pull everything (house-style and
-every clone), `git config core.hooksPath .githooks` in house-style, then `node tools/check-device.mjs`
+every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`
 (set up misses per `README.md` *A new device*; ask owner if a value differs from the block; keep
 settings beyond the block out except `cc-plugin-agents-md@builtin`). Install `kotlin-lsp` 271.2085.0+
 (Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration). For **Context7**
