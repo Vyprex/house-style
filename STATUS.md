@@ -7,9 +7,8 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**The review before the carry** (`reviews/whole-2026-11-28/plan.md`, steps 1–5): **closed** (§ Done).
-All 9 projects are `in sync` (`check-shared.sh`), and `LESSONS.md` *Last collected* is `2026-12-01 17:41:01`.
-Kit work holds at H7 until Manhwara carries H5–H7 (`step1.md` dec. 1).
+**The review before the carry** (`reviews/whole-2026-11-28/plan.md`): **closed** (§ Done); all 9
+`in sync`, `LESSONS.md` *Last collected* `2026-12-01 17:41:01`.
 
 **`tools/compare.mjs` ready** (2026-12-01, outside `kit/`, `tests/compare.test.mjs`: 40 checks; 7
 faults: 7 ran, 7 caught, 0 missed): serves Old/New on two local ports, in-memory `postMessage`
@@ -20,14 +19,15 @@ Manhwara `web/dist`, 0 errors). Usage: `node tools/compare.mjs <old-dist> <new-d
 H7 in `INTERFACE.md`) and start the two tracks below.
 **The order after the Health Pass (agreed 2026-12-02):** 1. H7 tagged here. 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
-re-audit below becomes **H8**; **Agora** (`C:\Coding\Specs\SPEC Agora.md`, v1.1, finished: Rust +
-Tauri, its window on the house web kit, no Android) is bootstrapped at H7 by `BOOTSTRAP.md` in
-`C:\Coding\Projects\Agora` and starts its part 1, the whole-app prototype. Its session view, limit
+re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
+bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
 figures and switch are its own parts (rule 14); a general gap uses the closest kit part meanwhile
 and is requested. Its message box and diffs may pull the waiting several-line and code fields
-forward; Novara's rate-limit strip is looked at before its limit figure. At the bootstrap,
-`C:\Coding\Specs\SPEC model router.md` (replaced by Agora) is deleted too (the owner, 2026-12-02;
-`tools/statusline.js`' ledger stays, Agora's part 7 imports it). 3. Batches one at a time: H8
+forward; Novara's rate-limit strip is looked at before its limit figure. The session here that
+tags H7 also prepares it (a bootstrap runs in the project's folder and never reads this file):
+`C:\Coding\Projects\Agora` made, `SPEC Agora.md` copied in as `SPEC.md`, then both it and `SPEC model
+router.md` (replaced by Agora; the owner, 2026-12-02) deleted from `C:\Coding\Specs` and committed
+there (`tools/statusline.js`' ledger stays, Agora's part 7 imports it). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
