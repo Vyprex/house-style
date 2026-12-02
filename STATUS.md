@@ -8,7 +8,7 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **The review before the carry** (`reviews/whole-2026-11-28/plan.md`): **closed** (§ Done); all 9
-differ only by `attribution` (5d718b1, taken at next collection); *Last collected* `12-01 17:41:01`.
+`in sync` (`attribution` carried 12-02), `LESSONS.md` *Last collected* `2026-12-01 17:41:01`.
 
 **`tools/compare.mjs` ready** (2026-12-01, outside `kit/`, `tests/compare.test.mjs`: 40 checks; 7
 faults: 7 ran, 7 caught, 0 missed): serves Old/New on two local ports, in-memory `postMessage`
