@@ -18,7 +18,7 @@ with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Ago
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carries H5–H7 (its
 § Next still says *up to H5*; the carry takes it to H7); Agora's runs `BOOTSTRAP.md` at H7 in its
 folder. Here: nothing until H8 (the re-audit) or Agora's first general request.
-**The order after the Health Pass (agreed 2026-12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
+**The order after the Health Pass (agreed 12-02):** 1. H7 tagged here (done). 2. Two tracks at once:
 **Manhwara** carries H5–H7 in its session (`compare.mjs` on Old vs New `web/dist`), then the
 re-audit below becomes **H8**; **Agora** (spec v1.1, finished: Tauri on the house web kit) is
 bootstrapped at H7 in its folder and starts part 1, the whole-app prototype. Its session view, limit
@@ -26,8 +26,7 @@ figures and switch are its own parts (rule 14); a general gap uses the closest k
 and is requested. Its message box and diffs may pull the waiting several-line and code fields
 forward; Novara's rate-limit strip is looked at before its limit figure. `SPEC model router.md`
 went with it (replaced by Agora; the owner, 2026-12-02); `tools/statusline.js`' ledger stays,
-Agora's part 7 imports it. Agora's UI suite is
-Playwright; its part 1 tries whether pages served to Chrome or WebView2's debugging port (Tauri
+Agora's part 7 imports it. Agora's UI suite is Playwright; its part 1 tries whether pages served to Chrome or WebView2's debugging port (Tauri
 renders there) reach it (details the session's, the owner, 12-02). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
@@ -46,7 +45,10 @@ Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the
 **H8 already holds** (12-02): the list's row end *swap* gets a pick, **Stacked** (default: the time
 over the badge on one centre, the column ~56 wide not 104, the time 13 px `--text-muted`, the
 owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order made not to matter
-(Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara takes Stacked.
+(Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara: Stacked.
+**Open, with the owner at H8:** under six rows the bell's panel fits them, so its foot switch moves
+as it shrinks the list (stillness). Weighed: the panel keeps its opened size while open (any
+panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in Settings). At the carry itself, still check Manhwara's list part (stand-ins,
 row attrs) against `picks.js` `[data-pick]` and H7's marks.
 **The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
@@ -66,7 +68,6 @@ differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
-No `agy` plugins or MCP servers (the trials uninstalled 12-02, § Done).
 **Light themes closed** (11-09) unless one ships. **Kit work:** commit once touched suites pass;
 **gate** (`faults.mjs --changed <rev>`, before item's first commit) runs once per item at its end +
 by name for misses; changed test file/page adds its faults whole (`bash tools/suite-faults.sh`),
