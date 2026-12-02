@@ -27,7 +27,9 @@ forward; Novara's rate-limit strip is looked at before its limit figure. The ses
 tags H7 also prepares it (a bootstrap runs in the project's folder and never reads this file):
 `C:\Coding\Projects\Agora` made, `SPEC Agora.md` copied in as `SPEC.md`, then both it and `SPEC model
 router.md` (replaced by Agora; the owner, 2026-12-02) deleted from `C:\Coding\Specs` and committed
-there (`tools/statusline.js`' ledger stays, Agora's part 7 imports it). 3. Batches one at a time: H8
+there (`tools/statusline.js`' ledger stays, Agora's part 7 imports it). Agora's UI suite is
+Playwright; its part 1 tries whether pages served to Chrome or WebView2's debugging port (Tauri
+renders there) reach it (details the session's, the owner, 12-02). 3. Batches one at a time: H8
 (Manhwara's re-audit), then Agora's general requests; when both are ready at once the owner picks.
 Where the owner's screen-by-screen agreeing is too much on two fronts, Manhwara slows, not Agora.
 
