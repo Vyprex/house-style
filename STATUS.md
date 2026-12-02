@@ -31,14 +31,13 @@ up to H5* (d8e3383, *At the carry* 1–5); no other project changes now (Sonora'
 in one): A–D and *Animations* kinds committed (c89cf68…4792cdc, kept); move `faults-run.txt` out
 when read; no owner's look for what a measure says (11-25). **H7 stays open** (11-25): its tag and
 *Changes* H7 in `INTERFACE.md` wait until Manhwara is ready for its carry.
-**What the kit lacks for Manhwara as it is** (checked 11-27; finish Manhwara's tags Round first,
-then `KIT.md` steps 2–3, good for every project): 1. sharp banner (086104e); 2. empty-screen note
-(16 px 600, buttons under, a9a370e, f6d0363); 3. outlined muted pill (`SourceMark`); 4. tags' look;
-5. reader comments + composer (unweighed); 6. *Movement* request open (H7 bounded; per `step3.md`
-2A, keep prose in `INTERFACE.md` pointing to `Manhwara/web/src/movement/`, extract on 2nd web app);
-plus 5 unfiled Manhwara interface findings in `reviews/whole-2026-11-28/step3.md` (`Folded`,
-three-tier state, optional shelf, disabled shortcuts, inline-form stillness). At the carry: its list
-part (11-26, stand-ins, row attrs) against `picks.js` `[data-pick]` and H7's marks.
+**After Manhwara's carry (re-audit fresh, 2026-12-02):** the 11-27 gap list is stale — Manhwara has
+changed substantially since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
+screens, and its manifest's *Own parts & reusable code*, checking prior notes in
+`reviews/whole-2026-11-28/step3.md` only to see what still applies) and decide per item whether to
+add a new kit part, edit an existing kit part, capture as house prose (`INTERFACE.md`), or keep
+Manhwara-only (`KIT.md` steps 2–3). At the carry itself, still check Manhwara's list part (stand-ins,
+row attrs) against `picks.js` `[data-pick]` and H7's marks.
 **The `kit.html` Round closed** (11-28; § Done). Watched: configurator *tabs: About shows its pane
 alone…* failed one clean pass, passed since. When kit work resumes past H7: `faults.mjs` `touchedBy`
 comment / whole-run wording; `theme.test.mjs` every `paletteOf` key (#56); `trace.mjs` `checkAt`
