@@ -12,7 +12,7 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora is bootstrapped at H7
 (`C:\Coding\Projects\Agora`, the owner, 12-02).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7 is
-running (12-02, its own session, in Claude; the bell fix below goes into it); Agora's part 1 runs
+its Round 53, open, no session on it now (12-03; in Claude; the bell fix below goes into it); Agora's part 1 runs
 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding checked
 here by Claude later (§ Next *Agora's Playwright reach*). **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
 (suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
@@ -64,8 +64,7 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**`agy`'s server start through Windows** (12-02) is carried into 9 projects; **Manhwara** takes it
-once its carry session ends (`LESSONS_ARCHIVE.md`), its *Waiting checks* then keeping only the tab.
+**`agy`'s server start through Windows** (12-02) is carried into all 10 projects (`LESSONS_ARCHIVE.md`).
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness

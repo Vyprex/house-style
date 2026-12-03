@@ -616,5 +616,5 @@ out a path off this machine that § Now had named; it stays in that project's hi
   paragraph of `templates/DEVELOPMENT.md` (d4dcdfc); carried 12-03 into 9 projects, one commit
   each (`Agora` 0fdcfc9, `MacroManager` 7fd4e2d, `Novara` 85fc31b, `Prospera` fc45d94, `Sonora`
   a5022b7, `Ventura` 5981a92, `Vocara` 3577520, `justmymodig` 60fee1a, `skyblocktorei` 903ed08;
-  the prototype line in the 6 that serve one). **Still to carry: Manhwara** (its H5–H7 carry
-  session was running).
+  the prototype line in the 6 that serve one), then `Manhwara` 84194ba (its desktop app's own trap
+  points to the bullet; its *Waiting checks* keeps only the tab). Nothing left to carry.
