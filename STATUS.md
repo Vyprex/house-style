@@ -47,7 +47,12 @@ Settings). At the carry, check its list part (stand-ins, row attrs) against `[da
 **Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
 owner); the kit tail (f257937; 6 ran, 6 caught, 0 missed): `--planted` finds a check by a word
 after a leading `${…}`, in all its suite's scripts (#63), the theme table holds every `paletteOf`
-key (#56), whole-run wording. Watched: configurator *tabs: About…* failed one clean pass.
+key (#56), whole-run wording. Watched: configurator *tabs: About…* failed one clean pass (again 12-03, one of two).
+**Also in H8, done (12-03):** the state line at its heading's line's end, its buttons still as its
+words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one takes it unchanged.
+**H8, to do (the owner, 12-03):** the top bar's search takes the search part's *Shape* pick (*Pill*
+default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
+*search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
 
 **The older device, at its next session, before anything else:** pull everything (house-style and
 every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`
@@ -59,10 +64,6 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**`tools/tray.ps1` is built and tried (12-03)**, in place of `agy`'s minimized server windows: the
-command with no window, one icon per server, Open / Stop, gone with the command (Open, Stop: works,
-the owner; killed by hand: gone). In the templates' Windows bullet and prototype line, and
-carried into all 10 projects (`LESSONS_ARCHIVE.md`).
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness

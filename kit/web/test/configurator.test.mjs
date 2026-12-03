@@ -1303,6 +1303,18 @@ const h3Seen = await p.js(`JSON.stringify((() => { const s = document.querySelec
         button: s?.querySelector(':scope > .hk-button')?.textContent, signs: signed.join(' ') === waits.join(' ') && waits.length > 0 }; })())`);
 ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'AniList refused the sync: its login has run out.', button: 'Log in', signs: true }),
     `list stage: the state line by the heading, amber, 40 high, its sign, words and button; the sync sign on the waiting covers alone (${h3Seen})`);
+// The state line at its heading's line's end (H8), sharing it: 12 before the view switch, 24 before the filters on one line.
+const stateBefore = [];
+for (const [query, next] of [['state-line=on&views=on', '.hk-list-top > .hk-segmented.hk-end'], ['state-line=on&one-line=on&filters=pills', '.hk-list-top > .hk-list-title + *']]) {
+    await onStage(query, 1400, 'list');
+    // Its words shortened as the app would rewrite them: its button where it was.
+    stateBefore.push(await p.js(`(() => { const line = document.querySelector('#stage .hk-list-title > .hk-state'), s = line?.getBoundingClientRect(), n = document.querySelector('#stage ${next}')?.getBoundingClientRect();
+        if (!s || !n) return null;
+        const at = () => Math.round(line.querySelector(':scope > .hk-button').getBoundingClientRect().left * 10) / 10, was = at();
+        line.querySelector('.hk-state-text').textContent = 'Synced'; const now = at();
+        return [Math.round(n.left - s.right), Math.abs((s.top + s.bottom) / 2 - (n.top + n.bottom) / 2) < 8, now === was]; })()`));
+}
+ok(JSON.stringify(stateBefore) === '[[12,true,true],[24,true,true]]', `list stage: the state line at its line's end, 12 before the view switch, 24 before the filters on one line, its button still as its words change (${JSON.stringify(stateBefore)})`);
 
 // 9c. While loading, placeholders (H7, D), where the owner sees them: Load again (1200 ms) shows
 // them at once, whole, until the rows come back. The placeholders' opacity read each frame from

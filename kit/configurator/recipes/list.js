@@ -212,7 +212,7 @@ function headOf(o, kind) {
 
 function topOf(o, kind) {
     const count = o.count === 'on' ? '<span class="hk-list-count"></span>' : '';
-    // The state of the work the list holds, beside its heading (Manhwara's sync, as its Downloads'
+    // The state of the work the list holds, at its heading's line's end (Manhwara's sync, as its Downloads'
     // queue; H3): grey while it goes as it should, amber where it stopped without the owner asking.
     const state = { off: '',
         on: '<div class="hk-state"><span class="hk-state-text" role="status">Synced with AniList 12 min ago</span><button class="hk-button small"><svg class="hk-icon" data-icon="syncing"></svg>Sync now</button></div>',

@@ -1108,16 +1108,27 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
 .hk-list-top.hk-one-line .hk-title { text-box: trim-both cap alphabetic; }
 /* Pills apart have no ground of their own: their words and the heading share a baseline. */
 .hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) { align-items: baseline; }
-/* A state line beside the heading (Manhwara's Downloads: its queue running, paused or stopped; H3),
-   12 after it and as wide as what it holds, 40 high whatever it says, so a pause or a stop moves
-   nothing below: grey words, an icon 18 before them where there is one, small buttons 12 after them.
-   .warn, a stop the owner did not ask for: the amber's tint under it, the words in ink, the icon
-   amber. The notice bar (H4) is this line at full width. The heading shares the words' baseline, as
-   two texts side by side; beside .warn's ground it stands on the line's middle, as beside a box. */
+/* A state line on the heading's line (Manhwara's Downloads: its queue running, paused or stopped;
+   H3), at that line's end and as wide as what it holds, 40 high whatever it says, so a pause or a
+   stop moves nothing below: grey words, an icon 18 before them where there is one, small buttons 12
+   after them. Its words change as the work goes; at the end, only its start moves with them, its
+   buttons stay put (H8: beside the heading, they moved with every count). At least 12 after the
+   heading (or its count), as before. .warn, a stop the owner did not ask for: the amber's tint
+   under it, the words in ink, the icon amber. The notice bar (H4) is this line at full width. The
+   heading shares the words' baseline, as two texts side by side; beside .warn's ground it stands on
+   the line's middle, as beside a box. */
 .hk-list-title:has(> .hk-state.warn) { align-items: center; }
+:is(.hk-list-title, .hk-group-title) > :has(+ .hk-state) { margin-right: calc(var(--space-3) - var(--space-2)); }
+/* The view switch on the same line: the line ends 12 before it, the rest of the top under both. */
+.hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end):has(> .hk-list-title > .hk-state) { grid-template-columns: minmax(0, 1fr) auto; }
+.hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end):has(> .hk-list-title > .hk-state) > :not(.hk-list-title, .hk-segmented.hk-end) { grid-column: 1 / -1; }
+.hk-list-top:not(.hk-one-line):has(> .hk-list-title > .hk-state) > .hk-segmented.hk-end { grid-area: 1 / 2; }
+/* All on one line: the heading's part takes the room the filters leave, so the state line ends
+   24 before them. */
+.hk-list-top.hk-one-line > .hk-list-title:has(> .hk-state) { flex: 1 1 auto; }
 .hk-state {
     display: flex; align-items: center; gap: var(--space-3); min-width: 0; height: var(--control-height);
-    margin-left: calc(var(--space-3) - var(--space-2)); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+    margin-left: auto; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
     border-radius: var(--radius); font-size: var(--type-secondary); color: var(--text-muted); font-variant-numeric: tabular-nums;
 }
 .hk-state > .hk-icon { flex: none; width: 18px; height: 18px; }
