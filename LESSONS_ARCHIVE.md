@@ -619,4 +619,7 @@ out a path off this machine that § Now had named; it stays in that project's hi
   the prototype line in the 6 that serve one), then `Manhwara` 84194ba (its desktop app's own trap
   points to the bullet; its *Waiting checks* keeps only the tab). Nothing left to carry.
   Then (12-03) the minimized windows crowded the taskbar (the owner): what stays up runs hidden
-  under `tools/tray.ps1`, one notification-area icon each with Open and Stop; to carry.
+  under `tools/tray.ps1`, one notification-area icon each with Open and Stop (f65780a); carried
+  12-03 into 9, one commit each (`Agora` c3a48db, `MacroManager` 5cc5536, `Novara` 21f46fa,
+  `Prospera` b240bfe, `Sonora` 8f43329, `Ventura` c4dacb9, `Vocara` 89ce0e0, `justmymodig`
+  4ad9d09, `skyblocktorei` 9d60f86). Left: `Manhwara` (a session's staged work there).
