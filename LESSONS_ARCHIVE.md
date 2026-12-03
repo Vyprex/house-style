@@ -624,3 +624,9 @@ out a path off this machine that § Now had named; it stays in that project's hi
   `Prospera` b240bfe, `Sonora` 8f43329, `Ventura` c4dacb9, `Vocara` 89ce0e0, `justmymodig`
   4ad9d09, `skyblocktorei` 9d60f86), then `Manhwara` ab5cb81 (its desktop app stays out of the
   tray script, minimized: its own icon; `launch.cmd` waits for a key on a failure). Nothing left.
+  Then (12-03) a Manhwara session under Claude Code started the comparing page as its own
+  background task, "detached" being said with no how outside `agy` (the owner's catch): the tray
+  icon is for any tool, never a session's background task; carried 12-03 into all 10, one commit
+  each (`Agora` a637a03, `MacroManager` e94dcb8, `Manhwara` 4d87900, its comparing page's line too,
+  `Novara` d0fe598, `Prospera` 231705a, `Sonora` 5a257d1, `Ventura` e10d7a5, `Vocara` f6e79fc,
+  `justmymodig` 99ffc2c, `skyblocktorei` 159a5a1). Nothing left.
