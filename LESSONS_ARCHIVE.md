@@ -608,3 +608,13 @@ out a path off this machine that § Now had named; it stays in that project's hi
   and Sonora `STATUS.md § Next` (`justmymodig` e50dbea, `skyblocktorei` 0d097ef, `MacroManager`
   43a5594, `Novara` 8a3efd8, `Prospera` 5e7d648, `Ventura` 083a9ba, `Vocara` 94dfc23, `Sonora`
   5b6155a, `Manhwara` 6034047). `LESSONS.md` *Last collected* bumped to `2026-12-01 17:41:01`.
+- **2026-12-02 — Under `agy`, what stays up for the owner is started through Windows.** From
+  Manhwara (7c9dad8: its app died a second after an `agy` command started it) and Agora (its
+  `agy` session left the prototype server to the owner). A command's processes end with it;
+  `Win32_Process Create`, minimized, on a fixed port, outlived the `agy` session (the owner).
+  Decided by the owner outside a collection: `templates/DEVELOPMENT.windows.md` and the prototype
+  paragraph of `templates/DEVELOPMENT.md` (d4dcdfc); carried 12-03 into 9 projects, one commit
+  each (`Agora` 0fdcfc9, `MacroManager` 7fd4e2d, `Novara` 85fc31b, `Prospera` fc45d94, `Sonora`
+  a5022b7, `Ventura` 5981a92, `Vocara` 3577520, `justmymodig` 60fee1a, `skyblocktorei` 903ed08;
+  the prototype line in the 6 that serve one). **Still to carry: Manhwara** (its H5–H7 carry
+  session was running).

@@ -64,10 +64,10 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**`agy`'s server start through Windows** (12-02, `templates/DEVELOPMENT.windows.md`, `DEVELOPMENT.md`):
-Agora and Manhwara take it at their carries; Manhwara's *Waiting checks* then keeps only the tab.
+**`agy`'s server start through Windows** (12-02) is carried into 9 projects; **Manhwara** takes it
+once its carry session ends (`LESSONS_ARCHIVE.md`), its *Waiting checks* then keeping only the tab.
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
-2.1.303; `serve.mjs` on 5178; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
+2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
