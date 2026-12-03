@@ -59,12 +59,11 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**Next here, agreed (12-03): `tools/tray.ps1`**, as `agy`'s minimized server windows (carried to all
-10, `LESSONS_ARCHIVE.md`) crowd the taskbar (the owner). `NotifyIcon`, nothing installed: runs the
-command given with no window; one icon per server (*Agora prototype :5178*), **Open** / **Stop**;
-gone when the command ends. Started through Windows hidden (`ShowWindow 0`), called as
-`..\..\house-style\tools\tray.ps1`. Build, try (Open, Stop, server killed by hand), swap it into the
-Windows bullet and prototype line, carry to all 10. Weighed: the kit (waits H8), one icon for all.
+**`tools/tray.ps1` is built and tried (12-03)**, in place of `agy`'s minimized server windows: the
+command with no window, one icon per server, Open / Stop, gone with the command (Open, Stop: works,
+the owner; killed by hand: gone). In the templates' Windows bullet and prototype line. **Next:**
+carry it into the 9 projects one commit each (the old bullet's `ShowWindow 7` line; the prototype
+line in the 6 that serve one), then Manhwara when no session holds it (staged work there, 12-03).
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness

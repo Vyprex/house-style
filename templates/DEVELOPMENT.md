@@ -83,7 +83,8 @@ the kit copy's own `tools/serve.mjs` (which serves the folder holding the copy; 
 refuses the kit's modules from a file), given port `0` for a free one, and opened at the
 address it prints, `/index.html`, in the desktop browser; a prototype that is built first is
 built and opened from its built page. The session starts it for the owner, detached and on a
-fixed port, and gives the address (under `agy`, through Windows: *The shells on this machine*).
+fixed port, and gives the address (under `agy`, as a tray icon started through Windows: *The
+shells on this machine*).
 
 The prototype is checked in a real browser, in real time: for repeatable Web UI regression
 suites, use Playwright (semantic locators, auto-waiting, isolated browser contexts with no

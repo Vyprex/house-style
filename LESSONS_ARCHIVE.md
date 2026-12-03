@@ -618,3 +618,5 @@ out a path off this machine that § Now had named; it stays in that project's hi
   a5022b7, `Ventura` 5981a92, `Vocara` 3577520, `justmymodig` 60fee1a, `skyblocktorei` 903ed08;
   the prototype line in the 6 that serve one), then `Manhwara` 84194ba (its desktop app's own trap
   points to the bullet; its *Waiting checks* keeps only the tab). Nothing left to carry.
+  Then (12-03) the minimized windows crowded the taskbar (the owner): what stays up runs hidden
+  under `tools/tray.ps1`, one notification-area icon each with Open and Stop; to carry.
