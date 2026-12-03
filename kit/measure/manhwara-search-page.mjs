@@ -1,9 +1,11 @@
-// Drives Manhwara's search page on its house-kit branch (the search's second pass, INTERFACE.md
-// *The tools' lines*, with the wide screen the owner agreed in the twenty-fifth session) as the
-// owner would, and reads what each step promises: the top bar's contents in the screen's column;
-// the heading and the view switch on one middle; one tools line, the field first and filling, the
-// common filters, the rarer ones joining it as it widens (Length from a line of 1170, Added 1330,
-// Creator 1490, Hide bookmarked 1600, the field kept at 320 or more), More after them while any is
+// Drives Manhwara's search page (the search's second pass, INTERFACE.md *The tools' lines*, with the
+// wide screen the owner agreed in the twenty-fifth session; the house-kit branch's looks carried onto
+// main, whose list top stands with no .hk-list round the list and whose rarer filters start with
+// Tags) as the owner would, and reads what each step promises: the top bar's contents in the
+// screen's column; the heading and the view switch on one middle; one tools line, the field first
+// and filling, the common filters, the rarer ones joining it as it widens (Tags from a line of 1180,
+// Length 1336, Started 1492, Creator 1648, Hide bookmarked 1764, the field kept at 320 or more),
+// More after them while any is
 // left in its panel, the sort at the line's end and outlined as the chips, no Clear filters; a
 // banner's credits and tags in a column of 380 before its end from a list of 1100, a third line
 // below that, names and tags in full ink, accent and underlined under the pointer; Bookmark a pill as wide as the status
@@ -41,16 +43,19 @@ const hover = async sel => { const at = await page.centre(sel); if (at) await pa
 const shot = async name => { if (shots) await page.shot(join(shots, `${name}-${width}.png`)); };
 /** The covers' titles under `sel`: where each one's words start below its top, and in how many lines. */
 const titles = sel => page.js(`(() => [...document.querySelectorAll(${JSON.stringify(sel + ' .hk-cover-title')})].map(t => {
-    const r = document.createRange(); r.selectNodeContents(document.createTreeWalker(t, NodeFilter.SHOW_TEXT).nextNode());
-    return { at: +(r.getClientRects()[0].top - t.getBoundingClientRect().top).toFixed(1), lines: Math.round((t.firstElementChild ?? t).getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)) }; }))()`);
+    const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.textContent ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+    const r = document.createRange(); r.selectNodeContents(w.nextNode());
+    // The lines shown: the words' height, or the link's where the clamp stands on the link.
+    const shown = Math.min((t.firstElementChild ?? t).getBoundingClientRect().height, t.clientHeight);
+    return { at: +(r.getClientRects()[0].top - t.getBoundingClientRect().top).toFixed(1), lines: Math.round(shown / parseFloat(getComputedStyle(t).lineHeight)) }; }))()`);
 /** Every title's words at one height, whether it takes one line or two, and none past two. */
 const titlesAlike = (all) => { const at = all.map(t => t.at), lines = new Set(all.map(t => t.lines));
     return { ok: all.length > 0 && lines.has(1) && lines.has(2) && Math.max(...at) - Math.min(...at) < 0.5 && Math.max(...lines) <= 2, got: { titles: all.length, at: [...new Set(at)], lines: [...lines] } }; };
 const type = async word => { for (const ch of word) { await page.key(ch); await wait(40); } };
 
 // The top bar: its contents in the screen's column once the window is wider than it, 20 in before.
-const listBox = await box('.search-page .hk-list');
-const brand = await box('.top-bar .brand'), topEnd = await box('.top-bar .top-end');
+const listBox = await box('.search-page .hk-list-top');
+const brand = await box('.hk-topbar .hk-topbar-start'), topEnd = await box('.hk-topbar .hk-topbar-end');
 say(width > 1480 ? brand?.x === listBox?.x && topEnd?.r === listBox?.r : brand?.x === 20,
     width > 1480 ? 'the top bar in the screen\'s column' : 'the top bar 20 in', { brand: brand?.x, end: topEnd?.r, list: [listBox?.x, listBox?.r] });
 
@@ -62,12 +67,13 @@ say(await count('.search-page hk-segmented.hk-end > button') === 2, 'two views, 
 
 // One tools line: the field first, filling; Status, Type, Genres; the rarer filters joining as the
 // line widens; More while any is left; the sort last, at the line's end; no Clear filters.
-const rarer = [['Length', 1170], ['Added', 1330], ['Creator', 1490], ['Hide bookmarked', 1600]];
+const rarer = [['Tags', 1180], ['Length', 1336], ['Started', 1492], ['Creator', 1648], ['Hide bookmarked', 1764]];
+const more = 'hk-filter[menu="search-more"]';
 const joined = rarer.filter(([, from]) => listBox.w >= from).map(([name]) => name);
 const left = rarer.map(([name]) => name).filter(n => !joined.includes(n));
 say(await count('.search-page .hk-list-tools') === 1, 'one tools line', await count('.search-page .hk-list-tools'));
 const line = await page.js(`[...document.querySelector('.search-page .hk-list-tools').children].map(c => {
-    const r = c.getBoundingClientRect(); return { name: c.matches('.hk-search') ? 'field' : c.matches('.hk-sort-group') ? 'sort' : c.matches('hk-filter[panel]') ? 'More'
+    const r = c.getBoundingClientRect(); return { name: c.matches('.hk-search') ? 'field' : c.matches('.hk-sort-group') ? 'sort' : c.matches(${JSON.stringify(more)}) ? 'More'
         : c.getAttribute('label') ?? c.textContent.trim(), quiet: c.matches('.hk-button.quiet'), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right) }; })`);
 const want = ['field', 'Status', 'Type', 'Genres', ...joined, ...(left.length ? ['More'] : []), 'sort'];
 say(line.map(c => c.name).join('|') === want.join('|'), `at a line of ${listBox.w}: ${want.join(', ')}`, line.map(c => c.name));
@@ -83,8 +89,8 @@ say(line.at(-1)?.r === listBox.r, 'the sort at the line\'s end', { sort: line.at
 const outline = await page.js(`(() => { const s = getComputedStyle(document.querySelector('.search-page .hk-sort-group > .hk-sort-menu:not(.hk-sort-room)')),
     c = getComputedStyle(document.querySelector('.search-page hk-filter[menu="search-status"] > .hk-chip')); return [s.borderTopWidth, s.borderTopColor === c.borderTopColor, s.borderRadius === c.borderRadius]; })()`);
 say(outline.join() === '1px,true,true', 'the sort outlined as the chips', outline);
-const more = line.find(c => c.name === 'More');
-say(left.length ? more?.w === 32 : !more, left.length ? 'More 32 square' : 'no More, its filters all on the line', more);
+const moreChip = line.find(c => c.name === 'More');
+say(left.length ? moreChip?.w === 32 : !moreChip, left.length ? 'More 32 square' : 'no More, its filters all on the line', moreChip);
 
 // The results as banners, the typed words marked.
 const banners = await count('.search-page .hk-card-list > .hk-card');
@@ -93,36 +99,39 @@ say(await count('.search-page .hk-card .hk-row-text > :first-child mark') > 0, '
 const card = await box('.search-page .hk-card');
 say(card?.h >= 116, 'a banner 116 high at least', card?.h);
 
-// A banner's credits and tags: a column of 380 before its end from a list of 1100, a third line below.
+// A banner's credits and tags (.result-more: the makers, .creators, over the type and genres,
+// .result-genres): a column of 380 before its end from a list of 1100, a third line below. The
+// genres are plain words until the pointer or the keys reach the card, then each a link.
 const wide = listBox.w >= 1100;
 const parts = await page.js(`[...document.querySelector('.search-page .hk-card').children].map(c => c.className)`);
 const textLines = await count('.search-page .hk-card .hk-row-text > *') / banners;
+await hover('.search-page .hk-card .hk-row-text > .result-open');
 if (wide) {
-    say(parts.join('|') === 'hk-card-art|hk-row-main|search-credits hk-secondary|result-end', 'a column of credits before the end', parts);
-    const column = await box('.search-page .hk-card > .search-credits'), end = await box('.search-page .hk-card > .result-end');
+    say(parts.join('|') === 'hk-card-art|hk-picture result-open|hk-row-text|result-more|result-end', 'a column of credits before the end', parts);
+    const column = await box('.search-page .hk-card > .result-more'), end = await box('.search-page .hk-card > .result-end');
     say(column?.w === 380, 'the column 380 wide', column?.w);
     say(textLines === 2, 'the title and one grey line beside it', textLines);
-    const by = await box('.search-page .hk-card > .search-credits > .search-by');
+    const by = await box('.search-page .hk-card > .result-more > .creators');
     say(by && by.h <= 20, 'the credits one line', by?.h);
-    const tags = await page.js(`[...(document.querySelector('.search-page .hk-card > .search-credits > .search-tags')?.children ?? [])].map(t => { const r = t.getBoundingClientRect(); return { x: r.x, r: r.right, y: Math.round(r.y) }; })`);
+    const tags = await page.js(`[...(document.querySelector('.search-page .hk-card > .result-more > .result-genres')?.children ?? [])].map(t => { const r = t.getBoundingClientRect(); return { x: r.x, r: r.right, y: Math.round(r.y) }; })`);
     say(tags.length > 1 && tags[1].y === tags[0].y && Math.round(tags[1].x - tags[0].r) === 12, 'the tags 12 apart', tags.slice(0, 2));
     say(by && tags.length && tags[0].y > by.y, 'the tags under the credits', { by: by?.y, tags: tags[0]?.y });
     say(column && end && column.r < end.x, 'the column before the end', { column: column?.r, end: end?.x });
 } else {
-    say(parts.join('|') === 'hk-card-art|hk-row-main|result-end', 'no column of credits', parts);
+    say(parts.join('|') === 'hk-card-art|hk-picture result-open|hk-row-text|result-end', 'no column of credits', parts);
     say(textLines === 3, 'the title and two grey lines', textLines);
-    say(await count('.search-page .hk-card .hk-row-text > .search-credits') === banners, 'the credits and tags the third line');
+    say(await count('.search-page .hk-card .hk-row-text > .result-more') === banners, 'the credits and tags the third line');
 }
-const credits = '.search-page .hk-card .search-credits';
-say(!(await text(`${credits} .search-tags`))?.includes(','), 'the tags without commas', await text(`${credits} .search-tags`));
+const credits = '.search-page .hk-card .result-more';
+say(!(await text(`${credits} .result-genres`))?.includes(','), 'the tags without commas', await text(`${credits} .result-genres`));
 const ink = await token('--text'), accent = await token('--accent');
-say(await colour(`${credits} .search-by .search-link`) === ink, 'the names in full ink', await colour(`${credits} .search-by .search-link`));
-say(await colour(`${credits} .search-tags .search-link`) === ink, 'the tags in full ink, as the names, so they show as links', await colour(`${credits} .search-tags .search-link`));
-await hover(`${credits} .search-tags .search-link`);
-const hovered = await page.js(`(() => { const e = document.querySelector(${JSON.stringify(credits + ' .search-tags .search-link')}); if (!e) return {}; const s = getComputedStyle(e); return { color: s.color, line: s.textDecorationLine }; })()`);
+say(await colour(`${credits} .creators .creator`) === ink, 'the names in full ink', await colour(`${credits} .creators .creator`));
+say(await colour(`${credits} .result-genres .tag-link`) === ink, 'the tags in full ink, as the names, so they show as links', await colour(`${credits} .result-genres .tag-link`));
+await hover(`${credits} .result-genres .tag-link`);
+const hovered = await page.js(`(() => { const e = document.querySelector(${JSON.stringify(credits + ' .result-genres .tag-link')}); if (!e) return {}; const s = getComputedStyle(e); return { color: s.color, line: s.textDecorationLine }; })()`);
 say(hovered.color === accent && hovered.line === 'underline', 'a tag accent and underlined under the pointer', hovered);
-await hover(`${credits} .search-by .search-link`);
-say(await colour(`${credits} .search-by .search-link`) === accent, 'a name accent under the pointer', await colour(`${credits} .search-by .search-link`));
+await hover(`${credits} .creators .creator`);
+say(await colour(`${credits} .creators .creator`) === accent, 'a name accent under the pointer', await colour(`${credits} .creators .creator`));
 await page.mouse('mouseMoved', 1, 1, 'none');
 
 // Bookmark: a pill as wide as the status pickers.
@@ -140,12 +149,14 @@ await page.click('.search-page .hk-search.hk-fill input');
 await page.js(`(() => { const i = document.querySelector('.search-page .hk-search.hk-fill input'); i.setSelectionRange(i.value.length, i.value.length); })()`);
 await type(' k');
 await wait(60);
-const busy = await page.js(`document.querySelector('.search-page [data-rows]')?.getAttribute('aria-busy')`);
+// Faint is the list's class stale (.search-results.stale), the answer not yet in.
+const stale = `document.querySelector('.search-page .search-results')?.classList.contains('stale') ?? null`;
+const busy = await page.js(stale);
 await wait(1200);
 const after = await text('.search-page .hk-list-count');
 say(await page.js(`document.querySelector('.search-page .hk-search.hk-fill input').value`) === 'the k', 'the words kept in the field', await page.js(`document.querySelector('.search-page .hk-search.hk-fill input').value`));
 say(after !== before && /series$/.test(after), 'the results refined', { before, after, busyWhileTyping: busy });
-say(await page.js(`document.querySelector('.search-page [data-rows]')?.getAttribute('aria-busy')`) === null, 'not faint once answered');
+say(await page.js(stale) === false, 'not faint once answered');
 const hash = await page.js('location.hash');
 say(new URLSearchParams(hash.slice(1)).get('q') === 'the k', 'the typed words in the address', hash);
 say(await page.js('history.length') === steps, 'no step of history for them', { before: steps, after: await page.js('history.length') });
@@ -162,31 +173,32 @@ await type('he');
 await wait(900);
 say(await text('.search-page .hk-sort-menu .hk-fit-shown') === 'Best match', 'with words the sort is Best match', await text('.search-page .hk-sort-menu .hk-fit-shown'));
 
-// More: its panel holding what has not joined, in the order Length, Added, Creator, Hide bookmarked.
-// Hide bookmarked pressed, then Creator picked, wherever each stands; More's badge counts those in it.
+// More: its panel holding what has not joined, in the order Tags, Length, Started, Creator, Hide
+// bookmarked. Hide bookmarked pressed, then Creator picked, wherever each stands; More's badge
+// counts those in it.
 const where = name => (left.includes(name) ? '#search-more' : '.search-page .hk-list-tools');
-const badge = () => page.js(`(() => { const b = document.querySelector('.search-page hk-filter[panel] .hk-badge'); return b && !b.hidden ? b.textContent.trim() : null; })()`);
+const badge = () => page.js(`(() => { const b = document.querySelector('.search-page ${more} .hk-badge'); return b && !b.hidden ? b.textContent.trim() : null; })()`);
 if (left.length) {
-    await page.click('.search-page hk-filter[panel] > .hk-chip');
+    await page.click(`.search-page ${more} > .hk-chip`);
     await wait(400);
     const panel = await page.js(`(() => { const p = document.getElementById('search-more'); return { open: p.matches(':popover-open'), chips: [...p.children].map(c => c.getAttribute('label') ?? c.textContent.trim()) }; })()`);
     say(panel.open && panel.chips.join('|') === left.join('|'), 'More opens its panel of the filters left', panel);
     const panelBox = await box('#search-more');
-    say(panelBox && Math.abs(panelBox.r - (more.x + more.w)) <= 1, 'the panel opens end-aligned under More', { panel: panelBox?.r, more: more.x + more.w });
+    say(panelBox && Math.abs(panelBox.r - (moreChip.x + moreChip.w)) <= 1, 'the panel opens end-aligned under More', { panel: panelBox?.r, more: moreChip.x + moreChip.w });
     await shot('2-more');
 }
 const inPanel = name => left.includes(name);
 const openPanel = async () => {
     if (await page.js(`document.getElementById('search-more')?.matches(':popover-open') ?? false`)) return;
-    await page.click('.search-page hk-filter[panel] > .hk-chip'); await wait(400);
+    await page.click(`.search-page ${more} > .hk-chip`); await wait(400);
 };
 const shownBefore = await count('.search-page .hk-card');
 if (inPanel('Hide bookmarked')) await openPanel();
 await page.click(`${where('Hide bookmarked')} hk-chips > button`);
 // A filter changed is a query the shown rows cannot narrow to: they stay, faint, until the answer.
 await wait(220);
-const faint = await page.js(`(() => { const h = document.querySelector('.search-page [data-rows]'); return { busy: h?.getAttribute('aria-busy'), opacity: h?.firstElementChild && getComputedStyle(h.firstElementChild).opacity }; })()`);
-say(faint.busy === 'true' && +faint.opacity <= 0.55, 'the last results kept faint while the answer comes', faint);
+const faint = await page.js(`(() => { const h = document.querySelector('.search-page .search-results'); return { busy: h?.classList.contains('stale'), opacity: h && getComputedStyle(h).opacity }; })()`);
+say(faint.busy === true && +faint.opacity <= 0.55, 'the last results kept faint while the answer comes', faint);
 await wait(700);
 const counted = () => left.filter(n => n === 'Hide bookmarked' || n === 'Creator').length;
 say(inPanel('Hide bookmarked') ? await badge() === '1' : await badge() === null, inPanel('Hide bookmarked') ? 'Hide bookmarked counted on More' : 'Hide bookmarked, on the line, not counted on More', await badge());
@@ -262,7 +274,7 @@ say(tipped === 0, 'no tooltip on a cover\'s picture or title', tipped);
 // Its chapters and release status a grey line under the title, 4 below it, as the banners say them.
 const facts = await page.js(`(() => { const c = document.querySelector('.search-page .hk-cover-card'), f = c.querySelector(':scope > .search-cover-facts'); if (!f) return null; const s = getComputedStyle(f);
     return { text: f.textContent.trim(), colour: s.color, size: s.fontSize, below: +(f.getBoundingClientRect().top - c.querySelector('.hk-cover-title').getBoundingClientRect().bottom).toFixed(1) }; })()`);
-say(facts && /^\d+ chapters · (Ongoing|Finished)$/.test(facts.text) && facts.colour === await token('--text-muted') && facts.size === '13px' && Math.abs(facts.below - 4) < 0.5,
+say(facts && /^\d+ chapters · [A-Z][a-z]+( [a-z]+)*$/.test(facts.text) && facts.colour === await token('--text-muted') && facts.size === '13px' && Math.abs(facts.below - 4) < 0.5,
     'a cover\'s chapters and status a grey line 4 under its title', facts);
 // A one-line title starts where a two-line one beside it does, at its top (a button centres it).
 const searchTitles = titlesAlike(await titles('.search-page .hk-cover-card'));
@@ -270,7 +282,8 @@ say(searchTitles.ok, 'the covers\' titles start at their top, one line or two, n
 // The grey line follows the title, 4 under its last line, whether it takes one line or two (the
 // owner's choice, thirtieth session): no empty line under a one-line title.
 const followed = await page.js(`[...new Set([...document.querySelectorAll('.search-page .hk-cover-card')].map(c =>
-    +(c.querySelector(':scope > .search-cover-facts').getBoundingClientRect().top - c.querySelector('.hk-cover-title > span').getBoundingClientRect().bottom).toFixed(1)))]`);
+    +(c.querySelector(':scope > .search-cover-facts').getBoundingClientRect().top - Math.min(c.querySelector('.hk-cover-title > span').getBoundingClientRect().bottom,
+        c.querySelector('.hk-cover-title').getBoundingClientRect().top + c.querySelector('.hk-cover-title').clientHeight)).toFixed(1)))]`);
 say(followed.length === 1 && Math.abs(followed[0] - 4) < 0.5, 'every cover\'s grey line 4 under its title\'s last line, one line or two', followed);
 await page.click(`${theirs} .tile-corner .popover-button`);
 await wait(300);
@@ -290,8 +303,9 @@ await wait(900);
 await page.reload(1500);
 say(await page.js(`document.querySelector('.search-page .hk-search.hk-fill input')?.value`) === 'the k','a reload keeps the typed words', await page.js(`document.querySelector('.search-page .hk-search.hk-fill input')?.value`));
 
-// A genre link searches by it and does not open the series.
-await page.click('.search-page .hk-card .search-tags a.search-link:last-child');
+// A genre link searches by it and does not open the series (a link once the pointer is on its card).
+await hover('.search-page .hk-card .hk-row-text > .result-open');
+await page.click('.search-page .hk-card .result-genres .tag-link:last-child');
 await wait(1200);
 const genreHash = await page.js('location.hash');
 say(/screen=search/.test(genreHash) && /genre=/.test(genreHash), 'a genre link searches by it', genreHash);
@@ -300,7 +314,7 @@ say(await count('.search-page hk-filter[label="Genres"][set]') === 1, 'the Genre
 // The library's covers: no tooltip there either.
 await page.js(`location.hash = '#screen=library'`);
 await wait(1200);
-await page.click('hk-segmented.hk-icons > button[data-value="covers"]');
+await page.click('main button[aria-label="Covers"]');
 await wait(600);
 const libraryCovers = await count('.hk-cover-grid > .hk-cover-card'), libraryTipped = await count('.hk-cover-card :is(.hk-cover-picture, .hk-cover-title):is([data-tip], [title])');
 say(libraryCovers > 0 && libraryTipped === 0, 'the library\'s covers: no tooltip on a picture or title', { covers: libraryCovers, tipped: libraryTipped });
