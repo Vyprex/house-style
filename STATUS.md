@@ -62,8 +62,7 @@ differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 **`tools/tray.ps1` is built and tried (12-03)**, in place of `agy`'s minimized server windows: the
 command with no window, one icon per server, Open / Stop, gone with the command (Open, Stop: works,
 the owner; killed by hand: gone). In the templates' Windows bullet and prototype line, and
-carried into 9 projects (`LESSONS_ARCHIVE.md`). **Left:** Manhwara, held by a session's staged
-work (12-03): its `DEVELOPMENT.md` bullet and prototype line, as the 9, once no session holds it.
+carried into all 10 projects (`LESSONS_ARCHIVE.md`).
 **Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
 2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness

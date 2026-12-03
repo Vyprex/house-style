@@ -622,4 +622,5 @@ out a path off this machine that § Now had named; it stays in that project's hi
   under `tools/tray.ps1`, one notification-area icon each with Open and Stop (f65780a); carried
   12-03 into 9, one commit each (`Agora` c3a48db, `MacroManager` 5cc5536, `Novara` 21f46fa,
   `Prospera` b240bfe, `Sonora` 8f43329, `Ventura` c4dacb9, `Vocara` 89ce0e0, `justmymodig`
-  4ad9d09, `skyblocktorei` 9d60f86). Left: `Manhwara` (a session's staged work there).
+  4ad9d09, `skyblocktorei` 9d60f86), then `Manhwara` ab5cb81 (its desktop app stays out of the
+  tray script, minimized: its own icon; `launch.cmd` waits for a key on a failure). Nothing left.
