@@ -1802,8 +1802,9 @@ hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
 .hk-rail-places, .hk-rail-foot { display: flex; flex-direction: column; gap: var(--space-1); }
 .hk-rail-foot { margin-top: auto; }
 /* .hk-middle (Vocara's): the places centred in the window's height, the foot at the foot, at least
-   24 between them; as the window grows shorter they rise once that 24 is all that is left. The
-   window's least height is the rail's: its 12 at each end, the places, the 24 and the foot. */
+   24 between them: truly centred while there is room for the foot's 24 and the foot on both sides
+   of them (H8), so the window's least height is that: its 12 at each end, the places, the 24 and
+   the foot twice. Shorter (a browser's window), they rise once that 24 is all that is left. */
 .hk-rail.hk-middle { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(max-content, 1fr); justify-items: center; gap: 0; }
 .hk-rail.hk-middle > .hk-rail-places { grid-row: 2; }
 .hk-rail.hk-middle > .hk-rail-foot { grid-row: 3; align-self: end; margin-top: var(--space-5); }
@@ -1831,16 +1832,18 @@ hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
 /* The top bar (Manhwara's, Novara's), a part: 60 high, staying at the window's top, the page's ground at
    82 % over what scrolls under it, a hairline under; three columns: the start (the name, the places'
    switch), the field (a search 240 to 480; .hk-wide an address, 320 to 640), the end (the icon
-   buttons, 4 apart). The field keeps 24 from each side's content: centred while there is room, it
-   then moves toward the lighter side, then narrows to its least; below that, what the app names
-   gives way (below), and past that the window does not go (its least width the app's,
-   INTERFACE.md). Beside a rail it holds the search alone. */
+   buttons, 4 apart). The field keeps 24 from each side's content. Centred (the kit's, H8): it stays
+   on the bar's middle, narrowing to its least, both sides as wide as the wider side's content
+   (--hk-side, which topbar.js measures; CSS cannot know the wider). .hk-lean, an app's pick: centred
+   while there is room, it then moves toward the lighter side, then narrows to its least. Below its
+   least, what the app names gives way (below), and past that the window does not go (its least
+   width the app's, INTERFACE.md). Beside a rail it holds the search alone. */
 .hk-topbar {
     position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: grid; align-items: center; column-gap: var(--space-5);
-    grid-template-columns: minmax(max-content, 1fr) minmax(240px, 480px) minmax(max-content, 1fr); height: 60px; padding: 0 20px;
+    grid-template-columns: minmax(var(--hk-side, max-content), 1fr) minmax(240px, 480px) minmax(var(--hk-side, max-content), 1fr); height: 60px; padding: 0 20px;
     border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--bg) 82%, transparent);
 }
-.hk-topbar.hk-wide { grid-template-columns: minmax(max-content, 1fr) minmax(320px, 640px) minmax(max-content, 1fr); }
+.hk-topbar.hk-wide { grid-template-columns: minmax(var(--hk-side, max-content), 1fr) minmax(320px, 640px) minmax(var(--hk-side, max-content), 1fr); }
 .hk-topbar-start, .hk-topbar-end { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .hk-topbar-start { grid-column: 1; }
 .hk-topbar-field { grid-column: 2; min-width: 0; }

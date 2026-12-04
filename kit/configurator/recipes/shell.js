@@ -62,11 +62,12 @@ ${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div
 }
 
 /** Each bar's options at the kit's default, for a page that does not have them. */
-const kits = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', middle: 'off', count: '19' };
+const kits = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', lean: 'off', middle: 'off', count: '19' };
 
 /** The shell's markup; in the markup shown to copy the panel's stand-in is a comment. */
 function draw(o, how) {
     const wide = o.field === 'on' ? ' hk-wide' : '';
+    const lean = o.lean === 'on' ? ' hk-lean' : '';
     if (o.kind === 'rail') {
         return `<div class="hk-shell">
     <nav class="hk-rail${o.middle === 'on' ? ' hk-middle' : ''}" aria-label="Places">
@@ -92,7 +93,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
     const turn = id => (!folding.includes(id) ? ' data-hk-stay' : o.fold === kits ? '' : ` data-hk-fold="${folding.indexOf(id) + 1}"`);
     return `<div class="hk-shell">
     <div>
-        <header class="hk-topbar${wide}"${gives}>
+        <header class="hk-topbar${wide}${lean}"${gives}>
             <div class="hk-topbar-start"><a class="hk-app-name" href="#home" data-place="home">Manhwara</a>
                 <nav class="hk-place-switch" aria-label="Places">${places.map(([id, name, ic], i) => `<a href="#${id}" data-place="${id}"${i === 0 ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('')}</nav></div>
             <div class="hk-topbar-field">${field(o)}</div>

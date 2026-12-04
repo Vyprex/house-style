@@ -25,7 +25,7 @@ const seen = `[...document.querySelectorAll('#stage *')].filter(e => e.checkVisi
         return e.localName + ':' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ':' + [s.borderRadius, s.backgroundColor, s.backgroundImage, s.borderColor].join(',')
             + (e.children.length ? '' : ':' + e.textContent.trim().slice(0, 24)); }).join('|')`;
 // What an option needs before it shows: the stage acts or narrows first.
-const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 }, gives: { width: 600 }, fold: { width: 600 },
+const before = { loading: { act: `document.getElementById('load')?.click()` }, hide: { width: 440 }, gives: { width: 600 }, fold: { width: 600 }, lean: { width: 1000 },
     // A row picked with no ease on the stage: the bar coming and the picked row's tint would otherwise
     // be read at two points of their eases, and two states that are the same would differ.
     'bar-menu': { act: `(() => { document.head.insertAdjacentHTML('beforeend', '<style>#stage *, #stage *::before, #stage *::after { transition: none !important; }</style>');
@@ -807,20 +807,34 @@ ok(topPressed.cur.text === 'Library' && topPressed.said === 'Library shown',
 await onStage('field=on', 1400, 'topbar');
 const wideShell = await shellAt();
 ok(wideShell.field.w === 640 && wideShell.fieldMid === wideShell.mid, `top bar stage, an address: its field 640 at the middle (${JSON.stringify(wideShell.field)})`);
-// The window narrowing: the field 24 from the switch and from the first icon at every width, never
-// over them; it leaves the middle before it narrows, then narrows to 240 at the window's least
-// (the bar's 20 at each end, each side's content, the two gaps of 24, the field's 240).
+// The window narrowing, centred (the kit's, H8): the field on the bar's middle at every width, 24
+// from the wider side's content (the start here) and never over either side; it narrows to 240 at
+// its least (the bar's 20 at each end, the wider side's content twice, the two gaps of 24, the
+// field's 240); below that the words give way and the field stays on the middle.
 const narrowAt = () => p.js(`JSON.stringify((() => { const r = s => document.querySelector(s).getBoundingClientRect();
     const st = r('.hk-topbar-start > :last-child'), f = r('.hk-topbar-field'), en = r('.hk-topbar-end > :first-child'), s0 = r('.hk-topbar-start > :first-child'), e1 = r('.hk-topbar-end > :last-child');
+    const start = st.right - s0.left, end = e1.right - en.left;
     return { field: Math.round(f.width), before: Math.round(f.left - st.right), after: Math.round(en.left - f.right), off: Math.round(f.left + f.width / 2 - innerWidth / 2),
-        least: Math.round(20 + (st.right - s0.left) + 24 + 240 + 24 + (e1.right - en.left) + 20) }; })())`).then(JSON.parse);
+        gave: document.querySelector('.hk-topbar').dataset.hkGave ?? '', least: Math.round(20 + start + 24 + 240 + 24 + end + 20),
+        centred: Math.ceil(20 + 2 * Math.max(start, end) + 24 + 240 + 24 + 20) }; })())`).then(JSON.parse);
+const centred = {};
+for (const w of [1250, 1000]) { await onStage('', w, 'topbar'); centred[w] = await narrowAt(); }
+await onStage('', centred[1250].centred, 'topbar'); centred.least = await narrowAt();
+await onStage('', centred[1250].centred - 10, 'topbar'); centred.below = await narrowAt();
+ok(Object.values(centred).every(n => n.before >= 24 && n.after >= 24 && n.field >= 240 && n.field <= 480 && n.off === 0)
+    && centred[1250].field === 480 && centred[1000].field < 480 && centred[1000].before === 24 && centred[1000].after > 24
+    && centred.least.field === 240 && centred.least.before === 24 && centred.least.gave === '' && centred.below.gave === 'words',
+    `top bar stage, narrowing: the field on the middle at every width, 24 from the wider side, narrowing to 240 at its least, then the words giving way (${JSON.stringify(centred)})`);
+// Leaning (.hk-lean, the app's pick): 24 from the switch and from the first icon at every width; it
+// leaves the middle before it narrows, then narrows to 240 at the window's least (each side's own
+// content in place of the wider's twice).
 const narrowed = {};
-for (const w of [1250, 900, 850]) { await onStage('', w, 'topbar'); narrowed[w] = await narrowAt(); }
-await onStage('', narrowed[850].least, 'topbar'); narrowed.least = await narrowAt();
+for (const w of [1250, 900, 850]) { await onStage('lean=on', w, 'topbar'); narrowed[w] = await narrowAt(); }
+await onStage('lean=on', narrowed[850].least, 'topbar'); narrowed.least = await narrowAt();
 ok(Object.values(narrowed).every(n => n.before >= 24 && n.after >= 24 && n.field >= 240 && n.field <= 480)
     && narrowed[1250].field === 480 && narrowed[1250].off === 0 && narrowed[900].before === 24 && narrowed[900].after === 24 && narrowed[900].field < 480
-    && narrowed.least.field === 240 && narrowed.least.before === 24 && narrowed.least.after === 24,
-    `top bar stage, narrowing: the field 24 from each side, centred while there is room, then narrowing to 240 at the window's least (${JSON.stringify(narrowed)})`);
+    && narrowed.least.field === 240 && narrowed.least.before === 24 && narrowed.least.after === 24 && narrowed.least.gave === '',
+    `top bar stage, leaning: the field 24 from each side, centred while there is room, then narrowing to 240 at the window's least (${JSON.stringify(narrowed)})`);
 await onStage('', 1400, 'rail');
 const railShell = await shellAt();
 ok(railShell.rail?.w === 80 && railShell.rail.x === 0 && railShell.rail.h === railShell.height && railShell.places === '64x56@8,64x56@8' && railShell.placeGaps === '4' && railShell.links,
@@ -868,7 +882,8 @@ await p.click('.hk-rail-places > .hk-place:first-child'); await eased();
 // the foot, down to the rail's least: 12, the places, the 24, the foot, 12.
 const middleAt = () => p.js(`JSON.stringify((() => { const pl = [...document.querySelectorAll('.hk-rail-places > .hk-place')].map(e => e.getBoundingClientRect()), ft = document.querySelector('.hk-rail-foot').getBoundingClientRect();
     return { above: Math.round(pl[0].top), below: Math.round(innerHeight - pl.at(-1).bottom), toFoot: Math.round(ft.top - pl.at(-1).bottom), foot: Math.round(innerHeight - ft.bottom),
-        least: Math.round(12 + (pl.at(-1).bottom - pl[0].top) + 24 + ft.height + 12) }; })())`).then(JSON.parse);
+        least: Math.round(12 + (pl.at(-1).bottom - pl[0].top) + 24 + ft.height + 12),
+        centred: Math.round(12 + (pl.at(-1).bottom - pl[0].top) + 2 * (24 + ft.height) + 12) }; })())`).then(JSON.parse);
 const topPlaces = await middleAt();
 await onStage('middle=on', 1400, 'rail');
 const middlePlaces = await middleAt();
@@ -883,6 +898,13 @@ for (const h of [middlePlaces.least + 100, middlePlaces.least]) { await tall(h);
 const [risen, least] = [shortened[middlePlaces.least + 100], shortened[middlePlaces.least]];
 ok(risen.toFoot === 24 && risen.above > least.above && risen.foot === 12 && least.above === 12 && least.toFoot === 24 && least.foot === 12,
     `rail stage: the places rise as the window shortens, 24 kept to the foot, down to its least, ${middlePlaces.least} (${JSON.stringify(shortened)})`);
+// Truly centred down to the window's least height in an app (H8): the 24 and the foot twice; a
+// little shorter, a browser's window, they rise.
+const atCentred = {};
+for (const h of [middlePlaces.centred, middlePlaces.centred - 4]) { await tall(h); atCentred[h] = await middleAt(); }
+const [centredLeast, underIt] = [atCentred[middlePlaces.centred], atCentred[middlePlaces.centred - 4]];
+ok(Math.abs(centredLeast.above - centredLeast.below) <= 1 && centredLeast.toFoot === 24 && centredLeast.foot === 12 && underIt.above < underIt.below && underIt.toFoot === 24,
+    `rail stage: the places truly centred down to the app's least height, ${middlePlaces.centred}, rising under it (${JSON.stringify(atCentred)})`);
 await tall(1000);
 
 // The bell's count (H5, item 4), the badge's .hk-on-icon: on its icon's top right corner, the

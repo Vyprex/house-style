@@ -11,13 +11,15 @@
 //           icon) or focus leaving it
 // CSS cannot know when the bar's content no longer fits, so this measures it: on each change of the
 // bar's width every way is undone, then taken one step at a time until the end column stands inside
-// the bar.
+// the bar. Nor which side is the wider, so at each step this writes --hk-side on the bar, the wider
+// side's content, both sides at least as wide: the field stays on the bar's middle (centred, the
+// kit's, H8). A bar with .hk-lean (the app's pick) gets none, each side its own content.
 //
 // What gives way, and when, is the app's content, so the app writes it, the kit's default where it
 // writes none (INTERFACE.md, What each part may vary): data-hk-give-way on the .hk-topbar names
 // the ways in its order, some or all of them ("words more search" where it is not written, "none"
 // for nothing); data-hk-fold="1" on the icon to fold first, "2" the next, and so on, those without
-// one folding after them, the last first. This writes data-hk-gave, the ways in force,
+// one folding after them, the last first. This writes --hk-side (above), data-hk-gave, the ways in force,
 // data-hk-folded on each folded icon, data-hk-searching while the field is open across the bar, and
 // its own buttons, .hk-topbar-search and .hk-topbar-more, with the menu. A bar is fitted when its
 // width changes and when fonts load; an app that changes what the bar holds calls fitTopBar(bar).
@@ -153,6 +155,24 @@ function show(bar, state) {
         const b = on ? own(bar, kind) : bar.querySelector(`:scope > .hk-topbar-end > .hk-topbar-${kind}`);
         if (b) b.hidden = !on;
     }
+    centre(bar);
+}
+
+/** How wide a side's content stands: its children shown, from the first's start to the last's end. */
+function contentOf(side) {
+    const boxes = side ? [...side.children].filter(c => c.checkVisibility()).map(c => c.getBoundingClientRect()) : [];
+    return boxes.length ? Math.max(...boxes.map(b => b.right)) - Math.min(...boxes.map(b => b.left)) : 0;
+}
+
+/**
+ * Both sides as wide as the wider side's content, so the field stands on the bar's middle. Measured
+ * with none written, each side then its own content's width, so neither is squeezed as it is read.
+ */
+function centre(bar) {
+    bar.style.removeProperty('--hk-side');
+    if (bar.matches('.hk-lean')) return;
+    const side = Math.max(...['start', 'end'].map(s => contentOf(bar.querySelector(`:scope > .hk-topbar-${s}`))));
+    bar.style.setProperty('--hk-side', `${Math.ceil(side)}px`);
 }
 
 /** The bar fitted to its width: every way undone, then taken step by step, in its order, until it fits. */

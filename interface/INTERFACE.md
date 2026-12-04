@@ -697,8 +697,8 @@ the first built so (H5); a part built before follows when it is next changed.
   Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Each
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
-- **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search.
-  The app's own, in its markup: below its least, which ways give way and in what order, and
+- **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search;
+  its field truly centred or leaning (H8, *centred* the kit's). The app's own, in its markup: below its least, which ways give way and in what order, and
   which icons fold first or stay.
 - **The rail** (*On the desktop*), built (H5): its places at its top or in the middle; an
   app-wide state at its foot (*Mic on · Muted*); away on a page of steps.
@@ -879,7 +879,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   each place icon and label lit as one block, the place shown with its icon in the accent — where
   the app has three to five places of one weight or a state that must stay in sight; its places
   at its top or centred in the window's height, its foot at the foot either way and at least 24
-  under them (as the window shortens they rise, and the rail's height is the window's least);
+  under them; centred, they stay truly centred, the window's least height the one at which they
+  still are: the rail's 12 at each end, the places, and the 24 and the foot twice (H8, the owner's
+  word, 12-04; in a browser's shorter window they rise, 24 kept to the foot);
   beside it a top line holds only a search, where the app has one. **A top bar** — the name in
   ink leading to the start, the places as one switch of two at most, a field centred (a search,
   an address), the rest as icon buttons at its end (40, the kit's radius 12, 4 apart, lit as under
@@ -889,9 +891,11 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   picture, 16 high and at least as wide, 11 px 700, 6 above the icon and its end 8 past the
   icon's (18 hid the bell's top half, the owner's word, 11-23), in the bar and at the rail's foot alike; held at its end, a longer count grows over the
   icon, never toward the next button; none while nothing is new, and the button's name says it
-  too (*New chapters, 19*). The field keeps 24 from each side's content and never covers it: as
-  the window narrows it leaves the middle toward the lighter side, then narrows to its least (a
-  search 240, an address 320). Below that, what the app names gives way, in the order it names
+  too (*New chapters, 19*). The field keeps 24 from each side's content and never covers it, and
+  stays truly centred, on the bar's middle at every width (H8, the owner's word, 12-04): as the
+  window narrows it narrows to its least (a search 240, an address 320), both sides kept as wide
+  as the wider. An app may pick *leaning* instead: centred while there is room, it then leaves the
+  middle toward the lighter side before it narrows, so the ways below come later. Below that, what the app names gives way, in the order it names
   (the kit's, where it names none: the words, the icons, the field, its first act, last), each
   way whole, nothing ever partly cut: the switch's words (its icons alone, each word its
   tooltip), the icons at the end into one More (⋮, last at the end; two at its first step, then

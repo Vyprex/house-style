@@ -54,19 +54,18 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 **H8, to do (the owner, 12-03):** the top bar's search takes the search part's *Shape* pick (*Pill*
 default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
 *search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
+**Also in H8, its gate not yet run (12-04, the owner's word, Agora's catch):** truly centred. The
+top bar's field on the bar's middle at every width (`topbar.js` writes `--hk-side`), narrowing,
+then the ways; `.hk-lean` the old look, a pick. The rail's least height the 24 and the foot twice.
+Manhwara's words now go at ~902 px, not ~743. **Next:** `faults.mjs --changed efa652e` (detached,
+Monitor), its numbers in the next commit; configurator passed, 286 checks.
 
-**The next sessions run on the older device (the owner, 12-04).** Its setup is done (12-04):
-every clone pulled and hooked, Agora cloned, Manhwara's `app/` and `local/` carried by the owner;
-`check-device.mjs` checks the programs (`--programs`, seconds), all ok here, the whole check
-passes (Kotlin LSP 271.3588.0, both settings that differed set to the block, the owner's word).
-The newer device's `kotlin-lsp` exit 7 is likely its old build: take 271.3588.0 there too.
-Manhwara here: `branch-src` worktree (`5a4eaf0`) and its junction made, `web` `npm ci` (Playwright
-was missing), `web/dist` built (12-04); its § Now's *On the other device* steps are done.
-Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
-**Measured (12-04):** `sessions.mjs` bears rule 11 out (`LESSONS_ARCHIVE.md` 11-07); `lookups.mjs`:
-0 Context7 calls, ~25 docs lookups of 152 (rest prices, licences, datasets). **Context7 closed**
-(Claude's call, the owner leaving it, 12-04): out of README's block and uninstalled here (the newer: `claude plugin
-uninstall context7@claude-plugins-official`); weighed again only on a real outdated-API mistake.
+**The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
+pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
+`check-device.mjs` all ok, Kotlin LSP 271.3588.0 — the newer device's exit 7 likely its old build).
+Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Rule 11 re-measured and
+standing; Context7 closed (12-04), uninstalled here (the newer: `claude plugin uninstall
+context7@claude-plugins-official`), weighed again only on a real outdated-API mistake.
 
 **Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
 `carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);

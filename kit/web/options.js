@@ -658,7 +658,7 @@ export const parts = [
     { id: 'topbar', name: 'Top bar', group: 'moving', state: built, line: 'On the desktop',
         content: 'The app\'s name; its places, two at most, each a name and an icon; the field, where it has one; the icons at its end, the bell\'s count; below its least, what gives way and in what order, and which icons fold first or stay (the kit\'s order where it writes none).',
         fixed: ['The places are links; the place shown says so (aria-current)', 'The name in ink leading to the start, the places one switch, its ground sliding to the place shown, the icons at the end 40, 4 apart',
-            '60 high, staying at the top, its field centred while there is room, 24 from each side\'s content; then it narrows, never under its least; then what the app names gives way, each way whole, never cut'],
+            '60 high, staying at the top, its field 24 from each side\'s content, never under its least; then what the app names gives way, each way whole, never cut'],
         classes: ['hk-topbar', 'hk-topbar-start', 'hk-topbar-field', 'hk-topbar-end', 'hk-app-name', 'hk-place-switch'],
         use: ['<header class="hk-topbar"> first in the main column, holding .hk-topbar-start (an <a class="hk-app-name" href> to the start, then a <nav class="hk-place-switch" aria-label="Places"> of two <a> places at most, each an <svg class="hk-icon"> then its word), .hk-topbar-field and .hk-topbar-end (.hk-icon-button each, with its aria-label). Beside a rail it holds its .hk-topbar-field alone (the shell).',
             'The app sets aria-current="page" on the place shown, and on an icon whose screen is shown; aria-expanded="true" on one whose list is open; either lights it as under the pointer. The bell\'s count on its corner: the badge\'s .hk-on-icon, last in the button, its aria-label saying the count too.',
@@ -666,6 +666,8 @@ export const parts = [
         options: [
             { id: 'field', name: 'Wide field, for an address', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
                 how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
+            { id: 'lean', name: 'Field leaning off the middle', says: 'Off, the field stays on the bar\'s middle at every width, narrowing to its least, both sides as wide as the wider. On, it is centred while there is room, then moves toward the lighter side before it narrows: the ways give way later, the field off the middle meanwhile.',
+                group: 'Its field', onoff: true, default: 'off', how: '.hk-lean on the .hk-topbar: each side its own content\'s width' },
             { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into its icon opening the popup (an address opening across the bar). All off, the window\'s least is the whole bar\'s.',
                 group: 'Below its least', default: 'words-more-search', order: shellWays,
                 howOf: ids => (ids.join(' ') === 'words more search' ? 'no data-hk-give-way: the kit\'s order'
@@ -693,7 +695,7 @@ export const parts = [
         use: ['<nav class="hk-rail" aria-label="Places"> first in the .hk-shell, holding a <div class="hk-rail-places"> with an <a class="hk-place" href> for each place (an <svg class="hk-icon"> then its word), then its foot a <div class="hk-rail-foot"> of .hk-place blocks (a button where it opens a list here).',
             'The app sets aria-current="page" on the place shown; aria-expanded="true" on a block whose list is open; either lights it. The bell\'s count on its icon\'s corner, as in a top bar: the badge\'s .hk-on-icon, last in the block, its aria-label saying the count too.'],
         options: [
-            { id: 'middle', name: 'Places in the middle', says: 'The rail\'s places centred in the window\'s height, its foot staying at the foot, at least 24 between.', group: 'Its places', onoff: true, default: 'off',
+            { id: 'middle', name: 'Places in the middle', says: 'The rail\'s places truly centred in the window\'s height, its foot staying at the foot, at least 24 between; the window\'s least height then the 24 and the foot twice, the places and the rail\'s 12 at each end.', group: 'Its places', onoff: true, default: 'off',
                 how: '.hk-middle on the .hk-rail' },
             { id: 'state', name: 'App-wide state at the foot', says: 'A line at the rail\'s foot for a state of the whole app, such as syncing.', group: 'Its foot', onoff: true, default: 'off', ...agreed() },
             stageCount,
