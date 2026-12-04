@@ -1,8 +1,8 @@
 // Drives Manhwara's search page (the search's second pass, INTERFACE.md *The tools' lines*, with the
 // wide screen the owner agreed in the twenty-fifth session; the house-kit branch's looks carried onto
 // main, whose list top stands with no .hk-list round the list and whose rarer filters start with
-// Tags) as the owner would, and reads what each step promises: the top bar's contents in the
-// screen's column; the heading and the view switch on one middle; one tools line, the field first
+// Tags) as the owner would, and reads what each step promises: the kit's top bar, its contents
+// 20 in at every width; the heading and the view switch on one middle; one tools line, the field first
 // and filling, the common filters, the rarer ones joining it as it widens (Tags from a line of 1180,
 // Length 1336, Started 1492, Creator 1648, Hide bookmarked 1764, the field kept at 320 or more),
 // More after them while any is
@@ -53,11 +53,11 @@ const titlesAlike = (all) => { const at = all.map(t => t.at), lines = new Set(al
     return { ok: all.length > 0 && lines.has(1) && lines.has(2) && Math.max(...at) - Math.min(...at) < 0.5 && Math.max(...lines) <= 2, got: { titles: all.length, at: [...new Set(at)], lines: [...lines] } }; };
 const type = async word => { for (const ch of word) { await page.key(ch); await wait(40); } };
 
-// The top bar: its contents in the screen's column once the window is wider than it, 20 in before.
+// The top bar: the kit's, its contents 20 in from the window at every width, not in the screen's
+// column as the branch's (the owner's pick, 2026-12-04, the two shown side by side).
 const listBox = await box('.search-page .hk-list-top');
 const brand = await box('.hk-topbar .hk-topbar-start'), topEnd = await box('.hk-topbar .hk-topbar-end');
-say(width > 1480 ? brand?.x === listBox?.x && topEnd?.r === listBox?.r : brand?.x === 20,
-    width > 1480 ? 'the top bar in the screen\'s column' : 'the top bar 20 in', { brand: brand?.x, end: topEnd?.r, list: [listBox?.x, listBox?.r] });
+say(brand?.x === 20 && topEnd?.r === width - 20, 'the top bar 20 in', { brand: brand?.x, end: topEnd?.r, list: [listBox?.x, listBox?.r] });
 
 // The top: the heading Search with its count, the view switch on the heading's middle.
 say(await text('.search-page .hk-title') === 'Search', 'the heading is Search', await text('.search-page .hk-title'));
