@@ -1878,7 +1878,7 @@ hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
 .hk-topbar[data-hk-gave~="search"][data-hk-searching] > .hk-topbar-field { display: block; grid-column: auto; position: absolute; top: 50%; right: 20px; left: 20px; translate: 0 -50%; }
 .hk-topbar[data-hk-gave~="search"][data-hk-searching] > :is(.hk-topbar-start, .hk-topbar-end) { visibility: hidden; }
 /* The shell's search popup (H5, items 2 and 20; the shell, a pattern): in the bar's field the search
-   field drawn as a button (.hk-search.hk-pill.hk-opens) opening a dialog at the top
+   field drawn as a button (.hk-search.hk-opens, .hk-pill for the pill) opening a dialog at the top
    (.hk-dialog.hk-wide.hk-top, .hk-search-popup), the large field its head and under it a list in a
    layer (.hk-in-layer, what it finds the app's to write), set 6 in as a menu's items are by the
    list's own inset (--hk-list-inset), its rows in their own scroll. What the field, the dialog and

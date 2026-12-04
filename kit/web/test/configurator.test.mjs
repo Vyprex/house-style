@@ -1112,13 +1112,21 @@ await p.js(`open('', 'house-kit-stage').close()`);
 }
 
 // The search popup, the shell's (H5, items 2 and 20): in the bar a button drawn as the pill search
-// field, 40 high and the field's width, its icon 16, its words faint, its key sign at its end (20
+// field (a box where picked, read first), 40 high and the field's width, its icon 16, its words faint, its key sign at its end (20
 // high, 11 px faint, radius 6, the strong hairline). A press opens the popup: modal, 560 wide, 12 %
 // of the window from its top, its field 48 high and 8 in, focused, its border the muted grey, its
 // list gone while nothing is written in it; what is typed reaches the app; Esc closes it, the words
 // kept, focus quiet on the button. Ctrl K and / open it, / not where a field takes the keys; Ctrl K
 // over it keeps it; a press outside closes it; with no bar shown (the reader) neither key opens it.
 {
+// Picked a box (the shell's shape, the search field's Shape): the same button with a field's
+// rounded corners, not round ends; the same 40 and the field's 480.
+await onStage('shape=field', 1400, 'shell');
+const boxButton = await p.js(`JSON.stringify((() => { const b = document.querySelector('.hk-opens'), r = b.getBoundingClientRect(), d = document.createElement('i');
+    d.style.cssText = 'display: block; border-radius: var(--radius)'; b.parentElement.append(d); const field = getComputedStyle(d).borderTopLeftRadius; d.remove();
+    return { h: Math.round(r.height), w: Math.round(r.width), radius: getComputedStyle(b).borderTopLeftRadius, field, pill: b.classList.contains('hk-pill') }; })())`).then(JSON.parse);
+ok(boxButton.h === 40 && boxButton.w === 480 && boxButton.radius === boxButton.field && parseFloat(boxButton.radius) < 20 && !boxButton.pill,
+    `shell stage, search, a box: the button 40 high, the field's 480, its corners a field's, no pill (${JSON.stringify(boxButton)})`);
 await onStage('', 1400, 'shell');
 await p.js(`document.head.insertAdjacentHTML('beforeend', '<style>#stage *, ::backdrop { transition: none !important; }</style>')`);
 const inkOf = `const inkOf = n => { const d = document.createElement('i'); d.style.color = 'var(' + n + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };`;

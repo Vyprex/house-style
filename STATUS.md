@@ -51,14 +51,16 @@ after a leading `${…}`, in all its suite's scripts (#63), the theme table hold
 key (#56), whole-run wording. Watched: configurator *tabs: About…* failed a clean pass (12-02, 12-03).
 **Also in H8, done (12-03):** the state line at its heading's line's end, its buttons still as its
 words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one takes it unchanged.
-**H8, to do (the owner, 12-03):** the top bar's search takes the search part's *Shape* pick (*Pill*
-default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
-*search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
-**Also in H8, its gate not yet run (12-04, the owner's word, Agora's catch):** truly centred. The
+**Also in H8, its gate not yet run (12-04, the owner's word, 12-03):** the shell's *Its search's
+shape*, *Pill* (default) or *Box* (the search part's `field`: no `.hk-pill`, a field's corners),
+the bar's search button following it beside a rail too; the popup's field unchanged. Manhwara
+picks *Box*, a departure in its manifest meanwhile. Configurator passed, 288 checks.
+**Also in H8, done (12-04, the owner's word, Agora's catch):** truly centred. The
 top bar's field on the bar's middle at every width (`topbar.js` writes `--hk-side`), narrowing,
 then the ways; `.hk-lean` the old look, a pick. The rail's least height the 24 and the foot twice.
-Manhwara's words now go at ~902 px, not ~743. **Next:** `faults.mjs --changed efa652e` (detached,
-Monitor), its numbers in the next commit; configurator passed, 286 checks.
+Manhwara's words now go at ~902 px, not ~743. Its gate (12-04, `--changed efa652e`, 263 s, 10 at
+once): 19 ran, 19 caught, 0 missed. **Next:** the shape's gate, `faults.mjs --changed b3b1ff7`
+(detached, Monitor), its numbers in the next commit.
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;

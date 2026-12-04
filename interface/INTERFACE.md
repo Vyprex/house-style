@@ -910,7 +910,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   are not used for the main places. The window keeps its size and place between starts.
 - **The global search, a popup** (H5; the owner's answer, 2026-11-19, in place of a field with a
   panel under it; items 3 and 20), the shell's, placing parts and nothing of its own: in the shell
-  the pill search field drawn as a button — its icon, *Search* in the faint grey, its key sign
+  the search field drawn as a button — a pill, or a box as other fields are where the project
+  picks it (the shell's *Its search's shape*), its icon, *Search* in the faint grey, its key sign
   (*Ctrl K*, small, 20 high) at its end — opens a dialog at the top over the dimmed screen, 560
   wide (the wide dialog's; Manhwara's 576 gives way) and 12 % of the window's height from its
   top, the large field (48) its head 8 in, taking focus, and under it a list in a layer (*A list

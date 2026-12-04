@@ -912,6 +912,9 @@ const faults = [
     { name: 'row end act unsaid', file: 'kit/configurator/recipes/list.js', text: ' data-tip="Mark read: the chapters stay unread"', with: '', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
     // The search popup, the shell's (H5, items 2 and 20): the search field drawn as a button, a dialog at the top, the large field, a list in a layer.
     { name: 'search button square', file: css, text: '.hk-search.hk-pill.hk-opens { border-radius: var(--radius-pill); }', with: '', suite: 'configurator', check: 'shell stage, search: the button' },
+    // Its shape the shell's pick (H8): a box has a field's corners.
+    { name: 'shell shape option dead', file: 'kit/configurator/recipes/shell.js', text: "o.shape === 'field' ? '' : ' hk-pill'", with: "' hk-pill'", suite: 'configurator', check: 'shell: shape=field changes' },
+    { name: 'search box corners 4', file: css, text: 'border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); color: var(--text-faint);', with: 'border: 1px solid var(--hairline-strong); border-radius: 4px; background: var(--surface-low); color: var(--text-faint);', suite: 'configurator', check: 'shell stage, search, a box' },
     { name: 'search key sign 22', file: css, text: 'height: 20px; padding: 0 6px;', with: 'height: 22px; padding: 0 6px;', suite: 'configurator', check: 'shell stage, search: the button' },
     { name: 'search popup 440', file: 'kit/configurator/recipes/shell.js', text: '<dialog class="hk-dialog hk-wide hk-top hk-search-popup"', with: '<dialog class="hk-dialog hk-top hk-search-popup"', suite: 'configurator', check: 'shell stage, search: pressed' },
     { name: 'search popup centred', file: css, text: 'margin: 12vh auto auto; flex-direction: column;', with: 'flex-direction: column;', suite: 'configurator', check: 'shell stage, search: pressed' },

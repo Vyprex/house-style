@@ -4,7 +4,7 @@
 // being the stage; an option a page does not have stands at the kit's default. A top bar: the name, Home and the Library as one
 // switch, the search centred, the bell, Downloads and Settings at its end. A rail: Home and the
 // Library as places, the bell, Downloads and Settings at its foot, the search alone in a top line
-// beside it. The search a button opening the search popup (Ctrl K, /), what is typed written under
+// beside it. The search a button opening the search popup (Ctrl K, /), a pill or a box as picked, what is typed written under
 // the stage. With an address in the field, Novara's kind of field and Load in place of the search.
 // Below the top bar's least, what gives way in the order picked and the icons folding in theirs
 // (topbar.js), the bell staying unless picked to fold. The bell's count on its corner, in both
@@ -44,7 +44,7 @@ function found(words) {
 /** The search button, or the address and Load; the same in a top bar and beside a rail. */
 const field = o => (o.field === 'on'
     ? `<div class="app-address"><input class="hk-input" type="url" value="https://chikari.moe/novels/the-salt-road" aria-label="A series' address"><button class="hk-button primary">Load</button></div>`
-    : `<button class="hk-search hk-pill hk-opens" data-dialog="app-search" aria-label="Search Asura" aria-keyshortcuts="Control+K /"><svg class="hk-icon" data-icon="search"></svg><span>Search</span><kbd class="hk-key-sign">Ctrl K</kbd></button>`);
+    : `<button class="hk-search${o.shape === 'field' ? '' : ' hk-pill'} hk-opens" data-dialog="app-search" aria-label="Search Asura" aria-keyshortcuts="Control+K /"><svg class="hk-icon" data-icon="search"></svg><span>Search</span><kbd class="hk-key-sign">Ctrl K</kbd></button>`);
 
 /** The search popup the button opens, outside the bar's field (hidden as it gives way); none with an address. */
 const popup = o => (o.field === 'on' ? '' : `
@@ -62,7 +62,7 @@ ${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div
 }
 
 /** Each bar's options at the kit's default, for a page that does not have them. */
-const kits = { kind: 'top', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', lean: 'off', middle: 'off', count: '19' };
+const kits = { kind: 'top', shape: 'pill', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', lean: 'off', middle: 'off', count: '19' };
 
 /** The shell's markup; in the markup shown to copy the panel's stand-in is a comment. */
 function draw(o, how) {
