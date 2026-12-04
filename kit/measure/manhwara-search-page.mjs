@@ -280,10 +280,14 @@ say(facts && /^\d+ chapters · [A-Z][a-z]+( [a-z]+)*$/.test(facts.text) && facts
 const searchTitles = titlesAlike(await titles('.search-page .hk-cover-card'));
 say(searchTitles.ok, 'the covers\' titles start at their top, one line or two, none past two', searchTitles.got);
 // The grey line follows the title, 4 under its last line, whether it takes one line or two (the
-// owner's choice, thirtieth session): no empty line under a one-line title.
-const followed = await page.js(`[...new Set([...document.querySelectorAll('.search-page .hk-cover-card')].map(c =>
-    +(c.querySelector(':scope > .search-cover-facts').getBoundingClientRect().top - Math.min(c.querySelector('.hk-cover-title > span').getBoundingClientRect().bottom,
-        c.querySelector('.hk-cover-title').getBoundingClientRect().top + c.querySelector('.hk-cover-title').clientHeight)).toFixed(1)))]`);
+// owner's choice, thirtieth session): no empty line under a one-line title. The last line's foot
+// is the clamped box's: the span's where it takes the clamp (a button title), else the link's,
+// whose inline span ends short of its line box by the line height's half-leading. Box edges as
+// fractions, as clientHeight rounds a 36.38 two-line title to 36.
+const followed = await page.js(`[...new Set([...document.querySelectorAll('.search-page .hk-cover-card')].map(c => {
+    const t = c.querySelector('.hk-cover-title'), s = t.querySelector(':scope > span'), clamped = s && getComputedStyle(s).display !== 'inline' ? s : t;
+    return +(c.querySelector(':scope > .search-cover-facts').getBoundingClientRect().top - Math.min(clamped.getBoundingClientRect().bottom,
+        t.getBoundingClientRect().bottom)).toFixed(1); }))]`);
 say(followed.length === 1 && Math.abs(followed[0] - 4) < 0.5, 'every cover\'s grey line 4 under its title\'s last line, one line or two', followed);
 await page.click(`${theirs} .tile-corner .popover-button`);
 await wait(300);
