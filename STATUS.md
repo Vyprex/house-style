@@ -51,16 +51,12 @@ after a leading `${…}`, in all its suite's scripts (#63), the theme table hold
 key (#56), whole-run wording. Watched: configurator *tabs: About…* failed a clean pass (12-02, 12-03).
 **Also in H8, done (12-03):** the state line at its heading's line's end, its buttons still as its
 words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one takes it unchanged.
-**Also in H8, its gate not yet run (12-04, the owner's word, 12-03):** the shell's *Its search's
-shape*, *Pill* (default) or *Box* (the search part's `field`: no `.hk-pill`, a field's corners),
-the bar's search button following it beside a rail too; the popup's field unchanged. Manhwara
-picks *Box*, a departure in its manifest meanwhile. Configurator passed, 288 checks.
-**Also in H8, done (12-04, the owner's word, Agora's catch):** truly centred. The
-top bar's field on the bar's middle at every width (`topbar.js` writes `--hk-side`), narrowing,
-then the ways; `.hk-lean` the old look, a pick. The rail's least height the 24 and the foot twice.
-Manhwara's words now go at ~902 px, not ~743. Its gate (12-04, `--changed efa652e`, 263 s, 10 at
-once): 19 ran, 19 caught, 0 missed. **Next:** the shape's gate, `faults.mjs --changed b3b1ff7`
-(detached, Monitor), its numbers in the next commit.
+**Also in H8, done (12-04):** the shell's search shape, *Pill* or *Box* (1e66af3; 5 ran, 5
+caught, 0 missed); Manhwara picks *Box*, a departure in its manifest meanwhile. Truly centred
+(b3b1ff7; 19 ran, 19 caught, 0 missed); Manhwara's words go at ~902 px, not ~743. **Watched (kit
+tail):** `--changed` never ran the catalogue's clean pass on b3b1ff7's `options.js` (fixed
+59fe92b); weigh a change to `options.js` always taking the catalogue. **Next (a new session):**
+H8's open item with the owner, the bell's panel under six rows (above); then H8's tag.
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
