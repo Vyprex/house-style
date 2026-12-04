@@ -667,7 +667,7 @@ export const parts = [
             { id: 'field', name: 'Wide field, for an address', says: 'The field in the middle takes an address, wider than a search.', group: 'Its field', onoff: true, default: 'off',
                 how: '.hk-wide on the .hk-topbar: its middle 320 to 640 in place of 240 to 480' },
             { id: 'lean', name: 'Field leaning off the middle', says: 'Off, the field stays on the bar\'s middle at every width, narrowing to its least, both sides as wide as the wider. On, it is centred while there is room, then moves toward the lighter side before it narrows: the ways give way later, the field off the middle meanwhile.',
-                group: 'Its field', onoff: true, default: 'off', how: '.hk-lean on the .hk-topbar: each side its own content\'s width' },
+                group: 'Its field', onoff: true, default: 'off', how: 'hk-lean on the .hk-topbar, read by its script: each side its own content\'s width' },
             { id: 'gives', name: 'What gives way', says: 'Below the bar\'s least, those switched on, top first, each whole: the places\' words (their icons alone), the icons at the end into More, the search into its icon opening the popup (an address opening across the bar). All off, the window\'s least is the whole bar\'s.',
                 group: 'Below its least', default: 'words-more-search', order: shellWays,
                 howOf: ids => (ids.join(' ') === 'words more search' ? 'no data-hk-give-way: the kit\'s order'
@@ -739,8 +739,8 @@ export const parts = [
                 { id: 'top', name: 'A top bar', how: 'the main column alone in the .hk-shell, the top bar first in it' },
                 { id: 'rail', name: 'A narrow rail', how: 'the rail first in the .hk-shell, the main column beside it' }] },
             { id: 'shape', name: 'Its search\'s shape', says: 'The search drawn as a button in the bar: round ends, or rounded corners as other fields have (the search field\'s Shape).', group: 'Its search', default: 'pill', values: [
-                { id: 'pill', name: 'Pill', how: 'button.hk-search.hk-pill.hk-opens' },
-                { id: 'field', name: 'Box', how: 'button.hk-search.hk-opens, no .hk-pill' }] },
+                { id: 'pill', name: 'Pill', how: 'the search field\'s Shape: Pill, hk-pill on its button' },
+                { id: 'field', name: 'Box', how: 'the search field\'s Shape: Box, its button without hk-pill' }] },
             stageCount,
         ],
         places: [
