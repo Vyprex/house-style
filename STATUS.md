@@ -9,12 +9,13 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
-with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`. Agora is bootstrapped at H7
-(`C:\Coding\Projects\Agora`, the owner, 12-02).
-**Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7 is
-its Round 53, open, no session on it now (12-03; in Claude; the bell fix below goes into it); Agora's part 1 runs
-in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding checked
-here by Claude later (§ Next *Agora's Playwright reach*). **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
+with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`.
+Agora is bootstrapped at H7 (`C:\Coding\Projects\Agora`, the owner, 12-02).
+**Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
+Round 53 (in Claude; the Library with the owner 12-04; the bell fix below goes into it); Agora's
+part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
+checked here by Claude later (§ Next *Agora's Playwright reach*).
+**The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
 (suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
 Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
 to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
@@ -22,7 +23,7 @@ owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-hei
 `.hk-bell-list:popover-open { display: flex; }`, tested by injection; its test freezes the close.
 **The order (agreed 12-02):** Manhwara's carry (`compare.mjs` on Old vs New `web/dist`), then its
 re-audit below as **H8**; Agora's part 1 meanwhile (details in Agora's `STATUS.md`); batches one at
-a time, H8 then Agora's requests (both ready: the owner picks); too much on two fronts: Manhwara slows.
+a time, H8 then Agora's requests (the owner picks); too much on two fronts: Manhwara slows.
 
 **The carry** is Manhwara's now (at H0, § Next *Bring the interface up to H5*, d8e3383,
 *At the carry* 1–5, taken to H7); no other project changes now (Sonora's and Prospera's
@@ -43,7 +44,7 @@ And `choosing.js` lets a row the pointer chose go as the pointer leaves the list
 as it shrinks the list (stillness). Weighed: the panel keeps its opened size while open (any
 panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
-Settings). At the carry, check its list part (stand-ins, row attrs) against `[data-pick]`, H7's marks.
+Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
 **Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
 owner); the kit tail (f257937; 6 ran, 6 caught, 0 missed): `--planted` finds a check by a word
 after a leading `${…}`, in all its suite's scripts (#63), the theme table holds every `paletteOf`
@@ -54,6 +55,8 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
 *search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
 
+**The next sessions run on the older device (the owner, 12-04), house-style's first:** every clone
+was pushed from the newer one; Manhwara's `9be5450` says how its `local/` gets there.
 **The older device, at its next session, before anything else:** pull everything (house-style and
 every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`
 (set up misses per `README.md` *A new device*; ask owner if a value differs from the block; keep
@@ -64,8 +67,10 @@ tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), a
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**Left on disk** (newer device): `../Manhwara-house-kit`, Manhwara's `web/dist`; `claude.exe`
-2.1.303; 37 `house-chrome-*` in temp (1 GB; `browser.mjs` close(), 300 ms).
+**Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB, for the owner
+to carry over); `house-chrome-*` in temp still pile up (2.7 GB removed 12-03; `browser.mjs` close(),
+300 ms); a WinGet Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call);
+`check-device.mjs` 12-04 all ok but `kotlin-lsp --stdio` (exits 7), not looked into.
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
