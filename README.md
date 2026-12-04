@@ -237,7 +237,8 @@ the same:
    rather than `~` in an argument.)
 
 `node tools/check-device.mjs` says whether a device is set up as these steps ask, changing nothing:
-what fails is set up as above. A value set on a device and not in the block is only noted.
+the programs listed above too, each on hand and at the version named (`--programs` checks them
+alone, in seconds; the paired phone it does not check). What fails is set up as above. A value set on a device and not in the block is only noted.
 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
 what is worth keeping from a session is in the repositories (rule 15), and skills and plugins

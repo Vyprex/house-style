@@ -55,15 +55,13 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
 *search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
 
-**The next sessions run on the older device (the owner, 12-04), house-style's first, before all
-else:** pull every clone (all pushed from the newer one; Manhwara's `9be5450` says how its `local/`
-gets there), `git config core.hooksPath .githooks` in each, `node tools/check-device.mjs`, then
-`README.md` *A new device*'s programs (12-04): first make `check-device.mjs` check each (on hand,
-version), seen to fail where one is missing (the owner left it to Claude, 12-04); set up misses
-(ask the owner if a value differs from the block; settings beyond it stay out except
-`cc-plugin-agents-md@builtin`); the owner carries Manhwara's `app/` over (12-04). Install
-`kotlin-lsp` 271.2085.0+ (Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration).
-For **Context7** (waits on the older device; the newer stays signed out): `/mcp` sign-in, `node
+**The next sessions run on the older device (the owner, 12-04).** Its setup is done (12-04):
+every clone pulled and hooked, Agora cloned, Manhwara's `app/` and `local/` carried by the owner;
+`check-device.mjs` checks the programs (`--programs`, seconds), all ok here, the whole check
+passes (Kotlin LSP 271.3588.0, both settings that differed set to the block, the owner's word).
+The newer device's `kotlin-lsp` exit 7 is likely its old build: take 271.3588.0 there too.
+Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
+For **Context7** (next, here; the newer stays signed out): the owner's `/mcp` sign-in, `node
 tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and `node
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
@@ -72,7 +70,7 @@ differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 `carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);
 `house-chrome-*` in temp pile up (2.7 GB removed 12-03; `browser.mjs` close(), 300 ms); a WinGet
 Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call); `check-device.mjs`
-12-04 all ok but `kotlin-lsp --stdio` (exits 7), not looked into.
+12-04 all ok but `kotlin-lsp --stdio` (exits 7; see above).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).

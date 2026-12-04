@@ -1,8 +1,10 @@
-// Says whether this device is set up as README.md, "A new device", asks: Claude Code's and agy's
-// user settings against the blocks there, the plugins, each language server proved by an
-// `initialize` it answers, and what the builds need. Changes nothing. Exits 1 if anything is
-// missing or differs.
-//   node tools/check-device.mjs
+// Says whether this device is set up as README.md, "A new device", asks: the programs it lists,
+// each on hand and at the version it names where it names one, Claude Code's and agy's user
+// settings against the blocks there, the plugins, each language server proved by an `initialize`
+// it answers, and what the builds need. Changes nothing. Exits 1 if anything is missing or
+// differs.
+//   node tools/check-device.mjs              everything (the language servers take minutes)
+//   node tools/check-device.mjs --programs   the programs alone
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -18,14 +20,83 @@ const note = (what) => console.log(`note  ${what}`);
 const check = (good, what, why = '') => (good ? ok(what) : bad(why ? `${what}: ${why}` : what));
 
 // The PATH a new session gets, not the one this process happened to start with.
-const reg = (scope) => execFileSync('powershell.exe', ['-NoProfile', '-Command',
-  `[Environment]::GetEnvironmentVariable('Path','${scope}')`], { encoding: 'utf8' }).trim();
+const reg = (scope, name = 'Path') => execFileSync('powershell.exe', ['-NoProfile', '-Command',
+  `[Environment]::GetEnvironmentVariable('${name}','${scope}')`], { encoding: 'utf8' }).trim();
 const PATH = `${reg('Machine')};${reg('User')}`;
 const env = { ...process.env, PATH, Path: PATH };
 const run = (command) => {
   const r = spawnSync(command, { shell: true, env, encoding: 'utf8', windowsHide: true });
   return { code: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() };
 };
+const finish = () => {
+  console.log(faults ? `\n${faults} to set up: README.md, A new device` : '\nthis device is set up');
+  process.exit(faults ? 1 : 0);
+};
+
+// --- The programs. `found` is a version, '' for one on hand that tells none, null for none.
+console.log('--- programs');
+const has = (what, found, want = '') => {
+  if (found == null) bad(`${what}: not found`);
+  else if (!found.startsWith(want)) bad(`${what}: ${found} here, README.md asks ${want.replace(/\.$/, '')}`);
+  else ok(found ? `${what} ${found}` : what);
+};
+const versionOf = (command) => {
+  const r = run(command);
+  return r.code === 0 ? (r.out.match(/\d+(\.\d+)+/)?.[0] ?? '') : null;
+};
+const installed = execFileSync('powershell.exe', ['-NoProfile', '-Command', `Get-ItemProperty ${
+  ['HKLM:\\Software', 'HKLM:\\Software\\WOW6432Node', 'HKCU:\\Software']
+    .map((hive) => `${hive}\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*`).join(',')
+} -ErrorAction SilentlyContinue | ? DisplayName | % { $_.DisplayName + '|' + $_.DisplayVersion + '|' + $_.InstallLocation + '|' + $_.UninstallString }`],
+{ encoding: 'utf8' }).split(/\r?\n/).filter(Boolean).map((line) => {
+  // Where it is: its InstallLocation, or else the folder of its uninstaller (Android Studio's).
+  const [name, version, at, uninstall] = line.split('|');
+  const uninstaller = uninstall?.match(/^"?([^"]*\.exe)/i)?.[1];
+  return { name, version: version ?? '', at: at || (uninstaller ? dirname(uninstaller) : '') };
+});
+const listed = (name) => installed.find((p) => name.test(p.name)) ?? null;
+const entries = (folder) => (existsSync(folder) ? readdirSync(folder) : []);
+const localData = process.env.LOCALAPPDATA ?? join(home, 'AppData', 'Local');
+
+has('Git', versionOf('git --version'));
+has('Node.js', versionOf('node --version'), '24.');
+has('GitHub CLI', versionOf('gh --version'));
+check(run('gh auth status').code === 0, 'GitHub CLI signed in', 'gh auth login');
+has('Claude Code', versionOf('claude --version'));
+has('agy', versionOf('agy --version'));
+has(process.env.CHROME ? `Chrome (CHROME)` : 'Google Chrome',
+  process.env.CHROME ? (existsSync(process.env.CHROME) ? '' : null) : listed(/^Google Chrome$/)?.version ?? null);
+has('Brave', listed(/^Brave$/)?.version ?? null);
+const chromeData = join(localData, 'Google', 'Chrome', 'User Data');
+const claudeInChrome = entries(chromeData)
+  .flatMap((profile) => entries(join(chromeData, profile, 'Extensions', 'fcoeoabgfenejglbffodgkkbkcdhcgfn'))).sort();
+has('the Claude in Chrome extension', claudeInChrome.length ? claudeInChrome.at(-1).replace(/_\d+$/, '') : null);
+const studio = listed(/^Android Studio$/);
+has('Android Studio', studio?.version ?? null);
+check(studio && studio.at && existsSync(join(studio.at, 'jbr', 'bin', 'java.exe')), "Android Studio's jbr");
+const sdk = process.env.ANDROID_HOME || join(localData, 'Android', 'Sdk');
+has('Android SDK platform 37', entries(join(sdk, 'platforms')).map((p) => p.replace(/^android-/, ''))
+  .find((p) => /^37(\.|$)/.test(p)) ?? null);
+has('Android SDK build-tools', entries(join(sdk, 'build-tools')).includes('36.0.0') ? '36.0.0' : null);
+has('Android SDK platform-tools', versionOf(`"${join(sdk, 'platform-tools', 'adb.exe')}" --version`));
+has('Android emulator', existsSync(join(sdk, 'emulator', 'emulator.exe')) ? '' : null);
+const playStore = entries(join(sdk, 'system-images')).flatMap((level) => entries(join(sdk, 'system-images', level))
+  .filter((kind) => /playstore/.test(kind)).map((kind) => `${level} ${kind}`));
+has('a Play Store system image', playStore[0] ?? null);
+const avds = entries(join(home, '.android', 'avd')).filter((f) => f.endsWith('.ini')).map((f) => f.slice(0, -4));
+has('an AVD', avds.length ? avds.join(', ') : null);
+note('the phone paired for wireless adb is not checked');
+has('Java on PATH', versionOf('java -version'), '25.');
+const javaHome = reg('User', 'JAVA_HOME') || reg('Machine', 'JAVA_HOME');
+has('JAVA_HOME', javaHome ? versionOf(`"${join(javaHome, 'bin', 'java.exe')}" -version`) : null, '25.');
+has('Python 3.12 (py -3.12)', versionOf('py -3.12 --version'), '3.12.');
+has('rustup', versionOf('rustup --version'));
+has('cargo', versionOf('cargo --version'));
+has('VB-Audio Virtual Cable', listed(/VB-?CABLE/i)?.version ?? null);
+const sumatra = join(localData, 'SumatraPDF', 'SumatraPDF.exe');
+has('SumatraPDF', existsSync(sumatra) ? execFileSync('powershell.exe', ['-NoProfile', '-Command',
+  `(Get-Item -LiteralPath '${sumatra}').VersionInfo.ProductVersion`], { encoding: 'utf8' }).trim() : null);
+if (process.argv.includes('--programs')) finish();
 
 // --- Settings, against the blocks. A value in env that is no plain flag is never printed.
 const readme = readFileSync(join(house, 'README.md'), 'utf8');
@@ -99,8 +170,6 @@ for (const command of ['pyright-langserver --stdio', 'rust-analyzer', 'jdtls', '
 
 // --- What the builds need.
 console.log('--- builds');
-const py = run('py -3.12 --version');
-check(py.code === 0 && py.out.startsWith('Python 3.12'), 'Python 3.12', py.out.split('\n')[0]);
 const vswhere = join(process.env['ProgramFiles(x86)'] ?? '', 'Microsoft Visual Studio', 'Installer', 'vswhere.exe');
 const msvc = existsSync(vswhere) ? execFileSync(vswhere, ['-products', '*', '-requires',
   'Microsoft.VisualStudio.Component.VC.Tools.x86.x64', '-property', 'installationPath'], { encoding: 'utf8' }).trim() : '';
@@ -118,5 +187,4 @@ else {
   }
 }
 
-console.log(faults ? `\n${faults} to set up: README.md, A new device` : '\nthis device is set up');
-process.exit(faults ? 1 : 0);
+finish();
