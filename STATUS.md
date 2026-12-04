@@ -65,7 +65,8 @@ was missing), `web/dist` built (12-04); its § Now's *On the other device* steps
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 **Measured (12-04):** `sessions.mjs` bears rule 11 out (`LESSONS_ARCHIVE.md` 11-07); `lookups.mjs`:
 0 Context7 calls, ~25 docs lookups of 152 (rest prices, licences, datasets). **Context7 closed**
-(the owner, 12-04): no account, no sign-in; weighed again only on a real outdated-API mistake.
+(the owner, 12-04): out of README's block and uninstalled here (the newer: `claude plugin
+uninstall context7@claude-plugins-official`); weighed again only on a real outdated-API mistake.
 
 **Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
 `carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);

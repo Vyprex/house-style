@@ -177,7 +177,6 @@ the same:
      "env": { "CLAUDE_CODE_NATIVE_CURSOR": "1" },
      "statusLine": { "type": "command", "command": "node ~/.claude/statusline.js" },
      "enabledPlugins": {
-       "context7@claude-plugins-official": true,
        "jdtls-lsp@claude-plugins-official": true,
        "pyright-lsp@claude-plugins-official": true,
        "rust-analyzer-lsp@claude-plugins-official": true,
@@ -200,7 +199,6 @@ the same:
    11 hands over instead); it stays out of the block because its list of models keeps changing.
 4. Start a session: Claude Code fetches the plugins these settings turn on. `claude plugin list`
    shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
-   Context7 then says it needs authentication: the owner signs in once a device through `/mcp`.
 5. The language plugins each start a server that is installed apart, and a missing one fails
    silently: `npm install -g pyright typescript-language-server typescript@6` (`typescript` 7 drops `tsserver.js`); `winget install -e --id Rustlang.Rustup`, then `rustup
    component add rust-analyzer`; Eclipse JDT.LS (`download.eclipse.org/jdtls/milestones`, needs
