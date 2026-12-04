@@ -481,6 +481,12 @@ out a path off this machine that § Now had named; it stays in that project's hi
   (checked in `tests/tooling.sh`, each fault planted by `tests/context-faults.sh` caught),
   `check-shared.sh`, `tools/statusline.js` (yellow, red) and `README.md`. To carry into every
   project; the older device runs `tools/sessions.mjs` on the projects' sessions.
+  **Re-measured 2026-12-04** on the older device: 133 sessions, 12,108 calls, every project
+  (131 of them up to 11-07, 72 past 200k; 2 since, neither past 150k). Cost: 16% the opening,
+  48% what was added (shell reads 42% of it, `Read` 18%), 20% writing, 16% output. A replayed
+  handover, new subject: 22% saved at 60k, 26–27% at 80–150k, 22% at 200k; same files (40k
+  reread): 15% *more* at 60–80k, 7% saved at 100k, 16% at 150–200k; read weight 1: 46–49% and
+  33–40%. The direction holds, larger: rule 11's ~50k and a new subject, or from ~150k, stands.
 - **2026-11-07 — A proposal comes as one plan, and the better way is said unasked.** A session
   laid out options for the owner to choose between where the research was its own to do, and
   recommended a guess without saying it was one; the house interface came only when the owner

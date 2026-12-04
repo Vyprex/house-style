@@ -63,10 +63,10 @@ The newer device's `kotlin-lsp` exit 7 is likely its old build: take 271.3588.0 
 Manhwara here: `branch-src` worktree (`5a4eaf0`) and its junction made, `web` `npm ci` (Playwright
 was missing), `web/dist` built (12-04); its § Now's *On the other device* steps are done.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
-For **Context7** (next, here; the newer stays signed out): the owner's `/mcp` sign-in, `node
-tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and `node
-tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
-differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
+**Measured (12-04):** `sessions.mjs` bears rule 11 out (`LESSONS_ARCHIVE.md` 11-07); `lookups.mjs`:
+0 Context7 calls, ~25 docs lookups of 152 (rest prices, licences, datasets). **Next, here:** the
+owner's `/mcp` sign-in to Context7 (only `authenticate` offered), a project session tries it on a
+docs lookup (the newer stays signed out). Then this leaves.
 
 **Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
 `carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);
