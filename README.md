@@ -129,7 +129,29 @@ repository named as its folder but for `MacroManager`, from `Macro-Manager`. Git
 owner's GitHub name and no-reply address, and each clone turns its hooks on once:
 `git config core.hooksPath .githooks`, house-style's too. `bash
 check-shared.sh` then says whether every clone is right. What each kind of work needs beyond
-that (Node, Chrome, an SDK) is in `STATUS.md` or the project's `DEVELOPMENT.md`.
+that is in the project's `DEVELOPMENT.md` (versions, what it runs); together, as found 2026-12-04:
+
+- **Every project:** `Git.Git` (its Git Bash runs the hooks), `OpenJS.NodeJS.24` (the hooks, the
+  kit, the web builds), `GitHub.cli` signed in (`gh auth login`; git's sign-in to GitHub goes
+  through it), `Anthropic.ClaudeCode`, and Antigravity's CLI `agy` (every project's
+  `.agents/hooks.json`; in `%LOCALAPPDATA%\agy\bin`, on the user `PATH`).
+- **The checks in a browser:** `Google.Chrome` (`checks/browser.mjs` and Manhwara's checks, unless
+  `CHROME` names another), `Brave.Brave` (the owner's browser; some of Manhwara's checks start it),
+  the Claude in Chrome extension (Manhwara, Sonora).
+- **Android** (Manhwara, Prospera, Sonora, Ventura): `Google.AndroidStudio` (its `jbr` is the
+  builds' JDK); in its SDK Manager platform 37, build-tools 36.0.0, platform-tools, the emulator
+  and a Play Store system image for an AVD; the phone paired for wireless adb.
+- **Java 25** on `PATH` and as `JAVA_HOME` (Manhwara's desktop app, justmymodig, skyblocktorei):
+  `EclipseAdoptium.Temurin.25.JDK` or Microsoft's OpenJDK 25.
+- **Python 3.12** (`Python.Python.3.12`, with the `py` launcher): MacroManager (`pip install -r
+  requirements.txt`), Novara's `.venv`, Vocara's `tools/.venv`, the Java language server.
+- **Rust** (Agora, Vocara): rustup and the Build Tools, steps 5 and 6 below; WebView2 comes with
+  Windows. **By hand:** VB-Audio Virtual Cable (Vocara), `SumatraPDF.SumatraPDF` (Manhwara).
+
+**What a project keeps outside git** stays on its device unless the owner moves it: Manhwara's
+`app/` (the built app: its library `core.db`, covers, page cache, downloads; its accounts sealed
+to the Windows user, so signed in again) and `local/`; Vocara's `recordings/` beyond the committed
+takes; MacroManager's `config.json` (the macros); Novara's `%APPDATA%\Novara`.
 
 **Claude Code's user settings** stay on one device and no project holds them. They shape how a
 session runs, not what it knows, so the work goes on without them; these steps make a new device

@@ -55,13 +55,13 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search field…*, fault
 *search button square*. Manhwara picks *Field*, a departure in its manifest meanwhile.
 
-**The next sessions run on the older device (the owner, 12-04), house-style's first:** every clone
-was pushed from the newer one; Manhwara's `9be5450` says how its `local/` gets there.
-**The older device, at its next session, before anything else:** pull everything (house-style and
-every clone), `git config core.hooksPath .githooks` here, then `node tools/check-device.mjs`
-(set up misses per `README.md` *A new device*; ask owner if a value differs from the block; keep
-settings beyond the block out except `cc-plugin-agents-md@builtin`). Install `kotlin-lsp` 271.2085.0+
-(Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration). For **Context7**
+**The next sessions run on the older device (the owner, 12-04), house-style's first, before all
+else:** pull every clone (all pushed from the newer one; Manhwara's `9be5450` says how its `local/`
+gets there), `git config core.hooksPath .githooks` in each, `node tools/check-device.mjs`, then
+`README.md` *A new device*'s programs by hand (the check does not see them, 12-04); set up misses
+(ask the owner if a value differs from the block; settings beyond it stay out except
+`cc-plugin-agents-md@builtin`; whether Manhwara's `app/` data moves is the owner's). Install
+`kotlin-lsp` 271.2085.0+ (Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration). For **Context7**
 (waits on older device's figures; newer device stays signed out): check `/mcp` sign-in, run `node
 tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and run `node
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
