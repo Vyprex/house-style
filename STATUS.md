@@ -16,7 +16,7 @@ Round 53 (in Claude; the Library with the owner 12-04; the bell fix below goes i
 part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
 checked here by Claude later (§ Next *Agora's Playwright reach*).
 **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
-(suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css:586`.
+(suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css`.
 Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
 to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
 owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
@@ -48,7 +48,7 @@ Settings). At the carry, check its list part (stand-ins, row attrs) against H7's
 **Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
 owner); the kit tail (f257937; 6 ran, 6 caught, 0 missed): `--planted` finds a check by a word
 after a leading `${…}`, in all its suite's scripts (#63), the theme table holds every `paletteOf`
-key (#56), whole-run wording. Watched: configurator *tabs: About…* failed one clean pass (again 12-03, one of two).
+key (#56), whole-run wording. Watched: configurator *tabs: About…* failed a clean pass (12-02, 12-03).
 **Also in H8, done (12-03):** the state line at its heading's line's end, its buttons still as its
 words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one takes it unchanged.
 **H8, to do (the owner, 12-03):** the top bar's search takes the search part's *Shape* pick (*Pill*
@@ -58,19 +58,21 @@ default, or *Field*): `options.js:732`/`:744`, `INTERFACE.md` *the pill search f
 **The next sessions run on the older device (the owner, 12-04), house-style's first, before all
 else:** pull every clone (all pushed from the newer one; Manhwara's `9be5450` says how its `local/`
 gets there), `git config core.hooksPath .githooks` in each, `node tools/check-device.mjs`, then
-`README.md` *A new device*'s programs by hand (the check does not see them, 12-04); set up misses
+`README.md` *A new device*'s programs (12-04): first make `check-device.mjs` check each (on hand,
+version), seen to fail where one is missing (the owner left it to Claude, 12-04); set up misses
 (ask the owner if a value differs from the block; settings beyond it stay out except
-`cc-plugin-agents-md@builtin`; whether Manhwara's `app/` data moves is the owner's). Install
-`kotlin-lsp` 271.2085.0+ (Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration). For **Context7**
-(waits on older device's figures; newer device stays signed out): check `/mcp` sign-in, run `node
-tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and run `node
+`cc-plugin-agents-md@builtin`); the owner carries Manhwara's `app/` over (12-04). Install
+`kotlin-lsp` 271.2085.0+ (Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration).
+For **Context7** (waits on the older device; the newer stays signed out): `/mcp` sign-in, `node
+tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and `node
 tools/sessions.mjs` (and with `40000`) on projects' sessions (recommend rule 11's 50k/150k if replay
 differs from `LESSONS_ARCHIVE.md` 11-07). Then this leaves.
 
-**Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB, for the owner
-to carry over); `house-chrome-*` in temp still pile up (2.7 GB removed 12-03; `browser.mjs` close(),
-300 ms); a WinGet Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call);
-`check-device.mjs` 12-04 all ok but `kotlin-lsp --stdio` (exits 7), not looked into.
+**Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
+`carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);
+`house-chrome-*` in temp pile up (2.7 GB removed 12-03; `browser.mjs` close(), 300 ms); a WinGet
+Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call); `check-device.mjs`
+12-04 all ok but `kotlin-lsp --stdio` (exits 7), not looked into.
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).

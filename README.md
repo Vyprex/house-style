@@ -195,7 +195,9 @@ the same:
    ```
 
    `cleanupPeriodDays` keeps the transcripts that measuring how sessions spend their context
-   reads; left out, Claude Code deletes old ones.
+   reads; left out, Claude Code deletes old ones. Both devices also set each model's
+   `autoCompactWindow` to `1000000` under `modelSettings`, so no session compacts itself (rule
+   11 hands over instead); it stays out of the block because its list of models keeps changing.
 4. Start a session: Claude Code fetches the plugins these settings turn on. `claude plugin list`
    shows them, and one missing takes `claude plugin install <name>@claude-plugins-official`.
    Context7 then says it needs authentication: the owner signs in once a device through `/mcp`.
