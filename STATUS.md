@@ -60,6 +60,8 @@ every clone pulled and hooked, Agora cloned, Manhwara's `app/` and `local/` carr
 `check-device.mjs` checks the programs (`--programs`, seconds), all ok here, the whole check
 passes (Kotlin LSP 271.3588.0, both settings that differed set to the block, the owner's word).
 The newer device's `kotlin-lsp` exit 7 is likely its old build: take 271.3588.0 there too.
+Manhwara here: `branch-src` worktree (`5a4eaf0`) and its junction made, `web` `npm ci` (Playwright
+was missing), `web/dist` built (12-04); its § Now's *On the other device* steps are done.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 For **Context7** (next, here; the newer stays signed out): the owner's `/mcp` sign-in, `node
 tools/lookups.mjs` (report library/framework doc lookups + outdated-API cost), and `node
