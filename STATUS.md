@@ -8,9 +8,9 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
-between devices*; part 1 built; part 2 half built (12-05, § Next item 2 *Built so far*).
-**Exact next step:** item 2's *Left* in its order, from `gh repo create Vyprex/device-data`
-(the owner says go); the tracks below after.
+between devices*; parts 1 and 2 built, the older device's first `leave` up (§ Next item 2).
+**Exact next step:** the owner runs `node tools/switch.mjs schedule` here (auto mode refused a
+session's); item 2's *Left* on the newer device; the tracks below after.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -129,9 +129,13 @@ project as its shared files change (`check-shared.sh`).
    most (12-05; 4 checks in `tests/session-start.sh` with a stand-in, 6 faults).
    Each project's `.device-data` committed and pushed (12-05, as listed above; Manhwara's with
    `!*.cbz`, `!*.har`, `lock app/data/instance.lock`); README *Moving between devices* written.
-   **Left, in order:** `gh repo create
-   Vyprex/device-data --private --add-readme`, `switch.mjs schedule` and a first `leave` on the
-   older device, then on the newer `arrive` and `schedule`; the `templates/AGENTS.md` line (run
+   **Done (12-05):** `Vyprex/device-data` created (private, a README); the older device's first
+   `leave`: justmymodig 19.1 MB, MacroManager 2 KB, Manhwara 324.7 MB (2964 files, most of it
+   `local/carry-h7`; 3 min 12 s in all), Novara 6 KB, skyblocktorei 11.2 MB; Vocara none (git
+   tracks all four of its recordings); `waiting` then silent. Registering the task was refused
+   by Claude Code's auto mode (a persistent task is the owner's to make).
+   **Left, in order:** `switch.mjs schedule` on the older device (the owner's, by `!`), then on
+   the newer `arrive` and `schedule`; the `templates/AGENTS.md` line (run
    `arrive` as `git pull`) at the next shared-text change.
 3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names a path outside
    git only inside what moves, never in temp (rule 11 of `templates/AGENTS.md`); README *A new
