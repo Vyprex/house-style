@@ -57,6 +57,9 @@ caught, 0 missed); Manhwara picks *Box*, a departure in its manifest meanwhile. 
 tail):** `--changed` never ran the catalogue's clean pass on b3b1ff7's `options.js` (fixed
 59fe92b); weigh a change to `options.js` always taking the catalogue. **Next:** no tag mid-carry
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
+**Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
+sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
+each gated as made. Open requests (12-05): Manhwara 10, Sonora 1 (`check-shared.sh`).
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
