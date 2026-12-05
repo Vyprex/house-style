@@ -8,9 +8,8 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
-between devices*: every clone up to date at session start, then `tools/switch.mjs` moving the
-data outside git through a private snapshot repository, a scheduled task uploading it.
-**Exact next step:** its part 1, the start-of-session check; the tracks below resume after.
+between devices*; part 1 built (12-05, every clone fast-forwarded at session start). **Exact
+next step:** part 2, `tools/switch.mjs` and `Vyprex/device-data`; the tracks below after.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -87,12 +86,14 @@ switch mid-session, the owner's word); what is made seamless is everything aroun
 12-05 on one device: `Specs` 49 commits behind, no session having opened in it; what lives
 outside git listed below. Each part committed and gated as kit work is, carried into every
 project as its shared files change (`check-shared.sh`).
-1. **Every clone up to date at session start.** The start-of-session check
-   (`templates/claude/hooks/session-start.sh`, every project's copy, and `agy.mjs`'s) fetches
-   house-style, `Specs` and every project in parallel, found from the layout of README *The
-   folders* (no path written in a project's file, rule 4), and fast-forwards each with nothing
-   uncommitted; the rest it names. Within the hook's 30 s; offline it says nothing new. Its
-   faults planted in `tests/tooling.sh`.
+1. **Every clone up to date at session start: built (12-05)** in
+   `templates/claude/hooks/session-start.sh` (house-style's copy too; `agy.mjs` runs the same
+   file), its checks in `tests/session-start.sh`, its faults `tests/session-start-faults.sh`.
+   Its own branch is fast-forwarded and said so (an `AGENTS.md` it changed named, to read
+   again); every other clone of *The folders* fetched at once, fast-forwarded quietly, named
+   only when it could not be. **Left:** each project's copy, carried as its shared files change
+   (`check-shared.sh` names it); `templates/AGENTS.md` *Start of session* still says the session
+   pulls, true but now mostly done by the check (its wording at the next shared-text change).
 2. **The data outside git moves:** `tools/switch.mjs leave` / `arrive`, and in each project a
    committed list of what moves (its form chosen at the build). `leave` names any clone not
    committed or not pushed, then zips each project's moving data, only what changed since its

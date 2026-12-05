@@ -17,11 +17,13 @@
 #     or checks/browser.mjs;
 #   - the context hook (tests/context.sh), shell guard (tests/shell-guard.sh) and agy hook
 #     adapter (tests/agy.sh);
-#   - the start-of-session check: every fact it must say — a branch behind, commits not
-#     pushed on this branch or another, files changed or untracked, a stash, no remote branch,
-#     a detached HEAD, auto memory left, from a worktree too, missing Claude Code AGENTS.md
-#     setting — and the cases it must keep quiet: clean, a git-ignored file, the memory index
-#     alone, offline, no repository, Claude Code setting present, or agy host;
+#   - the start-of-session check (tests/session-start.sh): every fact it must say — a branch
+#     behind, brought up to date or not, commits not pushed on this branch or another, files
+#     changed or untracked, a stash, no remote branch, a detached HEAD, auto memory left, from
+#     a worktree too, missing Claude Code AGENTS.md setting, another clone of the layout it
+#     could not bring up to date — and the cases it must keep quiet: clean, a git-ignored
+#     file, the memory index alone, offline, no repository, Claude Code setting present, agy
+#     host, the other clones brought up to date, or none to bring;
 #   - check-shared.sh: a folder with no git repository, a git folder with no AGENTS.md, a
 #     worktree, a graduated CHANGELOG.md or docs/decisions/ row, a hook missing, changed,
 #     untracked or committed without the executable bit, the settings, the start-of-session
@@ -253,97 +255,9 @@ git -C "$pc" commit -q -m "Template" -m "Body." > /dev/null 2>&1 && pass "pre-co
 . "$here/tests/house-hooks.sh"
 
 # --- The start-of-session check ----------------------------------------------------------
-# Each case a fresh clone of a scratch remote, with HOME in the scratch folder so the auto
-# memory folder is the test's own. SESSION_START points at another copy of the check, to see
-# these checks fail on a planted fault.
+# Its checks in their own file, which tests/session-start-faults.sh runs alone.
 
-ss_hook="${SESSION_START:-$here/templates/claude/hooks/session-start.sh}"
-ss="$tmp/ss"
-mkdir -p "$ss/home"
-git init -q --bare -b main "$ss/remote.git"
-ss_config() {
-  git -C "$1" config user.name test
-  git -C "$1" config user.email test@example.invalid
-  git -C "$1" config core.autocrlf false
-}
-git clone -q "$ss/remote.git" "$ss/seed" 2> /dev/null
-ss_config "$ss/seed"
-printf '%s\n' 'ignored/' > "$ss/seed/.gitignore"
-git -C "$ss/seed" add -A && git -C "$ss/seed" commit -q -m "Seed" -m "Body." && git -C "$ss/seed" push -q origin main 2> /dev/null
-n=0
-fresh() {   # a new clone of the remote, its path in $c
-  n=$((n + 1)); c="$ss/c$n"
-  # autocrlf off from the start: set after the checkout, it leaves a CRLF file looking changed.
-  git clone -q -c core.autocrlf=false "$ss/remote.git" "$c" 2> /dev/null && ss_config "$c"
-}
-check() {   # runs the check in $c, its output in $out and its exit status in $code
-  out="$(HOME="$ss/home" CLAUDE_PROJECT_DIR="$c" bash "$ss_hook" 2>&1)"; code=$?
-}
-says()  { if [ "$code" = 0 ] && printf '%s\n' "$out" | grep -qE "$2"; then pass "$1"; else fail "$1"; fi; }
-quiet() { if [ "$code" = 0 ] && [ -z "$out" ]; then pass "$1"; else fail "$1"; printf '%s\n' "$out" | sed 's/^/      said: /'; fi; }
-# The folder Claude Code keeps a repository's memory in, named here independently of the check.
-memory() {
-  local top
-  top="$(cygpath -m "$1" 2> /dev/null || (cd "$1" && pwd))"
-  printf '%s' "$ss/home/.claude/projects/$(printf '%s' "$top" | tr -c 'A-Za-z0-9' '-')/memory"
-}
-
-fresh; check
-quiet "session-start: a clean clone says nothing"
-fresh; mkdir -p "$(memory "$c")" && : > "$(memory "$c")/MEMORY.md"; check
-quiet "session-start: ... and with the auto memory index alone"
-fresh; mkdir -p "$c/ignored" && : > "$c/ignored/build.out"; check
-quiet "session-start: a git-ignored file is not counted"
-fresh; behind="$c"; fresh; : > "$c/b" && git -C "$c" add -A && git -C "$c" commit -q -m "B" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
-c="$behind"; check
-says "session-start: a branch behind its remote, after a fetch" '^- main is 1 commit\(s\) behind origin/main\.$'
-fresh; : > "$c/a" && git -C "$c" add -A && git -C "$c" commit -q -m "A" -m "Body."; check
-says "session-start: a commit not pushed" '^- main has 1 commit\(s\) not pushed to origin/main\.$'
-fresh; git -C "$c" checkout -q -b side && : > "$c/s" && git -C "$c" add -A && git -C "$c" commit -q -m "S" -m "Body." && git -C "$c" checkout -q main; check
-says "session-start: another branch with commits on no remote" '^- other branch\(es\) with commits on no remote: side\.$'
-fresh; git -C "$c" branch -q merged; check
-quiet "session-start: another branch with nothing of its own says nothing"
-fresh; : > "$c/u"; printf '%s\n' changed >> "$c/.gitignore"; check
-says "session-start: files changed and untracked" '^- 2 file\(s\) changed or untracked, not committed\.$'
-fresh; printf '%s\n' stashed >> "$c/.gitignore" && git -C "$c" stash -q; check
-says "session-start: a stash" '^- 1 stash\(es\)\.$'
-fresh; git -C "$c" checkout -q -b local --no-track; check
-says "session-start: a branch with no remote branch" '^- local has no remote branch'
-fresh; git -C "$c" checkout -q --detach; check
-says "session-start: a detached HEAD" '^- HEAD is detached'
-fresh; mkdir -p "$(memory "$c")" && : > "$(memory "$c")/MEMORY.md" && : > "$(memory "$c")/a-lesson.md"; check
-says "session-start: an auto memory file left on this device" '^- 1 auto memory file\(s\) on this device'
-git -C "$c" worktree add -q "$ss/wt" 2> /dev/null; main="$c"; c="$ss/wt"; check
-says "session-start: ... found from a worktree too, in its repository's folder" 'auto memory file\(s\) on this device'
-c="$main"; rm -rf "$(memory "$c")"
-fresh; git -C "$c" remote set-url origin "$ss/gone.git"; check
-quiet "session-start: offline, the fetch failing, it says nothing"
-c="$ss/plain"; mkdir -p "$c"; check
-quiet "session-start: outside a git repository it says nothing"
-# AGENTS.md auto-load guard: warns in Claude Code when AGENTS.md exists without CLAUDE.md
-# and ~/.claude/settings.json lacks cc-plugin-agents-md with claude-md-or-agents-md or agents-md.
-fresh; printf '# Rules\n' > "$c/AGENTS.md" && git -C "$c" add -A && git -C "$c" commit -q -m "Agents" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
-rm -f "$ss/home/.claude/settings.json"; check
-says "session-start: AGENTS.md with no ~/.claude/settings.json warns" 'AGENTS\.md was not auto-loaded.*read AGENTS\.md now'
-mkdir -p "$ss/home/.claude"
-printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"claude-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
-says "session-start: AGENTS.md with claude-md setting warns" 'AGENTS\.md was not auto-loaded'
-printf '{"pluginConfigs":{"other-plugin":{"options":{"instructionFiles":"agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
-says "session-start: AGENTS.md with another plugin's setting warns" 'AGENTS\.md was not auto-loaded'
-printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"claude-md-or-agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
-quiet "session-start: AGENTS.md with claude-md-or-agents-md setting says nothing"
-printf '{"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"agents-md"}}}}\n' > "$ss/home/.claude/settings.json"; check
-quiet "session-start: AGENTS.md with agents-md setting says nothing"
-rm -f "$ss/home/.claude/settings.json"
-out="$(HOME="$ss/home" CLAUDE_PROJECT_DIR="$c" HOUSE_SESSION_HOST=agy bash "$ss_hook" 2>&1)"; code=$?
-quiet "session-start: AGENTS.md under agy host skips Claude Code setting guard"
-printf '# Legacy\n' > "$c/CLAUDE.md" && git -C "$c" add -A && git -C "$c" commit -q -m "Legacy" -m "Body." && git -C "$c" push -q origin main 2> /dev/null
-check
-quiet "session-start: when CLAUDE.md also exists, guard stays quiet"
-diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
-  diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
-  pass "session-start: house-style's own .claude is the template's" ||
-  fail "session-start: house-style's own .claude is the template's"
+. "$here/tests/session-start.sh"
 
 # --- The context hook, shell guard and agy hook adapter ----------------------------------
 # Their checks in their own files, which tests/*-faults.sh run alone.

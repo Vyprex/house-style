@@ -8,6 +8,9 @@ text C:\Coding\
 skip tests/tooling.sh
 skip tests/house-hooks.sh
 
+# The scratch repositories' commit identity in the tests: an address that reaches no one.
+text test@example.invalid
+
 # Historical pre-push pattern examples moved verbatim from LESSONS.md into LESSONS_ARCHIVE.md.
 text C:\\\\
 text C:\|
