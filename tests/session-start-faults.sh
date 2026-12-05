@@ -70,15 +70,6 @@ plant "this clone among the others"         '[ "$d" != "$top" ] && [ -e' '[ -e'
 plant "the others not waited for"           '  wait
   for ((k' '  for ((k'
 plant "the others never said"               'for ((k = 1; k <= i; k++)); do cat "$jobs/$k"; done' ':'
-# The data outside git
-plant "the switch never asked"              'waiting "$sw" > "$jobs/$i" 2>&1 &' ': > "$jobs/$i" &'
-plant "the switch asked nothing"            'node "$1" waiting 2> /dev/null)"
-  else' 'node "$1" 2> /dev/null)"
-  else'
-plant "this clone's switch, not house-style's" 'sw="$root/house-style/tools/switch.mjs"' 'sw="$top/tools/switch.mjs"'
-plant "the switch's errors shown"           'w="$(timeout 30 node "$1" waiting 2> /dev/null)"' 'w="$(timeout 30 node "$1" waiting)"'
-plant "a line when nothing waits"           '[ -n "$w" ] && printf' 'printf'
-plant "its lines not said as the others"    "sed 's/^/- /'" "sed '1s/^/- /'"
 wait
 
 for ((k = 1; k <= n; k++)); do cat "$tmp/$k.result"; done

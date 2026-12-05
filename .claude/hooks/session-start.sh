@@ -9,10 +9,6 @@
 #     here: each fetched at once, beside this one's fetch, and fast-forwarded the same way,
 #     quietly; one behind that could not be is named, and why. A clone outside the layout
 #     touches no other.
-#   - The data the projects keep outside git (README *Moving between devices*): when the
-#     layout is found, house-style's tools/switch.mjs waiting says, beside the fetches, when a
-#     newer snapshot from another device waits or the last leave left something undone; its
-#     errors are not shown, and offline it says nothing.
 #   - What never left this device: commits not pushed, on this branch or another, files
 #     changed or untracked, a stash. The work moves between devices, and what stays on one
 #     is missing on the others. A git-ignored file is not counted: it is ignored on purpose.
@@ -58,12 +54,6 @@ other() {   # other <clone>: fetched and, when it can be, fast-forwarded; named 
   fi
   say "${1##*/}: $branch is $behind commit(s) behind $up, not brought up to date: $why."
 }
-waiting() {   # waiting <switch.mjs>: what it says waits from another device, each line a "- "
-  local w
-  if command -v timeout > /dev/null; then w="$(timeout 30 node "$1" waiting 2> /dev/null)"
-  else w="$(node "$1" waiting 2> /dev/null)"; fi
-  [ -n "$w" ] && printf '%s\n' "$w" | sed 's/^/- /'
-}
 
 out="$(
   common="$(git rev-parse --path-format=absolute --git-common-dir)/.."
@@ -82,11 +72,6 @@ out="$(
       i=$((i + 1))
       other "$d" > "$jobs/$i" 2>&1 &
     done
-    sw="$root/house-style/tools/switch.mjs"
-    if [ -f "$sw" ] && command -v node > /dev/null; then
-      i=$((i + 1))
-      waiting "$sw" > "$jobs/$i" 2>&1 &
-    fi
   fi
   branch="$(git branch --show-current)"
   if [ -z "$branch" ]; then

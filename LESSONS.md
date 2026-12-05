@@ -47,3 +47,10 @@ A lesson is lifted only when all three hold:
   panel on that very kit and repeated the fault. When the kit fixes a fault, it asks whether
   project code can make it too: if a static check can find it, the check ships with the kit for
   the projects' own check step; if not, the rule goes into the interface document they read.
+- **Before building how things move, ask of each item whose it is and who needs it there**
+  (2026-12-05): a tool to carry what lives outside version control between devices was agreed,
+  built, tested and run on a list drawn up as "everything outside git"; sorted afterwards by
+  whose each item was, it held session scratch made again from commits and the owner's own app
+  data, nothing the work needed, and the tool went the same day. A proposal for a mechanism
+  first asks of each thing it would handle what the goal needs of it; the answers may leave no
+  mechanism to build.

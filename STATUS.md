@@ -8,9 +8,9 @@ by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
-between devices*; parts 1 and 2 built, the older device's first `leave` up (§ Next item 2).
-**Exact next step:** the owner runs `node tools/switch.mjs schedule` here (auto mode refused a
-session's); item 2's *Left* on the newer device; the tracks below after.
+between devices*; part 1 built, part 2 dropped (§ Next item 2: nothing outside git moves).
+**Exact next step:** the owner deletes `Vyprex/device-data` (`gh` lacks `delete_repo`); item 3
+if the session sees fit; then the tracks below.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -84,8 +84,7 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 **Moving between devices (agreed 2026-12-05, the owner).** A switch starts from work pushed (no
 switch mid-session, the owner's word); what is made seamless is everything around it. Measured
-12-05 on one device: `Specs` 49 commits behind, no session having opened in it; what lives
-outside git listed below. Each part committed and gated as kit work is, carried into every
+12-05 on one device: `Specs` 49 commits behind, no session having opened in it. Each part committed and gated as kit work is, carried into every
 project as its shared files change (`check-shared.sh`).
 1. **Every clone up to date at session start: built (12-05)** in
    `templates/claude/hooks/session-start.sh` (house-style's copy too; `agy.mjs` runs the same
@@ -95,50 +94,19 @@ project as its shared files change (`check-shared.sh`).
    only when it could not be. **Left:** each project's copy, carried as its shared files change
    (`check-shared.sh` names it); `templates/AGENTS.md` *Start of session* still says the session
    pulls, true but now mostly done by the check (its wording at the next shared-text change).
-2. **The data outside git moves:** `tools/switch.mjs leave` / `arrive`, and in each project a
-   committed list of what moves (its form chosen at the build). `leave` names any clone not
-   committed or not pushed, then zips each project's moving data, only what changed since its
-   last upload, as a release file of **one new private repository** (the owner's pick over each
-   project's own releases and a drive folder), `Vyprex/device-data` (the name the owner's,
-   12-05), created with `gh` at the build. `arrive` unpacks a newer snapshot, the copy it
-   replaces kept aside; both sides changed since the last switch: both kept, the owner asked;
-   never overwritten silently; then `check-device.mjs --programs`. The session-start check says
-   when newer data waits, and the session runs `arrive` as it runs `git pull` (the rule in
-   `templates/AGENTS.md`). **Leaving is automatic** (the owner, 12-05): a Windows scheduled task
-   uploads on lock and sleep and every few hours; unpushed work only reported, never committed.
-   Manhwara's `core.db` copied safely with the app open (SQLite's backup), never replaced while
-   the app runs (`app/data/instance.lock`).
-   **What moves** (12-05, proposed and left so by the owner): Manhwara `app/data/core.db` and
-   `local/` but downloaded chapters (re-hosting, its `DEVELOPMENT.md`); MacroManager
-   `config.json` (not committed: it may hold one device's screen positions);
-   justmymodig's and skyblocktorei's `run/saves`, `run/options.txt`, `run/config`; Novara's
-   `%APPDATA%\Novara\sites`; Vocara's `recordings/` beyond the committed takes. **Not:** caches
-   (Manhwara's `page-cache` and `covers`, 1.16 GB, fetched again; Novara's `cache.db`), builds,
-   `.venv`; the DPAPI-sealed logins never (signed in again on each device).
-   **Built so far (12-05):** `tools/switch.mjs` (`leave`, `arrive [<p>] [--theirs|--mine]`,
-   `waiting`, `schedule`/`unschedule`; its head says how), `node tests/switch.test.mjs` (46
-   checks, all pass, two scratch devices, ~10 s), its faults `node tests/switch-faults.mjs`
-   (55, four at once, ~4 min; not the real remote nor `schedule`, which no check reaches). Chosen at the build, for the owner to hear: the
-   list is each project's committed `.device-data` (gitignore-like; `!` leaves out, `lock <file>`
-   waits on a program); a changed project goes whole, one release per project, 3 snapshots kept;
-   the device's state in `%LOCALAPPDATA%\house-switch`; what git tracks never moves; a SQLite
-   file's fingerprint is its backup's hash (a checkpoint as its program closes is no change);
-   `arrive` moves aside all or nothing (a file in use puts back what moved).
-   `session-start.sh` runs house-style's `switch.mjs waiting` as a background job beside the
-   fetches when the layout is found, each line it says a `- `, its errors not shown, 30 s at
-   most (12-05; 4 checks in `tests/session-start.sh` with a stand-in, 6 faults).
-   Each project's `.device-data` committed and pushed (12-05, as listed above; Manhwara's with
-   `!*.cbz`, `!*.har`, `lock app/data/instance.lock`); README *Moving between devices* written.
-   **Done (12-05):** `Vyprex/device-data` created (private, a README); the older device's first
-   `leave`: justmymodig 19.1 MB, MacroManager 2 KB, Manhwara 324.7 MB (2964 files, most of it
-   `local/carry-h7`; 3 min 12 s in all), Novara 6 KB, skyblocktorei 11.2 MB; Vocara none (git
-   tracks all four of its recordings); `waiting` then silent. Registering the task was refused
-   by Claude Code's auto mode (a persistent task is the owner's to make).
-   **Left, in order:** `switch.mjs schedule` on the older device (the owner's, by `!`), then on
-   the newer `arrive` and `schedule`; the `templates/AGENTS.md` line (run
-   `arrive` as `git pull`) at the next shared-text change.
-3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names a path outside
-   git only inside what moves, never in temp (rule 11 of `templates/AGENTS.md`); README *A new
+2. **The data outside git: dropped (the owner, 12-05), nothing outside git moves.** Built and
+   taken out the same day: `tools/switch.mjs` (`leave`/`arrive` through release files of the
+   private `Vyprex/device-data`, a Windows task leaving on lock and sleep), each project's
+   `.device-data`, the start-of-session check's `waiting` line (back to c934265). Why, weighed
+   with the owner: a leave can't be caught (a shutdown, a dead battery), and sorting the list by
+   whose each item is left nothing the work needs — Manhwara's `local/` is session scratch made
+   again from commits, its `core.db` the owner's library (all 45 series on AniList, nothing
+   waiting), MacroManager's macros and Novara's sites the owner's, the test worlds the work's
+   only if committed. An app's own data on every device is that app's feature, in its project.
+   README *Moving between devices* says so. **Left:** the owner deletes `Vyprex/device-data`
+   (one upload of 12-05 in it; `gh auth refresh -s delete_repo` first).
+3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names no path outside
+   git that a next session needs, never one in temp (rule 11 of `templates/AGENTS.md`); README *A new
    device* lists in one place what is signed in on each device (`gh`, Claude Code, `agy`,
    Manhwara's Asura and AniList logins, the paired phone); there, too, that connectors and skills
    come with the claude.ai account, not the device (a session of 12-05 changed account and met a
