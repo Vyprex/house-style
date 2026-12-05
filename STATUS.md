@@ -36,8 +36,7 @@ add a new kit part, edit an existing kit part, capture as house prose (`INTERFAC
 Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the kit tail below.
 **H8 already holds** (12-02): the list's row end *swap* gets a pick, **Stacked** (default: the time
 over the badge on one centre, the column ~56 wide not 104, the time 13 px `--text-muted`, the
-owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order made not to matter
-(Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara: Stacked.
+owner's word) or *In a line* (`.hk-in-line`); the spans in any order. Manhwara: Stacked.
 And `choosing.js` lets a row the pointer chose go as the pointer leaves the list, one chosen by
 ↓ ↑ staying (the search popup, a menu's search, the stepper's: the owner, 12-02), with its test.
 **Decided at H8 (12-05, the owner; 2d66088):** the bell's panel loses its foot switch, the rule
@@ -56,14 +55,15 @@ taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:*
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick's fades **done,
-suites passed** (many rows in one press start no row's fade, the box pressed keeping its own:
-`picks.js` `atOnce`, kit.css `[data-hk-at-once]`, `INTERFACE.md` *What appears fades*);
-`restyles` drops a `:not()` a state emptied. **Exact next step:** `places.js` from Manhwara's
-`places.ts` (visit state, a box's scroll, the 4 s settle), then the gate `--changed 41226e9`
-over both. The stepper's 5000-row timing fails at 10 at once and passes alone, the same with and
-without the change. Then for the re-audit, the card with links, the reader's loading; for the
-owner, Manhwara's *Movement* section and Sonora's one-value dialog (the owner's sorting, 12-05).
+each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick's fades done
+(75926d8, suites passed: many rows in one press start no row's fade). **Half-done, uncommitted
+on disk:** `places.js` from Manhwara's `places.ts` (`currentStepKey`, visit state, `settleBox`,
+the 4 s wait then 0.4 s hold; no place kept only while the page is cut short of one: Manhwara's
+whole-hold pause lost a scroll made in a new screen's first second), its suite passing. **Exact
+next step:** re-point its 8 stale faults (`faults.mjs --planted`), checks and faults for what is
+new, *Back, Forward and a reload* in `INTERFACE.md`, configurator's *tabs: About* (scroll 0 now)
+weighed, commit; then the gate `--changed 41226e9` (29 faults now). Then for the re-audit, the
+card with links, the reader's loading; for the owner, Manhwara's *Movement*, Sonora's dialog.
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (clones
 pulled and hooked, Agora, Manhwara's `app/`, `local/`, `branch-src`, `web/dist`; `check-device.mjs`
