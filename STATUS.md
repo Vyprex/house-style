@@ -97,8 +97,8 @@ project as its shared files change (`check-shared.sh`).
    committed list of what moves (its form chosen at the build). `leave` names any clone not
    committed or not pushed, then zips each project's moving data, only what changed since its
    last upload, as a release file of **one new private repository** (the owner's pick over each
-   project's own releases and a drive folder; its name proposed `Vyprex/device-data`, created
-   with `gh` once the owner agrees the name). `arrive` unpacks a newer snapshot, the copy it
+   project's own releases and a drive folder), `Vyprex/device-data` (the name the owner's,
+   12-05), created with `gh` at the build. `arrive` unpacks a newer snapshot, the copy it
    replaces kept aside; both sides changed since the last switch: both kept, the owner asked;
    never overwritten silently; then `check-device.mjs --programs`. The session-start check says
    when newer data waits, and the session runs `arrive` as it runs `git pull` (the rule in
