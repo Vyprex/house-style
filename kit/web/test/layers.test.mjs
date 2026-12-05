@@ -314,6 +314,22 @@ ok(await caretAtEnd(), 'dialog: opened again, the caret after the whole new text
 await p.key('Escape'); await settled();
 ok(!await shown('d-rename'), 'dialog: Esc in its field leaves the dialog');
 
+// A dialog asking for one number (Sonora's Go to page, H8) opens with it selected, so typing
+// replaces it, where a name's caret goes after it (above). Added for the check and taken away,
+// so nothing after it moves.
+await p.js(`(() => { const box = document.createElement('div'); box.id = 'goto-box'; box.style.cssText = 'position: fixed; top: 16px; left: 16px; z-index: 5';
+    box.innerHTML = '<button id="goto-opener" data-dialog="d-goto">Go to page</button><dialog class="hk-dialog" id="d-goto" aria-label="Go to page"><div class="hk-dialog-body">'
+        + '<hk-number id="goto-page" min="1" max="91" value="12" label="Page"></hk-number><div class="hk-dialog-actions"><button class="hk-button" data-close>Cancel</button></div></div></dialog>';
+    document.body.append(box); })()`);
+await p.click('#goto-opener'); await settled();
+const gotoSelected = await p.js(`(() => { const i = document.activeElement; return i?.closest('#goto-page') !== null && i.value === '12' && i.selectionStart === 0 && i.selectionEnd === 2; })()`);
+ok(await shown('d-goto') && gotoSelected, 'dialog: a number field it opens on has its value selected');
+for (const k of '40') await p.key(k);
+ok(await p.js(`document.querySelector('#goto-page input').value`) === '40', 'dialog: typing in its number field replaces the value');
+await p.key('Escape'); await settled();
+ok(!await shown('d-goto'), 'dialog: Esc in its number field leaves the dialog');
+await p.js(`document.getElementById('goto-box').remove()`);
+
 // Closing, a dialog fades as a menu does (H7, B): its ease and its dimming's read while it is
 // closed, at Normal, Fast and Off; then a close slowed to 2 s, read while it fades: where it stood,
 // still in the top layer, its dimming fading with it, a press at its middle landing beneath it, and

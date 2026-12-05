@@ -341,8 +341,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
 12. **A field** for typing: Enter confirms, Esc (or Back) leaves; a wrong value says why on its
     own line, and its button stays greyed until the value is right. A number is typed in a
     number field, its figures centred, stepped by ↑ and ↓ within its range and no spinner arrows;
-    a click selects what it holds, Enter or leaving keeps it, what is no number puts the old value
-    back (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar, the bar
+    a click, or a dialog opening on it, selects what it holds, so typing replaces it (Sonora's
+    *Go to page*, H8), Enter or leaving keeps it, what is no number puts the old value back
+    (Manhwara's rating box, H3). Small, 32, in a row and in the selection bar, the bar
     making its field small. A number field may have its own icon at its start, faint (the
     rating's star, in the score's gold once something is typed; H6). A field
     with focus, the search field too, has its border in the muted grey, never the accent: the
@@ -645,7 +646,9 @@ the first built so (H5); a part built before follows when it is next changed.
 - **A menu item:** with a detail or a count at its end. **A filter's facets:** one picked, several
   ticked, or three states, ticked or left out (H6). **A dialog:** a title with × at its end,
   a hint under it in the faint grey; the × closes it as Cancel does and is never where focus
-  starts, as Enter there would close what was just opened; 560 wide for what is wide, as a table
+  starts, as Enter there would close what was just opened; a text field it opens on has the caret
+  after its text, so typing adds to it (a rename), a number field its value selected (*A field*,
+  H8); 560 wide for what is wide, as a table
   of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4);
   at the top, 12 % of the window's height down, a column whose parts shorten as the window does,
   the dialog itself never scrolling (H5, item 20: the global search's).
@@ -923,6 +926,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   progress bar and its elevation tint are switched off.
 - **Movement** holds the same budgets; its check is chosen with the owner when the first Android
   app meets it.
+- **A dialog editing a filled form raises no keyboard** over what it was opened from; the keyboard
+  comes with a press on a field. One asking for one value raises it at once, the value selected
+  (Sonora's, H8).
 
 ## On the desktop
 

@@ -60,9 +60,10 @@ the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; its configurator 2 ru
 fix's gate (12-05): 11 ran, 11 caught, 0 missed; a whole run may be asked for (`places.html`, the owner's).
 **Movement in H8** (the owner, 12-05): `INTERFACE.md` *Movement*, its house-rules twin declined
 as covered (the commit says how); both leave Manhwara's § Next at its H8 carry.
-**Exact next step:** Sonora's one-value dialog as a rule (prose; the kit's dialog doing it weighed
-at the re-audit), put to the owner. The card with links waits for the re-audit (the Search page
-is the carry's); the reader's loading is the kit's since H7 (`.hk-page-waiting`), checked at the carry.
+**Sonora's one-value dialog in H8** (12-05): an `hk-number` in a dialog keeps its value selected.
+**Exact next step:** the gate `faults.mjs --changed 94646b4` (detached), numbers to the owner and
+the next commit. The card with links waits for the re-audit (the Search page is the carry's); the
+reader's loading is the kit's since H7 (`.hk-page-waiting`), checked at the carry.
 
 **Sessions run on either device** (the owner, 12-05): the start-of-session check brings each up to
 date. Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.

@@ -116,10 +116,11 @@ function pastTheHead(dialog) {
 /**
  * A text field that has focus as its layer opens has the caret after its text, as a rename asks:
  * typing adds to the name, Backspace takes from its end. The browser puts the caret at the start.
+ * A number field keeps what it holds selected on focus, as a page to go to asks: typing replaces it.
  */
 function caretAtEnd(layer) {
     const field = document.activeElement;
-    if (layer.contains(field) && field.matches('input:not([type]), input[type="text"], input[type="search"], textarea')) {
+    if (layer.contains(field) && field.matches('input:not([type]), input[type="text"], input[type="search"], textarea') && !field.closest('hk-number, hk-slider')) {
         const end = field.value.length;
         field.setSelectionRange(end, end);
     }

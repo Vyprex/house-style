@@ -789,6 +789,11 @@ const faults = [
     { name: 'dialog reset beside the main', file: css, text: '.hk-dialog-actions > .hk-button.quiet:first-child { margin-right: auto; }', with: '', suite: 'layers', check: 'dialog foot: the reset at its start' },
     { name: 'dialog focus on its ×', file: lay, text: 'el.showModal(); pastTheHead(el);', with: 'el.showModal();', suite: 'layers', check: 'dialog head: opened, focus past the ×' },
     { name: 'dialog focus kept in the head', file: lay, text: ".find(c => !c.closest('.hk-dialog-head') && !c.disabled", with: '.find(c => !c.disabled', suite: 'layers', check: 'dialog head: opened, focus past the ×' },
+    // Where a dialog's field starts (H8, Sonora's Go to page): a name's caret after it, a number selected.
+    { name: 'dialog caret left at the start', file: lay, text: 'el.showModal(); pastTheHead(el); caretAtEnd(el); }', with: 'el.showModal(); pastTheHead(el); }', suite: 'layers', check: 'dialog: its field opens with the caret after its text, nothing selected' },
+    { name: 'dialog number unselected', file: lay, text: " && !field.closest('hk-number, hk-slider')) {", with: ') {', suite: 'layers', check: 'dialog: a number field it opens on has its value selected' },
+    { name: 'dialog number not selected on focus', file: ctl, text: "this.box.addEventListener('focus', () => this.box.select()); // what it holds, so typing replaces it", with: '', suite: 'layers', check: 'dialog: a number field it opens on has its value selected' },
+    { name: 'dialog name selected as a number', file: lay, text: " && !field.closest('hk-number, hk-slider')) {", with: ') { if (field.closest(\'hk-field\')) { field.select(); return; }', suite: 'layers', check: 'dialog: its field opens with the caret after its text, nothing selected' },
     { name: 'dialog wide option dead', file: 'kit/configurator/recipes/dialog.js', text: "o.width === 'on' ? ' hk-wide' : ''", with: "''", suite: 'configurator', check: 'dialog: width=on changes' },
     { name: 'dialog stage × unsaid', file: 'kit/configurator/recipes/dialog.js', text: 'said.textContent = `The dialog said leave: ${e.detail.value}`;', with: '', suite: 'configurator', check: 'dialog stage: its × closes it' },
     // The shell: the top bar and the rail (H5, item 1), parts the shell places, a pattern (item 20).
