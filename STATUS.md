@@ -7,9 +7,8 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
-between devices*; part 1 built, part 2 dropped (§ Next item 2: nothing outside git moves).
-**Exact next step:** item 3 if the session sees fit; then the tracks below.
+**Moving between devices** (12-05), § Next: done; left, each project's copies of
+`session-start.sh` and `AGENTS.md`, carried as its shared files change. **Next:** the tracks below.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -72,7 +71,8 @@ for the re-audit, the card with links, the reader's loading; for the owner, Manh
 ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 **Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB) and
 `app-2026-12-04.zip` (1.2 GB) for the owner to carry; `house-chrome-*` in temp pile up; a WinGet
-Claude Code 2.1.330 (the owner's call); `kotlin-lsp` exits 7. Here: `%TEMP%\house-faults-NO02GT`.
+Claude Code 2.1.330 (the owner's call); `kotlin-lsp` exits 7; `claude plugin uninstall
+context7@claude-plugins-official` if still installed (the connector comes with the account).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
@@ -103,14 +103,15 @@ project as its shared files change (`check-shared.sh`).
    waiting), MacroManager's macros and Novara's sites the owner's, the test worlds the work's
    only if committed. An app's own data on every device is that app's feature, in its project.
    README *Moving between devices* says so. `Vyprex/device-data` deleted (12-05).
-3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names no path outside
-   git that a next session needs, never one in temp (rule 11 of `templates/AGENTS.md`); README *A new
-   device* lists in one place what is signed in on each device (`gh`, Claude Code, `agy`,
-   Manhwara's Asura and AniList logins, the paired phone); there, too, that connectors and skills
-   come with the claude.ai account, not the device (a session of 12-05 changed account and met a
-   Context7 connector after the plugin was closed 12-04; the newer device still runs `claude
-   plugin uninstall context7@claude-plugins-official` if not done); `check-device.mjs --apply`
-   merging README's settings blocks, if it stays small.
+3. **The rest, as the session saw fit (the owner, 12-05): done (12-05).** Rule 11 of
+   `templates/AGENTS.md`: a path § Now names is in git or made again from a commit, never in
+   temp or elsewhere on one device; its *Start of session* says the check fast-forwards (item 1's
+   left wording). README *Signed in on each device* lists every sign-in (`gh`, Claude Code, `agy`,
+   Claude in Chrome, Manhwara's Asura and AniList, the paired phone) and that connectors, skills
+   and plugins come with the claude.ai account. `check-device.mjs --apply` merges both settings
+   blocks (the block's value wins, every other setting kept) and copies the status line, about
+   20 lines; seen failing first with the merge planted out (20 FAIL), then passing, on a stand-in
+   home. The newer device's Context7 plugin uninstall is in § Now.
 
 **The kit in batches — the plan (agreed 2026-11-13).** The house interface every existing
 project needs is built first; the projects that work lose nothing meanwhile, and each moves onto

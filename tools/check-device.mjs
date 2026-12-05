@@ -1,12 +1,15 @@
 // Says whether this device is set up as README.md, "A new device", asks: the programs it lists,
 // each on hand and at the version it names where it names one, Claude Code's and agy's user
 // settings against the blocks there, the plugins, each language server proved by an `initialize`
-// it answers, and what the builds need. Changes nothing. Exits 1 if anything is missing or
-// differs.
+// it answers, and what the builds need. Changes nothing but with --apply. Exits 1 if anything
+// is missing or differs.
 //   node tools/check-device.mjs              everything (the language servers take minutes)
 //   node tools/check-device.mjs --programs   the programs alone
+//   node tools/check-device.mjs --apply      merges both settings blocks in (the block's value
+//     in place of one that differs, every other setting kept) and copies the status line to
+//     both places, then checks the programs, the settings and the status line
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,10 +108,24 @@ const flat = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => (NE
   ? Object.entries(v).map(([n, w]) => [`${k}.${n}`, w]) : [[k, v]])));
 const shown = (k, v) => (k.startsWith('env.') && !/^(0|1|true|false)$/.test(String(v))
   ? '<masked>' : JSON.stringify(v));
+const apply = process.argv.includes('--apply');
+const merge = (block, settingsFile, target) => {
+  const was = existsSync(settingsFile) ? readFileSync(settingsFile, 'utf8') : '';
+  const here = was ? JSON.parse(was) : {};
+  for (const [k, v] of Object.entries(block)) {
+    const into = NESTED.includes(k) && v && typeof v === 'object' && here[k] && typeof here[k] === 'object';
+    here[k] = into ? { ...here[k], ...v } : v;
+  }
+  if (was && JSON.stringify(JSON.parse(was)) === JSON.stringify(here)) return;
+  mkdirSync(dirname(settingsFile), { recursive: true });
+  writeFileSync(settingsFile, `${JSON.stringify(here, null, 2)}\n`);
+  note(`the block merged into ${target}`);
+};
 const checkSettings = (heading, target, settingsFile) => {
   console.log(`--- ${heading}`);
   const re = new RegExp(`Merge this into \`${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\`[\\s\\S]*?\`\`\`json\\r?\\n([\\s\\S]*?)\`\`\``);
   const block = JSON.parse(readme.match(re)[1]);
+  if (apply) merge(block, settingsFile, target);
   const here = existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : {};
   const want = flat(block), have = flat(here);
   for (const k of Object.keys(want)) {
@@ -132,8 +149,14 @@ for (const [label, file] of [
   ['~/.claude/statusline.js', join(home, '.claude', 'statusline.js')],
   ['~/.gemini/antigravity-cli/statusline.js', join(home, '.gemini', 'antigravity-cli', 'statusline.js')],
 ]) {
+  if (apply && !(existsSync(file) && text(file) === src)) {
+    mkdirSync(dirname(file), { recursive: true });
+    copyFileSync(join(house, 'tools', 'statusline.js'), file);
+    note(`tools/statusline.js copied to ${label}`);
+  }
   check(existsSync(file) && text(file) === src, `${label} is tools/statusline.js`);
 }
+if (apply) finish();
 
 // --- Plugins: each one the block turns on.
 console.log('--- plugins');

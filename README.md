@@ -148,6 +148,15 @@ that is in the project's `DEVELOPMENT.md` (versions, what it runs); together, as
 - **Rust** (Agora, Vocara): rustup and the Build Tools, steps 5 and 6 below; WebView2 comes with
   Windows. **By hand:** VB-Audio Virtual Cable (Vocara), `SumatraPDF.SumatraPDF` (Manhwara).
 
+**Signed in on each device,** each sign-in made again there and never copied: `gh` (`gh auth
+login`; git's own sign-in to GitHub goes through it), Claude Code (`~/.claude/.credentials.json`
+stays where it is made), `agy`, the Claude in Chrome extension, Manhwara's app (its Asura and
+AniList logins, made in the app; the test accounts' as its `DEVELOPMENT.md` says) and the phone,
+paired for wireless adb (the Android projects). What the claude.ai account turns on, its
+connectors, skills and plugins, comes with Claude Code's sign-in and not with the device: a
+session signed in to another account meets that account's (one of 2026-12-05 met a Context7
+connector after the plugin was taken out on 2026-12-04).
+
 **What a project keeps outside git** stays on its device, as *Moving between devices* says:
 the work needs none of it, and the apps' own data begins anew or comes back as the app brings it.
 
@@ -235,10 +244,13 @@ the same:
 `node tools/check-device.mjs` says whether a device is set up as these steps ask, changing nothing:
 the programs listed above too, each on hand and at the version named (`--programs` checks them
 alone, in seconds; the paired phone it does not check). What fails is set up as above. A value set on a device and not in the block is only noted.
+`--apply` does what it can of that for both: it merges each settings block in (the block's value
+in place of one that differs, every other setting kept) and copies `tools/statusline.js` to both
+places, then checks the programs, the settings and the status line; the rest is the steps above.
 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
-what is worth keeping from a session is in the repositories (rule 15), and skills and plugins
-turned on for the claude.ai account arrive with the sign-in.
+what is worth keeping from a session is in the repositories (rule 15), and what the claude.ai
+account turns on comes with the sign-in (*Signed in on each device* above).
 
 ## Moving between devices
 
