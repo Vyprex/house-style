@@ -148,10 +148,8 @@ that is in the project's `DEVELOPMENT.md` (versions, what it runs); together, as
 - **Rust** (Agora, Vocara): rustup and the Build Tools, steps 5 and 6 below; WebView2 comes with
   Windows. **By hand:** VB-Audio Virtual Cable (Vocara), `SumatraPDF.SumatraPDF` (Manhwara).
 
-**What a project keeps outside git** stays on its device unless the owner moves it: Manhwara's
-`app/` (the built app: its library `core.db`, covers, page cache, downloads; its accounts sealed
-to the Windows user, so signed in again) and `local/`; Vocara's `recordings/` beyond the committed
-takes; MacroManager's `config.json` (the macros); Novara's `%APPDATA%\Novara`.
+**What a project keeps outside git** comes as *Moving between devices* says: once
+`node tools/switch.mjs schedule`, then `node tools/switch.mjs arrive`.
 
 **Claude Code's user settings** stay on one device and no project holds them. They shape how a
 session runs, not what it knows, so the work goes on without them; these steps make a new device
@@ -241,3 +239,34 @@ alone, in seconds; the paired phone it does not check). What fails is set up as 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
 what is worth keeping from a session is in the repositories (rule 15), and skills and plugins
 turned on for the claude.ai account arrive with the sign-in.
+
+## Moving between devices
+
+A switch starts from work pushed, never mid-session; the rest follows by itself. On the next
+device the start-of-session check brings every clone of *The folders* up to date and says what
+did not leave the last one.
+
+**What a project keeps outside git** is listed in its committed `.device-data`, gitignore-like:
+a file or folder from the project or from `%APPDATA%` / `%LOCALAPPDATA%`, `!<pattern>` leaving
+out what matches inside them, `lock <file>` a program's lock (`tools/switch.mjs` says it in
+full). As listed: Manhwara's library `app/data/core.db` and `local/` but downloaded chapters
+(`*.cbz`) and network recordings (`*.har`); MacroManager's `config.json` (the macros); justmymodig's and
+skyblocktorei's `run/saves`, `run/options.txt`, `run/config`; Novara's `%APPDATA%\Novara\sites`;
+Vocara's `recordings/`. **Never moved:** what git tracks, caches (Manhwara's page cache and
+covers, Novara's `cache.db`: fetched again), builds and `.venv`s, and the logins sealed to the
+Windows user (Manhwara's accounts: signed in again on each device).
+
+**Leaving** is `node tools/switch.mjs leave`, run by a Windows task on lock, on sleep and every
+three hours (`switch.mjs schedule` once on each device, `unschedule` to take it away; its log
+`%LOCALAPPDATA%\house-switch\leave.log`). It names every clone with work not committed or not
+pushed, and commits nothing; then it zips each project whose data changed since its last upload
+as a release file of the private repository `Vyprex/device-data`, one release per project,
+three snapshots kept. A SQLite file is copied by SQLite's backup, so its program may be open.
+
+**Arriving:** the start-of-session check says when newer data waits, and the session runs
+`node tools/switch.mjs arrive` as it would `git pull`. Each newer snapshot is put in place, this
+device's copy moved aside first (the last two kept, in `%LOCALAPPDATA%\house-switch\aside`),
+every file or none; nothing is put in place while its program holds its lock. A project
+changed on both devices since the last switch is never overwritten: the other copy is
+downloaded beside it and waits for `arrive <project> --theirs` or `--mine`. Then
+`node tools/check-device.mjs --programs` says whether this device has what the projects run.
