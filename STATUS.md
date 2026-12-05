@@ -7,8 +7,8 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
-**Moving between devices** (12-05), § Next: done; left, each project's copies of
-`session-start.sh` and `AGENTS.md`, carried as its shared files change. **Next:** the tracks below.
+**Moving between devices** (12-05), § Next: done, reviewed with the owner, carried into all ten
+projects (`check-shared.sh`: all in sync). **Next:** the tracks below.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -90,9 +90,10 @@ project as its shared files change (`check-shared.sh`).
    file), its checks in `tests/session-start.sh`, its faults `tests/session-start-faults.sh`.
    Its own branch is fast-forwarded and said so (an `AGENTS.md` it changed named, to read
    again); every other clone of *The folders* fetched at once, fast-forwarded quietly, named
-   only when it could not be. **Left:** each project's copy, carried as its shared files change
-   (`check-shared.sh` names it); `templates/AGENTS.md` *Start of session* still says the session
-   pulls, true but now mostly done by the check (its wording at the next shared-text change).
+   only when it could not be. **Carried (12-05, the owner's yes at the round's review):** the
+   hook and `AGENTS.md`'s two changed passages into all ten projects, one commit each, pushed,
+   as README *Shared and project-owned* asks ("in the same go"); the plan's "as its shared files
+   change" had left every project's session on the old hook. Manhwara's ran in 2.1 s.
 2. **The data outside git: dropped (the owner, 12-05), nothing outside git moves.** Built and
    taken out the same day: `tools/switch.mjs` (`leave`/`arrive` through release files of the
    private `Vyprex/device-data`, a Windows task leaving on lock and sleep), each project's
