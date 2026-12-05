@@ -11,7 +11,7 @@
 // loads. Prints each token that differs and exits 1 when there is one. From a script: import
 // { tokenAudit } and run tokenAudit(<kit.css text>) in the page.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './browser.mjs';
@@ -52,7 +52,9 @@ export const tokenAudit = kitCss => `(() => {
     return { compared: tokens.size, off };
 })()`;
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Run as a command whether started by its real path or through a link (a junction), argv[1] then
+// the link's path; imported by a suite, it is not.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const [url, css = join(dirname(fileURLToPath(import.meta.url)), '..', 'kit', 'web', 'kit.css')] = process.argv.slice(2);
     if (!url) { console.error('usage: node checks/tokens.mjs <url> [<kit.css>]'); process.exit(2); }
     const page = await launch();

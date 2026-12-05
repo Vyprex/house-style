@@ -11,6 +11,7 @@
 // after loading. From a script: import { alignAudit } and run it in the page.
 
 import { launch } from './browser.mjs';
+import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 /** The audit, as an expression evaluated in the page: { off: [...], compared }. */
@@ -126,7 +127,9 @@ export function report(off) {
         .map(([k, g]) => `${g.n}x  off ${[...g.offs].slice(0, 4).join('/')} px\n     ${k}\n     e.g. ${g.sample.a}  ~  ${g.sample.b}`).join('\n');
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Run as a command whether started by its real path or through a link (a junction), argv[1] then
+// the link's path; imported by a suite, it is not.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const urls = process.argv.slice(2);
     if (!urls.length) { console.error('usage: node checks/align.mjs <url> [<url> …]'); process.exit(2); }
     const page = await launch();

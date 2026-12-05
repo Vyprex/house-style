@@ -466,6 +466,19 @@ printf '%s\n' "$tokens" | grep -q 'app-gap' && fail "tokens: passes over the app
 tokens_fine="$(node "$here/checks/tokens.mjs" "$faults_page?fine" 2>&1)"
 [ $? = 0 ] && printf '%s\n' "$tokens_fine" | grep -q 'tokens compared, 0 defined again$' && pass "tokens: kit.css alone, nothing" || fail "tokens: kit.css alone, nothing ($(printf '%s' "$tokens_fine" | head -n 1))"
 
+# Started through a link to checks/ (a junction on Windows), each check still runs: with no url it
+# says its usage and exits 2, where one comparing its path as given ran nothing and exited 0.
+if command -v powershell.exe > /dev/null 2>&1; then
+    powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path '$(cygpath -w "$tmp")\\linked-checks' -Target '$(cygpath -w "$here/checks")' | Out-Null"
+else
+    ln -s "$here/checks" "$tmp/linked-checks"
+fi
+for check in align tokens; do
+    linked="$(node "$tmp/linked-checks/$check.mjs" 2>&1)"
+    linked_status=$?
+    [ "$linked_status" = 2 ] && printf '%s\n' "$linked" | grep -q "^usage: node checks/$check.mjs" && pass "$check: runs when started through a link" || fail "$check: runs when started through a link (exit $linked_status)"
+done
+
 echo
 [ "$failures" = 0 ] && echo "all checks pass" || echo "$failures checks fail"
 [ "$failures" = 0 ]

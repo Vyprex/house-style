@@ -12,8 +12,8 @@ where knowledge lives) is closed (§ Done). Two devices, told apart by house-sty
 *Changes* H7 in `INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
 **Then:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
 Round 53 (in Claude; the Library with the owner 12-04; the bell fix and its switch dropped, below, go into it); Agora's
-part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
-checked here by Claude later (§ Next *Agora's Playwright reach*).
+part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding's
+Chrome half rerun here 12-05, as claimed; WebView2 at part 2 (§ Next *Agora's Playwright reach*).
 **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
 (suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css`.
 Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
@@ -54,14 +54,12 @@ Configurator *tabs: About* fixed (586bc9f). **Next:** no tag mid-carry (the owne
 Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made. **Before the tag, done (12-05):** the bulk pick's fades (75926d8), `places.js`
-(9a62503), faint unticked boxes (07e72c7, a cover's unseen, `data-hk-any-picked` the app's);
-the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; its configurator 2 run in the *tabs: About*
-fix's gate (12-05): 11 ran, 11 caught, 0 missed; a whole run may be asked for (`places.html`, the owner's).
-**Movement in H8** (the owner, 12-05): `INTERFACE.md` *Movement*, its house-rules twin declined
-as covered (the commit says how); both leave Manhwara's § Next at its H8 carry.
-**Sonora's one-value dialog in H8** (ae99e14): an `hk-number` in a dialog keeps its value
-selected; gate `--changed 94646b4`: 4 ran, 4 caught, 0 missed (127 s, 1 at once).
+each gated as made (numbers in each commit). **Done for H8's *Changes* (12-05):** the bulk pick's
+fades (75926d8), `places.js` (9a62503), faint unticked boxes (07e72c7; a whole run may be asked
+for, `places.html`, the owner's); *Movement* in `INTERFACE.md` (94646b4; leaves Manhwara's § Next
+at its H8 carry); Sonora's one-value dialog (ae99e14); the house checks run through a link (this
+commit). Controls' stepper timing (150 ms) fails at 164–287 while other projects run Chrome.
+**Agora** (12-05): told to make `run.mjs` require the checks' count line; its reply waits.
 **Exact next step:** none here until Manhwara's carry lands; then its re-audit into H8, the card
 with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
@@ -361,8 +359,15 @@ session designs for every project from it, each project moves its share at its i
   (`reviews/gemini-trial-2026-11-30/result.md`). So part 1's finding on whether Playwright
   reaches pages served to Chrome or WebView2's debugging port (where Tauri renders) is not built
   on until a Claude session here reruns it on Agora's commit and records what it shows; part 1's
-  screens stand on the owner's screen-by-screen agreeing. Opens once part 1 reports the finding
-  and Claude's usage allows.
+  screens stand on the owner's screen-by-screen agreeing. **The Chrome half rerun (12-05)** on
+  Agora `ff3e8fd`, a fresh clone, `npm ci`, Node 24.20.0, Playwright 1.65.2: `node tests/run.mjs`
+  exit 0, tokens 60 compared 0 again, align 367 pairs 0 off, Playwright 16 passed; its 3 planted
+  faults (subagent Stop, Find's expanding, the suggest list static): 3 ran, 3 caught, 0 missed,
+  each by the test Agora named, `ui/` restored. As claimed. Found: `run.mjs` passes a house check
+  that prints nothing (it fails only on "0 … compared"; Agora told to require the count line);
+  `checks/tokens.mjs` and `align.mjs` ran nothing and exited 0 when started through a junction or
+  link (`argv[1]` not their real path), fixed in H8 with a case in `tests/tooling.sh`.
+  **The WebView2 half** waits for part 2's first Tauri window (Agora's proposal), rerun here then.
 
 ---
 
