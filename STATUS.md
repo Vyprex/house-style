@@ -3,12 +3,9 @@
 ## Now
 
 **Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
-where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Specs`, told apart
-by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
-device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
-
-**Moving between devices** (12-05), § Next: done, reviewed with the owner, carried into all ten
-projects (`check-shared.sh`: all in sync). **Next:** the tracks below.
+where knowledge lives) is closed (§ Done). Two devices, told apart by house-style's transcripts
+(`~/.claude/projects/C--Coding-house-style`): the **older**'s from October, the **newer**'s 11-06.
+**Moving between devices** (12-05): done, reviewed, in all ten projects (`check-shared.sh`).
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -52,27 +49,29 @@ Settings). At the carry, check its list part (stand-ins, row attrs) against H7's
 *Pill* or *Box* (1e66af3; Manhwara *Box*), truly centred (b3b1ff7); from the requests (41226e9,
 `--changed 6237833`: 12 ran, 12 caught, 0 missed): the row end's faded words take no press, an
 icon button's one icon no opens-here sign, `picks.js` marks any `[data-pick]` row,
-`elements.d.ts` types every observed attribute (suite `types`). **Watched:** configurator
-*tabs: About…* failed a clean pass (12-02, 12-03, 12-05); weigh a change to `options.js` always
-taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:** no tag mid-carry
+`elements.d.ts` types every observed attribute (suite `types`). **Watched:** weigh a change to
+`options.js` always taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b).
+**Configurator *tabs: About* fixed (12-05):** the suite's race: a part taken as open on its address
+and "ready" before the page's hashchange ran, About pressed on the page going; `partOpen` waits
+for the nav too, at all 5 (*find: Ctrl K*'s Back too), proved by a hashchange 300 ms late (old
+waits fail both, new pass). **Next:** no tag mid-carry
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
 each gated as made. **Before the tag, done (12-05):** the bulk pick's fades (75926d8), `places.js`
 (9a62503), faint unticked boxes (07e72c7, a cover's unseen, `data-hk-any-picked` the app's);
-the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; configurator's 2 (`back's lines…`,
-`back's link…`) not run, its clean pass failing on *tabs: About* (About's pane never shows,
-steady since b92b8a3, its own subject); a whole run may be asked for (`places.html`, the owner's).
-**Exact next step:** the owner picks among configurator's *tabs: About* (then its 2 faults), and
-for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
-*Movement*, Sonora's dialog.
+the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; its configurator 2 run in the *tabs: About*
+fix's gate (12-05): 11 ran, 11 caught, 0 missed; a whole run may be asked for (`places.html`, the owner's).
+**Exact next step:** the owner picks, for the re-audit, the card with links or the reader's
+loading; for the owner, Manhwara's *Movement*, Sonora's dialog.
 
-**The next sessions run on the older device (the owner, 12-04),** set up (`check-device.mjs` all
-ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
-**Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB) and
-`app-2026-12-04.zip` (1.2 GB) for the owner to carry; `house-chrome-*` in temp pile up; a WinGet
-Claude Code 2.1.330 (the owner's call); `kotlin-lsp` exits 7; `claude plugin uninstall
-context7@claude-plugins-official` if still installed (the connector comes with the account).
+**Sessions run on either device** (the owner, 12-05): the start-of-session check brings each up to
+date. Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
+**On the newer device** (the owner's calls): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB)
+and `app-2026-12-04.zip` (1.2 GB), packed 12-04 for a carry the 12-05 rule may leave unneeded;
+`house-chrome-*` in temp pile up; a WinGet Claude Code 2.1.330; `claude plugin uninstall
+context7@claude-plugins-official` if still installed (the connector comes with the account);
+`check-device.mjs` (12-05) fails only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).

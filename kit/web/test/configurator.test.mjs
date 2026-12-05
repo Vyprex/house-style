@@ -1686,6 +1686,12 @@ ok(askedFor.said.replace(/\s+/g, ' ').trim() === 'The link asked for Rows that o
     && /picks=off/.test(askedSet.hash) && /sub-rows=on/.test(askedSet.hash) && askedSet.sub && !askedSet.notice,
     `asked: a link asking for Rows that open with Tick boxes on says so over the options; Set turns tick boxes off and the rows on (${JSON.stringify([askedFor, askedSet])})`);
 
+// A part opened from the page (a link, Back): its own page drawn whole. The address and "ready" do
+// not say it alone: until the page's hashchange runs, the part before still stands whole under the
+// new address, and a press then lands on the page going (a device under load, 12-05: About pressed
+// there, the part opened on Options). Its hashchange marks the nav and unsets "ready" at once.
+const partOpen = id => until(`location.hash === '#${id}' && document.querySelector('#kc-nav [aria-current]')?.hash === '#${id}' && document.documentElement.dataset.ready === 'true'`);
+
 // Find a part: Ctrl K opens the kit's search popup over every part; typed words narrow it, ↓ and
 // Enter open the part chosen, the popup closed.
 await opened('#list');
@@ -1695,7 +1701,7 @@ const everyPart = await p.js(`document.querySelectorAll('#kc-found .hk-row').len
 await p.js(`(f => { f.value = 'badg'; f.dispatchEvent(new Event('input', { bubbles: true })); })(document.querySelector('#kc-find-popup input'))`);
 const foundRows = await p.js(`[...document.querySelectorAll('#kc-found .hk-row')].map(r => r.querySelector('a').hash).join(' ')`);
 await p.key('ArrowDown'); await p.key('Enter');
-await until(`location.hash === '#badge' && document.documentElement.dataset.ready === 'true'`); await settled();
+await partOpen('badge'); await settled();
 const foundOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
 // A row clicked with the pointer opens its part too, the popup closed (Enter closes it another way);
 // Back returns to the part before, the popup's entry gone with it. Each step only where the one
@@ -1705,12 +1711,12 @@ if (foundOpen === '#badge false') {
     await p.key('k', 2);
     await until(`document.getElementById('kc-find-popup').open`); await eased();
     await p.click('#kc-found a[href="#list"]');
-    await until(`location.hash === '#list' && document.documentElement.dataset.ready === 'true'`); await settled();
+    await partOpen('list'); await settled();
     clickedOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
 }
 if (clickedOpen === '#list false') {
     await p.js(`history.back()`);
-    await until(`location.hash === '#badge' && document.documentElement.dataset.ready === 'true'`); await settled();
+    await partOpen('badge'); await settled();
     backTo = await p.js(`location.hash + ' ' + document.querySelector('#kc-nav [aria-current]')?.hash`);
 }
 ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#badge false' && clickedOpen === '#list false' && backTo === '#badge #badge',
@@ -1721,12 +1727,12 @@ ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#b
 await opened('#list');
 await p.js(`document.getElementById('kc-side').scrollTop = 300`);
 await p.click('#kc-nav a[href="#button"]');
-await until(`location.hash === '#button' && document.documentElement.dataset.ready === 'true'`);
+await partOpen('button');
 await p.click('#kc-tab [data-value="about"]'); await settled();
 const onAbout = await p.js(`[...document.querySelectorAll('.kc-pane')].filter(p => p.checkVisibility()).map(p => p.dataset.pane).join(' ')`);
 await p.click('#kc-nav a[href="#list"]');
-await until(`location.hash === '#list' && document.documentElement.dataset.ready === 'true'`); await settled();
-const back = JSON.parse(await p.js(`JSON.stringify({ tab: document.getElementById('kc-tab').value, scroll: document.getElementById('kc-side').scrollTop })`));
+await partOpen('list'); await settled();
+const back =JSON.parse(await p.js(`JSON.stringify({ tab: document.getElementById('kc-tab').value, scroll: document.getElementById('kc-side').scrollTop })`));
 ok(onAbout === 'about' && back.tab === 'options' && back.scroll === 300,
     `tabs: About shows its pane alone; a part opened again opens on Options where its scroll was left (${onAbout} ; ${JSON.stringify(back)})`);
 
