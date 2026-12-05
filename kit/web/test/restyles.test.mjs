@@ -25,7 +25,8 @@ for (const [selector, , decls] of rulesOf(css)) for (const s of selectorsOf(sele
     if (/-moz-/.test(s)) continue;
     const tokens = tokensOf(s), subject = tokens[tokens.length - 1];
     if (namesIn(subject).some(n => rootOf.has(n))) continue;
-    const query = s.replace(/::[\w-]+(\([^)]*\))?/g, '').replace(/:(hover|focus-visible|focus-within|focus|active)(?![\w-])/g, '');
+    // A state taken out of a :not() leaves it empty, which asks nothing: it goes too (H8, :not(:focus)).
+    const query = s.replace(/::[\w-]+(\([^)]*\))?/g, '').replace(/:(hover|focus-visible|focus-within|focus|active)(?![\w-])/g, '').replace(/:not\(\)/g, '');
     asked.push({ s, query: query.trim() || '*', before: tokens.slice(0, -1).flatMap(namesIn), look: id => lookOf(decls, /::/.test(subject)) });
 }
 const read = `(() => {

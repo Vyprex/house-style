@@ -47,33 +47,33 @@ Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chap
 Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
 **Also in H8, done, each gated (for *Changes*):** quiet focus kept (5b23fed), the kit tail
 (f257937, #63, #56), the state line at its heading's line's end (bedf434), the shell's search
-*Pill* or *Box* (1e66af3; Manhwara *Box*), truly centred (b3b1ff7). **Watched:** configurator
-*tabs: About…* failed a clean pass (12-02, 12-03); weigh a change to `options.js` always taking
-the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:** no tag mid-carry
+*Pill* or *Box* (1e66af3; Manhwara *Box*), truly centred (b3b1ff7); from the requests (41226e9,
+`--changed 6237833`: 12 ran, 12 caught, 0 missed): the row end's faded words take no press, an
+icon button's one icon no opens-here sign, `picks.js` marks any `[data-pick]` row,
+`elements.d.ts` types every observed attribute (suite `types`). **Watched:** configurator
+*tabs: About…* failed a clean pass (12-02, 12-03, 12-05); weigh a change to `options.js` always
+taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:** no tag mid-carry
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made. Requests read (12-05; Manhwara 10, Sonora 1): search shape, state line answered
-in H8; **done, suites passed, gate not yet run:** the row end's faded words take no press (Mark
-read), an icon button's one icon no opens-here sign (⋮ 18, the bell's still), `picks.js` marks any
-`[data-pick]` row, `elements.d.ts` types every observed attribute (suite `types`, new). **Exact
-next step:** `node kit/web/test/faults.mjs --changed 6237833` (detached), numbers to the owner and
-the next commit. Then, if the owner wants them before the tag, the bulk pick's fades, `places.js`;
-for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
-*Movement* section and Sonora's one-value dialog (11 requests, the owner's sorting of 12-05).
+each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick's fades **done,
+suites passed** (many rows in one press start no row's fade, the box pressed keeping its own:
+`picks.js` `atOnce`, kit.css `[data-hk-at-once]`, `INTERFACE.md` *What appears fades*);
+`restyles` drops a `:not()` a state emptied. **Exact next step:** `places.js` from Manhwara's
+`places.ts` (visit state, a box's scroll, the 4 s settle), then the gate `--changed 41226e9`
+over both. The stepper's 5000-row timing fails at 10 at once and passes alone, the same with and
+without the change. Then for the re-audit, the card with links, the reader's loading; for the
+owner, Manhwara's *Movement* section and Sonora's one-value dialog (the owner's sorting, 12-05).
 
-**The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
-pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
-`check-device.mjs` all ok, Kotlin LSP 271.3588.0 — the newer device's exit 7 likely its old build).
-Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Rule 11 re-measured and
-standing; Context7 closed (12-04), uninstalled here (the newer: `claude plugin uninstall
-context7@claude-plugins-official`), weighed again only on a real outdated-API mistake.
-
+**The next sessions run on the older device (the owner, 12-04);** its setup is done (clones
+pulled and hooked, Agora, Manhwara's `app/`, `local/`, `branch-src`, `web/dist`; `check-device.mjs`
+all ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Context7
+closed (12-04; the newer device: `claude plugin uninstall context7@claude-plugins-official`).
 **Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
 `carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);
 `house-chrome-*` in temp pile up (2.7 GB removed 12-03; `browser.mjs` close(), 300 ms); a WinGet
 Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call); `check-device.mjs`
-12-04 all ok but `kotlin-lsp --stdio` (exits 7; see above).
+12-04 all ok but `kotlin-lsp --stdio` (exits 7; the older's 271.3588.0 runs: likely an old build).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).

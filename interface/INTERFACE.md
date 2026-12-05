@@ -177,7 +177,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
   where its room is kept; the notice bar, drawn, fades in and comes down 4, its room taken at
   once; a cycle button's words cross-fade. Each 120 ms, on the *Animations*
   scale, none under Off. Only a change moves them: a list drawn again shows its ticks still.
-  Reason: what is there at once where nothing was reads as a jump; a fade says it came.
+  Reason: what is there at once where nothing was reads as a jump; a fade says it came. Many
+  rows ticked or unticked in one press (all, none, a Shift run) show so at once, the box pressed
+  alone fading (H8; Manhwara's request): each row's fades at once made the press's work grow with
+  the list, 89 ms over 300 rows against 6.5.
 - **What opens unfolds** (H7; the owner's word, 2026-11-24, and on FLIP 2026-11-25): a row's
   sub-rows opened by its toggle take their room at once, the list laid out once, at the press, as
   with no motion; then only what is in the window moves, in 240 ms as the row's chevron turns: the

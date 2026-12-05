@@ -250,6 +250,21 @@ ok((await picked()).length === 24 && await p.js(`document.querySelector('#lib [d
 ok(!await p.js(`Boolean(document.querySelector('hk-selection-bar [data-pick-all], hk-selection-bar[place]'))`), 'bar: no Pick all in it (the head\'s box does that), and one place for it');
 await p.click('#lib [data-pick-all]'); await settled();
 ok((await picked()).length === 0 && !await visible('#bar-foot'), 'all: the head\'s box again picks none, and the bar goes');
+// Many rows in one press start no row's fade, the box pressed keeping its own; one tick fades (H8).
+// Read in the frame after the press, before it is drawn: the fades started by it, on the rows alone.
+const fadesOf = act => p.js(`new Promise(done => { ${act}; requestAnimationFrame(() => {
+    const t = document.getAnimations().filter(a => a instanceof CSSTransition && a.effect.target.closest?.('#lib [data-pick]'));
+    done({ rows: t.length, pressed: t.filter(a => a.effect.target.closest('.hk-check') === document.activeElement).length }); }); })`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+const allFades = await fadesOf(`document.querySelector('#lib [data-pick-all]').click()`); await eased();
+const noneFades = await fadesOf(`document.querySelector('#lib [data-pick-all]').click()`); await eased();
+const oneFades = await fadesOf(`document.querySelector('#lib .hk-row:nth-child(2) .hk-check').click()`); await eased();
+const runFades = await fadesOf(`(() => { const b = document.querySelector('#lib .hk-row:nth-child(6) .hk-check'); b.focus(); b.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true })); })()`); await eased();
+ok(allFades.rows === 0 && noneFades.rows === 0, `at once: all and none start no row's fade (${allFades.rows}, ${noneFades.rows})`);
+ok(oneFades.rows > 0, `at once: one row ticked fades as ever (${oneFades.rows})`);
+ok((await picked()).length === 5 && runFades.pressed > 0 && runFades.rows === runFades.pressed, `at once: a Shift run starts no row's fade, the box pressed keeping its own (${runFades.rows}, ${runFades.pressed})`);
+ok(!await p.js(`document.getElementById('lib').hasAttribute('data-hk-at-once')`), 'at once: let go once drawn');
+await p.js(`document.getElementById('lib').value = []`); await eased();
 await p.js(`document.activeElement.blur()`);
 await p.key('a', CTRL); await settled();
 ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');

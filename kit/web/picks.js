@@ -123,14 +123,30 @@ class HkPicks extends HTMLElement {
 
     boxOf(row) { return row?.querySelector('.hk-check') ?? null; }
 
+    /**
+     * Many rows ticked or unticked at once (the head's box, a Shift run, None, the bar's ×, Ctrl+A,
+     * the app's value): the list is marked data-hk-at-once until the frame after the one that draws
+     * it, and kit.css starts none of its rows' fades, the box pressed keeping its own. Each row's
+     * fades at once made such a press's style work grow with the list (Manhwara at H7: 89 ms over
+     * 300 chapters, 6.5 without them; H8). Let go once drawn: no value changes then, so nothing fades.
+     */
+    atOnce() {
+        this.setAttribute('data-hk-at-once', '');
+        cancelAnimationFrame(this.atOnceFrame);
+        this.atOnceFrame = requestAnimationFrame(() => { this.atOnceFrame = requestAnimationFrame(() => this.removeAttribute('data-hk-at-once')); });
+    }
+
     /** The tick boxes' state, and every selection bar that acts on this list. */
     sync() {
         const keys = this.keys;
+        const turned = [];
         for (const r of this.querySelectorAll('[data-pick]')) {
             const box = this.boxOf(r);
             const on = String(this.picked.has(r.dataset.pick));
-            if (box && box.getAttribute('aria-checked') !== on) box.setAttribute('aria-checked', on);
+            if (box && box.getAttribute('aria-checked') !== on) turned.push([box, on]);
         }
+        if (turned.length > 1) this.atOnce();
+        for (const [box, on] of turned) box.setAttribute('aria-checked', on);
         for (const all of this.querySelectorAll('[data-pick-all]')) {
             const scope = this.scopeOf(all), these = scope === this ? keys : this.keysIn(scope);
             const n = these.filter(k => this.picked.has(k)).length;
