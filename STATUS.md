@@ -4,13 +4,12 @@
 
 **Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
 where knowledge lives) is closed (§ Done). Two devices, told apart by house-style's transcripts
-(`~/.claude/projects/C--Coding-house-style`): the **older**'s from October, the **newer**'s 11-06.
-**Moving between devices** (12-05): done, reviewed, in all ten projects (`check-shared.sh`).
+(`~/.claude/projects/C--Coding-house-style`): the **older**'s from October, the **newer**'s 11-06;
+**moving between devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
-with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`.
-Agora is bootstrapped at H7 (`C:\Coding\Projects\Agora`, the owner, 12-02).
+**H7 tagged** (2026-12-02, the owner's word), on its items' gates with no whole run (as H6),
+*Changes* H7 in `INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
 **Then:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
 Round 53 (in Claude; the Library with the owner 12-04; the bell fix and its switch dropped, below, go into it); Agora's
 part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
@@ -51,19 +50,19 @@ Settings). At the carry, check its list part (stand-ins, row attrs) against H7's
 icon button's one icon no opens-here sign, `picks.js` marks any `[data-pick]` row,
 `elements.d.ts` types every observed attribute (suite `types`). **Watched:** weigh a change to
 `options.js` always taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b).
-**Configurator *tabs: About* fixed (12-05):** the suite's race: a part taken as open on its address
-and "ready" before the page's hashchange ran, About pressed on the page going; `partOpen` waits
-for the nav too, at all 5 (*find: Ctrl K*'s Back too), proved by a hashchange 300 ms late (old
-waits fail both, new pass). **Next:** no tag mid-carry
-(the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
+Configurator *tabs: About* fixed (586bc9f). **Next:** no tag mid-carry (the owner, 12-05):
+Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
 each gated as made. **Before the tag, done (12-05):** the bulk pick's fades (75926d8), `places.js`
 (9a62503), faint unticked boxes (07e72c7, a cover's unseen, `data-hk-any-picked` the app's);
 the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; its configurator 2 run in the *tabs: About*
 fix's gate (12-05): 11 ran, 11 caught, 0 missed; a whole run may be asked for (`places.html`, the owner's).
-**Exact next step:** the owner picks, for the re-audit, the card with links or the reader's
-loading; for the owner, Manhwara's *Movement*, Sonora's dialog.
+**Movement in H8** (the owner, 12-05): `INTERFACE.md` *Movement*, its house-rules twin declined
+as covered (the commit says how); both leave Manhwara's § Next at its H8 carry.
+**Exact next step:** Sonora's one-value dialog as a rule (prose; the kit's dialog doing it weighed
+at the re-audit), put to the owner. The card with links waits for the re-audit (the Search page
+is the carry's); the reader's loading is the kit's since H7 (`.hk-page-waiting`), checked at the carry.
 
 **Sessions run on either device** (the owner, 12-05): the start-of-session check brings each up to
 date. Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.

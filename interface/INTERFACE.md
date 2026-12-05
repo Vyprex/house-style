@@ -433,6 +433,39 @@ pills there — and every one of them is rebuilt once the owner sees it.
   own: the rows under it rise, focus on the next.
 - Bars across a screen are decided on arriving at it, never while it is looked at.
 
+### Movement
+
+How fast a screen answers and scrolls, judged by one set of rules on every screen (H8, from
+Manhwara's Round 19); what moves as an animation is *The look*'s motion. A screen names its kinds
+of movement, those it has a reason for (reading, browsing a list, reaching a far row of a long
+one fast): that movement is *normal* and seamless; any other is *abnormal*, which may degrade
+gracefully, what covers it costing only while it happens.
+
+- **A click is answered at once:** a move between screens complete, its text and the pictures
+  in view painted, within 50 ms, every time; what only a remote source has, the screen within
+  50 ms and its parts filling in as they come, never a blank screen. A reload within 500 ms.
+- **Normal movement is seamless, every frame:** no frame with a blank picture or row in view,
+  none held over 34 ms, judged frame by frame, never at a percentile: one blank cover is what
+  the eye sees. Its speeds come from a recording of the owner's own use, the hardest recorded
+  and 1.25 times it, never from a stress test.
+- **Abnormal movement degrades gracefully:** what is late fills in, nothing breaks, nothing is
+  blank half a second after it stops; what covers it has its costs as numbers (memory added and
+  given back, no idle work, no extra request).
+- **Idle is quiet:** two seconds after the last input, nothing the person started running, no
+  timer runs and no request goes.
+- **Memory stays flat:** over a session within about 10 % of where it stood after the first
+  pass over the screens; the page's elements under a cap the app sets.
+- **A remote source is asked only for what is looked at or near,** every ask through one gate.
+- **One place:** how screens load lives in one part of the app that imports nothing of its
+  screens, every number and timing in one file; a screen names what it shows and its kinds of
+  movement, never how it loads. The first is Manhwara's `web/src/movement/`; a second web app
+  that needs it lifts it into the kit (`KIT.md`) rather than writing its own. A mechanism stays
+  only while normal use shows its gain (`templates/DEVELOPMENT.md`).
+- **One check, every screen,** in an app with a long list, pictures or a reader, run as the
+  alignment check is: the recorded movement played on each screen at its speeds, every frame
+  read for a blank or a hold, every move between screens timed, each judgement shown to catch
+  a fault planted for it.
+
 ### The parts every app has
 
 Each is one part of the kit, used everywhere the app shows that kind of thing.
@@ -888,6 +921,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
 - **Settings:** a list of rows, each opening its own short screen.
 - Compose and Material 3 restyled to the house look: Material's tints, its stop dot on a
   progress bar and its elevation tint are switched off.
+- **Movement** holds the same budgets; its check is chosen with the owner when the first Android
+  app meets it.
 
 ## On the desktop
 
