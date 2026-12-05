@@ -9,8 +9,8 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
 between devices*; part 1 built; part 2 half built (12-05, § Next item 2 *Built so far*).
-**Exact next step:** item 2's *Left* in its order, from each project's `.device-data` (its
-own commit there, pushed); the tracks below after.
+**Exact next step:** item 2's *Left* in its order, from Manhwara's `.device-data` (held, the
+owner's call); the tracks below after.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -127,11 +127,11 @@ project as its shared files change (`check-shared.sh`).
    `session-start.sh` runs house-style's `switch.mjs waiting` as a background job beside the
    fetches when the layout is found, each line it says a `- `, its errors not shown, 30 s at
    most (12-05; 4 checks in `tests/session-start.sh` with a stand-in, 6 faults).
-   **Left, in order:** each project's
-   `.device-data`, its own commit, pushed: Manhwara `app/data/core.db`, `local/`, `!*.cbz`,
-   `!*.har`, `lock app/data/instance.lock`; MacroManager `config.json`; justmymodig and
-   skyblocktorei `run/saves/`, `run/options.txt`, `run/config/`; Novara
-   `%APPDATA%/Novara/sites/`; Vocara `recordings/` (its takes tracked, so skipped); README
+   Each project's `.device-data` committed and pushed (12-05, as listed above): MacroManager,
+   justmymodig, skyblocktorei, Novara, Vocara.
+   **Left, in order:** Manhwara's `.device-data` (`app/data/core.db`, `local/`, `!*.cbz`,
+   `!*.har`, `lock app/data/instance.lock`), held: its clone had another session's work
+   uncommitted (`PROJECT_MANIFEST.md`, `STATUS.md`, 12-05); README
    *Moving between devices* (and *What a project keeps outside git*); `gh repo create
    Vyprex/device-data --private --add-readme`, `switch.mjs schedule` and a first `leave` on the
    older device, then on the newer `arrive` and `schedule`; the `templates/AGENTS.md` line (run
