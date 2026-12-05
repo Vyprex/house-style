@@ -10,12 +10,14 @@
 <style>
     /* The page of moving around (places.js) and its suite's: three screens of an app, moving by
        links. Home arranges itself as an app's does as its covers come, a batch at a time, the shelf
-       above them last; the series page is whole at once; Settings has tabs, each a variant. Its
-       frame is not part of the kit. */
+       above them last; the series page is whole at once; Settings has tabs, each a variant; the
+       library's rows come as from the network, past the second a screen's own arranging takes,
+       into the page and into a box of its own height. Its frame is not part of the kit. */
     .kp { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
     .kp nav { display: flex; gap: var(--space-4); margin-bottom: var(--space-5); }
     .kp-shelf { height: 300px; margin-bottom: var(--space-4); border-radius: var(--radius); background: var(--surface); }
     .kp-row { height: 64px; display: flex; align-items: center; padding: 0 var(--space-4); border-bottom: 1px solid var(--hairline); }
+    .kp-box { height: 300px; overflow: auto; margin-bottom: var(--space-4); border: 1px solid var(--hairline); border-radius: var(--radius); }
 </style>
 </head>
 <body>
@@ -30,10 +32,12 @@
 
     const screen = document.getElementById('screen');
     const rows = (n, from = 1) => Array.from({ length: n }, (_, i) => `<div class="kp-row">Row ${from + i}</div>`).join('');
-    const nav = `<nav><a href="#home" data-step>Home</a><a href="#series" data-step>A series</a><a href="#settings/look" data-step>Settings</a></nav>`;
-    let drawing = 0;
+    const nav = `<nav><a href="#home" data-step>Home</a><a href="#series" data-step>A series</a><a href="#library" data-step>Library</a><a href="#settings/look" data-step>Settings</a></nav>`;
+    let drawing = 0, letGoBox = () => {};
     /** Draws the screen the address names; data-ready on the root once it has arranged itself. */
     function draw() {
+        letGoBox();
+        letGoBox = () => {};
         const at = ++drawing, [name, tab] = (location.hash.slice(1) || 'home').split('/');
         delete document.documentElement.dataset.ready;
         const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (at === drawing) document.documentElement.dataset.ready = 'true'; }));
@@ -52,6 +56,21 @@
         } else if (name === 'series') {
             screen.innerHTML = `${nav}<h1 class="hk-title">A series</h1>${rows(45)}`;
             ready();
+        } else if (name === 'library') {
+            // A few rows at once, the rest and the box's after 1.5 s, as Manhwara's library's from the
+            // network. The box's scroll is kept by the step it was drawn for, not while it is put back.
+            const step = places.currentStepKey();
+            screen.innerHTML = `${nav}<h1 class="hk-title">Library</h1><div class="kp-box" id="box"></div>${rows(12)}`;
+            const box = screen.querySelector('#box'), saved = places.boxScrollOf('shelf', step);
+            let boxSettling = saved !== undefined;
+            box.addEventListener('scroll', () => { if (!boxSettling) places.keepBoxScroll('shelf', box.scrollTop, step); }, { passive: true });
+            if (boxSettling) letGoBox = places.settleBox(box, saved, () => { boxSettling = false; });
+            setTimeout(() => {
+                if (at !== drawing) return;
+                box.insertAdjacentHTML('beforeend', rows(30));
+                screen.insertAdjacentHTML('beforeend', rows(60, 13));
+                ready();
+            }, 1500);
         } else {
             const tabs = ['look', 'reading', 'storage'].map(t => `<a href="#settings/${t}" data-variant${t === tab ? ' aria-current="page"' : ''}>${t}</a>`).join(' · ');
             screen.innerHTML = `${nav}<h1 class="hk-title">Settings</h1><p>${tabs}</p>${rows(45)}`;
@@ -60,6 +79,8 @@
     }
     let letGo = () => {};
     const arrive = y => { letGo(); draw(); letGo = places.settle(y); };
+    // For the suite: the screen shown drawn again and settled at y, as the app arrives, the hold before it let go.
+    window.hkArrive = arrive;
     addEventListener('popstate', () => arrive(places.placeOfStep()));
     // A link of the app's: a new screen a step of its own at the top, a variant the same step. A
     // middle-click or a modifier opens it as the browser does.

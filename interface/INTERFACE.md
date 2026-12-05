@@ -785,7 +785,8 @@ the first built so (H5); a part built before follows when it is next changed.
   it stands in, 18 corners, the kit's deep shadow (a grid's 12 stay the grid's), opening nothing,
   so not growing under the pointer. The app's own: where it stands.
 - **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
-  look. The app's own: which moves are a new screen and which a variant of the one shown.
+  look; at H8 also what a screen holds by step and a box's scroll. The app's own: which moves are
+  a new screen and which a variant of the one shown, and what each screen keeps.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button or a chip, its small size, the button keeping its height;
@@ -837,9 +838,14 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   mouse's back button, the browser's Back, the back gesture or the arrow alike — and so do
   Forward, a reload and the app's own lock. Each step of history keeps its own place, not one
   per address (the browser's own memory of places is off); it is held while the screen arranges
-  itself (as its covers come), and let go at the person's own scroll, click or key, or after a
-  second. A variant switched in place (a Settings tab, a list's view) replaces the step and
-  keeps its place (H5, item 7; Manhwara's Home left at 1600 comes back at 1600 by each).
+  itself (as its covers come), and let go at the person's own scroll, click or key, or once
+  reached: a second at the top; further down, waited for up to 4 s while the screen grows tall
+  enough to reach it (rows from the network) and held 0.4 s after. While the screen is cut short
+  of its place, its scroll is the screen arriving and not kept. A variant switched in place (a
+  Settings tab, a list's view) replaces the step and keeps its place (H5, item 7; Manhwara's Home
+  left at 1600 comes back at 1600 by each). What the screen held comes back with its step too —
+  a filter, a search, rows opened, a box's own scroll (held as the page's is) — while a new step
+  opens as new (H8, Manhwara's library and series page).
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
 - **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click

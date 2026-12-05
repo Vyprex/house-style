@@ -56,13 +56,11 @@ taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:*
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
 each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick's fades done
-(75926d8, suites passed: many rows in one press start no row's fade). **Half-done, uncommitted
-on disk:** `places.js` from Manhwara's `places.ts` (`currentStepKey`, visit state, `settleBox`,
-the 4 s wait then 0.4 s hold; no place kept only while the page is cut short of one: Manhwara's
-whole-hold pause lost a scroll made in a new screen's first second), its suite passing. **Exact
-next step:** re-point its 8 stale faults (`faults.mjs --planted`), checks and faults for what is
-new, *Back, Forward and a reload* in `INTERFACE.md`, configurator's *tabs: About* (scroll 0 now)
-weighed, commit; then **faint unticked boxes** (the owner, 12-05, "do it too"; Manhwara § Next:
+(75926d8, suites passed: many rows in one press start no row's fade); `places.js` from Manhwara's
+`places.ts` (12-05, its commit: visit state, `settleBox`, the 4 s wait; faults `places` 33 ran,
+32 caught, 1 missed, the test fixed, re-run 1 ran, 1 caught, 0 missed). **Configurator *tabs:
+About* fails on b92b8a3 too** (scratch copy, 12-05: About's pane never shows): steady, its own subject.
+**Exact next step:** **faint unticked boxes** (the owner, 12-05, "do it too"; Manhwara § Next:
 `hk-picks[data-hk-any-picked] … { opacity: 1 }` goes, *Picking several* in `INTERFACE.md` with
 it, list's *every row shows its box in full* check turned); then the gate `--changed 41226e9`.
 Then for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's

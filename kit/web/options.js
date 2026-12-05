@@ -712,11 +712,15 @@ export const parts = [
     { id: 'back', name: 'Back and reload', group: 'moving', state: built, line: 'Moving around',
         content: 'Which moves are a new screen and which a variant of the one shown (a Settings tab, a list\'s view).',
         fixed: ['A new screen opens at its top; Back, Forward and a reload bring each step back where it was left, one place a step, not an address',
-            'The place held while the screen arranges itself (its covers coming), let go at the person\'s own scroll, click or key, or after a second',
-            'The browser\'s own memory of places off; a variant switched replaces the step and keeps its place'],
+            'The place held while the screen arranges itself (its covers coming), let go at the person\'s own scroll, click or key, or once reached: a second at the top; further down, waited for up to 4 s while the screen grows to reach it (rows from the network), then 0.4 s',
+            'While the screen is cut short of its place, its scroll is the screen arriving, not kept',
+            'The browser\'s own memory of places off; a variant switched replaces the step and keeps its place',
+            'What a screen holds (a filter, a search, rows opened, a box\'s scroll) comes back with its step; the latest 100 steps kept'],
         use: ['places.js, no look: startPlaces(app) before the first screen is drawn, naming the app as data-app does; stepTo(address) for a new screen, then settle(0); replaceWith(address) for a variant, nothing scrolled.',
             'On loading, and on each popstate once the screen it names is drawn: settle(placeOfStep()), keeping what it returns to let go early when another screen comes first.',
-            'A screen scrolling within a box of its own (a reader): keepOwnPlace(place) as it moves, ownPlaceOfStep() as it arrives, undefined on a new step; the latest 50 steps kept.'] },
+            'A screen scrolling within a box of its own (a reader): keepOwnPlace(place) as it moves, ownPlaceOfStep() as it arrives, undefined on a new step; the latest 50 steps kept.',
+            'What a screen holds: currentStepKey() taken as it is drawn, then keepVisitState(slot, value, step), visitStateOf(slot, step) and clearVisitState(slot, step), named by that step, so what it keeps as it is left goes to its own.',
+            'A box scrolling within the screen (a list of its own height): keepBoxScroll(id, y, step) on its scroll, unless being put back; as it is drawn, settleBox(box, boxScrollOf(id, step), done) when there is one, its scroll the person\'s again at done.'] },
 
     // --- Patterns: the shell and its layers -------------------------------------------------
     { id: 'shell', name: 'Shell', group: 'patterns', state: built, line: 'On the desktop',
