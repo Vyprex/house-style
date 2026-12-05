@@ -55,16 +55,13 @@ taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:*
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick's fades done
-(75926d8, suites passed: many rows in one press start no row's fade); `places.js` from Manhwara's
-`places.ts` (12-05, its commit: visit state, `settleBox`, the 4 s wait; faults `places` 33 ran,
-32 caught, 1 missed, the test fixed, re-run 1 ran, 1 caught, 0 missed). **Configurator *tabs:
-About* fails on b92b8a3 too** (scratch copy, 12-05: About's pane never shows): steady, its own subject.
-**Faint unticked boxes** done (the owner, 12-05, "do it too"; Manhwara § Next): the any-picked
-rule gone, a ticked (or half) box in full by its own `aria-checked`, the others faint, a cover's
-unseen; `data-hk-any-picked` kept, the app's to read; *Picking several* in `INTERFACE.md`; list,
-list-options, controls, catalogue passed. **Exact next step:** the gate `--changed 41226e9`.
-Then for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
+each gated as made. **Before the tag, done (12-05):** the bulk pick's fades (75926d8), `places.js`
+(9a62503), faint unticked boxes (07e72c7, a cover's unseen, `data-hk-any-picked` the app's);
+the gate `--changed 41226e9`: 50 ran, 50 caught, 0 missed; configurator's 2 (`back's lines…`,
+`back's link…`) not run, its clean pass failing on *tabs: About* (About's pane never shows,
+steady since b92b8a3, its own subject); a whole run may be asked for (`places.html`, the owner's).
+**Exact next step:** the owner picks among configurator's *tabs: About* (then its 2 faults), and
+for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
 *Movement*, Sonora's dialog.
 
 **The next sessions run on the older device (the owner, 12-04),** set up (`check-device.mjs` all
