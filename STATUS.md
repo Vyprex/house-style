@@ -12,7 +12,7 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`.
 Agora is bootstrapped at H7 (`C:\Coding\Projects\Agora`, the owner, 12-02).
 **Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
-Round 53 (in Claude; the Library with the owner 12-04; the bell fix below goes into it); Agora's
+Round 53 (in Claude; the Library with the owner 12-04; the bell fix and its switch dropped, below, go into it); Agora's
 part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
 checked here by Claude later (§ Next *Agora's Playwright reach*).
 **The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
@@ -40,13 +40,9 @@ owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order m
 (Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara: Stacked.
 And `choosing.js` lets a row the pointer chose go as the pointer leaves the list, one chosen by
 ↓ ↑ staying (the search popup, a menu's search, the stepper's: the owner, 12-02), with its test.
-**Decided at H8 (12-05, the owner):** the bell's panel loses its foot switch (*Only series I'm
-caught up on*, the app's: Home, Library, Updates, the count; already in Settings and on Updates),
-its foot *See all* alone; the rule in `INTERFACE.md` *Stillness and layout* (a panel fitted to
-what it holds has no control changing how much it holds). Declined: opened size kept, six rows
-always (half empty, not clean: the owner), the switch by the heading (moves where the panel opens
-up from the rail's foot); no static check found. **Manhwara, at its carry:** drop the switch from
-`BellList` in `web/src/kit/shell.tsx` (its empty line still names the setting when on).
+**Decided at H8 (12-05, the owner; 2d66088):** the bell's panel loses its foot switch, the rule
+in `INTERFACE.md` *Stillness and layout*. **Manhwara, at its carry:** drop the switch from
+`BellList` in `web/src/kit/shell.tsx` (in Settings and on Updates already).
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
 Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
 **Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
@@ -59,8 +55,8 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 caught, 0 missed); Manhwara picks *Box*, a departure in its manifest meanwhile. Truly centred
 (b3b1ff7; 19 ran, 19 caught, 0 missed); Manhwara's words go at ~902 px, not ~743. **Watched (kit
 tail):** `--changed` never ran the catalogue's clean pass on b3b1ff7's `options.js` (fixed
-59fe92b); weigh a change to `options.js` always taking the catalogue. **Next:** H8's tag
-(its *Changes* entry names the closing-layout check, the panel rule and the items above).
+59fe92b); weigh a change to `options.js` always taking the catalogue. **Next:** no tag mid-carry
+(the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
