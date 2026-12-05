@@ -986,8 +986,9 @@ hk-filter[panel] .hk-badge { top: -6px; right: -6px; }
    (a chip's own place for them). */
 :is(.hk-list-tools, .hk-filter-panel) > hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); }
 /* The button that opens a menu: the value, then the opens-here sign; a chip's, the sort button's,
-   the pick menu's and the status picker's are their own, 14. */
-[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
+   the pick menu's and the status picker's are their own, 14. An icon button's one icon is no sign:
+   it is drawn as any icon button's (a row's ⋮ 18, the bell's the same with a count or none; H8). */
+[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill, .hk-icon-button) > .hk-icon:last-child { width: 16px; height: 16px; color: var(--text-muted); }
 hk-fit[data-menu-value] { text-align: left; }
 
 /* A dialog: a question or a picker, over a dimmed screen. Its actions at the end, the main one last. */
@@ -1897,10 +1898,11 @@ hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
    at the row's end, under the pointer or while a key has focus in the row; so the button is in the
    row's Tab order and the pointer never the only way. Its tooltip what it does, where the act is
    not what its name would say (Mark read: the chapters stay unread). Both stand in one place, so
-   nothing moves as they swap. */
+   nothing moves as they swap; the words take no press, so faded over the button (opacity paints
+   them a layer above it) they never keep a press from it (Manhwara's Mark read, H8). */
 .hk-row-end-swap { display: grid; flex: none; width: 104px; align-items: center; justify-items: end; }
 .hk-row-end-swap > * { grid-area: 1 / 1; transition: opacity var(--motion-quick); }
-.hk-row-end-swap > .hk-row-end-words { display: grid; grid-template-columns: auto minmax(48px, auto); align-items: center; column-gap: 10px; }
+.hk-row-end-swap > .hk-row-end-words { display: grid; grid-template-columns: auto minmax(48px, auto); align-items: center; column-gap: 10px; pointer-events: none; }
 .hk-row-end-swap > .hk-row-end-words > :not(.hk-badge) { grid-column: 2; text-align: right; font-size: var(--type-small); color: var(--text-faint); white-space: nowrap; }
 .hk-row-end-swap .hk-badge { grid-column: 1; min-width: 36px; }
 .hk-row-end-swap > .hk-icon-button { opacity: 0; }

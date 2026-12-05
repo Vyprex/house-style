@@ -45,21 +45,22 @@ in `INTERFACE.md` *Stillness and layout*. **Manhwara, at its carry:** drop the s
 `BellList` in `web/src/kit/shell.tsx` (in Settings and on Updates already).
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
 Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
-**Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
-owner); the kit tail (f257937; 6 ran, 6 caught, 0 missed): `--planted` finds a check by a word
-after a leading `${…}`, in all its suite's scripts (#63), the theme table holds every `paletteOf`
-key (#56), whole-run wording. Watched: configurator *tabs: About…* failed a clean pass (12-02, 12-03).
-**Also in H8, done (12-03):** the state line at its heading's line's end, its buttons still as its
-words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one takes it unchanged.
-**Also in H8, done (12-04):** the shell's search shape, *Pill* or *Box* (1e66af3; 5 ran, 5
-caught, 0 missed); Manhwara picks *Box*, a departure in its manifest meanwhile. Truly centred
-(b3b1ff7; 19 ran, 19 caught, 0 missed); Manhwara's words go at ~902 px, not ~743. **Watched (kit
-tail):** `--changed` never ran the catalogue's clean pass on b3b1ff7's `options.js` (fixed
-59fe92b); weigh a change to `options.js` always taking the catalogue. **Next:** no tag mid-carry
+**Also in H8, done, each gated (for *Changes*):** quiet focus kept (5b23fed), the kit tail
+(f257937, #63, #56), the state line at its heading's line's end (bedf434), the shell's search
+*Pill* or *Box* (1e66af3; Manhwara *Box*), truly centred (b3b1ff7). **Watched:** configurator
+*tabs: About…* failed a clean pass (12-02, 12-03); weigh a change to `options.js` always taking
+the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b). **Next:** no tag mid-carry
 (the owner, 12-05): Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
 sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made. Open requests (12-05): Manhwara 10, Sonora 1 (`check-shared.sh`).
+each gated as made. Requests read (12-05; Manhwara 10, Sonora 1): search shape, state line answered
+in H8; **done, suites passed, gate not yet run:** the row end's faded words take no press (Mark
+read), an icon button's one icon no opens-here sign (⋮ 18, the bell's still), `picks.js` marks any
+`[data-pick]` row, `elements.d.ts` types every observed attribute (suite `types`, new). **Exact
+next step:** `node kit/web/test/faults.mjs --changed 6237833` (detached), numbers to the owner and
+the next commit. Then, if the owner wants them before the tag, the bulk pick's fades, `places.js`;
+for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
+*Movement* section and Sonora's one-value dialog (11 requests, the owner's sorting of 12-05).
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;

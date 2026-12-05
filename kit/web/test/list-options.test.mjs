@@ -1083,6 +1083,15 @@ await p.mouse('mouseMoved', swapAt.x, swapAt.y, 'none'); await eased();
 const swapOver = JSON.parse(await p.js(swapOf));
 ok(swapOver.words === '0' && swapOver.act === '1,32,32,999px,8,Mark read: the chapters stay unread',
     `list in a layer, its end giving way: under the pointer the words gone, Mark read in their place, round, 32, 8 from the end, saying what it does (${JSON.stringify(swapOver)})`);
+// A real press at its centre reaches it: the faded words over it never take it (Manhwara's Mark
+// read did nothing, H7's carry). The press is caught before the stage acts on it.
+const actAt = JSON.parse(await p.js(`(() => { const act = [...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).querySelector('.hk-row-end-swap > button'), r = act.getBoundingClientRect();
+    window.pressedAct = null; addEventListener('click', e => { window.pressedAct = act.contains(e.target); e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
+    return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); })()`));
+await p.mouse('mouseMoved', actAt.x, actAt.y, 'none'); await eased();
+await p.mouse('mousePressed', actAt.x, actAt.y, 'left'); await p.mouse('mouseReleased', actAt.x, actAt.y, 'left');
+const pressedAct = await p.js('window.pressedAct');
+ok(pressedAct === true, `list in a layer, its end giving way: a press at Mark read's centre reaches it, not the faded words over it (${pressedAct})`);
 await p.mouse('mouseMoved', 1, 1, 'none'); await eased();
 await p.js(`[...document.querySelectorAll('#list .hk-row')].find(r => r.querySelector('.hk-badge')).querySelector('.hk-row-main').focus()`);
 await p.key('Tab'); await eased();

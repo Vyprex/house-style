@@ -181,6 +181,16 @@ await p.key('Tab'); await p.key('Tab', 8); await settled();
 const keyedBack = await now();
 ok(putBack === 'm-row,none,no tip' && escAgain === putBack && windowBack === putBack && keyedBack === 'm-row,solid,More actions',
     `icon button: focus put back with no ring and no tooltip, kept so after Esc again and the window left and come back; a key away and back brings both (${JSON.stringify({ putBack, escAgain, windowBack, keyedBack })})`);
+// An icon button that opens a menu is drawn as any icon button, its one icon no opens-here sign:
+// small, 18 (16 before, Manhwara's bin, H8), and under the pointer in the button's full ink.
+await middle(more);
+const moreAt = await rect(more);
+await p.mouse('mouseMoved', moreAt.l + moreAt.w / 2, moreAt.t + moreAt.h / 2, 'none'); await eased();
+const opener = JSON.parse(await p.js(`(() => { const b = document.querySelector(${q(more)}), i = b.querySelector('.hk-icon'), S = getComputedStyle, ink = document.createElement('i');
+    ink.style.color = 'var(--text)'; b.after(ink); const text = S(ink).color; ink.remove();
+    return JSON.stringify({ size: Math.round(i.getBoundingClientRect().width), inked: b.matches(':hover') && S(i).color === text }); })()`));
+await p.mouse('mouseMoved', 2, 2, 'none');
+ok(opener.size === 18 && opener.inked,`icon button opening a menu: its icon 18 as a small one's, in the button's ink under the pointer, no opens-here sign (${JSON.stringify(opener)})`);
 }
 
 // A press outside closes it and goes on to what it was aimed at: the row's ⋮ beside it opens its own

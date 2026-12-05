@@ -895,7 +895,7 @@ const faults = [
     { name: 'layer rows of 78 a sliver of the sixth', file: css, text: '.hk-in-layer > .hk-scroll:has(.hk-row > .hk-row-main > .hk-row-text > :nth-child(3)) { max-height: 390px; }', with: '', suite: 'list-options', check: 'list in a layer, in their own scroll: rows with two grey lines' },
     { name: 'layer rows under the bar', file: css, text: '.hk-in-layer > .hk-scroll:has(> hk-scrollbar:not([hidden])) > .hk-scroll-area { padding-right: var(--space-3); }', with: '', suite: 'list-options', check: 'list in a layer, in their own scroll' },
     { name: 'row end time first', file: css, text: '.hk-row-end-swap .hk-badge { grid-column: 1; min-width: 36px; }', with: '.hk-row-end-swap .hk-badge { grid-column: 3; min-width: 36px; }', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
-    { name: 'row end time 5 from the badge', file: css, text: 'align-items: center; column-gap: 10px; }', with: 'align-items: center; column-gap: 5px; }', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
+    { name: 'row end time 5 from the badge', file: css, text: 'align-items: center; column-gap: 10px; pointer-events: none; }', with: 'align-items: center; column-gap: 5px; pointer-events: none; }', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
     { name: 'row end time 11 px', file: css, text: '.hk-row-end-swap > .hk-row-end-words > :not(.hk-badge) { grid-column: 2; text-align: right; font-size: var(--type-small);', with: '.hk-row-end-swap > .hk-row-end-words > :not(.hk-badge) { grid-column: 2; text-align: right; font-size: var(--type-caption);', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
     { name: 'row end badges uneven', file: css, text: '.hk-row-end-swap .hk-badge { grid-column: 1; min-width: 36px; }', with: '.hk-row-end-swap .hk-badge { grid-column: 1; }', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
     { name: 'row end times ragged', file: css, text: '{ grid-column: 2; text-align: right; font-size', with: '{ grid-column: 2; font-size', suite: 'list-options', check: 'list in a layer, its end giving way: at rest' },
@@ -907,6 +907,9 @@ const faults = [
     { name: 'row end act by the pointer alone', file: css, text: ':is(:hover, :has(:focus-visible)) > .hk-row-end-swap > .hk-icon-button { opacity: 1; }', with: ':hover > .hk-row-end-swap > .hk-icon-button { opacity: 1; }', suite: 'list-options', check: 'list in a layer, its end giving way: by the keys' },
     { name: 'row end act square', file: css, text: '.hk-icon-button.round { border-radius: var(--radius-pill);', with: '.hk-icon-button.round {', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
     { name: 'row end act not round', file: recipe, text: '<button class="hk-icon-button small round" data-mark-one', with: '<button class="hk-icon-button small" data-mark-one', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
+    { name: 'own rows never marked', file: picks, text: "const items = '.hk-row, .hk-card, .hk-cover-card, [data-pick]';", with: "const items = '.hk-row, .hk-card, .hk-cover-card';", suite: 'controls', check: 'pick: an app\'s own row' },
+    { name: 'icon button opener drawn as a sign', file: css, text: '.hk-status-pill, .hk-icon-button) > .hk-icon:last-child', with: '.hk-status-pill) > .hk-icon:last-child', suite: 'layers', check: 'icon button opening a menu' },
+    { name: 'row end words take the press', file: css, text: 'column-gap: 10px; pointer-events: none; }', with: 'column-gap: 10px; }', suite: 'list-options', check: 'list in a layer, its end giving way: a press at Mark read' },
     { name: 'row end act off the row\'s inset', file: css, text: '.hk-row-end-swap > .hk-icon-button { opacity: 0; }', with: '.hk-row-end-swap > .hk-icon-button { margin-right: -2px; opacity: 0; }', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
     { name: 'top bar icon unlit while open', file: css, text: '.hk-icon-button:is([aria-current="page"], [aria-haspopup][aria-expanded="true"]) { background: var(--hover); color: var(--text); }', with: '', suite: 'configurator', check: 'shell stage: the bell lit while its list is open' },
     { name: 'row end act unsaid', file: 'kit/configurator/recipes/list.js', text: ' data-tip="Mark read: the chapters stay unread"', with: '', suite: 'list-options', check: 'list in a layer, its end giving way: under the pointer' },
@@ -1130,7 +1133,7 @@ const faults = [
     // A link in the accent among grey words, underlined under the pointer alone.
     { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'link among grey words' },
     // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was.
-    { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child {', with: '[aria-haspopup]:not(.hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
+    { name: 'chip sign 16', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill, .hk-icon-button) > .hk-icon:last-child {', with: '[aria-haspopup]:not(.hk-sort-menu, .hk-pick-menu, .hk-status-pill, .hk-icon-button) > .hk-icon:last-child {', suite: lo, check: 'chips: the ⌄ 14' },
     { name: 'lone chip centred', file: css, text: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); }', with: 'hk-chips.hk-filter-width > :is(.hk-chip, button) { width: var(--hk-filter-width, auto); justify-content: center; }', suite: lo, check: "chips: the lone chip's words" },
     { name: 'cross off its place', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: lo, check: "chips: a set chip's ×" },
     { name: 'cross off, the menus', file: css, text: 'position: absolute; top: 50%; right: 9px; translate: 0 -50%;', with: 'position: absolute; top: 50%; right: 5px; translate: 0 -50%;', suite: 'layers', check: "filter chip: its × centred" },
@@ -1334,7 +1337,7 @@ const faults = [
     { name: 'status chevron full', file: css, text: '.hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; opacity: 0.7; }', with: '.hk-status-pill > .hk-icon { flex: none; width: 14px; height: 14px; }', suite: 'layers', check: 'status picker: a dot 8' },
     { name: 'status named by its value', file: lay, text: "const name = item ? wordsOf(item) : unset ? this.getAttribute('placeholder') : this.value;", with: 'const name = this.value;', suite: 'layers', check: "status picker: named from its menu's item" },
     { name: 'status ARIA at the first open', file: lay, text: "if (menu && this.button.getAttribute('aria-controls') !== id) for (const [a, v] of", with: 'if (false) for (const [a, v] of', suite: 'layers', check: "status picker: a menu's button to assistive tech" },
-    { name: "status chevron a menu button's", file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill) > .hk-icon:last-child', with: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu) > .hk-icon:last-child', suite: 'layers', check: 'status picker: a dot 8' },
+    { name: "status chevron a menu button's", file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill, .hk-icon-button) > .hk-icon:last-child', with: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-icon-button) > .hk-icon:last-child', suite: 'layers', check: 'status picker: a dot 8' },
     { name: 'status colour resolved', file: lay, text: "const hue = item?.style.getPropertyValue('--hk-swatch').trim();", with: "const hue = item && getComputedStyle(item).getPropertyValue('--hk-swatch').trim();", suite: 'layers', check: "status picker: the kit's green kept" },
     { name: 'status fill lost', file: css, text: 'hk-status.hk-fill { display: flex; width: 100%; }', with: '', suite: 'layers', check: 'status picker: .hk-fill as wide' },
     { name: 'status hover same', file: css, text: '.hk-status-pill:hover { background: color-mix(in srgb, var(--hk-swatch, var(--text-muted)) 26%, transparent); }', with: '', suite: 'layers', check: 'status picker: 26 %' },
@@ -1672,7 +1675,7 @@ const faults = [
     { name: 'handle unnamed', file: ord, text: "this.button.setAttribute('aria-label', `Move ${this.getAttribute('name') ?? ''}`.trim());", with: '', suite: ro, check: 'order: the handle named for its row' },
     // Batch (4), point 3: the pick menu.
     { name: 'pick sign 16', file: css, text: '.hk-pick-menu .hk-icon { width: 14px; height: 14px; }', with: '', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
-    { name: 'pick sign an opener\'s', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill)', with: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-status-pill)', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
+    { name: 'pick sign an opener\'s', file: css, text: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-pick-menu, .hk-status-pill, .hk-icon-button)', with: '[aria-haspopup]:not(.hk-chip, .hk-sort-menu, .hk-status-pill, .hk-icon-button)', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
     { name: 'pick room too wide', file: css, text: 'width: 16px; height: 40px;', with: 'width: 20px; height: 40px;', suite: pm, check: 'pick menu: the ⌄ 14 in a room 16' },
     { name: 'pick sign at the start', file: css, text: 'grid-area: 1 / 1; justify-self: end; display: inline-grid;', with: 'grid-area: 1 / 1; display: inline-grid;', suite: pm, check: 'pick menu: the ⌄ straight after the box' },
     { name: 'head box pushed along', file: css, text: '.hk-list-head:has(> .hk-pick-menu) > .hk-check { grid-area: 1 / 1; }', with: '', suite: pm, check: 'pick menu: the ⌄ straight after the box' },
@@ -1782,6 +1785,9 @@ const faults = [
     // The configurator suite's wait for its stage's own transitions: the moving box read on its way. A wait
     // of its own running out is "a page with no stage never whole", above.
     { name: 'a place eased on the stage read at rest alone', file: inTests('configurator'), text: 'const stageEased = async () => { await p.drawn(); await until(`document', with: 'const stageEased = async () => { await p.drawn(); await until(`true || document', suite: 'configurator', check: 'motion stage: the box moves' },
+    // The elements' types (elements.d.ts) against what each element observes (H8, hk-number's icon).
+    { name: 'an observed attribute untyped', file: 'kit/web/elements.d.ts', text: 'required?: boolean; icon?: string };', with: 'required?: boolean };', suite: 'types', check: 'hk-number: every attribute' },
+    { name: 'an untyped element unread', file: 'kit/web/elements.d.ts', text: "'hk-icon': { name: string };", with: '', suite: 'types', check: 'hk-icon: every attribute' },
     // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets
     // through, and the command a project's check step runs.
     { name: 'display held no more', file: cl, text: ": subject ? properties.filter(p => p !== 'display') : [];", with: ': subject ? properties : [];', suite: 'closing-layout', check: 'display alone while open' },
@@ -2180,7 +2186,7 @@ const toolProof = [
             // places.html, once places' own, is loaded by configurator too since back's link opens it (11-27): no page is one suite's own now.
             ["a page two suites load", ['kit/web/test/places.html'], ['configurator', 'places'], true],
             ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
-            ['the browser', ['checks/browser.mjs'], all.filter(s => !['catalogue', 'theme', 'closing-layout'].includes(s)), true],
+            ['the browser', ['checks/browser.mjs'], all.filter(s => !['catalogue', 'theme', 'closing-layout', 'types'].includes(s)), true],
             ['a file of neither', ['README.md', 'kit/web/test/faults.mjs'], [], false],
         ];
         for (const [what, files, suites, isHarness] of cases) {

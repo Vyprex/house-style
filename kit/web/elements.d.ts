@@ -87,6 +87,10 @@ export interface HkPicksElement extends HTMLElement { value: string[]; readonly 
 export interface HkSelectionBarElement extends HTMLElement {}
 /** The house scrollbar of a .hk-scroll box. */
 export interface HkScrollbarElement extends HTMLElement {}
+/** An icon by its name, sized by the part it stands in. */
+export interface HkIconElement extends HTMLElement {}
+/** A long text cut at three lines with More / Less under it; [open] while the whole text shows. */
+export interface HkMoreElement extends HTMLElement {}
 
 declare global {
     interface HTMLElementTagNameMap {
@@ -94,6 +98,7 @@ declare global {
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-status': HkStatusElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
+        'hk-icon': HkIconElement; 'hk-more': HkMoreElement;
     }
 }
 
@@ -111,7 +116,7 @@ export interface HkAttributes {
     'hk-cycle': { modes?: string; value?: string; label?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string; mark?: boolean; bare?: boolean };
     'hk-field': {};
-    'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean };
+    'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean; icon?: string };
     'hk-ring': { value?: number | string; halted?: boolean };
     'hk-color': { value?: string; label?: string };
     'hk-reset': { for?: string };
@@ -119,9 +124,11 @@ export interface HkAttributes {
     'hk-popover': { id: string; label?: string };
     'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' | 'three'; out?: string };
     'hk-filter': { menu: string; label: string };
-    'hk-status': { menu: string; value?: string };
+    'hk-status': { menu: string; value?: string; placeholder?: string };
     'hk-sort-direction': { order?: Order; first?: Order; orders?: string };
     'hk-picks': { main?: boolean | '' };
     'hk-selection-bar': { for: string; hidden?: boolean };
     'hk-scrollbar': { arrows?: boolean | '' };
+    'hk-icon': { name: string };
+    'hk-more': { open?: boolean | '' };
 }
