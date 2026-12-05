@@ -421,6 +421,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - The rows of one list are one height, its columns one width; every list's tick boxes stand at
   the same distance from its edge.
 - A panel or menu opens where there is room, upwards near the bottom, never off the screen.
+- **A panel fitted to what it holds has no control that changes how much it holds** (H8, the
+  owner's word, 12-05): such a control (a switch or a filter that adds or takes rows) goes on
+  the page the panel leads to, or in Settings where it is the app's. Reason: the panel grows or
+  shrinks as it acts, moving the control under the pointer, and at its head it moves too where
+  the panel opened upwards from its foot (the bell's at the rail's); kept at its opened size or
+  at six rows high, it stands half empty. Taking away the row acted on (*Mark read*) is a list's
+  own: the rows under it rise, focus on the next.
 - Bars across a screen are decided on arriving at it, never while it is looked at.
 
 ### The parts every app has
@@ -932,7 +939,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   a panel under it with its end at the bell's in a top bar, beside the rail with its top at the
   bell's (its foot at the bell's foot where there is no room below); opened by a key, focus on
   its first control, a link before a button. What it holds is the app's: Manhwara's list of new
-  chapters waits for its carry in `reviews/h5-2026-11-18/manhwara/`.
+  chapters waits for its carry in `reviews/h5-2026-11-18/manhwara/`; at its foot the link to the
+  whole list alone, a setting of what the bell counts on that page and in Settings, not in the
+  panel (H8, *Stillness and layout*).
 - **Pointer:** a hover marks what will act; every icon button has a tooltip.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a

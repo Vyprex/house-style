@@ -40,9 +40,13 @@ owner's word) or *In a line* (`.hk-in-line`, the 11-23 look); the spans' order m
 (Manhwara's time-first `shell.tsx` dropped its badge a row, fixed there). Manhwara: Stacked.
 And `choosing.js` lets a row the pointer chose go as the pointer leaves the list, one chosen by
 ↓ ↑ staying (the search popup, a menu's search, the stepper's: the owner, 12-02), with its test.
-**Open, with the owner at H8:** under six rows the bell's panel fits them, so its foot switch moves
-as it shrinks the list (stillness). Weighed: the panel keeps its opened size while open (any
-panel; the owner doubts it looks clean); six rows high always; the setting by the heading; a check.
+**Decided at H8 (12-05, the owner):** the bell's panel loses its foot switch (*Only series I'm
+caught up on*, the app's: Home, Library, Updates, the count; already in Settings and on Updates),
+its foot *See all* alone; the rule in `INTERFACE.md` *Stillness and layout* (a panel fitted to
+what it holds has no control changing how much it holds). Declined: opened size kept, six rows
+always (half empty, not clean: the owner), the switch by the heading (moves where the panel opens
+up from the rail's foot); no static check found. **Manhwara, at its carry:** drop the switch from
+`BellList` in `web/src/kit/shell.tsx` (its empty line still names the setting when on).
 Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
 Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
 **Also in H8, done (12-02):** quiet focus kept (5b23fed; 9 ran, 9 caught, 0 missed; works, the
@@ -55,8 +59,8 @@ words change (stillness, the owner's catch); Manhwara's `.hk-group-title` one ta
 caught, 0 missed); Manhwara picks *Box*, a departure in its manifest meanwhile. Truly centred
 (b3b1ff7; 19 ran, 19 caught, 0 missed); Manhwara's words go at ~902 px, not ~743. **Watched (kit
 tail):** `--changed` never ran the catalogue's clean pass on b3b1ff7's `options.js` (fixed
-59fe92b); weigh a change to `options.js` always taking the catalogue. **Next (a new session):**
-H8's open item with the owner, the bell's panel under six rows (above); then H8's tag.
+59fe92b); weigh a change to `options.js` always taking the catalogue. **Next:** H8's tag
+(its *Changes* entry names the closing-layout check, the panel rule and the items above).
 
 **The next sessions run on the older device (the owner, 12-04);** its setup is done (every clone
 pulled and hooked, Agora cloned, Manhwara's `app/`, `local/`, `branch-src` worktree and `web/dist`;
