@@ -62,18 +62,18 @@ the 4 s wait then 0.4 s hold; no place kept only while the page is cut short of 
 whole-hold pause lost a scroll made in a new screen's first second), its suite passing. **Exact
 next step:** re-point its 8 stale faults (`faults.mjs --planted`), checks and faults for what is
 new, *Back, Forward and a reload* in `INTERFACE.md`, configurator's *tabs: About* (scroll 0 now)
-weighed, commit; then the gate `--changed 41226e9` (29 faults now). Then for the re-audit, the
-card with links, the reader's loading; for the owner, Manhwara's *Movement*, Sonora's dialog.
+weighed, commit; then **faint unticked boxes** (the owner, 12-05, "do it too"; Manhwara § Next:
+`hk-picks[data-hk-any-picked] … { opacity: 1 }` goes, *Picking several* in `INTERFACE.md` with
+it, list's *every row shows its box in full* check turned); then the gate `--changed 41226e9`.
+Then for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
+*Movement*, Sonora's dialog.
 
-**The next sessions run on the older device (the owner, 12-04);** its setup is done (clones
-pulled and hooked, Agora, Manhwara's `app/`, `local/`, `branch-src`, `web/dist`; `check-device.mjs`
-all ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Context7
-closed (12-04; the newer device: `claude plugin uninstall context7@claude-plugins-official`).
-**Left on disk** (newer device): for the owner to carry over, in Manhwara's `local/`,
-`carry-h7-2026-12-04.zip` (192 MB) and `app-2026-12-04.zip` (1.2 GB, unpacked to its `app/`);
-`house-chrome-*` in temp pile up (2.7 GB removed 12-03; `browser.mjs` close(), 300 ms); a WinGet
-Claude Code 2.1.330 behind `~/.local/bin`'s 2.1.335 on PATH (the owner's call); `check-device.mjs`
-12-04 all ok but `kotlin-lsp --stdio` (exits 7; the older's 271.3588.0 runs: likely an old build).
+**The next sessions run on the older device (the owner, 12-04),** set up (`check-device.mjs` all
+ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Context7 closed
+(12-04; the newer device: `claude plugin uninstall context7@claude-plugins-official`).
+**Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB) and
+`app-2026-12-04.zip` (1.2 GB) for the owner to carry; `house-chrome-*` in temp pile up; a WinGet
+Claude Code 2.1.330 (the owner's call); `kotlin-lsp` exits 7. Here: `%TEMP%\house-faults-NO02GT`.
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
