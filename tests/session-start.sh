@@ -182,6 +182,25 @@ at_remote "$ss/elsewhere/Projects/D" && fail "session-start: a clone outside the
 behind_all; git -C "$lay/Projects/A" worktree add -q "$ss/wt-A" -b wt 2> /dev/null; c="$ss/wt-A"; check
 none_behind "session-start: from a project's worktree, its layout found the same" \
   "$lay/house-style" "$lay/Specs" "$lay/Projects/B" "$lay/Projects/C"
+# The data outside git: house-style's tools/switch.mjs, here a stand-in that, asked `waiting`,
+# says what the layout folder's switch-says holds, with a noise on stderr.
+mkdir -p "$lay/house-style/tools"
+cat > "$lay/house-style/tools/switch.mjs" <<'EOF'
+import { readFileSync } from 'node:fs';
+if (process.argv[2] !== 'waiting') process.exit(2);
+console.error('a noise on stderr');
+process.stdout.write(readFileSync(new URL('../../switch-says', import.meta.url), 'utf8'));
+EOF
+git -C "$lay/house-style" add -A && git -C "$lay/house-style" commit -q -m "Switch" -m "Body." &&
+  git -C "$lay/house-style" push -q origin main 2> /dev/null
+: > "$lay/switch-says"; c="$lay/Projects/A"; check
+quiet "session-start: nothing waiting from another device, nothing said, nor the switch's errors"
+printf '%s\n' 'newer data from another device waits for P: run arrive now.' 'the last leave: Q undone.' > "$lay/switch-says"; check
+says "session-start: from a project, newer data waiting said" '^- newer data from another device waits for P: run arrive now\.$'
+says "session-start: ... each line it says" '^- the last leave: Q undone\.$'
+printf '%s\n' 'newer data waits.' > "$lay/switch-says"; c="$lay/house-style"; check
+says "session-start: from house-style too" '^- newer data waits\.$'
+: > "$lay/switch-says"
 
 diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&
