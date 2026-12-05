@@ -9,8 +9,7 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
 between devices*; part 1 built, part 2 dropped (§ Next item 2: nothing outside git moves).
-**Exact next step:** the owner deletes `Vyprex/device-data` (`gh` lacks `delete_repo`); item 3
-if the session sees fit; then the tracks below.
+**Exact next step:** item 3 if the session sees fit; then the tracks below.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -103,8 +102,7 @@ project as its shared files change (`check-shared.sh`).
    again from commits, its `core.db` the owner's library (all 45 series on AniList, nothing
    waiting), MacroManager's macros and Novara's sites the owner's, the test worlds the work's
    only if committed. An app's own data on every device is that app's feature, in its project.
-   README *Moving between devices* says so. **Left:** the owner deletes `Vyprex/device-data`
-   (one upload of 12-05 in it; `gh auth refresh -s delete_repo` first).
+   README *Moving between devices* says so. `Vyprex/device-data` deleted (12-05).
 3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names no path outside
    git that a next session needs, never one in temp (rule 11 of `templates/AGENTS.md`); README *A new
    device* lists in one place what is signed in on each device (`gh`, Claude Code, `agy`,
