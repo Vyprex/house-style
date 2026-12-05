@@ -9,8 +9,8 @@ device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
 **First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
 between devices*; part 1 built; part 2 half built (12-05, § Next item 2 *Built so far*).
-**Exact next step:** `tests/switch-faults.mjs` and its run, then the rest of item 2's *Left*
-in its order; the tracks below after.
+**Exact next step:** item 2's *Left* in its order, from `session-start.sh` running
+`switch.mjs waiting`; the tracks below after.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
@@ -116,15 +116,15 @@ project as its shared files change (`check-shared.sh`).
    (Manhwara's `page-cache` and `covers`, 1.16 GB, fetched again; Novara's `cache.db`), builds,
    `.venv`; the DPAPI-sealed logins never (signed in again on each device).
    **Built so far (12-05):** `tools/switch.mjs` (`leave`, `arrive [<p>] [--theirs|--mine]`,
-   `waiting`, `schedule`/`unschedule`; its head says how), `node tests/switch.test.mjs` (33
-   checks, all pass, two scratch devices, ~9 s). Chosen at the build, for the owner to hear: the
+   `waiting`, `schedule`/`unschedule`; its head says how), `node tests/switch.test.mjs` (46
+   checks, all pass, two scratch devices, ~10 s), its faults `node tests/switch-faults.mjs`
+   (55, four at once, ~4 min; not the real remote nor `schedule`, which no check reaches). Chosen at the build, for the owner to hear: the
    list is each project's committed `.device-data` (gitignore-like; `!` leaves out, `lock <file>`
    waits on a program); a changed project goes whole, one release per project, 3 snapshots kept;
    the device's state in `%LOCALAPPDATA%\house-switch`; what git tracks never moves; a SQLite
    file's fingerprint is its backup's hash (a checkpoint as its program closes is no change);
    `arrive` moves aside all or nothing (a file in use puts back what moved).
-   **Left, in order:** `tests/switch-faults.mjs` (plants in a copy, `SWITCH=<copy>`, as
-   `session-start-faults.sh`) and its run; `session-start.sh` runs `switch.mjs waiting` in a
+   **Left, in order:** `session-start.sh` runs `switch.mjs waiting` in a
    background job when the layout is found (its checks and faults); each project's
    `.device-data`, its own commit, pushed: Manhwara `app/data/core.db`, `local/`, `!*.cbz`,
    `!*.har`, `lock app/data/instance.lock`; MacroManager `config.json`; justmymodig and
