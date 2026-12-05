@@ -7,11 +7,16 @@ where knowledge lives) is closed (§ Done). Two devices, both with `C:\Coding\Sp
 by house-style's transcripts (`~/.claude/projects/C--Coding-house-style`), which never leave a
 device: the **older**'s go back to October, the **newer**'s begin 2026-11-06.
 
+**First (the owner, 12-05, before the kit's tracks): moving between devices**, § Next *Moving
+between devices*: every clone up to date at session start, then `tools/switch.mjs` moving the
+data outside git through a private snapshot repository, a scheduled task uploading it.
+**Exact next step:** its part 1, the start-of-session check; the tracks below resume after.
+
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (2026-12-02, Manhwara ready for its carry: the owner's word), on its items' gates
 with no whole run (the owner's word, as H6), *Changes* H7 in `INTERFACE.md`.
 Agora is bootstrapped at H7 (`C:\Coding\Projects\Agora`, the owner, 12-02).
-**Exact next step:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
+**Then:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
 Round 53 (in Claude; the Library with the owner 12-04; the bell fix and its switch dropped, below, go into it); Agora's
 part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding
 checked here by Claude later (§ Next *Agora's Playwright reach*).
@@ -65,8 +70,7 @@ for the re-audit, the card with links, the reader's loading; for the owner, Manh
 *Movement*, Sonora's dialog.
 
 **The next sessions run on the older device (the owner, 12-04),** set up (`check-device.mjs` all
-ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration. Context7 closed
-(12-04; the newer device: `claude plugin uninstall context7@claude-plugins-official`).
+ok). Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 **Left on disk** (newer device): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB) and
 `app-2026-12-04.zip` (1.2 GB) for the owner to carry; `house-chrome-*` in temp pile up; a WinGet
 Claude Code 2.1.330 (the owner's call); `kotlin-lsp` exits 7. Here: `%TEMP%\house-faults-NO02GT`.
@@ -77,6 +81,46 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
+
+**Moving between devices (agreed 2026-12-05, the owner).** A switch starts from work pushed (no
+switch mid-session, the owner's word); what is made seamless is everything around it. Measured
+12-05 on one device: `Specs` 49 commits behind, no session having opened in it; what lives
+outside git listed below. Each part committed and gated as kit work is, carried into every
+project as its shared files change (`check-shared.sh`).
+1. **Every clone up to date at session start.** The start-of-session check
+   (`templates/claude/hooks/session-start.sh`, every project's copy, and `agy.mjs`'s) fetches
+   house-style, `Specs` and every project in parallel, found from the layout of README *The
+   folders* (no path written in a project's file, rule 4), and fast-forwards each with nothing
+   uncommitted; the rest it names. Within the hook's 30 s; offline it says nothing new. Its
+   faults planted in `tests/tooling.sh`.
+2. **The data outside git moves:** `tools/switch.mjs leave` / `arrive`, and in each project a
+   committed list of what moves (its form chosen at the build). `leave` names any clone not
+   committed or not pushed, then zips each project's moving data, only what changed since its
+   last upload, as a release file of **one new private repository** (the owner's pick over each
+   project's own releases and a drive folder; its name proposed `Vyprex/device-data`, created
+   with `gh` once the owner agrees the name). `arrive` unpacks a newer snapshot, the copy it
+   replaces kept aside; both sides changed since the last switch: both kept, the owner asked;
+   never overwritten silently; then `check-device.mjs --programs`. The session-start check says
+   when newer data waits, and the session runs `arrive` as it runs `git pull` (the rule in
+   `templates/AGENTS.md`). **Leaving is automatic** (the owner, 12-05): a Windows scheduled task
+   uploads on lock and sleep and every few hours; unpushed work only reported, never committed.
+   Manhwara's `core.db` copied safely with the app open (SQLite's backup), never replaced while
+   the app runs (`app/data/instance.lock`).
+   **What moves** (12-05, proposed and left so by the owner): Manhwara `app/data/core.db` and
+   `local/` but downloaded chapters (re-hosting, its `DEVELOPMENT.md`); MacroManager
+   `config.json` (not committed: it may hold one device's screen positions);
+   justmymodig's and skyblocktorei's `run/saves`, `run/options.txt`, `run/config`; Novara's
+   `%APPDATA%\Novara\sites`; Vocara's `recordings/` beyond the committed takes. **Not:** caches
+   (Manhwara's `page-cache` and `covers`, 1.16 GB, fetched again; Novara's `cache.db`), builds,
+   `.venv`; the DPAPI-sealed logins never (signed in again on each device).
+3. **The rest, if and how the session sees fit (the owner, 12-05):** § Now names a path outside
+   git only inside what moves, never in temp (rule 11 of `templates/AGENTS.md`); README *A new
+   device* lists in one place what is signed in on each device (`gh`, Claude Code, `agy`,
+   Manhwara's Asura and AniList logins, the paired phone); there, too, that connectors and skills
+   come with the claude.ai account, not the device (a session of 12-05 changed account and met a
+   Context7 connector after the plugin was closed 12-04; the newer device still runs `claude
+   plugin uninstall context7@claude-plugins-official` if not done); `check-device.mjs --apply`
+   merging README's settings blocks, if it stays small.
 
 **The kit in batches — the plan (agreed 2026-11-13).** The house interface every existing
 project needs is built first; the projects that work lose nothing meanwhile, and each moves onto
