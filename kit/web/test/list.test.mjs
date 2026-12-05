@@ -185,7 +185,10 @@ ok(JSON.stringify(await picked()) === JSON.stringify([keys[1]]), 'pick: a click 
 // another row's ground alone was passed by the hover with no tint at all, H7).
 const pickedGround = await p.js(`getComputedStyle(document.querySelector('#lib .hk-row:nth-child(2)')).backgroundColor`), softTint = await colourOf('var(--accent-soft)');
 ok(pickedGround === softTint, `pick: a picked row is marked, in the accent's tint under the pointer too (${pickedGround}, ${softTint})`);
-ok(await full('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, every row shows its box in full');
+ok(await faint('#lib .hk-row:nth-child(9) .hk-check'), 'ticks: once one is ticked, the other rows\' boxes stay faint');
+// The pointer gone from its row, the ticked box stays in full, the others faint (H8, Manhwara's request).
+await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+ok(await full('#lib .hk-row:nth-child(2) .hk-check') && await faint('#lib .hk-row:nth-child(3) .hk-check'), 'ticks: a ticked box stays in full with the pointer gone, the others faint');
 ok(await p.js(`document.querySelector('#lib [data-pick-all]').getAttribute('aria-checked')`) === 'mixed', 'pick: the head\'s box shows some');
 ok((await said()) === 'lib said change: 1 picked', 'pick: the list says change');
 const deleteText = () => p.js(`document.querySelector('#bar-foot [value="delete"]').textContent.trim()`);
@@ -802,8 +805,8 @@ ok(await opacity('#lib-rows > :first-child .hk-check') === 1 && await opacity('#
 await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 await p.js(`document.getElementById('lib').value = ['s2']`); await eased();
 const picked1 = await p.js(`(() => { const a = document.querySelector('#lib-rows [data-pick="s2"]'), c = getComputedStyle(a.querySelector('.hk-cover-picture'));
-    return { ring: c.outlineWidth + ' ' + c.outlineStyle + ' ' + c.outlineColor + ' ' + c.outlineOffset, seen: [...document.querySelectorAll('#lib-rows .hk-check')].every(b => getComputedStyle(b).opacity === '1') }; })()`);
-ok(picked1.ring === `2px solid ${accent} 2px` && picked1.seen, `covers: a picked cover ringed in the accent 2 outside it; every tick box seen while one is picked (${JSON.stringify(picked1)})`);
+    return { ring: c.outlineWidth + ' ' + c.outlineStyle + ' ' + c.outlineColor + ' ' + c.outlineOffset, seen: [...document.querySelectorAll('#lib-rows .hk-check')].map(b => (b.closest('[data-pick="s2"]') ? 'picked ' : 'other ') + getComputedStyle(b).opacity).filter((s, i, all) => all.indexOf(s) === i).sort().join() }; })()`);
+ok(picked1.ring === `2px solid ${accent} 2px` && picked1.seen === 'other 0,picked 1', `covers: a picked cover ringed in the accent 2 outside it; its tick box seen, the others' unseen (${JSON.stringify(picked1)})`);
 await p.js(`document.getElementById('lib').value = []`); await settled();
 const coverBox = n => p.js(`(() => { const r = document.getElementById('lib').rows()[${n}].querySelector('.hk-check').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
 const firstBox = await coverBox(0), thirdBox = await coverBox(2), coverKeys = await shownKeys();

@@ -492,7 +492,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   no picking, no filters and no columns. Reason: the bell's list and the search's results were
   one list built twice at two sets of figures (H5, item 20); one kind holds them at one. Tick
   boxes appear for picking several (a long press on Android; on the desktop a tick box on every
-  row, faint until its row is hovered or one is ticked) and bring
+  row, faint until its row is hovered, in full while ticked, the others staying faint: a ticked
+  box, filled in the accent, stands out by itself; H8, Manhwara's request) and bring
   the **selection bar**, floating at the screen's foot so nothing in the list moves: how many are
   picked of all (*Selected 3 / 54*: *Selected* and */ 54* muted at the regular weight, only the
   count bold in full ink, its figures of one width), then *Clear* in the accent, which leaves
@@ -968,7 +969,7 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   keys of its own (a slider of one's own) takes focus as ↓ ↑ reach it, and ↓ ↑ from it go back.
 - **Everything that leads somewhere is a real link**, so a middle-click opens it in a new tab
   (in a browser-drawn interface).
-- **Picking several:** a tick box on each row, shown on hover or once one is ticked; Shift-click
+- **Picking several:** a tick box on each row, faint, in full on hover or while ticked; Shift-click
   picks a run.
 - **A picker, a question:** a dialog over the screen; actions on a row: a menu from its ⋮, and
   the same menu on a right-click.

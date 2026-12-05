@@ -322,8 +322,8 @@ const listOf = n => n.closest('hk-picks, .hk-list');
 const marked = list => list?.toggleAttribute('data-hk-sub-rows', !!list.querySelector('.hk-row-toggle'));
 const found = t => { openOf(t); const list = listOf(t); if (list && !list.hasAttribute('data-hk-sub-rows')) marked(list); };
 // A row, card or cover is marked data-hk-picked while a tick box in it is ticked, and a list holding
-// one data-hk-any-picked, whoever ticks it, before the frame is drawn (kit.css tints the row and shows
-// every box by them: any :has() over aria-checked made each press work out the whole list's style
+// one data-hk-any-picked, whoever ticks it, before the frame is drawn (kit.css tints the row by the first,
+// the second the app's to read: any :has() over aria-checked made each press work out the whole list's style
 // again, H7, kit/measure/check-cost.mjs); an app's own row, any [data-pick], is marked alike (H8).
 const items = '.hk-row, .hk-card, .hk-cover-card, [data-pick]';
 const boxes = n => (n.matches('.hk-check') ? [n] : n.querySelectorAll('.hk-check'));

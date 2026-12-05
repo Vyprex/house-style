@@ -60,9 +60,10 @@ each gated as made. **Before the tag (the owner, 12-05, "do 1"):** the bulk pick
 `places.ts` (12-05, its commit: visit state, `settleBox`, the 4 s wait; faults `places` 33 ran,
 32 caught, 1 missed, the test fixed, re-run 1 ran, 1 caught, 0 missed). **Configurator *tabs:
 About* fails on b92b8a3 too** (scratch copy, 12-05: About's pane never shows): steady, its own subject.
-**Exact next step:** **faint unticked boxes** (the owner, 12-05, "do it too"; Manhwara § Next:
-`hk-picks[data-hk-any-picked] … { opacity: 1 }` goes, *Picking several* in `INTERFACE.md` with
-it, list's *every row shows its box in full* check turned); then the gate `--changed 41226e9`.
+**Faint unticked boxes** done (the owner, 12-05, "do it too"; Manhwara § Next): the any-picked
+rule gone, a ticked (or half) box in full by its own `aria-checked`, the others faint, a cover's
+unseen; `data-hk-any-picked` kept, the app's to read; *Picking several* in `INTERFACE.md`; list,
+list-options, controls, catalogue passed. **Exact next step:** the gate `--changed 41226e9`.
 Then for the re-audit, the card with links, the reader's loading; for the owner, Manhwara's
 *Movement*, Sonora's dialog.
 

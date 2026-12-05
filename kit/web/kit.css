@@ -1412,14 +1412,15 @@ html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background:
 .hk-row-group { transition: none var(--motion) var(--ease); }
 
 /* A row's tick box, on the desktop: faint at rest; in full on hover or when the keys reach it, and
-   on every row once one is ticked. A box the pointer pressed keeps focus quietly and goes faint
-   with the rest. */
+   while it is ticked (or half, a group's). The others stay faint while some are ticked: a ticked
+   box, filled in the accent, stands out by itself (H8, Manhwara's request). A box the pointer
+   pressed keeps focus quietly and goes faint with the rest. */
 hk-picks :is(.hk-row, .hk-card, .hk-cover-card) .hk-check { opacity: 0.35; user-select: none; transition: opacity var(--motion-quick), background var(--motion) var(--ease), border-color var(--motion) var(--ease); }
 /* Half on a card, whose picture glows behind it; none on a cover, until the pointer is over it. */
 hk-picks .hk-card .hk-check { opacity: 0.5; }
 hk-picks .hk-cover-card .hk-check { opacity: 0; }
 hk-picks :is(.hk-row, .hk-card, .hk-cover-card):is(:hover, :has(.hk-check:focus-visible:not([data-hk-quiet]))) .hk-check,
-hk-picks[data-hk-any-picked] :is(.hk-row, .hk-card, .hk-cover-card) .hk-check.hk-check.hk-check { opacity: 1; }
+hk-picks :is(.hk-row, .hk-card, .hk-cover-card) .hk-check:is([aria-checked="true"], [aria-checked="mixed"]) { opacity: 1; }
 /* Many rows ticked or unticked in one press (picks.js marks the list data-hk-at-once): no row's
    fade starts, its shade, its box's fill and showing, its tick; the box pressed keeps its own (H8).
    By the marks alone, as *Animations* switches a kind off: no part restyles another's pieces. */
