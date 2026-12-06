@@ -56,9 +56,13 @@ faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s)
 **Done, H8 (12-06, the owner's word, Manhwara's cursor flicker): menus and panels take no history
 entry**, dialogs keep theirs (the commit after 7577547); Alt+← and the back button (pointerup 3)
 close a menu on top; `waits.mjs` rests on `dialog[open]`. Suites 13 ran, 12 passed (`places` once
-under load, twice alone); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Waiting on the
-owner:** the gate `--changed 6dea0ab` is 1152 faults (1117 via `waits.mjs`), ~19 h at 1 at once;
-recommended the layers suite's faults whole and every `no wait ran out` fault instead. **Then:**
+under load, twice alone); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Its gate, the
+owner's choice (12-06):** not `--changed 6dea0ab` (1152 faults) nor layers' 220 whole (not worth
+it for a change this small): that a wait still runs out in each suite `waits.mjs` serves, by name:
+5 ran, 5 caught, 0 missed (414 s, 1 at once). **Left of it:** `a wait of the controls suite runs
+out`, not run: controls' clean pass failed twice on the stepper's timing (189, 192 ms of 150),
+Brave and `agy` open; by name on a freer device. **Asked, not answered:** whether a changed test
+file still adds its suite's faults whole (*Kit work*, below), the rule that made the 220. **Then:**
 the probe re-run (A, B; ~15 s of the owner's mouse, said first); § Next *Back, audited*.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.

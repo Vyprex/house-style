@@ -54,3 +54,8 @@ A lesson is lifted only when all three hold:
   data, nothing the work needed, and the tool went the same day. A proposal for a mechanism
   first asks of each thing it would handle what the goal needs of it; the answers may leave no
   mechanism to build.
+- **A bare "go" opening a session answers nothing the status says waits on the owner**
+  (2026-12-06): a fresh session read a choice between two long test runs as waiting on the owner,
+  took the owner's one word as a yes to the one it had recommended, and started hours of work the
+  owner then stopped as out of all proportion to the change. What waits on the owner is asked
+  again in the session that acts on it, with its cost beside the size of the change it guards.
