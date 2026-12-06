@@ -741,7 +741,9 @@ the first built so (H5); a part built before follows when it is next changed.
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
   the keyboard, one row each; or a click on it, opening a menu (*Move up, Move down, Move to top,
-  Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Each
+  Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Where
+  moving things is a part's purpose, there is a click way that fits it; where it is an extra,
+  dragging and the keys are enough (the owner, 12-06: the theme cards, dragged or Alt+← →). Each
   move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
   stays fast at thousands of rows.
 - **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search;

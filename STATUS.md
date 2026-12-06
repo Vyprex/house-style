@@ -57,8 +57,10 @@ sought; added, not reworking a part Manhwara has just moved onto (that waits for
 each gated as made (numbers in each commit). **Done for H8's *Changes* (12-05):** the bulk pick's
 fades (75926d8), `places.js` (9a62503), faint unticked boxes (07e72c7; a whole run may be asked
 for, `places.html`, the owner's); *Movement* in `INTERFACE.md` (94646b4; leaves Manhwara's § Next
-at its H8 carry); Sonora's one-value dialog (ae99e14); the house checks run through a link (this
-commit). Controls' stepper timing (150 ms) fails at 164–287 while other projects run Chrome.
+at its H8 carry); Sonora's one-value dialog (ae99e14); the house checks run through a link
+(92902b3); *Order*: a click way only where moving is a part's purpose (this commit). **Manhwara's
+request (12-06), for H8:** the theme cards each a ⋮ (and right-click), a *New theme* card, cards
+dragged or Alt+← →, *Bring back deleted themes* at the heading's end; written in its plan. Controls' stepper timing (150 ms) fails at 164–287 while other projects run Chrome.
 **Agora** (12-05): told to make `run.mjs` require the checks' count line; its reply waits.
 **Exact next step:** none here until Manhwara's carry lands; then its re-audit into H8, the card
 with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
