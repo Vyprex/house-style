@@ -161,9 +161,9 @@
      * Draws the part its address names (`?part=<id>&<option>=<value>…`) in this page as it stands:
      * kit.html draws each next part, and each pick, here, not in a new page (a page loaded anew is
      * ~70 ms of its modules, 11-25). The recipe is fetched first, the part before kept in sight
-     * meanwhile; then, at once, its layers closed (their history entries left, as a page left
-     * leaves them), the stage, its buttons and its words drawn anew, the address set. Resolves
-     * true once drawn; false where a later call came meanwhile (that one draws).
+     * meanwhile; then, at once, its layers closed, the stage, its buttons and its words drawn
+     * anew, the address set. Resolves true once drawn; false where a later call came meanwhile
+     * (that one draws).
      */
     async function drawPart(search) {
         const n = ++latest;
@@ -172,7 +172,7 @@
         const picked = pickedOf(part, id => q.get(id));
         const recipe = (await import(`./recipes/${part.id}.js`)).default;
         if (n !== latest) return false;
-        while (topLayer()) close(topLayer(), 'away', { fromHistory: true });
+        while (topLayer()) close(topLayer(), 'away');
         // A message is no layer: one shown, a fault staying until its ×, goes with its part.
         for (const m of document.querySelectorAll('.hk-message')) m.remove();
         demo.replaceChildren();

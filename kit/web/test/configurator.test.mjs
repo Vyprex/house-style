@@ -1704,7 +1704,7 @@ await p.key('ArrowDown'); await p.key('Enter');
 await partOpen('badge'); await settled();
 const foundOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
 // A row clicked with the pointer opens its part too, the popup closed (Enter closes it another way);
-// Back returns to the part before, the popup's entry gone with it. Each step only where the one
+// Back returns to the part before, the link's step the only one made. Each step only where the one
 // before held: the popup left open keeps "badg" (no list row), a click gone nowhere has no Back.
 let clickedOpen = '', backTo = '';
 if (foundOpen === '#badge false') {

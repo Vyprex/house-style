@@ -156,18 +156,13 @@ function openFind() {
 }
 findButton.addEventListener('click', openFind);
 findField.addEventListener('input', showFound);
-// A part opened from the list closes the popup and goes there. The popup's history entry becomes the
-// part's (its address, no layer: layers.js's hkLayer), so closing takes nothing back: left to the
-// link, the layer's Back came after it and returned to the part before (a row clicked with the
-// pointer went nowhere, 11-27). Back then returns to the part before. With a key held, the browser's.
+// A part opened from the list closes the popup, and the link goes there, a step of its own: Back
+// returns to the part before (the popup takes no history entry, 12-06). With a key held, the
+// browser's, the popup kept.
 found.addEventListener('click', e => {
     const link = e.target.closest?.('a.hk-row-main');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    const moved = link.hash !== location.hash;
-    history.replaceState({ ...history.state, hkLayer: 0 }, '', link.hash);
     closeDialog(findPopup, 'pick');
-    if (moved) { state = readAddress(); renderPart(); }
 });
 // Ctrl K (⌘K) opens it, over no other layer (topbar.js keeps it in the field once open).
 addEventListener('keydown', e => {

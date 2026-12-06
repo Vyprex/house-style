@@ -890,17 +890,28 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   opens as new (H8, Manhwara's library and series page).
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
-- **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, Back or a click
-  outside closes the topmost layer only, never the one beneath it; focus returns to what opened
-  it. A layer opened from a layer goes back to that layer, not to the screen. A click outside a
-  menu or panel also does what it was aimed at — another menu's button opens that menu, a field
-  takes the caret, a button acts (H5, item 13b) — except on what opened it, which only closes it,
-  and outside a layer beneath still open, which it neither closes nor presses through; a click on
-  a dialog's dimmed screen only closes the dialog. A dialog is a step of history, so every Back
-  closes it; a menu or panel is none (H8: in Chromium each step of history draws the plain arrow
-  over the pointer for a moment, a flicker at every menu's click). The mouse's back button and
-  Alt+← close it where the browser lets the page keep them; the toolbar's Back leaves the
-  screen, the menu with it.
+- **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, a click outside,
+  the mouse's back button or Alt+← closes the topmost layer only, never the one beneath it;
+  focus returns to what opened it. A layer opened from a layer goes back to that layer, not to
+  the screen. A click outside a menu or panel also does what it was aimed at — another menu's
+  button opens that menu, a field takes the caret, a button acts (H5, item 13b) — except on what
+  opened it, which only closes it, and outside a layer beneath still open, which it neither
+  closes nor presses through; a click on a dialog's dimmed screen only closes the dialog.
+- **No layer is a step of history** (H8, the owner's word, 2026-12-06; until then a dialog was
+  one, and before H8 a menu and a panel too). A dialog's own step stayed behind as it closed:
+  Forward lit onto a step that showed nothing, a reload leaving it with no dialog, an address
+  written under it lost; and in Chromium each step of history draws the plain arrow over the
+  pointer for a moment, a flicker at every click. So the mouse's back button and Alt+← close the
+  topmost layer where the browser lets the page keep them, and the toolbar's Back leaves the
+  screen, what was typed in a dialog gone with it: Back or Forward to another step closes every
+  layer open, focus not put back. Backspace is a typing key and never goes back.
+- **A screen's own *Back* button** goes one step back where the app has a step before it, else
+  (the screen opened by its address, in a new tab) to the screen it belongs under; never out of
+  the app.
+- **In a window with no toolbar** the mouse's back button and Alt+← go one step back when no
+  layer is open, and a screen reached from inside another carries a back arrow at the start of
+  its head (`arrow-left`), in a browser tab too (agreed 2026-12-06; built with the first such
+  window, once measured there).
 
 ### Working
 

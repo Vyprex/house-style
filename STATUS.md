@@ -47,25 +47,25 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app; Manhwara was sent
 Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
 
-**Done, H8 (12-06): the handle optional** (77fca46 and the next; *Order* in `INTERFACE.md`), gated:
-`--changed e9df70c` 53 ran, 51 caught, 2 missed, both then caught by name; the reorder suite's
-faults whole, by name: 61 ran, 61 caught, 0 missed.
-**Done, H8 (12-06, the owner's word, Manhwara's cursor flicker): menus and panels take no history
-entry**, dialogs keep theirs (838cb16); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Its
-gate, the owner's choice (12-06):** not `--changed 6dea0ab` (1152 faults) nor layers' 220 whole
-(not worth it for a change this small): a wait still running out in each suite `waits.mjs`
-serves, by name: 5 ran, 5 caught, 0 missed (414 s, 1 at once). **Left of it:** `a wait of the
-controls suite runs out`, by name on a freer device (its clean pass failed twice on the stepper's
-timing). **Asked, not answered:** whether a changed test file still adds its suite's faults
-whole (*Kit work*, below). **Then:** the cursor probe again (A, B; ~15 s of the owner's mouse).
-**Back, audited (12-06): the plan has the owner's go** (in answer to it told whole: the six
-points of § Next *Back, audited* as recommended, point 5's arrow in a browser tab too). **Next, a
-fresh session:** points 1–2 in `layers.js` and `waits.mjs`, each fault of `tools/back-probe.mjs`
-a check in `layers.test.mjs` seen failing first; *Moving around*; points 3–4 into Manhwara's and
-Agora's § Next. **Its gate, its count said before it starts:** by name, the new and edited
-faults and one wait running out per suite, as the owner chose 12-06; no whole run unasked.
-**Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
-links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
+**Done, H8 (12-06), gated:** the handle optional (77fca46 and the next); menus and panels take
+no history entry (838cb16). **Asked, not answered:** whether a changed test file still adds its
+suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s of the mouse).
+**Back, audited (the owner's go 12-06): points 1, 2 and 6 built, in H8** (the commit *No layer
+takes a history entry*, for *Changes*; what and why in its message). Each fault of
+`back-probe.mjs` is a check in `layers.test.mjs`, seen failing on the old code first. Suites: 13
+ran, 11 passed; places failed once under load, passed twice alone; controls failed its stepper's
+timing alone too (171 ms against 150, 1.6 GB free).
+**Its gate, not run (handed over at 153k): the exact next step.** By name, 24 faults, ~25 min at
+1 at once, detached (`tools/faults-detached.mjs`), numbers into the next commit: the 16 under
+`faults.mjs`'s comment *History (12-06)*; `layers left open at the next part`; `a part found
+leaves the popup open` (if missed now, the link's own step closing the popup: its check must
+read focus back on the Find button); the 6 whose check is `no wait ran out` (controls' as before).
+**Then:** point 3's function in `places.js` (not built), then points 3–4 into Manhwara's § Next
+(its three *Back* buttons; the reader's panel, key editor and re-read question through the
+stack) and Agora's (flyouts, inspector), neither written yet; point 5 with the first window with
+no toolbar. **Told, not weighed:** on a Mac Alt+← moves the caret a word, and closes a dialog now.
+**After that:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card
+with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
@@ -82,7 +82,7 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ## Next
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
-12-06, as recommended; not built yet.** Everything consistent is the aim (the owner's word).
+12-06, as recommended; points 1, 2 and 6 built 12-06 (§ Now), 3–5 not yet.** Everything consistent is the aim (the owner's word).
 *Found, by `node tools/back-probe.mjs` (headless Chrome, the checks' page, cases A–E):* a dialog's
 history entry leaves four faults. (1) Every dialog closed leaves Forward lit, on an entry that
 shows nothing: Forward, then Back, are two presses with nothing to see, and a dialog opened and

@@ -1,23 +1,25 @@
 // The layers over a screen — menus, panels, dialogs — as one stack (INTERFACE.md, *Moving
-// around*). Esc, Back (the browser's, the mouse's back button), a click outside or Cancel closes
-// the topmost layer alone, never the one beneath it, and focus returns to what opened it; a
-// layer opened from a layer goes back to that layer. A click outside a menu or panel also does
-// what it was aimed at. A screen never handles any of this itself.
+// around*). Esc, a click outside, Cancel, the mouse's back button or Alt+← closes the topmost
+// layer alone, never the one beneath it, and focus returns to what opened it; a layer opened
+// from a layer goes back to that layer. A click outside a menu or panel also does what it was
+// aimed at. A screen never handles any of this itself.
 //
 // Menus and panels stand in the browser's top layer (popover="manual"), so no parent's overflow
 // or transform clips them and each one opened later stands over the one before; a dialog is a
 // native <dialog> opened modal, so the page beneath can be neither clicked nor tabbed into.
-// Each dialog opened adds one entry to the browser's history, and Back takes it away: the URL
-// does not change, so a router that reads the location on popstate stays where it is. A menu or
-// panel takes none (12-06: in Brave and Chrome every history step draws the plain arrow a few ms
-// over the pointer, tools/cursor-probe): the mouse's back button and Alt+← close it where the
-// browser lets the page keep them; the toolbar's Back leaves the screen, the menu with it.
+// No layer takes an entry of the browser's history (12-06). A dialog's own entry stayed behind
+// as it closed: Forward lit onto a step that showed nothing, a reload left it with no dialog, an
+// address written under it was lost (tools/back-probe.mjs); and in Brave and Chrome every
+// history step draws the plain arrow a few ms over the pointer (tools/cursor-probe). So the
+// mouse's back button and Alt+← close the topmost layer where the browser lets the page keep
+// them; the toolbar's Back leaves the screen, and a step arrived at, by Back or Forward, closes
+// every layer open.
 //
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
 //
-// The message after a change (say) is no layer: it stands over the screen, takes no history entry
-// and closes on nothing but its own time, its Undo or its ×.
+// The message after a change (say) is no layer: it stands over the screen and closes on nothing
+// but its own time, its Undo or its ×.
 
 import { iconSvg, orderIcon } from './icons.js';
 import { chooseFrom } from './choosing.js';
@@ -67,38 +69,21 @@ export function quietFocus(el) {
     el.focus({ preventScroll: true });
 }
 
-// --- History: one entry per dialog, the operations kept in order ------------------------------
-// history.back() is answered later by a popstate; a dialog opened meanwhile pushes its entry only
-// once that answer has come, or the entry it pushed would be the one taken away. An entry's
-// hkLayer is the number of dialogs open with it.
-let chain = Promise.resolve();
-let awaitingPop = null;
-const historyStep = op => { chain = chain.then(op, op); };
-const pushEntry = depth => historyStep(() => history.pushState({ ...(history.state ?? {}), hkLayer: depth }, ''));
-const popEntry = () => historyStep(() => new Promise(done => {
-    if ((history.state?.hkLayer ?? 0) === 0) return done();
-    const timer = setTimeout(() => { awaitingPop = null; done(); }, 1000);
-    awaitingPop = () => { clearTimeout(timer); awaitingPop = null; done(); };
-    history.back();
-}));
-// Reloaded on a layer's entry, no layer is open: the entry counts as none.
-if (history.state?.hkLayer) history.replaceState({ ...history.state, hkLayer: 0 }, '');
-addEventListener('popstate', e => {
-    if (awaitingPop) return awaitingPop();
-    // Back (or Forward) by the owner: close the dialogs past the number now reached, and every
-    // layer opened over them.
-    const over = stack.filter(l => l.kind === 'dialog')[e.state?.hkLayer ?? 0];
-    if (over) close(over.el, 'back', { fromHistory: true });
-});
-const dialogsOpen = () => stack.filter(l => l.kind === 'dialog').length;
+// --- History: no layer is a step of it ---------------------------------------------------------
+// Back or Forward to another step closes every layer open, as 'away': a layer belongs to the
+// screen it was opened over. Before the app's own listener hears of the step (capture), so a
+// layer that one opens for the screen arrived at stays; and focus is not put back, the screen
+// being left.
+addEventListener('popstate', () => { if (stack.length) close(stack[0].el, 'away', { focus: false }); }, true);
 
 /**
  * Opens `el` as the topmost layer. `opener` is what focus returns to (by default what has it now);
  * `kind` 'dialog' opens a <dialog> modal, 'menu' and 'panel' show a popover. `onClose(reason)` is
  * called once it has closed: 'pick', 'done' (closed by the app), or the owner leaving it —
- * 'escape', 'back', 'outside', 'cancel', 'away' (what it stands beside scrolled away, or the window
- * resized under a right-click menu). `anchor` is what a menu or panel stands beside: it goes when
- * that scrolls away, and `reposition` places it again when the window is resized.
+ * 'escape', 'back' (the mouse's back button, Alt+←), 'outside', 'cancel', 'away' (what it stands
+ * beside scrolled away, the window resized under a right-click menu, or Back or Forward gone to
+ * another step). `anchor` is what a menu or panel stands beside: it goes when that scrolls away,
+ * and `reposition` places it again when the window is resized.
  */
 export function open(el, { kind = 'panel', opener = document.activeElement, anchor = null, reposition = null, onClose } = {}) {
     if (isOpen(el)) return;
@@ -106,7 +91,6 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
     if (kind === 'dialog') { el.showModal(); pastTheHead(el); caretAtEnd(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
-    if (kind === 'dialog') pushEntry(dialogsOpen());
 }
 
 /**
@@ -132,16 +116,19 @@ function caretAtEnd(layer) {
     }
 }
 
-/** Closes `el` and every layer opened from it, then gives focus back to what opened it. */
-export function close(el, reason = 'done', { fromHistory = false } = {}) {
+/**
+ * Closes `el` and every layer opened from it, then gives focus back to what opened it; with
+ * `focus` false it is not given back (the screen left for another step).
+ */
+export function close(el, reason = 'done', { focus = true } = {}) {
     const at = stack.findIndex(l => l.el === el);
     if (at < 0) return;
     for (const layer of stack.splice(at).reverse()) {
         if (layer.kind === 'dialog') layer.el.close(); else if (layer.el.matches(':popover-open')) layer.el.hidePopover();
-        if (!fromHistory && layer.kind === 'dialog') popEntry();
         const focusIn = document.activeElement;
         // A closed <dialog> has given focus back to its opener itself, with the ring after an Esc.
-        if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) quietFocus(layer.opener);
+        if (!focus) { if (layer.kind === 'dialog' && focusIn === layer.opener) focusIn.blur(); }
+        else if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) quietFocus(layer.opener);
         layer.onClose?.(reason);
     }
 }
@@ -160,19 +147,20 @@ document.addEventListener('cancel', e => {
     e.preventDefault();
     if (topLayer() === e.target) close(e.target, 'escape');
 }, true);
-// The mouse's back button and Alt+← close a menu or panel on top, which has no history entry, as
-// Back would — where the browser lets the page keep them (the event cancellable); else they go
-// back. A dialog on top is left to its entry. The back button acts at its release (pointerup,
-// button 3): kept there, Chrome takes no Back (headless, 12-06; the mouseup needs nothing).
-const backOnMenu = e => {
+// The mouse's back button and Alt+← close the topmost layer, menu, panel and dialog alike, none
+// having a history entry — where the browser lets the page keep them (the event cancellable);
+// else they go back, and the step arrived at closes every layer. The back button acts at its
+// release (pointerup, button 3): kept there, Chrome takes no Back (headless, 12-06; the mouseup
+// needs nothing).
+const backOnLayer = e => {
     const top = stack.at(-1);
-    if (!top || top.kind === 'dialog' || !e.cancelable) return;
+    if (!top || !e.cancelable) return;
     e.preventDefault(); close(top.el, 'back');
 };
 addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.defaultPrevented) backOnMenu(e);
+    if (e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.defaultPrevented) backOnLayer(e);
 });
-addEventListener('pointerup', e => { if (e.button === 3) backOnMenu(e); }, true);
+addEventListener('pointerup', e => { if (e.button === 3) backOnLayer(e); }, true);
 
 /** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
 const inside = (el, target, x, y) => {
@@ -516,7 +504,7 @@ class HkMenu extends HkPopover {
                     say(this, 'change', this.told(now));
                     return;
                 }
-                // A link item is left to the browser: the menu's closing takes no entry back (11-28).
+                // A link item is left to the browser: no layer's closing takes an entry back (11-28).
                 close(this, 'pick');
                 if (this.hasAttribute('order')) {
                     // An order: the sort kept, turned to it. Another sort: in its own order. The current one: as it is.
