@@ -38,7 +38,7 @@ Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then 
 (Manhwara *Box*), b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f,
 75926d8, 9a62503, 07e72c7 (a whole run may be asked for, `places.html`), 94646b4 (*Movement*;
 Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
-moving is a part's purpose). **Watched:** `options.js` always taking the catalogue (`--changed`
+moving is a part's purpose), 77fca46 and the next (*Order*: no handle where moving is an extra). **Watched:** `options.js` always taking the catalogue (`--changed`
 missed it on b3b1ff7, fixed 59fe92b). Controls' stepper timing (150 ms) fails at 164–287 while
 other projects run Chrome. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
@@ -48,16 +48,17 @@ card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app
 Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
 **Agora** answered the `run.mjs` count-line request in its 1fa2f54 (12-05): not yet checked here.
 
-**Built, H8 (12-06, the owner's word): the handle optional in `order.js`**, committed after
-a80387d, every suite passing; **its gate not yet run.** Agora reorders with its own
-`ui/reorder.js` (drawer groups, Inspector cards, session rows; Shift+↑ ↓, no handle) though it
-carries `order.js`. The owner: handle optional, ↑ ↓ on a handle only, Shift+arrows everywhere;
-dragging a row out onto a target (Agora's session → canvas) later, its own item. `<hk-handle
-grip="row">`, last in its row, draws nothing; *Order* in `INTERFACE.md` says so. **Exact next
-steps:** (1) the gate `faults.mjs --changed e9df70c` (detached, Monitor), a re-run by name for
-any missed (the new faults `noNative` and *focus not back in the grip* the likeliest), its numbers
-in the next commit; (2) Agora's request, filed by the owner's word: drawer groups and Inspector
-cards onto `grip="row"` (`.hk-grip` for a card's title), sessions waiting on drag-out.
+**Done, H8 (12-06, the owner's word): the handle optional** (77fca46 and the next): `<hk-handle
+grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged, Shift+↑ ↓ from
+anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
+e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
+faults whole after: 61, left running at the handover, 20 caught and none missed by then; to
+be run again by name if its end was not seen: `--list --whole tag`, below). Agora still reorders with its own `ui/reorder.js`
+(drawer groups, Inspector cards, session rows) though it carries `order.js`. **Next, the owner's
+call:** whether to file Agora's request (drawer groups and Inspector cards onto `grip="row"`,
+`.hk-grip` for a card's title; sessions wait on dragging a row out onto a target, its own item).
+**Broken, found 12-06:** `tools/suite-faults.sh` lists no fault: `faults.mjs --list` now refuses
+without `--whole`; `--list --whole tag` lists them (run nothing); the script wants that.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 

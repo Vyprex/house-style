@@ -255,13 +255,14 @@ await release(at.x, at.y + h * 1.2);
 ok(await p.js(`document.querySelector('#stage .hk-row:nth-child(3) .hk-check').getAttribute('aria-checked')`) === 'true' && (await keys())[2] === start[1], 'order: a picked row moved stays picked');
 
 // --- No handle: the row itself (grip="row") -----------------------------------------------------
-const titleX = async () => p.js(`document.querySelector('#stage .hk-row .hk-row-main').getBoundingClientRect().left`);
+// Where the title starts and how wide it is: a column kept for no handle would squeeze it.
+const titleX = async () => p.js(`(() => { const b = document.querySelector('#stage .hk-row .hk-row-main').getBoundingClientRect(); return Math.round(b.left) + ' ' + Math.round(b.width); })()`);
 await stage('order=off&sort=none&picks=on&opens=on');
 const unordered = await titleX();
 const bare = 'order=on&grip=row&sort=none&picks=on&opens=on';
 await stage(bare);
 const drawn = await js(`({ buttons: document.querySelectorAll('#stage .hk-order-handle').length, room: !!document.querySelector('#stage .hk-order-room'), menu: !!document.getElementById('hk-order-menu'), box: document.querySelector('#stage .hk-row hk-handle').getBoundingClientRect().width, select: getComputedStyle(document.querySelector('#stage .hk-row')).userSelect })`);
-ok(drawn.buttons === 0 && !drawn.room && drawn.box === 0 && Math.abs(await titleX() - unordered) < 0.5, `order, no handle: nothing drawn and no column kept (${JSON.stringify(drawn)}, ${await titleX()} against ${unordered})`);
+ok(drawn.buttons === 0 && !drawn.room && drawn.box === 0 && await titleX() === unordered, `order, no handle: nothing drawn and no column kept (${JSON.stringify(drawn)}, ${await titleX()} against ${unordered})`);
 ok(drawn.select === 'none', `order, no handle: the row pressed selects no text (${drawn.select})`);
 const mainOf = n => `#stage .hk-row:nth-child(${n}) .hk-row-main`;
 start = await keys();
@@ -272,6 +273,8 @@ await press(at); await drag(at.x, at.y + 3);
 ok(!(await rowLook(2)).lifted, 'order, no handle: a press on the row moved under 4 px is no drag yet');
 await drag(at.x, at.y + h * 1.2);
 ok((await rowLook(2)).lifted, 'order, no handle: past 4 px the row pressed lifts');
+// Chrome driven so starts no drag of its own: one is sent to the row's link, as a person's would be.
+ok(await p.js(`!document.querySelector('${mainOf(2)}').dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true }))`), "order, no handle: while pressed, a link's own drag is stopped");
 await release(at.x, at.y + h * 1.2);
 after = await keys();
 ok(after[1] === start[2] && after[2] === start[1] && (await moves()).length === 1, `order, no handle: the row dragged lands where it was let go (${after.slice(0, 3)})`);
