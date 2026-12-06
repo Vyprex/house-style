@@ -9,7 +9,8 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 suite="${1:?the suite: list-options, layers, list, ...}"; shift
-mapfile -t names < <(node "$repo/kit/web/test/faults.mjs" --list | grep -F "  [$suite]  " | sed "s/  \[$suite\]  .*//")
+# --list names every fault only with --whole (it lists them and runs nothing).
+mapfile -t names < <(node "$repo/kit/web/test/faults.mjs" --list --whole tag | grep -F "  [$suite]  " | sed "s/  \[$suite\]  .*//")
 [ "${#names[@]}" -gt 0 ] || { echo "suite-faults: no fault of a suite $suite" >&2; exit 1; }
 echo "${#names[@]} faults of $suite"
 node "$repo/kit/web/test/faults.mjs" "${names[@]}" "$@"

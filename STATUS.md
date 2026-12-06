@@ -52,13 +52,11 @@ Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's e
 grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged, Shift+↑ ↓ from
 anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
 e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
-faults whole after: 61, left running at the handover, 20 caught and none missed by then; to
-be run again by name if its end was not seen: `--list --whole tag`, below). Agora still reorders with its own `ui/reorder.js`
-(drawer groups, Inspector cards, session rows) though it carries `order.js`. **Next, the owner's
-word (12-06, "sure"):** file Agora's request, as house-style files requests to a project (drawer groups and Inspector cards onto `grip="row"`,
-`.hk-grip` for a card's title; sessions wait on dragging a row out onto a target, its own item).
-**Broken, found 12-06:** `tools/suite-faults.sh` lists no fault: `faults.mjs --list` now refuses
-without `--whole`; `--list --whole tag` lists them (run nothing); the script wants that.
+61 faults whole after, its end not seen at the handover, run again 12-06 by name, detached).
+**Agora's request filed** (12-06, its eda0c8b): Part 1's notes in its § Next, at H8 drawer groups
+and Inspector cards onto `grip="row"` (a card by its title, `.hk-grip`); session rows keep
+`ui/reorder.js` while dragging a row out onto a target is not a kit part (its own item).
+`tools/suite-faults.sh` lists with `--list --whole tag` again (12-06).
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
