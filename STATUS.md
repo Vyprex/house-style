@@ -2,76 +2,78 @@
 
 ## Now
 
-**Round:** the kit, on any device; the round before it (private repositories, trimmed documents,
-where knowledge lives) is closed (§ Done). Two devices, told apart by house-style's transcripts
-(`~/.claude/projects/C--Coding-house-style`): the **older**'s from October, the **newer**'s 11-06;
-**moving between devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
+**Round:** the kit, on any device (the round before, § Done). Two devices, told apart by
+house-style's transcripts: the **older**'s from October, the **newer**'s 11-06; **moving between
+devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H7 tagged** (2026-12-02, the owner's word), on its items' gates with no whole run (as H6),
-*Changes* H7 in `INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
-**Then:** the two tracks below, each in its own session: Manhwara's carry H5–H7, its
-Round 53 (in Claude; the Library with the owner 12-04; the bell fix and its switch dropped, below, go into it); Agora's
-part 1 in `agy` (the owner, 12-02: Claude's usage goes to the carry), its Playwright finding's
-Chrome half rerun here 12-05, as claimed; WebView2 at part 2 (§ Next *Agora's Playwright reach*).
-**The closing-layout check is built (12-02), for H8:** `kit/web/tools/closing-layout.mjs`
-(suite `closing-layout`; `INTERFACE.md` *A menu or panel*) fails Manhwara's `web/src/kit/kit.css`.
-Left: H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src`
-to the project's check step; the bell panel as a kit part weighed at H8. **Manhwara's fix** (the
-owner passes it, at its carry): `.hk-bell-list { flex-direction: column; min-height: 0; }` and
-`.hk-bell-list:popover-open { display: flex; }`, tested by injection; its test freezes the close.
-**The order (agreed 12-02):** Manhwara's carry (`compare.mjs` on Old vs New `web/dist`), then its
-re-audit below as **H8**; Agora's part 1 meanwhile (details in Agora's `STATUS.md`); batches one at
-a time, H8 then Agora's requests (the owner picks); too much on two fronts: Manhwara slows.
+**H7 tagged** (12-02, the owner's word) on its items' gates, no whole run; *Changes* H7 in
+`INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
+**Then:** two tracks, each in its own session: Manhwara's carry H5–H7 and its Round 53 (in Claude;
+the bell fix and its switch dropped, below, go into it); Agora's part 1 in `agy` (Claude's usage
+goes to the carry), its Playwright Chrome half rerun here 12-05, as claimed; WebView2 at part 2.
+**Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite
+`closing-layout`) fails Manhwara's `web/src/kit/kit.css`. Left: H8's *Changes* names it; each carry
+from H8 adds `node house-kit/tools/closing-layout.mjs src` to the check step; the bell panel as a
+kit part weighed at H8. **Manhwara's fix** (at its carry): `.hk-bell-list { flex-direction: column;
+min-height: 0; }` and `.hk-bell-list:popover-open { display: flex; }`; its test freezes the close.
+**The order (12-02):** Manhwara's carry (`compare.mjs` on Old vs New `web/dist`), then its re-audit
+as **H8**; Agora's part 1 meanwhile; batches one at a time, H8 then Agora's requests (the owner
+picks); too much on two fronts: Manhwara slows.
 
-**The carry** is Manhwara's now (at H0, § Next *Bring the interface up to H5*, d8e3383,
-*At the carry* 1–5, taken to H7); no other project changes now (Sonora's and Prospera's
-`AppTheme.kt` keep `#e890a8`). H7's changed test files (7 of 11 suites) never ran whole (12-02).
-**After Manhwara's carry (re-audit fresh, 12-02):** the 11-27 gap list is stale — Manhwara has
-changed much since then. Once Manhwara's H5–H7 carry lands, inspect Manhwara anew (live app,
-screens, and its manifest's *Own parts & reusable code*, checking prior notes in
-`reviews/whole-2026-11-28/step3.md` only to see what still applies) and decide per item whether to
-add a new kit part, edit an existing kit part, capture as house prose (`INTERFACE.md`), or keep
-Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8, with the kit tail below.
-**H8 already holds** (12-02): the list's row end *swap* gets a pick, **Stacked** (default: the time
-over the badge on one centre, the column ~56 wide not 104, the time 13 px `--text-muted`, the
-owner's word) or *In a line* (`.hk-in-line`); the spans in any order. Manhwara: Stacked.
-And `choosing.js` lets a row the pointer chose go as the pointer leaves the list, one chosen by
-↓ ↑ staying (the search popup, a menu's search, the stepper's: the owner, 12-02), with its test.
-**Decided at H8 (12-05, the owner; 2d66088):** the bell's panel loses its foot switch, the rule
-in `INTERFACE.md` *Stillness and layout*. **Manhwara, at its carry:** drop the switch from
-`BellList` in `web/src/kit/shell.tsx` (in Settings and on Updates already).
-Manhwara then resumes its Rounds held for the carry (keyboard/focus polish, chapter order in
-Settings). At the carry, check its list part (stand-ins, row attrs) against H7's `[data-pick]`.
-**Also in H8, done, each gated (for *Changes*):** quiet focus kept (5b23fed), the kit tail
-(f257937, #63, #56), the state line at its heading's line's end (bedf434), the shell's search
-*Pill* or *Box* (1e66af3; Manhwara *Box*), truly centred (b3b1ff7); from the requests (41226e9,
-`--changed 6237833`: 12 ran, 12 caught, 0 missed): the row end's faded words take no press, an
-icon button's one icon no opens-here sign, `picks.js` marks any `[data-pick]` row,
-`elements.d.ts` types every observed attribute (suite `types`). **Watched:** weigh a change to
-`options.js` always taking the catalogue (`--changed` missed it on b3b1ff7, fixed 59fe92b).
-Configurator *tabs: About* fixed (586bc9f). **Next:** no tag mid-carry (the owner, 12-05):
-Manhwara's carry to H7 (there), the re-audit into H8, then H8's tag.
-**Meanwhile H8 takes fixes as they come up** (the owner, 12-05): from the carry or the owner, never
-sought; added, not reworking a part Manhwara has just moved onto (that waits for the re-audit);
-each gated as made (numbers in each commit). **Done for H8's *Changes* (12-05):** the bulk pick's
-fades (75926d8), `places.js` (9a62503), faint unticked boxes (07e72c7; a whole run may be asked
-for, `places.html`, the owner's); *Movement* in `INTERFACE.md` (94646b4; leaves Manhwara's § Next
-at its H8 carry); Sonora's one-value dialog (ae99e14); the house checks run through a link
-(92902b3); *Order*: a click way only where moving is a part's purpose (this commit). **Manhwara's
-request (12-06), for H8:** the theme cards each a ⋮ (and right-click), a *New theme* card, cards
-dragged or Alt+← →, *Bring back deleted themes* at the heading's end; written in its plan. Controls' stepper timing (150 ms) fails at 164–287 while other projects run Chrome.
-**Agora** (12-05): told to make `run.mjs` require the checks' count line; its reply waits.
-**Exact next step:** none here until Manhwara's carry lands; then its re-audit into H8, the card
-with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
+**The carry** is Manhwara's (at H0, § Next *Bring the interface up to H5*, d8e3383, *At the carry*
+1–5, taken to H7); no other project changes now (Sonora's and Prospera's `AppTheme.kt` keep
+`#e890a8`). H7's changed test files (7 of 11 suites) never ran whole (12-02).
+**After the carry (re-audit fresh, 12-02):** the 11-27 gap list is stale. Inspect Manhwara anew
+(live app, screens, its manifest's *Own parts & reusable code*; `reviews/whole-2026-11-28/step3.md`
+only for what still applies) and decide per item: new kit part, edit a kit part, house prose, or
+Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8.
+**H8 already holds** (12-02): the row end *swap* picks **Stacked** (default; time over badge on one
+centre, column ~56, time 13 px `--text-muted`) or *In a line* (`.hk-in-line`); Manhwara: Stacked.
+`choosing.js` lets a pointer-chosen row go as the pointer leaves, one chosen by ↓ ↑ staying.
+**Decided (12-05, 2d66088):** the bell's panel loses its foot switch (*Stillness and layout*);
+Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then resumes its Rounds
+(keyboard/focus polish, chapter order in Settings); its list part checked against H7's `[data-pick]`.
+**In H8, done, each gated (for *Changes*):** 5b23fed, f257937 (#63, #56), bedf434, 1e66af3
+(Manhwara *Box*), b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f,
+75926d8, 9a62503, 07e72c7 (a whole run may be asked for, `places.html`), 94646b4 (*Movement*;
+Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
+moving is a part's purpose). **Watched:** `options.js` always taking the catalogue (`--changed`
+missed it on b3b1ff7, fixed 59fe92b). Controls' stepper timing (150 ms) fails at 164–287 while
+other projects run Chrome. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
+**Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
+not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
+**Manhwara's request (12-06), for H8:** theme cards each a ⋮ (and right-click), a *New theme*
+card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app; Manhwara was sent
+Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
+**Agora** answered the `run.mjs` count-line request in its 1fa2f54 (12-05): not yet checked here.
 
-**Sessions run on either device** (the owner, 12-05): the start-of-session check brings each up to
-date. Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
+**Half-done, H8 (12-06, the owner's word; uncommitted in the working tree, 6 files under `kit/`):
+the handle optional in `order.js`.** Agora reorders with its own `ui/reorder.js` (drawer groups,
+Inspector cards, session rows; Shift+↑ ↓, no handle) though it carries `order.js`; no request
+filed. The owner: handle optional, ↑ ↓ on a handle only, Shift+arrows everywhere; dragging a row
+out onto a target (Agora's session → canvas) later, its own item. Built: `<hk-handle grip="row">`
+draws nothing; the row or its `.hk-grip` dragged by mouse or pen; Shift+↑ ↓ from focus in it (and
+on a handle); fields and `.hk-check` keep their press; what moves is whatever holds an `hk-handle`
+(`rowOf`), so Agora's cards too; `hk-lifted` and the glide on `:has(> hk-handle)`; option `grip`
+(handle | row), drawn by `list.js`; the order faults moved to the changed texts; a new section in
+`reorder.test.mjs`, **failing 4. Exact next steps:** (1) the bare handle between `.hk-check` and
+`.hk-row-main` breaks their `+` rule (title 72 not 68): put it at the row's end (`list.js`
+`itemOf`; the option's `how`, `order.js`'s doc); (2) the stage stops a row's link (`list.js:577`,
+*Opened: …*): check that line, not `location.hash`; (3) "Shift+↓ moves it back down" fails (and
+"greyed, neither…" after it): find why; (4) faults for the new code (bare press, Shift on both,
+`.hk-grip` alone, `ownPress`, `noNative`, focus back in the grip), `faults.mjs --planted` with the
+commit, the gate `--changed e9df70c`; (5) *Order* in `INTERFACE.md`: no handle, Shift+arrows;
+(6) Agora's request: drawer groups and Inspector cards onto `grip="row"`, sessions await drag-out.
+**Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
+links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
+
+**Sessions run on either device** (12-05): the start-of-session check brings each up to date.
+Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 **On the newer device** (the owner's calls): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB)
-and `app-2026-12-04.zip` (1.2 GB), packed 12-04 for a carry the 12-05 rule may leave unneeded;
-`house-chrome-*` in temp pile up; a WinGet Claude Code 2.1.330; `claude plugin uninstall
-context7@claude-plugins-official` if still installed (the connector comes with the account);
-`check-device.mjs` (12-05) fails only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
+and `app-2026-12-04.zip` (1.2 GB); `house-chrome-*` in temp; a WinGet Claude Code 2.1.330;
+`claude plugin uninstall context7@claude-plugins-official` if installed; `check-device.mjs` fails
+only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
 **Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
