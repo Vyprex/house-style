@@ -1310,14 +1310,18 @@ hk-picks:has(> .hk-list-head .hk-search), .hk-list:has(> .hk-list-head .hk-searc
 /* A row moved by hand (order.js): its handle in a column of 24 after the tick box, 8 from what
    follows it, the head row keeping the room (.hk-order-room). Faint at rest, full under the pointer.
    Lifted, the row stands on the raised surface over the others and under the head row; while one
-   is, the rest glide out of its way. On release nothing glides, so the app's writing shows no jump. */
+   is, the rest glide out of its way. On release nothing glides, so the app's writing shows no jump.
+   With no handle (grip="row") nothing is drawn and no room kept, the row's look the app's; what
+   is pressed takes no text selection, and what moves needs not be a list's row. */
 hk-handle { display: grid; place-items: center; width: 24px; }
+hk-handle[grip="row"] { display: none; }
+:has(> hk-handle[grip="row"]):not(:has(> .hk-grip)), :has(> hk-handle[grip="row"]) > .hk-grip { user-select: none; }
 .hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }
 .hk-order-handle[aria-disabled="true"].hk-order-handle { cursor: default; }
-:is(.hk-list-head, .hk-row) > :is(hk-handle, .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }
+:is(.hk-list-head, .hk-row) > :is(hk-handle:not([grip="row"]), .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }
 html.hk-ordering, html.hk-ordering * { user-select: none !important; cursor: grabbing !important; }
-html.hk-ordering .hk-row { transition: translate var(--motion-quick) var(--ease); }
-html.hk-ordering .hk-row.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }
+html.hk-ordering :has(> hk-handle) { transition: translate var(--motion-quick) var(--ease); }
+html.hk-ordering .hk-lifted.hk-lifted { position: relative; z-index: 1; background: var(--surface-high); box-shadow: var(--shadow); transition: none; }
 /* The pick menu (picks.js): a ⌄ beside the head row's tick box, 14 in a room 16 as high as the
    head row's 40, in the box's own column, which is 36 where a list has it, head and rows alike, so
    names and titles keep one line. Grey at rest, as the head's names; full under the pointer and open. */

@@ -4,7 +4,13 @@
 // middle of each, the list scrolling within 20 of its edge; Esc puts it back. ↑ and ↓ on the handle,
 // one row each, focus staying on it. A click on it opens a menu, Move up, Move down, Move to top,
 // Move to bottom, each greyed with its reason at the ends: dragging is never the only way (WCAG
-// 2.5.7, AA).
+// 2.5.7, AA). Shift+↑ ↓ on the handle too, as on a row with none.
+//
+// Or no handle (grip="row"), where moving is an extra and not what the list is for (INTERFACE.md,
+// *Order*): what holds the hk-handle, or its .hk-grip, is pressed and dragged, by mouse or pen alone
+// (a finger dragged scrolls), and Shift+↑ ↓ moves it from whatever has focus there; no menu. A field
+// or a tick box in it keeps its own press and keys. What moves is whatever holds an hk-handle, a
+// list's .hk-row or a card of the app's, among the things beside it that hold one.
 //
 // The rows are the app's, written by any framework: this moves none of them. It says `change` from
 // the hk-handle, once on release and once for each key or menu item and not if nothing moved, with
@@ -32,8 +38,27 @@ const menuId = 'hk-order-menu';
 const buttonAt = t => (t instanceof Element ? t.closest('.hk-order-handle') : null);
 const isOff = b => b.getAttribute('aria-disabled') === 'true';
 const handleIn = row => row.querySelector(':scope > hk-handle');
+/** What a handle moves: what holds it, a list's .hk-row or a card of the app's. */
+const rowOf = handle => handle.parentElement;
 /** The rows beside a handle's, those hidden too, each with a handle. */
-const rowsBeside = handle => [...handle.closest('.hk-row').parentElement.children].filter(r => r.matches('.hk-row') && handleIn(r));
+const rowsBeside = handle => [...rowOf(handle).parentElement.children].filter(handleIn);
+/** A handle drawn as nothing: its row, or the row's .hk-grip, is what is pressed. */
+const isBare = h => h.getAttribute('grip') === 'row';
+const gripOf = row => row.querySelector(':scope > .hk-grip') ?? row;
+/** What keeps its own press and keys inside a bare handle's grip. */
+const ownPress = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), .hk-check, hk-handle';
+const focusable = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+/** What can take focus in a bare handle's grip, the grip itself first where it can. */
+const focusablesIn = grip => [grip, ...grip.querySelectorAll(focusable)].filter(el => el.matches(focusable));
+/** The bare handle `t` is pressed in: that of the innermost row holding a handle, if `t` is in its grip. */
+function bareAt(t) {
+    if (!(t instanceof Element) || t.closest(ownPress)) return null;
+    for (let el = t; el; el = el.parentElement) {
+        const h = handleIn(el);
+        if (h) return isBare(h) && !h.hasAttribute('disabled') && gripOf(el).contains(t) ? h : null;
+    }
+    return null;
+}
 const shown = rows => rows.filter(r => !r.closest('[hidden]'));
 const nameOf = row => handleIn(row).getAttribute('name') ?? '';
 
@@ -53,17 +78,26 @@ function speak(words) {
 
 // --- A move ---------------------------------------------------------------------------------------
 
-/** Focus back on the handle with that key: the app's writing the rows can move or replace it. */
+/**
+ * Focus back on the handle with that key, or for a bare one in its row's grip (where it is still
+ * there, kept), on the first there that keeps no press of its own (not the tick box, whose Shift+↓
+ * is its own). The app's writing the rows can move or replace them.
+ */
 function focusBack(handle, key, byPointer) {
     const now = handle.isConnected ? handle : [...document.querySelectorAll('hk-handle')].find(h => h.value === key);
-    if (!now?.button || document.activeElement === now.button) return;
-    if (byPointer) quietFocus(now.button); else now.button.focus({ preventScroll: true });
-    now.closest('.hk-row')?.scrollIntoView({ block: 'nearest' });
+    if (!now?.isConnected) return;
+    const grip = isBare(now) && gripOf(rowOf(now));
+    if (grip ? grip.contains(document.activeElement) : !now.button || document.activeElement === now.button) return;
+    const all = grip ? focusablesIn(grip) : [];
+    const target = grip ? all.find(el => !el.closest(ownPress)) ?? all[0] : now.button;
+    if (!target) return;
+    if (byPointer) quietFocus(target); else target.focus({ preventScroll: true });
+    rowOf(now).scrollIntoView({ block: 'nearest' });
 }
 
 /** Moves a handle's row to place `to` among the rows shown: says the new order and says so aloud. */
 function moveTo(handle, to, byPointer) {
-    const all = rowsBeside(handle), rows = shown(all), row = handle.closest('.hk-row'), from = rows.indexOf(row);
+    const all = rowsBeside(handle), rows = shown(all), row = rowOf(handle), from = rows.indexOf(row);
     if (to === from || to < 0 || to >= rows.length) return;
     const others = rows.filter(r => r !== row), key = handle.value;
     const keys = all.map(r => handleIn(r).value).filter(k => k !== key);
@@ -98,7 +132,7 @@ function needMenu() {
     menu.addEventListener('click', e => {
         const item = e.target instanceof Element && e.target.closest('[data-move]');
         if (!item || !forHandle) return;
-        const rows = shown(rowsBeside(forHandle)), from = rows.indexOf(forHandle.closest('.hk-row'));
+        const rows = shown(rowsBeside(forHandle)), from = rows.indexOf(rowOf(forHandle));
         moveTo(forHandle, moves[item.dataset.move].to(from, rows.length), e.detail > 0);
     });
 }
@@ -106,7 +140,7 @@ function needMenu() {
 /** The menu's items as they stand for this handle's row. */
 function fillMenu(handle) {
     forHandle = handle;
-    const rows = shown(rowsBeside(handle)), from = rows.indexOf(handle.closest('.hk-row'));
+    const rows = shown(rowsBeside(handle)), from = rows.indexOf(rowOf(handle));
     for (const item of menu.querySelectorAll('[data-move]')) {
         const m = moves[item.dataset.move], to = m.to(from, rows.length);
         if (to === from || to < 0 || to >= rows.length) { item.setAttribute('aria-disabled', 'true'); item.dataset.tip = reasons[m.atEnd]; }
@@ -120,7 +154,7 @@ function fillMenu(handle) {
 let swallowClick = false;
 
 function pressed(handle, e) {
-    const row = handle.closest('.hk-row'), holder = row.parentElement, list = holder.closest('hk-picks, .hk-list') ?? holder;
+    const row = rowOf(handle), holder = row.parentElement, list = holder.closest('hk-picks, .hk-list') ?? holder;
     const scroller = scrollerOf(holder), startY = e.clientY, startScroll = scroller.scrollTop;
     let y = e.clientY, state = 'pressed', frame = 0, then = performance.now(), slots = [], from = 0, to = 0;
 
@@ -172,7 +206,10 @@ function pressed(handle, e) {
         removeEventListener('pointerup', up);
         removeEventListener('pointercancel', cancelled);
         removeEventListener('keydown', key, true);
+        removeEventListener('dragstart', noNative, true);
     }
+    // A link or a picture in a bare handle's row would start the browser's own drag.
+    function noNative(ev) { ev.preventDefault(); }
     function move(ev) {
         y = ev.clientY;
         if (state === 'pressed' && Math.abs(y - startY) >= dragAfter) lift();
@@ -200,6 +237,7 @@ function pressed(handle, e) {
     addEventListener('pointerup', up);
     addEventListener('pointercancel', cancelled);
     addEventListener('keydown', key, true);
+    addEventListener('dragstart', noNative, true);
     frame = requestAnimationFrame(roll);
 }
 
@@ -210,24 +248,25 @@ function pressed(handle, e) {
  * its tick box where it has one; the row a direct child of what holds the rows it moves among.
  * `value` is the row's key; `name` what it is called, for the handle's label and for saying where
  * it went. `disabled` with data-tip saying why, where the rows are in another order than their own.
+ * grip="row": no handle drawn, the row (or its .hk-grip) pressed instead; disabled, it moves not.
+ * Put last in its row, so it parts nothing that follows by a sibling rule (.hk-check + .hk-row-main).
  */
 class HkHandle extends HTMLElement {
-    static observedAttributes = ['name', 'disabled', 'data-tip'];
-    connectedCallback() {
+    static observedAttributes = ['name', 'disabled', 'data-tip', 'grip'];
+    connectedCallback() { this.sync(); }
+    get value() { return this.getAttribute('value') ?? ''; }
+    set value(v) { this.setAttribute('value', v); }
+    attributeChangedCallback() { this.sync(); }
+    sync() {
+        if (!this.isConnected) return;
+        if (isBare(this)) { this.button?.remove(); this.button = null; return; }
         if (!this.button) {
             this.button = document.createElement('button');
             this.button.className = 'hk-icon-button small hk-order-handle';
             this.button.innerHTML = iconSvg('move-handle');
             this.append(this.button);
+            needMenu();
         }
-        needMenu();
-        this.sync();
-    }
-    get value() { return this.getAttribute('value') ?? ''; }
-    set value(v) { this.setAttribute('value', v); }
-    attributeChangedCallback() { this.sync(); }
-    sync() {
-        if (!this.button) return;
         this.button.setAttribute('aria-label', `Move ${this.getAttribute('name') ?? ''}`.trim());
         const off = this.hasAttribute('disabled');
         if (off) this.button.setAttribute('aria-disabled', 'true'); else this.button.removeAttribute('aria-disabled');
@@ -239,20 +278,25 @@ class HkHandle extends HTMLElement {
 define('hk-handle', HkHandle);
 
 document.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
     const button = buttonAt(e.target);
-    if (button && e.button === 0 && !isOff(button)) pressed(button.parentElement, e);
+    if (button) { if (!isOff(button)) pressed(button.parentElement, e); return; }
+    const bare = e.pointerType !== 'touch' && bareAt(e.target);
+    if (bare) pressed(bare, e);
 });
 // In the capture phase: the menu is told which row it is for before layers.js opens it.
 document.addEventListener('click', e => {
-    const button = buttonAt(e.target);
-    if (!button) return;
     if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (!isOff(button)) fillMenu(button.parentElement);
+    const button = buttonAt(e.target);
+    if (button && !isOff(button)) fillMenu(button.parentElement);
 }, true);
 document.addEventListener('keydown', e => {
+    if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || e.altKey || e.ctrlKey || e.metaKey) return;
+    // ↑ ↓ on a handle, with Shift or without; Shift+↑ ↓ in a bare handle's grip.
     const button = buttonAt(e.target);
-    if (!button || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || isOff(button)) return;
+    const handle = button ? (isOff(button) ? null : button.parentElement) : e.shiftKey ? bareAt(e.target) : null;
+    if (!handle) return;
     e.preventDefault();
-    const handle = button.parentElement, rows = shown(rowsBeside(handle));
-    moveTo(handle, rows.indexOf(handle.closest('.hk-row')) + (e.key === 'ArrowUp' ? -1 : 1), false);
+    const rows = shown(rowsBeside(handle));
+    moveTo(handle, rows.indexOf(rowOf(handle)) + (e.key === 'ArrowUp' ? -1 : 1), false);
 });

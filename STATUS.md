@@ -48,23 +48,16 @@ card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app
 Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
 **Agora** answered the `run.mjs` count-line request in its 1fa2f54 (12-05): not yet checked here.
 
-**Half-done, H8 (12-06, the owner's word; uncommitted in the working tree, 6 files under `kit/`):
-the handle optional in `order.js`.** Agora reorders with its own `ui/reorder.js` (drawer groups,
-Inspector cards, session rows; Shift+↑ ↓, no handle) though it carries `order.js`; no request
-filed. The owner: handle optional, ↑ ↓ on a handle only, Shift+arrows everywhere; dragging a row
-out onto a target (Agora's session → canvas) later, its own item. Built: `<hk-handle grip="row">`
-draws nothing; the row or its `.hk-grip` dragged by mouse or pen; Shift+↑ ↓ from focus in it (and
-on a handle); fields and `.hk-check` keep their press; what moves is whatever holds an `hk-handle`
-(`rowOf`), so Agora's cards too; `hk-lifted` and the glide on `:has(> hk-handle)`; option `grip`
-(handle | row), drawn by `list.js`; the order faults moved to the changed texts; a new section in
-`reorder.test.mjs`, **failing 4. Exact next steps:** (1) the bare handle between `.hk-check` and
-`.hk-row-main` breaks their `+` rule (title 72 not 68): put it at the row's end (`list.js`
-`itemOf`; the option's `how`, `order.js`'s doc); (2) the stage stops a row's link (`list.js:577`,
-*Opened: …*): check that line, not `location.hash`; (3) "Shift+↓ moves it back down" fails (and
-"greyed, neither…" after it): find why; (4) faults for the new code (bare press, Shift on both,
-`.hk-grip` alone, `ownPress`, `noNative`, focus back in the grip), `faults.mjs --planted` with the
-commit, the gate `--changed e9df70c`; (5) *Order* in `INTERFACE.md`: no handle, Shift+arrows;
-(6) Agora's request: drawer groups and Inspector cards onto `grip="row"`, sessions await drag-out.
+**Built, H8 (12-06, the owner's word): the handle optional in `order.js`**, committed after
+a80387d, every suite passing; **its gate not yet run.** Agora reorders with its own
+`ui/reorder.js` (drawer groups, Inspector cards, session rows; Shift+↑ ↓, no handle) though it
+carries `order.js`. The owner: handle optional, ↑ ↓ on a handle only, Shift+arrows everywhere;
+dragging a row out onto a target (Agora's session → canvas) later, its own item. `<hk-handle
+grip="row">`, last in its row, draws nothing; *Order* in `INTERFACE.md` says so. **Exact next
+steps:** (1) the gate `faults.mjs --changed e9df70c` (detached, Monitor), a re-run by name for
+any missed (the new faults `noNative` and *focus not back in the grip* the likeliest), its numbers
+in the next commit; (2) Agora's request, filed by the owner's word: drawer groups and Inspector
+cards onto `grip="row"` (`.hk-grip` for a card's title), sessions waiting on drag-out.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 

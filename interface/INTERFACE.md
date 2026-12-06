@@ -740,11 +740,14 @@ the first built so (H5); a part built before follows when it is next changed.
   shown at once (*What waits*);
   or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
-  the keyboard, one row each; or a click on it, opening a menu (*Move up, Move down, Move to top,
-  Move to bottom*, greyed with the reason at the ends), so dragging is never the only way. Where
-  moving things is a part's purpose, there is a click way that fits it; where it is an extra,
-  dragging and the keys are enough (the owner, 12-06: the theme cards, dragged or Shift+arrows). Each
-  move is said aloud. In a list sorted by another order the handle is greyed, saying why. A list
+  the keyboard (or Shift+↑ ↓), one row each; or a click on it, opening a menu (*Move up, Move down,
+  Move to top, Move to bottom*, greyed with the reason at the ends), so dragging is never the only
+  way. Where moving things is a part's purpose, there is a click way that fits it; where it is an
+  extra, dragging and the keys are enough, and no handle is drawn (the owner, 12-06: the theme
+  cards): the row or card itself, or its title, dragged by mouse or pen (a finger scrolls), and
+  Shift+↑ ↓ from wherever focus is in it, one rule in every app; a field or tick box in it keeps
+  its own press. Each move is said aloud. In a list sorted by another order the handle is greyed,
+  saying why, and a row with none does not move. A list
   stays fast at thousands of rows.
 - **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search;
   its field truly centred or leaning (H8, *centred* the kit's). The app's own, in its markup: below its least, which ways give way and in what order, and

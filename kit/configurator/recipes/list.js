@@ -81,12 +81,14 @@ const hasSortMenu = (o, kind) => sortsByMenu(o, kind) || (o.views === 'on' && o.
  */
 const read = 'minmax(44px, 64px)', barCell = 'minmax(140px, 220px)', status = 'minmax(88px, 88px)', picker = 'minmax(128px, 136px)', updated = 'minmax(76px, 76px)', switched = '40px';
 const continued = 'minmax(136px, 144px)', rated = '56px';
+/** Whether its rows are moved by a handle drawn, which keeps a column of 24 at their start. */
+const handled = o => o.order === 'on' && o.grip !== 'row';
 /** Whether its rows open to sub-rows: over rows on the page only, so not in another view. */
 const opensRows = (o, kind) => o['sub-rows'] === 'on' && kind === 'page';
 function columnsOf(o, kind) {
     const tick = o.picks === 'on' ? (o['pick-menu'] === 'on' ? '36px ' : '20px ') : '';
     if (!isRows(kind)) return `--hk-columns: ${tick}minmax(0, 1fr) auto`;
-    const lead = tick + (o.order === 'on' ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.continue === 'on' ? continued : o.bar === 'none' ? read : barCell;
+    const lead = tick + (handled(o) ? '24px ' : '') + (opensRows(o, kind) ? '32px ' : ''), second = o.continue === 'on' ? continued : o.bar === 'none' ? read : barCell;
     const props = [`--hk-columns: ${lead}var(--hk-title) ${second} ${pickers(o) ? picker : status}${o.rating === 'on' ? ' ' + rated : ''} ${updated}${o.switch === 'on' ? ' ' + switched : ''}`];
     if (o.gap === '24') props.push('--hk-column-gap: 24px');
     if (o['head-top'] === 'on') props.push('--hk-head-top: 56px');
@@ -179,10 +181,12 @@ function itemOf(s, o, kind, print) {
     const opensHere = opensRows(o, kind);
     const away = isAway(o, s);
     const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(o, s, hide(o, 'status'));
-    const handle = o.order === 'on' ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
+    // A bare handle (grip="row") at the row's end: at its start it would part the tick box from what follows.
+    const handle = handled(o) ? `<hk-handle value="${s.id}" name="${esc(s.title)}"></hk-handle>` : '';
+    const bare = o.order === 'on' && !handled(o) ? `<hk-handle value="${s.id}" name="${esc(s.title)}" grip="row"></hk-handle>` : '';
     const row = `<div class="hk-row" ${key}${away ? ' aria-disabled="true"' : ''}>${tick}${handle}${opensHere ? toggleOf(s) : ''}
         ${main}
-        ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}</div>`;
+        ${readCell(o, s)}${state}${o.rating === 'on' ? ratingBox(s) : ''}<span class="hk-secondary"${hide(o, 'updated')}>${ago(s.hoursAgo)}</span>${o.switch === 'on' ? switchOf(s) : ''}${bare}</div>`;
     return opensHere ? `<div class="hk-row-group">${row}${subRowsOf(o, s, print)}</div>` : row;
 }
 
@@ -207,7 +211,7 @@ function headOf(o, kind) {
     const rest = isRows(kind) ? name('chapter', o.bar === 'none' && o.continue !== 'on' ? 'hk-end' : '', hide(o, 'chapter')) + name('status', '', hide(o, 'status'))
         + (o.rating === 'on' ? name('rating') : '') + name('updated', '', hide(o, 'updated')) : '';
     const menu = sortsByMenu(o, kind) && menuInHead(o, kind) ? sortButton() : '';
-    return `<div class="hk-list-head">${pickAll}${o.order === 'on' && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
+    return `<div class="hk-list-head">${pickAll}${handled(o) && isRows(kind) ? '<span class="hk-order-room"></span>' : ''}${opensRows(o, kind) ? '<span></span>' : ''}${first}${rest}${menu}${o.switch === 'on' && isRows(kind) ? '<span></span>' : ''}</div>`;
 }
 
 function topOf(o, kind) {

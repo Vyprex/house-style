@@ -468,6 +468,11 @@ export const parts = [
                 how: '<hk-handle value="key" name="What the row is"> in a column of 24 at the row\'s start, after the tick box where there is one, the head row keeping the room with a span.hk-order-room; each row a direct child of what holds the rows it moves among, so a group\'s stay in it. It says change from the hk-handle with the keys in their new order, and the app writes the rows so. Where the rows are in another order than their own: disabled and data-tip saying why',
                 needs: { kind: ['page', 'box'], sort: ['none'], 'sub-rows': ['off'] },
                 why: { kind: 'cards and covers have no rows to move', sort: 'a list sorted by something else has no order of its own to move', 'sub-rows': 'built so far for rows that do not open' } },
+            { id: 'grip', name: 'What is dragged', says: 'A handle at the row\'s start, or the row itself where moving is an extra.', group: 'Rows', default: 'handle', values: [
+                { id: 'handle', name: 'A handle', how: 'the hk-handle drawn: dragged, ↑ ↓ (or Shift+↑ ↓) on it, a click opening Move up, Move down, Move to top, Move to bottom' },
+                { id: 'row', name: 'The row', how: '<hk-handle value="key" name="What the row is" grip="row"> as the row\'s last child: nothing drawn, no column kept; the row, or its .hk-grip, dragged by mouse or pen, Shift+↑ ↓ from what has focus in it; no menu. What holds the hk-handle moves, so a card of the app\'s can be moved too' }],
+                needs: { order: ['on'], kind: ['page', 'box'], sort: ['none'], 'sub-rows': ['off'] },
+                why: { order: 'with no reordering nothing is dragged', kind: 'cards and covers have no rows to move', sort: 'a list sorted by something else has no order of its own to move', 'sub-rows': 'built so far for rows that do not open' } },
             // --- Columns
             { id: 'gap', name: 'Space between columns', says: 'The space between columns while the list has room.', group: 'Columns', default: '24', values: [
                 { id: '12', name: '12 px', how: '--hk-column-gap: 12px' },

@@ -37,7 +37,7 @@ export interface HkKeysElement extends HTMLElement { actions: HkKeyAction[]; val
 export interface HkChipsElement extends HTMLElement { value: string[] }
 /** A setting on or off. Says change (true or false). */
 export interface HkSwitchElement extends HTMLElement { checked: boolean; readonly value: 'on' | 'off' }
-/** A row's handle (order.js), its value the row's key. Says change: the keys beside it in their new order. */
+/** A row's handle (order.js), its value the row's key; grip="row" draws none, the row itself pressed. Says change: the keys beside it in their new order. */
 export interface HkHandleElement extends HTMLElement { value: string }
 /** A label as wide as the longest of its values. */
 export interface HkFitElement extends HTMLElement {}
@@ -111,7 +111,7 @@ export interface HkAttributes {
     'hk-keys': { most?: number | string };
     'hk-chips': {};
     'hk-switch': { checked?: boolean; label?: string; disabled?: boolean };
-    'hk-handle': { value?: string; name?: string; disabled?: boolean };
+    'hk-handle': { value?: string; name?: string; disabled?: boolean; grip?: 'handle' | 'row' };
     'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
     'hk-cycle': { modes?: string; value?: string; label?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string; mark?: boolean; bare?: boolean };

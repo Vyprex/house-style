@@ -7,6 +7,8 @@ import { wait } from '../../../checks/browser.mjs';
 import { p, ok, onStage, finish, until, settled, eased, slowed } from './suite.mjs';
 
 const plain = 'order=on&sort=none&picks=off';
+/** Shift, as p.key takes it (CDP's modifiers). */
+const shift = 8;
 const stage = async (query = plain, width) => {
     await onStage(query, width);
     await p.js(`window.moves = []; document.addEventListener('change', e => { if (e.target.matches('hk-handle')) moves.push(e.detail.value); });`);
@@ -125,6 +127,10 @@ ok((await moves()).length === 1, 'order: ↑ on the first row does nothing');
 await hush();
 await p.key('ArrowDown'); await settled();
 ok(JSON.stringify(await keys()) === JSON.stringify(start) && (await moves()).length === 2, 'order: ↓ moves it back, one change for each key');
+await p.key('ArrowDown', shift); await settled();
+after = await keys();
+ok(after[1] === start[2] && after[2] === start[1] && await focused() === start[1], `order: Shift+↓ on the handle moves it too, as on a row with none (${after.slice(0, 3)})`);
+await p.key('ArrowUp', shift); await settled();
 const names = await js(`[...document.querySelectorAll('#stage .hk-row hk-handle')].slice(0, 4).map(h => h.getAttribute('name'))`);
 await spoken();
 ok(await said() === `Moved between ${names[0]} and ${names[2]}`, `order: between two, said (${await said()})`);
@@ -247,5 +253,85 @@ await press(at); await drag(at.x, at.y + h * 1.2);
 ok(await p.js(`document.getElementById('list').value.length`) === 1, 'order: a drag on the handle ticks nothing');
 await release(at.x, at.y + h * 1.2);
 ok(await p.js(`document.querySelector('#stage .hk-row:nth-child(3) .hk-check').getAttribute('aria-checked')`) === 'true' && (await keys())[2] === start[1], 'order: a picked row moved stays picked');
+
+// --- No handle: the row itself (grip="row") -----------------------------------------------------
+const titleX = async () => p.js(`document.querySelector('#stage .hk-row .hk-row-main').getBoundingClientRect().left`);
+await stage('order=off&sort=none&picks=on&opens=on');
+const unordered = await titleX();
+const bare = 'order=on&grip=row&sort=none&picks=on&opens=on';
+await stage(bare);
+const drawn = await js(`({ buttons: document.querySelectorAll('#stage .hk-order-handle').length, room: !!document.querySelector('#stage .hk-order-room'), menu: !!document.getElementById('hk-order-menu'), box: document.querySelector('#stage .hk-row hk-handle').getBoundingClientRect().width, select: getComputedStyle(document.querySelector('#stage .hk-row')).userSelect })`);
+ok(drawn.buttons === 0 && !drawn.room && drawn.box === 0 && Math.abs(await titleX() - unordered) < 0.5, `order, no handle: nothing drawn and no column kept (${JSON.stringify(drawn)}, ${await titleX()} against ${unordered})`);
+ok(drawn.select === 'none', `order, no handle: the row pressed selects no text (${drawn.select})`);
+const mainOf = n => `#stage .hk-row:nth-child(${n}) .hk-row-main`;
+start = await keys();
+const opened = () => p.js(`document.getElementById('said')?.textContent ?? ''`);
+await p.js(`document.getElementById('said').textContent = ''`);
+at = await p.centre(mainOf(2));
+await press(at); await drag(at.x, at.y + 3);
+ok(!(await rowLook(2)).lifted, 'order, no handle: a press on the row moved under 4 px is no drag yet');
+await drag(at.x, at.y + h * 1.2);
+ok((await rowLook(2)).lifted, 'order, no handle: past 4 px the row pressed lifts');
+await release(at.x, at.y + h * 1.2);
+after = await keys();
+ok(after[1] === start[2] && after[2] === start[1] && (await moves()).length === 1, `order, no handle: the row dragged lands where it was let go (${after.slice(0, 3)})`);
+ok(!/Opened/.test(await opened()), `order, no handle: the click that ends a drag does not follow the row's link (${await opened()})`);
+await p.click(mainOf(3)); await settled();
+ok(/^Opened: /.test(await opened()), `order, no handle: a click on the row still does what the row does (${await opened()})`);
+// A finger dragged scrolls: pointer events as a touch screen sends them, a row's height down.
+await stage(bare);
+start = await keys();
+const fingered = JSON.parse(await p.js(`(async () => {
+    const t = document.querySelector('${mainOf(2)}'), b = t.getBoundingClientRect(), x = b.left + 10, y = b.top + b.height / 2;
+    const at = (type, dy) => new PointerEvent(type, { pointerType: 'touch', pointerId: 7, isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y + dy, bubbles: true });
+    t.dispatchEvent(at('pointerdown', 0)); t.dispatchEvent(at('pointermove', ${h * 1.2})); await new Promise(r => requestAnimationFrame(r));
+    const lifted = t.closest('.hk-row').classList.contains('hk-lifted'); t.dispatchEvent(at('pointerup', ${h * 1.2})); await new Promise(r => setTimeout(r, 50));
+    return JSON.stringify(lifted); })()`));
+ok(!fingered && JSON.stringify(await keys()) === JSON.stringify(start) && (await moves()).length === 0, `order, no handle: a finger dragged lifts no row and moves none (${fingered})`);
+
+await stage(bare);
+start = await keys();
+at = await p.centre('#stage .hk-row:nth-child(2) .hk-check');
+await press(at); await drag(at.x, at.y + h * 1.2);
+ok(!(await rowLook(2)).lifted, 'order, no handle: a press on a tick box ticks over rows and lifts none');
+await release(at.x, at.y + h * 1.2);
+ok(JSON.stringify(await keys()) === JSON.stringify(start) && await p.js(`document.getElementById('list').value.length`) >= 2, 'order, no handle: the tick boxes dragged over tick, the order stands');
+
+await stage(bare);
+start = await keys();
+await p.js(`document.querySelector('${mainOf(2)}').focus()`);
+await p.key('ArrowUp'); await settled();
+ok(JSON.stringify(await keys()) === JSON.stringify(start), 'order, no handle: ↑ alone moves nothing');
+await p.key('ArrowUp', shift); await settled();
+after = await keys();
+ok(after[0] === start[1] && after[1] === start[0], `order, no handle: Shift+↑ moves the row up one (${after.slice(0, 2)})`);
+ok(await p.js(`document.activeElement.closest('.hk-row')?.querySelector('hk-handle')?.value ?? null`) === start[1], 'order, no handle: focus back in the row moved');
+await p.key('ArrowDown', shift); await settled();
+ok(JSON.stringify(await keys()) === JSON.stringify(start), 'order, no handle: Shift+↓ moves it back down');
+await p.js(`document.querySelector('#stage .hk-row:nth-child(2) hk-handle').setAttribute('disabled', '')`);
+await p.js(`document.querySelector('${mainOf(2)}').focus()`);
+await p.key('ArrowUp', shift); await settled();
+at = await p.centre(mainOf(2));
+await press(at); await drag(at.x, at.y + h * 1.2);
+ok(!(await rowLook(2)).lifted, 'order, no handle: greyed, the row does not lift');
+await release(at.x, at.y + h * 1.2);
+ok(JSON.stringify(await keys()) === JSON.stringify(start), 'order, no handle: greyed, neither keys nor a drag move it');
+
+// What moves needs not be a list's row: cards of the app's, each pressed by its .hk-grip alone.
+await stage(plain);
+await p.js(`(() => { const box = document.createElement('div'); box.id = 'cards'; box.style.cssText = 'position: fixed; left: 40px; top: 40px; width: 300px; z-index: 9; background: var(--bg)';
+    box.innerHTML = ['a', 'b', 'c'].map(k => '<section data-card="' + k + '"><hk-handle grip="row" value="' + k + '" name="Card ' + k + '"></hk-handle><div class="hk-grip"><button>Card ' + k + '</button></div><p style="height: 60px; margin: 0">Body ' + k + '</p></section>').join('');
+    document.body.append(box); window.cardMoves = []; box.addEventListener('change', e => cardMoves.push(e.detail.value)); })()`);
+const cardMoves = () => js('cardMoves');
+const unpicked = await js(`[getComputedStyle(document.querySelector('[data-card="a"] .hk-grip')).userSelect, getComputedStyle(document.querySelector('[data-card="a"] p')).userSelect]`);
+ok(unpicked[0] === 'none' && unpicked[1] !== 'none', `order, no handle: its .hk-grip selects no text, the rest of the card does (${unpicked})`);
+at = await p.centre('[data-card="a"] p');
+await press(at); await drag(at.x, at.y + 120); await release(at.x, at.y + 120);
+ok((await cardMoves()).length === 0, 'order, no handle: a press outside the .hk-grip drags nothing');
+at = await p.centre('[data-card="a"] button');
+await press(at); await drag(at.x, at.y + 4);
+ok(await p.js(`document.querySelector('[data-card="a"]').classList.contains('hk-lifted')`), 'order, no handle: a card of the app\'s lifts by its .hk-grip');
+await drag(at.x, at.y + 130); await release(at.x, at.y + 130);
+ok(JSON.stringify((await cardMoves())[0]) === JSON.stringify(['b', 'c', 'a']), `order, no handle: the card lands where it was let go (${JSON.stringify(await cardMoves())})`);
 
 await finish();
