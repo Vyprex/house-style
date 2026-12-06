@@ -58,12 +58,12 @@ serves, by name: 5 ran, 5 caught, 0 missed (414 s, 1 at once). **Left of it:** `
 controls suite runs out`, by name on a freer device (its clean pass failed twice on the stepper's
 timing). **Asked, not answered:** whether a changed test file still adds its suite's faults
 whole (*Kit work*, below). **Then:** the cursor probe again (A, B; ~15 s of the owner's mouse).
-**Back, audited (12-06): the plan told, not answered** (§ Next *Back, audited*: four faults of a
-dialog's history entry by `tools/back-probe.mjs`, six points, the alternatives). **Waits on the
-owner:** go or change (point 1 undoes "dialogs keep theirs"), its gate with the question above,
-point 5's back arrow. **On a go:** points 1–2 in `layers.js` and `waits.mjs`, each probe fault a
-check in `layers.test.mjs` seen failing first; *Moving around*; points 3–4 into Manhwara's and
-Agora's § Next. Agora's `run.mjs` count-line guard (its 1fa2f54) read here 12-06: as asked.
+**Back, audited (12-06): the plan has the owner's go** (in answer to it told whole: the six
+points of § Next *Back, audited* as recommended, point 5's arrow in a browser tab too). **Next, a
+fresh session:** points 1–2 in `layers.js` and `waits.mjs`, each fault of `tools/back-probe.mjs`
+a check in `layers.test.mjs` seen failing first; *Moving around*; points 3–4 into Manhwara's and
+Agora's § Next. **Its gate, its count said before it starts:** by name, the new and edited
+faults and one wait running out per suite, as the owner chose 12-06; no whole run unasked.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
@@ -81,8 +81,8 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 ## Next
 
-**Back, audited (the owner, 12-06): read, researched, the plan told 12-06, waiting on the owner's
-answer; no change before it.** Everything consistent is the aim (the owner's word).
+**Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
+12-06, as recommended; not built yet.** Everything consistent is the aim (the owner's word).
 *Found, by `node tools/back-probe.mjs` (headless Chrome, the checks' page, cases A–E):* a dialog's
 history entry leaves four faults. (1) Every dialog closed leaves Forward lit, on an entry that
 shows nothing: Forward, then Back, are two presses with nothing to see, and a dialog opened and
