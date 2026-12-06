@@ -52,7 +52,7 @@ Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's e
 grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged, Shift+↑ ↓ from
 anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
 e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
-61 faults whole after, its end not seen at the handover, run again 12-06 by name, detached).
+faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s).
 **Agora's request filed** (12-06, its eda0c8b): Part 1's notes in its § Next, at H8 drawer groups
 and Inspector cards onto `grip="row"` (a card by its title, `.hk-grip`); session rows keep
 `ui/reorder.js` while dragging a row out onto a target is not a kit part (its own item).
