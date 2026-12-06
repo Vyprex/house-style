@@ -46,24 +46,24 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 **Manhwara's request (12-06), for H8:** theme cards each a ⋮ (and right-click), a *New theme*
 card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app; Manhwara was sent
 Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
-**Agora** answered the `run.mjs` count-line request in its 1fa2f54 (12-05): not yet checked here.
 
-**Done, H8 (12-06, the owner's word): the handle optional** (77fca46 and the next): `<hk-handle
-grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged, Shift+↑ ↓ from
-anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
-e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
-faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s).
+**Done, H8 (12-06): the handle optional** (77fca46 and the next; *Order* in `INTERFACE.md`), gated:
+`--changed e9df70c` 53 ran, 51 caught, 2 missed, both then caught by name; the reorder suite's
+faults whole, by name: 61 ran, 61 caught, 0 missed.
 **Done, H8 (12-06, the owner's word, Manhwara's cursor flicker): menus and panels take no history
-entry**, dialogs keep theirs (the commit after 7577547); Alt+← and the back button (pointerup 3)
-close a menu on top; `waits.mjs` rests on `dialog[open]`. Suites 13 ran, 12 passed (`places` once
-under load, twice alone); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Its gate, the
-owner's choice (12-06):** not `--changed 6dea0ab` (1152 faults) nor layers' 220 whole (not worth
-it for a change this small): that a wait still runs out in each suite `waits.mjs` serves, by name:
-5 ran, 5 caught, 0 missed (414 s, 1 at once). **Left of it:** `a wait of the controls suite runs
-out`, not run: controls' clean pass failed twice on the stepper's timing (189, 192 ms of 150),
-Brave and `agy` open; by name on a freer device. **Asked, not answered:** whether a changed test
-file still adds its suite's faults whole (*Kit work*, below), the rule that made the 220. **Then:**
-the probe re-run (A, B; ~15 s of the owner's mouse, said first); § Next *Back, audited*.
+entry**, dialogs keep theirs (838cb16); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Its
+gate, the owner's choice (12-06):** not `--changed 6dea0ab` (1152 faults) nor layers' 220 whole
+(not worth it for a change this small): a wait still running out in each suite `waits.mjs`
+serves, by name: 5 ran, 5 caught, 0 missed (414 s, 1 at once). **Left of it:** `a wait of the
+controls suite runs out`, by name on a freer device (its clean pass failed twice on the stepper's
+timing). **Asked, not answered:** whether a changed test file still adds its suite's faults
+whole (*Kit work*, below). **Then:** the cursor probe again (A, B; ~15 s of the owner's mouse).
+**Back, audited (12-06): the plan told, not answered** (§ Next *Back, audited*: four faults of a
+dialog's history entry by `tools/back-probe.mjs`, six points, the alternatives). **Waits on the
+owner:** go or change (point 1 undoes "dialogs keep theirs"), its gate with the question above,
+point 5's back arrow. **On a go:** points 1–2 in `layers.js` and `waits.mjs`, each probe fault a
+check in `layers.test.mjs` seen failing first; *Moving around*; points 3–4 into Manhwara's and
+Agora's § Next. Agora's `run.mjs` count-line guard (its 1fa2f54) read here 12-06: as asked.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
@@ -81,13 +81,59 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 ## Next
 
-**Back, audited (the owner, 12-06), in its own session once menus take no history entry.** Read
-how the kit and the projects handle every way back now — the browser's Back, the mouse's back
-button, Alt+←, Backspace, Esc, a phone's back gesture, an installed app (WebView2) with no toolbar —
-across `layers.js`, `places.js`, the screens' routers and `INTERFACE.md` (*Moving around*); research
-how such apps normally handle it (menus, dialogs, panels, screens, detours); compare, choose the
-best way for the house, write one plan (rule 10: what it rests on, the alternatives weighed) and
-tell the owner. Everything consistent is the aim (the owner's word); no change before the answer.
+**Back, audited (the owner, 12-06): read, researched, the plan told 12-06, waiting on the owner's
+answer; no change before it.** Everything consistent is the aim (the owner's word).
+*Found, by `node tools/back-probe.mjs` (headless Chrome, the checks' page, cases A–E):* a dialog's
+history entry leaves four faults. (1) Every dialog closed leaves Forward lit, on an entry that
+shows nothing: Forward, then Back, are two presses with nothing to see, and a dialog opened and
+closed from there leaves the entry counting a dialog none is open for, the next Back dead too
+(A, D). (2) A reload with a dialog open: the next Back shows nothing (B). (3) An address written
+while a dialog is open (`replaceWith`: a filter, a tab) is lost as it closes (C); Manhwara's own
+`places.ts` works around it (`carryUnderLayer`), the kit's `places.js` does not. (4) A menu open
+stays open over the screen Back or Forward arrives at, where its element stays drawn (E, as
+Manhwara's kept screens): `layers.js` closes dialogs alone on popstate; Manhwara's own `menu.tsx`
+closes on it.
+*Read in the projects:* Manhwara (a browser tab) makes every screen a step; three *Back* buttons
+call `history.back()` (`App.tsx` the chapter not listed and the Sync page, `SeriesPage.tsx` a
+series gone), which leaves the app on a screen opened by its address in a new tab; its reader's
+panel, key editor and re-read question and Agora's flyouts and inspector close on Esc by their own
+listeners, outside the kit's stack, so the mouse's back button and Alt+← pass them by. Agora steps
+by `stepTo`, a window with no toolbar from its part 2 (WebView2). Novara and Vocara's concept use
+no history. Android (Ventura, Prospera, Sonora): Compose `BackHandler` by state, the deepest
+first, as *On Android* says; read, not run on a phone.
+*Researched:* the platform's own close request for a `<dialog>` is Esc on a desktop and the back
+button or gesture on Android (CloseWatcher, Chrome and Edge 126+, not Safari, Firefox unsettled),
+with no history entry; a desktop's Back is none. The Navigation API cannot cancel a Back (MDN,
+Chrome's guide). Baymard: people expect Back to close an overlay, most sites fail it; Smashing:
+for large overlays, without filling the history. WebView2: Alt+← and the keyboard's Back key are
+browser keys a host can switch off (`AreBrowserAcceleratorKeysEnabled`); nothing found on its
+mouse back button, to be measured at Agora's part 2. Backspace goes Back in no current browser
+(from memory, not looked up).
+*The plan, one rule for every layer (recommended):*
+1. **A dialog takes no history entry either.** Esc, Cancel, a click outside, the mouse's back
+   button and Alt+← close the topmost layer, menu, panel and dialog alike (`backOnMenu` for all
+   three); the history chain in `layers.js` and what `waits.mjs` rests on it go. Faults 1–3 go by
+   construction, a dialog's two cursor flickers too. Lost: the toolbar's Back arrow with a dialog
+   open leaves the screen, what was typed in it gone (accepted for menus 12-06; it revisits
+   "dialogs keep theirs" of the same day, on the four faults).
+2. **Back or Forward to another step closes every layer open** (fault 4), focus not put back.
+3. **A screen's own *Back* button** goes one step back where the app has one before it, else to
+   the screen it belongs under: one function in `places.js`, Manhwara's three at its carry.
+4. **A project's own layer opens through the kit's stack** (`open`, kind `panel`), so every way
+   out closes it: asked of Manhwara (reader) and Agora (flyouts, inspector) in their § Next.
+5. **A window with no toolbar** (Agora part 2, Vocara): the mouse's back button and Alt+← go one
+   step back with no layer open, by the browser where it does, by the kit where the host has the
+   keys off; a screen reached from inside another carries a back arrow at its head's start
+   (`arrow-left`), in a browser tab too. Built with the first such window, after measuring it.
+6. `INTERFACE.md` *Moving around* says 1–3 and 5; Backspace stays a typing key; Android as it is.
+*Weighed:* the entry kept and its faults mended (a Forward onto a left-over entry bounced back,
+the address carried as Manhwara does: Forward stays lit after every dialog, two more history
+steps a bounce, the flicker stays, and no toolbar to gain it for in a window); an entry only for
+a dialog holding typed text (two rules, the faults kept for those); catching Back with the
+Navigation API (a Back cannot be cancelled). *Its cost:* `layers.js`, `waits.mjs`, the layers
+suite and `INTERFACE.md`; the gate is the owner's to choose again (layers' faults whole are 220,
+`--changed` through `waits.mjs` 1152; by name, the new and edited faults and one wait running
+out per suite were 9 and 5 on 12-06).
 
 **Moving between devices (agreed 2026-12-05, the owner).** A switch starts from work pushed (no
 switch mid-session, the owner's word); what is made seamless is everything around it. Measured
