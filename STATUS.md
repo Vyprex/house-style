@@ -55,7 +55,7 @@ e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the
 faults whole after: 61, left running at the handover, 20 caught and none missed by then; to
 be run again by name if its end was not seen: `--list --whole tag`, below). Agora still reorders with its own `ui/reorder.js`
 (drawer groups, Inspector cards, session rows) though it carries `order.js`. **Next, the owner's
-call:** whether to file Agora's request (drawer groups and Inspector cards onto `grip="row"`,
+word (12-06, "sure"):** file Agora's request, as house-style files requests to a project (drawer groups and Inspector cards onto `grip="row"`,
 `.hk-grip` for a card's title; sessions wait on dragging a row out onto a target, its own item).
 **Broken, found 12-06:** `tools/suite-faults.sh` lists no fault: `faults.mjs --list` now refuses
 without `--whole`; `--list --whole tag` lists them (run nothing); the script wants that.
