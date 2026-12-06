@@ -53,16 +53,13 @@ grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged,
 anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
 e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
 faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s).
-**Agora's request filed** (12-06, its eda0c8b): Part 1's notes in its § Next, at H8 drawer groups
-and Inspector cards onto `grip="row"` (a card by its title, `.hk-grip`); session rows keep
-`ui/reorder.js` while dragging a row out onto a target is not a kit part (its own item).
-`tools/suite-faults.sh` lists with `--list --whole tag` again (12-06).
-**Manhwara's cursor flicker (12-06, H8):** the arrow 5–10 ms at each click opening or closing a
-menu is **the history step** of `layers.js` (`tools/cursor-probe/`, the real mouse; say how long
-first): every same-document history change does it in Brave and Chrome, a popover alone never.
-**Proposed, the owner to answer:** menus and panels take no history entry (Esc, a click outside,
-the mouse's back button caught if cancellable, ~10 s to measure); dialogs keep theirs; *one stack*
-in `INTERFACE.md` changes. Then the fix in `layers.js`, gated, the probe re-run.
+**Manhwara's cursor flicker (12-06, H8):** the arrow 5–10 ms per menu click is the history step
+(`tools/cursor-probe/`: any history change, Brave and Chrome). **Decided (the owner):** menus and
+panels take no history entry, dialogs keep theirs; toolbar Back leaving the screen accepted.
+**Next, fresh:** `layers.js` pushes/pops for dialogs only; Alt+← and the back button (pointerup 3)
+close a top menu if cancellable; `waits.mjs` `atRest` counts `dialog[open]`; the suites' Back checks
+(layers, configurator), `INTERFACE.md` *one stack*; gated `--changed 6dea0ab`; the probe re-run
+(A, B; ~15 s of mouse, said first). Then § Next *Back, audited*.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
@@ -79,6 +76,14 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
+
+**Back, audited (the owner, 12-06), in its own session once menus take no history entry.** Read
+how the kit and the projects handle every way back now — the browser's Back, the mouse's back
+button, Alt+←, Backspace, Esc, a phone's back gesture, an installed app (WebView2) with no toolbar —
+across `layers.js`, `places.js`, the screens' routers and `INTERFACE.md` (*Moving around*); research
+how such apps normally handle it (menus, dialogs, panels, screens, detours); compare, choose the
+best way for the house, write one plan (rule 10: what it rests on, the alternatives weighed) and
+tell the owner. Everything consistent is the aim (the owner's word); no change before the answer.
 
 **Moving between devices (agreed 2026-12-05, the owner).** A switch starts from work pushed (no
 switch mid-session, the owner's word); what is made seamless is everything around it. Measured
