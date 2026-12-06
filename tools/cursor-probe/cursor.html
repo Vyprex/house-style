@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cursor cases</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/kit.css">
+<script type="module">
+    import '/kit/controls.js';
+    import '/kit/tooltip.js';
+    import '/kit/layers.js';
+    import '/kit/order.js';
+    // C: a grab-hand button showing a popover menu itself, with no history step.
+    const c = document.getElementById('c'), cm = document.getElementById('cm');
+    c.addEventListener('click', () => {
+        if (cm.matches(':popover-open')) { cm.hidePopover(); return; }
+        const r = c.getBoundingClientRect();
+        cm.style.cssText = `position: fixed; inset: auto; left: ${r.right + 6}px; top: ${r.top}px; margin: 0`;
+        cm.showPopover();
+    });
+    // D: a grab-hand button taking a history step and giving it back, with no menu.
+    let stepped = false;
+    document.getElementById('d').addEventListener('click', () => {
+        if (stepped) history.back(); else history.pushState({ step: 1 }, '');
+        stepped = !stepped;
+    });
+    // F: push only; G: back only (F's entries); H: replaceState; I: push 300 ms after the click; K: the hash.
+    let n = 0;
+    const on = (id, f) => document.getElementById(id).addEventListener('click', f);
+    on('f', () => history.pushState({ step: ++n }, ''));
+    on('g', () => history.back());
+    on('h', () => history.replaceState({ step: ++n }, ''));
+    on('i', () => setTimeout(() => history.pushState({ step: ++n }, ''), 300));
+    on('k', () => { location.hash = 'k' + (++n); });
+    // M: push in a hidden frame of the same origin; N: the top's back, which takes the frame's entry.
+    const frame = document.getElementById('frame');
+    on('m', () => frame.contentWindow.history.pushState({ step: ++n }, ''));
+    on('n', () => history.back());
+    window.__frameSteps = () => [history.length, frame.contentWindow.history.state];
+    addEventListener('pointermove', e => { window.__at = [e.clientX, e.clientY, e.screenX, e.screenY]; }, true);
+</script>
+<style>
+    .case { display: flex; align-items: center; gap: 12px; height: 56px; }
+    .case > p { margin: 0; width: 360px; }
+    .grab { cursor: grab; }
+</style>
+</head>
+<body style="padding: 40px; padding-top: 100px; margin: 0">
+    <div class="case" id="case-a"><p>A. The order handle as it is</p>
+        <div class="hk-list" role="group" aria-label="Rows" style="--hk-columns: 24px minmax(0, 1fr); width: 200px">
+            <div class="hk-row" data-key="a"><hk-handle value="a" name="First"></hk-handle><span>First</span></div>
+            <div class="hk-row" data-key="b"><hk-handle value="b" name="Second"></hk-handle><span>Second</span></div>
+        </div>
+    </div>
+    <div class="case" id="case-b"><p>B. A menu button with the pointing hand</p>
+        <button class="hk-icon-button small" id="b" data-menu="bm" aria-label="More">⋮</button>
+        <hk-menu id="bm" label="More"><button>One</button><button>Two</button></hk-menu>
+    </div>
+    <div class="case" id="case-c"><p>C. A grab-hand menu with no history step</p>
+        <button class="hk-icon-button small grab" id="c" aria-label="Menu, no history">≡</button>
+        <div class="hk-menu" id="cm" popover="manual"><button class="hk-menu-item">One</button><button class="hk-menu-item">Two</button></div>
+    </div>
+    <div class="case" id="case-d"><p>D. A grab-hand button taking a history step, no menu</p>
+        <button class="hk-icon-button small grab" id="d" aria-label="History only">≡</button>
+    </div>
+    <div class="case" id="case-e"><p>E. A grab-hand button with no menu</p>
+        <button class="hk-icon-button small grab" id="e" aria-label="Nothing">≡</button>
+    </div>
+    <div class="case" style="height: 40px"><p>F. push</p><button class="hk-icon-button small grab" id="f">≡</button>
+        <p style="width: 80px">G. back</p><button class="hk-icon-button small grab" id="g">≡</button>
+        <p style="width: 80px">H. replace</p><button class="hk-icon-button small grab" id="h">≡</button>
+        <p style="width: 80px">I. push later</p><button class="hk-icon-button small grab" id="i">≡</button>
+        <p style="width: 80px">K. hash</p><button class="hk-icon-button small grab" id="k">≡</button></div>
+    <div class="case" style="height: 40px"><p>M. push in a frame</p><button class="hk-icon-button small grab" id="m">≡</button>
+        <p style="width: 80px">N. back</p><button class="hk-icon-button small grab" id="n">≡</button>
+        <iframe id="frame" src="/blank.html" hidden></iframe></div>
+    <div style="height: 200px" id="blank"></div>
+</body>
+</html>

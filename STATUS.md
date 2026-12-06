@@ -57,6 +57,12 @@ faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s)
 and Inspector cards onto `grip="row"` (a card by its title, `.hk-grip`); session rows keep
 `ui/reorder.js` while dragging a row out onto a target is not a kit part (its own item).
 `tools/suite-faults.sh` lists with `--list --whole tag` again (12-06).
+**Manhwara's cursor flicker (12-06, H8):** the arrow 5–10 ms at each click opening or closing a
+menu is **the history step** of `layers.js` (`tools/cursor-probe/`, the real mouse; say how long
+first): every same-document history change does it in Brave and Chrome, a popover alone never.
+**Proposed, the owner to answer:** menus and panels take no history entry (Esc, a click outside,
+the mouse's back button caught if cancellable, ~10 s to measure); dialogs keep theirs; *one stack*
+in `INTERFACE.md` changes. Then the fix in `layers.js`, gated, the probe re-run.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
