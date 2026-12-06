@@ -896,7 +896,11 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   menu or panel also does what it was aimed at — another menu's button opens that menu, a field
   takes the caret, a button acts (H5, item 13b) — except on what opened it, which only closes it,
   and outside a layer beneath still open, which it neither closes nor presses through; a click on
-  a dialog's dimmed screen only closes the dialog.
+  a dialog's dimmed screen only closes the dialog. A dialog is a step of history, so every Back
+  closes it; a menu or panel is none (H8: in Chromium each step of history draws the plain arrow
+  over the pointer for a moment, a flicker at every menu's click). The mouse's back button and
+  Alt+← close it where the browser lets the page keep them; the toolbar's Back leaves the
+  screen, the menu with it.
 
 ### Working
 

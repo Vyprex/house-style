@@ -437,8 +437,16 @@ const faults = [
     { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
     // The box's scrollbar and wheel.
     { name: 'scrollbar not drawn', file: bars, text: 'const read = () => this.draw();', with: 'const read = () => {};', suite: lo, check: "sub-rows: once opened, the box's scrollbar" },
-    { name: "a menu's link taken back by its close", file: lay, text: 'historyStep(() => location.assign(to));', with: '', suite: 'layers', check: 'menu: a link item clicked with the pointer goes there' },
-    { name: "a menu's link left to the browser", file: lay, text: "if (item.localName === 'a' && !(e.ctrlKey", with: "if (false && !(e.ctrlKey", suite: 'layers', check: 'menu: a link item clicked with the pointer goes there' },
+    // History (12-06): a dialog takes an entry, a menu or panel none; the mouse's back button and Alt+← close a menu.
+    { name: 'a menu taking a history entry', file: lay, text: "if (kind === 'dialog') pushEntry(dialogsOpen());", with: 'pushEntry(stack.length);', suite: 'layers', check: 'menu: opened, it takes no history entry' },
+    { name: 'a dialog opened leaves the history as it was', file: lay, text: "if (kind === 'dialog') pushEntry(dialogsOpen());", with: '', suite: 'layers', check: 'row: Delete closes the menu and asks in a dialog' },
+    { name: 'a menu closed takes an entry back', file: lay, text: "if (!fromHistory && layer.kind === 'dialog') popEntry();", with: 'if (!fromHistory) popEntry();', suite: 'layers', check: "stack: the mouse's back button closes the menu alone" },
+    { name: 'Back closing every layer', file: lay, text: "const over = stack.filter(l => l.kind === 'dialog')[e.state?.hkLayer ?? 0];", with: 'const over = stack[e.state?.hkLayer ?? 0];', suite: 'layers', check: 'stack: Back closes a dialog opened from the panel' },
+    { name: 'the back button pressed as a click outside', file: lay, text: 'if (!top || e.button > 2 || inside(', with: 'if (!top || inside(', suite: 'layers', check: "menu: the mouse's back button closes it" },
+    { name: 'the back button closing nothing', file: lay, text: "addEventListener('pointerup', e => { if (e.button === 3) backOnMenu(e); }, true);", with: '', suite: 'layers', check: "menu: the mouse's back button closes it" },
+    { name: "the back button's Back let through", file: lay, text: "e.preventDefault(); close(top.el, 'back');", with: "close(top.el, 'back');", suite: 'layers', check: "menu: the mouse's back button closes it" },
+    { name: 'Alt+← left to the browser', file: lay, text: "if (e.key === 'ArrowLeft' && e.altKey", with: "if (false && e.altKey", suite: 'layers', check: 'menu: Alt+← closes it too' },
+    { name: 'a menu counted at rest', file: 'kit/web/test/waits.mjs', text: "=== document.querySelectorAll('dialog[open]').length`;", with: "=== document.querySelectorAll(':popover-open:not(#hk-tooltip), dialog[open]').length`;", suite: 'layers', check: 'no wait ran out' },
     { name: 'scrollbar drawn from a box not drawn', file: bars, text: "if (!el || (!this.hasAttribute('page') && !el.getClientRects().length)) return;", with: 'if (!el) return;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'scrollbar hidden written again', file: bars, text: 'if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;', with: 'this.hidden = m.size >= 1;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'wheel the browser\'s', file: bars, text: "if (!page) el.addEventListener('wheel', wheel, { passive: false });", with: '', suite: lo, check: 'sub-rows: the wheel moves the box' },
@@ -1771,7 +1779,6 @@ const faults = [
     { name: 'a page with no stage never whole', file: 'kit/configurator/app.js', text: "if (part.state !== 'built') { shown(); return; }", with: "if (part.state !== 'built') { for (const b of [...page.children]) if (b !== next) b.remove(); next.className = 'kc-shown'; coming = null; return; }", suite: 'configurator', check: 'no wait ran out' },
     // The settle: an eased value read before its transition is over, and a page whose history never comes to rest.
     { name: 'an eased value read at rest alone', file: 'kit/web/test/waits.mjs', text: 'const eased = () => settled(noEasing);', with: 'const eased = () => settled();', suite: lo, check: 'sub-rows: the toggle opens the row' },
-    { name: 'a layer opened leaves the history as it was', file: lay, text: 'pushEntry(stack.length);', with: '', suite: lo, check: 'no wait ran out' },
     // The layers suite's waits: a Back never answered, a menu's place read while it comes in. No fault
     // for a Back left uncounted: the suite passes without the count, the browser's answers to its
     // commands taking longer than the popstate; one counted and never answered shows the count is read.

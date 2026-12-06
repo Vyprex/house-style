@@ -53,13 +53,13 @@ grip="row">`, last in its row, draws nothing; the row or its `.hk-grip` dragged,
 anywhere in it, and on a drawn handle too; *Order* in `INTERFACE.md`. Gated (`--changed
 e9df70c`: 53 ran, 51 caught, 2 missed; both given checks and caught by name; the reorder suite's
 faults whole after, run again by name 12-06: 61 ran, 61 caught, 0 missed, 445 s).
-**Manhwara's cursor flicker (12-06, H8):** the arrow 5–10 ms per menu click is the history step
-(`tools/cursor-probe/`: any history change, Brave and Chrome). **Decided (the owner):** menus and
-panels take no history entry, dialogs keep theirs; toolbar Back leaving the screen accepted.
-**Next, fresh:** `layers.js` pushes/pops for dialogs only; Alt+← and the back button (pointerup 3)
-close a top menu if cancellable; `waits.mjs` `atRest` counts `dialog[open]`; the suites' Back checks
-(layers, configurator), `INTERFACE.md` *one stack*; gated `--changed 6dea0ab`; the probe re-run
-(A, B; ~15 s of mouse, said first). Then § Next *Back, audited*.
+**Done, H8 (12-06, the owner's word, Manhwara's cursor flicker): menus and panels take no history
+entry**, dialogs keep theirs (the commit after 7577547); Alt+← and the back button (pointerup 3)
+close a menu on top; `waits.mjs` rests on `dialog[open]`. Suites 13 ran, 12 passed (`places` once
+under load, twice alone); its 9 faults by name: 9 ran, 9 caught, 0 missed. **Waiting on the
+owner:** the gate `--changed 6dea0ab` is 1152 faults (1117 via `waits.mjs`), ~19 h at 1 at once;
+recommended the layers suite's faults whole and every `no wait ran out` fault instead. **Then:**
+the probe re-run (A, B; ~15 s of the owner's mouse, said first); § Next *Back, audited*.
 **Then:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card with
 links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 

@@ -25,6 +25,19 @@ const focused = () => p.js(`(() => { const a = document.activeElement; return a 
 const said = () => p.js(`document.getElementById('layer-said').textContent`);
 const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
 const depth = () => p.js(`history.state?.hkLayer ?? 0`);
+/** The layers open: menus, panels and dialogs (the tooltip is a popover too, and no layer). */
+const layersOpen = () => p.js(`document.querySelectorAll(':popover-open:not(#hk-tooltip), dialog[open]').length`);
+/**
+ * The mouse's back button, pressed where nothing is: whether the page stayed. Left (Chrome goes
+ * Back on it unless the page keeps it), the page is loaded again, so the checks after it still run.
+ */
+const backButton = async () => {
+    const at = await p.js('location.href');
+    await p.clickAt(4, 4, 'back'); await settled();
+    const stayed = await p.js('location.href') === at;
+    if (!stayed) { await p.load(at); await p.drawn(); }
+    return stayed;
+};
 const inWindow = r => p.js(`${r.l} >= 0 && ${r.t} >= 0 && ${r.r} <= document.documentElement.clientWidth && ${r.b} <= innerHeight`);
 /** The browser's Back: at rest once its popstate has come and the layer it closed is gone. */
 const back = async () => { await p.js('history.back()'); await settled(); };
@@ -46,6 +59,7 @@ const bRect = await rect(sortButton), mRect = await rect('#m-sort');
 ok(await shown('m-sort') && mRect.t >= bRect.b && Math.abs(mRect.l - bRect.l) < 1, 'menu: opens under its button, from its start');
 ok(await focused() === 'm-sort' && await p.js(`document.querySelector(${q(sortButton)}).getAttribute('aria-expanded')`) === 'true', 'menu: opened by the pointer, focus on the menu, the button expanded');
 ok(await p.js(`!document.querySelector('#m-sort :focus-visible')`), 'menu: opened by the pointer, no item lit');
+ok(await depth() === 0, 'menu: opened, it takes no history entry');
 const current = await p.js(`(() => { const items = [...document.querySelectorAll('#m-sort .hk-menu-item')], on = items.find(b => b.getAttribute('aria-checked') === 'true');
     const s = document.createElement('span'), h = document.createElement('span'); s.style.backgroundColor = 'var(--hairline-strong)'; s.style.color = 'var(--text)'; h.style.backgroundColor = 'var(--hover)'; document.body.append(s, h);
     const v = getComputedStyle(s), hover = getComputedStyle(h).backgroundColor, c = getComputedStyle(on), starts = items.map(b => Math.round(b.firstChild.nodeType === 3 ? (() => { const r = document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().left; })() : b.firstElementChild.getBoundingClientRect().left));
@@ -64,7 +78,6 @@ await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('m-sort') && (await said()) === 'm-sort said change: "title"', 'menu: a pick closes it and says change');
 ok(await focused() === 'm-sort' && (await rect(sortButton)).w === width0, 'menu: focus back on the button, which keeps its width');
 ok(await p.js(`document.querySelector('${sortButton} .hk-fit-shown').textContent`) === 'Title', 'menu: the button shows the new value');
-ok(await depth() === 0, 'menu: its history entry goes with it');
 // An opener the app draws after the menu (a view written again) is filled in as it appears.
 await p.js(`(() => { const b = document.createElement('button'); b.id = 'late-opener'; b.dataset.menu = 'm-sort'; b.innerHTML = '<hk-fit data-menu-value></hk-fit>'; document.querySelector(${q(sortButton)}).after(b); })()`);
 await settled();
@@ -202,7 +215,7 @@ const beneath = await p.centre('[data-menu="m-row"]');
 const openAtPress = await shown('m-sort');
 await p.clickAt(beneath.x, beneath.y); await settled();
 ok(openAtPress && !await shown('m-sort') && (await said()).includes('leave: "outside"'), 'menu: a click outside closes it');
-ok(await shown('m-row') && await depth() === 1, 'menu: the click that closed it went on: the ⋮ beneath opened its own menu, the one layer');
+ok(await shown('m-row') && await layersOpen() === 1, 'menu: the click that closed it went on: the ⋮ beneath opened its own menu, the one layer');
 await p.key('Escape'); await settled();
 // A field beside it takes the caret from the same click; plain words take nothing, and focus is back
 // on the button, without its ring.
@@ -228,16 +241,17 @@ await p.js(`scrollBy(0, 60)`); await settled();
 ok(!await shown('m-sort') && (await said()).includes('leave: "away"'), 'menu: the page scrolled under it, it goes');
 await middle(sortButton);
 
-// Back closes it, and only it.
+// The mouse's back button closes it, and only it, the page where it is; so does Alt+← (12-06: a
+// menu takes no history entry, so the toolbar's Back would leave the screen).
 await p.click(sortButton); await settled();
-const url = await p.js('location.href');
-await back();
-ok(!await shown('m-sort') && await p.js('location.href') === url, 'menu: Back closes it and leaves the page where it is');
-// Closed and opened again at once: the entry closed is not mistaken for the new one.
-await p.click(sortButton); await settled(); await p.key('Escape'); await p.click(sortButton); await settled();
-ok(await shown('m-sort') && await depth() === 1, 'menu: opened again straight after closing, it has its own entry');
-await back();
-ok(!await shown('m-sort'), 'menu: and Back closes that one');
+const url = await p.js('location.href'), steps = await p.js('history.length');
+const stayed = await backButton();
+ok(stayed && !await shown('m-sort') && (await said()).includes('leave: "back"') && await p.js('history.length') === steps,
+    'menu: the mouse\'s back button closes it, says leave, and leaves the page where it is');
+await p.click(sortButton); await settled();
+await p.key('ArrowLeft', 1); await settled();
+ok(!await shown('m-sort') && (await said()).includes('leave: "back"') && await p.js('location.href') === url && await focused() === 'm-sort',
+    'menu: Alt+← closes it too, focus back on the button');
 
 // --- Actions on a row -----------------------------------------------------------------------------
 await middle('.kp-layer-row');
@@ -278,7 +292,7 @@ ok(await shown('d-rename') && await p.js(`document.activeElement.closest('#renam
 const caretAtEnd = () => p.js(`(() => { const i = document.activeElement; return i instanceof HTMLInputElement && i.value.length > 0 && i.selectionStart === i.value.length && i.selectionEnd === i.value.length; })()`);
 ok(await caretAtEnd(), 'dialog: its field opens with the caret after its text, nothing selected');
 await p.click('[data-menu="m-folder"]'); await settled();
-ok(await shown('m-folder') && await depth() === 2, 'stack: a menu opens over the dialog');
+ok(await shown('m-folder') && await depth() === 1, 'stack: a menu opens over the dialog, the dialog\'s entry alone');
 await p.key('Escape'); await settled();
 ok(!await shown('m-folder') && await shown('d-rename') && await focused() === 'm-folder', 'stack: Esc closes the menu alone, focus back on its button in the dialog');
 await p.click('[data-menu="m-folder"]'); await settled();
@@ -288,10 +302,14 @@ await p.click('[data-menu="m-folder"]'); await settled();
 await p.click('#rename-field input'); await settled();
 ok(!await shown('m-folder') && await shown('d-rename') && await p.js(`document.activeElement === document.querySelector('#rename-field input')`), 'stack: a click outside the menu on the dialog\'s field closes the menu and puts the caret in the field');
 await p.click('[data-menu="m-folder"]'); await settled();
+const stayedInDialog = await backButton();
+ok(stayedInDialog && !await shown('m-folder') && await shown('d-rename') && await depth() === 1, 'stack: the mouse\'s back button closes the menu alone');
 await back();
-ok(!await shown('m-folder') && await shown('d-rename'), 'stack: Back closes the menu alone');
+ok(!await shown('d-rename') && await focused() === 'd-rename', 'stack: Back closes the dialog, focus back on what opened it');
+await p.click('[data-dialog="d-rename"]'); await settled();
+await p.click('[data-menu="m-folder"]'); await settled();
 await back();
-ok(!await shown('d-rename') && await focused() === 'd-rename', 'stack: Back again closes the dialog, focus back on what opened it');
+ok(!await shown('m-folder') && !await shown('d-rename') && await depth() === 0, 'stack: Back with a menu over the dialog closes both');
 
 await p.click('[data-dialog="d-rename"]'); await settled();
 const caught = await p.js(`document.querySelector('#s-caught button').getAttribute('aria-checked')`);
@@ -513,10 +531,17 @@ await middle('[data-menu="p-filter"]');
 await p.click('[data-menu="p-filter"]'); await settled();
 await p.click('#in-panel'); await settled();
 const panelButton = await p.centre('[data-menu="p-filter"]');
-const stacked = await shown('m-state') && await depth() === 2
+const stacked = await shown('m-state') && await layersOpen() === 2
     && await p.js(`document.elementFromPoint(${panelButton.x}, ${panelButton.y})?.closest('[data-menu="p-filter"]') !== null`);
 await p.clickAt(panelButton.x, panelButton.y); await settled();
-ok(stacked && !await shown('m-state') && await shown('p-filter') && await depth() === 1, 'stack: a click outside a menu and the panel beneath it closes the menu alone, the panel\'s button not pressed');
+ok(stacked && !await shown('m-state') && await shown('p-filter') && await layersOpen() === 1, 'stack: a click outside a menu and the panel beneath it closes the menu alone, the panel\'s button not pressed');
+// A dialog opened from the panel: Back closes the dialog alone, the panel (no entry of its own) kept.
+await p.js(`(() => { const b = document.createElement('button'); b.id = 'in-panel-dialog'; b.dataset.dialog = 'd-keys'; b.textContent = 'Keys'; document.querySelector('#p-filter .kp-panel').append(b); })()`);
+await p.click('#in-panel-dialog'); await settled();
+const overPanel = await shown('d-keys') && await shown('p-filter') && await depth() === 1;
+await back();
+ok(overPanel && !await shown('d-keys') && await shown('p-filter') && await depth() === 0, 'stack: Back closes a dialog opened from the panel, the panel kept');
+await p.js(`document.getElementById('in-panel-dialog').remove()`);
 await p.click('[data-menu="p-filter"]'); await settled();
 await p.js(`document.getElementById('in-panel').remove()`);
 ok(!await shown('p-filter'), 'panel: its button closes it after');
@@ -1088,14 +1113,15 @@ const all = await p.js(alignAudit);
 ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
 
 // --- A menu's link item, clicked with the pointer: the address goes there, Back returns -------------
-// Last: it adds a menu to the page and moves the address. Left to the link, the menu's closing took
-// its entry back and the address stayed (11-28), as Find's rows did in the configurator.
+// Last: it adds a menu to the page and moves the address. When a menu took a history entry, its
+// closing took it back after the link's and the address stayed (11-28), as Find's rows did in the
+// configurator; a menu takes none now (12-06), and the link is the browser's.
 await p.js(`(() => { const box = document.createElement('div'); box.style.cssText = 'position: fixed; top: 16px; left: 16px; z-index: 5';
     box.innerHTML = '<button id="link-opener" data-menu="m-link">Go</button><hk-menu id="m-link" label="Go"><a href="#link-there">There</a><button>Stay</button></hk-menu>';
     document.body.append(box); })()`);
 const hashBefore = await p.js('location.hash');
 await p.click('#link-opener'); await eased();
-const linkOpen = await shown('m-link') && await depth() === 1;
+const linkOpen = await shown('m-link') && await depth() === 0;
 await p.click('#m-link a'); await settled();
 await until(`location.hash === '#link-there'`, 1500);
 const went = { hash: await p.js('location.hash'), open: await shown('m-link'), depth: await depth() };

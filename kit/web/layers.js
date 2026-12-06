@@ -7,8 +7,11 @@
 // Menus and panels stand in the browser's top layer (popover="manual"), so no parent's overflow
 // or transform clips them and each one opened later stands over the one before; a dialog is a
 // native <dialog> opened modal, so the page beneath can be neither clicked nor tabbed into.
-// Each layer opened adds one entry to the browser's history, and Back takes it away: the URL
-// does not change, so a router that reads the location on popstate stays where it is.
+// Each dialog opened adds one entry to the browser's history, and Back takes it away: the URL
+// does not change, so a router that reads the location on popstate stays where it is. A menu or
+// panel takes none (12-06: in Brave and Chrome every history step draws the plain arrow a few ms
+// over the pointer, tools/cursor-probe): the mouse's back button and Alt+← close it where the
+// browser lets the page keep them; the toolbar's Back leaves the screen, the menu with it.
 //
 // Inside a layer, a part that spends Esc itself (the search field emptying, a slider's typed
 // value) calls preventDefault on it, and the stack leaves it be.
@@ -64,9 +67,10 @@ export function quietFocus(el) {
     el.focus({ preventScroll: true });
 }
 
-// --- History: one entry per layer, the operations kept in order -------------------------------
-// history.back() is answered later by a popstate; a layer opened meanwhile pushes its entry only
-// once that answer has come, or the entry it pushed would be the one taken away.
+// --- History: one entry per dialog, the operations kept in order ------------------------------
+// history.back() is answered later by a popstate; a dialog opened meanwhile pushes its entry only
+// once that answer has come, or the entry it pushed would be the one taken away. An entry's
+// hkLayer is the number of dialogs open with it.
 let chain = Promise.resolve();
 let awaitingPop = null;
 const historyStep = op => { chain = chain.then(op, op); };
@@ -81,10 +85,12 @@ const popEntry = () => historyStep(() => new Promise(done => {
 if (history.state?.hkLayer) history.replaceState({ ...history.state, hkLayer: 0 }, '');
 addEventListener('popstate', e => {
     if (awaitingPop) return awaitingPop();
-    // Back (or Forward) by the owner: close the layers above the depth now reached.
-    const depth = e.state?.hkLayer ?? 0;
-    while (stack.length > depth) close(stack.at(-1).el, 'back', { fromHistory: true });
+    // Back (or Forward) by the owner: close the dialogs past the number now reached, and every
+    // layer opened over them.
+    const over = stack.filter(l => l.kind === 'dialog')[e.state?.hkLayer ?? 0];
+    if (over) close(over.el, 'back', { fromHistory: true });
 });
+const dialogsOpen = () => stack.filter(l => l.kind === 'dialog').length;
 
 /**
  * Opens `el` as the topmost layer. `opener` is what focus returns to (by default what has it now);
@@ -100,7 +106,7 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
     if (kind === 'dialog') { el.showModal(); pastTheHead(el); caretAtEnd(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
-    pushEntry(stack.length);
+    if (kind === 'dialog') pushEntry(dialogsOpen());
 }
 
 /**
@@ -132,7 +138,7 @@ export function close(el, reason = 'done', { fromHistory = false } = {}) {
     if (at < 0) return;
     for (const layer of stack.splice(at).reverse()) {
         if (layer.kind === 'dialog') layer.el.close(); else if (layer.el.matches(':popover-open')) layer.el.hidePopover();
-        if (!fromHistory) popEntry();
+        if (!fromHistory && layer.kind === 'dialog') popEntry();
         const focusIn = document.activeElement;
         // A closed <dialog> has given focus back to its opener itself, with the ring after an Esc.
         if (layer.opener?.isConnected && (!focusIn || focusIn === document.body || focusIn === layer.opener || layer.el.contains(focusIn) || !focusIn.isConnected)) quietFocus(layer.opener);
@@ -154,6 +160,19 @@ document.addEventListener('cancel', e => {
     e.preventDefault();
     if (topLayer() === e.target) close(e.target, 'escape');
 }, true);
+// The mouse's back button and Alt+← close a menu or panel on top, which has no history entry, as
+// Back would — where the browser lets the page keep them (the event cancellable); else they go
+// back. A dialog on top is left to its entry. The back button acts at its release (pointerup,
+// button 3): kept there, Chrome takes no Back (headless, 12-06; the mouseup needs nothing).
+const backOnMenu = e => {
+    const top = stack.at(-1);
+    if (!top || top.kind === 'dialog' || !e.cancelable) return;
+    e.preventDefault(); close(top.el, 'back');
+};
+addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.defaultPrevented) backOnMenu(e);
+});
+addEventListener('pointerup', e => { if (e.button === 3) backOnMenu(e); }, true);
 
 /** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
 const inside = (el, target, x, y) => {
@@ -172,7 +191,8 @@ const inside = (el, target, x, y) => {
 let spend = false, refocus = null;
 addEventListener('pointerdown', e => {
     const top = stack.at(-1);
-    if (!top || inside(top.el, e.target, e.clientX, e.clientY)) return;
+    // The mouse's back and forward buttons are no press: the back button closes at its release.
+    if (!top || e.button > 2 || inside(top.el, e.target, e.clientX, e.clientY)) return;
     const below = stack.at(-2);
     const through = !top.opener?.contains(e.target) && (!below || inside(below.el, e.target, e.clientX, e.clientY));
     close(top.el, 'outside');
@@ -496,16 +516,8 @@ class HkMenu extends HkPopover {
                     say(this, 'change', this.told(now));
                     return;
                 }
+                // A link item is left to the browser: the menu's closing takes no entry back (11-28).
                 close(this, 'pick');
-                // A link item goes once the menu's entry is taken back: left to the link, its entry
-                // came first and the menu's Back then took it away, the address unmoved (11-28). With
-                // a key held, or a link for another window or a download, the browser's.
-                if (item.localName === 'a' && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && !item.target && !item.hasAttribute('download')) {
-                    e.preventDefault();
-                    const to = item.href;
-                    historyStep(() => location.assign(to));
-                    return;
-                }
                 if (this.hasAttribute('order')) {
                     // An order: the sort kept, turned to it. Another sort: in its own order. The current one: as it is.
                     const order = item.dataset.order ?? (item.dataset.value !== this.value ? firstOf(item) : this.order);
