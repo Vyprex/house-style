@@ -54,12 +54,11 @@ suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s
 takes a history entry* and *A screen's own Back goes one step back, or to the screen above it*,
 for *Changes*; the first's gate and what and why in their messages). Point 3 opened by its
 address goes to the screen above as a **new step**: the session's reading, told to the owner.
-**Its gate, not run: the exact next step.** By name, 5 faults, ~10 min, detached, numbers into
-the next commit: `a part found leaves the popup open` (missed 12-08, its check mended), `a
-screen's own Back out of the app`, `a screen's own Back always a new step`, `a step not said the
-app's`, `a new screen the step's key`. Places' other 33 not rerun (the question above); `a wait
+**Its gate, run 12-10:** 5 ran, 4 caught, 0 missed, 1 did not run (`a screen's own Back out of
+the app`: the suite threw as the page left; its test mended, the fault rerun, caught; *Places'
+own Back read as the page leaves*). Places' other 33 not rerun (the question above); `a wait
 of the controls suite runs out` when the device is free (its clean pass failed its timing 12-08).
-**Then:** points 3–4 into Manhwara's § Next (its three *Back* buttons onto `stepBack`; the
+**Then, the exact next step:** points 3–4 into Manhwara's § Next (its three *Back* buttons onto `stepBack`; the
 reader's panel, key editor and re-read question through the stack) and Agora's (flyouts,
 inspector; its `STATUS.md` committed alone, its own session's `ui/` work uncommitted 12-08);
 point 5 with the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the

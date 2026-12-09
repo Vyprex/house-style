@@ -9,6 +9,7 @@
 // Usage: node kit/web/test/places.test.mjs. Exit status 1 when any check fails.
 
 import { p, ok, base, until, settled, finish } from './suite.mjs';
+import { wait } from '../../../checks/browser.mjs';
 
 const y = () => p.js('scrollY');
 const shown = () => p.js(`document.getElementById('screen').dataset.screen`);
@@ -170,15 +171,21 @@ ok(placesKept === 100, `places: the latest 100 steps' places (${placesKept})`);
 // A screen's own Back button (stepBack). The series opened by its address, no step of the app's
 // before it: a new step to the library it belongs under, never out of the app (the blank page is
 // the step before it here), and the browser's Back returns to the series.
-const at = () => p.js(`(document.getElementById('screen')?.dataset.screen ?? location.href) + ' at ' + scrollY`);
-const ownBack = async () => { await p.js(`document.getElementById('own-back')?.click()`); await there(); };
+// A Back out of the app (the fault) takes the document away mid-read: a read is asked again until a
+// document answers, and the button is pressed once the read pressing it has returned.
+const answer = async expr => { for (const end = Date.now() + 4000; ; await wait(25)) try { return await p.js(expr); } catch (e) { if (Date.now() > end) throw e; } };
+const at = () => answer(`(document.getElementById('screen')?.dataset.screen ?? location.href) + ' at ' + scrollY`);
+const ownBack = async () => {
+    await p.js(`setTimeout(() => document.getElementById('own-back')?.click())`);
+    try { await there(); } catch (e) { if (await answer(`'hkPlaces' in window`)) throw e; }
+};
 await p.load('about:blank');
 await p.load(`${base}/web/test/places.html#series`);
 await there();
 await ownBack();
 const under = await at();
-await back();
-ok(under === 'library at 0' && await at() === 'series at 0', `places: a screen's own Back, the screen opened by its address: a step to the screen it belongs under, never out of the app (${under}; the browser's Back then, ${await at()})`);
+const thenBack = under === 'library at 0' ? (await back(), await at()) : 'not taken';
+ok(under === 'library at 0' && thenBack === 'series at 0', `places: a screen's own Back, the screen opened by its address: a step to the screen it belongs under, never out of the app (${under}; the browser's Back then, ${thenBack})`);
 // Reached from inside the app: one step back, the screen before it where it was left, and no new
 // step, Forward still the screen left.
 await forward();
