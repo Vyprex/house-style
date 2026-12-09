@@ -5,6 +5,7 @@
 // step, the latest 50. As measured on Manhwara (H5, item 7): Home left at 1600 comes back at 1600.
 // And what it grew after (H8): a screen whose rows come late held until it reaches its place, a
 // box's scroll alike, its scroll meanwhile not kept; what a screen holds kept by step; the latest 100.
+// And a screen's own Back button (stepBack): one step back, or to the screen it belongs under.
 // Usage: node kit/web/test/places.test.mjs. Exit status 1 when any check fails.
 
 import { p, ok, base, until, settled, finish } from './suite.mjs';
@@ -165,6 +166,29 @@ ok(visitsKept.endsWith(',119'), `places: a tab hidden, what its screens held kep
 ok(visitsKept === Array.from({ length: 100 }, (_, i) => i + 20).join(), `places: what screens held, the latest 100 steps' (${visitsKept.slice(0, 24)}…)`);
 const placesKept = await p.js(`JSON.parse(sessionStorage.getItem('house-kit.places') ?? '[]').length`);
 ok(placesKept === 100, `places: the latest 100 steps' places (${placesKept})`);
+
+// A screen's own Back button (stepBack). The series opened by its address, no step of the app's
+// before it: a new step to the library it belongs under, never out of the app (the blank page is
+// the step before it here), and the browser's Back returns to the series.
+const at = () => p.js(`(document.getElementById('screen')?.dataset.screen ?? location.href) + ' at ' + scrollY`);
+const ownBack = async () => { await p.js(`document.getElementById('own-back')?.click()`); await there(); };
+await p.load('about:blank');
+await p.load(`${base}/web/test/places.html#series`);
+await there();
+await ownBack();
+const under = await at();
+await back();
+ok(under === 'library at 0' && await at() === 'series at 0', `places: a screen's own Back, the screen opened by its address: a step to the screen it belongs under, never out of the app (${under}; the browser's Back then, ${await at()})`);
+// Reached from inside the app: one step back, the screen before it where it was left, and no new
+// step, Forward still the screen left.
+await forward();
+await scrolled(700);
+await follow('#series');
+await scrolled(300);
+await ownBack();
+const stepBefore = await at();
+await forward();
+ok(stepBefore === 'library at 700' && await at() === 'series at 300', `places: a screen's own Back, a step of the app's before it: one step back, where it was left, no new step (${stepBefore}; Forward then, ${await at()})`);
 
 // A place the screen never grows to reach is held its wait, past the second, and let go after it:
 // settled as the app arrives, the hold before it let go first (two holds on the page are never on).

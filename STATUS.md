@@ -50,20 +50,20 @@ Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's e
 **Done, H8 (12-06), gated:** the handle optional (77fca46 and the next); menus and panels take
 no history entry (838cb16). **Asked, not answered:** whether a changed test file still adds its
 suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s of the mouse).
-**Back, audited (the owner's go 12-06): points 1, 2 and 6 built, in H8** (the commit *No layer
-takes a history entry*, for *Changes*; what and why in its message). Each fault of
-`back-probe.mjs` is a check in `layers.test.mjs`, seen failing on the old code first. Suites: 13
-ran, 11 passed; places failed once under load, passed twice alone; controls failed its stepper's
-timing alone too (171 ms against 150, 1.6 GB free).
-**Its gate, not run (handed over at 153k): the exact next step.** By name, 24 faults, ~25 min at
-1 at once, detached (`tools/faults-detached.mjs`), numbers into the next commit: the 16 under
-`faults.mjs`'s comment *History (12-06)*; `layers left open at the next part`; `a part found
-leaves the popup open` (if missed now, the link's own step closing the popup: its check must
-read focus back on the Find button); the 6 whose check is `no wait ran out` (controls' as before).
-**Then:** point 3's function in `places.js` (not built), then points 3–4 into Manhwara's § Next
-(its three *Back* buttons; the reader's panel, key editor and re-read question through the
-stack) and Agora's (flyouts, inspector), neither written yet; point 5 with the first window with
-no toolbar. **Told, not weighed:** on a Mac Alt+← moves the caret a word, and closes a dialog now.
+**Back, audited (the owner's go 12-06): points 1, 2, 3 and 6 built, in H8** (the commits *No layer
+takes a history entry* and *A screen's own Back goes one step back, or to the screen above it*,
+for *Changes*; the first's gate and what and why in their messages). Point 3 opened by its
+address goes to the screen above as a **new step**: the session's reading, told to the owner.
+**Its gate, not run: the exact next step.** By name, 5 faults, ~10 min, detached, numbers into
+the next commit: `a part found leaves the popup open` (missed 12-08, its check mended), `a
+screen's own Back out of the app`, `a screen's own Back always a new step`, `a step not said the
+app's`, `a new screen the step's key`. Places' other 33 not rerun (the question above); `a wait
+of the controls suite runs out` when the device is free (its clean pass failed its timing 12-08).
+**Then:** points 3–4 into Manhwara's § Next (its three *Back* buttons onto `stepBack`; the
+reader's panel, key editor and re-read question through the stack) and Agora's (flyouts,
+inspector; its `STATUS.md` committed alone, its own session's `ui/` work uncommitted 12-08);
+point 5 with the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the
+caret a word, and closes a dialog now.
 **After that:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card
 with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
 
@@ -82,7 +82,7 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ## Next
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
-12-06, as recommended; points 1, 2 and 6 built 12-06 (§ Now), 3–5 not yet.** Everything consistent is the aim (the owner's word).
+12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4–5 not yet.** Everything consistent is the aim (the owner's word).
 *Found, by `node tools/back-probe.mjs` (headless Chrome, the checks' page, cases A–E):* a dialog's
 history entry leaves four faults. (1) Every dialog closed leaves Forward lit, on an entry that
 shows nothing: Forward, then Back, are two presses with nothing to see, and a dialog opened and

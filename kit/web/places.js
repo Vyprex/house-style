@@ -11,6 +11,9 @@
 //   stepTo(address)                  a new screen: a step of its own; then settle(0)
 //   replaceWith(address)             a variant switched in place (a Settings tab, a list's view):
 //                                    the same step, its place kept, nothing scrolled
+//   stepBack(under)                  a screen's own Back button: one step back where the app made
+//                                    the step shown, else a new step to the screen it belongs under
+//                                    (false then: drawn as after stepTo); never out of the app
 //   settle(placeOfStep())            on loading, and on each popstate (Back, Forward) once the
 //                                    screen it names is drawn: put back and held while it arranges itself
 //   currentStepKey()                 the step shown, which a screen takes as it is drawn, so what it
@@ -135,10 +138,26 @@ export function keepBoxScroll(id, y, step = currentStepKey()) {
     keepVisitState(`scroll:${id}`, y, step);
 }
 
-/** A new screen: a step of its own, opening at the top; the one left keeps its place. */
+/**
+ * A new screen: a step of its own, opening at the top; the one left keeps its place. The step
+ * says the app made it (`stepped`), so the one before it is the app's too (stepBack).
+ */
 export function stepTo(address) {
     if (settling === 0) keep(places, currentStepKey(), scrollY, placesKept);
-    history.pushState({ place: newKey() }, '', address);
+    history.pushState({ place: newKey(), stepped: true }, '', address);
+}
+
+/**
+ * A screen's own Back button (INTERFACE.md, Moving around): one step back where the app made the
+ * step shown, a step of its own before it; else (the screen opened by its address: a new tab, a
+ * link from outside) a new step to `under`, the screen it belongs under, never out of the app.
+ * True where it went back, the screen coming with the popstate; false where it stepped to `under`,
+ * which the caller draws as after any stepTo.
+ */
+export function stepBack(under) {
+    if (history.state?.stepped === true) { history.back(); return true; }
+    stepTo(under);
+    return false;
 }
 
 /** A variant switched: the same step, its place kept. */

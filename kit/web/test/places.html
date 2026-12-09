@@ -10,7 +10,8 @@
 <style>
     /* The page of moving around (places.js) and its suite's: three screens of an app, moving by
        links. Home arranges itself as an app's does as its covers come, a batch at a time, the shelf
-       above them last; the series page is whole at once; Settings has tabs, each a variant; the
+       above them last; the series page is whole at once, with a Back button of its own, and
+       belongs under the library; Settings has tabs, each a variant; the
        library's rows come as from the network, past the second a screen's own arranging takes,
        into the page and into a box of its own height. Its frame is not part of the kit. */
     .kp { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
@@ -54,7 +55,9 @@
             };
             setTimeout(next, 60);
         } else if (name === 'series') {
-            screen.innerHTML = `${nav}<h1 class="hk-title">A series</h1>${rows(45)}`;
+            // Its own Back button: one step back, or to the library it belongs under where it was opened by its address.
+            screen.innerHTML = `${nav}<h1 class="hk-title">A series</h1><p><button type="button" class="hk-button" id="own-back">Back</button></p>${rows(45)}`;
+            screen.querySelector('#own-back').addEventListener('click', () => { if (!places.stepBack('#library')) arrive(0); });
             ready();
         } else if (name === 'library') {
             // A few rows at once, the rest and the box's after 1.5 s, as Manhwara's library's from the

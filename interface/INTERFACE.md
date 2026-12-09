@@ -827,8 +827,9 @@ the first built so (H5); a part built before follows when it is next changed.
   it stands in, 18 corners, the kit's deep shadow (a grid's 12 stay the grid's), opening nothing,
   so not growing under the pointer. The app's own: where it stands.
 - **Back, Forward and a reload** (*Moving around*), built (H5): `places.js`, a behaviour with no
-  look; at H8 also what a screen holds by step and a box's scroll. The app's own: which moves are
-  a new screen and which a variant of the one shown, and what each screen keeps.
+  look; at H8 also what a screen holds by step, a box's scroll and a screen's own *Back* button
+  (`stepBack`). The app's own: which moves are a new screen and which a variant of the one shown,
+  what each screen keeps, and the screen each belongs under.
 
 New at H2 and built: the badge, a count or a word on a thing, in the accent's tint (on a
 picture, the accent itself; in a button or a chip, its small size, the button keeping its height;
@@ -906,8 +907,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   screen, what was typed in a dialog gone with it: Back or Forward to another step closes every
   layer open, focus not put back. Backspace is a typing key and never goes back.
 - **A screen's own *Back* button** goes one step back where the app has a step before it, else
-  (the screen opened by its address, in a new tab) to the screen it belongs under; never out of
-  the app.
+  (the screen opened by its address, in a new tab) to the screen it belongs under, as a new step;
+  never out of the app (`stepBack` in `places.js`, H8; a step says the app made it).
 - **In a window with no toolbar** the mouse's back button and Alt+← go one step back when no
   layer is open, and a screen reached from inside another carries a back arrow at the start of
   its head (`arrow-left`), in a browser tab too (agreed 2026-12-06; built with the first such

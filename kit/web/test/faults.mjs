@@ -995,7 +995,7 @@ const faults = [
     { name: 'places left to the browser', file: pla, text: "history.scrollRestoration = 'manual';", with: '', suite: 'places', check: "places: the browser's own memory of places off" },
     { name: 'a place per address', file: pla, text: 'const known = keyOf(history.state);', with: "const known = location.hash || keyOf(history.state);", suite: 'places', check: 'places: the same address twice' },
     { name: 'the first load given no key', file: pla, text: "history.replaceState({ ...(history.state ?? {}), place: key }, '');", with: '', suite: 'places', check: 'places: Back to Home, left at 1600' },
-    { name: "a new screen the step's key", file: pla, text: "history.pushState({ place: newKey() }, '', address);", with: "history.pushState(history.state, '', address);", suite: 'places', check: 'places: Back to Home, left at 1600' },
+    { name: "a new screen the step's key", file: pla, text: "history.pushState({ place: newKey(), stepped: true }, '', address);", with: "history.pushState(history.state, '', address);", suite: 'places', check: 'places: Back to Home, left at 1600' },
     { name: 'a place not held as the screen arranges itself', file: pla, text: 'for (const w of watched()) grown.observe(w);', with: '', suite: 'places', check: 'places: Back to Home, left at 1600' },
     { name: 'a place held through the wheel', file: pla, text: 'for (const i of inputs) on.addEventListener(i, stop, true);', with: '', suite: 'places', check: 'places: the wheel turned' },
     { name: 'a place held past its time', file: pla, text: 'timer = setTimeout(stop, y <= 0 ? settleFor : settleAfterReach);', with: '', suite: 'places', check: 'places: a second on' },
@@ -1027,6 +1027,10 @@ const faults = [
     { name: "visits not under the app's name", file: pla, text: 'visitStoreKey = `${app}.visitStates`;', with: '', suite: 'places', check: 'places: a tab hidden' },
     { name: 'visits all kept', file: pla, text: 'const visitsKept = 100;', with: 'const visitsKept = Infinity;', suite: 'places', check: 'places: what screens held, the latest 100' },
     { name: 'places all kept', file: pla, text: 'const placesKept = 100;', with: 'const placesKept = Infinity;', suite: 'places', check: "places: the latest 100 steps' places" },
+    // A screen's own Back button (12-08, stepBack): one step back where the app made the step shown, else to the screen it belongs under.
+    { name: "a screen's own Back out of the app", file: pla, text: 'if (history.state?.stepped === true) { history.back(); return true; }', with: 'history.back(); return true;', suite: 'places', check: "places: a screen's own Back, the screen opened by its address" },
+    { name: "a screen's own Back always a new step", file: pla, text: 'if (history.state?.stepped === true) { history.back(); return true; }', with: '', suite: 'places', check: "places: a screen's own Back, a step of the app's before it" },
+    { name: "a step not said the app's", file: pla, text: "history.pushState({ place: newKey(), stepped: true }, '', address);", with: "history.pushState({ place: newKey() }, '', address);", suite: 'places', check: "places: a screen's own Back, a step of the app's before it" },
     // The search field's and the dialog's new options (H5, item 20), each seen on its stage.
     { name: 'search large dead', file: 'kit/configurator/recipes/search.js', text: "large: ' hk-large' }[o.size]", with: "large: '' }[o.size]", suite: 'configurator', check: 'search: size=large changes' },
     { name: 'search small dead', file: 'kit/configurator/recipes/search.js', text: "${{ small: ' small',", with: "${{ small: '',", suite: 'configurator', check: 'search: size=small changes' },

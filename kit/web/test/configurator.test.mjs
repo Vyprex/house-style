@@ -1712,15 +1712,17 @@ if (foundOpen === '#badge false') {
     await until(`document.getElementById('kc-find-popup').open`); await eased();
     await p.click('#kc-found a[href="#list"]');
     await partOpen('list'); await settled();
-    clickedOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open`);
+    // Closed by the popup's own close, focus back on its button: the link's step would close it too
+    // (a step arrived at closes every layer), and leave focus nowhere.
+    clickedOpen = await p.js(`location.hash + ' ' + document.getElementById('kc-find-popup').open + ' ' + document.activeElement?.id`);
 }
-if (clickedOpen === '#list false') {
+if (clickedOpen === '#list false kc-find') {
     await p.js(`history.back()`);
     await partOpen('badge'); await settled();
     backTo = await p.js(`location.hash + ' ' + document.querySelector('#kc-nav [aria-current]')?.hash`);
 }
-ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#badge false' && clickedOpen === '#list false' && backTo === '#badge #badge',
-    `find: Ctrl K opens every part and Using the kit (${everyPart}); "badg" finds the badge (${foundRows}); ↓ Enter opens it, the popup closed (${foundOpen}); a row clicked too (${clickedOpen}); Back returns to the badge (${backTo})`);
+ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#badge false' && clickedOpen === '#list false kc-find' && backTo === '#badge #badge',
+    `find: Ctrl K opens every part and Using the kit (${everyPart}); "badg" finds the badge (${foundRows}); ↓ Enter opens it, the popup closed (${foundOpen}); a row clicked too, focus back on Find (${clickedOpen}); Back returns to the badge (${backTo})`);
 
 // The tabs beside the stage: a new part opens on Options; Its parts only where it places something;
 // the Options tab's scroll kept for each part.
