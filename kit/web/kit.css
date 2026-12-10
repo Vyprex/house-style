@@ -362,8 +362,9 @@ hk-place > button[aria-checked="true"] > span { background: var(--accent); }
    hover's shade, which would change the colours it shows.
    The editor (H8, themes.js): the cards' group lends its place to the grid, so the New theme card
    after them takes the next cell. A ⋮ (the small icon button) over each card's top end corner, 6 in,
-   centred on the name's line, in the card's colours: its muted grey, under the pointer its text on
-   its own ink at 7 %; the name stops 4 short of it. New theme: the same card's size, its edge a
+   centred on the name's line, in the card's colours: its muted grey, under the pointer and while its
+   menu is out its text on its own ink at 7 % (the tokens the icon button reads, never its look); the
+   name stops 4 short of it. New theme: the same card's size, its edge a
    dashed strong hairline, + over its words in the muted grey, centred; under the pointer the edge
    muted grey and the words the text.
    A card moved (order.js, no handle drawn): lifted, its shadow follows its corners and it keeps
@@ -379,8 +380,10 @@ html.hk-ordering .hk-themes-card.hk-lifted.hk-lifted { background: none; }
 }
 .hk-themes-card:hover > [role="radio"]:not([aria-checked="true"]) { border-color: var(--text-muted); }
 .hk-themes-card > [role="radio"][aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.hk-themes-card > .hk-themes-more { position: absolute; top: 6px; right: 6px; color: var(--hk-theme-muted); }
-.hk-themes-card > .hk-themes-more:hover { background: rgb(var(--hk-theme-ink) / 0.07); color: var(--hk-theme-text); }
+.hk-themes-card > .hk-themes-more {
+    position: absolute; top: 6px; right: 6px;
+    --text-muted: var(--hk-theme-muted); --text: var(--hk-theme-text); --hover: rgb(var(--hk-theme-ink) / 0.07);
+}
 .hk-themes-new {
     display: flex; flex-direction: column; gap: var(--space-2); align-items: center; justify-content: center; min-width: 0; height: 117px;
     border: 1px dashed var(--hairline-strong); border-radius: var(--radius); background: none; color: var(--text-muted); font-size: var(--type-secondary);

@@ -1285,7 +1285,7 @@ const fieldLook = async id => {
     // a light one, 4 across. A choice that is gone leaves the first on, as the app paints it (theme.js's
     // chosenPreset), alone in the tab order. Its cards are their themes', the
     // light one's ground, hairline and lines its own; the one on 2 px of the app's accent, never its
-    // own. A column of one is its own both ways, saying nothing; ↑ from a column's top to its foot.
+    // own; its ⋮ in its colours. A column of one is its own both ways, saying nothing; ↑ from a column's top to its foot.
     const six = await p.js(`(() => { const el = document.createElement('hk-themes'); el.id = 'themes-six'; el.style.maxWidth = '720px'; document.getElementById('themes').append(el);
         el.addEventListener('change', () => { el.dataset.said = String(Number(el.dataset.said ?? 0) + 1); });
         const presets = [...document.getElementById('themes-list').themes.presets.slice(0, 5), { id: 'paper', name: 'Paper', background: '#f4f1ea', accent: '#3a6ea5' }];
@@ -1300,6 +1300,23 @@ const fieldLook = async id => {
     ok(six === '0*,-1,-1,-1,-1,-1' && paper.ground === 'own' && paper.border === 'strong' && paper.lines === '6,true 6,true 60' && own === 'true,true,true'
         && S[2].checked === 'true' && S[2].border === 'accent' && S[2].accent !== S[0].accent && S[2].tick.includes('visible'),
         `themes: a choice gone, the first on and alone in the tab order; a light preset on its own ground, hairline and lines; the one on the app's accent, not its own (${six}; ${JSON.stringify([paper.ground, paper.border, paper.lines, own, S[2].border])})`);
+    // The ⋮ on the light card over the dark app: 6 in from its top end corner, in the card's colours,
+    // never the app's: its muted grey, under the pointer its text on its own ink at 7 %.
+    const paperCard = '#themes-six .hk-themes-card:has(> [data-value="paper"])';
+    const dot = () => p.js(`JSON.stringify((() => { const card = document.querySelector('${paperCard}'), b = card.querySelector('.hk-themes-more'), s = getComputedStyle(b);
+        const probe = (el, k, v) => { const x = document.createElement('span'); x.style[k] = v; el.append(x); const r = getComputedStyle(x)[k]; x.remove(); return r; };
+        const c = card.getBoundingClientRect(), r = b.getBoundingClientRect();
+        return { colour: s.color === probe(card, 'color', 'var(--hk-theme-muted)') ? 'muted' : s.color === probe(card, 'color', 'var(--hk-theme-text)') ? 'text' : s.color,
+            ground: s.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'none' : s.backgroundColor === probe(card, 'backgroundColor', 'rgb(var(--hk-theme-ink) / 0.07)') ? 'ink 7' : s.backgroundColor,
+            apart: probe(card, 'color', 'var(--hk-theme-muted)') !== probe(document.body, 'color', 'var(--text-muted)')
+                && probe(card, 'backgroundColor', 'rgb(var(--hk-theme-ink) / 0.07)') !== probe(document.body, 'backgroundColor', 'var(--hover)'),
+            at: [Math.round(r.top - c.top), Math.round(c.right - r.right)].join() }; })())`).then(JSON.parse);
+    const dotAt = await p.centre(`${paperCard} > .hk-themes-more`), dotRest = await dot();
+    await p.mouse('mouseMoved', dotAt.x, dotAt.y, 'none'); await eased();
+    const dotHover = await dot();
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    ok(dotRest.apart && dotRest.at === '6,6' && dotRest.colour === 'muted' && dotRest.ground === 'none' && dotHover.colour === 'text' && dotHover.ground === 'ink 7',
+        `themes: the ⋮ 6 in from the card's top end corner, in the card's colours, not the app's: its muted grey, under the pointer its text on its ink at 7 % (${JSON.stringify([dotRest, dotHover])})`);
     await p.js(`document.querySelector('#themes-six [role="radio"][data-value="purple"]').focus()`);
     const short = [];
     for (const k of ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) { await p.key(k); await settled(); short.push(await p.js(`document.getElementById('themes-six').themes.chosen + '/' + document.activeElement.dataset.value`)); }

@@ -48,10 +48,11 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 **H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
 (`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
 theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
-**Done:** `themes.js`, suite `themes` and its 41 `editor …` faults (99dd3d5); the grid order and
-docs after 0385073 (`acrossOf`, `keyTo`, `followInGrid`, a `grip="row"` handle per card; 14 `moved:`
-checks). **Next:** restyles fails since 99dd3d5 (the ⋮'s card colour restyles the icon button):
-an option or a fix; faults `grid …` for the new lines, by name; the gate `--changed e85318f`.
+**Done:** `themes.js`, suite `themes`, 41 `editor …` faults (99dd3d5); the grid order (f5a2723); the
+⋮ in the card's colours by the tokens the icon button reads (restyles passes), 23 faults `grid …`,
+`themes ⋮ …` (23 ran, 23 caught, 0 missed). **Next:** the gate `--changed e85318f`, 374 faults (~6 h
+one at a time under 2.5 GB free; detached). **Watched:** controls' *marker: … eases in* failed
+beside 2 of the 3 ⋮ faults at 0.5 GB free (its clean pass passed): load, or a race.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and

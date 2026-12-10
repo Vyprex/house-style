@@ -127,6 +127,9 @@ ok((await moves()).length === 1, 'order: ↑ on the first row does nothing');
 await hush();
 await p.key('ArrowDown'); await settled();
 ok(JSON.stringify(await keys()) === JSON.stringify(start) && (await moves()).length === 2, 'order: ↓ moves it back, one change for each key');
+// ← → move a card in a grid alone (order.js, keyTo): in a list, with Shift or without, nothing.
+for (const [k, m] of [['ArrowLeft', 0], ['ArrowRight', 0], ['ArrowLeft', shift], ['ArrowRight', shift]]) { await p.key(k, m); await settled(); }
+ok(JSON.stringify(await keys()) === JSON.stringify(start) && (await moves()).length === 2, `order: ← → in a list move nothing, with Shift or without (${(await moves()).length})`);
 await p.key('ArrowDown', shift); await settled();
 after = await keys();
 ok(after[1] === start[2] && after[2] === start[1] && await focused() === start[1], `order: Shift+↓ on the handle moves it too, as on a row with none (${after.slice(0, 3)})`);
