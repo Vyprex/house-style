@@ -50,9 +50,9 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
 **Done:** `themes.js`, suite `themes`, 41 `editor …` faults (99dd3d5); the grid order (f5a2723); the
 ⋮ in the card's colours by the tokens the icon button reads (restyles passes), 23 faults `grid …`,
-`themes ⋮ …` (23 ran, 23 caught, 0 missed). **Next:** the gate `--changed e85318f`, 374 faults (~6 h
-one at a time under 2.5 GB free; detached). **Watched:** controls' *marker: … eases in* failed
-beside 2 of the 3 ⋮ faults at 0.5 GB free (its clean pass passed): load, or a race.
+`themes ⋮ …` (23 ran, 23 caught, 0 missed). **Running:** gate `--changed e85318f`, 374 faults,
+12-10 22:16, ~6 h: `faults-run.txt`; misses by name. **Watched:** controls' *marker: … eases in*
+failed by 2 of 3 ⋮ faults at 0.5 GB free.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
