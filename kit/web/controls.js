@@ -5,7 +5,7 @@
 // this: a framework writes their classes and ARIA attributes itself (kit.html shows each).
 
 import { iconSvg, orderIcon } from './icons.js';
-import { parseHex, toHex, paletteOf } from './theme.js';
+import { parseHex, toHex } from './theme.js';
 import { chooseFrom } from './choosing.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
@@ -185,95 +185,6 @@ resettable(HkPlace, {
     label: (el, d) => placeNames[d] ?? d,
 });
 define('hk-place', HkPlace);
-
-/**
- * <hk-themes value="midnight" label="Theme"> with el.presets = [{ id, name, background, accent }]
- * (theme.js's state.presets): the theme picker, a card for each preset, drawn in its own theme's
- * colours (paletteOf): its ground, its name in its accent, a small screen and two pills; the one on
- * in the app's accent, a tick at the pills' end. Nothing in a card is the app's. A radio group:
- * ← → a card, ↓ ↑ a row (from the first row ↑ to the column's last, from the last ↓ to its first);
- * each move chooses. Says change with the preset's id; the app keeps the choice (theme.js's choose()
- * and save()) and writes value back.
- */
-const themeCard = `<span class="hk-themes-name"></span><span class="hk-themes-screen" aria-hidden="true"><span class="hk-themes-cover"></span>`
-    + `<span class="hk-themes-lines"><span></span><span></span></span></span><span class="hk-themes-pills" aria-hidden="true"><span></span><span></span>${iconSvg('done')}</span>`;
-/** What a card takes of its preset's palette, each as --hk-theme-<name>. */
-const cardColours = { bg: '--bg', text: '--text', muted: '--text-muted', accent: '--accent', raised: '--surface-high', ink: '--ink' };
-class HkThemes extends HTMLElement {
-    static observedAttributes = ['value', 'label'];
-    connectedCallback() {
-        this.setAttribute('role', 'radiogroup');
-        if (this.wired) return this.sync();
-        this.wired = true;
-        this.addEventListener('click', e => {
-            const b = e.target.closest('button[data-value]');
-            if (b && this.contains(b) && b.dataset.value !== this.value) this.choose(b.dataset.value, false);
-        });
-        this.addEventListener('keydown', e => {
-            const all = [...this.querySelectorAll(':scope > button')], n = all.length;
-            if (!n || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
-            const i = all.findIndex(b => b.dataset.value === this.value), at = i < 0 ? 0 : i;
-            const across = Math.max(1, getComputedStyle(this).gridTemplateColumns.split(' ').length);
-            const lastIn = col => col + Math.floor((n - 1 - col) / across) * across;
-            const next = {
-                ArrowRight: (at + 1) % n, ArrowLeft: (at + n - 1) % n,
-                ArrowDown: at + across < n ? at + across : at % across,
-                ArrowUp: at - across >= 0 ? at - across : lastIn(at % across),
-            }[e.key];
-            e.preventDefault();
-            this.choose(all[next].dataset.value, true);
-        });
-        this.draw();
-    }
-    get presets() { return this._presets ?? []; }
-    /** Drawn again only when a preset changes, so writing the same list back keeps the cards. */
-    set presets(list) {
-        const next = list.map(({ id, name, background, accent }) => ({ id, name, background, accent }));
-        if (JSON.stringify(next) === JSON.stringify(this._presets)) return;
-        this._presets = next;
-        this.draw();
-    }
-    get value() { return this.getAttribute('value') ?? ''; }
-    set value(v) { this.setAttribute('value', v); }
-    /** Chooses `v`, saying change if it was not on already (↓ in a column of one stays). */
-    choose(v, focus) {
-        const changed = v !== this.value;
-        this.value = v;
-        if (focus) this.querySelector(`:scope > button[data-value="${CSS.escape(v)}"]`)?.focus();
-        if (changed) say(this, 'change', v);
-    }
-    attributeChangedCallback() { this.sync(); }
-    draw() {
-        if (!this.wired) return;
-        const had = this.contains(document.activeElement);
-        this.replaceChildren(...this.presets.map(p => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.dataset.value = p.id;
-            b.innerHTML = themeCard;
-            b.querySelector('.hk-themes-name').textContent = p.name;
-            const palette = paletteOf(p.background, p.accent);
-            for (const [k, token] of Object.entries(cardColours)) b.style.setProperty('--hk-theme-' + k, palette[token]);
-            return b;
-        }));
-        this.sync();
-        if (had) this.querySelector(':scope > button[tabindex="0"]')?.focus();
-    }
-    sync() {
-        if (!this.wired) return;
-        const label = this.getAttribute('label');
-        if (label !== null) this.setAttribute('aria-label', label);
-        const all = [...this.querySelectorAll(':scope > button')];
-        const chosen = all.some(b => b.dataset.value === this.value);
-        all.forEach((b, i) => {
-            const on = b.dataset.value === this.value;
-            b.setAttribute('role', 'radio');
-            b.setAttribute('aria-checked', String(on));
-            b.tabIndex = on || (!chosen && i === 0) ? 0 : -1;
-        });
-    }
-}
-define('hk-themes', HkThemes);
 
 /**
  * <hk-stepper step="chapter" value="56" placeholder="Find a chapter" empty="No chapter matches">: ‹ and ›

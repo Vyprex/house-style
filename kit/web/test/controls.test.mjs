@@ -643,14 +643,15 @@ ok(await attr('#s-accent', 'value') === '#6e9be8' && await p.js(`document.queryS
 // A quiet button: Manhwara's Clear filters (Atsumaru's) — its × and words muted, in the regular
 // weight, no ground at rest, one height with the buttons beside it; under the pointer the hover
 // ground and full ink, never an underline, so it never reads as a link.
-const quietLook = `(() => { const b = document.querySelector('.hk-button.quiet'), s = getComputedStyle(b), t = document.documentElement;
+const quiet = '.hk-button.quiet:not(hk-themes *, hk-themes-bring-back *)';
+const quietLook = `(() => { const b = document.querySelector('${quiet}'), s = getComputedStyle(b), t = document.documentElement;
     const colour = v => { const probe = document.createElement('i'); probe.style.color = getComputedStyle(t).getPropertyValue(v).trim(); t.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
     const ground = v => { const probe = document.createElement('i'); probe.style.background = 'var(' + v + ')'; t.append(probe); const c = getComputedStyle(probe).backgroundColor; probe.remove(); return c; };
     const icon = b.querySelector('.hk-icon'), first = b.firstElementChild === icon;
     return { line: s.textDecorationLine, ground: s.backgroundColor, hoverGround: s.backgroundColor === ground('--hover'), muted: s.color === colour('--text-muted'), full: s.color === colour('--text'),
         weight: s.fontWeight, icon: icon ? [icon.localName, first, icon.getBoundingClientRect().width] : null,
         height: b.offsetHeight === b.parentElement.querySelector('.hk-button.primary').offsetHeight }; })()`;
-const quietAt = await p.centre('.hk-button.quiet');
+const quietAt = await p.centre(quiet);
 await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
 const calm = await p.js(quietLook);
 await p.mouse('mouseMoved', quietAt.x, quietAt.y, 'none'); await eased();
@@ -1223,9 +1224,9 @@ const fieldLook = async id => {
     await p.js(`document.querySelector('${th}').style.maxWidth = '720px'; document.querySelector('${th}').scrollIntoView({ block: 'center' })`);
     await p.drawn();
     const look = (sel = th) => p.js(`JSON.stringify((() => { const probe = (el, k, v) => { const s = document.createElement('span'); s.style[k] = v; el.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
-        const el = document.querySelector('${sel}'), g = el.getBoundingClientRect(), bs = [...el.querySelectorAll(':scope > button')];
+        const el = document.querySelector('${sel}'), g = el.getBoundingClientRect(), bs = [...el.querySelectorAll('.hk-themes-card > [role="radio"]')], group = el.querySelector('.hk-themes-cards');
         const r = e => { const b = e.getBoundingClientRect(); return { x: Math.round((b.x - g.x) * 10) / 10, y: Math.round((b.y - g.y) * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, bottom: b.bottom, right: b.right, top: b.top, left: b.left }; };
-        return { role: el.getAttribute('role'), label: el.getAttribute('aria-label'), across: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+        return { role: group.getAttribute('role'), label: group.getAttribute('aria-label'), across: getComputedStyle(el).gridTemplateColumns.split(' ').length,
             root: probe(document.body, 'color', 'var(--accent)'),
             cards: bs.map(b => { const c = getComputedStyle(b), a = r(b), name = b.querySelector('.hk-themes-name'), n = r(name), cs = getComputedStyle(name), cover = b.querySelector('.hk-themes-cover'),
                 lines = [...b.querySelectorAll('.hk-themes-lines > span')], pills = [...b.querySelectorAll('.hk-themes-pills > span')], tick = b.querySelector('.hk-themes-pills > .hk-icon'),
@@ -1260,55 +1261,58 @@ const fieldLook = async id => {
     ok(on === 0 && C[0].border === 'accent' && C[0].ring === 'accent 1' && C[0].tick.includes('visible') && C[0].tab === 0
         && C.slice(1).every(c => c.checked === 'false' && c.border === 'strong' && c.ring === 'none' && c.tick.includes('hidden') && c.tab === -1),
         `themes: the one on 2 px of the app's accent, its border and a 1 px ring, its tick shown, alone in the tab order; the others its strong hairline (${JSON.stringify(C.map(c => [c.checked, c.border, c.ring, c.tab]))})`);
-    const at = await p.centre(`${th} > button[data-value="forest"]`);
+    const at = await p.centre(`${th} [role="radio"][data-value="forest"]`);
     await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
     const hover = (await look()).cards[3];
     await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
     ok(hover.border === 'muted' && hover.ground === 'own' && hover.ring === 'none', `themes: under the pointer its border muted grey, its ground its own (${hover.border}, ${hover.ground})`);
     const before = C.map(c => [c.x, c.y, c.w, c.h].join()).join(' ');
-    await p.click(`${th} > button[data-value="forest"]`); await settled(); await eased();
+    await p.click(`${th} [role="radio"][data-value="forest"]`); await settled(); await eased();
     const t1 = await look();
     ok(t1.cards[3].checked === 'true' && t1.cards[3].border === 'accent' && t1.cards[0].checked === 'false' && t1.root === t1.cards[3].accent && t1.cards[3].ring === 'accent 1',
         `themes: a click chooses, the app painting the page in it, the ring now the new accent (${t1.root}, ${t1.cards[3].accent}, ${t1.cards[3].border}, ${t1.cards[3].ring})`);
     const moves = [];
-    await p.js(`document.querySelector('${th} > button[aria-checked="true"]').focus()`);
+    await p.js(`document.querySelector('${th} [aria-checked="true"]').focus()`);
     for (const k of ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowLeft', 'ArrowUp', 'ArrowRight']) {
         await p.key(k); await settled();
-        moves.push(await p.js(`[document.querySelector('${th}').value, document.activeElement.dataset.value].join('/')`));
+        moves.push(await p.js(`[document.querySelector('${th}').themes.chosen, document.activeElement.dataset.value].join('/')`));
     }
     ok(moves.join() === 'teal/teal,midnight/midnight,teal/teal,midnight/midnight,amber/amber,rose/rose,purple/purple,forest/forest',
         `themes: → ← a card, wrapping; ↓ ↑ a row, within its column, round to its other end; each choosing, the focus with it (${moves.join()})`);
     const t2 = await look();
     ok(t2.cards.map(c => [c.x, c.y, c.w, c.h].join()).join(' ') === before && t2.root === t2.cards[3].accent, 'themes: nothing moves as the choice moves; the page in each');
     // A picker of its own (the fixture's writes its eight back on a change): five shipped presets and
-    // a light one, 4 across. None on, the first in the tab order. Its cards are their themes', the
+    // a light one, 4 across. A choice that is gone leaves the first on, as the app paints it (theme.js's
+    // chosenPreset), alone in the tab order. Its cards are their themes', the
     // light one's ground, hairline and lines its own; the one on 2 px of the app's accent, never its
     // own. A column of one is its own both ways, saying nothing; ↑ from a column's top to its foot.
     const six = await p.js(`(() => { const el = document.createElement('hk-themes'); el.id = 'themes-six'; el.style.maxWidth = '720px'; document.getElementById('themes').append(el);
         el.addEventListener('change', () => { el.dataset.said = String(Number(el.dataset.said ?? 0) + 1); });
-        el.presets = [...document.getElementById('themes-list').presets.slice(0, 5), { id: 'paper', name: 'Paper', background: '#f4f1ea', accent: '#3a6ea5' }];
-        const tabs = [...el.children].map(b => b.tabIndex).join();
-        el.value = 'purple'; return tabs; })()`);
+        const presets = [...document.getElementById('themes-list').themes.presets.slice(0, 5), { id: 'paper', name: 'Paper', background: '#f4f1ea', accent: '#3a6ea5' }];
+        el.themes = { presets, chosen: 'gone' };
+        const radios = [...el.querySelectorAll('[role="radio"]')], tabs = radios.map(b => b.tabIndex + (b.getAttribute('aria-checked') === 'true' ? '*' : '')).join();
+        el.themes = { presets, chosen: 'purple' }; return tabs; })()`);
     const S = (await look('#themes-six')).cards, paper = S[5];
-    const own = await p.js(`(() => { const b = document.querySelector('#themes-six > [data-value="paper"]'), body = getComputedStyle(document.body), c = getComputedStyle(b),
+    const own = await p.js(`(() => { const b = document.querySelector('#themes-six [data-value="paper"]'), body = getComputedStyle(document.body), c = getComputedStyle(b),
         probe = (k, v) => { const s = document.createElement('span'); s.style[k] = v; document.body.append(s); const r = getComputedStyle(s)[k]; s.remove(); return r; };
         return [c.backgroundColor !== body.backgroundColor, c.borderTopColor !== probe('color', 'var(--hairline-strong)'),
             getComputedStyle(b.querySelector('.hk-themes-lines > span')).backgroundColor !== probe('backgroundColor', 'var(--text)')].join(); })()`);
-    ok(six === '0,-1,-1,-1,-1,-1' && paper.ground === 'own' && paper.border === 'strong' && paper.lines === '6,true 6,true 60' && own === 'true,true,true'
+    ok(six === '0*,-1,-1,-1,-1,-1' && paper.ground === 'own' && paper.border === 'strong' && paper.lines === '6,true 6,true 60' && own === 'true,true,true'
         && S[2].checked === 'true' && S[2].border === 'accent' && S[2].accent !== S[0].accent && S[2].tick.includes('visible'),
-        `themes: none on, the first in the tab order; a light preset on its own ground, hairline and lines; the one on the app's accent, not its own (${six}; ${JSON.stringify([paper.ground, paper.border, paper.lines, own, S[2].border])})`);
-    await p.js(`document.querySelector('#themes-six > [data-value="purple"]').focus()`);
+        `themes: a choice gone, the first on and alone in the tab order; a light preset on its own ground, hairline and lines; the one on the app's accent, not its own (${six}; ${JSON.stringify([paper.ground, paper.border, paper.lines, own, S[2].border])})`);
+    await p.js(`document.querySelector('#themes-six [role="radio"][data-value="purple"]').focus()`);
     const short = [];
-    for (const k of ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) { await p.key(k); await settled(); short.push(await p.js(`document.getElementById('themes-six').value + '/' + document.activeElement.dataset.value`)); }
+    for (const k of ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) { await p.key(k); await settled(); short.push(await p.js(`document.getElementById('themes-six').themes.chosen + '/' + document.activeElement.dataset.value`)); }
     const saidSix = await p.js(`document.getElementById('themes-six').dataset.said`);
     await p.js(`document.getElementById('themes-six').remove()`);
     ok(short.join() === 'purple/purple,purple/purple,slate/slate,paper/paper,slate/slate' && saidSix === '3',
         `themes: six cards, 4 across: ↓ ↑ in a column of one stay, saying nothing; ↑ from a column's top to its foot, ↓ back (${short.join()}; change said ${saidSix} times)`);
     await p.js(`(() => { const el = document.querySelector('${th}'); el.style.maxWidth = ''; })()`);
-    await p.js(`document.getElementById('themes-list').dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: 'midnight' } }))`);
+    await p.js(`(() => { const el = document.getElementById('themes-list'); el.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: { ...el.themes, chosen: 'midnight' } } })); })()`);
     await settled();
     const t3 = await look();
-    const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.firstElementChild; el.presets = el.presets.map(x => ({ ...x })); return first === el.firstElementChild; })()`);
+    const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.querySelector('.hk-themes-card'); el.themes = { presets: el.themes.presets.map(x => ({ ...x })), chosen: el.themes.chosen };
+        return first === el.querySelector('.hk-themes-card'); })()`);
     ok(t3.cards.length === 8 && t3.cards[0].checked === 'true' && kept, `themes: the app writing its presets and choice back: Midnight Blue on, the eight; the same list keeps its cards (${kept})`);
 }
 

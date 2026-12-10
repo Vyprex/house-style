@@ -655,10 +655,18 @@ export const parts = [
         use: ['<hk-keys> in a .hk-dialog.hk-wide with a title and × (its hint the editor\'s own while it listens), with el.actions = [{ value, name }] and el.value = { [action]: [key, …] }, the keys as keyOf(event) from controls.js writes them (ArrowRight, Space, Shift+Space, H); change with the whole map, which the app keeps and writes back. The foot\'s Reset all to default writes the defaults into el.value. most="1" for one key an action',
             'The app\'s shortcuts compare keyOf(event) with the map, and keyName(key) says a key as its cap does (Shift Space, →)'] },
     { id: 'theme-picker', name: 'Theme picker', group: 'settings', state: built, line: 'What each part may vary, the theme picker',
-        content: 'The presets the app keeps (theme.js\'s), any number, and the one on.',
+        content: 'The presets the app keeps (theme.js\'s state), any number, and the one on; the owner changes them here.',
         fixed: ['Cards 168 at least, 12 apart, 117 high, padding 12, radius 12', 'Each drawn in its own theme\'s colours: its ground and hairline, its name in its accent, a small screen, two pills',
-            'The one on: 2 px of the app\'s accent and a tick; under the pointer its border muted grey, never a shade', 'No Custom card: an own theme is a preset like the others'],
-        use: ['<hk-themes value="<the chosen preset\'s id>" label="Theme"> (or aria-labelledby), with el.presets = state.presets from theme.js; it draws each card itself by paletteOf. A radio group: ← → a card, ↓ ↑ a row, each move choosing; change with the preset\'s id, which the app keeps (choose() and save()) and writes back as value. Writing the same presets back keeps the cards'] },
+            'The one on: 2 px of the app\'s accent and a tick; under the pointer its border muted grey, never a shade', 'No Custom card: an own theme is a preset like the others',
+            'A ⋮ over each card\'s corner, and a right-click on it: Edit…, Duplicate, Reset to original (a shipped theme), Delete (never the last)',
+            'New theme, a card after them: the kit\'s dialog, a name, Background and Accent, the app painted as they move',
+            'What takes something away says so with an Undo, never asks first; Bring back deleted themes at the heading\'s end while a shipped one is gone'],
+        use: ['<hk-themes id="themes" label="Theme"> (or aria-labelledby), with el.themes = the state themeStore(app).load() gives (theme.js); themes.js defines it. It draws each card itself by paletteOf and makes every change to the presets itself. change with the whole new state at each change (a choice, an edit, each step of a colour dragged): the app keeps it (store.save(), which paints it) and may write it back as el.themes; the same state written back keeps the cards. The cards a radio group: ← → a card, ↓ ↑ a row, each move choosing',
+            '<hk-themes-bring-back for="themes"> at the end of the Themes section\'s heading'],
+        places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'the ⋮ over each card\'s corner, opening its menu' },
+            { part: 'menu', where: 'the card\'s: Edit…, Duplicate, Reset to original, Delete' },
+            { part: 'dialog', where: 'Edit theme and New theme: a name, Background and Accent' },
+            { part: 'button', marks: ['.quiet'], where: 'Bring back deleted themes, at the end of the section\'s heading' }] },
 
     // --- The bars and moving around --------------------------------------------------------
     // The top bar and the rail are parts, each with its options; the shell, a pattern, places one
@@ -798,6 +806,7 @@ export const loading = [
     'topbar.js where the app has a top bar: it fits the bar to its width, what gives way below its least.',
     'places.js for moving around: startPlaces(app) before the first screen is drawn; each step of history keeps its own place (Back, Forward and a reload).',
     'theme.js for the theme: themeStore(app) keeps the chosen preset and paint() writes its palette — every colour the kit uses, the app\'s own included. The app keeps no theme code of its own.',
+    'themes.js where the app has Settings › Themes: hk-themes, the picker and editor, and hk-themes-bring-back.',
 ];
 
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */
@@ -805,7 +814,8 @@ export const internal = {
     'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js', 'hk-slider-on-line': 'controls.js',
     'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
-    'hk-themes-name': 'controls.js', 'hk-themes-screen': 'controls.js', 'hk-themes-cover': 'controls.js', 'hk-themes-lines': 'controls.js', 'hk-themes-pills': 'controls.js',
+    'hk-themes-name': 'themes.js', 'hk-themes-screen': 'themes.js', 'hk-themes-cover': 'themes.js', 'hk-themes-lines': 'themes.js', 'hk-themes-pills': 'themes.js',
+    'hk-themes-cards': 'themes.js', 'hk-themes-card': 'themes.js', 'hk-themes-more': 'themes.js', 'hk-themes-new': 'themes.js',
     'hk-color-head': 'controls.js', 'hk-color-swatch': 'controls.js', 'hk-color-label': 'controls.js',
     'hk-color-square': 'controls.js', 'hk-color-hues': 'controls.js', 'hk-color-marker': 'controls.js',
     'hk-stepper-row': 'controls.js', 'hk-stepper-middle': 'controls.js', 'hk-stepper-words': 'controls.js', 'hk-stepper-heading': 'controls.js',

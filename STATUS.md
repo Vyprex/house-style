@@ -40,14 +40,17 @@ Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then 
 Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
 moving is a part's purpose), 77fca46 and the next (*Order*: no handle where moving is an extra). **Watched:** `options.js` always taking the catalogue (`--changed`
 missed it on b3b1ff7, fixed 59fe92b). Controls' stepper search (150 ms) failing "under load" was
-bedf434's sibling `:has()` (12-10: 160–200 ms quiet, 30–45 fixed; LESSONS). **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
+bedf434's sibling `:has()` (12-10: 160–200 ms quiet, 30–45 fixed; LESSONS). Controls' *long text:
+pressed back while it moves* failed 2 of 4 runs at ~1.5 GB free (12-10; HEAD passed its one run):
+`along` may read the fold back near its end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
 **H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
 (`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
 theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
-**Done:** `theme.js`, `default` typed, a menu's `label` observed. **Half-done, uncommitted here (12-10):** `themes.js` loaded (fixture, stage), out of `controls.js`, its CSS, `el.themes` in fixture/recipe/`controls.test.mjs`: `controls` passes (259); the editor's parts never ran. **Next:** faults 368–401 (selectors, `themes.js` text, *none on* → *a choice gone*) and 1558; `configurator.test.mjs` 139–141, 528–536, 705 (`[role="radio"]`); `options.js`;
-`elements.d.ts`; suite `themes`; the grid order; docs. Its gate, `faults.mjs --changed e85318f`,
+**Done:** `theme.js`, `default` typed, a menu's `label` observed; `hk-themes` in `themes.js` with
+its faults, checks, `options.js`, `elements.d.ts` (12-10). **The editor's parts never ran** (⋮,
+right-click, menu, New theme, dialog, Undo, Bring back). **Next:** suite `themes`; the grid order; docs. Its gate, `faults.mjs --changed e85318f`,
 covers 9ebfe15's 15 layers faults, due under the traced rule (12-10).
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry

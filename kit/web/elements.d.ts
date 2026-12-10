@@ -23,8 +23,16 @@ export interface HkSegmentedElement extends HTMLElement { value: string }
 export interface HkPlaceElement extends HTMLElement { value: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br' | ''; readonly name: string }
 /** One theme preset as theme.js keeps it. */
 export interface HkThemePreset { id: string; name: string; background: string; accent: string }
-/** The theme picker: a card for each preset, value the one on. Says change (the preset's id). */
-export interface HkThemesElement extends HTMLElement { value: string; presets: HkThemePreset[] }
+/** The presets and the one on, as theme.js's themeStore(app).load() gives them. */
+export interface HkThemesState { presets: HkThemePreset[]; chosen: string }
+/**
+ * The theme picker and editor (themes.js): a card for each preset with its ⋮, New theme after them,
+ * the dialog that edits one. Says change with the whole new state at each change; chosen is the
+ * preset on (the first if the choice is gone); bringBack() is the Bring back button's.
+ */
+export interface HkThemesElement extends HTMLElement { themes: HkThemesState; readonly chosen: HkThemePreset | undefined; bringBack(): void }
+/** Bring back deleted themes, for the hk-themes its for names: there only while a shipped theme is deleted. */
+export interface HkThemesBringBackElement extends HTMLElement {}
 /** One step of a stepper's list: number in its row (by default value), heading the middle's first line (by default the step and the number). */
 export interface HkStep { value: string; number?: string; name?: string; heading?: string }
 /** ‹ and › with the place between. With items: says change (the step's value), open shows the list. Without: says step (-1 or 1). */
@@ -94,7 +102,7 @@ export interface HkMoreElement extends HTMLElement {}
 
 declare global {
     interface HTMLElementTagNameMap {
-        'hk-segmented': HkSegmentedElement; 'hk-place': HkPlaceElement; 'hk-themes': HkThemesElement; 'hk-stepper': HkStepperElement; 'hk-keys': HkKeysElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
+        'hk-segmented': HkSegmentedElement; 'hk-place': HkPlaceElement; 'hk-themes': HkThemesElement; 'hk-themes-bring-back': HkThemesBringBackElement; 'hk-stepper': HkStepperElement; 'hk-keys': HkKeysElement; 'hk-chips': HkChipsElement; 'hk-switch': HkSwitchElement; 'hk-handle': HkHandleElement; 'hk-fit': HkFitElement;
         'hk-cycle': HkCycleElement; 'hk-slider': HkSliderElement; 'hk-field': HkFieldElement; 'hk-number': HkNumberElement; 'hk-ring': HkRingElement;
         'hk-color': HkColorElement; 'hk-reset': HkResetElement; 'hk-sort': HkSortElement; 'hk-popover': HkPopoverElement;
         'hk-menu': HkMenuElement; 'hk-filter': HkFilterElement; 'hk-status': HkStatusElement; 'hk-sort-direction': HkSortDirectionElement; 'hk-picks': HkPicksElement; 'hk-selection-bar': HkSelectionBarElement; 'hk-scrollbar': HkScrollbarElement;
@@ -106,7 +114,8 @@ declare global {
 export interface HkAttributes {
     'hk-segmented': { value?: string; default?: string };
     'hk-place': { value?: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br'; default?: string; label?: string };
-    'hk-themes': { value?: string; label?: string };
+    'hk-themes': { label?: string };
+    'hk-themes-bring-back': { for: string };
     'hk-stepper': { value?: string; step?: string; placeholder?: string; empty?: string; heading?: string; line?: string; first?: boolean; last?: boolean };
     'hk-keys': { most?: number | string };
     'hk-chips': { default?: string };

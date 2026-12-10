@@ -136,9 +136,9 @@ await opened('#themes');
 ok(await p.js(`document.querySelector('[data-menu="kc-theme"] svg.hk-icon')?.childElementCount > 0`), 'top bar: the theme\'s button shows the opens-here sign');
 await p.click('[data-menu="kc-theme"]'); await settled();
 await p.js(`document.querySelector('#kc-theme [data-value]:nth-of-type(3)').click()`);
-ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes > [aria-checked="true"] .hk-themes-name')?.textContent === 'Deep Purple'`),
+ok(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes [role="radio"][aria-checked="true"] .hk-themes-name')?.textContent === 'Deep Purple'`),
     'top bar: a theme chosen there is the one chosen on the Themes stage');
-await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes > button').click()`);
+await p.js(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-themes [role="radio"]').click()`);
 ok(await until(`document.getElementById('kc-theme').getAttribute('value') === 'midnight'`), 'top bar: a theme chosen on the stage is the top bar\'s');
 await opened('#motion');
 await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
@@ -525,7 +525,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     // choice then the one on, on the stage.
     await opened('#themes');
     const accentOf = `getComputedStyle(d.documentElement).getPropertyValue('--accent').trim()`;
-    const th = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll(':scope > button') ?? [])];
+    const th = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll('[role="radio"]') ?? [])];
         const r = [cards.length, cards.filter(c => c.getAttribute('aria-checked') === 'true').map(c => c.dataset.value).join(), ${accentOf}];
         t?.querySelector('[data-value="purple"]')?.click(); r.push(${saidNow}, ${accentOf});
         return JSON.stringify(r); })()`));
@@ -533,7 +533,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     th.push(await p.js(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`));
     await p.click('[data-menu="kc-theme"]'); await settled();
     await p.js(`document.querySelector('#kc-theme [data-value="midnight"]').click()`);
-    th.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage hk-themes > [aria-checked="true"]')?.dataset.value === 'midnight'`));
+    th.push(await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage hk-themes [role="radio"][aria-checked="true"]')?.dataset.value === 'midnight'`));
     ok(th[0] === 8 && th[1] === 'midnight' && th[3] === 'Theme said change: purple' && th[4] !== th[2] && th[5] && th[6] === th[4] && th[7],
         `themes stage: eight presets, Midnight Blue on; Deep Purple chosen, said, painting the stage, the page and its top bar; the top bar's Midnight Blue then on, on the stage (${JSON.stringify(th)})`);
     // The colours (11-26): the fourteen tokens of the theme on, nine with a floor, each clearing it,
@@ -702,15 +702,15 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     // 12 apart; Midnight Blue on, ringed in the accent, its tick alone shown; → on it chooses
     // Slate, said, ← Midnight Blue again, said.
     await opened('#theme-picker');
-    await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#stage hk-themes > button').length > 0`);
-    const tp = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll(':scope > button') ?? [])], r = cards.map(c => c.getBoundingClientRect());
+    await until(`document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#stage hk-themes [role="radio"]').length > 0`);
+    const tp = JSON.parse(await inStage(`(() => { const t = d.querySelector('#stage hk-themes'), cards = [...(t?.querySelectorAll('[role="radio"]') ?? [])], r = cards.map(c => c.getBoundingClientRect());
         const on = cards.find(c => c.getAttribute('aria-checked') === 'true'), arrow = key => d.activeElement?.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
         const probe = d.body.appendChild(d.createElement('i')); probe.style.color = 'var(--accent)'; const accent = getComputedStyle(probe).color; probe.remove();
         const s = [cards.length, Math.min(...r.map(b => Math.round(b.width))) >= 168, [...new Set(r.map(b => Math.round(b.height)))].join('/'), r[1] && Math.round(r[1].left - r[0].right),
             on?.dataset.value, on && getComputedStyle(on).borderTopColor === accent ? 'ringed' : on && getComputedStyle(on).borderTopColor,
             cards.filter(c => getComputedStyle(c.querySelector('.hk-themes-pills > .hk-icon')).visibility === 'visible').map(c => c.dataset.value).join()];
-        on?.focus(); arrow('ArrowRight'); s.push(t?.value, d.activeElement?.dataset.value, ${saidNow});
-        arrow('ArrowLeft'); s.push(t?.value, ${saidNow});
+        on?.focus(); arrow('ArrowRight'); s.push(t?.themes.chosen, d.activeElement?.dataset.value, ${saidNow});
+        arrow('ArrowLeft'); s.push(t?.themes.chosen, ${saidNow});
         return JSON.stringify(s); })()`));
     ok(tp.join() === '8,true,117,12,midnight,ringed,midnight,slate,slate,Theme said change: slate,midnight,Theme said change: midnight',
         `theme-picker stage: eight cards 168 at least, 117 high, 12 apart; Midnight Blue on, ringed, its tick alone; → Slate chosen and said, ← Midnight Blue again (${JSON.stringify(tp)})`);

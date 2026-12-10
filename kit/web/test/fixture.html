@@ -13,7 +13,7 @@
     .kp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
     .kp-head { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
     .kp-section { margin-top: var(--space-7); }
-    .kp-section > h2 { font-size: var(--type-title); margin-bottom: var(--space-1); }
+    .kp-section > h2, .kp-section > div > h2 { font-size: var(--type-title); margin-bottom: var(--space-1); }
     .kp-section > p { margin: 0 0 var(--space-4); color: var(--text-muted); max-width: 70ch; }
     .kp-grid { display: grid; gap: var(--space-3); }
     .kp-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
@@ -95,8 +95,8 @@
     <p class="hk-secondary" style="margin:0">Every part of <code>kit/web/</code>, live. The page is painted in the theme chosen below.</p>
 
     <section class="kp-section" id="themes">
-        <h2>Themes</h2>
-        <p>The eight shipped presets: a name, a background and an accent each. Every other colour is derived. The theme picker (<code>hk-themes</code>) shows them, each card in its own theme.</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-3)"><h2>Themes</h2><hk-themes-bring-back for="themes-list"></hk-themes-bring-back></div>
+        <p>The eight shipped presets: a name, a background and an accent each. Every other colour is derived. The theme picker and editor (<code>hk-themes</code>) shows them, each card in its own theme, a ⋮ on each.</p>
         <hk-themes id="themes-list" label="Theme"></hk-themes>
     </section>
 
@@ -604,6 +604,7 @@
     import { shippedPresets, paletteOf, parseHex, contrast, floors, themeStore, chosenPreset, choose, motionLevels, motionKinds, motionStore, setMotion } from '../theme.js';
     import { iconNames, iconSvg, lucideNames } from '../icons.js';
     import { keyOf } from '../controls.js';
+    import '../themes.js';
     import '../tooltip.js';
     import { closeDialog, say } from '../layers.js';
     import '../scrollbar.js';
@@ -936,7 +937,7 @@ import '../marker.js';
 
     const store = themeStore('house-kit');
     let themes = store.load();
-    document.getElementById('themes-list').addEventListener('change', e => { themes = choose(themes, e.detail.value); store.save(themes); render(); });
+    document.getElementById('themes-list').addEventListener('change', e => { themes = e.detail.value; store.save(themes); render(); });
 
     const tokens = [
         ['--bg', 'background', null], ['--surface-low', 'surface low', null], ['--surface', 'surface', null],
@@ -949,8 +950,7 @@ import '../marker.js';
     function render() {
         const p = paletteOf(chosenPreset(themes).background, chosenPreset(themes).accent);
         const list = document.getElementById('themes-list');
-        list.presets = themes.presets;
-        list.value = themes.chosen;
+        list.themes = themes;
         const bg = parseHex(p['--bg']);
         document.getElementById('swatches').innerHTML = tokens.map(([k, label, floor]) => {
             const against = k === '--on-accent' ? parseHex(p['--accent']) : bg;

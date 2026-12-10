@@ -354,21 +354,37 @@ hk-place > button[aria-checked="true"] > span { background: var(--accent); }
 
 /* The theme picker (hk-themes, H5 item 17; Manhwara's Settings › Themes): cards 168 at least, 12
    apart, each 117 high, padding 12, radius 12, 10 between its lines, drawn in its own theme's
-   colours (--hk-theme-*, set by controls.js from paletteOf): its ground, its strong hairline, its
+   colours (--hk-theme-*, set by themes.js from paletteOf): its ground, its strong hairline, its
    name 13 px 700 in its accent; a small screen, a cover 26 × 36 radius 4 beside two lines 6 high,
    the second 60 % and muted; two pills 34 × 14, its accent and its raised surface. The theme on:
    2 px of the app's accent (its border and a 1 px ring), the tick 16 at the pills' end in the
    card's accent. Under the pointer its border muted grey (the owner's, 2026-11-22): never the
-   hover's shade, which would change the colours it shows. */
+   hover's shade, which would change the colours it shows.
+   The editor (H8, themes.js): the cards' group lends its place to the grid, so the New theme card
+   after them takes the next cell. A ⋮ (the small icon button) over each card's top end corner, 6 in,
+   centred on the name's line, in the card's colours: its muted grey, under the pointer its text on
+   its own ink at 7 %; the name stops 4 short of it. New theme: the same card's size, its edge a
+   dashed strong hairline, + over its words in the muted grey, centred; under the pointer the edge
+   muted grey and the words the text. */
 hk-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-3); min-width: 0; }
-hk-themes > button {
-    display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 117px; padding: var(--space-3); text-align: left;
+.hk-themes-cards { display: contents; }
+.hk-themes-card { position: relative; min-width: 0; }
+.hk-themes-card > [role="radio"] {
+    display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; height: 117px; padding: var(--space-3); text-align: left;
     border: 1px solid rgb(var(--hk-theme-ink) / 0.12); border-radius: var(--radius); background: var(--hk-theme-bg); color: var(--hk-theme-text);
     transition: border-color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
 }
-hk-themes > button:not([aria-checked="true"]):hover { border-color: var(--text-muted); }
-hk-themes > button[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.hk-themes-name { overflow: hidden; color: var(--hk-theme-accent); font-size: var(--type-secondary); font-weight: var(--weight-title); line-height: 19px; white-space: nowrap; text-overflow: ellipsis; }
+.hk-themes-card:hover > [role="radio"]:not([aria-checked="true"]) { border-color: var(--text-muted); }
+.hk-themes-card > [role="radio"][aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.hk-themes-card > .hk-themes-more { position: absolute; top: 6px; right: 6px; color: var(--hk-theme-muted); }
+.hk-themes-card > .hk-themes-more:hover { background: rgb(var(--hk-theme-ink) / 0.07); color: var(--hk-theme-text); }
+.hk-themes-new {
+    display: flex; flex-direction: column; gap: var(--space-2); align-items: center; justify-content: center; min-width: 0; height: 117px;
+    border: 1px dashed var(--hairline-strong); border-radius: var(--radius); background: none; color: var(--text-muted); font-size: var(--type-secondary);
+    transition: border-color var(--motion) var(--ease), color var(--motion) var(--ease);
+}
+.hk-themes-new:hover { border-color: var(--text-muted); color: var(--text); }
+.hk-themes-name { overflow: hidden; margin-right: 29px; color: var(--hk-theme-accent); font-size: var(--type-secondary); font-weight: var(--weight-title); line-height: 19px; white-space: nowrap; text-overflow: ellipsis; }
 .hk-themes-screen { display: flex; gap: var(--space-2); align-items: center; }
 .hk-themes-cover { flex: none; width: 26px; height: 36px; border-radius: 4px; background: var(--hk-theme-raised); }
 .hk-themes-lines { display: flex; flex: 1; flex-direction: column; gap: 6px; }
@@ -378,7 +394,7 @@ hk-themes > button[aria-checked="true"] { border-color: var(--accent); box-shado
 .hk-themes-pills > span { width: 34px; height: 14px; border-radius: 7px; background: var(--hk-theme-raised); }
 .hk-themes-pills > span:first-child { background: var(--hk-theme-accent); }
 .hk-themes-pills > .hk-icon { width: 16px; height: 16px; margin-left: auto; color: var(--hk-theme-accent); stroke-width: 2.6; visibility: hidden; }
-hk-themes > button[aria-checked="true"] .hk-themes-pills > .hk-icon { visibility: visible; }
+.hk-themes-card > [aria-checked="true"] .hk-themes-pills > .hk-icon { visibility: visible; }
 
 /* A stepper (hk-stepper, H4; Manhwara's chapter card): ‹ and › the icon buttons, 40, greyed at the
    kit's 38 % with no step that way; 6 between them and the middle, a button the whole width, 52 high
