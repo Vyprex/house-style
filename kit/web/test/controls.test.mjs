@@ -175,24 +175,40 @@ await p.click(sl + ' .hk-slider-value'); await settled(); await type('60'); awai
 ok(await attr(sl, 'value') === '200' && await p.js(`document.querySelector('${sl} .hk-slider-value').value`) === '200%', 'slider: Esc keeps the old value');
 
 // A setting, stacked (H4, item 10): the name 13 px muted, the value in words at its line's end in the
-// faint grey, the reset arrow after them on that line, taking no more of it than the words; 8 under
-// them the control at the row's whole width. The arrow keeps its place while away.
+// faint grey (the place picker's), the reset arrow before it on that line (H8), taking no more of it
+// than the words; 8 under them the control at the row's whole width. The arrow keeps its place while
+// away. A slider (H8) brings its value and arrow to the name line's end, the figures ending at the
+// row's end, the arrow 8 before its room, the track 8 under them at the row's whole width; a value in
+// words of the row's own (1.2 GB kept now) then follows the name, 8 after it.
 const stacked = () => p.js(`JSON.stringify((() => { const grey = v => { const s = document.createElement('span'); s.style.color = v; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
-    const r = e => e?.getBoundingClientRect(), [a, b] = document.querySelectorAll('#controls .hk-stacked');
+    const r = e => e?.getBoundingClientRect(), [a, b] = document.querySelectorAll('#controls .hk-stacked'), c = document.querySelector('#pp').closest('.hk-stacked');
+    const mid = (e, f) => Math.round(Math.abs((e.top + e.bottom) - (f.top + f.bottom)) / 2);
     const row = r(a), name = r(a.querySelector('.hk-setting-label')), arrow = r(a.querySelector('hk-reset button')), pills = r(a.querySelector('hk-segmented'));
-    const row2 = r(b), name2 = r(b.querySelector('.hk-setting-label')), value = r(b.querySelector('.hk-setting-value')), slider = r(b.querySelector('hk-slider'));
-    const s = getComputedStyle(a.querySelector('.hk-setting-label')), v = getComputedStyle(b.querySelector('.hk-setting-value'));
-    return { size: s.fontSize, muted: s.color === grey('var(--text-muted)'), faint: v.color === grey('var(--text-faint)') && v.fontSize === '13px',
-        arrowEnd: Math.round(row.right - arrow.right), arrowMid: Math.round(Math.abs((arrow.top + arrow.bottom) - (name.top + name.bottom)) / 2), nameH: Math.round(name.height),
-        under: [Math.round(pills.top - name.bottom), Math.round(slider.top - name2.bottom)], full: [Math.round(pills.left - row.left), Math.round(row.right - pills.right), Math.round(slider.width - row2.width)],
-        valueEnd: Math.round(row2.right - value.right), valueMid: Math.round(Math.abs((value.top + value.bottom) - (name2.top + name2.bottom)) / 2), pillsSize: getComputedStyle(a.querySelector('hk-segmented > button')).fontSize }; })())`).then(JSON.parse);
+    const row2 = r(b), name2 = r(b.querySelector('.hk-setting-label')), words = r(b.querySelector('.hk-setting-value')), track = r(b.querySelector('input[type="range"]'));
+    const arrow2 = r(b.querySelector('hk-slider hk-reset button')), roomEl = b.querySelector('.hk-slider-room'), room = r(roomEl), box = b.querySelector('.hk-slider-value');
+    const inset = parseFloat(getComputedStyle(box).paddingRight) + parseFloat(getComputedStyle(box).borderRightWidth);
+    const row3 = r(c), name3 = r(c.querySelector('.hk-setting-label')), value3 = r(c.querySelector('.hk-setting-value')), arrow3 = r(c.querySelector('hk-reset button'));
+    const s = getComputedStyle(a.querySelector('.hk-setting-label')), v = getComputedStyle(c.querySelector('.hk-setting-value')), w = getComputedStyle(b.querySelector('.hk-setting-value'));
+    return { size: s.fontSize, muted: s.color === grey('var(--text-muted)'), faint: v.color === grey('var(--text-faint)') && v.fontSize === '13px' && w.color === v.color,
+        arrowEnd: Math.round(row.right - arrow.right), arrowMid: mid(arrow, name), nameH: Math.round(name.height),
+        under: [Math.round(pills.top - name.bottom), Math.round(track.top - name2.bottom)], full: [Math.round(pills.left - row.left), Math.round(row.right - pills.right), Math.round(track.left - row2.left), Math.round(row2.right - track.right)],
+        valueEnd: Math.round(row3.right - value3.right), valueMid: mid(value3, name3), arrowBefore: Math.round(value3.left - arrow3.right), arrowMid3: mid(arrow3, name3),
+        figuresEnd: Math.round(room.right - inset - row2.right), roomMid: mid(room, name2), arrowToRoom: Math.round(room.left - arrow2.right), arrowMid2: mid(arrow2, name2),
+        wordsAfter: Math.round(words.left - name2.right), wordsMid: mid(words, name2), typed: box.localName === 'input',
+        pillsSize: getComputedStyle(a.querySelector('hk-segmented > button')).fontSize }; })())`).then(JSON.parse);
 const st = await stacked();
 ok(st.size === '13px' && st.muted && st.faint && st.valueEnd === 0 && st.valueMid === 0,
     `stacked setting: the name 13 px muted, the value 13 px faint at its line's end, on the name's middle (${JSON.stringify(st)})`);
-ok(st.under.join() === '8,8' && st.full.join() === '0,0,0' && st.pillsSize === '14px',
+ok(st.under.join() === '8,8' && st.full.join() === '0,0,0,0' && st.pillsSize === '14px',
     `stacked setting: the control 8 under the name at the row's whole width, its words 14 px (${JSON.stringify(st)})`);
 ok(st.arrowEnd === 0 && st.arrowMid === 0 && st.nameH < 20,
     `stacked setting: the arrow at the name line's end, on its middle, the line the words' height (${JSON.stringify(st)})`);
+ok(st.arrowBefore === 8 && st.arrowMid3 === 0,
+    `stacked setting: with a value in words, the arrow 8 before it, on the name's middle (${JSON.stringify(st)})`);
+ok(st.figuresEnd === 0 && st.roomMid === 0 && st.arrowToRoom === 8 && st.arrowMid2 === 0 && st.typed,
+    `stacked slider: its value at the name line's end, the figures ending at the row's, typed; its arrow 8 before it, all on the name's middle (${JSON.stringify(st)})`);
+ok(st.wordsAfter === 8 && st.wordsMid === 0,
+    `stacked slider: the row's own value in words 8 after the name, on its middle (${JSON.stringify(st)})`);
 const stBox = await box('#st-gap');
 await p.click('#st-gap [data-value="24"]'); await settled();
 ok(await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') === stBox && (await said()).includes('"24"'), 'stacked setting: off its default the arrow shows, the pills unmoved');
@@ -238,8 +254,11 @@ const valueRoom = await p.js(`(() => { const card = document.querySelector('#sw-
     card.append(s);
     const t = Object.assign(document.createElement('span'), { textContent: 'Only at the very end' }); t.style.cssText = 'position: absolute; white-space: nowrap; font-size: var(--type-secondary)'; card.append(t);
     const w = r => Math.round(r.getBoundingClientRect().width), out = { plain: w(document.querySelector('#controls hk-slider .hk-slider-room')), long: w(s.querySelector('.hk-slider-room')), words: w(t) + 18 };
+    // With no default: no arrow and no room for one, the value's room 8 after the track.
+    out.noDefault = { arrow: getComputedStyle(s.querySelector('hk-reset')).display, gap: Math.round(s.querySelector('.hk-slider-room').getBoundingClientRect().left - s.querySelector('input[type="range"]').getBoundingClientRect().right) };
     s.remove(); t.remove(); return JSON.stringify(out); })()`).then(JSON.parse);
 ok(valueRoom.plain === 64 && valueRoom.long === valueRoom.words, `slider in words: the value's room 64, or its longest word's with the box's ends (${JSON.stringify(valueRoom)})`);
+ok(valueRoom.noDefault.arrow === 'none' && valueRoom.noDefault.gap === 8, `slider: with no default no arrow, and no room kept for one (${JSON.stringify(valueRoom.noDefault)})`);
 
 // The mark at the default (H4, item 12): a line 2 × 10 in the faint grey across the track, the track
 // over its middle, where the thumb's middle stands at the default, and under the thumb there. It is

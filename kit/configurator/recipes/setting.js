@@ -1,7 +1,8 @@
 // A setting, from the options picked (web/options.js, part `setting`): three of Manhwara's reader
 // panel, 360 wide. Beside, as the kit's row stands, the name at the start and the control at the
-// end, its reset arrow before it; stacked, the name over the control at the whole width, the value
-// in words at the name line's end (the cache kept now) and the arrow after it. A switch stays
+// end, its reset arrow before it; stacked, the name over the control at the whole width, the arrow
+// at the name line's end, and the slider's value and arrow there too, its bar the row's whole width;
+// the value in words of the row's own (the cache kept now) follows the name. A switch stays
 // beside either way, as Manhwara's does. The gap starts off its default, so its arrow shows. What
 // each said is written under them.
 

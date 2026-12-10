@@ -301,8 +301,8 @@ const noticeAudit = await p.js(alignAudit);
 ok(noticeAudit.off.length === 0, `notice stage: ${noticeAudit.compared} pairs aligned${noticeAudit.off.length ? '\n' + report(noticeAudit.off) : ''}`);
 
 // 7c. A setting: beside, the gap's arrow before its pills on the name's line; stacked, the pills 8
-// under the name at the row's width, the arrow at the name line's end and the value in words before
-// it on the slider's row; the arrow puts the default back, said, in either.
+// under the name at the row's width, the arrow at the name line's end and the value in words after
+// the name on the slider's row (H8); the arrow puts the default back, said, in either.
 const settingAt = () => inStage(`JSON.stringify((() => { const r = s => d.querySelector('#stage ' + s).getBoundingClientRect();
     const row = d.getElementById('app-gap').parentElement.getBoundingClientRect(), name = r('#app-gap-name'), pills = r('#app-gap'), arrow = r('hk-reset[for="app-gap"] button');
     return { arrowBefore: Math.round(pills.left - arrow.right), sameLine: Math.round(Math.abs(arrow.top + arrow.bottom - pills.top - pills.bottom) / 2), under: Math.round(pills.top - name.bottom),

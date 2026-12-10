@@ -230,8 +230,11 @@ export const parts = [
             'At a list\'s foot: <a class="hk-see-all hk-in-foot"> in the .hk-list-foot; the whole width, 40 high, its words in the middle, 13 px 600.'] },
     { id: 'slider', name: 'Slider', group: 'controls', state: built, line: 'Which control for what, 10',
         fixed: ['Its value beside it, typed when tapped, clamped, not snapped', 'The reset arrow on the value\'s open side',
+            'With no default, no reset arrow and no room kept for one',
+            'In a stacked setting row its value and arrow at the name line\'s end, the figures ending at the row\'s, the track the row\'s whole width under them',
             'Bare: the track alone, no value box and no reset arrow, where something beside it says the value'],
-        use: ['Under a facet of one\'s own in a filter\'s menu: <hk-slider bare>, after its button[data-own]; the menu sets it in to the facets\' words by --hk-slider-inset (its padding, 0 by itself).'],
+        use: ['In a stacked setting row: <hk-slider> after the .hk-setting-label (and the row\'s own .hk-setting-value, which then follows the name), no hk-reset of the row\'s; kit.css lifts its value and arrow to the name\'s line.',
+            'Under a facet of one\'s own in a filter\'s menu: <hk-slider bare>, after its button[data-own]; the menu sets it in to the facets\' words by --hk-slider-inset (its padding, 0 by itself).'],
         options: [
             { id: 'ends', name: 'Words at both ends', says: 'A word at each end of the track, such as Slow and Fast.', group: 'Around the track', onoff: true, default: 'off', ...agreed() },
             { id: 'word', name: 'Value as a word', says: 'The value beside it said as a word, such as Medium, in place of a number.', group: 'Around the track', onoff: true, default: 'off',
@@ -565,7 +568,7 @@ export const parts = [
         use: ['At a list\'s foot (the app\'s setting under a list in a layer): <div class="hk-setting-row hk-in-foot"> in the .hk-list-foot, after the link where there is one; no least height, 13 px muted, a hairline over it after the link.'],
         options: [
             { id: 'stacked', name: 'Label above the control', says: 'The label and value stand over the control, not beside it.', group: 'The row', onoff: true, default: 'off',
-                how: '.hk-stacked on the .hk-setting-row: the .hk-setting-label first, then where there is one the value in words (.hk-setting-value, 1.2 GB kept now), then the hk-reset, then the control, which takes the row\'s whole width 8 under them. The name 13 px muted, the value faint at the line\'s end, the arrow after it on that line; a slider keeps its own arrow beside its value' },
+                how: '.hk-stacked on the .hk-setting-row: the .hk-setting-label first, then the hk-reset, then where there is one the value in words (.hk-setting-value, Bottom centre), then the control, which takes the row\'s whole width 8 under them. The name 13 px muted, the value faint at the line\'s end, the arrow before it on that line, on the open side of words set right. A slider brings its own value and arrow to the line\'s end, its track the whole width; a value in words of the row\'s own (1.2 GB kept now) then follows the name' },
             { id: 'group-reset', name: 'Reset for a group', says: 'One reset arrow for a group of settings that has a default of its own.', group: 'The row', onoff: true, default: 'off', ...waiting() },
         ],
         places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'its reset arrow, on the control\'s open side' }],
@@ -799,7 +802,7 @@ export const loading = [
 
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */
 export const internal = {
-    'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js',
+    'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js', 'hk-slider-on-line': 'controls.js',
     'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
     'hk-themes-name': 'controls.js', 'hk-themes-screen': 'controls.js', 'hk-themes-cover': 'controls.js', 'hk-themes-lines': 'controls.js', 'hk-themes-pills': 'controls.js',

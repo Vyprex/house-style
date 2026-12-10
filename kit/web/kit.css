@@ -570,7 +570,8 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
 .hk-check.hk-on-picture { background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
 .hk-check.hk-on-picture:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
 
-/* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way.
+/* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way
+   where it has a default. In a stacked setting row its value and arrow stand on the name's line.
    Set in by --hk-slider-inset (padding, 0). Bare (bare): the track alone, no value box and no reset
    arrow, where something beside it says the value and clears it (a facet of one's own). In the
    body's type wherever it stands. */
@@ -610,6 +611,22 @@ hk-slider .hk-slider-value {
 hk-slider span.hk-slider-value { display: flex; align-items: center; justify-content: end; cursor: default; }
 hk-slider input.hk-slider-value:hover { border-color: var(--hairline-strong); }
 hk-slider input.hk-slider-value:focus { border-color: var(--accent); background: var(--surface-high); color: var(--text); }
+/* With no default (no `default`), nothing to return to: no arrow, and no room kept for one. */
+hk-slider:not([default]) > hk-reset { display: none; }
+/* In a stacked setting row (H8; Manhwara's reader panel, the owner's word, 2026-12-10): the value up
+   at the name line's end, its figures ending at the row's end over the bar's, the reset arrow before
+   it on its open side; the bar 8 under them at the row's whole width. Its own form: standing in such
+   a row, not bare, it marks itself .hk-slider-on-line and hands its pieces to the row (display:
+   contents), the range last; the row restyles nothing of it. The value keeps its room and its
+   typing, and takes no more of the line than the name does, as the arrow; its frame (under the
+   pointer, with focus) stands out past the row's end by its padding. A value in words of the row's
+   own (.hk-setting-value: 1.2 GB kept now) follows the name, the slider's at the end. */
+hk-slider.hk-slider-on-line { display: contents; font-size: var(--type-secondary); }
+hk-slider.hk-slider-on-line > input[type="range"] { order: 1; flex: 1 0 100%; }
+hk-slider.hk-slider-on-line > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
+hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) / 2); margin-inline-end: calc(-1px - var(--space-2)); }
+.hk-stacked:has(> .hk-slider-on-line) > .hk-setting-label:has(~ .hk-setting-value) { flex: none; }
+.hk-stacked:has(> .hk-slider-on-line) > .hk-setting-value { flex: 1; min-width: 0; }
 /* The reset arrow (hk-reset): away, it keeps its place; it comes and goes in a fade of
    --motion-quick (H7, B). */
 .hk-reset {
@@ -626,12 +643,13 @@ hk-slider input.hk-slider-value:focus { border-color: var(--accent); background:
 .hk-setting-row.hk-in-foot { min-height: 0; padding: 12px 16px 8px; font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-setting-row.hk-in-foot:not(:first-child) { border-top: 1px solid var(--hairline); }
 /* Stacked (.hk-stacked, H4; Manhwara's reader panel): the name 13 px in the muted grey, at its line's
-   end the value in words in the faint grey (.hk-setting-value, where there is one: 1.2 GB kept now)
-   and after it the reset arrow; 8 under them the control at the whole width (pills, a slider, chips,
-   the place picker), in the body's type, its own.
-   The control is set left, so the arrow comes after it, on the line above, as nothing fits beside a
-   control at the whole width. The arrow takes no more of its line than the name does, so the control
-   stands 8 under the words. */
+   end the value in words in the faint grey (.hk-setting-value, where there is one: Bottom centre)
+   and the reset arrow before it, on the open side of words set to the right (H8, the owner's word,
+   2026-12-10: after them, its kept place left the words short of the edge); 8 under them the control
+   at the whole width (pills, a slider, chips, the place picker), in the body's type, its own. Nothing
+   fits beside a control at the whole width, so the arrow stands on the line above. It takes no more
+   of its line than the name does, so the control stands 8 under the words. A slider puts its own
+   value and arrow on that line (section 10). */
 .hk-setting-row.hk-stacked { flex-wrap: wrap; min-height: 0; font-size: var(--type-secondary); }
 .hk-stacked > .hk-setting-label { display: block; color: var(--text-muted); }
 .hk-stacked > .hk-setting-value { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }

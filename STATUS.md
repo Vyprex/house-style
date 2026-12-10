@@ -50,19 +50,16 @@ Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's e
 **Done, H8 (12-06), gated:** the handle optional (77fca46 and the next); menus and panels take
 no history entry (838cb16). **Asked, not answered:** whether a changed test file still adds its
 suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s of the mouse).
-**Back, audited (the owner's go 12-06): points 1, 2, 3 and 6 built, in H8** (the commits *No layer
-takes a history entry* and *A screen's own Back goes one step back, or to the screen above it*,
-for *Changes*; the first's gate and what and why in their messages). Point 3 opened by its
-address goes to the screen above as a **new step**: the session's reading, told to the owner.
-**Its gate run 12-10** (numbers in 420dd07). Places' other 33 not rerun (the question above); `a
-wait of the controls suite runs out` when the device is free (its clean pass failed its timing 12-08).
-**Points 3–4 asked of the projects (12-10):** Manhwara's § Next *The house interface* (87d80df:
-its three *Back* buttons onto `stepBack`, the screen each belongs under its carry's to say; the
-reader's panel, key editor and re-read question through the stack) and Agora's § Next *Part 1*
-(9a862e5: flyouts and the Inspector through the stack; point 5 at part 2), each `STATUS.md`
-committed alone. Point 5 with the first window with no toolbar. **Told, not weighed:** on a Mac
-Alt+← moves the caret a word, and closes a dialog now.
-**The exact next step: nothing here until Manhwara's carry lands**; then its re-audit into H8, the
+**Back, audited, in H8** (§ Next; *Changes* from the commits *No layer takes a history entry* and
+*A screen's own Back goes one step back…*, gate 420dd07): points 1, 2, 3, 6 built; places' other
+33 not rerun (the question above); 3–4 asked of Manhwara (87d80df) and Agora (9a862e5); 5 with
+the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the caret a word.
+**The stacked arrow and slider (12-10, the owner's word; Manhwara's § Next, 3dc7957), built for
+H8, its gate not yet run** (what and why in its commit): a stacked row's arrow before its value;
+a stacked slider's value and arrow on the name line, its track the whole row; no default, no
+arrow room. **Next step:** `faults.mjs --changed dcf189d` (detached, Monitor), its numbers in the
+next commit; *Changes* H8 names it (Manhwara's `Setting`: `hk-reset` before `.hk-setting-value`).
+**After that gate, nothing here until Manhwara's carry lands**; then its re-audit into H8, the
 card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
 for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
 

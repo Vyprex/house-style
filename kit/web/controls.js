@@ -761,7 +761,11 @@ define('hk-cycle', HkCycle);
  * on a range, its value beside it. A click on the value types it, clamped to the range but not
  * snapped to the step; Enter or leaving it applies, Esc keeps the old value. Its reset arrow
  * (hk-reset) stands before the value and shows while what the value shows differs from what
- * `default` would show, so a fraction too small to see never lights it. `input` while it is dragged,
+ * `default` would show, so a fraction too small to see never lights it; with no `default` it has none
+ * and keeps no room for one. In a stacked setting row (.hk-setting-row.hk-stacked) the value and its
+ * arrow stand at the name line's end and the track takes the row's whole width under them: placed
+ * there, it marks itself .hk-slider-on-line and kit.css lays it out; the markup is the same. `input`
+ * while it is dragged,
  * `change` once it is let go or typed. `format` (a property) writes the value; by default it has
  * the step's decimals and the unit.
  *
@@ -791,6 +795,8 @@ class HkSlider extends HTMLElement {
             this.range.addEventListener('input', e => { e.stopPropagation(); this.fromRange(); say(this, 'input', this.value); });
             this.range.addEventListener('change', e => { e.stopPropagation(); say(this, 'change', this.value); });
         }
+        // In a stacked setting row its value and arrow go up to the name's line (kit.css).
+        this.classList.toggle('hk-slider-on-line', !this.hasAttribute('bare') && Boolean(this.parentElement?.matches('.hk-setting-row.hk-stacked')));
         this.sync();
     }
     /** The box the value stands in: typed (an input), or for stops only shown. */
@@ -1151,7 +1157,8 @@ define('hk-color', HkColor);
  * `default` — every setting that has one. It shows while the control differs from its default and
  * puts it back on a press; its place is kept while it is away, so nothing beside it moves. It
  * stands beside the control on its open side (before a control set right, after one set left),
- * or for a slider beside its value; the markup places it.
+ * or for a slider beside its value; in a stacked setting row at the name line's end, before the
+ * row's value in words where there is one. The markup places it.
  */
 class HkReset extends HTMLElement {
     connectedCallback() {

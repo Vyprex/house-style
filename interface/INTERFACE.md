@@ -317,7 +317,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    chip chooses; a tag goes.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
-   its default*). Bare, its track alone, with no value box and no reset arrow, where something
+   its default*). In a stacked setting row the value and the arrow stand at the name line's end, the
+   figures ending where the track ends, and the track takes the row's whole width (H8). Bare, its track alone, with no value box and no reset arrow, where something
    beside it says the value and clears it (a filter's value of one's own); the part holding it
    sets it in.
 11. **Answer lines**, full width and one height, for choosing one answer of a question. Where the
@@ -579,9 +580,12 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   puts that one setting back; its place is kept while it is away, so nothing beside it moves. The
   open side, as a sign's: before a control set to the right (a setting row's), after one set to
   the left (under its label), so its kept place is never an empty indent; under its label at the
-  whole width (a stacked row), at the end of the label's line, as nothing fits beside it. A setting
+  whole width (a stacked row), at the end of the label's line, as nothing fits beside it, and
+  before the value in words that ends that line (H8, the owner's word, 2026-12-10: after it, its
+  kept place left the words short of the edge most of the time). A slider there brings its value
+  and arrow up to that line's end, its track the row's whole width under them. A setting
   with no default worth returning to (a name the owner gave, a mode with no usual side) has no
-  arrow. A whole group is reset by one button only where the group has a default of its own
+  arrow, and keeps no room for one. A whole group is reset by one button only where the group has a default of its own
   (*Reset to the calibrated values*); a screen's settings are otherwise put back one by one.
 - **A change** applies at once and its message offers **Undo**: one line, *what: what
   happened*, a long name cut at 40 characters.
