@@ -3,8 +3,8 @@
 // too faint on any ground words stand on (the background, its four steps, the hover shade over
 // the highest a menu takes, and the accent's own tint) is moved toward white (black on a light background) in
 // twentieths until it clears its floor on all of them. The owner keeps the presets: any can be
-// chosen, edited, renamed, duplicated or deleted (all but the last), and Restore brings back the
-// shipped ones.
+// chosen, edited, renamed, duplicated, moved or deleted (all but the last), new ones made; a
+// shipped one changed is reset to how it shipped, and the deleted shipped ones are brought back.
 //
 // The Android kit implements the same rules; both pass kit/theme-table.json.
 
@@ -283,14 +283,65 @@ export function deletePreset(state, id) {
     const chosen = state.chosen === id ? presets[Math.max(0, i - 1)].id : state.chosen;
     return { presets, chosen };
 }
-/** Whether Restore would change anything: a shipped preset deleted or changed. */
-export function canRestore(state) {
-    return shippedPresets.some(s => { const p = state.presets.find(x => x.id === s.id); return !p || !sameColours(p, s); });
+/** The shipped preset `p` began as, or undefined for one of the owner's own. */
+export const shippedOf = p => shippedPresets.find(s => s.id === p.id);
+/** Whether `p` is a shipped preset no longer as it shipped: its name or either colour changed. */
+export function changedFromShipped(p) {
+    const s = shippedOf(p);
+    return s !== undefined && !sameColours(p, s);
 }
-/** Brings back every shipped preset deleted or changed, in its shipped place; the owner's own stay. */
-export function restoreShipped(state) {
-    const own = state.presets.filter(p => !shippedPresets.some(s => s.id === p.id));
-    return { presets: [...shippedPresets.map(s => ({ ...s })), ...own], chosen: state.chosen };
+/** Puts the shipped preset `id` back as it shipped, in its place; one of the owner's own is left. */
+export function resetToShipped(state, id) {
+    const s = shippedPresets.find(x => x.id === id);
+    return s ? { ...state, presets: state.presets.map(p => (p.id === id ? { ...s } : p)) } : state;
+}
+/** Whether a shipped preset has been deleted. */
+export const canBringBack = state => shippedPresets.some(s => !state.presets.some(p => p.id === s.id));
+/**
+ * Brings back each deleted shipped preset as it shipped, after the shipped one before it that is
+ * kept (first when none is); every preset kept stays as it is and where it is, and so does the choice.
+ */
+export function bringBackDeleted(state) {
+    const presets = [...state.presets];
+    let after = -1;
+    for (const s of shippedPresets) {
+        const at = presets.findIndex(p => p.id === s.id);
+        if (at >= 0) { after = at; continue; }
+        presets.splice(after + 1, 0, { ...s });
+        after++;
+    }
+    return presets.length === state.presets.length ? state : { ...state, presets };
+}
+/** The accents a new theme is picked from: the hue round in fives at the shipped accents' saturation and lightness. */
+const newAccents = Array.from({ length: 72 }, (_, i) => {
+    const h = i * 5, s = 0.7, l = 0.68;
+    const f = n => { const k = (n + h / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+    return toHex([f(0) * 255, f(8) * 255, f(4) * 255]);
+});
+/**
+ * A new preset after the others, chosen: named "New theme" (or "New theme 2" …), on the shared
+ * background, its accent the one of `newAccents` standing furthest (OKLab) from every accent kept
+ * and from the danger red, so it reads as new and never as a warning (Manhwara's, 12-06).
+ */
+export function newPreset(state) {
+    const taken = new Set(state.presets.map(p => p.name));
+    let name = 'New theme';
+    for (let n = 2; taken.has(name); n++) name = `New theme ${n}`;
+    const away = [parseHex(paletteOf(sharedBackground, shippedPresets[0].accent)['--danger']), ...state.presets.map(p => parseHex(p.accent))];
+    const distance = hex => { const c = parseHex(hex); return Math.min(...away.map(a => apart(a, c))); };
+    const accent = newAccents.reduce((best, c) => (distance(c) > distance(best) ? c : best));
+    const preset = { id: newId(), name, background: sharedBackground, accent };
+    return { presets: [...state.presets, preset], chosen: preset.id };
+}
+/**
+ * The presets in the order of `ids` (hk-themes's `change` on a card moved): any id it does not
+ * name keeps its place after them, one it names that is gone is passed over.
+ */
+export function orderPresets(state, ids) {
+    const byId = new Map(state.presets.map(p => [p.id, p]));
+    const named = ids.filter(id => byId.has(id)), rest = state.presets.filter(p => !named.includes(p.id));
+    const presets = [...named.map(id => byId.get(id)), ...rest];
+    return presets.every((p, i) => p === state.presets[i]) ? state : { ...state, presets };
 }
 
 // --- Keeping them -----------------------------------------------------------------------------

@@ -7,7 +7,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
-    editPreset, duplicatePreset, deletePreset, canRestore, restoreShipped, withReplaced, themeStore,
+    editPreset, duplicatePreset, deletePreset, withReplaced, themeStore, shippedOf, changedFromShipped, resetToShipped,
+    canBringBack, bringBackDeleted, newPreset, orderPresets, sharedBackground,
 } from '../theme.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -114,11 +115,12 @@ for (const { id, background, accent } of [...shippedPresets, { id: 'pale', backg
 // 3. The owner's presets.
 let s = initialThemes();
 check(s.presets.length === 8 && chosenPreset(s).name === 'Midnight Blue', 'the eight shipped presets, Midnight Blue chosen first');
-check(!canRestore(s), 'nothing to restore at first');
+check(!s.presets.some(changedFromShipped) && !canBringBack(s), 'nothing changed from how it shipped, nothing to bring back, at first');
 s = editPreset(s, 'slate', { accent: '#FF0000', name: '  ' });
 check(s.presets[1].accent === '#ff0000' && s.presets[1].name === 'Slate', 'an edit keeps a colour as #rrggbb and ignores an empty name');
 check(editPreset(s, 'slate', { accent: 'red' }).presets[1].accent === '#ff0000', 'an edit ignores a colour that is no colour');
-check(canRestore(s), 'an edited shipped preset can be restored');
+check(changedFromShipped(s.presets[1]) && !changedFromShipped(editPreset(s, 'slate', { accent: '#8AB4C8' }).presets[1]), 'an edited shipped preset is changed from how it shipped; edited back, it is not');
+check(changedFromShipped(editPreset(s, 'forest', { name: 'Woods' }).presets[3]), 'a shipped preset renamed is changed from how it shipped');
 s = duplicatePreset(s, 'slate');
 check(s.presets[2].name === 'Slate copy' && s.chosen === s.presets[2].id, 'a copy follows its preset, named "copy", and is chosen');
 s = duplicatePreset(s, 'slate');
@@ -128,14 +130,41 @@ s = deletePreset(s, 'midnight');
 check(!s.presets.some(p => p.id === 'midnight'), 'a shipped preset can be deleted');
 s = choose(s, 'gone');
 check(s.chosen === own, 'choosing a preset that does not exist changes nothing');
-s = restoreShipped(s);
-check(s.presets.length === 10 && s.presets[0].id === 'midnight' && s.presets[1].accent === '#8ab4c8', 'Restore brings back the deleted and changed shipped presets in their places');
-check(s.presets.slice(8).every(p => p.id.startsWith('own-')) && s.chosen === own, "Restore keeps the owner's own presets and the choice");
+check(canBringBack(s), 'a deleted shipped preset can be brought back');
+s = bringBackDeleted(s);
+check(s.presets[0].id === 'midnight' && s.presets[1].accent === '#ff0000' && s.presets.length === 10 && s.chosen === own,
+    `the deleted shipped presets come back as they shipped, in their places; a changed one, the owner's own and the choice stay (${s.presets.map(p => p.id)})`);
+check(bringBackDeleted(s) === s && !canBringBack(s), 'with none deleted, nothing to bring back');
+const gone = deletePreset(deletePreset(deletePreset(s, 'teal'), 'rose'), 'amber');
+check(bringBackDeleted(gone).presets.map(p => p.id).join() === s.presets.map(p => p.id).join(),
+    `three deleted, each comes back after the shipped one before it (${bringBackDeleted(gone).presets.map(p => p.id)})`);
+const lead = deletePreset(orderPresets(s, [own]), 'midnight');
+check(bringBackDeleted(lead).presets.slice(0, 2).map(p => p.id).join() === `midnight,${own}`, 'the first shipped preset deleted comes back first');
+s = resetToShipped(editPreset(s, 'slate', { name: 'Sky' }), 'slate');
+check(s.presets[1].accent === '#8ab4c8' && s.presets[1].name === 'Slate' && !changedFromShipped(s.presets[1]), 'a shipped preset recoloured and renamed, reset, is as it shipped, in its place');
+check(resetToShipped(s, own) === s && shippedOf(s.presets.find(p => p.id === own)) === undefined, "one of the owner's own has nothing to reset to");
 let one = { presets: [s.presets[0]], chosen: s.presets[0].id };
 check(deletePreset(one, one.chosen) === one, 'the last preset cannot be deleted');
-s = deletePreset(choose(s, 'purple'), 'purple');
-check(s.chosen === 'slate', 'deleting the chosen preset chooses the one before it');
+s = deletePreset(choose(s, 'forest'), 'forest');
+check(s.chosen === 'purple', 'deleting the chosen preset chooses the one before it');
 check(shippedPresets.every(p => Object.isFrozen(p)), 'the shipped presets cannot be changed in place');
+// A new theme (Manhwara's, 12-06): after the others, chosen, on the shared background, named apart,
+// its accent of the hue round the one furthest from every accent kept and from the danger red.
+let fresh = newPreset(initialThemes());
+const made = fresh.presets.at(-1);
+check(fresh.presets.length === 9 && fresh.chosen === made.id && made.name === 'New theme' && made.background === sharedBackground && /^own-/.test(made.id),
+    `a new theme after the others, chosen, named New theme, on the shared background (${JSON.stringify(made)})`);
+const red = paletteOf(sharedBackground, shippedPresets[0].accent)['--danger'];
+const nearest = (st, hex) => Math.min(...[red, ...st.presets.filter(p => p.accent !== hex).map(p => p.accent)].map(a => apart(parseHex(a), parseHex(hex))));
+check(nearest(fresh, made.accent) >= 0.1, `its accent stands apart from every other and from the red (${made.accent}, ${nearest(fresh, made.accent).toFixed(3)})`);
+fresh = newPreset(fresh);
+check(fresh.presets.at(-1).name === 'New theme 2' && fresh.presets.at(-1).accent !== made.accent, `a second is New theme 2, in another accent (${fresh.presets.at(-1).accent})`);
+// Moved (a card dragged, or Shift and an arrow): the presets in the order said; one unnamed keeps its place after them.
+const ids = initialThemes().presets.map(p => p.id);
+const moved = orderPresets(initialThemes(), [ids[2], ids[0], ids[1], ...ids.slice(3)]);
+check(moved.presets.map(p => p.id).join() === [ids[2], ids[0], ids[1], ...ids.slice(3)].join() && moved.chosen === 'midnight', 'the presets put in the order said, the choice kept');
+check(orderPresets(moved, [ids[1], 'gone']).presets.map(p => p.id).join() === [ids[1], ids[2], ids[0], ...ids.slice(3)].join(), 'an id gone is passed over, those unnamed keep their order after');
+check(orderPresets(moved, moved.presets.map(p => p.id)) === moved, 'the same order changes nothing');
 
 // 3b. Nord and Dracula taken back (2026-11-28): a browser keeps the owner's whole list, so one still
 // as it shipped becomes its successor where it stood; one the owner changed stays theirs.
