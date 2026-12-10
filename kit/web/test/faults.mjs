@@ -2359,7 +2359,7 @@ const toolProof = [
         const cases = [
             ['a kit file', [cols], [], false],
             ["a suite's own file", [inTests(ro)], [ro], false],
-            ['what the suites over the stages share', [shared], ['configurator', lo, pm, 'places', ro, 'restyles'], true],
+            ['what the suites over the stages share', [shared], ['configurator', lo, pm, 'places', ro, 'restyles', 'themes'], true],
             ["the checks' page", ['kit/web/test/fixture.html'], ['configurator', 'controls', 'layers', 'list', 'restyles'], false],
             // places.html, once places' own, is loaded by configurator too since back's link opens it (11-27): no page is one suite's own now.
             ["a page two suites load", ['kit/web/test/places.html'], ['configurator', 'places'], true],
