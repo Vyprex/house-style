@@ -44,21 +44,20 @@ bedf434's sibling `:has()` (12-10: 160–200 ms quiet, 30–45 fixed; LESSONS). 
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
 **H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
-(`el.themes = { presets, chosen }`, `change` the new state, its own Undo messages); a ⋮ per
-card (the chosen's alone in Tab order) and right-click: Edit…, Duplicate, Reset to original,
-Delete; a *New theme* card; the kit's Edit dialog; `<hk-themes-bring-back for>` at the app's
-heading end; `order.js` in a grid (Shift+← → a place, ↑ ↓ a row). **Done:** `theme.js`, each
-`resettable`'s `default` typed, a menu's `label` observed and synced on opening (Manhwara's hand
-`aria-label`, `sync()` go at its carry). **Next:** the part, suite `themes`, from Manhwara's
-`Settings.tsx` `ThemesSection` and `ThemeDialog` (91–245); grid; docs.
+(`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
+theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
+**Done:** `theme.js`, `default` typed, a menu's `label` observed. **Half-done:** `themes.js`,
+a draft, never run, on the device that wrote it (12-10). **Next:** `HkThemes` from `controls.js`; CSS (`.hk-themes-card > [role="radio"]`, faults
+368–397 retexted, file `themes.js`); `themes.js` imported where `controls.js` is; `themes` for
+`presets`/`value` (`fixture.html`, `recipes/themes.js`, `controls.test.mjs`); `options.js`;
+`elements.d.ts`; suite `themes`; the grid order; docs. Its gate, `faults.mjs --changed e85318f`,
+covers 9ebfe15's 15 layers faults, due under the traced rule (12-10).
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
 Agora 9a862e5; 5 with the first window with no toolbar); the stacked arrow and slider (4e41761
 and the next, the owner's word 12-10); the Mac's Back key ⌘[ (9ebfe15, left to Claude 12-10).
 **Open:** the cursor probe again (A, B; ~15 s of the mouse; the owner: later, 12-10).
-**Due under the traced rule (12-10):** 9ebfe15's 15 layers faults (`--changed e85318f` lists 19, 4
-ran): folded into the themes' gate, `faults.mjs --changed e85318f` at its end, covering both.
 **Nothing here until Manhwara's carry lands** (but the themes, above); then its re-audit into H8, the
 card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
 for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
