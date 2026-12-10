@@ -1887,6 +1887,7 @@ const faults = [
     // The elements' types (elements.d.ts) against what each element observes (H8, hk-number's icon).
     { name: 'an observed attribute untyped', file: 'kit/web/elements.d.ts', text: 'required?: boolean; icon?: string };', with: 'required?: boolean };', suite: 'types', check: 'hk-number: every attribute' },
     { name: 'an untyped element unread', file: 'kit/web/elements.d.ts', text: "'hk-icon': { name: string };", with: '', suite: 'types', check: 'hk-icon: every attribute' },
+    { name: 'a reset default untyped', file: 'kit/web/elements.d.ts', text: "'hk-color': { value?: string; label?: string; default?: string };", with: "'hk-color': { value?: string; label?: string };", suite: 'types', check: 'hk-color: answers the reset arrow' },
     // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets
     // through, and the command a project's check step runs.
     { name: 'display held no more', file: cl, text: ": subject ? properties.filter(p => p !== 'display') : [];", with: ': subject ? properties : [];', suite: 'closing-layout', check: 'display alone while open' },

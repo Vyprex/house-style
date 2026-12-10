@@ -109,13 +109,13 @@ export interface HkAttributes {
     'hk-themes': { value?: string; label?: string };
     'hk-stepper': { value?: string; step?: string; placeholder?: string; empty?: string; heading?: string; line?: string; first?: boolean; last?: boolean };
     'hk-keys': { most?: number | string };
-    'hk-chips': {};
-    'hk-switch': { checked?: boolean; label?: string; disabled?: boolean };
+    'hk-chips': { default?: string };
+    'hk-switch': { checked?: boolean; label?: string; disabled?: boolean; default?: 'on' | 'off' };
     'hk-handle': { value?: string; name?: string; disabled?: boolean; grip?: 'handle' | 'row' };
     'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
-    'hk-cycle': { modes?: string; value?: string; label?: string };
+    'hk-cycle': { modes?: string; value?: string; label?: string; default?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string; mark?: boolean; bare?: boolean };
-    'hk-field': {};
+    'hk-field': { default?: string };
     'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean; icon?: string };
     'hk-ring': { value?: number | string; halted?: boolean };
     'hk-color': { value?: string; label?: string; default?: string };

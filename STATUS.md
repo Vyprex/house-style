@@ -48,8 +48,9 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 card (the chosen's alone in Tab order) and right-click: Edit…, Duplicate, Reset to original,
 Delete; a *New theme* card; the kit's Edit dialog; `<hk-themes-bring-back for>` at the app's
 heading end; `order.js` in a grid (Shift+← → a place, ↑ ↓ a row). **Done:** `theme.js` 12e7140,
-`hk-color` `default` typed. **Next:** a types check of `default` on each `resettable`; `hk-menu`
-`label` observed, a plain menu synced on opening; the part in a new suite `themes`; grid; docs.
+`hk-color` `default` typed, `types` checks `default` on each `resettable` (chips, switch, cycle,
+field typed). **Next:** `hk-menu` `label` observed, a plain menu synced on opening; the part in a
+new suite `themes`; grid; docs.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
