@@ -45,14 +45,12 @@ pressed back while it moves* failed 2 of 4 runs at ~1.5 GB free (12-10; HEAD pas
 `along` may read the fold back near its end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
-**H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
-(`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
-theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
-**Done:** `themes.js`, suite `themes`, 41 `editor …` faults (99dd3d5); the grid order (f5a2723); the
-⋮ in the card's colours by the tokens the icon button reads (restyles passes), 23 faults `grid …`,
-`themes ⋮ …` (23 ran, 23 caught, 0 missed). **Next:** the owner asks if gate `--changed e85318f`'s
-374 are all needed (222 by a changed test file alone): propose a narrower list, then the owner's
-go. **Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
+**H8's themes, done and gated (12-10):** `hk-themes` the whole editor (`themes.js`, a ⋮ per card,
+*New theme*, `<hk-themes-bring-back for>`), `order.js` in a grid; the gate narrowed by the owner to
+the 84 of `--changed e85318f`'s 374 bearing on it (84 ran, 83 caught, 1 missed, its check fixed).
+**Next, the owner's to weigh:** `trace.mjs`/`checksIn` reaching too much (block-scoped names taken
+as one, an import line reaching every check; 290 of the 374 not bearing on the change).
+**Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and

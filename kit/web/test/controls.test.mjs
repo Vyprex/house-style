@@ -1328,9 +1328,14 @@ const fieldLook = async id => {
     await p.js(`(() => { const el = document.getElementById('themes-list'); el.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: { ...el.themes, chosen: 'midnight' } } })); })()`);
     await settled();
     const t3 = await look();
-    const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.querySelector('.hk-themes-card'); el.themes = { presets: el.themes.presets.map(x => ({ ...x })), chosen: el.themes.chosen };
-        return first === el.querySelector('.hk-themes-card'); })()`);
-    ok(t3.cards.length === 8 && t3.cards[0].checked === 'true' && kept, `themes: the app writing its presets and choice back: Midnight Blue on, the eight; the same list keeps its cards (${kept})`);
+    // The same list with another choice (the same state whole returns before it is weighed): the cards
+    // kept, only the one on moving; then the choice back.
+    const kept = await p.js(`(() => { const el = document.querySelector('${th}'), first = el.querySelector('.hk-themes-card'), was = el.themes.chosen, copy = () => el.themes.presets.map(x => ({ ...x }));
+        el.themes = { presets: copy(), chosen: el.themes.presets[1].id };
+        const on = el.querySelector('[aria-checked="true"]')?.dataset.value, still = first === el.querySelector('.hk-themes-card');
+        el.themes = { presets: copy(), chosen: was };
+        return [still, on === el.themes.presets[1].id, first === el.querySelector('.hk-themes-card')].join(); })()`);
+    ok(t3.cards.length === 8 && t3.cards[0].checked === 'true' && kept === 'true,true,true', `themes: the app writing its presets and choice back: Midnight Blue on, the eight; the same list with another choice keeps its cards, the one on moving (${kept})`);
 }
 
 // Fades (H7, B): a tick box's tick grows in from 0.6, the reset arrow comes and goes, a field's
