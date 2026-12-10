@@ -1208,6 +1208,10 @@ const faults = [
     { name: 'one order turns', file: lay, text: 'if (names.length === 1) return [[own, names[0]]];', with: '', suite: lo, check: 'sort menu: a sort with one order' },
     { name: 'direction tooltip bare', file: lay, text: "this.button.setAttribute('aria-label', now && other ? `${now}: press for ${lowerFirst(other)}` : 'Sort direction');", with: "this.button.setAttribute('aria-label', 'Sort direction');", suite: lo, check: 'direction button alone' },
     { name: 'direction alone silent', file: lay, text: "this.dispatchEvent(new CustomEvent('sort', { bubbles: true, detail: { order: this.order } }));", with: '', suite: lo, check: 'direction button alone' },
+    // One menu serving many things (H8, the themes' ⋮): named anew, its items written late taken as it opens.
+    { name: 'a menu renamed unread', file: lay, text: "if (now) this.setAttribute('aria-label', now);", with: '', suite: 'layers', check: 'row: its menu named anew' },
+    { name: "a menu's label unobserved", file: lay, text: "static observedAttributes = ['value', 'order', 'facets', 'out', 'label'];", with: "static observedAttributes = ['value', 'order', 'facets', 'out'];", suite: 'layers', check: 'row: its menu named anew' },
+    { name: 'a plain menu drawn once', file: lay, text: 'openAt(where, opener) { if (!this.facets) this.sync(); super.openAt(where, opener); }', with: "openAt(where, opener) { if (this.hasAttribute('order')) this.sync(); super.openAt(where, opener); }", suite: 'layers', check: 'row: an item written after the menu' },
     // A link in the accent among grey words, underlined under the pointer alone.
     { name: 'link underlined at rest', file: css, text: '.hk-link { color: var(--accent); text-decoration: none;', with: '.hk-link { color: var(--accent); text-decoration: underline;', suite: lo, check: 'link among grey words' },
     // The chips' line: the ⌄ 14, the lone chip's words at the chips' inset, the × where the ⌄ was.
@@ -1648,7 +1652,7 @@ const faults = [
     { name: 'grey foot low', file: css, text: '.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }', with: '.hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 2px; }', suite: 'layers', check: 'facet menu insets: the field' },
     { name: 'field 6 round', file: css, text: '.hk-menu[facets] > .hk-search { margin: 6px 6px var(--space-2); }', with: '.hk-menu[facets] > .hk-search { margin-bottom: var(--space-2); }', suite: 'layers', check: 'facet menu insets: the field' },
     { name: 'facet hover faint', file: css, text: '.hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hairline-strong); }', with: '', suite: 'layers', check: 'facet menu: a facet under the pointer' },
-    { name: 'facets set unseen', file: lay, text: "static observedAttributes = ['value', 'order', 'facets', 'out'];", with: "static observedAttributes = ['value', 'order', 'out'];", suite: 'layers', check: 'own value: picking several' },
+    { name: 'facets set unseen', file: lay, text: "static observedAttributes = ['value', 'order', 'facets', 'out', 'label'];", with: "static observedAttributes = ['value', 'order', 'out', 'label'];", suite: 'layers', check: 'own value: picking several' },
     { name: 'no slide', file: lay, text: "say(this, 'slide', slid(e.target));", with: '', suite: 'layers', check: 'own value: dragged' },
     { name: 'let go picks nothing', file: lay, text: 'if (item) this.pickOwn(item);', with: '', suite: 'layers', check: 'own value: let go' },
     { name: 'let go closes', file: lay, text: "if (now.join('|') === was.join('|')) return;", with: "close(this, 'pick'); if (now.join('|') === was.join('|')) return;", suite: 'layers', check: 'own value: let go' },

@@ -277,6 +277,17 @@ ok(await shown('m-row'), 'row: a greyed item does nothing, and the menu stays');
 await p.click('#m-row [data-act="Edit"]'); await settled();
 ok(!await shown('m-row') && (await said()) === 'Edit: Solo Leveling' && await focused() === 'm-row', 'row: an item acts, the menu closes, focus back on ⋮');
 
+// One menu serving many things (a theme card's ⋮, H8): the app names it for the one and writes what
+// that one can do before it opens.
+await p.js(`(() => { const m = document.getElementById('m-row'), b = document.createElement('button'); m.setAttribute('label', 'Omniscient Reader'); b.id = 'm-row-late'; b.textContent = 'Pin'; m.append(b); })()`);
+const renamed = await p.js(`document.getElementById('m-row').getAttribute('aria-label')`);
+ok(renamed === 'Omniscient Reader', `row: its menu named anew, it is read by the new name (${renamed})`);
+await p.click('[data-menu="m-row"]'); await settled();
+const lateItem = await p.js(`(() => { const b = document.getElementById('m-row-late'); return { role: b.getAttribute('role'), item: b.classList.contains('hk-menu-item'), tab: b.tabIndex }; })()`);
+ok(lateItem.role === 'menuitem' && lateItem.item && lateItem.tab === -1, `row: an item written after the menu was drawn is one of its items once it opens (${JSON.stringify(lateItem)})`);
+await p.key('Escape'); await settled();
+await p.js(`(() => { document.getElementById('m-row-late').remove(); document.getElementById('m-row').setAttribute('label', 'Solo Leveling'); })()`);
+
 // An item that opens a dialog: the dialog stands alone, and returns focus to ⋮.
 await p.click('[data-menu="m-row"]'); await settled();
 await p.click('#m-row .danger'); await settled();

@@ -341,9 +341,15 @@ document.addEventListener('keydown', e => {
 /**
  * <hk-popover id="bell-list" label="New chapters">…</hk-popover>: a panel opened from a button with
  * data-menu="bell-list", holding anything; a press inside it does not close it. `leave` when the
- * owner closes it.
+ * owner closes it. `label` names it, and a new one renames it (one menu serving many things).
  */
 class HkPopover extends HTMLElement {
+    static observedAttributes = ['label'];
+    attributeChangedCallback(name, was, now) {
+        if (name !== 'label') return;
+        if (now) this.setAttribute('aria-label', now);
+        else if (was) this.removeAttribute('aria-label');
+    }
     connectedCallback() {
         this.classList.add(this.kind === 'menu' ? 'hk-menu' : 'hk-popover');
         this.setAttribute('popover', 'manual');
@@ -479,7 +485,7 @@ const slid = slider => { const v = parseFloat(slider.getAttribute('value')); ret
 const ownWords = (item, n) => item.dataset.own.replaceAll('{n}', String(n));
 
 class HkMenu extends HkPopover {
-    static observedAttributes = ['value', 'order', 'facets', 'out'];
+    static observedAttributes = ['value', 'order', 'facets', 'out', 'label'];
     get kind() { return 'menu'; }
     connectedCallback() {
         upgrade(this, 'facets', 'values', 'value', 'order', 'out');
@@ -581,7 +587,7 @@ class HkMenu extends HkPopover {
     set value(v) { this.setAttribute('value', v); }
     get order() { return this.getAttribute('order') === 'descending' ? 'descending' : 'ascending'; }
     set order(o) { this.setAttribute('order', o); }
-    attributeChangedCallback(name) { if (name === 'value') this.followOwn(); this.sync(); }
+    attributeChangedCallback(name, was, now) { super.attributeChangedCallback(name, was, now); if (name === 'value') this.followOwn(); this.sync(); }
     /**
      * Its own buttons, and links where an item goes somewhere (a middle click a new tab): not those
      * of a control it holds (a field's ×, a slider's reset arrow).
@@ -718,8 +724,12 @@ class HkMenu extends HkPopover {
     get stops() { return this.items.filter(b => !b.hidden).flatMap(b => { const r = sliderOf(b)?.querySelector('input[type="range"]'); return r ? [b, r] : [b]; }); }
     /** The item a key starts from: the current value, or the first that acts. */
     get start() { const items = this.items; return items.find(b => b.getAttribute('aria-checked') === 'true') ?? items.find(b => b.getAttribute('aria-disabled') !== 'true') ?? items[0]; }
-    /** A sort menu drawn again as it opens, its orders last whatever was written after it. */
-    openAt(where, opener) { if (this.hasAttribute('order')) this.sync(); super.openAt(where, opener); }
+    /**
+     * Drawn again as it opens: the items the app wrote since (one menu serving many things, written
+     * for the one), a sort menu's orders last whatever was written after it. A facet menu takes its
+     * items as they come.
+     */
+    openAt(where, opener) { if (!this.facets) this.sync(); super.openAt(where, opener); }
     /** Opened by a key, focus is on the current item; by the pointer, on the menu, nothing lit until a key. A field at its head takes focus either way. */
     opened() {
         if (this.field) { this.chooser(); this.field.focus({ preventScroll: true }); return; }
