@@ -217,6 +217,9 @@ class HkThemes extends HTMLElement {
             c.addEventListener('input', take);
             c.addEventListener('change', take);
         }
+        // Its fields' own input and change (a hex typed, a field left) are not the editor's, which an
+        // app listening on hk-themes would take for its new state: stopped here, under it.
+        for (const type of ['input', 'change']) d.addEventListener(type, e => e.stopPropagation());
         d.addEventListener('click', e => {
             const act = e.target.closest('.hk-dialog-actions [data-act]')?.dataset.act;
             if (act === 'reset') { const s = this.themes; this.change(resetToShipped(s, this.editing.id)); }
@@ -230,9 +233,10 @@ class HkThemes extends HTMLElement {
     }
     /** Opens the dialog on the theme on; `before` is the state Undo and Cancel go back to. */
     edit(fresh, before) {
-        this.editing = { fresh, before, id: this.chosen.id };
+        const from = fresh ? this.newCard : document.activeElement;
+        this.editing = { fresh, before, id: this.chosen.id, fromMore: from?.matches('.hk-themes-more') ?? false };
         this.fill();
-        openDialog(this.dialog, fresh ? this.newCard : document.activeElement);
+        openDialog(this.dialog, from);
         if (fresh) this.dialog.querySelector('hk-field input').select();
     }
     editChosen(changes) { this.change(editPreset(this.themes, this.editing.id, changes)); }
@@ -274,6 +278,14 @@ class HkThemes extends HTMLElement {
         if (!cancelled) this.keepName();
         this.editing = null;
         if (close) closeDialog(this.dialog);
+        // An edit draws the cards anew, the ⋮ or card it was opened from with them: focus goes to
+        // the same one on the theme now on. Its opener gone, focus is still in the closed dialog
+        // until the browser's next frame, or already nowhere.
+        const lost = !document.activeElement || document.activeElement === document.body || this.dialog.contains(document.activeElement);
+        if (!o.fresh && lost) {
+            const to = this.group.querySelector(o.fromMore ? '.hk-themes-more[tabindex="0"]' : '[role="radio"][tabindex="0"]');
+            if (to) quietFocus(to);
+        }
         if (o.fresh) { if (cancelled) this.change(o.before); return; }
         const was = o.before.presets.find(p => p.id === o.id), now = this.themes.presets.find(p => p.id === o.id);
         if (was && now && !same(was, now)) message(`${was.name} changed`, { undo: () => this.change(o.before) });
