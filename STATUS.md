@@ -46,10 +46,7 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 **H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
 (`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
 theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
-**Done:** `theme.js`, `default` typed, a menu's `label` observed. **Half-done:** `themes.js`,
-a draft, never run, on the device that wrote it (12-10). **Next:** `HkThemes` from `controls.js`; CSS (`.hk-themes-card > [role="radio"]`, faults
-368–397 retexted, file `themes.js`); `themes.js` imported where `controls.js` is; `themes` for
-`presets`/`value` (`fixture.html`, `recipes/themes.js`, `controls.test.mjs`); `options.js`;
+**Done:** `theme.js`, `default` typed, a menu's `label` observed. **Half-done, uncommitted here (12-10):** `themes.js` loaded (fixture, stage), out of `controls.js`, its CSS, `el.themes` in fixture/recipe/`controls.test.mjs`: `controls` passes (259); the editor's parts never ran. **Next:** faults 368–401 (selectors, `themes.js` text, *none on* → *a choice gone*) and 1558; `configurator.test.mjs` 139–141, 528–536, 705 (`[role="radio"]`); `options.js`;
 `elements.d.ts`; suite `themes`; the grid order; docs. Its gate, `faults.mjs --changed e85318f`,
 covers 9ebfe15's 15 layers faults, due under the traced rule (12-10).
 
