@@ -23,7 +23,9 @@ the owner wants.
   in their commit messages, and house-style's own rules in its documents. Say what the
   start-of-session check finds first, as in a project.
 - **A fault run is told by its numbers** (the owner's word): start by saying how many faults
-  it runs and about how long (rule of thumb: ~1 min/fault one at a time; shorter in parallel,
+  it runs and about how long; a run of more than a few dozen faults (a gate, an hour or more)
+  starts only once the owner says go after hearing them, never started first and told after
+  (the owner, 12-10, said before) (rule of thumb: ~1 min/fault one at a time; shorter in parallel,
   though not proportionally). Every report — to the owner, in § Now, in a commit — gives how
   many ran, caught and missed, never "all caught" alone (enforced by `commit-msg`). A multi-minute
   gate runs detached (PowerShell `Start-Process` to a log), watched with Monitor. Tags are cut on
