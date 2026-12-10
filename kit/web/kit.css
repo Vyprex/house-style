@@ -1137,7 +1137,10 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
    heading shares the words' baseline, as two texts side by side; beside .warn's ground it stands on
    the line's middle, as beside a box. */
 .hk-list-title:has(> .hk-state.warn) { align-items: center; }
-:is(.hk-list-title, .hk-group-title) > :has(+ .hk-state) { margin-right: calc(var(--space-3) - var(--space-2)); }
+/* What stands before the state line, its last child: anchored on the title, not on any element
+   with a sibling's :has(), which made Chrome look again at every row a long list puts in (the
+   stepper's 5000 searched in 160-200 ms, 30-45 without it). */
+:is(.hk-list-title, .hk-group-title):has(> .hk-state:last-child) > :nth-last-child(2) { margin-right: calc(var(--space-3) - var(--space-2)); }
 /* The view switch on the same line: the line ends 12 before it, the rest of the top under both. */
 .hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end):has(> .hk-list-title > .hk-state) { grid-template-columns: minmax(0, 1fr) auto; }
 .hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end):has(> .hk-list-title > .hk-state) > :not(.hk-list-title, .hk-segmented.hk-end) { grid-column: 1 / -1; }

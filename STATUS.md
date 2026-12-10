@@ -39,8 +39,8 @@ Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then 
 75926d8, 9a62503, 07e72c7 (a whole run may be asked for, `places.html`), 94646b4 (*Movement*;
 Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
 moving is a part's purpose), 77fca46 and the next (*Order*: no handle where moving is an extra). **Watched:** `options.js` always taking the catalogue (`--changed`
-missed it on b3b1ff7, fixed 59fe92b). Controls' stepper timing (150 ms) fails at 164–287 while
-other projects run Chrome. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
+missed it on b3b1ff7, fixed 59fe92b). Controls' stepper search (150 ms) failing "under load" was
+bedf434's sibling `:has()` (12-10: 160–200 ms quiet, 30–45 fixed; LESSONS). **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
 **Manhwara's request (12-06), for H8:** theme cards each a ⋮ (and right-click), a *New theme*
@@ -54,12 +54,12 @@ suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s
 *A screen's own Back goes one step back…*, gate 420dd07): points 1, 2, 3, 6 built; places' other
 33 not rerun (the question above); 3–4 asked of Manhwara (87d80df) and Agora (9a862e5); 5 with
 the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the caret a word.
-**The stacked arrow and slider (12-10, the owner's word; Manhwara's § Next, 3dc7957), built for
-H8, its gate not yet run** (what and why in its commit): a stacked row's arrow before its value;
-a stacked slider's value and arrow on the name line, its track the whole row; no default, no
-arrow room. **Next step:** `faults.mjs --changed dcf189d` (detached, Monitor), its numbers in the
-next commit; *Changes* H8 names it (Manhwara's `Setting`: `hk-reset` before `.hk-setting-value`).
-**After that gate, nothing here until Manhwara's carry lands**; then its re-audit into H8, the
+**The stacked arrow and slider (12-10, the owner's word; Manhwara's § Next, 3dc7957), in H8,
+gated** (4e41761 and the next; gate `--changed dcf189d` in the next's message): a stacked row's
+arrow before its value; a stacked slider's value and arrow on the name line, its track the whole
+row; no default, no arrow room. *Changes* H8 names it (Manhwara's `Setting`: `hk-reset` before
+`.hk-setting-value`), and the state line's gap rule anchored on its title (the same commit).
+**Nothing here until Manhwara's carry lands**; then its re-audit into H8, the
 card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
 for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
 

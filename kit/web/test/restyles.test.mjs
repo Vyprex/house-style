@@ -60,5 +60,14 @@ ok(placed.length > 0, `restyles: the rules reaching a part they do not name are 
 const newRestyles = [...restyles].filter(([r]) => !stillToGo.includes(r)), gone = stillToGo.filter(r => !restyles.has(r));
 ok(newRestyles.length === 0, `restyles: a rule reaching a part it does not name never restyles it${newRestyles.length ? ' — not: ' + newRestyles.map(([r, page]) => `${r} (${page})`).join('; ') : ''}`);
 ok(gone.length === 0, `restyles: what is listed still to go is still there${gone.length ? ' — made an option, take off the list: ' + gone.join('; ') : ''}`);
+// A :has() reading a sibling (+ ~) on a subject that names nothing makes Chrome look again at every
+// element a page puts in: bedf434's state-line gap slowed the stepper's 5000-row search from ~30
+// ms to 160-200 for a week, while its timing check was read as load. Anchored on a name, it is cheap.
+const bareSibling = [];
+for (const [selector] of rulesOf(css)) for (const s of selectorsOf(selector)) {
+    const tokens = tokensOf(s), subject = tokens[tokens.length - 1];
+    if (/^\*?:has\(\s*[+~]/.test(subject.trim())) bareSibling.push(s);
+}
+ok(bareSibling.length === 0, `restyles: no sibling's :has() on a subject naming nothing${bareSibling.length ? ' — not: ' + bareSibling.join('; ') : ''}`);
 
 await finish();

@@ -59,3 +59,9 @@ A lesson is lifted only when all three hold:
   took the owner's one word as a yes to the one it had recommended, and started hours of work the
   owner then stopped as out of all proportion to the change. What waits on the owner is asked
   again in the session that acts on it, with its cost beside the size of the change it guards.
+- **A timing check put down to load is measured quiet, and at the commit that set its limit,
+  before the load is believed** (2026-12-10): a speed check failed for a week, each time read as
+  other work running on the machine, and the status file watched it as such; run with the machine
+  quiet it still failed, and at the commit that wrote its limit it passed at a sixth of the time.
+  A change a week old had slowed what it measures, and a bisect found it in nine runs. "Slow
+  under load" is a claim with two cheap tests: quiet, and before.

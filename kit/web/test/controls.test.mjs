@@ -184,7 +184,9 @@ const stacked = () => p.js(`JSON.stringify((() => { const grey = v => { const s 
     const r = e => e?.getBoundingClientRect(), [a, b] = document.querySelectorAll('#controls .hk-stacked'), c = document.querySelector('#pp').closest('.hk-stacked');
     const mid = (e, f) => Math.round(Math.abs((e.top + e.bottom) - (f.top + f.bottom)) / 2);
     const row = r(a), name = r(a.querySelector('.hk-setting-label')), arrow = r(a.querySelector('hk-reset button')), pills = r(a.querySelector('hk-segmented'));
-    const row2 = r(b), name2 = r(b.querySelector('.hk-setting-label')), words = r(b.querySelector('.hk-setting-value')), track = r(b.querySelector('input[type="range"]'));
+    // The name and the words read by their text, not their boxes: a name grown to share the line still ends its box 8 before the words'.
+    const text = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+    const row2 = r(b), name2 = r(b.querySelector('.hk-setting-label')), nameText = text(b.querySelector('.hk-setting-label')), words = r(b.querySelector('.hk-setting-value')), wordsText = text(b.querySelector('.hk-setting-value')), track = r(b.querySelector('input[type="range"]'));
     const arrow2 = r(b.querySelector('hk-slider hk-reset button')), roomEl = b.querySelector('.hk-slider-room'), room = r(roomEl), box = b.querySelector('.hk-slider-value');
     const inset = parseFloat(getComputedStyle(box).paddingRight) + parseFloat(getComputedStyle(box).borderRightWidth);
     const row3 = r(c), name3 = r(c.querySelector('.hk-setting-label')), value3 = r(c.querySelector('.hk-setting-value')), arrow3 = r(c.querySelector('hk-reset button'));
@@ -194,7 +196,7 @@ const stacked = () => p.js(`JSON.stringify((() => { const grey = v => { const s 
         under: [Math.round(pills.top - name.bottom), Math.round(track.top - name2.bottom)], full: [Math.round(pills.left - row.left), Math.round(row.right - pills.right), Math.round(track.left - row2.left), Math.round(row2.right - track.right)],
         valueEnd: Math.round(row3.right - value3.right), valueMid: mid(value3, name3), arrowBefore: Math.round(value3.left - arrow3.right), arrowMid3: mid(arrow3, name3),
         figuresEnd: Math.round(room.right - inset - row2.right), roomMid: mid(room, name2), arrowToRoom: Math.round(room.left - arrow2.right), arrowMid2: mid(arrow2, name2),
-        wordsAfter: Math.round(words.left - name2.right), wordsMid: mid(words, name2), typed: box.localName === 'input',
+        wordsAfter: Math.round(wordsText.left - nameText.right), wordsMid: mid(words, name2), typed: box.localName === 'input',
         pillsSize: getComputedStyle(a.querySelector('hk-segmented > button')).fontSize }; })())`).then(JSON.parse);
 const st = await stacked();
 ok(st.size === '13px' && st.muted && st.faint && st.valueEnd === 0 && st.valueMid === 0,
