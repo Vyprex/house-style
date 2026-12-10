@@ -48,10 +48,10 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 **H8's themes, building (the owner's go on the plan, 12-10):** `hk-themes` the whole editor
 (`el.themes`, `change` the new state, its own Undo messages), a ⋮ per card and right-click, a *New
 theme* card, the kit's dialog, `<hk-themes-bring-back for>`; `order.js` in a grid (Shift+arrows).
-**Done:** `theme.js`, `default` typed, a menu's `label` observed; `hk-themes` in `themes.js` with
-its faults, checks, `options.js`, `elements.d.ts` (12-10). **The editor's parts never ran** (⋮,
-right-click, menu, New theme, dialog, Undo, Bring back). **Next:** suite `themes`; the grid order; docs. Its gate, `faults.mjs --changed e85318f`,
-covers 9ebfe15's 15 layers faults, due under the traced rule (12-10).
+**Done:** `theme.js`, `default` typed, a menu's `label`; `hk-themes` in `themes.js` (1e261d5).
+**The editor's parts never ran** (⋮, right-click, menu, New theme, dialog, Undo, Bring back).
+**Next:** `themes.test.mjs` on `onStage('', 1400, 'themes')` (localStorage cleared first, right-click
+by `p.mouse`); the grid order; docs. Gate `--changed e85318f` (with 9ebfe15's 15 layers faults).
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
 (838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
