@@ -118,7 +118,7 @@ export interface HkAttributes {
     'hk-field': {};
     'hk-number': { min?: number | string; max?: number | string; step?: number | string; decimals?: number | string; value?: number | string; default?: number | string; unit?: string; placeholder?: string; label?: string; required?: boolean; icon?: string };
     'hk-ring': { value?: number | string; halted?: boolean };
-    'hk-color': { value?: string; label?: string };
+    'hk-color': { value?: string; label?: string; default?: string };
     'hk-reset': { for?: string };
     'hk-sort': { value: string; first?: Order; order?: Order | 'none' };
     'hk-popover': { id: string; label?: string };
