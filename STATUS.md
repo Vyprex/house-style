@@ -54,17 +54,17 @@ suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s
 takes a history entry* and *A screen's own Back goes one step back, or to the screen above it*,
 for *Changes*; the first's gate and what and why in their messages). Point 3 opened by its
 address goes to the screen above as a **new step**: the session's reading, told to the owner.
-**Its gate, run 12-10:** 5 ran, 4 caught, 0 missed, 1 did not run (`a screen's own Back out of
-the app`: the suite threw as the page left; its test mended, the fault rerun, caught; *Places'
-own Back read as the page leaves*). Places' other 33 not rerun (the question above); `a wait
-of the controls suite runs out` when the device is free (its clean pass failed its timing 12-08).
-**Then, the exact next step:** points 3–4 into Manhwara's § Next (its three *Back* buttons onto `stepBack`; the
-reader's panel, key editor and re-read question through the stack) and Agora's (flyouts,
-inspector; its `STATUS.md` committed alone, its own session's `ui/` work uncommitted 12-08);
-point 5 with the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the
-caret a word, and closes a dialog now.
-**After that:** nothing here until Manhwara's carry lands; then its re-audit into H8, the card
-with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry.
+**Its gate run 12-10** (numbers in 420dd07). Places' other 33 not rerun (the question above); `a
+wait of the controls suite runs out` when the device is free (its clean pass failed its timing 12-08).
+**Points 3–4 asked of the projects (12-10):** Manhwara's § Next *The house interface* (87d80df:
+its three *Back* buttons onto `stepBack`, the screen each belongs under its carry's to say; the
+reader's panel, key editor and re-read question through the stack) and Agora's § Next *Part 1*
+(9a862e5: flyouts and the Inspector through the stack; point 5 at part 2), each `STATUS.md`
+committed alone. Point 5 with the first window with no toolbar. **Told, not weighed:** on a Mac
+Alt+← moves the caret a word, and closes a dialog now.
+**The exact next step: nothing here until Manhwara's carry lands**; then its re-audit into H8, the
+card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
+for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
@@ -81,7 +81,8 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ## Next
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
-12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4–5 not yet.** Everything consistent is the aim (the owner's word).
+12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4 asked of Manhwara and
+Agora 12-10, 5 not yet.** Everything consistent is the aim (the owner's word).
 *Found, by `node tools/back-probe.mjs` (headless Chrome, the checks' page, cases A–E):* a dialog's
 history entry leaves four faults. (1) Every dialog closed leaves Forward lit, on an entry that
 shows nothing: Forward, then Back, are two presses with nothing to see, and a dialog opened and
