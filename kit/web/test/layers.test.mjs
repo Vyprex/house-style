@@ -316,6 +316,18 @@ ok(stayedOnScreen && !await shown('d-rename') && await focused() === 'd-rename' 
 await p.click('[data-dialog="d-rename"]'); await settled();
 await p.key('ArrowLeft', 1); await settled();
 ok(!await shown('d-rename') && await focused() === 'd-rename' && await p.js('location.href') === url && await step() === stepAtFirst, 'dialog: Alt+← closes it too, focus back on what opened it');
+// On a Mac (the platform told so, the keys sent as events: a real Alt+← here would go Back) Option+←
+// moves the caret a word in the field and is left to it; ⌘← there too; ⌘[ closes the dialog.
+await p.click('[data-dialog="d-rename"]'); await settled();
+await p.js(`Object.defineProperty(navigator, 'userAgentData', { value: { platform: 'macOS' }, configurable: true })`);
+const macKey = async (key, code, mods) => p.js(`(() => { const e = new KeyboardEvent('keydown', { key: '${key}', code: '${code}', ${mods}: true, bubbles: true, cancelable: true }); document.activeElement.dispatchEvent(e); return e.defaultPrevented; })()`);
+const macField = await p.js(`document.activeElement.closest('hk-field')?.id`);
+const optionLeft = await macKey('ArrowLeft', 'ArrowLeft', 'altKey'), cmdLeft = await macKey('ArrowLeft', 'ArrowLeft', 'metaKey'); await settled();
+const macStayed = await shown('d-rename');
+const cmdBracket = await macKey('[', 'BracketLeft', 'metaKey'); await settled();
+await p.js(`delete navigator.userAgentData`);
+ok(macField === 'rename-field' && !optionLeft && !cmdLeft && macStayed && cmdBracket && !await shown('d-rename') && await focused() === 'd-rename',
+    `dialog on a Mac: Option+← and ⌘← left to its field, ⌘[ closes it (${JSON.stringify({ macField, optionLeft, cmdLeft, macStayed, cmdBracket })})`);
 
 // An address written while a dialog is open (a filter, a tab: places.js replaceWith) stays as it closes: the
 // dialog's own entry, taken back, took it along (12-06, back-probe C).

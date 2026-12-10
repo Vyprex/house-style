@@ -53,7 +53,8 @@ suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s
 **Back, audited, in H8** (§ Next; *Changes* from the commits *No layer takes a history entry* and
 *A screen's own Back goes one step back…*, gate 420dd07): points 1, 2, 3, 6 built; places' other
 33 not rerun (the question above); 3–4 asked of Manhwara (87d80df) and Agora (9a862e5); 5 with
-the first window with no toolbar. **Told, not weighed:** on a Mac Alt+← moves the caret a word.
+the first window with no toolbar. **The Mac's Back key** (12-10, left to Claude by the owner): ⌘[,
+and ⌘← outside a field; Option+← left to a field, where it moves the caret a word; in H8.
 **The stacked arrow and slider (12-10, the owner's word; Manhwara's § Next, 3dc7957), in H8,
 gated** (4e41761 and the next; gate `--changed dcf189d` in the next's message): a stacked row's
 arrow before its value; a stacked slider's value and arrow on the name line, its track the whole

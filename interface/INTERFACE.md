@@ -909,7 +909,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   pointer for a moment, a flicker at every click. So the mouse's back button and Alt+← close the
   topmost layer where the browser lets the page keep them, and the toolbar's Back leaves the
   screen, what was typed in a dialog gone with it: Back or Forward to another step closes every
-  layer open, focus not put back. Backspace is a typing key and never goes back.
+  layer open, focus not put back. Backspace is a typing key and never goes back. On a Mac the
+  keyboard's Back is the Mac's own, ⌘[ (and ⌘← outside a field), as the browser's is there:
+  Option+← moves the caret a word in a field and is left to it (H8, 2026-12-10).
 - **A screen's own *Back* button** goes one step back where the app has a step before it, else
   (the screen opened by its address, in a new tab) to the screen it belongs under, as a new step;
   never out of the app (`stepBack` in `places.js`, H8; a step says the app made it).

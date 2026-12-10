@@ -80,7 +80,7 @@ addEventListener('popstate', () => { if (stack.length) close(stack[0].el, 'away'
  * Opens `el` as the topmost layer. `opener` is what focus returns to (by default what has it now);
  * `kind` 'dialog' opens a <dialog> modal, 'menu' and 'panel' show a popover. `onClose(reason)` is
  * called once it has closed: 'pick', 'done' (closed by the app), or the owner leaving it —
- * 'escape', 'back' (the mouse's back button, Alt+←), 'outside', 'cancel', 'away' (what it stands
+ * 'escape', 'back' (the mouse's back button, Alt+←, ⌘[ on a Mac), 'outside', 'cancel', 'away' (what it stands
  * beside scrolled away, the window resized under a right-click menu, or Back or Forward gone to
  * another step). `anchor` is what a menu or panel stands beside: it goes when that scrolls away,
  * and `reposition` places it again when the window is resized.
@@ -157,9 +157,15 @@ const backOnLayer = e => {
     if (!top || !e.cancelable) return;
     e.preventDefault(); close(top.el, 'back');
 };
-addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.defaultPrevented) backOnLayer(e);
-});
+// The keyboard's Back is the browser's own: Alt+←, and on a Mac ⌘[, or ⌘← outside a field, where
+// Option+← moves the caret a word and is left to the field (12-10).
+const onMac = () => /mac/i.test(navigator.userAgentData?.platform || navigator.platform || '');
+const typing = el => el?.isContentEditable || el instanceof HTMLTextAreaElement
+    || (el instanceof HTMLInputElement && !/^(button|checkbox|radio|range|color|file|submit|reset|image)$/.test(el.type));
+const backKey = e => onMac()
+    ? e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && (e.code === 'BracketLeft' || (e.key === 'ArrowLeft' && !typing(e.target)))
+    : e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey;
+addEventListener('keydown', e => { if (!e.defaultPrevented && backKey(e)) backOnLayer(e); });
 addEventListener('pointerup', e => { if (e.button === 3) backOnLayer(e); }, true);
 
 /** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
