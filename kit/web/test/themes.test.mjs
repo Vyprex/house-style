@@ -2,11 +2,13 @@
 // and a right-click opening a card's menu, choosing it first; Duplicate, Delete and its Undo, the
 // last theme kept; Reset to original on a shipped theme alone, greyed while it is as it shipped; the
 // dialog that edits one, painting the app as it changes, saying so once done, with an Undo; a New
-// theme made, cancelled and created; and Bring back deleted themes. Its cards' look, the arrows and
+// theme made, cancelled and created; Bring back deleted themes; and the cards moved in their grid,
+// by Shift and the arrows and by a drag (order.js, the stage narrowed to lines of 3). Its cards' look, the arrows and
 // a choice by a click are suite controls'.
 // Usage: node kit/web/test/themes.test.mjs. Exit status 1 when any check fails.
 
-import { p, ok, onStage, finish, settled } from './suite.mjs';
+import { wait } from '../../../checks/browser.mjs';
+import { p, ok, onStage, finish, settled, until } from './suite.mjs';
 import { paletteOf } from '../theme.js';
 
 const js = async expr => JSON.parse(await p.js(`JSON.stringify(${expr})`));
@@ -267,5 +269,79 @@ ok(await p.js(`!!document.querySelector('${cardOf(s.chosen)} > [aria-checked="tr
 await p.click('#stage .hk-themes-new'); await settled();
 ok((await state()).presets.at(-1).name === 'New theme', `new theme: a second, its name the first free (${(await state()).presets.at(-1).name})`);
 await act('cancel');
+
+// --- Moved (order.js, in a grid) ------------------------------------------------------------------
+const shift = 8;
+const ids = async () => (await state()).presets.map(t => t.id);
+const voice = () => p.js(`document.querySelector('.hk-order-said')?.textContent ?? ''`);
+const hush = () => p.js(`(() => { const v = document.querySelector('.hk-order-said'); if (v) v.textContent = ''; })()`);
+const spoken = () => until(`!!document.querySelector('.hk-order-said')?.textContent`);
+const nameIn = (list, i) => s.presets.find(t => t.id === list[i]).name;
+/** The stage, the picker 560 wide: lines of 3, the last of 2. */
+const narrow = async () => { await fresh(); await p.js(`${el}.style.width = '560px'`); await settled(); };
+await narrow();
+const order = await ids();
+const across = await p.js(`getComputedStyle(${el}).gridTemplateColumns.split(' ').length`);
+const handle = await js(`(() => { const h = document.querySelector('${cardOf(order[0])} > hk-handle'); return h && { grip: h.getAttribute('grip'), name: h.getAttribute('name'), last: h === h.parentElement.lastElementChild, width: h.getBoundingClientRect().width }; })()`);
+ok(across > 2 && order.length > across + 1 && handle?.grip === 'row' && handle.name === 'Midnight Blue' && handle.last && handle.width === 0,
+    `moved: each card holds its handle, last and not drawn, in lines of ${across} (${JSON.stringify(handle)})`);
+await p.js(`document.querySelector('${cardOf(order[0])} > [role="radio"]').focus()`);
+await p.key('ArrowRight', shift); await settled();
+s = await state();
+let heard = await said();
+ok(s.presets[0].id === order[1] && s.presets[1].id === order[0] && s.chosen === order[0] && heard.length === 1 && JSON.stringify(heard[0]) === JSON.stringify(s),
+    `moved: Shift+→ moves the card a place on, said once as the whole state, the theme on as it was (${JSON.stringify(await ids())}, ${JSON.stringify(heard)})`);
+ok(await focused() === order[0] && await p.js(`document.activeElement.matches(':focus-visible')`), `moved: focus stays on the card moved (${await focused()})`);
+await hush();
+await p.key('ArrowDown', shift); await settled();
+let now = await ids();
+await spoken();
+ok(now[1 + across] === order[0] && now.indexOf(order[1]) === 0 && (await said()).length === 2, `moved: Shift+↓ moves it a line down, under where it stood (${JSON.stringify(now)})`);
+ok(await voice() === `Moved between ${nameIn(now, across)} and ${nameIn(now, across + 2)}`, `moved: said aloud between the two beside it (${await voice()})`);
+await p.key('ArrowUp', shift); await settled();
+await p.key('ArrowLeft', shift); await settled();
+await hush();
+await p.key('ArrowLeft', shift); await settled();
+ok(JSON.stringify(await ids()) === JSON.stringify(order) && (await said()).length === 4, `moved: Shift+↑ a line up, Shift+← a place back; at the start Shift+← moves nothing (${(await said()).length})`);
+await p.key('ArrowRight', shift); await settled();
+await p.key('ArrowLeft', shift); await settled();
+await spoken();
+ok(await voice() === 'Moved to the start' && await focused() === order[0], `moved: at the start, said so (${await voice()})`);
+// The last line shorter: Shift+↓ from the line above's last place, over none, goes to the last place.
+if (order.length % across) {
+    const over = (Math.ceil(order.length / across) - 1) * across - 1;
+    await p.js(`document.querySelector('${cardOf(order[over])} > [role="radio"]').focus()`);
+    await p.key('ArrowDown', shift); await settled();
+    now = await ids();
+    ok(now.at(-1) === order[over], `moved: Shift+↓ over no place below goes to the last (${JSON.stringify(now)})`);
+}
+
+// A drag: the card follows the pointer every way, the others shift a place each; the theme on stays.
+await narrow();
+const card = n => `#stage .hk-themes-card:nth-child(${n})`;
+const box = n => js(`(() => { const c = document.querySelector('${card(n)}'), b = c.getBoundingClientRect(), s = getComputedStyle(c);
+    return { left: b.left, top: b.top, translate: c.style.translate, lifted: c.classList.contains('hk-lifted'), bg: s.backgroundColor, shadow: s.boxShadow, radius: s.borderRadius }; })()`);
+const a = await box(2), aim = await box(across + 2), grab = await p.centre(`${card(2)} > [role="radio"]`);
+await p.mouse('mouseMoved', grab.x, grab.y, 'none');
+await p.mouse('mousePressed', grab.x, grab.y, 'left', { buttons: 1 });
+const step = async (x, y) => { await p.mouse('mouseMoved', x, y, 'left', { buttons: 1 }); await wait(40); };
+await step(grab.x + 3, grab.y);
+ok(!(await box(2)).lifted, 'moved: a card pressed and moved under 4 px is no drag yet');
+await step(grab.x + 4, grab.y);
+let look = await box(2);
+ok(look.lifted && look.bg === 'rgba(0, 0, 0, 0)' && look.shadow !== 'none' && look.radius === '12px', `moved: past 4 across it lifts, its shadow round its corners, on its own ground (${JSON.stringify(look)})`);
+await step(grab.x + 30, grab.y + 20);
+look = await box(2);
+ok(Math.abs(look.left - a.left - 30) < 1 && Math.abs(look.top - a.top - 20) < 1, `moved: it follows the pointer every way (${look.left - a.left}, ${look.top - a.top})`);
+await step(grab.x + aim.left - a.left, grab.y + aim.top - a.top);
+const landing = await box(across + 2), passed = await box(3), after = order.length > across + 2 ? (await box(across + 3)).translate : '';
+ok(passed.translate !== '' && landing.translate !== '' && (await box(1)).translate === '' && after === '',
+    `moved: the cards between make room, a place each; those before and after stay (${passed.translate}, ${landing.translate}, ${after})`);
+await p.mouse('mouseReleased', grab.x + aim.left - a.left, grab.y + aim.top - a.top); await settled();
+now = await ids();
+s = await state();
+ok(now[across + 1] === order[1] && now[across] === order[across + 1] && now[1] === order[2] && s.chosen === order[0] && (await said()).length === 1,
+    `moved: let go, it lands in the place it was over; the click ending it chooses nothing (${JSON.stringify(now)}, ${s.chosen})`);
+ok(await p.js(`!document.documentElement.classList.contains('hk-ordering') && !document.querySelector('#stage .hk-lifted')`), 'moved: on release nothing is left lifted');
 
 await finish();

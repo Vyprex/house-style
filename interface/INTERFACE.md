@@ -750,7 +750,9 @@ the first built so (H5); a part built before follows when it is next changed.
   extra, dragging and the keys are enough, and no handle is drawn (the owner, 12-06: the theme
   cards): the row or card itself, or its title, dragged by mouse or pen (a finger scrolls), and
   Shift+↑ ↓ from wherever focus is in it, one rule in every app; a field or tick box in it keeps
-  its own press. Each move is said aloud. In a list sorted by another order the handle is greyed,
+  its own press. Cards in a grid move across too: Shift+← → a place, Shift+↑ ↓ a line (to the
+  last place where the line below is shorter), a card dragged following the pointer every way and
+  landing in the place nearest it, the others each moving one place to make room. Each move is said aloud. In a list sorted by another order the handle is greyed,
   saying why, and a row with none does not move. A list
   stays fast at thousands of rows.
 - **The top bar** (*On the desktop*), built (H5): its field an address, wider than a search;
@@ -795,8 +797,21 @@ the first built so (H5); a part built before follows when it is next changed.
   accent (its border and a 1 px ring; the place picker's 1 px on the tint would change what the
   card shows) and a tick 16 at the pills' end. Under the pointer its border muted grey, never the
   hover's shade (the owner's, 2026-11-22). A radio group: ← → a card, ↓ ↑ a row, each move
-  choosing. No Custom card: the grid shows whatever presets the app keeps; editing them is
-  presets'. The app's own: its presets and the one on.
+  choosing. **It edits the presets too** (H8, the owner's plan, 2026-12-10, from Manhwara's), so no
+  app writes that again: a ⋮ over each card's top end corner, in the card's colours (the chosen
+  card's alone in the Tab order), and a right-click on a card open its menu, choosing it first so
+  an edit shows across the app as it is made: *Edit…*, *Duplicate*, *Reset to original* (a shipped
+  theme alone, greyed while it is as it shipped) and *Delete* (greyed on the last: the app is
+  always in one). After the cards a *New theme* card, the same size, its edge dashed, makes one
+  and opens the dialog on it, its name selected; *Cancel* takes it away, *Create* keeps it. The
+  dialog: the name, Background and Accent painting the app as they move, each with its reset
+  arrow on a shipped theme; at its foot *Reset to original* on a shipped theme, then *Done*; closed
+  by Esc, × or Back, a new theme is cancelled and an edit done. Deleting, a reset and an edit that
+  changed something say so with an Undo, never asking first. *Bring back deleted themes*, a quiet
+  button at the end of the section's heading, is there only while a shipped theme is deleted.
+  The cards move as *Order* says where moving is an extra: no handle drawn, a card dragged, or
+  Shift and the arrows. No Custom card. The app's own: its presets, in their order, and the one
+  on, kept as `theme.js` keeps them.
 - **Settings**, a pattern, built (H5, item 16; Manhwara's): the screen's title over its upright
   tabs, 14 apart, in a side 230 wide that stays as the page scrolls (24 under the top bar where
   the shell has one, else 24 from the window's top); 44 beside it one section, 820 at most: its heading on a line 40,

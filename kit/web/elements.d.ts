@@ -27,7 +27,8 @@ export interface HkThemePreset { id: string; name: string; background: string; a
 export interface HkThemesState { presets: HkThemePreset[]; chosen: string }
 /**
  * The theme picker and editor (themes.js): a card for each preset with its ⋮, New theme after them,
- * the dialog that edits one. Says change with the whole new state at each change; chosen is the
+ * the dialog that edits one; the cards moved by a drag or Shift and the arrows (order.js), their
+ * handles' change taken in as the presets' order. Says change with the whole new state at each change; chosen is the
  * preset on (the first if the choice is gone); bringBack() is the Bring back button's.
  */
 export interface HkThemesElement extends HTMLElement { themes: HkThemesState; readonly chosen: HkThemePreset | undefined; bringBack(): void }

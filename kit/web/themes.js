@@ -8,10 +8,11 @@
 
 import { iconSvg } from './icons.js';
 import './controls.js';
+import './order.js';
 import { closeDialog, openDialog, quietFocus, say as message } from './layers.js';
 import {
     bringBackDeleted, canBringBack, changedFromShipped, choose, deletePreset, duplicatePreset, editPreset, newPreset, paletteOf,
-    resetToShipped, shippedOf,
+    orderPresets, resetToShipped, shippedOf,
 } from './theme.js';
 
 const say = (el, type, value) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { value } }));
@@ -44,6 +45,10 @@ const asShipped = name => `${name} is as it shipped`;
  * Enter or on leaving the field), Background and Accent, painting the app as they move, each with its
  * reset arrow on a shipped theme; at its foot Reset to original on a shipped theme, then Done. Closed
  * by Esc, its × or Back, a new theme is cancelled and an edit done.
+ *
+ * The cards move (order.js, as where moving is an extra, no handle drawn: each card holds an hk-handle
+ * grip="row"): a card dragged by mouse or pen, or Shift+← → a place and Shift+↑ ↓ a line from the
+ * card or its ⋮; the handle's own `change` goes no further, taken as the presets' new order.
  *
  * Says `change` with the new state at every change (each step of a colour dragged too): the app keeps
  * it (theme.js's store.save, which paints it) and may write it back. Deleting, a reset and an edit
@@ -88,6 +93,13 @@ class HkThemes extends HTMLElement {
             if (!radio.closest('.hk-themes-card').matches(':focus-within')) quietFocus(radio);
         });
         this.group.addEventListener('keydown', e => this.key(e));
+        // A card moved (order.js): its handle's `change`, the presets' keys in their new order, is
+        // not the editor's own, which says the whole state: taken here as an order of the presets.
+        this.group.addEventListener('change', e => {
+            if (e.target.localName !== 'hk-handle') return;
+            e.stopPropagation();
+            this.change(orderPresets(this.themes, e.detail.value));
+        });
         this.newCard.addEventListener('click', () => {
             const before = this.themes;
             this.change(newPreset(before));
@@ -159,7 +171,13 @@ class HkThemes extends HTMLElement {
                 + `<button type="button" class="hk-icon-button small hk-themes-more" data-menu="${this.menuId}">${iconSvg('more')}</button>`;
             card.firstChild.dataset.value = p.id;
             card.querySelector('.hk-themes-name').textContent = p.name;
-            card.lastChild.setAttribute('aria-label', `More for ${p.name}`);
+            card.querySelector('.hk-themes-more').setAttribute('aria-label', `More for ${p.name}`);
+            // Moved by the card itself, dragged or Shift and the arrows (order.js): moving is an extra here.
+            const handle = document.createElement('hk-handle');
+            handle.setAttribute('grip', 'row');
+            handle.setAttribute('value', p.id);
+            handle.setAttribute('name', p.name);
+            card.append(handle);
             const palette = paletteOf(p.background, p.accent);
             for (const [k, token] of Object.entries(cardColours)) card.style.setProperty('--hk-theme-' + k, palette[token]);
             return card;
@@ -177,7 +195,7 @@ class HkThemes extends HTMLElement {
             const radio = card.firstChild, on = radio.dataset.value === p?.id;
             radio.setAttribute('aria-checked', String(on));
             radio.tabIndex = on ? 0 : -1;
-            card.lastChild.tabIndex = on ? 0 : -1;
+            card.querySelector('.hk-themes-more').tabIndex = on ? 0 : -1;
         }
         if (p) this.syncMenu(p);
         if (this.editing) this.fill();

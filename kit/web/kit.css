@@ -365,10 +365,13 @@ hk-place > button[aria-checked="true"] > span { background: var(--accent); }
    centred on the name's line, in the card's colours: its muted grey, under the pointer its text on
    its own ink at 7 %; the name stops 4 short of it. New theme: the same card's size, its edge a
    dashed strong hairline, + over its words in the muted grey, centred; under the pointer the edge
-   muted grey and the words the text. */
+   muted grey and the words the text.
+   A card moved (order.js, no handle drawn): lifted, its shadow follows its corners and it keeps
+   its own ground, never the raised surface a list's row takes. */
 hk-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-3); min-width: 0; }
 .hk-themes-cards { display: contents; }
-.hk-themes-card { position: relative; min-width: 0; }
+.hk-themes-card { position: relative; min-width: 0; border-radius: var(--radius); }
+html.hk-ordering .hk-themes-card.hk-lifted.hk-lifted { background: none; }
 .hk-themes-card > [role="radio"] {
     display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; height: 117px; padding: var(--space-3); text-align: left;
     border: 1px solid rgb(var(--hk-theme-ink) / 0.12); border-radius: var(--radius); background: var(--hk-theme-bg); color: var(--hk-theme-text);

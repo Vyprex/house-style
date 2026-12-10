@@ -12,6 +12,11 @@
 // or a tick box in it keeps its own press and keys. What moves is whatever holds an hk-handle, a
 // list's .hk-row or a card of the app's, among the things beside it that hold one.
 //
+// Things laid out in a grid (more than one beside the first on its line, as hk-themes's cards) move
+// across as well: Shift+← → one place, Shift+↑ ↓ a line (to the last place where the line below is
+// shorter); dragged, the card follows the pointer every way and lands in the place whose middle is
+// nearest its own, the others gliding place by place to make room.
+//
 // The rows are the app's, written by any framework: this moves none of them. It says `change` from
 // the hk-handle, once on release and once for each key or menu item and not if nothing moved, with
 // `detail.value` the keys of all the rows beside it in their new order, those hidden by a filter
@@ -61,6 +66,21 @@ function bareAt(t) {
 }
 const shown = rows => rows.filter(r => !r.closest('[hidden]'));
 const nameOf = row => handleIn(row).getAttribute('name') ?? '';
+/** Boxes on one line: their tops within a pixel. */
+const level = (a, b) => Math.abs(a.top - b.top) <= 1;
+/** How many of the rows shown stand on the first one's line: more than one, they are a grid's. */
+function acrossOf(rows) {
+    const boxes = rows.map(r => r.getBoundingClientRect()), n = boxes.findIndex(b => !level(b, boxes[0]));
+    return n < 0 ? boxes.length : n;
+}
+/** Where a key moves place `from` of `n`, `across` a line; a list's lines are one each. */
+function keyTo(key, from, n, across) {
+    if (key === 'ArrowLeft') return from - 1;
+    if (key === 'ArrowRight') return from + 1;
+    if (key === 'ArrowUp') return from - across;
+    // Down to the place under it, or the last where the line below is shorter; from the last line, none.
+    return Math.floor(from / across) < Math.floor((n - 1) / across) ? Math.min(from + across, n - 1) : n;
+}
 
 // --- Said aloud ----------------------------------------------------------------------------------
 
@@ -103,8 +123,10 @@ function moveTo(handle, to, byPointer) {
     const keys = all.map(r => handleIn(r).value).filter(k => k !== key);
     // Before the row it lands above, or straight after the last row shown: a hidden row keeps its place.
     keys.splice(to < others.length ? keys.indexOf(handleIn(others[to]).value) : keys.indexOf(handleIn(others.at(-1)).value) + 1, 0, key);
+    const grid = acrossOf(rows) > 1;
     say(handle, 'change', keys);
-    speak(to === 0 ? 'Moved to the top' : to === others.length ? 'Moved to the bottom' : `Moved between ${nameOf(others[to - 1])} and ${nameOf(others[to])}`);
+    speak(to === 0 ? (grid ? 'Moved to the start' : 'Moved to the top') : to === others.length ? (grid ? 'Moved to the end' : 'Moved to the bottom')
+        : `Moved between ${nameOf(others[to - 1])} and ${nameOf(others[to])}`);
     focusBack(handle, key, byPointer);
     requestAnimationFrame(() => focusBack(handle, key, byPointer));
 }
@@ -155,18 +177,35 @@ let swallowClick = false;
 
 function pressed(handle, e) {
     const row = rowOf(handle), holder = row.parentElement, list = holder.closest('hk-picks, .hk-list') ?? holder;
-    const scroller = scrollerOf(holder), startY = e.clientY, startScroll = scroller.scrollTop;
-    let y = e.clientY, state = 'pressed', frame = 0, then = performance.now(), slots = [], from = 0, to = 0;
+    const scroller = scrollerOf(holder), startX = e.clientX, startY = e.clientY, startScroll = scroller.scrollTop;
+    const grid = acrossOf(shown(rowsBeside(handle))) > 1;
+    let x = e.clientX, y = e.clientY, state = 'pressed', frame = 0, then = performance.now(), slots = [], from = 0, to = 0;
 
     function lift() {
         state = 'lifted';
         // Where each row stands now: the rows are moved from these places, so a row gliding never moves the sums.
-        slots = shown(rowsBeside(handle)).map(r => { const b = r.getBoundingClientRect(); return { row: r, top: b.top, height: b.height }; });
+        slots = shown(rowsBeside(handle)).map(r => { const b = r.getBoundingClientRect(); return { row: r, top: b.top, left: b.left, width: b.width, height: b.height }; });
         from = to = slots.findIndex(s => s.row === row);
         document.documentElement.classList.add('hk-ordering');
         row.classList.add('hk-lifted');
     }
+    /** A grid's card: it follows the pointer every way, within the places; the others shift a place each to make room. */
+    function followInGrid() {
+        const self = slots[from], clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const dx = clamp(x - startX, Math.min(...slots.map(s => s.left)) - self.left, Math.max(...slots.map(s => s.left + s.width)) - self.width - self.left);
+        const dy = clamp(y - startY + scroller.scrollTop - startScroll, slots[0].top - self.top, Math.max(...slots.map(s => s.top + s.height)) - self.height - self.top);
+        row.style.translate = `${dx}px ${dy}px`;
+        const cx = self.left + dx + self.width / 2, cy = self.top + dy + self.height / 2;
+        const far = s => Math.hypot(s.left + s.width / 2 - cx, s.top + s.height / 2 - cy);
+        to = slots.reduce((best, s, i) => (far(s) < far(slots[best]) ? i : best), from);
+        slots.forEach((s, i) => {
+            if (i === from) return;
+            const j = i > from && i <= to ? i - 1 : i < from && i >= to ? i + 1 : i;
+            s.row.style.translate = j === i ? '' : `${slots[j].left - s.left}px ${slots[j].top - s.top}px`;
+        });
+    }
     function follow() {
+        if (grid) return followInGrid();
         const self = slots[from], last = slots.at(-1);
         const moved = y - startY + scroller.scrollTop - startScroll;
         const dy = Math.max(slots[0].top - self.top, Math.min(last.top + last.height - self.height - self.top, moved));
@@ -211,8 +250,9 @@ function pressed(handle, e) {
     // A link or a picture in a bare handle's row would start the browser's own drag.
     function noNative(ev) { ev.preventDefault(); }
     function move(ev) {
+        x = ev.clientX;
         y = ev.clientY;
-        if (state === 'pressed' && Math.abs(y - startY) >= dragAfter) lift();
+        if (state === 'pressed' && Math.max(grid ? Math.abs(x - startX) : 0, Math.abs(y - startY)) >= dragAfter) lift();
         if (state === 'lifted') follow();
     }
     function up() {
@@ -291,12 +331,13 @@ document.addEventListener('click', e => {
     if (button && !isOff(button)) fillMenu(button.parentElement);
 }, true);
 document.addEventListener('keydown', e => {
-    if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || e.altKey || e.ctrlKey || e.metaKey) return;
-    // ↑ ↓ on a handle, with Shift or without; Shift+↑ ↓ in a bare handle's grip.
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+    // ↑ ↓ on a handle, with Shift or without; Shift+↑ ↓ in a bare handle's grip; ← → as well in a grid.
     const button = buttonAt(e.target);
     const handle = button ? (isOff(button) ? null : button.parentElement) : e.shiftKey ? bareAt(e.target) : null;
     if (!handle) return;
+    const rows = shown(rowsBeside(handle)), across = acrossOf(rows);
+    if (across === 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
     e.preventDefault();
-    const rows = shown(rowsBeside(handle));
-    moveTo(handle, rows.indexOf(rowOf(handle)) + (e.key === 'ArrowUp' ? -1 : 1), false);
+    moveTo(handle, keyTo(e.key, rows.indexOf(rowOf(handle)), rows.length, across), false);
 });
