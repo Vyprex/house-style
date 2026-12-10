@@ -78,6 +78,11 @@ fault "a test file taken as a harness"        "$bears"  "$tool" "!f.endsWith('.t
 fault "the checks' page taken as a harness"   "$bears"  "$tool" "new Set(['kit/web/test/fixture.html', " "new Set(["
 fault "the columns' order taken as a harness" "$bears"  "$tool" ", 'kit/web/test/order.mjs'" ''
 fault "a file of no suite taken as a harness" "$bears"  "$tool" '[...made.values()].some(m => m.has(f)) && ' ''
+fault "a changed test file's checks not followed" "$bears" "$tool" 'if (!files.includes(file)) continue;' 'continue;'
+fault "a changed test file reruns its suite whole" "$bears" "$tool" 'if (!at.length || at.some(a => {' 'if (true || at.some(a => {'
+fault "a test file's comment read as a change" "$bears" "$tool" '.filter(l => plainLines[l - 1]?.trim());' ';'
+fault "a changed check's own lines not read"  "$bears"  "$tool" '|| words.spans.some(' '|| false && words.spans.some('
+fault "what a check reaches given no place"   "$bears"  "$trace" 'return Object.assign(words, { spans });' 'return Object.assign(words, { spans: [] });'
 # What a harness change reruns (trace.mjs).
 fault "harness lines in no function unsaid"   "$harness" "$tool" 'none.push(...r.none.map(l => `${f}:${l}`));' ''
 fault "every fault over a harness rerun"      "$harness" "$tool" 'if (!names.size || !over.includes(f.suite)) return false;' 'return over.includes(f.suite);'

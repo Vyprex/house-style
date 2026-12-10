@@ -46,21 +46,19 @@ not reworking a part Manhwara has just moved onto; each gated as made (numbers i
 **Manhwara's request (12-06), for H8:** theme cards each a ⋮ (and right-click), a *New theme*
 card, cards dragged or **Shift+arrows** (the owner, 12-06, one rule in every app; Manhwara was sent
 Alt+← →: the owner tells it), *Bring back deleted themes* at the heading's end; in its plan.
+**The owner's go (12-10): build it now, ahead of the carry. Next session, first:** read Manhwara's
+STATUS § Next *For the house interface (H8, after the carry…)* (the preset editor in `hk-themes`,
+its five points and the three kit gaps) and its `Settings.tsx`/`theme.ts`; then propose the plan
+(rule 10) before building, since Manhwara's E2b row stands in for it till then.
 
-**Done, H8 (12-06), gated:** the handle optional (77fca46 and the next); menus and panels take
-no history entry (838cb16). **Asked, not answered:** whether a changed test file still adds its
-suite's faults whole (*Kit work*). **Open:** the cursor probe again (A, B; ~15 s of the mouse).
-**Back, audited, in H8** (§ Next; *Changes* from the commits *No layer takes a history entry* and
-*A screen's own Back goes one step back…*, gate 420dd07): points 1, 2, 3, 6 built; places' other
-33 not rerun (the question above); 3–4 asked of Manhwara (87d80df) and Agora (9a862e5); 5 with
-the first window with no toolbar. **The Mac's Back key** (12-10, left to Claude by the owner): ⌘[,
-and ⌘← outside a field; Option+← left to a field, where it moves the caret a word; in H8.
-**The stacked arrow and slider (12-10, the owner's word; Manhwara's § Next, 3dc7957), in H8,
-gated** (4e41761 and the next; gate `--changed dcf189d` in the next's message): a stacked row's
-arrow before its value; a stacked slider's value and arrow on the name line, its track the whole
-row; no default, no arrow room. *Changes* H8 names it (Manhwara's `Setting`: `hk-reset` before
-`.hk-setting-value`), and the state line's gap rule anchored on its title (the same commit).
-**Nothing here until Manhwara's carry lands**; then its re-audit into H8, the
+**Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
+(838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
+Agora 9a862e5; 5 with the first window with no toolbar); the stacked arrow and slider (4e41761
+and the next, the owner's word 12-10); the Mac's Back key ⌘[ (9ebfe15, left to Claude 12-10).
+**Open:** the cursor probe again (A, B; ~15 s of the mouse; the owner: later, 12-10).
+**Due under the traced rule (12-10):** 9ebfe15's 15 layers faults by checks after its new lines
+(`faults.mjs --changed e85318f` lists 19; its 4 ran), ~15 min, by name or `--changed`.
+**Nothing here until Manhwara's carry lands** (but the themes, above); then its re-audit into H8, the
 card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
 for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
 
@@ -70,7 +68,9 @@ Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 and `app-2026-12-04.zip` (1.2 GB); `house-chrome-*` in temp; a WinGet Claude Code 2.1.330;
 `claude plugin uninstall context7@claude-plugins-official` if installed; `check-device.mjs` fails
 only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
-**Kit work:** a changed test file/page adds its faults whole (`bash tools/suite-faults.sh`); harness
+**Kit work:** a changed test file reruns, in `--changed`, the faults whose check reaches a changed
+line since its page's load (`checksIn`, 12-10, left to Claude by the owner); a page changed or cut
+where a check reads it adds its suites' faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).
 

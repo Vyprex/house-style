@@ -250,7 +250,8 @@ export function changedUnits(file, lines) {
     const names = new Set(), none = [];
     const codeLines = file.code.split('\n'), plainLines = file.plain.split('\n');
     // What runs only when the file is run itself, never when a suite imports it.
-    const own = file.statements.filter(s => /^if\s*\(\s*process\.argv\[1\]\s*===\s*fileURLToPath\(\s*import\.meta\.url\s*\)\s*\)/.test(file.code.slice(s.start, s.end)))
+    // Started through a link too (92902b3): the path given made real before it is compared.
+    const own = file.statements.filter(s => /^if\s*\(\s*process\.argv\[1\]\s*(&&\s*realpathSync\(\s*process\.argv\[1\]\s*\)\s*)?===\s*fileURLToPath\(\s*import\.meta\.url\s*\)\s*\)/.test(file.code.slice(s.start, s.end)))
         .map(s => [file.line(s.start), file.line(s.end - 1)]);
     for (const l of all) {
         const c = codeLines[l - 1];
@@ -285,13 +286,14 @@ export function closure(sources, names) {
  * 'statement' its own; 'sinceLoad' back to the last that loads a page (one naming a unit that rests
  * on a load, or loading itself); 'prefix' every one before it. A check written in a function of the
  * test file reaches, besides, from each statement that names that function. `loaders` is the
- * closure of the browser's loads over the suite's sources. Returns the statements' indexes, or null
- * when the check is not found.
+ * closure of the browser's loads over the suite's sources. Returns the words of what it reaches,
+ * with `spans`, where in the test file each part reached stands, as [start, end]; or null when the
+ * check is not found.
  */
 export function reach(test, at, how, loaders) {
     const { code } = test;
-    const words = new Set();
-    const take = (a, b) => { for (const w of wordsIn(code.slice(a, b))) words.add(w); };
+    const words = new Set(), spans = [];
+    const take = (a, b) => { spans.push([a, b]); for (const w of wordsIn(code.slice(a, b))) words.add(w); };
     const loads = (a, b) => wordsIn(code.slice(a, b)).some(w => loaders.has(w));
     const seen = new Set();
     // From a position, within the blocks around it, innermost first: its statement, then back through
@@ -335,7 +337,7 @@ export function reach(test, at, how, loaders) {
         grew = false;
         for (const u of values) if (words.has(u.name) && !seen.has(u)) { seen.add(u); take(u.from, u.end); grew = true; }
     }
-    return words;
+    return Object.assign(words, { spans });
 }
 
 /** Where the } of the { at `open` is. */
