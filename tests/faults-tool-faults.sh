@@ -8,20 +8,23 @@
 # planted. Stops at a text that is not in its file exactly once, so a fault is never counted
 # caught on an unchanged copy. A run that has not ended in ten minutes is ended and its fault
 # MISSED; what it had started is left running.
-# Usage: bash tests/faults-tool-faults.sh [<words of a fault's name>]. Exit status 1 when any
-# fault is missed.
+# Usage: bash tests/faults-tool-faults.sh [<words of a fault's name> ...]: each argument picks the
+# faults whose name holds it, none every fault. Exit status 1 when any fault is missed.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
 tool="kit/web/test/faults.mjs"
 runs="kit/web/test/runs.mjs"
-only="${1:-}"
+only=("$@")
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 cp -r "$here/kit" "$here/checks" "$tmp/"
 
 faults=()   # five a fault: its name, the proof that must find it, its file, a text once in that file, what goes with it
-fault() { case "$1" in *"$only"*) faults+=("$@") ;; esac; }
+fault() {
+  [ "${#only[@]}" = 0 ] && { faults+=("$@"); return; }
+  for o in "${only[@]}"; do case "$1" in *"$o"*) faults+=("$@"); return ;; esac; done
+}
 
 goes='a suite that goes on after its check failed'
 kept='a clean pass over the same files is kept'
@@ -124,7 +127,7 @@ fault "whole run: any reason taken"                     "$due"    "$tool" 'retur
 fault "whole run: nothing named runs every fault"       "$due"    "$tool" 'if (!args.length && !byChange && !proving && !onlyPlanted) {' 'if (false) {'
 fault "whole run: --whole taken with a fault named"     "$due"    "$tool" 'if (wholeWhy !== undefined && (args.length ||' 'if (wholeWhy !== undefined && (false ||'
 
-[ "${#faults[@]}" -gt 0 ] || { echo "no fault called so: $only" >&2; exit 2; }
+[ "${#faults[@]}" -gt 0 ] || { echo "no fault called so: ${only[*]}" >&2; exit 2; }
 
 prove() {   # prove <what> ...: the copy's proof of those, its output in $out and its exit status in $code
   code=0

@@ -39,17 +39,16 @@ Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then 
 75926d8, 9a62503, 07e72c7 (a whole run may be asked for, `places.html`), 94646b4 (*Movement*;
 Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
 moving is a part's purpose), 77fca46 and the next (*Order*: no handle where moving is an extra). **Watched:** `options.js` always taking the catalogue (`--changed`
-missed it on b3b1ff7, fixed 59fe92b). Controls' stepper search (150 ms) failing "under load" was
-bedf434's sibling `:has()` (12-10: 160–200 ms quiet, 30–45 fixed; LESSONS). Controls' *long text:
-pressed back while it moves* failed 2 of 4 runs at ~1.5 GB free (12-10; HEAD passed its one run):
-`along` may read the fold back near its end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
+missed it on b3b1ff7, fixed 59fe92b). Controls' *long text: pressed back while it moves* failed 2 of
+4 runs at ~1.5 GB free (12-10; HEAD passed its one run): `along` may read the fold back near its
+end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
 **H8's themes, done and gated (12-10, d50a805):** `hk-themes` the whole editor, `order.js` in a grid.
-**`checksIn` narrowed (fad9ae6):** `--changed e85318f` 374 → 326, the rest reaching a changed line
-only since their page's load. **Proposed, awaiting the owner's go:** replay the gates' past misses
-(as `kit/measure/fault-selection.mjs`); if none needed that reach, the gate runs the narrow set
-(themes ~160) and lists the rest. **Next:** rerun the 11 tool plants in `checksIn`/`trace.mjs` (~6 min).
+**The gate narrowed, the owner's go (12-11):** 15 past misses (`kit/measure/gate-misses.mjs`) all
+picked without `checksIn`. **Next:** `checksIn` runs `reach(…, 'statement', …)`, lists the rest unrun
+(e85318f 326 → 164); proof case, plants, gate; and a page one suite loads in the proof (plant *a
+suite's own page taken as a harness* missed: 15 ran, 14 caught, 1 missed; at fad9ae6~1 too).
 **Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
