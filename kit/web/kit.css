@@ -693,6 +693,15 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
 .hk-setting-group.hk-in-layer { background: var(--surface-high); --hk-pills-ground: var(--surface-low); --hk-field-ground: var(--surface-low); --hk-field-focus: var(--surface); }
 .hk-setting-group-head { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 .hk-setting-group-head > .hk-icon { flex: none; width: 16px; height: 16px; color: var(--accent); }
+/* An action at the heading's end (Manhwara's Restore over Home's shelves: the way back named where
+   the group is): the quiet button of a heading's line (.hk-button.quiet.hk-on-heading) just after
+   the heading, on its line at the group's end, its words ending with the rows' ends. It takes no
+   height of its own, centred on the heading's line, so its coming and going (the app's, by hidden)
+   moves nothing under it; the heading cut 12 before it. A grid only while it is there: every other
+   child across both columns, as narrow as the group as in its column. */
+.hk-setting-group:has(> .hk-setting-group-head + .hk-on-heading:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); }
+.hk-setting-group:has(> .hk-setting-group-head + .hk-on-heading:not([hidden])) > :not(.hk-setting-group-head, .hk-on-heading) { grid-column: 1 / -1; min-width: 0; }
+.hk-setting-group-head + .hk-button.quiet.hk-on-heading { align-self: center; margin-block: calc(var(--control-small) / -2); margin-inline-end: -10px; }
 /* A list in a group (H5, item 19; Manhwara's Home shelves, each with a handle and a switch): its
    rows on the group's ground, with no box or head row of their own. The group hands it rows of 48,
    a setting row's least, and the faint ink under the pointer, as a box's rows have it (a page

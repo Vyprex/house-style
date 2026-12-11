@@ -417,12 +417,16 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         const grounds = [bg(page) !== bg(d.body), panel?.classList.contains('hk-in-layer') && bg(panel) !== bg(panel.parentElement) && bg(panel) !== bg(page)];
         const keys = () => [...(shelves?.querySelectorAll('.hk-row[data-key]') ?? [])].map(r => r.dataset.key).join();
         const was = keys(), order = ['new', 'continue', 'popular', 'added'];
+        const restore = d.getElementById('app-restore'), shown = () => !!restore?.getBoundingClientRect().height, first = shown();
         shelves?.querySelector('hk-handle')?.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: order } })); const moved = [keys(), d.getElementById('said').textContent];
+        const then = shown(); restore?.click(); const back = [keys(), shown()];
         d.getElementById('app-covers')?.querySelector('button')?.click();
-        return JSON.stringify({ groups: d.querySelectorAll('#stage .hk-setting-group').length, grounds, was, moved, covers: d.getElementById('said').textContent }); })()`));
+        return JSON.stringify({ groups: d.querySelectorAll('#stage .hk-setting-group').length, grounds, was, moved, restore: [first, then, ...back], covers: d.getElementById('said').textContent }); })()`));
     ok(sg.groups === 3 && sg.grounds.every(Boolean) && sg.was === 'continue,new,popular,added' && sg.moved.join() === 'new,continue,popular,added,Shelves: new, continue, popular, added'
         && /^Larger covers said change: true$/.test(sg.covers),
         `setting-group stage: on a page and in a panel, each on a ground not its own; the shelves rewritten in a move's order, said; a switch said (${JSON.stringify(sg)})`);
+    ok(sg.restore.join() === 'false,true,continue,new,popular,added,false',
+        `setting-group stage: Restore at the heading's end only once the shelves are moved, a press putting them back (${JSON.stringify(sg.restore)})`);
     await opened('#settings');
     const st = JSON.parse(await inStage(`(() => { const r = s => d.querySelector('#stage ' + s)?.getBoundingClientRect(), side = r('.hk-settings-side'), section = r('.hk-settings-section'), hash = d.location.hash;
         const level = Math.abs((r('.hk-settings-side > .hk-title')?.top ?? -99) - (r('.hk-settings-section > .hk-heading')?.top ?? 99));

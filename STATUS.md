@@ -41,9 +41,13 @@ low memory too: configurator's *turned off: tick boxes …*.
 12-06; its commit), in the same gate at H8's fixes' end. The themes check's *the one on 2 px* was
 no low memory: the pointer left over a card (fixed in the check). Low memory does fail controls'
 *slider mark* and the stepper's *5000 rows … quickly* now and then (1 GB free), passing in clean runs.
-**Exact next step:** the plan's next fix, an action at a group heading's end (*Restore*).
+**Done 12-11, third:** an action at a setting group's heading end (*Restore*: the quiet heading
+button just after `.hk-setting-group-head`, no height of its own; its commit), in the same gate;
+with it the ↑ ↓ catalogue entry moved to the list's (configurator failed on it since 55541f3, which
+ran no configurator). Controls' *long text: More pressed* failed once at 2.9 GB free, passing rerun.
+**Exact next step:** the plan's next fix, stacked fields' gap in a dialog (39 → about 23).
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
-H8 now — an action at a group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
+H8 now — stacked fields' gap in a dialog (39 → about 23), a password eye
 (Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
 `kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes
 too (H8 takes fixes): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's

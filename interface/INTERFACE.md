@@ -795,7 +795,13 @@ the first built so (H5); a part built before follows when it is next changed.
   padding by the rows' own, so what a row holds starts on the heading's line and its switch ends
   with the setting rows'. A row switched off goes faint and keeps its place and its handle: the
   app keeps the order and which are off apart, so a shelf shown again comes back where it was.
-  The app's own: its heading's words and icon, its rows.
+  An action for the whole group sits at its heading's end (Manhwara's *Restore* over Home's
+  shelves, the usual order with every shelf on: the way back where the group is named, not one
+  more setting under the list): the quiet button of a heading's line, on that line 12 after the
+  heading, its words ending with the rows'. It takes no height, so it comes and goes (there only
+  while it has something to do) with nothing under it moving; a press that takes it away moves
+  focus on, to the first row's handle.
+  The app's own: its heading's words and icon, its rows, its heading's action.
 - **The theme picker**, built (H5, item 17; Manhwara's Settings › Themes): a card for each preset
   the owner keeps, 168 at least, 12 apart, 117 high, padding 12, radius 12, 10 between its lines,
   each drawn in **its own theme's colours**: its ground and strong hairline, its name 13 px 700

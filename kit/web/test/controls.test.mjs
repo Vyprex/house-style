@@ -1272,6 +1272,32 @@ const fieldLook = async id => {
     ok(JSON.stringify(await ends()) === JSON.stringify(['Already first|', '|', '|', '|Already last']), 'group of settings, a list: shown again, the ends as they were ' + JSON.stringify(await ends()));
 }
 
+// An action at a group's heading end (Manhwara's Restore over Home's shelves): the quiet button of a
+// heading's line, there only while the shelves differ from how they came, on the heading's line
+// 12 after it, its words ending with the rows' ends; it takes no height, so nothing under it moves
+// as it comes. A press puts the shelves back, order and switches, goes, and leaves focus on the
+// first shelf's handle.
+{
+    const where = () => p.js(`JSON.stringify((() => { const g = document.getElementById('group-list'), b = document.getElementById('gl-restore'), h = g.querySelector(':scope > .hk-setting-group-head'), r1 = n => Math.round(n * 10) / 10;
+        const hr = h.getBoundingClientRect(), br = b.getBoundingClientRect(), end = g.querySelector(':scope > .hk-setting-row hk-switch').getBoundingClientRect(), words = document.createRange();
+        words.selectNodeContents(b);
+        return { shown: br.height > 0, quiet: b.matches('.hk-button.quiet.hk-on-heading') && br.height === 32, middle: r1((br.top + br.bottom - hr.top - hr.bottom) / 2), after: r1(br.left - hr.right),
+            words: r1(words.getBoundingClientRect().right - end.right), head: r1(hr.height), row: r1(g.querySelector('.hk-row').getBoundingClientRect().top - hr.top),
+            shelves: [...g.querySelectorAll('.hk-row')].map(r => r.dataset.key + (r.querySelector('hk-switch').checked ? '' : ' off')).join() }; })())`).then(JSON.parse);
+    const drawn = await where();
+    ok(!drawn.shown, 'group of settings, a heading\'s action: no Restore while the shelves are as they came ' + JSON.stringify(drawn));
+    await p.click('#group-list [data-key="new"] hk-switch'); await settled();
+    await p.click('#group-list [data-key="continue"] .hk-order-step[data-step="down"]'); await settled();
+    const a = await where();
+    ok(a.shown && a.quiet && Math.abs(a.middle) <= 0.5 && a.after === 12 && a.words === 0,
+        'group of settings, a heading\'s action: the quiet button on the heading\'s line, 12 after it, its words ending with the rows\' ' + JSON.stringify(a));
+    ok(a.head === drawn.head && a.row === drawn.row, `group of settings, a heading's action: it takes no height, nothing under it moving as it comes (${JSON.stringify({ drawn, a })})`);
+    await p.click('#gl-restore'); await settled();
+    const b = await where(), focus = await p.js(`document.activeElement.closest('hk-handle')?.value ?? document.activeElement.outerHTML.slice(0, 60)`);
+    ok(!b.shown && b.shelves === drawn.shelves && b.shelves === 'continue,new,popular off,added' && focus === 'continue',
+        `group of settings, a heading's action: a press puts the shelves back as they came and goes, focus on the first shelf's handle (${b.shelves}, ${focus})`);
+}
+
 // Settings, a pattern (H5, item 16): the side 230, staying as the page scrolls (24 from the top, 84
 // under a top bar), the title on a line 40 14 over the tabs; 44 beside it the section, 820 at most,
 // its heading on a line 40 level with the title, 14 under it its groups, 12 apart.

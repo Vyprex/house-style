@@ -302,6 +302,7 @@
             <div class="kp-control" id="group-list-card"><h3>A group of settings, holding a list</h3>
                 <div class="kp-page"><section class="hk-setting-group" id="group-list" aria-labelledby="group-list-head">
                     <h3 class="hk-setting-group-head" id="group-list-head"><svg class="hk-icon" data-icon="home"></svg>Shelves</h3>
+                    <button class="hk-button quiet hk-on-heading" id="gl-restore" data-tip="The usual order, every shelf as it came" hidden><svg class="hk-icon" data-icon="reset"></svg>Restore</button>
                     <div class="hk-list" role="group" aria-labelledby="group-list-head" style="--hk-columns: 24px minmax(0, 1fr) 64px 40px">
                         <div class="hk-row" data-key="continue"><hk-handle value="continue" name="Continue reading"></hk-handle><span>Continue reading</span><hk-order-arrows></hk-order-arrows><hk-switch label="Show Continue reading" checked></hk-switch></div>
                         <div class="hk-row" data-key="new"><hk-handle value="new" name="New chapters"></hk-handle><span>New chapters</span><hk-order-arrows></hk-order-arrows><hk-switch label="Show New chapters" checked></hk-switch></div>
@@ -309,7 +310,7 @@
                         <div class="hk-row" data-key="added"><hk-handle value="added" name="Recently added"></hk-handle><span>Recently added</span><hk-order-arrows></hk-order-arrows><hk-switch label="Show Recently added" checked></hk-switch></div></div>
                     <div class="hk-setting-row"><span class="hk-setting-label">Larger covers</span>
                         <hk-switch id="gl-covers" label="Larger covers"></hk-switch></div></section></div>
-                <p class="hk-note">Home's shelves in a group: each moved by its handle or its ↑ ↓ and shown or not by its switch, on the group's ground with no box of their own. A shelf switched off keeps its place.</p></div>
+                <p class="hk-note">Home's shelves in a group: each moved by its handle or its ↑ ↓ and shown or not by its switch, on the group's ground with no box of their own. A shelf switched off keeps its place. Restore, at the heading's end, while the shelves differ from how they came.</p></div>
             <div class="kp-control" id="settings-card" style="grid-column: 1 / -1"><h3>Settings</h3>
                 <div class="kp-page"><div class="hk-settings" id="settings-screen">
                     <div class="hk-settings-side"><h1 class="hk-title" id="settings-title">Settings</h1>
@@ -631,13 +632,24 @@ import '../marker.js';
         });
     }
     // The group's shelves, as an app writes them: a move rewrites the rows in their new order, an
-    // off shelf in its place among them.
+    // off shelf in its place among them. Restore there while they differ from how they came; a
+    // press puts them back so and leaves focus on the first shelf's handle.
     {
-        const shelves = document.querySelector('#group-list > .hk-list');
+        const shelves = document.querySelector('#group-list > .hk-list'), restore = document.getElementById('gl-restore');
+        const now = () => [...shelves.children].map(r => [r.dataset.key, r.querySelector('hk-switch').checked]);
+        const usual = now(), same = () => JSON.stringify(now()) === JSON.stringify(usual);
         shelves.addEventListener('change', e => {
-            if (!e.target.matches('hk-handle')) return;
-            for (const key of e.detail.value) shelves.append(shelves.querySelector(`[data-key="${key}"]`));
-            said.textContent = 'Shelves: ' + e.detail.value.join(', ');
+            if (e.target.matches('hk-handle')) {
+                for (const key of e.detail.value) shelves.append(shelves.querySelector(`[data-key="${key}"]`));
+                said.textContent = 'Shelves: ' + e.detail.value.join(', ');
+            }
+            restore.hidden = same();
+        });
+        restore.addEventListener('click', () => {
+            for (const [key, on] of usual) { const r = shelves.querySelector(`[data-key="${key}"]`); shelves.append(r); r.querySelector('hk-switch').checked = on; }
+            restore.hidden = true;
+            shelves.querySelector('.hk-order-handle').focus();
+            said.textContent = 'Shelves: as they came';
         });
     }
     for (const type of ['change', 'confirm', 'leave', 'step']) document.addEventListener(type, e => {
