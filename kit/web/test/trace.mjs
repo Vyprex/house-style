@@ -179,7 +179,12 @@ export function units(code) {
         const around = code.slice(u.parent.from, u.start) + ' ' + code.slice(u.end, u.parent.end);
         u.leaves = wordsAt(around, u.name).some(i => !/^\s*\(/.test(around.slice(i + u.name.length)));
     }
-    for (const u of kept) { let v = u; while (!v.leaves) v = v.parent; u.as = v.name; }
+    // Where a name is known (`scope`, [open, close] of the braces it is written in, or null for the
+    // whole file): a unit in a block of no function's own is known in that block alone, so another
+    // block's unit of the same name is another. A method, or one a function hands on, is known by its
+    // name everywhere.
+    for (const u of kept) u.scope = u.parent || u.method ? null : braces.filter(([o, c]) => o < u.start && c > u.start).sort((a, b) => (a[1] - a[0]) - (b[1] - b[0]))[0] ?? null;
+    for (const u of kept) { let v = u; while (!v.leaves) v = v.parent; u.as = v.name; u.asScope = v.scope; }
     return kept;
 }
 
@@ -243,11 +248,13 @@ export function read(text, test = false) {
 /**
  * The unit names a change makes changed in a harness file: for each changed line (`lines`, null for
  * every line), the innermost unit it is in; and `none`, the changed lines in no unit that hold more
- * than comments. An import or export line's names count as changed: they are what it binds.
+ * than comments. An import or export line's names count as changed: they are what it binds; given
+ * `bound`, the names whose binding the change moved (rebound), those alone, and the names themselves.
+ * `seeds`, the units changed and the names an import line rebinds, for scopedClosure.
  */
-export function changedUnits(file, lines) {
+export function changedUnits(file, lines, bound) {
     const all = lines ?? new Set(file.text.split('\n').map((_, i) => i + 1));
-    const names = new Set(), none = [];
+    const names = new Set(), none = [], seeds = [];
     const codeLines = file.code.split('\n'), plainLines = file.plain.split('\n');
     // What runs only when the file is run itself, never when a suite imports it.
     // Started through a link too (92902b3): the path given made real before it is compared.
@@ -259,15 +266,87 @@ export function changedUnits(file, lines) {
         if (c === undefined || !plainLines[l - 1].trim() || own.some(([a, b]) => l >= a && l <= b)) continue;
         const inside = file.units.filter(u => file.line(u.start) <= l && file.line(Math.max(u.start, u.end - 1)) >= l)
             .sort((a, b) => (a.end - a.start) - (b.end - b.start));
-        if (inside.length) { names.add(inside[0].as); continue; }
+        if (inside.length) { names.add(inside[0].as); seeds.push({ name: inside[0].as, scope: inside[0].asScope, value: !!inside[0].value }); continue; }
         // An import or export line: the units of this file naming what it binds.
         if (/^\s*(import|export)\b/.test(c) || /^\s*[\w$,\s{}]*\}?\s*(from\b.*)?;?\s*$/.test(c)) {
-            for (const w of wordsIn(c)) for (const u of file.units) if (u.name === w || u.words.has(w)) names.add(u.as);
+            for (const w of wordsIn(c)) {
+                if (bound && !bound.has(w)) continue;
+                if (bound) { names.add(w); seeds.push({ name: w, scope: null, value: false }); }
+                for (const u of file.units) if (u.name === w || u.words.has(w)) { names.add(u.as); seeds.push({ name: u.as, scope: u.asScope, value: !!u.value }); }
+            }
             continue;
         }
         none.push(l);
     }
-    return { names, none };
+    return { names, none, seeds };
+}
+
+/**
+ * What each name an import binds stands for, `module:name` (`default`, `*`), read from a source's
+ * comment-free text; and of two texts of one file, the names whose binding moved: added, taken out,
+ * or from another module or name (rebound).
+ */
+export function imports(plain) {
+    const out = new Map();
+    for (const m of plain.matchAll(/^\s*import\s+([^'";]*?)\s*from\s*(['"])([^'"]+)\2/gm)) {
+        const [, what, , from] = m;
+        const braces = /\{([^}]*)\}/.exec(what), rest = what.replace(/\{[^}]*\}/, '').split(',').map(s => s.trim()).filter(Boolean);
+        for (const r of rest) { const star = /^\*\s*as\s+([\w$]+)$/.exec(r); if (star) out.set(star[1], `${from}:*`); else if (/^[\w$]+$/.test(r)) out.set(r, `${from}:default`); }
+        for (const part of braces ? braces[1].split(',') : []) {
+            const [name, as = name] = part.trim().split(/\s+as\s+/).map(s => s.trim());
+            if (name) out.set(as, `${from}:${name}`);
+        }
+    }
+    return out;
+}
+export function rebound(was, now) {
+    const a = imports(mask(was).text), b = imports(mask(now).text);
+    return new Set([...a.keys(), ...b.keys()].filter(k => a.get(k) !== b.get(k)));
+}
+
+/**
+ * The names a test file's change makes changed (closure's, by where each is known): from `seeds`
+ * (changedUnits'), each unit of the test file naming one of them where it is known (unit's scope, null
+ * for everywhere) in turn. No other source is followed: a suite's helpers never import its test file,
+ * so a name of theirs that a test file's matches is another (checks/browser.mjs's own wait, where the
+ * test file binds wait anew, would reach every check through ok). A value changed (a const at the test file's
+ * top holding no function) carries on to the functions naming it, but is not itself named as changed:
+ * a check reads it as it was made (reach takes the lines that make it), not wherever its name is
+ * written. Returns a Map of name to the scopes it is changed in, null among them for everywhere.
+ */
+export function scopedClosure(test, seeds) {
+    const all = new Map(), byName = new Map(), add = (name, scope, value) => {
+        const key = `${name}@${scope ? scope[0] : '*'}`;
+        if (all.has(key)) { if (!value) all.get(key).value = false; return false; }
+        const c = { name, scope, value };
+        all.set(key, c);
+        byName.set(name, [...(byName.get(name) ?? []), c]);
+        return true;
+    };
+    for (const s of seeds) add(s.name, s.scope, s.value);
+    const within = (scope, at) => !scope || (scope[0] < at && scope[1] > at);
+    const units = test.units.filter(u => !u.value);
+    for (let grew = true; grew;) {
+        grew = false;
+        for (const u of units) {
+            const known = [...u.words].some(w => byName.get(w)?.some(c => within(c.scope, u.start)));
+            if (known && add(u.as, u.asScope, false)) grew = true;
+        }
+    }
+    const out = new Map();
+    for (const c of all.values()) if (!c.value) out.set(c.name, [...(out.get(c.name) ?? []), c.scope]);
+    return out;
+}
+
+/** Whether a reach (reach's words and spans) names a changed name (scopedClosure's) where it is known: a word at its place in the test file's code. */
+export function namesChanged(test, words, changed) {
+    for (const [s, e] of words.spans) {
+        for (const m of test.code.slice(s, e).matchAll(/[A-Za-z_$][\w$]*/g)) {
+            const scopes = changed.get(m[0]), at = s + m.index;
+            if (scopes?.some(sc => !sc || (sc[0] < at && sc[1] > at))) return true;
+        }
+    }
+    return false;
 }
 
 /** Every unit name in `sources` that names, in turn, one of `names`: the names themselves and all that rest on them. */

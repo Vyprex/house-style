@@ -83,6 +83,12 @@ fault "a changed test file reruns its suite whole" "$bears" "$tool" 'if (!at.len
 fault "a test file's comment read as a change" "$bears" "$tool" '.filter(l => plainLines[l - 1]?.trim());' ';'
 fault "a changed check's own lines not read"  "$bears"  "$tool" '|| words.spans.some(' '|| false && words.spans.some('
 fault "what a check reaches given no place"   "$bears"  "$trace" 'return Object.assign(words, { spans });' 'return Object.assign(words, { spans: [] });'
+fault "a block's function known everywhere"   "$bears"  "$trace" 'u.scope = u.parent || u.method ? null :' 'u.scope = true ? null :'
+fault "a changed value followed by its name"  "$bears"  "$trace" 'if (!c.value) out.set(' 'if (true) out.set('
+fault "an import line's every name changed"   "$bears"  "$tool"  'bound = was === null ? undefined : rebound(was, test.text);' 'bound = undefined;'
+fault "a name bound anew not followed"        "$bears"  "$trace" 'if (bound) { names.add(w); seeds.push(' 'if (false) { names.add(w); seeds.push('
+fault "a name bound anew read as the same"    "$bears"  "$trace" 'filter(k => a.get(k) !== b.get(k))' 'filter(k => a.has(k) !== b.has(k))'
+fault "a file read as it is now, not as it was" "$git"  "$tool"  "['-C', top, 'show', \`\${base}:\${file}\`]" "['-C', top, 'show', \`HEAD:\${file}\`]"
 # What a harness change reruns (trace.mjs).
 fault "harness lines in no function unsaid"   "$harness" "$tool" 'none.push(...r.none.map(l => `${f}:${l}`));' ''
 fault "every fault over a harness rerun"      "$harness" "$tool" 'if (!names.size || !over.includes(f.suite)) return false;' 'return over.includes(f.suite);'

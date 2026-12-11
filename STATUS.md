@@ -45,11 +45,11 @@ pressed back while it moves* failed 2 of 4 runs at ~1.5 GB free (12-10; HEAD pas
 `along` may read the fold back near its end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
-**H8's themes, done and gated (12-10):** `hk-themes` the whole editor (`themes.js`, a ⋮ per card,
-*New theme*, `<hk-themes-bring-back for>`), `order.js` in a grid; the gate narrowed by the owner to
-the 84 of `--changed e85318f`'s 374 bearing on it (84 ran, 83 caught, 1 missed, its check fixed).
-**Next, the owner's to weigh:** `trace.mjs`/`checksIn` reaching too much (block-scoped names taken
-as one, an import line reaching every check; 290 of the 374 not bearing on the change).
+**H8's themes, done and gated (12-10, d50a805):** `hk-themes` the whole editor, `order.js` in a grid.
+**`checksIn` narrowed (12-11, its commit):** `--changed e85318f` 374 → 326; the rest reach a changed
+line since their page's load; narrowing further (a fault caught since, what it reaches unchanged)
+is **the owner's to weigh**. **Next step:** rerun the 11 tool plants (`tests/faults-tool-faults.sh`)
+of `$bears`/`$harness` planted in `checksIn` or `trace.mjs`, one each (~6 min); numbers to a commit.
 **Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry

@@ -55,7 +55,7 @@ import { availableParallelism, tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
-import { changedUnits, checkAt, closure, loadersOf, mask, reach, read } from './trace.mjs';
+import { changedUnits, checkAt, closure, loadersOf, mask, namesChanged, reach, read, rebound, scopedClosure } from './trace.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -2020,6 +2020,12 @@ function faultsAt(top, base) {
     return r.status === 0 ? r.stdout : null;
 }
 
+/** A file's text at the commit `base`, or null where git has none there (a file new since). */
+function textAt(top, base, file) {
+    const r = spawnSync('git', ['-C', top, 'show', `${base}:${file}`], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    return r.status === 0 ? r.stdout : null;
+}
+
 /**
  * The files that differ from the commit `base`, committed since or not, new ones too, from the
  * repository's top: a moved file under both its names.
@@ -2202,8 +2208,14 @@ function harnessIn(files, list, top, linesOf = () => null) {
  * (`linesOf`, null for every line) of more than comments, or names a function of the file a changed
  * line is in or one resting on it; and those whose check is not in the file. An edit that weakens a
  * check reruns the faults that check catches; one elsewhere in the file, none of them.
+ * A name is followed where it is known (12-11, trace.mjs scopedClosure): a function in one block is
+ * not another block's of the same name; a value changed counts where a check reads it as made, not
+ * wherever its name is written; and an import line edited (`wasOf`, the file at the change's start,
+ * null for unknown) changes the names it binds anew alone, not every name it binds. On the themes
+ * item's change (--changed e85318f) the gate went from 374 faults to 326 (174 by a check here); most
+ * of the rest reach, since their page's load, a changed line before them, which reading cannot weigh.
  */
-function checksIn(files, list, top, linesOf = () => null) {
+function checksIn(files, list, top, linesOf = () => null, wasOf = () => null) {
     const out = [];
     for (const suite of [...new Set(list.map(f => f.suite))]) {
         const file = inTests(suite);
@@ -2214,12 +2226,13 @@ function checksIn(files, list, top, linesOf = () => null) {
         const lines = [...(linesOf(file) ?? plainLines.map((_, i) => i + 1))].filter(l => plainLines[l - 1]?.trim());
         if (!lines.length) continue;
         const sources = [test, ...[...madeOf(suite, top)].filter(x => x !== file && /\.m?js$/.test(x)).map(x => read(readFileSync(join(top, x), 'utf8')))];
-        const changed = closure(sources, changedUnits(test, new Set(lines)).names), loaders = loadersOf(sources);
+        const was = wasOf(file), bound = was === null ? undefined : rebound(was, test.text);
+        const changed = scopedClosure(test, changedUnits(test, new Set(lines), bound).seeds), loaders = loadersOf(sources);
         for (const f of list.filter(f => f.suite === suite)) {
             const at = checkAt(test.plain, f.check);
             if (!at.length || at.some(a => {
                 const words = reach(test, a, 'sinceLoad', loaders);
-                return !words || [...words].some(w => changed.has(w))
+                return !words || namesChanged(test, words, changed)
                     || words.spans.some(([s, e]) => { const [from, to] = [test.line(s), test.line(Math.max(s, e - 1))]; return lines.some(l => l >= from && l <= to); });
             })) out.push(f);
         }
@@ -2427,6 +2440,40 @@ const toolProof = [
         // A comment within a loop the checks after it reach: still no change to any.
         const byComment = checksIn([layersTest], faults, copy.scratch, () => new Set([lineIn("// A facet under the pointer: shaded at the hairline's strength")]));
         if (byComment.length) return `a changed comment of a test file: ${byComment.length} faults`;
+        // A name followed where it is known (12-11): in a test file of its own, written over layers' in the copy.
+        const own = [
+            "import { p, ok } from './suite.mjs';",
+            "import { wait } from '../../../checks/browser.mjs';",
+            "await p.load('/a.html');",
+            "ok([1].some(made => made), 'zeroth: a parameter named as the value');",
+            "const made = 'kept';",
+            '{',
+            "    const look = () => p.js('2');",
+            "    ok(await look(), 'second: another look');",
+            '}',
+            '{',
+            "    const look = () => p.js('1');",
+            "    ok(await look(), 'first: its own look');",
+            '}',
+            "await p.load('/b.html');",
+            "ok(await wait(made), 'third: reads the value');",
+            '',
+        ].join('\n');
+        const checks = ['zeroth', 'second', 'first', 'third'].map(w => ({ name: w, suite: 'layers', check: own.split('\n').find(l => l.includes(`'${w}: `)).replace(/^.*'(\w+: [^']*)'.*$/, '$1') }));
+        const ownLine = text => own.split('\n').findIndex(l => l.includes(text)) + 1;
+        const wasLayers = readFileSync(join(copy.scratch, layersTest), 'utf8');
+        writeFileSync(join(copy.scratch, layersTest), own);
+        try {
+            const picked = (text, was = null) => checksIn([layersTest], checks, copy.scratch, () => new Set([ownLine(text)]), () => was).map(f => f.name).join() || 'none';
+            const cases = [
+                ["const look = () => p.js('1')", null, 'first', "a function changed in one block: another block's of the same name"],
+                // Those after it since the load reach its line (sinceLoad); one before it only names a parameter so.
+                ["const made = 'kept'", null, 'second,first,third', 'a value changed: a parameter of its name before it'],
+                ['import { p, ok }', own.replace('{ p, ok }', '{ p, ok, settled }'), 'none', 'an import line dropping a name no check uses: the checks of its other names'],
+                ['import { wait }', own.replace("{ wait } from '../../../checks/browser.mjs'", "{ wait } from './waits.mjs'"), 'third', 'an import line binding a name anew: not the check naming it'],
+            ];
+            for (const [text, was, want, what] of cases) { const got = picked(text, was); if (got !== want) return `${what} (${got}, not ${want})`; }
+        } finally { writeFileSync(join(copy.scratch, layersTest), wasLayers); }
         if (checksIn([cols], faults, copy.scratch).length) return 'a kit file taken as a test file';
         const edited = touchedBy([], faults, copy.scratch, undefined, [faults[0]]);
         return edited.length === 1 && edited[0] === faults[0] ? '' : `an edited fault, no file changed: ${edited.length} faults`;
@@ -2517,6 +2564,8 @@ const toolProof = [
         if (now !== uncommitted.sort().join(', ')) return `from HEAD, git said: ${now}`;
         const lines = [...changedLines(top, 'lines', start) ?? []].join(', ');
         if (lines !== '2') return `the lines of a file committed since the start: ${lines || 'none'}, not 2`;
+        // A file as it was at the start (an import line's names weighed, checksIn), and none for one added since.
+        if (textAt(top, start, 'lines') !== 'one\ntwo\nthree\n' || textAt(top, start, 'added') !== null) return "a file read as at the change's start: not as it was";
         // The faults edited are weighed against this file as the change began, not as last committed.
         const was = faultsAt(top, start)?.trim();
         if (was !== 'as the change began') return `faults.mjs from the change's start read as: ${was}`;
@@ -2572,7 +2621,7 @@ if (byChange && !proving) {
     const harness = harnessIn(files, faults, repo, f => changedLines(repo, f, base));
     const through = harness.faults.filter(f => !touched.includes(f));
     touched.push(...through);
-    const checked = checksIn(files, faults, repo, f => changedLines(repo, f, base)).filter(f => !touched.includes(f));
+    const checked = checksIn(files, faults, repo, f => changedLines(repo, f, base), f => textAt(repo, base, f)).filter(f => !touched.includes(f));
     touched.push(...checked);
     cleanAlso = harness.suites;
     console.log(`--changed: ${from.said}: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function, ${checked.length} by a check its test file changed; the others planted in a changed test file, or in the rule or function of a changed kit line`);
