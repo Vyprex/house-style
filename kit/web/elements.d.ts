@@ -117,7 +117,7 @@ export interface HkAttributes {
     'hk-place': { value?: 'tl' | 'tc' | 'tr' | 'bl' | 'bc' | 'br'; default?: string; label?: string };
     'hk-themes': { label?: string };
     'hk-themes-bring-back': { for: string };
-    'hk-stepper': { value?: string; step?: string; placeholder?: string; empty?: string; heading?: string; line?: string; first?: boolean; last?: boolean };
+    'hk-stepper': { value?: string; step?: string; placeholder?: string; empty?: string; heading?: string; line?: string; first?: boolean; last?: boolean; keys?: string };
     'hk-keys': { most?: number | string };
     'hk-chips': { default?: string };
     'hk-switch': { checked?: boolean; label?: string; disabled?: boolean; default?: 'on' | 'off' };

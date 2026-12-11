@@ -193,8 +193,12 @@ define('hk-place', HkPlace);
  * number: Chapter 56), the arrows move through them, greyed at an end, their tooltip then saying why;
  * the middle opens the whole list under it: a pill search field, focused at once, over the rows,
  * the list scrolled to the current one in its middle, the page not moved; words typed show what is found from
- * its first row, words emptied the current one in the middle again. A row picked, or Enter on the one chosen from the field, chooses and
- * closes it; Enter with none chosen leaves the field, the list kept open; Esc closes it, the focus back on the middle. Each says change with detail.value. Without
+ * its first row, words emptied the current one in the middle again; the words are found in a row's
+ * heading too (Chapter 56), as the middle says it. A row picked, or Enter on the one chosen from the field, chooses and
+ * closes it; Enter with none chosen leaves the field, the list kept open; Esc closes it wherever the
+ * focus is, but in a layer over it, the focus back on the middle when it was in the box. Each says change with detail.value
+ * (its field's own change stops in it). keys="ArrowLeft ArrowRight", the app's keys for ‹ and ›
+ * (keyOf's names), are named in their tooltips: Previous chapter (←). Without
  * items the app keeps the place: heading and line say it, first and last grey an arrow, each arrow says
  * step (detail.value -1 or 1), and a click on the middle is the app's. The rows are made when the list
  * first opens and found by hiding the rest, so a list of thousands stays quick.
@@ -203,10 +207,10 @@ let steppers = 0;
 const stepperRow = (item, current) => `<button type="button" role="option" aria-selected="false" tabindex="-1" data-value="${escapeHtml(item.value)}"${current ? ' aria-current="true"' : ''}>`
     + `<span class="hk-stepper-number hk-figures">${escapeHtml(item.number ?? item.value)}</span><span class="hk-stepper-name">${escapeHtml(item.name ?? '')}</span></button>`;
 class HkStepper extends HTMLElement {
-    static observedAttributes = ['value', 'step', 'heading', 'line', 'first', 'last', 'placeholder', 'empty'];
+    static observedAttributes = ['value', 'step', 'heading', 'line', 'first', 'last', 'placeholder', 'empty', 'keys'];
     #items = null;
     connectedCallback() {
-        if (this.wired) return this.sync();
+        if (this.wired) { if (this.open) document.addEventListener('keydown', this.folds, true); return this.sync(); }
         this.wired = true;
         const id = 'hk-stepper-' + ++steppers;
         this.innerHTML = `<div class="hk-stepper-row"><button type="button" class="hk-icon-button hk-stepper-previous">${iconSvg('previous')}</button>`
@@ -226,9 +230,19 @@ class HkStepper extends HTMLElement {
         // in the middle, as on opening (the list kept its scroll, the rows found above the view).
         this.field.addEventListener('input', () => { this.find(); if (this.field.value.trim()) this.list.scrollTop = 0; else this.#centre(); });
         this.list.addEventListener('click', e => { const b = e.target.closest('button[data-value]'); if (b) this.pick(b.dataset.value); });
-        this.box.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { e.preventDefault(); this.open = false; this.middle.focus(); }
-        });
+        this.field.addEventListener('change', e => e.stopPropagation());
+        // Esc folds the list wherever the focus is (a press beside it leaves the focus there), but
+        // in a layer over it, whose own Esc it is.
+        this.folds = e => {
+            if (e.key !== 'Escape' || e.defaultPrevented || !this.open) return;
+            const layer = e.target instanceof Element && e.target.closest('dialog, [popover]');
+            if (layer && !layer.contains(this)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const inside = this.box.contains(document.activeElement);
+            this.open = false;
+            if (inside) this.middle.focus();
+        };
         // Its search over the steps: the one key model of a field over a list (choosing.js), the
         // field keeping focus, ↓ ↑ choosing a step, Enter picking the chosen one; with none chosen
         // Enter leaves the field for the box, the steps found kept and the list open.
@@ -249,7 +263,8 @@ class HkStepper extends HTMLElement {
         if (!this.wired || !this.#items || on === this.open) return;
         this.box.hidden = !on;
         this.middle.setAttribute('aria-expanded', String(on));
-        if (!on) return;
+        if (!on) return document.removeEventListener('keydown', this.folds, true);
+        document.addEventListener('keydown', this.folds, true);
         this.field.value = '';
         if (!this.made) this.make(); else this.find();
         this.field.focus();
@@ -264,7 +279,9 @@ class HkStepper extends HTMLElement {
             this.list.scrollTop += mid(current) - mid(this.list);
         }
     }
+    disconnectedCallback() { document.removeEventListener('keydown', this.folds, true); }
     #at() { return this.#items ? this.#items.findIndex(i => String(i.value) === this.value) : -1; }
+    #heading(item) { const step = this.getAttribute('step') || 'step'; return item.heading ?? `${step[0].toUpperCase() + step.slice(1)} ${item.number ?? item.value}`; }
     move(by) {
         if (!this.#items) return say(this, 'step', by);
         const to = this.#items[this.#at() + by];
@@ -284,7 +301,7 @@ class HkStepper extends HTMLElement {
         const words = this.field.value.toLowerCase().split(/\s+/).filter(Boolean);
         let found = 0;
         this.#items.forEach((item, i) => {
-            const text = `${item.number ?? item.value} ${item.name ?? ''}`.toLowerCase();
+            const text = `${this.#heading(item)} ${item.number ?? item.value} ${item.name ?? ''}`.toLowerCase();
             const hit = words.every(w => text.includes(w));
             this.list.children[i].hidden = !hit;
             if (hit) found++;
@@ -294,9 +311,9 @@ class HkStepper extends HTMLElement {
     attributeChangedCallback() { this.sync(); }
     sync() {
         if (!this.wired) return;
-        const step = this.getAttribute('step') || 'step', Step = step[0].toUpperCase() + step.slice(1);
+        const step = this.getAttribute('step') || 'step';
         const items = this.#items, at = this.#at(), item = items?.[at];
-        const heading = item ? item.heading ?? `${Step} ${item.number ?? item.value}` : this.getAttribute('heading') ?? '';
+        const heading = item ? this.#heading(item) : this.getAttribute('heading') ?? '';
         const line = item ? item.name ?? '' : this.getAttribute('line') ?? '';
         this.querySelector('.hk-stepper-heading').textContent = heading;
         const lineEl = this.querySelector('.hk-stepper-line');
@@ -307,10 +324,14 @@ class HkStepper extends HTMLElement {
         if (items) this.middle.setAttribute('aria-expanded', String(this.open)); else this.middle.removeAttribute('aria-expanded');
         this.middle.setAttribute('aria-label', [heading, line].filter(Boolean).join(', '));
         const first = items ? at <= 0 : this.hasAttribute('first'), last = items ? at < 0 || at === items.length - 1 : this.hasAttribute('last');
-        for (const [b, end, way, why] of [[this.previous, first, 'Previous', 'first'], [this.next, last, 'Next', 'last']]) {
+        const keys = (this.getAttribute('keys') ?? '').split(/\s+/);
+        for (const [b, end, way, why, key] of [[this.previous, first, 'Previous', 'first', keys[0]], [this.next, last, 'Next', 'last', keys[1]]]) {
             b.setAttribute('aria-label', `${way} ${step}`);
             b.setAttribute('aria-disabled', String(end));
-            if (end) b.dataset.tip = `This is the ${why} ${step}`; else delete b.dataset.tip;
+            if (key) b.setAttribute('aria-keyshortcuts', key.replace(/\bCtrl\+/, 'Control+')); else b.removeAttribute('aria-keyshortcuts');
+            if (end) b.dataset.tip = `This is the ${why} ${step}`;
+            else if (key) b.dataset.tip = `${way} ${step} (${keyName(key)})`;
+            else delete b.dataset.tip;
         }
         this.field.placeholder = this.getAttribute('placeholder') || `Find a ${step}`;
         this.field.setAttribute('aria-label', this.field.placeholder);
@@ -327,10 +348,12 @@ define('hk-stepper', HkStepper);
  * The key a keyboard event stands for, as the key editor writes it: the browser's name of the key,
  * a letter in capitals, Space for the space bar, with Ctrl+, Alt+ and Shift+ in front (Shift only
  * for a key that prints nothing, as "?" is Shift and / already: Shift+Space, but ?). Null for a
- * modifier alone. An app compares an event's keyOf with the keys it keeps.
+ * modifier alone, and for any press with the Windows key (⌘ on a Mac): the system takes most of
+ * those first, so Win+G kept as G would fire on G alone and never on what was pressed. An app
+ * compares an event's keyOf with the keys it keeps.
  */
 export function keyOf(e) {
-    if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return null;
+    if (e.metaKey || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return null;
     const base = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
     const shift = e.shiftKey && (e.key.length > 1 || e.key === ' ') ? 'Shift+' : '';
     return (e.ctrlKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + shift + base;
@@ -419,7 +442,7 @@ class HkKeys extends HTMLElement {
         this.draw();
     }
     #take(e) {
-        if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+        if (e.key !== 'Escape' && keyOf(e) === null) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (e.key === 'Escape') return this.stop();

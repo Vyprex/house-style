@@ -502,6 +502,26 @@ ok(!(await stOpenLook()).shown && await attr(stp, 'value') === '300' && await p.
 await p.click(stp + ' .hk-stepper-middle'); await settled();
 await p.click(stp + ' .hk-stepper-middle'); await settled();
 ok(!(await stOpenLook()).shown && await box(stp + ' .hk-stepper-row') === stRow, 'stepper: the middle closes it again; the row never moves');
+// Manhwara's reader (Round 53): its words found in a row's heading as the middle says it; its
+// field's own change stopped in it; Esc folding the list with the focus beside it, the app's
+// own Esc never reached; the app's keys named in the arrows' tooltips.
+await p.click(stp + ' .hk-stepper-middle'); await settled();
+await type('chapter 56');
+const byHeading = await p.js(`JSON.stringify([...document.querySelectorAll('${stp} .hk-stepper-list > button:not([hidden])')].map(b => b.dataset.value))`).then(JSON.parse);
+const fieldChange = await p.js(`(() => { let heard = 0; const h = e => { if (e.target.closest?.('${stp}')) heard++; }; document.addEventListener('change', h);
+    document.querySelector('${stp} .hk-stepper-box input').dispatchEvent(new Event('change', { bubbles: true })); document.removeEventListener('change', h); return heard; })()`);
+await p.js(`window.stEsc = 0; window.stEscHeard = e => { if (e.key === 'Escape') window.stEsc++; }; window.addEventListener('keydown', window.stEscHeard); document.querySelector('${stw} .hk-stepper-middle').focus()`);
+await p.key('Escape'); await settled();
+const escBeside = { open: (await stOpenLook()).shown, heard: await p.js('window.stEsc'), focus: await p.js(`document.activeElement === document.querySelector('${stw} .hk-stepper-middle')`) };
+await p.js(`window.removeEventListener('keydown', window.stEscHeard)`);
+ok(byHeading.includes('56') && byHeading.includes('156') && !byHeading.includes('55') && fieldChange === 0,
+    `stepper: its words found in a row's heading (chapter 56), its field's own change stopped in it (${JSON.stringify(byHeading)}, ${fieldChange})`);
+ok(!escBeside.open && escBeside.heard === 0 && escBeside.focus, `stepper: Esc folds the list with the focus beside it, the app's Esc never reached, the focus left (${JSON.stringify(escBeside)})`);
+await p.js(`document.querySelector('${stp}').setAttribute('keys', 'ArrowLeft ArrowRight')`);
+const stKeyTips = await p.js(`JSON.stringify([...document.querySelectorAll('${stp} .hk-stepper-row > .hk-icon-button')].map(b => [b.dataset.tip ?? null, b.getAttribute('aria-keyshortcuts')]))`).then(JSON.parse);
+await p.js(`document.querySelector('${stp}').removeAttribute('keys')`);
+ok(JSON.stringify(stKeyTips) === '[["Previous chapter (←)","ArrowLeft"],["This is the last chapter","ArrowRight"]]',
+    `stepper: the app's keys named in the arrows' tooltips, a greyed one saying why (${JSON.stringify(stKeyTips)})`);
 const stMany = await p.js(`(() => { const el = document.querySelector('${stp}');
     el.items = Array.from({ length: 5000 }, (_, i) => ({ value: String(i + 1), number: String(i + 1), name: 'Chapter name ' + (i + 1) })); el.value = '2500';
     const t = performance.now(); el.open = true; document.body.getBoundingClientRect(); const opened = performance.now() - t;

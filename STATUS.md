@@ -13,51 +13,49 @@ devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
 **Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite `closing-layout`):
 H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to
 the check step; the bell panel as a kit part weighed at H8.
-**The order (12-02):** Manhwara's carry (done 12-10), then its re-audit as **H8**; Agora's part 1
-meanwhile; batches one at a time, H8 then Agora's requests (the owner picks).
-
-No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`). H7's changed
-test files (7 of 11 suites) never ran whole (12-02).
-**After the carry (re-audit fresh, 12-02):** the 11-27 gap list is stale. Inspect Manhwara anew
-(live app, screens, its manifest's *Own parts & reusable code*; `reviews/whole-2026-11-28/step3.md`
-only for what still applies) and decide per item: new kit part, edit a kit part, house prose, or
-Manhwara-only (`KIT.md` steps 2–3); what goes to the kit is batch H8.
-**H8 already holds** (12-02): the row end *swap* picks **Stacked** (default; time over badge on one
-centre, column ~56, time 13 px `--text-muted`) or *In a line* (`.hk-in-line`); Manhwara: Stacked.
-`choosing.js` lets a pointer-chosen row go as the pointer leaves, one chosen by ↓ ↑ staying.
-**Decided (12-05, 2d66088):** the bell's panel loses its foot switch (*Stillness and layout*);
-Manhwara drops it from `BellList` in `web/src/kit/shell.tsx` at its carry, then resumes its Rounds
-(keyboard/focus polish, chapter order in Settings); its list part checked against H7's `[data-pick]`.
-**In H8, done, each gated (for *Changes*):** 5b23fed, f257937 (#63, #56), bedf434, 1e66af3
-(Manhwara *Box*), b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f,
-75926d8, 9a62503, 07e72c7 (a whole run may be asked for, `places.html`), 94646b4 (*Movement*;
-Manhwara's § Next at its H8 carry), ae99e14, 92902b3, e9df70c (*Order*: a click way only where
-moving is a part's purpose), 77fca46 and the next (*Order*: no handle where moving is an extra). **Watched:** `options.js` always taking the catalogue (`--changed`
-missed it on b3b1ff7, fixed 59fe92b). Controls' *long text: pressed back while it moves* failed 2 of
-4 runs at ~1.5 GB free (12-10; HEAD passed its one run): `along` may read the fold back near its
-end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, then H8's tag.
-**Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
-not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
-**H8's themes, done and gated (12-10, d50a805):** `hk-themes` the whole editor, `order.js` in a grid.
-**The gate narrowed, done (12-11, the owner's go):** 15 past misses (`kit/measure/gate-misses.mjs`) all
-picked without `checksIn`, so it runs the check's own statement; those reaching a changed line only
-back to their page's load are listed unrun (`--list` names them; e85318f: 164 run, 162 listed). The
-proof gained a page one suite loads (*a suite's own page taken as a harness* now caught).
-**Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
-
-**Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
-(838cb16, 040fb47); Back points 1, 2, 3, 6 (§ Next; gate 420dd07; 4 asked of Manhwara 87d80df and
-Agora 9a862e5; 5 with the first window with no toolbar); the stacked arrow and slider (4e41761
-and the next, the owner's word 12-10); the Mac's Back key ⌘[ (9ebfe15, left to Claude 12-10).
-**Open:** the cursor probe again (A, B; ~15 s of the mouse; the owner: later, 12-10).
-**Manhwara's carry landed** (12-10, its Round 53 closed, da9f56d): the bell fix in (`closing-layout`
-passes its `web/src`, 12-11); its *H7 on the real target* waits on the owner's use. **Next (the
-12-02 order): the re-audit into H8**, fresh (*After the carry*, above; `KIT.md` steps 2–3), the card
-with links first, the reader's loading (`.hk-page-waiting`, H7) checked; with Manhwara's asks in its
-STATUS § Next, *For the house interface*: the facet menu's search field, its uneven sides, its
-narrowing as counts shorten (these three talked over with the owner before deciding), the panel's
-sliders (B2), the theme cards' own menu, a preset editor, a password eye. Fixes for H8 meanwhile
-as they come up (above); the owner may pick from *Asked* and *Open* above.
+No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`).
+**After the carry (re-audit fresh, 12-02):** inspect Manhwara anew (live app, its manifest's *Own
+parts & reusable code*; `reviews/whole-2026-11-28/step3.md` only where it still applies); per item:
+new kit part, edit a kit part, house prose, or Manhwara-only (`KIT.md` steps 2–3). **No tag
+mid-carry:** fixes, the re-audit, then H8's tag. H8 takes fixes as they come up, each gated.
+**In H8, done and gated (for *Changes*):** the row end *swap* (Stacked default, *In a line*),
+`choosing.js`'s pointer row, the bell panel's foot switch out (2d66088), 5b23fed, f257937, bedf434,
+1e66af3, b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f, 75926d8,
+9a62503, 07e72c7, 94646b4 (*Movement*), ae99e14, 92902b3, e9df70c and 77fca46 (*Order*), 838cb16
+and 040fb47 (no layer takes a history entry), Back 1–3 and 6 (gate 420dd07; 4 asked of Manhwara
+and Agora; 5 with the first window with no toolbar), 4e41761 (stacked arrow), 9ebfe15 (⌘[),
+d50a805 (themes), the gate narrowed (e85318f: 164 run, 162 listed). **Open:** the cursor probe
+again (A, B; the owner: later). **Watched at low memory:** controls' *long text: pressed back
+while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
+**Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
+**The requests, sorted (12-11; the owner: "go … look at the already existing requests, how you
+handle all of it is your decision").** Manhwara's 24: done in H8 already Back, B2, the opens-here
+icon and types, the address under a layer, Pause all, the cursor, `places.js`, the row end's
+press, the search's shape, own rows marked, the bulk fades, faint boxes, the preset editor,
+*Movement*; Sonora's dialog (ae99e14). Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
+**Done 12-11, committed with this § Now (15 faults by name: 15 ran, 15 caught, 0 missed; 5 of them older stepper faults rewritten for the new code):** `keyOf` no key with the Windows key
+(⌘), the editor listening on (`controls.js`, layers check, 2 faults); the stepper's four (its words
+found in a row's heading, its field's change stopped, Esc folding the list wherever the focus is
+but in a layer over it, `keys="ArrowLeft ArrowRight"` naming them in the arrows' tips; controls
+checks, 6 faults; the layer-over case has no check yet); the filter chip's `label` and `menu`
+observed, its ×'s name following (`layers.js`, a layers check, 2 faults). controls 263 checks,
+layers 237, passed. The item's gate (`--changed 5fd11f2`) runs once at H8's fixes' end, not yet.
+**Exact next step:** the first of *Then* below, a tag that is no link.
+**Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
+H8 now — a tag that is no link (`span.hk-tag` with no hover), the three-state facet menu's head
+line out of the default (`recipes/list.js`, `menu.js`, `options.js`; the owner did not want it),
+↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
+group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
+(Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
+`kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes
+too (H8 takes fixes): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's
+hover/expanded specificity, `.hk-segmented` centring and track on `--surface-low`, `.hk-badge`
+centring, the scrollbar's arrows before its first measure, a dialog's input flash on closing,
+Ctrl K closing the popup. Agora's new parts (several-line and code fields with Vocara's and
+Novara's, a diff block, the prototype bar, icons, ring size, badge good/danger, an extra-wide
+dialog, stacked answers, nested flyouts) as **H9** after H8's tag. The re-audit of Manhwara's live
+app then (*After the carry*). The house-rules entries (Manhwara 5, Agora 1) by `COLLECT.md`;
+`tools/compare.mjs` at `localhost` is a tool bug, fixed with the kit work.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.

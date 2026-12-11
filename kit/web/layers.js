@@ -902,6 +902,10 @@ document.addEventListener('click', e => {
  * the chip's.
  */
 class HkFilter extends HTMLElement {
+    // Its label read as it changes, its ×'s name with it: a filter whose name follows the app
+    // (Manhwara's Spotlight naming the day's genre) is set again after each render.
+    static observedAttributes = ['label', 'menu'];
+    attributeChangedCallback() { this.chip?.setAttribute('data-menu', this.getAttribute('menu') ?? ''); this.sync(); }
     connectedCallback() {
         upgrade(this, 'menu');
         if (!this.chip) {
@@ -947,7 +951,9 @@ class HkFilter extends HTMLElement {
         this.chip.querySelector('.hk-chip-text').textContent = text;
         this.toggleAttribute('set', n > 0);
         this.chip.classList.toggle('hk-chosen', n > 0);
-        this.querySelector('.hk-filter-clear').hidden = !n;
+        const clear = this.querySelector('.hk-filter-clear');
+        clear.hidden = !n;
+        clear.setAttribute('aria-label', `Clear ${label}`);
         const said = [picked.join(', '), out.length ? `left out: ${out.join(', ')}` : ''].filter(Boolean).join(' · ');
         if (n) this.chip.dataset.tip = `${label}: ${said}`; else delete this.chip.dataset.tip;
     }

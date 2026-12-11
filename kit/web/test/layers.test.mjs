@@ -527,6 +527,12 @@ const l2 = await listening();
 await p.key('c'); await settled();
 ok(l2?.action === 'controls' && l2.words === 'Press a key…' && (await capWords('controls')) === 'C' && (await note()) === null,
     `key editor: the + listens too; a key no action had takes its place, and the note goes (${JSON.stringify(l2)})`);
+await p.click(`#keys [data-action="controls"] .hk-key-add`); await settled();
+await p.key('g', 4); await settled();
+const winG = [(await listening())?.action, await capWords('controls')];
+await p.key('Escape'); await settled();
+ok(winG.join() === 'controls,C' && await shown('d-keys'),
+    `key editor: a press with the Windows key is no key, the cap listening on and nothing taken (${JSON.stringify(winG)})`);
 await p.click(`#keys [data-action="next"] .hk-key-remove[data-slot="1"]`); await settled();
 ok((await capWords('next')) === 'H' && JSON.stringify((await keysSaid())?.next) === '["H"]' && await p.js(`document.activeElement.matches('#keys [data-action="next"] .hk-key-add')`),
     `key editor: a key's × removes it, says change, focus on the + that takes its place (${await focused()})`);
@@ -680,6 +686,10 @@ await p.click('#f-type [data-value="manga"]'); await settled();
 await p.click('hk-filter[menu="f-type"] .hk-filter-clear'); await settled();
 ok(await said() === 'f-type said change: []' && await focused() === 'f-type' && await p.js(`document.querySelector('hk-filter[menu="f-type"] .hk-filter-clear').hidden`),
     'filter chip: its × clears it, says change on the menu, focus on the chip');
+// Its label read as the app sets it again (Manhwara's Spotlight, the day's genre), its ×'s name with it.
+const relabelled = await p.js(`(() => { const f = document.querySelector('hk-filter[menu="f-type"]'); f.setAttribute('label', 'Kind');
+    const r = [f.querySelector('.hk-chip-text').textContent, f.querySelector('.hk-filter-clear').getAttribute('aria-label')]; f.setAttribute('label', 'Type'); return r.join(); })()`);
+ok(relabelled === 'Kind,Clear Kind', `filter chip: its label read as the app sets it again, its ×'s name with it (${relabelled})`);
 await p.click(chip('f-genres')); await settled();
 await p.click('#f-genres [data-value="fantasy"]'); await settled();
 await p.click('#f-genres [data-value="drama"]'); await settled();
