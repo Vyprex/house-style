@@ -378,6 +378,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | as a grid of covers | `layout-grid` | | |
   | a list's order, highest first | `arrow-down-wide-narrow` | lowest first | `arrow-up-narrow-wide` |
   | a row moved by hand, its handle | `grip-vertical` | | |
+  | a row one place up (where the order is the list's purpose) | `arrow-up` | one place down | `arrow-down` |
   | paused, pause (work the owner holds) | `pause` | resume | `play` |
   | a score, a rating (in `--score`; H5, item 13) | `star` | | |
   | the kit's groups of parts (the configurator; H7): the look | `droplet` | controls | `sliders-vertical` |
@@ -747,7 +748,12 @@ the first built so (H5); a part built before follows when it is next changed.
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
   the keyboard (or Shift+↑ ↓), one row each; or a click on it, opening a menu (*Move up, Move down,
   Move to top, Move to bottom*, greyed with the reason at the ends), so dragging is never the only
-  way. Where moving things is a part's purpose, there is a click way that fits it; where it is an
+  way. Where moving things is a part's purpose, there is a click way that fits it: in a list
+  whose purpose is its order (Home's shelves), ↑ and ↓ buttons, two small icon buttons before the
+  row's end (its switch), one place a click, focus kept on the button pressed in the row moved,
+  the one at an end greyed with its reason and focus handed to the other (the owner, 12-06; WCAG
+  2.5.7's adjacent up and down controls), the handle kept for dragging and Move to top or bottom;
+  where it is an
   extra, dragging and the keys are enough, and no handle is drawn (the owner, 12-06: the theme
   cards): the row or card itself, or its title, dragged by mouse or pen (a finger scrolls), and
   Shift+↑ ↓ from wherever focus is in it, one rule in every app; a field or tick box in it keeps

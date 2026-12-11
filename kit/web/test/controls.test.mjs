@@ -1222,6 +1222,56 @@ const fieldLook = async id => {
     await p.key('ArrowDown'); await settled();
 }
 
+// ↑ and ↓ on each shelf (hk-order-arrows; the owner's, 12-06): two small icon buttons before the
+// switch, named for their row; the first row's ↑ and the last's ↓ greyed, saying why, the ends
+// following the order. A click moves one place, said aloud and as change from the row's handle,
+// focus kept on the arrow pressed in the row moved, or handed to the other where it is now at an
+// end; Enter as a click. A handle greyed greys both; a row hidden is no end.
+{
+    const shelf = (key, step) => `#group-list [data-key="${key}"] .hk-order-step[data-step="${step}"]`;
+    const keysNow = () => p.js(`[...document.querySelectorAll('#group-list > .hk-list > .hk-row')].map(r => r.dataset.key).join()`);
+    const ends = () => p.js(`JSON.stringify([...document.querySelectorAll('#group-list > .hk-list > .hk-row')].map(r => [...r.querySelectorAll('.hk-order-step')].map(b => b.getAttribute('aria-disabled') === 'true' ? (b.dataset.tip ?? 'greyed') : '').join('|')))`).then(JSON.parse);
+    const on = () => p.js(`(() => { const b = document.activeElement; return b.matches('.hk-order-step') ? b.closest('.hk-row').dataset.key + ' ' + b.dataset.step + (b.matches(':focus-visible') ? ' ring' : '') : b.outerHTML.slice(0, 60); })()`);
+    const voiced = async () => { await until(`!!document.querySelector('.hk-order-said')?.textContent`); return p.js(`document.querySelector('.hk-order-said').textContent`); };
+    const hush = () => p.js(`(() => { const v = document.querySelector('.hk-order-said'); if (v) v.textContent = ''; })()`);
+    const look = JSON.parse(await p.js(`JSON.stringify((() => { const r = document.querySelector('#group-list [data-key="new"]'), a = r.querySelector('hk-order-arrows').getBoundingClientRect(), s = r.querySelector('hk-switch').getBoundingClientRect();
+        const bs = [...r.querySelectorAll('hk-order-arrows > button')]; return { n: bs.length, small: bs.every(b => b.matches('.hk-icon-button.small') && b.getBoundingClientRect().width === 32 && b.querySelector('svg.hk-icon')),
+            labels: bs.map(b => b.getAttribute('aria-label')).join('|'), width: a.width, before: Math.round(s.left - a.right) }; })())`));
+    ok(look.n === 2 && look.small && look.labels === 'Move New chapters up|Move New chapters down' && look.width === 64 && look.before >= 0 && look.before <= 12,
+        'group of settings, a list: ↑ and ↓ on each row, two small icon buttons named for it, just before its switch ' + JSON.stringify(look));
+    ok(JSON.stringify(await ends()) === JSON.stringify(['Already first|', '|', '|', '|Already last']), 'group of settings, a list: the first row\'s ↑ and the last\'s ↓ greyed, saying why ' + JSON.stringify(await ends()));
+    await hush();
+    await p.click(shelf('continue', 'down')); await settled();
+    ok(await keysNow() === 'new,continue,popular,added' && await said() === 'Shelves: new, continue, popular, added', `group of settings, a list: ↓ moves its row one place down, said as change (${await keysNow()}, ${await said()})`);
+    ok(await on() === 'continue down', `group of settings, a list: focus kept on the ↓ pressed, in the row moved, no ring after a click (${await on()})`);
+    ok(await voiced() === 'Moved between New chapters and Popular this week', `group of settings, a list: an arrow's move said aloud (${await p.js(`document.querySelector('.hk-order-said').textContent`)})`);
+    ok(JSON.stringify(await ends()) === JSON.stringify(['Already first|', '|', '|', '|Already last']), 'group of settings, a list: the ends follow the order ' + JSON.stringify(await ends()));
+    // Every focus move from the change on: straight to ↓, never first to the ↑ about to be greyed.
+    await p.js(`(() => { const log = e => { if (e.target.matches?.('.hk-order-step')) window.hkArrowFocus?.push(e.target.closest('.hk-row').dataset.key + ' ' + e.target.dataset.step); };
+        document.addEventListener('change', e => { if (e.target.localName === 'hk-handle') window.hkArrowFocus = []; }, true); document.addEventListener('focusin', log, true); })()`);
+    await p.click(shelf('continue', 'up')); await settled();
+    const focusPath = await p.js(`(window.hkArrowFocus ?? []).join()`);
+    ok(await keysNow() === 'continue,new,popular,added' && await on() === 'continue down' && focusPath === 'continue down',
+        `group of settings, a list: ↑ to the top, its ↑ greyed and focus handed to its ↓, straight there (${await keysNow()}, ${await on()}, ${focusPath})`);
+    await p.click(shelf('continue', 'up')); await settled();
+    ok(await keysNow() === 'continue,new,popular,added' && await said() === 'Shelves: continue, new, popular, added', 'group of settings, a list: a greyed ↑ moves nothing');
+    await p.js(`document.querySelector('${shelf('popular', 'down')}').focus()`);
+    await p.key('Enter'); await settled();
+    ok(await keysNow() === 'continue,new,added,popular' && await on() === 'popular up ring', `group of settings, a list: Enter on ↓ moves it to the end, focus handed to its ↑ with its ring (${await keysNow()}, ${await on()})`);
+    await p.key('Enter'); await settled();
+    ok(await keysNow() === 'continue,new,popular,added', `group of settings, a list: Enter on ↑ moves it back (${await keysNow()})`);
+    await p.js(`(() => { const h = document.querySelector('#group-list [data-key="new"] hk-handle'); h.setAttribute('disabled', ''); h.dataset.tip = 'Sorted by name'; })()`); await settled();
+    const held = (await ends())[1];
+    // Marked again before the hiding, so the hiding alone must move the ends.
+    await p.js(`document.querySelector('#group-list [data-key="new"] hk-handle').removeAttribute('disabled')`); await settled();
+    await p.js(`document.querySelector('#group-list [data-key="continue"]').hidden = true`); await settled();
+    const hidden = (await ends())[1];
+    await p.js(`document.querySelector('#group-list [data-key="continue"]').hidden = false`); await settled();
+    ok(held === 'Sorted by name|Sorted by name', `group of settings, a list: a handle greyed greys both its arrows, saying why (${held})`);
+    ok(hidden === 'Already first|', `group of settings, a list: with the first row hidden the next is first (${hidden})`);
+    ok(JSON.stringify(await ends()) === JSON.stringify(['Already first|', '|', '|', '|Already last']), 'group of settings, a list: shown again, the ends as they were ' + JSON.stringify(await ends()));
+}
+
 // Settings, a pattern (H5, item 16): the side 230, staying as the page scrolls (24 from the top, 84
 // under a top bar), the title on a line 40 14 over the tabs; 44 beside it the section, 820 at most,
 // its heading on a line 40 level with the title, 14 under it its groups, 12 apart.
@@ -1254,6 +1304,8 @@ const fieldLook = async id => {
     const th = 'hk-themes';
     await p.js(`document.querySelector('${th}').style.maxWidth = '720px'; document.querySelector('${th}').scrollIntoView({ block: 'center' })`);
     await p.drawn();
+    // The pointer out of the way: the scroll may bring a card under where it was left, and its hover fade.
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
     const look = (sel = th) => p.js(`JSON.stringify((() => { const probe = (el, k, v) => { const s = document.createElement('span'); s.style[k] = v; el.append(s); const c = getComputedStyle(s)[k]; s.remove(); return c; };
         const el = document.querySelector('${sel}'), g = el.getBoundingClientRect(), bs = [...el.querySelectorAll('.hk-themes-card > [role="radio"]')], group = el.querySelector('.hk-themes-cards');
         const r = e => { const b = e.getBoundingClientRect(); return { x: Math.round((b.x - g.x) * 10) / 10, y: Math.round((b.y - g.y) * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, bottom: b.bottom, right: b.right, top: b.top, left: b.left }; };

@@ -1361,6 +1361,9 @@ hk-handle[grip="row"] { display: none; }
 :has(> hk-handle[grip="row"]):not(:has(> .hk-grip)), :has(> hk-handle[grip="row"]) > .hk-grip { user-select: none; }
 .hk-order-handle.hk-order-handle { width: 24px; height: 32px; color: var(--text-faint); cursor: grab; touch-action: none; }
 .hk-order-handle[aria-disabled="true"].hk-order-handle { cursor: default; }
+/* ↑ and ↓ where the order is the list's purpose (hk-order-arrows): two small icon buttons side by
+   side, in a column of 64 before the row's end. */
+hk-order-arrows { display: flex; align-items: center; }
 :is(.hk-list-head, .hk-row) > :is(hk-handle:not([grip="row"]), .hk-order-room) + * { margin-left: calc(var(--space-2) - var(--hk-gap)); }
 html.hk-ordering, html.hk-ordering * { user-select: none !important; cursor: grabbing !important; }
 html.hk-ordering :has(> hk-handle) { transition: translate var(--motion-quick) var(--ease); }

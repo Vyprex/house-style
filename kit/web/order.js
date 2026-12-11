@@ -4,7 +4,9 @@
 // middle of each, the list scrolling within 20 of its edge; Esc puts it back. ↑ and ↓ on the handle,
 // one row each, focus staying on it. A click on it opens a menu, Move up, Move down, Move to top,
 // Move to bottom, each greyed with its reason at the ends: dragging is never the only way (WCAG
-// 2.5.7, AA). Shift+↑ ↓ on the handle too, as on a row with none.
+// 2.5.7, AA). Shift+↑ ↓ on the handle too, as on a row with none. Where the order is the list's
+// purpose (Home's shelves), ↑ and ↓ buttons too (hk-order-arrows), before the row's end: one place
+// a click, the one at an end greyed with its reason.
 //
 // Or no handle (grip="row"), where moving is an extra and not what the list is for (INTERFACE.md,
 // *Order*): what holds the hk-handle, or its .hk-grip, is pressed and dragged, by mouse or pen alone
@@ -51,7 +53,7 @@ const rowsBeside = handle => [...rowOf(handle).parentElement.children].filter(ha
 const isBare = h => h.getAttribute('grip') === 'row';
 const gripOf = row => row.querySelector(':scope > .hk-grip') ?? row;
 /** What keeps its own press and keys inside a bare handle's grip. */
-const ownPress = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), .hk-check, hk-handle';
+const ownPress = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), .hk-check, hk-handle, hk-order-arrows';
 const focusable = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 /** What can take focus in a bare handle's grip, the grip itself first where it can. */
 const focusablesIn = grip => [grip, ...grip.querySelectorAll(focusable)].filter(el => el.matches(focusable));
@@ -101,11 +103,21 @@ function speak(words) {
 /**
  * Focus back on the handle with that key, or for a bare one in its row's grip (where it is still
  * there, kept), on the first there that keeps no press of its own (not the tick box, whose Shift+↓
- * is its own). The app's writing the rows can move or replace them.
+ * is its own). Moved by an arrow (`step` up or down), on that arrow in the row moved, or the other
+ * where it is now greyed at an end. The app's writing the rows can move or replace them.
  */
-function focusBack(handle, key, byPointer) {
+function focusBack(handle, key, byPointer, step) {
     const now = handle.isConnected ? handle : [...document.querySelectorAll('hk-handle')].find(h => h.value === key);
     if (!now?.isConnected) return;
+    if (step) {
+        markArrows();
+        const arrows = arrowsIn(rowOf(now)), pressed = arrows?.[step];
+        const target = pressed && isOff(pressed) ? arrows[step === 'up' ? 'down' : 'up'] : pressed;
+        if (!target || isOff(target) || document.activeElement === target) return;
+        if (byPointer) quietFocus(target); else target.focus({ preventScroll: true });
+        rowOf(now).scrollIntoView({ block: 'nearest' });
+        return;
+    }
     const grip = isBare(now) && gripOf(rowOf(now));
     if (grip ? grip.contains(document.activeElement) : !now.button || document.activeElement === now.button) return;
     const all = grip ? focusablesIn(grip) : [];
@@ -116,7 +128,7 @@ function focusBack(handle, key, byPointer) {
 }
 
 /** Moves a handle's row to place `to` among the rows shown: says the new order and says so aloud. */
-function moveTo(handle, to, byPointer) {
+function moveTo(handle, to, byPointer, step) {
     const all = rowsBeside(handle), rows = shown(all), row = rowOf(handle), from = rows.indexOf(row);
     if (to === from || to < 0 || to >= rows.length) return;
     const others = rows.filter(r => r !== row), key = handle.value;
@@ -127,8 +139,8 @@ function moveTo(handle, to, byPointer) {
     say(handle, 'change', keys);
     speak(to === 0 ? (grid ? 'Moved to the start' : 'Moved to the top') : to === others.length ? (grid ? 'Moved to the end' : 'Moved to the bottom')
         : `Moved between ${nameOf(others[to - 1])} and ${nameOf(others[to])}`);
-    focusBack(handle, key, byPointer);
-    requestAnimationFrame(() => focusBack(handle, key, byPointer));
+    focusBack(handle, key, byPointer, step);
+    requestAnimationFrame(() => focusBack(handle, key, byPointer, step));
 }
 
 // --- The menu -------------------------------------------------------------------------------------
@@ -169,6 +181,87 @@ function fillMenu(handle) {
         else { item.removeAttribute('aria-disabled'); delete item.dataset.tip; }
     }
 }
+
+// --- ↑ and ↓ --------------------------------------------------------------------------------------
+
+/** Every hk-order-arrows in the page, and the frame that marks their ends next. */
+const arrowsShown = new Set();
+let marking = 0, watching = null;
+/** The row an hk-order-arrows moves: the nearest holding an hk-handle. */
+function arrowsRow(arrows) {
+    for (let el = arrows.parentElement; el; el = el.parentElement) if (handleIn(el)) return el;
+    return null;
+}
+/** A row's own hk-order-arrows, not one of a row inside it. */
+const arrowsIn = row => [...row.querySelectorAll('hk-order-arrows')].find(a => arrowsRow(a) === row) ?? null;
+/** An attribute set only where it changes. */
+function put(el, name, value) {
+    if (value === null) { if (el.hasAttribute(name)) el.removeAttribute(name); }
+    else if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+}
+/** An arrow named, and greyed with `reason` where it moves nothing (null: it moves). */
+function markStep(button, label, reason) {
+    put(button, 'aria-label', label);
+    put(button, 'aria-disabled', reason === null ? null : 'true');
+    put(button, 'data-tip', reason || null);
+}
+/** Each arrow named for its row; the first row's ↑ and the last's ↓ greyed, both with a handle greyed, saying why. */
+function markArrows() {
+    cancelAnimationFrame(marking);
+    marking = 0;
+    const places = new Map();
+    for (const arrows of arrowsShown) {
+        const row = arrowsRow(arrows), handle = row && handleIn(row);
+        if (!handle || !arrows.up) continue;
+        const holder = row.parentElement;
+        if (!places.has(holder)) { const rows = shown(rowsBeside(handle)); places.set(holder, { n: rows.length, at: new Map(rows.map((r, i) => [r, i])) }); }
+        const { n, at } = places.get(holder), i = at.get(row) ?? -1, name = nameOf(row);
+        const off = handle.hasAttribute('disabled') ? (handle.dataset.tip ?? '') : null;
+        markStep(arrows.up, ['Move', name, 'up'].filter(Boolean).join(' '), off ?? (i <= 0 ? reasons.first : null));
+        markStep(arrows.down, ['Move', name, 'down'].filter(Boolean).join(' '), off ?? (i < 0 || i === n - 1 ? reasons.last : null));
+    }
+}
+/** Marks them in the next frame, once for all that changed in this one. */
+function markSoon() { if (!marking && arrowsShown.size) marking = requestAnimationFrame(markArrows); }
+
+/**
+ * <hk-order-arrows></hk-order-arrows>: ↑ and ↓, two small icon buttons, in a row moved by a handle
+ * where the order is the list's purpose (Home's shelves; the owner's, 12-06), before the row's end,
+ * its switch. One place a click, said aloud and said as change from the row's hk-handle as any move;
+ * focus kept on the arrow pressed in the row moved, or handed to the other where it is now greyed
+ * at an end. The first row's ↑ and the last's ↓ greyed, saying why; both where the handle is.
+ */
+class HkOrderArrows extends HTMLElement {
+    connectedCallback() {
+        if (!this.up) {
+            const arrow = step => {
+                const b = document.createElement('button');
+                b.className = 'hk-icon-button small hk-order-step';
+                b.dataset.step = step;
+                b.innerHTML = iconSvg(`move-${step}`);
+                return b;
+            };
+            this.up = arrow('up');
+            this.down = arrow('down');
+            this.append(this.up, this.down);
+        }
+        arrowsShown.add(this);
+        // Rows hidden or shown, added or taken away, move the ends.
+        if (!watching) (watching = new MutationObserver(markSoon)).observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ['hidden'] });
+        markSoon();
+    }
+    disconnectedCallback() { arrowsShown.delete(this); markSoon(); }
+}
+define('hk-order-arrows', HkOrderArrows);
+
+document.addEventListener('click', e => {
+    const button = e.target instanceof Element ? e.target.closest('.hk-order-step') : null;
+    if (!button || isOff(button)) return;
+    const row = arrowsRow(button.parentElement), handle = row && handleIn(row);
+    if (!handle || handle.hasAttribute('disabled')) return;
+    const step = button.dataset.step, rows = shown(rowsBeside(handle));
+    moveTo(handle, rows.indexOf(row) + (step === 'up' ? -1 : 1), e.detail > 0, step);
+});
 
 // --- The drag -------------------------------------------------------------------------------------
 
@@ -299,6 +392,7 @@ class HkHandle extends HTMLElement {
     attributeChangedCallback() { this.sync(); }
     sync() {
         if (!this.isConnected) return;
+        markSoon();
         if (isBare(this)) { this.button?.remove(); this.button = null; return; }
         if (!this.button) {
             this.button = document.createElement('button');

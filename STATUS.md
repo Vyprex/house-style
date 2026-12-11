@@ -37,19 +37,13 @@ press, the search's shape, own rows marked, the bulk fades, faint boxes, the pre
 Esc in a layer over the list has no stepper check yet; Manhwara's `kit.css` patches of `.hk-tag`
 go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh. Watched at
 low memory too: configurator's *turned off: tick boxes …*.
-**Half-done 12-11, uncommitted on the newer device (handover at 150k):** ↑ ↓ on an ordering
-list's rows: `<hk-order-arrows>` in `order.js` (ends greyed by `markArrows`, a click through
-`moveTo(…, step)`, `focusBack` on the arrow or the other), icons `move-up`/`move-down` (Lucide
-arrows, `icons.mjs` rerun on lucide-static 1.56.0), `kit.css`, `elements.d.ts`, INTERFACE.md,
-`options.js`, Home's shelves in `fixture.html` and `recipes/setting-group.js`, 12 checks in
-`controls.test.mjs`. First run: 274 ok, 4 failed: two new checks expected "a,b" (fixed, not
-rerun); slider mark and themes' *the one on 2 px*, likely low memory (1.4 GB free), to confirm.
-**Exact next step:** rerun `node kit/web/test/controls.test.mjs`; then the reorder, themes,
-catalogue, list-options and types suites; write faults for the new checks in `faults.mjs` (`ord`
-file, suite `controls`), `--planted`, commit and push; the gate at H8's fixes' end as above.
+**Done 12-11 too:** ↑ ↓ buttons on an ordering list's rows (`<hk-order-arrows>`, the owner's spec
+12-06; its commit), in the same gate at H8's fixes' end. The themes check's *the one on 2 px* was
+no low memory: the pointer left over a card (fixed in the check). Low memory does fail controls'
+*slider mark* and the stepper's *5000 rows … quickly* now and then (1 GB free), passing in clean runs.
+**Exact next step:** the plan's next fix, an action at a group heading's end (*Restore*).
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
-H8 now — ↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
-group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
+H8 now — an action at a group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
 (Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
 `kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes
 too (H8 takes fixes): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's

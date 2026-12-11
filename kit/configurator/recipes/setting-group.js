@@ -1,7 +1,7 @@
 // A group of settings, as the checks' page showed it: Strip on a page (the stage's ground, the
 // page's), its pills, a field and a switch; the same group in a panel (.hk-in-layer), on the ground
 // the checks' page drew it on (its card's, --surface-low); and Home's shelves in a group, each row
-// moved by its handle and shown or not by its switch, a shelf switched off keeping its place, then
+// moved by its handle or its ↑ ↓ and shown or not by its switch, a shelf switched off keeping its place, then
 // Larger covers. No options on the stage. A move rewrites the rows in their new order, as an app
 // writes them; what each said is written under them.
 
@@ -24,8 +24,8 @@ function markup() {
 <div class="app-card"><section class="hk-setting-group hk-in-layer" id="app-group-panel" aria-labelledby="app-panel-head">${strip('panel', false)}</section></div>
 <section class="hk-setting-group" id="app-group-list" aria-labelledby="app-list-head">
     <h3 class="hk-setting-group-head" id="app-list-head"><svg class="hk-icon" data-icon="home"></svg>Shelves</h3>
-    <div class="hk-list" role="group" aria-labelledby="app-list-head" style="--hk-columns: 24px minmax(0, 1fr) 40px">${shelves.map(([key, name, on]) => `
-        <div class="hk-row" data-key="${key}"><hk-handle value="${key}" name="${name}"></hk-handle><span>${name}</span><hk-switch label="Show ${name}"${on ? ' checked' : ''}></hk-switch></div>`).join('')}</div>
+    <div class="hk-list" role="group" aria-labelledby="app-list-head" style="--hk-columns: 24px minmax(0, 1fr) 64px 40px">${shelves.map(([key, name, on]) => `
+        <div class="hk-row" data-key="${key}"><hk-handle value="${key}" name="${name}"></hk-handle><span>${name}</span><hk-order-arrows></hk-order-arrows><hk-switch label="Show ${name}"${on ? ' checked' : ''}></hk-switch></div>`).join('')}</div>
     <div class="hk-setting-row"><span class="hk-setting-label">Larger covers</span>
         <hk-switch id="app-covers" label="Larger covers"></hk-switch></div>
 </section>

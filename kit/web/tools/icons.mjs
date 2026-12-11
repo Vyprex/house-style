@@ -26,8 +26,8 @@ export const names = {
     // A list's order, wherever it shows (a column's name, a sort menu's button, a direction
     // button): highest first (aria-sort descending), lowest first (ascending).
     'highest-first': 'arrow-down-wide-narrow', 'lowest-first': 'arrow-up-narrow-wide',
-    // A row moved by hand: its handle.
-    'move-handle': 'grip-vertical',
+    // A row moved by hand: its handle; one place up and one down, on a list whose purpose is its order.
+    'move-handle': 'grip-vertical', 'move-up': 'arrow-up', 'move-down': 'arrow-down',
     // Work the owner holds and lets go on again (a download queue): paused, and its Resume.
     pause: 'pause', resume: 'play',
     // A score, in a line of figures (a site's rating; H5, item 13): its star, in --score.

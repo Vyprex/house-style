@@ -349,6 +349,20 @@ const faults = [
     { name: 'group list inside the padding', file: css, text: '.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3)) calc(-1 * var(--space-2));', with: '.hk-setting-group > .hk-list {', suite: 'controls', check: 'group of settings, a list: a row\'s handle on the heading\'s line' },
     { name: 'group list 12 into both sides', file: css, text: '.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3)) calc(-1 * var(--space-2));', with: '.hk-setting-group > .hk-list { margin-inline: calc(-1 * var(--space-3));', suite: 'controls', check: 'group of settings, a list: a row\'s handle on the heading\'s line' },
     { name: 'handle held by a row switched off', file: ord, text: 'const isOff = b => b.getAttribute(\'aria-disabled\') === \'true\';', with: 'const isOff = b => b.getAttribute(\'aria-disabled\') === \'true\' || !!b.closest(\'.hk-row\')?.querySelector(\'.hk-switch[aria-checked="false"]\');', suite: 'controls', check: 'group of settings, a list: ↑ moves a row switched off' },
+    // ↑ and ↓ on each shelf (hk-order-arrows; the owner's, 12-06): small icon buttons named for their
+    // row, the ends greyed saying why and following the order, a click one place, focus kept or handed
+    // to the other at an end; a handle greyed greys both, a row hidden is no end.
+    { name: 'order arrows unnamed', file: ord, text: "put(button, 'aria-label', label);", with: '', suite: 'controls', check: 'group of settings, a list: ↑ and ↓ on each row' },
+    { name: 'order arrows full size', file: ord, text: "b.className = 'hk-icon-button small hk-order-step';", with: "b.className = 'hk-icon-button hk-order-step';", suite: 'controls', check: 'group of settings, a list: ↑ and ↓ on each row' },
+    { name: 'order arrows first not greyed', file: ord, text: 'i <= 0 ? reasons.first : null', with: 'null', suite: 'controls', check: 'group of settings, a list: the first row\'s ↑ and the last\'s ↓ greyed' },
+    { name: 'order arrows last not greyed', file: ord, text: 'i < 0 || i === n - 1 ? reasons.last : null', with: 'i < 0 ? reasons.last : null', suite: 'controls', check: 'group of settings, a list: the first row\'s ↑ and the last\'s ↓ greyed' },
+    { name: 'order arrows the wrong way', file: ord, text: "rows.indexOf(row) + (step === 'up' ? -1 : 1)", with: "rows.indexOf(row) + (step === 'up' ? 1 : -1)", suite: 'controls', check: 'group of settings, a list: ↓ moves its row one place down' },
+    { name: 'order arrows focus not kept', file: ord, text: 'if (!target || isOff(target) || document.activeElement === target) return;', with: 'return;', suite: 'controls', check: 'group of settings, a list: focus kept on the ↓ pressed' },
+    { name: 'order arrows focus left at an end', file: ord, text: "const target = pressed && isOff(pressed) ? arrows[step === 'up' ? 'down' : 'up'] : pressed;", with: 'const target = pressed;', suite: 'controls', check: 'group of settings, a list: ↑ to the top' },
+    { name: 'order arrows ends marked late', file: ord, text: 'markArrows();', with: '', suite: 'controls', check: 'group of settings, a list: ↑ to the top' },
+    { name: 'order arrows handle greyed alone', file: ord, text: "const off = handle.hasAttribute('disabled') ? (handle.dataset.tip ?? '') : null;", with: 'const off = null;', suite: 'controls', check: 'group of settings, a list: a handle greyed greys both' },
+    { name: 'order arrows hidden row an end', file: ord, text: 'const rows = shown(rowsBeside(handle)); places.set(', with: 'const rows = rowsBeside(handle); places.set(', suite: 'controls', check: 'group of settings, a list: with the first row hidden' },
+    { name: 'order arrows hiding unwatched', file: ord, text: "attributeFilter: ['hidden']", with: "attributeFilter: ['data-unwatched']", suite: 'controls', check: 'group of settings, a list: with the first row hidden' },
     // Settings, a pattern (H5, item 16): the side 230, sticky at 24 (84 under a top bar), the title's
     // line 40 14 over the tabs; 44 beside it the section, 820 at most, 1180 the whole; its heading's
     // line 40 level with the title, 14 under it the groups, 12 apart.

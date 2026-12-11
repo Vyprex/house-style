@@ -582,9 +582,10 @@ export const parts = [
         classes: ['hk-setting-group', 'hk-setting-group-head', 'hk-in-layer'],
         use: ['<section class="hk-setting-group" aria-labelledby="<its heading\'s id>"> holding first its <h3 class="hk-setting-group-head" id="…"> (an <svg class="hk-icon"> then its words), then its setting rows (.hk-setting-row, stacked or not).',
             'In a panel (a reader panel\'s cards): .hk-in-layer on the .hk-setting-group.',
-            'A list of the app\'s own among its rows (Home\'s shelves): a <div class="hk-list" role="group" aria-labelledby="<the heading\'s id>"> with no head row, its rows the list\'s with Drag to reorder and Switch on each row. A row switched off keeps its place and its handle: the app keeps the order and which are off apart, so a row switched back on comes back where it was.'],
+            'A list of the app\'s own among its rows (Home\'s shelves): a <div class="hk-list" role="group" aria-labelledby="<the heading\'s id>"> with no head row, its rows the list\'s with Drag to reorder and Switch on each row; its order being its purpose, <hk-order-arrows> in a column of 64 before the switch (↑ and ↓, one place a click, the one at an end greyed saying why; a move said as change from the row\'s hk-handle). A row switched off keeps its place and its handle: the app keeps the order and which are off apart, so a row switched back on comes back where it was.'],
         places: [{ part: 'setting', where: 'its rows, 16 apart' },
-            { part: 'list', where: 'a list of the app\'s own among its rows, on its ground (Home\'s shelves, each with a handle and a switch)' }] },
+            { part: 'list', where: 'a list of the app\'s own among its rows, on its ground (Home\'s shelves, each with a handle, ↑ ↓ and a switch)' },
+            { part: 'icon-button', picks: { small: 'on' }, where: '↑ and ↓ on each of Home\'s shelves, before its switch (hk-order-arrows draws them)' }] },
     { id: 'presets', name: 'Presets', group: 'settings', ...agreed(), line: 'The parts every app has, presets',
         options: [
             { id: 'keep', name: 'How a change is kept', says: 'Whether a change to a preset holds at once, with Undo, or waits for Save.', group: 'Keeping changes', default: 'undo', values: [
