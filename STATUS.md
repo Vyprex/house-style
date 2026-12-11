@@ -39,11 +39,12 @@ filter chip; then a tag that is no link (`span.hk-tag` still under the pointer, 
 with no border; Manhwara's `kit.css` patches both, which go at its H8 carry). The item's gate
 (`--changed 5fd11f2`) runs once at H8's fixes' end, not yet. Watched at low memory too:
 configurator's *turned off: tick boxes …* (failed once at 1.2 GB free, passed alone at 2.5).
-**Exact next step:** the first of *Then* below, the three-state facet menu's head line.
+Then the three-state facet menu's head line out of the recipes and `options.js` (this commit);
+the several-state line (*A series must have every genre picked*) kept, as not asked: the owner's
+to weigh. Its gate too at H8's fixes' end.
+**Exact next step:** the first of *Then* below, ↑ ↓ buttons on an ordering list's rows.
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
-H8 now — the three-state facet menu's head
-line out of the default (`recipes/list.js`, `menu.js`, `options.js`; the owner did not want it),
-↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
+H8 now — ↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
 group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
 (Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
 `kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes

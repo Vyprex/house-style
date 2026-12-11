@@ -15,13 +15,13 @@ const sortsOf = o => Object.entries(sortNames).filter(([v]) => v !== 'rating' ||
 /** Each sort's two orders, its own first, for the sort menu; Status has one, the statuses' own order. */
 const ordersOf = { title: 'A to Z|Z to A', chapter: 'Most read|Least read', status: 'Status', rating: 'Highest first|Lowest first', updated: 'Newest first|Oldest first' };
 /**
- * The filters that open facets: one of them, or several in columns under a grey line, or names found
- * by a field; the genres in three states (H6), each ticked, left out or off, the grey line telling of
- * the second press. The rare ones stand behind More where the list has it.
+ * The filters that open facets: one of them, or several in columns, or names found
+ * by a field; the genres in three states (H6), each ticked, left out or off, under no grey line (a
+ * description only where needed; Manhwara, 12-10). The rare ones stand behind More where the list has it.
  */
 const hasGenre = (s, g) => s.genres.some(x => x.toLowerCase() === g);
 const facetFilters = [
-    { id: 'f-genres', label: 'Genres', facets: 'three', values: genres.map(g => [g.toLowerCase(), g]), head: 'A series has every genre ticked and none crossed out · press again to leave one out',
+    { id: 'f-genres', label: 'Genres', facets: 'three', values: genres.map(g => [g.toLowerCase(), g]),
         test: (s, v, out = []) => v.every(g => hasGenre(s, g)) && !out.some(g => hasGenre(s, g)) },
     { id: 'f-type', label: 'Type', facets: 'one', values: types.map(t => [t.toLowerCase(), t]), test: (s, v) => v.includes(s.type.toLowerCase()) },
     { id: 'f-status', label: 'Status', facets: 'one', values: statuses.map(s => [s, statusNames[s]]), test: (s, v) => v.includes(s.status) },
@@ -289,7 +289,7 @@ ${list}
     const facetMenus = o.filters === 'facets' ? facetFilters.map(f => `
 <hk-menu id="${f.id}" label="${f.label}" facets="${f.facets}" style="--hk-count-digits: 2">${f.field
         ? `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${f.field}" aria-label="${f.field}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label><div class="hk-menu-list"></div>`
-        : `${f.head ? `<p class="hk-menu-head">${f.head}</p>` : ''}${f.facets !== 'one' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets !== 'one' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
+        : `${f.facets !== 'one' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets !== 'one' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';
     return `${appBar}${topOf(o, kind)}\n${placed}${bar}${barAsks}${menu}${statusMenu}${pickMenu}${morePanel}${facetMenus}`;

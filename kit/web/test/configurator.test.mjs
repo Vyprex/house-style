@@ -478,7 +478,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     // and shown on its button; the row's actions, Sync greyed, Edit's press said; the status pickers,
     // one menu each kind, no counts. As Sorts, the sorts and their orders, a sort said with its
     // own order; Count greyed, as only a filter has one, and no status counted. A filter: Genres in three states and in columns
-    // under its grey line, a second press leaving one out, said; Creator's names found as typed;
+    // under no grey line, a second press leaving one out, said; Creator's names found as typed;
     // Length's slider writing its count, said; Type picking one, Novel greyed with its count of 0.
     const pickIn = (menu, value) => `d.querySelector('#${menu} [data-value="${value}"]')?.click()`;
     const saidNow = `d.getElementById('said').textContent`;
@@ -504,7 +504,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     await opened('#menu?facets=three&columns=on&field=on&own=on&detail=on');
     const mf = JSON.parse(await inStage(`(() => { const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join()];
         const g = d.getElementById('app-genres');
-        r.push(g?.getAttribute('facets'), g?.querySelectorAll('.hk-menu-columns > [data-value]').length, g?.querySelector('.hk-menu-head')?.textContent.includes('press again to leave one out'));
+        r.push(g?.getAttribute('facets'), g?.querySelectorAll('.hk-menu-columns > [data-value]').length, !g?.querySelector('.hk-menu-head'));
         ${pickIn('app-genres', 'action')}; r.push(${saidNow}); ${pickIn('app-genres', 'action')}; r.push(${saidNow});
         const i = d.querySelector('#app-creator input'); if (i) { i.value = 'kang'; i.dispatchEvent(new Event('input', { bubbles: true })); }
         r.push([...d.querySelectorAll('#app-creator .hk-menu-list [data-value]')].map(b => b.dataset.value).join());
@@ -512,7 +512,7 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         r.push(d.querySelector('#app-length [data-own] .hk-count')?.textContent, ${saidNow});
         return JSON.stringify(r); })()`));
     ok(mf.join('|') === 'Genres,Creator,Length|three|6|true|Genres said change: in action, out none|Genres said change: in none, out action|Kang Bo-ra,Kang Ji-hoon|94|Length said slide: 120',
-        `menu stage: a filter, Genres in three states in columns under its grey line, a second press leaving one out, said; Creator's names found as typed; Length's slider writing its count, said (${JSON.stringify(mf)})`);
+        `menu stage: a filter, Genres in three states in columns under no grey line, a second press leaving one out, said; Creator's names found as typed; Length's slider writing its count, said (${JSON.stringify(mf)})`);
     await opened('#menu?facets=one&detail=on');
     const mo = JSON.parse(await inStage(`(() => { const t = d.getElementById('app-type'), novel = t?.querySelector('[data-value="novel"]');
         const r = [[...d.querySelectorAll('#stage hk-filter')].map(f => f.getAttribute('label')).join(), t?.getAttribute('facets'), novel?.getAttribute('aria-disabled'), novel?.querySelector('.hk-count')?.textContent];

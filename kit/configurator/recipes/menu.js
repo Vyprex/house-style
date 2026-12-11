@@ -2,7 +2,7 @@
 // page drew it. Choices: the Sort setting's menu, one of many (as Sorts, the sorts, then
 // the two orders of the one chosen), the actions on a row from its ⋮ or a right-click, Delete asking
 // first, and the status pickers, one menu for each kind. A filter: its chips over a list, Type
-// picking one, Genres several (in three states, left out on a second press), in columns with that
+// picking one, Genres several (in three states, left out on a second press, no grey line), in columns with that
 // option; with Search box, Creator's names found as they are typed; with Slider, Length's value of
 // its own. With Count (a filter's alone), each facet's count at its end, the series picking it
 // would leave (a facet leaving none greyed, saying why). What each said is written under it; opening, choosing and closing are the kit's.
@@ -20,7 +20,7 @@ const sorts = [['added', 'Recently added', 'descending', 'Newest first|Oldest fi
     ['read', 'Last read', 'descending', 'Newest first|Oldest first'], ['unread', 'Unread chapters', 'descending', 'Most first|Fewest first']];
 const genreCounts = [['action', 'Action', 35], ['fantasy', 'Fantasy', 44], ['adventure', 'Adventure', 21], ['drama', 'Drama', 18], ['comedy', 'Comedy', 9], ['romance', 'Romance', 12]];
 const typeCounts = [['manhwa', 'Manhwa', 153], ['manhua', 'Manhua', 35], ['manga', 'Manga', 11], ['novel', 'Novel', 0]];
-const heads = { several: 'A series must have every genre picked', three: 'A series has every genre ticked and none crossed out · press again to leave one out' };
+const heads = { several: 'A series must have every genre picked' };
 /** The series with at least n chapters: the library's, between the card's figures. */
 const lengths = [[1, 199], [50, 152], [100, 109], [200, 38], [300, 0]];
 const atLeast = n => { const i = lengths.findIndex(([m]) => m >= n), [[a, x], [b, y]] = i <= 0 ? [lengths[0], lengths[0]] : [lengths[i - 1], lengths[i]];
@@ -65,7 +65,7 @@ function filter(o) {
         ? `<button data-value="${v}" aria-disabled="true" data-tip="No series found is a ${n.toLowerCase()}">${n}${count(o, c)}</button>` : `<button data-value="${v}">${n}${count(o, c)}</button>`);
     const main = mode === 'one'
         ? `<hk-menu id="app-type" label="Type" facets="one"${digits}>${typeCounts.map(facet).join('')}</hk-menu>`
-        : `<hk-menu id="app-genres" label="Genres" facets="${mode}"><p class="hk-menu-head">${heads[mode]}</p>
+        : `<hk-menu id="app-genres" label="Genres" facets="${mode}">${heads[mode] ? `<p class="hk-menu-head">${heads[mode]}</p>` : ''}
         ${o.columns === 'on' ? `<div class="hk-menu-columns">${genreCounts.map(facet).join('')}</div>` : genreCounts.map(facet).join('')}</hk-menu>`;
     const chips = [mode === 'one' ? ['app-type', 'Type'] : ['app-genres', 'Genres'], o.field === 'on' && ['app-creator', 'Creator'], o.own === 'on' && ['app-length', 'Length']].filter(Boolean);
     const creator = o.field === 'on' ? `
