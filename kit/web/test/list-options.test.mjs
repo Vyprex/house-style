@@ -1214,6 +1214,36 @@ ok([1400, 900].every(w => { const r = cardRow[w]; return r.shown === r.tracks &&
 const card = cardRow[1400];
 ok(card.pictureToText === 18 && card.titleFull && card.textEnd === 0 && card.underLine === 6 && card.title === '16px 650' && card.height >= 116,
     `one row of cards: the text 18 after the picture to the card's inset, its title the text's width, 16 px 650, the controls 6 under the grey line, the card 116 high at least (${JSON.stringify(card)})`);
+// A card whose text holds links of its own (H8; Manhwara's search results): the picture and the title
+// each a link, standing where a card's a.hk-row-main puts them, picked or not; its end where a card's
+// is, at one place down the list. Under the pointer on the picture, the title in the accent; a link
+// of its own goes where it leads, not to the series.
+const linkedOf = `JSON.stringify((() => { const cards = [...document.querySelectorAll('#stage .hk-card-list > .hk-card')].filter(c => c.checkVisibility()), c = cards[0], R = e => e.getBoundingClientRect(), at = (e, x = R(c).left) => Math.round((R(e).left - x) * 10) / 10;
+    const pic = c.querySelector('.hk-picture'), text = c.querySelector('.hk-row-text'), title = text.firstElementChild, end = c.querySelector('.app-card-end');
+    return { picture: at(pic), size: Math.round(R(pic).width) + 'x' + Math.round(R(pic).height), title: at(title), end: Math.round((R(c).right - R(end).right) * 10) / 10,
+        ends: new Set(cards.map(x => Math.round(R(x.querySelector('.app-card-end')).left * 10))).size, opener: pic.tagName + '/' + title.tagName,
+        links: text.querySelectorAll(':scope > .hk-secondary a').length, height: Math.round(R(c).height) }; })())`;
+const linkedCards = {};
+for (const picks of ['on', 'off']) {
+    await onStage(`kind=cards&opens=on&picks=${picks}`); await settled();
+    const plain = JSON.parse(await p.js(linkedOf));
+    await onStage(`kind=cards&opens=on&links=on&picks=${picks}`); await settled();
+    linkedCards[picks] = { plain, linked: JSON.parse(await p.js(linkedOf)) };
+}
+ok(Object.values(linkedCards).every(({ plain, linked }) => linked.picture === plain.picture && linked.title === plain.title && linked.end === plain.end && linked.size === '64x90'
+    && linked.ends === 1 && linked.opener === 'A/A' && linked.links >= 1 && linked.height >= 116),
+    `cards with links of their own: the picture and the title each a link, where a card's stand, picked or not; the end where a card's is, one place down the list (${JSON.stringify(linkedCards)})`);
+const linkedPicture = await p.centre('#stage .hk-card > a.hk-picture');
+await p.mouse('mouseMoved', linkedPicture.x, linkedPicture.y, 'none'); await eased();
+const linkedHover = await p.js(`(() => { const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe); const a = getComputedStyle(probe).color; probe.remove();
+    return getComputedStyle(document.querySelector('#stage .hk-card > .hk-row-text > a:first-child')).color === a; })()`);
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
+await p.click('#stage .hk-card > .hk-row-text > .hk-secondary a'); await settled();
+const linkSaid = await p.js(`document.getElementById('said').textContent`);
+await p.click('#stage .hk-card > .hk-row-text > a:first-child'); await settled();
+const titleSaid = await p.js(`document.getElementById('said').textContent`);
+ok(linkedHover && /^Went to: /.test(linkSaid) && /^Opened: /.test(titleSaid),
+    `cards with links of their own: the title in the accent under the pointer on the picture; a link of its own goes where it leads (${linkSaid}), the title opens (${titleSaid})`);
 // The continue buttons of a list: one width, what the widest needs, never under the app's 144; a
 // button's words made longer widen all of them, none cut, in rows (the column, floor and width, at
 // 1400 and at 520, where the columns stand at their floors once the words are longer), at a card's

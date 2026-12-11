@@ -45,12 +45,14 @@ no low memory: the pointer left over a card (fixed in the check). Low memory doe
 button just after `.hk-setting-group-head`, no height of its own; its commit), in the same gate;
 with it the ↑ ↓ catalogue entry moved to the list's (configurator failed on it since 55541f3, which
 ran no configurator). Controls' *long text: More pressed* failed once at 2.9 GB free, passing rerun.
-**Done 12-11, fourth and fifth:** stacked fields in a dialog 39 → 23, and a password's eye
-(`.hk-field-eye`; their commits), in the same gate; Manhwara drops `.login-fields` at its H8 carry.
-**Exact next step, Manhwara's still open (the plan, Claude's on the owner's word above):** the
-card with links of its own (its § Now, *For the house interface*), into H8. To talk over with the owner (variants on
-`kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes
-too (H8 takes fixes): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's
+**Done 12-11, fourth to sixth** (their commits, in the same gate): stacked fields in a dialog
+39 → 23, a password's eye (`.hk-field-eye`), a card whose text holds links of its own (*Links in
+a card's text*); Manhwara drops `.login-fields` and its `.search-results` grid (keeping its wide
+380 column) at its H8 carry. Low memory fails list-options' *sub-rows … 240 ms* too (1.4 GB).
+**Exact next step (the plan, Claude's on the owner's word above):** Manhwara's requests are
+answered but those to talk over with the owner (variants on `kit.html`): the facet menu's search
+field, its uneven sides, its width while open. Next Agora's fixes, into H8 (H8 takes fixes), each
+its commit, then H8's fixes' gate (`--changed 5fd11f2`, its numbers to the owner first): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's
 hover/expanded specificity, `.hk-segmented` centring and track on `--surface-low`, `.hk-badge`
 centring, the scrollbar's arrows before its first measure, a dialog's input flash on closing,
 Ctrl K closing the popup. Agora's new parts (several-line and code fields with Vocara's and

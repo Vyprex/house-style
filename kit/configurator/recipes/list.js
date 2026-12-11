@@ -160,9 +160,17 @@ function itemOf(s, o, kind, print) {
     // A card's own controls at its end, in columns of their own: continue (as wide as the list's
     // widest needs, never under 144), the status, the rating. In one row, under its text, wrapping.
     const ends = [o.continue === 'on' && ['max(144px, var(--hk-continue, 0px))', continueOf(s)], ['120px', statusOf(o, s)], o.rating === 'on' && [rated, ratingBox(s)]].filter(Boolean);
+    // Links of its own under the grey line (Manhwara's makers): the picture and the title each an opener, as in one row.
+    const linked = kind === 'cards' && o.links === 'on';
+    const creatorLink = name => `<a href="#creator-${esc(name.toLowerCase().replace(/\W+/g, '-'))}">${esc(name)}</a>`;
+    const links = linked ? `<span class="hk-secondary">By ${creatorLink(s.author)}${s.artist === s.author ? '' : ` and ${creatorLink(s.artist)}`}</span>` : '';
+    const ownText = `<span class="hk-row-text">${o.opens === 'on' ? `<a href="#series-${s.id}">${esc(s.title)}</a>` : `<span>${esc(s.title)}</span>`}${secondary}${links}`;
     if (kind === 'cards' && o['one-row'] === 'on') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
-        ${opener(o, s, 'hk-picture', `<img src="${cover}" alt="">`)}<span class="hk-row-text">${o.opens === 'on' ? `<a href="#series-${s.id}">${esc(s.title)}</a>` : `<span>${esc(s.title)}</span>`}${secondary}
+        ${opener(o, s, 'hk-picture', `<img src="${cover}" alt="">`)}${ownText}
         <span class="app-card-controls">${ends.map(e => e[1]).join('')}</span></span></div>`;
+    if (linked) return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
+        ${opener(o, s, 'hk-picture', `<img src="${cover}" alt="">`)}${ownText}</span>
+        <span class="app-card-end" style="grid-template-columns: ${ends.map(e => e[0]).join(' ')}">${ends.map(e => e[1]).join('')}</span></div>`;
     if (kind === 'cards') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt=""><span class="hk-row-text"><span>${esc(s.title)}</span>${secondary}</span>`)}
         <span class="app-card-end" style="grid-template-columns: ${ends.map(e => e[0]).join(' ')}">${ends.map(e => e[1]).join('')}</span></div>`;
@@ -440,12 +448,14 @@ function setup(root, o, { demo, said }) {
     root.querySelector('.hk-list-tools hk-sort-direction:not([menu])')?.addEventListener('sort', e => { sortBy = { value: 'updated', order: e.detail.order }; show(); });
     root.querySelector('.hk-list-top .hk-search input')?.addEventListener('input', typed);
     root.addEventListener('click', e => { if (e.target.closest('[data-clear-filters]:not([aria-disabled="true"])')) clear(); });
-    // A row that opens its series: the app goes to the series' page; here it says so.
+    // A row that opens its series: the app goes to the series' page; here it says so. A card's own
+    // link (an author's) goes to its own page.
     root.addEventListener('click', e => {
-        const a = e.target.closest('a[href^="#series-"]');
+        const a = e.target.closest('a[href^="#series-"], a[href^="#creator-"]');
         if (!a) return;
         e.preventDefault();
-        said.textContent = `Opened: ${series.find(s => '#series-' + s.id === a.getAttribute('href'))?.title}`;
+        said.textContent = a.matches('[href^="#creator-"]') ? `Went to: ${a.textContent}`
+            : `Opened: ${series.find(s => '#series-' + s.id === a.getAttribute('href'))?.title}`;
     });
     // A row opened or closed: the sample has its chapters written already; an app may draw them now.
     root.addEventListener('change', e => { if (e.target.closest('.hk-row-toggle')) said.textContent = `The toggle said change: ${e.detail.value}`; });

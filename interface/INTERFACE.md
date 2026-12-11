@@ -681,7 +681,10 @@ the first built so (H5); a part built before follows when it is next changed.
   picker, a continue button (in place of the figures; at a card's end; across a cover card under its title) and a
   rating (56, after the status; on the status's line under a cover), as Manhwara's library (H3); sub-rows opening in place (in a scrolling box of their own, their words under the title; built so far for a list on the page that does not pick); the typed words marked; the
   picture and title opening the thing (a link, or a button where it has no address; the title in
-  the accent under the pointer; only they open it, the tick box still picks).
+  the accent under the pointer; only they open it, the tick box still picks; on a card whose text
+  holds links of its own, as Manhwara's search results their makers and genres, a link cannot hold
+  them, so the picture and the title are each a link, as in *One row*, and the picture, the text
+  and the card's end its columns, the end's room the app's so it lines up down the list, H8).
   *Groups* under headings (a status, a day: *Today*, *Yesterday*), each with its own pick-all
   where the list picks; without picking, groups still share one grid (Manhwara's queue,
   *Finished*, *On this PC*), and a heading with no tick box before it starts at the list's

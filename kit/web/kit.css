@@ -1533,6 +1533,15 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     mask-image: linear-gradient(90deg, #000 30%, transparent 85%);
 }
 .hk-card:hover > .hk-card-art { opacity: var(--art-fade); }
+/* A card whose text holds links of its own (H8; Manhwara's search results, the makers and genres
+   under the title): a link cannot hold links, so the picture and the title are each an opener, as
+   in one row (below: a.hk-picture holding its img, an <a> first in the .hk-row-text), and the
+   picture, the text and the end are the card's columns, the text 2 in to stand 18 after the
+   picture, as in a .hk-row-main. The end's room is the app's, as for any card, so it lines up down
+   the list. Cards in one row take their own columns after this. */
+.hk-card-list > .hk-card:has(> .hk-picture) { grid-template-columns: 20px auto minmax(0, 1fr) auto; }
+.hk-card-list > .hk-card:has(> .hk-picture):not(:has(> .hk-check)) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.hk-card > .hk-row-text { margin-inline-start: 2px; }
 /* Cards in one row (.hk-one-row, H5, item 11; Manhwara's Continue reading): side by side, as many as
    fit at --hk-card-width (Manhwara's 340), 20 apart as the cover grid's across, the rest not drawn
    (columns.js marks them data-hk-past, as for covers). A card a third of the line wide has no room
@@ -1545,7 +1554,6 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-card-list.hk-one-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hk-card-width, 340px), 1fr)); gap: 20px; }
 .hk-card-list.hk-one-row > .hk-card { grid-template-columns: 20px auto minmax(0, 1fr); }
 .hk-card-list.hk-one-row > .hk-card:not(:has(> .hk-check)) { grid-template-columns: auto minmax(0, 1fr); }
-.hk-one-row > .hk-card > .hk-row-text { margin-inline-start: 2px; }
 :where(.hk-one-row > .hk-card > .hk-row-text) > :not(:first-child, .hk-secondary) { overflow: visible; }
 .hk-card > .hk-picture > img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .hk-card > a.hk-picture { cursor: pointer; }

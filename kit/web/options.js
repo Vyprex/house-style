@@ -451,6 +451,9 @@ export const parts = [
                 needs: { kind: ['page', 'box', 'layer'] }, why: 'a card always has its grey line, a cover none' },
             { id: 'opens', name: 'Title opens the item', says: 'The picture and the title open the item.', group: 'Rows', onoff: true, default: 'off',
                 how: 'a.hk-row-main (a button where the thing has no address) holding the picture and the title; on a cover, the .hk-cover-picture and the .hk-cover-title each, a button title\'s words in a span' },
+            { id: 'links', name: 'Links in a card\'s text', says: 'Under a card\'s title, links of its own (the author and the artist); the picture and the title still open the item.', group: 'Rows', onoff: true, default: 'off',
+                how: 'a link cannot hold links, so in place of a.hk-row-main the picture and the title are each an opener, as in one row: <a class="hk-picture" href> holding its img, then an <a href> first in the .hk-row-text, the links (<a href>) in a line of their own, .hk-secondary, under the grey line; the card\'s columns the picture, the text and its end, whose room the app gives, so it lines up down the list',
+                needs: { kind: ['cards'], opens: ['on'] }, why: { kind: 'it is a card\'s', opens: 'the title opens the item past its links' } },
             { id: 'bar', name: 'Bar in a column', says: 'A bar in a column of its own, its figures after it.', group: 'Rows', default: 'none', values: [
                 { id: 'none', name: 'None' },
                 { id: 'progress', name: 'Progress', how: '.hk-row-bar in a row\'s cell holding .hk-progress (.halted amber where it stopped), then its figures, .hk-secondary.hk-figures, in a room of --hk-bar-count (76px by default)' },
