@@ -1002,17 +1002,28 @@ ok(stats.lead === '15px 600' && stats.gold && stats.star === 16 && stats.note ==
 ok(stats.rank === '600' && stats.rankInk && stats.link, 'line of figures: the rank in ink 600, the type a link in the accent ' + JSON.stringify(stats));
 // Tags: pills 24 high, padding 0 10, 12 px muted on the highest surface, 6 apart; under the pointer
 // the accent on its tint, never underlined.
-const tagLook = () => p.js(`(() => { ${tokenColour} const t = document.querySelector('#tags-card .hk-tag'), s = getComputedStyle(t), r = t.getBoundingClientRect(), n = t.nextElementSibling.getBoundingClientRect();
-    return { h: r.height, pad: s.paddingLeft + ' ' + s.paddingRight, size: s.fontSize, pill: parseFloat(s.borderTopLeftRadius) >= r.height / 2, gap: Math.round((n.left - r.right) * 10) / 10,
-        muted: s.color === ink('var(--text-muted)'), high: s.backgroundColor === ground('var(--surface-high)'),
+const tagLook = (sel = '#tags-card .hk-tag') => p.js(`(() => { ${tokenColour} const t = document.querySelector('${sel}'), s = getComputedStyle(t), r = t.getBoundingClientRect(), n = t.nextElementSibling?.getBoundingClientRect();
+    return { h: r.height, pad: s.paddingLeft + ' ' + s.paddingRight, size: s.fontSize, pill: parseFloat(s.borderTopLeftRadius) >= r.height / 2, gap: n && Math.round((n.left - r.right) * 10) / 10,
+        border: s.borderTopWidth + ' ' + s.borderTopStyle, muted: s.color === ink('var(--text-muted)'), high: s.backgroundColor === ground('var(--surface-high)'),
         accent: s.color === ink('var(--accent)'), tint: s.backgroundColor === ground('var(--accent-soft)'), line: s.textDecorationLine }; })()`);
 const tag = await tagLook();
 ok(tag.h === 24 && tag.pad === '10px 10px' && tag.size === '12px' && tag.pill && tag.gap === 6 && tag.muted && tag.high,
     'tags: pills 24 high, padding 0 10, 12 px in the muted grey on the highest surface, 6 apart ' + JSON.stringify(tag));
+const tagOver = async sel => { const at = await p.centre(sel); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const over = await tagLook(sel); await p.mouse('mouseMoved', 5, 5, 'none'); await eased(); return over; };
 {
-    const at = await p.centre('#tags-card .hk-tag'); await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
-    const over = await tagLook(); await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    const over = await tagOver('#tags-card .hk-tag');
     ok(over.accent && over.tint && over.line === 'none', 'tags: under the pointer the accent on its tint, never underlined ' + JSON.stringify(over));
+}
+// A button.hk-tag (the app moves itself) the same pill, no border, the same under the pointer; a
+// span.hk-tag leads nowhere and stays still under the pointer.
+{
+    const moving = await tagLook('#tag-moving'), movingOver = await tagOver('#tag-moving');
+    ok(moving.h === 24 && moving.pad === '10px 10px' && moving.size === '12px' && moving.border.startsWith('0px') && moving.muted && moving.high && movingOver.accent && movingOver.tint,
+        'tags: a button tag the same pill with no border, the accent on its tint under the pointer ' + JSON.stringify([moving, movingOver]));
+    const still = await tagLook('#tag-still'), stillOver = await tagOver('#tag-still');
+    ok(still.h === 24 && still.muted && still.high && stillOver.muted && stillOver.high,
+        'tags: a tag that leads nowhere (a span) the same pill, still under the pointer ' + JSON.stringify([still, stillOver]));
 }
 // A long text, folded: six lines or more cut at three, More under it; pressed, whole and Less; a text
 // of four lines whole, no button.

@@ -1816,13 +1816,15 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 /* Tags (.hk-tags of a.hk-tag, H5 item 13; a series' genres): links to what shares the tag, drawn
    as pills, a link's second look (INTERFACE.md, Which control for what 9): 24 high, padding 0 10,
    12 px in the muted grey on the highest surface, 6 apart; under the pointer the accent on its
-   tint, never underlined. A chip chooses; a tag goes. */
+   tint, never underlined. A chip chooses; a tag goes. A button.hk-tag (the app moves itself) looks
+   the same, no border; a span.hk-tag leads nowhere and stays still under the pointer (H8,
+   Manhwara's site genres). */
 .hk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .hk-tag {
-    display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-pill);
+    display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 0; border-radius: var(--radius-pill);
     background: var(--surface-high); color: var(--text-muted); font-size: var(--type-small); white-space: nowrap;
 }
-.hk-tag:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.hk-tag:where(a, button):hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 /* The description (hk-more, H5 item 13): 14 px in the muted grey, 820 at most. A text of six lines
    or more is cut at three (controls.js measures it, [cut]), More / Less, an inline button, under
    it; a shorter one is whole and has no button, so More never hides a line or two. */

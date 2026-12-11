@@ -33,16 +33,15 @@ handle all of it is your decision").** Manhwara's 24: done in H8 already Back, B
 icon and types, the address under a layer, Pause all, the cursor, `places.js`, the row end's
 press, the search's shape, own rows marked, the bulk fades, faint boxes, the preset editor,
 *Movement*; Sonora's dialog (ae99e14). Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
-**Done 12-11, committed with this § Now (15 faults by name: 15 ran, 15 caught, 0 missed; 5 of them older stepper faults rewritten for the new code):** `keyOf` no key with the Windows key
-(⌘), the editor listening on (`controls.js`, layers check, 2 faults); the stepper's four (its words
-found in a row's heading, its field's change stopped, Esc folding the list wherever the focus is
-but in a layer over it, `keys="ArrowLeft ArrowRight"` naming them in the arrows' tips; controls
-checks, 6 faults; the layer-over case has no check yet); the filter chip's `label` and `menu`
-observed, its ×'s name following (`layers.js`, a layers check, 2 faults). controls 263 checks,
-layers 237, passed. The item's gate (`--changed 5fd11f2`) runs once at H8's fixes' end, not yet.
-**Exact next step:** the first of *Then* below, a tag that is no link.
+**Done 12-11 (2120c60, then this § Now's commit; the messages hold the numbers):** the Windows
+key, the stepper's four (Esc with the focus in a layer over the list has no check yet), the
+filter chip; then a tag that is no link (`span.hk-tag` still under the pointer, `button.hk-tag`
+with no border; Manhwara's `kit.css` patches both, which go at its H8 carry). The item's gate
+(`--changed 5fd11f2`) runs once at H8's fixes' end, not yet. Watched at low memory too:
+configurator's *turned off: tick boxes …* (failed once at 1.2 GB free, passed alone at 2.5).
+**Exact next step:** the first of *Then* below, the three-state facet menu's head line.
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
-H8 now — a tag that is no link (`span.hk-tag` with no hover), the three-state facet menu's head
+H8 now — the three-state facet menu's head
 line out of the default (`recipes/list.js`, `menu.js`, `options.js`; the owner did not want it),
 ↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
 group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye

@@ -314,7 +314,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
    item 13; a series' genres): a pill 24 high, 12 px in the muted grey on the highest surface,
    under the pointer the accent on its tint, never underlined, going to what shares the tag. A
    row of genres in the accent would be as loud as the shelves were; the ground says it acts. A
-   chip chooses; a tag goes.
+   chip chooses; a tag goes. A tag that leads nowhere (a site's genres no search takes, H8) is the
+   same pill, still under the pointer, as text is.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*). In a stacked setting row the value and the arrow stand at the name line's end, the
