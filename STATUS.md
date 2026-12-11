@@ -33,16 +33,20 @@ handle all of it is your decision").** Manhwara's 24: done in H8 already Back, B
 icon and types, the address under a layer, Pause all, the cursor, `places.js`, the row end's
 press, the search's shape, own rows marked, the bulk fades, faint boxes, the preset editor,
 *Movement*; Sonora's dialog (ae99e14). Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
-**Done 12-11 (2120c60, then this § Now's commit; the messages hold the numbers):** the Windows
-key, the stepper's four (Esc with the focus in a layer over the list has no check yet), the
-filter chip; then a tag that is no link (`span.hk-tag` still under the pointer, `button.hk-tag`
-with no border; Manhwara's `kit.css` patches both, which go at its H8 carry). The item's gate
-(`--changed 5fd11f2`) runs once at H8's fixes' end, not yet. Watched at low memory too:
-configurator's *turned off: tick boxes …* (failed once at 1.2 GB free, passed alone at 2.5).
-Then the three-state facet menu's head line out of the recipes and `options.js` (this commit);
-the several-state line (*A series must have every genre picked*) kept, as not asked: the owner's
-to weigh. Its gate too at H8's fixes' end.
-**Exact next step:** the first of *Then* below, ↑ ↓ buttons on an ordering list's rows.
+**Done 12-11 (2120c60, 1b7b412, b25a870):** their gate (`--changed 5fd11f2`) at H8's fixes' end;
+Esc in a layer over the list has no stepper check yet; Manhwara's `kit.css` patches of `.hk-tag`
+go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh. Watched at
+low memory too: configurator's *turned off: tick boxes …*.
+**Half-done 12-11, uncommitted on the newer device (handover at 150k):** ↑ ↓ on an ordering
+list's rows: `<hk-order-arrows>` in `order.js` (ends greyed by `markArrows`, a click through
+`moveTo(…, step)`, `focusBack` on the arrow or the other), icons `move-up`/`move-down` (Lucide
+arrows, `icons.mjs` rerun on lucide-static 1.56.0), `kit.css`, `elements.d.ts`, INTERFACE.md,
+`options.js`, Home's shelves in `fixture.html` and `recipes/setting-group.js`, 12 checks in
+`controls.test.mjs`. First run: 274 ok, 4 failed: two new checks expected "a,b" (fixed, not
+rerun); slider mark and themes' *the one on 2 px*, likely low memory (1.4 GB free), to confirm.
+**Exact next step:** rerun `node kit/web/test/controls.test.mjs`; then the reorder, themes,
+catalogue, list-options and types suites; write faults for the new checks in `faults.mjs` (`ord`
+file, suite `controls`), `--planted`, commit and push; the gate at H8's fixes' end as above.
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
 H8 now — ↑ ↓ buttons on an ordering list's rows (the owner's spec 12-06, Manhwara's § Next), an action at a
 group heading's end (*Restore*), stacked fields' gap in a dialog (39 → about 23), a password eye
