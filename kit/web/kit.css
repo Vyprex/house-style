@@ -775,6 +775,14 @@ hk-field > label { font-size: var(--type-secondary); color: var(--text-muted); }
    Its ground one step up, where it stands (a group of settings raises both). */
 :is(.hk-input, hk-field input):focus { border-color: var(--text-muted); background: var(--hk-field-focus, var(--surface)); }
 hk-field[aria-invalid="true"] input { border-color: var(--danger); }
+/* A password's eye (H8; Manhwara's Asura login; controls.js puts it): a small icon button 4 in from
+   the end of its box, over it, the box keeping room so what is typed never runs under it; whatever
+   follows in the row stays 8 after the box. Edge's own eye is not drawn beside it. Its change is
+   said aloud from a line out of sight, out of the field's flow. */
+hk-field input:has(+ .hk-field-eye) { padding-inline-end: calc(var(--icon-button-small) + 8px); }
+hk-field .hk-field-eye { position: relative; margin-inline: calc(-1 * (var(--icon-button-small) + 4px + var(--space-2))) 4px; }
+hk-field input::-ms-reveal { display: none; }
+.hk-field-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A number field (hk-number): a field, its figures centred and of one width, no spinner arrows (↑ and
    ↓ step it). 40 high and 80 wide; small (.small), 32 × 56 in 13 px, in a row and in the selection
    bar, which gives its field the class. Its width is the app's where its figures want

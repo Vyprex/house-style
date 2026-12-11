@@ -245,7 +245,9 @@
                 </div></div>
             <div class="kp-control"><h3>12 · A field</h3>
                 <hk-field id="folder-field" default="Midnight Blue"><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"><hk-reset for="folder-field"></hk-reset><button class="hk-button" data-confirm>Rename</button></div></hk-field>
-                <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p></div>
+                <p class="hk-note">Empty, or over 24 letters, is wrong: the reason has its line, and Rename greys.</p>
+                <form id="password-form"><hk-field id="password-field"><label>Password</label><div class="hk-field-row"><input type="password" value="hunter22" autocomplete="off"><button class="hk-button" type="submit">Log in</button></div></hk-field></form>
+                <p class="hk-note">A password: its eye shows what is typed and hides it again; Log in hides it.</p></div>
             <div class="kp-control"><h3>A number field</h3>
                 <div class="hk-setting-row"><span class="hk-setting-label">Wait between pages</span>
                     <hk-reset for="n-wait"></hk-reset><hk-number id="n-wait" min="0" max="5000" step="50" value="1500" default="500" unit=" ms" label="Wait between pages" required data-say style="--hk-number-width: 96px"></hk-number></div>
@@ -652,6 +654,7 @@ import '../marker.js';
             said.textContent = 'Shelves: as they came';
         });
     }
+    document.getElementById('password-form').addEventListener('submit', e => { e.preventDefault(); said.textContent = 'Logged in'; });
     for (const type of ['change', 'confirm', 'leave', 'step']) document.addEventListener(type, e => {
         if (e.target.closest?.('[data-say], hk-field')) said.textContent = `${e.target.localName} said ${type}: ${JSON.stringify(e.detail?.value)}`;
     });

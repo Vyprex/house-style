@@ -32,6 +32,8 @@ export const names = {
     pause: 'pause', resume: 'play',
     // A score, in a line of figures (a site's rating; H5, item 13): its star, in --score.
     score: 'star',
+    // A password field's eye (H8; Manhwara's Asura login): show what is typed, and hide it again.
+    'show-password': 'eye', 'hide-password': 'eye-off',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',

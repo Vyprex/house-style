@@ -650,6 +650,37 @@ await p.clickAt(caption.x, caption.y); await settled();
 ok(await p.js(`!document.activeElement.closest('#folder-field') && document.querySelector('#folder-field input').getAttribute('aria-labelledby') === document.querySelector('#folder-field label').id`),
     'field: a click on its caption takes no caret; the caption still names the field');
 
+// A password's eye (H8; Manhwara's Asura login): at the end inside its box, its name saying what it
+// will do; a press shows what is typed, the caret left in the field; Log in hides it again.
+const pw = '#password-field';
+const eyeAt = () => p.js(`(() => { const f = document.querySelector(${JSON.stringify(pw)}), i = f.querySelector('input'), e = f.querySelector('.hk-field-eye'), go = f.querySelector('[type="submit"]');
+    if (!e) return { type: i.type, eye: 'none' };
+    const b =i.getBoundingClientRect(), r = e.getBoundingClientRect(), s = go.getBoundingClientRect();
+    return { type: i.type, name: e.getAttribute('aria-label'), off: e.innerHTML.includes('m2 2 20 20'), end: b.right - r.right, mid: (b.top + b.bottom) / 2 - (r.top + r.bottom) / 2,
+        room: parseFloat(getComputedStyle(i).paddingRight) - (b.right - r.left), after: s.left - b.right, tall: f.getBoundingClientRect().height - document.getElementById('folder-field').getBoundingClientRect().height,
+        heard: f.querySelector('.hk-field-said').textContent, inField: document.activeElement === i, onEye: document.activeElement === e }; })()`);
+const eye0 = await eyeAt();
+ok(eye0.type === 'password' && eye0.name === 'Show password' && !eye0.off && Math.abs(eye0.end - 4) < 0.5 && Math.abs(eye0.mid) < 0.5 && eye0.room >= 4 && Math.abs(eye0.after - 8) < 0.5 && Math.abs(eye0.tall) < 0.5,
+    `field: a password's eye at the end inside its box, 4 in, the box keeping its room, Log in 8 after the box, the field no taller (${JSON.stringify(eye0)})`);
+await p.click(pw + ' input'); await settled();
+await p.click(pw + ' .hk-field-eye'); await settled();
+const eye1 = await eyeAt();
+ok(eye1.type === 'text' && eye1.name === 'Hide password' && eye1.off && eye1.inField && eye1.heard === 'Password shown', `field: the eye pressed shows the password, the caret still in the field, said aloud (${JSON.stringify(eye1)})`);
+await p.click(pw + ' .hk-field-eye'); await settled();
+const eye2 = await eyeAt();
+ok(eye2.type === 'password' && eye2.name === 'Show password' && !eye2.off && eye2.inField && eye2.heard === 'Password hidden', `field: pressed again it hides it (${JSON.stringify(eye2)})`);
+await p.key('Tab'); await p.key(' '); await settled();
+const eye3 = await eyeAt();
+ok(eye3.onEye && eye3.type === 'text' && eye3.name === 'Hide password', `field: the eye from the keys, focus kept on it (${JSON.stringify(eye3)})`);
+await p.click(pw + ' [type="submit"]'); await settled();
+const eye4 = await eyeAt();
+ok(eye4.type === 'password' && eye4.name === 'Show password' && !eye4.off && (await said()) === 'Logged in', `field: its form sent, the password hidden again (${JSON.stringify(eye4)})`);
+const closedHidden = await p.js(`new Promise(done => { const d = document.createElement('dialog'); d.className = 'hk-dialog';
+    d.innerHTML = '<div class="hk-dialog-body"><hk-field><label>Password</label><div class="hk-field-row"><input type="password" value="x"></div></hk-field></div>';
+    document.body.append(d); d.showModal(); d.querySelector('.hk-field-eye').click(); const shown = d.querySelector('input').type;
+    d.addEventListener('close', () => { const after = d.querySelector('input').type; d.remove(); done(shown + ' then ' + after); }, { once: true }); d.close(); })`);
+ok(closedHidden === 'text then password', `field: its dialog closed, the password hidden again (${closedHidden})`);
+
 // Colour
 await p.centre('#s-accent .hk-color-square');
 const sq = await p.js(`(() => { const r = document.querySelector('#s-accent .hk-color-square').getBoundingClientRect(); return { x: r.x + r.width * 0.9, y: r.y + r.height * 0.1 }; })()`);

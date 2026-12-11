@@ -352,7 +352,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
     caret says where (Manhwara's accent focus gives way, and its search fields' 38 and 36 and
     icon 18 the kit's 40 and 16; H3). Fields one under another in a dialog have only the room the
     upper keeps for its reason between them, 23 from its box to the next caption (Manhwara's
-    Asura login, Email then Password: the dialog's gap added to it made 39, too big; H8).
+    Asura login, Email then Password: the dialog's gap added to it made 39, too big; H8). A
+    password field has an eye, a small icon button 4 in from its box's end, the box keeping room
+    for it: *Show password* shows what is typed, *Hide password* hides it again, the change said
+    aloud; a press with the pointer leaves the caret where it was. It is hidden again as its form
+    is sent, so a password manager sees a password, and as its dialog closes; the system's own eye
+    (Edge's) is not drawn beside it (Manhwara's Asura login; every app with a login, H8).
 
 ### Icons and signs
 
@@ -383,6 +388,7 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | a row one place up (where the order is the list's purpose) | `arrow-up` | one place down | `arrow-down` |
   | paused, pause (work the owner holds) | `pause` | resume | `play` |
   | a score, a rating (in `--score`; H5, item 13) | `star` | | |
+  | show a password (its field's eye) | `eye` | hide it again | `eye-off` |
   | the kit's groups of parts (the configurator; H7): the look | `droplet` | controls | `sliders-vertical` |
   | menus, panels and dialogs | `panel-right` | lists | `rows-3` |
   | messages and states | `message-square` | content | `file-text` |

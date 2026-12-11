@@ -975,7 +975,39 @@ class HkField extends HTMLElement {
             if (e.key === 'Escape') { if (!this.closest('dialog, hk-popover, hk-menu')) { e.preventDefault(); e.stopPropagation(); this.input.blur(); } say(this, 'leave', this.input.value); }
         });
         this.addEventListener('click', e => { if (e.target.closest('[data-confirm]') && this.validate(true)) say(this, 'confirm', this.input.value); });
+        if (this.input.type === 'password') this.addEye();
         this.validate(false);
+    }
+    /**
+     * A password's eye (H8; Manhwara's Asura login): a small icon button at the end of its box that
+     * shows what is typed and hides it again, its name saying which it will do, the change said
+     * aloud. A press with the pointer leaves the caret where it was. Hidden again as its form is
+     * sent, so a password manager sees a password, and as its dialog closes.
+     */
+    addEye() {
+        const eye = document.createElement('button'), heard = document.createElement('span');
+        eye.type = 'button';
+        eye.className = 'hk-icon-button small hk-field-eye';
+        eye.setAttribute('aria-controls', this.input.id);
+        heard.className = 'hk-field-said';
+        heard.setAttribute('aria-live', 'polite');
+        const draw = shown => {
+            this.input.type = shown ? 'text' : 'password';
+            eye.setAttribute('aria-label', shown ? 'Hide password' : 'Show password');
+            eye.innerHTML = iconSvg(shown ? 'hide-password' : 'show-password');
+        };
+        draw(false);
+        this.input.after(eye);
+        this.append(heard);
+        eye.addEventListener('mousedown', e => { if (document.activeElement === this.input) e.preventDefault(); });
+        eye.addEventListener('click', () => {
+            const shown = this.input.type === 'password';
+            draw(shown);
+            heard.textContent = shown ? 'Password shown' : 'Password hidden';
+        });
+        const hide = () => { if (this.input.type !== 'password') { draw(false); heard.textContent = ''; } };
+        this.input.form?.addEventListener('submit', hide);
+        this.closest('dialog')?.addEventListener('close', hide);
     }
     get value() { return this.input?.value ?? ''; }
     set value(v) { if (this.input) { this.input.value = v; this.validate(false); } }

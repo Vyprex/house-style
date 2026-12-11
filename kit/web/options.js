@@ -262,7 +262,7 @@ export const parts = [
             { part: 'field', picks: { number: 'on' }, marks: ['.small'], where: 'in one\'s own answer, a number to set', needs: { own: ['on'] } },
             { part: 'search', picks: { shape: 'pill', size: 'small' }, where: 'in one\'s own answer, a search', needs: { own: ['on'] } }] },
     { id: 'field', name: 'Field', group: 'controls', state: built, line: 'Which control for what, 12',
-        fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, fading in, its button greyed', 'Grey focus', 'Its caption does not take the caret', 'Under another in a dialog, only its reason\'s room between them'],
+        fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, fading in, its button greyed', 'Grey focus', 'Its caption does not take the caret', 'Under another in a dialog, only its reason\'s room between them', 'A password has an eye at its box\'s end, showing and hiding it; hidden again as its form is sent or its dialog closes'],
         classes: ['hk-field-row', 'hk-input'],
         options: [
             { id: 'number', name: 'Number with its unit', says: 'A number with its unit after it, typed or stepped by the ↑ and ↓ keys within its range.', group: 'What it takes', onoff: true, default: 'off',
@@ -817,7 +817,7 @@ export const loading = [
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */
 export const internal = {
     'hk-switch': 'controls.js', 'hk-cycle': 'controls.js', 'hk-chip': 'controls.js', 'hk-slider-value': 'controls.js', 'hk-slider-room': 'controls.js', 'hk-slider-on-line': 'controls.js',
-    'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js',
+    'hk-reset': 'controls.js', 'away': 'controls.js', 'hk-fit-shown': 'controls.js', 'hk-field-error': 'controls.js', 'hk-field-eye': 'controls.js', 'hk-field-said': 'controls.js',
     'hk-ring-track': 'controls.js', 'hk-ring-fill': 'controls.js',
     'hk-themes-name': 'themes.js', 'hk-themes-screen': 'themes.js', 'hk-themes-cover': 'themes.js', 'hk-themes-lines': 'themes.js', 'hk-themes-pills': 'themes.js',
     'hk-themes-cards': 'themes.js', 'hk-themes-card': 'themes.js', 'hk-themes-more': 'themes.js', 'hk-themes-new': 'themes.js',
