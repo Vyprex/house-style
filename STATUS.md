@@ -9,21 +9,15 @@ devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (12-02, the owner's word) on its items' gates, no whole run; *Changes* H7 in
 `INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
-**Then:** two tracks, each in its own session: Manhwara's carry H5–H7 and its Round 53 (in Claude;
-the bell fix and its switch dropped, below, go into it); Agora's part 1 in `agy` (Claude's usage
-goes to the carry), its Playwright Chrome half rerun here 12-05, as claimed; WebView2 at part 2.
-**Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite
-`closing-layout`) fails Manhwara's `web/src/kit/kit.css`. Left: H8's *Changes* names it; each carry
-from H8 adds `node house-kit/tools/closing-layout.mjs src` to the check step; the bell panel as a
-kit part weighed at H8. **Manhwara's fix** (at its carry): `.hk-bell-list { flex-direction: column;
-min-height: 0; }` and `.hk-bell-list:popover-open { display: flex; }`; its test freezes the close.
-**The order (12-02):** Manhwara's carry (`compare.mjs` on Old vs New `web/dist`), then its re-audit
-as **H8**; Agora's part 1 meanwhile; batches one at a time, H8 then Agora's requests (the owner
-picks); too much on two fronts: Manhwara slows.
+**Agora's part 1** in `agy`, its Playwright Chrome half rerun here 12-05, as claimed; WebView2 at part 2.
+**Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite `closing-layout`):
+H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to
+the check step; the bell panel as a kit part weighed at H8.
+**The order (12-02):** Manhwara's carry (done 12-10), then its re-audit as **H8**; Agora's part 1
+meanwhile; batches one at a time, H8 then Agora's requests (the owner picks).
 
-**The carry** is Manhwara's (at H0, § Next *Bring the interface up to H5*, d8e3383, *At the carry*
-1–5, taken to H7); no other project changes now (Sonora's and Prospera's `AppTheme.kt` keep
-`#e890a8`). H7's changed test files (7 of 11 suites) never ran whole (12-02).
+No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`). H7's changed
+test files (7 of 11 suites) never ran whole (12-02).
 **After the carry (re-audit fresh, 12-02):** the 11-27 gap list is stale. Inspect Manhwara anew
 (live app, screens, its manifest's *Own parts & reusable code*; `reviews/whole-2026-11-28/step3.md`
 only for what still applies) and decide per item: new kit part, edit a kit part, house prose, or
@@ -56,9 +50,14 @@ proof gained a page one suite loads (*a suite's own page taken as a harness* now
 Agora 9a862e5; 5 with the first window with no toolbar); the stacked arrow and slider (4e41761
 and the next, the owner's word 12-10); the Mac's Back key ⌘[ (9ebfe15, left to Claude 12-10).
 **Open:** the cursor probe again (A, B; ~15 s of the mouse; the owner: later, 12-10).
-**Nothing here until Manhwara's carry lands** (but the themes, above); then its re-audit into H8, the
-card with links first; the reader's loading (`.hk-page-waiting`, H7) checked at the carry. Fixes
-for H8 meanwhile as they come up (above); the owner may pick from *Asked* and *Open* above.
+**Manhwara's carry landed** (12-10, its Round 53 closed, da9f56d): the bell fix in (`closing-layout`
+passes its `web/src`, 12-11); its *H7 on the real target* waits on the owner's use. **Next (the
+12-02 order): the re-audit into H8**, fresh (*After the carry*, above; `KIT.md` steps 2–3), the card
+with links first, the reader's loading (`.hk-page-waiting`, H7) checked; with Manhwara's asks in its
+STATUS § Next, *For the house interface*: the facet menu's search field, its uneven sides, its
+narrowing as counts shorten (these three talked over with the owner before deciding), the panel's
+sliders (B2), the theme cards' own menu, a preset editor, a password eye. Fixes for H8 meanwhile
+as they come up (above); the owner may pick from *Asked* and *Open* above.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
