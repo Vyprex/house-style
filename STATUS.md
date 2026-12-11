@@ -45,10 +45,10 @@ end, a race to watch. **No tag mid-carry** (12-05): the carry, the re-audit, the
 **Meanwhile H8 takes fixes as they come up** (12-05): from the carry or the owner, never sought;
 not reworking a part Manhwara has just moved onto; each gated as made (numbers in each commit).
 **H8's themes, done and gated (12-10, d50a805):** `hk-themes` the whole editor, `order.js` in a grid.
-**The gate narrowed, the owner's go (12-11):** 15 past misses (`kit/measure/gate-misses.mjs`) all
-picked without `checksIn`. **Next:** `checksIn` runs `reach(…, 'statement', …)`, lists the rest unrun
-(e85318f 326 → 164); proof case, plants, gate; and a page one suite loads in the proof (plant *a
-suite's own page taken as a harness* missed: 15 ran, 14 caught, 1 missed; at fad9ae6~1 too).
+**The gate narrowed, done (12-11, the owner's go):** 15 past misses (`kit/measure/gate-misses.mjs`) all
+picked without `checksIn`, so it runs the check's own statement; those reaching a changed line only
+back to their page's load are listed unrun (`--list` names them; e85318f: 164 run, 162 listed). The
+proof gained a page one suite loads (*a suite's own page taken as a harness* now caught).
 **Watched:** controls' *marker: … eases in* failed by 2 of 3 ⋮ faults at 0.5 GB free.
 
 **Done, H8, gated:** the handle optional (77fca46 and the next); no layer takes a history entry
@@ -66,8 +66,9 @@ Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
 and `app-2026-12-04.zip` (1.2 GB); `house-chrome-*` in temp; a WinGet Claude Code 2.1.330;
 `claude plugin uninstall context7@claude-plugins-official` if installed; `check-device.mjs` fails
 only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
-**Kit work:** a changed test file reruns, in `--changed`, the faults whose check reaches a changed
-line since its page's load (`checksIn`, 12-10, left to Claude by the owner); a page changed or cut
+**Kit work:** a changed test file reruns, in `--changed`, the faults whose check's own statement
+reaches a changed line (`checksIn`, 12-10, left to Claude by the owner; narrowed 12-11), those
+reaching it only since their page's load listed, unrun, the owner's to ask by name; a page changed or cut
 where a check reads it adds its suites' faults whole (`bash tools/suite-faults.sh`); harness
 lines in no function go to the owner (11-30). Under 2.5 GB free `atOnceOf` (`runs.mjs`) goes 1 at
 once (item 8a); run controls alone first there (stepper timing limit kept, item 8b).

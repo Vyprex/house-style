@@ -2204,10 +2204,14 @@ function harnessIn(files, list, top, linesOf = () => null) {
 
 /**
  * What a change to a suite's own test file bears on (12-10, in place of its faults whole): each of
- * its faults whose check reaches, since its page was last loaded (trace.mjs, reach), a changed line
- * (`linesOf`, null for every line) of more than comments, or names a function of the file a changed
- * line is in or one resting on it; and those whose check is not in the file. An edit that weakens a
- * check reruns the faults that check catches; one elsewhere in the file, none of them.
+ * its faults whose check reaches (trace.mjs, reach, `how`) a changed line (`linesOf`, null for every
+ * line) of more than comments, or names a function of the file a changed line is in or one resting
+ * on it; and those whose check is not in the file. An edit that weakens a check reruns the faults
+ * that check catches; one elsewhere in the file, none of them.
+ * The reach is the check's own statement (12-11, the owner's go), with the values it reads as made
+ * and the statements calling the function it is in; back to its page's load (`how` 'sinceLoad') the
+ * gate only lists, unrun. The gates' 15 past misses (kit/measure/gate-misses.mjs) were all picked
+ * without checksIn, none needing the reach to the load; on e85318f the gate goes from 326 to 164.
  * A name is followed where it is known (12-11, trace.mjs scopedClosure): a function in one block is
  * not another block's of the same name; a value changed counts where a check reads it as made, not
  * wherever its name is written; and an import line edited (`wasOf`, the file at the change's start,
@@ -2215,7 +2219,7 @@ function harnessIn(files, list, top, linesOf = () => null) {
  * item's change (--changed e85318f) the gate went from 374 faults to 326 (174 by a check here); most
  * of the rest reach, since their page's load, a changed line before them, which reading cannot weigh.
  */
-function checksIn(files, list, top, linesOf = () => null, wasOf = () => null) {
+function checksIn(files, list, top, linesOf = () => null, wasOf = () => null, how = 'statement') {
     const out = [];
     for (const suite of [...new Set(list.map(f => f.suite))]) {
         const file = inTests(suite);
@@ -2231,7 +2235,7 @@ function checksIn(files, list, top, linesOf = () => null, wasOf = () => null) {
         for (const f of list.filter(f => f.suite === suite)) {
             const at = checkAt(test.plain, f.check);
             if (!at.length || at.some(a => {
-                const words = reach(test, a, 'sinceLoad', loaders);
+                const words = reach(test, a, how, loaders);
                 return !words || namesChanged(test, words, changed)
                     || words.spans.some(([s, e]) => { const [from, to] = [test.line(s), test.line(Math.max(s, e - 1))]; return lines.some(l => l >= from && l <= to); });
             })) out.push(f);
@@ -2419,6 +2423,9 @@ const toolProof = [
         try {
             loading.forEach((f, i) => writeFileSync(join(copy.scratch, f), were[i] + '\n// /both.html\n'));
             if (!harnessIn([page], faults, copy.scratch).files.length) return 'a page two suites load: not taken as a harness';
+            // And one only places loads is its own, as its test file is: no harness (12-11; none such in the kit now).
+            writeFileSync(join(copy.scratch, loading[1]), were[1]);
+            if (harnessIn([page], faults, copy.scratch).files.length) return "a page one suite loads: taken as a harness, not as the suite's own";
         } finally { loading.forEach((f, i) => writeFileSync(join(copy.scratch, f), were[i])); rmSync(join(copy.scratch, page), { force: true }); }
         if (!touchedBy([cols], faults, copy.scratch).length) return 'a kit file: none of its faults';
         // A changed line in a kit file: the faults of the rule or function it is in, not all of the file's.
@@ -2437,7 +2444,7 @@ const toolProof = [
         if (!altFaults.length || altFaults.some(f => !byCheck.includes(f))) return 'a changed check: not its own faults';
         if (byCheck.some(f => f.suite !== 'layers')) return "a changed check: another suite's faults";
         if (byCheck.length * 4 > ofLayers.length) return `a changed check: ${byCheck.length} of the suite's ${ofLayers.length} faults`;
-        // A comment within a loop the checks after it reach: still no change to any.
+        // A comment within a loop, before checks of it: still no change to any (one within a check's statement, below).
         const byComment = checksIn([layersTest], faults, copy.scratch, () => new Set([lineIn("// A facet under the pointer: shaded at the hairline's strength")]));
         if (byComment.length) return `a changed comment of a test file: ${byComment.length} faults`;
         // A name followed where it is known (12-11): in a test file of its own, written over layers' in the copy.
@@ -2457,22 +2464,29 @@ const toolProof = [
             '}',
             "await p.load('/b.html');",
             "ok(await wait(made), 'third: reads the value');",
+            'ok(true,',
+            '    // a comment within a check',
+            "    'fourth: a comment in its statement');",
             '',
         ].join('\n');
-        const checks = ['zeroth', 'second', 'first', 'third'].map(w => ({ name: w, suite: 'layers', check: own.split('\n').find(l => l.includes(`'${w}: `)).replace(/^.*'(\w+: [^']*)'.*$/, '$1') }));
+        const checks = ['zeroth', 'second', 'first', 'third', 'fourth'].map(w => ({ name: w, suite: 'layers', check: own.split('\n').find(l => l.includes(`'${w}: `)).replace(/^.*'(\w+: [^']*)'.*$/, '$1') }));
         const ownLine = text => own.split('\n').findIndex(l => l.includes(text)) + 1;
         const wasLayers = readFileSync(join(copy.scratch, layersTest), 'utf8');
         writeFileSync(join(copy.scratch, layersTest), own);
         try {
-            const picked = (text, was = null) => checksIn([layersTest], checks, copy.scratch, () => new Set([ownLine(text)]), () => was).map(f => f.name).join() || 'none';
+            const picked = (text, was = null, how) => checksIn([layersTest], checks, copy.scratch, () => new Set([ownLine(text)]), () => was, how).map(f => f.name).join() || 'none';
             const cases = [
                 ["const look = () => p.js('1')", null, 'first', "a function changed in one block: another block's of the same name"],
-                // Those after it since the load reach its line (sinceLoad); one before it only names a parameter so.
-                ["const made = 'kept'", null, 'second,first,third', 'a value changed: a parameter of its name before it'],
+                // The check reading it as made; not those after it since the load, nor one before it naming a parameter so.
+                ["const made = 'kept'", null, 'third', 'a value changed: the checks after it, or a parameter of its name before it'],
+                // Back to the page's load, as the gate lists unrun: those after it (fourth through third), still not the one before it.
+                ["const made = 'kept'", null, 'second,first,third,fourth', 'a value changed, back to the load: a parameter of its name before it', 'sinceLoad'],
+                // A comment within a check's own statement, which its reach takes (12-11): still no change to it.
+                ['// a comment within a check', null, 'none', 'a comment within a check: read as a change'],
                 ['import { p, ok }', own.replace('{ p, ok }', '{ p, ok, settled }'), 'none', 'an import line dropping a name no check uses: the checks of its other names'],
                 ['import { wait }', own.replace("{ wait } from '../../../checks/browser.mjs'", "{ wait } from './waits.mjs'"), 'third', 'an import line binding a name anew: not the check naming it'],
             ];
-            for (const [text, was, want, what] of cases) { const got = picked(text, was); if (got !== want) return `${what} (${got}, not ${want})`; }
+            for (const [text, was, want, what, how] of cases) { const got = picked(text, was, how); if (got !== want) return `${what} (${got}, not ${want})`; }
         } finally { writeFileSync(join(copy.scratch, layersTest), wasLayers); }
         if (checksIn([cols], faults, copy.scratch).length) return 'a kit file taken as a test file';
         const edited = touchedBy([], faults, copy.scratch, undefined, [faults[0]]);
@@ -2613,7 +2627,7 @@ for (const a of args) {
 if (wholeWhy !== undefined && (args.length || byChange || proving || onlyPlanted)) { console.log('--whole runs every fault: it takes no fault named, --changed, --proof or --planted'); process.exit(1); }
 const from = byChange && !proving ? startOf(repo, changedFrom, '--changed') : wholeWhy === 'harness' ? startOf(repo, harnessFrom, '--whole harness') : {};
 if (from.refused) { console.log(`not run: ${from.refused}`); process.exit(1); }
-let touched = [], cleanAlso = [];
+let touched = [], cleanAlso = [], unrun = [];
 if (byChange && !proving) {
     const base = from.hash, files = changedFiles(repo, base), head = faultsAt(repo, base);
     const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head !== null ? await editedOf(head, faults) : faults;
@@ -2621,10 +2635,14 @@ if (byChange && !proving) {
     const harness = harnessIn(files, faults, repo, f => changedLines(repo, f, base));
     const through = harness.faults.filter(f => !touched.includes(f));
     touched.push(...through);
-    const checked = checksIn(files, faults, repo, f => changedLines(repo, f, base), f => textAt(repo, base, f)).filter(f => !touched.includes(f));
+    const linesOf = f => changedLines(repo, f, base), wasOf = f => textAt(repo, base, f);
+    const checked = checksIn(files, faults, repo, linesOf, wasOf).filter(f => !touched.includes(f));
     touched.push(...checked);
+    // Those whose check reaches a changed line only back to its page's load: listed, not run (12-11).
+    unrun = checksIn(files, faults, repo, linesOf, wasOf, 'sinceLoad').filter(f => !touched.includes(f));
     cleanAlso = harness.suites;
     console.log(`--changed: ${from.said}: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function, ${checked.length} by a check its test file changed; the others planted in a changed test file, or in the rule or function of a changed kit line`);
+    if (unrun.length) console.log(`not run: ${unrun.length} faults whose check reaches a changed line of its test file only back to its page's load${listed ? ', listed below' : ` (${unrun.slice(0, 6).map(f => f.name).join(', ')}${unrun.length > 6 ? ', …; --list names them all' : ''})`}; the owner's to ask by name`);
     if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
     if (harness.none.length) console.log(`a whole run may be asked for: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); the owner's to ask (--whole harness ${changedFrom}, run detached)`);
     console.log(wholeRunDue().said);
@@ -2639,6 +2657,8 @@ if (!args.length && !byChange && !proving && !onlyPlanted) {
 if (listed) {
     for (const f of chosen) console.log(`${f.name}  [${f.suite}]  ${f.check}`);
     console.log(`${chosen.length} faults`);
+    for (const f of unrun) console.log(`not run  ${f.name}  [${f.suite}]  ${f.check}`);
+    if (unrun.length) console.log(`${unrun.length} not run`);
     process.exit(0);
 }
 // What can be known without running anything, in seconds: each fault's text once in its file, on one

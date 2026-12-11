@@ -52,17 +52,12 @@ const cutAt = text => {
     return text.slice(0, end);
 };
 
-// Today's choosing, cut before faults.mjs's main code; and the same with checksIn's reach narrowed.
+// Today's choosing, cut before faults.mjs's main code; checksIn asked for each reach by name (12-11).
 const scratch = mkdtempSync(join(tmpdir(), 'house-gate-misses-'));
 const today = cutAt(readFileSync(join(top, 'kit/web/test/faults.mjs'), 'utf8'))
     .replace(/^(import [^'\n]* from )'\.\/([\w.-]+)'/gm, (_, at, f) => `${at}'${pathToFileURL(join(top, 'kit/web/test', f)).href}'`);
-const wide = /reach\(test, a, 'sinceLoad', loaders\);(?=\r?\n)/g;
-if (today.match(wide)?.length !== 1) throw new Error("checksIn's reach is not where this looks for it");
-const exported = '\nexport { touchedBy, harnessIn, checksIn, changedFiles, changedLines, textAt };\n';
-writeFileSync(join(scratch, 'wide.mjs'), today + exported);
-writeFileSync(join(scratch, 'narrow.mjs'), today.replace(wide, () => "reach(test, a, 'statement', loaders);") + exported);
-const T = await import(pathToFileURL(join(scratch, 'wide.mjs')).href);
-const narrowChecksIn = (await import(pathToFileURL(join(scratch, 'narrow.mjs')).href)).checksIn;
+writeFileSync(join(scratch, 'today.mjs'), today + '\nexport { touchedBy, harnessIn, checksIn, changedFiles, changedLines, textAt };\n');
+const T = await import(pathToFileURL(join(scratch, 'today.mjs')).href);
 
 /** The faults a faults.mjs text makes, imported beside the tree's own runs.mjs and trace.mjs. */
 let n = 0;
@@ -89,8 +84,8 @@ for (const m of misses) {
         if (edited.includes(f)) ways.push(was ? (was.has(f.name) ? 'edited' : 'new') : 'edited (faults.mjs at the start unread)');
         else if (T.touchedBy(files, [f], tree, linesOf).length) ways.push(/^(kit\/web\/test|checks)\//.test(f.file) ? 'in a changed test file' : 'by a changed kit line');
         if (T.harnessIn(files, list, tree, linesOf).faults.includes(f)) ways.push('through the harness');
-        const narrow = narrowChecksIn(files, [f], tree, linesOf, wasOf).length > 0;
-        const sinceLoad = T.checksIn(files, [f], tree, linesOf, wasOf).length > 0;
+        const narrow = T.checksIn(files, [f], tree, linesOf, wasOf, 'statement').length > 0;
+        const sinceLoad = T.checksIn(files, [f], tree, linesOf, wasOf, 'sinceLoad').length > 0;
         if (narrow) ways.push('by its check (narrow)');
         else if (sinceLoad) ways.push('by its check, only back to the load');
         const other = ways.some(w => !w.startsWith('by its check'));

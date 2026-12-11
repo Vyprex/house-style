@@ -85,6 +85,9 @@ fault "a changed test file's checks not followed" "$bears" "$tool" 'if (!files.i
 fault "a changed test file reruns its suite whole" "$bears" "$tool" 'if (!at.length || at.some(a => {' 'if (true || at.some(a => {'
 fault "a test file's comment read as a change" "$bears" "$tool" '.filter(l => plainLines[l - 1]?.trim());' ';'
 fault "a changed check's own lines not read"  "$bears"  "$tool" '|| words.spans.some(' '|| false && words.spans.some('
+fault "a changed test file's checks reach to the load" "$bears" "$tool" 'const words = reach(test, a, how, loaders);' "const words = reach(test, a, 'sinceLoad', loaders);"
+fault "a changed test file's reach to the load by default" "$bears" "$tool" "wasOf = () => null, how = 'statement') {" "wasOf = () => null, how = 'sinceLoad') {"
+fault "the reach to the load, asked for, not taken" "$bears" "$tool" 'const words = reach(test, a, how, loaders);' "const words = reach(test, a, 'statement', loaders);"
 fault "what a check reaches given no place"   "$bears"  "$trace" 'return Object.assign(words, { spans });' 'return Object.assign(words, { spans: [] });'
 fault "a block's function known everywhere"   "$bears"  "$trace" 'u.scope = u.parent || u.method ? null :' 'u.scope = true ? null :'
 fault "a changed value followed by its name"  "$bears"  "$trace" 'if (!c.value) out.set(' 'if (true) out.set('
