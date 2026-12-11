@@ -307,6 +307,19 @@ await p.click('[data-dialog="d-rename"]'); await settled();
 ok(await shown('d-rename') && await p.js(`document.activeElement.closest('#rename-field') !== null`), 'dialog: opens with focus in its field');
 const caretAtEnd = () => p.js(`(() => { const i = document.activeElement; return i instanceof HTMLInputElement && i.value.length > 0 && i.selectionStart === i.value.length && i.selectionEnd === i.value.length; })()`);
 ok(await caretAtEnd(), 'dialog: its field opens with the caret after its text, nothing selected');
+// Fields one under another (Manhwara's Asura login): the reason's room alone between them, 6 + its
+// line, 23 from one box to the next caption, not 39 with the body's gap; what follows keeps the gap.
+const fieldsStacked = await p.js(`(() => {
+    const first = document.getElementById('rename-field'), more = document.createElement('hk-field');
+    more.innerHTML = '<label>Short name</label><div class="hk-field-row"><input value="Solo"></div>';
+    first.after(more);
+    const box = first.querySelector('input').getBoundingClientRect(), why = first.querySelector('.hk-field-error').getBoundingClientRect();
+    const next = more.querySelector('label').getBoundingClientRect(), row = more.nextElementSibling.getBoundingClientRect(), end = more.getBoundingClientRect();
+    more.remove();
+    return { boxToCaption: next.top - box.bottom, past: next.top - why.bottom, after: row.top - end.bottom };
+})()`);
+ok(Math.abs(fieldsStacked.past) < 0.5 && fieldsStacked.boxToCaption > 20 && fieldsStacked.boxToCaption < 26, `dialog: a field under a field, the reason's room alone between them (${q(fieldsStacked)})`);
+ok(Math.abs(fieldsStacked.after - 16) < 0.5, `dialog: what follows a field keeps the dialog's gap (${q(fieldsStacked)})`);
 await p.click('[data-menu="m-folder"]'); await settled();
 ok(await shown('m-folder') && await shown('d-rename'), 'stack: a menu opens over the dialog');
 await p.key('Escape'); await settled();

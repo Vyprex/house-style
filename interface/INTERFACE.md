@@ -350,7 +350,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
     rating's star, in the score's gold once something is typed; H6). A field
     with focus, the search field too, has its border in the muted grey, never the accent: the
     caret says where (Manhwara's accent focus gives way, and its search fields' 38 and 36 and
-    icon 18 the kit's 40 and 16; H3).
+    icon 18 the kit's 40 and 16; H3). Fields one under another in a dialog have only the room the
+    upper keeps for its reason between them, 23 from its box to the next caption (Manhwara's
+    Asura login, Email then Password: the dialog's gap added to it made 39, too big; H8).
 
 ### Icons and signs
 

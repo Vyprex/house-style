@@ -1057,6 +1057,10 @@ hk-fit[data-menu-value] { text-align: left; }
 .hk-dialog:not([open]) { opacity: 0; transition: opacity var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete; }
 .hk-dialog:not([open])::backdrop { opacity: 0; transition: opacity var(--motion-close) ease-in; }
 .hk-dialog-body { display: grid; gap: var(--space-4); padding: var(--space-5); }
+/* Fields one under another (Manhwara's Asura login, Email then Password): the room each keeps for
+   its reason already parts them, 23 from one box to the next caption; the body's gap on it made 39,
+   which the owner found too big. What follows a field otherwise keeps the gap. */
+.hk-dialog-body > hk-field + hk-field { margin-top: calc(-1 * var(--space-4)); }
 .hk-dialog-title { font: var(--weight-strong) var(--type-heading)/1.3 var(--font); }
 .hk-dialog-body > p { margin: 0; color: var(--text-muted); }
 .hk-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }

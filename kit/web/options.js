@@ -262,7 +262,7 @@ export const parts = [
             { part: 'field', picks: { number: 'on' }, marks: ['.small'], where: 'in one\'s own answer, a number to set', needs: { own: ['on'] } },
             { part: 'search', picks: { shape: 'pill', size: 'small' }, where: 'in one\'s own answer, a search', needs: { own: ['on'] } }] },
     { id: 'field', name: 'Field', group: 'controls', state: built, line: 'Which control for what, 12',
-        fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, fading in, its button greyed', 'Grey focus', 'Its caption does not take the caret'],
+        fixed: ['Enter confirms, Esc leaves', 'A wrong value says why on its own line, fading in, its button greyed', 'Grey focus', 'Its caption does not take the caret', 'Under another in a dialog, only its reason\'s room between them'],
         classes: ['hk-field-row', 'hk-input'],
         options: [
             { id: 'number', name: 'Number with its unit', says: 'A number with its unit after it, typed or stepped by the ↑ and ↓ keys within its range.', group: 'What it takes', onoff: true, default: 'off',

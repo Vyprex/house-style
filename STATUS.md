@@ -45,10 +45,12 @@ no low memory: the pointer left over a card (fixed in the check). Low memory doe
 button just after `.hk-setting-group-head`, no height of its own; its commit), in the same gate;
 with it the ↑ ↓ catalogue entry moved to the list's (configurator failed on it since 55541f3, which
 ran no configurator). Controls' *long text: More pressed* failed once at 2.9 GB free, passing rerun.
-**Exact next step:** the plan's next fix, stacked fields' gap in a dialog (39 → about 23).
+**Done 12-11, fourth:** stacked fields' gap in a dialog, 39 → 23 (`.hk-dialog-body > hk-field +
+hk-field`; its commit), in the same gate; Manhwara's `.login-fields` goes at its H8 carry, its
+fields then straight in its form, the body.
+**Exact next step:** the plan's next fix, a password eye (Lucide `eye`/`eye-off`).
 **Then, Manhwara's still open, the plan (Claude's, on the owner's word above):** clear fixes into
-H8 now — stacked fields' gap in a dialog (39 → about 23), a password eye
-(Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
+H8 now — a password eye (Lucide `eye`/`eye-off`), the card with links of its own. To talk over with the owner (variants on
 `kit.html`): the facet menu's search field, its uneven sides, its width while open. Agora's fixes
 too (H8 takes fixes): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's
 hover/expanded specificity, `.hk-segmented` centring and track on `--surface-low`, `.hk-badge`
