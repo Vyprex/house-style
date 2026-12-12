@@ -15,6 +15,202 @@ index 7a0b844..894b233 100644
  - **No layer is a step of history** (H8, the owner's word, 2026-12-06; until then a dialog was
    one, and before H8 a menu and a panel too). A dialog's own step stayed behind as it closed:
    Forward lit onto a step that showed nothing, a reload leaving it with no dialog, an address
+diff --git a/kit/configurator/app.js b/kit/configurator/app.js
+index f4c1390..aed8688 100644
+--- a/kit/configurator/app.js
++++ b/kit/configurator/app.js
+@@ -12,7 +12,7 @@ import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, motio
+ import { fillIcons } from '../web/icons.js';
+ import '../web/controls.js';
+ import '../web/tooltip.js';
+-import { say, openDialog, closeDialog, topLayer } from '../web/layers.js';
++import { say, openDialog, closeDialog, layerKey, topLayer } from '../web/layers.js';
+ import '../web/scrollbar.js';
+ import '../web/order.js';
+ import '../web/marker.js';
+@@ -164,12 +164,8 @@ found.addEventListener('click', e => {
+     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+     closeDialog(findPopup, 'pick');
+ });
+-// Ctrl K (⌘K) opens it, over no other layer (topbar.js closes it on the next); held, only once.
+-addEventListener('keydown', e => {
+-    if (e.defaultPrevented || e.altKey || e.shiftKey || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k' || topLayer()) return;
+-    e.preventDefault();
+-    if (!e.repeat) openFind();
+-});
++// Ctrl K (⌘K) opens it and closes it again; kit.html has no top bar of its own for topbar.js's.
++layerKey('Ctrl+K', findPopup, openFind);
+ 
+ // --- The parts column: Using the kit, each group under its heading, Not built yet --------------
+ 
+diff --git a/kit/web/layers.js b/kit/web/layers.js
+index 0cadbdd..5b90d06 100644
+--- a/kit/web/layers.js
++++ b/kit/web/layers.js
+@@ -180,6 +180,59 @@ const backKey = e => onMac()
+ addEventListener('keydown', e => { if (!e.defaultPrevented && backKey(e)) backOnLayer(e); });
+ addEventListener('pointerup', e => { if (e.button === 3) backOnLayer(e); }, true);
+ 
++// --- A shortcut that opens a layer ---------------------------------------------------------------
++// Pressed again it closes what it opened, focus back where it was; held, it acts once (the owner,
++// 2026-12-12). One list and one listener, on the window and last of all, so a part that spends the
++// key itself (the key editor listening) keeps it.
++const shortcuts = [];
++/**
++ * layerKey('Ctrl+K /', dialog, () => openDialog(dialog)): a shortcut that opens a menu, a panel or a
++ * dialog, and closes it pressed again (`leave` says cancel). `keys` are named as keyOf (controls.js)
++ * names them, several by a space; Ctrl is ⌘ too, and Shift counts for a letter and a named key, not
++ * for a sign (/ is Shift+7 on a German keyboard). `layer` is the element, or a function giving it, or
++ * null while there is none. `show` opens it; returning false, it had nothing to open here, and the
++ * key goes on to the next shortcut with it, else to the browser. Over another layer, or with one over
++ * its own, the key is left alone; so is one that types (/, ?) where a field has focus.
++ */
++export function layerKey(keys, layer, show) {
++    shortcuts.push({ keys: keys.split(' '), layerOf: typeof layer === 'function' ? layer : () => layer, show });
++}
++/** The key pressed, as a shortcut names it. */
++const pressed = e => {
++    const sign = e.key.length === 1 && e.key !== ' ', letter = sign && e.key.toLowerCase() !== e.key.toUpperCase();
++    return (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey && (letter || !sign) ? 'Shift+' : '')
++        + (e.key === ' ' ? 'Space' : sign ? e.key.toUpperCase() : e.key);
++};
++/** Whether a key pressed on `el` is its own: typed into it, or finding a select's option. */
++const takesKeys = el => typing(el) || el instanceof HTMLSelectElement;
++const types = e => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
++/** Whether the key pressed is a shortcut of `layer`'s, which closes it. */
++const closedBy = (layer, e) => shortcuts.some(s => s.keys.includes(pressed(e)) && s.layerOf() === layer);
++
++/**
++ * The code of the press a shortcut or a row's menu key took, until another key is pressed. Its
++ * repeats are kept from the browser and from what it opened, whatever has focus by then.
++ */
++let taken = null;
++const take = e => { e.preventDefault(); taken = e.code; };
++addEventListener('keydown', e => { if (e.repeat && e.code === taken) e.preventDefault(); else taken = null; }, true);
++// The browser's own menu comes after the menu key and Shift+F10, at a release or a repeat
++// (tools/menukey-probe.mjs), on what has focus by then: kept after a press the kit took, and no one
++// told, or it would stand over the row's menu, or open that again as it closes. A right-click is a
++// press of its own.
++addEventListener('contextmenu', e => { if (taken !== null && lastInput === 'key') { e.preventDefault(); e.stopPropagation(); } }, true);
++addEventListener('keydown', e => {
++    // A browser filling in a form sends a keydown with no key.
++    if (e.defaultPrevented || e.repeat || !e.key || (types(e) && takesKeys(e.target))) return;
++    const key = pressed(e), top = topLayer();
++    for (const s of shortcuts) {
++        if (!s.keys.includes(key)) continue;
++        if (top) { if (s.layerOf() !== top) continue; close(top, 'cancel'); }
++        else if (s.show() === false) continue;
++        return take(e);
++    }
++});
++
+ /** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
+ const inside = (el, target, x, y) => {
+     if (!el.contains(target)) return false;
+@@ -339,13 +392,16 @@ document.addEventListener('contextmenu', e => {
+     if (isOpen(layer)) close(layer, 'cancel');
+     layer.openAt({ point: { x: e.clientX, y: e.clientY }, row }, row.matches(':focus-within') ? document.activeElement : row);
+ });
+-// The menu key, or Shift+F10, on a row with a context menu opens it there.
++// The menu key, or Shift+F10, on a row with a context menu opens it there, and pressed again closes
++// it; held, it acts once. A row in an open panel or dialog opens its menu over that.
+ document.addEventListener('keydown', e => {
+-    if (!(e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) || !(e.target instanceof Element)) return;
++    if (!(e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) || e.repeat || !(e.target instanceof Element)) return;
++    const top = topLayer();
++    if (top?.id && document.querySelector(`[data-context-menu="${CSS.escape(top.id)}"]`)) { take(e); close(top, 'cancel'); return; }
+     const row = e.target.closest('[data-context-menu]');
+     const layer = row && target(row.dataset.contextMenu);
+     if (!layer) return;
+-    e.preventDefault();
++    take(e);
+     const r = e.target.getBoundingClientRect();
+     layer.openAt({ point: { x: r.left + Math.min(24, r.width / 2), y: r.top + r.height / 2 }, row }, e.target);
+ });
+@@ -781,7 +837,9 @@ class HkMenu extends HkPopover {
+         else if (e.key === 'Home') move(0);
+         else if (e.key === 'End') move(-1);
+         else if (e.key === 'Tab') { e.preventDefault(); close(this, 'cancel'); }
+-        else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
++        // A letter to the next item starting with it, but not the shortcut that opened the menu: held, its
++        // press is kept already; pressed again, it closes the menu.
++        else if (types(e) && /\S/.test(e.key) && !e.defaultPrevented && !closedBy(this, e)) {
+             const k = e.key.toLowerCase(), i = items.indexOf(document.activeElement), shown = b => !b.hidden;
+             const words = b => (sliderOf(b) ? ownWords(b, slid(sliderOf(b))) : b.textContent.trim()).toLowerCase();
+             const next = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(b => shown(b) && words(b).startsWith(k));
+diff --git a/kit/web/test/configurator.test.mjs b/kit/web/test/configurator.test.mjs
+index 5ffc978..1875acb 100644
+--- a/kit/web/test/configurator.test.mjs
++++ b/kit/web/test/configurator.test.mjs
+@@ -1164,7 +1164,7 @@ ok(pressed.open && pressed.w === 560 && pressed.top === 0 && pressed.field === 4
+     `shell stage, search: pressed, the popup over the screen, 560 wide (the wide dialog's), 12 % from the top, its field 48 high and 8 in, focused in the grey, its list gone with nothing in it; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
+ // Each Ctrl K's fate, read after the kit's own listeners: whether it was kept from the browser.
+ await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
+-const heldOn = async () => { await p.js(`for (let i = 0; i < 3; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`); await settled(); };
++const heldOn = async () => { await p.js(`for (let i = 0; i < 3; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`); await settled(); };
+ await p.key('k', 2); await settled();
+ const chord = await popupNow();
+ await heldOn();
+@@ -1743,7 +1743,7 @@ ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#b
+ // Ctrl K again closes it (topbar.js), and held on, it neither opens it again nor reaches the browser.
+ await opened('#list');
+ await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
+-const findHeld = () => p.js(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`);
++const findHeld = () => p.js(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`);
+ const findNow = () => p.js(`document.getElementById('kc-find-popup').open + ' ' + document.activeElement?.id`);
+ await p.key('k', 2); await until(`document.getElementById('kc-find-popup').open`);
+ await findHeld(); await settled();
+diff --git a/kit/web/test/faults.mjs b/kit/web/test/faults.mjs
+index bce3014..bf1bfdc 100644
+--- a/kit/web/test/faults.mjs
++++ b/kit/web/test/faults.mjs
+@@ -673,7 +673,7 @@ const faults = [
+     { name: 'find without Using the kit', file: 'kit/configurator/app.js', text: 'const all = [usingPage, ...parts.filter(', with: 'const all = [...parts.filter(', suite: 'configurator', check: 'find: Ctrl K opens every part' },
+     { name: 'find by the name as written', file: 'kit/configurator/app.js', text: 'p.name.toLowerCase().includes(words)', with: 'p.name.includes(words)', suite: 'configurator', check: 'find: Ctrl K opens every part' },
+     { name: 'a part found leaves the popup open', file: 'kit/configurator/app.js', text: "    closeDialog(findPopup, 'pick');", with: '', suite: 'configurator', check: 'find: Ctrl K opens every part' },
+-    { name: 'Ctrl K only with Shift', file: 'kit/configurator/app.js', text: "e.key.toLowerCase() !== 'k'", with: "e.key !== 'K'", suite: 'configurator', check: 'find: Ctrl K opens every part' },
++    { name: 'Ctrl K only with Shift', file: 'kit/configurator/app.js', text: "layerKey('Ctrl+K', findPopup", with: "layerKey('Ctrl+Shift+K', findPopup", suite: 'configurator', check: 'find: Ctrl K opens every part' },
+     // A link naming a value its needs rule out (the rework's fault 18): the notice over the options, its Set.
+     { name: 'a refused link unsaid', file: 'kit/configurator/app.js', text: '.map(o => ({ o, v: q.get(o.id) }));', with: '.map(o => ({ o, v: q.get(o.id) })).slice(0, 0);', suite: 'configurator', check: 'asked: a link asking for Rows that open' },
+     { name: 'the notice\'s Set sets one', file: 'kit/configurator/app.js', text: 'repick(pickedOf(part, id => (id === o.id ? v : fixes[id] ?? before[id])), controlOf(o.id), [o.id, ...Object.keys(fixes)]);', with: 'repick(pickedOf(part, id => (id === o.id ? v : before[id])), controlOf(o.id), [o.id]);', suite: 'configurator', check: 'asked: a link asking for Rows that open' },
+@@ -1139,16 +1139,29 @@ const faults = [
+     { name: 'search popup empty list shown', file: css, text: '.hk-list.hk-in-layer:empty { display: none; }', with: '', suite: 'configurator', check: 'shell stage, search: pressed' },
+     { name: 'search popup not a column', file: css, text: '.hk-dialog.hk-top[open] { display: flex; }', with: '', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
+     { name: 'search popup rows unshortened', file: css, text: '.hk-dialog.hk-top > * { min-height: 0; }', with: '', suite: 'configurator', check: 'shell stage, search, ↓ ↑' },
+-    { name: 'search Ctrl K dead', file: 'kit/web/topbar.js', text: "const chord = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k';", with: 'const chord = false;', suite: 'configurator', check: 'shell stage, search: Ctrl K' },
+-    { name: 'search slash in a field', file: 'kit/web/topbar.js', text: "&& !e.ctrlKey && !e.metaKey && !takesKeys(e.target);", with: '&& !e.ctrlKey && !e.metaKey;', suite: 'configurator', check: 'shell stage, search: Ctrl K' },
+-    { name: 'search Ctrl K over it the browser\'s', file: 'kit/web/topbar.js', text: "if (chord && top?.matches('.hk-search-popup')) { e.preventDefault();", with: "if (chord && top?.matches('.hk-search-popup')) {", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
+-    { name: 'search Ctrl K over it keeps it', file: 'kit/web/topbar.js', text: "if (!e.repeat) closeDialog(top, 'cancel');", with: "top.querySelector('.hk-search > input')?.focus();", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
+-    { name: 'search Ctrl K held closes it', file: 'kit/web/topbar.js', text: "if (!e.repeat) closeDialog(top, 'cancel');", with: "closeDialog(top, 'cancel');", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
+-    { name: 'search Ctrl K held opens it again', file: 'kit/web/topbar.js', text: 'if (e.repeat) return;', with: '', suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
+-    { name: 'search Ctrl K held the browser\'s', file: 'kit/web/topbar.js', text: 'if (e.defaultPrevented || e.altKey) return;', with: 'if (e.defaultPrevented || e.altKey || e.repeat) return;', suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
++    { name: 'search Ctrl K dead', file: 'kit/web/topbar.js', text: "layerKey('Ctrl+K /',", with: "layerKey('/',", suite: 'configurator', check: 'shell stage, search: Ctrl K' },
++    { name: 'search slash in a field', file: lay, text: '|| (types(e) && takesKeys(e.target))) return;', with: ') return;', suite: 'configurator', check: 'shell stage, search: Ctrl K' },
++    { name: 'search Ctrl K over it the browser\'s', file: lay, text: "        return take(e);\r\n", with: "        return void (taken = e.code);\r\n", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
++    { name: 'search Ctrl K over it keeps it', file: lay, text: "if (s.layerOf() !== top) continue; close(top, 'cancel'); }", with: "if (s.layerOf() !== top) continue; }", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
++    { name: 'search Ctrl K held acts again', file: lay, text: 'if (e.defaultPrevented || e.repeat || !e.key', with: 'if (!e.key', suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
++    { name: 'search Ctrl K held the browser\'s', file: lay, text: 'if (e.repeat && e.code === taken) e.preventDefault(); else taken = null;', with: 'if (!(e.repeat && e.code === taken)) taken = null;', suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
++    { name: 'a shortcut held kept by no code', file: lay, text: 'if (e.repeat && e.code === taken) e.preventDefault();', with: 'if (e.repeat && taken !== null && e.key === taken) e.preventDefault();', suite: 'layers', check: 'shortcut: its key opens the dialog' },
+     { name: 'put back loud by a key held', file: lay, text: "(e.repeat || ['Shift',", with: "(['Shift',", suite: 'configurator', check: 'shell stage, search: Ctrl K again' },
+-    { name: 'find Ctrl K held opens it again', file: 'kit/configurator/app.js', text: 'if (!e.repeat) openFind();', with: 'openFind();', suite: 'configurator', check: 'find: Ctrl K again closes it' },
++    { name: 'find Ctrl K again its own', file: 'kit/configurator/app.js', text: "layerKey('Ctrl+K', findPopup, openFind);", with: "layerKey('Ctrl+K', null, openFind);", suite: 'configurator', check: 'find: Ctrl K again closes it' },
+     { name: 'search with no bar shown', file: 'kit/web/topbar.js', text: '.find(b => popupOf(b) && b.checkVisibility());', with: '.find(b => popupOf(b));', suite: 'configurator', check: 'shell stage, search: Ctrl K' },
++    // A shortcut that opens a layer closes it again (layerKey, 12-12), and the menu key on a row.
++    { name: 'a shortcut\'s sign counts Shift', file: lay, text: "(e.shiftKey && (letter || !sign) ? 'Shift+' : '')", with: "(e.shiftKey ? 'Shift+' : '')", suite: 'layers', check: 'shortcut: a sign\'s Shift is not counted' },
++    { name: 'a shortcut\'s letter drops Shift', file: lay, text: "(e.shiftKey && (letter || !sign) ? 'Shift+' : '')", with: "(e.shiftKey && !sign ? 'Shift+' : '')", suite: 'layers', check: 'shortcut: with nothing to open here' },
++    { name: 'a shortcut by ⌘ unheard', file: lay, text: "(e.ctrlKey || e.metaKey ? 'Ctrl+' : '')", with: "(e.ctrlKey ? 'Ctrl+' : '')", suite: 'layers', check: 'shortcut: with nothing to open here' },
++    { name: 'a shortcut with nothing to open kept', file: lay, text: 'else if (s.show() === false) continue;', with: 'else s.show();', suite: 'layers', check: 'shortcut: with nothing to open here' },
++    { name: 'a shortcut over another layer', file: lay, text: 'if (s.layerOf() !== top) continue;', with: 'if (s.layerOf() !== top) { s.show(); return take(e); }', suite: 'layers', check: 'shortcut: under a menu its dialog stays' },
++    { name: 'a shortcut types into a select', file: lay, text: '|| el instanceof HTMLSelectElement;', with: ';', suite: 'layers', check: 'shortcut: a key that types is left to a select' },
++    { name: 'a menu\'s shortcut taken as a letter', file: lay, text: ' && !closedBy(this, e)) {', with: ') {', suite: 'layers', check: 'shortcut: a letter that opens a menu' },
++    { name: 'a menu\'s letter held moves', file: lay, text: '/\\S/.test(e.key) && !e.defaultPrevented &&', with: '/\\S/.test(e.key) &&', suite: 'layers', check: 'shortcut: a letter that opens a menu' },
++    { name: 'the menu key again opens it again', file: lay, text: "{ take(e); close(top, 'cancel'); return; }", with: '{ }', suite: 'layers', check: 'row: the menu key opens its menu' },
++    { name: 'the menu key held opens it again', file: lay, text: "(e.key === 'F10' && e.shiftKey)) || e.repeat ||", with: "(e.key === 'F10' && e.shiftKey)) ||", suite: 'layers', check: 'row: the menu key opens its menu' },
++    { name: 'the browser\'s menu over a row\'s', file: lay, text: "if (taken !== null && lastInput === 'key') {", with: 'if (false) {', suite: 'layers', check: 'row: the menu key opens its menu' },
++    { name: 'a right-click after the menu key kept', file: lay, text: "if (taken !== null && lastInput === 'key') {", with: 'if (taken !== null) {', suite: 'layers', check: 'row: a right-click after the menu key' },
+     // A pattern's CSS sets layout alone: a colour or a font under the search's class is a part's look.
+     { name: 'a colour under the search', file: css, text: '.hk-search-popup > .hk-in-layer {', with: '.hk-search-popup > .hk-in-layer { color: var(--text-muted);', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
+     { name: 'a ground under the search', file: css, text: '.hk-search-popup > .hk-in-layer { --hk-list-inset: 0 6px 6px; }', with: '.hk-search-popup > .hk-in-layer { --hk-list-inset: 0 6px 6px; --hk-raised-ground: var(--surface); }', suite: 'catalogue', check: "patterns: CSS under a pattern's classes" },
 diff --git a/kit/web/test/layers.test.mjs b/kit/web/test/layers.test.mjs
 index cb313f4..e9620a2 100644
 --- a/kit/web/test/layers.test.mjs
@@ -169,3 +365,53 @@ index cb313f4..e9620a2 100644
  // --- A menu's link item, clicked with the pointer: the address goes there, Back returns -------------
  // Last: it adds a menu to the page and moves the address. When a menu took a history entry, its
  // closing took it back after the link's and the address stayed (11-28), as Find's rows did in the
+diff --git a/kit/web/topbar.js b/kit/web/topbar.js
+index e95e5d7..eadb00e 100644
+--- a/kit/web/topbar.js
++++ b/kit/web/topbar.js
+@@ -28,12 +28,12 @@
+ // data-dialog naming its dialog.hk-search-popup, which stands outside the field (the field is hidden
+ // as it gives way). Pressed, it opens the popup (layers.js). Ctrl K (⌘K) opens it from any screen
+ // whose bar is shown — so not the reader, which has none — and / does too where nothing takes the
+-// keys; neither over another layer. Ctrl K again closes it. Focus comes back to the button, or to
++// keys; neither over another layer. Either again closes it (/ in its field types). Focus comes back to the button, or to
+ // its icon where the field gave way. What it finds, the app's rows, are chosen by ↓ ↑ and opened by
+ // Enter (below).
+ 
+ import { iconSvg } from './icons.js';
+-import { closeDialog, openDialog, quietFocus, topLayer } from './layers.js';
++import { isOpen, layerKey, openDialog, quietFocus } from './layers.js';
+ import { chooseFrom } from './choosing.js';
+ 
+ const bars = '.hk-topbar';
+@@ -203,24 +203,12 @@ function popupOf(bar) {
+     return popup instanceof HTMLDialogElement ? popup : null;
+ }
+ 
+-/** Whether keys pressed on `el` are typed into it: / is a character there, not a shortcut. */
+-const takesKeys = el => el instanceof Element && (el.matches('textarea, select, [contenteditable]:not([contenteditable="false"])')
+-    || (el.matches('input') && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file'].includes(el.type)));
+-
+-// Ctrl K (⌘K), or / where nothing takes the keys: the search popup of the bar shown, over no layer.
+-// Over the popup itself Ctrl K closes it, as a press of its button would. Held, it opens or closes
+-// once, its repeats kept too: the browser's own Ctrl K (its address bar) is not taken.
+-addEventListener('keydown', e => {
+-    if (e.defaultPrevented || e.altKey) return;
+-    const chord = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k';
+-    const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !takesKeys(e.target);
+-    const top = topLayer();
+-    if (chord && top?.matches('.hk-search-popup')) { e.preventDefault(); if (!e.repeat) closeDialog(top, 'cancel'); return; }
+-    if ((!chord && !slash) || top) return;
+-    const bar = [...document.querySelectorAll(bars)].find(b => popupOf(b) && b.checkVisibility());
+-    if (!bar) return;
+-    e.preventDefault();
+-    if (e.repeat) return;
++// Ctrl K (⌘K), or / where nothing takes the keys: the search popup of the bar shown, closed again by
++// the same (layers.js, layerKey). With no bar shown the key goes on: the app's own, or the browser's.
++const allBars = () => [...document.querySelectorAll(bars)];
++layerKey('Ctrl+K /', () => allBars().map(popupOf).find(p => p && isOpen(p)) ?? null, () => {
++    const bar = allBars().find(b => popupOf(b) && b.checkVisibility());
++    if (!bar) return false;
+     const button = bar.querySelector('.hk-topbar-field .hk-opens');
+     const icon = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-search');
+     openDialog(popupOf(bar), button.checkVisibility() ? button : icon && !icon.hidden ? icon : button);

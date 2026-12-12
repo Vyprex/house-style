@@ -46,9 +46,10 @@ it acts once, no repeat reaching the browser; under another layer it does nothin
 (/, ?) types where a field has focus. One exported function in `layers.js` (the shortcut, the layer,
 how it opens; `takesKeys` moved there), used by `topbar.js` and `openFind`'s key in
 `kit/configurator/app.js`, their *Ctrl K again* checks kept. Checks first, seen to fail.
-**Exact next step: its code.** The checks and the rule's words wait in
-`reviews/layer-key-2026-12-12.patch`: `git apply` it (the building commit deletes it), then code by
-§ Next, first item. The layers suite with it, the kit as it is: 250 pass, 8 fail, all of the 10 new.
+**Code written, not run:** `reviews/layer-key-2026-12-12.patch` (checks, words, `layers.js`,
+`topbar.js`, `app.js`, faults 676 and 1142–1150 moved, 12 new). **Exact next step:** `git apply` it;
+`options.js` to say it (shell 759, 767; panel 315 `fixed` and a `use`; menu, dialog); `node
+kit/web/test/all.mjs layers configurator` until they pass; the faults touched run by name; commit.
 **Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
 faults at c2ac589, counted again by `--list` (375 more unrun, the owner's to name); about 3 ½ hours
 one at a time, less at 4 at once (over 2.5 GB free); detached to a log, its numbers in the next commit.
@@ -76,7 +77,7 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 ## Next
 
-**A shortcut closing what it opened, designed 12-12, its checks written, no kit code yet** (§ Now;
+**A shortcut closing what it opened, designed 12-12, its checks and code written, not yet run** (§ Now;
 how is Claude's): `layerKey(keys, layer, show)`. `keys` in `keyOf`'s names, several by a space as hk-stepper's `keys` (`'Ctrl+K /'`), matched in `layers.js`
 itself: Ctrl is ⌘ too, Shift counted for a letter or a named key, not for a sign (`/` is Shift+7 on
 a German keyboard). `layer` the element, or a function giving it or null (Agora makes its two
