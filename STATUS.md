@@ -46,9 +46,10 @@ owner's to name) detached, watched; its numbers committed; H8's tag. A whole run
 (Chrome 158 → 159 since 11-24). Idle sessions and reading are fine during it; no Gradle build or other suite.
 **The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md` (six
 causes, the plan: *A first carry* in `KIT.md` — an inventory by part, three passes to done, the
-owner's looks for taste alone, the carry's kit requests with an edge), told to the owner,
-**unanswered**. On a yes: written in its own session after H8's tag; Manhwara's and Agora's H8
-carries take its points 2, 4 and 5.
+owner's looks for taste alone, the carry's kit requests with an edge). **The owner's yes (12-12),
+not waiting for H8's tag** (prose, outside the gate). **Exact next step:** write *A first carry*
+into `KIT.md` from the review's plan, points 1–6 (Step 5 pointing to it, a brief template), shown
+to the owner before its commit; then Manhwara's and Agora's H8 carries take its points 2, 4 and 5.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
