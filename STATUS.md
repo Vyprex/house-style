@@ -33,30 +33,25 @@ Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 
 H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
 and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
-**H8's fixes' gate waits until just before H8's tag** (the owner, 12-12): one run, `faults.mjs
---changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. With `do-next`
-in, 263 faults by `--list` (310 more listed unrun, the owner's to name), about 4½ hours one at a
-time (0.9–1.9 GB free 12-12 evening, so 1 at once); detached, its numbers committed.
-A whole run may be asked: Chrome 158 → 159 since the last (11-24), said to the owner 12-12.
-**Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
-owner's ("sure"). **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
-`kit/measure/waiting-light.mjs`); C2, C3. Lights out of view left running (Claude's call, 12-12).
-Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12); A1–A5 and B14
-in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
-(every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
-line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
-later): (1)–(6) all done (at its H8 carry Manhwara's library dialog drops its own `onKey`); H8's
-*Changes* dated 12-12, set to the tag's day if later. Asked, unanswered: `tests/own-parts.test.mjs`
-fails on the real workspace (7 of 10 projects scanned, 6 of 9 expected), does the test follow?
-**The requests read anew (12-12 evening):** new only in Manhwara (Agora's notes its own, the rest
-unchanged, no new house rules). The owner's "sounds good": `chevron-up` (*do next*), in the
-table, in no `icons.js`, into H8 as `do-next` (`tests/icon-table.test.mjs` checks the table);
-Manhwara's five icons and a stacked setting that does nothing now to H9 (§ Next).
-H8 and H9 kept apart (the owner, 12-12). All assigned to H8 done (checked 12-12; outside it the
-cursor probe, Back 4 the projects', Back 5 the first window with no toolbar).
-**Exact next step:** the gate, the owner's go given 12-12 ("sure"): ask the owner to free memory,
-then `faults.mjs --changed 5fd11f2` (263 faults, ~4½ h, 1 at once) detached, watched; its numbers
-committed; H8's tag. On the owner's app when it runs: the reader, the search popup open.
+**Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; its H8 fixes
+done; its carry items in Manhwara's § Next (702d0dd), A1–A5 and B14 in H9. Requests read anew 12-12
+evening: `do-next` into H8 (a2c4955), Manhwara's five icons and a greyed stacked setting to H9.
+H8 and H9 kept apart (the owner, 12-12); all assigned to H8 done (outside it the cursor probe,
+Back 4 the projects', Back 5 the first window with no toolbar). H8's *Changes* dated 12-12, set
+to the tag's day. Asked, unanswered: `tests/own-parts.test.mjs` fails on the real workspace (7 of
+10 projects scanned, 6 of 9 expected), does the test follow?
+**The gate waits for the PC to be free** (the owner, 12-12, go given): when the owner says so,
+`faults.mjs --changed 5fd11f2` (263 faults, ~4½ h, 1 at once; 310 more listed unrun, the
+owner's to name) detached, watched; its numbers committed; H8's tag. A whole run may be asked
+(Chrome 158 → 159 since 11-24). Idle sessions and reading are fine during it; no Gradle build or other suite.
+**Exact next step, meanwhile (the owner, 12-12):** a thorough review of the first kit carry, H7
+into Manhwara (landed 12-10, da9f56d), as a whole, not hole-picking: what was done badly, what
+worked well, and what to change so carries go better. Read the whole course: house-style's
+`KIT.md` and what it asked, Manhwara's carry Rounds and commits (Round 53 on; 63's rule-by-rule
+check, 64's faults R1–R5, E1–E7), `reviews/manhwara-reaudit-2026-12-12/`, both repos' transcripts
+(`tools/sessions.mjs`), the owner's words in them, and what the carry cost (time, rework,
+patches kept). Into `reviews/carry-h7-retro-2026-12-1x/`; to the owner as one recommended plan
+(rule 10: what it rests on, the alternatives weighed), the owner's to decide.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
