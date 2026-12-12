@@ -34,8 +34,7 @@ its wide 380 column).
 **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
 controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud*, the
 stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
-**Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
-(variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
+**To talk over with the owner** (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
 Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 to c2ac589. At its
 H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
 and ? through the function below), its `.hk-segmented > button`, `.hk-badge.small`,
@@ -47,7 +46,9 @@ it acts once, no repeat reaching the browser; under another layer it does nothin
 (/, ?) types where a field has focus. One exported function in `layers.js` (the shortcut, the layer,
 how it opens; `takesKeys` moved there), used by `topbar.js` and `openFind`'s key in
 `kit/configurator/app.js`, their *Ctrl K again* checks kept. Checks first, seen to fail.
-Designed, and the menu key measured (12-12), no kit code written yet: § Next, first item.
+**Exact next step: its code.** The checks and the rule's words wait in
+`reviews/layer-key-2026-12-12.patch`: `git apply` it (the building commit deletes it), then code by
+§ Next, first item. The layers suite with it, the kit as it is: 250 pass, 8 fail, all of the 10 new.
 **Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
 faults at c2ac589, counted again by `--list` (375 more unrun, the owner's to name); about 3 ½ hours
 one at a time, less at 4 at once (over 2.5 GB free); detached to a log, its numbers in the next commit.
@@ -75,8 +76,8 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 ## Next
 
-**A shortcut closing what it opened, designed 12-12, no kit code written yet** (§ Now; how is
-Claude's): `layerKey(keys, layer, show)`. `keys` in `keyOf`'s names, several by a space as hk-stepper's `keys` (`'Ctrl+K /'`), matched in `layers.js`
+**A shortcut closing what it opened, designed 12-12, its checks written, no kit code yet** (§ Now;
+how is Claude's): `layerKey(keys, layer, show)`. `keys` in `keyOf`'s names, several by a space as hk-stepper's `keys` (`'Ctrl+K /'`), matched in `layers.js`
 itself: Ctrl is ⌘ too, Shift counted for a letter or a named key, not for a sign (`/` is Shift+7 on
 a German keyboard). `layer` the element, or a function giving it or null (Agora makes its two
 dialogs as they open). `show()` opens it; `false`: nothing to open here (no bar shown), the key left
@@ -85,12 +86,21 @@ the key is left alone, as now. An act remembers `e.code`; that key's repeats are
 focus (held, `/` types `////` into the search it opened, by the code); any other press forgets it.
 The *again* checks' made-up repeats carry no `code`: give them the one `p.key` sends. `typing`
 (`layers.js`, ⌘←) stays without `select`, `takesKeys` adds it.
+*Settled as the checks were written:* one list of shortcuts and one `keydown` on the window, bubbling,
+tried in the order given, so the key editor's captured keys stay its own; a second, captured, keeps the
+repeats of the press taken (`preventDefault` alone: the *again* checks listen on the window) and forgets it
+at any other press. A menu's own letter key (`HkMenu.key`) leaves a press already kept, and one that is
+that menu's shortcut, alone, or T on an open Sort goes to *Title*. Typing is one sign with no Ctrl, ⌘ or
+Alt. `topbar.js` gives as its layer the open popup of any bar, not only a bar shown; `app.js` gives its own
+for Ctrl K. Faults 676, 1142–1148, 1150 and 1151 of `faults.mjs` (by line) plant in the lines that go: moved to
+the new ones. `options.js`: the shell's lines and line 315's *fixed* and *use*. No undo returned (none asked).
 **A row's menu key and Shift+F10, measured** (`node tools/menukey-probe.mjs`): a second press closes
 nothing, and a `contextmenu` is left to the browser, so its own menu should open over the kit's
 (inferred: headless draws none), a fault there before: the menu key's comes at its release, on the
 item now focused, even at the first press; Shift+F10's at its repeat and second press. To do: pressed over an open menu that a `[data-context-menu]` names, it
 closes it; held, once; the `contextmenu` after a press the kit took is kept, until the next key or
-pointer press, or it opens the menu again on the row. A row inside an open panel or dialog still
+pointer press, or it opens the menu again on the row: caught on the window, going no further (`themes.js` hears it too),
+only while the last input was a key (`lastInput`), a right-click's press coming first. A row inside an open panel or dialog still
 opens its menu. Checks send the real codes (93, 121) as the probe does: `p.key` sends others.
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
