@@ -54,12 +54,13 @@ addEventListener('keydown', e => { if (e.key !== 'Escape') lastInput = 'key'; },
 /**
  * Focuses `el` without the keyboard's ring until a key is pressed on it; Shift, Ctrl, Alt, ⌘ or
  * Esc alone are not such a key (Shift is held for Shift-click; Esc closes, here with nothing left
- * to close). Focus leaving it ends the quiet; the window leaving and coming back does not.
+ * to close), nor is the repeat of one held since before (the Ctrl K that closed the search). Focus
+ * leaving it ends the quiet; the window leaving and coming back does not.
  */
 export function quietFocus(el) {
     el.setAttribute('data-hk-quiet', '');
     const loud = e => {
-        if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(e.key)) return;
+        if (e.type === 'keydown' && (e.repeat || ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(e.key))) return;
         // The window left (another tab or app): the page's focus stays on it.
         if (e.type === 'blur' && document.activeElement === el) return;
         el.removeAttribute('data-hk-quiet'); el.removeEventListener('blur', loud); el.removeEventListener('keydown', loud);

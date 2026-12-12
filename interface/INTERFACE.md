@@ -1051,8 +1051,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   wide (the wide dialog's; Manhwara's 576 gives way) and 12 % of the window's height from its
   top, the large field (48) its head 8 in, taking focus, and under it a list in a layer (*A list
   of things*), 6 in by the list's own inset, its rows in their own scroll (whole rows, 396 at most: the rows filling the window's
-  height give way). Ctrl K, or / where nothing takes
-  the keys, opens it from any screen with the shell, the reader none; it closes as every dialog
+  height give way). Ctrl K, or / where nothing takes the keys, opens it from any screen with the
+  shell, the reader none; Ctrl K again closes it (H8, Agora's), and it closes as every dialog
   (*Moving around*), focus back on the button. One popup works alike beside a rail and in a top
   bar, and as the bar narrows the button gives way to its icon with nothing to unfold across it;
   the page is hidden while one types, the cost the owner took (`reviews/chikari-2026-11-18/`, D1).

@@ -40,17 +40,14 @@ controls' *slider mark*, *long text: More pressed* and *an arrow's move said alo
 stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
 (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
-Meanwhile Agora's fixes, into H8, each its commit, then H8's fixes' gate (`--changed 5fd11f2`, its
-numbers to the owner first). Done 12-12: ee0e298, aef8efb, e84bed0, c6adc63, what had focus or the
-pointer in a closing layer keeps its look. At its H8 carry Agora drops `installDisabledTriggerGuard`,
-its `.hk-segmented > button`, `.hk-badge.small`, `hk-scrollbar:not(:has(…))` and
-`data-ag-had-focus` rules, its prototype bar giving `--hk-pills-ground: var(--surface)`. **Next**
-(its check first, seen to fail): Ctrl K over the search popup closes it, the browser's own still not
-taken. `topbar.js`'s keydown (the `.hk-search-popup` branch) focuses its field now: it closes it
-instead, as Esc does (`e.repeat` must neither flicker it nor reach the browser); configurator's
-*shell stage, search: Ctrl K …* holds it open today (`chordAgain`); the fault *search Ctrl K over it
-the browser's* quotes the line; said in `INTERFACE.md` *The global search, a popup*, `options.js`
-(the shell's) and the comment over `openFind`'s key in `kit/configurator/app.js`. Then the gate's numbers to the owner.
+Agora's fixes into H8 are done (12-12): ee0e298, aef8efb, e84bed0, c6adc63, 5626a55, and Ctrl K
+again closing the search popup. At its H8 carry Agora drops `installDisabledTriggerGuard`, the
+Ctrl K branch of its `installLayerToggleShortcutGuard` (Ctrl N and ? stay its own), its
+`.hk-segmented > button`, `.hk-badge.small`, `hk-scrollbar:not(:has(…))` and `data-ag-had-focus`
+rules, its prototype bar giving `--hk-pills-ground: var(--surface)`. **Next: H8's fixes' gate**,
+`faults.mjs --changed 5fd11f2`, started only on the owner's go: 208 faults (95 new or edited; 375
+more listed, not run, the owner's to ask by name), about 3 ½ hours one at a time, less at 4 at once
+with over 2.5 GB free; detached to a log, its numbers in the next commit.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,

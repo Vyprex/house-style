@@ -1121,7 +1121,9 @@ await p.js(`open('', 'house-kit-stage').close()`);
 // of the window from its top, its field 48 high and 8 in, focused, its border the muted grey, its
 // list gone while nothing is written in it; what is typed reaches the app; Esc closes it, the words
 // kept, focus quiet on the button. Ctrl K and / open it, / not where a field takes the keys; Ctrl K
-// over it keeps it; a press outside closes it; with no bar shown (the reader) neither key opens it.
+// again closes it as its button's press would; held, it opens or closes once, and no repeat reaches
+// the browser (its address bar); a press outside closes it; with no bar shown (the reader) neither
+// key opens it.
 {
 // Picked a box (the shell's shape, the search field's Shape): the same button with a field's
 // rounded corners, not round ends; the same 40 and the field's 480.
@@ -1160,12 +1162,19 @@ const left = await popupNow();
 ok(pressed.open && pressed.w === 560 && pressed.top === 0 && pressed.field === 48 && pressed.inset === 8 && pressed.focus === 'field' && pressed.grey && !pressed.body
     && typed.said === 'Searching: moon' && !left.open && left.words === 'moon' && left.said === 'The search said leave: escape' && left.focus === 'hk-search hk-pill hk-opens:Search Asura' && left.quiet,
     `shell stage, search: pressed, the popup over the screen, 560 wide (the wide dialog's), 12 % from the top, its field 48 high and 8 in, focused in the grey, its list gone with nothing in it; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
+// Each Ctrl K's fate, read after the kit's own listeners: whether it was kept from the browser.
+await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
+const heldOn = async () => { await p.js(`for (let i = 0; i < 3; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`); await settled(); };
 await p.key('k', 2); await settled();
 const chord = await popupNow();
+await heldOn();
+const chordHeld = await popupNow();
 await p.key('k', 2); await settled();
-const chordAgain = { ...(await popupNow()), spent: await p.js(`(() => { const e = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true });
-    document.activeElement.dispatchEvent(e); return e.defaultPrevented; })()`) };
-await p.key('Escape'); await settled();
+const chordAgain = await popupNow();
+await heldOn();
+const againHeld = await popupNow();
+const chordsKept = await p.js(`kept.join()`);
+if (againHeld.open) { await p.key('Escape'); await settled(); }
 await p.key('/'); await settled();
 const slash = await popupNow();
 await p.key('Escape'); await settled();
@@ -1180,9 +1189,12 @@ await p.js(`document.querySelector('.hk-topbar').style.display = 'none'; documen
 await p.key('k', 2); await settled();
 await p.key('/'); await settled();
 const noBar = await popupNow();
-ok(chord.open && chord.focus === 'field' && chordAgain.open && chordAgain.focus === 'field' && chordAgain.spent && slash.open && slash.focus === 'field' && !inField.open && inField.typed === '/'
+ok(chord.open && chord.focus === 'field' && slash.open && slash.focus === 'field' && !inField.open && inField.typed === '/'
     && !outside.open && !noBar.open,
-    `shell stage, search: Ctrl K and / open it, Ctrl K over it keeps it and is spent, / in a field types; a press outside closes it; with no bar shown neither key opens it (${JSON.stringify({ chord, chordAgain, slash, inField, outside, noBar })})`);
+    `shell stage, search: Ctrl K and / open it, / in a field types; a press outside closes it; with no bar shown neither key opens it (${JSON.stringify({ chord, slash, inField, outside, noBar })})`);
+const onButton = s => !s.open && s.focus === 'hk-search hk-pill hk-opens:Search Asura' && s.quiet;
+ok(chordHeld.open && chordHeld.focus === 'field' && onButton(chordAgain) && chordAgain.said === 'The search said leave: cancel' && onButton(againHeld) && chordsKept === Array(8).fill(true).join(),
+    `shell stage, search: Ctrl K again closes it, focus quiet on the button; held, it opens or closes once, no repeat reaching the browser (${JSON.stringify({ chordHeld, chordAgain, againHeld, chordsKept })})`);
 }
 
 // What the popup finds is the app's, here the shell's stand-in, rows chosen from the field, with one
@@ -1727,6 +1739,21 @@ if (clickedOpen === '#list false kc-find') {
 }
 ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#badge false' && clickedOpen === '#list false kc-find' && backTo === '#badge #badge',
     `find: Ctrl K opens every part and Using the kit (${everyPart}); "badg" finds the badge (${foundRows}); ↓ Enter opens it, the popup closed (${foundOpen}); a row clicked too, focus back on Find (${clickedOpen}); Back returns to the badge (${backTo})`);
+
+// Ctrl K again closes it (topbar.js), and held on, it neither opens it again nor reaches the browser.
+await opened('#list');
+await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
+const findHeld = () => p.js(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`);
+const findNow = () => p.js(`document.getElementById('kc-find-popup').open + ' ' + document.activeElement?.id`);
+await p.key('k', 2); await until(`document.getElementById('kc-find-popup').open`);
+await findHeld(); await settled();
+const findOpen = await findNow();
+await p.key('k', 2); await settled();
+const findShut = await findNow();
+await findHeld(); await settled();
+const findStill = await findNow(), findKept = await p.js(`kept.join()`);
+ok(findOpen.startsWith('true') && findShut === 'false kc-find' && findStill === findShut && findKept === 'true,true,true,true',
+    `find: Ctrl K again closes it, focus back on Find; held, it opens or closes once, no repeat reaching the browser (${[findOpen, findShut, findStill, findKept].join('; ')})`);
 
 // The tabs beside the stage: a new part opens on Options; Its parts only where it places something;
 // the Options tab's scroll kept for each part.
