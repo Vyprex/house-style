@@ -46,9 +46,8 @@ shortcut that opens a menu, panel or dialog closes it pressed again, focus back 
 it acts once, no repeat reaching the browser; under another layer it does nothing; a key that types
 (/, ?) types where a field has focus. One exported function in `layers.js` (the shortcut, the layer,
 how it opens; `takesKeys` moved there), used by `topbar.js` and `openFind`'s key in
-`kit/configurator/app.js`, their *Ctrl K again* checks kept. A row's menu key and Shift+F10 follow it
-(`layers.js`, the `[data-context-menu]` keydown; read, not run: focus is then in the menu, so it
-does not close; measure whether Chrome also sends `contextmenu`). Checks first, seen to fail.
+`kit/configurator/app.js`, their *Ctrl K again* checks kept. Checks first, seen to fail.
+Designed, and the menu key measured (12-12), no kit code written yet: § Next, first item.
 **Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
 faults at c2ac589, counted again by `--list` (375 more unrun, the owner's to name); about 3 ½ hours
 one at a time, less at 4 at once (over 2.5 GB free); detached to a log, its numbers in the next commit.
@@ -75,6 +74,24 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
+
+**A shortcut closing what it opened, designed 12-12, no kit code written yet** (§ Now; how is
+Claude's): `layerKey(keys, layer, show)`. `keys` in `keyOf`'s names, several by a space as hk-stepper's `keys` (`'Ctrl+K /'`), matched in `layers.js`
+itself: Ctrl is ⌘ too, Shift counted for a letter or a named key, not for a sign (`/` is Shift+7 on
+a German keyboard). `layer` the element, or a function giving it or null (Agora makes its two
+dialogs as they open). `show()` opens it; `false`: nothing to open here (no bar shown), the key left
+to the browser, so on `kit.html` `topbar.js`'s passes Ctrl K on to `app.js`'s. Over another layer
+the key is left alone, as now. An act remembers `e.code`; that key's repeats are kept whatever has
+focus (held, `/` types `////` into the search it opened, by the code); any other press forgets it.
+The *again* checks' made-up repeats carry no `code`: give them the one `p.key` sends. `typing`
+(`layers.js`, ⌘←) stays without `select`, `takesKeys` adds it.
+**A row's menu key and Shift+F10, measured** (`node tools/menukey-probe.mjs`): a second press closes
+nothing, and a `contextmenu` is left to the browser, so its own menu should open over the kit's
+(inferred: headless draws none), a fault there before: the menu key's comes at its release, on the
+item now focused, even at the first press; Shift+F10's at its repeat and second press. To do: pressed over an open menu that a `[data-context-menu]` names, it
+closes it; held, once; the `contextmenu` after a press the kit took is kept, until the next key or
+pointer press, or it opens the menu again on the row. A row inside an open panel or dialog still
+opens its menu. Checks send the real codes (93, 121) as the probe does: `p.key` sends others.
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
 12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4 asked of Manhwara and
