@@ -3,13 +3,10 @@
 ## Now
 
 **Round:** the kit, on any device (the round before, § Done). Two devices, told apart by
-house-style's transcripts: the **older**'s from October, the **newer**'s 11-06; **moving between
-devices** done 12-05, reviewed in all ten projects (`check-shared.sh`).
+house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H7 tagged** (12-02, the owner's word) on its items' gates, no whole run; *Changes* H7 in
-`INTERFACE.md`; Agora bootstrapped at H7 (`C:\Coding\Projects\Agora`, 12-02).
-**Agora's part 1** in `agy`, its Playwright Chrome half rerun here 12-05, as claimed; WebView2 at part 2.
+**H7 tagged** (12-02) on its items' gates; *Changes* H7 in `INTERFACE.md`; Agora is at H7.
 **Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite `closing-layout`):
 H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to
 the check step; the bell panel as a kit part weighed at H8.
@@ -28,8 +25,7 @@ d50a805 (themes), the gate narrowed (e85318f: 164 run, 162 listed). **Open:** th
 again (A, B; the owner: later). **Watched at low memory:** controls' *long text: pressed back
 while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
 **Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
-**The requests, sorted (12-11; how they are handled is Claude's decision, the owner's word).**
-Manhwara's 24 are answered but those below; Agora's ~17 are paragraphs, `check-shared.sh` counts none.
+**The requests, sorted (12-11):** how is Claude's decision (the owner's word); those left are below.
 **Done 12-11, their gate (`--changed 5fd11f2`) at H8's fixes' end:** 2120c60, 1b7b412, b25a870,
 55541f3, d49f039, 7259dd8, 85c44e4, 7576293; Esc in a layer over the list has no stepper check
 yet; the facet menu's several-state line kept, the owner's to weigh. At its H8 carry Manhwara
@@ -40,14 +36,22 @@ controls' *slider mark*, *long text: More pressed* and *an arrow's move said alo
 stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
 (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
-Agora's fixes into H8 are done (12-12): ee0e298, aef8efb, e84bed0, c6adc63, 5626a55, and Ctrl K
-again closing the search popup. At its H8 carry Agora drops `installDisabledTriggerGuard`, the
-Ctrl K branch of its `installLayerToggleShortcutGuard` (Ctrl N and ? stay its own), its
-`.hk-segmented > button`, `.hk-badge.small`, `hk-scrollbar:not(:has(…))` and `data-ag-had-focus`
-rules, its prototype bar giving `--hk-pills-ground: var(--surface)`. **Next: H8's fixes' gate**,
-`faults.mjs --changed 5fd11f2`, started only on the owner's go: 208 faults (95 new or edited; 375
-more listed, not run, the owner's to ask by name), about 3 ½ hours one at a time, less at 4 at once
-with over 2.5 GB free; detached to a log, its numbers in the next commit.
+Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 to c2ac589. At its
+H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
+and ? through the function below), its `.hk-segmented > button`, `.hk-badge.small`,
+`hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
+**Next, before the gate: c2ac589's close as a general rule** (the owner's yes, 12-12; turned down:
+the rule alone, each project coding it). *Moving around* in `INTERFACE.md`, and `options.js`: a
+shortcut that opens a menu, panel or dialog closes it pressed again, focus back where it was; held,
+it acts once, no repeat reaching the browser; under another layer it does nothing; a key that types
+(/, ?) types where a field has focus. One exported function in `layers.js` (the shortcut, the layer,
+how it opens; `takesKeys` moved there), used by `topbar.js` and `openFind`'s key in
+`kit/configurator/app.js`, their *Ctrl K again* checks kept. A row's menu key and Shift+F10 follow it
+(`layers.js`, the `[data-context-menu]` keydown; read, not run: focus is then in the menu, so it
+does not close; measure whether Chrome also sends `contextmenu`). Checks first, seen to fail.
+**Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
+faults at c2ac589, counted again by `--list` (375 more unrun, the owner's to name); about 3 ½ hours
+one at a time, less at 4 at once (over 2.5 GB free); detached to a log, its numbers in the next commit.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
