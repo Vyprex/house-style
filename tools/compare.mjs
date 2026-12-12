@@ -2,7 +2,8 @@
 // port so localStorage and theme state stay isolated, injects a small in-memory postMessage
 // bridge into HTML responses (no files touched on disk) for route/scroll sync and the Alt+X
 // flip hotkey, and keeps both iframes mounted at full size with visibility: hidden so layout
-// observers stay valid across flips and width changes.
+// observers stay valid across flips and width changes. The wrapper opened at another name for
+// its address (localhost) is sent on to the printed one, whose origin the bridge posts to.
 //
 // Usage:
 //   node tools/compare.mjs <old-dir> <new-dir> [--port 5180] [--old-label Old] [--new-label New] [--proto]
@@ -659,6 +660,12 @@ export async function startCompare({
     let oldOrigin = '';
     let newOrigin = '';
     const wrapperServer = createServer((req, res) => {
+        // Opened at another name for this address (localhost), sent on to the printed one: the
+        // frames post to that exact origin and the browser drops what is posted to any other.
+        if (`http://${req.headers.host}` !== wrapperOrigin) {
+            res.writeHead(307, { location: `${wrapperOrigin}${req.url}`, 'cache-control': 'no-store' }).end();
+            return;
+        }
         const pathname = new URL(req.url, 'http://localhost').pathname;
         if (pathname === '/favicon.ico') {
             res.writeHead(204).end();

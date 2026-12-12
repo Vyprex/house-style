@@ -362,6 +362,18 @@ try {
     const aloneKeys = await page.js(`window.__keys`);
     check(aloneKeys.some(k => k.code === 'KeyX' && k.alt), 'bridge does not intercept Alt+X when opened alone', JSON.stringify(aloneKeys));
 
+    // 11. The wrapper opened as localhost (Manhwara's DEVELOPMENT gave it): sent on to the printed
+    // address, whose frames post to it alone, so Alt+X from inside the app flips there too.
+    await page.load(started.url.replace('127.0.0.1', 'localhost'));
+    await wait(300);
+    const landedAt = await page.js(`location.href`);
+    await page.clickAt(400, 200);
+    await wait(50);
+    await page.key('x', 1);
+    await wait(150);
+    activeNow = await page.js(`document.getElementById('frame-new').dataset.active === 'true' ? 'new' : 'old'`);
+    check(landedAt === started.url && activeNow === 'old', 'opened as localhost, sent on to the printed address, Alt+X inside New flips', `${landedAt}, ${activeNow}`);
+
     check(page.errors.length === 0, 'zero browser console or runtime errors', page.errors.join(' | '));
 } finally {
     if (page) await page.close();
