@@ -154,7 +154,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 150 ms, and
   closes where it stood in 120 ms, the fade and the rise going back (H6, chikari's D5; the times
   and the rise back the owner's word, 2026-11-25), a press meanwhile landing on what is beneath
-  it; both on the *Animations* scale, none under Off. Closing, it keeps its layout to the end:
+  it; both on the *Animations* scale, none under Off. What had focus or the pointer in it, or in a
+  dialog, keeps its look while it fades — a field's border and ground, a button's ring, an item's
+  shade — but for the item picked, which shows its new state (H8, Agora's dialog field). Closing,
+  it keeps its layout to the end:
   its items where they were, one opened up its foot at its button. So a layer's layout (a dialog's
   too) is set on the part itself, only its display tied to its being open (`:popover-open`, a
   dialog's `[open]`): anything more a rule ties there is lost as the close begins, the layer

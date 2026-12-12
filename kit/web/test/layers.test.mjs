@@ -468,6 +468,70 @@ ok(!fading.open && fading.drawn && fading.fading && fading.dim && fading.moved =
     `dialog: closing, it fades where it stood with its dimming, in the top layer, a press going beneath it, then is gone (${JSON.stringify({ ...fading, fadedOut })})`);
 }
 
+// Closing, what had focus or the pointer in a layer keeps its look while it fades (Agora's dialog
+// field, 12-10): the browser takes both away as the layer closes, and the field's border and
+// ground, a button's ring, an item's shade went at the fade's first frame. A close slowed to 2 s,
+// each look in the layer read 1 s into it beside what it was open.
+{
+const LOOK = ['backgroundColor', 'borderTopColor', 'color', 'boxShadow', 'outlineStyle', 'outlineWidth', 'outlineColor', 'outlineOffset'];
+/** Closes the layer id, open and at rest, by close; the looks that changed in it, and whether the one at sel stood out while open. */
+const looksLost = async (id, sel, plain, close) => {
+    const el = `document.getElementById(${q(id)})`;
+    await p.js(`(() => { const m = ${el}; m.style.setProperty('--motion-close', '2s');
+        window.looksIn = () => [...m.querySelectorAll('*')].map(e => { const c = getComputedStyle(e); return ${JSON.stringify(LOOK)}.map(k => c[k]); });
+        window.looksWere = looksIn(); })()`);
+    const lit = await p.js(`(() => { const look = s => { const c = getComputedStyle(document.querySelector(s)); return ${JSON.stringify(LOOK)}.map(k => c[k]).join(); }; return look(${q(sel)}) !== look(${q(plain)}); })()`);
+    await close();
+    await until(`${el}.getAnimations().some(a => a.transitionProperty === 'opacity' && a.currentTime > 1000)`);
+    const lost = await p.js(`(() => { const all = [...${el}.querySelectorAll('*')]; return looksIn().flatMap((l, n) => l.flatMap((v, k) => v === looksWere[n][k] ? [] : [(all[n].id || all[n].className || all[n].localName) + ' ' + ${JSON.stringify(LOOK)}[k]])).join(', '); })()`);
+    await eased();
+    await p.js(`${el}.style.removeProperty('--motion-close')`);
+    return { lit, lost };
+};
+const held = r => r.lit && r.lost === '';
+const byKey = async opener => { await middle(opener); await p.js(`document.querySelector(${q(opener)}).focus()`); await p.key('Enter'); await eased(); };
+const pointAt = async sel => { const r = await rect(sel); await p.mouse('mouseMoved', (r.l + r.r) / 2, (r.t + r.b) / 2, 'none'); await eased(); };
+const away = async () => { await p.mouse('mouseMoved', 2, 2, 'none'); await settled(); };
+await away();
+
+await byKey('[data-menu="m-row"]');
+const item = await looksLost('m-row', '#m-row :focus', '#m-row .hk-menu-item:not(:focus)', () => p.key('Escape'));
+ok(held(item), `menu: closing, the item with focus keeps its shade and ring (${JSON.stringify(item)})`);
+await byKey('[data-dialog="d-rename"]');
+await p.js("document.querySelector('#d-rename input').focus()"); await eased();
+await p.js("(() => { const i = document.createElement('input'); i.className = 'hk-input'; i.id = 'plain-field'; document.body.append(i); })()");
+const field = await looksLost('d-rename', '#d-rename input', '#plain-field', () => p.key('Escape'));
+await p.js("document.getElementById('plain-field').remove()");
+ok(held(field), `dialog: closing, the field with focus keeps its border and ground (${JSON.stringify(field)})`);
+await byKey('[data-dialog="d-keys"]');
+const button = await looksLost('d-keys', '#d-keys :focus', '#d-keys [data-close]', () => p.key('Escape'));
+ok(held(button), `dialog: closing, the button with focus keeps its ring, as far out as it stood (${JSON.stringify(button)})`);
+
+// What is drawn round it by the focus inside it: an answer of one's own.
+await p.js(`(() => { const d = document.createElement('dialog'); d.id = 'fading-own'; d.className = 'hk-dialog';
+    d.innerHTML = '<div class="hk-dialog-body"><div class="hk-answer hk-own" id="own-lit"><input class="hk-input" aria-label="One"></div><div class="hk-answer hk-own" id="own-plain"><input class="hk-input" aria-label="Two"></div></div>';
+    document.body.append(d); })()`);
+await p.js("import('../layers.js').then(l => l.open(document.getElementById('fading-own'), { kind: 'dialog' }))"); await p.js("document.querySelector('#own-lit input').focus()"); await eased();
+const round = await looksLost('fading-own', '#own-lit', '#own-plain', () => p.key('Escape'));
+await p.js("document.getElementById('fading-own').remove()");
+ok(held(round), `dialog: closing, the box round the field with focus keeps its border (${JSON.stringify(round)})`);
+
+await p.click(sortButton); await eased(); await pointAt('#m-sort [data-value="title"]');
+const pointed = await looksLost('m-sort', '#m-sort [data-value="title"]', '#m-sort .hk-menu-item:not([aria-checked="true"], [data-value="title"])', () => p.key('Escape'));
+ok(held(pointed), `menu: closing, the item under the pointer keeps its shade (${JSON.stringify(pointed)})`);
+// The same item then picked: its new state shows in the fade, the look held at the Esc gone.
+await p.click(sortButton); await eased();
+await p.js(`document.getElementById('m-sort').style.setProperty('--motion-close', '2s')`);
+await p.click('#m-sort [data-value="title"]');
+await until(`document.getElementById('m-sort').getAnimations().some(a => a.transitionProperty === 'opacity' && a.currentTime > 1000)`);
+const pickedLook = await p.js(`(() => { const s = document.createElement('span'); s.style.background = 'var(--hairline-strong)'; document.body.append(s); const current = getComputedStyle(s).backgroundColor; s.remove();
+    return { current, is: getComputedStyle(document.querySelector('#m-sort [data-value="title"]')).backgroundColor }; })()`);
+await eased();
+await p.js(`(() => { const m = document.getElementById('m-sort'); m.style.removeProperty('--motion-close'); m.setAttribute('value', 'added'); })()`);
+ok(pickedLook.is === pickedLook.current, `menu: closing at a pick, the item picked shows as the current one (${JSON.stringify(pickedLook)})`);
+await away();
+}
+
 // A dialog with a title and ×, wide (H4, item 15): the title 18 px 600 with the small × at its end
 // on its line, the hint 8 under them, 13 px faint, 14 above what follows; 560 wide where the
 // rename is 440; padded 24; Reset all to default at the foot's start, Done at its end; no blur.

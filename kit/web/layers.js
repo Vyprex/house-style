@@ -117,6 +117,16 @@ function caretAtEnd(layer) {
 }
 
 /**
+ * What has focus or the pointer in a layer about to close, and what is drawn round it by them, is
+ * marked for kit.css to hold its look while the layer fades: the browser takes both away at the
+ * fade's first frame. Not at a pick: the item picked shows its new state.
+ */
+function holdLooks(el, reason) {
+    for (const held of el.querySelectorAll('[data-hk-held]')) held.removeAttribute('data-hk-held');
+    if (reason !== 'pick') for (const lit of el.querySelectorAll(':is(:hover, :focus-within)')) lit.setAttribute('data-hk-held', '');
+}
+
+/**
  * Closes `el` and every layer opened from it, then gives focus back to what opened it; with
  * `focus` false it is not given back (the screen left for another step).
  */
@@ -124,6 +134,7 @@ export function close(el, reason = 'done', { focus = true } = {}) {
     const at = stack.findIndex(l => l.el === el);
     if (at < 0) return;
     for (const layer of stack.splice(at).reverse()) {
+        holdLooks(layer.el, reason);
         if (layer.kind === 'dialog') layer.el.close(); else if (layer.el.matches(':popover-open')) layer.el.hidePopover();
         const focusIn = document.activeElement;
         // A closed <dialog> has given focus back to its opener itself, with the ring after an Esc.

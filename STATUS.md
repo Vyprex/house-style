@@ -41,20 +41,17 @@ stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
 (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
 Meanwhile Agora's fixes, into H8, each its commit, then H8's fixes' gate (`--changed 5fd11f2`, its
-numbers to the owner first). Done 12-12: ee0e298, aef8efb, e84bed0, a scrollbar's arrows with its
-first measure. At its H8 carry Agora drops `installDisabledTriggerGuard`, its `.hk-segmented >
-button`, `.hk-badge.small` and `hk-scrollbar:not(:has(…))` rules, its prototype bar giving
-`--hk-pills-ground: var(--surface)`. **Next** (each check written first and seen to fail on the
-kit as it is, since several of Agora's were not there as told): (1) what had focus in a closing
-layer loses its look as the fade starts: a field's, a button's ring, a menu item's shade and ring
-(`node kit/measure/closing-looks.mjs`). In mind, not built: `close` in `layers.js` marks what has
-focus inside, but for a menu item picked (its new state shows as now); `kit.css` holds a marked
-one's ground, border, words, ring and shadow in a layer no longer open by a transition of `0s
-var(--motion-close)` (`allow-discrete`, for the ring's style); its check beside layers' *dialog:
-closing, it fades where it stood*, slowed the same way. Agora's `data-ag-had-focus` goes then.
-(2) Ctrl K over the search popup closes it (`topbar.js` keeps it open now, configurator's *shell
-stage, search: Ctrl K …* holds it so; `INTERFACE.md` *On the desktop* and `options.js` to say it),
-the browser's own Ctrl K still not taken. Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
+numbers to the owner first). Done 12-12: ee0e298, aef8efb, e84bed0, c6adc63, what had focus or the
+pointer in a closing layer keeps its look. At its H8 carry Agora drops `installDisabledTriggerGuard`,
+its `.hk-segmented > button`, `.hk-badge.small`, `hk-scrollbar:not(:has(…))` and
+`data-ag-had-focus` rules, its prototype bar giving `--hk-pills-ground: var(--surface)`. **Next**
+(its check first, seen to fail): Ctrl K over the search popup closes it, the browser's own still not
+taken. `topbar.js`'s keydown (the `.hk-search-popup` branch) focuses its field now: it closes it
+instead, as Esc does (`e.repeat` must neither flicker it nor reach the browser); configurator's
+*shell stage, search: Ctrl K …* holds it open today (`chordAgain`); the fault *search Ctrl K over it
+the browser's* quotes the line; said in `INTERFACE.md` *The global search, a popup*, `options.js`
+(the shell's) and the comment over `openFind`'s key in `kit/configurator/app.js`. Then the gate's numbers to the owner.
+Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
 few descriptions). The re-audit of Manhwara's live app then (*After the carry*). The house-rules

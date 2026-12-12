@@ -1074,6 +1074,13 @@ hk-fit[data-menu-value] { text-align: left; }
    the fade ends (H7, B), as a menu does (H6). */
 .hk-dialog:not([open]) { opacity: 0; transition: opacity var(--motion-close) ease-in, display var(--motion-close) allow-discrete, overlay var(--motion-close) allow-discrete; }
 .hk-dialog:not([open])::backdrop { opacity: 0; transition: opacity var(--motion-close) ease-in; }
+/* What had focus or the pointer in a layer as it closed (layers.js, holdLooks) keeps its look until
+   the fade ends: each change of it waits the fade out (H8; a field's border and ground, a button's
+   ring, an item's shade went at the fade's first frame). */
+:is(:is(.hk-menu, .hk-popover)[popover]:not(:popover-open), .hk-dialog:not([open])) [data-hk-held] {
+    transition: background 0s var(--motion-close), border-color 0s var(--motion-close), color 0s var(--motion-close), box-shadow 0s var(--motion-close),
+        outline 0s var(--motion-close) allow-discrete, outline-offset 0s var(--motion-close);
+}
 .hk-dialog-body { display: grid; gap: var(--space-4); padding: var(--space-5); }
 /* Fields one under another (Manhwara's Asura login, Email then Password): the room each keeps for
    its reason already parts them, 23 from one box to the next caption; the body's gap on it made 39,
