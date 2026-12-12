@@ -44,14 +44,11 @@ to the tag's day. Asked, unanswered: `tests/own-parts.test.mjs` fails on the rea
 `faults.mjs --changed 5fd11f2` (263 faults, ~4½ h, 1 at once; 310 more listed unrun, the
 owner's to name) detached, watched; its numbers committed; H8's tag. A whole run may be asked
 (Chrome 158 → 159 since 11-24). Idle sessions and reading are fine during it; no Gradle build or other suite.
-**Exact next step, meanwhile (the owner, 12-12):** a thorough review of the first kit carry, H7
-into Manhwara (landed 12-10, da9f56d), as a whole, not hole-picking: what was done badly, what
-worked well, and what to change so carries go better. Read the whole course: house-style's
-`KIT.md` and what it asked, Manhwara's carry Rounds and commits (Round 53 on; 63's rule-by-rule
-check, 64's faults R1–R5, E1–E7), `reviews/manhwara-reaudit-2026-12-12/`, both repos' transcripts
-(`tools/sessions.mjs`), the owner's words in them, and what the carry cost (time, rework,
-patches kept). Into `reviews/carry-h7-retro-2026-12-1x/`; to the owner as one recommended plan
-(rule 10: what it rests on, the alternatives weighed), the owner's to decide.
+**The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md` (six
+causes, the plan: *A first carry* in `KIT.md` — an inventory by part, three passes to done, the
+owner's looks for taste alone, the carry's kit requests with an edge), told to the owner,
+**unanswered**. On a yes: written in its own session after H8's tag; Manhwara's and Agora's H8
+carries take its points 2, 4 and 5.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
