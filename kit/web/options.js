@@ -248,8 +248,9 @@ export const parts = [
         places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'its reset arrow, on the value\'s open side' }] },
     { id: 'answers', name: 'Answer lines', group: 'controls', state: built, line: 'Which control for what, 11',
         content: 'The question\'s answers, their words and details; whether a press acts at once or picks one to confirm.',
-        fixed: ['Full width, one height', 'A press acts at once and leaves no checked state; picked then confirmed, a radio group', 'The grey shade under the pointer, never the accent'],
+        fixed: ['Full width, one height', 'A press acts at once and leaves no checked state; picked then confirmed, a radio group, the arrows moving the pick and the focus', 'The grey shade under the pointer, never the accent'],
         classes: ['hk-answers', 'hk-answer'],
+        use: ['Picked, then confirmed: <div class="hk-answers" role="radiogroup" aria-labelledby="…">, each answer a <button class="hk-answer" role="radio">. The app\'s click picks one: aria-checked="true" on it and "false" on the rest, tabindex 0 on it and -1 on the rest. controls.js moves the pick with the arrows, round, a greyed answer passed over, by a press of the next answer, then its focus; an app that moves them itself prevents the key\'s default.'],
         options: [
             { id: 'detail', name: 'Grey line of detail', says: 'A smaller grey line beside an answer\'s words, cut short where the line is.', group: 'The answers', onoff: true, default: 'off',
                 how: 'an .hk-note after the answer\'s words' },

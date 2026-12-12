@@ -725,7 +725,8 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
 
 /* 11. Answer lines: one answer of a question, full width, one height. A press acts where the answer
    applies at once, and the message says what was done, with Undo: no checked state. Where answers
-   are picked and then confirmed they are a radio group, aria-checked. Under the pointer the grey
+   are picked and then confirmed they are a radio group, aria-checked, the arrows moving the pick
+   (controls.js). Under the pointer the grey
    shade, as every control's: the accent there would say *chosen* before anything is (H4). A grid,
    so its words and their grey line of detail share a baseline while the line stays centred; the
    detail 12 after the words, cut with … where the line is short. */

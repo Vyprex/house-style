@@ -53,7 +53,7 @@ ${candidates.map(c => `        <button class="hk-answer"><img class="hk-picture"
 <p class="hk-note">Picked, then confirmed, as on a page of steps:</p>
 <div class="hk-answers" role="radiogroup" aria-label="Which reading to keep">
     <button class="hk-answer" role="radio" aria-checked="true">Keep 56${detail('This PC')}</button>
-    <button class="hk-answer" role="radio" aria-checked="false">Keep 61${detail('AniList')}</button>
+    <button class="hk-answer" role="radio" aria-checked="false" tabindex="-1">Keep 61${detail('AniList')}</button>
 </div>`;
 }
 
@@ -63,7 +63,8 @@ function setup(root, o, { said }) {
     // Another status: a pick answers at once, said by the picker.
     root.querySelector('#answer-status hk-status')?.addEventListener('change', e => { said.textContent = `Answered: ${e.target.querySelector('.hk-status-name').textContent}`; });
     const radios = [...root.querySelectorAll('[role="radio"]')];
-    for (const r of radios) r.addEventListener('click', () => { for (const s of radios) s.setAttribute('aria-checked', String(s === r)); });
+    // The pick and the tab stop are the app's; the arrows press the next answer (controls.js).
+    for (const r of radios) r.addEventListener('click', () => { for (const s of radios) { s.setAttribute('aria-checked', String(s === r)); s.tabIndex = s === r ? 0 : -1; } });
     // One's own answer, as an app has it: Set greyed while what is typed is no chapter of the range,
     // the detail (with that option) saying why; Set or Enter answers, Enter on a wrong one doing
     // nothing. What is typed is read in capture, before the number field keeps it to itself.

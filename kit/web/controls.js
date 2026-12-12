@@ -2,7 +2,8 @@
 // they hold like any markup. Each keeps the ARIA state the styles read in step with its value and
 // says `change` (detail: { value }) when the owner changes it — never when a script sets it.
 // Parts that are markup only (buttons, chips' look, tick boxes, links, answer lines) need none of
-// this: a framework writes their classes and ARIA attributes itself (kit.html shows each).
+// this: a framework writes their classes and ARIA attributes itself (kit.html shows each); answer
+// lines in a radio group take their arrow keys from here.
 
 import { iconSvg, orderIcon } from './icons.js';
 import { parseHex, toHex } from './theme.js';
@@ -48,6 +49,30 @@ function resettable(cls, { same = (el, d) => String(el.value) === d, apply, labe
 document.addEventListener('click', e => {
     if (e.target instanceof Element && e.target.closest('[aria-disabled="true"]:not(.hk-row)')) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
+
+// --- Answer lines picked, then confirmed: a radio group (.hk-answers role="radiogroup", each answer
+// role="radio"). Each arrow moves the pick and the focus to the next answer or the one before, round
+// from the last to the first, a greyed one passed over, as in any radio group (Manhwara's library
+// dialog, 12-12). The move is a press of the answer: the app's click picks it, as from the pointer,
+// and writes aria-checked and the tab stop (tabindex 0 on the picked one, -1 on the rest). An app
+// moving them itself prevents the key's default, and the kit leaves it --------------------------
+document.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof Element)) return;
+    const at = e.target.closest('.hk-answer[role="radio"]'), group = at?.closest('.hk-answers[role="radiogroup"]');
+    if (!group) return;
+    const all = [...group.querySelectorAll('.hk-answer[role="radio"]')].filter(r => r.closest('.hk-answers[role="radiogroup"]') === group);
+    const open = r => !r.disabled && r.getAttribute('aria-disabled') !== 'true';
+    let i = all.indexOf(at);
+    for (let n = 0; n < all.length; n++) {
+        i = (i + step + all.length) % all.length;
+        if (all[i] === at || !open(all[i])) continue;
+        e.preventDefault();
+        all[i].click();
+        all[i].focus();
+        return;
+    }
+});
 
 // --- The search field: Esc leaves it, its text kept (in a menu, panel or dialog, Esc leaves that
 // too, as from any field; in a stepper's list it closes the list); its × empties it and changes nothing else: the field focused before is

@@ -1458,6 +1458,11 @@ const faults = [
     { name: 'answer detail option dead', file: 'kit/configurator/recipes/answers.js', text: "const detail = text => (o.detail === 'on'", with: "const detail = text => (false", suite: 'configurator', check: 'answers: detail=on changes' },
     { name: 'answer danger option dead', file: 'kit/configurator/recipes/answers.js', text: "const danger = o.danger === 'on'", with: 'const danger = false', suite: 'configurator', check: 'answers: danger=on changes' },
     { name: 'answer greyed shaded', file: css, text: '.hk-answer:not(.hk-own, :disabled, [aria-disabled="true"]):hover { background', with: '.hk-answer:not(.hk-own):hover { background', suite: 'controls', check: 'answer lines: a greyed one' },
+    // Answer lines in a radio group, the arrows moving the pick and the focus (H8, Manhwara's library dialog).
+    { name: 'answer arrows pick nothing', file: ctl, text: 'all[i].click();', with: '', suite: 'controls', check: 'answer lines in a radio group' },
+    { name: 'answer arrows leave the focus', file: ctl, text: 'all[i].focus();', with: '', suite: 'controls', check: 'answer lines in a radio group' },
+    { name: 'answer arrows stop on a greyed one', file: ctl, text: 'if (all[i] === at || !open(all[i])) continue;', with: 'if (all[i] === at) continue;', suite: 'controls', check: 'answer lines in a radio group' },
+    { name: 'answer arrows stop at the end', file: ctl, text: 'i = (i + step + all.length) % all.length;', with: 'i = Math.max(0, Math.min(all.length - 1, i + step));', suite: 'controls', check: 'answer lines in a radio group' },
     // One's own answer and the grid of answers with a picture (H4, items 5 and 7).
     { name: 'answers widen their holder', file: css, text: '.hk-answers { display: grid; grid-template-columns: minmax(0, 1fr); gap', with: '.hk-answers { display: grid; gap', suite: 'controls', check: 'own answer: too narrow' },
     { name: 'answer detail only a direct note', file: css, text: '.hk-answer .hk-note { min-width: 0;', with: '.hk-answer > .hk-note { min-width: 0;', suite: 'controls', check: 'own answer: its name 14 px' },

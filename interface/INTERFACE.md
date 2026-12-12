@@ -339,7 +339,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 11. **Answer lines**, full width and one height, for choosing one answer of a question. Where the
     answer applies at once a press acts, and the message says what was done, with Undo: no
     checked state is left. Where answers are picked and then confirmed (a page of steps) they are
-    a radio group, the picked one in the accent. Under the pointer the grey shade, as every
+    a radio group, the picked one in the accent, the arrows moving the pick and the focus round
+    them, a greyed one passed over (H8, Manhwara's library dialog). Under the pointer the grey shade, as every
     control's: the accent there would say *chosen* before anything is (Manhwara's accent border
     gives way). A grey line of detail stands beside the words on their baseline, 12 after them,
     cut with … where the line is short: it reads as part of the answer, where at the line's end

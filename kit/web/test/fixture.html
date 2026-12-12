@@ -241,7 +241,8 @@
                 <p class="hk-note">A press answers at once; picked, then confirmed, they are a radio group:</p>
                 <div class="hk-answers" role="radiogroup" id="answers-radio">
                     <button class="hk-answer" role="radio" aria-checked="true">Keep the one on this device<span class="hk-note">read to 56</span></button>
-                    <button class="hk-answer" role="radio" aria-checked="false">Keep the one on AniList<span class="hk-note">read to 61</span></button>
+                    <button class="hk-answer" role="radio" aria-checked="false" tabindex="-1">Keep the one on AniList<span class="hk-note">read to 61</span></button>
+                    <button class="hk-answer" role="radio" aria-checked="false" tabindex="-1" aria-disabled="true" data-tip="Not on the phone yet">Keep the one on the phone</button>
                 </div></div>
             <div class="kp-control"><h3>12 · A field</h3>
                 <hk-field id="folder-field" default="Midnight Blue"><label>Name of the preset</label><div class="hk-field-row"><input value="My blue"><hk-reset for="folder-field"></hk-reset><button class="hk-button" data-confirm>Rename</button></div></hk-field>
@@ -682,7 +683,7 @@ import '../marker.js';
         num.addEventListener('confirm', () => { document.getElementById('said').textContent = 'Answered: read up to ' + num.value; });
         set.onclick = () => { if (check()) { num.querySelector('input').blur(); document.getElementById('said').textContent = 'Answered: read up to ' + typed(); } };
     }
-    for (const a of document.querySelectorAll('#answers-radio .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers-radio .hk-answer')) b.setAttribute('aria-checked', String(b === a)); };
+    for (const a of document.querySelectorAll('#answers-radio .hk-answer')) a.onclick = () => { for (const b of document.querySelectorAll('#answers-radio .hk-answer')) { b.setAttribute('aria-checked', String(b === a)); b.tabIndex = b === a ? 0 : -1; } };
     // The layers: what each did, on its own line.
     const layerSaid = document.getElementById('layer-said');
     for (const type of ['change', 'leave', 'confirm']) document.addEventListener(type, e => {

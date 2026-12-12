@@ -917,6 +917,15 @@ ok(greyedOver.ground === 'low', 'answer lines: a greyed one has no pointer shade
 await p.js(`document.getElementById('said').textContent = ''`);
 await p.click('#answers .hk-answer:nth-child(1)'); await settled();
 ok(await said() === 'Answered: Keep 56' && await attr('#answers .hk-answer:nth-child(1)', 'aria-checked') === null, `answer lines: a press answers, no checked state left (${await said()})`);
+// Picked, then confirmed, a radio group (Manhwara's library dialog, 12-12): each arrow moves the pick
+// and the focus to the next answer or the one before, round from the last to the first, a greyed one
+// passed over. The move is a press of the answer, so the app's click picks it, as from the pointer.
+const radioAt = () => p.js(`(() => { const rs = [...document.querySelectorAll('#answers-radio [role="radio"]')];
+    return rs.findIndex(r => r.getAttribute('aria-checked') === 'true') + '/' + rs.indexOf(document.activeElement); })()`);
+await p.click('#answers-radio .hk-answer:nth-child(1)'); await settled();
+const radioMoves = [];
+for (const k of ['ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight']) { await p.key(k); await settled(); radioMoves.push(await radioAt()); }
+ok(radioMoves.join() === '1/1,0/0,1/1,0/0,1/1', `answer lines in a radio group: the arrows move the pick and the focus, round, a greyed one passed over (${radioMoves.join()})`);
 
 // One's own answer (H4, item 5): the answer's box, padding 0 8 0 16, a group and no button, so no
 // pointer shade; while anything in it has focus, its border the muted grey. Its name 14 px in ink, its
