@@ -1270,3 +1270,28 @@ never edits this file, the kit or its copy of it.
   back, and Back returns. Nord and Dracula replaced by Teal and Lime, a kept list carried over.
   The configurator (`kit.html`) reworked, each part drawn by a recipe. Carried into Manhwara with
   H3–H6 in its Round 2.
+- **H8** — 2026-12-12 — The requests of Manhwara (22 of its 28, its re-audit of 12-12 among
+  them), Agora and Sonora, and the owner's words of 12-04 to 12-12, each rule marked H8 where it
+  stands. *Movement*, how fast a screen answers and scrolls, one set of rules for every app. No
+  layer is a step of history: the mouse's back button and Alt+← close the topmost, Back to another
+  step closes them all; a screen's own *Back* (`stepBack`), and a step bringing back what its
+  screen held, a box's scroll too (`places.js`); on a Mac the keyboard's Back is ⌘[. A shortcut
+  that opens a layer closes it pressed again (`layerKey`), Ctrl K the search popup. A row moved
+  with no handle (`grip="row"`, Shift+arrows), ↑ ↓ buttons on an ordering list's rows, and a click
+  way to reorder only where moving is a part's purpose. The theme picker edits the presets (edit,
+  duplicate, reset, the deleted brought back, new ones), its cards an order of their own. The
+  shell's search a Pill or a Box, its field truly centred or leaning. Answer lines in a radio
+  group moved by the arrows; a stacked row's arrow before its value; a slider's figures ending
+  where its track ends; stacked fields in a dialog; a password's eye; a card holding links of its
+  own; an action at a setting group's heading end; a tag leading nowhere still; a three-state
+  facet menu with no grey head; tick boxes faint until hovered, a ticked one in full. Held still:
+  words in a control of one height on a whole px of it; the state line at its heading line's end;
+  a menu or panel at the width it opened at; what had focus or the pointer in a closing layer
+  keeping its look; a panel fitted to what it holds with no control changing it. Focus put back
+  quiet, with no tooltip; a row leaving its list hands focus on; a greyed opener opens nothing. A
+  press on many rows starting no row's fade, one-row grids read before any is marked, a
+  placeholder always laid out. An app's own part takes the theme's colours by their names. A new
+  house check, `kit/web/tools/closing-layout.mjs`: a layer keeps its layout as it closes; each
+  carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to the project's check step.
+  Carried into each project at its next carry (Manhwara's items in its § Next; Agora drops its
+  own guards and rules the kit now holds).

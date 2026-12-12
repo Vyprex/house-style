@@ -49,8 +49,10 @@ later): (1)–(4) done: the stepper's Esc in a layer; answer lines' arrows (at i
 Manhwara's library dialog drops its own `onKey`); one-row grids read, then marked (40ec429); a
 menu or panel holds the width it opened at while open (`HkPopover.openAt`; Genres 303 → 296 at a
 tick); `tools/compare.mjs` opened as `localhost` sent on to its printed address (Manhwara's *For
-the house rules*). Left: (6) H8's *Changes* in `INTERFACE.md` (naming the closing-layout check).
-Each kit item seen to fail first, committed once its suites pass. **Exact next step:** (6). Then the gate (`--changed 5fd11f2`, its count
+the house rules*); H8's *Changes* in `INTERFACE.md` (dated 12-12: set to the tag's day if later).
+`tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
+expected): a project added since, the owner's to say whether the test follows.
+**Exact next step:** the gate (`--changed 5fd11f2`, its count
 said again, the owner's go, run detached; ask the owner to free memory first), H8's tag. On the
 owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
