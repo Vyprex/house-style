@@ -16,7 +16,7 @@
 // data-hk-squeezed says the title is below its floor. Every list on the page (hk-picks, .hk-list)
 // is fitted again when its width changes; its titles are measured again when rows are written into
 // it and when fonts load. An app that changes a list's --hk-columns without writing rows calls
-// fitColumns(list). A grid of covers or a list of cards in one row is fitted here too (fitOneRow,
+// fitColumns(list). A grid of covers or a list of cards in one row is fitted here too (fitOneRows,
 // below), and a list's continue buttons given one width (fitContinue, below).
 
 const lists = 'hk-picks, .hk-list';
@@ -184,14 +184,18 @@ export function fitContinue(holder) {
 // One row of covers or cards (.hk-cover-grid.hk-one-row, a shelf's; .hk-card-list.hk-one-row): the
 // grid's first line alone. The grid lays its tracks out itself, as many as fit at the cover's or the
 // card's width; this counts them and marks every one past them data-hk-past, which kit.css does not
-// draw. Fitted as the grid's width changes and as covers or cards are written into it.
+// draw. Fitted as the grid's width changes and as covers or cards are written into it: every grid's
+// tracks read first, then all marked, so a page of many (Manhwara's Home, a shelf a row) is laid out
+// once, not once a grid (~70 ms a Home reload).
 const oneRows = ':is(.hk-cover-grid, .hk-card-list).hk-one-row';
-/** Marks the covers or cards of a one-row grid past its first line. */
-export function fitOneRow(grid) {
-    const template = getComputedStyle(grid).gridTemplateColumns;
-    if (template === 'none') return;
-    const fit = tracksOf(template).length;
-    [...grid.children].forEach((cell, i) => cell.toggleAttribute('data-hk-past', i >= fit));
+/** Marks the covers or cards of each one-row grid past its first line. */
+function fitOneRows(grids) {
+    const templates = grids.map(grid => getComputedStyle(grid).gridTemplateColumns);
+    grids.forEach((grid, at) => {
+        if (templates[at] === 'none') return;
+        const fit = tracksOf(templates[at]).length;
+        [...grid.children].forEach((cell, i) => cell.toggleAttribute('data-hk-past', i >= fit));
+    });
 }
 
 const watched = new WeakSet();
@@ -202,10 +206,12 @@ const widths = new WeakMap();
 // A list of cards is measured for its continue buttons by its resizes until it has been (a list of
 // rows, by its first fit): one first seen before it is drawn is measured once it is.
 const resized = new ResizeObserver(entries => {
+    const rowsResized = [];
     for (const { target, contentRect } of entries) {
         if (target.matches('.hk-card-list') && !target.style.getPropertyValue('--hk-continue')) fitContinue(target);
-        if (target.matches(oneRows)) fitOneRow(target); else if (target.matches(lists) && widths.get(target) !== contentRect.width) { widths.set(target, contentRect.width); fitColumns(target); }
+        if (target.matches(oneRows)) rowsResized.push(target); else if (target.matches(lists) && widths.get(target) !== contentRect.width) { widths.set(target, contentRect.width); fitColumns(target); }
     }
+    fitOneRows(rowsResized);
 });
 function watchAll() {
     for (const list of document.querySelectorAll(`${lists}, ${oneRows}, .hk-card-list`)) if (!watched.has(list)) { watched.add(list); resized.observe(list); }
@@ -224,7 +230,7 @@ const written = new MutationObserver(records => {
     }
     for (const list of cards) fitContinue(list);
     for (const list of touched) fitColumns(list, true);
-    for (const grid of grids) fitOneRow(grid);
+    fitOneRows([...grids]);
 });
 // Fonts loaded: every title and continue button measured again, in the font it is drawn in.
 const remeasure = () => {

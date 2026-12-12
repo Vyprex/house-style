@@ -1121,6 +1121,22 @@ await resize(1400); await settled();
 const widened = JSON.parse(await p.js(oneRowOf))[0];
 ok(narrowed.shown === narrowed.tracks && narrowed.lines === 1 && widened.shown === widened.tracks && widened.shown > narrowed.shown,
     `one row: fitted again as the window narrows and widens (${JSON.stringify({ narrowed, widened })})`);
+// Several one rows (Manhwara's Home, a shelf a row): every grid's tracks read before any grid's
+// covers are marked, so a resize, or covers written into them all at once, lays the page out once,
+// not once a grid (~70 ms a Home reload). The reads and the marks logged as columns.js makes them.
+await onStage('kind=covers&one-row=on&picks=off', 1400); await settled();
+await p.js(`(() => { const g = document.querySelector('#stage .hk-cover-grid.hk-one-row'); for (let i = 0; i < 3; i++) g.after(g.cloneNode(true)); })()`); await settled();
+await p.js(`(() => { window.fitLog = []; const read = getComputedStyle, toggle = Element.prototype.toggleAttribute;
+    window.getComputedStyle = (e, ...r) => { if (e?.matches?.('.hk-cover-grid.hk-one-row')) fitLog.push('read'); return read(e, ...r); };
+    Element.prototype.toggleAttribute = function (name, ...r) { if (name === 'data-hk-past') fitLog.push('mark'); return toggle.call(this, name, ...r); }; })()`);
+await resize(900); await settled();
+const onResize = JSON.parse(await p.js(`JSON.stringify(fitLog.splice(0))`));
+await p.js(`document.querySelectorAll('#stage .hk-cover-grid.hk-one-row').forEach(g => g.lastElementChild.remove())`); await settled();
+const onWrite = JSON.parse(await p.js(`JSON.stringify(fitLog.splice(0))`));
+// Each fit (a resize may bring more than one): the four reads, then the marks.
+const readFirst = log => log.length > 0 && log.join(' ').split(/(?<=mark) (?=read)/).every(fit => /^(read ){4}mark( mark)*$/.test(fit));
+ok(readFirst(onResize) && readFirst(onWrite),
+    `one rows: four grids' tracks all read before any is marked, as the window narrows and as covers are written (${JSON.stringify({ onResize: onResize.join(' '), onWrite: onWrite.join(' ') })})`);
 // Fewer than fit, covers or cards (cards in one row, 8) keep the width they have when the line is
 // full: two left of the stage's, the first as wide as before.
 const fewOf = sel => `JSON.stringify((() => { const g = document.querySelector('#stage ${sel}'), w = () => Math.round(g.firstElementChild.getBoundingClientRect().width * 10) / 10;
