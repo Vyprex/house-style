@@ -180,6 +180,59 @@ const backKey = e => onMac()
 addEventListener('keydown', e => { if (!e.defaultPrevented && backKey(e)) backOnLayer(e); });
 addEventListener('pointerup', e => { if (e.button === 3) backOnLayer(e); }, true);
 
+// --- A shortcut that opens a layer ---------------------------------------------------------------
+// Pressed again it closes what it opened, focus back where it was; held, it acts once (the owner,
+// 2026-12-12). One list and one listener, on the window and last of all, so a part that spends the
+// key itself (the key editor listening) keeps it.
+const shortcuts = [];
+/**
+ * layerKey('Ctrl+K /', dialog, () => openDialog(dialog)): a shortcut that opens a menu, a panel or a
+ * dialog, and closes it pressed again (`leave` says cancel). `keys` are named as keyOf (controls.js)
+ * names them, several by a space; Ctrl is ⌘ too, and Shift counts for a letter and a named key, not
+ * for a sign (/ is Shift+7 on a German keyboard). `layer` is the element, or a function giving it, or
+ * null while there is none. `show` opens it; returning false, it had nothing to open here, and the
+ * key goes on to the next shortcut with it, else to the browser. Over another layer, or with one over
+ * its own, the key is left alone; so is one that types (/, ?) where a field has focus.
+ */
+export function layerKey(keys, layer, show) {
+    shortcuts.push({ keys: keys.split(' '), layerOf: typeof layer === 'function' ? layer : () => layer, show });
+}
+/** The key pressed, as a shortcut names it. */
+const pressed = e => {
+    const sign = e.key.length === 1 && e.key !== ' ', letter = sign && e.key.toLowerCase() !== e.key.toUpperCase();
+    return (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey && (letter || !sign) ? 'Shift+' : '')
+        + (e.key === ' ' ? 'Space' : sign ? e.key.toUpperCase() : e.key);
+};
+/** Whether a key pressed on `el` is its own: typed into it, or finding a select's option. */
+const takesKeys = el => typing(el) || el instanceof HTMLSelectElement;
+const types = e => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+/** Whether the key pressed is a shortcut of `layer`'s, which closes it. */
+const closedBy = (layer, e) => shortcuts.some(s => s.keys.includes(pressed(e)) && s.layerOf() === layer);
+
+/**
+ * The code of the press a shortcut or a row's menu key took, until another key is pressed. Its
+ * repeats are kept from the browser and from what it opened, whatever has focus by then.
+ */
+let taken = null;
+const take = e => { e.preventDefault(); taken = e.code; };
+addEventListener('keydown', e => { if (e.repeat && e.code === taken) e.preventDefault(); else taken = null; }, true);
+// The browser's own menu comes after the menu key and Shift+F10, at a release or a repeat
+// (tools/menukey-probe.mjs), on what has focus by then: kept after a press the kit took, and no one
+// told, or it would stand over the row's menu, or open that again as it closes. A right-click is a
+// press of its own.
+addEventListener('contextmenu', e => { if (taken !== null && lastInput === 'key') { e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('keydown', e => {
+    // A browser filling in a form sends a keydown with no key.
+    if (e.defaultPrevented || e.repeat || !e.key || (types(e) && takesKeys(e.target))) return;
+    const key = pressed(e), top = topLayer();
+    for (const s of shortcuts) {
+        if (!s.keys.includes(key)) continue;
+        if (top) { if (s.layerOf() !== top) continue; close(top, 'cancel'); }
+        else if (s.show() === false) continue;
+        return take(e);
+    }
+});
+
 /** Whether a press at (x, y) on `target` is inside the layer `el` (a dialog's backdrop is not). */
 const inside = (el, target, x, y) => {
     if (!el.contains(target)) return false;
@@ -339,13 +392,16 @@ document.addEventListener('contextmenu', e => {
     if (isOpen(layer)) close(layer, 'cancel');
     layer.openAt({ point: { x: e.clientX, y: e.clientY }, row }, row.matches(':focus-within') ? document.activeElement : row);
 });
-// The menu key, or Shift+F10, on a row with a context menu opens it there.
+// The menu key, or Shift+F10, on a row with a context menu opens it there, and pressed again closes
+// it; held, it acts once. A row in an open panel or dialog opens its menu over that.
 document.addEventListener('keydown', e => {
-    if (!(e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) || !(e.target instanceof Element)) return;
+    if (!(e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) || e.repeat || !(e.target instanceof Element)) return;
+    const top = topLayer();
+    if (top?.id && document.querySelector(`[data-context-menu="${CSS.escape(top.id)}"]`)) { take(e); close(top, 'cancel'); return; }
     const row = e.target.closest('[data-context-menu]');
     const layer = row && target(row.dataset.contextMenu);
     if (!layer) return;
-    e.preventDefault();
+    take(e);
     const r = e.target.getBoundingClientRect();
     layer.openAt({ point: { x: r.left + Math.min(24, r.width / 2), y: r.top + r.height / 2 }, row }, e.target);
 });
@@ -781,7 +837,9 @@ class HkMenu extends HkPopover {
         else if (e.key === 'Home') move(0);
         else if (e.key === 'End') move(-1);
         else if (e.key === 'Tab') { e.preventDefault(); close(this, 'cancel'); }
-        else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        // A letter to the next item starting with it, but not the shortcut that opened the menu: pressed
+        // again it closes the menu (layerKey), and held its repeats are kept.
+        else if (types(e) && /\S/.test(e.key) && !closedBy(this, e)) {
             const k = e.key.toLowerCase(), i = items.indexOf(document.activeElement), shown = b => !b.hidden;
             const words = b => (sliderOf(b) ? ownWords(b, slid(sliderOf(b))) : b.textContent.trim()).toLowerCase();
             const next = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(b => shown(b) && words(b).startsWith(k));

@@ -28,12 +28,12 @@
 // data-dialog naming its dialog.hk-search-popup, which stands outside the field (the field is hidden
 // as it gives way). Pressed, it opens the popup (layers.js). Ctrl K (⌘K) opens it from any screen
 // whose bar is shown — so not the reader, which has none — and / does too where nothing takes the
-// keys; neither over another layer. Ctrl K again closes it. Focus comes back to the button, or to
+// keys; neither over another layer. Either again closes it (/ in its field types). Focus comes back to the button, or to
 // its icon where the field gave way. What it finds, the app's rows, are chosen by ↓ ↑ and opened by
 // Enter (below).
 
 import { iconSvg } from './icons.js';
-import { closeDialog, openDialog, quietFocus, topLayer } from './layers.js';
+import { isOpen, layerKey, openDialog, quietFocus } from './layers.js';
 import { chooseFrom } from './choosing.js';
 
 const bars = '.hk-topbar';
@@ -203,24 +203,12 @@ function popupOf(bar) {
     return popup instanceof HTMLDialogElement ? popup : null;
 }
 
-/** Whether keys pressed on `el` are typed into it: / is a character there, not a shortcut. */
-const takesKeys = el => el instanceof Element && (el.matches('textarea, select, [contenteditable]:not([contenteditable="false"])')
-    || (el.matches('input') && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file'].includes(el.type)));
-
-// Ctrl K (⌘K), or / where nothing takes the keys: the search popup of the bar shown, over no layer.
-// Over the popup itself Ctrl K closes it, as a press of its button would. Held, it opens or closes
-// once, its repeats kept too: the browser's own Ctrl K (its address bar) is not taken.
-addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.altKey) return;
-    const chord = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k';
-    const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !takesKeys(e.target);
-    const top = topLayer();
-    if (chord && top?.matches('.hk-search-popup')) { e.preventDefault(); if (!e.repeat) closeDialog(top, 'cancel'); return; }
-    if ((!chord && !slash) || top) return;
-    const bar = [...document.querySelectorAll(bars)].find(b => popupOf(b) && b.checkVisibility());
-    if (!bar) return;
-    e.preventDefault();
-    if (e.repeat) return;
+// Ctrl K (⌘K), or / where nothing takes the keys: the search popup of the bar shown, closed again by
+// the same (layers.js, layerKey). With no bar shown the key goes on: the app's own, or the browser's.
+const allBars = () => [...document.querySelectorAll(bars)];
+layerKey('Ctrl+K /', () => allBars().map(popupOf).find(p => p && isOpen(p)) ?? null, () => {
+    const bar = allBars().find(b => popupOf(b) && b.checkVisibility());
+    if (!bar) return false;
     const button = bar.querySelector('.hk-topbar-field .hk-opens');
     const icon = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-search');
     openDialog(popupOf(bar), button.checkVisibility() ? button : icon && !icon.hidden ? icon : button);

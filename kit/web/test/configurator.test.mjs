@@ -1164,7 +1164,7 @@ ok(pressed.open && pressed.w === 560 && pressed.top === 0 && pressed.field === 4
     `shell stage, search: pressed, the popup over the screen, 560 wide (the wide dialog's), 12 % from the top, its field 48 high and 8 in, focused in the grey, its list gone with nothing in it; the words typed said; Esc closes it, the words kept, focus quiet on the button (${JSON.stringify({ pressed, typed, left })})`);
 // Each Ctrl K's fate, read after the kit's own listeners: whether it was kept from the browser.
 await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
-const heldOn = async () => { await p.js(`for (let i = 0; i < 3; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`); await settled(); };
+const heldOn = async () => { await p.js(`for (let i = 0; i < 3; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`); await settled(); };
 await p.key('k', 2); await settled();
 const chord = await popupNow();
 await heldOn();
@@ -1743,7 +1743,7 @@ ok(everyPart === parts.length + 1 && foundRows === '#badge' && foundOpen === '#b
 // Ctrl K again closes it (topbar.js), and held on, it neither opens it again nor reaches the browser.
 await opened('#list');
 await p.js(`window.kept = []; addEventListener('keydown', e => { if (e.key === 'k') kept.push(e.defaultPrevented); })`);
-const findHeld = () => p.js(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`);
+const findHeld = () => p.js(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: true, repeat: true, bubbles: true, cancelable: true }))`);
 const findNow = () => p.js(`document.getElementById('kc-find-popup').open + ' ' + document.activeElement?.id`);
 await p.key('k', 2); await until(`document.getElementById('kc-find-popup').open`);
 await findHeld(); await settled();

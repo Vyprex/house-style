@@ -952,6 +952,12 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   button opens that menu, a field takes the caret, a button acts (H5, item 13b) — except on what
   opened it, which only closes it, and outside a layer beneath still open, which it neither
   closes nor presses through; a click on a dialog's dimmed screen only closes the dialog.
+- **A shortcut that opens a menu, a panel or a dialog closes it when pressed again** (H8, the
+  owner's word, 2026-12-12), focus back where it was. Held, it acts once, and no repeat reaches
+  the browser or is typed into what it opened. Over another layer, or with one over its own, it
+  does nothing. A key that types (/, ?) types where a field has focus, in its own layer too. So
+  do the menu key and Shift+F10 on a row with a menu: again closes it, and the browser's own menu
+  never opens over it. One function does it, `layerKey` in `layers.js`.
 - **No layer is a step of history** (H8, the owner's word, 2026-12-06; until then a dialog was
   one, and before H8 a menu and a panel too). A dialog's own step stayed behind as it closed:
   Forward lit onto a step that showed nothing, a reload leaving it with no dialog, an address

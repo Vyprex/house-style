@@ -12,7 +12,7 @@ import { paletteOf, paint, themeStore, chosenPreset, choose, motionLevels, motio
 import { fillIcons } from '../web/icons.js';
 import '../web/controls.js';
 import '../web/tooltip.js';
-import { say, openDialog, closeDialog, topLayer } from '../web/layers.js';
+import { say, openDialog, closeDialog, layerKey, topLayer } from '../web/layers.js';
 import '../web/scrollbar.js';
 import '../web/order.js';
 import '../web/marker.js';
@@ -164,12 +164,8 @@ found.addEventListener('click', e => {
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     closeDialog(findPopup, 'pick');
 });
-// Ctrl K (⌘K) opens it, over no other layer (topbar.js closes it on the next); held, only once.
-addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.altKey || e.shiftKey || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k' || topLayer()) return;
-    e.preventDefault();
-    if (!e.repeat) openFind();
-});
+// Ctrl K (⌘K) opens it and closes it again; kit.html has no top bar of its own for topbar.js's.
+layerKey('Ctrl+K', findPopup, openFind);
 
 // --- The parts column: Using the kit, each group under its heading, Not built yet --------------
 

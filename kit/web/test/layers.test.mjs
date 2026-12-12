@@ -1301,6 +1301,150 @@ ok(m.compared > 0 && m.off.length === 0, `alignment in a menu of actions: ${m.co
 const all = await p.js(alignAudit);
 ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.off.length} off${all.off.length ? '\n' + report(all.off) : ''}`);
 
+// --- A shortcut that opens a layer (layerKey) ------------------------------------------------------
+// Pressed again it closes the layer, held it acts once, under another layer it does nothing (the owner,
+// 12-12). The keys are sent with their real codes: p.key knows neither the menu key's nor F10's, and a
+// repeat is told from a press by its code.
+{
+const keys = { j: ['KeyJ', 74], t: ['KeyT', 84], m: ['KeyM', 77], '/': ['Slash', 191], '?': ['Slash', 191], F2: ['F2', 113], F10: ['F10', 121], ContextMenu: ['ContextMenu', 93] };
+const ctrl = 2, meta = 4, shift = 8;
+/** A key down, its repeats while held, and up: the page at rest after the press and after the release. */
+const hold = async (key, mods = 0, repeats = 0) => {
+    const [code, vk] = keys[key] ?? keys[key.toLowerCase()], text = key.length === 1 && !(mods & 6) ? key : undefined;
+    const send = (type, autoRepeat = false) => p.send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk, modifiers: mods, autoRepeat, ...(type === 'keyUp' ? {} : { text }) });
+    await send(text ? 'keyDown' : 'rawKeyDown'); await settled();
+    for (let i = 0; i < repeats; i++) await send(text ? 'keyDown' : 'rawKeyDown', true);
+    await send('keyUp'); await settled();
+};
+const row = '.kp-layer-row[data-context-menu]';
+const onRow = () => p.js(`(() => { const r = document.querySelector('${row}'); r.scrollIntoView({ block: 'center' }); r.focus(); fates.length = 0; })()`);
+/** What is open, what has focus and whether quietly, and each key's fate since the last look: kept, or left to the browser. */
+const now = async () => ({ open: await p.js(`['d-rename', 'd-keys', 'm-sort', 'm-folder', 'm-row'].filter(id => { const e = document.getElementById(id); return e.matches(':popover-open') || e.open === true; }).join()`),
+    focus: await p.js(`(a => (a.matches('${row}') ? 'the row' : a.closest('dialog, hk-menu, hk-popover')?.id ?? a.localName) + (a.hasAttribute('data-hk-quiet') ? ', quiet' : ''))(document.activeElement)`),
+    fates: await p.js(`fates.splice(0).join()`) });
+const is = (s, open, focus, fates) => s.open === open && s.focus === focus && s.fates === fates;
+/** A layer a failed check left open, closed, so the next one starts from none. */
+const clear = async () => { for (let i = 0; i < 3 && await layersOpen(); i++) { await p.key('Escape'); await settled(); } };
+await p.js(`import('/web/layers.js').then(({ layerKey, openDialog }) => {
+    window.fates = []; addEventListener('keydown', e => fates.push(e.defaultPrevented ? 'kept' : 'left'));
+    // Captured: one the kit keeps goes no further.
+    addEventListener('contextmenu', e => fates.push(e.defaultPrevented ? 'menu kept' : 'menu left'), true);
+    if (!layerKey) return;
+    const at = id => document.getElementById(id);
+    let made = null;
+    layerKey('Ctrl+J Ctrl+M', at('d-rename'), () => false);
+    layerKey('Ctrl+J / Shift+F2', at('d-rename'), () => openDialog(at('d-rename')));
+    layerKey('?', () => made, () => { made = at('d-keys'); openDialog(made); });
+    layerKey('T', at('m-sort'), () => at('m-sort').openAt({ anchor: document.querySelector('[data-menu="m-sort"]') }));
+})`);
+const name = () => p.js(`document.querySelector('#rename-field input').value`), nameWas = await name();
+
+await onRow();
+await hold('j', ctrl, 3);
+const keyed = await now();
+await hold('j', ctrl, 3);
+const keyedAgain = { ...(await now()), said: await said() };
+ok(is(keyed, 'd-rename', 'd-rename', 'kept,kept,kept,kept') && is(keyedAgain, '', 'the row, quiet', 'kept,kept,kept,kept') && keyedAgain.said === 'd-rename said leave: "cancel"',
+    `shortcut: its key opens the dialog, the same key closes it from its field, focus quiet where it was; held, each acts once, no repeat reaching the browser (${JSON.stringify({ keyed, keyedAgain })})`);
+await clear();
+
+await onRow();
+await hold('m', ctrl);
+const nothingHere = await now();
+await hold('J', ctrl + shift);
+const shifted = await now();
+await hold('F2');
+const unshifted = await now();
+await hold('F2', shift);
+const named = await now();
+await hold('j', meta);
+const byCmd = await now();
+ok(is(nothingHere, '', 'the row', 'left') && is(shifted, '', 'the row', 'left') && is(unshifted, '', 'the row', 'left') && is(named, 'd-rename', 'd-rename', 'kept') && is(byCmd, '', 'the row, quiet', 'kept'),
+    `shortcut: with nothing to open here its key is the browser's; Shift counts for a letter and a named key; ⌘ is Ctrl (${JSON.stringify({ nothingHere, shifted, unshifted, named, byCmd })})`);
+await clear();
+
+await onRow();
+await hold('/', 0, 3);
+const slashed = { ...(await now()), name: await name() };
+await hold('/');
+const inItsField = { ...(await now()), name: await name() };
+await p.js(`document.querySelector('#d-rename [data-close]').focus()`);
+await hold('/');
+const offItsField = await now();
+await clear();
+ok(is(slashed, 'd-rename', 'd-rename', 'kept,kept,kept,kept') && slashed.name === nameWas && is(inItsField, 'd-rename', 'd-rename', 'left') && inItsField.name === nameWas + '/' && is(offItsField, '', 'the row, quiet', 'kept'),
+    `shortcut: a key that types, held, types nothing into the field it opened on; pressed there it types; off the field it closes the dialog (${JSON.stringify({ slashed, inItsField, offItsField })})`);
+await p.js(`(() => { document.querySelector('#rename-field input').value = ${q(nameWas)}; document.querySelector('${row}').insertAdjacentHTML('beforebegin', '<select id="key-select"><option>One</option></select>'); document.getElementById('key-select').focus(); })()`);
+await now(); await hold('/');
+const onSelect = await now();
+await clear(); await p.js(`document.getElementById('key-select').remove()`);
+ok(is(onSelect, '', 'select', 'left'), `shortcut: a key that types is left to a select, which finds its options by it (${JSON.stringify(onSelect)})`);
+
+await onRow();
+await hold('?', shift);
+const signed = await now();
+await hold('?', shift);
+const signedAgain = await now();
+await clear();
+ok(is(signed, 'd-keys', 'd-keys', 'kept') && is(signedAgain, '', 'the row, quiet', 'kept'),
+    `shortcut: a sign's Shift is not counted; a dialog made as it opens is closed by its key too (${JSON.stringify({ signed, signedAgain })})`);
+
+await p.click('[data-dialog="d-rename"]'); await settled();
+await p.click('[data-menu="m-folder"]'); await settled(); await now();
+await hold('j', ctrl);
+const underMenu = await now();
+await p.key('Escape'); await settled();
+await p.js(`document.querySelector('#d-rename [data-close]').focus()`); await now();
+await hold('?', shift);
+const overDialog = await now();
+await clear();
+ok(underMenu.open === 'd-rename,m-folder' && underMenu.fates === 'left' && is(overDialog, 'd-rename', 'd-rename', 'left'),
+    `shortcut: under a menu its dialog stays, and over another dialog nothing opens, the key left to the browser (${JSON.stringify({ underMenu, overDialog })})`);
+
+await onRow();
+await hold('t', 0, 3);
+const menuKeyed = { ...(await now()), current: await p.js(`document.activeElement.dataset.value === document.getElementById('m-sort').getAttribute('value')`) };
+await hold('t');
+const menuAgain = await now();
+await clear();
+ok(is(menuKeyed, 'm-sort', 'm-sort', 'kept,kept,kept,kept') && menuKeyed.current && is(menuAgain, '', 'the row, quiet', 'kept'),
+    `shortcut: a letter that opens a menu closes it, though an item starts with it; held, it moves to no item (${JSON.stringify({ menuKeyed, menuAgain })})`);
+
+// The menu key and Shift+F10 on a row: the browser's own menu, asked for by a contextmenu event at the
+// menu key's release and at F10's repeat, is kept after a press the kit took (tools/menukey-probe.mjs).
+for (const [called, key, mods] of [['the menu key', 'ContextMenu', 0], ['Shift+F10', 'F10', shift]]) {
+    await onRow();
+    // Three repeats: with an even number, repeats that each toggled the menu would leave it as one press does.
+    await hold(key, mods, 3);
+    const first = await now();
+    await hold(key, mods, 3);
+    const second = await now();
+    await hold(key, mods);
+    const third = await now();
+    await clear();
+    const kept = s => s.fates.startsWith('kept') && !s.fates.includes('left');
+    ok(first.open === 'm-row' && first.focus === 'm-row' && kept(first) && second.open === '' && second.focus === 'the row, quiet' && kept(second) && third.open === 'm-row' && kept(third),
+        `row: ${called} opens its menu, again closes it, again opens it; held, once; the browser's own menu never over it (${JSON.stringify({ first, second, third })})`);
+}
+// After it, a right-click is a press of its own; and a row in an open panel opens and closes its menu there.
+await onRow();
+await hold('ContextMenu'); await hold('ContextMenu');
+await clear(); await now();
+await p.click(`${row} .kp-row-text`, 'right'); await settled();
+const rightAfter = await now();
+await clear();
+await p.js(`document.querySelector('${row}').insertAdjacentHTML('beforebegin', '<div id="key-panel-box"><button id="key-panel-opener" data-menu="key-panel">Panel</button><hk-popover id="key-panel" label="Panel"><div id="key-panel-row" tabindex="0" data-context-menu="m-row">A row</div></hk-popover></div>')`);
+await p.click('#key-panel-opener'); await settled();
+await p.js(`document.getElementById('key-panel-row').focus()`); await now();
+await hold('ContextMenu');
+const inPanel = { ...(await now()), panel: await shown('key-panel') };
+await hold('ContextMenu');
+const inPanelAgain = { ...(await now()), panel: await shown('key-panel'), on: await p.js('document.activeElement.id') };
+await clear(); await p.js(`document.getElementById('key-panel-box').remove()`);
+ok(rightAfter.open === 'm-row' && rightAfter.fates === 'menu left' && inPanel.open === 'm-row' && inPanel.panel && inPanelAgain.open === '' && inPanelAgain.panel && inPanelAgain.on === 'key-panel-row',
+    `row: a right-click after the menu key opens its menu; in an open panel the menu key opens and closes a row's menu, the panel staying (${JSON.stringify({ rightAfter, inPanel, inPanelAgain })})`);
+}
+
 // --- A menu's link item, clicked with the pointer: the address goes there, Back returns -------------
 // Last: it adds a menu to the page and moves the address. When a menu took a history entry, its
 // closing took it back after the link's and the address stayed (11-28), as Find's rows did in the

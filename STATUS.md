@@ -37,17 +37,12 @@ stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
 **To talk over with the owner** (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
 Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 to c2ac589. At its
 H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
-and ? through the function below), its `.hk-segmented > button`, `.hk-badge.small`,
+and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
-**Next, before the gate: c2ac589's close as a general rule** (the owner's yes, 12-12): a shortcut
-closes what it opened (*Moving around*, `layerKey` in `layers.js`), all in
-`reviews/layer-key-2026-12-12.patch`. It passed layers, configurator and catalogue; 23 faults by
-name: 21 caught, 2 missed, both fixed since (a redundant `!e.defaultPrevented` cut with its fault;
-*row: the menu key …* held 3 times, not an even 2), unrun: suites stopped at 0.5 GB of 7.8 free.
-**Exact next step:** `git apply` it; with memory free `node kit/web/test/all.mjs` (all 14) and
-`faults.mjs "the menu key held opens it again"`; commit with both runs' numbers, the patch deleted.
-**Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
-faults at c2ac589, recounted by `--list` after that commit (375 more unrun, the owner's to name);
+**Done 12-12, into the same gate:** c2ac589's close as a general rule (the owner's yes): a shortcut
+closes what it opened (*Moving around*, `layerKey` in `layers.js`), committed after 2f2fdc2.
+**Exact next step: H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked,
+not given: 208 faults at c2ac589, recounted by `--list` now (375 more unrun, the owner's to name);
 about 3 ½ hours one at a time, less at 4 at once (over 2.5 GB free); detached, its numbers committed.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
