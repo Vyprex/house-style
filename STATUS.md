@@ -28,34 +28,33 @@ d50a805 (themes), the gate narrowed (e85318f: 164 run, 162 listed). **Open:** th
 again (A, B; the owner: later). **Watched at low memory:** controls' *long text: pressed back
 while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
 **Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
-**The requests, sorted (12-11; the owner: "go … look at the already existing requests, how you
-handle all of it is your decision").** Manhwara's 24 are answered but those to talk over, below.
-Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
-**Done 12-11 (2120c60, 1b7b412, b25a870):** their gate (`--changed 5fd11f2`) at H8's fixes' end;
-Esc in a layer over the list has no stepper check yet; Manhwara's `kit.css` patches of `.hk-tag`
-go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh.
-**Done 12-11 too, in the same gate:** ↑ ↓ buttons on an ordering list's rows (55541f3), an action
-at a setting group's heading end (d49f039), stacked fields in a dialog 39 → 23 (7259dd8), a
-password's eye (85c44e4), a card whose text holds links of its own (7576293); Manhwara drops
-`.login-fields` and its `.search-results` grid (keeping its wide 380 column) at its H8 carry.
+**The requests, sorted (12-11; how they are handled is Claude's decision, the owner's word).**
+Manhwara's 24 are answered but those below; Agora's ~17 are paragraphs, `check-shared.sh` counts none.
+**Done 12-11, their gate (`--changed 5fd11f2`) at H8's fixes' end:** 2120c60, 1b7b412, b25a870,
+55541f3, d49f039, 7259dd8, 85c44e4, 7576293; Esc in a layer over the list has no stepper check
+yet; the facet menu's several-state line kept, the owner's to weigh. At its H8 carry Manhwara
+drops its `kit.css` patches of `.hk-tag`, `.login-fields` and its `.search-results` grid (keeping
+its wide 380 column).
 **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
-controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud* (12-12: it
-heard an earlier move's words), the stepper's *5000 rows … quickly*,
-list-options' *sub-rows … 240 ms*.
+controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud*, the
+stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
 (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
 Meanwhile Agora's fixes, into H8, each its commit, then H8's fixes' gate (`--changed 5fd11f2`, its
-numbers to the owner first). Done: `aria-disabled` triggers (no kit fault, now checked), the
-pressed icon button in its accent, words on a whole px of their control and the 22 px badge's,
-tag's and cover chip's on its middle (12-12; `kit/measure/words-in-controls.mjs`: flex, as Agora
-asked, changes nothing; *agy* looks low by its small letters, left so), the pills' track on the low
-surface (there already, `--hk-pills-ground`, now said). At its H8 carry Agora drops
-`installDisabledTriggerGuard`, its `.hk-segmented > button` and `.hk-badge.small` rules, its
-prototype bar giving `--hk-pills-ground: var(--surface)`. **Next:** the scrollbar's arrows before
-its first measure (Agora's `STATUS.md`, *Pre-draw*; its patch `agora.css`'s
-`hk-scrollbar:not(:has(…))`), its check written first and seen to fail on the kit as it is, since
-three of Agora's were not there as told; then a dialog's input flash on closing, Ctrl K closing the popup. Agora's new parts
-(several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
+numbers to the owner first). Done 12-12: ee0e298, aef8efb, e84bed0, a scrollbar's arrows with its
+first measure. At its H8 carry Agora drops `installDisabledTriggerGuard`, its `.hk-segmented >
+button`, `.hk-badge.small` and `hk-scrollbar:not(:has(…))` rules, its prototype bar giving
+`--hk-pills-ground: var(--surface)`. **Next** (each check written first and seen to fail on the
+kit as it is, since several of Agora's were not there as told): (1) what had focus in a closing
+layer loses its look as the fade starts: a field's, a button's ring, a menu item's shade and ring
+(`node kit/measure/closing-looks.mjs`). In mind, not built: `close` in `layers.js` marks what has
+focus inside, but for a menu item picked (its new state shows as now); `kit.css` holds a marked
+one's ground, border, words, ring and shadow in a layer no longer open by a transition of `0s
+var(--motion-close)` (`allow-discrete`, for the ring's style); its check beside layers' *dialog:
+closing, it fades where it stood*, slowed the same way. Agora's `data-ag-had-focus` goes then.
+(2) Ctrl K over the search popup closes it (`topbar.js` keeps it open now, configurator's *shell
+stage, search: Ctrl K …* holds it so; `INTERFACE.md` *On the desktop* and `options.js` to say it),
+the browser's own Ctrl K still not taken. Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
 few descriptions). The re-audit of Manhwara's live app then (*After the carry*). The house-rules

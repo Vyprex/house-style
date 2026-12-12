@@ -1035,6 +1035,33 @@ await settled();
 await p.js(`document.querySelector('#scroll-short').parentElement.style.display = ''`);
 await settled();
 ok(await p.js(`window.barWrites === 0 && document.querySelector('#scroll-short + hk-scrollbar').hidden`), `scrollbar: a box hidden and shown again leaves its bar's hidden unwritten (${await p.js('window.barWrites')} writes)`);
+// A bar in place a frame before its box, or beside a box not drawn, knows nothing of what it
+// scrolls yet: until its first measure it draws no arrows (Agora, 12-10: they flashed on boxes with
+// nothing to scroll). Each frame is read once painted, in a task of its own after it.
+const firstFrames = JSON.parse(await p.js(`(async () => {
+    const line = '<div class="kp-line">Chapter</div>', seen = {};
+    const frame = () => new Promise(r => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
+    for (const [name, lines, own, late] of [['short', 2, '', true], ['long', 60, '', true], ['long, no arrows', 60, 'no-arrows', true], ['not drawn', 60, '', false]]) {
+        const host = document.createElement('div');
+        host.innerHTML = '<div class="hk-scroll kp-scroll"><div class="hk-scroll-area">' + line.repeat(lines) + '</div><hk-scrollbar ' + own + '></hk-scrollbar></div>';
+        const box = host.firstChild, area = box.firstChild, bar = box.lastChild, look = [];
+        if (late) area.remove(); else { area.style.display = 'none'; box.style.height = '100px'; }
+        // Put in from inside a frame, so the bar's second look comes a painted frame later.
+        requestAnimationFrame(() => { document.querySelector('#scroll-area').closest('.kp-controls').append(host); if (late) box.prepend(area); });
+        for (let i = 0; i < 4; i++) {
+            await frame();
+            look.push((bar.querySelector('.hk-scroll-arrow')?.checkVisibility() ? 'arrows' : 'none') + (bar.querySelector('.hk-scroll-handle')?.getBoundingClientRect().height ? ' and handle' : ''));
+        }
+        host.remove();
+        seen[name] = look;
+    }
+    return JSON.stringify(seen);
+})()`));
+const framesOf = name => firstFrames[name].join(', ');
+ok(firstFrames.short.every(f => f === 'none') && firstFrames['not drawn'].every(f => f === 'none') && firstFrames.long.every(f => f !== 'arrows'),
+    `scrollbar: no arrows before its first measure (nothing to scroll: ${framesOf('short')}; its box not drawn: ${framesOf('not drawn')}; something to scroll: ${framesOf('long')})`);
+ok(firstFrames.long.at(-1) === 'arrows and handle' && firstFrames['long, no arrows'].at(-1) === 'none and handle',
+    `scrollbar: measured, it has its arrows, or none when told no-arrows (${framesOf('long')}; ${framesOf('long, no arrows')})`);
 const hRect = await rect(bar + ' .hk-scroll-handle'), tRect = await rect(bar + ' .hk-scroll-track');
 const expect = await p.js(`(() => { const a = document.querySelector(${q(area)}); return Math.max(36, a.clientHeight / a.scrollHeight * ${tRect.h}); })()`);
 ok(Math.abs(hRect.h - expect) < 1, 'scrollbar: the handle as long as the part in sight');

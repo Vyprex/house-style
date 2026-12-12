@@ -331,7 +331,7 @@ export const parts = [
             { part: 'button', where: 'its buttons at its foot: the main one, the others plain or quiet, one that destroys in the danger red' }],
         holds: { in: '.hk-dialog > :not(.hk-dialog-head, .hk-dialog-actions)', says: 'Between its title and its buttons, what it asks or shows: the app\'s own (the key editor, a setting, a field).' } },
     { id: 'scrollbar', name: 'Scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
-        fixed: ['Never snaps a scroll'] },
+        fixed: ['Never snaps a scroll', 'Its arrows come with its first measure of what it scrolls, so none show over a box with nothing to scroll'] },
 
     // --- The parts every app has ------------------------------------------------------------
     { id: 'list', name: 'List', group: 'lists', state: built, line: 'The parts every app has, a list of things',

@@ -41,7 +41,6 @@ class HkScrollbar extends HTMLElement {
             this.querySelector('.up').addEventListener('pointerdown', e => this.step(e, -1));
             this.querySelector('.down').addEventListener('pointerdown', e => this.step(e, 1));
         }
-        this.toggleAttribute('arrows', !this.hasAttribute('no-arrows'));
         if (this.hasAttribute('page')) document.documentElement.classList.add('hk-own-scroll');
         // Connected before what it scrolls is in place (a framework writing the box): look again next frame.
         requestAnimationFrame(() => this.isConnected && this.watch());
@@ -151,6 +150,10 @@ class HkScrollbar extends HTMLElement {
         const m = this.measure();
         if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;
         if (this.hidden) return;
+        // Its arrows come here, with its first measure, never before: in place a frame before its
+        // box, or beside one not drawn, it would show them with nothing to scroll. Not by its hidden,
+        // which a layer's width goes by as it is placed. Before the track is read, which they shorten.
+        this.toggleAttribute('arrows', !this.hasAttribute('no-arrows'));
         // A list's head row stays at the top of the box as the rows scroll under it: the bar starts below it.
         const head = this.hasAttribute('page') ? null : el.querySelector('.hk-list-head');
         const below = head ? head.getBoundingClientRect().bottom - el.getBoundingClientRect().top : 0;
