@@ -48,14 +48,12 @@ detached, its numbers committed; a whole run due by then (a Chrome or Node major
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
 owner's ("sure"); C1 (links in ink or the accent in a grey line) still the owner's, to ask. **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps
 Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
-`kit/measure/waiting-light.mjs`); C2, C3. Lights out of view left running (Claude's call, 12-12). **Exact next step:**
-Manhwara's carry items into its § Next (faults 1–2, B1–B13, B16), A1–A5 and B14 into H9, the
-gate, H8's tag. On the owner's app when it runs: the reader, the search popup open.
-H9 (below) was Claude's sorting of 12-11, not yet the owner's: say so when it comes up.
-Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
-ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
-stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
-few descriptions). The house-rules
+`kit/measure/waiting-light.mjs`); C2, C3. Lights out of view left running (Claude's call, 12-12).
+Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12); A1–A5 and B14
+in H9 (§ Next). **Exact next step:** H8's fixes' gate (below), once the owner says go on its
+numbers, then H8's tag. On the owner's app when it runs: the reader, the search popup open.
+**H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
+not yet the owner's: say so when it comes up. The house-rules
 entries (Manhwara 5, Agora 1) by `COLLECT.md`; `tools/compare.mjs` at `localhost` is a tool bug,
 fixed with the kit work.
 
@@ -334,6 +332,21 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   else it looks good, built as central animation options every project can use (the kit's
   *Animations* setting, its kinds and timings); first a survey of where motion is missing,
   proposed with variants on `kit.html`. D11 and D12 are Manhwara's (its `STATUS.md`).
+- **H9, after H8's tag** (Claude's sorting of 12-11 and 12-12, not yet the owner's). Agora's new
+  parts: several-line and code fields (with Vocara's and Novara's, below), a diff block, the
+  prototype bar, icons, ring size, badge good/danger, a danger notice, an icon's dot kept in More,
+  an extra-wide dialog, stacked answers, nested flyouts; with its two principles, few tooltips and
+  few descriptions. From Manhwara's re-audit (`reviews/manhwara-reaudit-2026-12-12/sorted.md`):
+  A1 icons with no element of their own (a CSS mask, for long lists; its `icons.tsx`, `MaskIcon`);
+  A2 the icons the kit lacks (fullscreen, chat, heart, image, upload, pin, flag, user, folder,
+  keyboard, link, book), merged with Agora's (pin, folder, copy, maximize); A3 what a moving layer
+  brings under a still pointer marked as under it (its `Reader.tsx` `.pointer-over`; 5626a55
+  covers a closing layer only); A4 the prototype's state switcher, merged with Agora's prototype
+  bar; A5 relative time words in code (its `kit/time.ts`; `INTERFACE.md` fixes the words);
+  B14's kit questions: badge variants (the outlined neutral, the filled *New*) with Agora's
+  good/danger, a rating in a grey line (a literal gold; the kit has only `.hk-stat-lead`),
+  `hk-more` keeping line breaks, a divider inside `hk-tags`, `hk-status`'s `heading` typed and
+  observed. A6 (asking in place in a row) and A7 (a file drop area) wait for a second app.
 - **Vocara's and Novara's, at their interface Rounds,** measured where they run: the several-lines
   and code fields (Novara, `novara/web`), the slider's words at its ends and presets (Vocara,
   `concept/looks.html`, `app.js`); each project's share under *What each project moves at H2*.
