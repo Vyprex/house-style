@@ -528,6 +528,23 @@ await p.key('Escape'); await settled();
 const escAfter = (await stOpenLook()).shown;
 ok(overList.dialog && overList.open && !escLayer.dialog && escLayer.open && !escAfter,
     `stepper: Esc in a layer over its open list closes the layer alone, the list kept open; the next Esc folds it (${JSON.stringify({ overList, escLayer, escAfter })})`);
+// A stepper inside a layer (Manhwara's reader panel): Esc folds its list, the layer kept open, the
+// focus on the middle; the next Esc closes the layer.
+await p.js(`(() => { const d = document.createElement('dialog'); d.className = 'hk-dialog'; d.id = 'd-stepper';
+    d.innerHTML = '<div class="hk-dialog-body"><hk-stepper step="chapter" value="2"></hk-stepper></div>'; document.body.append(d);
+    d.querySelector('hk-stepper').items = Array.from({ length: 5 }, (_, i) => ({ value: String(i + 1), number: String(i + 1), name: 'Chapter name ' + (i + 1) }));
+    const b = document.createElement('button'); b.id = 'd-stepper-opener'; b.dataset.dialog = 'd-stepper'; document.body.append(b); b.click(); })()`); await settled();
+await p.click('#d-stepper .hk-stepper-middle'); await settled();
+const inLayer = () => p.js(`JSON.stringify((() => { const d = document.getElementById('d-stepper'), el = d.querySelector('hk-stepper');
+    return { dialog: d.open, open: !el.querySelector('.hk-stepper-box').hidden, middle: document.activeElement === el.querySelector('.hk-stepper-middle') }; })())`).then(JSON.parse);
+const inOpened = await inLayer();
+await p.key('Escape'); await settled();
+const inEsc = await inLayer();
+await p.key('Escape'); await settled();
+const inEscAgain = await inLayer();
+await p.js(`document.getElementById('d-stepper').remove(); document.getElementById('d-stepper-opener').remove()`);
+ok(inOpened.dialog && inOpened.open && inEsc.dialog && !inEsc.open && inEsc.middle && !inEscAgain.dialog,
+    `stepper: inside a layer, Esc folds its list, the layer kept open, the focus on the middle; the next Esc closes the layer (${JSON.stringify({ inOpened, inEsc, inEscAgain })})`);
 await p.js(`document.querySelector('${stp}').setAttribute('keys', 'ArrowLeft ArrowRight')`);
 const stKeyTips = await p.js(`JSON.stringify([...document.querySelectorAll('${stp} .hk-stepper-row > .hk-icon-button')].map(b => [b.dataset.tip ?? null, b.getAttribute('aria-keyshortcuts')]))`).then(JSON.parse);
 await p.js(`document.querySelector('${stp}').removeAttribute('keys')`);

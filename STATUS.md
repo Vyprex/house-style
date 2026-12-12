@@ -46,8 +46,8 @@ Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12
 in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
 (every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
 line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
-later): (1) the stepper's Esc in a layer over its open list (done 12-12, 1 commit to tests; a
-stepper inside a layer, `layer.contains(this)`, still has no check); (2) answer lines: ↑ ↓ move
+later): (1) the stepper's Esc in a layer over its open list, and inside one (done 12-12, 2 commits
+to tests; the owner's "sure" to (2) next); (2) answer lines: ↑ ↓ move
 the pick and the focus, as a radio group (Manhwara's STATUS, its library dialog does it itself); (3) `columns.js`: every one-row list's template read first, then all written (`fitOneRow`,
 ~70 ms a Home reload in Manhwara); (4) a facet menu keeps its width while open (Genres 303 → 296 at
 a tick, the edge moving under the pointer; *Stillness*); (5) `tools/compare.mjs` working at
