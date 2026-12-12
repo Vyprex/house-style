@@ -45,13 +45,13 @@ closes what it opened (*Moving around*, `layerKey` in `layers.js`), 338b47c.
 --changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 338b47c it is
 237 faults by `--list` (255 more listed unrun, the owner's to name), about 4 hours one at a time;
 detached, its numbers committed; a whole run due by then (a Chrome or Node major) is said first.
-**Open, the owner's:** the re-audit of Manhwara's live app before H8's tag (*After the carry*, *No
-tag mid-carry*) or after H9 (below); H9 was Claude's sorting of 12-11, not yet the owner's.
-**Exact next step:** ask the owner that, then begin what comes first.
+**Exact next step: the re-audit of Manhwara's live app, before H8's tag** (the owner, 12-12), as
+*After the carry* says; its fixes go into H8 and the one gate. H9 (below) was Claude's sorting of
+12-11, not yet the owner's: say so when it comes up.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
-few descriptions). The re-audit of Manhwara's live app then (*After the carry*). The house-rules
+few descriptions). The house-rules
 entries (Manhwara 5, Agora 1) by `COLLECT.md`; `tools/compare.mjs` at `localhost` is a tool bug,
 fixed with the kit work.
 
