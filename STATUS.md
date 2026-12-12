@@ -48,8 +48,7 @@ detached, its numbers committed; a whole run due by then (a Chrome or Node major
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
 owner's ("sure"); C1 (links in ink or the accent in a grey line) still the owner's, to ask. **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps
 Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
-`kit/measure/waiting-light.mjs`); C2, C3. **The owner's to weigh:** lights out of view still cost
-the compositor ~3–4% of a core over 500 (a script would stop them). **Exact next step:**
+`kit/measure/waiting-light.mjs`); C2, C3. Lights out of view left running (Claude's call, 12-12). **Exact next step:**
 Manhwara's carry items into its § Next (faults 1–2, B1–B13, B16), A1–A5 and B14 into H9, the
 gate, H8's tag. On the owner's app when it runs: the reader, the search popup open.
 H9 (below) was Claude's sorting of 12-11, not yet the owner's: say so when it comes up.
