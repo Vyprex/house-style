@@ -34,9 +34,9 @@ H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutG
 and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
 **H8's fixes' gate waits until just before H8's tag** (the owner, 12-12): one run, `faults.mjs
---changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At b71bb79 it is
-240 faults by `--list` (111 new or edited; 311 more listed unrun, the owner's to name), about 4
-hours one at a time (0.9 GB free at the count, so 1 at once); detached, its numbers committed.
+--changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 65cc010 it is
+263 faults by `--list` (310 more listed unrun, the owner's to name), about 4½ hours one at a time
+(2.3 GB free at the count, so 1 at once); detached, its numbers committed.
 A whole run may be asked: Chrome 158 → 159 since the last (11-24), said to the owner 12-12.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
 owner's ("sure"). **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
@@ -52,8 +52,8 @@ tick); `tools/compare.mjs` opened as `localhost` sent on to its printed address 
 the house rules*); H8's *Changes* in `INTERFACE.md` (dated 12-12: set to the tag's day if later).
 `tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
 expected): a project added since, the owner's to say whether the test follows.
-**Exact next step:** the gate (`--changed 5fd11f2`, its count
-said again, the owner's go, run detached; ask the owner to free memory first), H8's tag. On the
+**Exact next step:** the gate (`--changed 5fd11f2`), its count of
+263 said to the owner 12-12, waiting on the owner's go and memory freed; run detached; H8's tag. On the
 owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
