@@ -47,9 +47,12 @@ owner's to name) detached, watched; its numbers committed; H8's tag. A whole run
 **The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md` (six
 causes, the plan: *A first carry* in `KIT.md` — an inventory by part, three passes to done, the
 owner's looks for taste alone, the carry's kit requests with an edge). **The owner's yes (12-12),
-not waiting for H8's tag** (prose, outside the gate). **Exact next step:** write *A first carry*
-into `KIT.md` from the review's plan, points 1–6 (Step 5 pointing to it, a brief template), shown
-to the owner before its commit; then Manhwara's and Agora's H8 carries take its points 2, 4 and 5.
+not waiting for H8's tag** (prose, outside the gate). **Written (12-12):** `KIT.md` *A first
+carry*, points 1–6 and the brief's template, Step 5 pointing to it; the owner agreed its four
+calls beyond the review (the brief committed into the project, the inventory seeded by house-style
+and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
+`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). **Exact next step:**
+Manhwara's and Agora's H8 carries take its points 2, 4 and 5 (after H8's tag and its gate).
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
@@ -194,8 +197,8 @@ why: `LESSONS.md`, 2026-11-13. The parts of each batch: *What waits for a projec
   their own session (copy, build, manifest line). Manhwara works on Part 3 (the core) until H3,
   then merges `house-kit` (32 commits, clean on 2026-11-12) and its Round 2 goes on with the
   three screens whole on the kit; its agent and overlay page for the rebuild go. Sonora,
-  Prospera, Ventura and Novara move when the owner says so in their session: the latest
-  `H<n>` copied; the whole app's prototype on the kit agreed screen by screen before the app
+  Prospera, Ventura and Novara move when the owner says so in their session, by `KIT.md` *A first
+  carry* (12-12): the latest `H<n>` copied; the whole app's prototype on the kit agreed screen by screen before the app
   changes (Prospera's moved into `prototype/`, Sonora's and Ventura's drawn, Novara's its page
   rebuilt on invented data; `templates/SPEC.md`, *Interface*); then each screen built to match,
   shown before and after (1400 and 1100; Android on the emulator) against the prototype. A part a project finds missing is asked for by the request rule and
