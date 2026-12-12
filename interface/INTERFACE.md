@@ -236,7 +236,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    fit on one line at the narrowest width; past that, a menu. The chosen pill is marked in grey,
    a lighter surface: one of them is chosen, nothing to act on. Grey is the default for any one
    of several chosen; a project marks it in the accent where that makes more sense, and says why
-   (Manhwara's place picker: a small screen's mark in the accent is what is being placed).
+   (Manhwara's place picker: a small screen's mark in the accent is what is being placed). On the
+   low surface (a group of settings, an app's own bar) the bar under the pills stands one step up,
+   on the middle surface, or it would not be seen.
 4. **A cycle button** — one button naming the current mode, with the swap sign, switching on
    press — for two modes of one thing, where what matters is which one is on and the other is
    plain from it (*Hold* / *Toggle* for a key, *Simple* / *Expert*).
@@ -435,6 +437,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
   an icon or a button sits on that thing's middle. Two texts of different sizes side by side share
   their baseline instead. A text over or under the thing it labels, centred on it (a rail's label
   under its icon), shares its axis. The house alignment check measures all three on every screen.
+  In a control of one height (a button, a pill, a chip, a tab, a tag, a badge) the words start on
+  a whole px of it (H8): at a part of one they round apart from their ground and stand 1 px off it
+  at some heights on the screen. Words all in small letters (*agy*) look lower and are left so, or
+  they would stand off the words beside them.
 - The rows of one list are one height, its columns one width; every list's tick boxes stand at
   the same distance from its edge.
 - A panel or menu opens where there is room, upwards near the bottom, never off the screen.

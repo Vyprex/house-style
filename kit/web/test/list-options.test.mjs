@@ -1141,7 +1141,10 @@ ok(Object.values(few).every(f => f.left === 2 && f.many > 0 && f.few === f.many)
 // keys never reaching what is hidden; a picker with a status opens it as written.
 const chipOf = sel => `JSON.stringify((() => { ${inkOf} const s = document.querySelector(${JSON.stringify(sel)}), b = s.firstElementChild, c = s.closest('.hk-cover').getBoundingClientRect(), r = b.getBoundingClientRect(), g = getComputedStyle(b);
     const badge = s.closest('.hk-cover').querySelector('.hk-badge'), add = b.querySelector('.hk-status-add');
-    return { h: r.height, top: r.top - c.top, left: r.left - c.left, mid: (r.top + r.bottom) / 2 - c.top, badgeMid: badge && (badge.getBoundingClientRect().top + badge.getBoundingClientRect().bottom) / 2 - c.top,
+    // Its words' capitals against its middle (H8): by the letters, a 12 px line's own middle is 1 off theirs.
+    const n = b.querySelector('.hk-status-name'), q = document.createRange(), m = document.createElement('canvas').getContext('2d'); q.selectNodeContents(n); m.font = g.fontWeight + ' ' + g.fontSize + ' ' + g.fontFamily;
+    const cap = m.measureText('H'), capitals = q.getBoundingClientRect().top + cap.fontBoundingBoxAscent - cap.actualBoundingBoxAscent / 2 - (r.top + r.bottom) / 2;
+    return { capitals: Math.round(capitals * 100) / 100, h: r.height, top: r.top - c.top, left: r.left - c.left, mid: (r.top + r.bottom) / 2 - c.top, badgeMid: badge && (badge.getBoundingClientRect().top + badge.getBoundingClientRect().bottom) / 2 - c.top,
         type: g.fontSize + ' ' + g.fontWeight, ground: g.backgroundColor, words: g.color, onAccent: g.color === inkOf('--on-accent'), hue: getComputedStyle(s).getPropertyValue('--hk-swatch').trim(),
         dot: b.querySelector('.hk-swatch').checkVisibility(), add: Boolean(add?.checkVisibility()), seen: getComputedStyle(s).opacity, name: b.querySelector('.hk-status-name').textContent, label: b.getAttribute('aria-label'),
         under: [...s.closest('.hk-cover-card').querySelectorAll('hk-status')].filter(x => !x.closest('.hk-cover')).length }; })())`;
@@ -1151,8 +1154,8 @@ await onStage('kind=covers&status=on&status-place=corner&picks=off&opens=on', 11
 const onCorner = JSON.parse(await p.js(chipOf('#stage .hk-cover-card[data-id="s1"]:has(.hk-badge) .hk-cover > hk-status')));
 const hexOf = rgb => '#' + rgb.match(/\d+/g).slice(0, 3).map(n => Number(n).toString(16).padStart(2, '0')).join('');
 ok(onCorner.h === 22 && onCorner.top === 8 && onCorner.left === 8 && onCorner.mid === 19 && onCorner.badgeMid === 19 && onCorner.type === '12px 700'
-    && hexOf(onCorner.ground) === onCorner.hue && onCorner.onAccent && !onCorner.dot && !onCorner.add && onCorner.seen === '1' && onCorner.under === 0,
-    `status on the cover: a chip at the top left, 22 high, 8 in, its middle 19 down as the badge's, 12 px 700, solid in its hue, the words on a colour, no dot, none under the title (${JSON.stringify(onCorner)})`);
+    && hexOf(onCorner.ground) === onCorner.hue && onCorner.onAccent && !onCorner.dot && !onCorner.add && onCorner.seen === '1' && onCorner.under === 0 && Math.abs(onCorner.capitals) <= 0.5,
+    `status on the cover: a chip at the top left, 22 high, 8 in, its middle 19 down as the badge's, 12 px 700, its words on its middle, solid in its hue, the words on a colour, no dot, none under the title (${JSON.stringify(onCorner)})`);
 await eased();
 const bare = '#stage .hk-cover-card[data-id="s3"]', kept = '#stage .hk-cover-card[data-id="s1"]';
 const chipAtRest = JSON.parse(await p.js(chipOf(`${bare} hk-status`)));

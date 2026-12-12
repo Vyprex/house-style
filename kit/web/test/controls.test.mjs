@@ -632,6 +632,29 @@ ok(await num(nw) === '[500,"500 ms"]' && (await said()).includes('change: 500'),
     ok(open === 'accent, tint, none', `icon button: pressed, its accent and tint kept while what it opens is open (${open})`);
 }
 
+// Words in a control of one height (Agora's pills, 12-10: they sat low to the eye). Where they start in
+// it is a whole px, so the words and the ground round to the same pixel wherever the control stands:
+// in a line of 20.3 they began at 5.84 and stood 1 px high at one height in five, the status pill's at
+// 6.58 (in pixels: kit/measure/words-in-controls.mjs). And their capitals' middle is the control's, a badge's too.
+{
+    const oneHeight = ['.hk-button:not(.inline)', '.hk-segmented > button', '.hk-chip', '.hk-see-all', '.hk-tab', '.hk-tag', '.hk-status-pill', '.hk-stepper-middle:not(.hk-two-lines)', '.hk-badge'];
+    const read = JSON.parse(await p.js(`JSON.stringify((() => { const probe = document.createElement('div'); probe.style.cssText = 'display: flex; align-items: center; gap: 8px';
+        probe.innerHTML = '<span class="hk-badge">12</span><span class="hk-badge small">3</span><span class="hk-badge hk-on-icon" style="position: static">3</span>'; document.body.append(probe);
+        const g = document.createElement('canvas').getContext('2d'), rg = document.createRange(), r2 = v => Math.round(v * 100) / 100;
+        const out = ${JSON.stringify(oneHeight)}.flatMap(kind => [...document.querySelectorAll(kind)].flatMap(e => {
+            const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+            while ((n = w.nextNode())) if (n.textContent.trim() && !n.parentElement.closest('.hk-count') && (n.parentElement.closest('.hk-badge') ?? e) === e) break;
+            if (!n) return [];
+            rg.selectNodeContents(n); const t = rg.getBoundingClientRect(), b = e.getBoundingClientRect(), s = getComputedStyle(n.parentElement); if (!t.width) return [];
+            g.font = [s.fontStyle, s.fontWeight, s.fontSize, s.fontFamily].join(' '); const m = g.measureText('H'), top = t.top - b.top;
+            return [{ kind, top: r2(top), off: r2(top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2 - b.height / 2) }]; }));
+        probe.remove(); return out; })())`));
+    const unread = oneHeight.filter(k => !read.some(r => r.kind === k)), part = read.filter(r => Math.abs(r.top - Math.round(r.top)) > 0.02), low = read.filter(r => Math.abs(r.off) > 0.5);
+    const say = list => [...new Set(list.map(r => `${r.kind}: top ${r.top}, middle off ${r.off}`))].join('; ') || `${read.length} read`;
+    ok(!unread.length && !part.length, `words: in every control of one height they start on a whole px of it (${unread.length ? 'none read: ' + unread.join(', ') : say(part)})`);
+    ok(!unread.length && !low.length, `words: their capitals' middle is their control's, a badge's too (${say(low)})`);
+}
+
 // Greyed actions and tooltips
 await p.click('#controls .hk-button[aria-disabled="true"]'); await settled();
 const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');

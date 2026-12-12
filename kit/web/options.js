@@ -122,6 +122,7 @@ export const parts = [
     { id: 'pills', name: 'Pills', group: 'controls', state: built, line: 'Which control for what, 3',
         content: 'The choices and their words, as many as fit one line at the narrowest width.',
         fixed: ['The chosen pill grey unless the project says why the accent', 'Nothing moves when another is chosen but its ground, which slides there (joined in one bar; apart, it fades)'],
+        use: ['On the low surface, what holds the pills gives --hk-pills-ground: var(--surface), so their bar stands one step up (a group of settings does so itself; an app\'s own bar says it).'],
         options: [
             { id: 'look', name: 'Pill style', says: 'One shared grey bar, or apart with the chosen filled.', group: 'Shape', default: 'joined', values: [
                 { id: 'joined', name: 'Joined in one bar', how: 'hk-segmented' },

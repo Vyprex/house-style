@@ -160,6 +160,10 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button, .hk-icon-button, .hk-segmented > button, .hk-chip, .hk-answer, .hk-switch, .hk-check {
     transition: background var(--motion) var(--ease), color var(--motion) var(--ease), border-color var(--motion) var(--ease), opacity var(--motion);
 }
+/* Words in a control of one height stand in a line of an even number of px, so they start on a whole
+   one and round to the same pixel as their ground wherever the control stands: in the body's 1.45
+   (20.3 at 14 px) they stood 1 px high in it at one height in five (H8, Agora's pills). */
+.hk-button:not(.inline), .hk-segmented > button, .hk-chip, .hk-see-all, .hk-tab, .hk-tag, .hk-status-pill, .hk-stepper-middle:not(.hk-two-lines) { line-height: round(1.45em, 2px); }
 /* Greyed, never hidden: aria-disabled keeps it focusable and its tooltip says why (tooltip.js). */
 :is(.hk-button, .hk-icon-button, .hk-chip, .hk-answer, .hk-switch, .hk-check, .hk-pick-menu, .hk-segmented > button):is(:disabled, [aria-disabled="true"]) {
     opacity: 0.38; cursor: default;
@@ -274,7 +278,9 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-see-all:hover { background: var(--hairline-strong); color: var(--text); text-decoration: none; }
 .hk-see-all.hk-in-foot { display: flex; justify-content: center; height: 40px; padding: 0; border-radius: 0; font-size: var(--type-secondary); font-weight: var(--weight-strong); }
 
-/* 3. A row of pills: one of as many short choices as fit a line, all in sight. Every pill one
+/* 3. A row of pills: one of as many short choices as fit a line, all in sight. Its ground is the low
+   surface; whatever holds it on that same ground gives --hk-pills-ground: var(--surface), as a group
+   of settings does (an app's own bar too: Agora's, H8). Every pill one
    width, the longest's; with .hk-own-widths each its own word's. The chosen one is grey, a lighter
    surface — one of them is chosen, nothing to act on. Never narrower than its words: where the line
    has less room the row runs over it, its pills never over each other. In the body's type wherever
@@ -1600,11 +1606,12 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-cover > hk-status.hk-corner { z-index: 1; max-width: calc(100% - 2 * var(--space-2)); }
 .hk-cover > hk-status.hk-corner > .hk-status-pill {
     gap: 3px; height: 22px; padding: 0 5px 0 7px; background: var(--hk-swatch, var(--text-muted)); color: var(--on-accent);
+    padding-bottom: 2px; /* its words on its middle, as a tag's and the badge's beside it; its icon put back on it below */
     font-size: var(--type-small); font-weight: var(--weight-title); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
 }
 .hk-cover > hk-status.hk-corner > .hk-status-pill:is(:hover, [aria-expanded="true"]) { background: color-mix(in srgb, var(--hk-swatch, var(--text-muted)) 88%, #fff); }
 .hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-swatch { display: none; }
-.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-icon { width: 12px; height: 12px; }
+.hk-cover > hk-status.hk-corner > .hk-status-pill > .hk-icon { width: 12px; height: 12px; margin-top: 2px; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) { opacity: 0; transition: opacity var(--motion); }
 .hk-cover-card:is(:hover, :has(:focus-visible)) hk-status.hk-corner, .hk-cover > hk-status.hk-corner[data-hk-open] { opacity: 1; }
 .hk-cover > hk-status.hk-corner:is([value=""], :not([value])) > .hk-status-pill { background: rgb(0 0 0 / 0.6); color: #fff; }
@@ -1653,7 +1660,8 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
    once seen (.seen, the app's to set). */
 .hk-badge {
     display: inline-block; flex: none; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--radius-pill);
-    background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title); line-height: 22px;
+    background: var(--accent-soft); color: var(--accent); font-size: var(--type-small); font-weight: var(--weight-title);
+    line-height: 20px; /* 2 under its height: in the whole of it the figures stood 1 px low (H8, measured) */
     text-align: center; font-variant-numeric: tabular-nums;
 }
 /* The amber badge (.warn), a change the owner did not make that asks a look (Manhwara's chapter
@@ -1858,6 +1866,7 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 .hk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .hk-tag {
     display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 0; border-radius: var(--radius-pill);
+    padding-bottom: 2px; /* 12 px letters sit 1 low in a centred line (H8) */
     background: var(--surface-high); color: var(--text-muted); font-size: var(--type-small); white-space: nowrap;
 }
 .hk-tag:where(a, button):hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }

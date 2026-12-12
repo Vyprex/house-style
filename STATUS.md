@@ -29,10 +29,8 @@ again (A, B; the owner: later). **Watched at low memory:** controls' *long text:
 while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
 **Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
 **The requests, sorted (12-11; the owner: "go … look at the already existing requests, how you
-handle all of it is your decision").** Manhwara's 24: done in H8 already Back, B2, the opens-here
-icon and types, the address under a layer, Pause all, the cursor, `places.js`, the row end's
-press, the search's shape, own rows marked, the bulk fades, faint boxes, the preset editor,
-*Movement*; Sonora's dialog (ae99e14). Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
+handle all of it is your decision").** Manhwara's 24 are answered but those to talk over, below.
+Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
 **Done 12-11 (2120c60, 1b7b412, b25a870):** their gate (`--changed 5fd11f2`) at H8's fixes' end;
 Esc in a layer over the list has no stepper check yet; Manhwara's `kit.css` patches of `.hk-tag`
 go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh.
@@ -44,17 +42,19 @@ password's eye (85c44e4), a card whose text holds links of its own (7576293); Ma
 controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud* (12-12: it
 heard an earlier move's words), the stepper's *5000 rows … quickly*,
 list-options' *sub-rows … 240 ms*.
-**Exact next step (the plan, Claude's on the owner's word above):** Manhwara's requests are
-answered but those to talk over with the owner (variants on `kit.html`): the facet menu's search
-field, its uneven sides, its width while open. Next Agora's fixes, into H8 (H8 takes fixes), each
-its commit, then H8's fixes' gate (`--changed 5fd11f2`, its numbers to the owner first). Done:
-`aria-disabled` triggers (no kit fault: `controls.js` stops the click already, seen in a copy of
-Agora without its own guard; now checked; Agora drops `installDisabledTriggerGuard` at its H8
-carry), the pressed icon button kept in its accent (an opener's icon going 16 is out of the kit
-already). **Next:** `.hk-segmented` centring and its track on `--surface-low` (Agora's `STATUS.md`,
-the two entries naming it), its check written first and seen to fail on the kit as it is, as the
-first fix was not there at all; then `.hk-badge` centring, the scrollbar's arrows before its
-first measure, a dialog's input flash on closing, Ctrl K closing the popup. Agora's new parts
+**Exact next step (the plan, Claude's on the owner's word above):** to talk over with the owner
+(variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
+Meanwhile Agora's fixes, into H8, each its commit, then H8's fixes' gate (`--changed 5fd11f2`, its
+numbers to the owner first). Done: `aria-disabled` triggers (no kit fault, now checked), the
+pressed icon button in its accent, words on a whole px of their control and the 22 px badge's,
+tag's and cover chip's on its middle (12-12; `kit/measure/words-in-controls.mjs`: flex, as Agora
+asked, changes nothing; *agy* looks low by its small letters, left so), the pills' track on the low
+surface (there already, `--hk-pills-ground`, now said). At its H8 carry Agora drops
+`installDisabledTriggerGuard`, its `.hk-segmented > button` and `.hk-badge.small` rules, its
+prototype bar giving `--hk-pills-ground: var(--surface)`. **Next:** the scrollbar's arrows before
+its first measure (Agora's `STATUS.md`, *Pre-draw*; its patch `agora.css`'s
+`hk-scrollbar:not(:has(…))`), its check written first and seen to fail on the kit as it is, since
+three of Agora's were not there as told; then a dialog's input flash on closing, Ctrl K closing the popup. Agora's new parts
 (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
