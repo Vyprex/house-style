@@ -7,14 +7,9 @@ house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (12-02) on its items' gates; *Changes* H7 in `INTERFACE.md`; Agora is at H7.
-**Closing-layout check (12-02), for H8:** `kit/web/tools/closing-layout.mjs` (suite `closing-layout`):
-H8's *Changes* names it; each carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to
-the check step; the bell panel as a kit part weighed at H8.
+**Closing-layout check (12-02):** H8's *Changes* names `kit/web/tools/closing-layout.mjs`; each carry
+from H8 adds `node house-kit/tools/closing-layout.mjs src` to the check step.
 No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`).
-**After the carry (re-audit fresh, 12-02):** inspect Manhwara anew (live app, its manifest's *Own
-parts & reusable code*; `reviews/whole-2026-11-28/step3.md` only where it still applies); per item:
-new kit part, edit a kit part, house prose, or Manhwara-only (`KIT.md` steps 2–3). **No tag
-mid-carry:** fixes, the re-audit, then H8's tag. H8 takes fixes as they come up, each gated.
 **In H8, done and gated (for *Changes*):** the row end *swap* (Stacked default, *In a line*),
 `choosing.js`'s pointer row, the bell panel's foot switch out (2d66088), 5b23fed, f257937, bedf434,
 1e66af3, b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f, 75926d8,
@@ -25,16 +20,14 @@ d50a805 (themes), the gate narrowed (e85318f: 164 run, 162 listed). **Open:** th
 again (A, B; the owner: later). **Watched at low memory:** controls' *long text: pressed back
 while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
 **Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
-**The requests, sorted (12-11):** how is Claude's decision (the owner's word); those left are below.
-**Done 12-11, their gate (`--changed 5fd11f2`) at H8's fixes' end:** 2120c60, 1b7b412, b25a870,
-55541f3, d49f039, 7259dd8, 85c44e4, 7576293; Esc in a layer over the list has no stepper check
-yet; the facet menu's several-state line kept, the owner's to weigh. At its H8 carry Manhwara
-drops its `kit.css` patches of `.hk-tag`, `.login-fields` and its `.search-results` grid (keeping
-its wide 380 column).
+**Requests done 12-11 (how, Claude's call), same gate:** 2120c60, 1b7b412, b25a870, 55541f3,
+d49f039, 7259dd8, 85c44e4, 7576293.
 **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
 controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud*, the
 stepper's *5000 rows … quickly*, list-options' *sub-rows … 240 ms*.
-**To talk over with the owner** (variants on `kit.html`): the facet menu's search field, its uneven sides, its width while open.
+**To talk over with the owner after H8's tag** (variants on `kit.html`, none built yet): the facet
+menu's search field and its uneven sides; also the owner's: its several-state line (kept), C1 (links
+in ink or the accent in a grey line, asked 12-12, unanswered).
 Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 to c2ac589. At its
 H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
 and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
@@ -47,16 +40,26 @@ closes what it opened (*Moving around*, `layerKey` in `layers.js`), 338b47c.
 hours one at a time (0.9 GB free at the count, so 1 at once); detached, its numbers committed.
 A whole run may be asked: Chrome 158 → 159 since the last (11-24), said to the owner 12-12.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
-owner's ("sure"); C1 (links in ink or the accent in a grey line) still the owner's, to ask. **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps
-Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
+owner's ("sure"). **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
 `kit/measure/waiting-light.mjs`); C2, C3. Lights out of view left running (Claude's call, 12-12).
 Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12); A1–A5 and B14
-in H9 (§ Next). **Exact next step:** H8's fixes' gate (below), once the owner says go on its
-numbers, then H8's tag. On the owner's app when it runs: the reader, the search popup open.
+in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
+(every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
+line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
+later): (1) the stepper's check for Esc in a layer over its open list (none yet); (2) answer lines:
+↑ ↓ move the pick and the focus, as a radio group (Manhwara's STATUS, its library dialog does it
+itself); (3) `columns.js`: every one-row list's template read first, then all written (`fitOneRow`,
+~70 ms a Home reload in Manhwara); (4) a facet menu keeps its width while open (Genres 303 → 296 at
+a tick, the edge moving under the pointer; *Stillness*); (5) `tools/compare.mjs` working at
+`localhost` too (Manhwara's STATUS, *For the house rules*); (6) H8's *Changes* entry in
+`INTERFACE.md` (naming the closing-layout check). Each kit item seen to fail first, committed once
+its suites pass. **Exact next step:** (1); then (2)–(6), the gate (`--changed 5fd11f2`, its count
+said again, the owner's go, run detached; ask the owner to free memory first), H8's tag. On the
+owner's app when it runs: the reader, the search popup open. The session that sorted these (12-12):
+0 commits to parts, 0 to tests and tools.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
-not yet the owner's: say so when it comes up. The house-rules
-entries (Manhwara 5, Agora 1) by `COLLECT.md`; `tools/compare.mjs` at `localhost` is a tool bug,
-fixed with the kit work.
+not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
+`COLLECT.md`.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
