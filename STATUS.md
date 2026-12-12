@@ -42,8 +42,8 @@ and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 **Done 12-12, into the same gate:** c2ac589's close as a general rule (the owner's yes): a shortcut
 closes what it opened (*Moving around*, `layerKey` in `layers.js`), committed after 2f2fdc2.
 **Exact next step: H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked,
-not given: 208 faults at c2ac589, recounted by `--list` now (375 more unrun, the owner's to name);
-about 3 ½ hours one at a time, less at 4 at once (over 2.5 GB free); detached, its numbers committed.
+not given: 237 faults at 338b47c by `--list` (255 more listed unrun, the owner's to name); about
+4 hours one at a time, less at 4 at once (over 2.5 GB free); detached, its numbers committed.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
