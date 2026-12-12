@@ -45,16 +45,16 @@ Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12
 in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
 (every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
 line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
-later): (1)–(4) done: the stepper's Esc in a layer; answer lines' arrows (at its H8 carry
-Manhwara's library dialog drops its own `onKey`); one-row grids read, then marked (40ec429); a
-menu or panel holds the width it opened at while open (`HkPopover.openAt`; Genres 303 → 296 at a
-tick); `tools/compare.mjs` opened as `localhost` sent on to its printed address (Manhwara's *For
-the house rules*); H8's *Changes* in `INTERFACE.md` (dated 12-12: set to the tag's day if later).
-`tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
-expected): a project added since, the owner's to say whether the test follows.
-**Exact next step:** the gate (`--changed 5fd11f2`), its count of
-263 said to the owner 12-12, waiting on the owner's go and memory freed; run detached; H8's tag. On the
-owner's app when it runs: the reader, the search popup open.
+later): (1)–(6) all done (at its H8 carry Manhwara's library dialog drops its own `onKey`); H8's
+*Changes* dated 12-12, set to the tag's day if later. Asked, unanswered: `tests/own-parts.test.mjs`
+fails on the real workspace (7 of 10 projects scanned, 6 of 9 expected), does the test follow?
+**Exact next step:** the owner, 12-12: "there should be more requests by now, check everything":
+read every project's open requests anew (each STATUS's house-interface requests and *For the
+house rules*, every folder of *The folders*), sort what is new since the 12-12 sort, and bring
+the owner which go into H8 before the tag and which wait for H9 (the owner decides). Then the
+gate (`--changed 5fd11f2`; 263 faults at 65cc010, recount after new items), the owner's go and
+memory freed first, run detached; H8's tag. On the owner's app when it runs: the reader, the
+search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
