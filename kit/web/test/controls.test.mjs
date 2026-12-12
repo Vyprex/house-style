@@ -517,6 +517,17 @@ await p.js(`window.removeEventListener('keydown', window.stEscHeard)`);
 ok(byHeading.includes('56') && byHeading.includes('156') && !byHeading.includes('55') && fieldChange === 0,
     `stepper: its words found in a row's heading (chapter 56), its field's own change stopped in it (${JSON.stringify(byHeading)}, ${fieldChange})`);
 ok(!escBeside.open && escBeside.heard === 0 && escBeside.focus, `stepper: Esc folds the list with the focus beside it, the app's Esc never reached, the focus left (${JSON.stringify(escBeside)})`);
+// A layer opened over the open list (a dialog): Esc in it is the layer's, closing it alone, the
+// list kept open; the next Esc folds the list.
+await p.click(stp + ' .hk-stepper-middle'); await settled();
+await p.js(`document.querySelector('[data-dialog="d-rename"]').click()`); await settled();
+const overList = { dialog: await p.js(`document.getElementById('d-rename').open && document.getElementById('d-rename').contains(document.activeElement)`), open: (await stOpenLook()).shown };
+await p.key('Escape'); await settled();
+const escLayer = { dialog: await p.js(`document.getElementById('d-rename').open`), open: (await stOpenLook()).shown };
+await p.key('Escape'); await settled();
+const escAfter = (await stOpenLook()).shown;
+ok(overList.dialog && overList.open && !escLayer.dialog && escLayer.open && !escAfter,
+    `stepper: Esc in a layer over its open list closes the layer alone, the list kept open; the next Esc folds it (${JSON.stringify({ overList, escLayer, escAfter })})`);
 await p.js(`document.querySelector('${stp}').setAttribute('keys', 'ArrowLeft ArrowRight')`);
 const stKeyTips = await p.js(`JSON.stringify([...document.querySelectorAll('${stp} .hk-stepper-row > .hk-icon-button')].map(b => [b.dataset.tip ?? null, b.getAttribute('aria-keyshortcuts')]))`).then(JSON.parse);
 await p.js(`document.querySelector('${stp}').removeAttribute('keys')`);

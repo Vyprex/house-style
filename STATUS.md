@@ -46,17 +46,16 @@ Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12
 in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
 (every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
 line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
-later): (1) the stepper's check for Esc in a layer over its open list (none yet); (2) answer lines:
-↑ ↓ move the pick and the focus, as a radio group (Manhwara's STATUS, its library dialog does it
-itself); (3) `columns.js`: every one-row list's template read first, then all written (`fitOneRow`,
+later): (1) the stepper's Esc in a layer over its open list (done 12-12, 1 commit to tests; a
+stepper inside a layer, `layer.contains(this)`, still has no check); (2) answer lines: ↑ ↓ move
+the pick and the focus, as a radio group (Manhwara's STATUS, its library dialog does it itself); (3) `columns.js`: every one-row list's template read first, then all written (`fitOneRow`,
 ~70 ms a Home reload in Manhwara); (4) a facet menu keeps its width while open (Genres 303 → 296 at
 a tick, the edge moving under the pointer; *Stillness*); (5) `tools/compare.mjs` working at
 `localhost` too (Manhwara's STATUS, *For the house rules*); (6) H8's *Changes* entry in
 `INTERFACE.md` (naming the closing-layout check). Each kit item seen to fail first, committed once
-its suites pass. **Exact next step:** (1); then (2)–(6), the gate (`--changed 5fd11f2`, its count
+its suites pass. **Exact next step:** (2); then (3)–(6), the gate (`--changed 5fd11f2`, its count
 said again, the owner's go, run detached; ask the owner to free memory first), H8's tag. On the
-owner's app when it runs: the reader, the search popup open. The session that sorted these (12-12):
-0 commits to parts, 0 to tests and tools.
+owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
