@@ -612,6 +612,7 @@ const faults = [
     { name: 'one tick marked at once', file: picks, text: 'if (turned.length > 1) this.atOnce();', with: 'if (turned.length > 0) this.atOnce();', suite: 'list', check: 'at once: one row ticked fades as ever' },
     { name: 'pressed box loses its fade', file: css, text: '[data-hk-at-once] [data-pick] .hk-check:not(:focus) :is(.hk-tick, .hk-some) {', with: '[data-hk-at-once] [data-pick] .hk-check :is(.hk-tick, .hk-some), [data-hk-at-once] [data-pick] .hk-check {', suite: 'list', check: "at once: a Shift run starts no row's fade" },
     { name: 'at once rows keep their shade fade', file: css, text: '[data-hk-at-once] [data-pick], [data-hk-at-once]', with: '[data-hk-at-once]', suite: 'list', check: "at once: a Shift run starts no row's fade" },
+    { name: 'Ctrl+A under Caps Lock picks nothing', file: picks, text: "if (e.key.toLowerCase() === 'a' && (e.ctrlKey", with: "if (e.key === 'a' && (e.ctrlKey", suite: 'list', check: 'keys: Ctrl+A under Caps Lock' },
     { name: 'at once never let go', file: picks, text: "this.atOnceFrame = requestAnimationFrame(() => this.removeAttribute('data-hk-at-once'));", with: '', suite: 'list', check: 'at once: let go once drawn' },
     // The shapes it is used in.
     { name: 'no empty cell for a row with nothing to open', file: recipe, text: `aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>\` : '<span></span>');`, with: `aria-label="Show its chapters" data-other-label="Hide its chapters"><svg class="hk-icon" data-icon="next"></svg></button>\` : '');`, suite: lo, check: "sub-rows, the real queue: every row's title" },
@@ -842,6 +843,7 @@ const faults = [
     { name: 'light by its left', file: css, text: '@keyframes hk-shimmer { to { translate: 100% 0; } }', with: '@keyframes hk-shimmer { to { left: 100%; } }', suite: 'list', check: 'loading: a faint light passes' },
     { name: 'light spills', file: css, text: '.hk-waiting { position: relative; overflow: hidden; animation', with: '.hk-waiting { position: relative; animation', suite: 'list', check: 'loading: a faint light passes' },
     { name: 'light placed by the page', file: css, text: '.hk-waiting { position: relative; overflow: hidden; animation', with: '.hk-waiting { overflow: hidden; animation', suite: 'list', check: 'loading: a faint light passes' },
+    { name: 'placeholder rows skipped off screen', file: css, text: '.hk-waiting { content-visibility: visible; }', with: '', suite: 'list', check: 'loading: a placeholder row laid out off screen too' },
     { name: 'page waiting says nothing', file: css, text: '.hk-waiting.hk-page-waiting > * { visibility: visible; }', with: '', suite: 'list', check: "page waiting: the chapter's title" },
     { name: 'page waiting square', file: css, text: 'aspect-ratio: var(--hk-page-ratio, 0.7);', with: 'aspect-ratio: var(--hk-page-ratio, 1);', suite: 'list', check: "page waiting: the reader's width" },
     { name: 'page waiting narrower', file: css, text: 'gap: var(--space-1); width: 100%;', with: 'gap: var(--space-1); width: 60%;', suite: 'list', check: "page waiting: the reader's width" },

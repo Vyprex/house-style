@@ -45,12 +45,13 @@ closes what it opened (*Moving around*, `layerKey` in `layers.js`), 338b47c.
 --changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 338b47c it is
 237 faults by `--list` (255 more listed unrun, the owner's to name), about 4 hours one at a time;
 detached, its numbers committed; a whole run due by then (a Chrome or Node major) is said first.
-**Manhwara's re-audit, sorted (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md` — 4
-faults, A 7, B 16, C 3, D, the asked and answered; from code and the prototype build. **The owner agreed its recommended plan (12-12, "sure")**; C1 (links in ink or the accent in a
-grey line) still the owner's, to ask. **Exact next step:** its H8 fixes — Ctrl+A under Caps Lock
-(`picks.js:371`), the placeholder's light stopped out of view, C2–C3 into `INTERFACE.md` — then
-Manhwara's carry items into its § Next (faults 1–2, B1–B13, B16), A1–A5 and B14 into H9 below,
-then the one gate, H8's tag. On the owner's app when it runs: the reader, the search popup open.
+**Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
+owner's ("sure"); C1 (links in ink or the accent in a grey line) still the owner's, to ask. **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps
+Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
+`kit/measure/waiting-light.mjs`); C2, C3. **The owner's to weigh:** lights out of view still cost
+the compositor ~3–4% of a core over 500 (a script would stop them). **Exact next step:**
+Manhwara's carry items into its § Next (faults 1–2, B1–B13, B16), A1–A5 and B14 into H9, the
+gate, H8's tag. On the owner's app when it runs: the reader, the search popup open.
 H9 (below) was Claude's sorting of 12-11, not yet the owner's: say so when it comes up.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,

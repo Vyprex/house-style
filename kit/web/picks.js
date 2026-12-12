@@ -364,11 +364,12 @@ document.addEventListener('keydown', e => {
 });
 
 // Ctrl+A ticks every row of the main list shown, Esc none; neither while typing, nor while a menu,
-// panel or dialog is open (Esc closes that first: layers.js spends it).
+// panel or dialog is open (Esc closes that first: layers.js spends it). The key's letter, as the
+// layout gives it, in either case: Caps Lock on, it comes as 'A' (Manhwara's request).
 addEventListener('keydown', e => {
     const list = mainList();
     if (!list || typing(e.target) || topLayer() || e.defaultPrevented) return;
-    if (e.key === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.pickAll(); }
+    if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); list.pickAll(); }
     else if (e.key === 'Escape' && list.value.length) { e.preventDefault(); list.pickNone(); }
 });
 

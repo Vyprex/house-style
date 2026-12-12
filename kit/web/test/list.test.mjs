@@ -269,6 +269,9 @@ ok((await picked()).length === 5 && runFades.pressed > 0 && runFades.rows === ru
 ok(!await p.js(`document.getElementById('lib').hasAttribute('data-hk-at-once')`), 'at once: let go once drawn');
 await p.js(`document.getElementById('lib').value = []`); await eased();
 await p.js(`document.activeElement.blur()`);
+await p.key('A', CTRL); await settled();
+ok((await picked()).length === 24, 'keys: Ctrl+A under Caps Lock, its key an "A", picks every row shown');
+await p.js(`document.getElementById('lib').value = []`); await eased();
 await p.key('a', CTRL); await settled();
 ok((await picked()).length === 24, 'keys: Ctrl+A picks every row shown');
 await p.click('#bar-foot [data-act="Marked read"]'); await settled();
@@ -834,6 +837,11 @@ await until(answeredYet); await settled();
 const came = await p.js(`(() => { const c = document.querySelector('#popular > .hk-cover-card:not(.hk-waiting)'); return { n: document.querySelectorAll('#popular > .hk-waiting').length, h: c?.getBoundingClientRect().height }; })()`);
 ok(waiting.n === 6 && waiting.hidden && waiting.inside && waiting.ground === surfaceLow, `loading: a placeholder in each place, one block on the low surface, saying nothing (${JSON.stringify(waiting)})`);
 ok(came.n === 0 && Math.abs(came.h - waiting.h) < 0.5 && Math.abs(await noteTop() - noteBefore) < 0.5, `loading: each placeholder the size of the cover that replaces it: nothing below moves (${waiting.h} → ${came.h})`);
+// A placeholder row is laid out off screen too, where a row is not: its light, in a row the browser
+// skips or is about to, cost the main thread a whole pass each frame (kit/measure/waiting-light.mjs).
+const placedRow = await p.js(`(() => { const r = document.querySelector('#lib-rows > .hk-row'), cv = () => getComputedStyle(r).contentVisibility;
+    const row = cv(); r.classList.add('hk-waiting'); const waits = cv(); r.classList.remove('hk-waiting'); return row + ' → ' + waits; })()`);
+ok(placedRow === 'auto → visible', `loading: a placeholder row laid out off screen too, a row not (${placedRow})`);
 await p.click('#load-again'); await eased();
 const busy = await p.js(`(() => { const g = document.getElementById('popular'); return { busy: g.getAttribute('aria-busy'), n: g.children.length, faint: [...g.children].every(c => getComputedStyle(c).opacity === '0.5') }; })()`);
 await until(answeredYet); await eased();

@@ -131,6 +131,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - **A score's gold**, `--score` (Manhwara's `#e8b84a`), for a rating's figure and its star alone
   (H5, item 13): no status, held to their floor. Reason: a site's score is read first in a line of
   grey figures, and the accent there would say it acts.
+- **An app's own part takes the theme's colours by their names, never as written colours** (H8,
+  Manhwara's re-audit, 12-12): a surface, a grey, the accent, a status colour, the score's gold —
+  `--surface`, `--text-muted`, `--accent`, `--danger`, `--warn`, `--score` and the rest that
+  `theme.js` paints — mixed from them where a shade between is needed. A category's own hues
+  (above) are the app's. Reason: a colour written in is one theme's: it misses the floor the
+  theme holds every other colour to, a light theme's or an edited preset's, and drifts from the
+  kit's own red and amber beside it.
 - The theme is painted before the first frame; nothing shows in another colour first.
 - The system font, figures of one width wherever they change. A screen's title on two lines splits
   evenly (H5, item 13, Manhwara's), so no word stands alone on the second.
@@ -945,6 +952,11 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   opens as new (H8, Manhwara's library and series page).
 - A detour taken for one thing (changing a link, logging in, choosing a folder) returns to
   where it started once that thing is done.
+- **A row that leaves its list while it holds focus hands it on** (H8, Manhwara's re-audit,
+  12-12): marked read, deleted or moved elsewhere, its focus goes to the same part of the next
+  row, else of the row before, else to what holds the list (its panel, its screen's head). Read
+  before the row goes. Reason: focus left on a row taken away falls to the page's top, and the
+  next key starts from there.
 - **Menus, sheets and dialogs are one stack over the screen.** Cancel, Esc, a click outside,
   the mouse's back button or Alt+← closes the topmost layer only, never the one beneath it;
   focus returns to what opened it. A layer opened from a layer goes back to that layer, not to

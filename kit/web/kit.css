@@ -1650,6 +1650,12 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 .hk-waiting::after { content: ""; position: absolute; inset: 0; translate: -100% 0; pointer-events: none;
     background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 6%, transparent), transparent);
     animation: hk-shimmer var(--motion-shimmer) ease-in-out infinite; }
+/* A placeholder is always laid out, though a list's rows off screen are not (content-visibility,
+   above): a light running in a row the browser skips, or is about to, cost the page's main thread a
+   whole style and paint pass each frame, about a third of it on 500 placeholder rows; laid out,
+   every light runs on the compositor alone, those out of view next to free (Manhwara's re-audit,
+   12-12; kit/measure/waiting-light.mjs). */
+.hk-waiting { content-visibility: visible; }
 @keyframes hk-waiting-in { from { opacity: 0; } }
 @keyframes hk-shimmer { to { translate: 100% 0; } }
 /* A page waiting (H7, D, Manhwara's ask): where a reader's pages will stand, a chapter opened cold
