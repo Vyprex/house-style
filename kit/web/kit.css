@@ -234,13 +234,17 @@ hk-icon { display: inline-flex; flex: none; }
     border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted);
 }
 .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
-.hk-icon-button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
 .hk-icon-button.small { width: var(--icon-button-small); height: var(--icon-button-small); border-radius: var(--radius-small); }
 .hk-icon-button.small .hk-icon { width: 18px; height: 18px; }
 /* Lit as under the pointer while the screen it leads to is shown or what it opens is open (a top
    bar's icons, a row's ⋮ while its menu is out). A toggle's aria-expanded (a row's sub-rows) is no
    opener's: it has no aria-haspopup and stays unlit. */
 .hk-icon-button:is([aria-current="page"], [aria-haspopup][aria-expanded="true"]) { background: var(--hover); color: var(--text); }
+/* Pressed (a filter set, a pane shown): the accent and its tint, kept under the pointer and while what
+   it opens is open, whose grey would read as off (the class twice, to outweigh both); under the
+   pointer its edge the accent's, as a chosen chip's. */
+.hk-icon-button.hk-icon-button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.hk-icon-button[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):hover { box-shadow: inset 0 0 0 1px var(--accent-ring); }
 /* A round icon button on the raised ground, its icon 14 in the muted grey, full ink under the
    pointer: one standing in the place of what it gives way to, so it must read as a button there
    (a row's end giving way, .small.round). */

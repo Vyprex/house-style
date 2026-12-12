@@ -300,7 +300,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
    small, 32 high: inside a row, and the selection bar's ×. One standing in the place of what
    gives way to it (a row's end) is round, on the raised ground, its icon 14. One leading to a
    screen or opening a list is lit as under the pointer while that screen is shown or the list
-   is open (a top bar's icons).
+   is open (a top bar's icons). One pressed (a filter set) is in the accent on its tint and stays
+   so under the pointer, where it takes the accent's edge as a chosen chip does, and while its
+   list is open: the grey shade there read as off.
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
    underlined under the pointer. Among grey words too (a search result's names and genres): grey
    with a faint underline was too hard to tell from the words around it (2026-11-08). **One

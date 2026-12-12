@@ -612,6 +612,26 @@ ok(await num(nw) === '[0,"0 ms"]', 'number field: the true minus sign read, clam
 await p.click(`hk-reset[for="n-wait"] button`); await settled();
 ok(await num(nw) === '[500,"500 ms"]' && (await said()).includes('change: 500'), 'number field: its reset arrow puts the default back and says change');
 
+// A pressed icon button keeps the accent and its tint under the pointer, its edge then the accent's as
+// a chosen chip's, and while what it opens is open, with no edge (Agora's filter button, 12-10: the
+// grey of either read as off).
+{
+    const filter = '#controls .hk-icon-button[aria-label="Filter"]';
+    const look = () => p.js(`(() => { const probe = document.createElement('i'); probe.style.cssText = 'color: var(--accent); background-color: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-ring)'; document.body.append(probe);
+        const w = getComputedStyle(probe), s = getComputedStyle(document.querySelector(${JSON.stringify(filter)}));
+        const out = [s.color === w.color ? 'accent' : s.color, s.backgroundColor === w.backgroundColor ? 'tint' : s.backgroundColor, s.boxShadow === w.boxShadow ? 'ring' : s.boxShadow].join(', '); probe.remove(); return out; })()`);
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    const rest = await look(), at = await p.centre(filter);
+    await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const under = await look();
+    await p.mouse('mouseMoved', 5, 5, 'none');
+    await p.js(`(() => { const b = document.querySelector(${JSON.stringify(filter)}); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'true'); })()`); await eased();
+    const open = await look();
+    await p.js(`(() => { const b = document.querySelector(${JSON.stringify(filter)}); b.removeAttribute('aria-haspopup'); b.removeAttribute('aria-expanded'); })()`); await eased();
+    ok(rest === 'accent, tint, none' && under === 'accent, tint, ring', `icon button: pressed, its accent and tint kept under the pointer, its edge the accent's (${rest}; ${under})`);
+    ok(open === 'accent, tint, none', `icon button: pressed, its accent and tint kept while what it opens is open (${open})`);
+}
+
 // Greyed actions and tooltips
 await p.click('#controls .hk-button[aria-disabled="true"]'); await settled();
 const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');

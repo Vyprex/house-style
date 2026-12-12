@@ -213,6 +213,7 @@ export const parts = [
         places: [{ part: 'badge', marks: ['.small'], where: 'small, after its words: how many are new' }] },
     { id: 'icon-button', name: 'Icon button', group: 'controls', state: built, line: 'Which control for what, 8',
         fixed: ['A tooltip on the desktop', 'Lit as under the pointer while the screen it leads to is shown or what it opens is open',
+            'Pressed (aria-pressed="true", the app\'s): the accent on its tint, kept under the pointer, its edge then the accent\'s, and while what it opens is open',
             'A round icon button: the raised ground, its icon 14, full ink under the pointer'],
         classes: ['hk-icon-button', 'round', 'danger'],
         use: ['The selection bar\'s × is .small, as an icon button inside a row is; one standing in the place of what it gives way to (a row\'s end) is .small.round.',

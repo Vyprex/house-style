@@ -41,7 +41,8 @@ at a setting group's heading end (d49f039), stacked fields in a dialog 39 → 23
 password's eye (85c44e4), a card whose text holds links of its own (7576293); Manhwara drops
 `.login-fields` and its `.search-results` grid (keeping its wide 380 column) at its H8 carry.
 **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
-controls' *slider mark* and *long text: More pressed*, the stepper's *5000 rows … quickly*,
+controls' *slider mark*, *long text: More pressed* and *an arrow's move said aloud* (12-12: it
+heard an earlier move's words), the stepper's *5000 rows … quickly*,
 list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** Manhwara's requests are
 answered but those to talk over with the owner (variants on `kit.html`): the facet menu's search
@@ -49,9 +50,10 @@ field, its uneven sides, its width while open. Next Agora's fixes, into H8 (H8 t
 its commit, then H8's fixes' gate (`--changed 5fd11f2`, its numbers to the owner first). Done:
 `aria-disabled` triggers (no kit fault: `controls.js` stops the click already, seen in a copy of
 Agora without its own guard; now checked; Agora drops `installDisabledTriggerGuard` at its H8
-carry). Left, each seen in the kit first, as that one was not there: the pressed icon button's
-hover/expanded specificity (an opener's icon going 16 is out of the kit already), `.hk-segmented`
-centring and track on `--surface-low`, `.hk-badge` centring, the scrollbar's arrows before its
+carry), the pressed icon button kept in its accent (an opener's icon going 16 is out of the kit
+already). **Next:** `.hk-segmented` centring and its track on `--surface-low` (Agora's `STATUS.md`,
+the two entries naming it), its check written first and seen to fail on the kit as it is, as the
+first fix was not there at all; then `.hk-badge` centring, the scrollbar's arrows before its
 first measure, a dialog's input flash on closing, Ctrl K closing the popup. Agora's new parts
 (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
