@@ -744,6 +744,9 @@ const faults = [
     { name: 'dialog close out of the top layer', file: css, text: 'overlay var(--motion-close) allow-discrete; }', with: 'overlay var(--motion-close); }', suite: 'layers', check: 'dialog: closing, it fades where it stood' },
     { name: 'dimming fades under Off', file: css, text: ', [data-motion="off"] *::backdrop {', with: ' {', suite: 'layers', check: 'dialog: it closes in a fade of 120 ms' },
     { name: 'dimming gone at once', file: css, text: '.hk-dialog:not([open])::backdrop { opacity: 0; transition: opacity var(--motion-close) ease-in; }', with: '', suite: 'layers', check: 'dialog: closing, it fades where it stood' },
+    // A greyed opener opens neither its menu nor its dialog (Agora's read-only composer, 12-10).
+    { name: 'greyed opener opens', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]:not(.hk-row, [data-menu], [data-dialog])')`, suite: 'layers', check: 'greyed opener: a press or Enter on it opens nothing' },
+    { name: 'greyed opener opens its dialog', file: ctl, text: `e.target.closest('[aria-disabled="true"]:not(.hk-row)')`, with: `e.target.closest('[aria-disabled="true"]:not(.hk-row, [data-dialog])')`, suite: 'layers', check: 'greyed opener: a press or Enter on it opens nothing' },
     { name: 'tooltip under its menu', file: 'kit/web/tooltip.js', text: "tip.popover = 'manual';", with: "tip.showPopover = () => {}; tip.hidePopover = () => {};", suite: 'layers', check: "tooltip: a greyed item's reason" },
     // The sign on a picture: 26 round, black at 60 %, a white icon 15, 7 in from the bottom right; its label its tooltip.
     { name: 'sign square', file: css, text: 'width: 26px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / 0.6);', with: 'width: 26px; height: 26px; background: rgb(0 0 0 / 0.6);', suite: 'list', check: 'covers: a sign 7 in' },

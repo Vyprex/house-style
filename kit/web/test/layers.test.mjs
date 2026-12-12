@@ -80,6 +80,22 @@ await p.key('ArrowDown'); await p.key('Enter'); await settled();
 ok(!await shown('m-sort') && (await said()) === 'm-sort said change: "title"', 'menu: a pick closes it and says change');
 ok(await focused() === 'm-sort' && (await rect(sortButton)).w === width0, 'menu: focus back on the button, which keeps its width');
 ok(await p.js(`document.querySelector('${sortButton} .hk-fit-shown').textContent`) === 'Title', 'menu: the button shows the new value');
+// A greyed opener (aria-disabled, kept focusable for its tooltip) opens nothing, pressed or from the
+// keyboard: neither its menu nor its dialog (Agora's read-only composer, 12-10: controls.js's greyed
+// actions stop the click before layers.js has it).
+{
+    const grey = on => p.js(`for (const b of document.querySelectorAll('${sortButton}, [data-dialog="d-rename"]')) ${on ? `b.setAttribute('aria-disabled', 'true')` : `b.removeAttribute('aria-disabled')`}`);
+    await grey(true);
+    await p.click(sortButton); await settled();
+    const opened = [await shown('m-sort')];
+    for (const b of [sortButton, '[data-dialog="d-rename"]']) {
+        await p.js(`document.querySelector(${q(b)}).focus({ preventScroll: true })`); await p.key('Enter'); await settled();
+        opened.push(await shown('m-sort') || await shown('d-rename'));
+    }
+    await grey(false);
+    ok(!opened.includes(true), `greyed opener: a press or Enter on it opens nothing, neither its menu nor its dialog (${opened})`);
+}
+
 // An opener the app draws after the menu (a view written again) is filled in as it appears.
 await p.js(`(() => { const b = document.createElement('button'); b.id = 'late-opener'; b.dataset.menu = 'm-sort'; b.innerHTML = '<hk-fit data-menu-value></hk-fit>'; document.querySelector(${q(sortButton)}).after(b); })()`);
 await settled();

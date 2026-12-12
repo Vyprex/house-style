@@ -35,31 +35,30 @@ press, the search's shape, own rows marked, the bulk fades, faint boxes, the pre
 *Movement*; Sonora's dialog (ae99e14). Agora's ~17 are paragraphs, so `check-shared.sh` counts none.
 **Done 12-11 (2120c60, 1b7b412, b25a870):** their gate (`--changed 5fd11f2`) at H8's fixes' end;
 Esc in a layer over the list has no stepper check yet; Manhwara's `kit.css` patches of `.hk-tag`
-go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh. Watched at
-low memory too: configurator's *turned off: tick boxes …*.
-**Done 12-11 too:** ↑ ↓ buttons on an ordering list's rows (`<hk-order-arrows>`, the owner's spec
-12-06; its commit), in the same gate at H8's fixes' end. The themes check's *the one on 2 px* was
-no low memory: the pointer left over a card (fixed in the check). Low memory does fail controls'
-*slider mark* and the stepper's *5000 rows … quickly* now and then (1 GB free), passing in clean runs.
-**Done 12-11, third:** an action at a setting group's heading end (*Restore*: the quiet heading
-button just after `.hk-setting-group-head`, no height of its own; its commit), in the same gate;
-with it the ↑ ↓ catalogue entry moved to the list's (configurator failed on it since 55541f3, which
-ran no configurator). Controls' *long text: More pressed* failed once at 2.9 GB free, passing rerun.
-**Done 12-11, fourth to sixth** (their commits, in the same gate): stacked fields in a dialog
-39 → 23, a password's eye (`.hk-field-eye`), a card whose text holds links of its own (*Links in
-a card's text*); Manhwara drops `.login-fields` and its `.search-results` grid (keeping its wide
-380 column) at its H8 carry. Low memory fails list-options' *sub-rows … 240 ms* too (1.4 GB).
+go at its H8 carry; the facet menu's several-state line kept, the owner's to weigh.
+**Done 12-11 too, in the same gate:** ↑ ↓ buttons on an ordering list's rows (55541f3), an action
+at a setting group's heading end (d49f039), stacked fields in a dialog 39 → 23 (7259dd8), a
+password's eye (85c44e4), a card whose text holds links of its own (7576293); Manhwara drops
+`.login-fields` and its `.search-results` grid (keeping its wide 380 column) at its H8 carry.
+**Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
+controls' *slider mark* and *long text: More pressed*, the stepper's *5000 rows … quickly*,
+list-options' *sub-rows … 240 ms*.
 **Exact next step (the plan, Claude's on the owner's word above):** Manhwara's requests are
 answered but those to talk over with the owner (variants on `kit.html`): the facet menu's search
 field, its uneven sides, its width while open. Next Agora's fixes, into H8 (H8 takes fixes), each
-its commit, then H8's fixes' gate (`--changed 5fd11f2`, its numbers to the owner first): `aria-disabled` triggers opening menus/dialogs, the pressed icon button's
-hover/expanded specificity, `.hk-segmented` centring and track on `--surface-low`, `.hk-badge`
-centring, the scrollbar's arrows before its first measure, a dialog's input flash on closing,
-Ctrl K closing the popup. Agora's new parts (several-line and code fields with Vocara's and
-Novara's, a diff block, the prototype bar, icons, ring size, badge good/danger, an extra-wide
-dialog, stacked answers, nested flyouts) as **H9** after H8's tag. The re-audit of Manhwara's live
-app then (*After the carry*). The house-rules entries (Manhwara 5, Agora 1) by `COLLECT.md`;
-`tools/compare.mjs` at `localhost` is a tool bug, fixed with the kit work.
+its commit, then H8's fixes' gate (`--changed 5fd11f2`, its numbers to the owner first). Done:
+`aria-disabled` triggers (no kit fault: `controls.js` stops the click already, seen in a copy of
+Agora without its own guard; now checked; Agora drops `installDisabledTriggerGuard` at its H8
+carry). Left, each seen in the kit first, as that one was not there: the pressed icon button's
+hover/expanded specificity (an opener's icon going 16 is out of the kit already), `.hk-segmented`
+centring and track on `--surface-low`, `.hk-badge` centring, the scrollbar's arrows before its
+first measure, a dialog's input flash on closing, Ctrl K closing the popup. Agora's new parts
+(several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
+ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
+stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
+few descriptions). The re-audit of Manhwara's live app then (*After the carry*). The house-rules
+entries (Manhwara 5, Agora 1) by `COLLECT.md`; `tools/compare.mjs` at `localhost` is a tool bug,
+fixed with the kit work.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
