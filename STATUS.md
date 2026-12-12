@@ -45,9 +45,13 @@ closes what it opened (*Moving around*, `layerKey` in `layers.js`), 338b47c.
 --changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 338b47c it is
 237 faults by `--list` (255 more listed unrun, the owner's to name), about 4 hours one at a time;
 detached, its numbers committed; a whole run due by then (a Chrome or Node major) is said first.
-**Exact next step: the re-audit of Manhwara's live app, before H8's tag** (the owner, 12-12), as
-*After the carry* says; its fixes go into H8 and the one gate. H9 (below) was Claude's sorting of
-12-11, not yet the owner's: say so when it comes up.
+**Manhwara's re-audit, sorted (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md` — 4
+faults, A 7, B 16, C 3, D, the asked and the answered, a recommended plan; read from code and the
+prototype build (the owner's app was quit for Manhwara's Round 62; the reader not opened).
+**Exact next step: the owner's word on that plan, item by item** (`KIT.md` step 3); then its H8
+fixes (Ctrl+A under Caps Lock, the placeholder's light out of view, C2–C3 prose), the one gate,
+H8's tag. Still to look at on the owner's real app when it runs: the reader, the search popup
+open. H9 (below) was Claude's sorting of 12-11, not yet the owner's: say so when it comes up.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
