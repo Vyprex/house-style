@@ -435,10 +435,16 @@ class HkPopover extends HTMLElement {
             if (this.id) b.setAttribute('aria-controls', this.id);
         }
     }
-    /** Opens it beside `anchor` or at `point` (on `row`, which it goes with); focus returns to `opener`. */
+    /**
+     * Opens it beside `anchor` or at `point` (on `row`, which it goes with); focus returns to `opener`.
+     * Open, it keeps at least the width it opened at, so a count or a word shortening inside it moves
+     * neither edge (INTERFACE.md, *Stillness and layout*); opened again, it takes its words' width anew.
+     */
     openAt(where, opener = document.activeElement) {
         open(this, { kind: this.kind, opener, anchor: where.anchor ?? where.row, reposition: where.anchor ? () => place(this, where) : null, onClose: reason => { this.syncOpeners(false); this.closed(reason); } });
+        this.style.minWidth = '';
         place(this, where);
+        this.style.minWidth = `${this.getBoundingClientRect().width}px`;
         // Expanded: the button it opened from, where one menu serves many (a row's ⋮, each status picker).
         const openers = this.openers, from = openers.includes(opener) ? [opener] : openers;
         this.syncOpeners(false);

@@ -783,6 +783,21 @@ ok(await said() === 'f-type said change: []' && await focused() === 'f-type' && 
 const relabelled = await p.js(`(() => { const f = document.querySelector('hk-filter[menu="f-type"]'); f.setAttribute('label', 'Kind');
     const r = [f.querySelector('.hk-chip-text').textContent, f.querySelector('.hk-filter-clear').getAttribute('aria-label')]; f.setAttribute('label', 'Type'); return r.join(); })()`);
 ok(relabelled === 'Kind,Clear Kind', `filter chip: its label read as the app sets it again, its ×'s name with it (${relabelled})`);
+// Stillness: a count past --hk-count-digits widens the menu it opens in; shortened while open, the
+// menu keeps the width it opened at, both edges still; opened again, it takes the shorter count's.
+const actionCount = `document.querySelector('#f-genres [data-value="action"] .hk-count')`;
+await p.js(`${actionCount}.textContent = '123456789'`);
+await p.click(chip('f-genres')); await settled();
+const openedWide = await rect('#f-genres');
+await p.js(`${actionCount}.textContent = '1'`); await settled();
+const heldWide = await rect('#f-genres');
+await p.key('Escape'); await settled();
+await p.click(chip('f-genres')); await settled();
+const reopened = await rect('#f-genres');
+await p.key('Escape'); await settled();
+await p.js(`${actionCount}.textContent = '35'`);
+ok(heldWide.l === openedWide.l && heldWide.r === openedWide.r && reopened.w < openedWide.w,
+    `facet menu: a count shortened while open, its edges still; opened again, narrower (${openedWide.l}–${openedWide.r}, ${heldWide.l}–${heldWide.r}, ${reopened.w} < ${openedWide.w})`);
 await p.click(chip('f-genres')); await settled();
 await p.click('#f-genres [data-value="fantasy"]'); await settled();
 await p.click('#f-genres [data-value="drama"]'); await settled();

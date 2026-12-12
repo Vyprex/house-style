@@ -45,15 +45,12 @@ Its carry items are in Manhwara's § Next (*The house interface*, 702d0dd, 12-12
 in H9 (§ Next). **Before H8's tag, the owner's "sure" (12-12)**, from the open requests sorted
 (every project's: Sonora's one and 22 of Manhwara's 28 answered in H8; Agora none open; the tick
 line outside a list and *a description only where needed* to H9; the cursor flicker the owner's
-later): (1)–(3) done: the stepper's Esc in a layer; answer lines' arrows (at its H8 carry
-Manhwara's library dialog drops its own `onKey`); one-row grids read, then marked (40ec429); (4) a
-facet menu keeps its width while open (Genres 303 → 296 at a tick; *Stillness*); (5)
-`tools/compare.mjs` at `localhost` too (Manhwara's *For the house rules*); (6) H8's *Changes* in
-`INTERFACE.md` (naming the closing-layout check). Each kit item seen to fail first, committed once
-its suites pass. **Exact next step:** (4), planned: `HkPopover.openAt` clears `style.minWidth`
-before `place`, then holds the width opened at, every menu and panel (past `--hk-count-digits`
-they narrowed); its check in `layers.test.mjs` before the Genres picks: counts 12345, opened,
-shortened, edges still; reopened, narrower. Then (5), (6), the gate (`--changed 5fd11f2`, its count
+later): (1)–(4) done: the stepper's Esc in a layer; answer lines' arrows (at its H8 carry
+Manhwara's library dialog drops its own `onKey`); one-row grids read, then marked (40ec429); a
+menu or panel holds the width it opened at while open (`HkPopover.openAt`; Genres 303 → 296 at a
+tick). Left: (5) `tools/compare.mjs` at `localhost` too (Manhwara's *For the house rules*); (6)
+H8's *Changes* in `INTERFACE.md` (naming the closing-layout check). Each kit item seen to fail
+first, committed once its suites pass. **Exact next step:** (5). Then (6), the gate (`--changed 5fd11f2`, its count
 said again, the owner's go, run detached; ask the owner to free memory first), H8's tag. On the
 owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
