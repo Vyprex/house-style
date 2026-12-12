@@ -39,20 +39,16 @@ Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 
 H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
 and ? through the function below), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
-**Next, before the gate: c2ac589's close as a general rule** (the owner's yes, 12-12; turned down:
-the rule alone, each project coding it). *Moving around* in `INTERFACE.md`, and `options.js`: a
-shortcut that opens a menu, panel or dialog closes it pressed again, focus back where it was; held,
-it acts once, no repeat reaching the browser; under another layer it does nothing; a key that types
-(/, ?) types where a field has focus. One exported function in `layers.js` (the shortcut, the layer,
-how it opens; `takesKeys` moved there), used by `topbar.js` and `openFind`'s key in
-`kit/configurator/app.js`, their *Ctrl K again* checks kept. Checks first, seen to fail.
-**Code written, not run:** `reviews/layer-key-2026-12-12.patch` (checks, words, `layers.js`,
-`topbar.js`, `app.js`, faults 676 and 1142–1150 moved, 12 new). **Exact next step:** `git apply` it;
-`options.js` to say it (shell 759, 767; panel 315 `fixed` and a `use`; menu, dialog); `node
-kit/web/test/all.mjs layers configurator` until they pass; the faults touched run by name; commit.
+**Next, before the gate: c2ac589's close as a general rule** (the owner's yes, 12-12): a shortcut
+closes what it opened (*Moving around*, `layerKey` in `layers.js`), all in
+`reviews/layer-key-2026-12-12.patch`. It passed layers, configurator and catalogue; 23 faults by
+name: 21 caught, 2 missed, both fixed since (a redundant `!e.defaultPrevented` cut with its fault;
+*row: the menu key …* held 3 times, not an even 2), unrun: suites stopped at 0.5 GB of 7.8 free.
+**Exact next step:** `git apply` it; with memory free `node kit/web/test/all.mjs` (all 14) and
+`faults.mjs "the menu key held opens it again"`; commit with both runs' numbers, the patch deleted.
 **Then H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked, not given: 208
-faults at c2ac589, counted again by `--list` (375 more unrun, the owner's to name); about 3 ½ hours
-one at a time, less at 4 at once (over 2.5 GB free); detached to a log, its numbers in the next commit.
+faults at c2ac589, recounted by `--list` after that commit (375 more unrun, the owner's to name);
+about 3 ½ hours one at a time, less at 4 at once (over 2.5 GB free); detached, its numbers committed.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
