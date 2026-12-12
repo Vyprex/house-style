@@ -1290,8 +1290,8 @@ never edits this file, the kit or its copy of it.
   keeping its look; a panel fitted to what it holds with no control changing it. Focus put back
   quiet, with no tooltip; a row leaving its list hands focus on; a greyed opener opens nothing. A
   press on many rows starting no row's fade, one-row grids read before any is marked, a
-  placeholder always laid out. An app's own part takes the theme's colours by their names. A new
-  house check, `kit/web/tools/closing-layout.mjs`: a layer keeps its layout as it closes; each
+  placeholder always laid out. An app's own part takes the theme's colours by their names. The icon for
+  *move to the front, do next* drawn (`do-next`), as its table had named it. A new house check, `kit/web/tools/closing-layout.mjs`: a layer keeps its layout as it closes; each
   carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to the project's check step.
   Carried into each project at its next carry (Manhwara's items in its § Next; Agora drops its
   own guards and rules the kit now holds).

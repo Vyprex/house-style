@@ -34,9 +34,9 @@ H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutG
 and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
 **H8's fixes' gate waits until just before H8's tag** (the owner, 12-12): one run, `faults.mjs
---changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 65cc010 it is
-263 faults by `--list` (310 more listed unrun, the owner's to name), about 4½ hours one at a time
-(2.3 GB free at the count, so 1 at once); detached, its numbers committed.
+--changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. With `do-next`
+in, 263 faults by `--list` (310 more listed unrun, the owner's to name), about 4½ hours one at a
+time (0.9–1.9 GB free 12-12 evening, so 1 at once); detached, its numbers committed.
 A whole run may be asked: Chrome 158 → 159 since the last (11-24), said to the owner 12-12.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`, its plan the
 owner's ("sure"). **Its H8 fixes done (12-12), same gate:** Ctrl+A under Caps Lock; a placeholder always laid out (main thread ~900 ms in 3 s → ~4 on 500 rows,
@@ -48,13 +48,14 @@ line outside a list and *a description only where needed* to H9; the cursor flic
 later): (1)–(6) all done (at its H8 carry Manhwara's library dialog drops its own `onKey`); H8's
 *Changes* dated 12-12, set to the tag's day if later. Asked, unanswered: `tests/own-parts.test.mjs`
 fails on the real workspace (7 of 10 projects scanned, 6 of 9 expected), does the test follow?
-**Exact next step:** the owner, 12-12: "there should be more requests by now, check everything":
-read every project's open requests anew (each STATUS's house-interface requests and *For the
-house rules*, every folder of *The folders*), sort what is new since the 12-12 sort, and bring
-the owner which go into H8 before the tag and which wait for H9 (the owner decides). Then the
-gate (`--changed 5fd11f2`; 263 faults at 65cc010, recount after new items), the owner's go and
-memory freed first, run detached; H8's tag. On the owner's app when it runs: the reader, the
-search popup open.
+**The requests read anew (12-12 evening):** new only in Manhwara (Agora's notes its own, the rest
+unchanged, no new house rules). The owner's "sounds good": `chevron-up` (*do next*), in the
+table, in no `icons.js`, into H8 as `do-next` (`tests/icon-table.test.mjs` checks the table);
+Manhwara's five icons and a stacked setting that does nothing now to H9 (§ Next).
+**Exact next step:** the owner asked 12-12 why not combine H8 and H9; answered (keep them apart:
+the projects' carries wait on H8, H9 is unsorted and large), the owner's word awaited. Then the
+gate (`--changed 5fd11f2`, 263 faults), the owner's go and memory freed first, run detached;
+H8's tag. On the owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
@@ -341,7 +342,11 @@ written with its first options; the catalogue marks each *agreed* or *waiting*).
   few descriptions. From Manhwara's re-audit (`reviews/manhwara-reaudit-2026-12-12/sorted.md`):
   A1 icons with no element of their own (a CSS mask, for long lists; its `icons.tsx`, `MaskIcon`);
   A2 the icons the kit lacks (fullscreen, chat, heart, image, upload, pin, flag, user, folder,
-  keyboard, link, book), merged with Agora's (pin, folder, copy, maximize); A3 what a moving layer
+  keyboard, link, book), merged with Agora's (pin, folder, copy, maximize) and Manhwara's five of
+  12-12 (the Reader `book-open`, the page cache `history`, unread from here `undo-2`, sent with
+  login `key-round`, a downloaded chapter `hard-drive`; the owner's "sounds good" for H9); a
+  stacked setting that does nothing now (greyed, `inert`, its reason in the value's place: no greyed
+  `hk-place`; Manhwara's `Setting` `off` meanwhile); A3 what a moving layer
   brings under a still pointer marked as under it (its `Reader.tsx` `.pointer-over`; 5626a55
   covers a closing layer only); A4 the prototype's state switcher, merged with Agora's prototype
   bar; A5 relative time words in code (its `kit/time.ts`; `INTERFACE.md` fixes the words);

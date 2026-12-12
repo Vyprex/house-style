@@ -28,6 +28,8 @@ export const names = {
     'highest-first': 'arrow-down-wide-narrow', 'lowest-first': 'arrow-up-narrow-wide',
     // A row moved by hand: its handle; one place up and one down, on a list whose purpose is its order.
     'move-handle': 'grip-vertical', 'move-up': 'arrow-up', 'move-down': 'arrow-down',
+    // Move to the front, do next (a download queue's entry; H8, Manhwara's Downloads).
+    'do-next': 'chevron-up',
     // Work the owner holds and lets go on again (a download queue): paused, and its Resume.
     pause: 'pause', resume: 'play',
     // A score, in a line of figures (a site's rating; H5, item 13): its star, in --score.
