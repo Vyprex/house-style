@@ -40,10 +40,14 @@ H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutG
 and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 `hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
 **Done 12-12, into the same gate:** c2ac589's close as a general rule (the owner's yes): a shortcut
-closes what it opened (*Moving around*, `layerKey` in `layers.js`), committed after 2f2fdc2.
-**Exact next step: H8's fixes' gate,** `faults.mjs --changed 5fd11f2`, on the owner's go, asked,
-not given: 237 faults at 338b47c by `--list` (255 more listed unrun, the owner's to name); about
-4 hours one at a time, less at 4 at once (over 2.5 GB free); detached, its numbers committed.
+closes what it opened (*Moving around*, `layerKey` in `layers.js`), 338b47c.
+**H8's fixes' gate waits until just before H8's tag** (the owner, 12-12): one run, `faults.mjs
+--changed 5fd11f2`, over every H8 fix up to then; nothing carries before the tag. At 338b47c it is
+237 faults by `--list` (255 more listed unrun, the owner's to name), about 4 hours one at a time;
+detached, its numbers committed; a whole run due by then (a Chrome or Node major) is said first.
+**Open, the owner's:** the re-audit of Manhwara's live app before H8's tag (*After the carry*, *No
+tag mid-carry*) or after H9 (below); H9 was Claude's sorting of 12-11, not yet the owner's.
+**Exact next step:** ask the owner that, then begin what comes first.
 Agora's new parts (several-line and code fields with Vocara's and Novara's, a diff block, the prototype bar, icons,
 ring size, badge good/danger, a danger notice, an icon's dot kept in More, an extra-wide dialog,
 stacked answers, nested flyouts) as **H9** after H8's tag, with its two principles (few tooltips,
