@@ -52,10 +52,11 @@ fails on the real workspace (7 of 10 projects scanned, 6 of 9 expected), does th
 unchanged, no new house rules). The owner's "sounds good": `chevron-up` (*do next*), in the
 table, in no `icons.js`, into H8 as `do-next` (`tests/icon-table.test.mjs` checks the table);
 Manhwara's five icons and a stacked setting that does nothing now to H9 (§ Next).
-**Exact next step:** the owner asked 12-12 why not combine H8 and H9; answered (keep them apart:
-the projects' carries wait on H8, H9 is unsorted and large), the owner's word awaited. Then the
-gate (`--changed 5fd11f2`, 263 faults), the owner's go and memory freed first, run detached;
-H8's tag. On the owner's app when it runs: the reader, the search popup open.
+H8 and H9 kept apart (the owner, 12-12). All assigned to H8 done (checked 12-12; outside it the
+cursor probe, Back 4 the projects', Back 5 the first window with no toolbar).
+**Exact next step:** the gate, the owner's go given 12-12 ("sure"): ask the owner to free memory,
+then `faults.mjs --changed 5fd11f2` (263 faults, ~4½ h, 1 at once) detached, watched; its numbers
+committed; H8's tag. On the owner's app when it runs: the reader, the search popup open.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
@@ -76,33 +77,6 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
-
-**A shortcut closing what it opened, designed 12-12, its checks and code written, not yet run** (§ Now;
-how is Claude's): `layerKey(keys, layer, show)`. `keys` in `keyOf`'s names, several by a space as hk-stepper's `keys` (`'Ctrl+K /'`), matched in `layers.js`
-itself: Ctrl is ⌘ too, Shift counted for a letter or a named key, not for a sign (`/` is Shift+7 on
-a German keyboard). `layer` the element, or a function giving it or null (Agora makes its two
-dialogs as they open). `show()` opens it; `false`: nothing to open here (no bar shown), the key left
-to the browser, so on `kit.html` `topbar.js`'s passes Ctrl K on to `app.js`'s. Over another layer
-the key is left alone, as now. An act remembers `e.code`; that key's repeats are kept whatever has
-focus (held, `/` types `////` into the search it opened, by the code); any other press forgets it.
-The *again* checks' made-up repeats carry no `code`: give them the one `p.key` sends. `typing`
-(`layers.js`, ⌘←) stays without `select`, `takesKeys` adds it.
-*Settled as the checks were written:* one list of shortcuts and one `keydown` on the window, bubbling,
-tried in the order given, so the key editor's captured keys stay its own; a second, captured, keeps the
-repeats of the press taken (`preventDefault` alone: the *again* checks listen on the window) and forgets it
-at any other press. A menu's own letter key (`HkMenu.key`) leaves a press already kept, and one that is
-that menu's shortcut, alone, or T on an open Sort goes to *Title*. Typing is one sign with no Ctrl, ⌘ or
-Alt. `topbar.js` gives as its layer the open popup of any bar, not only a bar shown; `app.js` gives its own
-for Ctrl K. Faults 676, 1142–1148, 1150 and 1151 of `faults.mjs` (by line) plant in the lines that go: moved to
-the new ones. `options.js`: the shell's lines and line 315's *fixed* and *use*. No undo returned (none asked).
-**A row's menu key and Shift+F10, measured** (`node tools/menukey-probe.mjs`): a second press closes
-nothing, and a `contextmenu` is left to the browser, so its own menu should open over the kit's
-(inferred: headless draws none), a fault there before: the menu key's comes at its release, on the
-item now focused, even at the first press; Shift+F10's at its repeat and second press. To do: pressed over an open menu that a `[data-context-menu]` names, it
-closes it; held, once; the `contextmenu` after a press the kit took is kept, until the next key or
-pointer press, or it opens the menu again on the row: caught on the window, going no further (`themes.js` hears it too),
-only while the last input was a key (`lastInput`), a right-click's press coming first. A row inside an open panel or dialog still
-opens its menu. Checks send the real codes (93, 121) as the probe does: `p.key` sends others.
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
 12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4 asked of Manhwara and
