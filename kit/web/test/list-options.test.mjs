@@ -166,6 +166,66 @@ const standIn = JSON.parse(await p.js(`(async () => { const shown = () => l.styl
     await does(() => rows[0].before(empty)); const headed = shown();
     await does(() => l.querySelector('.hk-list-head').remove()); const headless = shown(); empty.remove(); return JSON.stringify({ before, headed, headless }); })()`));
 ok(standIn.before && standIn.headed === standIn.before && standIn.headless === standIn.before, `rows written: an empty row first in the list, standing in for one not yet filled, leaves the columns as they were (${JSON.stringify(standIn)})`);
+// A row a filter hid, shown again: nothing is written, only its `hidden` goes (H9). One measured
+// before costs nothing; one whose words changed while it was hidden is measured then, it alone.
+const longer = longTitle + ' and Still Came Late', longerGoing = longGoing + ' and on';
+const wrote = (i, title, going) => `titleOf(${i}).textContent = ${JSON.stringify(title)}; goingOf(${i}).textContent = ${JSON.stringify(going)};`;
+const back = {
+    first: await doing(''),
+    hid: await doing('rows[5].hidden = true;'),
+    without: await doing(`titleOf(4).textContent = 'Ashen';`),
+    shown: await doing('rows[5].hidden = false;'),
+    hidLonger: await doing(`rows[5].hidden = true; ${wrote(5, longer, longerGoing)}`),
+    shownLonger: await doing('rows[5].hidden = false;'),
+    grouped: await doing(`const g = window.hid = document.createElement('div'); g.hidden = true; rows[5].before(g); g.append(rows[5]);`),
+    groupShown: await doing('hid.hidden = false;'),
+};
+ok(back.hid.title === back.first.title && back.hid.going === back.first.going && !back.hid.titles && !back.hid.buttons && back.without.title < back.first.title && back.without.going < back.first.going,
+    `row hidden: it moves no column and measures nothing, and counts no more at the next write (${JSON.stringify(back)})`);
+ok(back.shown.title === back.first.title && back.shown.going === back.first.going && !back.shown.titles && !back.shown.buttons,
+    `row shown again: it counts as it was measured, nothing measured again (${JSON.stringify(back)})`);
+ok(back.hidLonger.title < back.first.title && back.shownLonger.title > back.first.title && back.shownLonger.going > back.first.going && back.shownLonger.titles === '5' && back.shownLonger.buttons === '5',
+    `row shown again: its words changed while it was hidden, its title and its button are measured, they alone (${JSON.stringify(back)})`);
+ok(back.grouped.title < back.shownLonger.title && back.groupShown.title === back.shownLonger.title && back.groupShown.going === back.shownLonger.going,
+    `row shown again: one in a group shown again counts too (${JSON.stringify(back)})`);
+// Rows written into a list not shown, as a screen kept: measured as it is shown.
+const away = {
+    before: await doing(''),
+    gone: await doing(`l.parentElement.style.display = 'none';`),
+    wrote: await doing(wrote(2, longer + ' Once More', longerGoing + ' and on')),
+    shown: await doing(`l.parentElement.style.display = '';`),
+};
+ok(away.shown.title > away.before.title && away.shown.going > away.before.going && away.shown.titles === '2' && away.shown.buttons === '2',
+    `list shown again: the rows written while it was not are measured, they alone (${JSON.stringify(away)})`);
+// Fonts loaded while a row, then the list, is not shown: measured in the new one as it is.
+const fonts = size => `document.getElementById('font-now')?.remove(); document.head.append(Object.assign(document.createElement('style'), { id: 'font-now', textContent: '.hk-row-text > :first-child, .hk-progress-button { font-size: ${size}px !important }' })); document.fonts.dispatchEvent(new Event('loadingdone'));`;
+const unseen = {
+    small: await doing(fonts(10)),
+    row: await doing(`rows[2].hidden = true; ${fonts(12)}`),
+    rowShown: await doing('rows[2].hidden = false;'),
+    list: await doing(`l.parentElement.style.display = 'none'; ${fonts(14)}`),
+    listShown: await doing(`l.parentElement.style.display = '';`),
+    asked: await doing(`import('../web/columns.js').then(m => m.fitColumns(l, true));`),
+};
+await p.js(`document.getElementById('font-now').remove()`);
+ok(unseen.rowShown.title > unseen.small.title && unseen.rowShown.going > unseen.small.going && unseen.rowShown.titles === '2' && unseen.rowShown.buttons === '2',
+    `row shown again: the fonts loaded while it was hidden, it is measured in them (${JSON.stringify(unseen)})`);
+ok(unseen.listShown.title > unseen.rowShown.title && unseen.listShown.going > unseen.rowShown.going && unseen.listShown.title === unseen.asked.title && unseen.listShown.going === unseen.asked.going,
+    `list shown again: the fonts loaded while it was not, it is measured in them (${JSON.stringify(unseen)})`);
+// A list of cards alike, for its continue buttons.
+const cardsBack = JSON.parse(await p.js(`(async () => { const frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const box = document.createElement('div'), card = words => '<div class="hk-card"><button class="hk-progress-button"><span>' + words + '</span></button></div>';
+    box.innerHTML = '<div class="hk-card-list">' + card('Chapter 2') + card('Chapter 3') + '</div>'; l.after(box); await frames();
+    const cards = box.firstElementChild, last = cards.lastElementChild, going = () => parseFloat(cards.style.getPropertyValue('--hk-continue')), write = words => { last.querySelector('span').textContent = words; };
+    const out = { before: going() };
+    last.hidden = true; write(${JSON.stringify(longGoing)}); await frames(); out.hidden = going();
+    last.hidden = false; await frames(); out.shown = going();
+    box.style.display = 'none'; await frames(); write(${JSON.stringify(longerGoing)}); await frames(); box.style.display = ''; await frames(); out.away = going();
+    last.hidden = true; ${fonts(20)} await frames(); last.hidden = false; await frames(); out.fonts = going(); document.getElementById('font-now').remove();
+    box.remove(); return JSON.stringify(out); })()`));
+ok(cardsBack.before > 0 && cardsBack.hidden <= cardsBack.before && cardsBack.shown > cardsBack.before, `card shown again: its continue button, written while it was hidden, is measured (${JSON.stringify(cardsBack)})`);
+ok(cardsBack.away > cardsBack.shown, `cards shown again: a continue button written while their list was not shown is measured (${JSON.stringify(cardsBack)})`);
+ok(cardsBack.fonts > cardsBack.away, `card shown again: the fonts loaded while it was hidden, its continue button is measured in them (${JSON.stringify(cardsBack)})`);
 // A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
 // the title in the accent under it; a click opens, the tick box still only picks; on a cover the
 // picture keeps its ground and the title its weight.

@@ -270,7 +270,7 @@ let swallowClick = false;
 
 function pressed(handle, e) {
     const row = rowOf(handle), holder = row.parentElement, list = holder.closest('hk-picks, .hk-list') ?? holder;
-    const scroller = scrollerOf(holder), startX = e.clientX, startY = e.clientY, startScroll = scroller.scrollTop;
+    const scroller = scrollerOf(row), startX = e.clientX, startY = e.clientY, startScroll = scroller.scrollTop;
     const grid = acrossOf(shown(rowsBeside(handle))) > 1;
     let x = e.clientX, y = e.clientY, state = 'pressed', frame = 0, then = performance.now(), slots = [], from = 0, to = 0;
 

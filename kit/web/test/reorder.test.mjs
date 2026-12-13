@@ -245,6 +245,18 @@ ok(await scrolledNow() === stopped, 'order: back from the edge it stops scrollin
 await release(at.x, box.bottom - 40);
 ok((await keys()).indexOf(start[1]) > 3, `order: let go after a scroll, the row lands past those it scrolled by (${(await keys()).indexOf(start[1])})`);
 
+// The rows straight in the box that scrolls, their own parent (H9).
+await stage('order=on&sort=none&picks=off&kind=box');
+await p.js(`(() => { const a = document.querySelector('#stage .hk-scroll-area'), rows = document.querySelector('#stage .hk-row').parentElement, foot = a.getBoundingClientRect().bottom;
+    a.style.overflow = 'visible'; rows.id = 'own-scroll'; rows.style.cssText = 'display: block; overflow-y: auto; height: ' + Math.round(foot - rows.getBoundingClientRect().top - 8) + 'px'; })()`); await settled();
+const own = await js(`(() => { const e = document.getElementById('own-scroll'); return { bottom: e.getBoundingClientRect().bottom, can: e.scrollHeight > e.clientHeight, page: scrollY }; })()`);
+at = await p.centre(handleOf(2));
+await press(at); await drag(at.x, own.bottom - 40); await drag(at.x, own.bottom - 10);
+await until(`document.getElementById('own-scroll').scrollTop > 40`);
+const ownOn = await js(`({ scrolled: document.getElementById('own-scroll').scrollTop, page: scrollY })`);
+await release(at.x, own.bottom - 40);
+ok(own.can && ownOn.scrolled > 40 && ownOn.page === own.page, `order: the rows straight in the box that scrolls, it scrolls, the page still (${JSON.stringify({ own, ownOn })})`);
+
 // --- Beside the tick boxes ----------------------------------------------------------------------
 await stage('order=on&sort=none&picks=on');
 const beside = await js(`(() => { const row = document.querySelector('#stage .hk-row'), c = row.querySelector('.hk-check').getBoundingClientRect(), h = row.querySelector('hk-handle').getBoundingClientRect(); return { gap: h.left - c.right, first: row.firstElementChild.matches('.hk-check') }; })()`);

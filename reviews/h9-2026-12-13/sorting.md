@@ -76,6 +76,11 @@ Read again before part 2 (Manhwara afe6889, branch `carry-h8-library`; Agora 23f
     the list's foot*, `#chapters` put round its `.hk-scroll` with the head above it, the drag again, then put
     back; `reorder.test.mjs` after *A list that scrolls*, the same with the rows directly in the area.
 
+Both built 12-13 as designed, their checks seen failing first, the one beside 17 too (a list not shown kept
+its old widths). Found while building, mended and checked with them: a list of cards kept its continue
+buttons' old width alike, hidden one by one or not shown as a whole; and fonts loaded while a row or a list was not
+shown left it at its width in the old font, which 17 alone would have brought back.
+
 ## 2 — Small variants and places (a picture of each, agreed at once)
 
 Badge good, danger, outlined neutral and filled *New*; a notice in danger; a ring's size; an

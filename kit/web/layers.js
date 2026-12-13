@@ -355,7 +355,10 @@ export function place(el, { anchor, point, align = 'start', beside = null }) {
 
 // --- What scrolls around a list -------------------------------------------------------------------
 
-/** The part that scrolls around a list: the nearest box with its own scrolling, else the page. */
+/**
+ * The part that scrolls a row pressed: the nearest box around it with its own scrolling, inside the
+ * list or around it, else the page.
+ */
 export function scrollerOf(el) {
     for (let p = el.parentElement; p; p = p.parentElement) {
         const y = getComputedStyle(p).overflowY;

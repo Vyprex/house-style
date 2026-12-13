@@ -204,7 +204,7 @@ class HkPicks extends HTMLElement {
         const start = row.dataset.pick;
         const b = box.getBoundingClientRect();
         const lineX = b.left + b.width / 2;
-        const scroller = scrollerOf(this);
+        const scroller = scrollerOf(row);
         const base = new Set(this.picked);
         const on = !base.has(start);
         let moved = false, x = e.clientX, y = e.clientY, frame = 0, then = performance.now();

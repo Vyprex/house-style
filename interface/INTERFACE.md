@@ -597,7 +597,8 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   what that click did (ticks after a tick, unticks after an untick), and is a plain click with
   no click before it or straight after another Shift-click; a press on a tick box dragged over
   others picks the run (or gives it back, from a picked box), a row moved back over — the
-  first too — as it was, the list scrolling at its edges; Ctrl+A picks every row shown, Esc
+  first too — as it was, the list scrolling at its edges, or the box inside it that holds its
+  rows (H9); Ctrl+A picks every row shown, Esc
   none. A press on a tick box, or on a row's switch, styles its own row and not the whole list
   (H7): a row, card or cover picked, the list holding one and a row switched off carry the kit's
   own marks, which the look reads, not the box's or the switch's state (500 rows, cards or
@@ -1358,7 +1359,11 @@ never edits this file, the kit or its copy of it.
   dialog's parts may have to leave `.hk-messages` out); `layerKey` taking keys the owner changes, as
   a function, and returning what drops the shortcut; a panel at the window's side (`kind: 'side'`).
   A list filled in steps measures only the rows written (an app that changes how titles are drawn
-  calls `fitColumns(list, true)`), and one whose first row has no cells no longer throws. The
+  calls `fitColumns(list, true)`), and one whose first row has no cells no longer throws. A row a
+  filter hid by `hidden` is counted again as it is shown, so no title or continue button is cut (an
+  app that called `fitColumns` for it drops that), as is what was written, or the fonts loaded, while
+  a list was not shown. A drag over tick boxes scrolls the box the rows stand in where that is inside
+  the list, its head above it. The
   scrollbar's track works under Preact, its method no longer named as its attribute; it reads once
   a frame and says `hold`; its attributes and `hk-status`'s `heading` are typed. A long text keeps
   its line breaks, those of its markup too, so it is written on one line where it has none. A filled

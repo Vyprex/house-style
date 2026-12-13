@@ -324,6 +324,17 @@ const during = (await p.js(`document.getElementById('chapters').value`)).length;
 await p.mouse('mouseReleased', ch6.x, box.b + 30, 'left'); await settled();
 ok(scrolled > 0 && during > 8, `drag: held past the list's foot, the list scrolls and picks on (${Math.round(scrolled)} px, ${during} picked)`);
 await p.js(`document.getElementById('chapters').value = []`);
+// The scrolling box inside the list, the head above it (H9): that box scrolls, the page still.
+await p.js(`(() => { const list = document.getElementById('chapters'), area = document.querySelector(${q(area)}), box = area.parentElement;
+    box.before(list); list.append(box); area.append(document.getElementById('chapter-rows')); area.scrollTop = 0; box.scrollIntoView({ block: 'center' }); })()`); await settled();
+const inner = await rect('#chapters .hk-scroll'), in6 = await chapterBoxAt(6), pageAt = await p.js('scrollY');
+await drag(in6, [{ x: in6.x, y: inner.b - 10 }, { x: in6.x, y: inner.b + 30 }], true);
+await until(`document.querySelector(${q(area)}).scrollTop > 0 && document.getElementById('chapters').value.length > 8`);
+const within = JSON.parse(await p.js(`JSON.stringify({ scrolled: document.querySelector(${q(area)}).scrollTop, picked: document.getElementById('chapters').value.length, page: scrollY })`));
+await p.mouse('mouseReleased', in6.x, inner.b + 30, 'left'); await settled();
+ok(within.scrolled > 0 && within.picked > 8 && within.page === pageAt, `drag: the scrolling box inside the list, it scrolls and picks on, the page still (${JSON.stringify(within)}, the page at ${pageAt})`);
+await p.js(`(() => { const list = document.getElementById('chapters'), area = document.querySelector(${q(area)}), box = area.parentElement;
+    list.value = []; list.before(box); list.append(document.getElementById('chapter-rows')); area.append(list); area.scrollTop = 0; })()`); await settled();
 
 // --- Leaving, and quiet sets ----------------------------------------------------------------------
 await reset();
