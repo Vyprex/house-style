@@ -36,7 +36,7 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
   a group's heading action 724–733, Settings 2055–2066; setting rows 688–707, the place picker 359–378; tick box
   587–618; tags 1902–1914; the themes' cards 380–428, their dialog `themes.js:216`, a colour field 918–935;
   the scrollbar 1131–1158.
-- **In three parts, each committed as it is drawn and looked at:** 1–6 (done, 81d7377); 7, 8 and 10–14 (done); 15–19.
+- **In three parts, each committed as it is drawn and looked at:** 1–6 (done, 81d7377); 7, 8 and 10–14 (done); 15–19 (done, 12-13).
   Shown to the owner only whole.
 - **Going on in `taste.html`:** a new section goes at the comment over `</div>` before its script, its CSS at the
   `<style>`'s end under a numbered line. Its form: `h2` with `.ask` (*One look*) or `.ask.pick` (*Yours to pick*),
@@ -56,6 +56,16 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
   their edge. 12, on a one-line row the reason is the grey line under the name, in place of its own: no row changes height
   (59, 113, 48, 48 both ways). 13, a greyed one always says why, and the line stays once it can be ticked (Manhwara's
   *Delete the downloads too* says nothing: its brief's), or the dialog would jump as the answer is picked.
+
+- **Settled as 15–19 were drawn** (measured by `measure.mjs`, 24 of page padding taken in every look): 15 is drawn at 1920
+  (Manhwara's frame) and 1400 (Agora's), not 1100: at 1400 the kit's from-the-start (section 298–1118) is nearly Agora's
+  (290–1110), so the looks part only wider; at 1920 kit 298–1118, Manhwara's 644–1464 (94 right of the middle always),
+  Agora's 550–1370 with its tabs 160–390; at 1100 all three alike (a fourth pane). Recommended C, Agora's. 16 is one look,
+  a block against one line. 17 is the owner's to pick, recommended side by side at **660**, the editor's own width (560 cannot hold
+  a colour's head line in half; 660 about the least): 457 high against 689 for one under the other. **Found as 17 was drawn:**
+  `.hk-themes-colour` has no rule in `kit.css`, so each `hk-color` is only as wide as its head (240 and 207) and its reset arrow
+  stands beside the square's middle; drawn mended in both (picker `flex: 1`, the arrow on the head's line), to mend whichever is picked.
+  18 the owner's, recommended *only once saved*. 19 the owner's, three looks, recommended side regions' bars while in use.
 
 ## Badges, notice, figures
 

@@ -160,6 +160,57 @@ h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight
 
 /* ---- 14. A divider among tags ------------------------------------------------------------------ */
 .new .hk-tags > .hk-divider { align-self: center; width: 1px; height: 14px; margin: 0 4px; background: var(--hairline-strong); }
+
+/* ---- 15. Settings centred ---------------------------------------------------------------------- */
+/* A window drawn at a third of its size, its width the window's; a media query sees the page's
+   window, not this box, so each look is a class here. The dashed line is the window's middle. */
+.wins { padding: 12px; gap: 10px; }
+.win { position: relative; box-sizing: content-box; zoom: 0.33; height: 600px; overflow: hidden; border: 3px solid var(--hairline-strong); border-radius: 18px; background: var(--bg); }
+.win::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); border-left: 4px dashed var(--accent-ring); }
+.win-bar { display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 16px 0 24px; border-bottom: 1px solid var(--hairline); }
+.win-bar > b { flex: 1; font-size: 16px; font-weight: 700; }
+.win-page { padding: 24px; }
+.win .hk-settings-side { position: static; }
+.back-link { display: flex; align-items: center; gap: 6px; height: 28px; color: var(--text-muted); font-size: 13px; }
+.place-whole { margin-inline: auto; }
+.place-section { max-width: none; grid-template-columns: minmax(230px, 1fr) minmax(0, 820px) minmax(0, 1fr); column-gap: 24px; }
+.place-section > .hk-settings-side { width: 230px; justify-self: center; }
+
+/* ---- 16. Animation speed on one row ------------------------------------------------------------ */
+.wide-group { max-width: 640px; }
+
+/* ---- 17. The theme dialog's two colours side by side ------------------------------------------- */
+/* Drawn as themes.js writes it. Its colour rows have no rule in the kit, so each picker is as wide as
+   its own head and its arrow stands beside the square's middle (found as this was drawn): mended here in
+   both looks, the picker the row's width and the arrow on its head's line, after the hex. */
+.themes-dialog .colours { display: contents; }
+.themes-dialog .hk-themes-colour { align-items: flex-start; }
+.themes-dialog .hk-themes-colour > hk-color { flex: 1; min-width: 0; }
+.themes-dialog .hk-themes-colour > hk-reset { margin-top: 1px; }
+.new .themes-dialog { width: 660px; }
+.new .themes-dialog .colours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+
+/* ---- 18. A theme's card changed only once saved ------------------------------------------------- */
+/* Four cards to a line, under the kit's 168, so a scene fits a pane. */
+.screen hk-themes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.actions-only { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.actions-only > .hk-button.quiet { margin-inline-end: auto; }
+.screen .hk-message { justify-self: center; }
+.scene { display: grid; gap: 10px; }
+
+/* ---- 19. Where a scrollbar shows ---------------------------------------------------------------- */
+.app3 { display: grid; grid-template-columns: 28% minmax(0, 1fr) 26%; height: 230px; overflow: hidden; border: 1px solid var(--hairline-strong); border-radius: 8px; background: var(--bg); font-size: 12px; }
+.app3 > .hk-scroll { border-inline-end: 1px solid var(--hairline); }
+.app3 > .hk-scroll:last-child { border: 0; }
+.app3 .side { background: var(--surface-low); }
+.app3 .hk-scroll-area { overflow: hidden; padding: 8px 14px 8px 8px; }
+.app3 .row3 { display: grid; gap: 1px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app3 .row3 > span { color: var(--text-faint); font-size: 11px; }
+.app3 .row3.on { background: var(--surface-high); }
+.app3 .para { height: 7px; margin: 9px 6px; border-radius: 4px; background: rgb(var(--ink) / 0.14); }
+.app3 .para.short { width: 55%; }
+.app3 .label3 { margin: 4px 6px 8px; color: var(--text-muted); font-weight: 600; }
+.pointer { position: absolute; width: 18px; height: 18px; fill: #fff; stroke: #111; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; z-index: 4; }
 </style>
 
 <div class="wrap">
@@ -413,7 +464,106 @@ between them itself; the kit would take it over as it is.</p>
 </div>
 </section>
 
-<!-- part 3 of the page (15 to 19) goes here -->
+<!-- 15 -->
+<section>
+<h2>15 · Settings in a wide window <span class="ask pick">Yours to pick</span></h2>
+<p class="how">Settings is a column of tabs and, beside it, the section shown, 1180 wide at most. Where it
+stands once the window is wider than that, each app decides on its own today. Drawn at a third of the size, each look at
+1920 in Manhwara and 1400 in Agora; the dashed line is the window's middle.</p>
+<div class="panes">
+    <div class="pane"><h3>A · The kit today</h3><p class="figs">From the start, 24 in: the section 298 to 1118 at both widths. At 1920 it stands 252 left of the middle and 800 stay empty after it; at 1400 it is nearly C.</p>
+        <div class="screen wins" data-place="kit"></div></div>
+    <div class="pane"><h3>B · The whole centred (Manhwara's)</h3><p class="figs">Tabs and section together on the middle, always 44 apart; the section stands 94 right of the middle at every width. At 1920 it is 644 to 1464, at 1400 384 to 1204.</p>
+        <div class="screen wins" data-place="whole"></div></div>
+    <div class="pane new"><h3>C · The section centred (Agora's) <span class="rec">Recommended</span></h3><p class="figs">The section on the middle, the tabs in the middle of what is left before it. At 1920 the section is 550 to 1370, the tabs 160 short of it; at 1400 290 to 1110, the tabs 30 short.</p>
+        <div class="screen wins" data-place="section"></div></div>
+    <div class="pane"><h3>At 1100, all three alike</h3><p class="figs">Under 1320, C is the kit's two columns, centred; at 1100 they fill the window, 24 in, the section 778 wide, in each look.</p>
+        <div class="screen wins" data-place="narrow"></div></div>
+</div>
+<ul class="weighed">
+    <li><b>C rests on:</b> the section is what is read, and it stands on the window's middle at every width, as a
+    dialog does; the tabs stay at the start, where the eye looks for places. You chose it for Agora.</li>
+    <li><b>Weighed:</b> B keeps the tabs 44 from the section at every width; in C they drift away from it as the
+    window grows (the figures above). A changes nothing, and leaves the right side empty on a wide screen.</li>
+</ul>
+</section>
+
+<!-- 16 -->
+<section>
+<h2>16 · Animation speed on one line <span class="ask">One look</span></h2>
+<p class="how">Every app has the same <i>Animations</i> group: the speed, then a switch for each kind of
+movement. Agora puts the speed on one line, as any other setting, and you found that cleaner than a block
+of its own. Asked is whether every app's group takes it.</p>
+<div class="panes">
+    <div class="pane"><h3>As a block</h3><p class="figs">The name over the four pills, across the group, as a panel's settings are.</p>
+        <div class="screen" data-motion="block"></div></div>
+    <div class="pane new"><h3>On one line <span class="rec">Recommended</span></h3><p class="figs">The name and its grey line at the start, the reset arrow and the pills at the end, as the switches under it.</p>
+        <div class="screen" data-motion="line"></div></div>
+</div>
+</section>
+
+<!-- 17 -->
+<section>
+<h2>17 · A theme's two colours side by side <span class="ask pick">Yours to pick</span></h2>
+<p class="how">Editing a theme shows its background and its accent, each with a square to pick in and the
+hues under it. Today one stands under the other, in the kit's narrow dialog.</p>
+<div class="panes">
+    <div class="pane"><h3>A · One under the other</h3><p class="figs">The kit's 440: the dialog 689 high, so in a window under about 750 high it scrolls, and <i>Done</i> leaves sight while a colour is dragged.</p>
+        <div class="screen" style="padding: 0"><div class="over" data-colours=""></div></div></div>
+    <div class="pane new"><h3>B · Side by side <span class="rec">Recommended</span></h3><p class="figs">660, this dialog's own: 457 high. At 560 a colour's line (its dot, name, hex and arrow) does not fit in half; 660 is about the least.</p>
+        <div class="screen" style="padding: 0"><div class="over" data-colours="two"></div></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> the dialog fits a laptop's window whole, <i>Done</i> in sight, and covers no more of the
+    painted app than A (both about the same area). It is the theme editor's own width, not a fourth size for every dialog.</li>
+    <li><b>Weighed:</b> A keeps to the kit's widths; the 560 dialog is too narrow for B.</li>
+    <li><b>Found as this was drawn, in both:</b> in the kit today each colour's picker is only as wide as its own
+    line (Background 240, Accent 207) and its reset arrow stands beside the middle of the square. Drawn mended here: the
+    picker the dialog's width, the arrow after the hex. It is mended either way.</li>
+</ul>
+</section>
+
+<!-- 18 -->
+<section>
+<h2>18 · A theme's card changed only once saved <span class="ask pick">Yours to pick</span></h2>
+<p class="how">While a theme is made or edited, the app is painted in it, or nobody could judge a colour.
+Today its card changes too, at once: a new theme's card is there before it is created, and an edit has no way
+back but Undo afterwards. Shown here: the cards while the dialog is open, and the dialog's buttons.</p>
+<div class="panes">
+    <div class="pane"><h3>A · As it is</h3><p class="figs">The card follows every move. <i>Cancel</i> takes a new card away; an edit has only <i>Done</i>, then Undo.</p>
+        <div class="screen" data-cards="now"></div></div>
+    <div class="pane new"><h3>B · Only once saved <span class="rec">Recommended</span></h3><p class="figs">The cards stay as they were until <i>Create</i> or <i>Save</i>. <i>Cancel</i>, Esc and × put the colours back.</p>
+        <div class="screen" data-cards="saved"></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> a card is a theme you have; one that is not yet made, or a change not yet kept,
+    should not look like one. Cancel then means the same in both dialogs, as it does in every other.</li>
+    <li><b>Weighed:</b> A, as you decided at H8: every other setting takes effect at once with Undo after it, and the
+    themes would then be the one place that asks to save.</li>
+</ul>
+</section>
+
+<!-- 19 -->
+<section style="--n: 3">
+<h2>19 · Where a scrollbar shows <span class="ask pick">Yours to pick</span></h2>
+<p class="how">The kit's scrollbar shows wherever something scrolls, always. Agora has a list of sessions at
+the start, the session in the middle and an inspector at the end, each scrolling, so three bars stand side by
+side. Agora asked for one house rule.</p>
+<div class="panes">
+    <div class="pane"><h3>A · Always, everywhere</h3><p class="figs">Today: 6 wide, the ink at 30 %, in every region that scrolls.</p>
+        <div class="screen" data-scrolls="all"></div></div>
+    <div class="pane new"><h3>B · Side regions while in use <span class="rec">Recommended</span></h3><p class="figs">The main view's always; a side region's while the pointer or a key is in it, or it scrolls, fading in and out. Here the pointer is in the list.</p>
+        <div class="screen" data-scrolls="use"></div></div>
+    <div class="pane"><h3>C · The main view's alone</h3><p class="figs">No bar in a side region at all, ever.</p>
+        <div class="screen" data-scrolls="main"></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> a bar says there is more and lets it be dragged; in a side region that matters while one
+    works in it. Shown always, the bars at the regions' edges read as lines dividing the screen.</li>
+    <li><b>Weighed:</b> C is the calmest, but nothing tells that a list goes on below, and no bar can be dragged;
+    A changes nothing.</li>
+</ul>
+</section>
 </div>
 
 <script>
@@ -431,6 +581,9 @@ const shapes = {
     controls: '<path d="M10 8h4"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M17 16h4"/><path d="M19 12V3"/><path d="M19 21v-5"/><path d="M3 14h4"/><path d="M5 10V3"/><path d="M5 21v-7"/>',
     syncing: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     fault: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    add: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    keys: '<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
     score: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
 };
 
@@ -507,6 +660,80 @@ for (const box of document.querySelectorAll('[data-ticks]')) {
         <div class="ticks"><button class="tick-line" type="button" aria-pressed="true">${tick}<span>Send the 12 changes waiting first</span></button>
         <button class="tick-line" type="button" aria-pressed="false" aria-disabled="true">${tick}<span>Delete the downloads too · 1.2 GB</span>${why ? `<span class="hk-note">${why}</span>` : ''}</button></div>
         <div class="hk-dialog-actions"><button class="hk-button" type="button">Cancel</button><button class="hk-button primary" type="button">Log out</button></div></div></dialog>`;
+}
+
+// 15: Settings in a window of a given width, in one app's frame and one look.
+const tabs = [['theme', 'Appearance'], ['controls', 'Reading'], ['keys', 'Keys'], ['download', 'Downloads'], ['syncing', 'Sync'], ['statistics', 'Statistics']];
+const sw = on => `<hk-switch><button class="hk-switch" type="button" role="switch" aria-checked="${on}"></button></hk-switch>`;
+const row = (name, note, end) => `<div class="hk-setting-row"><span class="hk-setting-label"><span>${name}</span>${note ? `<span class="hk-note">${note}</span>` : ''}</span>${end}</div>`;
+const pills = (list, on) => `<div class="hk-segmented">${list.map(v => `<button type="button" role="radio" aria-checked="${v === on}">${v}</button>`).join('')}</div>`;
+const settingsIn = (width, app, place) => `<div class="win" style="width: ${width}px">${app === 'Manhwara' ? `<div class="win-bar"><b>Manhwara</b><button class="hk-icon-button" type="button" aria-label="Downloads"><svg data-i="download"></svg></button><button class="hk-icon-button" type="button" aria-label="Settings"><svg data-i="settings"></svg></button></div>` : ''}
+    <div class="win-page"><div class="hk-settings place-${place}"><nav class="hk-settings-side">${app === 'Agora' ? '<a class="back-link" href="#s"><svg data-i="back" class="hk-icon" style="width: 16px; height: 16px"></svg>Sessions</a>' : ''}<h2 class="hk-title">Settings</h2>
+        <div class="hk-tabs hk-upright">${tabs.map(([i, t], k) => `<a class="hk-tab" href="#s"${k ? '' : ' aria-current="page"'}><svg data-i="${i}"></svg>${t}</a>`).join('')}</div></nav>
+    <div class="hk-settings-section"><h3 class="hk-heading">Appearance</h3>
+        <div class="hk-setting-group"><h4 class="hk-setting-group-head"><svg data-i="theme"></svg>Look</h4>${row('Covers in lists', 'Beside each title', sw(true))}${row('Compact rows', '', sw(false))}${row('Text size', '', pills(['Small', 'Normal', 'Large'], 'Normal'))}</div>
+        <div class="hk-setting-group"><h4 class="hk-setting-group-head"><svg data-i="animations"></svg>Animations</h4>${row('Speed', '', pills(['Off', 'Fast', 'Normal', 'Slow'], 'Normal'))}${row('Slides', 'The marker travels to the next one', sw(true))}</div>
+    </div></div></div></div>`;
+for (const box of document.querySelectorAll('[data-place]')) {
+    const p = box.dataset.place, look = p === 'narrow' ? 'kit' : p, widths = p === 'narrow' ? [1100, 1100] : [1920, 1400];
+    box.innerHTML = [['Manhwara', widths[0]], ['Agora', widths[1]]].map(([app, w]) => `<p class="cap">${app}, ${w} wide</p>${settingsIn(w, app, look)}`).join('');
+}
+
+// 16: the Animations group, the speed as a block or on one line.
+const kinds = [['Slides', 'The marker under what is chosen travels to the next one.'], ['Fades', 'Menus, dialogs, tooltips and messages come and go in a fade.'],
+    ['Unfolds', 'Sub-rows and a long text open from where they start.'], ['Loading', 'A light passes over what waits for its content.']];
+for (const box of document.querySelectorAll('[data-motion]')) {
+    const speed = box.dataset.motion === 'line'
+        ? `<div class="hk-setting-row"><span class="hk-setting-label"><span>Speed</span><span class="hk-note">In every window of the app</span></span>${reset(false)}${pills(['Off', 'Fast', 'Normal', 'Slow'], 'Fast')}</div>`
+        : `<div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Speed</span><span class="hk-setting-value">Fast</span>${reset(false)}${pills(['Off', 'Fast', 'Normal', 'Slow'], 'Fast')}</div>`;
+    box.innerHTML = `<div class="hk-setting-group wide-group"><h4 class="hk-setting-group-head"><svg data-i="animations"></svg>Animations</h4>${speed}${kinds.map(([k, n]) => row(k, n, sw(true))).join('')}</div>`;
+}
+
+// 17: the theme editor as themes.js writes it, each hk-color as controls.js draws it.
+const colour = (label, hex, hue, x, y, hx) => `<div class="hk-setting-row hk-themes-colour"><hk-color style="--hue: ${hue}"><div class="hk-color-head"><span class="hk-color-swatch" style="background: ${hex}"></span><span class="hk-color-label">${label}</span>
+    <hk-field><div class="hk-field-row"><input maxlength="7" spellcheck="false" value="${hex}"></div></hk-field></div>
+    <div class="hk-color-square"><span class="hk-color-marker" style="left: ${x}%; top: ${y}%"></span></div><div class="hk-color-hues"><span class="hk-color-marker" style="left: ${hx}%; top: 50%"></span></div></hk-color>
+    <hk-reset><button class="hk-icon-button small hk-reset" type="button" aria-label="Back to the default"><svg data-i="reset"></svg></button></hk-reset></div>`;
+for (const box of document.querySelectorAll('[data-colours]')) {
+    box.innerHTML = `<dialog class="hk-dialog themes-dialog${box.dataset.colours ? ' hk-wide' : ''}" open><div class="hk-dialog-body"><div class="hk-dialog-head"><h3 class="hk-dialog-title">Edit theme</h3><button class="hk-icon-button small" type="button" aria-label="Close"><svg data-i="close"></svg></button></div>
+        <hk-field class="hk-themes-name-field"><label>Name</label><div class="hk-field-row"><input spellcheck="false" value="Midnight Blue"></div></hk-field>
+        <div class="colours">${colour('Background', '#141a26', '#0047ff', 47, 85, 62)}${colour('Accent', '#6f9cf0', '#0050ff', 54, 6, 61)}</div>
+        <div class="hk-dialog-actions"><button class="hk-button quiet" type="button">Reset to original</button><button class="hk-button primary" type="button">Done</button></div></div></dialog>`;
+}
+
+// 18: theme cards, each in its own colours as themes.js sets them.
+const themes = {
+    'Midnight Blue': ['#141a26', '255 255 255', '#e6e9ef', '#9aa3b5', '#6f9cf0', '#222b3d'],
+    'Midnight Blue, edited': ['#141a26', '255 255 255', '#e6e9ef', '#9aa3b5', '#e890a8', '#222b3d'],
+    'Graphite': ['#1b1b1d', '255 255 255', '#e8e8e8', '#a0a0a0', '#e8a33d', '#2c2c30'],
+    'Paper': ['#fbfaf7', '0 0 0', '#1c1c1c', '#6b6b6b', '#2f6f5e', '#ece9e2'],
+    'My theme': ['#1e1418', '255 255 255', '#f0e6ea', '#b39aa4', '#e890a8', '#33242a'],
+};
+const card = (key, on) => { const [bg, ink, text, muted, accent, raised] = themes[key], name = key.split(',')[0];
+    return `<div class="hk-themes-card" style="--hk-theme-bg: ${bg}; --hk-theme-ink: ${ink}; --hk-theme-text: ${text}; --hk-theme-muted: ${muted}; --hk-theme-accent: ${accent}; --hk-theme-raised: ${raised}">
+        <button type="button" role="radio" aria-checked="${on}"><span class="hk-themes-name">${name}</span><span class="hk-themes-screen"><span class="hk-themes-cover"></span><span class="hk-themes-lines"><span></span><span></span></span></span><span class="hk-themes-pills"><span></span><span></span><svg data-i="done"></svg></span></button>
+        <button class="hk-icon-button small hk-themes-more" type="button" aria-label="More for ${name}"><svg data-i="more"></svg></button></div>`; };
+const newCard = '<button class="hk-themes-new" type="button"><svg data-i="add"></svg>New theme</button>';
+const buttons = (...list) => `<div class="actions-only">${list.map(([t, k]) => `<button class="hk-button${k ? ' ' + k : ''}" type="button">${t}</button>`).join('')}</div>`;
+const scene = (cap, cards, acts, after = '') => `<div class="scene"><p class="cap" style="margin: 0">${cap}</p><hk-themes><div class="hk-themes-cards">${cards}</div>${newCard}</hk-themes>${acts}${after}</div>`;
+for (const box of document.querySelectorAll('[data-cards]')) {
+    const now = box.dataset.cards === 'now';
+    box.innerHTML = scene('A new theme, its dialog open', card('Midnight Blue', !now) + card('Graphite', false) + (now ? card('My theme', true) : ''), buttons(['Cancel'], ['Create', 'primary']))
+        + scene('Midnight Blue edited, its dialog open', card(now ? 'Midnight Blue, edited' : 'Midnight Blue', true) + card('Graphite', false) + card('Paper', false),
+            now ? buttons(['Reset to original', 'quiet'], ['Done', 'primary']) : buttons(['Reset to original', 'quiet'], ['Cancel'], ['Save', 'primary']),
+            now ? '<p class="cap" style="margin: 4px 0 0">And after Done</p><div class="hk-message"><span class="hk-message-text">Midnight Blue changed</span><button class="hk-message-undo" type="button">Undo</button></div>' : '');
+}
+
+// 19: three regions that scroll, their bars as scrollbar.js places them; `shown` names which show.
+const bar = (top, height) => `<hk-scrollbar><div class="hk-scroll-track"><div class="hk-scroll-handle" style="top: ${top}%; height: ${height}%"></div></div></hk-scrollbar>`;
+const pointerSvg = '<svg class="pointer" viewBox="0 0 24 24" style="left: 46%; top: 58%"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg>';
+const sessions = ['Limits that went stale', 'The drawer’s width', 'A faster status line', 'Price list for May', 'Tabs in a pop-out', 'First-run setup', 'Settings centred', 'Sync questions', 'The diff review'];
+for (const box of document.querySelectorAll('[data-scrolls]')) {
+    const s = box.dataset.scrolls, side = s === 'all' || s === 'use', insp = s === 'all';
+    box.innerHTML = `<div class="app3">
+        <div class="hk-scroll side"><div class="hk-scroll-area">${sessions.map((t, k) => `<div class="row3${k === 0 ? ' on' : ''}">${t}<span>${k + 2} h ago</span></div>`).join('')}</div>${side ? bar(0, 42) : ''}${s === 'use' ? pointerSvg : ''}</div>
+        <div class="hk-scroll"><div class="hk-scroll-area">${'<div class="para"></div><div class="para"></div><div class="para short"></div>'.repeat(5)}</div>${bar(58, 30)}</div>
+        <div class="hk-scroll side"><div class="hk-scroll-area"><div class="label3">Inspector</div>${['Files', 'Tokens', 'Tools', 'Limits', 'Model', 'Started', 'Branch'].map(t => `<div class="row3">${t}<span>—</span></div>`).join('')}</div>${insp ? bar(10, 55) : ''}</div></div>`;
 }
 
 // Every icon named in the markup, after what the scripts above write.
