@@ -36,15 +36,13 @@ first carry, the owner's to choose).
 lists Claude's, the owner's to change. Icons with no element of their own (`data-mask`) finished: 8 faults ran, 8 caught, 0 missed.
 **Exact next step: part 4**, `reviews/h9-2026-12-13/part-4-words.md`: its relative times drafted in
 `part-4/` beside it (12 checks pass, its faults not written), to move into `kit/web/` first; then
-`data-tip-cut` and the two rules. Wait for memory before a browser suite (other sessions' Playwright
+`data-tip-cut`, the two rules, and its 5 (a dialog's tooltip under a resting pointer). Wait for memory before a browser suite (other sessions' Playwright
 runs left 0.8 GB, 12-13). Requests read up to
 Manhwara c825907 (`carry-h8-series`), Agora f98a0de; 15 and 16 of `sorting.md` go with part 2, the owner's.
-**Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
-control's tooltip at once (`pointerover`, older than H9); recommended: kept until the pointer itself
-moves, beside `byKey` in `tooltip.js`. H9 = faults, icons, words, then the small
+**Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It stands over § Next's H9 entry; both read again before the variants and before the tag.
-Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
+Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
 `.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
 

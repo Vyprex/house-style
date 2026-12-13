@@ -41,4 +41,14 @@ Left to do: its faults, its catalogue line, the rule in *Words*, *Changes* H9.
 *Do the words renew themselves as time passes?* Looked at 12-13. Manhwara: never, a page left open
 keeps *5 min ago*. Agora: its session drawer's alone, each second (`tickLiveCountdowns`), the
 rest as each is drawn. Neither asked for it, so it is not in part 4: the module says once, and a
-screen that stays open says again as it draws. For the owner's word, whether the kit should do it.
+screen that stays open says again as it draws. **Decided (12-13, left to Claude by the owner): the kit
+does not renew them.** An app's framework owns that text, and only the app knows which screens stay
+open; Manhwara's H9 brief names its stale times. *Weighed:* a timer in the kit writing each element
+(it would write into what Preact draws); a helper calling the app's draw each minute (no app asked).
+
+**5. A dialog opened by a key under a resting pointer keeps its first control's tooltip** (decided
+12-13, left to Claude by the owner; older than H9). The dialog coming under the pointer says
+`pointerover`, which takes the tooltip away at once. It is to stay until the pointer itself moves
+(`pointermove`), beside `byKey` in `tooltip.js`; a check in `layers` by a key with the pointer
+resting where the dialog opens, and its faults. *Weighed:* left as it is (the one who opened it by a
+key never sees what the icon means).
