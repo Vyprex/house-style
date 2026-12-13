@@ -32,12 +32,13 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1, 3 and 4 done (12-13)**, in `reviews/h9-2026-12-13/`: `part-1-designs.md`, `part-3-icons.md` (its icon
-choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § Next read again to Manhwara afe6889
-(`carry-h8-library`) and Agora 23f0c88: two new faults join H9, a shell with no top bar H10.
+choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § Next read again to Manhwara 7a35115
+(`carry-h8-library`) and Agora da5a927: nothing new for the kit since faults 17 and 18 (a shell with no top bar is H10's).
 **Faults 17 and 18 done (12-13)** (`sorting.md` § 1 there, with two more found beside them): their 14 faults run by
-name, 14 ran, 14 caught, 0 missed. **Exact next step: part 2, the small variants** (`sorting.md` § 2, with 15 and 16 of
-its § 1), not begun: a picture of each, all shown to the owner together, the looks the owner's; built once
-agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
+name, 14 ran, 14 caught, 0 missed. **Exact next step: part 2, the small variants.** What each
+rests on is read and written (`part-2-variants.md` there: 18 parts, a draft look each; 12-13), nothing drawn, built or
+shown. Draw them all on one new page beside it, as it says, look at it in headless Chrome, then show the owner all
+together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
 nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the

@@ -1,0 +1,77 @@
+# H9 part 2 — what the pictures rest on (read 2026-12-13; nothing drawn or built yet)
+
+Read for it, so it need not be read again: the kit's CSS and `INTERFACE.md` for each part below, and the
+requests whole in Manhwara's and Agora's § Next (Manhwara 7a35115, branch `carry-h8-library`; Agora
+da5a927: no kit request filed since afe6889 and 23f0c88). *M* is `Manhwara/web/src/`, *A* is
+`Agora/ui/`. Every **Draft** is Claude's, from the code alone: not drawn, not measured, not shown to the
+owner. The looks are the owner's.
+
+**The page:** `reviews/h9-2026-12-13/taste.html`, in the form of `reviews/facet-menu-2026-12-13/taste.html`
+(it links `../../kit/web/kit.css`, draws in its own `<style>` alone, the kit as it is first, then the
+variants, one *Recommended* with what it rests on and what was weighed). One section for each part below;
+those with one sensible look show before and after alone, so the owner's choices stay few.
+
+## Badges, notice, figures
+
+1. **Badge good, danger.** Kit: the accent, `.warn`, `.seen`, `.hk-on-picture`, `.small`, `.hk-on-icon`
+   (`kit.css`, *A badge*). Agora draws `.good` and `.danger` as `.warn` is, 12 % of the colour under
+   its words (A `agora.css:361`): *New*, *Deleted*, *Error*. **Draft:** Agora's as they are. To measure: the words'
+   contrast on the tint in a light theme, as `theme.js` does the accent's (`accentTint`).
+2. **Badge outlined neutral.** Manhwara's `.source-mark` (M `kit/kit.css:453`, *from Asura*): 20 high, 18
+   in a grey line, padding 0 8, the strong hairline, muted words, 11 px 600, with a tooltip. **Draft:** the badge's own
+   22 and 18 heights and its type, no ground, the strong hairline, muted words.
+3. **Badge filled *New*.** The re-audit names it (`sorted.md`, B14); it was not found in Manhwara's code by
+   the searches made here (`hk-badge`, `>New<`). Find where it stands, or drop it. The kit's filled accent exists on a picture and on an icon alone.
+4. **Notice in danger.** Kit: the accent, `.warn` (14 % on the low surface, its icon the colour,
+   `--hk-button-tint`). Agora draws `.danger` the same way (A `agora.css:6765`). **Draft:** Agora's, the state line's
+   too, as `.warn` is one rule for both.
+5. **A rating in a grey line.** Kit: `.hk-stat-lead` alone (15 px, star 16). Manhwara's `.result-rating`
+   (M `kit/kit.css:446`; `home/Home.tsx:302`, `search/SiteSearch.tsx:155`): `--score`, 600, a filled star 13, 4 between, the
+   line's own type. Its own audit has the star as 14 (STATUS, *C3*: 13 beside words of 12 and 13, the rule 14 and 15).
+   **Draft:** that, the star by the icon rule.
+6. **A ring's size.** `hk-ring` is 40, its stroke 2.2, the SVG scaled with the box, so a smaller box thins
+   the line. Agora wants 15 in a line of words (A `agora.css:5767`: 15, stroke 2.2 of a 16 view box, the
+   track the high surface, the fill the line's own colour). **Draft:** a `.small` ring of 16, its line about 2 px as drawn.
+
+## Dialogs, answers, settings
+
+7. **Extra-wide dialog.** Kit: 440, `.hk-wide` 560. Agora's diff review: 920 (gutters 40), height 82vh up to 740,
+   a column whose parts scroll (A `agora.css:3246`). The request says 880 to 960. **Draft:** one width, 920, the kit's own 32 of gutter; the
+   height the app's.
+8. **Answers with their description under them.** Kit: one line, 52, the detail 12 after the words, cut with …
+   Agora's question cards (A `agora.css:5166`–5238): padding 9 12, 6 between cards, a 14 px mark (round, or square for several), the words 600, the
+   detail under them 12 px muted, 2 between, wrapping. **Draft:** a form of the group (as `.hk-grid` is), the words over the kit's grey
+   note, wrapping, no mark: rule 11 marks the picked one by the accent. *For several at once* a mark is
+   needed; whether the kit takes that is asked with the picture.
+9. **A segmented on the low surface.** `--hk-pills-ground` is there, and rule 3 says the bar
+   stands one step up; a group of settings sets it, and Agora sets it by hand in three places (A `agora.css:54`, 8284, 8935). **Draft:** nothing to draw;
+   check what Agora still asks for (its `docs/carry-H8.md:155`, item 8), then take it off the list.
+10. **An icon's dot kept in More.** `drawMenu` (`topbar.js`) carries the icon and its words alone. Agora's dot
+    (A `agora.css:245`): 7 px, amber, 7 from the top right (5 on a small button), 2 of the ground round it. **Draft:** a
+    kit dot on an icon button, the same dot at the menu item's end and on ⋮ itself while a folded icon has one. Is a count kept
+    there today? Not read.
+11. **An action at a Settings tab's heading end.** `.hk-settings-section > .hk-heading` is a line 40 high with nothing at its
+    end. Manhwara: `.settings-heading-line` (M `kit/kit.css:837`), space between, 12, its *Bring back deleted themes*. **Draft:** the
+    quiet heading button there, as a group's heading has it, its words ending with the groups' edge, taking no height.
+12. **A setting that does nothing now.** Manhwara's `Setting` `off` (M `kit/kit.css:486`): the reason in the
+    value's place in the faint grey, the control and reset arrow at 0.38 and `inert`. **Draft:** that. Shown on a stacked row
+    (*Label position*, with the place picker) and on one line.
+13. **A tick box with words outside a list.** Manhwara's `TickLine` (M `kit/controls.tsx:156`, `kit/kit.css:489`): the
+    kit's box in the control, 12, the words, a grey line under them, the whole line a button; greyed, the box and words at 0.38, the line
+    saying why kept. Rule 1 allows tick boxes for rows picked or several of a set, so it needs words of its own: *a choice that goes with an answer about to be confirmed*, never a setting. **Draft:** that.
+14. **A divider inside `hk-tags`.** Manhwara's `.kinds-rule` (M `kit/kit.css:555`): 1 × 14, 4 at each side besides the
+    gap of 6, between the type and the genres. **Draft:** that.
+
+## Places
+
+15. **Settings centred** (Agora, 6d3a3b7). Kit: 230 + 44 + 820 from the left, 1180 at most; Manhwara centres
+    the 1180 whole. Agora (A `agora.css:9109`): columns `minmax(230px, 1fr) minmax(0, 820px) minmax(0, 1fr)`, gap 24, the tabs 230 and centred in the left
+    gutter; from 1320 down, 230 + 44 + 820 centred together; from 860 down, one column. The owner prefers it in Agora. Shown on both
+    apps at 1400 and 1100. At 1100 the two differ little; at 1400 the box is what moves.
+16. **Animation speed on one row** (Agora `screens/settings.js:649`): name, a grey line, the reset arrow, *Off | Fast | Normal |
+    Slow*. The kit's parts already draw it; asked is whether every app's Animations group takes that row.
+17. **`hk-themes`' dialog, Background and Accent side by side** (`themes.js`, `makeDialog`). To look at: the dialog is 440,
+    and each colour row holds a reset arrow on a shipped theme, so two columns may need `.hk-wide`.
+18. **A new theme's card, and an edit on its card, only once saved.** It changes what H8 decided: a new theme's card now stands at once and *Cancel* takes
+    it away; an edit paints the app as the colours move and has *Done*, no *Cancel*. **Draft:** the app still painted while editing (how else judge a colour),
+    the cards changing only at *Create* or *Save*, *Cancel*, Esc and × putting the colours back. *Weighed:* as it is, with Undo, which every other setting has and *Presets* names for the themes; so the owner's, with 17.
