@@ -41,21 +41,18 @@ calls beyond the review (the brief committed into the project, the inventory see
 and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
 `INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). Manhwara's H8 carry
 started 12-13 in its own session, the owner pasting the line to take points 2–5.
-**Carries read their procedure by construction: built 12-13 (the owner's yes to all four),
-proved 12-13.** `CARRY.md` (every carry: Steps 1–8, sizes small/large/first, the
-brief's template, `## Close` with *Likeness*, *By part*, *By rule* lines holding numbers and *Not
-checked*); `KIT.md` Step 5 now house-style's brief alone, *A first carry* moved out; rule 14 gains
-the pointer; `session-start.sh` names a project behind house-style's latest tag; the shared
-pre-commit refuses the manifest line moved up without `docs/carry-H<n>.md`'s close. My calls, to
-tell the owner: the template lives in `CARRY.md` (both sides read it); a small carry runs the
-passes over what changed; a line first written (bootstrap) or moved back is no carry.
-Faults (12-13): the shared pre-commit's 17 (8 new) 17 ran, 17 caught, 0 missed (2 h 20 min, two
-at once, ~15 min a pair at 323 checks, not the ~5 the header said: corrected); session-start's 4
-new 4 ran, 4 caught, 0 missed (6 min); `tooling.sh` whole 336 ok, 0 failed (15 min).
-**Exact next step:** ask the owner: carry the shared text and hooks into every project now (COLLECT
-Step 6; Manhwara, mid-carry with its H8 record in a `## Done` shape, skipped or its record
-reshaped to `## Close`), or at each project's next sync. Then Agora's H8 carry by `CARRY.md`
-(house-style writes its brief, KIT Step 5); the facet menu and C1; H9's sorting.
+**Carries read their procedure by construction: done 12-13** (80204cc; `CARRY.md`, rule 14's
+pointer, the session check naming a project behind, the pre-commit refusing the line's move
+without `docs/carry-H<n>.md`'s close). Faults at 3a201a7: pre-commit 17 ran, 17 caught, 0 missed;
+session check 4 ran, 4 caught, 0 missed; `tooling.sh` 336 ok. **Carried 12-13** (the owner: my decision) by COLLECT Step 6 into 9 projects, one commit each,
+`check-shared.sh` in sync: Agora 0054703 (its check names it at H7 of H8), MacroManager, Novara,
+Prospera, Sonora, Ventura, Vocara, justmymodig, skyblocktorei. **Manhwara still to carry:** mid-H8
+carry in its own session, its record in the `## Done` shape the new pre-commit would refuse; it
+takes the three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`)
+at its next sync after that carry closes. The H0 projects are named behind at every session
+start (a first carry, the owner's to choose).
+**Exact next step:** Agora's H8 carry by `CARRY.md` (house-style writes its brief, KIT Step 5);
+then the facet menu and C1; H9's sorting.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
