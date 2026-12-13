@@ -710,10 +710,10 @@ await middle('#filters');
 const chipWidths = await p.js(`[...document.querySelectorAll('#filters hk-filter')].map(f => f.getBoundingClientRect().width)`);
 ok(chipWidths.every(w => Math.abs(w - 148) < 0.5), `facets: the chips one width, --hk-filter-width (${chipWidths.map(Math.round)})`);
 await p.click(chip('f-type')); await settled();
-ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemradio' && !b.querySelector('.hk-facet-tick'))`),
+ok(await shown('f-type') && await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemradio' && b.firstElementChild?.matches('.hk-count'))`),
     'facets, one: each one of the menu\'s, no tick room');
-ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.querySelector(':scope > .hk-facet-tick'))`),
-    'facets, several: each a tick box of the menu, ✓ in a room of its own');
+ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.firstElementChild?.matches('.hk-count'))`),
+    'facets, several: each a tick box of the menu, nothing before its words (H9: no ✓ and no room for one)');
 const ends = await p.js(`[...document.querySelectorAll('#f-type .hk-menu-item')].map(b => b.getBoundingClientRect().right - b.querySelector('.hk-count').getBoundingClientRect().right)`);
 ok(ends.every(e => Math.abs(e - ends[0]) < 0.5 && e < 12), `facets: the count at the item's end, one edge for all (${ends.map(Math.round)} px in)`);
 ok(await p.js(`document.querySelector('#f-type [data-value="novel"]').getAttribute('aria-disabled')`) === 'true', 'facets: a count of 0 greyed, saying why in its tip');
@@ -804,9 +804,17 @@ await p.click('#f-genres [data-value="drama"]'); await settled();
 ok(await shown('f-genres') && await said() === 'f-genres said change: ["fantasy","drama"]', 'facets, several: each pick leaves the menu open and says all picked');
 const cols = await p.js(`new Set([...document.querySelectorAll('#f-genres .hk-menu-item')].map(b => Math.round(b.getBoundingClientRect().left))).size`);
 ok(cols === 2, `facets, several: in columns, --hk-menu-columns (${cols})`);
-const ticked = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="drama"]'), t = b.querySelector('.hk-facet-tick .hk-icon');
-    return getComputedStyle(t).visibility === 'visible' && getComputedStyle(document.querySelector('#f-genres [data-value="action"] .hk-facet-tick .hk-icon')).visibility === 'hidden'; })()`);
-ok(ticked, 'facets: picked, its ✓ shows; not picked, its room kept empty');
+// Picked, told by the accent; its words where they stood before the tick (no room taken or given).
+const wordsLeft = v => `(() => { const b = document.querySelector('#f-genres [data-value="${v}"]'), r = document.createRange(); r.selectNodeContents([...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim())); return r.getBoundingClientRect().left - b.getBoundingClientRect().left; })()`;
+const colourOf = v => `(() => { const probe = document.createElement('span'); probe.style.color = 'var(${v})'; document.getElementById('f-genres').append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; })()`;
+const accentHere = await p.js(colourOf('--accent')), inkHere = await p.js(colourOf('--text'));
+const ticked = { picked: await p.js(`getComputedStyle(document.querySelector('#f-genres [data-value="drama"]')).color`) === accentHere,
+    unpicked: await p.js(`getComputedStyle(document.querySelector('#f-genres [data-value="comedy"]')).color`) === inkHere, wordsAt: await p.js(wordsLeft('comedy')), wordsAfter: 0 };
+await p.click('#f-genres [data-value="comedy"]'); await settled();
+ticked.wordsAfter = await p.js(wordsLeft('comedy'));
+await p.click('#f-genres [data-value="comedy"]'); await settled();
+ok(ticked.picked && ticked.unpicked && ticked.wordsAt === ticked.wordsAfter && ticked.wordsAt === 6,
+    `facets, several: picked, its words in the accent, not picked in ink; the words 6 in the facet, not moving at the tick (${JSON.stringify(ticked)})`);
 await p.key('Escape'); await settled();
 ok(await p.js(`document.querySelector(${q(chip('f-genres'))}).textContent.trim()`) === 'Genres · 2' && await p.js(`document.querySelector(${q(chip('f-genres'))}).dataset.tip`) === 'Genres: Fantasy, Drama',
     'filter chip, several: the filter and how many, the picked in its tooltip');
@@ -820,13 +828,13 @@ ok(await shown('f-genres') && JSON.stringify(pressed) === JSON.stringify(['f-gen
     `facets, three: a press ticks, the next leaves out, the next clears, the menu open, change saying { in, out } (${JSON.stringify(pressed)})`);
 await p.click('#f-genres [data-value="fantasy"]'); await settled();
 await p.click('#f-genres [data-value="romance"]'); await settled(); await p.click('#f-genres [data-value="romance"]'); await settled();
-const leftOut = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="romance"]'), [tick, x] = b.querySelectorAll('.hk-facet-tick > .hk-icon'), s = getComputedStyle(b);
+const leftOut = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="romance"]'), s = getComputedStyle(b);
     const muted = document.createElement('span'); muted.style.color = 'var(--text-muted)'; b.parentElement.append(muted); const want = getComputedStyle(muted).color; muted.remove();
     const said = b.querySelector('.hk-facet-out');
-    return { role: b.getAttribute('role'), tick: getComputedStyle(tick).display, x: x ? getComputedStyle(x).visibility : 'missing', xColour: !!x && getComputedStyle(x).color === want, words: s.color === want,
+    return { role: b.getAttribute('role'), icons: [...b.querySelectorAll('.hk-icon')].filter(i => i.getClientRects().length).length, words: s.color === want,
         read: said?.textContent, seen: said ? Math.round(said.getBoundingClientRect().width) : null }; })()`);
-ok(leftOut.role === 'menuitemcheckbox' && leftOut.tick === 'none' && leftOut.x === 'visible' && leftOut.xColour && leftOut.words,
-    `facets, three: left out, a × in the ✓'s place, it and the words in the muted grey (${JSON.stringify(leftOut)})`);
+ok(leftOut.role === 'menuitemcheckbox' && leftOut.icons === 0 && leftOut.words,
+    `facets, three: left out, no ×, the words in the muted grey (${JSON.stringify(leftOut)})`);
 // The strike seen in the pixels, the pointer away: the facet's words differ with its highlight taken
 // off; its count is as it is with the facet off (a strike on the facet would reach it).
 const romance = `document.querySelector('#f-genres [data-value="romance"]')`;
@@ -835,9 +843,9 @@ const facetPixels = async () => {
     const shot = await p.send('Page.captureScreenshot', { format: 'png' });
     return p.js(`new Promise(done => { const i = new Image(); i.onload = () => {
         const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
-        const b = ${romance}, n = b.querySelector('.hk-count').getBoundingClientRect(), t = b.querySelector('.hk-facet-tick').getBoundingClientRect(), r = b.getBoundingClientRect();
+        const b = ${romance}, n = b.querySelector('.hk-count').getBoundingClientRect(), r = b.getBoundingClientRect();
         const at = (x0, x1) => [...g.getImageData(Math.round(x0), Math.round(r.top), Math.max(1, Math.round(x1 - x0)), Math.round(r.height)).data].join(',');
-        done(JSON.stringify({ words: at(t.right, n.left), count: at(n.left, n.right) }));
+        done(JSON.stringify({ words: at(r.left, n.left), count: at(n.left, n.right) }));
     }; i.src = 'data:image/png;base64,${shot.result.data}'; })`).then(JSON.parse);
 };
 await p.mouse('mouseMoved', 1, 1); await p.js(`document.getElementById('f-genres').focus()`);
@@ -851,8 +859,8 @@ await p.js(`document.getElementById('f-genres').out = ['romance']`); await settl
 ok(withStrike.words !== unhighlighted.words && withStrike.count === off.count,
     `facets, three: left out, its words struck in the pixels and its count not (words ${withStrike.words === unhighlighted.words ? 'unstruck' : 'struck'}, count ${withStrike.count === off.count ? 'as when off' : 'changed'})`);
 ok(leftOut.read === ', left out' && leftOut.seen <= 1, `facets, three: left out, its name read with ", left out", not seen (${JSON.stringify([leftOut.read, leftOut.seen])})`);
-const tickedThree = await p.js(`(() => { const [tick, x] = document.querySelectorAll('#f-genres [data-value="fantasy"] .hk-facet-tick > .hk-icon'); return [getComputedStyle(tick).visibility, x ? getComputedStyle(x).display : 'missing']; })()`);
-ok(JSON.stringify(tickedThree) === '["visible","none"]', `facets, three: ticked, the ✓ alone (${tickedThree})`);
+const tickedThree = await p.js(`(() => { const b = document.querySelector('#f-genres [data-value="fantasy"]'); return [getComputedStyle(b).color, [...b.querySelectorAll('.hk-icon')].filter(i => i.getClientRects().length).length]; })()`);
+ok(JSON.stringify(tickedThree) === JSON.stringify([accentHere, 0]), `facets, three: ticked, the words in the accent, no ✓ or × (${tickedThree})`);
 await p.js(`document.querySelector('#f-genres [data-value="drama"]').focus()`);
 await p.key(' '); await settled(); await p.key('Enter'); await settled();
 ok(await said() === 'f-genres said change: {"in":["fantasy"],"out":["romance","drama"]}', 'facets, three: Space and Enter go round as a press');
@@ -863,7 +871,8 @@ await p.click('hk-filter[menu="f-genres"] .hk-filter-clear'); await settled();
 ok(await said() === 'f-genres said change: {"in":[],"out":[]}' && await p.js(`!document.getElementById('f-genres').hasAttribute('out') && document.querySelectorAll('#f-genres [aria-checked="mixed"]').length === 0`),
     'filter chip, three: its × clears the left out too');
 await p.js(`document.getElementById('f-genres').facets = 'several'`); await settled();
-ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-facet-tick')].every(t => t.childElementCount === 1)`), 'facets, three: set back to several, the ×s gone from the ✓\'s rooms');
+ok(await p.js(`[...document.querySelectorAll('#f-genres .hk-menu-item')].every(b => b.getAttribute('role') === 'menuitemcheckbox' && b.getAttribute('aria-checked') === 'false' && !b.querySelector('.hk-facet-out'))`),
+    'facets, three: set back to several, each a tick box, none left out');
 await p.click(chip('f-creator')); await settled();
 ok(await p.js(`document.activeElement === document.querySelector('#f-creator input')`), 'facets with a field: opened by the pointer, the field takes focus');
 const w0 = (await rect('#f-creator')).w;
@@ -922,23 +931,34 @@ ok(await p.js(`document.querySelector('#f-creator .hk-menu-item')?.getAttribute(
 await p.key('Escape'); await settled();
 await p.click('hk-filter[menu="f-creator"] .hk-filter-clear'); await settled();
 // A facet menu's insets (INTERFACE.md, the owner's word at the search review's pictures): what is
-// seen 12 from the panel's sides (the words, the ✓'s room, the count, a field, a slider) and as far
+// seen 12 from the panel's sides (the words, the count, a slider) and as far
 // from its top as from its bottom, 18 where rows are (to the words' cap height and baseline), a
-// field at the head 12, as from the sides. Measured inside the panel's line, in whole pixels.
+// field at the head the head itself (H9). Measured inside the panel's line, in whole pixels.
 const insetsOf = id => p.js(`(() => {
     const m = document.getElementById(${q(id)}), pr = m.getBoundingClientRect(), c = document.createElement('canvas').getContext('2d');
     const box = { l: pr.left + m.clientLeft, t: pr.top + m.clientTop, r: pr.left + m.clientLeft + m.clientWidth, b: pr.top + m.clientTop + m.clientHeight };
     const words = e => { const n = [...e.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()) ?? e.querySelector('.hk-fit-shown')?.firstChild, r = document.createRange(); r.selectNodeContents(n);
         const s = getComputedStyle(n.parentElement); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; const t = c.measureText('H'), w = r.getBoundingClientRect();
         return { left: w.left, right: w.right, top: w.top + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent, bottom: w.top + t.fontBoundingBoxAscent }; };
-    const seen = [...m.querySelectorAll(':scope > *, :scope > .hk-menu-columns > *, :scope > .hk-menu-list > *')].filter(e => e.getClientRects().length && !e.matches('.hk-menu-columns, .hk-menu-list')).map(e => {
-        if (e.matches('label.hk-search')) return e.getBoundingClientRect();
+    const seen = [...m.querySelectorAll(':scope > *, :scope > .hk-menu-columns > *, :scope > .hk-menu-list > *')].filter(e => e.getClientRects().length && !e.matches('.hk-menu-columns, .hk-menu-list, label.hk-search')).map(e => {
         if (e.matches('hk-slider')) return e.querySelector('input[type="range"]').getBoundingClientRect();
-        const w = words(e), tick = e.querySelector('.hk-facet-tick'), count = e.querySelector('.hk-count');
-        return { left: tick ? tick.getBoundingClientRect().left : w.left, right: count ? count.getBoundingClientRect().right : w.right, top: w.top, bottom: w.bottom };
+        const w = words(e), count = e.querySelector('.hk-count');
+        return { left: w.left, right: count ? count.getBoundingClientRect().right : w.right, top: w.top, bottom: w.bottom };
     });
-    const r = v => Math.round(v);
-    return JSON.stringify({ sides: [r(Math.min(...seen.map(s => s.left)) - box.l), r(box.r - Math.max(...seen.map(s => s.right)))], top: r(seen[0].top - box.t), bottom: r(box.b - seen.at(-1).bottom) }); })()`);
+    const r = v => Math.round(v), out = { sides: [r(Math.min(...seen.map(s => s.left)) - box.l), r(box.r - Math.max(...seen.map(s => s.right)))], top: r(seen[0].top - box.t), bottom: r(box.b - seen.at(-1).bottom) };
+    // A field at the head (H9) is the head: the panel's width from its top, 40 high, no box but the
+    // hairline under it; its icon where the facets' words stand, the line 6 over the first facet.
+    const field = m.querySelector(':scope > label.hk-search');
+    if (field) {
+        const f = field.getBoundingClientRect(), i = field.querySelector('input'), s = getComputedStyle(i), icon = field.querySelector(':scope > .hk-icon').getBoundingClientRect();
+        const colour = v => { const probe = document.createElement('span'); probe.style.color = 'var(' + v + ')'; m.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+        const focused = document.activeElement === i;
+        const first = m.querySelector('.hk-menu-item, .hk-menu-head');
+        out.field = { sides: [r(f.left - box.l), r(box.r - f.right)], top: r(f.top - box.t), height: r(i.getBoundingClientRect().height),
+            edges: [s.borderTopWidth, s.borderLeftWidth, s.borderRightWidth].join(' '), under: s.borderBottomWidth + ' ' + (s.borderBottomColor === colour(focused ? '--outline' : '--hairline-strong')), focused,
+            ground: s.backgroundColor, icon: r(icon.left - box.l) - out.sides[0], clear: r(box.r - field.querySelector('.hk-search-clear .hk-icon').getBoundingClientRect().right) - out.sides[1], toFacets: first ? r(first.getBoundingClientRect().top - f.bottom) : null };
+    }
+    return JSON.stringify(out); })()`);
 const insets = {};
 for (const id of ['f-type', 'f-genres', 'f-creator', 'f-length']) {
     await middle(chip(id)); await p.click(chip(id)); await settled();
@@ -958,8 +978,10 @@ for (const id of ['f-type', 'f-genres', 'f-creator', 'f-length']) {
 const rows = JSON.stringify({ sides: [12, 12], top: 18, bottom: 18 });
 ok(JSON.stringify(insets['f-type']) === rows && JSON.stringify(insets['f-length']) === rows,
     `facet menu insets: picking one, 12 from the sides, 18 from top and bottom, the slider's too (Type ${JSON.stringify(insets['f-type'])}, Length ${JSON.stringify(insets['f-length'])})`);
-ok(JSON.stringify(insets['f-genres']) === rows, `facet menu insets: picking several, the ✓'s room 12 from the side, the grey head 18 from the top (${JSON.stringify(insets['f-genres'])})`);
-ok(JSON.stringify(insets['f-creator']) === JSON.stringify({ sides: [12, 12], top: 12, bottom: 18 }), `facet menu insets: the field 12 round at the head, its grey foot 18 from the bottom (${JSON.stringify(insets['f-creator'])})`);
+ok(JSON.stringify(insets['f-genres']) === rows, `facet menu insets: picking several, the words 12 from the side as picking one's, the grey head 18 from the top (${JSON.stringify(insets['f-genres'])})`);
+const headField = { sides: [0, 0], top: 0, height: 40, edges: '0px 0px 0px', under: '1px true', focused: true, ground: 'rgba(0, 0, 0, 0)', icon: 0, clear: 0, toFacets: 6 };
+ok(JSON.stringify(insets['f-creator']) === JSON.stringify({ sides: [12, 12], top: insets['f-creator'].top, bottom: 18, field: headField }),
+    `facet menu insets: the field the menu's head, the panel's width from its top, 40 high, no box, the hairline under it in the outline's while it holds the focus, its icon where the facets' words start and its × where their counts end, the facets 6 under it, its grey foot 18 from the bottom (${JSON.stringify(insets['f-creator'])})`);
 ok(JSON.stringify(insets.hover) === JSON.stringify({ strong: true, rounded: true, sides: [6, 6] }), `facet menu: a facet under the pointer at the hairline's strength, rounded, 6 in (${JSON.stringify(insets.hover)})`);
 await p.click('hk-filter[menu="f-creator"] > .hk-chip'); await settled();
 await p.js(`(() => { const i = document.querySelector('#f-creator input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
@@ -980,12 +1002,12 @@ const lookOfOwn = `(() => { const m = document.getElementById('f-length'), b = m
         boxAndReset: [...s.querySelectorAll('hk-reset, .hk-slider-value')].filter(e => e.getClientRects().length).length }); })()`;
 const ownLook = await p.js(lookOfOwn);
 ok(ownLook === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }), `own value: in a pick-one menu a facet with no tick room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
-// The menu's facets set to several from a script: the ✓'s room comes, the slider still set in to the words.
+// The menu's facets set to several from a script: no ✓'s room comes (H9), the slider still set in to the words.
 await p.js(`document.getElementById('f-length').facets = 'several'`); await settled();
 const ownSeveral = await p.js(lookOfOwn);
 await p.js(`document.getElementById('f-length').facets = 'one'`); await settled();
-ok(ownSeveral === JSON.stringify({ items: 4, tick: true, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook,
-    `own value: picking several, the facets take the ✓'s room and the slider follows the words; set back to one, as it was (${ownSeveral})`);
+ok(ownSeveral === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook,
+    `own value: picking several, no ✓'s room and the slider still set in to the words; set back to one, as it was (${ownSeveral})`);
 ok(await ownState() === st('75+ chapters', 'own:75', 'false', '130', 'Length'), `own value: the facet's words and value from the slider's (${await ownState()})`);
 // Dragged, the words and the count follow, nothing picked yet; let go, it is picked, the menu open.
 const said0 = await said(), track = await rect(range), y = track.t + track.h / 2, x0 = track.l + 8 + (track.w - 16) * 74 / 299;

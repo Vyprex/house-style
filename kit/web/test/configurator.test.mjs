@@ -1639,7 +1639,7 @@ const noParts = await p.js(`document.getElementById('kc-parts') === null`);
 await opened('#list');   // where the next checks start
 ok(dialogParts.length === 2 && closeParts.length === 3 && closeParts[0][0] === '#icon-button?small=on' && closeParts[0][1] === 'In the markup: [data-close]'
     && closeParts[2][0] === '' && closeParts[2][2] === partOf('dialog').holds.says
-    && menuParts.length === 2 && fieldParts.length === 3 && fieldParts[2][0] === '#search?shape=pill' && noParts,
+    && menuParts.length === 2 && fieldParts.length === 3 && fieldParts[2][0] === '#search' && fieldParts[2][1] === 'In the markup: .hk-head' && noParts,
     `parts: a page lists its parts as its picks allow, each a link with its picks (dialog ${JSON.stringify(dialogParts.map(l => l[0]))}, with × ${JSON.stringify(closeParts.map(l => l[0] + ' ' + l[1]))}; menu ${menuParts.length} of ${partOf('menu').places.length}, with its field ${JSON.stringify(fieldParts.map(l => l[0]))}; pills none ${noParts})`);
 
 // A greyed option says every condition it needs, one line each with the house's reason in its

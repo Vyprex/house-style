@@ -22,26 +22,20 @@ by the accent, left out by the strike (chosen over my B knowing a pick is then t
 (3) **B**, links inside a grey line in ink, the accent and underline under the pointer (rule 9's
 second exception; Manhwara's departure becomes the kit's). **Their plan agreed (the owner's "sure",
 12-13)**, as told: H9's first items, H9 tagged once the rest of its sorting is in; the gate counted
-by `--list` and told before it runs. **Half-built, uncommitted in the working tree (handed over at
-153k):** `kit.css` (the grey line's links, the tick room's rules gone, the field at the head: icon
-12 and words 36 inside the panel's line, i.e. 13 and 37 from its edge as the owner saw them, × 6
-from the end so its icon ends with the counts), `layers.js` (`syncFacets` writes no tick room, its
-doc), `options.js` (`hk-facet-tick` out of the class map), `layers.test.mjs` (the room's checks
-turned to: nothing before a facet's words, picked in the accent and unpicked in ink, words 6 in and
-not moving at the tick, left out and ticked with no icon, the field measured as the head),
-`list-options.test.mjs` (a grey line's link in ink, lit under the pointer), `faults.mjs` (the room's
-faults swapped for ones planting it back, 7 on the head field, 3 on the grey line's links).
-Run at handover (before the head field's × measure and the faults were written): layers ok 259,
-list-options ok 210, catalogue FAILED one, *restyles: a larger part never restyles a smaller one*:
-the head field's three rules are `.hk-menu[facets] > .hk-search …`. **Mend first:** the head
-look made a form of `.hk-search` in its own rules (a class such as `.hk-search.hk-head`, the menu
-giving it to its field in `layers.js` as a list's head row gives `.small`), the CSS, its doc, the
-check and the 7 field faults following. **Next:** `all.mjs` on the four suites touched, mended;
-the new faults by name (`faults.mjs` with their names) to see each new check fail; `kit.html`'s
-recipes looked at (the menu recipe's facets, the list's linked cards); then `INTERFACE.md` (rule 9's
-second exception; the facets passage near *Filters*: no ✓ room, the field as the head, the colour
-cost and WCAG 1.4.1 named as the owner's choice; *Changes* H9 opened), one commit with the kit;
-then `--changed a1ac910 --list` counted and told the owner before the gate.
+by `--list` and told before it runs. **Built (12-13), committed, its gate not yet run:** the facets with no ✓, × or room;
+the head field a form of the search field itself, `.hk-search.hk-head`, the menu giving it to its
+field (`syncFacets`, `layers.js`; an internal class, a project's `.hk-pill` there harmless), its
+place on the menu's list in `options.js`; the grey line's links in ink; the two recipes' fields
+without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage with the colour
+cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
+put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
+Run (12-13, 1 at once): catalogue 136, configurator 293, layers 259, list 206, list-options 210,
+places 37, restyles 7, types 32 checks, all ok; the other suites not run. No faults run yet.
+**Next:** the gate, `faults.mjs --changed a1ac910`, 68 faults (21 new or edited among them, so no run
+of those by name first), all 68 planted by `--planted`, about 45 to 70 min 1 at once: told the owner
+12-13, starts on the owner's go. 4 more listed unrun, the owner's to name (linked card title not lit,
+linked card link opens the series, only the first need, focus on what was set). Not yet looked at
+in Chrome by eye: `kit.html`'s menu with its field, the list's chips and linked cards.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
 with no toolbar). Asked, unanswered:
@@ -56,7 +50,7 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Exact next step:** the three picks' build, its *Next* above (in the working tree). Then H9's
+**Exact next step:** the three picks' *Next* above. Then H9's
 sorting; Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
 `.creator` (600) to links.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,

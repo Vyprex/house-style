@@ -1257,7 +1257,21 @@ await p.mouse('mouseMoved', linkedPicture.x, linkedPicture.y, 'none'); await eas
 const linkedHover = await p.js(`(() => { const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.append(probe); const a = getComputedStyle(probe).color; probe.remove();
     return getComputedStyle(document.querySelector('#stage .hk-card > .hk-row-text > a:first-child')).color === a; })()`);
 await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
-await p.click('#stage .hk-card > .hk-row-text > .hk-secondary a'); await settled();
+// A link inside the grey line (H9, rule 9's second exception): full ink among the muted words; under
+// the pointer the accent and its underline.
+const greyLink = '#stage .hk-card > .hk-row-text > .hk-secondary a';
+const greyLinkLook = `(() => { const a = document.querySelector(${JSON.stringify(greyLink)}), s = getComputedStyle(a);
+    const of = v => { const probe = document.createElement('span'); probe.style.color = 'var(' + v + ')'; a.parentElement.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
+    return { colour: s.color === of('--text') ? 'ink' : s.color === of('--accent') ? 'accent' : s.color, line: s.textDecorationLine,
+        around: getComputedStyle(a.parentElement).color === of('--text-muted') ? 'muted' : 'other' }; })()`;
+const greyRest = await p.js(greyLinkLook);
+const greyAt = await p.centre(greyLink);
+await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await settled();
+const greyHover = await p.js(greyLinkLook);
+await p.mouse('mouseMoved', 1, 1, 'none'); await settled();
+ok(JSON.stringify([greyRest, greyHover]) === JSON.stringify([{ colour: 'ink', line: 'none', around: 'muted' }, { colour: 'accent', line: 'underline', around: 'muted' }]),
+    `cards with links of their own: a link in the grey line in ink among the muted words, under the pointer the accent and underlined (${JSON.stringify([greyRest, greyHover])})`);
+await p.click(greyLink); await settled();
 const linkSaid = await p.js(`document.getElementById('said').textContent`);
 await p.click('#stage .hk-card > .hk-row-text > a:first-child'); await settled();
 const titleSaid = await p.js(`document.getElementById('said').textContent`);

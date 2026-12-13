@@ -138,6 +138,13 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-secondary { font-size: var(--type-secondary); color: var(--text-muted); }
 .hk-note { font-size: var(--type-small); color: var(--text-muted); }
 .hk-faint { color: var(--text-faint); }
+/* A link inside a grey line (H9, rule 9's second exception; Manhwara's search results' makers and
+   genres): full ink among the muted words, the accent and its underline under the pointer. Twenty
+   results of five to eight links each in the accent were as loud as the shelves had been; ink on
+   the muted grey is told apart by contrast. A link with a look of its own (.hk-link, a tag, See
+   all, a button) keeps it. */
+:is(.hk-secondary, .hk-in-layer .hk-row-text > :not(:first-child)) a:not(.hk-link, .hk-tag, .hk-see-all, .hk-button) { color: var(--text); }
+:is(.hk-secondary, .hk-in-layer .hk-row-text > :not(:first-child)) a:not(.hk-link, .hk-tag, .hk-see-all, .hk-button):hover { color: var(--accent); text-decoration: underline; }
 /* Full ink for the one line that moves among grey ones (the chapter downloading among those
    waiting): after .hk-secondary and .hk-note, so it takes their colour and keeps their size. */
 .hk-ink { color: var(--text); }
@@ -844,6 +851,14 @@ hk-number[icon="score"][data-hk-typed] > .hk-icon { color: var(--score); }
 /* Small (.small), 32 high: on a line of small controls, beside a filter's chips and in one's own
    answer, the larger part giving it the class. */
 .hk-search.small > input { height: var(--control-small); }
+/* A menu's head (.hk-head, H9, the owner's word, 12-13): no box of its own, a bordered field 6 inside
+   a bordered panel having read as a box in a box. 40 high on the panel's ground, a hairline under
+   it, the outline's while it holds the focus; its × ending where the counts under it end. The menu
+   gives its field the class (layers.js), whatever its shape or size; anywhere else a field keeps
+   its box. */
+.hk-search.hk-head > input { height: var(--control-height); border: 0; border-bottom: 1px solid var(--hairline-strong); border-radius: 0; background: transparent; }
+.hk-search.hk-head > input:focus { border-bottom-color: var(--outline); background: transparent; }
+.hk-search.hk-head > .hk-search-clear { right: 6px; }
 /* Drawn as a button that opens a dialog (.hk-opens on a button.hk-search, H5 items 2 and 20): the
    field's look and size, as wide as where it stands, the icon where the field's is, its words in
    the faint grey, a key sign (.hk-key-sign) at its end, 10 in. */
@@ -989,46 +1004,43 @@ hk-status.hk-large > .hk-status-pill { height: var(--control-height); padding: 0
 /* A menu's grey heading (a <p>, as the status menu's Bookmark as): its room its padding alone, 6
    above and 2 below, its words 10 in as the items'; a paragraph's own 12 around it was far too much. */
 .hk-menu-head { margin: 0; padding: 6px 10px 2px; font-size: var(--type-small); color: var(--text-faint); }
-/* A filter's facets: its count at its end in one width; picking several, each ticks, ✓ in a room of
-   its own; picked, the words (and ✓) in the accent, no shade. Several in columns. A search field at
-   the head of a menu too long to list: the menu one width whatever it holds, the facets 8 below.
+/* A filter's facets: its count at its end in one width; picked, the words in the accent, no shade,
+   no ✓ and no room for one, picking one or several alike (H9, the owner's word, 12-13: a menu of
+   several stood 37 in on its left and 13 on its right, uneven beside a menu of one; a pick is then
+   told by its colour, chosen over a faint box in the room knowing so). Several in columns. A search
+   field at the head of a menu too long to list: the menu one width whatever it holds.
    What is seen 12 from the panel's sides (its 6 and a facet's 6), and as far from its top as from
    its bottom: 18 where rows are (the panel's 6, a row's own 12 to the words), a grey line padded to
-   stand as a row does, a field at the head 12 round. Under the pointer a facet is shaded at the
-   hairline's strength, rounded, 6 in; a picked one at the hover's, so its accent words keep their
-   floor (theme.js measures them on that shade, not the stronger).
-   Three states (H6): left out, a × in the ✓'s place and the words struck through, 1 px, both in the
-   muted grey (red is kept for what destroys); the count unstruck, so the strike is a highlight over
-   the words alone (layers.js, strike); under the pointer the hover's shade, as a picked one. Its
-   ", left out" read, not seen. */
-.hk-facet-tick > .hk-icon + .hk-icon { display: none; }
+   stand as a row does. Under the pointer a facet is shaded at the hairline's strength, rounded, 6
+   in; a picked one at the hover's, so its accent words keep their floor (theme.js measures them on
+   that shade, not the stronger).
+   Three states (H6): left out, the words struck through, 1 px, in the muted grey (red is kept for
+   what destroys); the count unstruck, so the strike is a highlight over the words alone (layers.js,
+   strike); under the pointer the hover's shade, as a picked one. Its ", left out" read, not seen. */
 .hk-facet[aria-checked="mixed"] { background: transparent; color: var(--text-muted); }
 ::highlight(hk-left-out) { text-decoration: line-through; text-decoration-thickness: 1px; }
 .hk-facet[aria-checked="mixed"]:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hover); }
-.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon:first-child { display: none; }
-.hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon + .hk-icon { display: block; visibility: visible; }
 .hk-facet-out { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hk-facet { gap: 8px; padding: 0 6px; }
-.hk-facet-tick { display: inline-flex; flex: none; width: 16px; }
-.hk-facet-tick > .hk-icon { width: 14px; height: 14px; visibility: hidden; }
 .hk-facet:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hairline-strong); }
 .hk-facet[aria-checked="true"] { background: transparent; color: var(--accent); text-shadow: 0 0 0.6px currentColor; }
 .hk-facet[aria-checked="true"]:not([aria-disabled="true"]):is(:hover, :focus-visible, [data-hk-chosen]) { background: var(--hover); }
 .hk-menu[facets] .hk-menu-head { margin: 0; padding: 7px 6px 8px; }
-.hk-facet[aria-checked="true"] .hk-facet-tick > .hk-icon { visibility: visible; color: var(--accent); }
 .hk-menu-item > .hk-count { margin-inline-start: auto; padding-inline-start: var(--space-4); text-align: end; }
 .hk-menu-columns { display: grid; grid-template-columns: repeat(var(--hk-menu-columns, 2), max-content); gap: 2px 6px; }
-.hk-menu[facets] > .hk-search { margin: 6px 6px var(--space-2); }
+/* The field at a facet menu's head (.hk-search.hk-head): the panel's whole width from its top, so its
+   icon is 12 in, where the facets' words stand, and its × ends 12 in, where the counts do; the
+   facets 6 under its line. */
+.hk-menu[facets] > .hk-search { margin: -6px -6px 6px; }
 /* What the app writes the facets found into, under the field: a column of them, as the menu's own. */
 .hk-menu-list { display: flex; flex-direction: column; }
 .hk-menu[facets]:has(> .hk-search) { width: var(--hk-menu-width, 254px); }
 .hk-menu[facets]:has(> .hk-search) .hk-menu-head { white-space: normal; }
 /* A value of one's own (data-own): the slider under its facet, bare (the facet says the value, and
-   picking it again or the chip's × clears it), set in to the facets' words (the facet's 6, where
-   several are picked the ✓'s 16 and the gap's 8 too) and ending with the counts, 18 from the
-   panel's foot as a row's words are: the inset the menu hands it. */
+   picking it again or the chip's × clears it), set in to the facets' words (the facet's 6) and
+   ending with the counts, 18 from the panel's foot as a row's words are: the inset the menu hands
+   it. */
 .hk-menu[facets] { --hk-slider-inset: 0 6px 12px 6px; }
-.hk-menu[facets="several"] { --hk-slider-inset: 0 6px 12px 30px; }
 
 /* A filter's chip (hk-filter): a chip that opens a menu, naming its filter; set, the chip chosen
    (.hk-chosen), its × in the ⌄'s place. The chips of one row of tools one width (--hk-filter-width),

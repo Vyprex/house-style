@@ -13,7 +13,7 @@ const place = (id, name, body) => `<section class="app-place" aria-labelledby="$
 ${body}
 </section>`;
 const count = (o, n) => (o.detail === 'on' ? `<span class="hk-count">${n}</span>` : '');
-const search = words => `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${words}" aria-label="${words}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
+const search = words => `<label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${words}" aria-label="${words}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label>`;
 
 /** The Sort setting's sorts: its value, its words, its own order first and the two orders' words. */
 const sorts = [['added', 'Recently added', 'descending', 'Newest first|Oldest first'], ['title', 'Title', 'ascending', 'A to Z|Z to A'],

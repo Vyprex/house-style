@@ -296,7 +296,7 @@ ${list}
     // Each filter's facets, their counts written by the app as the other filters change.
     const facetMenus = o.filters === 'facets' ? facetFilters.map(f => `
 <hk-menu id="${f.id}" label="${f.label}" facets="${f.facets}" style="--hk-count-digits: 2">${f.field
-        ? `<label class="hk-search hk-pill"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${f.field}" aria-label="${f.field}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label><div class="hk-menu-list"></div>`
+        ? `<label class="hk-search"><svg class="hk-icon" data-icon="search"></svg><input type="search" placeholder="${f.field}" aria-label="${f.field}"><button class="hk-search-clear" aria-label="Clear the search"><svg class="hk-icon" data-icon="close"></svg></button></label><div class="hk-menu-list"></div>`
         : `${f.facets !== 'one' ? '<div class="hk-menu-columns">' : ''}${f.values.map(([v, n]) => `<button data-value="${v}">${n}<span class="hk-count"></span></button>`).join('')}${f.facets !== 'one' ? '</div>' : ''}`}</hk-menu>`).join('') : '';
     // The app's own bar, staying at the window's top, where the head row sticks below it.
     const appBar = o['head-top'] === 'on' ? '<header class="app-bar">The app\'s own top bar, 56 high</header>\n' : '';

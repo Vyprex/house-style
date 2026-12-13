@@ -316,9 +316,12 @@ pills there — and every one of them is rebuilt once the owner sees it.
    so under the pointer, where it takes the accent's edge as a chosen chip does, and while its
    list is open: the grey shade there read as off.
 9. **A link**, in the accent, goes somewhere: another screen, or out of the app with ↗;
-   underlined under the pointer. Among grey words too (a search result's names and genres): grey
-   with a faint underline was too hard to tell from the words around it (2026-11-08). **One
-   exception, *See all*** (H5, item 6): at a shelf's end, in a group's heading line and at a
+   underlined under the pointer. **Two exceptions. Inside a grey line** (a search result's makers
+   and genres under its title, H9; the owner's pick, 2026-12-13, Manhwara's departure made the
+   kit's): full ink among the muted words, the accent and its underline under the pointer. Reason:
+   twenty results of five to eight links each in the accent drowned the titles; grey with a faint
+   underline was too hard to tell from the words around it (2026-11-08), ink on the muted grey is
+   told apart by its contrast. **And *See all*** (H5, item 6): at a shelf's end, in a group's heading line and at a
    list's foot it has the quiet look, the muted grey with › after it, under the pointer a ground
    and full ink, never underlined, and is still a real link. A screen of shelves in the accent
    gave as many accent words as shelves (the owner's, seen on Manhwara's Home), and one act has
@@ -740,24 +743,29 @@ the first built so (H5); a part built before follows when it is next changed.
   *Filters:* chips, or chips each opening a menu of facets — the
   chip naming its filter, or once set its value, with its own ×, the chips of one width (a value
   cut short whole in its tooltip); a facet with a count at its end (a count of 0 greyed, saying
-  why), several ticked in columns under a grey line, each with a ✓ in a room of its own and,
-  ticked, the ✓ and its words in the accent (Manhwara's, on the owner's word, 2026-11-08, over
-  tick boxes), or one picked, in the accent with no tick room, and the menu closed; **three
+  why), several ticked in columns under a grey line, or one picked and the menu closed, the picked
+  words in the accent either way, with no ✓ and no room for one (H9, the owner's pick,
+  2026-12-13, over the ✓'s room of 2026-11-08): the room stood a menu of several 37 in on its left
+  and 13 on its right, uneven beside a menu of one. Its cost, named and taken: a pick is told by
+  its colour and a slightly heavier drawing alone, short of WCAG 1.4.1 (colour not the only
+  sign) for who cannot tell the accent from ink; a screen reader is still told it is ticked, and
+  the chip still names or counts what is set. **Three
   states** (H6, chikari's D3; the owner's word, 2026-11-24), several where a thing can be left out
   (genres): a press goes off → ticked → left out → off, the menu open, and Space and Enter the
-  same; left out, a × in the ✓'s room and the words struck through, both in the muted grey, the
+  same; left out, the words struck through in the muted grey, with no × (H9), the
   count unstruck, and its name read with *left out* (ARIA's *mixed* alone reads as *partly*);
-  the chip counts both, its tooltip naming the left out after the ticked; the grey line says
-  the rule and the second press (*A series has every genre ticked and none crossed out · press
-  again to leave one out*). Reason: red is kept for what destroys, and leaving a genre out
-  destroys nothing; a second press no one is told of is never found. The menu's
-  content 12 from its sides, measured to what is seen (the words, the ✓'s room, the count), and
-  as far from its top as from its bottom, 18 where rows are (the panel's 6 round them; a field at
-  the head 12, as from the sides); a facet under the pointer shaded as in a menu, rounded and 6 in
+  the chip counts both, its tooltip naming the left out after the ticked; no grey line at its head
+  tells the rule (H8, Manhwara, 12-10, over H6's). Reason: red is kept for what destroys, and
+  leaving a genre out destroys nothing. The menu's content 12 from its sides, measured to what is
+  seen (the words, the count), and as far from its top as from its bottom, 18 where rows are (the
+  panel's 6 round them); a facet under the pointer shaded as in a menu, rounded and 6 in
   from the panel, at the hairline's strength (the owner's word at the pictures, 2026-11-08: one
   inset on all four sides would take the shade to the panel's edge); for a set
-  too long to list, a search field at the menu's head over the facets (a field over a list, *On
-  the desktop*, *Keyboard*), the picked ones first, as
+  too long to list, a search field over the facets (a field over a list, *On
+  the desktop*, *Keyboard*), drawn as the menu's head (H9, the owner's pick, 2026-12-13): no box,
+  the panel's whole width from its top, 40 high, a hairline under it, its icon where the facets'
+  words start and its × where their counts end (a bordered field inside a bordered panel read as a
+  box in a box); anywhere else a field keeps its box; the picked ones first, as
   many as the app gives and a grey line for the rest; a value of one's own (a length, an age)
   as a last facet whose words follow a slider under it, the slider bare and set in to the facets'
   words, picked where it is let go and the menu left open (Manhwara's,
@@ -1295,3 +1303,7 @@ never edits this file, the kit or its copy of it.
   carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to the project's check step.
   Carried into each project at its next carry (Manhwara's items in its § Next; Agora drops its
   own guards and rules the kit now holds).
+- **H9** — open. The owner's picks of 2026-12-13
+  (`reviews/facet-menu-2026-12-13/taste.html`): a filter's facets with no ✓, no × and no room for
+  them, a pick told by the accent and a thing left out by the strike; the search field over facets
+  drawn as the menu's head; a link inside a grey line in ink, the accent under the pointer.

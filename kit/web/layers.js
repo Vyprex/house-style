@@ -488,11 +488,12 @@ define('hk-popover', HkPopover);
  *
  * With `facets` ("one" or "several") it is a filter's menu of facets, opened from an hk-filter:
  * each item its count at its end (<span class="hk-count">), `value` the picked ones joined by "|".
- * "one": each item one of the menu's, with no tick room, the picked in the accent; a pick picks it
- * alone, or unpicks it, and closes the menu. "several": each item ticks (✓ in a room of its own); a
- * pick ticks or unticks it and the menu stays open, its items in columns by --hk-menu-columns. Either says `change` (detail: { value: [the picked] }).
+ * "one": each item one of the menu's, the picked in the accent; a pick picks it alone, or unpicks
+ * it, and closes the menu. "several": each item ticks, ticked in the accent with no ✓ (H9: no room
+ * for one, so a menu of several stands as one of one); a pick ticks or unticks it and the menu
+ * stays open, its items in columns by --hk-menu-columns. Either says `change` (detail: { value: [the picked] }).
  * "three" (H6): as several, and a pick goes off → ticked → left out → off; left out, aria-checked
- * "mixed", a × in the ✓'s room, the words struck through in the muted grey, its name read with
+ * "mixed", the words struck through in the muted grey, its name read with
  * ", left out"; `out` the left out joined by "|", and `change` says { value: { in, out } }. A
  * facet of one's own ticks as in several. A facet that would
  * leave nothing (a count of 0) is aria-disabled with the app's data-tip. A search field
@@ -746,11 +747,13 @@ class HkMenu extends HkPopover {
         group.insertBefore(room, opener);
     }
     /**
-     * A facet menu: picking several, each item a tick box of the menu, its ✓ in a room of its own;
-     * picking one, each one of the menu's, with no tick room. The hk-filters opening it told.
+     * A facet menu: picking several, each item a tick box of the menu; picking one, each one of the
+     * menu's; neither with a ✓ or a room for one (H9). A field at its head drawn as the head (H9:
+     * .hk-head, no box). The hk-filters opening it told.
      */
     syncFacets() {
         const picked = valuesOf(this), three = this.facets === 'three', out = three ? outOf(this) : [], several = this.facets !== 'one';
+        this.querySelector(':scope > .hk-search')?.classList.add('hk-head');
         for (const b of this.items) {
             b.classList.add('hk-menu-item', 'hk-facet');
             b.tabIndex = -1;
@@ -760,12 +763,6 @@ class HkMenu extends HkPopover {
             const left = !slider && out.includes(b.dataset.value);
             const on = left ? 'mixed' : String(slider ? picked.some(ownValue) : picked.includes(b.dataset.value));
             if (b.getAttribute('aria-checked') !== on) b.setAttribute('aria-checked', on);
-            // The ✓'s room, with three states a × beside it, shown in its place when left out: the
-            // icons it holds counted once, so what is taken away and what is drawn never disagree.
-            const icons = several ? (three ? 2 : 1) : 0;
-            let tick = b.querySelector(':scope > .hk-facet-tick');
-            if (tick && tick.childElementCount !== icons) { tick.remove(); tick = null; }
-            if (icons && !tick) b.insertAdjacentHTML('afterbegin', `<span class="hk-facet-tick">${iconSvg('done')}${three ? iconSvg('close') : ''}</span>`);
             // Left out, its name read with it: aria-checked="mixed" alone reads as partly.
             const said = b.querySelector(':scope > .hk-facet-out');
             if (left && !said) b.insertBefore(Object.assign(document.createElement('span'), { className: 'hk-facet-out', textContent: ', left out' }), b.querySelector(':scope > .hk-count'));
