@@ -25,8 +25,8 @@ without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage 
 cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
 put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
 **The gate put off (the owner, 12-13: "lets skip the gate for now"), owed before H9's tag:**
-`faults.mjs --changed a1ac910`, 95 faults at this commit (68 before part 1's code; more once its
-checks are written, so counted again by `--list`), 0 run, about a minute each 1 at once; to run once
+`faults.mjs --changed a1ac910`, 122 faults with part 1's checks (by `--list`, 12-13; more once 4, 5
+and 10 are built, so counted again), 0 run, about a minute each 1 at once; to run once
 with part 1 of the sorting below, on the owner's go after its count. 14 more listed unrun, the
 owner's to name (linked card title not lit, linked card link opens the series, only the first need,
 focus on what was set among them). Looked at by eye 12-13 (the sorting).
@@ -44,16 +44,15 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Part 1, half built (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (its head says what is
-built how; the order is Claude's, the owner's word): 1, 2, 3, 6, 7 and 8 have their code in
-`tooltip.js`, `layers.js` and `kit.css`, **with no check of their own yet, so none of the six is
-proven**; the suites there before pass with it (14 runs, all passed, 513 s, 1 at once). 9 measured and
-dropped.
-**Exact next step:** the six's checks in `layers.test.mjs` (what each must see: the same file, *The
-checks to write*), each seen to fail on its fault in `faults.mjs`; 3 and 6 looked at by eye; then
-`INTERFACE.md` (rules and *Changes* H9) and `say`'s line in `options.js` (611) for `gone`; then 4, 5
-and 10, not begun. Of `layers.js` read only `open`, `close`, `layerKey` and the message. One commit
-to parts that session, none to tools. H9 = faults, icons, words, then the small
+**Part 1, half built (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (its head: what is built
+how; the order is Claude's, the owner's word): 1, 2, 3, 6, 7 and 8 have their code and their checks
+(`layers.test.mjs` passes, 280 checks), **their 27 faults (`faults.mjs`, *H9, part 1*) not run: 0 of
+27, so no new check is seen to fail yet.** 9 measured and dropped.
+**Exact next step:** those 27 by name, about an hour 1 at once (count and time told to the owner
+first); then 3 and 6 looked at by eye; `INTERFACE.md` (rules, *Changes* H9) and `say`'s line in
+`options.js` (611) for `gone`; then 4, 5 and 10. **Asked by Agora, not begun:** `agy`'s status line
+(§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
+control's tooltip at once (`pointerover`, older than H9). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It holds what Manhwara (6c86918) and Agora (38d9b3d) filed up to
 12-13 and stands over § Next's H9 entry; both read again before the variants and before the tag.
@@ -77,6 +76,15 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
+
+**Asked by Agora (12-13, through the owner), not begun: `agy`'s status line.** `agy` now and then
+shows *Statusline error: command failed: exit status 1 (stderr: )* (`statusline_runner.go:272`, always
+failure 1 of 30, runs before and after it fine). Agora measured `node statusline.js` at 1173 ms cold
+and 258–409 ms warm, nearly all Node starting, and takes it that `agy` ends the run midway (a time
+limit, or a newer refresh): its reading, not proven. Asked: a faster command (a small compiled
+program, 10–20 ms), or a setting of `agy`'s for the limit. First find why `agy` ends it, then choose.
+It touches `tools/statusline.js` (Claude Code runs it too), `tests/statusline.test.mjs`, README's two
+settings blocks and `tools/check-device.mjs`, which copies it to both places.
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
 12-06, as recommended; points 1, 2 and 6 built 12-06, 3 on 12-08 (§ Now), 4 asked of Manhwara and

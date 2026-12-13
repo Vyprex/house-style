@@ -1,7 +1,7 @@
 # H9 part 1 — how each fault is mended (designed 2026-12-13)
 
-**Built 12-13, their checks not yet written: 1, 2, 3, 6, 7, 8. Not begun: 4, 5, 10.** Where the code
-differs from the design below, or adds to it:
+**Built 12-13 with their checks: 1, 2, 3, 6, 7, 8; their 27 faults written, not yet run. Not begun:
+4, 5, 10.** Where the code differs from the design below, or adds to it:
 - **1** also covers focus by a key: `show()` is the one place for both.
 - **2** `gone` is called only for a message with `undo`. *messages pile up* plants on `before?.go();`.
 - **3** the quiet focus follows the planted line, whose text is kept. The browser focuses the control
@@ -15,9 +15,11 @@ differs from the design below, or adds to it:
 - **7** keys given as a function may return a string, an array or nothing.
 - **8** `kind: 'side'` is left open by `away`, the one place for scroll and resize.
 
-## The checks to write
+## The checks (written 12-13)
 
-In `layers.test.mjs`, each with a fault in `faults.mjs` that takes the mend out.
+In `layers.test.mjs`, each with a fault in `faults.mjs` that takes the mend out, under *H9, part 1*.
+A tooltip that a dialog's opening brings is gone a frame later under a resting pointer (the browser's
+`pointerover`), so check 3 records each one as it comes rather than reading what stands.
 - **1** `[data-menu="m-row"]` pressed, the pointer off it and on again, 700 ms: no `.hk-tooltip.shown`
   while its menu is open; closed and hovered again, *More actions*. A button expanded with no
   `aria-haspopup` still shows its own.

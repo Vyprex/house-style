@@ -704,6 +704,68 @@ await p.click('[data-menu="p-filter"]'); await settled();
 await p.js(`document.getElementById('in-panel').remove()`);
 ok(!await shown('p-filter'), 'panel: its button closes it after');
 
+// --- A panel at the window's side (open's kind 'side', H9) ------------------------------------------
+// Beside nothing, so a scroll and a resize mean nothing to it; every way out of a panel closes it.
+{
+await p.js(`import('/web/layers.js').then(({ open }) => {
+    const side = document.createElement('div');
+    side.id = 'side-panel';
+    side.style.cssText = 'position: fixed; inset: 0 0 0 auto; width: 260px; height: auto; margin: 0; overflow: auto';
+    side.innerHTML = '<div style="height: 300px"></div><button class="hk-button" id="in-side" data-menu="m-state">State</button><div style="height: 2000px"></div>';
+    document.body.append(side);
+    window.sideSaid = [];
+    window.openSide = () => open(side, { kind: 'side', opener: null, onClose: why => sideSaid.push(why) });
+    openSide();
+})`);
+await settled();
+const y0 = await p.js('scrollY');
+await p.js(`scrollBy(0, scrollY > 300 ? -200 : 200)`); await settled();
+const scrolled = await p.js('scrollY') !== y0 && await shown('side-panel');
+await resize(1300, 860);
+const resized = await shown('side-panel');
+await resize(1400, 900);
+ok(scrolled && resized, `side panel: a scroll and a resize leave it open (${scrolled}, ${resized}; ${await p.js('sideSaid.join()')})`);
+if (!await shown('side-panel')) await p.js('openSide()');
+await p.click('#in-side'); await settled();
+const menuOver = await shown('m-state');
+await p.js(`document.getElementById('side-panel').scrollTop += 60`); await settled();
+ok(menuOver && !await shown('m-state') && await shown('side-panel'), `side panel: a menu opened from it goes as its button scrolls away, the panel staying (${menuOver}, ${await shown('m-state')}, ${await shown('side-panel')})`);
+await p.js('sideSaid.length = 0');
+for (const leave of [() => p.key('Escape'), () => p.clickAt(300, 4), backButton]) {
+    if (!await shown('side-panel')) await p.js('openSide()');
+    await settled(); await leave(); await settled();
+}
+const ways = await p.js('sideSaid.join()');
+ok(ways === 'escape,outside,back' && !await shown('side-panel'), `side panel: Esc, a press outside and the mouse's back button each close it (${ways})`);
+await p.js(`document.getElementById('side-panel').remove()`);
+}
+
+// --- A button's tooltip and the layer it opened (H9) ------------------------------------------------
+{
+const tipShown = () => p.js(`document.querySelector('.hk-tooltip.shown')?.textContent ?? null`);
+/** The pointer off everything and on `sel` again, past the tooltip's 500 ms: the tooltip then shown. */
+const hovered = async sel => {
+    await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+    const on = await p.centre(sel);
+    await p.mouse('mouseMoved', on.x, on.y, 'none');
+    const from = await p.js('performance.now()');
+    await until(`performance.now() - ${from} > 700`);
+    return tipShown();
+};
+const more = '.kp-layer-row [data-menu="m-row"]';
+await middle(more);
+await p.click(more); await settled();
+const menuOpen = await shown('m-row'), over = await hovered(more);
+await p.key('Escape'); await settled();
+const closedTip = await hovered(more);
+ok(menuOpen && over === null && closedTip === 'More actions', `tooltip: none on a button whose menu is open, its own again once that has closed (${JSON.stringify({ menuOpen, over, closedTip })})`);
+await p.js(`document.querySelector(${q(more)}).insertAdjacentHTML('beforebegin', '<button class="hk-icon-button small" id="tip-toggle" aria-label="Hide the chapters" aria-expanded="true"></button>')`);
+const toggleTip = await hovered('#tip-toggle');
+await p.js(`document.getElementById('tip-toggle').remove()`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+ok(toggleTip === 'Hide the chapters', `tooltip: a toggle that is expanded but opens no layer keeps its own (${toggleTip})`);
+}
+
 // --- A filter's facets ----------------------------------------------------------------------------
 const chip = id => `hk-filter[menu="${id}"] > .hk-chip`;
 await middle('#filters');
@@ -1106,6 +1168,46 @@ ok(await p.js(`document.getElementById('d-rename').open`), 'dialog: Enter on its
 await p.key('Escape'); await settled();
 ok(await focused() === 'd-rename' && await ring('[data-dialog="d-rename"]') === 'none', 'dialog: opened by a key, its button gets focus back without the ring too');
 
+// --- A dialog opened by the pointer with a text field focused (H9) ----------------------------------
+// The press leaves focus in the field (its mousedown prevented, as a toolbar's button does), and the
+// browser then rings the dialog's first control, taking the field's typing for a keyboard's focus.
+{
+await p.js(`(() => { const box = document.createElement('div'); box.id = 'still-field'; box.style.cssText = 'position: fixed; top: 8px; left: 8px; z-index: 5';
+    box.innerHTML = '<button data-dialog="d-delete">Delete</button><button data-dialog="d-keys">Keys</button><button data-dialog="d-icon">Icon</button><button data-dialog="d-rename">Rename</button>';
+    box.addEventListener('mousedown', e => e.preventDefault());
+    const d = document.createElement('dialog'); d.className = 'hk-dialog'; d.id = 'd-icon';
+    d.innerHTML = '<div class="hk-dialog-body"><button class="hk-icon-button" aria-label="Copy"></button></div>';
+    document.body.append(box, d);
+    // Each tooltip as it comes: the dialog opening under a still pointer says pointerover, which takes one away again.
+    window.tips = []; window.tipsSeen = new MutationObserver(() => { const t = document.querySelector('.hk-tooltip.shown'); if (t) tips.push(t.textContent); });
+    tipsSeen.observe(document.body, { subtree: true, childList: true, attributeFilter: ['class'] }); })()`);
+await settled();
+/** Opens `id` by the pointer (focus in a field before) or by Enter on its button; its first control's look; closed again. */
+const firstLook = async (id, byKey) => {
+    const button = `#still-field [data-dialog="${id}"]`;
+    await p.click('#folder-field input'); await settled();
+    if (byKey) { await p.js(`document.querySelector(${q(button)}).focus()`); await p.js('void (tips.length = 0)'); await p.key('Enter'); } else { await p.js('void (tips.length = 0)'); await p.click(button); }
+    await eased();
+    const look = await p.js(`(() => { const a = document.activeElement, s = getComputedStyle(a);
+        return { in: a.closest('dialog')?.id ?? null, ring: s.outlineStyle, border: s.borderColor, tip: tips[0] ?? null }; })()`);
+    await p.key('Escape'); await settled();
+    return look;
+};
+const pointed = [await firstLook('d-delete'), await firstLook('d-keys'), await firstLook('d-icon')];
+ok(pointed.map(l => l.in).join() === 'd-delete,d-keys,d-icon' && pointed.every(l => l.ring === 'none'),
+    `dialog: opened by the pointer from a text field, its first control has no ring, with a head or without (${JSON.stringify(pointed)})`);
+ok(pointed[2].in === 'd-icon' && pointed.every(l => l.tip === null), `dialog: opened so, an icon button first in it shows no tooltip (${JSON.stringify(pointed.map(l => l.tip))})`);
+const keyed = [await firstLook('d-delete', true), await firstLook('d-icon', true)];
+ok(keyed[0].in === 'd-delete' && keyed.every(l => l.ring === 'solid') && keyed[1].tip === 'Copy', `dialog: opened by a key, its first control has the ring, an icon button its tooltip too (${JSON.stringify(keyed)})`);
+const fields = [await firstLook('d-rename'), await firstLook('d-rename', true)];
+await p.click('#still-field [data-dialog="d-rename"]'); await settled();
+await p.js(`document.querySelector('#d-rename [data-close]').focus()`); await eased();
+const unfocused = await p.js(`getComputedStyle(document.querySelector('#rename-field input')).borderColor`);
+await p.key('Escape'); await settled();
+ok(fields.every(l => l.in === 'd-rename') && fields[0].border === fields[1].border && fields[0].border !== unfocused, `dialog: opened by the pointer, a text field first in it keeps its focused border (${JSON.stringify({ fields, unfocused })})`);
+await p.js(`tipsSeen.disconnect(); document.getElementById('still-field').remove(); document.getElementById('d-icon').remove()`);
+}
+
 // --- Where there is room --------------------------------------------------------------------------
 await p.js(`(() => { const b = document.createElement('button'); b.id = 'corner'; b.className = 'hk-button'; b.dataset.menu = 'm-row'; b.textContent = 'Corner';
     Object.assign(b.style, { position: 'fixed', right: '30px', bottom: '10px', zIndex: 900 }); document.body.append(b);
@@ -1321,6 +1423,67 @@ ok(stays && !await p.js(`Boolean(document.querySelector(${q(box)}))`), `message:
 await p.mouse('mouseMoved', 5, 5); await settled();
 }
 
+// --- A message's gone, and a message over an open dialog (H9) ---------------------------------------
+{
+await p.js(`import('/web/layers.js').then(m => {
+    window.layersOf = m; window.told = { undo: 0, gone: 0 };
+    // Counted from once it stands, so the one before it, going then, is not counted.
+    window.sayCounted = words => { const go = m.say(words, { undo: () => { told.undo++; }, gone: () => { told.gone++; } }); told.undo = told.gone = 0; return go; };
+})`);
+const told = () => p.js(`told.undo + ' undone, ' + told.gone + ' gone'`);
+const words = () => p.js(`[...document.querySelectorAll('.hk-message-text')].map(t => t.textContent).join(' | ')`);
+const newer = await p.js(`(() => { sayCounted('One'); layersOf.say('Link copied'); return told.undo + ' undone, ' + told.gone + ' gone'; })()`);
+const byApp = await p.js(`(() => { const go = sayCounted('Two'); go(); go(); layersOf.say('Link copied'); return told.undo + ' undone, ' + told.gone + ' gone'; })()`);
+ok(newer === '0 undone, 1 gone' && byApp === '0 undone, 1 gone', `message: gone called once as a newer one takes its place, and as the app takes it away (${newer}; ${byApp})`);
+await p.js(`void sayCounted('Three')`); await settled();
+await p.click('.hk-message-undo'); await settled();
+await p.js(`void layersOf.say('Link copied')`);
+ok(await told() === '1 undone, 0 gone', `message: Undo pressed, undo is called and gone never (${await told()})`);
+await p.mouse('mouseMoved', 5, 5, 'none');
+await p.js(`layersOf.say('Four', { undo: () => {}, gone: () => { window.faultGo = layersOf.say('Not sent', { fault: true }); } }); void layersOf.say('Link copied')`); await settled();
+const afterFault = await words();
+await p.js('faultGo()');
+ok(afterFault === 'Not sent', `message: what a gone says stands alone, in the place of the one that took its place (${afterFault})`);
+
+/** Where the message's region stands, and whether the message is there to be pressed: 16 down, centred. */
+const standing = () => p.js(`(() => { const r = document.querySelectorAll('.hk-messages'), b = document.querySelector('.hk-message'), u = b?.querySelector('.hk-message-undo'), at = b?.getBoundingClientRect(), on = u?.getBoundingClientRect();
+    return { regions: r.length, in: r[0]?.parentElement.id || r[0]?.parentElement.localName, popover: r[0]?.hasAttribute('popover'), words: b?.querySelector('.hk-message-text').textContent ?? null,
+        top: at && Math.round(at.top), centre: at && Math.abs((at.left + at.right) / 2 - document.documentElement.clientWidth / 2) < 1, reached: Boolean(on) && document.elementFromPoint(on.left + on.width / 2, on.top + on.height / 2) === u }; })()`);
+const stands = (s, where, text) => s.regions === 1 && s.in === where && s.popover === (where !== 'body') && s.words === text && s.top === 16 && s.centre && s.reached;
+await p.click('[data-dialog="d-rename"]'); await eased();
+await p.js(`void sayCounted('Over a dialog')`); await eased();
+const overIt = await standing();
+ok(stands(overIt, 'd-rename', 'Over a dialog'), `message: over an open dialog it is there to be pressed, 16 down and centred as on the page (${JSON.stringify(overIt)})`);
+if (overIt.words) { const u = await p.centre('.hk-message-undo'); await p.clickAt(u.x, u.y); await settled(); await p.mouse('mouseMoved', 5, 5, 'none'); }
+ok(await told() === '1 undone, 0 gone' && await shown('d-rename'), `message: its Undo pressed over a dialog undoes, the dialog left open (${await told()}, ${await shown('d-rename')})`);
+// A dialog over it, then each closed: the message goes up with the topmost and back down.
+await p.js(`layersOf.openDialog(document.getElementById('d-keys')); void sayCounted('Two dialogs')`); await eased();
+const upper = await standing();
+await p.key('Escape'); await eased();
+const lower = await standing();
+await p.key('Escape'); await eased();
+const onPage = await standing();
+ok(stands(upper, 'd-keys', 'Two dialogs') && stands(lower, 'd-rename', 'Two dialogs') && stands(onPage, 'body', 'Two dialogs'),
+    `message: with a dialog over a dialog it stands in the topmost, and as each closes in the one beneath, then on the page (${JSON.stringify({ upper, lower, onPage })})`);
+// Said before the dialog opens and focused: it moves in without coming in again, and goes by its time.
+await p.js(`void sayCounted('Moved in')`); await eased();
+const movedIn = await p.js(`(() => { document.querySelector('.hk-message-undo').focus(); window.movedAt = performance.now(); layersOf.openDialog(document.getElementById('d-rename'));
+    const b = document.querySelector('.hk-message'); return { eases: b.getAnimations().length, opacity: getComputedStyle(b).opacity, in: b.closest('dialog')?.id ?? null }; })()`);
+ok(movedIn.in === 'd-rename' && movedIn.eases === 0 && movedIn.opacity === '1', `message: one shown as a dialog opens moves in, not coming in again (${JSON.stringify(movedIn)})`);
+const wentAlone = await until(`!document.querySelector('.hk-message')`, 8000), stood = await p.js('Math.round(performance.now() - movedAt)');
+ok(wentAlone && Math.abs(stood - 6000) < 400 && await told() === '0 undone, 1 gone', `message: focused as it moved, it is held no longer and goes at its 6 s, gone called (${stood} ms; ${await told()})`);
+await p.key('Escape'); await settled();
+// An app's render that takes the dialog away with the message in it.
+await p.js(`(() => { const d = document.createElement('dialog'); d.className = 'hk-dialog'; d.id = 'd-drawn'; d.innerHTML = '<div class="hk-dialog-body"><button>Done</button></div>'; document.body.append(d);
+    layersOf.openDialog(d); void sayCounted('Kept'); window.drawnAway = d; })()`); await eased();
+const inDrawn = await standing();
+await p.js('drawnAway.remove()'); await eased();
+const keptOn = await standing();
+await p.js(`layersOf.closeDialog(drawnAway); void layersOf.say('Link copied')`);
+ok(stands(inDrawn, 'd-drawn', 'Kept') && stands(keptOn, 'body', 'Kept'), `message: the app taking its dialog off the page, it stands on the page instead, kept (${JSON.stringify({ inDrawn, keptOn })})`);
+await until(`!document.querySelector('.hk-message')`);
+}
+
 // --- The page as a whole --------------------------------------------------------------------------
 await p.click('[data-dialog="d-rename"]'); await settled();
 await p.click('[data-menu="m-folder"]'); await eased();
@@ -1343,7 +1506,7 @@ ok(all.off.length === 0, `alignment on the page: ${all.compared} pairs, ${all.of
 // 12-12). The keys are sent with their real codes: p.key knows neither the menu key's nor F10's, and a
 // repeat is told from a press by its code.
 {
-const keys = { j: ['KeyJ', 74], t: ['KeyT', 84], m: ['KeyM', 77], '/': ['Slash', 191], '?': ['Slash', 191], F2: ['F2', 113], F10: ['F10', 121], ContextMenu: ['ContextMenu', 93] };
+const keys = { j: ['KeyJ', 74], y: ['KeyY', 89], b: ['KeyB', 66], i: ['KeyI', 73], l: ['KeyL', 76], t: ['KeyT', 84], m: ['KeyM', 77], '/': ['Slash', 191], '?': ['Slash', 191], F2: ['F2', 113], F10: ['F10', 121], ContextMenu: ['ContextMenu', 93] };
 const ctrl = 2, meta = 4, shift = 8;
 /** A key down, its repeats while held, and up: the page at rest after the press and after the release. */
 const hold = async (key, mods = 0, repeats = 0) => {
@@ -1446,6 +1609,41 @@ const menuAgain = await now();
 await clear();
 ok(is(menuKeyed, 'm-sort', 'm-sort', 'kept,kept,kept,kept') && menuKeyed.current && is(menuAgain, '', 'the row, quiet', 'kept'),
     `shortcut: a letter that opens a menu closes it, though an item starts with it; held, it moves to no item (${JSON.stringify({ menuKeyed, menuAgain })})`);
+
+// Keys given by a function, read at each press: the owner changes them in a key editor (H9).
+await p.js(`import('/web/layers.js').then(({ layerKey, openDialog }) => {
+    const at = id => document.getElementById(id);
+    window.keysNow = ['Ctrl+Y', 'Ctrl+B']; window.menuKeys = 'L';
+    window.dropKeys = layerKey(() => keysNow, at('d-rename'), () => openDialog(at('d-rename')));
+    window.dropMenuKeys = layerKey(() => menuKeys, at('m-sort'), () => at('m-sort').openAt({ anchor: document.querySelector('[data-menu="m-sort"]') }));
+})`);
+await onRow();
+const given = {};
+await hold('b', ctrl); given.second = await now();
+await hold('y', ctrl); given.closed = await now();
+await p.js(`keysNow = 'Ctrl+I'`);
+await hold('y', ctrl); given.old = await now();
+await hold('i', ctrl); given.new = await now();
+await hold('i', ctrl); given.newAgain = await now();
+await p.js('keysNow = undefined');
+await hold('i', ctrl); given.none = await now();
+await clear();
+ok(is(given.second, 'd-rename', 'd-rename', 'kept') && is(given.closed, '', 'the row, quiet', 'kept') && is(given.old, '', 'the row', 'left')
+    && is(given.new, 'd-rename', 'd-rename', 'kept') && is(given.newAgain, '', 'the row, quiet', 'kept') && is(given.none, '', 'the row', 'left'),
+    `shortcut: keys by a function are read at each press, the old one the browser's again (${JSON.stringify(given)})`);
+await onRow();
+await hold('l'); const menuByIt = await now();
+await hold('l'); const menuByItAgain = await now();
+await clear();
+ok(is(menuByIt, 'm-sort', 'm-sort', 'kept') && is(menuByItAgain, '', 'the row, quiet', 'kept'), `shortcut: a letter by a function closes its menu too, though an item starts with it (${JSON.stringify({ menuByIt, menuByItAgain })})`);
+await p.js(`keysNow = 'Ctrl+I'; dropKeys(); dropMenuKeys(); dropKeys()`);
+await onRow();
+await hold('i', ctrl); await hold('l');
+const dropped = await now();
+await hold('j', ctrl);
+const others = await now();
+await clear();
+ok(is(dropped, '', 'the row', 'left,left') && is(others, 'd-rename', 'd-rename', 'kept'), `shortcut: dropped, its key is the browser's, the others' kept (${JSON.stringify({ dropped, others })})`);
 
 // The menu key and Shift+F10 on a row: the browser's own menu, asked for by a contextmenu event at the
 // menu key's release and at F10's repeat, is kept after a press the kit took (tools/menukey-probe.mjs).
