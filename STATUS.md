@@ -6,7 +6,7 @@
 house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H8 tagged** (12-13), below; Agora carried to it (its cd6bff0), Manhwara at H7 until its carry, which adds
+**H8 tagged** (12-13) on its gate (263 ran, 263 caught, 0 missed; 310 listed unrun, the owner's to name); Agora carried to it (its cd6bff0), Manhwara at H7 until its carry, which adds
 `node house-kit/tools/closing-layout.mjs src` to its check step. Sonora's and Prospera's
 `AppTheme.kt` keep `#e890a8`. **Open:** the cursor probe again (A, B; the owner: later).
 Manhwara's *H7 on the real target* waits on the owner's use. **Watched at low memory:**
@@ -23,24 +23,23 @@ its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 
 with no toolbar). Asked, unanswered:
 `tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
 expected), does the test follow?
-**H8 tagged (12-13)** on its gate (263 ran, 263 caught, 0 missed); 310 listed unrun, the owner's to name.
 No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
-**H9's parts 1, 3, 4 and faults 17–18 done (12-13)**, in `reviews/h9-2026-12-13/` (`part-3-icons.md`' icon choices Claude's, the
-owner's to change; the faults 14 ran, 14 caught, 0 missed). **Part 2, the small variants, is drawn whole** in `taste.html` there (17
-sections, dark and white, looked at; settled as drawn in `part-2-variants.md`); nothing built or shown yet. Found drawing 17: the theme
-editor's colour rows have no rule in `kit.css`, to mend whichever look is picked.
-**Shown to the owner whole (12-13); answered but 1 and 19** (`part-2-variants.md`, *The owner's answers*): 17's arrow
-redrawn before the hex, 19 redrawn live for B against C. **Exact next step:** take the owner's word on 1 (explained in plain
-words) and 19 (the page open from the disk), then build all of part 2 as agreed. Read only § Now and `part-2-variants.md` for it. Agreed in section 4
-(the owner, 12-13): red may say *broken* too, the rule rewritten as it is built. The looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
-nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
-**Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
-variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
-diff, flyouts, the prototype bar, Agora's shell with no top bar. It stands over § Next's H9 entry; both read again before the tag.
+**H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
+**Part 2 answered whole by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*; 17's arrow before the hex,
+19 B, 1 green and red offered, the accent kept). **Being built, group A (1, 2, 4, 5, 6, 7, 14), UNCOMMITTED on the newer
+device** (`git diff` shows it): `kit.css`, `theme.js` (each status measured on its own tints; `theme.test.mjs` checks it,
+passes), `theme-table.json` (a mid-grey's `--danger` darker; `tools/theme-table.mjs` mended, it deleted `--ink`), `INTERFACE.md`.
+**Exact next step:** the new classes into `kit/web/options.js` (badge, notice, stats, tags, progress; dialog's `width` on/off:
+440/560/920 or the class in `how`) and the recipes in `kit/configurator/recipes/`; the suites (`kit/web/test/all.mjs`);
+faults for the new checks, run by name; commit with their numbers. Then group B (8, 11, 12, 13, 16), C (10 `topbar.js`, 15,
+17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`; looks in `taste.html`'s
+`<style>`. Then the gate (above); at H9's tag `version` in `options.js` too.
+**Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
+prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
 `.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
