@@ -891,8 +891,8 @@ the first built so (H5); a part built before follows when it is next changed.
 - **A long text, folded**, built (H5, item 13; a series' description): 14 px in the muted grey,
   820 at most; six lines or more cut at three with *More* / *Less* under it, an inline button;
   shorter, whole and no button. Reason: *More* that hides a line or two costs a press for nothing,
-  and one shown over a text that is not cut says what is not so (Manhwara's, seen). The app's
-  own: the words.
+  and one shown over a text that is not cut says what is not so (Manhwara's, seen). Its own line
+  breaks are kept, a blank line too, and count toward the six (H9). The app's own: the words.
 - **A large cover**, built (H5, item 12; Manhwara's series page): a cover as wide as the column
   it stands in, 18 corners, the kit's deep shadow (a grid's 12 stay the grid's), opening nothing,
   so not growing under the pointer. The app's own: where it stands.
@@ -973,12 +973,16 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   button opens that menu, a field takes the caret, a button acts (H5, item 13b) — except on what
   opened it, which only closes it, and outside a layer beneath still open, which it neither
   closes nor presses through; a click on a dialog's dimmed screen only closes the dialog.
+- **A panel at the window's side, beside nothing, stays through a scroll and a resize** (H9,
+  Manhwara's reader): its settings move the page under it. Any other menu or panel goes once what
+  it stands beside scrolls away. It closes as every panel: Esc, a click outside, Back.
 - **A shortcut that opens a menu, a panel or a dialog closes it when pressed again** (H8, the
   owner's word, 2026-12-12), focus back where it was. Held, it acts once, and no repeat reaches
   the browser or is typed into what it opened. Over another layer, or with one over its own, it
   does nothing. A key that types (/, ?) types where a field has focus, in its own layer too. So
   do the menu key and Shift+F10 on a row with a menu: again closes it, and the browser's own menu
-  never opens over it. One function does it, `layerKey` in `layers.js`.
+  never opens over it. One function does it, `layerKey` in `layers.js`; keys the owner can change
+  are read at each press, and a screen's own shortcut is dropped as the screen goes (H9).
 - **No layer is a step of history** (H8, the owner's word, 2026-12-06; until then a dialog was
   one, and before H8 a menu and a panel too). A dialog's own step stayed behind as it closed:
   Forward lit onto a step that showed nothing, a reload leaving it with no dialog, an address
@@ -1097,11 +1101,13 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   chapters waits for its carry in `reviews/h5-2026-11-18/manhwara/`; at its foot the link to the
   whole list alone, a setting of what the bell counts on that page and in Settings, not in the
   panel (H8, *Stillness and layout*).
-- **Pointer:** a hover marks what will act; every icon button has a tooltip.
+- **Pointer:** a hover marks what will act; every icon button has a tooltip, but none while the
+  menu or panel it opened is open (H9): it would stand over that layer's first rows.
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
   question in the selection bar closed, by Esc, Enter or the pointer alike) is quiet: no ring
-  until the next key, which brings it. **A field over a list** has one key model (H5, item 21:
+  until the next key, which brings it; so is the first control of a dialog opened by the pointer
+  (H9). **A field over a list** has one key model (H5, item 21:
   the global search, a menu's search over its facets, the stepper's over its steps): the field
   keeps focus; ↓ ↑ choose a row, shaded as under the pointer, never wrapping: ↓ stays on the
   last, ↑ from the first goes back to the field with none chosen (the owner's, 2026-11-19);
@@ -1120,11 +1126,17 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   the same menu on a right-click.
 - **The message after a change:** a toast at the top of the window, centred, one at a time,
   with Undo, gone after 6 s (2.4 s without Undo) and held while the pointer or focus is on it; a
-  fault's message, its sign in red before the words, stays until its × (Manhwara's, H3).
+  fault's message, its sign in red before the words, stays until its × (Manhwara's, H3). What can
+  be made only for good (a thing deleted on a server) is made as the message goes with Undo not
+  pressed, which the message tells the app, never by a timer of the app's own (H9): held, the
+  message outlasts one, and a late Undo would put back the screen alone. Over an open dialog it
+  stands at the same place above the dialog, its Undo pressed without closing it, and stays as the
+  dialog closes (H9).
 - **Settings:** its sections as upright tabs on one screen, each a link, each section's settings
   in groups (*What each part may vary*, the Settings pattern).
 - Controls 40 px high; the one small size 32 px (a small button, a small icon button, a control
-  set in a row); the scrollbar drawn in the theme.
+  set in a row); the scrollbar drawn in the theme, telling the app as the hand takes it and lets
+  go (H9), so a page that loads as it is scrolled can wait for the hand.
 
 ---
 
@@ -1177,7 +1189,7 @@ never edits this file, the kit or its copy of it.
    The change goes into this file and the kit in one commit, becomes the next numbered change
    below, and is tagged `H<n>` in house-style's git. A request declined goes under *Declined* with its reason,
    so it is not asked again; a request answered leaves the project's § Next in the carry.
-3. **Carried.** The kit at `H<n>` is copied into the project whose request it answers (for a
+3. **Carried**, by `CARRY.md`, read whole first. The kit at `H<n>` is copied into the project whose request it answers (for a
    change the owner asked for directly, the project that uses it first), its build and test
    command run there; green, it is committed at `H<n>`, its manifest line moved, and its § Next
    gains the named check *H<n> on the real target: <what changed>*, closed by the owner's word
@@ -1306,4 +1318,15 @@ never edits this file, the kit or its copy of it.
 - **H9** — open. The owner's picks of 2026-12-13
   (`reviews/facet-menu-2026-12-13/taste.html`): a filter's facets with no ✓, no × and no room for
   them, a pick told by the accent and a thing left out by the strike; the search field over facets
-  drawn as the menu's head; a link inside a grey line in ink, the accent under the pointer.
+  drawn as the menu's head; a link inside a grey line in ink, the accent under the pointer. Faults
+  Manhwara and Agora found (`reviews/h9-2026-12-13/part-1-designs.md`): no tooltip over the menu
+  its own button opened; `say` telling the app when its Undo is let go (`gone`); a dialog opened by
+  the pointer showing no ring on its first control; the message over an open dialog, its Undo
+  pressed there (it stands inside the dialog while that is open, so an app's own check counting a
+  dialog's parts may have to leave `.hk-messages` out); `layerKey` taking keys the owner changes, as
+  a function, and returning what drops the shortcut; a panel at the window's side (`kind: 'side'`).
+  A list filled in steps measures only the rows written (an app that changes how titles are drawn
+  calls `fitColumns(list, true)`), and one whose first row has no cells no longer throws. The
+  scrollbar's track works under Preact, its method no longer named as its attribute; it reads once
+  a frame and says `hold`; its attributes and `hk-status`'s `heading` are typed. A long text keeps
+  its line breaks, those of its markup too, so it is written on one line where it has none.

@@ -36,6 +36,20 @@ How each is mended: `part-1-designs.md` (9 measured, nothing to build).
 9. **What a moving layer brings under a still pointer** marked as under it (Manhwara, A3).
 10. **`hk-status`'s `heading`** typed and observed; **`hk-more`** keeping line breaks (Manhwara, B14).
 
+### Filed since (read up to Manhwara 5c8b8d6, Agora 1c466e5), not begun
+
+As their § Next says them; the kit's code not read for them yet.
+
+11. **The filled danger button** (`.hk-button.danger.primary`) turns the accent's colour under the
+    pointer: its own red, mixed as the accent is (Manhwara).
+12. **The tooltip of a thing off the window reached by a key:** the scroll focus brings hides it at
+    once; shown once that scroll is over (Manhwara). Its other ask, a tooltip only where the text is
+    cut short, goes with part 4's few tooltips (Agora does it by hand too).
+13. **A stacked setting row holding two controls:** a slider's value lands under the pills, not at
+    the name line's end (Manhwara).
+14. **`hk-themes-bring-back` before its `hk-themes` is upgraded** throws (`presets` of undefined), and
+    the group heading's alignment rule misses it, reaching a direct button only (Agora).
+
 ## 2 — Small variants and places (a picture of each, agreed at once)
 
 Badge good, danger, outlined neutral and filled *New*; a notice in danger; a ring's size; an

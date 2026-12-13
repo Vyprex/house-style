@@ -36,7 +36,6 @@ expected), does the test follow?
 **H8 tagged (12-13)** on its gate, `--changed 5fd11f2`: 263 ran, 263 caught, 0 missed (9638 s,
 1 at once at 0.9 GB free); 310 listed unrun, the owner's to name. *Changes* H8 dated 12-13. No
 whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
-`INTERFACE.md` *How it changes* 3 to point to `KIT.md` *A first carry* at a tag (a kit change).
 Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
@@ -46,15 +45,16 @@ the owner's line in its own session, Screen 5 too.
 word): 1 to 8 and 10 built with their checks, 9 nothing to build. Faults of 1, 2, 3, 5, 6, 7, 8: 36 ran, 31 caught, 5
 missed; mended, 4 rerun: 3 caught, 1 missed (two faults taken out). Of 4 and 10: 23 ran, 23 caught,
 0 missed. `columns.js` measures the rows written alone: 493 → 129 ms over 150 rows filled in steps,
-1013 → 235 with continue buttons. **Exact next step:** `INTERFACE.md` (the rules of 1, 2, 6, 7, 8,
-`hold`, a long text's line breaks at *A long text, folded*; *Changes* H9 naming all) and
-`options.js`: `say`'s line (611) for `gone`, the scrollbar's for `hold`, `hk-more`'s (665) for its
-line breaks (a text wrapped in its markup shows them); then 3 and 6 looked at by eye.
+1013 → 235 with continue buttons. Its rules are in `INTERFACE.md` (*Changes* H9 names all; *How it
+changes* 3 points to `CARRY.md`) and `options.js`; 3, 6 and the long text's line breaks looked at by
+eye, as designed (Midnight only, headless).
+**Exact next step:** the faults filed since the sorting, `sorting.md` *Filed since* (read up to
+Manhwara 5c8b8d6, Agora 1c466e5), each designed in `part-1-designs.md`, mended with its check and
+fault; then part 3, the icons.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
-diff, flyouts, the prototype bar. It holds what Manhwara (6c86918) and Agora (38d9b3d) filed up to
-12-13 and stands over § Next's H9 entry; both read again before the variants and before the tag.
+diff, flyouts, the prototype bar. It stands over § Next's H9 entry; both read again before the variants and before the tag.
 Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
 `.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
