@@ -6,24 +6,12 @@
 house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H7 tagged** (12-02) on its items' gates; *Changes* H7 in `INTERFACE.md`; Agora is at H7.
-**H8 tagged** (12-13), below; Manhwara and Agora at H7 until their carries.
-**Closing-layout check (12-02):** H8's *Changes* names `kit/web/tools/closing-layout.mjs`; each carry
-from H8 adds `node house-kit/tools/closing-layout.mjs src` to the check step.
-No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`).
-**In H8, done and gated (for *Changes*):** the row end *swap* (Stacked default, *In a line*),
-`choosing.js`'s pointer row, the bell panel's foot switch out (2d66088), 5b23fed, f257937, bedf434,
-1e66af3, b3b1ff7, 41226e9 (`--changed 6237833`: 12 ran, 12 caught, 0 missed), 586bc9f, 75926d8,
-9a62503, 07e72c7, 94646b4 (*Movement*), ae99e14, 92902b3, e9df70c and 77fca46 (*Order*), 838cb16
-and 040fb47 (no layer takes a history entry), Back 1–3 and 6 (gate 420dd07; 4 asked of Manhwara
-and Agora; 5 with the first window with no toolbar), 4e41761 (stacked arrow), 9ebfe15 (⌘[),
-d50a805 (themes), the gate narrowed (e85318f: 164 run, 162 listed). **Open:** the cursor probe
-again (A, B; the owner: later). **Watched at low memory:** controls' *long text: pressed back
-while it moves* and *marker: … eases in*; `options.js` always taking the catalogue (59fe92b).
-**Manhwara's carry landed** (12-10, da9f56d); its *H7 on the real target* waits on the owner's use.
-**Requests done 12-11 (how, Claude's call), same gate:** 2120c60, 1b7b412, b25a870, 55541f3,
-d49f039, 7259dd8, 85c44e4, 7576293; 338b47c (12-12, a shortcut closes what it opened).
-**Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …* and
+**H8 tagged** (12-13), below; Manhwara and Agora at H7 until their carries, each adding
+`node house-kit/tools/closing-layout.mjs src` to its check step. Sonora's and Prospera's
+`AppTheme.kt` keep `#e890a8`. **Open:** the cursor probe again (A, B; the owner: later).
+Manhwara's *H7 on the real target* waits on the owner's use. **Watched at low memory:**
+controls' *long text: pressed back while it moves* and *marker: … eases in*; `options.js`
+always taking the catalogue (59fe92b). **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …* and
 *tabs stage: four …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
@@ -51,8 +39,21 @@ not waiting for H8's tag** (prose, outside the gate). **Written (12-12):** `KIT.
 carry*, points 1–6 and the brief's template, Step 5 pointing to it; the owner agreed its four
 calls beyond the review (the brief committed into the project, the inventory seeded by house-style
 and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
-`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). **Exact next step,
-the owner's to choose:** Manhwara's and Agora's H8 carries (Step 5, each in its own session,
+`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). Manhwara's H8 carry
+started 12-13 in its own session, the owner pasting the line to take points 2–5.
+**Proposed 12-13, waiting on the owner's word** (the owner: carries still leave the project too
+much freedom; why does it not always read what it needs): (1) `CARRY.md`, a prompt of its own the
+project's session follows at every carry, Step 5 and *A first carry* moved into it (KIT.md keeps
+house-style's side, the brief); (2) rule 14 of `templates/AGENTS.md` (shared, word for word) gains:
+a change to the `**House interface:**` line or the kit copy follows house-style's `CARRY.md`, read
+whole first; (3) `session-start.sh` says when the project is behind the latest tag, naming
+`CARRY.md`; (4) a shared project hook refuses a commit moving that line unless
+`docs/carry-H<n>.md` holds the passes' numbers and what was not checked. Rests on: rule 14 silent
+on carries (checked 12-13), H7's brief improvised, H8's needing a paste; enforced numbers held in
+house-style's `commit-msg`. Weighed: a pointer to KIT.md alone (two readers in one prompt); the
+rule without the hook (reading is what failed); the hook alone (catches only at the end). Cost:
+shared text and hooks into every project at its next sync (`check-shared.sh`).
+**Exact next step, the owner's to choose:** the proposal above; then Manhwara's and Agora's H8 carries (Step 5, each in its own session,
 taking *A first carry*'s points 2, 4 and 5); the talk over the facet menu and C1 above; H9's
 sorting put to the owner.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
