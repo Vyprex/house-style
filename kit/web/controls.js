@@ -627,7 +627,8 @@ define('hk-fit', HkFit);
  * <hk-more><p>a description</p></hk-more> (H5, item 13): a text of six lines or more cut at three
  * ([cut], kit.css), with More / Less, an inline button, under it; a shorter one whole, no button,
  * so More never hides a line or two. Measured again as its width or its words change (the app may
- * write them later). [open] while the whole text shows.
+ * write them later). Its line breaks are kept, so it is written on one line where it has none. [open]
+ * while the whole text shows.
  */
 class HkMore extends HTMLElement {
     connectedCallback() {

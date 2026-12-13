@@ -1,12 +1,18 @@
 # H9 part 1 — how each fault is mended (designed 2026-12-13)
 
-**Built 12-13 with their checks: 1, 2, 3, 5, 6, 7, 8 (their faults' numbers in `STATUS.md` § Now).
-Of 10, `heading` typed. Not begun: 4, the rest of 10.** Where the code differs from the design below, or adds to it:
+**Built 12-13 with their checks: 1 to 8 and 10 (their faults' numbers in `STATUS.md` § Now).** Where the code differs from the design below, or adds to it:
 - **1** also covers focus by a key: `show()` is the one place for both.
 - **2** `gone` is called only for a message with `undo`. *messages pile up* plants on `before?.go();`.
 - **3** the quiet focus follows the planted line, whose text is kept. The browser focuses the control
   before it is made quiet, so `tooltip.js` asks for the ring in a microtask, once the act is done:
   else an icon button first in the dialog would show its tooltip.
+- **4** `fitColumns(list, 'written')` is the observer's; `true` still measures all. The column is not
+  kept beside the words. Two costs the design did not know were the larger part of what grew: the gap
+  tried on the list restyled every row, so it is tried on the title's cell alone (`--hk-gap`); asking
+  whether a button is drawn works out its row's style, so only the widest kept is asked. Same device,
+  same hour, `node kit/measure/fill-in-steps.mjs`: before 38 51 53 73 80 99 99 = 493 ms, with
+  continue buttons 1013; after 15 19 19 20 21 22 13 = 129 ms, with them 235: a step no longer grows
+  with the rows drawn before it.
 - **5** the method `page` is `press`. Changes made inside a frame are drawn in it by the
   `ResizeObserver`, which sees a child come; the frame's own read then has nothing left to do.
   `hold` is said through one method, `held`, for all three parts. The types check leaves out an
@@ -18,6 +24,7 @@ Of 10, `heading` typed. Not begun: 4, the rest of 10.** Where the code differs f
   region is now a child of an open dialog: two reads of `layers.test.mjs` leave it out (`layersOpen`,
   the dialog's parts as it closes), and a project's own check may need to: said in *Changes*.
 - **7** keys given as a function may return a string, an array or nothing.
+- **10** `pre-line` keeps the breaks of the markup too: a text wrapped in its source shows them.
 - **8** `kind: 'side'` is left open by `away`, the one place for scroll and resize.
 
 ## The five missed (12-13): mended

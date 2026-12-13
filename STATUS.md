@@ -43,11 +43,13 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
 **Part 1 (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
-word): 1, 2, 3, 5, 6, 7, 8 built with their checks, faults: 36 ran, 31 caught, 5 missed; mended, 4
-rerun: 3 caught, 1 missed (two faults taken out). Of 10, `heading` typed. **Exact next step:** 4
-(`columns.js`), its design and timing there, timed again after (`kit/measure/fill-in-steps.mjs`); the
-rest of 10 (`pre-line`); their faults by name; 3 and 6 looked at by eye; `INTERFACE.md` (rules,
-*Changes* H9, `hold` too) and `options.js`: `say`'s line (611) for `gone`, the scrollbar's for `hold`.
+word): 1 to 8 and 10 built with their checks, 9 nothing to build. Faults of 1, 2, 3, 5, 6, 7, 8: 36 ran, 31 caught, 5
+missed; mended, 4 rerun: 3 caught, 1 missed (two faults taken out). Of 4 and 10: 23 ran, 23 caught,
+0 missed. `columns.js` measures the rows written alone: 493 → 129 ms over 150 rows filled in steps,
+1013 → 235 with continue buttons. **Exact next step:** `INTERFACE.md` (the rules of 1, 2, 6, 7, 8,
+`hold`, a long text's line breaks at *A long text, folded*; *Changes* H9 naming all) and
+`options.js`: `say`'s line (611) for `gone`, the scrollbar's for `hold`, `hk-more`'s (665) for its
+line breaks (a text wrapped in its markup shows them); then 3 and 6 looked at by eye.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the

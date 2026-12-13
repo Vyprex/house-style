@@ -120,6 +120,52 @@ const fontDone = await p.js(fitNow), fontFit = [await judged('updated', 24)];
 for (const width of [800, 900, 1000]) { await resize(width); await settled(); fontFit.push(await judged('updated', 24)); }
 ok(fontStyled === fontBefore && fontDone !== fontStyled && fontFit.every(f => f.good) && Math.max(...fontFit[0].d.words) > 200,
     `fonts loaded: the titles measured again, the columns fitted to them, at 656 and wider again (${fontBefore} → ${fontStyled} → ${fontDone}; ${fontFit.map(f => f.want.stage + (f.good ? '' : ' wrong: ' + JSON.stringify(f))).join(', ')})`);
+// Rows written: those alone measured, the rest kept (H9; a list filled in steps paid at each for every
+// row before). Kept only while it holds: words changed in place, which no observer hears, are
+// measured at the next write, and a row hidden since counts no more. Told by the measures read, each
+// row's, and by the track the title is given; the list's own style never tries a gap it does not keep.
+await onStage('gap=24&picture=cover&continue=on', 1400);
+await p.js(`(() => { const l = window.l = document.getElementById('list'), rows = window.rows = [...l.querySelectorAll('.hk-row')]; window.titleOf = i => rows[i].querySelector('.hk-row-text > :first-child');
+    window.goingOf = i => rows[i].querySelector('.hk-progress-button > span:first-child');
+    window.read = { titles: new Set(), buttons: new Set() };
+    const range = Range.prototype.getBoundingClientRect, box = Element.prototype.getBoundingClientRect;
+    Range.prototype.getBoundingClientRect = function () { const r = rows.indexOf(this.startContainer.parentElement?.closest('.hk-row')); if (r >= 0) read.titles.add(r); return range.call(this); };
+    Element.prototype.getBoundingClientRect = function () { if (this.matches('.hk-progress-button')) read.buttons.add(rows.indexOf(this.closest('.hk-row'))); return box.call(this); };
+    window.gaps = new Set(); new MutationObserver(rs => { for (const r of rs) gaps.add(/--hk-gap-shown: ([^;]*)/.exec(r.oldValue ?? '')?.[1] ?? 'none'); }).observe(l, { attributes: true, attributeOldValue: true, attributeFilter: ['style'] });
+    window.does = async act => { read.titles.clear(); read.buttons.clear(); act(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        return { titles: [...read.titles].join(), buttons: [...read.buttons].join(), title: parseFloat(/minmax\\(([\\d.]+)px, 1fr\\)/.exec(l.style.getPropertyValue('--hk-columns-shown'))?.[1]), going: parseFloat(l.style.getPropertyValue('--hk-continue')) }; };
+})()`);
+const doing = async act => JSON.parse(await p.js(`(async () => JSON.stringify(await does(() => { ${act} })))()`));
+const longTitle = 'The Sword Saint Who Read Every Manual Twice Before Breakfast', longGoing = 'Chapter 1042 of 1060';
+const keptTo = {
+    long: await doing(`titleOf(2).textContent = ${JSON.stringify(longTitle)}; goingOf(2).textContent = ${JSON.stringify(longGoing)};`),
+    other: await doing(`titleOf(4).textContent = 'Ash'; goingOf(4).textContent = 'Chapter 2';`),
+    inPlace: await doing(`titleOf(5).firstChild.data = ${JSON.stringify(longTitle + ' Again')}; goingOf(5).firstChild.data = ${JSON.stringify(longGoing + ' again')}; titleOf(4).textContent = 'Ashes';`),
+    icon: await doing(`for (const e of [titleOf(5), goingOf(5)]) { const i = document.createElement('span'); i.style.cssText = 'display: inline-block; width: 40px'; i.innerHTML = '<svg width="40" height="10" style="display: block"></svg>'; e.append(i); }`),
+    iconGone: await doing(`for (const e of [titleOf(5), goingOf(5)]) e.lastElementChild.remove();`),
+    hidden: await doing(`rows[5].style.display = 'none'; titleOf(4).textContent = 'Ash';`),
+    movedBack: await doing(`rows[5].style.display = ''; rows[5].after(rows[3]);`),
+    all: await doing(`import('../web/columns.js').then(m => m.fitColumns(l, true));`),
+};
+const tried = JSON.parse(await p.js(`JSON.stringify({ gaps: [...gaps], left: [...l.querySelectorAll('.hk-row > *')].some(c => c.style.getPropertyValue('--hk-gap')), rows: rows.length })`));
+ok(keptTo.long.titles === '2' && keptTo.other.titles === '4' && keptTo.movedBack.titles === '3' && keptTo.all.titles.split(',').length === tried.rows && keptTo.all.buttons.split(',').length === tried.rows,
+    `rows written: their titles alone measured, a row put back too; every one when asked (${JSON.stringify(keptTo)})`);
+ok(keptTo.other.title === keptTo.long.title && keptTo.long.title > 300 && keptTo.movedBack.title === keptTo.inPlace.title && keptTo.all.title === keptTo.inPlace.title,
+    `rows written: the longest title, kept, still counts (${JSON.stringify(keptTo)})`);
+ok(keptTo.inPlace.title > keptTo.long.title && keptTo.inPlace.going > keptTo.long.going,
+    `rows written: words changed in place are measured at the next write (${JSON.stringify(keptTo)})`);
+ok(keptTo.icon.title === keptTo.inPlace.title + 40 && keptTo.icon.going === keptTo.inPlace.going + 40 && keptTo.iconGone.title === keptTo.inPlace.title && keptTo.iconGone.going === keptTo.inPlace.going,
+    `rows written: a picture written into a title and a button, their words the same, measured (${JSON.stringify(keptTo)})`);
+ok(keptTo.hidden.title === keptTo.long.title && keptTo.hidden.going === keptTo.long.going,
+    `rows written: a row hidden since it was measured counts no more (${JSON.stringify(keptTo)})`);
+ok(keptTo.long.buttons === '2' && keptTo.other.buttons === '4' && keptTo.movedBack.buttons === '3' && keptTo.other.going === keptTo.long.going && keptTo.long.going > 144,
+    `rows written: their continue buttons alone measured, the widest, kept, still counts (${JSON.stringify(keptTo)})`);
+ok(!tried.gaps.includes('12px') && tried.gaps.includes('24px') && !tried.left, `rows written: no gap tried on the list, which would reach every row's style, none left on a cell (${JSON.stringify(tried)})`);
+// A row with no cells standing in for one not yet filled, first in the list: the columns as before.
+const standIn = JSON.parse(await p.js(`(async () => { const shown = () => l.style.getPropertyValue('--hk-columns-shown'), before = shown(), empty = Object.assign(document.createElement('div'), { className: 'hk-row' });
+    await does(() => rows[0].before(empty)); const headed = shown();
+    await does(() => l.querySelector('.hk-list-head').remove()); const headless = shown(); empty.remove(); return JSON.stringify({ before, headed, headless }); })()`));
+ok(standIn.before && standIn.headed === standIn.before && standIn.headless === standIn.before, `rows written: an empty row first in the list, standing in for one not yet filled, leaves the columns as they were (${JSON.stringify(standIn)})`);
 // A row that opens its series: the picture and title a link, only as wide as they are; the pointer,
 // the title in the accent under it; a click opens, the tick box still only picks; on a cover the
 // picture keeps its ground and the title its weight.

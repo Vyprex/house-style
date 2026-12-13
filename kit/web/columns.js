@@ -14,10 +14,13 @@
 // hide, "2" the next, and so on (up to 6). This writes on the list --hk-gap-shown, the gap in use,
 // and --hk-columns-shown, its columns as shown; data-hk-hiding names the ranks hidden, and
 // data-hk-squeezed says the title is below its floor. Every list on the page (hk-picks, .hk-list)
-// is fitted again when its width changes; its titles are measured again when rows are written into
-// it and when fonts load. An app that changes a list's --hk-columns without writing rows calls
-// fitColumns(list). A grid of covers or a list of cards in one row is fitted here too (fitOneRows,
-// below), and a list's continue buttons given one width (fitContinue, below).
+// is fitted again when its width changes, and when rows are written into it, the rows written alone
+// measured: a title's width is kept with its words (H9: a list filled in steps paid at each for every
+// row before). When fonts load every title is measured again. An app that changes a list's
+// --hk-columns without writing rows calls fitColumns(list); one that changes how titles are drawn
+// (their font, a mark in them shown by a class), fitColumns(list, true). A grid of covers or a list
+// of cards in one row is fitted here too (fitOneRows, below), and a list's continue buttons given one
+// width (fitContinue, below).
 
 const lists = 'hk-picks, .hk-list';
 const ownedBy = list => e => e.closest(lists) === list;
@@ -41,16 +44,33 @@ function tracksOf(template) {
 const floorOf = track => parseFloat(/^minmax\((.*),.*\)$/.exec(track)?.[1] ?? track) || 0;
 
 /**
- * How wide the title's cell must be for each title in the list's rows, the longest first: from the
- * cell's start to the furthest end of its words and pictures, whether or not they are cut now. None
- * with no rows.
+ * What each row's title, and each continue button, was measured at: { words, width }. Good while its
+ * words are the same (a framework may change them in place, unheard) and nothing was written into it
+ * (forget).
  */
-function titleWidths(list, at) {
+const titles = new WeakMap(), buttonWidths = new WeakMap();
+/** A write heard: the row or button it is in, and those it brings, to be measured again. */
+function forget({ target, addedNodes }) {
+    const at = target instanceof Element ? target : target.parentElement;
+    titles.delete(at?.closest('.hk-row'));
+    buttonWidths.delete(at?.closest(continues));
+    for (const n of addedNodes) if (n instanceof Element) for (const e of [n, ...n.querySelectorAll(`.hk-row, ${continues}`)]) { titles.delete(e); buttonWidths.delete(e); }
+}
+
+/**
+ * How wide the title's cell must be for each title in the list's rows, the longest first: from the
+ * cell's start to the furthest end of its words and pictures, whether or not they are cut now; a row
+ * kept (titles) not laid out for it, unless `all`. None with no rows.
+ */
+function titleWidths(list, at, all) {
     const range = document.createRange();
     const widths = new Set();
     for (const row of list.querySelectorAll('.hk-row')) {
         const cell = row.children[at];
         if (!cell || !ownedBy(list)(row)) continue;
+        // One not drawn now is measured, and comes to nothing.
+        const words = cell.textContent, kept = titles.get(row);
+        if (!all && kept?.words === words && row.checkVisibility()) { widths.add(kept.width); continue; }
         let most = 0;
         const start = cell.getBoundingClientRect().left;
         const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
@@ -64,7 +84,7 @@ function titleWidths(list, at) {
             else continue;
             most = Math.max(most, end - start);
         }
-        if (most > 0) widths.add(Math.ceil(most));
+        if (most > 0) { widths.add(Math.ceil(most)); titles.set(row, { words, width: Math.ceil(most) }); }
     }
     return [...widths].sort((a, b) => b - a);
 }
@@ -72,10 +92,18 @@ function titleWidths(list, at) {
 /** Each list's titles' widths, kept between resizes. */
 const measured = new WeakMap();
 
-/** Fits a list's columns to its width; `measure` measures its titles again. */
+/**
+ * Fits a list's columns to its width; `measure` measures its titles again, 'written' only those
+ * written since.
+ */
 export function fitColumns(list, measure = false) {
     if (!list.isConnected || list.getBoundingClientRect().width === 0) return;
-    const row = [...list.querySelectorAll('.hk-list-head, .hk-row')].find(ownedBy(list));
+    // The first with cells: a row may stand in for one not yet filled, empty.
+    const ls = getComputedStyle(list);
+    const tracks = tracksOf(ls.getPropertyValue('--hk-columns'));
+    const title = tracks.indexOf(ls.getPropertyValue('--hk-title').trim());
+    const filled = [...list.querySelectorAll('.hk-list-head, .hk-row')].filter(r => r.children[title] && ownedBy(list)(r));
+    const row = filled[0], firstRow = filled.find(r => r.matches('.hk-row'));
     // Read before anything is written, so the list is laid out once.
     const rs = row && getComputedStyle(row);
     const room = row ? row.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight) : 0;
@@ -84,14 +112,10 @@ export function fitColumns(list, measure = false) {
     delete list.dataset.hkHiding;
     list.removeAttribute('data-hk-squeezed');
     if (!row) return;
-    const ls = getComputedStyle(list);
-    const tracks = tracksOf(ls.getPropertyValue('--hk-columns'));
-    const title = tracks.indexOf(ls.getPropertyValue('--hk-title').trim());
-    if (title < 0) return;
-    if (measure || !measured.has(list)) { measured.set(list, titleWidths(list, title)); fitContinue(list); }
+    if (measure || !measured.has(list)) { measured.set(list, titleWidths(list, title, measure === true)); fitContinue(list, measure === true); }
     // The continue buttons' column, floor and width, at least what the widest of them needs.
     const need = parseFloat(list.style.getPropertyValue('--hk-continue')) || 0;
-    const going = [...([...list.querySelectorAll('.hk-row')].find(ownedBy(list))?.children ?? [])].findIndex(c => c.matches(continues));
+    const going = [...(firstRow?.children ?? [])].findIndex(c => c.matches(continues));
     if (going >= 0 && need) tracks[going] = widened(tracks[going], need);
     const words = measured.get(list);
     const rankOf = i => row.children[i]?.dataset.hkHide;
@@ -102,12 +126,15 @@ export function fitColumns(list, measure = false) {
     // The title's track for each title at a gap, the longest first: its cell's margins follow the
     // gap where a tick box or a toggle stands before it (kit.css), read on a row as the titles were. Rows not
     // yet measured: the floor.
-    const titleCell = ([...list.querySelectorAll('.hk-row')].find(ownedBy(list)) ?? row).children[title];
+    const titleCell = (firstRow ?? row).children[title];
     const needsAt = gap => {
         if (!words.length) return [floorWritten];
-        set('--hk-gap-shown', gap + 'px');
+        // The gap tried on that one cell: written on the list it reaches every row's style (H9).
+        titleCell.style.setProperty('--hk-gap', gap + 'px');
         const c = getComputedStyle(titleCell);
-        return words.map(w => w + parseFloat(c.marginLeft) + parseFloat(c.marginRight));
+        try {
+            return words.map(w => w + parseFloat(c.marginLeft) + parseFloat(c.marginRight));
+        } finally { titleCell.style.removeProperty('--hk-gap'); }
     };
     const wide = needsAt(mostGap), close = needsAt(least);
     // Where between 12 and the list's gap a room that grows as the gap narrows is just enough: short
@@ -154,7 +181,7 @@ export function fitColumns(list, measure = false) {
 // a card's past a one-row list's line too, the widest rounded up, and writes it on the list (hk-picks, .hk-list or .hk-card-list, the
 // nearest) as --hk-continue. A row's column holding them is widened to it here, floor and width
 // (fitColumns); elsewhere the app writes their room max(<its width>, var(--hk-continue, 0px)).
-// Measured again as buttons are written and fonts load.
+// Measured again as buttons are written, those alone (buttonWidths), and every one as fonts load.
 const continues = '.hk-progress-button', holders = 'hk-picks, .hk-list, .hk-card-list';
 /** A track at least `need` px: minmax(floor, width)'s both, or the length itself. */
 function widened(track, need) {
@@ -163,20 +190,27 @@ function widened(track, need) {
     const width = parseFloat(m[2]);
     return `minmax(${Math.max(parseFloat(m[1]) || 0, need)}px, ${Number.isNaN(width) ? m[2].trim() : Math.max(width, need) + 'px'})`;
 }
-/** Writes on a list what its widest continue button needs, as --hk-continue; none, nothing. */
-export function fitContinue(holder) {
+/**
+ * Writes on a list what its widest continue button needs, as --hk-continue; none, nothing. Each is
+ * measured, or with `every` false only those written since.
+ */
+export function fitContinue(holder, every = true) {
     const all = [...holder.querySelectorAll(continues)].filter(b => b.closest(holders) === holder);
     // None drawn (a column hidden, a list not shown): what was measured stands.
-    if (all.length && !all.some(b => b.getClientRects().length)) return;
+    if (all.length && !all.some(b => b.checkVisibility())) return;
     // A card past a one-row list's line counts as well, drawn for the measure alone (never painted),
     // so the width is the same however many cards the line holds, and one coming into it is not cut.
     const past = [...holder.querySelectorAll(':scope > [data-hk-past]')];
     for (const card of past) card.removeAttribute('data-hk-past');
-    const buttons = all.filter(b => b.getClientRects().length);
-    const kept = buttons.map(b => b.style.width);
+    const isKept = b => !every && buttonWidths.get(b)?.words === b.textContent, widthOf = b => buttonWidths.get(b)?.width ?? 0;
+    const buttons = all.filter(b => !isKept(b) && b.checkVisibility());
+    // Of those kept, the widest drawn: asked from the widest down, as each asked works out its row's style.
+    const kept = all.filter(isKept).sort((a, b) => widthOf(b) - widthOf(a)).find(b => b.checkVisibility());
+    const written = buttons.map(b => b.style.width);
     for (const b of buttons) b.style.width = 'max-content';
-    const need = Math.ceil(Math.max(0, ...buttons.map(b => b.getBoundingClientRect().width)));
-    buttons.forEach((b, i) => { b.style.width = kept[i]; });
+    for (const b of buttons) buttonWidths.set(b, { words: b.textContent, width: b.getBoundingClientRect().width });
+    const need = Math.ceil(Math.max(0, ...buttons.map(widthOf), widthOf(kept)));
+    buttons.forEach((b, i) => { b.style.width = written[i]; });
     for (const card of past) card.setAttribute('data-hk-past', '');
     if (need) holder.style.setProperty('--hk-continue', need + 'px'); else holder.style.removeProperty('--hk-continue');
 }
@@ -216,20 +250,21 @@ const resized = new ResizeObserver(entries => {
 function watchAll() {
     for (const list of document.querySelectorAll(`${lists}, ${oneRows}, .hk-card-list`)) if (!watched.has(list)) { watched.add(list); resized.observe(list); }
 }
-// Rows written into a list: its titles measured and the list fitted again (a new list is fitted by
+// Rows written into a list: their titles measured and the list fitted again (a new list is fitted by
 // its first resize); cards written, their continue buttons measured again.
 const written = new MutationObserver(records => {
     watchAll();
     const touched = new Set(), grids = new Set(), cards = new Set();
     for (const r of records) {
+        forget(r);
         const at = r.target instanceof Element ? r.target : r.target.parentElement;
         const list = at?.closest(lists), holder = at?.closest(holders);
         if (list && watched.has(list)) touched.add(list);
         if (holder?.matches('.hk-card-list')) cards.add(holder);
         if (at?.matches(oneRows) && watched.has(at)) grids.add(at);
     }
-    for (const list of cards) fitContinue(list);
-    for (const list of touched) fitColumns(list, true);
+    for (const list of cards) fitContinue(list, false);
+    for (const list of touched) fitColumns(list, 'written');
     fitOneRows([...grids]);
 });
 // Fonts loaded: every title and continue button measured again, in the font it is drawn in.

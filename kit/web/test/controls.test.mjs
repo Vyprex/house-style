@@ -1736,6 +1736,12 @@ const cutLater = JSON.parse(await p.js(`JSON.stringify({ ...${moreLook(`document
 await p.js(`document.getElementById('more-drawn').remove()`); await settled();
 ok(!drawnOpen.marked && !drawnOpen.running && drawnOpen.height === drawnOpen.whole && cutLater.cut && !cutLater.marked && !cutLater.running && cutLater.clamped && cutLater.height === cutLater.lines,
     `long text: one drawn open, or cut once its words come, shows still (${JSON.stringify({ drawnOpen, cutLater })})`);
+// Its own line breaks kept (H9), a blank line one too, each counted to the six that are cut.
+await p.js(`(() => { const m = document.createElement('div'); m.id = 'more-broken'; m.innerHTML = '<hk-more><p>One.\\n\\nTwo.\\nThree.</p></hk-more><hk-more><p>One.\\nTwo.\\n\\nThree.\\nFour.\\nFive.</p></hk-more>'; ${ml}.after(m); })()`); await p.drawn();
+const broken = JSON.parse(await p.js(`JSON.stringify([...document.querySelectorAll('#more-broken > hk-more')].map(m => { const t = m.querySelector(':scope > p'); return { lines: Math.round(t.scrollHeight / parseFloat(getComputedStyle(t).lineHeight)), shown: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)), cut: m.hasAttribute('cut') }; }))`));
+await p.js(`document.getElementById('more-broken').remove()`); await settled();
+ok(JSON.stringify(broken) === JSON.stringify([{ lines: 4, shown: 4, cut: false }, { lines: 6, shown: 3, cut: true }]),
+    `long text: its line breaks kept, a blank line one too, six of them cut at three (${JSON.stringify(broken)})`);
 }
 
 // The kinds under Animations (H7): each switched off on its own stills its parts, as Off does, and

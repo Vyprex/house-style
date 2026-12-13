@@ -1902,9 +1902,10 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 .hk-tag:where(a, button):hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 /* The description (hk-more, H5 item 13): 14 px in the muted grey, 820 at most. A text of six lines
    or more is cut at three (controls.js measures it, [cut]), More / Less, an inline button, under
-   it; a shorter one is whole and has no button, so More never hides a line or two. */
+   it; a shorter one is whole and has no button, so More never hides a line or two. The text's own
+   line breaks are kept (H9), a blank line too. */
 hk-more { display: block; max-width: 820px; color: var(--text-muted); font-size: var(--type-body); }
-hk-more > p { margin: 0; }
+hk-more > p { margin: 0; white-space: pre-line; }
 hk-more[cut] > p { overflow: hidden; interpolate-size: allow-keywords; }
 hk-more[cut]:not([open]) > p { height: 3lh; }
 hk-more[cut]:not([open]):not([data-hk-unfolding]) > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
