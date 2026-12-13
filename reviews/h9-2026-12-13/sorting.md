@@ -1,0 +1,73 @@
+# H9 sorted (2026-12-13, proposed, the owner's word on it waits)
+
+Read for it: `STATUS.md` § Next, *What waits for a project*; Manhwara's and Agora's § Next as of
+12-13 (Manhwara 6c86918, its carry's new requests included; Agora b180331); H8's *Changes*. Each
+request kept is one H8's *Changes* does not name; only where marked ✓ was the kit's code read for it
+too. A request of theirs left out by mistake is looked for again as each part begins.
+
+## In the kit, not yet gated
+
+The owner's three picks of 12-13 (fd7dded). Looked at by eye 12-13 in headless Chrome (Midnight
+only): the facets picked, left out and greyed; the field as the menu's head, empty and with names
+found; links in a card's grey line, at rest and under the pointer. All as picked.
+
+## 1 — Faults, no look to decide (recommended first)
+
+1. ✓ **A chip's tooltip over its own open menu:** the pointer back on a set filter's chip, its menu
+   still open, shows *Genres: Action* over the menu's first facet (seen 12-13; older than H9).
+   An opener whose layer is open shows no tooltip.
+2. ✓ **`say`'s Undo held past the app's 6 s** by the pointer or focus, so a late Undo puts back the
+   screen alone: the message tells the app when it lets the Undo go, and the app sends then
+   (Manhwara).
+3. **A dialog opened by the pointer from a text field** shows the ring on its first control: focus
+   put quietly (Manhwara).
+4. **`columns.js`:** every title measured again at each write (70 to 200 ms a step over the
+   Library's 150 rows): only the rows written; and a throw where the first row has no cells
+   (Manhwara).
+5. ✓ **`hk-scrollbar`:** its method `page` has its attribute's name, so Preact overwrites it (a dead
+   track); its size read at every batch of changes, not once a frame; no event as the hand takes and
+   lets go; `for`, `page` and `no-arrows` not typed, as Manhwara says (types not read here).
+6. ✓ **The message under an open dialog:** `.hk-messages` stands in the page, outside the top layer,
+   so its Undo cannot be pressed until the dialog closes (Agora).
+7. **`layerKey` for keys the owner changes:** read at the press, and a way to drop one (Manhwara).
+8. **A panel at the window's side** that a scroll or a resize leaves open (Manhwara's reader).
+9. **What a moving layer brings under a still pointer** marked as under it (Manhwara, A3).
+10. **`hk-status`'s `heading`** typed and observed; **`hk-more`** keeping line breaks (Manhwara, B14).
+
+## 2 — Small variants and places (a picture of each, agreed at once)
+
+Badge good, danger, outlined neutral and filled *New*; a notice in danger; a ring's size; an
+extra-wide dialog (880 to 960); answers with their description under them; a segmented's ground on
+`--surface-low`; an icon's dot kept in More; an action at a Settings tab's heading end; a setting
+that does nothing now, greyed with its reason in the value's place; a tick box with words outside a
+list; a rating in a grey line; a divider inside `hk-tags`.
+
+## 3 — Icons
+
+Manhwara's and Agora's lists as they stand in their § Next, in one pass: each its meaning and its
+Lucide name, one icon for one meaning (the kit has `move-up` already; Agora asks `arrow-up`). Icons
+with no element of their own (A1) with them.
+
+## 4 — Words and code
+
+Few tooltips and few descriptions, as two rules of `INTERFACE.md` (Agora's two; Manhwara asks the
+second too); relative time words in code (A5).
+
+## 5 — Large parts (recommended for H10)
+
+The several-line field, the code field and the diff block (Agora, Vocara, Novara); nested flyouts in
+a menu that scrolls; the prototype bar (Agora's `ui/proto/bar.js`, Manhwara's `Switcher.tsx`).
+Each is measured where it runs and drawn with variants first.
+
+## The plan recommended
+
+**H9 = 1 to 4, H10 = 5.** Rests on: Manhwara is in its H8 carry and works round much of part 1
+today, so the faults help soonest; part 5 is the largest and needs its looks agreed, and Agora has
+local stand-ins for all of it. *Weighed:* all in H9 (one carry fewer for each project, but the
+faults then wait on the fields' looks); the faults alone as H9 (soonest, but the icons and variants
+are small and would cost a carry of their own). *Not in:* A6 and A7 (a second app first), the cursor
+probe (the owner: later).
+
+**The gate** (put off by the owner, 12-13): the picks' 68 faults of `--changed a1ac910` are still
+owed. Recommended: run once, with part 1's, at part 1's end, so `kit.css` and `layers.js` are gated
+once and not twice. Its count is told again before it runs.

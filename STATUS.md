@@ -30,12 +30,15 @@ without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage 
 cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
 put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
 Run (12-13, 1 at once): catalogue 136, configurator 293, layers 259, list 206, list-options 210,
-places 37, restyles 7, types 32 checks, all ok; the other suites not run. No faults run yet.
-**Next:** the gate, `faults.mjs --changed a1ac910`, 68 faults (21 new or edited among them, so no run
-of those by name first), all 68 planted by `--planted`, about 45 to 70 min 1 at once: told the owner
-12-13, starts on the owner's go. 4 more listed unrun, the owner's to name (linked card title not lit,
-linked card link opens the series, only the first need, focus on what was set). Not yet looked at
-in Chrome by eye: `kit.html`'s menu with its field, the list's chips and linked cards.
+places 37, restyles 7, types 32 checks, then controls 295, reorder 86, themes 68, pick-menu 38,
+theme and closing-layout (no count printed): every suite passes.
+**The gate put off (the owner, 12-13: "lets skip the gate for now"), owed before H9's tag:**
+`faults.mjs --changed a1ac910`, 68 faults, 0 run, about 45 to 70 min 1 at once, all 68 planted by
+`--planted`; proposed to run once with part 1 of the sorting below, its count told again first. 4
+more listed unrun, the owner's to name (linked card title not lit, linked card link opens the
+series, only the first need, focus on what was set). **Looked at by eye (12-13)**, headless Chrome,
+Midnight only: the three picks stand as picked; one older fault found, a chip's tooltip over its
+own open menu (the sorting, 1.1).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
 with no toolbar). Asked, unanswered:
@@ -50,11 +53,12 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Exact next step:** the three picks' *Next* above. Then H9's
-sorting; Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
-`.creator` (600) to links.
-**H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
-not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
+**Exact next step:** the owner's word on H9's sorting, `reviews/h9-2026-12-13/sorting.md` (proposed
+12-13, not yet the owner's: H9 = ten faults, small variants, icons, words; H10 = the several-line
+and code fields, the diff, flyouts, the prototype bar). On a yes: its part 1, the faults in order.
+It takes in what Manhwara's carry and Agora filed up to 12-13 and stands over § Next's H9 entry.
+Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
+`.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
