@@ -31,5 +31,14 @@ system region's order and clock. Where the two apps differ, Manhwara's way is re
   does not say where *4 days ago* ends, so the rule is added there.
 
 Agora's short form (*5m*, *3h*; its drawer) stays its own: no second app has it. A suite of its own
-without a browser, like `catalogue`. **Not looked at yet:** whether the words must renew themselves as
-time passes, and how each app does that now.
+without a browser, like `catalogue`.
+
+*Drafted (12-13), not in the kit:* `part-4/time.js` and `part-4/test/time.test.mjs`, laid out as they
+go into `kit/web/`; 12 checks pass in Node, in the time zones of Berlin, New York and Kolkata.
+`newestFirst` and `englishRegionLocale` of Manhwara's file are left out: a sort and a helper, no words.
+Left to do: its faults, its catalogue line, the rule in *Words*, *Changes* H9.
+
+*Do the words renew themselves as time passes?* Looked at 12-13. Manhwara: never, a page left open
+keeps *5 min ago*. Agora: its session drawer's alone, each second (`tickLiveCountdowns`), the
+rest as each is drawn. Neither asked for it, so it is not in part 4: the module says once, and a
+screen that stays open says again as it draws. For the owner's word, whether the kit should do it.

@@ -442,6 +442,9 @@ pills there — and every one of them is rebuilt once the owner sees it.
 - An icon in a line of words (a lock before *Early access*, a sign of a state in a grey line) is
   their size a step up, 15 beside 13 px and 14 beside 12, in their colour, before them, its
   middle on their capitals', so the line keeps its height (H3).
+- In a list of hundreds of rows, and only there, an icon may be drawn with no element of its own
+  (the web kit's `maskIcons` and `data-mask`, H9; Manhwara's rows of chapters): in an icon button, a
+  grey line or a small one, as large, in the place and in the colour its svg would be.
 
 ### Stillness and layout
 
@@ -1352,4 +1355,5 @@ never edits this file, the kit or its copy of it.
   has its tooltip once that scroll is over; a stacked row holds pills and a slider, the slider's value
   on the name's line; `hk-themes-bring-back` may be written before its `hk-themes`, and after a group
   of settings' heading stands on its line (an app's own margin there goes). The icons Manhwara and
-  Agora asked for (*Icons and signs*), each app's own drawing of one going as it takes H9.
+  Agora asked for (*Icons and signs*), each app's own drawing of one going as it takes H9; and an
+  icon with no element of its own, `maskIcons` and `data-mask`, for a list of hundreds of rows.

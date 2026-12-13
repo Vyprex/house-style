@@ -129,11 +129,8 @@ html { scrollbar-color: var(--surface-variant) transparent; }
 hk-icon { display: inline-flex; flex: none; }
 /* An icon with no element of its own (data-mask="<name>", maskIcons in icons.js; H9, Manhwara's rows
    of chapters): the part's ::before in its colour, seen through the icon, as large as its svg would
-   be there. The icon itself comes from maskIcons, so no mask shorthand here, which would clear it. */
-[data-mask]::before {
-    content: ''; display: block; flex: none; width: var(--icon-size); height: var(--icon-size); background: currentColor;
-    mask-position: center; mask-size: contain; mask-repeat: no-repeat;
-}
+   be there. The icon itself is maskIcons' mask-image, filling the box as it has no size of its own. */
+[data-mask]::before { content: ''; display: block; flex: none; width: var(--icon-size); height: var(--icon-size); background: currentColor; }
 
 /* Figures of one width, wherever a number changes in place. */
 .hk-figures { font-variant-numeric: tabular-nums; }

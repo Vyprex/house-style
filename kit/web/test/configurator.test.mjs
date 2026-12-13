@@ -596,6 +596,27 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(ic[0] === iconNames.length && ic[1] === ic[0] && ic[2] === iconNames.map(n => n + ':' + lucideNames[n]).join() && ic[3] > 1 && ic[4] >= 150
         && ic[5] === '13px,15x15,true,6,true' && ic[6] === '12px,14x14,true,6,true',
         `icons stage: every icon drawn with its meaning and Lucide's name, in columns 150 wide at least; in words 15 beside 13 px, 14 beside 12, in their colour, 6 before them, the line no higher (${JSON.stringify(ic.filter((_, i) => i !== 2))})`);
+    // An icon with no element of its own (H9): each part with data-mask drawn as the same part with its
+    // svg. A pseudo-element has no box to ask for, so the two are read from the pixels: the same but for
+    // the rounding of a mask's edge (1 of 255 measured, 12-13), and something drawn in each.
+    await onStage('', 1400, 'icons');
+    await p.js(`document.getElementById('app-masks')?.scrollIntoView({ block: 'center' })`); await p.drawn();
+    const maskShot = await p.send('Page.captureScreenshot', { format: 'png' });
+    const mk = JSON.parse(await p.js(`new Promise(done => { const i = new Image(); i.onload = () => {
+        const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+        const masks = [...document.querySelectorAll('#app-masks > [data-mask]')];
+        const pixels = e => { const r = e.getBoundingClientRect(); return [r.width, r.height, g.getImageData(Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)).data]; };
+        done(JSON.stringify(masks.map(m => { const [w, h, a] = pixels(m), [tw, th, b] = pixels(m.previousElementSibling), ground = a.slice(0, 4);
+            let off = 0; b.forEach((v, n) => { off = Math.max(off, Math.abs(v - (a[n] ?? 255))); });
+            return [m.dataset.mask, w === tw && h === th, off, new Set(Array.from({ length: a.length / 4 }, (_, k) => a[k * 4])).size > 4, !m.querySelector('svg'), !!m.previousElementSibling.querySelector(':scope > svg.hk-icon')]; })));
+    }; i.src = 'data:image/png;base64,${maskShot.result.data}'; })`));
+    ok(mk.map(m => m[0]).join() === 'download,edit,close,locked,syncing' && mk.every(([, size, off, drawn, bare, twin]) => size && off <= 3 && drawn && bare && twin),
+        `icon as a mask: in an icon button, a small, a round, a grey line and a small line, pixel for pixel as with its svg (${JSON.stringify(mk)})`);
+    const again = JSON.parse(await p.js(`import('/web/icons.js').then(({ maskIcons, iconSvg }) => {
+        const rules = () => document.adoptedStyleSheets.flatMap(s => [...s.cssRules]).filter(r => r.selectorText?.startsWith('[data-mask=')).map(r => r.selectorText);
+        const before = rules().length; maskIcons('done', 'download', 'done'); const after = rules(); let said = ''; try { maskIcons('no-such'); } catch (e) { said = e.message; }
+        return JSON.stringify([before, after.length, new Set(after).size, said, rules().length]); })`));
+    ok(again.join('|') === '5|6|6|no house icon no-such|6', `icon as a mask: a name asked for again makes no second rule, one the kit has not throws (${JSON.stringify(again)})`);
     // The scrollbar (11-26): two boxes 220 high on --surface, forty chapters and two; the first's bar
     // shown over its edge, the box keeping its whole width, the handle as long as the part in sight
     // (36 at least); the second's bar not there.

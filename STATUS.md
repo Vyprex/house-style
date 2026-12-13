@@ -33,12 +33,11 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 first carry, the owner's to choose).
 **Part 1 done (12-13):** `reviews/h9-2026-12-13/part-1-designs.md` (to 5df975c).
 **Part 3 (12-13):** `reviews/h9-2026-12-13/part-3-icons.md`; the 28 icons committed (f0fa194), the choices it
-lists Claude's, the owner's to change. **Icons with no element of their own: finished, NOT COMMITTED, in
-the newer device's working tree alone** (eight files). Configurator, catalogue, theme
-and closing-layout passed, the other 10 suites not run. Its 8 faults: 3 ran, 3 caught, 0 missed; 5 not run, out of memory.
-**Exact next step:** memory free and the owner's go: `faults.mjs` with the 5 by name (*mask icon in words not in
-their line*, *… in a small line 15*, *… in full ink*, *… unmasked*, *… made twice*; ~2 min each), `all.mjs` once,
-commit, push; then part 4, designed, nothing built: `reviews/h9-2026-12-13/part-4-words.md`. Requests read up to
+lists Claude's, the owner's to change. Icons with no element of their own (`data-mask`) finished: 8 faults ran, 8 caught, 0 missed.
+**Exact next step: part 4**, `reviews/h9-2026-12-13/part-4-words.md`: its relative times drafted in
+`part-4/` beside it (12 checks pass, its faults not written), to move into `kit/web/` first; then
+`data-tip-cut` and the two rules. Wait for memory before a browser suite (other sessions' Playwright
+runs left 0.8 GB, 12-13). Requests read up to
 Manhwara c825907 (`carry-h8-series`), Agora f98a0de; 15 and 16 of `sorting.md` go with part 2, the owner's.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9); recommended: kept until the pointer itself

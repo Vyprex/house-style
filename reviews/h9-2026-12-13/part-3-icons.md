@@ -26,7 +26,7 @@ stand-ins change (the page cache, *Unread from here*, sent with login, a downloa
 `content` at Copy → `copy`, `view-cards` at an attached image → `picture`. Its `messages` at Sessions,
 `controls` at Automations have no meaning in the table yet: asked of it in the brief.
 
-## Icons with no element of their own (A1): built, its check not yet
+## Icons with no element of their own (A1): built
 
 `maskIcons('done', 'download')` (`icons.js`, once as the app starts) and `data-mask="done"` on the part;
 its `::before` is drawn in `kit.css` at 20, 18 in a small icon button, 14 in a round one, 15 and 14
@@ -35,16 +35,11 @@ headless Chrome, Midnight only, beside the same parts with an svg: sizes, colour
 The stylesheet is made at the first call: made as the module loaded, it threw under Node (caught by
 the catalogue suite).
 
-**Still to do:**
-1. The recipe (`kit/configurator/recipes/icons.js`): a third place, *An icon with no element of its
-   own*, each of the five beside its svg twin, `maskIcons` called in a `setup(root)`.
-2. `options.js`, *Icons and signs*: a `use` line on `maskIcons` and `data-mask`; its `use` now says an icon is always
-   the part's own svg.
-3. `INTERFACE.md`, *Icons and signs*: a bullet (for a list of hundreds of rows only), and *Changes* H9.
-4. The configurator suite's check: each mask as wide, as placed and as coloured as its twin, its
-   `maskImage` holding `iconSvg`'s shapes; a name asked twice one rule; a name the kit has not throws.
-5. Its faults in `faults.mjs` (`// Icons with no element of their own (H9).`), run by name at once: the
-   small, the round, the two lines' sizes, the colour, `mask-size`, the `masked` guard.
+**Done since (12-13):** the stage's third place (each of the five beside its svg twin), the catalogue's
+`use` line, the rule and *Changes* H9, the configurator suite's two checks *icon as a mask*. A
+pseudo-element has no box to ask for, so the twins are compared by their pixels: 1 of 255 apart at
+most, from the mask's edge. `mask-position`, `mask-size` and `mask-repeat` changed no pixel (the
+icon's svg has a shape and no size, so it fills the box) and are taken out; no fault for them.
 
 A filled mask (Manhwara's rating star, 13) is not built: the kit's star is an outline
 (`.hk-stat-lead`); it goes with part 2's *a rating in a grey line*, the owner's to see.

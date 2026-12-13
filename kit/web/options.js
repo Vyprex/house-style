@@ -103,7 +103,8 @@ export const parts = [
         fixed: ['Lucide, stroke 1.8, round ends', 'One icon, one meaning, in every app', 'A sign on the open side of its words',
             'In a line of words their size a step up, 15 beside 13 px, 14 beside 12, in their colour, before them'],
         classes: ['hk-icon'],
-        use: ['iconSvg(name) from icons.js gives an icon as markup, for a framework that writes markup; fillIcons(root) draws each <svg data-icon="<name>"> under root, its classes kept. An icon stands in a kit part as the part\'s own svg.hk-icon, never wrapped in another element.'] },
+        use: ['iconSvg(name) from icons.js gives an icon as markup, for a framework that writes markup; fillIcons(root) draws each <svg data-icon="<name>"> under root, its classes kept. An icon stands in a kit part as the part\'s own svg.hk-icon, never wrapped in another element.',
+            'In a list of hundreds of rows only, an icon with no element of its own: maskIcons(\'done\', \'download\') from icons.js once as the app starts, with the names its rows show, and data-mask="done" on the part in place of its svg: an icon button (full, .small, .round), a grey line (.hk-secondary) or a small one (.hk-note). Its size, place and colour are the svg\'s. A name maskIcons was not given shows a filled square.'] },
 
     // --- Controls ---------------------------------------------------------------------------
     { id: 'tick-boxes', name: 'Tick boxes', group: 'controls', state: built, line: 'Which control for what, 1',

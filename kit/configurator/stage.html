@@ -91,6 +91,9 @@
     .app-icons code { font-size: var(--type-caption); color: var(--text-faint); }
     .app-words { display: grid; gap: var(--space-3); max-width: 520px; }
     .app-words > p { margin: 0; }
+    /* A part with its svg and the same part with data-mask, side by side: two columns of one width, 12 apart. */
+    .app-twins { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: var(--space-3); align-items: center; justify-items: start; max-width: 520px; }
+    .app-twins > p { grid-column: 1 / -1; margin: 0; }
     /* The checks' page's scrolling boxes: 220 high on --surface, rounded, 520 at most; a line each
        chapter with a hairline under it; the note 12 under its box. */
     .app-scroll { height: 220px; max-width: 520px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }

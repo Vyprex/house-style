@@ -1850,6 +1850,15 @@ const faults = [
     { name: 'the icons in one column', file: 'kit/configurator/stage.html', text: '.app-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));', with: '.app-icons { display: grid;', suite: 'configurator', check: 'icons stage' },
     { name: 'the grey line without its icon', file: 'kit/configurator/recipes/icons.js', text: '<svg class="hk-icon" data-icon="locked"></svg>Early', with: 'Early', suite: 'configurator', check: 'icons stage' },
     { name: 'the small line set as a grey line', file: 'kit/configurator/recipes/icons.js', text: '<div class="hk-note" id="app-words-note">', with: '<div class="hk-secondary" id="app-words-note">', suite: 'configurator', check: 'icons stage' },
+    // Icons with no element of their own (H9).
+    { name: 'mask icon small full size', file: css, text: ', .hk-icon-button.small[data-mask]::before { width: 18px;', with: ' { width: 18px;', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon round full size', file: css, text: ', .hk-icon-button.round[data-mask]::before { width: 14px;', with: ' { width: 14px;', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon in a button 18', file: css, text: "[data-mask]::before { content: ''; display: block; flex: none; width: var(--icon-size); height: var(--icon-size);", with: "[data-mask]::before { content: ''; display: block; flex: none; width: 18px; height: 18px;", suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon in words not in their line', file: css, text: ':is(.hk-secondary, .hk-note)[data-mask]::before,', with: '.hk-none[data-mask]::before,', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon in a small line 15', file: css, text: '.hk-note[data-mask]::before { --hk-word-icon: 14px; }', with: '', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon in full ink', file: css, text: 'height: var(--icon-size); background: currentColor; }', with: 'height: var(--icon-size); background: var(--text); }', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon unmasked', file: 'kit/configurator/recipes/icons.js', text: 'const setup = () => maskIcons(...twins.map(t => t[2]));', with: 'const setup = () => maskIcons(...twins.slice(1).map(t => t[2]));', suite: 'configurator', check: 'icon as a mask: in an icon button' },
+    { name: 'mask icon made twice', file: 'kit/web/icons.js', text: '        if (masked.has(name)) continue;', with: '', suite: 'configurator', check: 'icon as a mask: a name asked for again' },
     // The scrollbar (11-26).
     { name: 'the box too short a list to scroll', file: 'kit/configurator/recipes/scrollbar.js', text: '${lines(40)}', with: '${lines(4)}', suite: 'configurator', check: 'scrollbar stage' },
     { name: 'nothing to scroll given enough to', file: 'kit/configurator/recipes/scrollbar.js', text: '${lines(2)}', with: '${lines(40)}', suite: 'configurator', check: 'scrollbar stage' },
