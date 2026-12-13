@@ -117,7 +117,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
   moved toward black (white, if it is light) until it can. No text colour is ever chosen by
   hand, so no theme can hide its own text.
 - **Status colours** for statuses only: **green** for done and well, **amber** for a fault or a
-  wait the owner did not choose, **red** for what destroys something. A category's own hues (a
+  wait the owner did not choose, where things still work (look at this); **red** for what failed or
+  does not work until the owner acts (a sign-in run out, a check's errors), and for what destroys
+  something (H9, the owner's word, 2026-12-13). Each, where words in it stand on a tint of it (a
+  badge, a notice), clears its floor there too, as the accent does. A category's own hues (a
   series' reading status, a chart's series) are the app's, chosen by it; one may be near amber
   or red without meaning a fault or destroying (Manhwara's *On hold* and *Dropped*, H3).
   **A status stands apart from the accent:** where the accent, as painted, stands within 0.1 of a
@@ -705,7 +708,7 @@ the first built so (H5); a part built before follows when it is next changed.
   starts, as Enter there would close what was just opened; a text field it opens on has the caret
   after its text, so typing adds to it (a rename), a number field its value selected (*A field*,
   H8); 560 wide for what is wide, as a table
-  of keys, 440 otherwise; an action that resets at its foot's start, away from the main one (H4);
+  of keys, 920 for code (about 115 letters a line; Agora's changed files, H9), 440 otherwise; an action that resets at its foot's start, away from the main one (H4);
   at the top, 12 % of the window's height down, a column whose parts shorten as the window does,
   the dialog itself never scrolling (H5, item 20: the global search's).
 - **A list —** *its kind:* on the page, in a box, cards (a card's picture may glow, blurred,
@@ -775,8 +778,8 @@ the first built so (H5); a part built before follows when it is next changed.
   same; left out, the words struck through in the muted grey, with no × (H9), the
   count unstruck, and its name read with *left out* (ARIA's *mixed* alone reads as *partly*);
   the chip counts both, its tooltip naming the left out after the ticked; no grey line at its head
-  tells the rule (H8, Manhwara, 12-10, over H6's). Reason: red is kept for what destroys, and
-  leaving a genre out destroys nothing. The menu's content 12 from its sides, measured to what is
+  tells the rule (H8, Manhwara, 12-10, over H6's). Reason: red is kept for what destroys or does
+  not work (*Status colours*), and leaving a genre out is neither. The menu's content 12 from its sides, measured to what is
   seen (the words, the count), and as far from its top as from its bottom, 18 where rows are (the
   panel's 6 round them); a facet under the pointer shaded as in a menu, rounded and 6 in
   from the panel, at the hairline's strength (the owner's word at the pictures, 2026-11-08: one
@@ -906,9 +909,12 @@ the first built so (H5); a part built before follows when it is next changed.
   13 px in the muted grey, wrapping, 6 apart down and 18 across. Its lead figure, a score, 15 px
   600 in the score's gold with its star 16 before it and a faint 12 px note after it (*12K
   votes*); a figure that goes somewhere a link (the type); a ranked place in ink at 600, never
-  the accent (Manhwara's gives way). The app's own: which figures, in what order.
+  the accent (Manhwara's gives way). The app's own: which figures, in what order. A rating in a
+  grey line (H9; Manhwara's search results): the figure at 600 in the score's gold, its star filled
+  before it by the rule of an icon in words, 15 beside 13 and 14 beside 12, 4 between.
 - **Tags**, built (H5, item 13): links drawn as pills, 6 apart (*Which control for what* 9; 24
-  high, Manhwara's 23 gives way). The app's own: the tags and where each goes.
+  high, Manhwara's 23 gives way); a divider between kinds of them, 1 × 14 in the strong hairline,
+  4 more at its sides (H9; a series' type before its genres). The app's own: the tags and where each goes.
 - **A long text, folded**, built (H5, item 13; a series' description): 14 px in the muted grey,
   820 at most; six lines or more cut at three with *More* / *Less* under it, an inline button;
   shorter, whole and no button. Reason: *More* that hides a line or two costs a press for nothing,
@@ -927,10 +933,16 @@ picture, the accent itself; in a button or a chip, its small size, the button ke
 grey once seen, which the app says); amber on its tint for a change the owner did not make that
 asks a look, and in a row's grey line small as in a button (Manhwara's chapter updated on the
 site, H3); on an icon's corner, the accent itself, 16 high (the bell's count, H5, *On the
-desktop*; *More*'s count of filters set). Each is the badge's own option, picked where it stands,
-the place never restyling it. Built
+desktop*; *More*'s count of filters set); green and red on their tints, offered and never asked of
+an app, the accent's staying the badge of a new thing (Agora's *Connected* and *3 errors*, H9, the
+owner's word: *Status colours*); outlined, no ground, the strong hairline and the muted words, for
+a plain fact neither new nor wrong (Manhwara's *from Asura*, H9). Each is the badge's own option, picked where it stands,
+the place never restyling it. A ring of progress round an icon, 40 (`hk-ring`, amber while
+halted); in a line of words a small one, 16, its line 2, in the words' own colour, greying and
+turning amber with them (Agora's limits, H9). Built
 at H4: the notice bar, at a screen's whole width above its heading, for what is read on arriving:
-on the accent's tint, or the amber for a stop the owner did not ask for; with progress for a
+on the accent's tint, or the amber for a stop the owner did not ask for, or the red for what does
+not work until the owner acts (H9; the state line's alike); with progress for a
 running job; answered, it says so in place, kept where it is so the page never moves. And the
 stepper, *‹ Week ›* or *‹ Chapter 56 ›*: an arrow with no step that way greyed, its tooltip
 saying why; where the steps can be listed, its middle opens them all under it with a search (a
@@ -1376,4 +1388,8 @@ never edits this file, the kit or its copy of it.
   in words in code (`time.js`), days by the calendar and the date from 7 days on; few tooltips and
   few descriptions, as rules (an app's own tooltips on rows, handles and worded buttons go). A text
   cut short says itself whole in a tooltip, only while it is cut, by `data-tip-cut` (an app's own
-  code that set `data-tip` on cut titles goes).
+  code that set `data-tip` on cut titles goes). The small variants, the owner's picks of 2026-12-13
+  (`reviews/h9-2026-12-13/taste.html`): red may say what does not work as well as what destroys;
+  badges `.good`, `.danger` and `.outlined`, a notice and a state line `.danger`, each status measured
+  on its own tint (a light theme's may darken); `.hk-rating` in a grey line; `hk-ring.small`;
+  `.hk-dialog.hk-extra-wide`, 920; `.hk-divider` in `.hk-tags` (each app's own drawing of these goes).

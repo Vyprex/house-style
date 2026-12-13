@@ -3,7 +3,9 @@
 // smaller (.small); on a picture (.hk-on-picture), a cover's corner (its library's covers), the
 // accent itself; amber (.warn) in a row's grey line, small there, for a change the owner did not make
 // (its Downloads); on an icon's corner (.hk-on-icon), the accent itself, as the bell counts what is
-// new (H5). No options on the stage: each place shows the class it takes, and what a project gives a
+// new (H5); green (.good) and red (.danger) for what went well and what does not work, each on its
+// own tint (Agora's accounts, H9); outlined (.outlined), a plain fact, in a grey line (Manhwara's
+// from Asura, H9). No options on the stage: each place shows the class it takes, and what a project gives a
 // badge is its count or word, and whether it is seen.
 
 import { library, ago, coverOf, esc } from '../common.js';
@@ -32,9 +34,20 @@ ${series.slice(0, 3).map(s => `<div class="hk-cover-card" data-id="${s.id}"><div
 </div>`;
     const total = fresh.reduce((n, s) => n + s.fresh, 0);
     const icons = `<div class="app-buttons"><button class="hk-icon-button" aria-label="New chapters, ${total}"><svg class="hk-icon" data-icon="needs-you"></svg><span class="hk-badge hk-on-icon">${total}</span></button></div>`;
+    const sources = `<div class="hk-list" style="--hk-columns: minmax(0, 1fr) 96px">
+${[['AniList', 'good', 'Connected', 'Synced 12 min ago'], ['Asura', 'danger', '3 errors', 'Its login has run out']].map(([name, kind, words, line]) => `<div class="hk-row">
+        <span class="hk-row-main"><span class="hk-row-text"><span>${name}</span><span class="hk-secondary">${line}</span></span></span>
+        <span class="hk-end"><span class="hk-badge ${kind}">${words}</span></span></div>`).join('\n')}
+</div>`;
+    const plain = series.find(s => !s.fresh);
+    const facts = `<div class="hk-list" style="--hk-columns: minmax(0, 1fr) 84px"><div class="hk-row" data-id="${plain.id}">
+        <span class="hk-row-main"><img class="hk-picture" src="${cover(plain)}" alt=""><span class="hk-row-text"><span>${esc(plain.title)}</span><span class="hk-secondary">Read to chapter ${plain.read} <span class="hk-badge small outlined" data-tip="Read on Asura's site">from Asura</span></span></span></span>
+        <span class="hk-end hk-secondary">${ago(plain.hoursAgo)}</span></div>
+</div>`;
     return [place('on-a-row', 'On a thing', rows(fresh.slice(0, 3))), place('seen', 'Once seen', rows(fresh.slice(3, 4), true)),
         place('in-a-grey-line', 'Amber, in a grey line', rows(fresh.slice(4, 5), false, true)),
-        place('in-a-button', 'In a button', buttons), place('on-a-cover', 'On a picture', covers), place('on-an-icon', 'On an icon', icons)].join('\n');
+        place('in-a-button', 'In a button', buttons), place('on-a-cover', 'On a picture', covers), place('on-an-icon', 'On an icon', icons),
+        place('green-and-red', 'Green and red', sources), place('outlined', 'Outlined, in a grey line', facts)].join('\n');
 }
 
 export default { markup };

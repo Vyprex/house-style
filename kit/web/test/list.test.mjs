@@ -1078,7 +1078,7 @@ ok(narrow.inside === 17 && narrow.cut && narrow.h === 40 && narrow.after === 12,
 
 // --- A notice bar (H4, item 9; Manhwara's Sync has 17 questions, a login run out) ----------------
 // The state line at full width: 40 high, padding 4 4 4 12, radius 12, gap 12, on the accent's tint; its icon 18 in the accent,
-// its words 14 px in ink said as a status, small buttons (32) at its end, 4 from it. .warn the state line's amber; a running
+// its words 14 px in ink said as a status, small buttons (32) at its end, 4 from it. .warn the state line's amber, .danger its red; a running
 // job's progress between the words and the buttons; stacked 8 apart; answered, it says so in place and nothing below moves.
 {
 const noticeOf = sel => p.js(`(() => { const s = document.querySelector(${q(sel)}), r = s.getBoundingClientRect(), c = getComputedStyle(s), box = document.getElementById('notice-stack').getBoundingClientRect();
@@ -1088,21 +1088,27 @@ const noticeOf = sel => p.js(`(() => { const s = document.querySelector(${q(sel)
         icon: i && [i.getBoundingClientRect().width, i.getBoundingClientRect().height, getComputedStyle(i).color, Math.round(wr.left - i.getBoundingClientRect().right), i.querySelector('path')?.getAttribute('d').slice(0, 8)],
         buttons: b.map(x => { const br = x.getBoundingClientRect(); return [br.height, getComputedStyle(x).fontSize, Math.round(r.right - br.right)]; }), buttonGround: b[0] && getComputedStyle(b[0]).backgroundColor,
         progress: g && (gr => [Math.round(gr.width), gr.height, Math.round(gr.left - wr.right), b.length ? Math.round(b[0].getBoundingClientRect().left - gr.right) : null])(g.getBoundingClientRect()) }; })()`);
-const [ink, accent, warn] = [await colourOf('var(--text)'), await colourOf('var(--accent)'), await colourOf('var(--warn)')];
+const [ink, accent, warn, danger] = [await colourOf('var(--text)'), await colourOf('var(--accent)'), await colourOf('var(--warn)'), await colourOf('var(--danger)')];
 const tint = css => p.js(`(() => { const s = document.createElement('span'); s.style.background = ${q(css)}; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; })()`);
-const [soft, warnTint] = [await tint('var(--accent-soft)'), await tint('color-mix(in srgb, var(--warn) 14%, var(--surface-low))')];
+const [soft, warnTint, dangerTint] = [await tint('var(--accent-soft)'), await tint('color-mix(in srgb, var(--warn) 14%, var(--surface-low))'),
+    await tint('color-mix(in srgb, var(--danger) 14%, var(--surface-low))')];
 const below = () => p.js(`Math.round(document.getElementById('notice-below').getBoundingClientRect().top + scrollY)`);
-const plain = await noticeOf('#notice-plain'), amber = await noticeOf('#notice-warn'), running = await noticeOf('#notice-run'), belowBefore = await below();
+const plain = await noticeOf('#notice-plain'), amber = await noticeOf('#notice-warn'), red = await noticeOf('#notice-danger'), running = await noticeOf('#notice-run'), belowBefore = await below();
 ok(plain.h === 40 && plain.full && plain.pad === '4px 4px 4px 12px' && plain.round === '12px' && plain.gap === '12px' && plain.ground === soft
     && plain.words.join() === `14px,${ink},Sync has 17 questions about your library.,status` && plain.centred === 0 && plain.icon?.join() === `18,18,${accent},12,M3 12a9 ` && plain.buttons.join() === '32,14px,4',
     `notice bar: the whole width, 40 high, padding 4 4 4 12, radius 12, gap 12, on the accent's tint (${soft}); its words 14 px in ink said as a status, in its middle; its icon 18 in the accent 12 before them; a small button 4 from its end (${JSON.stringify(plain)})`);
 const warnButton = await tint('color-mix(in srgb, var(--warn) 14%, var(--surface-high))');
 ok(amber.h === 40 && amber.full && amber.ground === warnTint && amber.words[1] === ink && amber.icon?.[2] === warn && amber.buttons.join() === '32,14px,4' && amber.buttonGround === warnButton,
     `notice bar .warn: the state line's amber (${warnTint}), the words in ink, the icon amber, its button small on the amber's own tint (${JSON.stringify(amber)})`);
+// .danger (H9): the same in red, for what does not work until the owner acts (a login run out).
+const dangerButton = await tint('color-mix(in srgb, var(--danger) 14%, var(--surface-high))');
+ok(red.h === 40 && red.full && red.ground === dangerTint && dangerTint !== warnTint && red.words[1] === ink && red.icon?.[2] === danger && red.buttons.join() === '32,14px,4'
+    && red.buttonGround === dangerButton,
+    `notice bar .danger: the red's tint (${dangerTint}), the words in ink, the icon red, its button small on the red's own tint (${JSON.stringify(red)})`);
 ok(running.h === 40 && running.progress?.join() === '160,4,12,12' && running.buttons.join() === '32,14px,4',
     `notice bar with progress: the line 160 wide and 4 high, 12 after the words and 12 before the buttons (${JSON.stringify(running)})`);
 const apart = await p.js(`[...document.querySelectorAll('#notice-stack > .hk-notice')].map(n => n.getBoundingClientRect()).slice(1).map((r, i, a) => Math.round(r.top - document.querySelectorAll('#notice-stack > .hk-notice')[i].getBoundingClientRect().bottom)).join()`);
-ok(apart === '8,8', `notice bar: several stack 8 apart (${apart})`);
+ok(apart === '8,8,8', `notice bar: several stack 8 apart (${apart})`);
 // Its buttons stand from the accent's tint as a button stands from the page: lighter or darker the same way, at least as far.
 const standing = JSON.parse(await p.js(`JSON.stringify((() => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const lum = css => { c.clearRect(0, 0, 1, 1); c.fillStyle = css; c.fillRect(0, 0, 1, 1); const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -1121,7 +1127,7 @@ ok(answered.h === 40 && answered.ground === soft && answered.words[2] === 'Every
     `notice bar: answered, it says so in place with the done sign, its button gone, 12 at its end now, the same height: nothing below moved (${JSON.stringify(answered)})`);
 // Narrowed, its words wrap rather than cut: a notice is read. The bar grows, its button still at its end.
 await p.js(`document.getElementById('notices').style.maxWidth = '420px'`); await settled();
-const narrowed = await noticeOf('#notice-warn');
+const narrowed = await noticeOf('#notice-danger');
 await p.js(`document.getElementById('notices').style.maxWidth = '760px'`); await settled();
 ok(narrowed.full && narrowed.whole && narrowed.h > 40 && narrowed.centred === 0 && narrowed.buttons.join() === '32,14px,4',
     `notice bar: narrowed, its words wrap whole and the bar grows, its button still 4 from its end (${JSON.stringify(narrowed)})`);

@@ -16,7 +16,7 @@ const cases = [
     { case: 'a mid-grey background', background: '#808080', accent: '#6e9be8' },
     { case: 'no colours at all', background: 'grey', accent: '' },
 ];
-const rows = cases.map(c => { const p = paletteOf(c.background, c.accent); delete p['--ink']; return { ...c, expect: p }; });
+const rows = cases.map(c => ({ ...c, expect: paletteOf(c.background, c.accent) }));
 const file = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'theme-table.json');
 writeFileSync(file, JSON.stringify({
     about: 'The presets both kits ship, in order, and the tokens both must derive from a background and an accent (INTERFACE.md, The look).',

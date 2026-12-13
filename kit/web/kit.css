@@ -900,6 +900,11 @@ hk-ring circle { fill: none; stroke-width: 2.2; }
 hk-ring .hk-ring-track { stroke: var(--hairline-strong); }
 hk-ring .hk-ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray var(--motion-slow) linear; }
 hk-ring[halted] .hk-ring-fill { stroke: var(--warn); }
+/* Small (.small, H9; Agora's limits in a line of words): 16, its line 2, the fill the words' own
+   colour, so it greys and turns amber with them. */
+hk-ring.small { width: 16px; height: 16px; vertical-align: middle; }
+hk-ring.small circle { stroke-width: 5; }
+hk-ring.small .hk-ring-fill { stroke: currentColor; }
 
 /* A label as wide as the longest value it can show: every value in one place, only the current one seen. */
 hk-fit { display: inline-grid; text-align: inherit; }
@@ -1114,8 +1119,10 @@ hk-fit[data-menu-value] { text-align: left; }
 .hk-dialog-title { font: var(--weight-strong) var(--type-heading)/1.3 var(--font); }
 .hk-dialog-body > p { margin: 0; color: var(--text-muted); }
 .hk-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
-/* A dialog 560 wide where what it holds is wide (a table of keys); 440 otherwise. */
+/* A dialog 560 wide where what it holds is wide (a table of keys); 440 otherwise. 920
+   (.hk-extra-wide, H9; Agora's changed files) for code: about 115 letters a line. Its height the app's. */
 .hk-dialog.hk-wide { width: min(560px, calc(100vw - 32px)); }
+.hk-dialog.hk-extra-wide { width: min(920px, calc(100vw - 32px)); }
 /* At the top (.hk-top, H5 item 20): 12 % of the window's height from its top, 16 short of its
    foot, a column whose parts shorten as the window does, the dialog itself never scrolling. */
 .hk-dialog.hk-top { max-height: calc(88vh - 16px); margin: 12vh auto auto; flex-direction: column; overflow: hidden; }
@@ -1223,9 +1230,9 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
    buttons stay put (H8: beside the heading, they moved with every count). At least 12 after the
    heading (or its count), as before. .warn, a stop the owner did not ask for: the amber's tint
    under it, the words in ink, the icon amber. The notice bar (H4) is this line at full width. The
-   heading shares the words' baseline, as two texts side by side; beside .warn's ground it stands on
-   the line's middle, as beside a box. */
-.hk-list-title:has(> .hk-state.warn) { align-items: center; }
+   heading shares the words' baseline, as two texts side by side; beside .warn's or .danger's ground
+   it stands on the line's middle, as beside a box. */
+.hk-list-title:has(> :is(.hk-state.warn, .hk-state.danger)) { align-items: center; }
 /* What stands before the state line, its last child: anchored on the title, not on any element
    with a sibling's :has(), which made Chrome look again at every row a long list puts in (the
    stepper's 5000 searched in 160-200 ms, 30-45 without it). */
@@ -1252,9 +1259,12 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow-wrap: anywhere;
     align-self: baseline; line-height: var(--control-small); overflow: hidden;
 }
-/* .warn, the state line's and the notice bar's alike; its buttons .tint, the amber's. */
+/* .warn, the state line's and the notice bar's alike; its buttons .tint, the amber's. .danger the same
+   in red, for what failed or does not work until the owner acts (H9; Agora's sign-in run out). */
 :is(.hk-state, .hk-notice).warn { background: color-mix(in srgb, var(--warn) 14%, var(--surface-low)); color: var(--text); --hk-button-tint: var(--warn) 14%; }
 :is(.hk-state, .hk-notice).warn > .hk-icon { color: var(--warn); }
+:is(.hk-state, .hk-notice).danger { background: color-mix(in srgb, var(--danger) 14%, var(--surface-low)); color: var(--text); --hk-button-tint: var(--danger) 14%; }
+:is(.hk-state, .hk-notice).danger > .hk-icon { color: var(--danger); }
 
 /* The notice bar (H4): the state line at the screen's whole width, above its heading, for what the
    owner reads on arriving (Manhwara's Sync has 17 questions, a login run out): 40 high at least,
@@ -1709,6 +1719,16 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
 /* The amber badge (.warn), a change the owner did not make that asks a look (Manhwara's chapter
    updated on the site; H3): the amber on its tint, as the accent is on its own. Not on a picture. */
 .hk-badge.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
+/* Green (.good) for what went well, red (.danger) for what failed or does not work until the owner
+   acts, and for what destroys (H9; Agora's New and Connected, its 3 errors and Signed out): each on
+   its own tint, as the amber. Offered, never asked of an app: the accent's stays the badge of a new
+   thing, the app choosing. Not on a picture. */
+.hk-badge.good { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good); }
+.hk-badge.danger { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+/* Outlined (.outlined, H9; Manhwara's from Asura): a plain fact that is neither new nor wrong, no
+   ground, the strong hairline inside its height, the muted words at 600; its two sizes the badge's. */
+.hk-badge.outlined { border: 1px solid var(--hairline-strong); background: none; color: var(--text-muted); font-weight: var(--weight-strong); line-height: 18px; }
+.hk-badge.small.outlined { line-height: 16px; }
 .hk-badge.hk-on-picture { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
 .hk-badge[hidden] { display: none; }
 /* Small (.small), for a button, a chip or a grey line (a row's .hk-secondary), so it keeps its height. */
@@ -1899,6 +1919,13 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
 .hk-stat-lead { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--score); font-size: 15px; font-weight: var(--weight-strong); }
 .hk-stat-lead > .hk-icon { width: 16px; height: 16px; }
 .hk-stat-lead > small { margin-inline-start: var(--space-1); color: var(--text-faint); font-size: var(--type-small); font-weight: var(--weight-regular); }
+/* A rating in a grey line (.hk-rating, H9; Manhwara's search results and home): the score at 600 in
+   --score, its star filled before it by the rule of an icon in a line of words, 15 beside 13 and 14
+   beside 12, centred on the figures, 4 between. */
+.hk-rating { color: var(--score); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hk-rating > .hk-icon { --hk-word-icon: 15px; display: inline-block; width: var(--hk-word-icon); height: var(--hk-word-icon); margin-inline-end: 4px;
+    vertical-align: calc(0.5cap - var(--hk-word-icon) / 2); fill: currentColor; }
+.hk-note .hk-rating > .hk-icon { --hk-word-icon: 14px; }
 /* Tags (.hk-tags of a.hk-tag, H5 item 13; a series' genres): links to what shares the tag, drawn
    as pills, a link's second look (INTERFACE.md, Which control for what 9): 24 high, padding 0 10,
    12 px in the muted grey on the highest surface, 6 apart; under the pointer the accent on its
@@ -1912,6 +1939,9 @@ hk-selection-bar .hk-button[data-menu] > .hk-icon:has(> path[d="m6 9 6 6 6-6"]) 
     background: var(--surface-high); color: var(--text-muted); font-size: var(--type-small); white-space: nowrap;
 }
 .hk-tag:where(a, button):hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+/* A divider among tags (.hk-divider, H9; Manhwara's between a series' type and its genres): 1 × 14
+   in the strong hairline, 4 more at each side than tags have between them. */
+.hk-tags > .hk-divider { align-self: center; width: 1px; height: 14px; margin: 0 4px; background: var(--hairline-strong); }
 /* The description (hk-more, H5 item 13): 14 px in the muted grey, 820 at most. A text of six lines
    or more is cut at three (controls.js measures it, [cut]), More / Less, an inline button, under
    it; a shorter one is whole and has no button, so More never hides a line or two. The text's own

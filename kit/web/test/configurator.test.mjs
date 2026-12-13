@@ -273,25 +273,44 @@ const amber = JSON.parse(await inStage(`JSON.stringify((() => {
 })())`));
 ok(amber.shown && amber.tint && amber.ink && amber.height === 18 && amber.size === '11px' && amber.line === amber.plain,
     `badge stage: amber on its tint; in a grey line 18 high and 11 px, the line as high as one without (${JSON.stringify(amber)})`);
+// Green (.good) and red (.danger, H9): each on its own tint in its own colour. Outlined (.outlined):
+// no ground, the strong hairline inside its height, the muted words at 600; 22 high, and small in a
+// grey line 18, the line as high as one without.
+const marked = JSON.parse(await inStage(`JSON.stringify((() => {
+    const look = css => { const e = d.createElement('span'); e.style.cssText = css; d.body.append(e); const s = getComputedStyle(e), r = [s.backgroundColor, s.color, s.borderTopColor]; e.remove(); return r; };
+    const [good, red] = ['good', 'danger'].map(k => look('background: color-mix(in srgb, var(--' + k + ') 12%, transparent); color: var(--' + k + ')'));
+    const line = look('border-top: 1px solid var(--hairline-strong)')[2], muted = look('color: var(--text-muted)')[1];
+    const one = e => { if (!e?.checkVisibility()) return null; const s = getComputedStyle(e); return { ground: s.backgroundColor, ink: s.color, edge: s.borderTopWidth + ' ' + s.borderTopColor, weight: s.fontWeight, height: e.getBoundingClientRect().height }; };
+    const g = one(d.querySelector('#stage .hk-badge.good')), r = one(d.querySelector('#stage .hk-badge.danger')), small = d.querySelector('#stage .hk-secondary .hk-badge.small.outlined');
+    const big = d.createElement('span'); big.className = 'hk-badge outlined'; big.textContent = 'from Asura'; d.getElementById('stage').append(big); const b = one(big); big.remove();
+    const plain = d.querySelector('#stage .hk-secondary:not(:has(.hk-badge))');
+    return { good: !!g && g.ground === good[0] && g.ink === good[1], danger: !!r && r.ground === red[0] && r.ink === red[1] && r.ground !== g.ground,
+        outlined: [one(small), b].map(x => x && [x.ground, x.ink === muted, x.edge === '1px ' + line, x.weight, x.height].join()).join('|'),
+        line: small?.parentElement.getBoundingClientRect().height, plain: plain?.getBoundingClientRect().height };
+})())`));
+ok(marked.good && marked.danger && marked.outlined === 'rgba(0, 0, 0, 0),true,true,600,18|rgba(0, 0, 0, 0),true,true,600,22' && marked.line === marked.plain,
+    `badge stage: green and red each on its own tint; outlined with no ground, the strong hairline, the muted words at 600, 22 high and 18 small, its grey line as high as one without (${JSON.stringify(marked)})`);
 await onStage('', 1400, 'badge');
 const badgeAudit = await p.js(alignAudit);
 ok(badgeAudit.off.length === 0, `badge stage: ${badgeAudit.compared} pairs aligned${badgeAudit.off.length ? '\n' + report(badgeAudit.off) : ''}`);
 
-// 7b. The notice bar: three stacked at the stage's whole width, plain on the accent's tint and one
-// amber; Answer says it is answered in place, the heading under them unmoved; another button is said.
+// 7b. The notice bar: four stacked at the stage's whole width, plain on the accent's tint, one
+// amber and one red (H9); Answer says it is answered in place, the heading under them unmoved; the
+// red one's Log in is said.
 // Heights are read to a tenth: a bar still easing in is moved by a fraction, its box 40.0000038 high.
 await opened('#notice');
 const notices = () => inStage(`JSON.stringify((() => { const stage = d.querySelector('#stage .hk-heading').getBoundingClientRect(), bars = [...d.querySelectorAll('#stage .hk-notice')];
     const probe = d.createElement('span'); probe.style.background = 'var(--accent-soft)'; d.body.append(probe); const soft = getComputedStyle(probe).backgroundColor; probe.remove();
     return { n: bars.length, full: bars.every(b => Math.round(b.getBoundingClientRect().width) === Math.round(stage.width)), heights: bars.map(b => Math.round(b.getBoundingClientRect().height * 10) / 10).join(),
         soft: getComputedStyle(bars[0]).backgroundColor === soft, warn: bars[1]?.classList.contains('warn') && getComputedStyle(bars[1]).backgroundColor !== soft,
+        danger: bars[2]?.classList.contains('danger') && ![soft, getComputedStyle(bars[1]).backgroundColor].includes(getComputedStyle(bars[2]).backgroundColor),
         words: bars[0]?.querySelector('.hk-notice-text').textContent, buttons: bars[0]?.querySelectorAll('.hk-button').length,
         heading: Math.round(d.querySelector('#stage .hk-heading').getBoundingClientRect().top), said: d.getElementById('said').textContent }; })())`).then(JSON.parse);
 const noticed = await notices();
-ok(noticed.n === 3 && noticed.full && noticed.heights === '40,40,40' && noticed.soft && noticed.warn && noticed.buttons === 1,
-    `notice stage: three bars, 40 high at the stage's whole width, plain on the accent's tint and one amber (${JSON.stringify(noticed)})`);
+ok(noticed.n === 4 && noticed.full && noticed.heights === '40,40,40,40' && noticed.soft && noticed.warn && noticed.danger && noticed.buttons === 1,
+    `notice stage: four bars, 40 high at the stage's whole width, plain on the accent's tint, one amber and one red (${JSON.stringify(noticed)})`);
 await inStage(`d.getElementById('answer').click()`); await stageEased();
-await inStage(`d.querySelector('#stage .hk-notice.warn .hk-button').click()`); await stageEased();
+await inStage(`d.querySelector('#stage .hk-notice.danger .hk-button').click()`); await stageEased();
 const answeredNotice = await notices();
 ok(answeredNotice.words === 'Every sync question is answered.' && answeredNotice.buttons === 0 && answeredNotice.heights === noticed.heights && answeredNotice.heading === noticed.heading
     && answeredNotice.said === "The notice's Log in pressed",
@@ -372,9 +391,14 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     const pr = JSON.parse(await inStage(`(() => { const bars = [...d.querySelectorAll('#stage .hk-progress')], fill = b => getComputedStyle(b.firstElementChild).backgroundColor;
         const rings = [...d.querySelectorAll('#stage hk-ring')], rank = d.querySelector('#stage .hk-rank');
         return JSON.stringify({ shares: bars.map(b => Math.round(100 * b.firstElementChild.getBoundingClientRect().width / b.getBoundingClientRect().width)), halted: bars.length === 2 && fill(bars[0]) !== fill(bars[1]),
-            rings: rings.map(r => (r.hasAttribute('halted') ? 'halted ' : '') + !!r.querySelector('.hk-ring-fill')?.getAttribute('stroke-dasharray')), rank: Math.round(rank?.getBoundingClientRect().width ?? 0) }); })()`));
-    ok(pr.shares.join() === '42,70' && pr.halted && pr.rings.join() === 'true,halted true' && pr.rank === 60,
-        `progress stage: the bars at 42 and 70, the halted one in its own colour; a ring and a ring halted; the ranked bar at half (${JSON.stringify(pr)})`);
+            rings: rings.map(r => (r.hasAttribute('halted') ? 'halted ' : '') + !!r.querySelector('.hk-ring-fill')?.getAttribute('stroke-dasharray')), rank: Math.round(rank?.getBoundingClientRect().width ?? 0),
+            small: rings.filter(r => r.matches('.small')).map(r => { const f = r.querySelector('.hk-ring-fill'), w = getComputedStyle(r.parentElement).color;
+                return [Math.round(r.getBoundingClientRect().width), Math.round(r.getBoundingClientRect().height), f && getComputedStyle(f).stroke === w].join(); }),
+            words: rings.filter(r => r.matches('.small')).map(r => getComputedStyle(r.parentElement).color) }); })()`));
+    // The small rings (H9): 16 in their line of words, filled in its colour, grey and amber apart.
+    ok(pr.shares.join() === '42,70' && pr.halted && pr.rings.join() === 'true,halted true,true,halted true' && pr.rank === 60
+        && pr.small.join('|') === '16,16,true|16,16,true' && pr.words.length === 2 && pr.words[0] !== pr.words[1],
+        `progress stage: the bars at 42 and 70, the halted one in its own colour; a ring and a ring halted; the ranked bar at half; two small rings 16 filled in their words' colour (${JSON.stringify(pr)})`);
     await opened('#colour');
     const co = JSON.parse(await inStage(`new Promise(done => { const c = d.querySelector('#stage hk-color'), r = d.querySelector('#stage hk-reset'), arrow = () => !!r && !r.querySelector('.hk-reset')?.classList.contains('away');
         const was = [c?.value, arrow(), !!c?.square]; c?.setAttribute('value', '#e86e6e');
@@ -699,15 +723,31 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
         a?.click(); return JSON.stringify([...r, d.getElementById('said').textContent]); })()`));
     ok(fg.join() === '420px,2,true,12,span.hk-stat-lead|span|span|a.hk-link|strong,true:12K votes,The link would open: Manhwa',
         `stats stage: the title over it, 420 at most, on two lines split evenly; the line 12 under it; the lead figure, two figures, the type a link, the rank; where the link would go said (${JSON.stringify(fg)})`);
-    // Tags (11-26): a series' four genres, each a link drawn as a pill, 24 high, 6 apart; one
-    // pressed, the search it would open said.
+    // A rating in a grey line (H9): the figure 600 in the score's gold, its star filled 15 beside 13 px
+    // and 14 beside 12, 4 before the figure, on its capitals' middle; the line as high as one without.
+    const rt = JSON.parse(await inStage(`(() => { const probe = d.createElement('span'); probe.style.color = 'var(--score)'; d.body.append(probe); const score = getComputedStyle(probe).color; probe.remove();
+        return JSON.stringify([...d.querySelectorAll('#stage .app-ratings .hk-rating')].map(r => { const l = r.parentElement, s = getComputedStyle(r), i = r.querySelector(':scope > .hk-icon'), ir = i.getBoundingClientRect();
+            const rg = d.createRange(); rg.selectNodeContents(i.nextSibling); const w = rg.getBoundingClientRect();
+            const c = d.createElement('canvas').getContext('2d'); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; const m = c.measureText('H');
+            const plain = d.createElement('p'); plain.className = l.className; plain.textContent = 'Manhwa · 142 chapters'; l.after(plain); const high = plain.getBoundingClientRect().height; plain.remove();
+            return [s.fontSize, s.color === score, s.fontWeight, ir.width + 'x' + ir.height, getComputedStyle(i).fill === score, Math.round((w.left - ir.right) * 10) / 10,
+                Math.abs((ir.top + ir.bottom) / 2 - (w.top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2)) < 0.5, l.getBoundingClientRect().height === high].join(); })); })()`));
+    ok(rt.join('|') === '13px,true,600,15x15,true,4,true,true|12px,true,600,14x14,true,4,true,true',
+        `stats stage: a rating in a grey line, 600 in the score's gold, its star filled 15 beside 13 px and 14 beside 12, 4 before the figure, on its capitals' middle, the line no higher (${JSON.stringify(rt)})`);
+    // Tags (11-26): a series' type, a divider (H9), then its four genres, each a link drawn as a pill,
+    // 24 high, 6 apart; the divider 1 × 14 in the strong hairline on their middle, 10 from the tag at
+    // each side; one pressed, the search it would open said.
     await opened('#tags');
     await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('#stage .hk-tags > .hk-tag')`);
     const tg = JSON.parse(await inStage(`(() => { const t = [...d.querySelectorAll('#stage .hk-tags > *')], r = t.map(e => e.getBoundingClientRect());
-        const s = [t.map(e => (e.matches('a.hk-tag[href]') ? '' : e.localName + ':') + e.textContent).join('|'), [...new Set(r.map(b => Math.round(b.height)))].join('/'), r[1] && Math.round(r[1].left - r[0].right)];
-        t[2]?.click(); return JSON.stringify([...s, d.getElementById('said').textContent]); })()`));
-    ok(tg.join() === 'Action|Fantasy|Martial arts|Regression,24,6,The link would open: a search by Martial arts',
-        `tags stage: four genres, each a link drawn as a pill 24 high, 6 apart; one pressed, the search it would open said (${JSON.stringify(tg)})`);
+        const probe = d.createElement('span'); probe.style.background = 'var(--hairline-strong)'; d.body.append(probe); const line = getComputedStyle(probe).backgroundColor; probe.remove();
+        const div = t.findIndex(e => e.matches('.hk-divider')), dr = r[div];
+        const s = [t.map(e => (e.matches('a.hk-tag[href]') ? '' : e.localName + ':') + e.textContent).join('|'), [...new Set(r.filter((b, i) => i !== div).map(b => Math.round(b.height)))].join('/'),
+            r[3] && Math.round(r[3].left - r[2].right), dr && [dr.width, dr.height, getComputedStyle(t[div]).backgroundColor === line, t[div].getAttribute('role'),
+                Math.round(dr.left - r[div - 1].right), Math.round(r[div + 1].left - dr.right), Math.abs((dr.top + dr.bottom) / 2 - (r[div - 1].top + r[div - 1].bottom) / 2) < 0.5].join()];
+        t[4]?.click(); return JSON.stringify([...s, d.getElementById('said').textContent]); })()`));
+    ok(tg.join() === 'Manhwa|span:|Action|Fantasy|Martial arts|Regression,24,6,1,14,true,separator,10,10,true,The link would open: a search by Martial arts',
+        `tags stage: the type, a divider, four genres, each a link drawn as a pill 24 high, 6 apart; the divider 1 × 14 in the strong hairline, 10 from each tag, on their middle; one pressed, the search it would open said (${JSON.stringify(tg)})`);
     // A long text, folded (11-26): the card's column, 420 at most; the long text cut at three, More
     // under it; the short one, four lines, whole, no button; 28 apart; More pressed, the long whole
     // and the button Less.
@@ -785,6 +825,13 @@ ok(headDialog.open && headDialog.width === 560 && headDialog.x === 0 && headDial
 await inStage(`d.querySelector('#app-keys [data-close]').click()`); await settled();
 const closedDialog = await dialogAt();
 ok(!closedDialog.open && closedDialog.said === 'The dialog said leave: cancel', `dialog stage: its × closes it, said (${JSON.stringify(closedDialog)})`);
+// For code (H9; Agora's changed files): 920 wide, in a window with room for it (at 1400 the stage is 724).
+await resize(1800);
+await opened('#dialog?width=extra');
+await openStageDialog();
+const codeDialog = await dialogAt();
+await resize(1400);
+ok(codeDialog.open && codeDialog.width === 920, `dialog stage: for code 920 wide (${JSON.stringify(codeDialog)})`);
 
 // 7f. The top bar and the rail, the parts the shell places, the window their stage (H5). The top bar: 60 high at the top and staying there, its
 // field 480 at the window's middle (640 for an address), the name 16 px 700 in ink, the places' switch
@@ -1368,8 +1415,17 @@ const h3Seen = await p.js(`JSON.stringify((() => { const s = document.querySelec
     const signed = [...document.querySelectorAll('#stage .hk-cover-card')].filter(c => c.querySelector('.hk-cover > .hk-sign.hk-bottom[aria-label]')).map(c => c.dataset.pick ?? c.dataset.id);
     return { warn: s?.classList.contains('warn'), high: s?.getBoundingClientRect().height, sign: !!s?.querySelector(':scope > .hk-icon'), words: s?.querySelector('.hk-state-text')?.textContent,
         button: s?.querySelector(':scope > .hk-button')?.textContent, signs: signed.join(' ') === waits.join(' ') && waits.length > 0 }; })())`);
-ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'AniList refused the sync: its login has run out.', button: 'Log in', signs: true }),
+ok(h3Seen === JSON.stringify({ warn: true, high: 40, sign: true, words: 'No connection: the sync tries again in 5 min.', button: 'Retry', signs: true }),
     `list stage: the state line by the heading, amber, 40 high, its sign, words and button; the sync sign on the waiting covers alone (${h3Seen})`);
+// Red (.danger, H9) where it does not work until the owner acts: on the red's tint, its sign red, the words in ink.
+await onStage('state-line=danger', 1400, 'list');
+const redLine = await p.js(`JSON.stringify((() => { const s = document.querySelector('#stage .hk-list-title > .hk-state'), i = s?.querySelector(':scope > .hk-icon');
+    const look = css => { const e = document.createElement('span'); e.style.cssText = css; document.body.append(e); const c = getComputedStyle(e), r = [c.backgroundColor, c.color]; e.remove(); return r; };
+    const [tint] = look('background: color-mix(in srgb, var(--danger) 14%, var(--surface-low))'), [, red] = look('color: var(--danger)'), [, ink] = look('color: var(--text)');
+    return { danger: s?.classList.contains('danger'), high: s?.getBoundingClientRect().height, ground: s && getComputedStyle(s).backgroundColor === tint, sign: i && getComputedStyle(i).color === red,
+        ink: s && getComputedStyle(s.querySelector('.hk-state-text')).color === ink, words: s?.querySelector('.hk-state-text')?.textContent, button: s?.querySelector(':scope > .hk-button.tint')?.textContent }; })())`);
+ok(redLine === JSON.stringify({ danger: true, high: 40, ground: true, sign: true, ink: true, words: 'AniList refused the sync: its login has run out.', button: 'Log in' }),
+    `list stage: the red state line, 40 high, on the red's tint, its sign red, the words in ink, Log in tinted (${redLine})`);
 // The state line at its heading's line's end (H8), sharing it: 12 before the view switch, 24 before the filters on one line.
 const stateBefore = [];
 for (const [query, next] of [['state-line=on&views=on', '.hk-list-top > .hk-segmented.hk-end'], ['state-line=on&one-line=on&filters=pills', '.hk-list-top > .hk-list-title + *']]) {

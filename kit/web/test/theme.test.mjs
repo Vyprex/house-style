@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    paletteOf, parseHex, contrast, floors, accentTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
+    paletteOf, parseHex, contrast, floors, accentTint, noticeTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
     editPreset, duplicatePreset, deletePreset, withReplaced, themeStore, shippedOf, changedFromShipped, resetToShipped,
     canBringBack, bringBackDeleted, newPreset, orderPresets, sharedBackground,
 } from '../theme.js';
@@ -89,6 +89,12 @@ for (const r of levels) for (const g of levels) for (const b of levels) for (con
         // The × is a sign, an outline's floor (24% fell to 2.94 on #333333's highest surface, 2026-11-08).
         const x = contrast(a, tint.map((v, j) => Math.round(v + (a[j] - v) * clear)));
         check(x >= floors.outline - 1e-9, `the × under the pointer: background ${hex}, accent ${accent}: over ${s} is ${x.toFixed(2)}:1, under ${floors.outline}:1`);
+        // A status on its own tint: a badge's words over every surface to the highest, and a notice's
+        // sign on the low one (a white theme's green stood at 4.48 on its highest surface, H9).
+        for (const k of ['--good', '--warn', '--danger']) for (const t of s === '--surface-low' ? [accentTint, noticeTint] : [accentTint]) {
+            const own = parseHex(p[k]), c = contrast(own, parseHex(p[s]).map((v, j) => Math.round(v + (own[j] - v) * t)));
+            check(c >= floors.status - 1e-9, `on its own tint at ${t * 100}%: background ${hex}, accent ${accent}: ${k} ${p[k]} over ${s} is ${c.toFixed(2)}:1, under ${floors.status}:1`);
+        }
     }
     check(contrast(parseHex(p['--on-accent']), parseHex(p['--accent'])) >= 4.5, `background ${hex}, accent ${accent}: text on the accent under 4.5:1`);
     palettes++;
@@ -96,6 +102,13 @@ for (const r of levels) for (const g of levels) for (const b of levels) for (con
 console.log(`floors: ${palettes} palettes`);
 const declared = /--accent-soft:\s*color-mix\(in srgb, var\(--accent\) (\d+(?:\.\d+)?)%, transparent\)/.exec(css);
 check(declared && Number(declared[1]) === accentTint * 100, `kit.css paints the accent's tint at ${declared?.[1]}%, theme.js measures ${accentTint * 100}%`);
+// The statuses' tints painted as measured: each badge's, and each notice's on the low surface.
+for (const k of ['warn', 'good', 'danger']) {
+    const badge = new RegExp(`\\.hk-badge\\.${k} \\{ background: color-mix\\(in srgb, var\\(--${k}\\) (\\d+)%, transparent\\)`).exec(css);
+    check(badge && Number(badge[1]) === accentTint * 100, `kit.css paints the ${k} badge's tint at ${badge?.[1]}%, theme.js measures ${accentTint * 100}%`);
+    const notice = new RegExp(`:is\\(\\.hk-state, \\.hk-notice\\)\\.${k} \\{ background: color-mix\\(in srgb, var\\(--${k}\\) (\\d+)%, var\\(--surface-low\\)\\)`).exec(css);
+    if (k !== 'good') check(notice && Number(notice[1]) === Math.round(noticeTint * 100), `kit.css paints the ${k} notice's tint at ${notice?.[1]}%, theme.js measures ${noticeTint * 100}%`);
+}
 
 // A faint row's words (kit.css): 4.5:1 on every ground a row stands on, picked or not, in what was
 // measured when it was agreed: the shipped themes and a pale one. A mid-tone background of an owner's

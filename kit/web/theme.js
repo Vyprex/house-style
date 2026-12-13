@@ -94,6 +94,8 @@ export function groundsOf(bg) {
  * words in the shipped themes (16% fell to 4.24 in Midnight Blue's, 2026-11-08).
  */
 export const accentTint = 0.12;
+/** A notice's tint of its status (amber, red) on the low surface, `.hk-notice.warn` in kit.css. */
+export const noticeTint = 0.14;
 /** The surfaces a tint stands on: up to the highest, a panel's; nothing tinted on the variant. */
 const tinted = ['--bg', '--surface-low', '--surface', '--surface-high'];
 /** The accent's tint over each of `grounds`. */
@@ -190,8 +192,11 @@ export function paletteOf(background, accent) {
     const onAccent = contrast(white, accentColour) >= contrast(shade, accentColour) ? white : shade;
     // A status as painted, unless the accent as painted stands within nearAccent of it: then its
     // other colour, where that stands further from the accent (an accent between the two keeps the own).
+    // Each is measured on its own tint too, as the accent is: a badge's 12 % over the surfaces to the
+    // highest, a notice's 14 % on the low one (H9: a white theme's green stood at 4.48 on its tint).
+    const ownTints = c => [...tintsOf(c, tinted.map(k => surfaces[k])), mix(surfaces['--surface-low'], c, noticeTint)];
     const status = k => {
-        const own = ensure(statusColours[k], on, floors.status), other = statusApart[k] && ensure(statusApart[k], on, floors.status);
+        const own = ensure(statusColours[k], on, floors.status, ownTints), other = statusApart[k] && ensure(statusApart[k], on, floors.status, ownTints);
         return toHex(other && apart(own, accentColour) < nearAccent && apart(other, accentColour) > apart(own, accentColour) ? other : own);
     };
     return {
