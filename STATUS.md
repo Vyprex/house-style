@@ -42,19 +42,17 @@ and finished by the project, the part check kept, points 2, 4, 5 for a large car
 `INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). Manhwara's H8 carry
 started 12-13 in its own session, the owner pasting the line to take points 2–5.
 **Carries read their procedure by construction: built 12-13 (the owner's yes to all four),
-not yet proved by faults.** `CARRY.md` (every carry: Steps 1–8, sizes small/large/first, the
+proved 12-13.** `CARRY.md` (every carry: Steps 1–8, sizes small/large/first, the
 brief's template, `## Close` with *Likeness*, *By part*, *By rule* lines holding numbers and *Not
 checked*); `KIT.md` Step 5 now house-style's brief alone, *A first carry* moved out; rule 14 gains
 the pointer; `session-start.sh` names a project behind house-style's latest tag; the shared
 pre-commit refuses the manifest line moved up without `docs/carry-H<n>.md`'s close. My calls, to
 tell the owner: the template lives in `CARRY.md` (both sides read it); a small carry runs the
 passes over what changed; a line first written (bootstrap) or moved back is no carry.
-`tooling.sh` 323 ok, 8 failed on a test bug, fixed (16 carry cases pass alone); session-start ok.
-**Exact next step:** run the faults (tell the owner first: 21 faults, ~45 min, detached to a log,
-Monitor): `bash tests/shared-hook-faults.sh pre-commit` (17, 8 new) and `bash
-tests/session-start-faults.sh "behind the latest tag never said" "tags sorted as text" "said at
-the latest tag too" "a tag that is no number taken"`; then `bash tests/tooling.sh` whole; commit
-the numbers. Then ask the owner: carry the shared text and hooks into every project now (COLLECT
+Faults (12-13): the shared pre-commit's 17 (8 new) 17 ran, 17 caught, 0 missed (2 h 20 min, two
+at once, ~15 min a pair at 323 checks, not the ~5 the header said: corrected); session-start's 4
+new 4 ran, 4 caught, 0 missed (6 min); `tooling.sh` whole 336 ok, 0 failed (15 min).
+**Exact next step:** ask the owner: carry the shared text and hooks into every project now (COLLECT
 Step 6; Manhwara, mid-carry with its H8 record in a `## Done` shape, skipped or its record
 reshaped to `## Close`), or at each project's next sync. Then Agora's H8 carry by `CARRY.md`
 (house-style writes its brief, KIT Step 5); the facet menu and C1; H9's sorting.

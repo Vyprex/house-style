@@ -3,8 +3,8 @@
 # runs tests/tooling.sh in a clone with it, to see that its checks catch every one: a fault
 # tooling.sh passes over is printed as MISSED. The clone takes tests/ as on disk too, so a hook and
 # its checks changed together are proved before their commit. A text that is not in the hook exactly once is NOT
-# PLANTED and counts as not run. Two at once (tooling.sh opens Chrome at its end), about 5
-# minutes a pair.
+# PLANTED and counts as not run. Two at once (tooling.sh opens Chrome at its end), about 15
+# minutes a pair at 323 checks (pre-commit's 17: 2 h 20 min, 12-13).
 # Usage: bash tests/shared-hook-faults.sh pre-commit|commit-msg. Exit status 1 when any fault is
 # missed or not planted.
 set -euo pipefail

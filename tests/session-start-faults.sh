@@ -2,7 +2,7 @@
 # Plants each fault in a copy of the start-of-session check and runs its checks,
 # tests/session-start.sh, on it (SESSION_START), to see that they catch every one: a fault no
 # check fails on is printed as MISSED. Stops at a plant that does not apply, so a fault is never
-# counted caught on an unchanged copy. Four at once, each run about 40 seconds.
+# counted caught on an unchanged copy. Four at once, about 6 minutes for four (12-13).
 # Usage: bash tests/session-start-faults.sh [fault name...] (all of them without one). Exit
 # status 1 when any fault is missed.
 set -euo pipefail
