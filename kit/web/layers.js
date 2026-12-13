@@ -32,7 +32,7 @@ const upgrade = (el, ...names) => { for (const n of names) if (Object.hasOwn(el,
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
 const edge = 8, gap = 6;
 
-/** The layers open, the lowest first: { el, kind: 'menu' | 'panel' | 'dialog', opener, onClose }. */
+/** The layers open, the lowest first: { el, kind: 'menu' | 'panel' | 'side' | 'dialog', opener, onClose }. */
 const stack = [];
 
 /** The topmost layer's element, or null. */
@@ -79,7 +79,8 @@ addEventListener('popstate', () => { if (stack.length) close(stack[0].el, 'away'
 
 /**
  * Opens `el` as the topmost layer. `opener` is what focus returns to (by default what has it now);
- * `kind` 'dialog' opens a <dialog> modal, 'menu' and 'panel' show a popover. `onClose(reason)` is
+ * `kind` 'dialog' opens a <dialog> modal, 'menu', 'panel' and 'side' show a popover; 'side' is a panel
+ * at the window's side, beside nothing: a scroll and a resize leave it open. `onClose(reason)` is
  * called once it has closed: 'pick', 'done' (closed by the app), or the owner leaving it —
  * 'escape', 'back' (the mouse's back button, Alt+←, ⌘[ on a Mac), 'outside', 'cancel', 'away' (what it stands
  * beside scrolled away, the window resized under a right-click menu, or Back or Forward gone to
@@ -92,6 +93,11 @@ export function open(el, { kind = 'panel', opener = document.activeElement, anch
     stack.push({ el, kind, opener: opener instanceof HTMLElement ? opener : null, onClose, anchor, reposition, at: at && [at.left, at.top], byPointer: lastInput === 'pointer' });
     if (kind === 'dialog') { el.showModal(); pastTheHead(el); caretAtEnd(el); }
     else { if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual'); el.showPopover(); }
+    if (kind !== 'dialog') return;
+    // Opened by the pointer, its first control has no ring: the browser draws one where focus came
+    // from a text field, whatever opened the dialog.
+    if (openedByPointer(el) && el.contains(document.activeElement)) quietFocus(document.activeElement);
+    regionOf();
 }
 
 /**
@@ -135,6 +141,7 @@ export function close(el, reason = 'done', { focus = true } = {}) {
     const at = stack.findIndex(l => l.el === el);
     if (at < 0) return;
     for (const layer of stack.splice(at).reverse()) {
+        if (layer.kind === 'dialog') regionOf(); // the message out of it, before it goes
         holdLooks(layer.el, reason);
         if (layer.kind === 'dialog') layer.el.close(); else if (layer.el.matches(':popover-open')) layer.el.hidePopover();
         const focusIn = document.activeElement;
@@ -192,10 +199,16 @@ const shortcuts = [];
  * for a sign (/ is Shift+7 on a German keyboard). `layer` is the element, or a function giving it, or
  * null while there is none. `show` opens it; returning false, it had nothing to open here, and the
  * key goes on to the next shortcut with it, else to the browser. Over another layer, or with one over
- * its own, the key is left alone; so is one that types (/, ?) where a field has focus.
+ * its own, the key is left alone; so is one that types (/, ?) where a field has focus. `keys` may be
+ * a function, read at each press, giving them so or as an array: keys the owner changes. Returns a
+ * function that drops the shortcut, as its screen goes.
  */
 export function layerKey(keys, layer, show) {
-    shortcuts.push({ keys: keys.split(' '), layerOf: typeof layer === 'function' ? layer : () => layer, show });
+    const named = k => [k ?? []].flat().flatMap(one => one.split(' ')).filter(Boolean);
+    const fixed = typeof keys === 'function' ? null : named(keys);
+    const s = { has: key => (fixed ?? named(keys())).includes(key), layerOf: typeof layer === 'function' ? layer : () => layer, show };
+    shortcuts.push(s);
+    return () => { const i = shortcuts.indexOf(s); if (i >= 0) shortcuts.splice(i, 1); };
 }
 /** The key pressed, as a shortcut names it. */
 const pressed = e => {
@@ -207,7 +220,7 @@ const pressed = e => {
 const takesKeys = el => typing(el) || el instanceof HTMLSelectElement;
 const types = e => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
 /** Whether the key pressed is a shortcut of `layer`'s, which closes it. */
-const closedBy = (layer, e) => shortcuts.some(s => s.keys.includes(pressed(e)) && s.layerOf() === layer);
+const closedBy = (layer, e) => shortcuts.some(s => s.has(pressed(e)) && s.layerOf() === layer);
 
 /**
  * The code of the press a shortcut or a row's menu key took, until another key is pressed. Its
@@ -225,8 +238,8 @@ addEventListener('keydown', e => {
     // A browser filling in a form sends a keydown with no key.
     if (e.defaultPrevented || e.repeat || !e.key || (types(e) && takesKeys(e.target))) return;
     const key = pressed(e), top = topLayer();
-    for (const s of shortcuts) {
-        if (!s.keys.includes(key)) continue;
+    for (const s of [...shortcuts]) {
+        if (!s.has(key)) continue;
         if (top) { if (s.layerOf() !== top) continue; close(top, 'cancel'); }
         else if (s.show() === false) continue;
         return take(e);
@@ -277,14 +290,14 @@ addEventListener('pointerup', () => setTimeout(() => { spend = false; refocus = 
 
 // A menu or panel goes when what it stands beside scrolls away — scrolled, not merely a scroll
 // event, which can arrive a frame after it opened. Leaving the window closes nothing: the owner
-// comes back to what was left. A dialog stays.
+// comes back to what was left. A dialog stays, and a panel at the window's side.
 const moved = l => {
     if (!l.anchor?.isConnected) return true;
     const r = l.anchor.getBoundingClientRect();
     return Math.abs(r.left - l.at[0]) >= 1 || Math.abs(r.top - l.at[1]) >= 1;
 };
 const away = (keep = () => false) => {
-    while (stack.length && stack.at(-1).kind !== 'dialog' && !keep(stack.at(-1))) close(topLayer(), 'away');
+    while (stack.length && !['dialog', 'side'].includes(stack.at(-1).kind) && !keep(stack.at(-1))) close(topLayer(), 'away');
 };
 document.addEventListener('scroll', e => away(l => l.el.contains(e.target) || !moved(l)), true);
 // Resized, a menu or panel is placed again beside what it stands beside; one opened at a
@@ -1101,62 +1114,89 @@ new MutationObserver(records => {
         }
     }
     for (const layer of layers) { layer.syncOpeners(isOpen(layer)); layer.sync?.(); }
+    // An app's render took the message's region with the dialog it stood in: put back, its message kept.
+    if (region && !region.isConnected) regionOf();
 }).observe(document.documentElement, { childList: true, subtree: true });
 
 // --- The message after a change ------------------------------------------------------------------
 
 /**
- * say(text, { undo, fault }): the message after a change, at the top of the window, centred, one at
- * a time — a new one takes the place of the one shown. `undo`, a function: the message offers Undo,
- * which takes the message away and calls it. Gone after 6 s with Undo, 2.4 s without, held while the
+ * say(text, { undo, gone, fault }): the message after a change, at the top of the window, centred, one
+ * at a time — a new one takes the place of the one shown. `undo`, a function: the message offers Undo,
+ * which takes the message away and calls it. `gone`, beside `undo`: called once when the message goes
+ * with Undo not pressed (its time up, a newer message, the app taking it away), for a change made for
+ * good only then; exactly one of the two is called, but neither as the page closes, which is the
+ * app's (pagehide). Gone after 6 s with Undo, 2.4 s without, held while the
  * pointer or focus is on it. `fault: true`: something went wrong; the fault's sign before the words,
  * and it stays until its ×. Said aloud as it comes (role="status"), never taking focus. Returns a
  * function that takes it away, if it is still the one shown. Its distance from the top is
- * --hk-message-top on the root (under an app's own bar).
+ * --hk-message-top on the root (under an app's own bar). Over an open dialog it stands in the dialog.
  */
 const shownFor = { withUndo: 6000, alone: 2400 };
 let region = null, current = null;
-/** The live region, there before its first words, so a reader hears them. */
+/**
+ * The live region, there before its first words, so a reader hears them. A modal dialog makes all
+ * outside it inert, the top layer too, so the region stands in the topmost dialog open, moved in as
+ * that opens and out before it closes; there it is a popover shown after the dialog, over it and
+ * placed by the window. On the body it is a plain element.
+ */
 const regionOf = () => {
-    if (region?.isConnected) return region;
-    region = document.createElement('div');
-    region.className = 'hk-messages';
-    region.setAttribute('role', 'status');
-    document.body.append(region);
+    if (!region) {
+        region = document.createElement('div');
+        region.className = 'hk-messages';
+        region.setAttribute('role', 'status');
+    }
+    const home = stack.findLast(l => l.kind === 'dialog' && l.el.isConnected)?.el ?? document.body;
+    if (region.parentElement === home) return region;
+    // A node moved loses focus with no blur said, and its message would stay held by it.
+    if (region.contains(document.activeElement)) document.activeElement.blur();
+    for (const box of region.children) box.setAttribute('data-hk-moved', ''); // not to come in again (kit.css)
+    region.remove();
+    region.toggleAttribute('popover', false);
+    if (home !== document.body) region.popover = 'manual';
+    home.append(region);
+    if (home !== document.body) region.showPopover();
     return region;
 };
 if (document.body) regionOf(); else addEventListener('DOMContentLoaded', regionOf, { once: true });
 
-function message(text, { undo = null, fault = false } = {}) {
-    current?.go();
+function message(text, { undo = null, gone = null, fault = false } = {}) {
     const box = document.createElement('div');
     box.className = 'hk-message' + (fault ? ' fault' : '');
     box.innerHTML = (fault ? iconSvg('fault') : '') + '<span class="hk-message-text"></span>'
         + (undo ? '<button class="hk-message-undo">Undo</button>' : '')
         + (fault ? `<button class="hk-message-close" aria-label="Close">${iconSvg('close')}</button>` : '');
     box.querySelector('.hk-message-text').textContent = text;
-    let timer = 0, pointer = false, focus = false, cameFrom = null;
-    const wait = () => { clearTimeout(timer); if (!fault && !pointer && !focus) timer = setTimeout(go, undo ? shownFor.withUndo : shownFor.alone); };
+    let timer = 0, pointer = false, focus = false, cameFrom = null, left = false;
+    const wait = () => { clearTimeout(timer); if (!left && !fault && !pointer && !focus) timer = setTimeout(go, undo ? shownFor.withUndo : shownFor.alone); };
     const me = { go };
-    function go() {
+    /** Takes it away, once; by its Undo, `gone` is not called. */
+    function leave(undone) {
         clearTimeout(timer);
-        if (current !== me) return;
-        current = null;
+        if (left) return;
+        left = true;
+        if (current === me) current = null;
         // Focus inside it goes back to where it was before it came in, not to the page's start.
         const hadFocus = box.contains(document.activeElement);
         box.remove();
         if (hadFocus && cameFrom?.isConnected) cameFrom.focus({ preventScroll: true });
+        if (undo && !undone) gone?.();
     }
+    function go() { leave(false); }
     // Held while the pointer or focus is on it; the whole time again once both have left.
     box.addEventListener('pointerenter', () => { pointer = true; wait(); });
     box.addEventListener('pointerleave', () => { pointer = false; wait(); });
     box.addEventListener('focusin', e => { if (!box.contains(e.relatedTarget)) { cameFrom = e.relatedTarget instanceof HTMLElement ? e.relatedTarget : null; focus = true; wait(); } });
     box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) { focus = false; wait(); } });
-    box.querySelector('.hk-message-undo')?.addEventListener('click', () => { go(); undo(); });
+    box.querySelector('.hk-message-undo')?.addEventListener('click', () => { leave(true); undo(); });
     box.querySelector('.hk-message-close')?.addEventListener('click', go);
+    // The new one first, then the one before goes: what its `gone` says (a fault) takes this one's
+    // place in turn, where the other way round the two would stand together.
+    const before = current;
     current = me;
     regionOf().append(box);
     wait();
+    before?.go();
     return go;
 }
 export { message as say };

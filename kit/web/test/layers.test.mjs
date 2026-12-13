@@ -26,8 +26,8 @@ const said = () => p.js(`document.getElementById('layer-said').textContent`);
 const rect = sel => p.js(`(() => { const r = document.querySelector(${q(sel)}).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; })()`);
 /** The step of history shown and how many the tab holds, as "1 of 2": no layer adds one, opened or closed. */
 const step = () => p.js(`(navigation.currentEntry.index + 1) + ' of ' + navigation.entries().length`);
-/** The layers open: menus, panels and dialogs (the tooltip is a popover too, and no layer). */
-const layersOpen = () => p.js(`document.querySelectorAll(':popover-open:not(#hk-tooltip), dialog[open]').length`);
+/** The layers open: menus, panels and dialogs (the tooltip is a popover too, and the message's region in a dialog, and no layers). */
+const layersOpen = () => p.js(`document.querySelectorAll(':popover-open:not(#hk-tooltip, .hk-messages), dialog[open]').length`);
 /**
  * The mouse's back button, pressed where nothing is: whether the page stayed. Left (Chrome goes
  * Back on it unless the page keeps it), the page is loaded again, so the checks after it still run.
@@ -134,7 +134,7 @@ ok(closeEases.normal === easesOf(closing, '0.12s') && closeEases.fast === easesO
 // rise going back; its parts where they were, in a box of its size (a layout set only while open
 // was lost as the close began, the menu's items run together in one row); then gone.
 const shapeOf = `(el => { const r = el.getBoundingClientRect(); return { w: el.offsetWidth, h: el.offsetHeight,
-    parts: [...el.children].map(c => { const k = c.getBoundingClientRect(); return [k.left - r.left, k.top - r.top, k.width, k.height].map(Math.round).join(' '); }).join(', ') }; })`;
+    parts: [...el.children].filter(c => !c.matches('.hk-messages')).map(c => { const k = c.getBoundingClientRect(); return [k.left - r.left, k.top - r.top, k.width, k.height].map(Math.round).join(' '); }).join(', ') }; })`;
 /** Closes the part `id`, open and at rest, by `close` slowed to 2 s; what it is 1 s into the fade beside what it was open. */
 const midFade = async (id, close) => {
     const el = `document.getElementById(${q(id)})`;

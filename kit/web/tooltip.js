@@ -18,9 +18,14 @@ const iconOnly = '.hk-icon-button, .hk-icons > button, .hk-sign';
 const textOf = el => el.getAttribute('data-tip') || (el.matches(iconOnly) ? el.getAttribute('aria-label') : '') || '';
 const target = node => (node instanceof Element ? node.closest('[data-tip], .hk-icon-button[aria-label], .hk-icons > button[aria-label], .hk-sign[aria-label]') : null);
 
+// What opened a menu or panel that is open: its tooltip would stand on the layer under it (H9). Read
+// as it would show, so one opened by a key during the delay counts. A toggle (a row's sub-rows) is
+// expanded with no aria-haspopup, and keeps its own.
+const ownLayerOpen = '[aria-haspopup][aria-expanded="true"]';
+
 function show(el) {
     const text = textOf(el);
-    if (!text) return;
+    if (!text || el.matches(ownLayerOpen)) return;
     if (!tip.isConnected) document.body.append(tip);
     tip.textContent = text;
     // Shown anew each time, so it is the last in, over a menu opened since the last tooltip.
@@ -49,8 +54,14 @@ document.addEventListener('pointerover', e => {
     if (el && e.pointerType !== 'touch') timer = setTimeout(() => show(el), delay);
 });
 document.addEventListener('pointerout', e => { if (shownFor && !shownFor.contains(e.relatedTarget)) hide(); else if (!shownFor) clearTimeout(timer); });
-// Focus put back quietly (layers.js quietFocus) has no tooltip, as it has no ring.
-document.addEventListener('focusin', e => { const el = target(e.target); hide(); if (el && el.matches(':focus-visible:not([data-hk-quiet])')) show(el); });
+// Focus put back quietly (layers.js quietFocus) has no tooltip, as it has no ring. Asked once the act
+// that moved the focus is done: a dialog opening focuses its first control before it is made quiet,
+// and its × before what is past its head.
+document.addEventListener('focusin', e => {
+    const el = target(e.target);
+    hide();
+    if (el) queueMicrotask(() => { if (el.contains(document.activeElement) && el.matches(':focus-visible:not([data-hk-quiet])')) show(el); });
+});
 document.addEventListener('focusout', hide);
 document.addEventListener('pointerdown', hide, true);
 document.addEventListener('scroll', hide, true);

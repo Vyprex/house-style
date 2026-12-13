@@ -15,28 +15,21 @@ always taking the catalogue (59fe92b). **Low memory fails now and then, passing 
 *tabs stage: four …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**The owner's picks (12-13)** on `reviews/facet-menu-2026-12-13/taste.html`: (1) **C**, the
-search field as a facet menu's head (no box, the panel's whole width, 40, a hairline under it, icon
-13 in, words 37); (2) **C**, no ✓ or ×: the tick room gone, words 13 in as a menu of one's, picked
-by the accent, left out by the strike (chosen over my B knowing a pick is then told by colour);
-(3) **B**, links inside a grey line in ink, the accent and underline under the pointer (rule 9's
-second exception; Manhwara's departure becomes the kit's). **Their plan agreed (the owner's "sure",
-12-13)**, as told: H9's first items, H9 tagged once the rest of its sorting is in; the gate counted
-by `--list` and told before it runs. **Built (12-13), committed, its gate not yet run:** the facets with no ✓, × or room;
+**The owner's picks (12-13)** on `reviews/facet-menu-2026-12-13/taste.html`, C, C and B, are in
+`INTERFACE.md` with their reasons. H9's first items; H9 tagged once the rest of its sorting is in.
+**Built (12-13), committed, its gate not yet run:** the facets with no ✓, × or room;
 the head field a form of the search field itself, `.hk-search.hk-head`, the menu giving it to its
 field (`syncFacets`, `layers.js`; an internal class, a project's `.hk-pill` there harmless), its
 place on the menu's list in `options.js`; the grey line's links in ink; the two recipes' fields
 without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage with the colour
 cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
 put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
-Run (12-13, 1 at once): catalogue 136, configurator 293, layers 259, list 206, list-options 210,
-places 37, restyles 7, types 32 checks, then controls 295, reorder 86, themes 68, pick-menu 38,
-theme and closing-layout (no count printed): every suite passes.
 **The gate put off (the owner, 12-13: "lets skip the gate for now"), owed before H9's tag:**
-`faults.mjs --changed a1ac910`, 68 faults, 0 run, about 45 to 70 min 1 at once, all 68 planted by
-`--planted`; to run once with part 1 of the sorting below, on the owner's go after its count. 4
-more listed unrun, the owner's to name (linked card title not lit, linked card link opens the
-series, only the first need, focus on what was set). Looked at by eye 12-13 (the sorting).
+`faults.mjs --changed a1ac910`, 95 faults at this commit (68 before part 1's code; more once its
+checks are written, so counted again by `--list`), 0 run, about a minute each 1 at once; to run once
+with part 1 of the sorting below, on the owner's go after its count. 14 more listed unrun, the
+owner's to name (linked card title not lit, linked card link opens the series, only the first need,
+focus on what was set among them). Looked at by eye 12-13 (the sorting).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
 with no toolbar). Asked, unanswered:
@@ -51,11 +44,16 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Exact next step:** build part 1 by `reviews/h9-2026-12-13/part-1-designs.md`, 1.1 first (the
-owner, 12-13: "I'll let you decide the order, etc"): each of its ten faults designed, none built; 9
-measured and dropped (`tools/still-pointer-probe.mjs`: the browser marks it itself). Read only that
-file and each part's own code and tests, not all of `layers.js` again. No commits to parts that
-session, one to tools. H9 = faults, icons, words, then the small
+**Part 1, half built (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (its head says what is
+built how; the order is Claude's, the owner's word): 1, 2, 3, 6, 7 and 8 have their code in
+`tooltip.js`, `layers.js` and `kit.css`, **with no check of their own yet, so none of the six is
+proven**; the suites there before pass with it (14 runs, all passed, 513 s, 1 at once). 9 measured and
+dropped.
+**Exact next step:** the six's checks in `layers.test.mjs` (what each must see: the same file, *The
+checks to write*), each seen to fail on its fault in `faults.mjs`; 3 and 6 looked at by eye; then
+`INTERFACE.md` (rules and *Changes* H9) and `say`'s line in `options.js` (611) for `gone`; then 4, 5
+and 10, not begun. Of `layers.js` read only `open`, `close`, `layerKey` and the message. One commit
+to parts that session, none to tools. H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It holds what Manhwara (6c86918) and Agora (38d9b3d) filed up to
 12-13 and stands over § Next's H9 entry; both read again before the variants and before the tag.

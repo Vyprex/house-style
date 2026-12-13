@@ -1,4 +1,42 @@
-# H9 part 1 — how each fault is mended (designed 2026-12-13, nothing built yet)
+# H9 part 1 — how each fault is mended (designed 2026-12-13)
+
+**Built 12-13, their checks not yet written: 1, 2, 3, 6, 7, 8. Not begun: 4, 5, 10.** Where the code
+differs from the design below, or adds to it:
+- **1** also covers focus by a key: `show()` is the one place for both.
+- **2** `gone` is called only for a message with `undo`. *messages pile up* plants on `before?.go();`.
+- **3** the quiet focus follows the planted line, whose text is kept. The browser focuses the control
+  before it is made quiet, so `tooltip.js` asks for the ring in a microtask, once the act is done:
+  else an icon button first in the dialog would show its tooltip.
+- **6** the region goes to the topmost dialog of the stack still in the page (`regionOf`), in `open`
+  and `close` and, where an app's render took it away, in the `MutationObserver` beside *An opener the
+  app draws after its menu*. `data-hk-moved` on a message keeps its entrance from playing again. The
+  region is now a child of an open dialog: two reads of `layers.test.mjs` leave it out (`layersOpen`,
+  the dialog's parts as it closes), and a project's own check may need to: said in *Changes*.
+- **7** keys given as a function may return a string, an array or nothing.
+- **8** `kind: 'side'` is left open by `away`, the one place for scroll and resize.
+
+## The checks to write
+
+In `layers.test.mjs`, each with a fault in `faults.mjs` that takes the mend out.
+- **1** `[data-menu="m-row"]` pressed, the pointer off it and on again, 700 ms: no `.hk-tooltip.shown`
+  while its menu is open; closed and hovered again, *More actions*. A button expanded with no
+  `aria-haspopup` still shows its own.
+- **2** `say` with counting `undo` and `gone`: time up, a newer message, the app's own call → `gone`
+  once, `undo` never; Undo pressed → `undo` once, `gone` never; a `gone` that says a fault → that one
+  message alone stands.
+- **3** focus in `#folder-field input`, a button whose `mousedown` is prevented opens `d-delete` (and
+  `d-keys`, with a head): no outline, no tooltip; by a key, the ring; a text field's own border stays.
+- **6** `d-rename` open, `say` with Undo: `elementFromPoint` on Undo finds it, pressing it undoes and
+  leaves the dialog open; `top` 16 and centred as on the page; a message said before the dialog opens
+  moves in with no animation running and, focused as it moves, still goes by its time; closed, the region
+  is the body's, no `popover`; a dialog over a dialog; a dialog removed from the page with a message in
+  it: the message kept.
+- **7** keys by a function changed between presses: the old key left, the new one kept, a menu closed
+  by it too (`closedBy`); dropped, the key is the browser's.
+- **8** a side panel through a scroll and a resize; Esc, a press outside and the back button each close
+  it; a menu opened from it still goes at a scroll, the panel staying.
+
+## The designs
 
 From the code of `tooltip.js`, `layers.js`, `scrollbar.js`, `columns.js` and `elements.d.ts` as of
 71be8b7, and Manhwara's requests whole (its `STATUS.md` § Next, *For the house interface (for H9)*).
