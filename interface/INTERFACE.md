@@ -288,7 +288,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 7. **A button with words** for an action, saying what it does. At most one filled accent
    button on a screen: its main action. A minor action beside others (*Clear filters*) may be
    a quiet button: its icon and words muted, no ground but under the pointer (Atsumaru's), so
-   it never looks like a link.
+   it never looks like a link. A filled one that destroys keeps its red under the pointer, mixed
+   with the ink as the accent's is (H9).
    A button may be small, 32 high, the kit's one small size: in the selection bar, a state line
    and a notice bar, among a list's tools (*Clear filters*, as high as the chips), and on one
    line with a row's small controls. On a raised bar (the
@@ -336,7 +337,8 @@ pills there — and every one of them is rebuilt once the owner sees it.
 10. **A slider** for a number on a range, its value beside it; tapping the value types it,
    clamped to the range but not snapped; its reset arrow stands on the value's open side (*A setting off
    its default*). In a stacked setting row the value and the arrow stand at the name line's end, the
-   figures ending where the track ends, and the track takes the row's whole width (H8). Bare, its track alone, with no value box and no reset arrow, where something
+   figures ending where the track ends, and the track takes the row's whole width (H8); another control
+   of the row (pills before it) goes under that line with the track, as written (H9). Bare, its track alone, with no value box and no reset arrow, where something
    beside it says the value and clears it (a filter's value of one's own); the part holding it
    sets it in.
 11. **Answer lines**, full width and one height, for choosing one answer of a question. Where the
@@ -859,7 +861,8 @@ the first built so (H5); a part built before follows when it is next changed.
   arrow on a shipped theme; at its foot *Reset to original* on a shipped theme, then *Done*; closed
   by Esc, × or Back, a new theme is cancelled and an edit done. Deleting, a reset and an edit that
   changed something say so with an Undo, never asking first. *Bring back deleted themes*, a quiet
-  button at the end of the section's heading, is there only while a shipped theme is deleted.
+  button at the end of the section's heading, or of a group of settings' (H9), is there only while
+  a shipped theme is deleted.
   The cards move as *Order* says where moving is an extra: no handle drawn, a card dragged, or
   Shift and the arrows. No Custom card. The app's own: its presets, in their order, and the one
   on, kept as `theme.js` keeps them.
@@ -1102,7 +1105,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   whole list alone, a setting of what the bell counts on that page and in Settings, not in the
   panel (H8, *Stillness and layout*).
 - **Pointer:** a hover marks what will act; every icon button has a tooltip, but none while the
-  menu or panel it opened is open (H9): it would stand over that layer's first rows.
+  menu or panel it opened is open (H9): it would stand over that layer's first rows. Reached by a
+  key from off the window, a thing has its tooltip once the scroll that brings it in is over (H9).
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
   question in the selection bar closed, by Esc, Enter or the pointer alike) is quiet: no ring
@@ -1329,4 +1333,8 @@ never edits this file, the kit or its copy of it.
   calls `fitColumns(list, true)`), and one whose first row has no cells no longer throws. The
   scrollbar's track works under Preact, its method no longer named as its attribute; it reads once
   a frame and says `hold`; its attributes and `hk-status`'s `heading` are typed. A long text keeps
-  its line breaks, those of its markup too, so it is written on one line where it has none.
+  its line breaks, those of its markup too, so it is written on one line where it has none. A filled
+  button that destroys keeps its red under the pointer; a thing a key brings in from off the window
+  has its tooltip once that scroll is over; a stacked row holds pills and a slider, the slider's value
+  on the name's line; `hk-themes-bring-back` may be written before its `hk-themes`, and after a group
+  of settings' heading stands on its line (an app's own margin there goes).

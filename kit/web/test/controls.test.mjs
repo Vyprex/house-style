@@ -211,6 +211,18 @@ ok(st.figuresEnd === 0 && st.roomMid === 0 && st.arrowToRoom === 8 && st.arrowMi
     `stacked slider: its value at the name line's end, the figures ending at the row's, typed; its arrow 8 before it, all on the name's middle (${JSON.stringify(st)})`);
 ok(st.wordsAfter === 8 && st.wordsMid === 0,
     `stacked slider: the row's own value in words 8 after the name, on its middle (${JSON.stringify(st)})`);
+// A stacked row of two controls, pills then a slider (H9; Manhwara's strip width): the slider's value
+// and arrow stay on the name's line, the pills 8 under it and the track 8 under them, as written.
+{
+    await p.js(`document.querySelector('#controls .hk-stacked').insertAdjacentHTML('afterend', '<div class="hk-setting-row hk-stacked" id="st-two"><span class="hk-setting-label">Width</span><hk-segmented value="fit" aria-label="Width"><button data-value="fit">Fit</button><button data-value="own">Own</button></hk-segmented><hk-slider min="400" max="1200" value="800" default="720" unit=" px" label="Width"></hk-slider></div>')`);
+    await settled();
+    const two = await p.js(`JSON.stringify((() => { const row = document.getElementById('st-two'), r = s => row.querySelector(s).getBoundingClientRect();
+        const mid = e => Math.round(Math.abs(e.top + e.bottom - name.top - name.bottom)) / 2, name = r('.hk-setting-label'), pills = r('hk-segmented'), track = r('input[type="range"]'), room = r('.hk-slider-room');
+        return { roomMid: mid(room), arrowMid: mid(r('hk-reset button')), under: [Math.round(pills.top - name.bottom), Math.round(track.top - pills.bottom)], wide: [Math.round(pills.width - row.clientWidth), Math.round(track.width - row.clientWidth)] }; })())`).then(JSON.parse);
+    await p.js(`document.getElementById('st-two').remove()`); await settled();
+    ok(two.roomMid === 0 && two.arrowMid === 0 && two.under.join() === '8,8' && two.wide.join() === '0,0',
+        `stacked slider: with pills before it, its value and arrow still on the name's line, the pills 8 under it and the track 8 under them (${JSON.stringify(two)})`);
+}
 const stBox = await box('#st-gap');
 await p.click('#st-gap [data-value="24"]'); await settled();
 ok(await resetShown('hk-reset[for="st-gap"] button') && await box('#st-gap') === stBox && (await said()).includes('"24"'), 'stacked setting: off its default the arrow shows, the pills unmoved');
@@ -683,6 +695,23 @@ ok(await num(nw) === '[500,"500 ms"]' && (await said()).includes('change: 500'),
     ok(!unread.length && !low.length, `words: their capitals' middle is their control's, a badge's too (${say(low)})`);
 }
 
+// A filled danger button under the pointer (Manhwara's Clear my library): its own red, mixed with the ink
+// as the accent's filled button is, never the accent; greyed, no change (H9).
+{
+    await p.js(`document.querySelector('#controls .hk-button.danger').insertAdjacentHTML('afterend', '<button class="hk-button danger primary" id="filled-danger">Clear my library</button>')`);
+    const look = () => p.js(`(() => { const s = document.createElement('i'), as = v => { s.style.backgroundColor = v; return getComputedStyle(s).backgroundColor; }; document.body.append(s);
+        const now = getComputedStyle(document.getElementById('filled-danger')).backgroundColor, red = as('var(--danger)'), mixed = as('color-mix(in srgb, var(--danger) 88%, rgb(var(--ink)))'); s.remove();
+        return now === red ? 'red' : now === mixed ? 'red mixed' : now; })()`);
+    await p.mouse('mouseMoved', 5, 5, 'none'); await eased();
+    const rest = await look(), at = await p.centre('#filled-danger');
+    await p.mouse('mouseMoved', at.x, at.y, 'none'); await eased();
+    const under = await look();
+    await p.js(`document.getElementById('filled-danger').setAttribute('aria-disabled', 'true')`); await eased();
+    const greyed = await look();
+    await p.js(`document.getElementById('filled-danger').remove()`); await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+    ok(rest === 'red' && under === 'red mixed' && greyed === 'red', `button: a filled danger one keeps its red under the pointer, mixed with the ink; greyed, as at rest (${rest}; ${under}; ${greyed})`);
+}
+
 // Greyed actions and tooltips
 await p.click('#controls .hk-button[aria-disabled="true"]'); await settled();
 const editAt = await p.centre('#controls .hk-icon-button[aria-label="Edit"]');
@@ -692,6 +721,40 @@ ok(tip?.text === 'Edit' && tip.below, 'tooltip: an icon button names itself, bel
 const greyAt = await p.centre('#controls .hk-button[aria-disabled="true"]');
 await p.mouse('mouseMoved', greyAt.x, greyAt.y, 'none'); await tipOver('#controls .hk-button[aria-disabled="true"]');
 ok(await p.js(`document.querySelector('.hk-tooltip.shown')?.textContent`) === 'Nothing is picked', 'tooltip: a greyed action says why');
+
+// A thing off its box's window reached by a key (H9; Manhwara's Latest titles): the scroll focus brings
+// takes its tooltip away, and once that scroll is over it shows again, though the pointer rests on
+// another thing with a tooltip, which the scroll moves from under it; not after an act of the owner's
+// own in between, nor where the app's own scroll took the thing out of its box's sight.
+{
+    await p.js(`document.body.insertAdjacentHTML('beforeend', '<div id="tip-box" style="position: fixed; inset: 150px auto auto 0; z-index: 9; width: 400px; height: 200px; overflow: auto; background: var(--surface)">'
+        + Array.from({ length: 30 }, (_, i) => '<div style="height: 50px; display: flex; gap: 40px"><button data-tip="Whole title ' + i + '">Title ' + i + '</button><span style="flex: 1" data-tip="Beside ' + i + '">beside it</span></div>').join('') + '</div>');
+        window.boxScrolls = 0; document.getElementById('tip-box').addEventListener('scrollend', () => boxScrolls++)`);
+    const tipNow = () => p.js(`document.querySelector('.hk-tooltip.shown')?.textContent ?? null`);
+    /** From the box's top, the last thing in its window focused, then Tab, off it; smooth or at once. */
+    const tabbed = async (behaviour, between = null, resting = true) => {
+        await p.js(`(() => { const b = document.getElementById('tip-box'); document.activeElement.blur(); b.style.scrollBehavior = 'auto'; b.scrollTop = 0; })()`);
+        await p.mouse('mouseMoved', 600, 5, 'none'); if (resting) await p.mouse('mouseMoved', 300, 225, 'none'); await settled(); await p.drawn();
+        await p.js(`(() => { const b = document.getElementById('tip-box'); b.style.scrollBehavior = '${behaviour}'; b.querySelectorAll('button')[3].focus({ preventScroll: true }); boxScrolls = 0; })()`);
+        await p.key('Tab');
+        if (between) await between();
+        await until('boxScrolls > 0');
+        const from = await p.js('performance.now()');
+        await until(`performance.now() - ${from} > 700`); // past the 500 ms of a tooltip under the pointer
+        return tipNow();
+    };
+    const atOnce = await tabbed('auto'), smoothly = await tabbed('smooth');
+    ok(atOnce === 'Whole title 4' && smoothly === 'Whole title 4', `tooltip: a thing a key brings in from off the window has its own once that scroll is over, at once or smooth, the pointer resting elsewhere (${atOnce}; ${smoothly})`);
+    const where = await p.js(`(() => { const t = document.querySelector('.hk-tooltip.shown')?.getBoundingClientRect(), b = document.activeElement.getBoundingClientRect(); return t ? Math.round(t.top - b.bottom) : null; })()`);
+    ok(where === 6, `tooltip: shown again, it stands 6 under the thing where the scroll left it (${where})`);
+    const escaped = await tabbed('smooth', () => p.key('Escape'));
+    ok(!escaped?.startsWith('Whole'), `tooltip: Esc while that scroll runs, and it does not come back (${escaped})`);
+    await tabbed('auto', null, false); // the pointer away, which would itself take the tooltip
+    await p.js(`boxScrolls = 0; document.getElementById('tip-box').scrollTop = 260`); await until('boxScrolls > 0'); await settled();
+    const gone = await tipNow();
+    ok(gone === null, `tooltip: none for a thing the app's own scroll took out of sight (${gone})`);
+    await p.js(`document.getElementById('tip-box').remove()`); await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+}
 
 // Search
 await p.click('#search-card .hk-search input'); await eased();

@@ -135,3 +135,23 @@ failing first.
 
 `INTERFACE.md` says 1, 2, 6 (*The message after a change*), 7 and 8 where those parts are described,
 and *Changes* H9 names all.
+
+## 11 to 14, filed after the sorting (designed and built 12-13)
+
+Their checks written first and seen failing, in `controls.test.mjs` (11, 12, 13) and `themes.test.mjs` (14).
+11. **The filled danger button:** a hover rule of its own, `--danger` at 88 % with the ink, as the
+    accent's; greyed, none.
+12. **The tooltip of a thing a key brings in.** Measured (headless Chrome, at once and smooth, the
+    pointer away, on a thing with a tooltip, on one without): the scroll comes in the frame after the
+    focus and takes the tooltip away, `scrollend` last. A pointer resting on the page gets `pointerout`
+    and `pointerover` before `scrollend`, with no `pointermove`, and 500 ms later the thing now under
+    it would have its tooltip in the other's place. So what a key focused is kept (`byKey`) until the
+    owner's next act (a key, a press, the pointer moved, the wheel), and at each `scrollend` shown
+    again, the pointer's timer dropped; not where the scroll left it out of the box that scrolled.
+    A dialog opened by a key under a resting pointer still loses its first control's tooltip, as no
+    scroll comes: the owner's word asked (`STATUS.md` § Now).
+13. **A stacked row of two controls:** whatever is not the name, the value or a reset arrow takes the
+    range's `order: 1`, so the order written holds under the name's line. Two sliders in one row are
+    not covered: both values would go to that line.
+14. **`hk-themes-bring-back`:** `themes?.presets` (by one innerHTML the button is upgraded first; the
+    frame it already waits draws it). The group heading's three rules reach it by its name.

@@ -146,6 +146,29 @@ ok(JSON.stringify(await message()) === '{"words":"The deleted themes are back","
 await undo();
 ok((await state()).presets.length === 6 && !await p.js(`${back}.hidden`), 'bring back: Undo deletes them again, the button back');
 
+// Both written at once, the button before its picker (H9; Agora's Settings, by innerHTML): the picker is
+// not yet defined as the button looks for it, which throws nothing and waits. In a group of settings just
+// after its heading, it stands as any action there: on the heading's line, its words ending with the rows'.
+{
+    await fresh();
+    const before = p.errors.length;
+    await p.js(`(() => { const s = document.getElementById('stage'); s.insertAdjacentHTML('afterbegin', '<section class="hk-setting-group" id="late-group"><h3 class="hk-setting-group-head">Presets</h3><hk-themes-bring-back for="late-themes"></hk-themes-bring-back><hk-themes id="late-themes" label="Late"></hk-themes>'
+        + '<div class="hk-setting-row"><span class="hk-setting-label">Animations</span><hk-switch label="Animations"></hk-switch></div></section>'); })()`);
+    await settled(); await p.drawn();
+    const late = `document.querySelector('#late-group hk-themes-bring-back')`;
+    const empty = await p.js(`${late}.hidden`), thrown = p.errors.length - before;
+    const read = () => js(`(() => { const g = document.getElementById('late-group'), r1 = n => Math.round(n * 10) / 10, h = g.querySelector('.hk-setting-group-head').getBoundingClientRect(), b = g.querySelector('hk-themes-bring-back button').getBoundingClientRect(),
+        w = document.createRange(); w.selectNodeContents(g.querySelector('hk-themes-bring-back span')); const cards = g.querySelector('hk-themes').getBoundingClientRect();
+        return { height: b.height, middle: r1((b.top + b.bottom - h.top - h.bottom) / 2), after: r1(b.left - h.right), words: r1(w.getBoundingClientRect().right - g.querySelector('hk-switch').getBoundingClientRect().right), head: r1(h.height), cards: r1(cards.top - h.top), wide: r1(cards.width) }; })()`);
+    await p.js(`document.getElementById('late-themes').themes = { presets: document.getElementById('app-themes').themes.presets, chosen: 'midnight' }`); await settled();
+    const whole = await read(), away = await p.js(`${late}.hidden`);
+    await p.js(`(() => { const t = document.getElementById('late-themes'); t.themes = { presets: t.themes.presets.slice(1), chosen: 'teal' }; })()`); await settled();
+    const there = await read(), shown = !await p.js(`${late}.hidden`);
+    ok(thrown === 0 && empty && away && shown, `bring back: written before its picker, it throws nothing and comes once a shipped theme is gone (${JSON.stringify({ thrown, empty, away, shown })})`);
+    ok(there.height === 32 && Math.abs(there.middle) <= 0.5 && there.after === 12 && there.words === 0 && there.head === whole.head && there.cards === whole.cards && there.wide === whole.wide,
+        `bring back: after a group's heading, on its line, 12 after it, its words ending with the rows', moving nothing as it comes (${JSON.stringify({ there, whole })})`);
+}
+
 // --- The dialog: an edit --------------------------------------------------------------------------
 await fresh();
 await more('forest');

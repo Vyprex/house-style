@@ -228,6 +228,8 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-button.tint:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--hk-button-tint, var(--accent) 12%), var(--surface-variant)); }
 .hk-button.danger { color: var(--danger); }
 .hk-button.danger.primary { background: var(--danger); color: var(--on-accent); }
+/* Under the pointer its own red, mixed with the ink as the accent's is (H9: it took the accent). */
+.hk-button.danger.primary:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--danger) 88%, rgb(var(--ink))); }
 /* A flat danger button (the selection bar's Delete; H6): the danger red's tint under the pointer. */
 .hk-button.flat.danger:not(:disabled, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
 .hk-button .hk-icon { width: 18px; height: 18px; }
@@ -659,11 +661,14 @@ hk-slider:not([default]) > hk-reset { display: none; }
    contents), the range last; the row restyles nothing of it. The value keeps its room and its
    typing, and takes no more of the line than the name does, as the arrow; its frame (under the
    pointer, with focus) stands out past the row's end by its padding. A value in words of the row's
-   own (.hk-setting-value: 1.2 GB kept now) follows the name, the slider's at the end. */
+   own (.hk-setting-value: 1.2 GB kept now) follows the name, the slider's at the end. Another control
+   in the row (pills, then a slider; H9) goes under that line with the range, as written: before the
+   value it would push it onto a line of its own. */
 hk-slider.hk-slider-on-line { display: contents; font-size: var(--type-secondary); }
 hk-slider.hk-slider-on-line > input[type="range"] { order: 1; flex: 1 0 100%; }
 hk-slider.hk-slider-on-line > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
 hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) / 2); margin-inline-end: calc(-1px - var(--space-2)); }
+.hk-stacked:has(> .hk-slider-on-line) > :not(.hk-setting-label, .hk-setting-value, hk-reset) { order: 1; }
 .hk-stacked:has(> .hk-slider-on-line) > .hk-setting-label:has(~ .hk-setting-value) { flex: none; }
 .hk-stacked:has(> .hk-slider-on-line) > .hk-setting-value { flex: 1; min-width: 0; }
 /* The reset arrow (hk-reset): away, it keeps its place; it comes and goes in a fade of
@@ -715,10 +720,11 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
    the heading, on its line at the group's end, its words ending with the rows' ends. It takes no
    height of its own, centred on the heading's line, so its coming and going (the app's, by hidden)
    moves nothing under it; the heading cut 12 before it. A grid only while it is there: every other
-   child across both columns, as narrow as the group as in its column. */
-.hk-setting-group:has(> .hk-setting-group-head + .hk-on-heading:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); }
-.hk-setting-group:has(> .hk-setting-group-head + .hk-on-heading:not([hidden])) > :not(.hk-setting-group-head, .hk-on-heading) { grid-column: 1 / -1; min-width: 0; }
-.hk-setting-group-head + .hk-button.quiet.hk-on-heading { align-self: center; margin-block: calc(var(--control-small) / -2); margin-inline-end: -10px; }
+   child across both columns, as narrow as the group as in its column. The themes' own,
+   <hk-themes-bring-back>, stands so too, its button its one child (H9; Agora). */
+.hk-setting-group:has(> .hk-setting-group-head + :is(.hk-on-heading, hk-themes-bring-back):not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); }
+.hk-setting-group:has(> .hk-setting-group-head + :is(.hk-on-heading, hk-themes-bring-back):not([hidden])) > :not(.hk-setting-group-head, .hk-on-heading, hk-themes-bring-back) { grid-column: 1 / -1; min-width: 0; }
+.hk-setting-group-head + :is(.hk-button.quiet.hk-on-heading, hk-themes-bring-back) { align-self: center; margin-block: calc(var(--control-small) / -2); margin-inline-end: -10px; }
 /* A list in a group (H5, item 19; Manhwara's Home shelves, each with a handle and a switch): its
    rows on the group's ground, with no box or head row of their own. The group hands it rows of 48,
    a setting row's least, and the faint ink under the pointer, as a box's rows have it (a page

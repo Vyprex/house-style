@@ -317,7 +317,8 @@ define('hk-themes', HkThemes);
 
 /**
  * <hk-themes-bring-back for="themes">: Bring back deleted themes, a quiet button at the end of the
- * heading over the hk-themes it names, there only while a shipped theme is deleted. A press brings
+ * heading over the hk-themes it names (a section's, in it; a group of settings', just after it), there
+ * only while a shipped theme is deleted. A press brings
  * each back in its place, saying so with an Undo, and leaves focus on the theme on.
  */
 class HkThemesBringBack extends HTMLElement {
@@ -342,7 +343,8 @@ class HkThemesBringBack extends HTMLElement {
     get target() { const t = document.getElementById(this.getAttribute('for') ?? ''); return t?.localName === 'hk-themes' ? t : null; }
     update() {
         const t = this.target;
-        this.hidden = !(t?.themes.presets.length && canBringBack(t.themes));
+        // Written before its picker by one innerHTML, it is defined first: the picker has no themes yet.
+        this.hidden = !(t?.themes?.presets.length && canBringBack(t.themes));
     }
 }
 define('hk-themes-bring-back', HkThemesBringBack);

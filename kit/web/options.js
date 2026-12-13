@@ -236,7 +236,7 @@ export const parts = [
             'With no default, no reset arrow and no room kept for one',
             'In a stacked setting row its value and arrow at the name line\'s end, the figures ending at the row\'s, the track the row\'s whole width under them',
             'Bare: the track alone, no value box and no reset arrow, where something beside it says the value'],
-        use: ['In a stacked setting row: <hk-slider> after the .hk-setting-label (and the row\'s own .hk-setting-value, which then follows the name), no hk-reset of the row\'s; kit.css lifts its value and arrow to the name\'s line.',
+        use: ['In a stacked setting row: <hk-slider> after the .hk-setting-label (and the row\'s own .hk-setting-value, which then follows the name), no hk-reset of the row\'s; kit.css lifts its value and arrow to the name\'s line, another control of the row (pills before it) going under that line with the track, in the order written.',
             'Under a facet of one\'s own in a filter\'s menu: <hk-slider bare>, after its button[data-own]; the menu sets it in to the facets\' words by --hk-slider-inset (its padding, 0 by itself).'],
         options: [
             { id: 'ends', name: 'Words at both ends', says: 'A word at each end of the track, such as Slow and Fast.', group: 'Around the track', onoff: true, default: 'off', ...agreed() },
@@ -680,7 +680,7 @@ export const parts = [
             'New theme, a card after them: the kit\'s dialog, a name, Background and Accent, the app painted as they move',
             'What takes something away says so with an Undo, never asks first; Bring back deleted themes at the heading\'s end while a shipped one is gone'],
         use: ['<hk-themes id="themes" label="Theme"> (or aria-labelledby), with el.themes = the state themeStore(app).load() gives (theme.js); themes.js defines it. It draws each card itself by paletteOf and makes every change to the presets itself. change with the whole new state at each change (a choice, an edit, each step of a colour dragged): the app keeps it (store.save(), which paints it) and may write it back as el.themes; the same state written back keeps the cards. The cards a radio group: ← → a card, ↓ ↑ a row, each move choosing',
-            '<hk-themes-bring-back for="themes"> at the end of the Themes section\'s heading'],
+            '<hk-themes-bring-back for="themes"> at the end of the Themes section\'s heading, or just after a group of settings\' heading (.hk-setting-group-head), on its line'],
         places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'the ⋮ over each card\'s corner, opening its menu' },
             { part: 'menu', where: 'the card\'s: Edit…, Duplicate, Reset to original, Delete' },
             { part: 'dialog', where: 'Edit theme and New theme: a name, Background and Accent' },

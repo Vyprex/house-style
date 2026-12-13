@@ -17,13 +17,8 @@ aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper
 quickly*, list-options' *sub-rows … 240 ms*.
 **The owner's picks (12-13)** on `reviews/facet-menu-2026-12-13/taste.html`, C, C and B, are in
 `INTERFACE.md` with their reasons. H9's first items; H9 tagged once the rest of its sorting is in.
-**Built (12-13), committed, its gate not yet run:** the facets with no ✓, × or room;
-the head field a form of the search field itself, `.hk-search.hk-head`, the menu giving it to its
-field (`syncFacets`, `layers.js`; an internal class, a project's `.hk-pill` there harmless), its
-place on the menu's list in `options.js`; the grey line's links in ink; the two recipes' fields
-without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage with the colour
-cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
-put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
+**Built (12-13), committed, its gate not yet run:** the facets, the head field and the grey line's
+links (`INTERFACE.md`, *Changes* H9).
 **The gate: once, before H9's tag** (the rule changed 12-13, left to Claude by the owner: `AGENTS.md`,
 *Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
 1 at once, on the owner's go after its count. 14 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the series, only the first need,
@@ -41,18 +36,16 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Part 1 (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
-word): 1 to 8 and 10 built with their checks, 9 nothing to build. Faults of 1, 2, 3, 5, 6, 7, 8: 36 ran, 31 caught, 5
-missed; mended, 4 rerun: 3 caught, 1 missed (two faults taken out). Of 4 and 10: 23 ran, 23 caught,
-0 missed. `columns.js` measures the rows written alone: 493 → 129 ms over 150 rows filled in steps,
-1013 → 235 with continue buttons. Its rules are in `INTERFACE.md` (*Changes* H9 names all; *How it
-changes* 3 points to `CARRY.md`) and `options.js`; 3, 6 and the long text's line breaks looked at by
-eye, as designed (Midnight only, headless).
-**Exact next step:** the faults filed since the sorting, `sorting.md` *Filed since* (read up to
-Manhwara 5c8b8d6, Agora 1c466e5), each designed in `part-1-designs.md`, mended with its check and
-fault; then part 3, the icons.
+**Part 1 done (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
+word): 1 to 8 and 10 to 14 built with their checks, 9 nothing to build; its rules in `INTERFACE.md` and
+`options.js`. Its faults run by name: of 1 to 8 and 10, 59 ran, 54 caught, 5 missed (two taken out,
+three caught once mended); of 11 to 14, 16 ran, 14 caught, 2 missed (one taken out with a needless rule,
+the other's check mended), then 3 ran, 3 caught, 0 missed. The last session: 1 commit to parts, none to tools.
+**Exact next step:** part 3 of `sorting.md`, the icons (read up to Manhwara 901831a, Agora f98a0de; its
+15 and 16, two asks of Agora's on the themes' editor, go with part 2, the owner's).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
-control's tooltip at once (`pointerover`, older than H9). H9 = faults, icons, words, then the small
+control's tooltip at once (`pointerover`, older than H9); recommended: kept until the pointer itself
+moves, beside `byKey` in `tooltip.js`. H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It stands over § Next's H9 entry; both read again before the variants and before the tag.
 Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps

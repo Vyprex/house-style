@@ -36,9 +36,9 @@ How each is mended: `part-1-designs.md` (9 measured, nothing to build).
 9. **What a moving layer brings under a still pointer** marked as under it (Manhwara, A3).
 10. **`hk-status`'s `heading`** typed and observed; **`hk-more`** keeping line breaks (Manhwara, B14).
 
-### Filed since (read up to Manhwara 5c8b8d6, Agora 1c466e5), not begun
+### Filed since (read up to Manhwara 901831a, Agora f98a0de)
 
-As their § Next says them; the kit's code not read for them yet.
+11 to 14 built 12-13 (`part-1-designs.md`); 15 and 16 not begun.
 
 11. **The filled danger button** (`.hk-button.danger.primary`) turns the accent's colour under the
     pointer: its own red, mixed as the accent is (Manhwara).
@@ -49,6 +49,9 @@ As their § Next says them; the kit's code not read for them yet.
     the name line's end (Manhwara).
 14. **`hk-themes-bring-back` before its `hk-themes` is upgraded** throws (`presets` of undefined), and
     the group heading's alignment rule misses it, reaching a direct button only (Agora).
+15. **`hk-themes`: a new theme's card, and an edit on its card, only once saved** (Agora f98a0de): it
+    changes what H8 decided (the app painted as the colours move), so the owner's, with part 2.
+16. **Its dialog's Background and Accent side by side** (Agora f98a0de): a look, with part 2.
 
 ## 2 — Small variants and places (a picture of each, agreed at once)
 
