@@ -7,6 +7,7 @@ house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H7 tagged** (12-02) on its items' gates; *Changes* H7 in `INTERFACE.md`; Agora is at H7.
+**H8 tagged** (12-13), below; Manhwara and Agora at H7 until their carries.
 **Closing-layout check (12-02):** H8's *Changes* names `kit/web/tools/closing-layout.mjs`; each carry
 from H8 adds `node house-kit/tools/closing-layout.mjs src` to the check step.
 No other project changes now (Sonora's and Prospera's `AppTheme.kt` keep `#e890a8`).
@@ -37,13 +38,12 @@ and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
 done; its carry items in Manhwara's § Next (702d0dd), A1–A5 and B14 in H9. Requests read anew 12-12
 evening: `do-next` into H8 (a2c4955), Manhwara's five icons and a greyed stacked setting to H9.
 H8 and H9 kept apart (the owner, 12-12); all assigned to H8 done (outside it the cursor probe,
-Back 4 the projects', Back 5 the first window with no toolbar). H8's *Changes* dated 12-12, set
-to the tag's day. Asked, unanswered: `tests/own-parts.test.mjs` fails on the real workspace (7 of
-10 projects scanned, 6 of 9 expected), does the test follow?
-**The gate waits for the PC to be free** (the owner, 12-12, go given): when the owner says so,
-`faults.mjs --changed 5fd11f2` (263 faults, ~4½ h, 1 at once; 310 more listed unrun, the
-owner's to name) detached, watched; its numbers committed; H8's tag. A whole run may be asked
-(Chrome 158 → 159 since 11-24). Idle sessions and reading are fine during it; no Gradle build or other suite.
+Back 4 the projects', Back 5 the first window with no toolbar). Asked, unanswered:
+`tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
+expected), does the test follow?
+**H8 tagged (12-13)** on its gate, `--changed 5fd11f2`: 263 ran, 263 caught, 0 missed (9638 s,
+1 at once at 0.9 GB free); 310 listed unrun, the owner's to name. *Changes* H8 dated 12-13. No
+whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 **The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md` (six
 causes, the plan: *A first carry* in `KIT.md` — an inventory by part, three passes to done, the
 owner's looks for taste alone, the carry's kit requests with an edge). **The owner's yes (12-12),
@@ -51,8 +51,10 @@ not waiting for H8's tag** (prose, outside the gate). **Written (12-12):** `KIT.
 carry*, points 1–6 and the brief's template, Step 5 pointing to it; the owner agreed its four
 calls beyond the review (the brief committed into the project, the inventory seeded by house-style
 and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
-`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). **Exact next step:**
-Manhwara's and Agora's H8 carries take its points 2, 4 and 5 (after H8's tag and its gate).
+`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). **Exact next step,
+the owner's to choose:** Manhwara's and Agora's H8 carries (Step 5, each in its own session,
+taking *A first carry*'s points 2, 4 and 5); the talk over the facet menu and C1 above; H9's
+sorting put to the owner.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.

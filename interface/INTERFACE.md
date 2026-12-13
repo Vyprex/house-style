@@ -1270,7 +1270,7 @@ never edits this file, the kit or its copy of it.
   back, and Back returns. Nord and Dracula replaced by Teal and Lime, a kept list carried over.
   The configurator (`kit.html`) reworked, each part drawn by a recipe. Carried into Manhwara with
   H3–H6 in its Round 2.
-- **H8** — 2026-12-12 — The requests of Manhwara (22 of its 28, its re-audit of 12-12 among
+- **H8** — 2026-12-13 — The requests of Manhwara (22 of its 28, its re-audit of 12-12 among
   them), Agora and Sonora, and the owner's words of 12-04 to 12-12, each rule marked H8 where it
   stands. *Movement*, how fast a screen answers and scrolls, one set of rules for every app. No
   layer is a step of history: the mouse's back button and Alt+← close the topmost, Back to another
