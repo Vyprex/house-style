@@ -127,6 +127,13 @@ html { scrollbar-color: var(--surface-variant) transparent; }
 
 .hk-icon { width: var(--icon-size); height: var(--icon-size); flex: none; display: block; }
 hk-icon { display: inline-flex; flex: none; }
+/* An icon with no element of its own (data-mask="<name>", maskIcons in icons.js; H9, Manhwara's rows
+   of chapters): the part's ::before in its colour, seen through the icon, as large as its svg would
+   be there. The icon itself comes from maskIcons, so no mask shorthand here, which would clear it. */
+[data-mask]::before {
+    content: ''; display: block; flex: none; width: var(--icon-size); height: var(--icon-size); background: currentColor;
+    mask-position: center; mask-size: contain; mask-repeat: no-repeat;
+}
 
 /* Figures of one width, wherever a number changes in place. */
 .hk-figures { font-variant-numeric: tabular-nums; }
@@ -151,9 +158,11 @@ hk-icon { display: inline-flex; flex: none; }
 /* An icon in a line of words (Manhwara's lock before Early access; a sign in a grey line; H3) is
    their size a step up, 15 beside 13 px and 14 beside 12, in their colour, 6 before them as in a
    small button; its middle on their capitals' middle, so the line keeps its height. */
+:is(.hk-secondary, .hk-note)[data-mask]::before,
 :is(.hk-secondary, .hk-note) > .hk-icon { --hk-word-icon: 15px; display: inline-block; width: var(--hk-word-icon); height: var(--hk-word-icon);
     margin-inline-end: 6px; vertical-align: calc(0.5cap - var(--hk-word-icon) / 2); }
 .hk-note > .hk-icon { --hk-word-icon: 14px; }
+.hk-note[data-mask]::before { --hk-word-icon: 14px; }
 .hk-figure { font: var(--weight-title) var(--type-figure)/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .hk-card { background: var(--surface-low); border: 1px solid var(--hairline); border-radius: var(--radius-large); padding: var(--space-4); }
@@ -248,7 +257,7 @@ hk-icon { display: inline-flex; flex: none; }
 }
 .hk-icon-button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); color: var(--text); }
 .hk-icon-button.small { width: var(--icon-button-small); height: var(--icon-button-small); border-radius: var(--radius-small); }
-.hk-icon-button.small .hk-icon { width: 18px; height: 18px; }
+.hk-icon-button.small .hk-icon, .hk-icon-button.small[data-mask]::before { width: 18px; height: 18px; }
 /* Lit as under the pointer while the screen it leads to is shown or what it opens is open (a top
    bar's icons, a row's ⋮ while its menu is out). A toggle's aria-expanded (a row's sub-rows) is no
    opener's: it has no aria-haspopup and stays unlit. */
@@ -262,7 +271,7 @@ hk-icon { display: inline-flex; flex: none; }
    pointer: one standing in the place of what it gives way to, so it must read as a button there
    (a row's end giving way, .small.round). */
 .hk-icon-button.round { border-radius: var(--radius-pill); background: var(--surface-variant); }
-.hk-icon-button.round .hk-icon { width: 14px; height: 14px; }
+.hk-icon-button.round .hk-icon, .hk-icon-button.round[data-mask]::before { width: 14px; height: 14px; }
 .hk-icon-button.round:not(:disabled, [aria-disabled="true"]):hover { background: var(--surface-variant); color: var(--text); }
 .hk-icon-button.danger:not(:disabled, [aria-disabled="true"]):hover { color: var(--danger); }
 

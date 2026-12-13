@@ -409,6 +409,20 @@ pills there — and every one of them is rebuilt once the owner sees it.
   | paused, pause (work the owner holds) | `pause` | resume | `play` |
   | a score, a rating (in `--score`; H5, item 13) | `star` | | |
   | show a password (its field's eye) | `eye` | hide it again | `eye-off` |
+  | an overview of everything (a dashboard; from here on H9) | `layout-dashboard` | statistics | `chart-column` |
+  | reading, the reader | `book-open` | the pages one under another (its strip) | `gallery-vertical` |
+  | how far one is | `percent` | unread again, from here | `undo-2` |
+  | an account | `user` | sent with one's login | `key-round` |
+  | keys, shortcuts | `keyboard` | animations | `sparkles` |
+  | a folder | `folder` | on this device (a downloaded chapter) | `hard-drive` |
+  | kept a while, then let go by itself (a cache) | `history` | a branch (git's) | `git-branch` |
+  | copy | `copy` | a link to a thing | `link` |
+  | send a file up | `upload` | pinned, kept at the top | `pin` |
+  | comments, what people say | `message-circle` | a favourite | `heart` |
+  | report to its site | `flag` | a picture (attached, sent) | `file-image` |
+  | the whole screen | `maximize` | leave it | `minimize` |
+  | a pane over those beside it | `maximize-2` | back beside them | `minimize-2` |
+  | a panel at the window's left, shown or hidden | `panel-left` | one step less (slower; one step more is *add*'s) | `minus` |
   | the kit's groups of parts (the configurator; H7): the look | `droplet` | controls | `sliders-vertical` |
   | menus, panels and dialogs | `panel-right` | lists | `rows-3` |
   | messages and states | `message-square` | content | `file-text` |
@@ -1337,4 +1351,5 @@ never edits this file, the kit or its copy of it.
   button that destroys keeps its red under the pointer; a thing a key brings in from off the window
   has its tooltip once that scroll is over; a stacked row holds pills and a slider, the slider's value
   on the name's line; `hk-themes-bring-back` may be written before its `hk-themes`, and after a group
-  of settings' heading stands on its line (an app's own margin there goes).
+  of settings' heading stands on its line (an app's own margin there goes). The icons Manhwara and
+  Agora asked for (*Icons and signs*), each app's own drawing of one going as it takes H9.

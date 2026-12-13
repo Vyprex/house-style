@@ -36,6 +36,17 @@ export const names = {
     score: 'star',
     // A password field's eye (H8; Manhwara's Asura login): show what is typed, and hide it again.
     'show-password': 'eye', 'hide-password': 'eye-off',
+    // The app's places and what it works with (H9; Manhwara's and Agora's).
+    overview: 'layout-dashboard', statistics: 'chart-column', reading: 'book-open', account: 'user', login: 'key-round',
+    keys: 'keyboard', animations: 'sparkles', folder: 'folder', 'on-device': 'hard-drive', cache: 'history', branch: 'git-branch',
+    // Pages one under another (a reader's strip); how far one is.
+    strip: 'gallery-vertical', progress: 'percent',
+    // Acts: copy, a link to a thing, send a file up, kept at the top, marked unread again, one step less.
+    copy: 'copy', link: 'link', upload: 'upload', pin: 'pin', unread: 'undo-2', less: 'minus',
+    // What people say, and the acts beside it; a picture is file-image, as image is the wide cards'.
+    comments: 'message-circle', favourite: 'heart', report: 'flag', picture: 'file-image',
+    // The whole screen, and back; a pane over those beside it, and back; a panel at the window's left shown or hidden.
+    fullscreen: 'maximize', 'leave-fullscreen': 'minimize', 'enlarge-pane': 'maximize-2', 'restore-pane': 'minimize-2', 'side-panel': 'panel-left',
     // The signs: ⌄ opens a menu or panel here, › another screen, ‹ › step through; the part tick.
     'opens-here': 'chevron-down', 'opens-screen': 'chevron-right', previous: 'chevron-left',
     next: 'chevron-right', some: 'minus',
@@ -87,6 +98,23 @@ export const orderIcon = order => (order === 'descending' ? 'highest-first' : 'l
 export function fillIcons(root = document) {
     for (const s of root.querySelectorAll('svg[data-icon]')) {
         s.outerHTML = iconSvg(s.dataset.icon).replace('class="hk-icon"', 'class="' + (s.getAttribute('class') ?? 'hk-icon') + '"');
+    }
+}
+
+const masked = new Set();
+let masks;
+/**
+ * The named icons as masks too, for a part showing one with no element of its own (data-mask="<name>",
+ * drawn by its ::before in the part's colour): in a list of hundreds of rows, an element or two fewer
+ * a row. Called once as the app starts, with the names its rows show.
+ */
+export function maskIcons(...names) {
+    if (!masks) document.adoptedStyleSheets.push(masks = new CSSStyleSheet());
+    for (const name of names) {
+        if (masked.has(name)) continue;
+        const svg = iconSvg(name).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+        masks.insertRule('[data-mask="' + name + '"]::before { mask-image: url("data:image/svg+xml,' + encodeURIComponent(svg) + '"); }');
+        masked.add(name);
     }
 }
 

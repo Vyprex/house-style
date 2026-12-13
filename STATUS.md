@@ -28,21 +28,23 @@ its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 
 with no toolbar). Asked, unanswered:
 `tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
 expected), does the test follow?
-**H8 tagged (12-13)** on its gate, `--changed 5fd11f2`: 263 ran, 263 caught, 0 missed (9638 s,
-1 at once at 0.9 GB free); 310 listed unrun, the owner's to name. *Changes* H8 dated 12-13. No
-whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
+**H8 tagged (12-13)** on its gate (263 ran, 263 caught, 0 missed); 310 listed unrun, the owner's to name.
+No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
 **Part 1 done (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
-word): 1 to 8 and 10 to 14 built with their checks, 9 nothing to build; its rules in `INTERFACE.md` and
-`options.js`. Its faults run by name: of 1 to 8 and 10, 59 ran, 54 caught, 5 missed (two taken out,
-three caught once mended); of 11 to 14, 16 ran, 14 caught, 2 missed (one taken out with a needless rule,
-the other's check mended), then 3 ran, 3 caught, 0 missed. The last session: 1 commit to parts, none to tools.
-**Exact next step:** part 3 of `sorting.md`, the icons (read up to Manhwara 901831a, Agora f98a0de; its
-15 and 16, two asks of Agora's on the themes' editor, go with part 2, the owner's).
+word); its faults' numbers in its commits (to 5df975c).
+**Part 3, half done (12-13), in `reviews/h9-2026-12-13/part-3-icons.md`:** the 28 icons built, in
+`INTERFACE.md`'s table (its check: 3 ran, 3 caught, 0 missed); the choices it lists are Claude's, the owner's to
+change. Icons with no element of their own (`maskIcons`, `data-mask`) built and looked at, **no check, recipe,
+catalogue line or rule yet, no fault written**. All 14 suites
+passed on it. This session: 1 commit to parts, none to tools.
+**Exact next step:** that file's *Still to do*, 1 to 5; then all suites once; then part 4 of
+`sorting.md` (read up to Manhwara c825907 on its `carry-h8-series`, Agora f98a0de; 15 and 16, two asks of
+Agora's on the themes' editor, go with part 2, the owner's).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9); recommended: kept until the pointer itself
 moves, beside `byKey` in `tooltip.js`. H9 = faults, icons, words, then the small
