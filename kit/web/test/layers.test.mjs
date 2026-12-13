@@ -764,6 +764,39 @@ const toggleTip = await hovered('#tip-toggle');
 await p.js(`document.getElementById('tip-toggle').remove()`);
 await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 ok(toggleTip === 'Hide the chapters', `tooltip: a toggle that is expanded but opens no layer keeps its own (${toggleTip})`);
+
+// A text cut short says itself whole (H9; data-tip-cut): read as the pointer or a key comes, so the
+// same element says nothing once it has the room. cut-whole's line is 2 px higher than its box.
+const long = 'The Last Lantern Keeper of the Drowned Hall and the Western Gate';
+await p.js(`document.body.insertAdjacentHTML('beforeend', ${q(`<div id="cut-box" style="position: fixed; inset: 8px auto auto 8px; z-index: 9; display: grid; gap: 8px; width: 160px; background: var(--surface)">
+    <div id="cut-one" data-tip-cut style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${long}</div>
+    <div id="cut-whole" data-tip-cut style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1">Solo Leveling</div>
+    <div id="cut-two" class="hk-cover-title" data-tip-cut>${long}</div>
+    <div id="cut-reason" data-tip="Its reason" style="padding-left: 60px"><span data-tip-cut style="display: block; overflow: hidden">Whole</span></div>
+    <div id="cut-both" data-tip="Its reason" data-tip-cut style="overflow: hidden; white-space: nowrap">${long}</div>
+    <button id="cut-said" data-tip-cut>Whole<span class="hk-field-said">said to a screen reader alone</span></button>
+    <div id="cut-scrolls" data-tip-cut style="overflow: auto; height: 30px">${long}</div>
+    <button id="cut-before">Before</button>
+    <button id="cut-control" class="hk-cover-title" data-tip-cut><span>${long}</span></button></div>`)})`);
+await settled();
+const higher = await p.js(`(() => { const e = document.getElementById('cut-whole'); return e.scrollHeight - e.clientHeight; })()`);
+const cutTips = {}; for (const id of ['one', 'whole', 'two', 'control']) cutTips[id] = await hovered('#cut-' + id);
+await p.js(`document.getElementById('cut-one').style.width = '900px'`); const roomy = await hovered('#cut-one');
+await p.js(`document.getElementById('cut-one').style.width = ''`); // which widened the others with it
+ok(cutTips.one === long && cutTips.two === long && cutTips.control === long && roomy === null, `tooltip: a text cut short says itself whole, on one line, on two and in a control, and nothing once it has the room (${JSON.stringify({ ...cutTips, roomy })})`);
+ok(cutTips.whole === null && higher > 0, `tooltip: none on a whole title, its line higher than its box by ${higher} px (${cutTips.whole})`);
+const reasonTip = await hovered('#cut-reason > span');
+const padAt = await p.js(`(() => { const r = document.getElementById('cut-reason').getBoundingClientRect(); return { x: r.left + 20, y: r.top + r.height / 2 }; })()`);
+await p.mouse('mouseMoved', padAt.x, padAt.y, 'none'); await settled();
+const reasonKept = await tipShown(), bothTip = await hovered('#cut-both');
+ok(reasonTip === 'Its reason' && reasonKept === 'Its reason' && bothTip === 'Its reason', `tooltip: a title not cut leaves it to the reason around it, kept as the pointer moves between the two; a reason comes before the words cut (${JSON.stringify({ reasonTip, reasonKept, bothTip })})`);
+const notCut = [await hovered('#cut-said'), await hovered('#cut-scrolls')];
+ok(notCut.every(t => t === null), `tooltip: none for words said to a screen reader alone, nor for a text that scrolls (${JSON.stringify(notCut)})`);
+await p.mouse('mouseMoved', 1200, 5, 'none');
+await p.js(`document.getElementById('cut-before').focus()`); await p.key('Tab'); await settled();
+const cutByKey = await tipShown();
+ok(cutByKey === long, `tooltip: a key on a control whose title is cut short brings it whole, at once (${cutByKey})`);
+await p.js(`document.getElementById('cut-box').remove()`); await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
 }
 
 // --- A filter's facets ----------------------------------------------------------------------------
@@ -1176,7 +1209,7 @@ await p.js(`(() => { const box = document.createElement('div'); box.id = 'still-
     box.innerHTML = '<button data-dialog="d-delete">Delete</button><button data-dialog="d-keys">Keys</button><button data-dialog="d-icon">Icon</button><button data-dialog="d-rename">Rename</button>';
     box.addEventListener('mousedown', e => e.preventDefault());
     const d = document.createElement('dialog'); d.className = 'hk-dialog'; d.id = 'd-icon';
-    d.innerHTML = '<div class="hk-dialog-body"><button class="hk-icon-button" aria-label="Copy"></button></div>';
+    d.innerHTML = '<div class="hk-dialog-body"><button class="hk-icon-button" aria-label="Copy"></button> Its words, as long as a line <button class="hk-icon-button" aria-label="Paste"></button></div>';
     document.body.append(box, d);
     // Each tooltip as it comes: the dialog opening under a still pointer says pointerover, which takes one away again.
     window.tips = []; window.tipsSeen = new MutationObserver(() => { const t = document.querySelector('.hk-tooltip.shown'); if (t) tips.push(t.textContent); });
@@ -1205,7 +1238,31 @@ await p.js(`document.querySelector('#d-rename [data-close]').focus()`); await ea
 const unfocused = await p.js(`getComputedStyle(document.querySelector('#rename-field input')).borderColor`);
 await p.key('Escape'); await settled();
 ok(fields.every(l => l.in === 'd-rename') && fields[0].border === fields[1].border && fields[0].border !== unfocused, `dialog: opened by the pointer, a text field first in it keeps its focused border (${JSON.stringify({ fields, unfocused })})`);
-await p.js(`tipsSeen.disconnect(); document.getElementById('still-field').remove(); document.getElementById('d-icon').remove()`);
+// The pointer at rest where the dialog opens: the browser says it goes over the dialog, though it never moved.
+const tipNow = () => p.js(`document.querySelector('.hk-tooltip.shown')?.textContent ?? null`);
+await p.js(`window.oversIn = 0; document.getElementById('d-icon').addEventListener('pointerover', () => oversIn++)`);
+const underPointer = async () => {
+    await p.mouse('mouseMoved', 700, 450, 'none'); await settled();
+    await p.js(`document.querySelector('#still-field [data-dialog="d-icon"]').focus(); oversIn = 0`); await p.key('Enter');
+    const told = await until('oversIn > 0'); await eased();
+    return { told, tip: await tipNow() };
+};
+const rested = await underPointer();
+await p.mouse('mouseMoved', 701, 450, 'none'); await settled();
+const movedTip = await tipNow();
+ok(rested.told && rested.tip === 'Copy' && movedTip === null, `dialog: opened by a key under a resting pointer, its first control keeps its tooltip until the pointer itself moves (${JSON.stringify({ ...rested, movedTip })})`);
+await p.key('Escape'); await settled();
+await underPointer();
+const pasteAt = await p.centre('#d-icon [aria-label="Paste"]');
+await p.mouse('mouseMoved', pasteAt.x, pasteAt.y, 'none');
+const pasteTip = await until(`document.querySelector('.hk-tooltip.shown')?.textContent === 'Paste'`, 1500);
+ok(pasteTip, `dialog: the pointer moved from there on to another icon button brings that one's tooltip (${await tipNow()})`);
+await p.key('Escape'); await settled();
+const before = await underPointer();
+await p.js(`document.getElementById('d-icon').remove()`); await settled();
+const takenOff = await tipNow();
+ok(before.tip === 'Copy' && takenOff === null, `dialog: taken off by the app, its first control's tooltip goes with it, the pointer still at rest (${before.tip}; ${takenOff})`);
+await p.js(`tipsSeen.disconnect(); document.getElementById('still-field').remove()`);
 }
 
 // --- Where there is room --------------------------------------------------------------------------

@@ -102,8 +102,11 @@ const listClasses = o => (o.picks === 'on' ? '' : 'hk-list');
  */
 const orders = { updated: { updated: 1, status: 2, chapter: 3 }, status: { status: 1, updated: 2, chapter: 3 } };
 const hide = (o, column) => ` data-hk-hide="${orders[o.hide][column]}"`;
-/** What opens a series, where the rows open it: a link to its page (here an address of its own). */
-const opener = (o, s, cls, inner) => (o.opens === 'on' ? `<a class="${cls}" href="#series-${s.id}">${inner}</a>` : `<span class="${cls}">${inner}</span>`);
+/** What opens a series, where the rows open it: a link to its page (here an address of its own). Where it holds the title, cut short it says it whole in a tooltip. */
+function opener(o, s, cls, inner) {
+    const cut = cls === 'hk-row-main' || cls === 'hk-cover-title' ? ' data-tip-cut' : '';
+    return o.opens === 'on' ? `<a class="${cls}"${cut} href="#series-${s.id}">${inner}</a>` : `<span class="${cls}"${cut}>${inner}</span>`;
+}
 
 /** The Read column's cell: the figure, or a bar and its figures. A series stopped has its bar amber; a share is against the most read. */
 const mostRead = Math.max(...library().map(s => s.read));
@@ -164,7 +167,7 @@ function itemOf(s, o, kind, print) {
     const linked = kind === 'cards' && o.links === 'on';
     const creatorLink = name => `<a href="#creator-${esc(name.toLowerCase().replace(/\W+/g, '-'))}">${esc(name)}</a>`;
     const links = linked ? `<span class="hk-secondary">By ${creatorLink(s.author)}${s.artist === s.author ? '' : ` and ${creatorLink(s.artist)}`}</span>` : '';
-    const ownText = `<span class="hk-row-text">${o.opens === 'on' ? `<a href="#series-${s.id}">${esc(s.title)}</a>` : `<span>${esc(s.title)}</span>`}${secondary}${links}`;
+    const ownText = `<span class="hk-row-text">${o.opens === 'on' ? `<a data-tip-cut href="#series-${s.id}">${esc(s.title)}</a>` : `<span data-tip-cut>${esc(s.title)}</span>`}${secondary}${links}`;
     if (kind === 'cards' && o['one-row'] === 'on') return `<div class="hk-card" ${key}><span class="hk-card-art" style="--hk-art: url('${cover}')"></span>${tick}
         ${opener(o, s, 'hk-picture', `<img src="${cover}" alt="">`)}${ownText}
         <span class="app-card-controls">${ends.map(e => e[1]).join('')}</span></span></div>`;
@@ -185,7 +188,7 @@ function itemOf(s, o, kind, print) {
     const text = `<span class="hk-row-text"><span>${esc(s.title)}</span>${o.secondary === 'on' ? secondary : ''}</span>`;
     const main = o.picture === 'cover' ? opener(o, s, 'hk-row-main', `<img class="hk-picture" src="${cover}" alt="">${text}`)
         : o.picture === 'letter' ? opener(o, s, 'hk-row-main', `<span class="hk-picture hk-letter" aria-hidden="true"><span>${esc(s.title[0])}</span></span>${text}`)
-        : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text;
+        : o.opens === 'on' ? opener(o, s, 'hk-row-main', text) : text.replace('<span>', '<span data-tip-cut>');
     const opensHere = opensRows(o, kind);
     const away = isAway(o, s);
     const state = away ? `<span class="app-status hk-secondary"${hide(o, 'status')}>Unavailable</span>` : statusOf(o, s, hide(o, 'status'));

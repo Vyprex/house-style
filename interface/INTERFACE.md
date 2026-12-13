@@ -697,7 +697,7 @@ the first built so (H5); a part built before follows when it is next changed.
 - **A setting row:** the label and value stacked over the control (the value in words at the
   label line's end, the control 8 under them at the whole width; H4). The label and value are 13
   px; the control keeps its own type, the body's (pills, chips, a slider, the place picker).
-- **Text cut short** shows whole in a tooltip.
+- **Text cut short** shows whole in a tooltip, and only while it is cut (H9).
 - **A menu item:** with a detail or a count at its end. **A filter's facets:** one picked, several
   ticked, or three states, ticked or left out (H6). **A dialog:** a title with × at its end,
   a hint under it in the faint grey; the × closes it as Cancel does and is never where focus
@@ -1129,7 +1129,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   panel (H8, *Stillness and layout*).
 - **Pointer:** a hover marks what will act; every icon button has a tooltip, but none while the
   menu or panel it opened is open (H9): it would stand over that layer's first rows. Reached by a
-  key from off the window, a thing has its tooltip once the scroll that brings it in is over (H9).
+  key from off the window, a thing has its tooltip once the scroll that brings it in is over (H9);
+  a dialog's first control, the dialog opened by a key, keeps its own until the pointer itself
+  moves, wherever that rests (H9).
   A tooltip stands only where it tells what the screen does not: an icon alone, a greyed action's
   reason, a text cut short, a fact not shown (the exact time of *3 h ago*); never on a splitter or a
   resize handle, a list's row or its head, or a button whose words say it already (H9).
@@ -1367,4 +1369,6 @@ never edits this file, the kit or its copy of it.
   Agora asked for (*Icons and signs*), each app's own drawing of one going as it takes H9; and an
   icon with no element of its own, `maskIcons` and `data-mask`, for a list of hundreds of rows. Times
   in words in code (`time.js`), days by the calendar and the date from 7 days on; few tooltips and
-  few descriptions, as rules (an app's own tooltips on rows, handles and worded buttons go).
+  few descriptions, as rules (an app's own tooltips on rows, handles and worded buttons go). A text
+  cut short says itself whole in a tooltip, only while it is cut, by `data-tip-cut` (an app's own
+  code that set `data-tip` on cut titles goes).

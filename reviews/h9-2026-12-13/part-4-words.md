@@ -1,4 +1,4 @@
-# H9 part 4 — words and code (designed 2026-12-13; 1, 3 and 4 done that day, 2 and 5 not built)
+# H9 part 4 — words and code (designed and built 2026-12-13)
 
 Read for it: Manhwara's § Next (its *For the house interface* items on descriptions and on the
 tooltip), its `web/src/kit/time.ts`; Agora's § Next, its `ui/format.js` and `syncTruncatedTips` in
@@ -25,13 +25,19 @@ faults. *Weighed:* a value on `data-tip` itself (an app would write the title tw
 - A box up to about 0.3 px too narrow draws its "…" while the widths are equal: left as it is.
 - An inline element says 0 for all four: the mark goes on a block that cuts.
 
-*To settle in the code, found by reading, nothing written:*
+*Found by reading, and settled so in the code:*
 - **A control holding what cuts** (`button.hk-cover-title > span`): a key's focus is on the button, and
   `target()` looks only upward. So `data-tip-cut` may stand on the control too: cut where it, or anything
   in it whose overflow is not visible, is; the tooltip then stands by the control, the focus code as it is.
 - **A whole text inside something with a tooltip of its own** (a greyed item's reason): the nearest mark
   would say nothing and hide the reason. Where the nearest says nothing, the next one outward speaks, and
   the pointer moving between the two does not take it away and bring it back.
+
+**Built (12-13)** in `tooltip.js`, as above, and three things more: words said to a screen reader alone
+(a box of 1 px) and a text that scrolls are not cut; a `data-tip` beside the mark comes first; a control
+with two texts cut says both, with a · between. It is read as the pointer comes over the thing and again
+as the tooltip shows, not in `show()` alone, since what stands around a whole title has to speak for it.
+The configurator's lists carry the mark on their titles.
 
 **3. Few descriptions, a rule** (both asked; Manhwara's words, the owner's finding on its library
 dialog). A description stands only where it is needed and is no longer than it needs to be; a screen
@@ -70,3 +76,7 @@ open; Manhwara's H9 brief names its stale times. *Weighed:* a timer in the kit w
 (`pointermove`), beside `byKey` in `tooltip.js`; a check in `layers` by a key with the pointer
 resting where the dialog opens, and its faults. *Weighed:* left as it is (the one who opened it by a
 key never sees what the icon means).
+
+**Built (12-13).** A dialog the app takes off leaves no tooltip behind: Chrome says `focusout` of what it
+removes (a condition on the focus, written for that, changed nothing and is taken out). The pointer moving says first what it goes over and then that it moved, so the move itself
+is what takes the tooltip away, and brings that of the icon button it moved to.
