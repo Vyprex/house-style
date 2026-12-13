@@ -20,42 +20,45 @@ search field as a facet menu's head (no box, the panel's whole width, 40, a hair
 13 in, words 37); (2) **C**, no ✓ or ×: the tick room gone, words 13 in as a menu of one's, picked
 by the accent, left out by the strike (chosen over my B knowing a pick is then told by colour);
 (3) **B**, links inside a grey line in ink, the accent and underline under the pointer (rule 9's
-second exception; Manhwara's departure becomes the kit's). Not built; nothing in the kit yet.
-Agora's fixes into H8 done (12-12, ee0e298 to c2ac589); what its carry drops is in its
-`docs/carry-H8.md`.
-**Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; its H8 fixes
-done; its carry items in Manhwara's § Next (702d0dd), A1–A5 and B14 in H9. Requests read anew 12-12
-evening: `do-next` into H8 (a2c4955), Manhwara's five icons and a greyed stacked setting to H9.
-H8 and H9 kept apart (the owner, 12-12); all assigned to H8 done (outside it the cursor probe,
-Back 4 the projects', Back 5 the first window with no toolbar). Asked, unanswered:
+second exception; Manhwara's departure becomes the kit's). **Their plan agreed (the owner's "sure",
+12-13)**, as told: H9's first items, H9 tagged once the rest of its sorting is in; the gate counted
+by `--list` and told before it runs. **Half-built, uncommitted in the working tree (handed over at
+153k):** `kit.css` (the grey line's links, the tick room's rules gone, the field at the head: icon
+12 and words 36 inside the panel's line, i.e. 13 and 37 from its edge as the owner saw them, × 6
+from the end so its icon ends with the counts), `layers.js` (`syncFacets` writes no tick room, its
+doc), `options.js` (`hk-facet-tick` out of the class map), `layers.test.mjs` (the room's checks
+turned to: nothing before a facet's words, picked in the accent and unpicked in ink, words 6 in and
+not moving at the tick, left out and ticked with no icon, the field measured as the head),
+`list-options.test.mjs` (a grey line's link in ink, lit under the pointer), `faults.mjs` (the room's
+faults swapped for ones planting it back, 7 on the head field, 3 on the grey line's links).
+Run at handover (before the head field's × measure and the faults were written): layers ok 259,
+list-options ok 210, catalogue FAILED one, *restyles: a larger part never restyles a smaller one*:
+the head field's three rules are `.hk-menu[facets] > .hk-search …`. **Mend first:** the head
+look made a form of `.hk-search` in its own rules (a class such as `.hk-search.hk-head`, the menu
+giving it to its field in `layers.js` as a list's head row gives `.small`), the CSS, its doc, the
+check and the 7 field faults following. **Next:** `all.mjs` on the four suites touched, mended;
+the new faults by name (`faults.mjs` with their names) to see each new check fail; `kit.html`'s
+recipes looked at (the menu recipe's facets, the list's linked cards); then `INTERFACE.md` (rule 9's
+second exception; the facets passage near *Filters*: no ✓ room, the field as the head, the colour
+cost and WCAG 1.4.1 named as the owner's choice; *Changes* H9 opened), one commit with the kit;
+then `--changed a1ac910 --list` counted and told the owner before the gate.
+**Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
+its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
+with no toolbar). Asked, unanswered:
 `tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
 expected), does the test follow?
 **H8 tagged (12-13)** on its gate, `--changed 5fd11f2`: 263 ran, 263 caught, 0 missed (9638 s,
 1 at once at 0.9 GB free); 310 listed unrun, the owner's to name. *Changes* H8 dated 12-13. No
 whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
-**The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md`, written
-as `KIT.md` *A first carry*; `INTERFACE.md` *How it changes* 3 to point to it at a tag (a kit
-change). Manhwara's H8 carry started 12-13 in its own session (points 2–5).
-**Carries read their procedure by construction: done 12-13** (80204cc; `CARRY.md`, rule 14's
-pointer, the session check naming a project behind, the pre-commit refusing the line's move
-without `docs/carry-H<n>.md`'s close). Faults at 3a201a7: pre-commit 17 ran, 17 caught, 0 missed;
-session check 4 ran, 4 caught, 0 missed; `tooling.sh` 336 ok. **Carried 12-13** (the owner: my decision) by COLLECT Step 6 into 9 projects, one commit each,
-`check-shared.sh` in sync: Agora 0054703 (its check names it at H7 of H8), MacroManager, Novara,
-Prospera, Sonora, Ventura, Vocara, justmymodig, skyblocktorei. **Manhwara still to carry:** mid-H8
-carry in its own session, its record in the `## Done` shape the new pre-commit would refuse; it
-takes the three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`)
-at its next sync after that carry closes. The H0 projects are named behind at every session
-start (a first carry, the owner's to choose).
-**Agora's H8 brief written (12-13),** Agora be3416f: `docs/carry-H8.md`'s head (size read as
-large; its own guards to drop, the four requests H8 answers, the two H8 promises in its § Next,
-`closing-layout.mjs ui` into `tests/run.mjs`) and § Next *Bring the interface up to H8*. The carry
-runs in Agora's own session, started by the owner's line (KIT Step 5); Screen 5 waits there too,
-the order the owner's.
-**Exact next step:** the three picks' plan by `KIT.md` Step 3, to the owner before building:
-INTERFACE.md's words; kit.css (`.hk-facet-tick`, `--hk-slider-inset` of several, the field at
-`.hk-menu[facets] > .hk-search`), `layers.js` `syncFacets` (the tick room not written, the
-`.hk-facet-out` words kept), `a` in a grey line; the checks reading the room seen to fail first;
-the carry briefs (Manhwara drops its departures). Then H9's sorting.
+`INTERFACE.md` *How it changes* 3 to point to `KIT.md` *A first carry* at a tag (a kit change).
+Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
+three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
+12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
+first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
+the owner's line in its own session, Screen 5 too.
+**Exact next step:** the three picks' build, its *Next* above (in the working tree). Then H9's
+sorting; Manhwara's H9 brief closes its two requests, drops its links-in-ink departure, maps
+`.creator` (600) to links.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
