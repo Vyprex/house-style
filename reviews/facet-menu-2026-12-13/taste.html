@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The facet menu and C1: Matters of Taste</title>
+<!-- A review page to talk over with the owner before anything changes (STATUS § Now, after H8's tag):
+     the search field at a facet menu's head and the uneven sides of a menu of several (Manhwara's
+     asks, its STATUS § Next, Round 53), and C1 of the 12-12 re-audit (links in a grey line: the
+     accent or ink). Open it from the disk. The kit's own CSS (kit/web/kit.css, Midnight Blue, its
+     default) with its menus drawn open in place; what differs from the kit is drawn for this page
+     only, in this file's <style>, nothing of it in the kit. Every pane can be pressed and typed in. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body) var(--font); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 24px; font-weight: 650; margin: 0 0 6px; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 84ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 44px; }
+h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 90ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1200px) { .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width < 700px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.screen { position: relative; display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; border-radius: 8px; background: var(--bg); padding: 16px; min-height: 120px; }
+.weighed { margin: 14px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.55; max-width: 110ch; }
+.weighed b { color: var(--text); font-weight: 600; }
+
+/* A menu drawn open in place: the kit's popover figures (padding 6, the strong hairline, 12 corners,
+   the highest surface, its shadow), in the flow rather than the top layer. */
+.screen .hk-menu { display: flex; position: static; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+    background: var(--surface-high); color: var(--text); box-shadow: var(--shadow); }
+.screen .hk-menu .hk-count { --hk-count-digits: 3; }
+.hk-facet .name { white-space: nowrap; }
+.hk-facet[aria-checked="mixed"] .name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.cap { width: 100%; margin: 0 0 -4px; font-size: 12px; color: var(--text-faint); }
+
+/* ---- 1. The search field at the head ---------------------------------------------------------- */
+/* B: small, as the list's head row has it (.hk-search.small, 32), the kit's inset kept. */
+.s-small .hk-search > input { height: var(--control-small); border-radius: var(--radius-small); }
+/* C: the field is the menu's head: no box of its own, the panel's ground, 40 high, the panel's whole
+   width, a hairline under it; its icon 13 from the edge as the words are, its words 37 in, where a
+   menu of several has its facets' words. */
+.s-head.hk-menu > .hk-search { margin: -6px -6px 6px; }
+.s-head .hk-search > .hk-icon { left: 13px; color: var(--text-faint); }
+.s-head .hk-search > input { height: 40px; padding-left: 37px; border: 0; border-bottom: 1px solid var(--hairline-strong);
+    border-radius: var(--radius) var(--radius) 0 0; background: transparent; }
+.s-head .hk-search > input:focus { background: transparent; border-bottom-color: var(--outline); }
+/* D: filled, no edge: 32 high on the hover's shade, small corners; its own shade stronger at focus. */
+.s-fill .hk-search > input { height: var(--control-small); border: 0; border-radius: var(--radius-small); background: var(--hover); }
+.s-fill .hk-search > input:focus { background: var(--hairline-strong); }
+.s-fill .hk-search > input:hover { border: 0; }
+
+/* ---- 2. The sides of a menu of several -------------------------------------------------------- */
+/* B: a faint empty box in the ✓'s room while unticked (16, 5 corners, the outline at half); ticked,
+   the kit's tick box (the accent, its ✓ in the on-accent ink); left out, its × in the muted grey. */
+.t-box .hk-facet-tick { box-sizing: border-box; width: 16px; height: 16px; place-items: center; justify-content: center; align-items: center;
+    border: 1.5px solid color-mix(in srgb, var(--outline) 50%, transparent); border-radius: 5px; }
+.t-box .hk-facet-tick > .hk-icon { width: 12px; height: 12px; stroke-width: 3; }
+.t-box .hk-facet[aria-checked="true"] .hk-facet-tick { border-color: var(--accent); background: var(--accent); }
+.t-box .hk-facet[aria-checked="true"] .hk-facet-tick > .hk-icon { color: var(--on-accent); }
+.t-box .hk-facet[aria-checked="mixed"] .hk-facet-tick { border-color: var(--text-muted); }
+.t-box .hk-facet[aria-checked="mixed"] .hk-facet-tick > .hk-icon { stroke-width: 2.4; }
+/* C: no ✓ or ×: the room gone, so the words stand 13 in as a menu of one's; picked, the accent; left
+   out, the strike in the muted grey alone. */
+.t-none .hk-facet-tick { display: none; }
+
+/* ---- 3. C1: links in a grey line -------------------------------------------------------------- */
+.results { display: grid; gap: 8px; width: 100%; }
+.result { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; align-items: start; padding: 12px; border: 1px solid var(--hairline); border-radius: var(--radius-large); background: var(--surface-low); }
+.cover { width: 54px; height: 76px; border-radius: 6px; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.c3 { background: linear-gradient(160deg, #4f7a5a, #1f2e24); }
+.rt { display: grid; gap: 4px; min-width: 0; }
+.rt > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt .title { color: var(--text); font-weight: 600; }
+.rt .title:hover { color: var(--accent); text-decoration: none; }
+.rt .grey { font-size: 13px; color: var(--text-muted); }
+.rt .grey a { font-weight: inherit; }
+/* B: Manhwara's today (M-css 541–567): the names and genres in full ink, the accent and underline under the pointer. */
+.l-ink .rt .grey a { color: var(--text); }
+.l-ink .rt .grey a:hover { color: var(--accent); text-decoration: underline; }
+</style>
+
+<div class="wrap">
+<h1>The facet menu and C1</h1>
+<p class="lede">Three matters waiting since before H8's tag, for us to talk over: nothing here is in the kit
+yet. <b>1</b> and <b>2</b> are Manhwara's asks (its Search page: Tags with a search field, Genres
+beside Type); <b>3</b> is C1 of the 12-12 re-audit. Each section shows the kit as it is first, then
+the variants; one is marked as my recommendation, with what it rests on under the panes.
+Every facet can be pressed (several: off → picked → left out → off), every field typed in.</p>
+
+<!-- 1 -->
+<section style="--n: 4">
+<h2>1 · The search field at the head of a facet menu</h2>
+<p class="how">A menu too long to list (Manhwara's Tags, AniList's many, 12 shown) opens with a field
+over its facets, the menu one width, 254. Today that field is the kit's ordinary one: 40 high, its
+own edge and ground, set 6 in from the panel's edges, so a box stands inside a box.</p>
+<div class="panes" id="search-panes">
+    <div class="pane"><h3>A · As it is</h3><p class="figs">The kit's field, 40 high, its edge, on the low surface; 6 from the panel, 8 above the facets.</p>
+        <div class="screen"><div class="hk-menu" facets="several" data-tags></div></div></div>
+    <div class="pane s-small"><h3>B · Small</h3><p class="figs">The same field at 32, as in a list's head row, its small corners; the inset kept.</p>
+        <div class="screen"><div class="hk-menu" facets="several" data-tags></div></div></div>
+    <div class="pane"><h3>C · The menu's head <span class="rec">Recommended</span></h3><p class="figs">No box: the panel's own ground, its whole width, 40 high, a hairline under it. The icon 13 in as the words; the typed words 37 in, over the facets'.</p>
+        <div class="screen"><div class="hk-menu s-head" facets="several" data-tags></div></div></div>
+    <div class="pane s-fill"><h3>D · Filled</h3><p class="figs">No edge: 32 high on the hover's shade, small corners; the shade stronger while typing.</p>
+        <div class="screen"><div class="hk-menu" facets="several" data-tags></div></div></div>
+</div>
+<ul class="weighed">
+    <li><b>C rests on:</b> what reads unclean in A is the second frame, a bordered field 6 inside a
+    bordered panel, its corners and the panel's not quite concentric. As the menu's head the field
+    is the panel's top, and the search icon falls in the ✓'s column, the typed words over the
+    facets' words, so the menu has one left edge instead of three (field edge 7, icon 19, words 37
+    in A). It is still plainly a field: the focus is in it when the menu opens, its caret and
+    placeholder show, and the hairline turns to the outline while it holds the focus.</li>
+    <li><b>Weighed:</b> B is a smaller box in the same place, so the frame-in-frame stays, only
+    lighter. D drops the edge but keeps a ground of its own, which reads as a second surface on the
+    raised panel. C's cost: a field with no box exists nowhere else in the kit, so it would be a
+    new form of <code>.hk-search</code> (in a menu's head only), written in INTERFACE.md.</li>
+</ul>
+</section>
+
+<!-- 2 -->
+<section style="--n: 3">
+<h2>2 · The sides of a menu of several</h2>
+<p class="how">A menu of one (Type) has its words 13 from the panel's left and its counts 13 from
+the right. A menu of several or of three (Genres) keeps a room of 16 for the ✓ and 8 after it, empty
+while unticked, so its words stand 37 from the left and its counts still 13 from the right: the
+owner's <i>uneven</i>, measured on Manhwara's Search page.</p>
+<div class="panes">
+    <div class="pane"><h3>A · As it is</h3><p class="figs">The room empty while unticked; ✓ in the accent, × in the muted grey.</p>
+        <div class="screen" data-sides></div></div>
+    <div class="pane t-box"><h3>B · A faint box <span class="rec">Recommended</span></h3><p class="figs">An empty box in the room while unticked (16, the outline at half); ticked, the kit's tick box in the accent; left out, × in a grey box.</p>
+        <div class="screen" data-sides></div></div>
+    <div class="pane t-none"><h3>C · No ✓ or ×</h3><p class="figs">The room gone, the words 13 in as Type's; picked shown by the accent alone, left out by the strike alone.</p>
+        <div class="screen" data-sides></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> the 24 on the left stops being empty space and becomes the row's own
+    mark, so the sides no longer read as uneven though the figures do not change; the words do
+    not move at the first tick; and it says before any tick that this menu picks several, where
+    Type picks one. It is the kit's own tick box, small, so nothing new is drawn.</li>
+    <li><b>Weighed:</b> C (the owner's idea) is the cleanest to look at, but a pick is then told by
+    colour alone (one who does not tell the accent from ink sees no pick; INTERFACE.md has no rule
+    on it yet, the accessibility guidelines do, WCAG 1.4.1), and a menu of several looks like a menu of one until something
+    is picked. Turned down before, for Manhwara alone: dropping the room (the words move at the
+    first tick) and padding the right side to 37 (width spent).</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section style="--n: 2">
+<h2>3 · C1 · Links inside a grey line: the accent or ink</h2>
+<p class="how">Rule 9 says a link is in the accent, also among grey words (the owner, 11-08: grey with
+a faint underline was too hard to tell from the words around it). Manhwara draws the makers and
+genres in its search results' grey line in full ink instead, the accent only under the pointer, as
+its own departure (M-css 541–567). Which holds is written into INTERFACE.md either way.</p>
+<div class="panes">
+    <div class="pane"><h3>A · The accent (rule 9 as written)</h3><p class="figs">Every name and genre in the accent, underlined under the pointer.</p>
+        <div class="screen" data-results></div></div>
+    <div class="pane l-ink"><h3>B · Ink <span class="rec">Recommended</span></h3><p class="figs">The names and genres in full ink among the muted words; under the pointer the accent and the underline.</p>
+        <div class="screen" data-results></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> a page of twenty results gives five to eight links a card, so A puts a
+    hundred-odd accent words on the screen, the same loudness that made <i>See all</i> and the tags
+    quiet (rule 9's exception, a tag a link's second look). Ink against the muted grey is told apart
+    by contrast (the 11-08 trouble was grey against grey), and the accent under the pointer says it
+    goes somewhere. Written as rule 9's second exception: <i>inside a grey line, a link is in ink</i>.</li>
+    <li><b>Weighed:</b> A keeps rule 9 with no exception and needs no change in the kit, only in
+    Manhwara; its cost is the noise above, and the title, the card's main link, then being the one
+    thing on the card <i>not</i> in the accent. Drawing the genres as tags (pills) was weighed out:
+    a row of pills in every card makes each card taller.</li>
+</ul>
+</section>
+</div>
+
+<script>
+const svg = shape => `<svg class="hk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+const DONE = svg('<path d="M20 6 9 17l-5-5"/>'), CLOSE = svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
+const SEARCH = svg('<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>');
+const facet = ([name, n], state = 'false', tick = true) =>
+    `<button class="hk-menu-item hk-facet" role="menuitemcheckbox" aria-checked="${state}" data-value="${name}">${tick ? `<span class="hk-facet-tick">${DONE}${CLOSE}</span>` : ''}<span class="name">${name}</span><span class="hk-count">${n}</span></button>`;
+
+// 1: Tags, 12 of AniList's many shown; typing two letters finds among all of them.
+const tags = [['Academy', 412], ['Adventure', 908], ['Age gap', 133], ['Alchemy', 57], ['Amnesia', 96], ['Anti-hero', 221], ['Aristocracy', 388], ['Assassins', 142],
+    ['Beasts', 64], ['Betrayal', 305], ['Bodyguards', 48], ['Cooking', 39], ['Cultivation', 512], ['Demons', 276], ['Dungeon', 344], ['Elves', 71], ['Found family', 190],
+    ['Ghosts', 88], ['Guilds', 203], ['Martial arts', 467], ['Regression', 398], ['Revenge', 359], ['Swordplay', 281], ['Time travel', 164], ['Villainess', 247]];
+for (const menu of document.querySelectorAll('[data-tags]')) {
+    menu.innerHTML = `<label class="hk-search">${SEARCH}<input type="search" placeholder="Find a tag" aria-label="Find a tag"></label><div class="hk-menu-list"></div>`;
+    const field = menu.querySelector('input'), list = menu.querySelector('.hk-menu-list'), picked = new Map();
+    const draw = () => {
+        const typed = field.value.trim().toLowerCase();
+        const shown = typed.length < 2 ? tags.slice(0, 12) : tags.filter(([n]) => n.toLowerCase().includes(typed)).slice(0, 12);
+        list.innerHTML = shown.map(t => facet(t, picked.get(t[0]) ?? 'false')).join('') || '<p class="hk-menu-head">No tag is called that</p>';
+    };
+    field.addEventListener('input', draw);
+    list.addEventListener('click', e => cycle(e, picked, draw));
+    draw();
+}
+function cycle(e, picked, draw) {
+    const b = e.target.closest('.hk-facet');
+    if (!b) return;
+    const now = picked.get(b.dataset.value) ?? 'false';
+    const next = now === 'false' ? 'true' : now === 'true' ? 'mixed' : 'false';
+    if (next === 'false') picked.delete(b.dataset.value); else picked.set(b.dataset.value, next);
+    draw();
+}
+
+// 2: Type (one) beside Genres (three states), two genres picked and one left out to start.
+const types = [['Manhwa', 812], ['Manga', 1204], ['Manhua', 377], ['Webtoon', 96]];
+const genres = [['Action', 734], ['Adventure', 612], ['Comedy', 480], ['Drama', 655], ['Fantasy', 921], ['Horror', 88], ['Mystery', 143], ['Romance', 702], ['Slice of life', 251], ['Thriller', 119]];
+for (const screen of document.querySelectorAll('[data-sides]')) {
+    screen.innerHTML = `<div class="hk-menu" facets="one" data-type></div><div class="hk-menu" facets="three" data-genres></div>`;
+    const type = screen.querySelector('[data-type]'), gen = screen.querySelector('[data-genres]');
+    let one = 'Manhwa';
+    const picked = new Map([['Fantasy', 'true'], ['Action', 'true'], ['Romance', 'mixed']]);
+    const drawType = () => { type.innerHTML = types.map(t => facet(t, String(t[0] === one), false).replace('menuitemcheckbox', 'menuitemradio')).join(''); };
+    const drawGen = () => { gen.innerHTML = genres.map(t => facet(t, picked.get(t[0]) ?? 'false')).join(''); };
+    type.addEventListener('click', e => { const b = e.target.closest('.hk-facet'); if (b) { one = one === b.dataset.value ? '' : b.dataset.value; drawType(); } });
+    gen.addEventListener('click', e => cycle(e, picked, drawGen));
+    drawType(); drawGen();
+}
+
+// 3: three search results, each with its makers and genres as links in the grey line.
+const results = [
+    ['c1', 'The Tower’s Last Floor', 'Manhwa · Korea · 2021 · 187 chapters', [['Story', 'Han Seo-jin'], ['Art', 'Park Do-yun']], ['Action', 'Fantasy', 'Adventure', 'Regression']],
+    ['c2', 'A Villainess Keeps the Ledger', 'Manhwa · Korea · 2022 · 96 chapters', [['Story', 'Yoon Ha-eun'], ['Art', 'Studio Merrow']], ['Romance', 'Fantasy', 'Comedy']],
+    ['c3', 'Ashes of the Ninth Sect', 'Manhua · China · 2019 · 412 chapters', [['Story', 'Lin Qiao'], ['Art', 'Lin Qiao']], ['Martial arts', 'Cultivation', 'Action', 'Revenge']]];
+for (const screen of document.querySelectorAll('[data-results]')) {
+    screen.innerHTML = `<div class="results">${results.map(([c, title, facts, makers, gens]) => `<div class="result">
+        <a class="cover ${c}" href="#" aria-label="${title}"></a>
+        <div class="rt"><a class="title" href="#">${title}</a><span class="grey">${facts}</span>
+            <span class="grey">${makers.map(([role, n]) => `${role} <a href="#">${n}</a>`).join(' · ')}</span>
+            <span class="grey">${gens.map(g => `<a href="#">${g}</a>`).join(', ')}</span></div></div>`).join('')}</div>`;
+    screen.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+}
+</script>

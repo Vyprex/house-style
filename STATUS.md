@@ -15,13 +15,13 @@ always taking the catalogue (59fe92b). **Low memory fails now and then, passing 
 *tabs stage: four …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**To talk over with the owner after H8's tag** (variants on `kit.html`, none built yet): the facet
-menu's search field and its uneven sides; also the owner's: its several-state line (kept), C1 (links
-in ink or the accent in a grey line, asked 12-12, unanswered).
-Agora's fixes into H8 are done (12-12, 1 commit to parts this session): ee0e298 to c2ac589. At its
-H8 carry Agora drops `installDisabledTriggerGuard`, `installLayerToggleShortcutGuard` (its Ctrl N
-and ? through `layerKey`), its `.hk-segmented > button`, `.hk-badge.small`,
-`hk-scrollbar:not(:has(…))` and `data-ag-had-focus` rules, its bar giving `--hk-pills-ground: var(--surface)`.
+**To talk over with the owner after H8's tag:** variants built 12-13 on a taste page,
+`reviews/facet-menu-2026-12-13/taste.html` (the kit's CSS, menus drawn open): (1) the facet menu's
+search field, A as it is, B small, C the menu's head with no box (recommended), D filled; (2) its
+uneven sides, A as it is, B a faint box in the ✓'s room (recommended), C no ✓ or ×; (3) C1, links
+in a grey line, A the accent, B ink (recommended). Nothing in the kit; the owner's picks wait.
+Agora's fixes into H8 done (12-12, ee0e298 to c2ac589); what its carry drops is in its
+`docs/carry-H8.md`.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; its H8 fixes
 done; its carry items in Manhwara's § Next (702d0dd), A1–A5 and B14 in H9. Requests read anew 12-12
 evening: `do-next` into H8 (a2c4955), Manhwara's five icons and a greyed stacked setting to H9.
@@ -56,7 +56,8 @@ large; its own guards to drop, the four requests H8 answers, the two H8 promises
 `closing-layout.mjs ui` into `tests/run.mjs`) and § Next *Bring the interface up to H8*. The carry
 runs in Agora's own session, started by the owner's line (KIT Step 5); Screen 5 waits there too,
 the order the owner's.
-**Exact next step:** the facet menu and C1 (variants on `kit.html`, to talk over); H9's sorting.
+**Exact next step:** the owner's picks on the facet-menu taste page (1–3), then their plan by
+`KIT.md` (INTERFACE.md's words, the kit, its checks seen to fail first); H9's sorting.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
