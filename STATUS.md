@@ -41,21 +41,23 @@ calls beyond the review (the brief committed into the project, the inventory see
 and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
 `INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). Manhwara's H8 carry
 started 12-13 in its own session, the owner pasting the line to take points 2–5.
-**Proposed 12-13, waiting on the owner's word** (the owner: carries still leave the project too
-much freedom; why does it not always read what it needs): (1) `CARRY.md`, a prompt of its own the
-project's session follows at every carry, Step 5 and *A first carry* moved into it (KIT.md keeps
-house-style's side, the brief); (2) rule 14 of `templates/AGENTS.md` (shared, word for word) gains:
-a change to the `**House interface:**` line or the kit copy follows house-style's `CARRY.md`, read
-whole first; (3) `session-start.sh` says when the project is behind the latest tag, naming
-`CARRY.md`; (4) a shared project hook refuses a commit moving that line unless
-`docs/carry-H<n>.md` holds the passes' numbers and what was not checked. Rests on: rule 14 silent
-on carries (checked 12-13), H7's brief improvised, H8's needing a paste; enforced numbers held in
-house-style's `commit-msg`. Weighed: a pointer to KIT.md alone (two readers in one prompt); the
-rule without the hook (reading is what failed); the hook alone (catches only at the end). Cost:
-shared text and hooks into every project at its next sync (`check-shared.sh`).
-**Exact next step, the owner's to choose:** the proposal above; then Manhwara's and Agora's H8 carries (Step 5, each in its own session,
-taking *A first carry*'s points 2, 4 and 5); the talk over the facet menu and C1 above; H9's
-sorting put to the owner.
+**Carries read their procedure by construction: built 12-13 (the owner's yes to all four),
+not yet proved by faults.** `CARRY.md` (every carry: Steps 1–8, sizes small/large/first, the
+brief's template, `## Close` with *Likeness*, *By part*, *By rule* lines holding numbers and *Not
+checked*); `KIT.md` Step 5 now house-style's brief alone, *A first carry* moved out; rule 14 gains
+the pointer; `session-start.sh` names a project behind house-style's latest tag; the shared
+pre-commit refuses the manifest line moved up without `docs/carry-H<n>.md`'s close. My calls, to
+tell the owner: the template lives in `CARRY.md` (both sides read it); a small carry runs the
+passes over what changed; a line first written (bootstrap) or moved back is no carry.
+`tooling.sh` 323 ok, 8 failed on a test bug, fixed (16 carry cases pass alone); session-start ok.
+**Exact next step:** run the faults (tell the owner first: 21 faults, ~45 min, detached to a log,
+Monitor): `bash tests/shared-hook-faults.sh pre-commit` (17, 8 new) and `bash
+tests/session-start-faults.sh "behind the latest tag never said" "tags sorted as text" "said at
+the latest tag too" "a tag that is no number taken"`; then `bash tests/tooling.sh` whole; commit
+the numbers. Then ask the owner: carry the shared text and hooks into every project now (COLLECT
+Step 6; Manhwara, mid-carry with its H8 record in a `## Done` shape, skipped or its record
+reshaped to `## Close`), or at each project's next sync. Then Agora's H8 carry by `CARRY.md`
+(house-style writes its brief, KIT Step 5); the facet menu and C1; H9's sorting.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.

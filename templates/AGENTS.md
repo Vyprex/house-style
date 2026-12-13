@@ -174,7 +174,9 @@ to start.
     smaller parts and listed under `### Own parts & reusable code` in `PROJECT_MANIFEST.md`
     (same commit, rule 1); any departure is named in the manifest with its reason. Each
     screen passes the house checks before the owner sees it. The house interface and its
-    kit change only in house-style.
+    kit change only in house-style. A change to the `**House interface:**` line or the
+    kit copy is a carry: it follows `../../house-style/CARRY.md`, read whole first, and
+    the pre-commit refuses the line's move without its record's close.
 15. **What is learnt goes into the repository.** Claude Code's own memory is off
     (`.claude/settings.json`): it stays on one machine, so what is learnt is written where
     every device reads it, in the commit of the work that taught it. About this project:

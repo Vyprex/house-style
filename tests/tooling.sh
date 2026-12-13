@@ -10,7 +10,8 @@
 #     skips them;
 #   - the pre-commit hook: what it must find in an added line and what it must not, a hit
 #     named and never printed, a project's own list, the size limit, AGENTS.md's 24,000-byte
-#     limit, and STATUS.md's budget;
+#     limit, STATUS.md's budget, and a carry's record closed before the manifest's House
+#     interface line moves;
 #   - house-style's own hooks (tests/house-hooks.sh): the shared ones run first, a fault run's
 #     numbers in a message, faults.mjs --planted on a commit touching kit/, the proofs "a
 #     change's faults" and "faults edited since the last commit" on one touching kit/web/test/
@@ -248,6 +249,53 @@ git -C "$pc" -c core.hooksPath=/dev/null commit -q -m "Over" -m "Planted past th
 add_line h 'another file' && pass "pre-commit: a STATUS.md not staged is not measured" || { fail "pre-commit: a STATUS.md not staged is not measured"; git -C "$pc" reset -q --hard; }
 mkdir -p "$pc/templates" && cp "$tmp/st" "$pc/templates/STATUS.md" && git -C "$pc" add -A
 git -C "$pc" commit -q -m "Template" -m "Body." > /dev/null 2>&1 && pass "pre-commit: only the top STATUS.md is measured" || { fail "pre-commit: only the top STATUS.md is measured"; git -C "$pc" reset -q --hard; }
+
+# A carry: the manifest's House interface line moved to a later number needs its record's close
+# (house-style's CARRY.md, Step 6).
+manifest() {   # manifest <n> [words]: PROJECT_MANIFEST.md at H<n>, staged
+  printf '# P\n\n**House interface:** up to H%s — %s\n' "$1" "${2:-the kit copied word for word}" > "$pc/PROJECT_MANIFEST.md"
+  git -C "$pc" add PROJECT_MANIFEST.md
+}
+record() {   # record <n> [text]: docs/carry-H<n>.md with its close, the line holding the text left out; staged
+  mkdir -p "$pc/docs"
+  { printf '%s\n' "# The carry onto the house interface at H$1" '' '## Inventory' '' '- one part' '' '## Close'
+    printf '%s\n' '- **Likeness:** 9 screens compared, 4 breaks, 3 settled, 1 put to the owner' \
+      '- **By part:** 0 left, 35 checks rerun, 35 finding something; build green, 68 tests passed' \
+      '- **By rule:** 120 rules read, 3 faults mended; the bundle 862 KB to 870 KB' \
+      '- **Not checked:** Android, no screen of it yet'
+  } | grep -v -F -e "${2:-NOTHING LEFT OUT}" > "$pc/docs/carry-H$1.md"
+  git -C "$pc" add docs
+}
+carry() {   # carry <what> <yes|no> [text the refusal names]: commits what is staged, refused or not
+  if git -C "$pc" commit -q -m "Carry" -m "Body." > "$tmp/pc-out" 2>&1; then
+    [ "$2" = no ] && pass "pre-commit: $1" || fail "pre-commit: $1"
+  else
+    if [ "$2" = yes ] && grep -qF -e "${3:-pre-commit:}" "$tmp/pc-out"; then pass "pre-commit: $1"
+    else fail "pre-commit: $1"; sed 's/^/      said: /' "$tmp/pc-out"; fi
+    git -C "$pc" reset -q --hard
+  fi
+}
+manifest 7; carry "a House interface line first written is no carry" no
+manifest 8; carry "refuses the line moved with no record" yes 'docs/carry-H8.md: not in the commit'
+grep -qF 'moves the house interface from H7 to H8' "$tmp/pc-out" && grep -qF "house-style's CARRY.md" "$tmp/pc-out" &&
+  pass "pre-commit: ... and says from where to where, and CARRY.md" || fail "pre-commit: ... and says from where to where, and CARRY.md"
+manifest 8; record 8 '## Close'; carry "refuses a record with no ## Close" yes 'docs/carry-H8.md: no "## Close" section'
+manifest 8; record 8 '## Close'; printf '%s\n' '' '## Close' >> "$pc/docs/carry-H8.md"
+git -C "$pc" add docs; carry "refuses the passes written outside ## Close" yes 'no "- **Likeness:**" line with its numbers'
+for p in Likeness 'By part' 'By rule'; do
+  manifest 8; record 8 "- **$p:**"; carry "refuses a close with no $p line" yes "no \"- **$p:**\" line with its numbers"
+done
+manifest 8; record 8 '- **Likeness:**'; printf '%s\n' '- **Likeness:** every screen, alike' >> "$pc/docs/carry-H8.md"
+git -C "$pc" add docs; carry "refuses a pass with no numbers" yes 'no "- **Likeness:**" line with its numbers'
+manifest 8; record 8 '- **Not checked:**'; carry "refuses a close not saying what was not checked" yes 'no "- **Not checked:**" line saying what'
+manifest 8; record 8 '- **Not checked:**'; printf '%s\n' '- **Not checked:**  ' >> "$pc/docs/carry-H8.md"
+git -C "$pc" add docs; carry "... nor with the line left empty" yes 'no "- **Not checked:**" line saying what'
+manifest 8; record 8; sed -i 's/$/\r/' "$pc/docs/carry-H8.md"; git -C "$pc" add docs
+carry "the line moved with its record's close passes, in CRLF too" no
+manifest 8 'the kit copied, its stamp beside it'; carry "a manifest changed with its line kept is no carry" no
+record 9; carry "a record committed alone passes" no
+manifest 9; carry "the line moved, its record committed before, passes" no
+manifest 10; carry "refuses H9 to H10, numbers compared as numbers" yes 'docs/carry-H10.md: not in the commit'
 
 # --- House-style's own hooks (.githooks/) ------------------------------------------------
 # Their checks in their own file, which tests/house-hooks-faults.sh runs alone.

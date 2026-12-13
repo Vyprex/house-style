@@ -2,7 +2,8 @@
 
 house-style is the shared shape of the projects in `C:\Coding\Projects` — see `README.md`. Its
 work comes through its prompts: `COLLECT.md` (a collection), `KIT.md` (the house interface and
-its kit), `WRITE_SPEC.md`, `BOOTSTRAP.md` and `MIGRATE.md` (which a session elsewhere follows).
+its kit), `WRITE_SPEC.md`, `BOOTSTRAP.md`, `MIGRATE.md` and `CARRY.md` (which a session elsewhere
+follows).
 
 ## Start of session
 

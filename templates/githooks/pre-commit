@@ -13,6 +13,13 @@
 #     characters counts once for every 100 begun, so an unwrapped paragraph is no way round
 #     the budget; an HTML comment is not counted. A § Done entry is a list item (a nested one
 #     on its own), a heading, or a paragraph.
+#   - PROJECT_MANIFEST.md, when it is staged and moves its "**House interface:** up to H<n>"
+#     line to a later number: docs/carry-H<n>.md, as it is staged or committed, must hold its
+#     close (house-style's CARRY.md, Step 6) — a "## Close" section with a line for each pass,
+#     "- **Likeness:**", "- **By part:**" and "- **By rule:**", each with its numbers, and
+#     "- **Not checked:**" saying what. A carry left to read its procedure or not was done by
+#     whatever the session thought of (house-style, the H7 carry's look back, 2026-12-12). A
+#     line written where there was none (a project's first commit, its bootstrap) is no carry.
 # A hit is named by file and line and never printed: a token would land in the transcript.
 # The hook's own file is not searched: its patterns would find themselves.
 # A project's own additions are in .githooks/accepted, one per line, each under a comment
@@ -108,7 +115,34 @@ if grep -qx 'STATUS.md' "$tmp/names"; then
   ' > "$tmp/over"
 fi
 
-[ -s "$tmp/hits" ] || [ -s "$tmp/big" ] || [ -s "$tmp/over" ] || [ -s "$tmp/agents" ] || exit 0
+: > "$tmp/carry"
+if grep -qx 'PROJECT_MANIFEST.md' "$tmp/names"; then
+  line='s/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p'
+  was=$(git show HEAD:PROJECT_MANIFEST.md 2> /dev/null | sed -n "$line" | head -n 1)
+  now=$(git show :PROJECT_MANIFEST.md | sed -n "$line" | head -n 1)
+  if [ -n "$was" ] && [ -n "$now" ] && [ "$now" -gt "$was" ]; then
+    record="docs/carry-H$now.md"
+    echo "  PROJECT_MANIFEST.md moves the house interface from H$was to H$now:" > "$tmp/carry-head"
+    git show ":$record" 2> /dev/null | awk -v record="$record" '
+      { sub(/\r$/, "") }
+      /^## / { inside = ($0 ~ /^## Close[[:space:]]*$/); if (inside) closed = 1; next }
+      inside && match($0, /^- \*\*(Likeness|By part|By rule|Not checked):\*\*/) {
+        pass = substr($0, 5, RLENGTH - 7); rest = substr($0, RLENGTH + 1)
+        if (pass == "Not checked" ? rest ~ /[^[:space:]]/ : rest ~ /[0-9]/) has[pass] = 1
+      }
+      END {
+        if (!NR) { print "  " record ": not in the commit, or empty"; exit }
+        if (!closed) { print "  " record ": no \"## Close\" section"; exit }
+        n = split("Likeness|By part|By rule|Not checked", want, "|")
+        for (i = 1; i <= n; i++) if (!(want[i] in has))
+          print "  " record ", ## Close: no \"- **" want[i] ":**\" line" (i == n ? " saying what" : " with its numbers")
+      }
+    ' > "$tmp/carry-found"
+    [ -s "$tmp/carry-found" ] && cat "$tmp/carry-head" "$tmp/carry-found" > "$tmp/carry"
+  fi
+fi
+
+[ -s "$tmp/hits" ] || [ -s "$tmp/big" ] || [ -s "$tmp/over" ] || [ -s "$tmp/agents" ] || [ -s "$tmp/carry" ] || exit 0
 if [ -s "$tmp/hits" ]; then
   echo "pre-commit: an added line holds what is bound to one device, network or account, or a" >&2
   echo "pre-commit: token's value (rule 4); not printed here:" >&2
@@ -129,6 +163,11 @@ if [ -s "$tmp/over" ]; then
   echo "pre-commit: STATUS.md is over its budget. Git is the archive: delete what has done its" >&2
   echo "pre-commit: work or move it to its home (the comment in house-style's templates/STATUS.md):" >&2
   cat "$tmp/over" >&2
+fi
+if [ -s "$tmp/carry" ]; then
+  echo "pre-commit: a carry of the house interface closes its record before the line moves; it" >&2
+  echo "pre-commit: follows house-style's CARRY.md, read whole first (rule 14):" >&2
+  cat "$tmp/carry" >&2
 fi
 echo "pre-commit: never bypass the hook." >&2
 exit 1

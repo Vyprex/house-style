@@ -182,6 +182,28 @@ at_remote "$ss/elsewhere/Projects/D" && fail "session-start: a clone outside the
 behind_all; git -C "$lay/Projects/A" worktree add -q "$ss/wt-A" -b wt 2> /dev/null; c="$ss/wt-A"; check
 none_behind "session-start: from a project's worktree, its layout found the same" \
   "$lay/house-style" "$lay/Specs" "$lay/Projects/B" "$lay/Projects/C"
+# A project behind house-style's latest tag: named, with CARRY.md; at it, quiet.
+remote "$ss/remotes/Projects/D.git" "$lay/Projects/D"
+interface() {   # interface <n>: D's manifest at H<n>, in CRLF, committed and pushed
+  printf '# D\r\n\r\n**House interface:** up to H%s — the kit copied word for word\r\n' "$1" > "$lay/Projects/D/PROJECT_MANIFEST.md"
+  git -C "$lay/Projects/D" add -A && git -C "$lay/Projects/D" commit -q -m "H$1" -m "Body." &&
+    git -C "$lay/Projects/D" push -q origin main 2> /dev/null
+}
+git -C "$lay/house-style" tag H7; git -C "$lay/house-style" tag H8
+interface 7; c="$lay/Projects/D"; check
+says "session-start: a project behind house-style's latest tag is named, with CARRY.md" \
+  '^- the house interface here is at H7, house-style.s latest tag H8: a carry \(when the owner chooses\) follows \.\./\.\./house-style/CARRY\.md, read whole first\.$'
+interface 8; check
+quiet "session-start: ... at the latest tag, quiet"
+git -C "$lay/house-style" tag H9; git -C "$lay/house-style" tag H10; interface 9; check
+says "session-start: ... H10 later than H9, by number" 'at H9, house-style.s latest tag H10:'
+git -C "$lay/house-style" tag H11-trial; interface 10; check
+quiet "session-start: ... a tag that is no number not taken for one"
+w="$(mktemp -d "$ss/push.XXXXXX")/w"
+git clone -q -c core.autocrlf=false "$ss/remotes/house-style.git" "$w" 2> /dev/null
+further "$ss/remotes/house-style.git"; git -C "$w" pull -q 2> /dev/null; git -C "$w" tag H12 && git -C "$w" push -q origin H12 2> /dev/null
+check
+says "session-start: ... a tag only on house-style's remote, read after its fetch" 'at H10, house-style.s latest tag H12:'
 
 diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&

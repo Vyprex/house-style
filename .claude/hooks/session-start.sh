@@ -17,6 +17,11 @@
 #     repository (rule 15), and then the file goes. Claude Code names the folder after the
 #     repository's top folder, every character but a letter or a digit made a "-", the same
 #     for all its worktrees.
+#   - A project whose manifest's "**House interface:** up to H<n>" line is behind house-style's
+#     latest tag H<n> (house-style in the layout, its tags as this check's fetch left them):
+#     named, with house-style's CARRY.md, which a carry follows, read whole first. A carry
+#     improvised from what the session thought of left the project too much freedom (the H7
+#     carry's look back, 2026-12-12); a session sent to the procedure reads it.
 #   - When AGENTS.md exists and CLAUDE.md does not (and not running under agy), checks that
 #     ~/.claude/settings.json enables cc-plugin-agents-md with claude-md-or-agents-md or
 #     agents-md; if missing, warns that AGENTS.md was not auto-loaded and must be read now.
@@ -122,6 +127,15 @@ out="$(
   wait
   for ((k = 1; k <= i; k++)); do cat "$jobs/$k"; done
   rm -rf "$jobs"
+  # After the others are waited for: house-style's fetch brings its new tags.
+  if [ -n "$root" ] && [ -f PROJECT_MANIFEST.md ] && [ -e "$root/house-style/.git" ]; then
+    have="$(sed -n 's/.*\*\*House interface:\*\* up to H\([0-9][0-9]*\).*/\1/p' PROJECT_MANIFEST.md | head -n 1)"
+    latest="$(git -C "$root/house-style" tag --list 'H[0-9]*' --sort=-v:refname | grep -m 1 -x 'H[0-9][0-9]*')"
+    latest="${latest#H}"
+    if [ -n "$have" ] && [ -n "$latest" ] && [ "$have" -lt "$latest" ]; then
+      say "the house interface here is at H$have, house-style's latest tag H$latest: a carry (when the owner chooses) follows ../../house-style/CARRY.md, read whole first."
+    fi
+  fi
 )"
 [ -n "$out" ] && printf 'The start-of-session check found, on this device:\n%s\n' "$out"
 exit 0

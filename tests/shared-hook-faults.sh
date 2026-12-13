@@ -26,6 +26,14 @@ case "$hook" in
     'STATUS.md never checked'      "grep -qx 'STATUS.md' \"\$tmp/names\"" 'grep -qx NOPE "$tmp/names"'
     'skip ignored'                 'skipped[s] = 1'                  'skipped[s "x"] = 1'
     'the device pattern dropped'   '-e "$device" -f'                 '-e NOPE_NEVER -f'
+    'the manifest never looked at' "grep -qx 'PROJECT_MANIFEST.md'"  'grep -qx NOPE'
+    'a moved line never checked'   '[ "$now" -gt "$was" ]'           '[ "$now" -gt 9999 ]'
+    'the old line read staged'     'git show HEAD:PROJECT_MANIFEST.md' 'git show :PROJECT_MANIFEST.md'
+    'passes outside Close counted' 'inside = ($0 ~ /^## Close[[:space:]]*$/)' 'inside = 1'
+    'a pass with no numbers taken' 'rest ~ /[0-9]/'                  'rest ~ /./'
+    'Not checked not required'     '"Likeness|By part|By rule|Not checked", want' '"Likeness|By part|By rule", want'
+    'a missing record let through' 'if (!NR) { print'                'if (!NR) { exit; print'
+    'a carry never reported'       '[ -s "$tmp/carry-found" ] && cat' 'false && cat'
   ) ;;
   commit-msg) faults=(
     'trailers let through'                  'if (trailer) refuse('             'if (0) refuse('

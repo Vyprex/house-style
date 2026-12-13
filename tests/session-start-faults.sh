@@ -70,6 +70,11 @@ plant "this clone among the others"         '[ "$d" != "$top" ] && [ -e' '[ -e'
 plant "the others not waited for"           '  wait
   for ((k' '  for ((k'
 plant "the others never said"               'for ((k = 1; k <= i; k++)); do cat "$jobs/$k"; done' ':'
+# The house interface behind house-style's latest tag
+plant "behind the latest tag never said"    'say "the house interface here' ': "the house interface here'
+plant "tags sorted as text"                 '--sort=-v:refname' '--sort=-refname'
+plant "said at the latest tag too"          '[ "$have" -lt "$latest" ]' '[ "$have" -le "$latest" ]'
+plant "a tag that is no number taken"       "grep -m 1 -x 'H[0-9][0-9]*'" 'head -n 1'
 wait
 
 for ((k = 1; k <= n; k++)); do cat "$tmp/$k.result"; done

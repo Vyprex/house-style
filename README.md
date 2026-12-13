@@ -88,7 +88,11 @@ keep being worked on — wherever the collection decides they need it.
   approval.
 - **Changing the house interface** — paste [`KIT.md`](KIT.md) in a session here, after what to
   change, or alone to answer the projects' requests. It changes the interface and its kit and
-  carries the change into every project that takes part.
+  writes the brief of its carry into the project that asked.
+- **Carrying the house interface into a project** — paste [`CARRY.md`](CARRY.md) in a session in
+  the project (rule 14 and the start-of-session check send it there too). Every carry, one tag on
+  or from H0: the copy measured, an inventory by part, three passes to done, and the project's
+  pre-commit refusing the manifest line's move without the record's close.
 - **Collecting lessons** — paste [`COLLECT.md`](COLLECT.md) in a session here. It reads what the
   projects did since the last collection, proposes what to lift, and carries the agreed
   changes into every project.
