@@ -51,8 +51,12 @@ carry in its own session, its record in the `## Done` shape the new pre-commit w
 takes the three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`)
 at its next sync after that carry closes. The H0 projects are named behind at every session
 start (a first carry, the owner's to choose).
-**Exact next step:** Agora's H8 carry by `CARRY.md` (house-style writes its brief, KIT Step 5);
-then the facet menu and C1; H9's sorting.
+**Agora's H8 brief written (12-13),** Agora be3416f: `docs/carry-H8.md`'s head (size read as
+large; its own guards to drop, the four requests H8 answers, the two H8 promises in its § Next,
+`closing-layout.mjs ui` into `tests/run.mjs`) and § Next *Bring the interface up to H8*. The carry
+runs in Agora's own session, started by the owner's line (KIT Step 5); Screen 5 waits there too,
+the order the owner's.
+**Exact next step:** the facet menu and C1 (variants on `kit.html`, to talk over); H9's sorting.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
