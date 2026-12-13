@@ -11,7 +11,8 @@
 // screen for a click, on to the pointer while held — with a short start and a short stop; the
 // arrows step, and repeat while held. With nothing to scroll it draws nothing. It is for the
 // pointer alone (aria-hidden): the wheel, the keys and a screen reader scroll what scrolls itself,
-// the wheel in a box holding a list by whole rows (wheelByRows).
+// the wheel in a box holding a list by whole rows (wheelByRows). It says hold as the hand takes its
+// handle, its track or an arrow (detail.value true) and as it lets go (false).
 
 const define = (name, cls) => { if (!customElements.get(name)) customElements.define(name, cls); };
 
@@ -37,7 +38,7 @@ class HkScrollbar extends HTMLElement {
             this.track = this.querySelector('.hk-scroll-track');
             this.handle = this.querySelector('.hk-scroll-handle');
             this.handle.addEventListener('pointerdown', e => this.drag(e));
-            this.track.addEventListener('pointerdown', e => { if (e.target === this.track) this.page(e); });
+            this.track.addEventListener('pointerdown', e => { if (e.target === this.track) this.press(e); });
             this.querySelector('.up').addEventListener('pointerdown', e => this.step(e, -1));
             this.querySelector('.down').addEventListener('pointerdown', e => this.step(e, 1));
         }
@@ -63,19 +64,30 @@ class HkScrollbar extends HTMLElement {
         this.watched = el;
         const page = this.hasAttribute('page');
         const read = () => this.draw();
+        // A draw lays the page out, so a frame's scrolls, resizes and changes share one, before its
+        // paint. The sizes' draws at once: it comes after the frame's callbacks, the layout done.
+        const soon = () => { this.due ||= requestAnimationFrame(read); };
         const source = page ? window : el;
-        source.addEventListener('scroll', read, { passive: true });
-        addEventListener('resize', read);
+        source.addEventListener('scroll', soon, { passive: true });
+        addEventListener('resize', soon);
         const box = page ? document.body : el;
         const sizes = new ResizeObserver(read);
         sizes.observe(box);
         for (const child of box.children) sizes.observe(child);
-        const changes = new MutationObserver(() => { for (const child of box.children) sizes.observe(child); read(); });
+        // Only a child come or gone, not every child at each batch of changes.
+        const changes = new MutationObserver(records => {
+            for (const r of records) if (r.target === box) {
+                for (const n of r.removedNodes) if (n instanceof Element && n.parentElement !== box) sizes.unobserve(n);
+                for (const n of r.addedNodes) if (n instanceof Element && n.parentElement === box) sizes.observe(n);
+            }
+            soon();
+        });
         changes.observe(box, { childList: true, subtree: true });
         const wheel = e => this.wheelByRows(e);
         if (!page) el.addEventListener('wheel', wheel, { passive: false });
         this.unwatch = () => {
-            source.removeEventListener('scroll', read); removeEventListener('resize', read); sizes.disconnect(); changes.disconnect();
+            source.removeEventListener('scroll', soon); removeEventListener('resize', soon); sizes.disconnect(); changes.disconnect();
+            cancelAnimationFrame(this.due); this.due = 0;
             el.removeEventListener('wheel', wheel); this.glide = null; this.watched = null;
         };
         read();
@@ -142,6 +154,7 @@ class HkScrollbar extends HTMLElement {
     }
     handleHeight(m, trackHeight) { return Math.max(minHandle, m.size * trackHeight); }
     draw() {
+        cancelAnimationFrame(this.due); this.due = 0;
         const el = this.scroller;
         // A box not drawn (a row's sub-rows closed) reads 0 of 0, which is not its size: the bar
         // stays as it was, so opening and closing do not turn its hidden each time, and every
@@ -163,6 +176,13 @@ class HkScrollbar extends HTMLElement {
         this.handle.style.height = handle + 'px';
         this.handle.style.top = m.fraction * Math.max(0, h - handle) + 'px';
     }
+    /** The hand on the bar, said as hold until it lets go or the press is taken from it; `letGo` ends what the press did. */
+    held(letGo) {
+        const say = value => this.dispatchEvent(new CustomEvent('hold', { bubbles: true, detail: { value } }));
+        const end = () => { for (const type of ['pointerup', 'pointercancel']) removeEventListener(type, end); letGo(); say(false); };
+        for (const type of ['pointerup', 'pointercancel']) addEventListener(type, end);
+        say(true);
+    }
     drag(e) {
         if (e.button !== 0) return;
         e.preventDefault();
@@ -171,9 +191,8 @@ class HkScrollbar extends HTMLElement {
         const travel = Math.max(1, this.track.clientHeight - this.handleHeight(m, this.track.clientHeight));
         this.classList.add('dragging');
         const move = ev => { m.el.scrollTop = Math.min(1, Math.max(0, m.fraction + (ev.clientY - startY) / travel)) * m.span; };
-        const up = () => { this.classList.remove('dragging'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
         addEventListener('pointermove', move);
-        addEventListener('pointerup', up);
+        this.held(() => { this.classList.remove('dragging'); removeEventListener('pointermove', move); });
     }
     /**
      * A press on the track. It reaches its cruising speed in 120 ms, holds it evenly, and slows to a
@@ -181,7 +200,7 @@ class HkScrollbar extends HTMLElement {
      * 250 ms it becomes the place where the handle sits under the pointer, and follows the pointer,
      * only ever further in the press's direction.
      */
-    page(e) {
+    press(e) {
         if (e.button !== 0) return;
         e.preventDefault();
         const el = this.scroller;
@@ -213,10 +232,10 @@ class HkScrollbar extends HTMLElement {
             held = false;
             // Let go while following the pointer, it brakes from where it is.
             if (performance.now() - startTime > 250) goal = pos + dir * Math.min(Math.max(0, dir * (goal - pos)), velocity * velocity / (2 * accel));
-            removeEventListener('pointerup', stop); removeEventListener('pointermove', follow);
+            removeEventListener('pointermove', follow);
         };
-        addEventListener('pointerup', stop);
         addEventListener('pointermove', follow);
+        this.held(stop);
     }
     /** An arrow: one step, then on every 25 ms by half a step while held. */
     step(e, dir) {
@@ -227,8 +246,7 @@ class HkScrollbar extends HTMLElement {
         el.scrollBy({ top: dir * arrowStep });
         let repeat = 0;
         const start = setTimeout(() => { repeat = setInterval(() => { el.scrollTop += dir * arrowStep / 2; }, 25); }, 300);
-        const stop = () => { clearTimeout(start); clearInterval(repeat); removeEventListener('pointerup', stop); };
-        addEventListener('pointerup', stop);
+        this.held(() => { clearTimeout(start); clearInterval(repeat); });
     }
 }
 define('hk-scrollbar', HkScrollbar);

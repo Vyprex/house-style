@@ -29,8 +29,8 @@ the owner wants.
   (the owner, 12-10, said before) (rule of thumb: ~1 min/fault one at a time; shorter in parallel,
   though not proportionally). Every report — to the owner, in § Now, in a commit — gives how
   many ran, caught and missed, never "all caught" alone (enforced by `commit-msg`). A multi-minute
-  gate runs detached (PowerShell `Start-Process` to a log), watched with Monitor. Tags are cut on
-  their items' gates; `faults.mjs --whole` runs only when the owner asks.
+  gate runs detached (PowerShell `Start-Process` to a log), watched with Monitor. A tag is cut
+  on its one gate; `faults.mjs --whole` runs only when the owner asks.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/AGENTS.md`).
 - **Checkpoints and handover:** § Now is rewritten at every natural stopping point of work that
@@ -42,9 +42,10 @@ the owner wants.
   house-style's own (`.githooks/`, turned on by `git config core.hooksPath .githooks` in a clone,
   as in a project): a fault run's numbers in the message, and `faults.mjs --planted` for a commit
   touching `kit/` (the owner's word, 2026-11-20); kit code is committed once its suites pass, and
-  the gate runs once per item at its end (`faults.mjs --changed <rev>` from before the item's
-  first commit, plus a re-run by name for anything missed), not after each commit, its numbers in
-  the next commit; § Now and `LESSONS.md` go into the work's own commit, a STATUS-only commit
+  new and edited faults run by name as soon as they are written, while the check is fresh (misses
+  are mostly theirs); the gate runs once, before the tag, over all its items together
+  (`faults.mjs --changed <the last tag>`, plus a re-run by name for anything missed), not after
+  each item (left to Claude by the owner, 12-13), its numbers in the next commit; § Now and `LESSONS.md` go into the work's own commit, a STATUS-only commit
   only at a handover; what its pre-commit lets through is in `.githooks/accepted`. Each commit is
   pushed as soon as it is made, on the owner's standing word; nothing waits to be pushed in a
   batch.

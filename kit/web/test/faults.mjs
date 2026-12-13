@@ -605,6 +605,12 @@ const faults = [
     { name: '⌘← taken in a field on a Mac', file: lay, text: "(e.key === 'ArrowLeft' && !typing(e.target))", with: "e.key === 'ArrowLeft'", suite: 'layers', check: 'dialog on a Mac:' },
     { name: '⌘[ left to the browser on a Mac', file: lay, text: "e.code === 'BracketLeft' || ", with: '', suite: 'layers', check: 'dialog on a Mac:' },
     { name: 'scrollbar drawn from a box not drawn', file: bars, text: "if (!el || (!this.hasAttribute('page') && !el.getClientRects().length)) return;", with: 'if (!el) return;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
+    { name: 'scrollbar drawn at each change', file: bars, text: 'this.due ||= requestAnimationFrame(read);', with: 'read();', suite: 'layers', check: "scrollbar: a frame's changes share one draw" },
+    { name: 'scrollbar children observed again', file: bars, text: 'for (const r of records) if (r.target === box) {', with: 'for (const child of box.children) sizes.observe(child); for (const r of records) if (r.target === box) {', suite: 'layers', check: "scrollbar: a frame's changes share one draw" },
+    { name: 'scrollbar a frame behind its lines', file: bars, text: 'if (n instanceof Element && n.parentElement === box) sizes.observe(n);', with: ';', suite: 'layers', check: 'scrollbar: lines written inside a frame' },
+    { name: 'scrollbar hold never said', file: bars, text: '        say(true);', with: '', suite: 'layers', check: 'scrollbar: hold said' },
+    { name: 'scrollbar let go unsaid', file: bars, text: 'letGo(); say(false);', with: 'letGo();', suite: 'layers', check: 'scrollbar: hold said' },
+    { name: 'scrollbar held past a cancelled press', file: bars, text: "for (const type of ['pointerup', 'pointercancel']) addEventListener(type, end);", with: "addEventListener('pointerup', end);", suite: 'layers', check: 'scrollbar: a press taken from the hand' },
     { name: 'scrollbar hidden written again', file: bars, text: 'if (this.hidden !== (m.size >= 1)) this.hidden = m.size >= 1;', with: 'this.hidden = m.size >= 1;', suite: 'layers', check: 'scrollbar: a box hidden and shown again' },
     { name: 'scrollbar arrows before its first measure', file: bars, text: "if (this.hasAttribute('page')) document.documentElement.classList.add('hk-own-scroll');", with: "this.toggleAttribute('arrows', !this.hasAttribute('no-arrows')); if (this.hasAttribute('page')) document.documentElement.classList.add('hk-own-scroll');", suite: 'layers', check: 'scrollbar: no arrows before its first measure' },
     { name: 'scrollbar arrows never given', file: bars, text: "this.toggleAttribute('arrows', !this.hasAttribute('no-arrows'));", with: '', suite: 'layers', check: 'scrollbar: measured, it has its arrows' },
@@ -2127,6 +2133,8 @@ const faults = [
     // The elements' types (elements.d.ts) against what each element observes (H8, hk-number's icon).
     { name: 'an observed attribute untyped', file: 'kit/web/elements.d.ts', text: 'required?: boolean; icon?: string };', with: 'required?: boolean };', suite: 'types', check: 'hk-number: every attribute' },
     { name: 'an untyped element unread', file: 'kit/web/elements.d.ts', text: "'hk-icon': { name: string };", with: '', suite: 'types', check: 'hk-icon: every attribute' },
+    { name: 'an attribute read untyped', file: 'kit/web/elements.d.ts', text: "{ page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '' }", with: "{ page?: boolean | ''; for?: string }", suite: 'types', check: 'hk-scrollbar: every attribute it reads' },
+    { name: 'an attribute named as a method', file: bars, text: '    press(e) {', with: '    page(e) {', suite: 'types', check: "hk-scrollbar: no attribute has a method's name" },
     { name: 'a reset default untyped', file: 'kit/web/elements.d.ts', text: "'hk-color': { value?: string; label?: string; default?: string };", with: "'hk-color': { value?: string; label?: string };", suite: 'types', check: 'hk-color: answers the reset arrow' },
     // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets
     // through, and the command a project's check step runs.

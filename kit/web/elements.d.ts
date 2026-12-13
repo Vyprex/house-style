@@ -96,7 +96,7 @@ export interface HkSortDirectionElement extends HTMLElement { order: Order }
 export interface HkPicksElement extends HTMLElement { value: string[]; readonly keys: string[]; rows(): HTMLElement[] }
 /** What acts on the rows picked; an action with data-ask asks inside it, its answer saying confirm (detail.value its value) from that button. */
 export interface HkSelectionBarElement extends HTMLElement {}
-/** The house scrollbar of a .hk-scroll box. */
+/** The house scrollbar of a .hk-scroll box, of the page (page), or of the element `for` names. Says hold as the hand takes it (true) and lets go (false). */
 export interface HkScrollbarElement extends HTMLElement {}
 /** An icon by its name, sized by the part it stands in. */
 export interface HkIconElement extends HTMLElement {}
@@ -135,11 +135,11 @@ export interface HkAttributes {
     'hk-popover': { id: string; label?: string };
     'hk-menu': { id: string; label?: string; value?: string; order?: Order; facets?: 'one' | 'several' | 'three'; out?: string };
     'hk-filter': { menu: string; label: string };
-    'hk-status': { menu: string; value?: string; placeholder?: string };
+    'hk-status': { menu: string; value?: string; placeholder?: string; heading?: string };
     'hk-sort-direction': { order?: Order; first?: Order; orders?: string };
     'hk-picks': { main?: boolean | '' };
     'hk-selection-bar': { for: string; hidden?: boolean };
-    'hk-scrollbar': { arrows?: boolean | '' };
+    'hk-scrollbar': { page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '' };
     'hk-icon': { name: string };
     'hk-more': { open?: boolean | '' };
 }

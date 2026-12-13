@@ -1286,6 +1286,56 @@ const pagedTo = Math.min(before + client * 0.9, await p.js(`(() => { const a = d
 await p.clickAt(t1.l + t1.w / 2, t1.b - 4); await until(`Math.abs(document.querySelector(${q(area)}).scrollTop - ${pagedTo}) < 2`); await settled();
 const paged = await p.js(`document.querySelector(${q(area)}).scrollTop`);
 ok(Math.abs(paged - pagedTo) < 2, 'scrollbar: a click on the track moves a screen towards it');
+// The hand on it, said to the app (a reader holds its work back meanwhile, H9): each part pressed and
+// let go, then a press taken from it, as a touch the browser turns into its own scroll is.
+{
+await p.js(`(() => { window.holds = []; document.addEventListener('hold', window.heardHold = e => window.holds.push(e.target.localName + ' ' + e.detail.value)); })()`);
+const holdsNow = async () => JSON.parse(await p.js(`JSON.stringify(window.holds.splice(0))`));
+const said = {};
+for (const [part, at] of [['handle', ' .hk-scroll-handle'], ['track', ' .hk-scroll-track'], ['arrow', ' .hk-scroll-arrow.up']]) {
+    const r = await rect(bar + at), x = r.l + r.w / 2, y = part === 'track' ? r.t + 4 : r.t + r.h / 2;
+    await p.mouse('mouseMoved', x, y, 'none'); await p.mouse('mousePressed', x, y);
+    const taken = await holdsNow();
+    await p.mouse('mouseReleased', x, y); await settled();
+    said[part] = [...taken, 'let go', ...await holdsNow()].join(', ');
+}
+ok(Object.values(said).every(s => s === 'hk-scrollbar true, let go, hk-scrollbar false'), `scrollbar: hold said as the hand takes its handle, track or arrow and as it lets go (${JSON.stringify(said)})`);
+// The track's press glides on after the hand: at rest once three looks find the box in one place.
+await until(`(() => { const t = document.querySelector(${q(area)}).scrollTop; window.looks = window.lookedAt === t ? (window.looks ?? 0) + 1 : 0; window.lookedAt = t; return window.looks >= 2; })()`);
+const stood = await p.js('window.lookedAt');
+const taken = await rect(bar + ' .hk-scroll-handle');
+await p.mouse('mouseMoved', taken.l + taken.w / 2, taken.t + taken.h / 2, 'none'); await p.mouse('mousePressed', taken.l + taken.w / 2, taken.t + taken.h / 2);
+await p.js(`void dispatchEvent(new PointerEvent('pointercancel'))`);
+await p.mouse('mouseMoved', taken.l + taken.w / 2, taken.t + taken.h / 2 + 40);
+const cancelled = { said: (await holdsNow()).join(', '), dragging: await p.js(`document.querySelector(${q(bar)}).classList.contains('dragging')`), moved: await p.js(`document.querySelector(${q(area)}).scrollTop`) - stood };
+await p.mouse('mouseReleased', taken.l + taken.w / 2, taken.t + taken.h / 2 + 40); await settled();
+ok(cancelled.said === 'hk-scrollbar true, hk-scrollbar false' && !cancelled.dragging && cancelled.moved === 0 && (await holdsNow()).length === 0,
+    `scrollbar: a press taken from the hand lets go, once, and the handle no longer follows (${JSON.stringify(cancelled)})`);
+await p.js(`document.removeEventListener('hold', window.heardHold)`);
+// A page filled in steps (H9): its draws, each a layout, counted over five batches of changes that
+// leave every size as it was; then lines written inside a frame, the handle read once it is painted.
+const draws = JSON.parse(await p.js(`(async () => {
+    const area = document.querySelector(${q(area)}), bar = document.querySelector(${q(bar)}), line = area.firstElementChild;
+    const painted = () => new Promise(r => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
+    await painted(); await painted();
+    let n = 0;
+    bar.draw = function () { n++; Object.getPrototypeOf(this).draw.call(this); };
+    for (let i = 0; i < 5; i++) { const s = document.createElement('span'); line.append(s); await Promise.resolve(); s.remove(); await Promise.resolve(); }
+    const before = n;
+    await painted(); await painted();
+    const after = n;
+    const lines = Array.from({ length: 40 }, () => Object.assign(document.createElement('div'), { className: 'kp-line', textContent: 'Chapter' }));
+    await new Promise(r => requestAnimationFrame(() => { area.append(...lines); const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
+    const handle = bar.querySelector('.hk-scroll-handle').getBoundingClientRect().height, track = bar.querySelector('.hk-scroll-track').clientHeight;
+    const want = Math.max(36, area.clientHeight / area.scrollHeight * track);
+    for (const l of lines) l.remove();
+    delete bar.draw;
+    await painted();
+    return JSON.stringify({ before, after, handle, want });
+})()`));
+ok(draws.before === 0 && draws.after === 1, `scrollbar: a frame's changes share one draw (${draws.before} before the frame, ${draws.after} in all)`);
+ok(Math.abs(draws.handle - draws.want) < 1, `scrollbar: lines written inside a frame, the handle right as it is painted (${Math.round(draws.handle)} for ${Math.round(draws.want)})`);
+}
 ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
 
 // --- A status picker ------------------------------------------------------------------------------

@@ -1,12 +1,17 @@
 # H9 part 1 — how each fault is mended (designed 2026-12-13)
 
-**Built 12-13 with their checks: 1, 2, 3, 6, 7, 8; their 27 faults written, not yet run. Not begun:
-4, 5, 10.** Where the code differs from the design below, or adds to it:
+**Built 12-13 with their checks: 1, 2, 3, 5, 6, 7, 8 (their faults' numbers in `STATUS.md` § Now).
+Of 10, `heading` typed. Not begun: 4, the rest of 10.** Where the code differs from the design below, or adds to it:
 - **1** also covers focus by a key: `show()` is the one place for both.
 - **2** `gone` is called only for a message with `undo`. *messages pile up* plants on `before?.go();`.
 - **3** the quiet focus follows the planted line, whose text is kept. The browser focuses the control
   before it is made quiet, so `tooltip.js` asks for the ring in a microtask, once the act is done:
   else an icon button first in the dialog would show its tooltip.
+- **5** the method `page` is `press`. Changes made inside a frame are drawn in it by the
+  `ResizeObserver`, which sees a child come; the frame's own read then has nothing left to do.
+  `hold` is said through one method, `held`, for all three parts. The types check leaves out an
+  attribute the class writes itself (`cut`); `hk-status`'s `heading` is read outside its class, so
+  that check does not see it.
 - **6** the region goes to the topmost dialog of the stack still in the page (`regionOf`), in `open`
   and `close` and, where an app's render took it away, in the `MutationObserver` beside *An opener the
   app draws after its menu*. `data-hk-moved` on a message keeps its entrance from playing again. The
@@ -14,6 +19,22 @@
   the dialog's parts as it closes), and a project's own check may need to: said in *Changes*.
 - **7** keys given as a function may return a string, an array or nothing.
 - **8** `kind: 'side'` is left open by `away`, the one place for scroll and resize.
+
+## The five missed (12-13)
+
+36 ran, 31 caught, 5 missed; the causes read in the code and the checks' figures, the new checks not yet tried.
+- *message not shown in the dialog*: `.hk-messages` is `display: flex`, so drawn without `showPopover`,
+  and a dialog at rest has no transform. Check it with a transform set on `d-rename` as it stands open:
+  top still 16, centred.
+- *message held by focus it lost*: `showModal` has moved focus out of the message before `regionOf` runs,
+  so the `blur` can matter only as a dialog closes (`close`). Check a message focused in a dialog the
+  app closes: gone at its 6 s. Missed still, the browser says focusout itself: the line and its fault go.
+- *shortcut dropped twice takes another*: the one lost is the last left, `T`, and only Ctrl+J is
+  pressed after. Press `T` too.
+- *scrollbar a frame behind its lines*: the handle stood at its least, 36, before and after. Check a box
+  of few lines, or `#scroll-short`, whose bar then comes.
+- *scrollbar children observed again*: one draw all the same, so this Chrome does not report a child
+  observed again; what is saved is the loop over every child. No behaviour to check: the fault goes.
 
 ## The checks (written 12-13)
 

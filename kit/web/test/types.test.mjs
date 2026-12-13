@@ -1,7 +1,10 @@
 // The kit's elements and their types (elements.d.ts) agree: every attribute an element observes is
 // written in its HkAttributes entry, so an app in TypeScript may set it (hk-number's icon was missing,
-// Manhwara adding it at H7's carry, H8). Attributes every element takes (disabled, data-*) need no
-// entry. Static: reads the sources, no browser.
+// Manhwara adding it at H7's carry, H8), and so is every one its class reads without observing it
+// (hk-scrollbar's for, page and no-arrows, H9), but not one it writes itself as well, a mark of its own.
+// No attribute has a method's name: a framework writing a name it finds on the element as a property
+// (Preact) overwrites the method and never sets the attribute (hk-scrollbar's page, a dead track, H9).
+// Attributes every element takes (disabled, data-*) need no entry. Static: reads the sources, no browser.
 // Usage: node kit/web/test/types.test.mjs. Exit status 1 when any check fails.
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -18,16 +21,21 @@ const everyElements = a => a === 'disabled' || a.startsWith('data-') || a.starts
  * tags whose class answers the reset arrow (resettable in controls.js), which read `default` on
  * demand and so observe it seldom (hk-color's was untyped, Manhwara setting it by hand, H8).
  */
-const observed = new Map(), resettables = [];
+const observed = new Map(), resettables = [], reads = new Map(), methods = new Map();
 for (const file of readdirSync(web).filter(f => f.endsWith('.js'))) {
     const text = readFileSync(join(web, file), 'utf8');
-    const lists = new Map(), parts = text.split(/^(?:export )?class (\w+)/m);   // [before, name, body, name, body…]
+    const lists = new Map(), bodies = new Map(), parts = text.split(/^(?:export )?class (\w+)/m);   // [before, name, body, name, body…]
     for (let i = 1; i < parts.length; i += 2) {
         const list = parts[i + 1].match(/static observedAttributes = \[([^\]]*)\]/);
         if (list) lists.set(parts[i], [...list[1].matchAll(/'([^']+)'/g)].map(a => a[1]));
+        bodies.set(parts[i], parts[i + 1].split(/^\}/m)[0]);
     }
     for (const m of text.matchAll(/define\('(hk-[\w-]+)', (\w+)\)/g)) {
         if (lists.has(m[2])) observed.set(m[1], lists.get(m[2]));
+        const body = bodies.get(m[2]) ?? '', named = re => [...new Set([...body.matchAll(re)].map(a => a[1]))];
+        const writes = named(/\bthis\.(?:toggle|set)Attribute\('([\w-]+)'/g);
+        reads.set(m[1], named(/\bthis\.(?:get|has)Attribute\('([\w-]+)'/g).filter(a => !everyElements(a) && !writes.includes(a)));
+        methods.set(m[1], named(/^    (?:async )?(\w+)\([^\n]*\{/gm).filter(a => a !== 'constructor'));
         if (new RegExp(`^resettable\\(${m[2]},`, 'm').test(text)) resettables.push(m[1]);
     }
 }
@@ -41,6 +49,16 @@ ok(observed.size >= 15 && typed.size >= 15, `read: ${observed.size} elements obs
 for (const [tag, attrs] of [...observed].sort()) {
     const own = attrs.filter(a => !everyElements(a)), missing = own.filter(a => !(typed.get(tag) ?? []).includes(a));
     ok(missing.length === 0, `${tag}: every attribute it observes is typed (${own.join(', ') || 'none of its own'}${missing.length ? `; missing ${missing.join(', ')}` : ''})`);
+}
+const read = [...reads].filter(([, attrs]) => attrs.length).sort();
+ok(read.length >= 15 && methods.get('hk-scrollbar')?.includes('draw'), `read: ${read.length} elements reading attributes, their methods with them`);
+for (const [tag, attrs] of read) {
+    const missing = attrs.filter(a => !(typed.get(tag) ?? []).includes(a));
+    ok(missing.length === 0, `${tag}: every attribute it reads is typed (${attrs.join(', ')}${missing.length ? `; missing ${missing.join(', ')}` : ''})`);
+}
+for (const [tag, attrs] of [...typed].sort()) {
+    const taken = attrs.filter(a => methods.get(tag)?.includes(a));
+    ok(taken.length === 0, `${tag}: no attribute has a method's name${taken.length ? ` (${taken.join(', ')})` : ''}`);
 }
 ok(resettables.length >= 9, `read: ${resettables.length} elements answering the reset arrow`);
 for (const tag of resettables.sort()) ok((typed.get(tag) ?? []).includes('default'), `${tag}: answers the reset arrow, its default typed`);
