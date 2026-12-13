@@ -29,15 +29,24 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
-**Part 2 answered whole by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*; 17's arrow before the hex,
-19 B, 1 green and red offered, the accent kept). **Being built, group A (1, 2, 4, 5, 6, 7, 14), UNCOMMITTED on the newer
-device** (`git diff` shows it): `kit.css`, `theme.js` (each status measured on its own tints; `theme.test.mjs` checks it,
-passes), `theme-table.json` (a mid-grey's `--danger` darker; `tools/theme-table.mjs` mended, it deleted `--ink`), `INTERFACE.md`.
-**Exact next step:** the new classes into `kit/web/options.js` (badge, notice, stats, tags, progress; dialog's `width` on/off:
-440/560/920 or the class in `how`) and the recipes in `kit/configurator/recipes/`; the suites (`kit/web/test/all.mjs`);
-faults for the new checks, run by name; commit with their numbers. Then group B (8, 11, 12, 13, 16), C (10 `topbar.js`, 15,
-17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`; looks in `taste.html`'s
-`<style>`. Then the gate (above); at H9's tag `version` in `options.js` too.
+**Part 2 answered whole by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*; 17's
+arrow before the hex, 19 B, 1 green and red offered, the accent kept). **Group A (1, 2, 4, 5, 6, 7,
+14) built, UNCOMMITTED, no suite run yet** (`git diff`): `kit.css`; `theme.js` (each status measured
+on its own tints, `theme.test.mjs` passes); `theme-table.json` (`tools/theme-table.mjs` mended);
+`INTERFACE.md`; `options.js` (dialog `width` off/on/extra, so `width=on` stays 560; the list's
+`state-line` `danger`); seven recipes. Red now says a login run out: the notice's and state line's
+*login expired* are `.danger`, amber a wait that still works (Retry). Drawn, no page error. To look
+at: the small ring at 0.4, muted grey, faint on its track.
+**Exact next step:** mend the checks that now differ by design: `configurator.test.mjs` 7b (4
+notices; *Log in* the red one's), 9b (`h3Seen`), stats, tags (`Manhwa|span:|…`, first gap 10),
+progress (four rings), dialog (`width=extra` 920); `fixture.html` `#notice-warn`'s words, a
+`#notice-danger` (`list.test.mjs` `apart` 8,8,8). Add checks: badge green/red on own tint, outlined
+(no ground, strong hairline, muted 600, 22/18); `.danger` notice and state line; `hk-rating` (600
+`--score`, star 15 by 13 px, 14 by 12, filled, 4 apart); `hk-divider` (1 × 14, 10 from each tag);
+`hk-ring.small` (16, words' colour); `hk-extra-wide` 920. Run `kit/web/test/all.mjs`, the new
+faults by name, commit with their numbers. Then group B (8, 11, 12, 13, 16), C (10 `topbar.js`, 15,
+17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`;
+looks in `taste.html`'s `<style>`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
