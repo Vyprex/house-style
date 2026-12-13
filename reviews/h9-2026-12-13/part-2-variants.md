@@ -67,6 +67,13 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
   stands beside the square's middle; drawn mended in both (picker `flex: 1`, the arrow on the head's line), to mend whichever is picked.
   18 the owner's, recommended *only once saved*. 19 the owner's, three looks, recommended side regions' bars while in use.
 
+- **The owner's answers (12-13), shown the page whole:** the kit's look (the one recommended) for 2, 5, 8 (C), 10, 11, 12, 13,
+  14; 4 B (red for what does not work); 6 B; 7 the third width, 920; 15 C; 16 on one line; 17 side by side, **the reset arrow
+  before the hex** (the owner: as a stacked row's, `INTERFACE.md`, 12-10; redrawn so, *Background* then fills its 85 exactly at
+  660); 18 only once saved. **Open:** 1, not understood as drawn: explained in plain words, answer awaited. 19, B and C to be
+  compared working: the section redrawn live (wheel, keys, a dragged bar; B's side bars fading in while in use), A dropped
+  from it; answer awaited.
+
 ## Badges, notice, figures
 
 1. *Measured (`node reviews/h9-2026-12-13/tints.mjs`, 216 read):* in every shipped theme, all dark, the words on

@@ -33,9 +33,9 @@ first carry, the owner's to choose).
 owner's to change; the faults 14 ran, 14 caught, 0 missed). **Part 2, the small variants, is drawn whole** in `taste.html` there (17
 sections, dark and white, looked at; settled as drawn in `part-2-variants.md`); nothing built or shown yet. Found drawing 17: the theme
 editor's colour rows have no rule in `kit.css`, to mend whichever look is picked.
-**Exact next step: show the owner the page whole** (open `reviews/h9-2026-12-13/taste.html` from the disk, or the pictures of
-`node reviews/h9-2026-12-13/shot.mjs <folder> [dark|white]`), and take each section's answer: 6, 8, 15, 17, 18, 19 are the owner's to
-pick, the rest one look to say yes or no to. Read only § Now and `part-2-variants.md` for it. Agreed in section 4
+**Shown to the owner whole (12-13); answered but 1 and 19** (`part-2-variants.md`, *The owner's answers*): 17's arrow
+redrawn before the hex, 19 redrawn live for B against C. **Exact next step:** take the owner's word on 1 (explained in plain
+words) and 19 (the page open from the disk), then build all of part 2 as agreed. Read only § Now and `part-2-variants.md` for it. Agreed in section 4
 (the owner, 12-13): red may say *broken* too, the rule rewritten as it is built. The looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
 nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
