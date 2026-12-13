@@ -20,21 +20,16 @@ Of 10, `heading` typed. Not begun: 4, the rest of 10.** Where the code differs f
 - **7** keys given as a function may return a string, an array or nothing.
 - **8** `kind: 'side'` is left open by `away`, the one place for scroll and resize.
 
-## The five missed (12-13)
+## The five missed (12-13): mended
 
-36 ran, 31 caught, 5 missed; the causes read in the code and the checks' figures, the new checks not yet tried.
-- *message not shown in the dialog*: `.hk-messages` is `display: flex`, so drawn without `showPopover`,
-  and a dialog at rest has no transform. Check it with a transform set on `d-rename` as it stands open:
-  top still 16, centred.
-- *message held by focus it lost*: `showModal` has moved focus out of the message before `regionOf` runs,
-  so the `blur` can matter only as a dialog closes (`close`). Check a message focused in a dialog the
-  app closes: gone at its 6 s. Missed still, the browser says focusout itself: the line and its fault go.
-- *shortcut dropped twice takes another*: the one lost is the last left, `T`, and only Ctrl+J is
-  pressed after. Press `T` too.
-- *scrollbar a frame behind its lines*: the handle stood at its least, 36, before and after. Check a box
-  of few lines, or `#scroll-short`, whose bar then comes.
-- *scrollbar children observed again*: one draw all the same, so this Chrome does not report a child
-  observed again; what is saved is the loop over every child. No behaviour to check: the fault goes.
+Their checks mended and layers passing whole, four rerun by name: 4 ran, 3 caught, 1 missed (540 s, 1 at once).
+- Caught: *message not shown in the dialog* (a transform on the dialog as the message stands in it),
+  *shortcut dropped twice takes another* (`T`, the last left, pressed too), *scrollbar a frame behind
+  its lines* (`#scroll-short` given 8 lines, its bar coming).
+- Missed again: *message held by focus it lost*, the message now focused in a dialog the app closes. The
+  browser says focusout itself as the region is moved: the `blur` in `regionOf` and its fault are
+  gone, the check stays and passes without it.
+- Not rerun: *scrollbar children observed again*, no behaviour to check: the fault is gone.
 
 ## The checks (written 12-13)
 
@@ -87,7 +82,14 @@ failing first.
    observer does not hear). `fitColumns(list, true)` and fonts loading still measure all: say in the
    head comment that an app changing how titles are drawn calls it. Then measure whether
    `fitContinue`, which sets every button's width at each write, costs as much over 150 rows, and
-   whether the rest of a fit does; the request's own figure is 70 to 200 ms a step. The throw: `row`,
+   whether the rest of a fit does; the request's own figure is 70 to 200 ms a step. **Measured before
+   the mend** (`node kit/measure/fill-in-steps.mjs`, 150 rows, 24 a frame, the middle of three): what
+   hearing of each step costs, 28 38 37 44 67 70 70 = 354 ms; with continue buttons 37 56 72 88 101 129
+   121 = 602 ms, so `fitContinue` grows with the rows too and gets the same keeping, each button's
+   width by its words; the rows' own layout, 49 and 74 ms in all. Taken to be the reason, not yet shown:
+   a rect read in a row off the window (content-visibility) lays that row out for the read. To mind: a
+   row hidden since it was measured does not count, as now (`row.getClientRects()`, the row's own box);
+   a button not drawn neither. The throw: `row`,
    `titleCell` and `going` each from a row that has cells. Faults *rows written unseen* and *not
    measured* plant on `fitColumns(list, true);` in the observer.
 5. **`hk-scrollbar`.** The method `page` renamed; `for`, `page`, `no-arrows` typed, `arrows` (the

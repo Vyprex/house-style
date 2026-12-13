@@ -25,9 +25,8 @@ without `.hk-pill`; `INTERFACE.md` (rule 9's two exceptions, the facets passage 
 cost and WCAG 1.4.1 named, *Changes* H9 opened; its stale H6 words on a grey line telling the rule
 put right to H8's). New and edited faults in `faults.mjs`, with *field not made the head*.
 **The gate: once, before H9's tag** (the rule changed 12-13, left to Claude by the owner: `AGENTS.md`,
-*Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then (122 before item 5),
-0 run, about a minute each 1 at once, on the owner's go after its count. 14 more listed unrun, the
-owner's to name (linked card title not lit, linked card link opens the series, only the first need,
+*Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
+1 at once, on the owner's go after its count. 14 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the series, only the first need,
 focus on what was set among them).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
@@ -44,14 +43,12 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
 **Part 1 (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
-word): 1, 2, 3, 6, 7, 8 built with their checks, their faults: 27 ran, 24 caught, 3 missed. **5
-(`hk-scrollbar`) built** with its checks, its faults: 9 ran, 7 caught, 2 missed. Of 10, `heading`
-typed. 9 dropped. **Exact next step:** the five missed, each a gap in its check (causes and what to
-check instead there, *The five missed*), rerun by name, ~1.5 min each; then 4 (`columns.js`) and the
-rest of 10 (`pre-line`), their faults by name; then 3 and 6 looked at by eye; `INTERFACE.md` (rules,
+word): 1, 2, 3, 5, 6, 7, 8 built with their checks, faults: 36 ran, 31 caught, 5 missed; mended, 4
+rerun: 3 caught, 1 missed (two faults taken out). Of 10, `heading` typed. **Exact next step:** 4
+(`columns.js`), its design and timing there, timed again after (`kit/measure/fill-in-steps.mjs`); the
+rest of 10 (`pre-line`); their faults by name; 3 and 6 looked at by eye; `INTERFACE.md` (rules,
 *Changes* H9, `hold` too) and `options.js`: `say`'s line (611) for `gone`, the scrollbar's for `hold`.
-**Asked by Agora, not begun:** `agy`'s status line
-(§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
+**Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It holds what Manhwara (6c86918) and Agora (38d9b3d) filed up to

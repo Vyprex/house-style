@@ -1313,7 +1313,8 @@ ok(cancelled.said === 'hk-scrollbar true, hk-scrollbar false' && !cancelled.drag
     `scrollbar: a press taken from the hand lets go, once, and the handle no longer follows (${JSON.stringify(cancelled)})`);
 await p.js(`document.removeEventListener('hold', window.heardHold)`);
 // A page filled in steps (H9): its draws, each a layout, counted over five batches of changes that
-// leave every size as it was; then lines written inside a frame, the handle read once it is painted.
+// leave every size as it was; then lines written inside a frame into a box with nothing to scroll, whose
+// bar then comes, its handle read once it is painted (in a long box it stands at its least either way).
 const draws = JSON.parse(await p.js(`(async () => {
     const area = document.querySelector(${q(area)}), bar = document.querySelector(${q(bar)}), line = area.firstElementChild;
     const painted = () => new Promise(r => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
@@ -1324,17 +1325,18 @@ const draws = JSON.parse(await p.js(`(async () => {
     const before = n;
     await painted(); await painted();
     const after = n;
-    const lines = Array.from({ length: 40 }, () => Object.assign(document.createElement('div'), { className: 'kp-line', textContent: 'Chapter' }));
-    await new Promise(r => requestAnimationFrame(() => { area.append(...lines); const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
-    const handle = bar.querySelector('.hk-scroll-handle').getBoundingClientRect().height, track = bar.querySelector('.hk-scroll-track').clientHeight;
-    const want = Math.max(36, area.clientHeight / area.scrollHeight * track);
-    for (const l of lines) l.remove();
     delete bar.draw;
-    await painted();
-    return JSON.stringify({ before, after, handle, want });
+    const short = document.querySelector('#scroll-short'), its = document.querySelector('#scroll-short + hk-scrollbar');
+    const lines = Array.from({ length: 8 }, () => Object.assign(document.createElement('div'), { className: 'kp-line', textContent: 'Chapter' }));
+    await new Promise(r => requestAnimationFrame(() => { short.append(...lines); const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }));
+    const handle = its.querySelector('.hk-scroll-handle').getBoundingClientRect().height, track = its.querySelector('.hk-scroll-track').clientHeight;
+    const want = short.clientHeight / short.scrollHeight * track;
+    for (const l of lines) l.remove();
+    await painted(); await painted();
+    return JSON.stringify({ before, after, handle, want, gone: its.hidden });
 })()`));
 ok(draws.before === 0 && draws.after === 1, `scrollbar: a frame's changes share one draw (${draws.before} before the frame, ${draws.after} in all)`);
-ok(Math.abs(draws.handle - draws.want) < 1, `scrollbar: lines written inside a frame, the handle right as it is painted (${Math.round(draws.handle)} for ${Math.round(draws.want)})`);
+ok(draws.want > 40 && Math.abs(draws.handle - draws.want) < 1 && draws.gone, `scrollbar: lines written inside a frame, the bar there and its handle right as it is painted, gone with them (${Math.round(draws.handle)} for ${Math.round(draws.want)}, ${draws.gone})`);
 }
 ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
 
@@ -1501,8 +1503,10 @@ const standing = () => p.js(`(() => { const r = document.querySelectorAll('.hk-m
         top: at && Math.round(at.top), centre: at && Math.abs((at.left + at.right) / 2 - document.documentElement.clientWidth / 2) < 1, reached: Boolean(on) && document.elementFromPoint(on.left + on.width / 2, on.top + on.height / 2) === u }; })()`);
 const stands = (s, where, text) => s.regions === 1 && s.in === where && s.popover === (where !== 'body') && s.words === text && s.top === 16 && s.centre && s.reached;
 await p.click('[data-dialog="d-rename"]'); await eased();
-await p.js(`void sayCounted('Over a dialog')`); await eased();
+// The dialog moved by a transform, as while it comes in: what is fixed in it would be placed by it.
+await p.js(`document.getElementById('d-rename').style.transform = 'translate(30px, 40px)'; void sayCounted('Over a dialog')`); await eased();
 const overIt = await standing();
+await p.js(`document.getElementById('d-rename').style.transform = ''`); await eased();
 ok(stands(overIt, 'd-rename', 'Over a dialog'), `message: over an open dialog it is there to be pressed, 16 down and centred as on the page (${JSON.stringify(overIt)})`);
 if (overIt.words) { const u = await p.centre('.hk-message-undo'); await p.clickAt(u.x, u.y); await settled(); await p.mouse('mouseMoved', 5, 5, 'none'); }
 ok(await told() === '1 undone, 0 gone' && await shown('d-rename'), `message: its Undo pressed over a dialog undoes, the dialog left open (${await told()}, ${await shown('d-rename')})`);
@@ -1515,14 +1519,16 @@ await p.key('Escape'); await eased();
 const onPage = await standing();
 ok(stands(upper, 'd-keys', 'Two dialogs') && stands(lower, 'd-rename', 'Two dialogs') && stands(onPage, 'body', 'Two dialogs'),
     `message: with a dialog over a dialog it stands in the topmost, and as each closes in the one beneath, then on the page (${JSON.stringify({ upper, lower, onPage })})`);
-// Said before the dialog opens and focused: it moves in without coming in again, and goes by its time.
+// Said before the dialog opens: it moves in without coming in again. Focused there as the app closes
+// the dialog, it moves out and goes by its time.
 await p.js(`void sayCounted('Moved in')`); await eased();
-const movedIn = await p.js(`(() => { document.querySelector('.hk-message-undo').focus(); window.movedAt = performance.now(); layersOf.openDialog(document.getElementById('d-rename'));
+const movedIn = await p.js(`(() => { layersOf.openDialog(document.getElementById('d-rename'));
     const b = document.querySelector('.hk-message'); return { eases: b.getAnimations().length, opacity: getComputedStyle(b).opacity, in: b.closest('dialog')?.id ?? null }; })()`);
 ok(movedIn.in === 'd-rename' && movedIn.eases === 0 && movedIn.opacity === '1', `message: one shown as a dialog opens moves in, not coming in again (${JSON.stringify(movedIn)})`);
+await p.js(`document.querySelector('.hk-message-undo').focus()`); await settled();
+const heldIn = await p.js(`(() => { const held = document.activeElement.matches('.hk-message-undo'); window.movedAt = performance.now(); layersOf.closeDialog(document.getElementById('d-rename')); return held; })()`);
 const wentAlone = await until(`!document.querySelector('.hk-message')`, 8000), stood = await p.js('Math.round(performance.now() - movedAt)');
-ok(wentAlone && Math.abs(stood - 6000) < 400 && await told() === '0 undone, 1 gone', `message: focused as it moved, it is held no longer and goes at its 6 s, gone called (${stood} ms; ${await told()})`);
-await p.key('Escape'); await settled();
+ok(heldIn && wentAlone && Math.abs(stood - 6000) < 400 && await told() === '0 undone, 1 gone', `message: focused as it moved, it is held no longer and goes at its 6 s, gone called (${heldIn}, ${stood} ms; ${await told()})`);
 // An app's render that takes the dialog away with the message in it.
 await p.js(`(() => { const d = document.createElement('dialog'); d.className = 'hk-dialog'; d.id = 'd-drawn'; d.innerHTML = '<div class="hk-dialog-body"><button>Done</button></div>'; document.body.append(d);
     layersOf.openDialog(d); void sayCounted('Kept'); window.drawnAway = d; })()`); await eased();
@@ -1693,7 +1699,12 @@ const dropped = await now();
 await hold('j', ctrl);
 const others = await now();
 await clear();
-ok(is(dropped, '', 'the row', 'left,left') && is(others, 'd-rename', 'd-rename', 'kept'), `shortcut: dropped, its key is the browser's, the others' kept (${JSON.stringify({ dropped, others })})`);
+// The last one left is the one a drop done twice would take.
+await onRow();
+await hold('t');
+const last = await now();
+await clear();
+ok(is(dropped, '', 'the row', 'left,left') && is(others, 'd-rename', 'd-rename', 'kept') && is(last, 'm-sort', 'm-sort', 'kept'), `shortcut: dropped, its key is the browser's, the others' kept (${JSON.stringify({ dropped, others, last })})`);
 
 // The menu key and Shift+F10 on a row: the browser's own menu, asked for by a contextmenu event at the
 // menu key's release and at F10's repeat, is kept after a press the kit took (tools/menukey-probe.mjs).

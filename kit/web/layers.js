@@ -1148,8 +1148,6 @@ const regionOf = () => {
     }
     const home = stack.findLast(l => l.kind === 'dialog' && l.el.isConnected)?.el ?? document.body;
     if (region.parentElement === home) return region;
-    // A node moved loses focus with no blur said, and its message would stay held by it.
-    if (region.contains(document.activeElement)) document.activeElement.blur();
     for (const box of region.children) box.setAttribute('data-hk-moved', ''); // not to come in again (kit.css)
     region.remove();
     region.toggleAttribute('popover', false);
