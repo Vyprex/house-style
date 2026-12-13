@@ -31,20 +31,21 @@ first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
 **Part 2 answered whole by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*; 17's
 arrow before the hex, 19 B, 1 green and red offered, the accent kept). **Group A (1, 2, 4, 5, 6, 7,
-14) built, UNCOMMITTED, no suite run yet** (`git diff`): `kit.css`; `theme.js` (each status measured
+14) built, its checks and faults written, UNCOMMITTED** (`git diff`): `kit.css`; `theme.js` (each status measured
 on its own tints, `theme.test.mjs` passes); `theme-table.json` (`tools/theme-table.mjs` mended);
 `INTERFACE.md`; `options.js` (dialog `width` off/on/extra, so `width=on` stays 560; the list's
 `state-line` `danger`); seven recipes. Red now says a login run out: the notice's and state line's
 *login expired* are `.danger`, amber a wait that still works (Retry). Drawn, no page error. To look
 at: the small ring at 0.4, muted grey, faint on its track.
-**Exact next step:** mend the checks that now differ by design: `configurator.test.mjs` 7b (4
-notices; *Log in* the red one's), 9b (`h3Seen`), stats, tags (`Manhwa|span:|…`, first gap 10),
-progress (four rings), dialog (`width=extra` 920); `fixture.html` `#notice-warn`'s words, a
-`#notice-danger` (`list.test.mjs` `apart` 8,8,8). Add checks: badge green/red on own tint, outlined
-(no ground, strong hairline, muted 600, 22/18); `.danger` notice and state line; `hk-rating` (600
-`--score`, star 15 by 13 px, 14 by 12, filled, 4 apart); `hk-divider` (1 × 14, 10 from each tag);
-`hk-ring.small` (16, words' colour); `hk-extra-wide` 920. Run `kit/web/test/all.mjs`, the new
-faults by name, commit with their numbers. Then group B (8, 11, 12, 13, 16), C (10 `topbar.js`, 15,
+Its checks written (12-13): configurator 7b, badge, progress, stats, tags, dialog (at a window of
+1800), 9b and a red state line; `fixture.html`, `list.test.mjs` (`.danger` notice). The first
+`all.mjs` run: catalogue, closing-layout, controls passed; configurator's 2 fails both mended, not
+rerun (the dialog's window; `.hk-list-title:has(…)` takes `.danger` too); the rest unread (a node
+of it may still run: let it end, memory at 0.7 GB). 26 faults to run by name (~25 min): the 23 of
+`faults.mjs`' *H9 part 2, group A*, *red heading on the baseline*, the edited *warn heading on the
+baseline* and *notice stage bars a little high*.
+**Exact next step:** rerun `all.mjs` whole, then the 26 faults by name, commit group A with their
+numbers. Then group B (8, 11, 12, 13, 16), C (10 `topbar.js`, 15,
 17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`;
 looks in `taste.html`'s `<style>`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
