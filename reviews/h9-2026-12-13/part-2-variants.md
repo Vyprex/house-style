@@ -50,7 +50,7 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
   `aria-pressed`. 11, the action's place: `kit.css`' rule for a group's heading, its button 32 high, `margin-inline-end: -10px`.
 
 - **Settled as 7, 8 and 10–14 were drawn** (the page has it; where it says more than the drafts below): 7, about 115 letters of code a
-  line for 560's 65 (measured 119 and 67). 8 is the owner's to pick, recommended with no mark for one answer (Agora's
+  line for 560's 65 (119 and 67 by `measure.mjs` there, as the figures of 11 and 12). 8 is the owner's to pick, recommended with no mark for one answer (Agora's
   press answers at once) and the kit's tick box for several, rule 1's *several of a set in one answer*. 10, ⋮ carries a dot for a
   folded count too, amber if any folded icon's is, else the accent. 11, Manhwara's words end 10 short of the groups, the kit's on
   their edge. 12, on a one-line row the reason is the grey line under the name, in place of its own: no row changes height
