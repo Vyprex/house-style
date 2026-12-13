@@ -15,11 +15,12 @@ always taking the catalogue (59fe92b). **Low memory fails now and then, passing 
 *tabs stage: four …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**To talk over with the owner after H8's tag:** variants built 12-13 on a taste page,
-`reviews/facet-menu-2026-12-13/taste.html` (the kit's CSS, menus drawn open): (1) the facet menu's
-search field, A as it is, B small, C the menu's head with no box (recommended), D filled; (2) its
-uneven sides, A as it is, B a faint box in the ✓'s room (recommended), C no ✓ or ×; (3) C1, links
-in a grey line, A the accent, B ink (recommended). Nothing in the kit; the owner's picks wait.
+**The owner's picks (12-13)** on `reviews/facet-menu-2026-12-13/taste.html`: (1) **C**, the
+search field as a facet menu's head (no box, the panel's whole width, 40, a hairline under it, icon
+13 in, words 37); (2) **C**, no ✓ or ×: the tick room gone, words 13 in as a menu of one's, picked
+by the accent, left out by the strike (chosen over my B knowing a pick is then told by colour);
+(3) **B**, links inside a grey line in ink, the accent and underline under the pointer (rule 9's
+second exception; Manhwara's departure becomes the kit's). Not built; nothing in the kit yet.
 Agora's fixes into H8 done (12-12, ee0e298 to c2ac589); what its carry drops is in its
 `docs/carry-H8.md`.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; its H8 fixes
@@ -32,15 +33,9 @@ expected), does the test follow?
 **H8 tagged (12-13)** on its gate, `--changed 5fd11f2`: 263 ran, 263 caught, 0 missed (9638 s,
 1 at once at 0.9 GB free); 310 listed unrun, the owner's to name. *Changes* H8 dated 12-13. No
 whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
-**The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md` (six
-causes, the plan: *A first carry* in `KIT.md` — an inventory by part, three passes to done, the
-owner's looks for taste alone, the carry's kit requests with an edge). **The owner's yes (12-12),
-not waiting for H8's tag** (prose, outside the gate). **Written (12-12):** `KIT.md` *A first
-carry*, points 1–6 and the brief's template, Step 5 pointing to it; the owner agreed its four
-calls beyond the review (the brief committed into the project, the inventory seeded by house-style
-and finished by the project, the part check kept, points 2, 4, 5 for a large carry on the kit).
-`INTERFACE.md` *How it changes* 3 not pointed to it (a kit change, at a tag). Manhwara's H8 carry
-started 12-13 in its own session, the owner pasting the line to take points 2–5.
+**The H7 carry's look back: done (12-12),** `reviews/carry-h7-retro-2026-12-12/README.md`, written
+as `KIT.md` *A first carry*; `INTERFACE.md` *How it changes* 3 to point to it at a tag (a kit
+change). Manhwara's H8 carry started 12-13 in its own session (points 2–5).
 **Carries read their procedure by construction: done 12-13** (80204cc; `CARRY.md`, rule 14's
 pointer, the session check naming a project behind, the pre-commit refusing the line's move
 without `docs/carry-H<n>.md`'s close). Faults at 3a201a7: pre-commit 17 ran, 17 caught, 0 missed;
@@ -56,8 +51,11 @@ large; its own guards to drop, the four requests H8 answers, the two H8 promises
 `closing-layout.mjs ui` into `tests/run.mjs`) and § Next *Bring the interface up to H8*. The carry
 runs in Agora's own session, started by the owner's line (KIT Step 5); Screen 5 waits there too,
 the order the owner's.
-**Exact next step:** the owner's picks on the facet-menu taste page (1–3), then their plan by
-`KIT.md` (INTERFACE.md's words, the kit, its checks seen to fail first); H9's sorting.
+**Exact next step:** the three picks' plan by `KIT.md` Step 3, to the owner before building:
+INTERFACE.md's words; kit.css (`.hk-facet-tick`, `--hk-slider-inset` of several, the field at
+`.hk-menu[facets] > .hk-search`), `layers.js` `syncFacets` (the tick room not written, the
+`.hk-facet-out` words kept), `a` in a grey line; the checks reading the room seen to fail first;
+the carry briefs (Manhwara drops its departures). Then H9's sorting.
 **H9** (§ Next, *What waits for a project*) after H8's tag: Claude's sorting of 12-11 and 12-12,
 not yet the owner's: say so when it comes up. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
