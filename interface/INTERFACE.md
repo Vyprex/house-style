@@ -952,6 +952,8 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   under a list, no help paragraph; a screen that would need one is changed.
 - At most one short grey line under a row, and only for what the screen cannot show by itself:
   a state, or a behaviour that would otherwise look like a fault. None that restates the label.
+- A description stands only where it is needed, and no longer than it needs to be (H9): a title, an
+  answer or a button says it instead where it can, and what a control already shows is not said again.
 - A page of figures has exactly one large number, in the accent — or in its chart's colour where
   the figure has one; everything else is a tile.
 
@@ -962,8 +964,12 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   where the count already stands at the start, it names only what it does.
 - **Numbers in English form:** a comma between thousands, a full stop before the decimals —
   *1,250*, *4.2 h*, *4.6 GB*, *1,250.00 €*, *85%* — whatever the system's language; a negative
-  number with the true minus sign, *−3 dB*. Times as *just
-  now*, *5 min ago*, *3 h ago*, *yesterday*, *4 days ago*; sizes as *812 MB*.
+  number with the true minus sign, *−3 dB*. Sizes as *812 MB*.
+- **Times as** *just now*, *5 min ago*, *3 h ago*, *yesterday*, *4 days ago*: hours up to 24, then
+  days by the calendar, not by 24 hours; from 7 days on the date, *12 Nov*, its year only where it
+  is another, *12 Nov 2025* (H9). The exact time, *12 Nov 2026, 14:25*, is the tooltip of a time
+  ago. The words are English, the order of day and month and the clock the system region's (the web
+  kit's `time.js`).
 
 ### Moving around
 
@@ -1124,6 +1130,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
 - **Pointer:** a hover marks what will act; every icon button has a tooltip, but none while the
   menu or panel it opened is open (H9): it would stand over that layer's first rows. Reached by a
   key from off the window, a thing has its tooltip once the scroll that brings it in is over (H9).
+  A tooltip stands only where it tells what the screen does not: an icon alone, a greyed action's
+  reason, a text cut short, a fact not shown (the exact time of *3 h ago*); never on a splitter or a
+  resize handle, a list's row or its head, or a button whose words say it already (H9).
 - **Keyboard:** Enter confirms, Esc closes or leaves, Tab walks the controls in reading order,
   the focus is always visible once a key moves it. Focus put back (a menu, a dialog or a
   question in the selection bar closed, by Esc, Enter or the pointer alike) is quiet: no ring
@@ -1356,4 +1365,6 @@ never edits this file, the kit or its copy of it.
   on the name's line; `hk-themes-bring-back` may be written before its `hk-themes`, and after a group
   of settings' heading stands on its line (an app's own margin there goes). The icons Manhwara and
   Agora asked for (*Icons and signs*), each app's own drawing of one going as it takes H9; and an
-  icon with no element of its own, `maskIcons` and `data-mask`, for a list of hundreds of rows.
+  icon with no element of its own, `maskIcons` and `data-mask`, for a list of hundreds of rows. Times
+  in words in code (`time.js`), days by the calendar and the date from 7 days on; few tooltips and
+  few descriptions, as rules (an app's own tooltips on rows, handles and worded buttons go).

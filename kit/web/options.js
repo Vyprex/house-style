@@ -826,6 +826,7 @@ export const loading = [
     'places.js for moving around: startPlaces(app) before the first screen is drawn; each step of history keeps its own place (Back, Forward and a reload).',
     'theme.js for the theme: themeStore(app) keeps the chosen preset and paint() writes its palette — every colour the kit uses, the app\'s own included. The app keeps no theme code of its own.',
     'themes.js where the app has Settings › Themes: hk-themes, the picker and editor, and hk-themes-bring-back.',
+    'time.js for times in words, on any page or none: timeAgo(at) (5 min ago, from 7 days on the date), dateLabel(at), clockLabel(at), and exactTimeLabel(at) for the data-tip of a time ago. English, in the order and clock of the system\'s region. Each says once: a screen left open says its times again as it draws.',
 ];
 
 /** The classes the kit's scripts put in place, each with the script that does; a project never writes them. */

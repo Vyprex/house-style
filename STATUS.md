@@ -34,10 +34,11 @@ first carry, the owner's to choose).
 **Part 1 done (12-13):** `reviews/h9-2026-12-13/part-1-designs.md` (to 5df975c).
 **Part 3 (12-13):** `reviews/h9-2026-12-13/part-3-icons.md`; the 28 icons committed (f0fa194), the choices it
 lists Claude's, the owner's to change. Icons with no element of their own (`data-mask`) finished: 8 faults ran, 8 caught, 0 missed.
-**Exact next step: part 4**, `reviews/h9-2026-12-13/part-4-words.md`: its relative times drafted in
-`part-4/` beside it (12 checks pass, its faults not written), to move into `kit/web/` first; then
-`data-tip-cut`, the two rules, and its 5 (a dialog's tooltip under a resting pointer). Wait for memory before a browser suite (other sessions' Playwright
-runs left 0.8 GB, 12-13). Requests read up to
+**Part 4** (`reviews/h9-2026-12-13/part-4-words.md`): its 1, 3 and 4 done (12-13): the rules on few tooltips and few
+descriptions, the times in words (`time.js`: 15 faults ran, 15 caught, 0 missed).
+**Exact next step: part 4's 2**, `data-tip-cut` in `kit/web/tooltip.js`, by what was measured and is to settle there, with
+its checks in `layers`, its faults and its catalogue line; then its 5 (a dialog's tooltip under a resting pointer), the same file and
+suite. Nothing of either is written. The configurator suite ran at 1.3 GB free, 1 at once (12-13). Requests read up to
 Manhwara c825907 (`carry-h8-series`), Agora f98a0de; 15 and 16 of `sorting.md` go with part 2, the owner's.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the

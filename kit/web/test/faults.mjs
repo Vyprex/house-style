@@ -2196,6 +2196,22 @@ const faults = [
     { name: "an @media in a rule not the rule's", file: cl, text: 'if (declared) rule(parents, start, inner); else block(...inner, parents);', with: 'block(...inner, parents);', suite: 'closing-layout', check: 'nested rules: @media in a rule' },
     { name: 'house-kit read', file: cl, text: "'dist', 'build', 'house-kit', ", with: "'dist', 'build', ", suite: 'closing-layout', check: 'the command: a folder' },
     { name: 'a fault ends well', file: cl, text: 'process.exit(wrong ? 1 : 0);', with: 'process.exit(0);', suite: 'closing-layout', check: 'the command: exit 1' },
+    // Times in words (time.js, H9 part 4), no browser.
+    { name: 'no just now', file: 'kit/web/time.js', text: "if (minutes < 1) return 'just now';", with: "if (false) return 'just now';", suite: 'time', check: 'ago: under a minute' },
+    { name: 'a time ahead in minutes', file: 'kit/web/time.js', text: 'if (minutes < 1) return', with: 'if (minutes === 0) return', suite: 'time', check: 'ago: under a minute' },
+    { name: '60 min ago', file: 'kit/web/time.js', text: 'if (minutes < 60) return', with: 'if (minutes <= 60) return', suite: 'time', check: 'ago: hours under a day' },
+    { name: 'yesterday from midnight', file: 'kit/web/time.js', text: 'if (minutes < 1440) return', with: 'if (minutes < 1440 && !calendarDays(at, now)) return', suite: 'time', check: 'ago: hours under a day' },
+    { name: 'days by 24 hours', file: 'kit/web/time.js', text: 'const days = calendarDays(at, now);', with: 'const days = Math.floor(minutes / 1440);', suite: 'time', check: 'ago: days by the calendar' },
+    { name: 'days not rounded', file: 'kit/web/time.js', text: 'return Math.round((midnight(now)', with: 'return Math.floor((midnight(now)', suite: 'time', check: 'ago: across a day of 23 hours' },
+    { name: 'days without end', file: 'kit/web/time.js', text: 'return days < 7 ?', with: 'return days ?', suite: 'time', check: 'ago: from 7 days on the date' },
+    { name: 'the year by the clock', file: 'kit/web/time.js', text: ': dateLabel(at, now);', with: ': dateLabel(at);', suite: 'time', check: 'ago: from 7 days on the date' },
+    { name: 'the year always', file: 'kit/web/time.js', text: '? thisYear : otherYear)', with: '? otherYear : otherYear)', suite: 'time', check: 'date: the year only' },
+    { name: 'the year never', file: 'kit/web/time.js', text: '? thisYear : otherYear)', with: '? thisYear : thisYear)', suite: 'time', check: 'date: the year only' },
+    { name: 'the region dropped', file: 'kit/web/time.js', text: 'return region ? `en-${region}` : \'en\';', with: "return 'en';", suite: 'time', check: 'date: English words' },
+    { name: 'times in the system\'s language', file: 'kit/web/time.js', text: 'const english = englishOf(locale);', with: 'const english = locale;', suite: 'time', check: 'date: English words' },
+    { name: 'a likeliest region not taken', file: 'kit/web/time.js', text: 'said.region ?? said.maximize().region;', with: 'said.region;', suite: 'time', check: 'date: a language with no region' },
+    { name: 'the clock by English', file: 'kit/web/time.js', text: "minute: '2-digit', hourCycle };", with: "minute: '2-digit' };", suite: 'time', check: 'clock: the system\'s hours' },
+    { name: 'exact without its year', file: 'kit/web/time.js', text: "exact = form({ ...day, year: 'numeric', ...time });", with: 'exact = form({ ...day, ...time });', suite: 'time', check: 'exact: the date with its year' },
 ];
 
 /**
@@ -2624,7 +2640,7 @@ const toolProof = [
             // places.html, once places' own, is loaded by configurator too since back's link opens it (11-27): no page is one suite's own now.
             ["a page two suites load", ['kit/web/test/places.html'], ['configurator', 'places'], true],
             ['the order columns should take', ['kit/web/test/order.mjs'], ['list', lo], false],
-            ['the browser', ['checks/browser.mjs'], all.filter(s => !['catalogue', 'theme', 'closing-layout', 'types'].includes(s)), true],
+            ['the browser', ['checks/browser.mjs'], all.filter(s => !['catalogue', 'theme', 'closing-layout', 'types', 'time'].includes(s)), true],
             ['a file of neither', ['README.md', 'kit/web/test/faults.mjs'], [], false],
         ];
         for (const [what, files, suites, isHarness] of cases) {
