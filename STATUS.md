@@ -36,9 +36,7 @@ theme and closing-layout (no count printed): every suite passes.
 `faults.mjs --changed a1ac910`, 68 faults, 0 run, about 45 to 70 min 1 at once, all 68 planted by
 `--planted`; to run once with part 1 of the sorting below, on the owner's go after its count. 4
 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the
-series, only the first need, focus on what was set). **Looked at by eye (12-13)**, headless Chrome,
-Midnight only: the three picks stand as picked; one older fault found, a chip's tooltip over its
-own open menu (the sorting, 1.1).
+series, only the first need, focus on what was set). Looked at by eye 12-13 (the sorting).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
 with no toolbar). Asked, unanswered:
@@ -53,8 +51,11 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
 the owner's line in its own session, Screen 5 too.
-**Exact next step:** part 1 of `reviews/h9-2026-12-13/sorting.md`, its ten faults in order, 1.1 first
-(the owner, 12-13: "I'll let you decide the order, etc"). H9 = faults, icons, words, then the small
+**Exact next step:** build part 1 by `reviews/h9-2026-12-13/part-1-designs.md`, 1.1 first (the
+owner, 12-13: "I'll let you decide the order, etc"): each of its ten faults designed, none built; 9
+measured and dropped (`tools/still-pointer-probe.mjs`: the browser marks it itself). Read only that
+file and each part's own code and tests, not all of `layers.js` again. No commits to parts that
+session, one to tools. H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
 diff, flyouts, the prototype bar. It holds what Manhwara (6c86918) and Agora (38d9b3d) filed up to
 12-13 and stands over § Next's H9 entry; both read again before the variants and before the tag.

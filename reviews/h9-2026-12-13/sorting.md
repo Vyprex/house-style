@@ -13,6 +13,8 @@ found; links in a card's grey line, at rest and under the pointer. All as picked
 
 ## 1 — Faults, no look to decide (recommended first)
 
+How each is mended: `part-1-designs.md` (9 measured, nothing to build).
+
 1. ✓ **A chip's tooltip over its own open menu:** the pointer back on a set filter's chip, its menu
    still open, shows *Genres: Action* over the menu's first facet (seen 12-13; older than H9).
    An opener whose layer is open shows no tooltip.
