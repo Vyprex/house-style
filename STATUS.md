@@ -15,9 +15,7 @@ always taking the catalogue (59fe92b). **Low memory fails now and then, passing 
 *tabs stage: four …*, its slider stage (threw), *nav: Using the kit …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**The owner's picks (12-13)** (`reviews/facet-menu-2026-12-13/taste.html`: C, C and B) built and
-committed, their gate owed with the rest of H9, which is tagged once its sorting is in.
-**The gate: once, before H9's tag** (`AGENTS.md`, *Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
+**The gate: once, before H9's tag** (`AGENTS.md`, *Commits*), over all of H9 (the owner's picks of 12-13 too, built), `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
 1 at once, on the owner's go after its count. 14 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the series, only the first need,
 focus on what was set among them).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
@@ -33,12 +31,13 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 first carry, the owner's to choose).
 **H9's parts 1, 3 and 4 done (12-13)**, in `reviews/h9-2026-12-13/`: `part-1-designs.md`, `part-3-icons.md` (its icon
 choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § Next read again to Manhwara 7a35115
-(`carry-h8-library`) and Agora da5a927: nothing new for the kit since faults 17 and 18 (a shell with no top bar is H10's).
+(`carry-h8-library`) and Agora 72c2be8: one new since faults 17 and 18, where a scrollbar shows, joined part 2 as its 19 (a shell with no top bar is H10's).
 **Faults 17 and 18 done (12-13)** (`sorting.md` § 1 there, with two more found beside them): their 14 faults run by
-name, 14 ran, 14 caught, 0 missed. **Exact next step: part 2, the small variants.** What each
-rests on is read and written (`part-2-variants.md` there: 18 parts, a draft look each; 12-13), nothing drawn, built or
-shown. Draw them all on one new page beside it, as it says, look at it in headless Chrome, then show the owner all
-together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
+name, 14 ran, 14 caught, 0 missed. **Exact next step: draw part 2, the small variants**, from `part-2-variants.md`
+there alone (17 to draw): **two sessions filled up reading for it, so read § Now and that file, not the rest of
+`STATUS.md` nor `kit.css` whole**; it says how the page is made and which lines to open. `taste.html` beside it, in
+three parts, each looked at in headless Chrome (`checks/browser.mjs`) and committed; nothing drawn, built or shown yet.
+Then the owner sees all together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
 nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
