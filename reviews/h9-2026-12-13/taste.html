@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H9, the small variants: Matters of Taste</title>
+<!-- A review page to look over with the owner before anything is built (STATUS § Now, H9 part 2): what
+     each part rests on is in part-2-variants.md beside it, whose numbers the sections keep. Open it
+     from the disk. The kit's own CSS (kit/web/kit.css); what differs from the kit is drawn for this
+     page only, in this file's <style>, nothing of it in the kit. No module loads from the disk, so
+     each hk-* part is written here as its script draws it. -->
+<link rel="stylesheet" href="../../kit/web/kit.css">
+<style>
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--weight-regular) var(--type-body)/1.45 var(--font); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 32px 16px 64px; }
+.top { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; }
+h1 { flex: 1; font-size: 24px; font-weight: 650; margin: 0; }
+.lede { color: var(--text-muted); margin: 0 0 28px; max-width: 92ch; line-height: 1.5; }
+.lede b, .how b { color: var(--text); font-weight: 600; }
+section { margin-bottom: 44px; }
+h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.ask { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; white-space: nowrap; color: var(--text-muted); background: var(--surface-high); }
+.ask.pick { color: var(--accent); background: var(--accent-soft); }
+.how { color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; max-width: 100ch; }
+.panes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; }
+@media (width < 1200px) { .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width < 700px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-low); padding: 16px 16px 20px; min-width: 0; }
+.pane h3 { display: flex; align-items: center; min-height: 23px; gap: 8px; font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+.pane .figs { font-size: 12px; color: var(--text-faint); margin: 0 0 12px; line-height: 1.45; min-height: 2.9em; }
+.rec { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.screen { border-radius: 8px; background: var(--bg); padding: 16px; display: grid; gap: 16px; }
+.weighed { margin: 14px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.55; max-width: 110ch; }
+.weighed b { color: var(--text); font-weight: 600; }
+.cap { margin: 0 0 -8px; font-size: 12px; color: var(--text-faint); }
+
+/* Places the parts stand in, drawn for the page: a group of lines, a file list, a search result. */
+.group { border: 1px solid var(--hairline); border-radius: var(--radius-large); background: var(--surface-low); padding: 4px 16px; }
+.line { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.line + .line { border-top: 1px solid var(--hairline); }
+.line > .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; }
+.cover { width: 44px; height: 62px; border-radius: 6px; }
+.c1 { background: linear-gradient(160deg, #3d5a80, #1d2d44); } .c2 { background: linear-gradient(160deg, #7a4b6e, #2e1f2b); }
+.rt { display: grid; gap: 4px; min-width: 0; }
+.rt > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt b { font-weight: 600; }
+
+/* ---- 1. Badge good, danger -------------------------------------------------------------------- */
+.new .hk-badge.good { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good); }
+.new .hk-badge.danger { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+
+/* ---- 2. Badge outlined ------------------------------------------------------------------------ */
+/* Manhwara's own (its kit.css:453), in its grey line. */
+.source-mark { display: inline-flex; align-items: center; height: 18px; margin-block: -1px; padding: 0 8px; border: 1px solid var(--hairline-strong);
+    border-radius: 999px; color: var(--text-muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
+/* The kit's: its edge inside its height, so its words stand where the other badges' do. */
+.new .hk-badge.outlined { border: 1px solid var(--hairline-strong); background: none; color: var(--text-muted); font-weight: var(--weight-strong); line-height: 18px; }
+.new .hk-badge.small.outlined { line-height: 16px; }
+
+/* ---- 4. Notice in danger ---------------------------------------------------------------------- */
+.new :is(.hk-state, .hk-notice).danger { background: color-mix(in srgb, var(--danger) 14%, var(--surface-low)); color: var(--text); --hk-button-tint: var(--danger) 14%; }
+.new :is(.hk-state, .hk-notice).danger > .hk-icon { color: var(--danger); }
+.head { display: flex; align-items: center; gap: 12px; }
+
+/* ---- 5. A rating in a grey line --------------------------------------------------------------- */
+/* Manhwara's own (its kit.css:446). */
+.result-rating { display: inline-flex; align-items: center; gap: 4px; color: var(--score); font-weight: 600; vertical-align: top; }
+.result-rating svg { width: 13px; height: 13px; fill: currentColor; }
+/* The kit's: the star by the rule of an icon in a line of words, 15 beside 13 and 14 beside 12. */
+.new .hk-rating { --hk-word-icon: 15px; color: var(--score); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.new .hk-note .hk-rating { --hk-word-icon: 14px; }
+.new .hk-rating > .hk-icon { display: inline-block; width: var(--hk-word-icon); height: var(--hk-word-icon); margin-inline-end: 4px;
+    vertical-align: calc(0.5cap - var(--hk-word-icon) / 2); fill: currentColor; }
+
+/* ---- 6. A small ring -------------------------------------------------------------------------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pill.warn { color: var(--warn); }
+.pills { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pill hk-ring { width: 16px; height: 16px; }
+.ring-own hk-ring circle, .ring-accent hk-ring circle { stroke-width: 5; }
+.ring-own hk-ring .hk-ring-fill { stroke: currentColor; }
+.ring-accent .pill.warn .hk-ring-fill { stroke: var(--warn); }
+</style>
+
+<div class="wrap">
+<div class="top"><h1>H9 · the small variants</h1><button class="hk-button small" id="look" type="button">Show in a white theme</button></div>
+<p class="lede">Seventeen small things Agora and Manhwara asked the kit for. <b>Nothing here is built yet.</b>
+Each shows how it is today first, then how it would be. Where more than one look is sensible it says
+<b>Yours to pick</b>, with one recommended; the others have one look, to say yes or no to. The numbers
+are those of the work's own list, where 3 and 9 turned out to need nothing.</p>
+
+<!-- 1 -->
+<section>
+<h2>1 · Badges in green and red <span class="ask">One look; its red goes with 4</span></h2>
+<p class="how">The kit's badges come in the accent, amber and grey. Agora also marks what went well
+and what is broken, and draws the two itself, as the kit draws the amber: the colour on a faint tint of it.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">Accent, amber, grey. A broken thing can only be amber, a good one only the accent.</p>
+        <div class="screen">
+            <div class="group">
+                <div class="line"><span class="grow">session-view.js</span><span class="hk-badge small">New</span></div>
+                <div class="line"><span class="grow">old-limits.js</span><span class="hk-badge small seen">Deleted</span></div>
+                <div class="line"><span class="grow">Run the checks</span><span class="hk-badge small warn">3 errors</span></div>
+                <div class="line"><span class="grow">Sync</span><span class="hk-badge">Connected</span></div>
+                <div class="line"><span class="grow">Second account</span><span class="hk-badge warn">Signed out</span></div>
+            </div>
+        </div></div>
+    <div class="pane new"><h3>With green and red <span class="rec">Recommended</span></h3><p class="figs">12 % of the colour under its own words, both sizes, as the amber is. In a light theme of your own the green gets a touch darker, to stay readable on its tint.</p>
+        <div class="screen">
+            <div class="group">
+                <div class="line"><span class="grow">session-view.js</span><span class="hk-badge small good">New</span></div>
+                <div class="line"><span class="grow">old-limits.js</span><span class="hk-badge small danger">Deleted</span></div>
+                <div class="line"><span class="grow">Run the checks</span><span class="hk-badge small danger">3 errors</span></div>
+                <div class="line"><span class="grow">Sync</span><span class="hk-badge good">Connected</span></div>
+                <div class="line"><span class="grow">Second account</span><span class="hk-badge danger">Signed out</span></div>
+            </div>
+        </div></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2 · A badge with only an outline <span class="ask">One look</span></h2>
+<p class="how">For a plain fact that is neither new nor wrong: Manhwara says where a series' facts come
+from. It draws this pill itself today; the kit's would have the same look in the kit's own two sizes.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">Manhwara's own, 18 high in a grey line, 8 at its sides.</p>
+        <div class="screen">
+            <div class="result"><span class="cover c1"></span><span class="rt"><b>The Tower’s Last Floor</b><span class="hk-secondary">187 chapters · Releasing · <span class="source-mark">from Asura</span></span></span></div>
+            <div class="result"><span class="cover c2"></span><span class="rt"><b>A Villainess Keeps the Ledger</b><span class="hk-secondary">96 chapters · Finished · <span class="source-mark">from Asura</span></span></span></div>
+        </div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">18 high in a grey line, 22 elsewhere; no ground, a thin edge, grey words. Its sides 6 and 7, as every badge's.</p>
+        <div class="screen">
+            <div class="result"><span class="cover c1"></span><span class="rt"><b>The Tower’s Last Floor</b><span class="hk-secondary">187 chapters · Releasing · <span class="hk-badge small outlined">from Asura</span></span></span></div>
+            <div class="result"><span class="cover c2"></span><span class="rt"><b>A Villainess Keeps the Ledger</b><span class="hk-secondary">96 chapters · Finished · <span class="hk-badge small outlined">from Asura</span></span></span></div>
+            <div class="head"><span class="hk-heading">Series facts</span><span class="hk-badge outlined">from Asura</span></div>
+        </div></div>
+</div>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4 · A notice in red: may red say “broken”? <span class="ask pick">Yours to pick</span></h2>
+<p class="how">The house rule is: amber for a fault or a wait you did not choose, red only for what destroys
+something. Agora departs from it: an account signed out, or a profile link broken, is red there, because
+amber already says <i>stale</i> and <i>nearly used</i> on the same card.</p>
+<div class="panes">
+    <div class="pane"><h3>A · As the rule is</h3><p class="figs">The accent and the amber; a broken account looks like any warning.</p>
+        <div class="screen">
+            <div class="hk-notice"><svg data-i="syncing"></svg><span class="hk-notice-text">17 questions from the last sync</span><button class="hk-button small tint" type="button">Answer</button></div>
+            <div class="hk-notice warn" style="margin: 0"><svg data-i="fault"></svg><span class="hk-notice-text">This week's limit is nearly used</span><button class="hk-button small tint" type="button">See limits</button></div>
+            <div class="hk-notice warn" style="margin: 0"><svg data-i="fault"></svg><span class="hk-notice-text">Signed out: nothing runs on this account</span><button class="hk-button small tint" type="button">Sign in again</button></div>
+            <div class="head"><span class="hk-heading">Accounts</span><div class="hk-state warn"><svg data-i="fault"></svg><span class="hk-state-text">1 account signed out</span><button class="hk-button small tint" type="button">Sign in</button></div></div>
+        </div></div>
+    <div class="pane new"><h3>B · Red for what does not work <span class="rec">Recommended</span></h3><p class="figs">14 % of the red on the low surface, its icon the red, its words in full ink; the line beside a heading too.</p>
+        <div class="screen">
+            <div class="hk-notice"><svg data-i="syncing"></svg><span class="hk-notice-text">17 questions from the last sync</span><button class="hk-button small tint" type="button">Answer</button></div>
+            <div class="hk-notice warn" style="margin: 0"><svg data-i="fault"></svg><span class="hk-notice-text">This week's limit is nearly used</span><button class="hk-button small tint" type="button">See limits</button></div>
+            <div class="hk-notice danger" style="margin: 0"><svg data-i="fault"></svg><span class="hk-notice-text">Signed out: nothing runs on this account</span><button class="hk-button small tint" type="button">Sign in again</button></div>
+            <div class="head"><span class="hk-heading">Accounts</span><div class="hk-state danger"><svg data-i="fault"></svg><span class="hk-state-text">1 account signed out</span><button class="hk-button small tint" type="button">Sign in</button></div></div>
+        </div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> the kit already breaks the rule in two places, a field's reason (<i>No such
+    folder</i>) and the sign of a message that something failed, both red. The rule would then say what is
+    done: <i>amber, look at this, it still works; red, this failed or does not work until you act, and
+    what destroys</i>. The red badges of 1 (<i>3 errors</i>, <i>Signed out</i>) come with it.</li>
+    <li><b>Weighed:</b> A keeps red rare, so a red <i>Delete</i> stands out more, and nobody has to judge
+    which of two a fault is; Agora's two reds would turn amber. <i>Deleted</i> in 1 may be red either way,
+    and the green is in the rule already.</li></ul>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5 · A rating in a grey line <span class="ask">One look</span></h2>
+<p class="how">A series' own page has its rating large, with a gold star; in a list's grey line the
+kit has none, so Manhwara draws one. The kit's would take the size every icon among words has.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">Manhwara's own: the star 13 in every line, whatever its words' size.</p>
+        <div class="screen">
+            <div class="result"><span class="cover c1"></span><span class="rt"><b>The Tower’s Last Floor</b><span class="hk-secondary"><span class="result-rating"><svg data-i="score"></svg>9.4</span> · 48,210 bookmarks · 187 chapters</span></span></div>
+            <div class="result"><span class="cover c2"></span><span class="rt"><b>A Villainess Keeps the Ledger</b><span class="hk-note"><span class="result-rating"><svg data-i="score"></svg>8.7</span> · 96 chapters</span></span></div>
+        </div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">The star 15 beside words of 13 and 14 beside words of 12, centred on the figures; 4 between.</p>
+        <div class="screen">
+            <div class="result"><span class="cover c1"></span><span class="rt"><b>The Tower’s Last Floor</b><span class="hk-secondary"><span class="hk-rating"><svg data-i="score"></svg>9.4</span> · 48,210 bookmarks · 187 chapters</span></span></div>
+            <div class="result"><span class="cover c2"></span><span class="rt"><b>A Villainess Keeps the Ledger</b><span class="hk-note"><span class="hk-rating"><svg data-i="score"></svg>8.7</span> · 96 chapters</span></span></div>
+        </div></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section style="--n: 3">
+<h2>6 · A ring the size of a word <span class="ask pick">Yours to pick</span></h2>
+<p class="how">The kit's ring goes round an icon, 40 wide. Agora shows one beside words: how full a
+session's memory is. Shrunk as it is, the kit's ring becomes a hair; a small one needs a line of its own.</p>
+<div class="panes">
+    <div class="pane"><h3>A · The kit's, shrunk</h3><p class="figs">16 wide, its line under 1 px.</p>
+        <div class="screen"><div class="pills" data-rings></div></div></div>
+    <div class="pane ring-own"><h3>B · In the words' colour <span class="rec">Recommended</span></h3><p class="figs">16 wide, its line 2; grey beside grey words, amber as they turn amber.</p>
+        <div class="screen"><div class="pills" data-rings></div></div></div>
+    <div class="pane ring-accent"><h3>C · In the accent</h3><p class="figs">The same, its filled part in the accent, as the large ring's; amber when the words are.</p>
+        <div class="screen"><div class="pills" data-rings></div></div></div>
+</div>
+<ul class="weighed">
+    <li><b>B rests on:</b> the large ring shows something running, which the accent points at. This
+    one is a figure that stands there all day beside its number, so it stays as quiet as the number.</li>
+    <li><b>Weighed:</b> C matches the large ring, but puts a spot of accent on every session's foot,
+    where nothing is to be done.</li>
+</ul>
+</section>
+
+<!-- part 2 of the page (7, 8, 10 to 14) and part 3 (15 to 19) go here -->
+</div>
+
+<script>
+// The icons the page shows, copied from kit/web/icons.js (Lucide, ISC).
+const shapes = {
+    syncing: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    fault: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    score: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+};
+
+// 6: the ring as controls.js draws it, its length 106.8.
+for (const box of document.querySelectorAll('[data-rings]')) {
+    box.innerHTML = [[0.18, ''], [0.46, ''], [0.91, ' warn']].map(([v, tone]) => `<span class="pill${tone}"><hk-ring><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="hk-ring-track" cx="20" cy="20" r="17"/><circle class="hk-ring-fill" cx="20" cy="20" r="17" stroke-dasharray="${106.8 * v} 106.8"/></svg></hk-ring>${Math.round(v * 100)}% full</span>`).join('');
+}
+
+// Every icon named in the markup, after what the scripts above write.
+for (const s of document.querySelectorAll('svg[data-i]')) {
+    const shape = shapes[s.dataset.i];
+    if (!shape) throw new Error('no shape for ' + s.dataset.i);
+    s.outerHTML = `<svg class="hk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+}
+
+// The white theme: what paletteOf('#ffffff', '#3b6fc4') of kit/web/theme.js gives.
+const white = { '--bg': '#ffffff', '--surface-low': '#fafafa', '--surface': '#f6f6f6', '--surface-high': '#efefef', '--surface-variant': '#eaeaea',
+    '--accent': '#325ea7', '--on-accent': '#ffffff', '--text': '#0e0e0e', '--text-muted': '#5e5e5e', '--text-faint': '#787878', '--outline': '#7d7d7d',
+    '--good': '#376d50', '--warn': '#785929', '--danger': '#914742', '--score': '#745c25', '--ink': '0 0 0', '--art-dim': '1.05', '--art-fade': '0.4', 'color-scheme': 'light' };
+const look = document.getElementById('look');
+look.addEventListener('click', () => {
+    const on = look.textContent.includes('white');
+    for (const [k, v] of Object.entries(white)) on ? document.documentElement.style.setProperty(k, v) : document.documentElement.style.removeProperty(k);
+    look.textContent = on ? 'Show in Midnight Blue' : 'Show in a white theme';
+});
+</script>
