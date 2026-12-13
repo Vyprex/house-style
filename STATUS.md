@@ -33,8 +33,8 @@ first carry, the owner's to choose).
 choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § Next read again to Manhwara 7a35115
 (`carry-h8-library`) and Agora 72c2be8: one new since faults 17 and 18, where a scrollbar shows, joined part 2 as its 19 (a shell with no top bar is H10's).
 **Faults 17 and 18 done (12-13)** (`sorting.md` § 1 there, with two more found beside them): their 14 faults run by
-name, 14 ran, 14 caught, 0 missed. **Part 2, the small variants, is being drawn** in `taste.html` there, in three parts: 1–6 drawn and looked
-at, dark and white (81d7377, 5 of the 17); nothing built or shown yet. **Exact next step: draw 7, 8 and 10–14**, then 15–19, from
+name, 14 ran, 14 caught, 0 missed. **Part 2, the small variants, is being drawn** in `taste.html` there, in three parts: 1–6 (81d7377) and 7, 8, 10–14 drawn and looked
+at, dark and white (12 of the 17); nothing built or shown yet. **Exact next step: draw 15–19**, from
 `part-2-variants.md` alone: **read § Now (this file's first 60 lines) and that file, not the rest of `STATUS.md` nor `kit.css` whole**
 (three sessions filled up reading); it says how the page goes on and which lines to open, `shot.mjs` takes its pictures. Agreed in section 4
 (the owner, 12-13): red may say *broken* too, the rule rewritten as it is built. Then the owner sees all together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,

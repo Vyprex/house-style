@@ -80,6 +80,86 @@ h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight
 .ring-own hk-ring circle, .ring-accent hk-ring circle { stroke-width: 5; }
 .ring-own hk-ring .hk-ring-fill { stroke: currentColor; }
 .ring-accent .pill.warn .hk-ring-fill { stroke: var(--warn); }
+
+/* ---- 7. An extra-wide dialog ------------------------------------------------------------------ */
+/* A window drawn small: both at one scale, the dialog in the flow over the dimmed ground. */
+.window { zoom: 0.64; display: grid; place-items: center; padding: 32px 0; border-radius: 12px; background: color-mix(in srgb, var(--bg) 45%, #000); }
+.screen .hk-dialog { position: static; margin: 0; max-width: 100%; }
+.new .hk-dialog.hk-extra-wide { width: min(920px, 100vw - 32px); }
+.diff-dialog { height: 560px; }
+.diff-dialog[open] { display: flex; }
+.diff-dialog > .hk-dialog-body { flex: 1; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; min-width: 0; }
+.diff-dialog .hk-dialog-head { margin: 0; }
+.files { display: flex; gap: 6px; overflow: hidden; }
+.files > span { flex: none; padding: 5px 10px; border: 1px solid var(--hairline); border-radius: var(--radius-small); background: var(--surface-low); color: var(--text-muted); font: 12px/1.45 ui-monospace, Consolas, monospace; }
+.files > .on { border-color: var(--accent-ring); background: var(--accent-soft); color: var(--text); }
+.diff { margin: 0; padding: 8px 0; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--surface-low); font: 12.5px/1.6 ui-monospace, Consolas, monospace; }
+.diff > div { display: grid; grid-template-columns: 44px max-content; white-space: pre; }
+.diff i { padding-right: 12px; color: var(--text-faint); font-style: normal; text-align: right; }
+.diff .add { background: color-mix(in srgb, var(--good) 12%, transparent); } .diff .del { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.plus { color: var(--good); } .minus { color: var(--danger); }
+
+/* ---- 8. Answers with their description under them --------------------------------------------- */
+.question { display: grid; gap: 10px; padding: 12px 14px 14px; border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-low); }
+.question > p { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-weight: 600; }
+.question > p > small { white-space: nowrap; line-height: 20px; color: var(--text-muted); font-size: 12px; font-weight: 400; }
+/* Agora's own (its agora.css:5211). */
+.agoras .hk-answers { gap: 6px; }
+.agoras .hk-answer { display: flex; align-items: flex-start; gap: 10px; min-height: 0; padding: 9px 12px; border-color: var(--hairline); background: var(--bg); white-space: normal; }
+.agoras .mark { flex: none; width: 14px; height: 14px; margin-top: 3px; border: 1.5px solid var(--outline); border-radius: 50%; box-sizing: border-box; }
+.agoras .mark.many { border-radius: 4px; }
+.agoras .hk-answer[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.agoras [aria-checked="true"] > .mark { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2.5px var(--bg); }
+.agoras .words { display: grid; gap: 2px; }
+.agoras .words b { font-weight: 600; line-height: 1.35; } .agoras .words span { color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+/* The kit's: a form of the group, as the grid is. */
+.new .hk-answers.hk-described > .hk-answer { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 9px var(--space-4) 10px; white-space: normal; }
+.new .hk-described > .hk-answer > b { font-weight: var(--weight-strong); line-height: 1.35; }
+.new .hk-described > .hk-answer > .hk-note { overflow: visible; font-size: var(--type-small); line-height: 1.4; color: var(--text-muted); text-wrap: pretty; }
+.new .hk-described > .hk-answer:has(> .hk-check) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
+.new .hk-described > .hk-answer > .hk-check { grid-row: 1 / span 2; }
+.new .hk-answer[aria-checked="true"] > .hk-check { border-color: var(--accent); background: var(--accent); }
+.new .hk-answer[aria-checked="true"] > .hk-check > .hk-tick { opacity: 1; scale: 1; }
+
+/* ---- 10. A dot on an icon, kept in More -------------------------------------------------------- */
+.bar { display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 12px 0 14px; border: 1px solid var(--hairline); border-radius: 8px; }
+.bar > b { flex: 1; font-size: 16px; font-weight: 700; }
+.narrow { display: grid; gap: 6px; width: 260px; justify-items: end; } .narrow > .bar { justify-self: stretch; }
+.narrows { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.narrows .cap { margin: 0 0 2px; justify-self: start; }
+.screen .hk-menu { display: flex; position: static; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: var(--surface-high); color: var(--text); box-shadow: var(--shadow); }
+.hk-icon-button:has(> .hk-dot) { position: relative; }
+.hk-icon-button > .hk-dot { position: absolute; top: 7px; right: 7px; box-shadow: 0 0 0 2px var(--bg); }
+.hk-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.hk-dot.count { background: var(--accent); }
+.hk-menu-item > :is(.hk-dot, .hk-badge) { margin-inline-start: auto; }
+.hk-menu-item > .hk-dot { margin-inline-end: 6px; }
+
+/* ---- 11. An action at a Settings tab's heading ------------------------------------------------- */
+/* Manhwara's own (its kit.css:837). */
+.heading-own { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-bottom: 2px; }
+.new .heading-kit { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 40px; margin-bottom: 2px; }
+.new .heading-kit > .hk-button { margin-inline-end: -10px; }
+.edge { position: relative; }
+.edge::after { content: ''; position: absolute; top: -6px; bottom: -6px; right: 0; border-right: 1px dashed var(--accent-ring); pointer-events: none; }
+.swatches { display: flex; gap: 10px; } .swatches > span { width: 84px; height: 48px; border-radius: 8px; border: 1px solid var(--hairline-strong); }
+
+/* ---- 12. A setting that does nothing now ------------------------------------------------------- */
+.panel { width: 340px; max-width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-large); background: var(--surface); }
+.setting-off, .hk-setting-row.hk-stacked > .setting-off { flex: none; color: var(--text-faint); white-space: nowrap; }
+.new .hk-setting-row:has(.setting-off) > [inert] { opacity: 0.38; }
+.new .hk-setting-label > .setting-off { font-size: var(--type-small); white-space: normal; }
+
+/* ---- 13. A tick box with words, outside a list ------------------------------------------------- */
+/* Manhwara's own (its kit.css:489), which the kit's is. */
+.tick-line { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
+.tick-line > .hk-note { grid-column: 2; }
+.tick-line[aria-disabled="true"] { cursor: default; } .tick-line[aria-disabled="true"] > :not(.hk-note) { opacity: 0.38; }
+.ticks { display: grid; gap: 12px; }
+.over { display: grid; justify-items: center; padding: 24px 0; background: color-mix(in srgb, var(--bg) 45%, #000); }
+
+/* ---- 14. A divider among tags ------------------------------------------------------------------ */
+.new .hk-tags > .hk-divider { align-self: center; width: 1px; height: 14px; margin: 0 4px; background: var(--hairline-strong); }
 </style>
 
 <div class="wrap">
@@ -210,12 +290,145 @@ session's memory is. Shrunk as it is, the kit's ring becomes a hair; a small one
 </ul>
 </section>
 
-<!-- part 2 of the page (7, 8, 10 to 14) and part 3 (15 to 19) go here -->
+<!-- 7 -->
+<section>
+<h2>7 · A dialog wide enough for code <span class="ask">One look</span></h2>
+<p class="how">The kit's dialogs are 440 wide, or 560 for a table. Agora's <i>Changed files</i> shows code,
+which is cut at 560, so it sets its own 920. Drawn here at two thirds of its size, with the same lines in both.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">560, the kit's widest: about 65 letters of code a line.</p>
+        <div class="screen" style="padding: 0"><div class="window"><dialog class="hk-dialog hk-wide diff-dialog" open data-diff></dialog></div></div></div>
+    <div class="pane new"><h3>A third width <span class="rec">Recommended</span></h3><p class="figs">920, with 16 kept free at each side of a smaller window: about 115 letters a line. Its height stays each app's own.</p>
+        <div class="screen" style="padding: 0"><div class="window"><dialog class="hk-dialog hk-extra-wide diff-dialog" open data-diff></dialog></div></div></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section style="--n: 3">
+<h2>8 · Answers with a line of explanation <span class="ask pick">Yours to pick</span></h2>
+<p class="how">The kit's answers are one line each, what they mean cut where the line ends. Agora's questions
+come with a sentence for every answer, which has to be read whole. Above, one answer, sent as it is
+pressed; below, several, ticked and then sent.</p>
+<div class="panes">
+    <div class="pane"><h3>A · The kit today</h3><p class="figs">52 high, the explanation beside the words, cut with … ; nothing for several.</p>
+        <div class="screen" data-answers="line"></div></div>
+    <div class="pane agoras"><h3>B · Agora's own</h3><p class="figs">The explanation under the words, whole. A mark of 14 before each: round for one, square for several.</p>
+        <div class="screen" data-answers="agora"></div></div>
+    <div class="pane new"><h3>C · The kit's <span class="rec">Recommended</span></h3><p class="figs">As B, without the round mark; for several, the kit's own tick box, 20.</p>
+        <div class="screen" data-answers="kit"></div></div>
+</div>
+<ul class="weighed">
+    <li><b>C rests on:</b> a round mark says <i>pick, then confirm</i>, and here the press itself answers, so
+    there is nothing to mark. Several do need a mark, or nobody sees that more than one may be picked, and the
+    kit's tick box already means exactly that: several of a set in one answer.</li>
+    <li><b>Weighed:</b> B tells the two kinds apart at a glance, and is what you know from Agora; its small
+    square would be a second tick box beside the kit's.</li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section>
+<h2>10 · A dot on an icon, kept when the icon folds away <span class="ask">One look</span></h2>
+<p class="how">In a narrow window the top bar's icons fold into ⋮. A count or a dot on one of them is lost
+there today, so a warning disappears just by making the window smaller. Agora draws its dot itself.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">The dot Agora's own; folded, neither ⋮ nor its menu says anything.</p>
+        <div class="screen">
+            <p class="cap">Room for all</p>
+            <div class="bar"><b>App</b><button class="hk-icon-button" type="button" aria-label="Downloads"><svg data-i="download"></svg><span class="hk-badge hk-on-icon">3</span></button><button class="hk-icon-button" type="button" aria-label="Statistics"><svg data-i="statistics"></svg></button><button class="hk-icon-button" type="button" aria-label="Settings"><svg data-i="settings"></svg><span class="hk-dot"></span></button></div>
+            <div class="narrows">
+                <div class="narrow"><p class="cap">Narrow, ⋮ open</p><div class="bar"><b>App</b><button class="hk-icon-button" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="true"><svg data-i="more"></svg></button></div>
+                    <div class="hk-menu"><button class="hk-menu-item" type="button"><svg data-i="download"></svg>Downloads</button><button class="hk-menu-item" type="button"><svg data-i="statistics"></svg>Statistics</button><button class="hk-menu-item" type="button"><svg data-i="settings"></svg>Settings</button></div></div>
+            </div>
+        </div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">The same dot, 7 wide, amber. Each item keeps its icon's dot or count at its end; ⋮ has a dot while a folded icon has either: amber if one of them is, else the accent.</p>
+        <div class="screen">
+            <p class="cap">Room for all</p>
+            <div class="bar"><b>App</b><button class="hk-icon-button" type="button" aria-label="Downloads"><svg data-i="download"></svg><span class="hk-badge hk-on-icon">3</span></button><button class="hk-icon-button" type="button" aria-label="Statistics"><svg data-i="statistics"></svg></button><button class="hk-icon-button" type="button" aria-label="Settings"><svg data-i="settings"></svg><span class="hk-dot"></span></button></div>
+            <div class="narrows">
+                <div class="narrow"><p class="cap">Narrow, ⋮ open</p><div class="bar"><b>App</b><button class="hk-icon-button" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="true"><svg data-i="more"></svg><span class="hk-dot"></span></button></div>
+                    <div class="hk-menu"><button class="hk-menu-item" type="button"><svg data-i="download"></svg>Downloads<span class="hk-badge small">3</span></button><button class="hk-menu-item" type="button"><svg data-i="statistics"></svg>Statistics</button><button class="hk-menu-item" type="button"><svg data-i="settings"></svg>Settings<span class="hk-dot"></span></button></div></div>
+                <div class="narrow"><p class="cap">Narrow, only a count folded</p><div class="bar"><b>App</b><button class="hk-icon-button" type="button" aria-label="More"><svg data-i="more"></svg><span class="hk-dot count"></span></button></div></div>
+            </div>
+        </div></div>
+</div>
+</section>
+
+<!-- 11 -->
+<section>
+<h2>11 · An action beside a Settings tab's heading <span class="ask">One look</span></h2>
+<p class="how">A group of settings can have a quiet button at its heading's end; a whole tab cannot, so
+Manhwara places its <i>Bring back deleted themes</i> by hand. The dashed line, drawn for this page only, is
+where the groups under it end.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">Manhwara's own: the words end 10 short of the groups.</p>
+        <div class="screen"><div class="hk-settings-section">
+            <div class="heading-own edge"><h3 class="hk-heading" style="margin: 0">Themes</h3><button class="hk-button quiet hk-on-heading" type="button"><svg data-i="reset"></svg><span>Bring back deleted themes</span></button></div>
+            <div class="hk-setting-group"><h4 class="hk-setting-group-head"><svg data-i="theme"></svg>Yours</h4><div class="swatches"><span class="c1"></span><span class="c2"></span></div></div>
+        </div></div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">The words end with the groups, as in a group's own heading. It takes no height, so nothing moves as it comes and goes.</p>
+        <div class="screen"><div class="hk-settings-section">
+            <div class="heading-kit edge"><h3 class="hk-heading" style="margin: 0">Themes</h3><button class="hk-button quiet hk-on-heading" type="button"><svg data-i="reset"></svg><span>Bring back deleted themes</span></button></div>
+            <div class="hk-setting-group"><h4 class="hk-setting-group-head"><svg data-i="theme"></svg>Yours</h4><div class="swatches"><span class="c1"></span><span class="c2"></span></div></div>
+        </div></div></div>
+</div>
+</section>
+
+<!-- 12 -->
+<section>
+<h2>12 · A setting that does nothing right now <span class="ask">One look</span></h2>
+<p class="how">Where the labels stand means nothing while no label is shown. In the kit such a setting looks
+like any other; Manhwara fades it and says why, so nobody presses it and wonders.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">It looks as if it worked.</p>
+        <div class="screen" data-off=""></div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">The control and its arrow at 38 % and out of reach, the name as it was. Why, in faint grey: in the value's place where the control is under the name, as the grey line where it is beside it. Nothing moves.</p>
+        <div class="screen" data-off="on"></div></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section>
+<h2>13 · A tick box with words, in a dialog <span class="ask">One look</span></h2>
+<p class="how">For a choice that goes with the answer you are about to confirm, never for a setting, which is a
+switch. The look is Manhwara's, unchanged; the kit has only the bare box today.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">Manhwara's own: box, 12, words, the whole line pressed. One of its two greyed lines does not say why.</p>
+        <div class="screen" style="padding: 0"><div class="over" data-ticks=""></div></div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">The same, and a greyed one always says why under its words, as 12 does. The line stays once it can be ticked, so nothing moves.</p>
+        <div class="screen" style="padding: 0"><div class="over" data-ticks="Only if the library is cleared"></div></div></div>
+</div>
+</section>
+
+<!-- 14 -->
+<section>
+<h2>14 · A divider among tags <span class="ask">One look</span></h2>
+<p class="how">A series' type and its genres stand in one line and look alike. Manhwara puts a thin line
+between them itself; the kit would take it over as it is.</p>
+<div class="panes">
+    <div class="pane"><h3>As it is</h3><p class="figs">The kit's tags, nothing between them.</p>
+        <div class="screen"><div class="hk-tags"><a class="hk-tag" href="#t">Manhwa</a><a class="hk-tag" href="#t">Action</a><a class="hk-tag" href="#t">Drama</a><a class="hk-tag" href="#t">Fantasy</a><a class="hk-tag" href="#t">Regression</a></div></div></div>
+    <div class="pane new"><h3>The kit's <span class="rec">Recommended</span></h3><p class="figs">1 wide, 14 high, 4 more at each side than tags have between them.</p>
+        <div class="screen"><div class="hk-tags"><a class="hk-tag" href="#t">Manhwa</a><span class="hk-divider" aria-hidden="true"></span><a class="hk-tag" href="#t">Action</a><a class="hk-tag" href="#t">Drama</a><a class="hk-tag" href="#t">Fantasy</a><a class="hk-tag" href="#t">Regression</a></div></div></div>
+</div>
+</section>
+
+<!-- part 3 of the page (15 to 19) goes here -->
 </div>
 
 <script>
 // The icons the page shows, copied from kit/web/icons.js (Lucide, ISC).
 const shapes = {
+    done: '<path d="M20 6 9 17l-5-5"/>',
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+    settings: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+    theme: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>',
+    more: '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+    statistics: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    animations: '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+    controls: '<path d="M10 8h4"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M17 16h4"/><path d="M19 12V3"/><path d="M19 21v-5"/><path d="M3 14h4"/><path d="M5 10V3"/><path d="M5 21v-7"/>',
     syncing: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     fault: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
     score: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
@@ -226,11 +439,81 @@ for (const box of document.querySelectorAll('[data-rings]')) {
     box.innerHTML = [[0.18, ''], [0.46, ''], [0.91, ' warn']].map(([v, tone]) => `<span class="pill${tone}"><hk-ring><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="hk-ring-track" cx="20" cy="20" r="17"/><circle class="hk-ring-fill" cx="20" cy="20" r="17" stroke-dasharray="${106.8 * v} 106.8"/></svg></hk-ring>${Math.round(v * 100)}% full</span>`).join('');
 }
 
+// 7: Changed files, the same in both widths.
+const diff = [
+    [' ', 41, 'export function limitsOf(account, now = Date.now()) {'],
+    [' ', 42, '    const window = account.windows.find(w => w.kind === \'week\');'],
+    ['-', 43, '    if (!window) return null;'],
+    ['+', 43, '    if (!window || window.endsAt < now) return { left: 1, stale: true, endsAt: null };'],
+    ['+', 44, '    // The server rounds what is used to whole percent, so the last one is never shown as none left.'],
+    ['+', 45, '    const left = Math.max(0.01, 1 - window.used / window.allowed);'],
+    [' ', 46, '    const pace = paceOf(account.history, window.startedAt, now);'],
+    ['-', 47, '    return { left: 1 - window.used / window.allowed, pace };'],
+    ['+', 47, '    return { left, pace, stale: now - account.readAt > STALE_AFTER, endsAt: window.endsAt };'],
+    [' ', 48, '}'],
+    [' ', 49, ''],
+    [' ', 50, '/** How fast the week is used, as a share of it a day; null with under two days read. */'],
+    [' ', 51, 'export function paceOf(history, startedAt, now) {'],
+    [' ', 52, '    const days = history.filter(h => h.at >= startedAt && h.at <= now);'],
+    [' ', 53, '    if (days.length < 2) return null;'],
+];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+for (const d of document.querySelectorAll('[data-diff]')) {
+    d.innerHTML = `<div class="hk-dialog-body"><div class="hk-dialog-head"><div><div class="hk-dialog-title">Changed files</div><div class="hk-note">Limits that went stale · 3 files (<span class="plus">+48</span> <span class="minus">−17</span>)</div></div>
+        <button class="hk-icon-button small" type="button" aria-label="Close"><svg data-i="close"></svg></button></div>
+        <div class="files"><span class="on">limits.js <span class="plus">+31</span> <span class="minus">−9</span></span><span>accounts.js <span class="plus">+12</span> <span class="minus">−8</span></span><span>limits.test.js <span class="plus">+5</span> <span class="minus">−0</span></span></div>
+        <div class="diff">${diff.map(([k, n, t]) => `<div class="${k === '+' ? 'add' : k === '-' ? 'del' : ''}"><i>${n}</i><span>${k} ${esc(t)}</span></div>`).join('')}</div></div>`;
+}
+
+// 8: one question answered by a press, one of several ticked and sent, in each look.
+const one = ['Where should the limits be read from?', [
+    ['The server', 'Always right, but nothing is shown while it cannot be reached.'],
+    ['The last file written', 'Shown at once, and up to ten minutes old; marked as stale after that.'],
+    ['Both', 'The file first, then the server’s as it comes.']]];
+const many = ['Which checks should run before a commit?', [
+    ['The tests', 'Every suite that reaches a changed line, about two minutes.', true],
+    ['The layout', 'Each screen measured at three widths, in both themes.', true],
+    ['The links', 'Every link in the documents, followed once.']]];
+const tick = '<span class="hk-check hk-in-control" aria-hidden="true"><svg data-i="done" class="hk-tick"></svg></span>';
+const answers = {
+    line: ([w, d]) => `<button class="hk-answer" type="button">${w}<span class="hk-note">${d}</span></button>`,
+    agora: ([w, d, on], several) => `<button class="hk-answer" type="button"${several ? ` role="checkbox" aria-checked="${!!on}"` : ''}><span class="mark${several ? ' many' : ''}"></span><span class="words"><b>${w}</b><span>${d}</span></span></button>`,
+    kit: ([w, d, on], several) => `<button class="hk-answer" type="button"${several ? ` role="checkbox" aria-checked="${!!on}"` : ''}>${several ? tick : ''}<b>${w}</b><span class="hk-note">${d}</span></button>`,
+};
+for (const box of document.querySelectorAll('[data-answers]')) {
+    const look = box.dataset.answers, card = ([q, list], several) => `<div class="question"><p>${q}${several ? '<small>Select one or more</small>' : ''}</p>
+        <div class="hk-answers${look === 'kit' ? ' hk-described' : ''}">${list.map(a => answers[look](a, several)).join('')}</div>
+        ${several ? '<div class="hk-dialog-actions" style="margin: 0"><button class="hk-button small primary" type="button">Send</button></div>' : ''}</div>`;
+    box.innerHTML = card(one, false) + (look === 'line' ? '' : card(many, true));
+}
+
+// 12: a stacked setting in a panel, and one on a line in a page's group, live or doing nothing.
+const reset = off => `<hk-reset${off ? ' inert' : ''}><button class="hk-icon-button small hk-reset" type="button" aria-label="Back to the default"><svg data-i="reset"></svg></button></hk-reset>`;
+for (const box of document.querySelectorAll('[data-off]')) {
+    const off = !!box.dataset.off, inert = off ? ' inert' : '';
+    box.innerHTML = `<div class="panel"><div class="hk-setting-group hk-in-layer"><h4 class="hk-setting-group-head"><svg data-i="controls"></svg>Labels</h4>
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Labels shown</span><span class="hk-setting-value">None</span><div class="hk-chips"><button class="hk-chip" type="button" aria-pressed="false">Chapter</button><button class="hk-chip" type="button" aria-pressed="false">Page</button><button class="hk-chip" type="button" aria-pressed="false">Time left</button></div></div>
+        <div class="hk-setting-row hk-stacked"><span class="hk-setting-label">Label position</span>${off ? '<span class="setting-off">No label is shown</span>' : '<span class="hk-setting-value">Bottom right</span>'}${reset(off)}<hk-place${inert}>${['tl', 'tc', 'tr', 'bl', 'bc', 'br'].map(v => `<button type="button" data-value="${v}" aria-checked="${v === 'br'}"><span></span></button>`).join('')}</hk-place></div></div></div>
+        <div class="hk-setting-group"><h4 class="hk-setting-group-head"><svg data-i="animations"></svg>Animations</h4>
+        <div class="hk-setting-row"><span class="hk-setting-label">Speed</span><div class="hk-segmented">${['Off', 'Fast', 'Normal', 'Slow'].map(v => `<button type="button" role="radio" aria-checked="${v === 'Off'}">${v}</button>`).join('')}</div></div>
+        <div class="hk-setting-row"><span class="hk-setting-label"><span>Slide the marker</span>${off ? '<span class="setting-off">Animations are off</span>' : '<span class="hk-note">The chosen pill glides to its place</span>'}</span>${reset(off)}<hk-switch${inert}><button class="hk-switch" type="button" role="switch" aria-checked="false" aria-label="Slide the marker"></button></hk-switch></div></div>`;
+}
+
+// 13: logging out, its ticks beside the answers; what the second says greyed is the pane's own.
+for (const box of document.querySelectorAll('[data-ticks]')) {
+    const why = box.dataset.ticks;
+    box.innerHTML = `<dialog class="hk-dialog" open><div class="hk-dialog-body"><div class="hk-dialog-head"><div class="hk-dialog-title">Log out of AniList?</div><button class="hk-icon-button small" type="button" aria-label="Close"><svg data-i="close"></svg></button></div>
+        <div class="hk-answers" role="radiogroup"><button class="hk-answer" type="button" role="radio" aria-checked="true">Keep my library on this PC</button><button class="hk-answer" type="button" role="radio" aria-checked="false">Clear my library from this PC</button></div>
+        <div class="ticks"><button class="tick-line" type="button" aria-pressed="true">${tick}<span>Send the 12 changes waiting first</span></button>
+        <button class="tick-line" type="button" aria-pressed="false" aria-disabled="true">${tick}<span>Delete the downloads too · 1.2 GB</span>${why ? `<span class="hk-note">${why}</span>` : ''}</button></div>
+        <div class="hk-dialog-actions"><button class="hk-button" type="button">Cancel</button><button class="hk-button primary" type="button">Log out</button></div></div></dialog>`;
+}
+
 // Every icon named in the markup, after what the scripts above write.
 for (const s of document.querySelectorAll('svg[data-i]')) {
     const shape = shapes[s.dataset.i];
     if (!shape) throw new Error('no shape for ' + s.dataset.i);
-    s.outerHTML = `<svg class="hk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+    s.outerHTML = `<svg class="hk-icon ${s.getAttribute('class') ?? ''}"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
 }
 
 // The white theme: what paletteOf('#ffffff', '#3b6fc4') of kit/web/theme.js gives.
