@@ -31,19 +31,17 @@ Manhwara's H8 carry runs in its own session (started 12-13); after it closes it 
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
-**Part 1 done (12-13):** `reviews/h9-2026-12-13/part-1-designs.md` (to 5df975c).
-**Part 3 (12-13):** `reviews/h9-2026-12-13/part-3-icons.md`; the 28 icons committed (f0fa194), the choices it
-lists Claude's, the owner's to change. Icons with no element of their own (`data-mask`) finished: 8 faults ran, 8 caught, 0 missed.
-**Part 4 done (12-13)** (`reviews/h9-2026-12-13/part-4-words.md`): the rules on few tooltips and few descriptions, the
-times in words (`time.js`), the tooltip of a text cut short (`data-tip-cut`) and a dialog's kept over a resting pointer.
-**Exact next step: part 2, the small variants** (`sorting.md` § 2, with 15 and 16 of its § 1), not begun: first read
-Manhwara's and Agora's § Next again for requests since Manhwara c825907 (`carry-h8-series`) and Agora f98a0de (a fault joins
-H9, a large part H10); then draw a picture of each variant, all shown to the owner together, the looks the owner's; built
-once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
+**H9's parts 1, 3 and 4 done (12-13)**, in `reviews/h9-2026-12-13/`: `part-1-designs.md`, `part-3-icons.md` (its icon
+choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § Next read again to Manhwara afe6889
+(`carry-h8-library`) and Agora 23f0c88: two new faults join H9, a shell with no top bar H10.
+**Exact next step: faults 17 and 18** (`sorting.md` § 1 there, designed, no kit file changed yet): the checks written and
+seen failing, then the mends, their suites (list, list-options, reorder), their faults written and run by name. **Then
+part 2, the small variants** (`sorting.md` § 2, with 15 and 16 of its § 1), not begun: a picture of each, all shown to
+the owner together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
 nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the
-diff, flyouts, the prototype bar. It stands over § Next's H9 entry; both read again before the variants and before the tag.
+diff, flyouts, the prototype bar, Agora's shell with no top bar. It stands over § Next's H9 entry; both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
 `.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.

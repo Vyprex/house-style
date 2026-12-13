@@ -53,6 +53,29 @@ How each is mended: `part-1-designs.md` (9 measured, nothing to build).
     changes what H8 decided (the app painted as the colours move), so the owner's, with part 2.
 16. **Its dialog's Background and Accent side by side** (Agora f98a0de): a look, with part 2.
 
+Read again before part 2 (Manhwara afe6889, branch `carry-h8-library`; Agora 23f0c88 and its uncommitted
+`STATUS.md`): two new faults, neither built, designed from the code below; one large part, in § 5.
+
+17. **A row a filter hid comes back unmeasured** (Manhwara): `columns.js` hears rows written, not a
+    `hidden` taken off, so its title or continue button is cut. *Design:* the `written` observer hears
+    `hidden` too (`attributes: true, attributeFilter: ['hidden']`). A record is taken only where `hidden`
+    went and its target is, or holds, a `.hk-row` or a continue button; such a row is not forgotten, so one
+    measured before costs nothing and one never measured is measured alone. Hiding a row refits nothing, as
+    now. *Beside it, read in the code, not yet seen:* `fitColumns` returns at width 0 before it
+    measures, so rows written into a list not shown (a kept screen) leave the old widths in `measured`, and
+    the resize as it is shown uses them: at width 0 with `measure`, `measured.delete(list)`.
+    *Checks* (`list-options.test.mjs`, after *rows written: an empty row*, with its `does`): a row hidden
+    by `hidden`, another written, `hidden` off: the title's track as before, no title measured; a row
+    given longer words while hidden, then shown: it alone measured, the track grown; the same for its
+    button; the list's parent `display: none`, longer words written, shown: the track grown.
+18. **A drag over tick boxes where the scrolling box stands inside `hk-picks`** (Manhwara): nothing
+    scrolls, or the page does. `scrollerOf` (`layers.js`) starts at its argument's parent, and
+    `picks.js` gives it the list. *Design:* `scrollerOf(row)`, the row pressed; `order.js` gives the
+    row's parent, so it misses a parent that scrolls itself: `scrollerOf(row)` there too. `shownPartOf`
+    stands: a head over the box ends at or above the box's top. *Checks:* `list.test.mjs` after *drag: held past
+    the list's foot*, `#chapters` put round its `.hk-scroll` with the head above it, the drag again, then put
+    back; `reorder.test.mjs` after *A list that scrolls*, the same with the rows directly in the area.
+
 ## 2 — Small variants and places (a picture of each, agreed at once)
 
 Badge good, danger, outlined neutral and filled *New*; a notice in danger; a ring's size; an
@@ -80,7 +103,9 @@ second too); relative time words in code (A5).
 ## 5 — Large parts (recommended for H10)
 
 The several-line field, the code field and the diff block (Agora, Vocara, Novara); nested flyouts in
-a menu that scrolls; the prototype bar (Agora's `ui/proto/bar.js`, Manhwara's `Switcher.tsx`).
+a menu that scrolls; the prototype bar (Agora's `ui/proto/bar.js`, Manhwara's `Switcher.tsx`); a desktop
+shell with no top bar (Agora, 12-13: search and the icon navigation in the sidebar, *Back* bars on its
+other pages), a third form of the shell, so the owner's to decide as a pattern.
 Each is measured where it runs and drawn with variants first.
 
 ## The plan and its order (decided 12-13)
