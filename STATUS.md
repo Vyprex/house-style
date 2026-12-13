@@ -70,7 +70,12 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 shows *Statusline error: command failed: exit status 1 (stderr: )* (`statusline_runner.go:272`, always
 failure 1 of 30, runs before and after it fine). Agora measured `node statusline.js` at 1173 ms cold
 and 258–409 ms warm, nearly all Node starting, and takes it that `agy` ends the run midway (a time
-limit, or a newer refresh): its reading, not proven. Asked: a faster command (a small compiled
+limit, or a newer refresh). **A second wording, the owner's report (12-13, 19:42), bears it out:** *command
+failed: exec: canceling Cmd: TerminateProcess: Access is denied.* Those are the words of Go's `os/exec`
+when it cancels a command it started and the kill fails, as it does on a process already ending; where the kill
+works, Windows gives *exit status 1* with no stderr, the first wording. So one fault, mended together: in that log
+(12-12 07:55 on, read 12-13 20:23) 30 of the first, 1 of the second, each failure 1 of 30. Still not
+known: a time limit or a newer refresh. Asked: a faster command (a small compiled
 program, 10–20 ms), or a setting of `agy`'s for the limit. First find why `agy` ends it, then choose.
 It touches `tools/statusline.js` (Claude Code runs it too), `tests/statusline.test.mjs`, README's two
 settings blocks and `tools/check-device.mjs`, which copies it to both places.
