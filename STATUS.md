@@ -6,21 +6,18 @@
 house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H8 tagged** (12-13), below; Manhwara and Agora at H7 until their carries, each adding
+**H8 tagged** (12-13), below; Agora carried to it (its cd6bff0), Manhwara at H7 until its carry, which adds
 `node house-kit/tools/closing-layout.mjs src` to its check step. Sonora's and Prospera's
 `AppTheme.kt` keep `#e890a8`. **Open:** the cursor probe again (A, B; the owner: later).
 Manhwara's *H7 on the real target* waits on the owner's use. **Watched at low memory:**
 controls' *long text: pressed back while it moves* and *marker: … eases in*; `options.js`
-always taking the catalogue (59fe92b). **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …* and
-*tabs stage: four …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
+always taking the catalogue (59fe92b). **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
+*tabs stage: four …*, its slider stage (threw), *nav: Using the kit …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**The owner's picks (12-13)** on `reviews/facet-menu-2026-12-13/taste.html`, C, C and B, are in
-`INTERFACE.md` with their reasons. H9's first items; H9 tagged once the rest of its sorting is in.
-**Built (12-13), committed, its gate not yet run:** the facets, the head field and the grey line's
-links (`INTERFACE.md`, *Changes* H9).
-**The gate: once, before H9's tag** (the rule changed 12-13, left to Claude by the owner: `AGENTS.md`,
-*Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
+**The owner's picks (12-13)** (`reviews/facet-menu-2026-12-13/taste.html`: C, C and B) built and
+committed, their gate owed with the rest of H9, which is tagged once its sorting is in.
+**The gate: once, before H9's tag** (`AGENTS.md`, *Commits*), over all of H9, `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
 1 at once, on the owner's go after its count. 14 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the series, only the first need,
 focus on what was set among them).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
@@ -33,18 +30,16 @@ No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
-first carry, the owner's to choose). Agora's H8 brief written (Agora be3416f); its carry waits for
-the owner's line in its own session, Screen 5 too.
-**Part 1 done (12-13), in `reviews/h9-2026-12-13/part-1-designs.md`** (the order Claude's, the owner's
-word); its faults' numbers in its commits (to 5df975c).
-**Part 3, half done (12-13), in `reviews/h9-2026-12-13/part-3-icons.md`:** the 28 icons built, in
-`INTERFACE.md`'s table (its check: 3 ran, 3 caught, 0 missed); the choices it lists are Claude's, the owner's to
-change. Icons with no element of their own (`maskIcons`, `data-mask`) built and looked at, **no check, recipe,
-catalogue line or rule yet, no fault written**. All 14 suites
-passed on it. This session: 1 commit to parts, none to tools.
-**Exact next step:** that file's *Still to do*, 1 to 5; then all suites once; then part 4 of
-`sorting.md` (read up to Manhwara c825907 on its `carry-h8-series`, Agora f98a0de; 15 and 16, two asks of
-Agora's on the themes' editor, go with part 2, the owner's).
+first carry, the owner's to choose).
+**Part 1 done (12-13):** `reviews/h9-2026-12-13/part-1-designs.md` (to 5df975c).
+**Part 3 (12-13):** `reviews/h9-2026-12-13/part-3-icons.md`; the 28 icons committed (f0fa194), the choices it
+lists Claude's, the owner's to change. **Icons with no element of their own: finished, NOT COMMITTED, in
+the newer device's working tree alone** (eight files). Configurator, catalogue, theme
+and closing-layout passed, the other 10 suites not run. Its 8 faults: 3 ran, 3 caught, 0 missed; 5 not run, out of memory.
+**Exact next step:** memory free and the owner's go: `faults.mjs` with the 5 by name (*mask icon in words not in
+their line*, *… in a small line 15*, *… in full ink*, *… unmasked*, *… made twice*; ~2 min each), `all.mjs` once,
+commit, push; then part 4, designed, nothing built: `reviews/h9-2026-12-13/part-4-words.md`. Requests read up to
+Manhwara c825907 (`carry-h8-series`), Agora f98a0de; 15 and 16 of `sorting.md` go with part 2, the owner's.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). For the owner's word: a dialog opened by a key under a resting pointer loses its first
 control's tooltip at once (`pointerover`, older than H9); recommended: kept until the pointer itself
 moves, beside `byKey` in `tooltip.js`. H9 = faults, icons, words, then the small
