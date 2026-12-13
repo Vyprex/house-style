@@ -1,7 +1,7 @@
-# H9 sorted (2026-12-13, proposed, the owner's word on it waits)
+# H9 sorted (2026-12-13, its order left to Claude by the owner the same day)
 
 Read for it: `STATUS.md` § Next, *What waits for a project*; Manhwara's and Agora's § Next as of
-12-13 (Manhwara 6c86918, its carry's new requests included; Agora b180331); H8's *Changes*. Each
+12-13 (Manhwara 6c86918, its carry's new requests included; Agora 38d9b3d); H8's *Changes*. Each
 request kept is one H8's *Changes* does not name; only where marked ✓ was the kit's code read for it
 too. A request of theirs left out by mistake is looked for again as each part begins.
 
@@ -40,7 +40,12 @@ Badge good, danger, outlined neutral and filled *New*; a notice in danger; a rin
 extra-wide dialog (880 to 960); answers with their description under them; a segmented's ground on
 `--surface-low`; an icon's dot kept in More; an action at a Settings tab's heading end; a setting
 that does nothing now, greyed with its reason in the value's place; a tick box with words outside a
-list; a rating in a grey line; a divider inside `hk-tags`.
+list; a rating in a grey line; a divider inside `hk-tags`. Agora's two of 12-13 (6d3a3b7): Settings'
+content box centred in the window with its tabs centred in the gutter left of it, falling back on
+narrower windows (`.hk-settings` is 230 + 44 + 820 from the left now; it would move Manhwara's
+Settings too, so shown on both at 1400 and 1100); Animation speed on one row, *Off | Fast | Normal |
+Slow*. The owner prefers both in Agora, as its STATUS says; whether every app takes them is asked
+with the pictures.
 
 ## 3 — Icons
 
@@ -59,9 +64,11 @@ The several-line field, the code field and the diff block (Agora, Vocara, Novara
 a menu that scrolls; the prototype bar (Agora's `ui/proto/bar.js`, Manhwara's `Switcher.tsx`).
 Each is measured where it runs and drawn with variants first.
 
-## The plan recommended
+## The plan and its order (decided 12-13)
 
-**H9 = 1 to 4, H10 = 5.** Rests on: Manhwara is in its H8 carry and works round much of part 1
+**H9 = 1, 3, 4, then 2; H10 = 5.** Part 2 comes last, so its pictures go to the owner once, all
+together: the looks stay the owner's. Both projects' § Next are read again for new requests before
+part 2 and before the tag: a fault joins H9, a large part H10. Rests on: Manhwara is in its H8 carry and works round much of part 1
 today, so the faults help soonest; part 5 is the largest and needs its looks agreed, and Agora has
 local stand-ins for all of it. *Weighed:* all in H9 (one carry fewer for each project, but the
 faults then wait on the fields' looks); the faults alone as H9 (soonest, but the icons and variants
@@ -69,5 +76,5 @@ are small and would cost a carry of their own). *Not in:* A6 and A7 (a second ap
 probe (the owner: later).
 
 **The gate** (put off by the owner, 12-13): the picks' 68 faults of `--changed a1ac910` are still
-owed. Recommended: run once, with part 1's, at part 1's end, so `kit.css` and `layers.js` are gated
-once and not twice. Its count is told again before it runs.
+owed: run once, with part 1's, at part 1's end, so `kit.css` and `layers.js` are gated once and not
+twice. Its count is told before it runs, and it starts on the owner's go.
