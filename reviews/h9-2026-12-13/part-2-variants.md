@@ -36,8 +36,18 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
   a group's heading action 724–733, Settings 2055–2066; setting rows 688–707, the place picker 359–378; tick box
   587–618; tags 1902–1914; the themes' cards 380–428, their dialog `themes.js:216`, a colour field 918–935;
   the scrollbar 1131–1158.
-- **In three parts, each committed as it is drawn and looked at:** 1–6; 7, 8 and 10–14; 15–19. Shown to the
-  owner only whole.
+- **In three parts, each committed as it is drawn and looked at:** 1–6 (done, 81d7377); 7, 8 and 10–14; 15–19.
+  Shown to the owner only whole.
+- **Going on in `taste.html`:** a new section goes at the comment over `</div>` before its script, its CSS at the
+  `<style>`'s end under a numbered line. Its form: `h2` with `.ask` (*One look*) or `.ask.pick` (*Yours to pick*),
+  `.how`, `.panes` (`--n` on the section for three), `.pane` with `.figs` and `.screen`, `.weighed`; places `.group`
+  `.line`, `.result`, `.head`; an icon is `<svg data-i="name">`, its shape added to `shapes`. Plain words to the owner, no
+  class names. Pictures: `node reviews/h9-2026-12-13/shot.mjs <folder> [dark|white] [first] [last]`.
+- **Read for the second part:** 7, the dialog's parts are its title *Changed files*, a row of file tabs, the diff with line
+  numbers (A `session-view.js:1426`). 8, Agora's mark: 14, 3 down, 1.5 of the outline, round or 4 corners; picked, the accent with
+  2.5 of the ground inside its edge. 13, Manhwara's two (M `settings/LibraryDialog.tsx:166`): *Send the 12 changes waiting
+  first*, *Delete the downloads too · 1.2 GB*, greyed with its reason; the box is `.hk-check.hk-in-control` in a button with
+  `aria-pressed`. 11, the action's place: `kit.css`' rule for a group's heading, its button 32 high, `margin-inline-end: -10px`.
 
 ## Badges, notice, figures
 
