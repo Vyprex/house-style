@@ -36,8 +36,8 @@ choices Claude's, the owner's to change), `part-4-words.md`. Both projects' § N
 name, 14 ran, 14 caught, 0 missed. **Part 2, the small variants, is being drawn** in `taste.html` there, in three parts: 1–6 drawn and looked
 at, dark and white (81d7377, 5 of the 17); nothing built or shown yet. **Exact next step: draw 7, 8 and 10–14**, then 15–19, from
 `part-2-variants.md` alone: **read § Now (this file's first 60 lines) and that file, not the rest of `STATUS.md` nor `kit.css` whole**
-(three sessions filled up reading); it says how the page goes on and which lines to open, `shot.mjs` takes its pictures. Section 4 asks the owner
-whether red may say *broken* (the rule keeps it for what destroys; Agora departs). Then the owner sees all together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
+(three sessions filled up reading); it says how the page goes on and which lines to open, `shot.mjs` takes its pictures. Agreed in section 4
+(the owner, 12-13): red may say *broken* too, the rule rewritten as it is built. Then the owner sees all together, the looks the owner's; built once agreed. Then the gate (above). At H9's tag `version` in `kit/web/options.js` is set too (it said H6 and H7 until 12-13,
 nothing checks it). The configurator suite ran at 1.1 GB free, 1 at once (12-13).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H9 = faults, icons, words, then the small
 variants, their pictures shown to the owner together; H10 = the several-line and code fields, the

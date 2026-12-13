@@ -60,7 +60,9 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
    contrast on the tint in a light theme, as `theme.js` does the accent's (`accentTint`).
    **Found as it was drawn:** `INTERFACE.md` (*Status colours*) keeps red for what destroys and amber for a fault, so
    Agora's red *Error*, *Signed out* and its red notice depart from the rule (the green and *Deleted* do not); a field's
-   reason and a fault message's sign are red in the kit already. Whether red may say *broken* is the owner's, asked once, in section 4.
+   reason and a fault message's sign are red in the kit already. **Red may say
+   *broken* too (the owner, 12-13):** amber, look at this, it still works; red, this failed or does not work until you act,
+   and what destroys. Written into `INTERFACE.md` (*Status colours*, and where it says red is kept for what destroys) as 1 and 4 are built.
 2. **Badge outlined neutral.** Manhwara's `.source-mark` (M `kit/kit.css:453`, *from Asura*): 20 high, 18
    in a grey line, padding 0 8, the strong hairline, muted words, 11 px 600, with a tooltip. **Draft:** the badge's own
    22 and 18 heights and its type, no ground, the strong hairline, muted words.
