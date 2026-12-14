@@ -35,9 +35,12 @@ committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on i
 heading's `hk-themes-bring-back` `display: flex` (no stage has one), the greyed tick line's cursor.
 A ticked checkbox answer's box is filled by the tick box's own rule (`[aria-checked="true"]` beside
 `[aria-pressed="true"]`): the catalogue's restyles check refused `.hk-answer` reaching into it.
-**Exact next step:** C (10 `topbar.js`, 15, 17–18 `themes.js`, 19 `scrollbar.js`; plan in
-`part-2-variants.md`), each committed as its suites pass, its faults by name, shown on `kit.html`;
-looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**Group C planned** (`part-2-variants.md`, *Group C*); **10 written, uncommitted** (kit.css, topbar.js,
+options.js, shell.js, INTERFACE.md, its check and 15 faults): the configurator suite passed (319 checks, 202 s, 1 at once at 1.2 GB
+free); the other suites not run (the top bar is the configurator's alone); its faults 0 run.
+**Exact next step:** 10's 15 faults by name (`node kit/web/test/faults.mjs` with the names after *shell More item does
+nothing*, ~15 min 1 at once), then commit and push; then 19, 17–18, 15 by the plan, each committed
+as its suites pass, its faults by name, shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps

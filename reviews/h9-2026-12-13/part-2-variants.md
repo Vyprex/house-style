@@ -189,3 +189,36 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   *Animations*, its speed `hk-segmented id="app-motion-levels"` (buttons `data-value`, its `change` heard in place of the click) with
   `hk-reset` (default `normal`), then the kinds; the track after the group. Its checks read `#app-motion-levels [aria-checked]` and click its first
   button, which hold; the stage's `.app-pick` CSS (`stage.html:76–78`) goes if nothing else uses it.
+
+## Group C, as planned to build (12-14; 10 written, uncommitted)
+
+- **10 (written, its suite run once; see STATUS § Now).** `kit.css` after `.hk-place > .hk-badge.hk-on-icon`: `.hk-dot` 7,
+  the accent, `.warn` amber, last in an `.hk-icon-button` at top 7 right 7 (5 on `.small`), a 2 px `--bg` ring; in a menu item
+  at its end (`margin-inline-start: auto`, 6 from the edge). `topbar.js`: `markOf` (a shown `.hk-badge.hk-on-icon` or `.hk-dot`),
+  `drawMenu` copies it to the item's end (a count as `.hk-badge.small`, `.warn` kept), the item's words the label before its
+  first `, `, its aria-label the whole; `markMore` writes More's dot (`.warn` if any folded mark is) and label (*More, something
+  new* / *More, something needs a look* / *More*), only where it changes; `marksChanged` from a MutationObserver on each bar's
+  end column (redraws an open menu, focus kept). Stage: topbar option `dot` (none / new / warn, on the stage only), `shell.js`
+  `dot`/`dotName` on Settings. `options.js`: icon-button's class `hk-dot`, a fixed line and a use line; topbar a use line.
+  `INTERFACE.md` at the top bar's More and the badge's on-an-icon. Check *top bar stage at 400, marks folded*; the bell-first
+  check's expectations moved (`turnItems` `New chapters19`, More's label). 15 faults after *shell More item does nothing*.
+  Not done: the rail's `.hk-place` takes no dot (no CSS); none asked.
+- **19 (B), read, nothing written.** `<hk-scrollbar side>`: a side region's bar (a sidebar, an inspector, a column of tabs),
+  at opacity 0 (`transition: opacity var(--motion)`), shown by `data-hk-in-use` which `scrollbar.js` sets while the pointer is
+  in the region (its `.hk-scroll`, or the `for` element) or on the bar, focus is within it, it scrolled in the last 800 ms
+  (the taste page's), or it is held (`hold`). The page's and a main view's bar stay as they are. Stage: `recipes/scrollbar.js`
+  has no options; give it `side` (onoff) on the first box, and add `scrollbar` to the option loop's list
+  (`configurator.test.mjs:57`). The configurator's own side panes (`app.js:493`, `.kc-side`) take `side`. `INTERFACE.md`: a rule
+  of where (*Stillness and layout*), the scrollbar part's `use` in `options.js:357`. Kit lines: `kit.css` 1174–1200.
+- **17 (side by side at 660, the arrow before the hex).** `themes.js` `makeDialog` (216): `.hk-themes-editor` 660 wide, the two
+  `.hk-themes-colour` rows in two columns; `.hk-themes-colour` has no rule (each `hk-color` only as wide as its head, the arrow
+  beside the square's middle): the picker `flex: 1`, the `hk-reset` on the head's line before the hex, as a stacked row's
+  (`taste.html` section 17 and its CSS at the `/* 17` line draw it).
+- **18 (only once saved).** `themes.js`: today `newCard` click calls `change(newPreset(before))` at once and an edit calls
+  `editChosen` → `change` per step (the app saves and paints). Wanted: the cards unchanged until *Create* / *Save* (Done
+  renamed Save), *Cancel*, Esc and × putting the colours back; the app still painted while editing. Open in the build: how the
+  app is painted with a draft that is not in its presets (`change` says the whole state; the app's `store.save` paints the
+  chosen preset): either the editor says `change` with the draft in the state and puts `before` back on cancel while drawing
+  the cards from the saved state alone, or a new event (`preview`) the app paints from. Decide with the code, `theme.js`
+  `themeStore.save` 371 and `paint` 225; `themes.test.mjs` holds the H8 checks that change.
+- **15 (C, Agora's).** Not read yet: `kit.css` Settings 2089–2096 and its `.hk-settings` grid; Agora `agora.css:9109` (above).
