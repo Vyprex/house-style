@@ -36,7 +36,10 @@ login run out, amber a wait that still works); the small ring; the dialog for co
 a rating in a grey line; a divider among tags; each status measured on its own tints. All 15 suites
 passed; its faults by name: 26 ran, 26 caught, 0 missed. To look at: the small ring at 0.4, muted
 grey, faint on its track.
-**Exact next step:** group B (8, 11, 12, 13, 16), then C (10 `topbar.js`, 15,
+**Group B (8, 11, 12, 13, 16) read and planned (12-14), nothing written:** `part-2-variants.md`, *Group B, as planned to
+build*, names every line, class, option and fault it touches; build from it without reading again.
+**Exact next step:** build group B as planned (CSS, `options.js`, `INTERFACE.md`, the five recipes, checks, faults),
+its suites, its faults by name, commit; then C (10 `topbar.js`, 15,
 17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`;
 looks in `taste.html`'s `<style>`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the

@@ -152,3 +152,40 @@ Two sessions have now read for this and drawn nothing: **draw from this file**, 
     shows one on the main view alone. **Draft:** a page's and a main view's own always; a side region's (a sidebar, an inspector,
     a column of tabs) only while the pointer or the keyboard is in the region or it scrolls, faded in and out, no room taken. *Weighed:* none at
     all there (nothing says there is more below, and no track to drag); as it is.
+
+## Group B, as planned to build (12-14; read for it, nothing written yet)
+
+Read whole for this, so the next session builds from it: `kit.css` answers 753–793, tick box 587–618, setting rows
+688–707, a group's heading action 724–733, Settings 2089–2096; `options.js` parts `answers` (250), `tick-boxes` (110),
+`setting` (585), `settings` (808), `motion` (98), themes' bring-back line (694); recipes `answers.js`, `tick-boxes.js`,
+`setting.js`, `settings.js`, `motion.js`; `configurator.test.mjs` 1–82 (every option value must change the stage and pass
+`alignAudit`; a new option wants an *option dead* fault as at faults 1476), its checks at 143–185 (motion), 330–345
+(setting), 366 (tick boxes), 439–460 (setting group, settings). Faults that quote lines near these (keep their texts
+whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536–1540, 1803, 1822–1823, 1868–1872.
+
+- **8 (C).** `answers`' `detail` becomes values `off` / `on` (*Beside, cut short*) / `under` (*Under, whole*): `.hk-answers.hk-described`,
+  each answer's words in a `<span>` (a bare text node cannot be set 600). New option `several` (onoff): `.hk-answers role="group"`,
+  each `button.hk-answer role="checkbox" aria-checked`, first child `<span class="hk-check hk-in-control" aria-hidden="true">` with
+  the `done` tick (`svg.hk-icon.hk-tick`), the app's click toggling; a Send after them on the stage, said. CSS, from `taste.html` 115–122:
+  `.hk-answers.hk-described > .hk-answer:not(.hk-own)` grid by rows, one column, `align-items: start`, row-gap 2, padding 9 16 10,
+  wrapping; words `:not(.hk-note, .hk-check)` 600, line-height 1.35; `.hk-note` there 12 px muted, `overflow: visible`, `text-wrap: pretty`;
+  `.hk-answer > .hk-check { align-self: center }`; one-line with box and note: columns max-content max-content 1fr; described with box:
+  `auto minmax(0, 1fr)`, column-gap 12, the box `grid-row: 1 / span 2`. Ticked: new rules `.hk-answer[aria-checked="true"] > .hk-check.hk-in-control`
+  (ground and tick) beside, not in, the `[aria-pressed="true"]` ones (faults 1536–1539 quote those). Rule 11 of `INTERFACE.md` says both.
+- **11.** After the heading, as a group's (not inside the `h2`, which `themes.js:319` and `options.js:694` say today: both reworded):
+  `.hk-settings-section:has(> .hk-heading + :is(.hk-on-heading, hk-themes-bring-back):not([hidden]))` a grid `minmax(0, 1fr) auto`, its
+  other children `grid-column: 1 / -1`; the button `align-self: start; margin-top: calc((40px - var(--control-small)) / 2); margin-inline-end: -10px`
+  (centred on the 40 line, the heading's 2 under it kept, its words ending with the groups). The settings stage draws one always (no
+  options there), its check: the words' end on the groups' edge, centred on the heading's line, the first group where it is without it.
+- **12.** New option `off` on `setting` (onoff): the gap row does nothing (*Only in the strip*): its control and `hk-reset` `inert`; the reason
+  `span.hk-setting-off`, stacked in the value's place after the `hk-reset`, beside as the label's grey line. CSS: `.hk-setting-row > [inert] { opacity: 0.38 }`,
+  `.hk-setting-off` faint, `.hk-setting-row.hk-stacked > .hk-setting-off { flex: none; white-space: nowrap }` (outranks the stacked `:not(…)` rule,
+  whose text faults quote), in the label 12 px. `hk-place` writes its name only into a `.hk-setting-value` (`controls.js:204`), so none when off.
+- **13.** `button.hk-tick-line` with `aria-pressed`: the in-control box, 12, the words, an `.hk-note` under them (column 2); greyed by `aria-disabled`,
+  all but the note at 0.38, the note saying why always. CSS from `taste.html` 155–157. In `tick-boxes` (classes, a `use` line, rule 1's words: *a
+  choice that goes with an answer about to be confirmed, never a setting*); its stage draws two under the boxes, one greyed, a press said.
+- **16.** The rule in `INTERFACE.md` (*Animations*, line 151) and `motion`'s `fixed`: in Settings the speed is one row as any setting, name and grey
+  line at the start, reset arrow and the four pills at the end, the kinds' switches under it. The motion stage drawn so: an `.hk-setting-group`
+  *Animations*, its speed `hk-segmented id="app-motion-levels"` (buttons `data-value`, its `change` heard in place of the click) with
+  `hk-reset` (default `normal`), then the kinds; the track after the group. Its checks read `#app-motion-levels [aria-checked]` and click its first
+  button, which hold; the stage's `.app-pick` CSS (`stage.html:76–78`) goes if nothing else uses it.
