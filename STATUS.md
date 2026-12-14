@@ -31,16 +31,20 @@ first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
 **Part 2 answered by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*). **Group A
 committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on its track.
-**Group B (8, 11, 12, 13, 16) all written, uncommitted** (`git diff`; plan in `part-2-variants.md`):
-code, `INTERFACE.md`, checks (`configurator.test.mjs` 7h, the settings and motion stages), 33 new faults
-+ 1476's text, 0 run. Unfaulted: a section heading's `hk-themes-bring-back` `display: flex` (no stage
-has one), the greyed tick line's cursor. One configurator run (before the last test edits): 1 failed,
-*answers stage (several=on&detail=under)*, the box −0.5 off the answer's middle (padding 9/10):
-measure it against its words' top and its note's bottom.
-**Exact next step:** that fix; the suites (configurator, controls), fix what fails; the 34 faults by
-name (~35 min, 1 at once at 0.8 GB free), counted by `--list` first; commit with the numbers; then C
-(10 `topbar.js`, 15, 17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown
-on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**Group B (8, 11, 12, 13, 16) written, uncommitted** (`git diff`). 12-14: all 15 suites passed (493 s,
+1 at once); its 35 faults by name, 35 ran, 32 caught, 2 missed, 1 did not run (2077 s); fixed since
+(the described check null-safe, the several check measuring the detail beside 12 after the words,
+the tick line's redundant aria-disabled guard and its fault dropped, the box fill moved, 4 picture
+chip faults' texts); then 8 by name, 8 ran, 6 caught, 2 not as they should be: *answer under option
+dead* not caught by its check (other checks failed: retarget its check to *answers stage: described*),
+*several detail away from its words* missed again (look at the stage with the rule gone: where does
+the note stand?). Fix those two, rerun them by name, then commit with all these numbers. Unfaulted: a section
+heading's `hk-themes-bring-back` `display: flex` (no stage has one), the greyed tick line's cursor.
+A ticked checkbox answer's box is filled by the tick box's own rule (`[aria-checked="true"]` beside
+`[aria-pressed="true"]`): the catalogue's restyles check refused `.hk-answer` reaching into it.
+**Exact next step:** the two faults above, B's commit; then C (10 `topbar.js`, 15, 17–18 `themes.js`, 19 `scrollbar.js`; plan in
+`part-2-variants.md`), each committed as its suites pass, its faults by name, shown on `kit.html`;
+looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
