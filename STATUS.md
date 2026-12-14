@@ -31,15 +31,14 @@ first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
 **Part 2 answered by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*). **Group A
 committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on its track.
-**Group B (8, 11, 12, 13, 16) half written, uncommitted** (`git diff`; plan: `part-2-variants.md`,
-*Group B, as planned to build*): 8, 11, 12, 13's CSS, recipes, `options.js`; no suite run, 0 faults.
-**Left:** 16 whole (`motion.js`: a `.hk-setting-group` *Animations*, icon `animations`; the speed a
-row, `hk-segmented id="app-motion-levels"` + `hk-reset` default normal, its `change` heard; the kinds'
-rows in the group, `#app-motion-kinds` out of checks 165, 172 and `stage.html:83`; `.app-pick` out;
-motion's `fixed`; `INTERFACE.md:151`). `INTERFACE.md` rules 1, 11, *A setting*, Settings. Checks:
-line 366 counts `.hk-check:not(.hk-in-control)` (now 5); stage checks for 8, 11, 12, 13. Faults:
-1476's text now `o.detail !== 'off'`; *option dead* for `several`, `off`, `under`; each new CSS rule.
-**Exact next step:** 16, then INTERFACE.md, checks, faults; suites, faults by name, commit; then C
+**Group B (8, 11, 12, 13, 16) all written, uncommitted** (`git diff`; plan in `part-2-variants.md`):
+code, `INTERFACE.md`, checks (`configurator.test.mjs` 7h, the settings and motion stages), 33 new faults
++ 1476's text, 0 run. Unfaulted: a section heading's `hk-themes-bring-back` `display: flex` (no stage
+has one), the greyed tick line's cursor. One configurator run (before the last test edits): 1 failed,
+*answers stage (several=on&detail=under)*, the box −0.5 off the answer's middle (padding 9/10):
+measure it against its words' top and its note's bottom.
+**Exact next step:** that fix; the suites (configurator, controls), fix what fails; the 34 faults by
+name (~35 min, 1 at once at 0.8 GB free), counted by `--list` first; commit with the numbers; then C
 (10 `topbar.js`, 15, 17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown
 on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
