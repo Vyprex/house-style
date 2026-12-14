@@ -29,19 +29,19 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
-**Part 2 answered whole by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*; 17's
-arrow before the hex, 19 B, 1 green and red offered, the accent kept). **Group A (1, 2, 4, 5, 6, 7,
-14) committed (12-14):** green, red and outlined badges; red notices and state lines (red says a
-login run out, amber a wait that still works); the small ring; the dialog for code (`width=extra`);
-a rating in a grey line; a divider among tags; each status measured on its own tints. All 15 suites
-passed; its faults by name: 26 ran, 26 caught, 0 missed. To look at: the small ring at 0.4, muted
-grey, faint on its track.
-**Group B (8, 11, 12, 13, 16) read and planned (12-14), nothing written:** `part-2-variants.md`, *Group B, as planned to
-build*, names every line, class, option and fault it touches; build from it without reading again.
-**Exact next step:** build group B as planned (CSS, `options.js`, `INTERFACE.md`, the five recipes, checks, faults),
-its suites, its faults by name, commit; then C (10 `topbar.js`, 15,
-17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown on `kit.html`;
-looks in `taste.html`'s `<style>`. Then the gate (above); at H9's tag `version` in `options.js`.
+**Part 2 answered by the owner (12-13)** (`part-2-variants.md`, *The owner's answers*). **Group A
+committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on its track.
+**Group B (8, 11, 12, 13, 16) half written, uncommitted** (`git diff`; plan: `part-2-variants.md`,
+*Group B, as planned to build*): 8, 11, 12, 13's CSS, recipes, `options.js`; no suite run, 0 faults.
+**Left:** 16 whole (`motion.js`: a `.hk-setting-group` *Animations*, icon `animations`; the speed a
+row, `hk-segmented id="app-motion-levels"` + `hk-reset` default normal, its `change` heard; the kinds'
+rows in the group, `#app-motion-kinds` out of checks 165, 172 and `stage.html:83`; `.app-pick` out;
+motion's `fixed`; `INTERFACE.md:151`). `INTERFACE.md` rules 1, 11, *A setting*, Settings. Checks:
+line 366 counts `.hk-check:not(.hk-in-control)` (now 5); stage checks for 8, 11, 12, 13. Faults:
+1476's text now `o.detail !== 'off'`; *option dead* for `several`, `off`, `under`; each new CSS rule.
+**Exact next step:** 16, then INTERFACE.md, checks, faults; suites, faults by name, commit; then C
+(10 `topbar.js`, 15, 17–18 `themes.js`, 19 `scrollbar.js`), each committed as its suites pass, shown
+on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
