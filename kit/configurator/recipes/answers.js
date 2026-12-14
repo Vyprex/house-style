@@ -4,24 +4,28 @@
 // the danger red, and one's own answer last, a chapter typed and set; with it, a status changed on
 // both sides, another status picked as one's own. Then, with the grid, a series to match on
 // AniList: its candidates two to a line, and with one's own answer a search under them.
-// Under them, the same answers picked and then confirmed, a radio group, as a page of steps has them.
-// What was answered is said under them.
+// Under them, the same answers picked and then confirmed, a radio group, as a page of steps has them;
+// with several, what to bring over from AniList, several at once, each with its tick box, then Send.
+// The detail stands beside the words, cut short, or under them whole (.hk-described, Agora's
+// question cards), the words then in a <span> of their own. What was answered is said under them.
 
 import { coverOf, esc } from '../common.js';
 
 /** The part's markup; `print` names the covers as files, for the markup shown to copy. */
 function markup(o, { print = false } = {}) {
-    const detail = text => (o.detail === 'on' ? `<span class="hk-note">${text}</span>` : '');
+    const detail = text => (o.detail !== 'off' ? `<span class="hk-note">${text}</span>` : '');
+    // Described, each answer's words in a <span>, set bold over the detail; a bare text node cannot be.
+    const under = o.detail === 'under', words = text => (under ? `<span>${text}</span>` : text), described = under ? ' hk-described' : '';
     const danger = o.danger === 'on' ? `
-    <button class="hk-answer danger">Delete 7 chapters${detail('1.2 GB on this PC')}</button>` : '';
+    <button class="hk-answer danger">${words('Delete 7 chapters')}${detail('1.2 GB on this PC')}</button>` : '';
     const own = o.own === 'on' ? `
     <div class="hk-answer hk-own" id="own-chapter" role="group" aria-labelledby="own-chapter-name"><span id="own-chapter-name">Another chapter${detail('One neither device has')}</span>
         Read up to <hk-number class="small" min="0" max="91" placeholder="—" label="Chapter read up to"></hk-number> of 91 <button class="hk-button small" aria-disabled="true" data-tip="Nothing typed yet">Set</button></div>` : '';
     const status = own ? `
 <p class="hk-note">Reading on this PC, Completed on AniList:</p>
-<div class="hk-answers" id="answer-status" aria-label="The Lantern Keeper: a status changed on both sides">
-    <button class="hk-answer">Keep Reading${detail('This PC')}</button>
-    <button class="hk-answer">Keep Completed${detail('AniList')}</button>
+<div class="hk-answers${described}" id="answer-status" aria-label="The Lantern Keeper: a status changed on both sides">
+    <button class="hk-answer">${words('Keep Reading')}${detail('This PC')}</button>
+    <button class="hk-answer">${words('Keep Completed')}${detail('AniList')}</button>
     <div class="hk-answer hk-own" role="group" aria-labelledby="own-status-name"><span id="own-status-name">Another status${detail('One neither side has')}</span>
         <hk-status menu="own-statuses" value="" placeholder="Pick a status"></hk-status></div>
 </div>
@@ -45,20 +49,36 @@ ${candidates.map(c => `        <button class="hk-answer"><img class="hk-picture"
         ${search('Search AniList')}
         ${search('Or paste a link')}</div>` : ''}
 </div>` : '';
-    return `<div class="hk-answers" id="answer-now" aria-label="The Lantern Keeper: read further elsewhere">
-    <button class="hk-answer">Keep 56${detail('This PC · read up to chapter 56')}</button>
-    <button class="hk-answer">Keep 61${detail('AniList · read up to chapter 61 on 12 November')}</button>
-    <button class="hk-answer">Leave it for now${detail('Asked again at the next sync')}</button>${danger}${own}
+    // Several of a set in one answer: each answer a checkbox holding the kit's tick box, its words in a
+    // <span> after it, then Send.
+    const box = '<span class="hk-check hk-in-control" aria-hidden="true"><svg class="hk-icon hk-tick" data-icon="done"></svg></span>';
+    const several = o.several === 'on' ? `
+<p class="hk-note">Several at once, then sent:</p>
+<div class="hk-answers${described}" id="answer-several" role="group" aria-label="What to bring over from AniList">
+${[['Chapters read', 'Up to chapter 61, read on 12 November on the other device', true], ['Score', '8 of 10, given on AniList', false], ['Status', 'Completed, set on AniList after the last chapter', true]]
+        .map(([w, d, on]) => `    <button class="hk-answer" role="checkbox" aria-checked="${on}">${box}<span>${w}</span>${detail(d)}</button>`).join('\n')}
+</div>
+<button class="hk-button small" id="answer-send">Send</button>` : '';
+    return `<div class="hk-answers${described}" id="answer-now" aria-label="The Lantern Keeper: read further elsewhere">
+    <button class="hk-answer">${words('Keep 56')}${detail('This PC · read up to chapter 56')}</button>
+    <button class="hk-answer">${words('Keep 61')}${detail('AniList · read up to chapter 61 on 12 November')}</button>
+    <button class="hk-answer">${words('Leave it for now')}${detail('Asked again at the next sync')}</button>${danger}${own}
 </div>${status}${grid}
 <p class="hk-note">Picked, then confirmed, as on a page of steps:</p>
-<div class="hk-answers" role="radiogroup" aria-label="Which reading to keep">
-    <button class="hk-answer" role="radio" aria-checked="true">Keep 56${detail('This PC')}</button>
-    <button class="hk-answer" role="radio" aria-checked="false" tabindex="-1">Keep 61${detail('AniList')}</button>
-</div>`;
+<div class="hk-answers${described}" role="radiogroup" aria-label="Which reading to keep">
+    <button class="hk-answer" role="radio" aria-checked="true">${words('Keep 56')}${detail('This PC')}</button>
+    <button class="hk-answer" role="radio" aria-checked="false" tabindex="-1">${words('Keep 61')}${detail('AniList')}</button>
+</div>${several}`;
 }
 
 function setup(root, o, { said }) {
     for (const a of root.querySelectorAll(':is(#answer-now, #answer-status) > button.hk-answer')) a.addEventListener('click', () => { said.textContent = `Answered: ${a.firstChild.textContent}`; });
+    // Several: a press ticks or unticks, as the app's own code sets its state; Send says what is ticked.
+    const ticks = [...root.querySelectorAll('#answer-several > [role="checkbox"]')];
+    for (const t of ticks) t.addEventListener('click', () => t.setAttribute('aria-checked', String(t.getAttribute('aria-checked') !== 'true')));
+    root.querySelector('#answer-send')?.addEventListener('click', () => {
+        said.textContent = `Sent: ${ticks.filter(t => t.getAttribute('aria-checked') === 'true').map(t => t.querySelector('.hk-check + span').textContent).join(', ') || 'nothing'}`;
+    });
     for (const a of root.querySelectorAll('.hk-grid > .hk-answer')) a.addEventListener('click', () => { said.textContent = `Answered: ${a.querySelector('.hk-row-text > span').textContent}`; });
     // Another status: a pick answers at once, said by the picker.
     root.querySelector('#answer-status hk-status')?.addEventListener('change', e => { said.textContent = `Answered: ${e.target.querySelector('.hk-status-name').textContent}`; });

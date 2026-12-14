@@ -317,7 +317,7 @@ define('hk-themes', HkThemes);
 
 /**
  * <hk-themes-bring-back for="themes">: Bring back deleted themes, a quiet button at the end of the
- * heading over the hk-themes it names (a section's, in it; a group of settings', just after it), there
+ * heading over the hk-themes it names (a Settings section's or a group of settings', just after it), there
  * only while a shipped theme is deleted. A press brings
  * each back in its place, saying so with an Undo, and leaves focus on the theme on.
  */

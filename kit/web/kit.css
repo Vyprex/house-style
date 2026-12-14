@@ -592,10 +592,10 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
 /* Its options, before its own states, so its own edge under the pointer still shows on it. In a
    control (.hk-in-control: a chip with a picture, the control a press anywhere on ticks): the box
    shows the state of what holds it, its edge in ink under the pointer with it, ticked in the accent
-   while it is pressed. */
-:not([aria-pressed="true"], :disabled, [aria-disabled="true"]):hover > .hk-check.hk-in-control { border-color: var(--text); }
-[aria-pressed="true"] > .hk-check.hk-in-control { border-color: var(--accent); background: var(--accent); }
-[aria-pressed="true"] > .hk-check.hk-in-control > .hk-tick { opacity: 1; scale: 1; transition: opacity var(--motion-quick), scale var(--motion-quick) var(--ease); }
+   while it is pressed, or checked (an answer of several, role="checkbox"). */
+:not([aria-pressed="true"], [aria-checked="true"], :disabled, [aria-disabled="true"]):hover > .hk-check.hk-in-control { border-color: var(--text); }
+:is([aria-pressed="true"], [aria-checked="true"]) > .hk-check.hk-in-control { border-color: var(--accent); background: var(--accent); }
+:is([aria-pressed="true"], [aria-checked="true"]) > .hk-check.hk-in-control > .hk-tick { opacity: 1; scale: 1; transition: opacity var(--motion-quick), scale var(--motion-quick) var(--ease); }
 /* Beside a heading (.hk-on-heading: a group's pick-all), in a line set on the baseline: on the
    heading's letters, its foot on that baseline raised by its half less half the heading's capitals
    (cap, in the heading's size). */
@@ -616,6 +616,19 @@ hk-switch, hk-cycle, hk-reset { display: inline-flex; align-items: center; flex:
    its edge in ink under the pointer; ticked, the accent, under the pointer too. */
 .hk-check.hk-on-picture { background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.7); }
 .hk-check.hk-on-picture:is([aria-checked="true"], [aria-checked="mixed"]) { background: var(--accent); border-color: var(--accent); }
+/* With words of its own (.hk-tick-line; H9, item 13, Manhwara's TickLine): a choice that goes with an
+   answer about to be confirmed (Send the 12 changes waiting first, in a dialog), never a setting. A
+   button with aria-pressed, pressed anywhere on its line: the box in it (.hk-in-control) first, 12
+   before its words, centred on their line; a grey line under the words (.hk-note) where there is one.
+   Greyed (aria-disabled), all but the grey line at 0.38, and the line says why; it stays once the
+   box can be ticked, so nothing moves as the answer is picked. */
+.hk-tick-line {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); row-gap: 2px;
+    width: 100%; padding: 0; border: 0; background: none; color: var(--text); text-align: left;
+}
+.hk-tick-line > .hk-note { grid-column: 2; }
+.hk-tick-line[aria-disabled="true"] { cursor: default; }
+.hk-tick-line[aria-disabled="true"] > :not(.hk-note) { opacity: 0.38; }
 
 /* 10. A slider: its value beside it, typed on a click; the reset arrow's place is kept either way
    where it has a default. In a stacked setting row its value and arrow stand on the name's line.
@@ -705,6 +718,14 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
 .hk-stacked > .hk-setting-value { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hk-stacked > hk-reset { margin-block: calc((1lh - var(--control-small)) / 2); }
 .hk-stacked > :not(.hk-setting-label, .hk-setting-value, hk-reset) { flex: 1 0 100%; min-width: 0; }
+/* Doing nothing now (H9, item 12; Manhwara's Setting off): a setting that would change nothing while
+   another holds (the gap between pages, read only in the strip). Its control and reset arrow inert
+   at 0.38; its reason (.hk-setting-off) in the faint grey where its value would stand: stacked, at
+   the name line's end after the arrow; beside, as the name's grey line, 12 px. No row changes height. */
+.hk-setting-row > [inert] { opacity: 0.38; }
+.hk-setting-off { color: var(--text-faint); }
+.hk-setting-row.hk-stacked > .hk-setting-off { flex: none; white-space: nowrap; }
+.hk-setting-label > .hk-setting-off { font-size: var(--type-small); }
 /* A group of settings (.hk-setting-group, H5, item 16; Manhwara's Settings box), a part: its rows
    under its heading, padding 18 20, 12 corners; the heading (.hk-setting-group-head) 13 px 600, an
    icon 16 in the accent 8 before it, 16 under it; the rows 16 apart, no hairline between them. Its
@@ -748,7 +769,7 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
    (controls.js). Under the pointer the grey
    shade, as every control's: the accent there would say *chosen* before anything is (H4). A grid,
    so its words and their grey line of detail share a baseline while the line stays centred; the
-   detail 12 after the words, cut with … where the line is short. */
+   detail 12 after the words, cut with … where the line is short, or under them (.hk-described). */
 /* One column that never widens what holds the answers: a line too narrow cuts its words. */
 .hk-answers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .hk-answer {
@@ -760,6 +781,21 @@ hk-slider.hk-slider-on-line > .hk-slider-room { margin-block: calc((1lh - 28px) 
 .hk-answer[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .hk-answer:has(> .hk-note) { grid-template-columns: max-content minmax(0, 1fr); }
 .hk-answer .hk-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-secondary); color: var(--text-faint); }
+/* Described (.hk-described on the answers; H9, item 8, Agora's question cards): each answer's words
+   (a <span>, so they can be bold) over its grey line of detail, both whole and wrapping, never cut:
+   the words 600, the detail 2 under them, 12 px in the muted grey; padding 9 16 10. One's own
+   answer keeps its one line. */
+.hk-answers.hk-described > .hk-answer:not(.hk-own) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 2px; padding: 9px var(--space-4) 10px; white-space: normal; }
+.hk-described > .hk-answer:not(.hk-own) > :not(.hk-note, .hk-check) { font-weight: var(--weight-strong); line-height: 1.35; }
+.hk-described > .hk-answer:not(.hk-own) > .hk-note { overflow: visible; font-size: var(--type-small); line-height: 1.4; color: var(--text-muted); text-wrap: pretty; }
+/* Several of a set in one answer (rule 1; H9, item 8): a group of checkboxes (role="group", each
+   answer role="checkbox" with aria-checked), each holding first the kit's tick box in a control
+   (.hk-check.hk-in-control), 12 before its words and centred on the answer; ticked, the box filled
+   in the accent (the box's own rule, by aria-checked) and the answer picked as a radio's is. Described, the box beside both lines. */
+.hk-answer > .hk-check { align-self: center; }
+.hk-answer:has(> .hk-check):has(> .hk-note) { grid-template-columns: max-content max-content minmax(0, 1fr); }
+.hk-answers.hk-described > .hk-answer:has(> .hk-check) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); }
+.hk-described > .hk-answer > .hk-check { grid-row: 1 / span 2; }
 /* A note among the answers (nothing found, under one's own answer) inset to their words, past the border. */
 .hk-answers > .hk-note { margin: 0; padding: 0 calc(var(--space-4) + 1px); }
 /* One's own answer (.hk-own, always the last; H4): the same box, not a button but a group, so no
@@ -2094,3 +2130,11 @@ hk-more[data-hk-unfolding] > p { transition: height var(--motion) var(--ease); }
 .hk-settings-side > .hk-title { display: flex; align-items: center; min-height: 40px; }
 .hk-settings-section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 .hk-settings-section > .hk-heading { display: flex; align-items: center; min-height: 40px; margin-bottom: 2px; }
+/* An action at the heading's end (H9, item 11; Manhwara's Bring back deleted themes): as a group's,
+   the quiet button of a heading's line (.hk-button.quiet.hk-on-heading, or <hk-themes-bring-back>)
+   just after the heading, not in it, 12 after it: centred on its line of 40, its words ending with
+   the groups' edge, taking no height, so its coming and going moves nothing under it. A grid only
+   while it is there, every other child across both columns. */
+.hk-settings-section:has(> .hk-heading + :is(.hk-on-heading, hk-themes-bring-back):not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.hk-settings-section:has(> .hk-heading + :is(.hk-on-heading, hk-themes-bring-back):not([hidden])) > :not(.hk-heading, .hk-on-heading, hk-themes-bring-back) { grid-column: 1 / -1; }
+.hk-settings-section > .hk-heading + :is(.hk-button.quiet.hk-on-heading, hk-themes-bring-back) { display: flex; align-self: start; margin-top: calc((40px - var(--control-small)) / 2); margin-inline-end: -10px; }

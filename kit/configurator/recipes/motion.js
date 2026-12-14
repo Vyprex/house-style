@@ -1,32 +1,33 @@
-// Motion, as its card on the checks' page drew it: the animations' four levels in a row of pills,
-// a box that moves along its track when pressed, then a switch for each of the kit's kinds with what
-// it moves. No options on the stage: the levels and kinds are the kit's. What is chosen is kept by
-// the kit's store (house-kit's), so the system's reduced motion starts it at Off until one is chosen;
-// it is told to the configurator's top bar by a message, and one picked there is heard here. Off
-// overrides every switch, so under it they are held off.
+// Motion, as Settings shows it (H9, item 16; Agora's Animations): a group of settings, Animations,
+// its speed one row as any setting, the name and its grey line at the start, the reset arrow and the
+// four levels' pills at the end, then a switch for each of the kit's kinds with what it moves; under
+// the group a box that moves along its track when pressed. No options on the stage: the levels and
+// kinds are the kit's. What is chosen is kept by the kit's store (house-kit's), so the system's
+// reduced motion starts it at Off until one is chosen; it is told to the configurator's top bar by a
+// message, and one picked there is heard here. Off overrides every switch, so under it they are held off.
 
 import { motionLevels, motionKinds, motionStore, setMotion } from '../../web/theme.js';
 
 /** The part's markup; nothing differs for the markup shown to copy. */
 function markup() {
-    return `<div class="app-pick" role="radiogroup" aria-label="Animations" id="app-motion-levels">
-${motionLevels.map(m => `    <button role="radio" aria-checked="false" data-level="${m.id}">${m.label}</button>`).join('\n')}
-</div>
-<button class="app-bare app-motion-track" id="app-motion-track" aria-label="Move"><span class="app-motion-dot"></span></button>
-<div class="app-motion-kinds" id="app-motion-kinds">
+    return `<section class="hk-setting-group" aria-labelledby="app-motion-head" style="max-width: 520px">
+    <h3 class="hk-setting-group-head" id="app-motion-head"><svg class="hk-icon" data-icon="animations"></svg>Animations</h3>
+    <div class="hk-setting-row"><span class="hk-setting-label"><span id="app-motion-name">Speed</span><span class="hk-note">Off stills everything that moves</span></span>
+        <hk-reset for="app-motion-levels"></hk-reset><hk-segmented id="app-motion-levels" default="normal" aria-labelledby="app-motion-name">${motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('')}</hk-segmented></div>
 ${motionKinds.map(k => `    <div class="hk-setting-row"><span class="hk-setting-label">${k.label}<span class="hk-note">${k.moves}</span></span>
         <hk-switch data-kind="${k.id}" label="${k.label}"></hk-switch></div>`).join('\n')}
-</div>`;
+</section>
+<button class="app-bare app-motion-track" id="app-motion-track" aria-label="Move"><span class="app-motion-dot"></span></button>`;
 }
 
 function setup(root) {
     const kept = motionStore('house-kit');
     let { level, off } = kept.load();
-    const levels = root.querySelector('#app-motion-levels'), kinds = root.querySelector('#app-motion-kinds');
+    const levels = root.querySelector('#app-motion-levels'), kinds = root.querySelectorAll('hk-switch[data-kind]');
     function show() {
         setMotion(level, off);
-        for (const b of levels.querySelectorAll('button')) b.setAttribute('aria-checked', String(b.dataset.level === level));
-        for (const s of kinds.querySelectorAll('hk-switch')) {
+        levels.value = level;
+        for (const s of kinds) {
             s.checked = !off.includes(s.dataset.kind);
             s.toggleAttribute('disabled', level === 'off');
             if (level === 'off') s.dataset.tip = 'Animations are Off'; else delete s.dataset.tip;
@@ -37,12 +38,10 @@ function setup(root) {
         show();
         if (parent !== window) parent.postMessage({ motion: level, off }, location.origin);
     }
-    levels.addEventListener('click', e => {
-        const b = e.target.closest('button[data-level]');
-        if (b) { level = b.dataset.level; chosen(); }
-    });
-    kinds.addEventListener('change', e => {
-        const k = e.target.dataset.kind;
+    // The pills' change, a press or the reset arrow's; a switch's change is the kind's.
+    levels.addEventListener('change', e => { level = e.detail.value; chosen(); });
+    for (const s of kinds) s.addEventListener('change', e => {
+        const k = s.dataset.kind;
         off = e.detail.value ? off.filter(o => o !== k) : [...off, k];
         chosen();
     });

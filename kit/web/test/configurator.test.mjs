@@ -159,17 +159,31 @@ const moved = JSON.parse(await inStage(`JSON.stringify([d.getElementById('app-mo
 await unslow();
 ok(moved[0].width > 200 && Math.abs(moved[0].right - 8 - moved[1].right) < 0.5,
     `motion stage: the box moves to the track's far end, 8 from it (track ${Math.round(moved[0].left)}–${Math.round(moved[0].right)}, box ${Math.round(moved[1].left)}–${Math.round(moved[1].right)})`);
+// The speed one row as any setting (H9, item 16): the group's first, its name at the row's start, the
+// pills at its end with the reset arrow before them, the kinds' four rows under it in the group; at
+// Normal the arrow away, off it shown, and pressed it puts Normal back on the stage and the top bar.
+const speed = JSON.parse(await inStage(`(() => { const s = d.getElementById('app-motion-levels'), row = s.closest('.hk-setting-row'), g = s.closest('.hk-setting-group'), r = e => e?.getBoundingClientRect() ?? {};
+    return JSON.stringify({ row: r(row), pills: r(s), arrow: r(row.querySelector('hk-reset')), label: r(row.querySelector('.hk-setting-label')), away: !!row.querySelector('hk-reset button')?.classList.contains('away'),
+        first: g?.querySelector('.hk-setting-row') === row, kinds: g?.querySelectorAll('.hk-setting-row hk-switch[data-kind]').length }); })()`));
+ok(speed.first && speed.kinds === 4 && Math.abs(speed.pills.right - speed.row.right) < 0.5 && speed.arrow.right <= speed.pills.left + 0.5
+    && Math.abs(speed.label.left - speed.row.left) < 0.5 && speed.label.right <= speed.arrow.left + 0.5 && speed.away,
+    `motion stage: the speed one row, name at its start, the arrow and pills at its end, the kinds under it (${JSON.stringify({ ...speed, row: Math.round(speed.row.left) + '–' + Math.round(speed.row.right), pills: Math.round(speed.pills.left) + '–' + Math.round(speed.pills.right), arrow: Math.round(speed.arrow.left) + '–' + Math.round(speed.arrow.right), label: Math.round(speed.label.left) + '–' + Math.round(speed.label.right) })})`);
+await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
+ok(await until(`!!document.querySelector('.kc-stage iframe').contentDocument.querySelector('hk-reset[for="app-motion-levels"] button:not(.away)')`), 'motion stage: off Normal, the speed\'s reset arrow shown');
+await inStage(`d.querySelector('hk-reset[for="app-motion-levels"] button')?.click()`);
+ok(await until(`document.getElementById('kc-motion').getAttribute('value') === 'normal' && document.querySelector('.kc-stage iframe').contentDocument.getElementById('app-motion-levels').value === 'normal'`),
+    'motion stage: the speed\'s reset arrow puts Normal back, there and on the top bar');
 // The kinds (H7): one switched off on the stage is the stage's and the top bar's, and stays so as a
 // level is picked on the top bar; under Off the switches are held off.
 const roots = `JSON.stringify([document, document.querySelector('.kc-stage iframe').contentDocument].map(d => d.documentElement.dataset.motion + ':' + d.documentElement.dataset.motionOff))`;
-const fadesSwitch = `d.querySelector('#app-motion-kinds hk-switch[data-kind="fades"]')`;
+const fadesSwitch = `d.querySelector('hk-switch[data-kind="fades"]')`;
 await inStage(`${fadesSwitch}.querySelector('button').click()`);
 ok(await until(`${roots} === '["normal:fades","normal:fades"]'`), `motion stage: fades switched off there, off on the stage and the top bar (${await p.js(roots)})`);
 await p.js(`document.querySelector('#kc-motion [data-value="slow"]').click()`);
 ok(await until(`${roots} === '["slow:fades","slow:fades"]'`) && await inStage(`!${fadesSwitch}.checked`),
     `motion stage: a level picked on the top bar, fades stay off (${await p.js(roots)})`);
 await p.js(`document.querySelector('#kc-motion [data-value="off"]').click()`);
-ok(await until(`[...document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('#app-motion-kinds hk-switch')].every(s => s.hasAttribute('disabled'))`),
+ok(await until(`[...document.querySelector('.kc-stage iframe').contentDocument.querySelectorAll('hk-switch[data-kind]')].every(s => s.hasAttribute('disabled'))`),
     'motion stage: under Off every kind\'s switch is held off');
 await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
 await inStage(`${fadesSwitch}.querySelector('button').click()`);
@@ -358,13 +372,88 @@ await opened('#slider?mark=on');
 const markedStage = await marksAt();
 ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider stage: the mark on each track at its default with it, none without (${JSON.stringify({ unmarkedStage, markedStage })})`);
 
+// 7h. H9's group B on their stages. Answers described (item 8): the words 600 over their detail, 2
+// under them at their start, 12 px, nothing cut; padding 9 16 10.
+const r6 = x => Math.round(x * 10) / 10;
+await onStage('detail=under', 1400, 'answers');
+const described = JSON.parse(await p.js(`(() => { const a = document.querySelector('#answer-now > .hk-answer'), w = a.querySelector(':scope > span:not(.hk-note)'), n = a.querySelector(':scope > .hk-note'), r = e => e.getBoundingClientRect(), s = getComputedStyle;
+    const cut = [...document.querySelectorAll('#stage .hk-described > .hk-answer:not(.hk-own) > *')].filter(x => x.scrollWidth > x.clientWidth + 1).length;
+    if (!w || !n) return JSON.stringify({ words: !!w, note: !!n }); // not described: the check fails, never throws
+    return JSON.stringify({ weight: s(w).fontWeight, size: s(n).fontSize, under: r(n).top - r(w).bottom, start: r(n).left - r(w).left, cut, padding: s(a).padding }); })()`));
+ok(described.weight === '600' && described.size === '12px' && Math.abs(described.under - 2) < 0.5 && Math.abs(described.start) < 0.5 && described.cut === 0 && described.padding === '9px 16px 10px',
+    `answers stage: described, the words 600 over their detail, 2 under at their start, 12 px, none cut, padding 9 16 10 (${JSON.stringify({ ...described, under: r6(described.under), start: r6(described.start) })})`);
+// Several at once (item 8): a group of checkboxes, the box 12 before the words and centred on the
+// answer, on a line or described; the detail beside, 12 after the words; a press ticks one, its box
+// then filled as a ticked one's, the answer picked in the accent's edge; Send says what is ticked.
+const r6In = 'const r6 = x => Math.round(x * 10) / 10;';
+const severalAt = `(() => { ${r6In} const b = [...document.querySelectorAll('#answer-several > [role="checkbox"]')], r = e => e.getBoundingClientRect();
+    return JSON.stringify({ role: document.getElementById('answer-several')?.getAttribute('role'), checked: b.map(x => x.getAttribute('aria-checked')).join(),
+        lines: b.map(x => { const box = r(x.querySelector(':scope > .hk-check')), words = r(x.querySelector('.hk-check + span')), n = x.querySelector(':scope > .hk-note'), note = n && r(n), under = !!x.closest('.hk-described');
+            // Described, centred on its two lines (the padding 9 over 10 under); else on the answer.
+            const [top, bottom] = note && under ? [words.top, note.bottom] : [r(x).top, r(x).bottom];
+            // Beside, from where the words' text ends: their box stretches with its column.
+            const text = document.createRange(); text.selectNodeContents(x.querySelector('.hk-check + span'));
+            return [r6(words.left - box.right), r6((box.top + box.bottom) / 2 - (top + bottom) / 2), note && !under ? r6(note.left - text.getBoundingClientRect().right) : null]; }),
+        grounds: b.map(x => getComputedStyle(x.querySelector('.hk-check')).backgroundColor), edges: b.map(x => getComputedStyle(x).borderColor),
+        ticks: b.map(x => getComputedStyle(x.querySelector('.hk-tick')).opacity), said: document.getElementById('said').textContent }); })()`;
+for (const q of ['several=on', 'several=on&detail=on', 'several=on&detail=under']) {
+    await onStage(q, 1400, 'answers');
+    const was = JSON.parse(await p.js(severalAt));
+    await p.click('#answer-several > [role="checkbox"]:nth-child(2)'); await eased();
+    await p.click('#answer-send'); await settled();
+    const now = JSON.parse(await p.js(severalAt));
+    ok(was.role === 'group' && was.checked === 'true,false,true' && now.checked === 'true,true,true' && was.lines.every(([gap, mid, beside]) => gap === 12 && Math.abs(mid) < 0.5 && (q === 'several=on&detail=on' ? beside === 12 : beside === null))
+        && was.grounds[1] !== was.grounds[0] && now.grounds[1] === was.grounds[0] && was.ticks.join() === '1,0,1' && now.ticks[1] === '1' && now.edges[1] === was.edges[0] && was.edges[1] !== was.edges[0]
+        && now.said === 'Sent: Chapters read, Score, Status',
+        `answers stage (${q}): a group of checkboxes, the box 12 before the words, centred${q === 'several=on&detail=on' ? ', the detail 12 after them' : ''}; a press ticks Score as the ticked are drawn; Send says the three (${JSON.stringify({ was, now })})`);
+}
+// A setting doing nothing now (item 12): the gap's pills and arrow at 0.38, a press on them doing
+// nothing; beside, its reason under the name, 12 px in the faint grey; stacked, at the name line's
+// end, and no value in words; the row no higher than when it does something.
+const offAt = `(() => { ${r6In} const row = document.getElementById('app-gap').closest('.hk-setting-row'), why = row.querySelector('.hk-setting-off'), name = document.getElementById('app-gap-name'), r = e => e?.getBoundingClientRect(), s = getComputedStyle;
+    return JSON.stringify({ height: r(row).height, why: why?.textContent ?? '', inLabel: !!why?.closest('.hk-setting-label'), size: why && s(why).fontSize, faint: why && s(why).color,
+        dim: [s(document.getElementById('app-gap')).opacity, s(row.querySelector('hk-reset')).opacity], value: document.getElementById('app-gap').value,
+        under: why && r6(r(why).top - r(name).bottom), end: why && r6(r(row).right - r(why).right), sameLine: why && r6(Math.abs(r(why).top + r(why).bottom - r(name).top - r(name).bottom) / 2) }); })()`;
+for (const stacked of ['off', 'on']) {
+    await onStage(`stacked=${stacked}`, 1400, 'setting');
+    const on = JSON.parse(await p.js(offAt));
+    await onStage(`stacked=${stacked}&off=on`, 1400, 'setting');
+    const off = JSON.parse(await p.js(offAt));
+    const faint = await p.js(`(() => { const t = document.createElement('span'); t.style.color = 'var(--text-faint)'; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; })()`);
+    await p.click('#app-gap button[data-value="0"]'); await settled();
+    const pressed = JSON.parse(await p.js(offAt));
+    const placed = stacked === 'on' ? off.end === 0 && off.sameLine === 0 && !off.inLabel
+        : off.inLabel && off.size === '12px' && off.under >= 0 && off.under < 4;
+    ok(off.why === 'Only in the strip' && off.dim.join() === '0.38,0.38' && pressed.value === '24' && off.faint === faint && Math.abs(off.height - on.height) < 0.5 && on.dim.join() === '1,1' && placed,
+        `setting stage (stacked=${stacked}): doing nothing now, the pills and arrow at 0.38, a press doing nothing, the reason faint ${stacked === 'on' ? 'at the name line\'s end' : 'under the name, 12 px'}, the row's height kept (${JSON.stringify({ on, off, pressed: pressed.value, faint })})`);
+}
+// A tick box with words of its own (item 13): the box 12 before the words, centred on their line; a
+// press on the line ticks and unticks it, said, the box filled while ticked; greyed, the box and
+// words at 0.38, the grey line saying why at 1 under the words at their start, a press doing nothing.
+await onStage('', 1400, 'tick-boxes');
+const lineAt = `(() => { ${r6In} const r = e => e.getBoundingClientRect(), s = getComputedStyle, [a, b] = ['app-send-first', 'app-downloads-too'].map(id => document.getElementById(id));
+    const look = l => { const box = l.querySelector('.hk-check'), words = l.querySelector('.hk-check + span'), note = l.querySelector('.hk-note');
+        return { pressed: l.getAttribute('aria-pressed'), gap: r6(r(words).left - r(box).right), mid: r6(Math.abs(r(box).top + r(box).bottom - r(words).top - r(words).bottom) / 2), ground: s(box).backgroundColor,
+            dim: [s(box).opacity, s(words).opacity, note ? s(note).opacity : ''], note: note ? [r6(r(note).top - r(words).bottom), r6(r(note).left - r(words).left)] : null }; };
+    return JSON.stringify({ a: look(a), b: look(b), said: document.getElementById('said').textContent }); })()`;
+const lineWas = JSON.parse(await p.js(lineAt));
+await p.click('#app-send-first'); await eased();
+const lineUn = JSON.parse(await p.js(lineAt));
+await p.click('#app-downloads-too'); await settled();
+const lineGreyed = JSON.parse(await p.js(lineAt));
+ok(lineWas.a.pressed === 'true' && lineWas.a.gap === 12 && lineWas.a.mid === 0 && lineWas.a.dim.join() === '1,1,' && lineUn.a.pressed === 'false' && lineUn.a.ground !== lineWas.a.ground
+    && lineUn.said === 'Send the 12 changes waiting first: unticked',
+    `tick-boxes stage: a line of its own, the box 12 before the words on their line; a press unticks it, said (${JSON.stringify({ was: lineWas.a, now: lineUn.a, said: lineUn.said })})`);
+ok(lineWas.b.dim.join() === '0.38,0.38,1' && lineWas.b.note?.[1] === 0 && lineWas.b.note?.[0] >= 0 && lineWas.b.note?.[0] < 4 && lineGreyed.b.pressed === 'false' && lineGreyed.said === lineUn.said,
+    `tick-boxes stage: a line greyed, its box and words at 0.38, its grey line at 1 under the words saying why; a press does nothing (${JSON.stringify({ b: lineWas.b, pressed: lineGreyed.b.pressed, said: lineGreyed.said })})`);
+
 // 7g. The controls drawn by a recipe as the checks' page drew them (11-25): the tick boxes one of
 // each state, a press ticking one and saying so; the switch on, off its default with its arrow, a
 // press saying it; the cycle button at Hold with no arrow, a press moving it to Toggle, its arrow
 // showing, said, the second cycle with no arrow at all.
 {
     await opened('#tick-boxes');
-    const ticks = JSON.parse(await inStage(`(() => { const b = [...d.querySelectorAll('#stage .hk-check')], was = b.map(x => x.getAttribute('aria-checked')).join();
+    const ticks = JSON.parse(await inStage(`(() => { const b = [...d.querySelectorAll('#stage .hk-check:not(.hk-in-control)')], was = b.map(x => x.getAttribute('aria-checked')).join();
         b[0]?.click(); return JSON.stringify({ was, now: b[0]?.getAttribute('aria-checked'), drawn: b.length === 3 && b.every(x => x.querySelector('svg.hk-tick path, svg.hk-tick polyline')), said: d.getElementById('said').textContent }); })()`));
     ok(ticks.was === 'false,true,mixed' && ticks.now === 'true' && ticks.drawn && /ticked/.test(ticks.said), `tick-boxes stage: off, on and some, a press ticks one, said (${JSON.stringify(ticks)})`);
     await opened('#switch');
@@ -461,6 +550,16 @@ ok(unmarkedStage.join() === 'none,none' && markedStage.join() === '1,0', `slider
     ok(st.beside && st.level === 0 && st.tabs === 3 && st.current.join() === 'Reader' && st.groups === 2 && st.tab.join() === 'The tab would open: Themes,true'
         && st.cursor === 'Hide the cursor said change: false',
         `settings stage: the section beside the side, its heading level with the title, Reader picked of three, two groups; a tab's press said, not followed; a setting said (${JSON.stringify(st)})`);
+    // An action at the section heading's end (H9, item 11): its words ending with the groups' edge,
+    // centred on the heading's line of 40, the first group where it stands without it; a press said.
+    const oh = JSON.parse(await inStage(`(() => { const b = d.getElementById('app-reader-reset'), h = d.querySelector('#stage .hk-settings-section > .hk-heading'), g = d.querySelector('#stage .hk-settings-section > .hk-setting-group'), r = e => e.getBoundingClientRect();
+        if (!b || !h || !g) return JSON.stringify({ missing: true });
+        const words = d.createRange(); words.selectNodeContents(b.lastChild);
+        const at = { end: Math.round((words.getBoundingClientRect().right - r(g).right) * 10) / 10, mid: Math.round(((r(b).top + r(b).bottom) - (r(h).top + r(h).bottom)) * 5) / 10, line: r(h).height, group: r(g).top };
+        b.hidden = true; const without = r(g).top; b.hidden = false; b.click();
+        return JSON.stringify({ ...at, moved: Math.round((at.group - without) * 10) / 10, said: d.getElementById('said').textContent }); })()`));
+    ok(Math.abs(oh.end) <= 0.5 && Math.abs(oh.mid) <= 0.5 && oh.line === 40 && oh.moved === 0 && oh.said === 'Reset the reader pressed',
+        `settings stage: an action at the heading's end, its words on the groups' edge, centred on its line of 40, moving nothing under it; a press said (${JSON.stringify(oh)})`);
     // The layers (11-26): the panel opened by Filters, Reading pressed, a press inside it said and
     // leaving it open, Esc closing it, said; the messages at the window's top, one at a time, Undo
     // said, a fault with its ×, gone with its part when the next is drawn in place; the key

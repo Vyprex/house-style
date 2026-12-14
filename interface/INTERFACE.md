@@ -158,9 +158,11 @@ pills there — and every one of them is rebuilt once the owner sees it.
   Off does, the others keeping the setting's scale. The pointer's and a press's shades, the
   switch's knob, progress, rows making way for one dragged, the scrollbar and the wheel's glide
   are of no kind: the setting alone moves them. Where the system asks for reduced motion the
-  setting starts at Off; a choice, once made, is kept over it. Reason: what one person finds too
-  much is one kind, not all movement; and one who asked the system for less should not meet it
-  first.
+  setting starts at Off; a choice, once made, is kept over it. In Settings it is a group of its
+  own, *Animations*: the speed one row as any setting, its name and grey line at the start, the
+  reset arrow and the four pills at the end (H9, item 16; Agora's), the kinds' switches under it.
+  Reason: what one person finds too much is one kind, not all movement; and one who asked the
+  system for less should not meet it first.
 - **A menu or panel** opens in a fade and a rise of 4 toward where it opens, in 150 ms, and
   closes where it stood in 120 ms, the fade and the rise going back (H6, chikari's D5; the times
   and the rise back the owner's word, 2026-11-25), a press meanwhile landing on what is beneath
@@ -238,11 +240,15 @@ pills there — and every one of them is rebuilt once the owner sees it.
 ### Which control for what
 
 1. **Tick boxes** only to pick several rows of a list and act on them together, in the
-   selection bar; or several of a set in one answer. Never for a setting, never for one row's
+   selection bar; or several of a set in one answer; or, with words of its own, a choice that
+   goes with an answer about to be confirmed (*Send the 12 changes waiting first*, in a dialog;
+   H9, item 13, Manhwara's). Never for a setting, never for one row's
    own action. Where it stands is the box's own option, the place never restyling it: in a
-   control pressed as a whole (a chip with a picture) it shows that control's state; beside a
+   control pressed as a whole (a chip with a picture, an answer, its own line) it shows that control's state; beside a
    heading (a group's pick-all) it sits on the heading's letters; on a picture (a cover's) it
-   has a dark ground and a white edge.
+   has a dark ground and a white edge. With words of its own the whole line is pressed, the box 12
+   before them; greyed, all but its grey line at 0.38, the line saying why and staying once it can
+   be ticked, so nothing moves.
 2. **A switch** for a setting that is on or off and applies at once.
 3. **A row of pills** (segmented) for one of two or more short choices that are compared with
    each other, all in sight, applying at once (*Day · Night · Auto*, a sort order) — as many as
@@ -352,7 +358,10 @@ pills there — and every one of them is rebuilt once the owner sees it.
     control's: the accent there would say *chosen* before anything is (Manhwara's accent border
     gives way). A grey line of detail stands beside the words on their baseline, 12 after them,
     cut with … where the line is short: it reads as part of the answer, where at the line's end
-    it read as a second column. The answer that destroys has its words in the danger red at rest,
+    it read as a second column. Answers that need explaining have it under their words, whole and
+    wrapping, the words 600 (H9, item 8; Agora's question cards). Several of a set at once are
+    a group of checkboxes, each answer holding first the kit's tick box, 12 before its words;
+    ticked, the box filled and the answer picked in the accent, then sent together. The answer that destroys has its words in the danger red at rest,
     so it is told apart before the pointer is on it, and names what it does (*Delete 7
     chapters*); the red border over a tint of it comes only under the pointer (H4). One's own
     answer, for one none of the others gives, is the last line, the same box holding its name and
@@ -642,6 +651,10 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
   with no default worth returning to (a name the owner gave, a mode with no usual side) has no
   arrow, and keeps no room for one. A whole group is reset by one button only where the group has a default of its own
   (*Reset to the calibrated values*); a screen's settings are otherwise put back one by one.
+- **A setting that would do nothing now** (while another holds: the gap between pages, read only
+  in the strip) stays, greyed: its control and arrow at 0.38 and out of reach, its reason in the
+  faint grey where its value would stand (stacked, at the name line's end; beside, as the name's
+  grey line), no row changing height (H9, item 12; Manhwara's). Hidden, it would be looked for.
 - **A change** applies at once and its message offers **Undo**: one line, *what: what
   happened*, a long name cut at 40 characters.
 - **Ask first** only where Undo cannot reach: several removed at once, or anything outside the
@@ -695,12 +708,13 @@ the first built so (H5); a part built before follows when it is next changed.
   GB*), stepped and never typed, as nothing between them can be; the value's room its longest
   word's, so the track never moves (H4); a mark at its default, a short line across the track in
   the faint grey, where the thumb returns to and under it there (H4).
-- **Answer lines:** with a grey line of detail; one in danger red; an own answer typed in place;
-  a grid of candidates.
+- **Answer lines:** with a grey line of detail, beside the words or under them (H9); several ticked
+  at once (H9); one in danger red; an own answer typed in place; a grid of candidates.
 - **A button:** small. **An icon button:** busy, its icon turning while it works.
 - **A setting row:** the label and value stacked over the control (the value in words at the
   label line's end, the control 8 under them at the whole width; H4). The label and value are 13
   px; the control keeps its own type, the body's (pills, chips, a slider, the place picker).
+  Doing nothing now, greyed with its reason (H9).
 - **Text cut short** shows whole in a tooltip, and only while it is cut (H9).
 - **A menu item:** with a detail or a count at its end. **A filter's facets:** one picked, several
   ticked, or three states, ticked or left out (H6). **A dialog:** a title with × at its end,
@@ -890,7 +904,10 @@ the first built so (H5); a part built before follows when it is next changed.
 - **Settings**, a pattern, built (H5, item 16; Manhwara's): the screen's title over its upright
   tabs, 14 apart, in a side 230 wide that stays as the page scrolls (24 under the top bar where
   the shell has one, else 24 from the window's top); 44 beside it one section, 820 at most: its heading on a line 40,
-  level with the title's, 14 under it its groups of settings, 12 apart. A tab picked shows its
+  level with the title's, 14 under it its groups of settings, 12 apart. An action for the whole
+  section (*Bring back deleted themes*) stands at its heading's end as a group's does: the quiet
+  button on the heading's line, its words ending with the groups' edge, taking no height, so its
+  coming and going moves nothing (H9, item 11; Manhwara's). A tab picked shows its
   section at its top and replaces the step (*Moving around*). The app's own: its sections, their
   groups and rows.
 - **The shell**, a pattern (*On the desktop*), built (H5): the top bar or the rail, each a part
