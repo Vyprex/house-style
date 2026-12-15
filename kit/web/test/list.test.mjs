@@ -1044,8 +1044,14 @@ ok(run.after > 12 && run.whole && run.toButton === 12 && run.snug === 4 && stopW
 // In a group's heading too (Manhwara's queue), at the heading's end.
 const inGroup = await stateOf('#state-group .hk-state');
 ok(inGroup.end === 0 && inGroup.after > 12 && inGroup.h === 40 && inGroup.baselines === 0, `state line: in a group's heading, at its line's end on the heading's baseline (${JSON.stringify(inGroup)})`);
+const pauseWordsAt = () => p.js(`(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#state-pause .hk-fit-shown')); return Math.round(r.getBoundingClientRect().left * 10) / 10; })()`);
+const pauseWordsBefore = await pauseWordsAt();
 await p.click('#state-pause'); await settled();
 const held = await stateOf('#state-run .hk-state');
+// Its words at their start as they change: words ending in a count (Download 12) moved half a figure
+// as the count gained one, centred in their button (H9, Manhwara).
+const pauseWordsAfter = await pauseWordsAt();
+ok(pauseWordsAfter === pauseWordsBefore, `state line: its button's words start where they started as they change (${pauseWordsBefore}, ${pauseWordsAfter})`);
 ok(held.h === 40 && held.baselines === 0 && held.icon?.join() === `18,18,${muted},12` && held.words[2] === 'Paused · 173 chapters · 3.3 GB to go' && held.buttons.join() === run.buttons.join() && await below() === belowBefore,
     `state line: paused, its sign 18 in the words' grey 12 before them, the words still on the heading's baseline, the line and its button the same size, nothing below moved (${JSON.stringify(held)})`);
 // Its words longer and a sign before them, its button where it was: only the line's start moved (stillness, H8).

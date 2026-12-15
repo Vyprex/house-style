@@ -946,6 +946,10 @@ hk-ring.small .hk-ring-fill { stroke: currentColor; }
 hk-fit { display: inline-grid; text-align: inherit; }
 hk-fit > span { grid-area: 1 / 1; white-space: nowrap; }
 hk-fit > span:not(.hk-fit-shown) { visibility: hidden; }
+/* In a button its words hold at their start: words ending in a count (Download 12) moved half a
+   figure as the count gained one, centred in their button (H9, Manhwara). A cycle's modes, each a
+   whole, cross-fade in its middle (H7, B). */
+button:not(.hk-cycle) hk-fit { text-align: start; }
 
 /* The tooltip: one for the whole page (tooltip.js), on hover after a moment and on keyboard focus. */
 .hk-tooltip {

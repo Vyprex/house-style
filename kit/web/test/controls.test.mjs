@@ -77,6 +77,10 @@ ok(new Set(ownWidths).size > 1, `pills: with hk-own-widths, each its own word's 
 // 4. Cycle
 const cyc = '#s-key';
 const cBox = await box(cyc + ' button');
+// Its modes, each a whole, in its middle, where a button's other words hold at their start (H9).
+const cycleOff = await p.js(`(() => { const f = document.querySelector('${cyc} hk-fit'), r = document.createRange(); r.selectNodeContents(f.querySelector('.hk-fit-shown'));
+    const w = r.getBoundingClientRect(), b = f.getBoundingClientRect(); return Math.round(((w.left + w.right) - (b.left + b.right)) / 2 * 10) / 10; })()`);
+ok(Math.abs(cycleOff) < 0.5, `cycle: its shorter mode in its middle (${cycleOff} off it)`);
 await p.click(cyc + ' button'); await settled();
 ok(await attr(cyc, 'value') === 'Toggle' && (await said()).includes('Toggle'), 'cycle: a press switches the mode');
 ok(await box(cyc + ' button') === cBox, 'cycle: as wide, and in one place, in each mode');
