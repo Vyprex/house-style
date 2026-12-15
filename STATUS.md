@@ -31,13 +31,17 @@ first carry, the owner's to choose).
 **H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change;
 part 2 the owner's picks, numbers in the commits); to look at: group A's small ring at 0.4. Faults ~40–100 s each under
 1 GB free. At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15).
-**Read again before the tag (12-15)** (`sorting.md`, its last section): Agora nothing new; Manhwara four, the owner
-agreeing (12-15) three in H9 (faults, below), a failed page in the reader in H10.
-**Exact next step:** build the three H9 ones from `sorting.md`'s last section (1 `hk-fit` in a button held at its
-start, or as measured; 2 `motionStore`'s starting level exported, Manhwara's `startingLevel` read first; 3 the
-one-line list top's middles, measured in the fixture first), each with a check seen failing first, its suites, faults
-by name (detached), committed and pushed; then the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
-(detached); then H9's tag, `version` in `options.js` at it.
+**Read again before the tag (12-15)** (`sorting.md`): Agora nothing new; Manhwara four (three H9,
+failed reader page H10). **Built & pushed:** 1 `hk-fit` in button (`e8c4ebf`; 2 ran, 2 caught,
+0 missed); 2 `initialMotion()` & Motion Speed reset (`d1467f9`; 4 ran, 4 caught, 0 missed).
+**In flight (uncommitted):** 3 one-line list top (`kit/web/kit.css`, `list-options.test.mjs`,
+`faults.mjs`): 40 high, centred, title/count cap-trimmed; `configurator` (322) & `list-options`
+(229) passed; `list` failed 1 `alignAudit` pair (4.1 px, `hk-list-title ~ hk-segmented.hk-apart`
+on baselines: `checks/align.mjs` reads `.hk-apart` as mixed text). **Waiting on owner:** go to
+update `checks/align.mjs` (`[role="radiogroup"]` as a box, + `tests/align-faults.html` &
+`tests/tooling.sh`) with item 3's mend (recommended; baseline leaves 4.1 px off icons switch).
+**Exact next step:** on go, update `checks/align.mjs`, run `tests/tooling.sh`, item 3's suites &
+4 faults detached, commit & push; then `--changed H8 --list` for gate count & go; then H9 tag.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
