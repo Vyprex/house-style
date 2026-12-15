@@ -6,8 +6,7 @@
 house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
-**H8 tagged** (12-13) on its gate (263 ran, 263 caught, 0 missed; 310 listed unrun, the owner's to name); Agora carried to it (its cd6bff0), Manhwara at H7 until its carry, which adds
-`node house-kit/tools/closing-layout.mjs src` to its check step. Sonora's and Prospera's
+**H8 tagged** (12-13) on its gate (263 ran, 263 caught, 0 missed; 310 listed unrun, the owner's to name); Agora carried to it (its cd6bff0), Manhwara too (dc7627b, 12-15). Sonora's and Prospera's
 `AppTheme.kt` keep `#e890a8`. **Open:** the cursor probe again (A, B; the owner: later).
 Manhwara's *H7 on the real target* waits on the owner's use. **Watched at low memory:**
 controls' *long text: pressed back while it moves* and *marker: … eases in*; `options.js`
@@ -15,30 +14,35 @@ always taking the catalogue (59fe92b). **Low memory fails now and then, passing 
 *tabs stage: four …*, its slider stage (threw), *top bar stage at 400, marks folded* (threw, 12-15), *nav: Using the kit …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
-**The gate: once, before H9's tag** (`AGENTS.md`, *Commits*), over all of H9 (the owner's picks of 12-13 too, built), `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
-1 at once, on the owner's go after its count. 14 more listed unrun, the owner's to name (linked card title not lit, linked card link opens the series, only the first need,
-focus on what was set among them).
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
 with no toolbar). Asked, unanswered:
 `tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
 expected), does the test follow?
 No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
-Manhwara's H8 carry runs in its own session (started 12-13); after it closes it takes `CARRY.md`'s
-three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
-12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
+Manhwara, its H8 carry closed, still takes `CARRY.md`'s three files (rule 14's lines,
+`.githooks/pre-commit`, `.claude/hooks/session-start.sh`; the other nine 80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change;
-part 2 the owner's picks, numbers in the commits); to look at: group A's small ring at 0.4. Faults ~40–100 s each under
-1 GB free. At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15).
-**Read again before the tag (12-15)** (`sorting.md`): Agora nothing new; Manhwara four (three H9,
-failed reader page H10). **Built & pushed:** 1 `hk-fit` in button (`e8c4ebf`; 2 ran, 2 caught,
-0 missed); 2 `initialMotion()` & Motion Speed reset (`d1467f9`; 4 ran, 4 caught, 0 missed);
-3 one-line list top, 40 high, centred, title/count cap-trimmed, with `checks/align.mjs` reading a
-`[role="radiogroup"]` as one box (the owner's go, 12-15; fault 6 and fine 9 in
-`tests/align-faults.html`, seen failing without the mend); 5 suites passed, 4 faults by name in its commit.
-**Exact next step:** `faults.mjs --changed H8 --list` for the gate's count, told the owner; on
-go, the gate detached; then H9's tag.
+part 2 the owner's picks, numbers in the commits). Faults ~40–100 s each under 1 GB free. At their
+carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15). Read again
+12-15 (`sorting.md`): Manhwara's three H9 built (`e8c4ebf`, `d1467f9`, `d6101b6`), its failed reader page H10.
+Gate counted 12-15 after `d6101b6`: 665 to run (279 new or edited, 154 through `align.mjs`), 359
+listed unrun; not started. **Before it (found 12-15; all four left to Claude by the owner, "I'll trust you"):** Manhwara's H8
+carry closed (dc7627b, manifest H8) with two new H9 requests, both done in this commit:
+`hk-order-arrows` typed (`elements.d.ts`, types' new check *in HTMLElementTagNameMap and
+HkAttributes*, seen failing; 2 faults, 2 ran, 2 caught, 0 missed) and the bell kept for one kind of
+news (*What needs the owner*, Claude's call). **Still to do, in order:** (1) the small ring at 0.4
+in a grey line: measure `--text-muted` fill against the `hk-ring-track` stroke (`--hairline-strong`,
+not in `paletteOf`: read it from `kit.css`/`theme.js`) in every shipped theme and the four light ones,
+mend only if under 3:1 (a scratch script was begun, not kept); (2) *Changes* H9 in `INTERFACE.md`
+(1395 on) lacks part 2's 8, 10–13, 15–18, the three read again (`hk-fit` at its start,
+`initialMotion()`, the one-line list top 40 and `align.mjs`' radiogroup), `hk-order-arrows` and the
+bell rule; its date at the tag. Group B and C's sessions (Claude Code) and items 1–2's (agy, by the
+transcripts) each left it out. (3) The gate counted again (`--changed H8 --list`, 665 + the 2 types
+faults), told, on go detached; (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5).
+This session took a bare "go" as the align.mjs go against `LESSONS.md`'s own entry; the owner let it stand.
+**Exact next step:** (1), then (2) in one commit with whatever (1) mends.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps

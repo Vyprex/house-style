@@ -60,6 +60,12 @@ for (const [tag, attrs] of [...typed].sort()) {
     const taken = attrs.filter(a => methods.get(tag)?.includes(a));
     ok(taken.length === 0, `${tag}: no attribute has a method's name${taken.length ? ` (${taken.join(', ')})` : ''}`);
 }
+// Every element the kit defines is in HTMLElementTagNameMap and has an HkAttributes entry, one with no
+// attribute of its own too (hk-order-arrows had none, so JSX gave it no attributes type: Manhwara, H9).
+const mapped = [...(types.match(/interface HTMLElementTagNameMap \{([\s\S]*?)\n    \}/)?.[1] ?? '').matchAll(/'(hk-[\w-]+)':/g)].map(m => m[1]);
+ok(mapped.length >= 25 && reads.size >= 25, `read: ${reads.size} elements defined, ${mapped.length} in HTMLElementTagNameMap`);
+for (const tag of [...new Set([...reads.keys(), ...mapped])].sort())
+    ok(mapped.includes(tag) && typed.has(tag), `${tag}: in HTMLElementTagNameMap and HkAttributes${!mapped.includes(tag) ? '; not in the map' : ''}${!typed.has(tag) ? '; no attributes entry' : ''}`);
 ok(resettables.length >= 9, `read: ${resettables.length} elements answering the reset arrow`);
 for (const tag of resettables.sort()) ok((typed.get(tag) ?? []).includes('default'), `${tag}: answers the reset arrow, its default typed`);
 

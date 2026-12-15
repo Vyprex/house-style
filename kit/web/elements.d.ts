@@ -123,7 +123,9 @@ export interface HkAttributes {
     'hk-keys': { most?: number | string };
     'hk-chips': { default?: string };
     'hk-switch': { checked?: boolean; label?: string; disabled?: boolean; default?: 'on' | 'off' };
-    'hk-handle': { value?: string; name?: string; disabled?: boolean; grip?: 'handle' | 'row' };    'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
+    'hk-handle': { value?: string; name?: string; disabled?: boolean; grip?: 'handle' | 'row' };
+    'hk-order-arrows': {};
+    'hk-fit': { values?: string; value?: string; 'data-menu-value'?: boolean | '' };
     'hk-cycle': { modes?: string; value?: string; label?: string; default?: string };
     'hk-slider': { min?: number | string; max?: number | string; step?: number | string; value?: number | string; default?: number | string; unit?: string; label?: string; words?: string; stops?: string; mark?: boolean; bare?: boolean };
     'hk-field': { default?: string };

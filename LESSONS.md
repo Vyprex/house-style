@@ -54,6 +54,11 @@ A lesson is lifted only when all three hold:
   data, nothing the work needed, and the tool went the same day. A proposal for a mechanism
   first asks of each thing it would handle what the goal needs of it; the answers may leave no
   mechanism to build.
+- **A release's notes are written in the change's own commit, or nobody writes them**
+  (2026-12-15): over two days, sessions of two tools built a dozen parts of one release, each
+  writing its rules where they belong but none adding its line to the release's list of changes,
+  which only the tag would have shown, after every session had ended. Where a project keeps such
+  a list, the commit that changes what it lists carries the line, and a hook can ask for it.
 - **A bare "go" opening a session answers nothing the status says waits on the owner**
   (2026-12-06): a fresh session read a choice between two long test runs as waiting on the owner,
   took the owner's one word as a yes to the one it had recommended, and started hours of work the

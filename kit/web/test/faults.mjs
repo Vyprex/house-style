@@ -2323,6 +2323,8 @@ const faults = [
     { name: 'an untyped element unread', file: 'kit/web/elements.d.ts', text: "'hk-icon': { name: string };", with: '', suite: 'types', check: 'hk-icon: every attribute' },
     { name: 'an attribute read untyped', file: 'kit/web/elements.d.ts', text: "{ page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '';", with: "{ page?: boolean | ''; for?: string;", suite: 'types', check: 'hk-scrollbar: every attribute it reads' },
     { name: 'an attribute named as a method', file: bars, text: '    press(e) {', with: '    page(e) {', suite: 'types', check: "hk-scrollbar: no attribute has a method's name" },
+    { name: 'an element with no attributes entry', file: 'kit/web/elements.d.ts', text: "'hk-order-arrows': {};", with: '', suite: 'types', check: 'hk-order-arrows: in HTMLElementTagNameMap and HkAttributes' },
+    { name: 'an element out of the tag map', file: 'kit/web/elements.d.ts', text: "'hk-icon': HkIconElement; 'hk-more': HkMoreElement;", with: "'hk-icon': HkIconElement;", suite: 'types', check: 'hk-more: in HTMLElementTagNameMap and HkAttributes' },
     { name: 'a reset default untyped', file: 'kit/web/elements.d.ts', text: "'hk-color': { value?: string; label?: string; default?: string };", with: "'hk-color': { value?: string; label?: string };", suite: 'types', check: 'hk-color: answers the reset arrow' },
     // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets
     // through, and the command a project's check step runs.

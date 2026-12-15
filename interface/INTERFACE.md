@@ -674,7 +674,10 @@ Each is one part of the kit, used everywhere the app shows that kind of thing.
 - **Progress** says how far along: a bar with no mark at its end; a ranked bar (a length, not
   progress) has nothing behind it.
 - **What needs the owner** is one bell, with a count, opening a list where each item has the
-  button that deals with it.
+  button that deals with it. An app may keep its bell for one kind of news the owner looks for
+  (Manhwara's new chapters); a problem with the app's own work (a login run out, a sync's
+  question) then stands in a notice bar over the screens it bears on, its button in it, and never
+  in the bell as well (H9, Manhwara's, left to Claude by the owner 12-15).
 
 ### What each part may vary
 
