@@ -49,7 +49,9 @@ export const alignAudit = `(() => {
         if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return null;
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return null;
-        if (solid(el)) return { t: r.top, b: r.bottom, l: r.left, r: r.right, kind: 'box', text: null, rects: [[r.top, r.bottom]] };
+        // A group of choices (pills apart, each with no ground but the chosen one's) is one control,
+        // placed by its box as the eye sees the chosen pill's ground, not by an unchosen pill's words.
+        if (solid(el) || el.matches('[role="radiogroup"]')) return { t: r.top, b: r.bottom, l: r.left, r: r.right, kind: 'box', text: null, rects: [[r.top, r.bottom]] };
         let u = null;
         for (const n of el.childNodes) {
             if (n.nodeType === 3 && n.textContent.trim()) u = unite(u, textBox(n));

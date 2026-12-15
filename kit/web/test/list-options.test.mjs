@@ -14,6 +14,22 @@ for (const query of ['', 'one-line=on&filters=pills']) {
     const gap = await p.js(`document.querySelector('#stage .hk-list-head').getBoundingClientRect().top - document.querySelector('#stage .hk-list-top').getBoundingClientRect().bottom`);
     ok(Math.abs(gap - 16) < 0.5, `list top: 16 above the head row${query ? ' (' + query + ')' : ''} (${gap})`);
 }
+// One line (H9, Manhwara): held to a control's height (40) whatever stands beside the heading —
+// alone, a count, pills apart, or the view switch — so between screens a click apart the heading's
+// capitals stay in one place, and everything beside it shares their vertical middle.
+const oneLineTop = [];
+for (const query of ['one-line=on&search=none', 'one-line=on&search=none&count=on', 'one-line=on&search=none&filters=pills', 'one-line=on&search=none&filters=pills&views=on', 'one-line=on&search=none&views=on']) {
+    await onStage(query);
+    oneLineTop.push(JSON.parse(await p.js(`JSON.stringify((() => {
+        const top = document.querySelector('#stage .hk-list-top'), t = top.getBoundingClientRect(), h = top.querySelector('.hk-title').getBoundingClientRect();
+        const capMid = (h.top + h.bottom) / 2 - t.top;
+        const off = [...top.children].filter(e => !e.matches('.hk-list-title')).map(e => { const r = e.getBoundingClientRect(); return Math.round(((r.top + r.bottom) / 2 - t.top - capMid) * 10) / 10; });
+        return { q: ${JSON.stringify(query)}, h: Math.round(t.height * 10) / 10, capH: Math.round(h.height * 10) / 10, capTop: Math.round((h.top - t.top) * 10) / 10, capMid: Math.round(capMid * 10) / 10, off };
+    })())`)));
+}
+const sameCapTop = oneLineTop.every(x => Math.abs(x.capTop - oneLineTop[0].capTop) < 0.5);
+ok(oneLineTop.every(x => x.h === 40 && x.capH < 22 && Math.abs(x.capMid - 20) < 0.5 && x.off.every(d => Math.abs(d) < 0.5)) && sameCapTop,
+    `one-line list top: 40 high whatever stands beside it, the heading's capitals at one height and on the middle of every sibling (${JSON.stringify(oneLineTop)})`);
 // Updated at its column's start, as Status: its spare room goes to the row's end, not into the gap
 // after Status (2026-11-15); its name where its times start, the sort's sign after it.
 await onStage('');

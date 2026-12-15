@@ -322,10 +322,8 @@ hk-icon { display: inline-flex; flex: none; }
 .hk-segmented.hk-icons > button { display: grid; place-items: center; width: 34px; height: 30px; padding: 0; }
 .hk-segmented.hk-icons > button[aria-checked="true"] { box-shadow: none; }
 .hk-segmented.hk-icons .hk-icon { width: 18px; height: 18px; }
-/* At the end of the heading's line, on the middle of the pills beside it: it takes no more of the
-   line's height than they do (34 of its 38), so the line is theirs and it is centred in it. */
+/* At the end of the heading's line, centred on its middle. */
 .hk-list-top.hk-one-line > .hk-end { margin-left: auto; align-self: center; }
-.hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) > .hk-segmented.hk-end { margin-block: -2px; }
 /* The marker that slides (H7, chikari's D10; marker.js): in pills joined in one bar, the top bar's
    places, upright tabs and the rail's places, the chosen one's ground is one block under the group
    (data-hk-marked, its place in --hk-marker-*), sliding to the next chosen on the marker's time,
@@ -1269,12 +1267,12 @@ hk-scrollbar[arrows] .hk-scroll-arrow { display: block; }
    in the line, which is the switch's 34 where the heading's is 31 (stretched, the heading rode high). */
 .hk-list-top:not(.hk-one-line):has(> .hk-segmented.hk-end) > .hk-list-title { grid-area: 1 / 1; align-self: center; }
 .hk-list-top:not(.hk-one-line) > .hk-segmented.hk-end { grid-area: 1 / 1; justify-self: end; align-self: center; }
-/* Or all on one line, the heading first and its filters beside it (Manhwara's library). */
-.hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
-/* The heading's box trimmed to its capitals, so the line's middle is its capitals' middle. */
-.hk-list-top.hk-one-line .hk-title { text-box: trim-both cap alphabetic; }
-/* Pills apart have no ground of their own: their words and the heading share a baseline. */
-.hk-list-top.hk-one-line:has(> .hk-segmented.hk-apart) { align-items: baseline; }
+/* Or all on one line, the heading first and its filters or actions beside it (Manhwara's library).
+   Held to a control's height (40) so the heading stands in one place across screens whether nothing,
+   a switch, pills or buttons share its line (H9, Manhwara); every item centred on it, the heading
+   and its count trimmed to their capitals so they share that middle. */
+.hk-list-top.hk-one-line { display: flex; flex-wrap: wrap; align-items: center; min-height: var(--control-height); gap: var(--space-3) var(--space-5); }
+.hk-list-top.hk-one-line :is(.hk-title, .hk-list-count) { text-box: trim-both cap alphabetic; }
 /* A state line on the heading's line (Manhwara's Downloads: its queue running, paused or stopped;
    H3), at that line's end and as wide as what it holds, 40 high whatever it says, so a pause or a
    stop moves nothing below: grey words, an icon 18 before them where there is one, small buttons 12

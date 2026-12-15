@@ -33,15 +33,12 @@ part 2 the owner's picks, numbers in the commits); to look at: group A's small r
 1 GB free. At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15).
 **Read again before the tag (12-15)** (`sorting.md`): Agora nothing new; Manhwara four (three H9,
 failed reader page H10). **Built & pushed:** 1 `hk-fit` in button (`e8c4ebf`; 2 ran, 2 caught,
-0 missed); 2 `initialMotion()` & Motion Speed reset (`d1467f9`; 4 ran, 4 caught, 0 missed).
-**In flight (uncommitted):** 3 one-line list top (`kit/web/kit.css`, `list-options.test.mjs`,
-`faults.mjs`): 40 high, centred, title/count cap-trimmed; `configurator` (322) & `list-options`
-(229) passed; `list` failed 1 `alignAudit` pair (4.1 px, `hk-list-title ~ hk-segmented.hk-apart`
-on baselines: `checks/align.mjs` reads `.hk-apart` as mixed text). **Waiting on owner:** go to
-update `checks/align.mjs` (`[role="radiogroup"]` as a box, + `tests/align-faults.html` &
-`tests/tooling.sh`) with item 3's mend (recommended; baseline leaves 4.1 px off icons switch).
-**Exact next step:** on go, update `checks/align.mjs`, run `tests/tooling.sh`, item 3's suites &
-4 faults detached, commit & push; then `--changed H8 --list` for gate count & go; then H9 tag.
+0 missed); 2 `initialMotion()` & Motion Speed reset (`d1467f9`; 4 ran, 4 caught, 0 missed);
+3 one-line list top, 40 high, centred, title/count cap-trimmed, with `checks/align.mjs` reading a
+`[role="radiogroup"]` as one box (the owner's go, 12-15; fault 6 and fine 9 in
+`tests/align-faults.html`, seen failing without the mend); 5 suites passed, 4 faults by name in its commit.
+**Exact next step:** `faults.mjs --changed H8 --list` for the gate's count, told the owner; on
+go, the gate detached; then H9's tag.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
