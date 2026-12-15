@@ -127,3 +127,22 @@ probe (the owner: later).
 **The gate** (put off by the owner, 12-13): the picks' 68 faults of `--changed a1ac910` are still
 owed: run once, with part 1's, at part 1's end, so `kit.css` and `layers.js` are gated once and not
 twice. Its count is told before it runs, and it starts on the owner's go.
+
+## Read again before the tag (12-15; Manhwara fb53c34, Agora afc5bb3)
+
+Agora: nothing new for the kit since 417dbb8 (two commits, its own workspace windows). Manhwara since 7a35115: four
+new requests marked for H9 in its § Next, none in house-style yet, each read in the kit's code and holding:
+
+1. **`hk-fit` in a button takes the button's centre** (`kit.css` 946, `text-align: inherit`), so words ending in a
+   count (*Download 12*) move half a figure as the count changes, against *nothing moves on a count changing*.
+   Manhwara holds them at their start (`hk-selection-bar hk-fit`). A fault: H9.
+2. **The animations setting's starting level not exported** (`theme.js` `motionStore`, its `initial` inline: Off
+   under reduced motion, else Normal), so a Speed reset arrow cannot name what it puts back; Manhwara's
+   `startingLevel` (`kit/motion.ts`) meanwhile. A gap in code, no look: H9.
+3. **The list top on one line** (`.hk-list-top.hk-one-line`, `kit.css` 1269–1273): the title on the first switch's
+   baseline while an icons-only end switch is centred, its capitals 4.1 above that switch's middle; and the title's
+   height set by what stands beside it, so between screens a click apart it moves 3–4 (83, 86, 87 at 1100). A fault
+   against *things side by side share one vertical middle*: H9, its mend measured.
+4. **A page that failed in the reader**: a box over its place (sign, what went wrong, Retry) held in view while
+   the page passes (Manhwara's `.page-error-box`, sticky). The kit has a page waiting, none failed. A new part with
+   a look: recommended H10, its looks drawn with H10's.

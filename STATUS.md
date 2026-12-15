@@ -35,7 +35,10 @@ numbers and unfaulted lines in their commits); to look at: group A's small ring 
 box of 1368; `part-2-variants.md` group C says why); its departures from Agora's told the owner before (none at 1920, 8 at
 1400, not centred together between windows 1320 and 1416, no one column under 860). At their carries Agora's
 `ag-settings-grid` and Manhwara's centring of the 1180 go.
-**Exact next step:** the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
+**Read again before the tag (12-15)** (`sorting.md`, its last section): Agora nothing new; Manhwara four for H9,
+recommended: `hk-fit` centred in a button, the starting motion level exported, the one-line list top's middles (faults,
+H9), a failed page in the reader (a part with a look, H10). **The owner's to say** before they are built.
+**Exact next step:** on the owner's word, build the three H9 ones (faults by name), then the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
 (detached); then H9's tag, `version` in `options.js` at it.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
