@@ -1429,4 +1429,23 @@ never edits this file, the kit or its copy of it.
   on its own tint (a light theme's may darken); `.hk-rating` in a grey line; `hk-ring.small`;
   `.hk-dialog.hk-extra-wide`, 920; `.hk-divider` in `.hk-tags` (each app's own drawing of these goes).
   A side region's scrollbar shows only while the region is in use, by `side` on its bar (*Stillness
-  and layout*): each app marks its side regions' bars.
+  and layout*): each app marks its side regions' bars. The rest of the owner's picks of part 2
+  (`reviews/h9-2026-12-13/part-2-variants.md`): answer lines described, their detail under the words
+  and wrapping (`.hk-described`), and several at once, a group of checkboxes, each answer with the
+  kit's tick box (Agora's question cards go); a dot on an icon button where a count has nothing to
+  count, kept with the count at its item's end in More, and on More while a folded icon has one
+  (Agora's own dot goes); an action at a Settings tab's heading end, as a group's heading has it;
+  a setting doing nothing now, its control and reset faded and inert, its reason said (Manhwara's
+  `Setting` `off` goes); a tick box with words outside a list, for a choice going with an answer
+  about to be confirmed, never a setting (Manhwara's `TickLine` goes); Animation speed on one row as
+  any setting, its kinds under it; Settings centred in a wide box, the tabs in the gutter before it,
+  as the kit's own columns (Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go);
+  `hk-themes`' editor 660 wide, Background and Accent side by side; a theme's card changing only once
+  saved, *Done* now *Save*, *Cancel*, Esc and × putting the colours back (each app's handler still
+  paints the colours as they move). Read again before the tag (Manhwara's): `hk-fit` in a button
+  holds its words at their start, so a count gaining a figure moves nothing; `initialMotion()` in
+  `theme.js`, the level a Speed reset arrow puts back (Off under reduced motion); a one-line list top
+  40 high, every part on its middle; the house check
+  `align.mjs` reads a radiogroup as one box, placed as its chosen pill's ground; `hk-order-arrows`
+  typed for JSX (Manhwara's own typing of it goes); an app may keep its bell for one kind of news
+  (*What needs the owner*).

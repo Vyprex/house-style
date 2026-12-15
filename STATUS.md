@@ -32,17 +32,14 @@ listed unrun; not started. **Before it (found 12-15; all four left to Claude by 
 carry closed (dc7627b, manifest H8) with two new H9 requests, both done in this commit:
 `hk-order-arrows` typed (`elements.d.ts`, types' new check *in HTMLElementTagNameMap and
 HkAttributes*, seen failing; 2 faults, 2 ran, 2 caught, 0 missed) and the bell kept for one kind of
-news (*What needs the owner*, Claude's call). **Still to do, in order:** (1) the small ring at 0.4
-in a grey line: measure `--text-muted` fill against the `hk-ring-track` stroke (`--hairline-strong`,
-not in `paletteOf`: read it from `kit.css`/`theme.js`) in every shipped theme and the four light ones,
-mend only if under 3:1 (a scratch script was begun, not kept); (2) *Changes* H9 in `INTERFACE.md`
-(1395 on) lacks part 2's 8, 10–13, 15–18, the three read again (`hk-fit` at its start,
-`initialMotion()`, the one-line list top 40 and `align.mjs`' radiogroup), `hk-order-arrows` and the
-bell rule; its date at the tag. Group B and C's sessions (Claude Code) and items 1–2's (agy, by the
-transcripts) each left it out. (3) The gate counted again (`--changed H8 --list`, 665 + the 2 types
-faults), told, on go detached; (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5).
-This session took a bare "go" as the align.mjs go against `LESSONS.md`'s own entry; the owner let it stand.
-**Exact next step:** (1), then (2) in one commit with whatever (1) mends.
+news (*What needs the owner*, Claude's call). **Done 12-15, the session after:** the small ring's
+fill against its track (`kit/measure/small-ring-contrast.mjs`): 3.26 at the lowest (grey words, the
+dark themes), 3.42 amber, light themes 3.57 or more; none under 3:1, nothing mended. *Changes* H9 in
+`interface/INTERFACE.md` now holds part 2's 8, 10–13, 15–18, the three read again, `hk-order-arrows`
+and the bell; its date at the tag. **Still to do, in order:** (3) the gate counted again
+(`--changed H8 --list`, 665 + the 2 types faults), its numbers and hours told, started detached only on
+the owner's go; (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5).
+**Exact next step:** (3).
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
