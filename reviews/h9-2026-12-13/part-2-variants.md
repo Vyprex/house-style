@@ -223,4 +223,26 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   chosen preset): either the editor says `change` with the draft in the state and puts `before` back on cancel while drawing
   the cards from the saved state alone, or a new event (`preview`) the app paints from. Decide with the code, `theme.js`
   `themeStore.save` 371 and `paint` 225; `themes.test.mjs` holds the H8 checks that change.
-- **15 (C, Agora's).** Not read yet: `kit.css` Settings 2089–2096 and its `.hk-settings` grid; Agora `agora.css:9109` (above).
+- **15 (C, Agora's), read 12-15, planned, not built.** Kit today (`kit.css` 2150): `.hk-settings` `230px minmax(0, 820px)`,
+  gap 44, `max-width: 1180px`; the kit has no `@media` anywhere. Agora (A 417dbb8, `ui/agora.css` 9807–9824, 10379–10403):
+  `.ag-settings-grid` `width: 100%; max-width: none; minmax(230px, 1fr) minmax(0, 820px) minmax(0, 1fr)`, gap 24, the side
+  `width: 230px; justify-self: center`; window `@media (max-width: 1320px)` back to `230px minmax(0, 820px)` gap 44
+  `justify-content: center`; `(max-width: 860px)` one column, the side not sticky, the tabs a wrapping row.
+  **Recommended build, no query:** `.hk-settings { width: 100%; grid-template-columns: minmax(230px, 1fr) minmax(0, 820px)
+  minmax(0, 1fr); column-gap: 44px; }` (no max-width), `.hk-settings-side { width: 230px; justify-self: center; }`. It
+  measures the box, not the window, so it holds under any shell (a rail, a sidebar), which Agora's window queries do not.
+  Against Agora's, by arithmetic (24 of page padding): 1920 section 550–1370 the same, tabs 150–380 (Agora 160–390); 1400
+  298–1118 (Agora 290–1110, which is today's kit to 8); at a box under 1368 (window 1416) today's kit, from the start,
+  where Agora centres 230 + 44 + 820 together from window 1320 (with a jump of about 130 at that width). 44 beside kept
+  everywhere (a gap of 24 would give Agora's exactly above window 1320 but 24 beside below it). Under 860 one column is
+  not in 15 (the kit's Settings has no narrow form; for H10's list if wanted).
+  **Weighed:** Agora's window queries as they are (exact, but the kit's first `@media`, wrong under a rail or sidebar);
+  container queries (exact in the box, but need a wrapper in the markup both apps have, or `container-type` on whatever
+  holds `.hk-settings` through `:has()`, which collapses a parent sized by its content).
+  **To change with it:** controls' *settings: the title on a line 40 …* check (`controls.test.mjs` 1477–1490) holds
+  `most === '820,1180'` at a screen 1600 wide: becomes the section centred in the screen at 1600 (left (1600 − 820) / 2 =
+  390 in), the side centred in the gutter, and at 1100 the side at the screen's start, 44 to the section. Faults
+  `faults.mjs` 400, 406–408 quote the old grid line (408 the max-width, which goes): rewritten on the new line, plus
+  faults on `justify-self: center`, `width: 230px`, the third column, `width: 100%`. The H5 comment over 2145 and
+  `INTERFACE.md`'s Settings entry (914) say the centring; `options.js` 836's use line; the configurator's stage
+  (`stage.html` 22) shown on `kit.html`; Agora's departure (`ag-settings-grid`) then goes at its carry.

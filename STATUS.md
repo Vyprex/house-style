@@ -33,8 +33,10 @@ first carry, the owner's to choose).
 numbers and unfaulted lines in their commits); to look at: group A's small ring at 0.4. Faults ~100 s each under 1 GB free.
 **17 and 18 committed (12-15)**, their numbers in the commit; 18's draft still said as `change` (each app's handler paints
 it, no app change), the cards from the state before (`kept`).
-**Exact next step:** 15 by the plan (`part-2-variants.md`, not read yet: `kit.css` Settings and Agora's `agora.css:9109`),
-committed as its suites pass, its faults by name (detached), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**15 read and planned (12-15)**, `part-2-variants.md` group C: the recommended build is Agora's three columns with no
+query (box widths, so under any shell), 44 beside kept; the owner told of its departures from Agora's (none at 1920, 8 at
+1400, not centred together between windows 1320 and 1416, no one column under 860).
+**Exact next step:** build 15 as planned unless the owner has said otherwise, committed as its suites pass, its faults by name (detached), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
