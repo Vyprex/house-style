@@ -28,20 +28,18 @@ Manhwara's H8 carry runs in its own session (started 12-13); after it closes it 
 three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-start.sh`), carried
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
-**H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
-**Part 2 answered by the owner (12-13)** (`part-2-variants.md`). **All of part 2 committed** (groups A, B, C; their
-numbers and unfaulted lines in their commits); to look at: group A's small ring at 0.4. Faults ~40–100 s each under 1 GB free.
-**15 committed (12-15)**: Agora's three columns with no query, the 44 the side's margin (so today's kit exactly under a
-box of 1368; `part-2-variants.md` group C says why); its departures from Agora's told the owner before (none at 1920, 8 at
-1400, not centred together between windows 1320 and 1416, no one column under 860). At their carries Agora's
-`ag-settings-grid` and Manhwara's centring of the 1180 go.
-**Read again before the tag (12-15)** (`sorting.md`, its last section): Agora nothing new; Manhwara four for H9,
-recommended: `hk-fit` centred in a button, the starting motion level exported, the one-line list top's middles (faults,
-H9), a failed page in the reader (a part with a look, H10). **The owner's to say** before they are built.
-**Exact next step:** on the owner's word, build the three H9 ones (faults by name), then the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
+**H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change;
+part 2 the owner's picks, numbers in the commits); to look at: group A's small ring at 0.4. Faults ~40–100 s each under
+1 GB free. At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15).
+**Read again before the tag (12-15)** (`sorting.md`, its last section): Agora nothing new; Manhwara four, the owner
+agreeing (12-15) three in H9 (faults, below), a failed page in the reader in H10.
+**Exact next step:** build the three H9 ones from `sorting.md`'s last section (1 `hk-fit` in a button held at its
+start, or as measured; 2 `motionStore`'s starting level exported, Manhwara's `startingLevel` read first; 3 the
+one-line list top's middles, measured in the fixture first), each with a check seen failing first, its suites, faults
+by name (detached), committed and pushed; then the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
 (detached); then H9's tag, `version` in `options.js` at it.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
-prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
+prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
 `.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
 `COLLECT.md`.
