@@ -407,20 +407,25 @@ export const motionKinds = Object.freeze([
     { id: 'loading', label: 'Loading', moves: 'A light passes over what waits for its content.' },
 ]);
 /**
+ * The animations before any choice: Off where the system asks for reduced motion, else Normal, no
+ * kind switched off. What a Speed reset arrow puts back (H9, Manhwara).
+ */
+export function initialMotion() {
+    return { level: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'normal', off: [] };
+}
+/**
  * Keeps the animations an app's person chose: { level, off }, off the kinds switched off. Before
- * any choice the level is Off where the system asks for reduced motion, else Normal; a choice,
- * once saved, is kept over it.
+ * any choice, initialMotion(); a choice, once saved, is kept over it.
  */
 export function motionStore(app) {
     const key = app + '.motion';
-    const initial = () => ({ level: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'normal', off: [] });
     return {
         load() {
             try {
                 const chosen = JSON.parse(localStorage.getItem(key) ?? 'null');
                 return chosen && motionLevels.some(m => m.id === chosen.level) && Array.isArray(chosen.off)
-                    ? { level: chosen.level, off: chosen.off.filter(k => typeof k === 'string') } : initial();
-            } catch { return initial(); }
+                    ? { level: chosen.level, off: chosen.off.filter(k => typeof k === 'string') } : initialMotion();
+            } catch { return initialMotion(); }
         },
         save(state) {
             try { localStorage.setItem(key, JSON.stringify({ level: state.level, off: state.off })); } catch { /* storage unavailable: the choice lasts this visit */ }

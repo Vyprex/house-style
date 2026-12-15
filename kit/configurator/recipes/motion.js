@@ -6,14 +6,14 @@
 // reduced motion starts it at Off until one is chosen; it is told to the configurator's top bar by a
 // message, and one picked there is heard here. Off overrides every switch, so under it they are held off.
 
-import { motionLevels, motionKinds, motionStore, setMotion } from '../../web/theme.js';
+import { initialMotion, motionLevels, motionKinds, motionStore, setMotion } from '../../web/theme.js';
 
 /** The part's markup; nothing differs for the markup shown to copy. */
 function markup() {
     return `<section class="hk-setting-group" aria-labelledby="app-motion-head" style="max-width: 520px">
     <h3 class="hk-setting-group-head" id="app-motion-head"><svg class="hk-icon" data-icon="animations"></svg>Animations</h3>
     <div class="hk-setting-row"><span class="hk-setting-label"><span id="app-motion-name">Speed</span><span class="hk-note">Off stills everything that moves</span></span>
-        <hk-reset for="app-motion-levels"></hk-reset><hk-segmented id="app-motion-levels" default="normal" aria-labelledby="app-motion-name">${motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('')}</hk-segmented></div>
+        <hk-reset for="app-motion-levels"></hk-reset><hk-segmented id="app-motion-levels" default="${initialMotion().level}" aria-labelledby="app-motion-name">${motionLevels.map(m => `<button data-value="${m.id}">${m.label}</button>`).join('')}</hk-segmented></div>
 ${motionKinds.map(k => `    <div class="hk-setting-row"><span class="hk-setting-label">${k.label}<span class="hk-note">${k.moves}</span></span>
         <hk-switch data-kind="${k.id}" label="${k.label}"></hk-switch></div>`).join('\n')}
 </section>

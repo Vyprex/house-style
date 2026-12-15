@@ -191,15 +191,17 @@ ok(await until(`${roots} === '["normal:","normal:"]'`), `motion stage: fades swi
 // The system's reduced motion starts the animations at Off until one is chosen; a choice is kept over it.
 const levels = `JSON.stringify([document.getElementById('kc-motion').getAttribute('value'), ...[document, document.querySelector('.kc-stage iframe').contentDocument].map(d => d.documentElement.dataset.motion)])`;
 await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+const resetTo = `d.getElementById('app-motion-levels').getAttribute('default')`, plainResetTo = await inStage(resetTo);
 await p.js(`localStorage.removeItem('house-kit.motion')`);
 await opened('#motion');
-const reduced = await p.js(levels);
+const reduced = await p.js(levels), reducedResetTo = await inStage(resetTo);
 await p.js(`document.querySelector('#kc-motion [data-value="normal"]').click()`);
 await opened('#motion');
 const chosen = await p.js(levels);
 await p.send('Emulation.setEmulatedMedia', { features: [] });
 ok(reduced === '["off","off","off"]' && chosen === '["normal","normal","normal"]',
     `motion: the system asking for reduced motion, the animations start at Off; Normal chosen, kept over it (${reduced} ${chosen})`);
+ok(plainResetTo === 'normal' && reducedResetTo === 'off', `motion stage: Speed's reset arrow puts back the starting level, Off under reduced motion (H9; ${plainResetTo}, ${reducedResetTo})`);
 await opened('#panel');
 await inStage(`d.querySelector('[data-menu="app-filters"]')?.click()`); await stageEased();
 const room = JSON.parse(await inStage(`JSON.stringify({ frame: document.querySelector('.kc-stage iframe').offsetHeight, bottom: d.getElementById('app-filters')?.getBoundingClientRect().bottom ?? Infinity, wanted: d.getElementById('app-filters')?.scrollHeight })`));

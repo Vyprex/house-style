@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
     paletteOf, parseHex, contrast, floors, accentTint, noticeTint, shippedPresets, apart, nearAccent, initialThemes, chosenPreset, choose,
     editPreset, duplicatePreset, deletePreset, withReplaced, themeStore, shippedOf, changedFromShipped, resetToShipped,
-    canBringBack, bringBackDeleted, newPreset, orderPresets, sharedBackground,
+    canBringBack, bringBackDeleted, newPreset, orderPresets, sharedBackground, initialMotion, motionStore,
 } from '../theme.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -198,6 +198,18 @@ const store = new Map([['t.theme', JSON.stringify(kept)]]);
 globalThis.localStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
 r = themeStore('t').load();
 check(r.chosen === 'lime' && !r.presets.some(p => p.id === 'nord' || p.id === 'dracula'), 'a kept list read from the browser has Nord and Dracula replaced');
+
+// 4. The animations before any choice, which a Speed reset arrow puts back (H9, Manhwara): Off where
+// the system asks for reduced motion, else Normal, as the store starts; a choice kept over it.
+const asking = reduce => { globalThis.matchMedia = q => ({ matches: reduce && q === '(prefers-reduced-motion: reduce)' }); };
+const startsAs = reduce => { asking(reduce); store.delete('t.motion'); return [initialMotion(), motionStore('t').load()].map(m => m.level + ':' + m.off.join()).join(' '); };
+const [startReduced, startPlain] = [startsAs(true), startsAs(false)];
+motionStore('t').save({ level: 'fast', off: [] });
+asking(true);
+const keptOver = motionStore('t').load().level;
+check(startReduced === 'off: off:' && startPlain === 'normal: normal:' && keptOver === 'fast',
+    `animations: before any choice Off under reduced motion, else Normal, the store starting the same; a choice kept over it (${startReduced}, ${startPlain}, ${keptOver})`);
+delete globalThis.matchMedia;
 delete globalThis.localStorage;
 
 console.log(failures ? `${failures} failed` : 'all passed');
