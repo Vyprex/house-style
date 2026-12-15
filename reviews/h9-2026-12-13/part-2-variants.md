@@ -190,7 +190,7 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   `hk-reset` (default `normal`), then the kinds; the track after the group. Its checks read `#app-motion-levels [aria-checked]` and click its first
   button, which hold; the stage's `.app-pick` CSS (`stage.html:76–78`) goes if nothing else uses it.
 
-## Group C, as planned to build (12-14; 10 and 19 committed 12-15)
+## Group C, as planned to build (12-14; 10 and 19 committed 12-15; 17 and 18 committed 12-15, 18's draft said as `change`, the cards from the state before)
 
 - **10 (committed 12-15).** `kit.css` after `.hk-place > .hk-badge.hk-on-icon`: `.hk-dot` 7,
   the accent, `.warn` amber, last in an `.hk-icon-button` at top 7 right 7 (5 on `.small`), a 2 px `--bg` ring; in a menu item

@@ -38,21 +38,23 @@ const asShipped = name => `${name} is as it shipped`;
  * them is left to moving a card.
  *
  * A ⋮ over each card's corner, in its colours (the chosen card's alone in the Tab order), and a
- * right-click on a card open its menu, choosing it first, so an edit shows across the app as it is
- * made: Edit…, Duplicate, Reset to original (a shipped theme alone; greyed while it is as it shipped)
- * and Delete (greyed on the last). After the cards, a New theme card makes one and opens the dialog on
- * it, its name selected; Cancel takes it away again, Create keeps it. The dialog: the name (kept on
- * Enter or on leaving the field), Background and Accent, painting the app as they move, each with its
- * reset arrow on a shipped theme; at its foot Reset to original on a shipped theme, then Done. Closed
- * by Esc, its × or Back, a new theme is cancelled and an edit done.
+ * right-click on a card open its menu, choosing it first: Edit…, Duplicate, Reset to original (a
+ * shipped theme alone; greyed while it is as it shipped) and Delete (greyed on the last). After the
+ * cards, a New theme card opens the dialog on a new theme, its name selected. The dialog (660, its two
+ * colours side by side): the name (kept on Enter or on leaving the field), Background and Accent, each
+ * with its reset arrow on a shipped theme, on its line before the hex; at its foot Reset to original on
+ * a shipped theme, Cancel, then Create or Save. While it is open the app is painted in the theme as it
+ * is being made and the cards stay as they were (H9, the owner's 12-13): Create or Save keeps it;
+ * Cancel, Esc, its × and Back put it all back.
  *
  * The cards move (order.js, as where moving is an extra, no handle drawn: each card holds an hk-handle
  * grip="row"): a card dragged by mouse or pen, or Shift+← → a place and Shift+↑ ↓ a line from the
  * card or its ⋮; the handle's own `change` goes no further, taken as the presets' new order.
  *
- * Says `change` with the new state at every change (each step of a colour dragged too): the app keeps
- * it (theme.js's store.save, which paints it) and may write it back. Deleting, a reset and an edit
- * that changed something say so, with an Undo back to the state before.
+ * Says `change` with the new state at every change (each step of a colour dragged too, in the dialog
+ * the theme as it is being made): the app keeps it (theme.js's store.save, which paints it) and may
+ * write it back; the dialog cancelled says the state before it again. Deleting, a reset and an edit
+ * saved that changed something say so, with an Undo back to the state before.
  */
 class HkThemes extends HTMLElement {
     static observedAttributes = ['label', 'aria-labelledby'];
@@ -100,15 +102,11 @@ class HkThemes extends HTMLElement {
             e.stopPropagation();
             this.change(orderPresets(this.themes, e.detail.value));
         });
-        this.newCard.addEventListener('click', () => {
-            const before = this.themes;
-            this.change(newPreset(before));
-            this.edit(true, before);
-        });
+        this.newCard.addEventListener('click', () => this.edit(true));
         this.menu.addEventListener('click', e => {
             const act = e.target.closest('[data-act]')?.dataset.act, s = this.themes, p = this.chosen;
             if (!act || !p) return;
-            if (act === 'edit') this.edit(false, s);
+            if (act === 'edit') this.edit(false);
             if (act === 'duplicate') this.change(duplicatePreset(s, p.id));
             if (act === 'reset') this.change(resetToShipped(s, p.id), `${p.name} is back as it shipped`, s);
             if (act === 'delete') this.change(deletePreset(s, p.id), `Deleted ${p.name}`, s);
@@ -122,12 +120,15 @@ class HkThemes extends HTMLElement {
     set themes(s) {
         const next = { presets: s.presets.map(({ id, name, background, accent }) => ({ id, name, background, accent })), chosen: String(s.chosen) };
         if (same(next, this._themes)) return;
-        const redraw = !same(next.presets, this._themes?.presets);
+        // While the dialog is open the cards show the state before it: nothing to draw anew.
+        const redraw = !same(next.presets, this._themes?.presets) && !this.editing;
         this._themes = next;
         if (redraw) this.draw(); else this.sync();
     }
     /** The preset on: the one chosen, or the first if the choice is gone. */
-    get chosen() { const s = this.themes; return s.presets.find(p => p.id === s.chosen) ?? s.presets[0]; }
+    get chosen() { return onIn(this.themes); }
+    /** What the cards show: the state, or while the dialog is open the state before it. */
+    get kept() { return this.editing?.before ?? this.themes; }
     /** The theme `id` chosen, said only if it was not on already. */
     pick(id) { if (id !== this.themes.chosen) this.change(choose(this.themes, id)); }
     /** The owner's change: kept, drawn and said; `said` is the message, its Undo back to `before`. */
@@ -163,7 +164,7 @@ class HkThemes extends HTMLElement {
     draw() {
         if (!this.wired) return;
         const had = this.group.contains(document.activeElement), onMore = document.activeElement?.matches('.hk-themes-more');
-        this.group.replaceChildren(...this.themes.presets.map(p => {
+        this.group.replaceChildren(...this.kept.presets.map(p => {
             const card = document.createElement('div');
             card.className = 'hk-themes-card';
             card.dataset.contextMenu = this.menuId;
@@ -190,7 +191,7 @@ class HkThemes extends HTMLElement {
         const label = this.getAttribute('label'), by = this.getAttribute('aria-labelledby');
         if (label !== null) this.group.setAttribute('aria-label', label);
         if (by !== null) this.group.setAttribute('aria-labelledby', by);
-        const p = this.chosen;
+        const p = onIn(this.kept);
         for (const card of this.group.children) {
             const radio = card.firstChild, on = radio.dataset.value === p?.id;
             radio.setAttribute('aria-checked', String(on));
@@ -203,7 +204,7 @@ class HkThemes extends HTMLElement {
     }
     /** The menu acts on the theme on: named for it, Reset to original for a shipped one alone. */
     syncMenu(p) {
-        const last = this.themes.presets.length === 1, shipped = shippedOf(p) !== undefined, changed = changedFromShipped(p);
+        const last = this.kept.presets.length === 1, shipped = shippedOf(p) !== undefined, changed = changedFromShipped(p);
         this.menu.setAttribute('label', `More for ${p.name}`);
         const del = this.menu.querySelector('[data-act="delete"]');
         if (shipped && !this.resetItem.isConnected) del.before(this.resetItem);
@@ -217,11 +218,12 @@ class HkThemes extends HTMLElement {
         const d = document.createElement('dialog'), id = `hk-themes-${n}`;
         d.className = 'hk-dialog hk-themes-editor';
         d.setAttribute('aria-labelledby', `${id}-title`);
-        const colour = (k, label) => `<div class="hk-setting-row hk-themes-colour"><hk-color id="${id}-${k}" label="${label}"></hk-color><hk-reset for="${id}-${k}"></hk-reset></div>`;
+        // Each reset arrow goes onto its colour's line, before the hex, once the colour is drawn (fill).
+        const colour = (k, label) => `<div class="hk-themes-colour"><hk-color id="${id}-${k}" label="${label}"></hk-color><hk-reset for="${id}-${k}"></hk-reset></div>`;
         d.innerHTML = `<div class="hk-dialog-body"><div class="hk-dialog-head"><h3 class="hk-dialog-title" id="${id}-title"></h3>`
             + `<button class="hk-icon-button small" data-close aria-label="Close">${iconSvg('close')}</button></div>`
             + '<hk-field class="hk-themes-name-field"><label>Name</label><div class="hk-field-row"><input spellcheck="false"></div></hk-field>'
-            + colour('background', 'Background') + colour('accent', 'Accent')
+            + `<div class="hk-themes-colours">${colour('background', 'Background')}${colour('accent', 'Accent')}</div>`
             + '<div class="hk-dialog-actions"><button class="hk-button quiet" data-act="reset">Reset to original</button>'
             + '<button class="hk-button" data-act="cancel">Cancel</button><button class="hk-button primary" data-act="done"></button></div></div>';
         const field = d.querySelector('hk-field');
@@ -244,15 +246,17 @@ class HkThemes extends HTMLElement {
             if (act === 'cancel') this.finish(true);
             if (act === 'done') this.finish(false);
         });
-        // Closed by the owner (Esc, the ×, Back): a new theme as Cancel, an edit as Done. A field's own
-        // `leave` (Esc in it) bubbles here too: only the dialog's own is its closing.
-        d.addEventListener('leave', e => { if (e.target === d && this.editing) this.finish(this.editing.fresh, false); });
+        // Closed by the owner (Esc, the ×, Back): as Cancel. A field's own `leave` (Esc in it) bubbles
+        // here too: only the dialog's own is its closing.
+        d.addEventListener('leave', e => { if (e.target === d && this.editing) this.finish(true, false); });
         return d;
     }
-    /** Opens the dialog on the theme on; `before` is the state Undo and Cancel go back to. */
-    edit(fresh, before) {
-        const from = fresh ? this.newCard : document.activeElement;
-        this.editing = { fresh, before, id: this.chosen.id, fromMore: from?.matches('.hk-themes-more') ?? false };
+    /** Opens the dialog on the theme on, or on a new one; the state now is what Cancel and Undo go back to. */
+    edit(fresh) {
+        const from = fresh ? this.newCard : document.activeElement, before = this.themes;
+        this.editing = { fresh, before, id: '' };
+        if (fresh) this.change(newPreset(before));
+        this.editing.id = this.chosen.id;
         this.fill();
         openDialog(this.dialog, from);
         if (fresh) this.dialog.querySelector('hk-field input').select();
@@ -275,20 +279,22 @@ class HkThemes extends HTMLElement {
         const field = d.querySelector('hk-field');
         if (!field.contains(document.activeElement)) field.value = p.name;
         for (const k of ['background', 'accent']) {
-            const c = d.querySelector(`hk-color[id$="-${k}"]`);
+            const c = d.querySelector(`hk-color[id$="-${k}"]`), arrow = d.querySelector(`hk-reset[for="${c.id}"]`);
             if (shipped) c.setAttribute('default', shipped[k]); else c.removeAttribute('default');
             if (c.value.toLowerCase() !== p[k]) c.value = p[k];
-            c.nextElementSibling.hidden = !shipped;
+            arrow.hidden = !shipped;
+            const hex = c.querySelector('.hk-color-head > hk-field');
+            if (hex && arrow.nextElementSibling !== hex) hex.before(arrow);
         }
         const reset = d.querySelector('[data-act="reset"]');
         reset.hidden = !shipped;
         greyed(reset, !changed, asShipped(p.name));
-        d.querySelector('[data-act="cancel"]').hidden = !fresh;
-        d.querySelector('[data-act="done"]').textContent = fresh ? 'Create' : 'Done';
+        d.querySelector('[data-act="done"]').textContent = fresh ? 'Create' : 'Save';
     }
     /**
-     * The dialog done with: cancelled, a new theme goes; an edit that changed anything says so, with
-     * an Undo. `close` false where the owner has closed it already.
+     * The dialog done with: cancelled, the state before it said again (a new theme gone, the colours
+     * back); kept, the cards drawn, and an edit that changed anything says so, with an Undo. `close`
+     * false where the owner has closed it already.
      */
     finish(cancelled, close = true) {
         const o = this.editing;
@@ -296,19 +302,18 @@ class HkThemes extends HTMLElement {
         if (!cancelled) this.keepName();
         this.editing = null;
         if (close) closeDialog(this.dialog);
-        // An edit draws the cards anew, the ⋮ or card it was opened from with them: focus goes to
-        // the same one on the theme now on. Its opener gone, focus is still in the closed dialog
-        // until the browser's next frame, or already nowhere.
-        const lost = !document.activeElement || document.activeElement === document.body || this.dialog.contains(document.activeElement);
-        if (!o.fresh && lost) {
-            const to = this.group.querySelector(o.fromMore ? '.hk-themes-more[tabindex="0"]' : '[role="radio"][tabindex="0"]');
-            if (to) quietFocus(to);
-        }
-        if (o.fresh) { if (cancelled) this.change(o.before); return; }
+        if (cancelled && !same(o.before, this.themes)) this.change(o.before);
+        else this.draw();
+        // Focus: the cards are not drawn while the dialog is open, so its opener (the ⋮, or the card
+        // a right-click focused) is still there; closing gives focus back to it, and draw() keeps it
+        // on the same one.
+        if (cancelled || o.fresh) return;
         const was = o.before.presets.find(p => p.id === o.id), now = this.themes.presets.find(p => p.id === o.id);
         if (was && now && !same(was, now)) message(`${was.name} changed`, { undo: () => this.change(o.before) });
     }
 }
+/** The preset on in a state: the one chosen, or the first if the choice is gone. */
+const onIn = s => s.presets.find(p => p.id === s.chosen) ?? s.presets[0];
 /** Greys an action that would do nothing now, its tooltip saying why; or ungreys it. */
 function greyed(b, off, why) {
     if (off) { b.setAttribute('aria-disabled', 'true'); b.dataset.tip = why; } else { b.removeAttribute('aria-disabled'); delete b.dataset.tip; }

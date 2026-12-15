@@ -29,15 +29,12 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
-**Part 2 answered by the owner (12-13)** (`part-2-variants.md`). **Groups A, B, and C's 10 and 19 committed** (their
+**Part 2 answered by the owner (12-13)** (`part-2-variants.md`). **Groups A, B, and C's 10, 17, 18 and 19 committed** (their
 numbers and unfaulted lines in their commits); to look at: group A's small ring at 0.4. Faults ~100 s each under 1 GB free.
-**17 and 18 written, uncommitted (12-15)**: suites themes, configurator, controls, theme pass; `--planted` all 2033. 18, decided
-with the code: the draft still said as `change` (each app's handler paints it, Agora's popouts too, no app change), the cards
-from the state before (`kept`); Cancel, Esc, ×, Back say it again; *Save* for *Done*. **22 faults by name running detached**
-(`faults-run.txt`, 12-15: 20 edited or new, 2 focus ones rechecked).
-**Exact next step:** read `faults-run.txt` (its count: ran, caught, missed; a miss is mostly the fault's: *editor edit focus lost*
-may now be unreachable, as closing gives focus back before the cards are drawn), mend, commit 17–18 with its numbers; then 15 by
-the plan, committed as its suites pass, its faults by name (detached), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**17 and 18 committed (12-15)**, their numbers in the commit; 18's draft still said as `change` (each app's handler paints
+it, no app change), the cards from the state before (`kept`).
+**Exact next step:** 15 by the plan (`part-2-variants.md`, not read yet: `kit.css` Settings and Agora's `agora.css:9109`),
+committed as its suites pass, its faults by name (detached), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps

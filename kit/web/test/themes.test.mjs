@@ -1,8 +1,9 @@
 // The themes' editor (hk-themes, themes.js) on its stage, the presets kept anew for each part: the ⋮
 // and a right-click opening a card's menu, choosing it first; Duplicate, Delete and its Undo, the
 // last theme kept; Reset to original on a shipped theme alone, greyed while it is as it shipped; the
-// dialog that edits one, painting the app as it changes, saying so once done, with an Undo; a New
-// theme made, cancelled and created; Bring back deleted themes; and the cards moved in their grid,
+// dialog that edits one, its colours side by side, painting the app as it changes while the cards stay
+// as they were, put back by Cancel, Esc and Back, saying so once saved, with an Undo; a New theme made,
+// cancelled and created; Bring back deleted themes; and the cards moved in their grid,
 // by Shift and the arrows and by a drag (order.js, the stage narrowed to lines of 3). Its cards' look, the arrows and
 // a choice by a click are suite controls'.
 // Usage: node kit/web/test/themes.test.mjs. Exit status 1 when any check fails.
@@ -176,8 +177,20 @@ await choose('Edit…');
 let o = await dialog();
 ok(o.open && o.title === 'Edit theme' && o.name === 'Forest' && o.background === '#141414' && o.accent === '#7fc08a',
     `edit: the dialog on the theme on, its name and colours (${JSON.stringify(o)})`);
-ok(!o.cancel && o.done === 'Done' && o.reset === 'greyed' && o.resets.every(r => r === 'away'),
-    `edit: Done alone, no Cancel; Reset to original greyed, the reset arrows kept away while it is as it shipped (${JSON.stringify(o)})`);
+ok(o.cancel && o.done === 'Save' && o.reset === 'greyed' && o.resets.every(r => r === 'away'),
+    `edit: Cancel and Save; Reset to original greyed, the reset arrows kept away while it is as it shipped (${JSON.stringify(o)})`);
+// Its two colours side by side (H9 item 17), 660 wide; each picker its column's width, its reset arrow on its
+// line before the hex, centred on it.
+const laid = await js(`(() => { const d = ${d}, box = e => e.getBoundingClientRect(), cs = [...d.querySelectorAll('hk-color')];
+    return { wide: d.offsetWidth, tops: cs.map(c => Math.round(box(c).top)), lefts: cs.map(c => Math.round(box(c).left)),
+        full: cs.map(c => Math.round(box(c.querySelector('.hk-color-square')).width - box(c.parentElement).width)),
+        arrows: cs.map(c => { const r = d.querySelector('hk-reset[for="' + c.id + '"]'), hex = c.querySelector('.hk-color-head input'), a = box(r), h = box(hex);
+            return r.parentElement.matches('.hk-color-head') && r.nextElementSibling?.localName === 'hk-field' && a.right <= h.left && Math.abs((a.top + a.bottom) / 2 - (h.top + h.bottom) / 2) <= 0.5; }) }; })()`);
+ok(laid.wide === 660 && laid.tops[0] === laid.tops[1] && laid.lefts[1] - laid.lefts[0] > 280 && laid.full.every(w => w === 0) && laid.arrows.every(Boolean),
+    `edit: 660 wide, Background and Accent side by side, each picker its column's width, its arrow before the hex on its line (${JSON.stringify(laid)})`);
+const cardAccent = () => p.js(`getComputedStyle(document.querySelector('${cardOf('forest')}')).getPropertyValue('--hk-theme-accent').trim()`);
+const cardBefore = await cardAccent();
+await p.js(`document.querySelector('${cardOf('forest')}').dataset.mark = 'before'`);
 await focusIn('hk-color[id$="-accent"] input');
 await typeOver('#e07050');
 await focusIn('hk-field.hk-themes-name-field input');
@@ -185,16 +198,20 @@ ok((await said()).every(x => Array.isArray(x?.presets)), `edit: its fields' own 
 s = await state();
 ok(s.presets[3].accent === '#e07050' && await accent() !== '#7fc08a' && (await said()).at(-1)?.presets[3].accent === '#e07050' && !await message(),
     `edit: a hex typed is the theme's at once, said and painting the stage, nothing said over it yet (${s.presets[3].accent}, ${await accent()})`);
+ok(await cardAccent() === cardBefore && await p.js(`document.querySelector('${cardOf('forest')}').dataset.mark`) === 'before',
+    `edit: its card stays as it was while the dialog is open, not drawn anew (${await cardAccent()}, ${cardBefore})`);
 o = await dialog();
 ok(o.reset === 'on' && o.resets[1] === 'shown' && o.resets[0] === 'away', `edit: Reset to original and the accent's reset arrow there, as it differs (${JSON.stringify(o)})`);
 await focusIn('hk-field.hk-themes-name-field input');
 await typeOver('Ember');
 await p.key('Enter'); await settled();
-ok((await state()).presets[3].name === 'Ember' && (await dialog()).open && await p.js(`${el}.menu.getAttribute('aria-label')`) === 'More for Ember',
-    `edit: the name kept on Enter, the dialog left open, the menu named anew (${(await state()).presets[3].name})`);
+ok((await state()).presets[3].name === 'Ember' && (await dialog()).open && await p.js(`${el}.menu.getAttribute('aria-label')`) === 'More for Forest'
+    && await p.js(`document.querySelector('${cardOf('forest')} .hk-themes-name').textContent`) === 'Forest',
+    `edit: the name kept on Enter, the dialog left open; the card and its menu keep the name saved (${(await state()).presets[3].name})`);
 await act('done');
-ok(!(await dialog()).open && JSON.stringify(await message()) === '{"words":"Forest changed","undo":true}',
-    `edit: Done closes it, saying so under its old name, with an Undo (${JSON.stringify(await message())})`);
+ok(!(await dialog()).open && JSON.stringify(await message()) === '{"words":"Forest changed","undo":true}' && await cardAccent() !== cardBefore
+    && await p.js(`document.querySelector('${cardOf('forest')} .hk-themes-name').textContent`) === 'Ember',
+    `edit: Save closes it, the card drawn as saved, saying so under its old name, with an Undo (${JSON.stringify(await message())})`);
 ok(await focused() === 'More for Ember', `edit: focus back where the menu was opened from (${await focused()})`);
 await undo();
 s = await state();
@@ -216,18 +233,36 @@ await act('reset');
 o = await dialog();
 ok((await state()).presets[3].background === '#141414' && o.background === '#141414' && o.reset === 'greyed' && o.open,
     `edit: Reset to original puts it back as it shipped, the dialog left open, greyed after (${JSON.stringify(o)})`);
-// Esc closes it as Done; nothing changed in the end, nothing said.
+// Esc closes it as Cancel; nothing changed in the end, nothing said.
 await p.key('Escape'); await settled();
 ok(!(await dialog()).open && !await message(), `edit: Esc closes it; back as it was, nothing said (${JSON.stringify(await message())})`);
 
-// Esc after a change says so, as Done.
+// Esc after a change puts it back (H9 item 18): the state before said again, the stage painted in it.
 await more('forest'); await choose('Edit…');
 await focusIn('hk-color[id$="-accent"] input');
 await typeOver('#e07050');
 await p.key('Escape'); await settled();
-ok(!(await dialog()).open && (await state()).presets[3].accent === '#e07050' && (await message())?.words === 'Forest changed',
-    `edit: Esc after a change keeps it and says so (${JSON.stringify(await message())})`);
-ok(await focused() === 'More for Forest', `edit: Esc gives focus back to the ⋮ on the card drawn anew (${await focused()})`);
+s = await state();
+ok(!(await dialog()).open && s.presets[3].accent === '#7fc08a' && (await said()).at(-1)?.presets[3].accent === '#7fc08a'
+    && await accent() === paletteOf('#141414', '#7fc08a')['--accent'] && !await message(),
+    `edit: Esc after a change puts the colours back, said and painted, nothing said over it (${s.presets[3].accent}, ${await accent()}, ${JSON.stringify(await message())})`);
+ok(await focused() === 'More for Forest', `edit: Esc gives focus back to the ⋮ (${await focused()})`);
+// Cancel the same.
+await more('forest'); await choose('Edit…');
+await focusIn('hk-color[id$="-accent"] input');
+await typeOver('#e07050');
+await act('cancel');
+ok(!(await dialog()).open && (await state()).presets[3].accent === '#7fc08a' && !await message(), `edit: Cancel puts the colours back (${(await state()).presets[3].accent})`);
+// Saved with nothing changed: nothing said.
+await more('forest'); await choose('Edit…');
+await act('done');
+ok(!(await dialog()).open && !await message(), `edit: Save with nothing changed says nothing (${JSON.stringify(await message())})`);
+// Saved, for the menu's Reset to original.
+await more('forest'); await choose('Edit…');
+await focusIn('hk-color[id$="-accent"] input');
+await typeOver('#e07050');
+await act('done');
+ok(await focused() === 'More for Forest', `edit: Save gives focus back to the ⋮ on the card drawn anew (${await focused()})`);
 // Reset to original from the menu, on the theme changed.
 await more('forest');
 m = await menu();
@@ -247,20 +282,20 @@ o = await dialog();
 ok(o.reset === 'none' && o.resets.every(r => r === 'none') && o.name === 'Forest copy', `edit: on one's own theme no reset arrows and no Reset to original (${JSON.stringify(o)})`);
 await p.key('Escape'); await settled();
 
-// Closed by Back with the name still being typed: done, the name kept.
+// Closed by Back with the name still being typed: cancelled, the name not kept.
 await fresh();
 await more('forest'); await choose('Edit…');
 await focusIn('hk-field.hk-themes-name-field input');
 await typeOver('Ember');
 await p.key('ArrowLeft', 1); await settled();
-ok(!(await dialog()).open && (await state()).presets[3].name === 'Ember' && (await message())?.words === 'Forest changed',
-    `edit: Alt+← with the name typed closes it as Done, the name kept and said (${(await dialog()).open}, ${(await state()).presets[3].name}, ${JSON.stringify(await message())})`);
-// Done pressed with focus left in the name field, as a screen reader's press (or Safari's) leaves it.
+ok(!(await dialog()).open && (await state()).presets[3].name === 'Forest' && !await message(),
+    `edit: Alt+← with the name typed closes it as Cancel, the name not kept (${(await dialog()).open}, ${(await state()).presets[3].name}, ${JSON.stringify(await message())})`);
+// Save pressed with focus left in the name field, as a screen reader's press (or Safari's) leaves it.
 await more('forest'); await choose('Edit…');
 await focusIn('hk-field.hk-themes-name-field input');
 await typeOver('Dusk');
 await p.js(`${d}.querySelector('[data-act="done"]').click()`); await settled();
-ok(!(await dialog()).open && (await state()).presets[3].name === 'Dusk', `edit: Done pressed with focus in the name field keeps the name typed (${(await state()).presets[3].name})`);
+ok(!(await dialog()).open && (await state()).presets[3].name === 'Dusk', `edit: Save pressed with focus in the name field keeps the name typed (${(await state()).presets[3].name})`);
 
 // --- New theme ------------------------------------------------------------------------------------
 await fresh();
@@ -271,6 +306,8 @@ const made = s.presets.at(-1);
 o = await dialog();
 ok(s.presets.length === 9 && made.name === 'New theme' && s.chosen === made.id && (await said()).length === 1,
     `new theme: one made after the others, chosen and said (${JSON.stringify(made)})`);
+ok(await p.js(`document.querySelectorAll('#stage .hk-themes-card').length`) === 8 && await p.js(`!!document.querySelector('${cardOf(before.chosen)} > [aria-checked="true"]')`),
+    'new theme: no card for it while the dialog is open, the theme on before still lit');
 ok(o.open && o.title === 'New theme' && o.name === 'New theme' && o.selected && o.cancel && o.done === 'Create' && o.reset === 'none',
     `new theme: the dialog on it, its name selected; Cancel and Create (${JSON.stringify(o)})`);
 await typeOver('Dusk');

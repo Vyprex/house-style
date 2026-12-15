@@ -894,15 +894,18 @@ the first built so (H5); a part built before follows when it is next changed.
   hover's shade (the owner's, 2026-11-22). A radio group: ← → a card, ↓ ↑ a row, each move
   choosing. **It edits the presets too** (H8, the owner's plan, 2026-12-10, from Manhwara's), so no
   app writes that again: a ⋮ over each card's top end corner, in the card's colours (the chosen
-  card's alone in the Tab order), and a right-click on a card open its menu, choosing it first so
-  an edit shows across the app as it is made: *Edit…*, *Duplicate*, *Reset to original* (a shipped
-  theme alone, greyed while it is as it shipped) and *Delete* (greyed on the last: the app is
-  always in one). After the cards a *New theme* card, the same size, its edge dashed, makes one
-  and opens the dialog on it, its name selected; *Cancel* takes it away, *Create* keeps it. The
-  dialog: the name, Background and Accent painting the app as they move, each with its reset
-  arrow on a shipped theme; at its foot *Reset to original* on a shipped theme, then *Done*; closed
-  by Esc, × or Back, a new theme is cancelled and an edit done. Deleting, a reset and an edit that
-  changed something say so with an Undo, never asking first. *Bring back deleted themes*, a quiet
+  card's alone in the Tab order), and a right-click on a card open its menu, choosing it first:
+  *Edit…*, *Duplicate*, *Reset to original* (a shipped theme alone, greyed while it is as it
+  shipped) and *Delete* (greyed on the last: the app is always in one). After the cards a *New
+  theme* card, the same size, its edge dashed, opens the dialog on a new theme, its name selected.
+  The dialog, 660 (its own width, H9): the name, then Background and Accent side by side (one under
+  the other where the window is narrower), each picker its column's width, its reset arrow on a
+  shipped theme on its line before the hex; at its foot *Reset to original* on a shipped theme,
+  *Cancel*, then *Create* or *Save*. **A card changes only once saved** (H9, the owner's 12-13):
+  while the dialog is open the app is painted in the theme as it is being made (no colour can be
+  judged otherwise) and the cards stay as they were; *Create* or *Save* keeps it, *Cancel*, Esc, ×
+  and Back put it all back. Deleting, a reset and an edit saved that changed something say so with
+  an Undo, never asking first. *Bring back deleted themes*, a quiet
   button at the end of the section's heading, or of a group of settings' (H9), is there only while
   a shipped theme is deleted.
   The cards move as *Order* says where moving is an extra: no handle drawn, a card dragged, or

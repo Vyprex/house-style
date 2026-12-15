@@ -705,13 +705,15 @@ export const parts = [
         fixed: ['Cards 168 at least, 12 apart, 117 high, padding 12, radius 12', 'Each drawn in its own theme\'s colours: its ground and hairline, its name in its accent, a small screen, two pills',
             'The one on: 2 px of the app\'s accent and a tick; under the pointer its border muted grey, never a shade', 'No Custom card: an own theme is a preset like the others',
             'A ⋮ over each card\'s corner, and a right-click on it: Edit…, Duplicate, Reset to original (a shipped theme), Delete (never the last)',
-            'New theme, a card after them: the kit\'s dialog, a name, Background and Accent, the app painted as they move',
+            'New theme, a card after them: the kit\'s dialog, 660, a name, Background and Accent side by side, the app painted as they move',
+            'A card changes only once saved: Create or Save keeps it, Cancel, Esc, × and Back put the colours back',
             'What takes something away says so with an Undo, never asks first; Bring back deleted themes at the heading\'s end while a shipped one is gone'],
-        use: ['<hk-themes id="themes" label="Theme"> (or aria-labelledby), with el.themes = the state themeStore(app).load() gives (theme.js); themes.js defines it. It draws each card itself by paletteOf and makes every change to the presets itself. change with the whole new state at each change (a choice, an edit, each step of a colour dragged): the app keeps it (store.save(), which paints it) and may write it back as el.themes; the same state written back keeps the cards. The cards a radio group: ← → a card, ↓ ↑ a row, each move choosing',
+        use: ['<hk-themes id="themes" label="Theme"> (or aria-labelledby), with el.themes = the state themeStore(app).load() gives (theme.js); themes.js defines it. It draws each card itself by paletteOf and makes every change to the presets itself. change with the whole new state at each change (a choice, an edit, each step of a colour dragged, in the dialog the theme as it is being made, the state before it said again on Cancel): the app keeps it (store.save(), which paints it) and may write it back as el.themes; the same state written back keeps the cards. The cards a radio group: ← → a card, ↓ ↑ a row, each move choosing',
             '<hk-themes-bring-back for="themes"> just after the Themes section\'s heading (the .hk-heading of .hk-settings-section) or a group of settings\' heading (.hk-setting-group-head), not in it: on its line, at its end'],
         places: [{ part: 'icon-button', picks: { small: 'on' }, where: 'the ⋮ over each card\'s corner, opening its menu' },
             { part: 'menu', where: 'the card\'s: Edit…, Duplicate, Reset to original, Delete' },
             { part: 'dialog', where: 'Edit theme and New theme: a name, Background and Accent' },
+            { part: 'colour', where: 'Background and Accent in its dialog, side by side, each reset arrow on its line before the hex' },
             { part: 'button', marks: ['.quiet'], where: 'Bring back deleted themes, at the end of the section\'s heading' }] },
 
     // --- The bars and moving around --------------------------------------------------------
