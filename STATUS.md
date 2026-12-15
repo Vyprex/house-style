@@ -29,15 +29,14 @@ three files (rule 14's lines, `.githooks/pre-commit`, `.claude/hooks/session-sta
 12-13 into the other nine (80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
 **H9's parts 1, 3, 4, faults 17–18 done** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change).
-**Part 2 answered by the owner (12-13)** (`part-2-variants.md`). **Groups A, B, and C's 10, 17, 18 and 19 committed** (their
-numbers and unfaulted lines in their commits); to look at: group A's small ring at 0.4. Faults ~100 s each under 1 GB free.
-**17 and 18 committed (12-15)**, their numbers in the commit; 18's draft still said as `change` (each app's handler paints
-it, no app change), the cards from the state before (`kept`).
-**15 read and planned (12-15)**, `part-2-variants.md` group C: the recommended build is Agora's three columns with no
-query (box widths, so under any shell), 44 beside kept; the owner told of its departures from Agora's (none at 1920, 8 at
-1400, not centred together between windows 1320 and 1416, no one column under 860).
-The owner left the build to Claude (12-15): the recommended one, decided.
-**Exact next step:** build 15 as planned, committed as its suites pass, its faults by name (detached), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**Part 2 answered by the owner (12-13)** (`part-2-variants.md`). **All of part 2 committed** (groups A, B, C; their
+numbers and unfaulted lines in their commits); to look at: group A's small ring at 0.4. Faults ~40–100 s each under 1 GB free.
+**15 committed (12-15)**: Agora's three columns with no query, the 44 the side's margin (so today's kit exactly under a
+box of 1368; `part-2-variants.md` group C says why); its departures from Agora's told the owner before (none at 1920, 8 at
+1400, not centred together between windows 1320 and 1416, no one column under 860). At their carries Agora's
+`ag-settings-grid` and Manhwara's centring of the 1180 go.
+**Exact next step:** the gate (above): `faults.mjs --changed H8 --list` for its count, told the owner, run on their go
+(detached); then H9's tag, `version` in `options.js` at it.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps

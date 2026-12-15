@@ -914,7 +914,9 @@ the first built so (H5); a part built before follows when it is next changed.
 - **Settings**, a pattern, built (H5, item 16; Manhwara's): the screen's title over its upright
   tabs, 14 apart, in a side 230 wide that stays as the page scrolls (24 under the top bar where
   the shell has one, else 24 from the window's top); 44 beside it one section, 820 at most: its heading on a line 40,
-  level with the title's, 14 under it its groups of settings, 12 apart. An action for the whole
+  level with the title's, 14 under it its groups of settings, 12 apart. Centred (H9, item 15; Agora's): once the
+  view is wide enough the section stands in its middle and the side centred in what is left before it, 44 kept;
+  narrower, both from the start. It measures its own box, not the window, so a rail or a sidebar changes nothing. An action for the whole
   section (*Bring back deleted themes*) stands at its heading's end as a group's does: the quiet
   button on the heading's line, its words ending with the groups' edge, taking no height, so its
   coming and going moves nothing (H9, item 11; Manhwara's). A tab picked shows its

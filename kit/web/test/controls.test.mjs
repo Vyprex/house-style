@@ -1474,6 +1474,7 @@ const fieldLook = async id => {
 
 // Settings, a pattern (H5, item 16): the side 230, staying as the page scrolls (24 from the top, 84
 // under a top bar), the title on a line 40 14 over the tabs; 44 beside it the section, 820 at most,
+// centred once the box is wide enough (H9, item 15), the side centred before it;
 // its heading on a line 40 level with the title, 14 under it its groups, 12 apart.
 {
     const st = await p.js(`(() => { const q = s => document.querySelector(s).getBoundingClientRect(), r1 = n => Math.round(n * 10) / 10;
@@ -1484,12 +1485,19 @@ const fieldLook = async id => {
         const shell = document.createElement('div'); shell.className = 'hk-shell'; shell.innerHTML = '<div><header class="hk-topbar"></header><div class="hk-settings-side"></div></div>';
         document.body.append(shell); const under = getComputedStyle(shell.querySelector('.hk-settings-side')).top; shell.remove();
         return { side: r1(sd.width), sticky: ss.position, top: ss.top, under, title: r1(title.height), tabs: r1(tabs.top - title.bottom), beside: r1(sec.left - sd.right),
-            most: (() => { const sc = document.getElementById('settings-screen'); sc.style.width = '1600px'; const w = [r1(q('#settings-section').width), r1(sc.getBoundingClientRect().width)]; sc.style.width = ''; return w.join(); })(),
+            // In a parent that centres its children (a flex column): the box still its parent's width.
+            most: (() => { const sc = document.getElementById('settings-screen'), pa = sc.parentElement, at = w => {
+                    pa.style.cssText = 'display: flex; flex-direction: column; align-items: center; padding: 0; width: ' + w + 'px';
+                    const b = sc.getBoundingClientRect(), s = side.getBoundingClientRect(), c = q('#settings-section');
+                    return [r1(b.width), r1(s.left - b.left), r1(s.width), r1(c.left - b.left), r1(c.width), r1(b.right - c.right)].join(' '); };
+                const w = [1600, 1100, 900].map(at); pa.style.cssText = ''; return w.join(); })(),
             head: r1(head.height), level: r1(head.top - title.top), groups: r1(groups[0].top - head.bottom), apart: r1(groups[1].top - groups[0].bottom) }; })()`);
     ok(st.side === 230 && st.sticky === 'sticky' && st.top === '24px' && st.under === '84px',
         'settings: the side 230, staying as the page scrolls, 24 from the top and 84 under a top bar ' + JSON.stringify(st));
-    ok(st.title === 40 && st.tabs === 14 && st.beside === 44 && st.most === '820,1180',
-        'settings: the title on a line 40, 14 over the tabs; 44 beside the side the section, 820 at most, 1180 the whole ' + JSON.stringify(st));
+    // The box its parent's width; at 1600 the section centred (390 in, 390 after), the side 58 in,
+    // 58 before the section's 44; at 1100 and 900 from the start, the section 820 at most, 44 after the side.
+    ok(st.title === 40 && st.tabs === 14 && st.beside === 44 && st.most === '1600 58 230 390 820 390,1100 0 230 274 820 6,900 0 230 274 626 0',
+        'settings: the title on a line 40, 14 over the tabs; 44 beside the side the section, 820 at most, centred once the box is wide enough ' + JSON.stringify(st));
     ok(st.head === 40 && st.level === 0 && st.groups === 14 && st.apart === 12, 'settings: the heading on a line 40 level with the title, 14 under it the groups, 12 apart ' + JSON.stringify(st));
 }
 

@@ -223,7 +223,7 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   chosen preset): either the editor says `change` with the draft in the state and puts `before` back on cancel while drawing
   the cards from the saved state alone, or a new event (`preview`) the app paints from. Decide with the code, `theme.js`
   `themeStore.save` 371 and `paint` 225; `themes.test.mjs` holds the H8 checks that change.
-- **15 (C, Agora's), read 12-15, planned, not built; the build below decided** (left to Claude by the owner, 12-15). Kit today (`kit.css` 2150): `.hk-settings` `230px minmax(0, 820px)`,
+- **15 (C, Agora's), read 12-15, planned, built 12-15 (at the end); the build below decided** (left to Claude by the owner, 12-15). Kit today (`kit.css` 2150): `.hk-settings` `230px minmax(0, 820px)`,
   gap 44, `max-width: 1180px`; the kit has no `@media` anywhere. Agora (A 417dbb8, `ui/agora.css` 9807–9824, 10379–10403):
   `.ag-settings-grid` `width: 100%; max-width: none; minmax(230px, 1fr) minmax(0, 820px) minmax(0, 1fr)`, gap 24, the side
   `width: 230px; justify-self: center`; window `@media (max-width: 1320px)` back to `230px minmax(0, 820px)` gap 44
@@ -246,3 +246,8 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   faults on `justify-self: center`, `width: 230px`, the third column, `width: 100%`. The H5 comment over 2145 and
   `INTERFACE.md`'s Settings entry (914) say the centring; `options.js` 836's use line; the configurator's stage
   (`stage.html` 22) shown on `kit.html`; Agora's departure (`ag-settings-grid`) then goes at its carry.
+  **Built 12-15, one change to the line above:** the 44 is the side's `margin-inline-end`, the first column
+  `minmax(274px, 1fr)`, no gap: with a gap of 44 between three columns the empty third still takes a second 44, so under a
+  box of 1138 the section came out 44 narrower than today's. So it is today's kit exactly under a box of 1368, and the
+  same 550–1370, tabs 150–380 at 1920. The check holds the box at 1600, 1100 and 900 in a parent that centres (a flex
+  column), so `width: 100%` is seen; Manhwara's centring of the 1180 goes at its carry too.
