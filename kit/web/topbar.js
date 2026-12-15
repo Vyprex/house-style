@@ -108,15 +108,32 @@ function own(bar, kind) {
     return b;
 }
 
-/** The More menu: an item for each folded icon, in the bar's order, a link where the icon is one. */
+/** An icon's mark on its corner, shown: its count (the badge's .hk-on-icon) or its dot (.hk-dot). */
+const markOf = icon => icon.querySelector(':scope > :is(.hk-badge.hk-on-icon, .hk-dot):not([hidden])');
+const folded = bar => iconsOf(bar).filter(i => i.hasAttribute('data-hk-folded'));
+
+/**
+ * The More menu: an item for each folded icon, in the bar's order, a link where the icon is one. An
+ * icon's mark stays at its item's end (H9 item 10): a count as the small badge, a dot as itself. Its
+ * label then says the mark too, "New chapters, 19" (the badge's use), so the item shows the name
+ * before the first comma and is labelled by the whole.
+ */
 function drawMenu(bar) {
     const menu = bar.querySelector(':scope > hk-menu');
-    const folded = iconsOf(bar).filter(i => i.hasAttribute('data-hk-folded'));
-    menu.replaceChildren(...folded.map(icon => {
+    menu.replaceChildren(...folded(bar).map(icon => {
         const item = document.createElement(icon.localName === 'a' && icon.hasAttribute('href') ? 'a' : 'button');
         if (item.localName === 'a') item.href = icon.getAttribute('href');
         const svg = icon.querySelector('svg.hk-icon');
-        item.innerHTML = (svg ? svg.outerHTML : '') + wordsOf(icon).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+        const mark = markOf(icon), words = wordsOf(icon), name = mark ? words.split(', ')[0] : words;
+        item.innerHTML = (svg ? svg.outerHTML : '') + name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+        if (name !== words) item.setAttribute('aria-label', words);
+        if (mark?.matches('.hk-dot')) item.append(mark.cloneNode());
+        else if (mark) {
+            const count = document.createElement('span');
+            count.className = `hk-badge small${mark.matches('.warn') ? ' warn' : ''}`;
+            count.textContent = mark.textContent;
+            item.append(count);
+        }
         for (const a of ['aria-current']) if (icon.hasAttribute(a)) item.setAttribute(a, icon.getAttribute(a));
         item.hkIcon = icon;
         return item;
@@ -125,6 +142,39 @@ function drawMenu(bar) {
     // its role, out of the Tab order).
     menu.sync();
 }
+
+/**
+ * More's own dot, while an icon folded into it has a mark: amber where one of those is (.warn), else
+ * the accent; its label saying so. Written only where it changes, as the marks are watched (below).
+ */
+function markMore(bar) {
+    const more = bar.querySelector(':scope > .hk-topbar-end > .hk-topbar-more');
+    if (!more) return;
+    const marks = more.hidden ? [] : folded(bar).map(markOf).filter(Boolean);
+    const warn = marks.some(m => m.matches('.warn'));
+    let dot = more.querySelector(':scope > .hk-dot');
+    if (!marks.length) { dot?.remove(); if (more.getAttribute('aria-label') !== 'More') more.setAttribute('aria-label', 'More'); return; }
+    if (!dot) { dot = document.createElement('span'); dot.className = 'hk-dot'; more.append(dot); }
+    if (dot.classList.contains('warn') !== warn) dot.classList.toggle('warn', warn);
+    const label = warn ? 'More, something needs a look' : 'More, something new';
+    if (more.getAttribute('aria-label') !== label) more.setAttribute('aria-label', label);
+}
+
+/**
+ * A mark changed on an icon at the end (the app's): More's dot follows; its menu, open, is drawn
+ * again, focus kept on the item it was on.
+ */
+function marksChanged(bar) {
+    markMore(bar);
+    const menu = bar.querySelector(':scope > hk-menu');
+    if (!menu?.matches(':popover-open')) return;
+    const at = [...menu.children].indexOf(document.activeElement);
+    drawMenu(bar);
+    if (at >= 0) menu.children[at]?.focus();
+}
+const marksWatcher = new MutationObserver(records => {
+    for (const bar of new Set(records.map(r => r.target.closest?.('.hk-topbar') ?? r.target.parentElement?.closest('.hk-topbar')))) if (bar) marksChanged(bar);
+});
 
 /**
  * An item picked: its icon acts, as if pressed (the menu has closed first). A link opened in a new
@@ -156,6 +206,7 @@ function show(bar, state) {
         const b = on ? own(bar, kind) : bar.querySelector(`:scope > .hk-topbar-end > .hk-topbar-${kind}`);
         if (b) b.hidden = !on;
     }
+    markMore(bar);
     centre(bar);
 }
 
@@ -251,7 +302,15 @@ addEventListener('keydown', e => {
 const watched = new WeakSet();
 const resized = new ResizeObserver(entries => { for (const e of entries) fitTopBar(e.target); });
 function watchAll() {
-    for (const bar of document.querySelectorAll(bars)) if (!watched.has(bar)) { watched.add(bar); resized.observe(bar); }
+    for (const bar of document.querySelectorAll(bars)) {
+        if (watched.has(bar)) continue;
+        watched.add(bar);
+        resized.observe(bar);
+        // The icons' marks, as the app adds, hides or counts them (More's own button left out by
+        // markMore writing only what changes).
+        const end = bar.querySelector(':scope > .hk-topbar-end');
+        if (end) marksWatcher.observe(end, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-label'] });
+    }
 }
 const refit = () => { for (const bar of document.querySelectorAll(bars)) fitTopBar(bar); };
 function start() {

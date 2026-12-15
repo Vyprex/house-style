@@ -950,7 +950,8 @@ picture, the accent itself; in a button or a chip, its small size, the button ke
 grey once seen, which the app says); amber on its tint for a change the owner did not make that
 asks a look, and in a row's grey line small as in a button (Manhwara's chapter updated on the
 site, H3); on an icon's corner, the accent itself, 16 high (the bell's count, H5, *On the
-desktop*; *More*'s count of filters set); green and red on their tints, offered and never asked of
+desktop*; *More*'s count of filters set), and with nothing to count a dot, 7, the accent or amber
+asking a look (Agora's health, H9); green and red on their tints, offered and never asked of
 an app, the accent's staying the badge of a new thing (Agora's *Connected* and *3 errors*, H9, the
 owner's word: *Status colours*); outlined, no ground, the strong hairline and the muted words, for
 a plain fact neither new nor wrong (Manhwara's *from Asura*, H9). Each is the badge's own option, picked where it stands,
@@ -1122,7 +1123,9 @@ figures. Settings is built (H5, item 16, above), and the theme picker (item 17).
   way whole, nothing ever partly cut: the switch's words (its icons alone, each word its
   tooltip), the icons at the end into one More (⋮, last at the end; two at its first step, then
   one more at each, in the turns the app gives them, the last first where it gives none; an icon
-  that must stay in sight, as a count, never; its menu names them in the bar's order), the field
+  that must stay in sight, as a count, never; its menu names them in the bar's order, each keeping
+  its icon's count or dot at its end, and ⋮ has a dot while one of them has either, amber where one
+  is, so a window made narrower hides no warning: H9), the field
   into an icon first at the end: the search's opens its popup, as the button does, an address's
   opens the field across the bar. An app may name only some ways, or
   none, its window's least then the whole bar's. Past the last of them is the window's least: the app sets its window's

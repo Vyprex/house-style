@@ -1785,6 +1785,17 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     font-size: var(--type-caption); line-height: 16px; text-shadow: none; pointer-events: none;
 }
 .hk-place > .hk-badge.hk-on-icon { top: 2px; right: 13px; }
+/* A dot on an icon (.hk-dot, H9 item 10: Agora's health dot): what a count would be with nothing to
+   count, the accent, amber (.warn) for what asks a look; 7 across, on the button's top right corner
+   7 in (5 on a small one), 2 of the ground round it. In a menu item (More's, an icon folded), at its
+   end, as a count is. */
+.hk-icon-button:has(> .hk-dot) { position: relative; }
+.hk-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); pointer-events: none; }
+.hk-dot.warn { background: var(--warn); }
+.hk-icon-button > .hk-dot { position: absolute; top: 7px; right: 7px; box-shadow: 0 0 0 2px var(--bg); }
+.hk-icon-button.small > .hk-dot { top: 5px; right: 5px; }
+.hk-menu-item > :is(.hk-dot, .hk-badge.small) { margin-inline-start: auto; }
+.hk-menu-item > .hk-dot { margin-inline-end: 6px; }
 
 /* A sort menu's button, where no column names stand (a head row over cards): the order's arrow,
    the sort's name, ⌄, grey until the pointer is over it; as wide as its words. */

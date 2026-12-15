@@ -12,7 +12,7 @@ house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
 Manhwara's *H7 on the real target* waits on the owner's use. **Watched at low memory:**
 controls' *long text: pressed back while it moves* and *marker: … eases in*; `options.js`
 always taking the catalogue (59fe92b). **Low memory fails now and then, passing rerun:** configurator's *turned off: tick boxes …*,
-*tabs stage: four …*, its slider stage (threw), *nav: Using the kit …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
+*tabs stage: four …*, its slider stage (threw), *top bar stage at 400, marks folded* (threw, 12-15), *nav: Using the kit …*; controls' *slider mark*, *long text: More pressed*, *an arrow's move said
 aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper's *5000 rows …
 quickly*, list-options' *sub-rows … 240 ms*.
 **The gate: once, before H9's tag** (`AGENTS.md`, *Commits*), over all of H9 (the owner's picks of 12-13 too, built), `faults.mjs --changed H8`, counted by `--list` then, 0 run, ~1 min each
@@ -35,12 +35,10 @@ committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on i
 heading's `hk-themes-bring-back` `display: flex` (no stage has one), the greyed tick line's cursor.
 A ticked checkbox answer's box is filled by the tick box's own rule (`[aria-checked="true"]` beside
 `[aria-pressed="true"]`): the catalogue's restyles check refused `.hk-answer` reaching into it.
-**Group C planned** (`part-2-variants.md`, *Group C*); **10 written, uncommitted** (kit.css, topbar.js,
-options.js, shell.js, INTERFACE.md, its check and 15 faults): the configurator suite passed (319 checks, 202 s, 1 at once at 1.2 GB
-free); the other suites not run (the top bar is the configurator's alone); its faults 0 run.
-**Exact next step:** 10's 15 faults by name (`node kit/web/test/faults.mjs` with the names after *shell More item does
-nothing*, ~15 min 1 at once), then commit and push; then 19, 17–18, 15 by the plan, each committed
-as its suites pass, its faults by name, shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
+**Group C planned** (`part-2-variants.md`, *Group C*); **10 committed** (12-15, an icon's mark kept in
+More; its numbers in its commit). Its faults took ~100 s each at under 1 GB free, not ~1 min.
+**Exact next step:** 19 (B, read for it 12-14: the plan's *19* says where each change goes), then 17–18, 15 by
+the plan, each committed as its suites pass, its faults by name (detached, `AGENTS.md`), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps

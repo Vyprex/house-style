@@ -29,6 +29,10 @@ const icon = name => `<svg class="hk-icon" data-icon="${name}"></svg>`;
 const count = o => (o.count === 'none' ? '' : `<span class="hk-badge hk-on-icon">${o.count}</span>`);
 const bellName = o => (o.count === 'none' ? 'New chapters' : `New chapters, ${o.count}`);
 
+/** A dot on Settings, the top bar's (the stage's pick, H9 item 10): the accent, or amber asking a look; its name saying it. */
+const dot = o => (!o.dot || o.dot === 'none' ? '' : `<span class="hk-dot${o.dot === 'warn' ? ' warn' : ''}"></span>`);
+const dotName = o => (!o.dot || o.dot === 'none' ? 'Settings' : o.dot === 'warn' ? 'Settings, a backup failed' : 'Settings, a new look to try');
+
 /** The panel the bell opens, the app's list in it: here a stand-in of a list's size, a link before a button (an app's own, as Manhwara's, passes its panel). */
 const panel = (o, print) => o.panel ?? `
         <hk-popover id="bell-list" label="New chapters">${print ? '<!-- the app\'s list -->' : '<div class="app-panel"><a href="#new-chapters">What is new: the app\'s list</a><button class="hk-button small" type="button">Its act</button></div>'}</hk-popover>`;
@@ -62,7 +66,7 @@ ${shelves.map((name, i) => `    <section><h2 class="hk-heading">${name}</h2><div
 }
 
 /** Each bar's options at the kit's default, for a page that does not have them. */
-const kits = { kind: 'top', shape: 'pill', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', lean: 'off', middle: 'off', count: '19' };
+const kits = { kind: 'top', shape: 'pill', field: 'off', gives: 'words-more-search', fold: 'settings-downloads', lean: 'off', middle: 'off', count: '19', dot: 'none' };
 
 /** The shell's markup; in the markup shown to copy the panel's stand-in is a comment. */
 function draw(o, how) {
@@ -99,7 +103,7 @@ ${icons.map(([id, , ic, word]) => id === 'bell'
             <div class="hk-topbar-field">${field(o)}</div>
             <div class="hk-topbar-end">${icons.map(([id, name, ic]) => id === 'bell'
         ? `<button class="hk-icon-button" data-menu="bell-list"${turn(id)} aria-label="${bellName(o)}">${icon(ic)}${count(o)}</button>`
-        : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${name}">${icon(ic)}</a>`).join('')}</div>
+        : `<a class="hk-icon-button" href="#${id}" data-place="${id}"${turn(id)} aria-label="${id === 'settings' ? dotName(o) : name}">${icon(ic)}${id === 'settings' ? dot(o) : ''}</a>`).join('')}</div>
         </header>${popup(o)}${panel(o, how?.print)}
         ${page()}
     </div>

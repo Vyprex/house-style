@@ -28,8 +28,10 @@ the owner wants.
   starts only once the owner says go after hearing them, never started first and told after
   (the owner, 12-10, said before) (rule of thumb: ~1 min/fault one at a time; shorter in parallel,
   though not proportionally). Every report — to the owner, in § Now, in a commit — gives how
-  many ran, caught and missed, never "all caught" alone (enforced by `commit-msg`). A multi-minute
-  gate runs detached (PowerShell `Start-Process` to a log), watched with Monitor. A tag is cut
+  many ran, caught and missed, never "all caught" alone (enforced by `commit-msg`). Any
+  multi-minute fault run (a gate, or faults by name) runs detached (PowerShell `Start-Process` to
+  a log), watched with Monitor: a background shell of Claude Code's own is stopped when memory
+  runs low (12-14: 3 of 14 ran). A tag is cut
   on its one gate; `faults.mjs --whole` runs only when the owner asks.
 - **Proposals:** one recommended plan, what it rests on and the alternatives weighed (rule 10 of
   `templates/AGENTS.md`).

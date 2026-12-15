@@ -1227,8 +1227,35 @@ const turned = await p.js(`[...document.querySelectorAll('.hk-topbar-end > [data
 await p.click('.hk-topbar-more'); await settled();
 const turnItems = await p.js(`[...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => i.textContent.trim()).join()`);
 await p.key('Escape'); await settled();
-ok(turned === 'New chapters, 19=1,Downloads=3,Settings=2' && turns.end === 'Search Asura,Downloads,More' && turnItems === 'New chapters, 19,Settings',
+ok(turned === 'New chapters, 19=1,Downloads=3,Settings=2' && turns.end === 'Search Asura,Downloads,More, something new' && turnItems === 'New chapters19,Settings',
     `top bar stage at 400, the bell to fold first: it and Settings fold, Downloads stays; More in the bar's order (${turned} · end ${turns.end} · More ${turnItems})`);
+}
+
+// An icon's mark folded into More (H9 item 10): the bell's count and Settings' dot each at their
+// item's end, the item showing the name before the label's comma and labelled whole; More with a
+// dot, amber as Settings' is, 7 across, 7 in from its top right; a mark taken away while folded, More's
+// dot follows with no fitting asked; nothing folded with a mark, none.
+{
+const marksAt = () => p.js(`JSON.stringify((() => { const more = document.querySelector('.hk-topbar-more'), d = more.querySelector('.hk-dot'), b = more.getBoundingClientRect(), r = d?.getBoundingClientRect();
+    const colour = v => { const t = document.createElement('i'); t.style.background = 'var(' + v + ')'; document.body.append(t); const c = getComputedStyle(t).backgroundColor; t.remove(); return c; };
+    const ground = d && getComputedStyle(d).backgroundColor, said = ground === colour('--warn') ? 'amber' : ground === colour('--accent') ? 'accent' : ground;
+    return { label: more.getAttribute('aria-label'), dot: d ? [d.className, Math.round(r.width), Math.round(b.right - r.right), Math.round(r.top - b.top), said].join() : 'none' }; })())`).then(JSON.parse);
+const itemsAt = () => p.js(`JSON.stringify([...document.querySelectorAll('.hk-topbar > hk-menu > *')].map(i => { const m = i.lastElementChild, r = i.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    return [i.childNodes[1]?.textContent ?? '', i.getAttribute('aria-label') ?? '', m.matches('svg') ? 'no mark' : m.className + ':' + m.textContent + ':' + Math.round(r.right - mr.right)].join('|'); }))`).then(JSON.parse);
+await onStage('gives=words-search-more&fold=bell-settings-downloads&dot=warn', 400, 'topbar');
+const warned = await marksAt();
+await p.click('.hk-topbar-more'); await settled();
+const marked = await itemsAt();
+await p.key('Escape'); await settled();
+await p.js(`document.querySelector('.hk-topbar-end > [data-place="settings"] > .hk-dot').hidden = true`); await settled();
+const unwarned = await marksAt();
+await p.js(`document.querySelector('.hk-topbar-end > [data-menu="bell-list"] > .hk-badge').remove()`); await settled();
+const unmarked = await marksAt();
+await onStage('dot=new', 400, 'topbar');
+const fresh = await marksAt();
+ok(warned.label === 'More, something needs a look' && warned.dot === 'hk-dot warn,7,7,7,amber' && marked.join() === 'New chapters|New chapters, 19|hk-badge small:19:10,Settings|Settings, a backup failed|hk-dot warn::16'
+    && unwarned.label === 'More, something new' && unwarned.dot === 'hk-dot,7,7,7,accent' && unmarked.label === 'More' && unmarked.dot === 'none' && fresh.label === 'More, something new' && fresh.dot === 'hk-dot,7,7,7,accent',
+    `top bar stage at 400, marks folded: each at its item's end, More's dot amber where one is, following the marks (${JSON.stringify({ warned, marked, unwarned, unmarked, fresh })})`);
 }
 
 // The configurator's order rows: a row moved by its handle's key, a way switched off, each a new
