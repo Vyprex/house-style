@@ -35,9 +35,9 @@ committed** (93c02bc); to look at: the small ring at 0.4, muted grey, faint on i
 heading's `hk-themes-bring-back` `display: flex` (no stage has one), the greyed tick line's cursor.
 A ticked checkbox answer's box is filled by the tick box's own rule (`[aria-checked="true"]` beside
 `[aria-pressed="true"]`): the catalogue's restyles check refused `.hk-answer` reaching into it.
-**Group C planned** (`part-2-variants.md`, *Group C*); **10 committed** (12-15, an icon's mark kept in
-More; its numbers in its commit). Its faults took ~100 s each at under 1 GB free, not ~1 min.
-**Exact next step:** 19 (B, read for it 12-14: the plan's *19* says where each change goes), then 17–18, 15 by
+**Group C planned** (`part-2-variants.md`, *Group C*); **10 and 19 committed** (12-15: an icon's mark kept in
+More; a side region's scrollbar only while in use, `side`; their numbers in their commits). Faults took ~100 s each at under 1 GB free, not ~1 min.
+**Exact next step:** 17–18 (the plan's *17* and *18*; 18's open question, how the app is painted from a draft, decided with the code), then 15 by
 the plan, each committed as its suites pass, its faults by name (detached, `AGENTS.md`), shown on `kit.html`; looks in `taste.html`. Then the gate (above); at H9's tag `version` in `options.js`.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar; over § Next's H9 entry, both read again before the tag.

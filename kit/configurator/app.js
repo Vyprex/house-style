@@ -490,7 +490,7 @@ function tabsOf(part, picked) {
     return [['options', 'Options'], ...(partsHtml(part, picked) ? [['parts', 'Its parts']] : []), ['about', 'About'], ...(configurable.has(part.id) ? [['markup', 'Markup']] : [])];
 }
 const tabsHtml = (part, picked, shown) => `<hk-segmented id="kc-tab" value="${shown}" aria-label="Beside the stage">${tabsOf(part, picked).map(([id, name]) => `<button data-value="${id}">${name}</button>`).join('')}</hk-segmented>`;
-const pane = (id, html, shown, own = '') => `<div class="kc-col kc-pane" data-pane="${id}"${id === shown ? '' : ' hidden'}><div class="kc-side hk-scroll-area"${own}>${html}</div><hk-scrollbar></hk-scrollbar></div>`;
+const pane = (id, html, shown, own = '') => `<div class="kc-col kc-pane" data-pane="${id}"${id === shown ? '' : ' hidden'}><div class="kc-side hk-scroll-area"${own}>${html}</div><hk-scrollbar side></hk-scrollbar></div>`;
 
 /** The right column: the tabs, then each tab's own scroll. */
 function sideBoxHtml(part, picked, shown) {

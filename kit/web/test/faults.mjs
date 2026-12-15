@@ -623,6 +623,22 @@ const faults = [
     { name: 'the bar never fades in', file: css, text: '@starting-style { hk-selection-bar { opacity: 0; translate: 0 8px; } }', with: 'hk-selection-bar { opacity: 0; }', suite: 'list', check: "groups: a group's pick-all picks its rows alone" },
     { name: 'wheel turn not stopped', file: bars, text: "if (!this.glide && (dir > 0 ? el.scrollTop >= max - 0.5 : el.scrollTop <= 0.5)) return;", with: "if (!this.glide && (dir > 0 ? el.scrollTop >= max - 0.5 : el.scrollTop <= 0.5)) return; else return this.glideTo(el.scrollTop + px);", suite: 'list', check: "wheel: the owner's recorded turns, replayed" },
     { name: 'glide never gives way', file: bars, text: 'if (Math.abs(el.scrollTop - g.set) > 1.5) { this.glide = null; return; }', with: '', suite: 'list', check: 'wheel: its glide gives way' },
+    // A side region's bar, seen only while in use (H9, item 19).
+    { name: 'side bar always seen', file: css, text: 'hk-scrollbar[side] { opacity: 0; transition', with: 'hk-scrollbar[side] { transition', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar never seen', file: css, text: 'hk-scrollbar[side][data-hk-in-use] { opacity: 1; }', with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'every bar unseen at rest', file: css, text: 'hk-scrollbar[side] { opacity: 0;', with: 'hk-scrollbar { opacity: 0;', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side not heard', file: bars, text: "const offSide = !page && this.hasAttribute('side') ? this.watchUse(el) : null;", with: 'const offSide = null;', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to the pointer coming', file: bars, text: "on(region, 'pointerenter', () => this.use('region', true));", with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to the pointer going', file: bars, text: "on(region, 'pointerleave', () => this.use('region', false));", with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to the pointer on it', file: bars, text: "on(this, 'pointerenter', () => this.use('bar', true));", with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to the focus', file: bars, text: "on(region, 'focusin', () => this.use('focus', true));", with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar kept by focus gone', file: bars, text: "this.use('focus', region.contains(e.relatedTarget))", with: "this.use('focus', true)", suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to a scroll', file: bars, text: "on(el, 'scroll', () => { this.use('moved', true);", with: "on(el, 'scroll', () => {", suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar kept after a scroll', file: bars, text: "quiet = setTimeout(() => this.use('moved', false), movedFor);", with: 'quiet = 0;', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar gone as it scrolls', file: bars, text: 'const movedFor = 800;', with: 'const movedFor = 0;', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar blind to the hand', file: bars, text: "this.use('held', true);", with: '', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: 'side bar kept by a hand let go', file: bars, text: "say(false); this.use('held', false); };", with: 'say(false); };', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
+    { name: "side bar's region its parent for another", file: bars, text: "const region = this.hasAttribute('for') ? el : this.parentElement", with: 'const region = this.parentElement', suite: 'layers', check: "scrollbar: a side region's bar seen only while in use" },
     // Many rows ticked at once start no row's fade (H8).
     { name: 'many at once never marked', file: picks, text: 'if (turned.length > 1) this.atOnce();', with: '', suite: 'list', check: "at once: all and none start no row's fade" },
     { name: 'one tick marked at once', file: picks, text: 'if (turned.length > 1) this.atOnce();', with: 'if (turned.length > 0) this.atOnce();', suite: 'list', check: 'at once: one row ticked fades as ever' },
@@ -1943,6 +1959,9 @@ const faults = [
     { name: 'the box too short a list to scroll', file: 'kit/configurator/recipes/scrollbar.js', text: '${lines(40)}', with: '${lines(4)}', suite: 'configurator', check: 'scrollbar stage' },
     { name: 'nothing to scroll given enough to', file: 'kit/configurator/recipes/scrollbar.js', text: '${lines(2)}', with: '${lines(40)}', suite: 'configurator', check: 'scrollbar stage' },
     { name: 'the chapters not lines', file: 'kit/configurator/recipes/scrollbar.js', text: '<div class="app-line">', with: '<div>', suite: 'configurator', check: 'scrollbar stage' },
+    { name: 'scrollbar side option dead', file: 'kit/configurator/recipes/scrollbar.js', text: "const side = o.side === 'on';", with: 'const side = false;', suite: 'configurator', check: 'scrollbar: side=on changes' },
+    { name: "the parts column's bar always seen", file: 'kit/kit.html', text: 'id="kc-nav"></nav><hk-scrollbar side>', with: 'id="kc-nav"></nav><hk-scrollbar>', suite: 'configurator', check: "side: the parts column's and the tabs' bars" },
+    { name: "the tabs' bars always seen", file: 'kit/configurator/app.js', text: '${html}</div><hk-scrollbar side></hk-scrollbar>', with: '${html}</div><hk-scrollbar></hk-scrollbar>', suite: 'configurator', check: "side: the parts column's and the tabs' bars" },
     { name: 'the boxes not 220 high', file: 'kit/configurator/stage.html', text: '.app-scroll { height: 220px;', with: '.app-scroll {', suite: 'configurator', check: 'scrollbar stage' },
     { name: 'the boxes on the page\'s ground', file: 'kit/configurator/stage.html', text: 'border-radius: var(--radius); background: var(--surface); overflow: hidden; }', with: 'border-radius: var(--radius); overflow: hidden; }', suite: 'configurator', check: 'scrollbar stage' },
     // The empty list (11-26).
@@ -2279,7 +2298,7 @@ const faults = [
     // The elements' types (elements.d.ts) against what each element observes (H8, hk-number's icon).
     { name: 'an observed attribute untyped', file: 'kit/web/elements.d.ts', text: 'required?: boolean; icon?: string };', with: 'required?: boolean };', suite: 'types', check: 'hk-number: every attribute' },
     { name: 'an untyped element unread', file: 'kit/web/elements.d.ts', text: "'hk-icon': { name: string };", with: '', suite: 'types', check: 'hk-icon: every attribute' },
-    { name: 'an attribute read untyped', file: 'kit/web/elements.d.ts', text: "{ page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '' }", with: "{ page?: boolean | ''; for?: string }", suite: 'types', check: 'hk-scrollbar: every attribute it reads' },
+    { name: 'an attribute read untyped', file: 'kit/web/elements.d.ts', text: "{ page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '';", with: "{ page?: boolean | ''; for?: string;", suite: 'types', check: 'hk-scrollbar: every attribute it reads' },
     { name: 'an attribute named as a method', file: bars, text: '    press(e) {', with: '    page(e) {', suite: 'types', check: "hk-scrollbar: no attribute has a method's name" },
     { name: 'a reset default untyped', file: 'kit/web/elements.d.ts', text: "'hk-color': { value?: string; label?: string; default?: string };", with: "'hk-color': { value?: string; label?: string };", suite: 'types', check: 'hk-color: answers the reset arrow' },
     // The closing-layout check (tools/closing-layout.mjs): what it reads as a layer open, what it lets

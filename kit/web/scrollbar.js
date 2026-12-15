@@ -5,7 +5,9 @@
 //   <div class="hk-scroll"><div class="hk-scroll-area">…</div><hk-scrollbar></hk-scrollbar></div>
 //       a box that scrolls: the bar finds the .hk-scroll-area beside it;
 //   <hk-scrollbar page></hk-scrollbar>   the page's own, at the window's edge, with its arrows;
-//   <hk-scrollbar for="id">              any element that scrolls, named by its id.
+//   <hk-scrollbar for="id">              any element that scrolls, named by its id;
+//   <hk-scrollbar side>                  a side region's (a sidebar, an inspector, a column of tabs):
+//       seen only while the region is in use (data-hk-in-use), faded in and out. Read as it is put in.
 //
 // The handle is dragged; a press on the track moves what scrolls evenly towards the press — a
 // screen for a click, on to the pointer while held — with a short start and a short stop; the
@@ -28,6 +30,8 @@ const wheelTurn = 50;
 const glideTime = 0.07;
 /** The glide's slowest speed, in px a second at normal motion: its last pixels go at this pace. */
 const glideFloor = 300;
+/** A side region's bar stays this long after the region last scrolled, in ms (H9, the taste page's). */
+const movedFor = 800;
 
 class HkScrollbar extends HTMLElement {
     connectedCallback() {
@@ -85,12 +89,42 @@ class HkScrollbar extends HTMLElement {
         changes.observe(box, { childList: true, subtree: true });
         const wheel = e => this.wheelByRows(e);
         if (!page) el.addEventListener('wheel', wheel, { passive: false });
+        const offSide = !page && this.hasAttribute('side') ? this.watchUse(el) : null;
         this.unwatch = () => {
             source.removeEventListener('scroll', soon); removeEventListener('resize', soon); sizes.disconnect(); changes.disconnect();
             cancelAnimationFrame(this.due); this.due = 0;
             el.removeEventListener('wheel', wheel); this.glide = null; this.watched = null;
+            offSide?.();
         };
         read();
+    }
+    /**
+     * A side region's bar: its region (the .hk-scroll it stands in, or the element it scrolls for)
+     * is in use while the pointer is in it or on the bar, the focus is within it, it scrolled in the
+     * last movedFor ms, or the bar is held; data-hk-in-use says so, written only as that changes.
+     * Returns what stops watching.
+     */
+    watchUse(el) {
+        const region = this.hasAttribute('for') ? el : this.parentElement, offs = [];
+        const on = (target, type, f) => { target.addEventListener(type, f, { passive: true }); offs.push(() => target.removeEventListener(type, f)); };
+        this.uses = { region: region.matches(':hover'), bar: this.matches(':hover'), focus: region.matches(':focus-within'), moved: false, held: false };
+        on(region, 'pointerenter', () => this.use('region', true));
+        on(region, 'pointerleave', () => this.use('region', false));
+        on(this, 'pointerenter', () => this.use('bar', true));
+        on(this, 'pointerleave', () => this.use('bar', false));
+        on(region, 'focusin', () => this.use('focus', true));
+        on(region, 'focusout', e => this.use('focus', region.contains(e.relatedTarget)));
+        let quiet = 0;
+        on(el, 'scroll', () => { this.use('moved', true); clearTimeout(quiet); quiet = setTimeout(() => this.use('moved', false), movedFor); });
+        this.use('held', false);
+        return () => { for (const off of offs) off(); clearTimeout(quiet); this.uses = null; this.removeAttribute('data-hk-in-use'); };
+    }
+    /** One of the ways a side region is in use, now so or not (watchUse). */
+    use(way, value) {
+        if (!this.uses) return;
+        this.uses[way] = value;
+        const inUse = Object.values(this.uses).some(Boolean);
+        if (inUse !== this.hasAttribute('data-hk-in-use')) this.toggleAttribute('data-hk-in-use', inUse);
     }
     /**
      * In a box holding a list, a turn of the wheel moves it on to a row's edge, gliding: as many
@@ -179,8 +213,9 @@ class HkScrollbar extends HTMLElement {
     /** The hand on the bar, said as hold until it lets go or the press is taken from it; `letGo` ends what the press did. */
     held(letGo) {
         const say = value => this.dispatchEvent(new CustomEvent('hold', { bubbles: true, detail: { value } }));
-        const end = () => { for (const type of ['pointerup', 'pointercancel']) removeEventListener(type, end); letGo(); say(false); };
+        const end = () => { for (const type of ['pointerup', 'pointercancel']) removeEventListener(type, end); letGo(); say(false); this.use('held', false); };
         for (const type of ['pointerup', 'pointercancel']) addEventListener(type, end);
+        this.use('held', true);
         say(true);
     }
     drag(e) {

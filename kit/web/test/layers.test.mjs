@@ -1395,6 +1395,48 @@ const draws = JSON.parse(await p.js(`(async () => {
 ok(draws.before === 0 && draws.after === 1, `scrollbar: a frame's changes share one draw (${draws.before} before the frame, ${draws.after} in all)`);
 ok(draws.want > 40 && Math.abs(draws.handle - draws.want) < 1 && draws.gone, `scrollbar: lines written inside a frame, the bar there and its handle right as it is painted, gone with them (${Math.round(draws.handle)} for ${Math.round(draws.want)}, ${draws.gone})`);
 }
+// A side region's bar (side, H9, the owner's pick): unseen at rest, seen while the pointer is in its
+// region, the focus within it, for 800 ms after it scrolls, and while held with the pointer gone from
+// the region; one scrolling for an element (for) seen while the pointer is over that. Each look is
+// the opacities of the side box's bar, the for one's and the plain box's beside them, which stays seen.
+{
+await p.js(`(() => {
+    const line = '<div class="kp-line">Chapter</div>', host = document.createElement('div');
+    host.id = 'side-host';
+    host.innerHTML = '<div class="hk-scroll kp-scroll"><div class="hk-scroll-area" id="side-area" tabindex="0">' + line.repeat(40) + '</div><hk-scrollbar side></hk-scrollbar></div>'
+        // The for bar in a holder of its own over the element's edge, so its parent is no region.
+        + '<div style="position: relative"><div class="kp-scroll" id="side-for" style="overflow-y: auto">' + line.repeat(40) + '</div>'
+        + '<div style="position: absolute; top: 0; bottom: 0; right: 0; width: 14px"><hk-scrollbar side for="side-for"></hk-scrollbar></div></div>';
+    document.querySelector('#scroll-area').closest('.kp-controls').append(host);
+})()`);
+await p.mouse('mouseMoved', 5, 5, 'none'); await settled();
+const sideBar = '#side-area + hk-scrollbar';
+const sideLook = async () => { await eased(); return p.js(`['${sideBar}', 'hk-scrollbar[for="side-for"]',${q(bar)}].map(s => getComputedStyle(document.querySelector(s)).opacity).join(' ')`); };
+const sideSeen = {};
+sideSeen.rest = await sideLook();
+const inSide = await p.centre('#side-area');
+await p.mouse('mouseMoved', inSide.x, inSide.y, 'none'); sideSeen.over = await sideLook();
+await p.mouse('mouseMoved', 5, 5, 'none'); sideSeen.away = await sideLook();
+await p.js(`document.getElementById('side-area').focus({ preventScroll: true })`); sideSeen.focused = await sideLook();
+await p.js(`document.activeElement.blur()`); sideSeen.blurred = await sideLook();
+await p.js(`document.getElementById('side-area').scrollTop = 120`); sideSeen.scrolled = await sideLook();
+sideSeen.stillAfter = await until(`!document.querySelector('${sideBar}').hasAttribute('data-hk-in-use')`, 2000) && await sideLook();
+const grip = await rect(sideBar + ' .hk-scroll-handle'), gx = grip.l + grip.w / 2, gy = grip.t + grip.h / 2;
+await p.mouse('mouseMoved', gx, gy, 'none'); await p.mouse('mousePressed', gx, gy);
+// Held past a scroll's 800 ms, so the hold alone shows it.
+const pressedAt = await p.js('performance.now()');
+await p.mouse('mouseMoved', gx + 400, gy); await until(`performance.now() > ${pressedAt + 900}`); sideSeen.held = await sideLook();
+await p.mouse('mouseReleased', gx + 400, gy); sideSeen.letGo = await sideLook();
+const inFor = await p.centre('#side-for');
+await p.mouse('mouseMoved', inFor.x, inFor.y, 'none'); sideSeen.forOver = await sideLook();
+// On to its bar, which stands over the element's edge but outside it: the bar's own hover keeps it.
+const forTrack = await rect('hk-scrollbar[for="side-for"] .hk-scroll-track');
+await p.mouse('mouseMoved', forTrack.l + forTrack.w / 2, forTrack.t + forTrack.h / 2, 'none'); sideSeen.forBar = await sideLook();
+await p.mouse('mouseMoved', 5, 5, 'none'); sideSeen.forAway = await sideLook();
+await p.js(`document.getElementById('side-host').remove()`); await settled();
+const sideWant = { rest: '0 0 1', over: '1 0 1', away: '0 0 1', focused: '1 0 1', blurred: '0 0 1', scrolled: '1 0 1', stillAfter: '0 0 1', held: '1 0 1', letGo: '0 0 1', forOver: '0 1 1', forBar: '0 1 1', forAway: '0 0 1' };
+ok(Object.entries(sideWant).every(([k, v]) => sideSeen[k] === v), `scrollbar: a side region's bar seen only while in use: the pointer or the focus in it, a scroll's 800 ms, held; one for an element while over that or its bar; a plain bar always (${JSON.stringify(sideSeen)})`);
+}
 ok(await p.js(`document.documentElement.classList.contains('hk-own-scroll') && document.documentElement.clientWidth === innerWidth`), 'scrollbar: the page has the house bar and no browser bar taking room');
 
 // --- A status picker ------------------------------------------------------------------------------

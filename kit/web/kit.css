@@ -1180,6 +1180,10 @@ html.hk-own-scroll::-webkit-scrollbar { display: none; }
 hk-scrollbar { position: absolute; top: 0; bottom: 0; right: 0; z-index: 3; display: flex; flex-direction: column; width: 14px; }
 hk-scrollbar[page] { position: fixed; z-index: 800; width: 16px; }
 hk-scrollbar[hidden] { display: none; }
+/* A side region's (side): seen only while the region is in use, faded in and out; the page's and a
+   main view's always (H9, the owner's pick). */
+hk-scrollbar[side] { opacity: 0; transition: opacity var(--motion); }
+hk-scrollbar[side][data-hk-in-use] { opacity: 1; }
 .hk-scroll-track { position: relative; flex: 1; }
 .hk-scroll-handle { position: absolute; right: 0; width: 100%; cursor: grab; }
 /* The bar seen is slim; what can be grabbed reaches the edge. */

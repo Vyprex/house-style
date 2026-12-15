@@ -190,7 +190,7 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   `hk-reset` (default `normal`), then the kinds; the track after the group. Its checks read `#app-motion-levels [aria-checked]` and click its first
   button, which hold; the stage's `.app-pick` CSS (`stage.html:76–78`) goes if nothing else uses it.
 
-## Group C, as planned to build (12-14; 10 committed 12-15)
+## Group C, as planned to build (12-14; 10 and 19 committed 12-15)
 
 - **10 (committed 12-15).** `kit.css` after `.hk-place > .hk-badge.hk-on-icon`: `.hk-dot` 7,
   the accent, `.warn` amber, last in an `.hk-icon-button` at top 7 right 7 (5 on `.small`), a 2 px `--bg` ring; in a menu item
@@ -203,7 +203,9 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   `INTERFACE.md` at the top bar's More and the badge's on-an-icon. Check *top bar stage at 400, marks folded*; the bell-first
   check's expectations moved (`turnItems` `New chapters19`, More's label). 14 faults after *shell More item does nothing*.
   Not done: the rail's `.hk-place` takes no dot (no CSS); none asked.
-- **19 (B), read, nothing written.** `<hk-scrollbar side>`: a side region's bar (a sidebar, an inspector, a column of tabs),
+- **19 (B), built 12-15** (as below; the configurator's parts column takes `side` too, a sidebar by the rule;
+  checks: layers' *a side region's bar seen only while in use* on bars the suite writes into the fixture, one
+  `for`, and configurator's *side: the parts column's and the tabs' bars*). `<hk-scrollbar side>`: a side region's bar (a sidebar, an inspector, a column of tabs),
   at opacity 0 (`transition: opacity var(--motion)`), shown by `data-hk-in-use` which `scrollbar.js` sets while the pointer is
   in the region (its `.hk-scroll`, or the `for` element) or on the bar, focus is within it, it scrolled in the last 800 ms
   (the taste page's), or it is held (`hold`). The page's and a main view's bar stay as they are. Stage: `recipes/scrollbar.js`

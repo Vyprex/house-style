@@ -139,7 +139,7 @@ export interface HkAttributes {
     'hk-sort-direction': { order?: Order; first?: Order; orders?: string };
     'hk-picks': { main?: boolean | '' };
     'hk-selection-bar': { for: string; hidden?: boolean };
-    'hk-scrollbar': { page?: boolean | ''; for?: string; 'no-arrows'?: boolean | '' };
+    'hk-scrollbar': { page?: boolean | ''; for?: string; 'no-arrows'?: boolean | ''; side?: boolean | '' };
     'hk-icon': { name: string };
     'hk-more': { open?: boolean | '' };
 }

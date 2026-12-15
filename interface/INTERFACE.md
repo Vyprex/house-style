@@ -497,6 +497,13 @@ pills there — and every one of them is rebuilt once the owner sees it.
   at six rows high, it stands half empty. Taking away the row acted on (*Mark read*) is a list's
   own: the rows under it rise, focus on the next.
 - Bars across a screen are decided on arriving at it, never while it is looked at.
+- **A scrollbar shows wherever its box scrolls; a side region's only while it is in use** (H9, the
+  owner's pick, 12-13; Agora's three bars side by side): the page's and a main view's always; a
+  side region's (a sidebar, an inspector, a column of tabs) while the pointer or the focus is in it,
+  for a moment after it scrolls and while its bar is held, faded in and out, taking no room either
+  way. Reason: a bar says there is more and lets it be dragged, which in a side region matters
+  while one works in it; shown always, the bars at the regions' edges read as lines dividing the
+  screen. Weighed: none there at all, which leaves nothing to say a list goes on below.
 
 ### Movement
 
@@ -1413,3 +1420,5 @@ never edits this file, the kit or its copy of it.
   badges `.good`, `.danger` and `.outlined`, a notice and a state line `.danger`, each status measured
   on its own tint (a light theme's may darken); `.hk-rating` in a grey line; `hk-ring.small`;
   `.hk-dialog.hk-extra-wide`, 920; `.hk-divider` in `.hk-tags` (each app's own drawing of these goes).
+  A side region's scrollbar shows only while the region is in use, by `side` on its bar (*Stillness
+  and layout*): each app marks its side regions' bars.

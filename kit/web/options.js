@@ -354,7 +354,10 @@ export const parts = [
         holds: { in: '.hk-dialog > :not(.hk-dialog-head, .hk-dialog-actions)', says: 'Between its title and its buttons, what it asks or shows: the app\'s own (the key editor, a setting, a field).' } },
     { id: 'scrollbar', name: 'Scrollbar', group: 'layers', state: built, line: 'Stillness and layout',
         fixed: ['Never snaps a scroll', 'Its arrows come with its first measure of what it scrolls, so none show over a box with nothing to scroll'],
-        use: ['<hk-scrollbar> beside the .hk-scroll-area in a .hk-scroll; page for the page\'s own, at the window\'s edge; for="<id>" for any element that scrolls; no-arrows for none. It says hold as the hand takes its handle, its track or an arrow (detail.value true) and as it lets go (false), for an app that waits for the hand (a page loading as it is scrolled).'] },
+        use: ['<hk-scrollbar> beside the .hk-scroll-area in a .hk-scroll; page for the page\'s own, at the window\'s edge; for="<id>" for any element that scrolls; no-arrows for none. It says hold as the hand takes its handle, its track or an arrow (detail.value true) and as it lets go (false), for an app that waits for the hand (a page loading as it is scrolled).',
+            'side on the bar of a side region (a sidebar, an inspector, a column of tabs): seen only while the pointer or the focus is in the region, it scrolls or its bar is held, faded in and out. The page\'s and a main view\'s bar stay seen.'],
+        options: [
+            { id: 'side', name: 'Only while in use', says: 'The bar of a side region: seen while the pointer or the focus is in it, or it scrolls.', group: 'Where', onoff: true, default: 'off', how: 'hk-scrollbar side' }] },
 
     // --- The parts every app has ------------------------------------------------------------
     { id: 'list', name: 'List', group: 'lists', state: built, line: 'The parts every app has, a list of things',

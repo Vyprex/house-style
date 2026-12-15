@@ -54,7 +54,7 @@ const triedOf = o => (!o.order ? valuesOf(o) : orderOf(o, o.default).map(i => {
 // 1b. What a part places (placed.mjs), read on every stage this loop draws, the stages of the parts
 //     with no options, kit.html and the fixture.
 const placed = placedReader(p);
-for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'icon-button']) {
+for (const id of ['list', 'pills', 'search', 'button', 'field', 'answers', 'chips', 'setting', 'slider', 'dialog', 'topbar', 'rail', 'shell', 'icon-button', 'scrollbar']) {
     const part = partOf(id);
     const defaults = Object.fromEntries(part.options.map(o => [o.id, o.default]));
     for (const o of part.options) {
@@ -246,6 +246,11 @@ const clear = JSON.parse(await p.js(`JSON.stringify((() => { const bar = documen
     const over = [...document.querySelectorAll('#kc-side [data-option] *')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > bar + 0.5);
     return { bar, over: over.map(e => e.closest('[data-option]').dataset.option + ' ' + e.localName).slice(0, 5) }; })())`));
 ok(clear.over.length === 0, `side: no option reaches under the side's own scrollbar (${JSON.stringify(clear)})`);
+// The page's own regions by the house rule (H9): the parts column's bar and each tab's beside the
+// stage are a side region's, shown while in use; the work column's, the main view, always.
+const ownBars = await p.js(`['#kc-nav-col', '.kc-side-box .kc-pane', '.kc-work-col'].map(s => { const bars = [...document.querySelectorAll(s + ' > hk-scrollbar')];
+    return bars.length + ':' + bars.filter(b => b.hasAttribute('side')).length; }).join(' ')`);
+ok(/^1:1 ([2-9]):\1 1:0$/.test(ownBars), `side: the parts column's and the tabs' bars show only while in use, the work column's always (${ownBars})`);
 
 // 7. The badge, in its two places: on a row in the accent's tint, in the middle of the row; on a
 // cover's corner in the accent itself, 8 in from its top right.
