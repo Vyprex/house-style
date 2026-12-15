@@ -223,7 +223,7 @@ whole and once): 300, 409, 411, 514, 883–884, 1476–1477, 1522–1523, 1536�
   chosen preset): either the editor says `change` with the draft in the state and puts `before` back on cancel while drawing
   the cards from the saved state alone, or a new event (`preview`) the app paints from. Decide with the code, `theme.js`
   `themeStore.save` 371 and `paint` 225; `themes.test.mjs` holds the H8 checks that change.
-- **15 (C, Agora's), read 12-15, planned, not built.** Kit today (`kit.css` 2150): `.hk-settings` `230px minmax(0, 820px)`,
+- **15 (C, Agora's), read 12-15, planned, not built; the build below decided** (left to Claude by the owner, 12-15). Kit today (`kit.css` 2150): `.hk-settings` `230px minmax(0, 820px)`,
   gap 44, `max-width: 1180px`; the kit has no `@media` anywhere. Agora (A 417dbb8, `ui/agora.css` 9807–9824, 10379–10403):
   `.ag-settings-grid` `width: 100%; max-width: none; minmax(230px, 1fr) minmax(0, 820px) minmax(0, 1fr)`, gap 24, the side
   `width: 230px; justify-self: center`; window `@media (max-width: 1320px)` back to `230px minmax(0, 820px)` gap 44
