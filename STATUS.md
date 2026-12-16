@@ -38,20 +38,17 @@ fault. Then by name: `--changed HEAD`'s 22, the two not run: 24 ran, 23 caught, 
 planted (*box does not fade*, its text mended), then it: 1 ran, 1 caught, 0 missed. All committed
 with these numbers. **H9 tagged** (12-16) on that gate, *Changes* dated; § Next's H9 entry read
 against it first: all in H9 or the H10 list (A3 nothing to build, `part-1-designs.md` 9; the filled
-*New* dropped, `part-2-variants.md`). **Exact next step:** (5) the briefs (KIT.md Step 5), both
-Manhwara's and Agora's (H9 answers each's requests, as at H8; the owner 12-16), drafted during the
-gate as `carry-H9-agora.md` and `carry-H9-manhwara.md` in session 281027124487's scratchpad (under
-`claude\s\`), their tag and date to fill (Manhwara's open requests sorted 12-16: two still open, three to check
-at its carry), each
-project's § Next entry *Bring the interface up to H9* still to write: Manhwara's `docs/carry-H9.md` closes its two requests, names its times ago that go stale on a
-page left open (its own to renew), drops its links-in-ink departure, maps `.creator` (600) to
-links; (6) the gate's run record (§ Next), after the tag (its log `gate-297.log` in session 203989807765's
+*New* dropped, `part-2-variants.md`). **The briefs written** (Step 5, 12-16), each read again
+at the project's head first: Manhwara's `docs/carry-H9.md` and § Next entry (its 99272fd, from
+`2cfd256`; to start after its Round 71 closes), Agora's (its 69d2d46, from `069dc81`; to start once
+its New session pane is committed). The owner starts each with `Carry the house interface up to H9
+following C:\Coding\house-style\CARRY.md`. **Exact next step:** (6) the gate's run record (§ Next), after the tag (its log `gate-297.log` in session 203989807765's
 scratchpad, the by-name `named.log` and `box.log` in 744625235695's, both under `claude\s\`); then
 `agy`'s status line (§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
-`.hk-progress` (Agora). The
-house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by `COLLECT.md`.
+`.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
+(`web/src/kit/wait.ts`, Round 71). The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by `COLLECT.md`.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
