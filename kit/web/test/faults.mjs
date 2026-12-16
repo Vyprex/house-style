@@ -47,15 +47,20 @@
 //   ... --planted                               nothing run: whether each would be planted, its check named (seconds)
 //   ... --fresh                                 every clean pass run again, kept or not
 //   ... --at-once <n>                           n runs at once (default half the logical cores; 1 for one at a time)
+//   ... --no-record                             --changed with every fault from the commit given, the run record not read
+// A run records each fault caught in faults-ran.json, under the tree of kit/ and checks/ it ran on
+// (ran.mjs); --changed starts each fault from the latest commit since <rev> holding the tree it was
+// last caught on, and keeps it only where the change from there bears on it.
 // Exit status 1 unless every fault ended as it should.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atOnceOf, chromeVersion, cleanPass, clearUp, contentKey, discard, inTests, keptPasses, makeCopy, repo, run, seconds, share, slowestGone } from './runs.mjs';
 import { changedUnits, checkAt, closure, loadersOf, mask, namesChanged, reach, read, rebound, scopedClosure } from './trace.mjs';
+import { drop, record, recordFile, recordNow, stagedRefused, startsSince, treeNow, treeOf } from './ran.mjs';
 
 const shared = 'kit/web/test/suite.mjs';
 
@@ -2677,6 +2682,25 @@ function wholeFacts(why, base) {
     return {};
 }
 
+/**
+ * The gate's selection over `list` for a change from the commit `base` to the files as they are now:
+ * the faults it bears on (touchedBy, harnessIn, checksIn), those it lists unrun, and the harness found.
+ */
+async function gateFrom(base, list) {
+    const files = changedFiles(repo, base), head = faultsAt(repo, base);
+    const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head !== null ? await editedOf(head, list) : list;
+    const linesOf = f => changedLines(repo, f, base), wasOf = f => textAt(repo, base, f);
+    const touched = touchedBy(files, list, repo, linesOf, edited);
+    const harness = harnessIn(files, list, repo, linesOf);
+    const through = harness.faults.filter(f => !touched.includes(f));
+    touched.push(...through);
+    const checked = checksIn(files, list, repo, linesOf, wasOf).filter(f => !touched.includes(f));
+    touched.push(...checked);
+    // Those whose check reaches a changed line only back to its page's load: listed, not run (12-11).
+    const unrun = checksIn(files, list, repo, linesOf, wasOf, 'sinceLoad').filter(f => !touched.includes(f));
+    return { touched, unrun, edited, through, checked, harness };
+}
+
 const args = process.argv.slice(2);
 const atOnce = atOnceOf(args);
 const flag = name => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
@@ -2685,7 +2709,7 @@ const valueOf = name => { const at = args.indexOf(name); if (at < 0) return unde
 const revAt = at => at >= 0 && at < args.length && !args[at].startsWith('--') ? args.splice(at, 1)[0] : undefined;
 const wholeAt = args.indexOf('--whole'), wholeWhy = valueOf('--whole'), harnessFrom = wholeWhy === 'harness' ? revAt(wholeAt) : undefined;
 const changedAt = args.indexOf('--changed'), byChange = flag('--changed'), changedFrom = byChange ? revAt(changedAt) : undefined;
-const onlyPlanted = flag('--planted'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof');
+const onlyPlanted = flag('--planted'), fresh = flag('--fresh'), listed = flag('--list'), proving = flag('--proof'), noRecord = flag('--no-record');
 
 /**
  * What the tool does beyond planting, proved with `--proof` as the faults are: each has a store for
@@ -2983,6 +3007,84 @@ const toolProof = [
         const said = startOf(top, start, '--changed').said;
         return said.startsWith(`from ${start.slice(0, 7)}, 1 commit on`) ? '' : `the start said as: ${said}`;
     } },
+    { name: 'the run record, as git says', async run(copy) {
+        const top = join(copy.temp, 'ran');
+        rmSync(top, { recursive: true, force: true });
+        mkdirSync(join(top, 'kit'), { recursive: true }); mkdirSync(join(top, 'checks'));
+        const git = (...a) => {
+            const r = spawnSync('git', ['-C', top, '-c', 'user.name=proof', '-c', 'user.email=', '-c', 'commit.gpgsign=false', '-c', `core.hooksPath=${join(top, 'none')}`, ...a], { encoding: 'utf8' });
+            if (r.status !== 0) throw new Error(`git ${a[0]}: ${r.stderr}`);
+            return r.stdout.trim();
+        };
+        const write = (name, text) => writeFileSync(join(top, name), text);
+        git('init', '-q');
+        write('kit/a.css', 'a\n'); write('checks/b.mjs', 'b\n'); write('README', 'r\n'); write('.gitignore', 'kit/ignored\n');
+        git('add', '.'); git('commit', '-q', '-m', 'start');
+        const c0 = git('rev-parse', 'HEAD'), t0 = treeNow(top);
+        if (t0 !== treeOf(top, 'HEAD')) return 'the working files read as another tree than the commit holding them';
+        write('README', 'r2\n'); write('kit/ignored', 'x\n');
+        if (treeNow(top) !== t0) return 'a file outside kit/ and checks/, or one git ignores, changed the tree';
+        write('kit/new', 'n\n');
+        if (treeNow(top) === t0) return 'a new file in kit/ left out of the tree';
+        rmSync(join(top, 'kit/new'));
+        write('checks/b.mjs', 'b2\n');
+        const t1 = treeNow(top);
+        if (t1 === t0) return 'an edited file in checks/ left out of the tree';
+        record(top, t1, [['x', 'caught'], ['y', 'missed'], ['w', 'did not run']]);
+        if (Object.keys(recordNow(top)).join() !== 'x') return `recorded: ${Object.keys(recordNow(top)).join(', ')}, not the one caught alone`;
+        // The commit: its new entries on the tree it holds, and only then.
+        git('add', recordFile);
+        if (!stagedRefused(top).includes('x')) return 'an entry caught on files not committed let through';
+        git('add', 'checks');
+        if (stagedRefused(top)) return `an entry on the files committed refused: ${stagedRefused(top)}`;
+        git('commit', '-q', '-m', 'x caught');
+        const c1 = git('rev-parse', 'HEAD');
+        write('kit/a.css', 'a2\n'); git('add', 'kit'); git('commit', '-q', '-m', 'a changed');
+        const c2 = git('rev-parse', 'HEAD');
+        // An entry kept from before stands on its own commit; a new one on another tree is refused, and dropped.
+        record(top, t0, [['z', 'caught']]); git('add', recordFile);
+        if (!stagedRefused(top).includes('z') || stagedRefused(top).includes('x')) return `with x kept and z new on an old tree: ${stagedRefused(top) || 'nothing refused'}`;
+        const dropped = drop(top);
+        if (dropped.join() !== 'z' || Object.keys(recordNow(top)).join() !== 'x') return `dropped ${dropped.join(', ') || 'none'}, left ${Object.keys(recordNow(top)).join(', ')}`;
+        record(top, treeNow(top), [['v', 'caught']]); git('add', recordFile);
+        if (stagedRefused(top)) return `x kept from its own commit refused: ${stagedRefused(top)}`;
+        // Where each starts: x on c1's tree from c1, v from c2; one caught only at the start, or on files never committed, from the start.
+        record(top, t0, [['u', 'caught']]); record(top, 'f'.repeat(40), [['q', 'caught']]);
+        const s = startsSince(top, c0);
+        const at = n => s.get(n)?.slice(0, 7) ?? 'the start';
+        return s.get('x') !== c1 || s.get('v') !== c2 ? `x starts from ${at('x')}, v from ${at('v')}: not ${c1.slice(0, 7)} and ${c2.slice(0, 7)}` : s.has('u') || s.has('q') ? `started late: ${['u', 'q'].filter(n => s.has(n)).join(', ')}` : '';
+    } },
+    { name: "a change's faults from the run record", async run(copy) {
+        // A copy of kit/ and checks/ in a repository: one fault's line changed and committed, then the gate
+        // from the start with no record, with it, with it not read, and with the line changed after it.
+        const top = join(copy.temp, 'gate');
+        rmSync(top, { recursive: true, force: true });
+        mkdirSync(top);
+        for (const d of ['kit', 'checks']) cpSync(join(copy.scratch, d), join(top, d), { recursive: true });
+        const git = (...a) => {
+            const r = spawnSync('git', ['-C', top, '-c', 'user.name=proof', '-c', 'user.email=', '-c', 'commit.gpgsign=false', '-c', `core.hooksPath=${join(top, 'none')}`, ...a], { encoding: 'utf8' });
+            if (r.status !== 0) throw new Error(`git ${a[0]}: ${r.stderr}`);
+            return r.stdout.trim();
+        };
+        const f = faults.find(x => x.file === css), path = join(top, css);
+        const nudge = () => writeFileSync(path, readFileSync(path, 'utf8').replace(f.text, () => f.text + ' '));
+        git('init', '-q'); git('add', '.'); git('commit', '-q', '-m', 'start');
+        const start = git('rev-parse', 'HEAD');
+        nudge(); git('add', '.'); git('commit', '-q', '-m', 'its line');
+        const gate = (...extra) => {
+            const r = spawnSync(process.execPath, [join(top, 'kit/web/test/faults.mjs'), '--changed', start, '--list', ...extra], { encoding: 'utf8' });
+            if (r.status !== 0) throw new Error(`the gate: exit ${r.status}: ${r.stdout.trim().split('\n').at(-1)}`);
+            return r.stdout.split('\n').some(l => l.startsWith(`${f.name}  [`));
+        };
+        if (!gate()) return `"${f.name}" not kept with no record, its line changed`;
+        record(top, treeOf(top, 'HEAD'), [[f.name, 'caught']]); git('add', '.'); git('commit', '-q', '-m', 'caught');
+        if (gate()) return `"${f.name}" kept though caught on the files as they are`;
+        if (!gate('--no-record')) return `"${f.name}" not kept under --no-record`;
+        nudge();
+        if (!gate()) return `"${f.name}" not kept, its line changed after it was caught`;
+        record(top, 'f'.repeat(40), [[f.name, 'caught']]);
+        return gate() ? '' : `"${f.name}" not kept, caught on files never committed`;
+    } },
     { name: 'a whole run only when due', async run(copy) {
         // Each case: what --whole was given, the facts, and whether it runs.
         const cases = [
@@ -3019,19 +3121,22 @@ const from = byChange && !proving ? startOf(repo, changedFrom, '--changed') : wh
 if (from.refused) { console.log(`not run: ${from.refused}`); process.exit(1); }
 let touched = [], cleanAlso = [], unrun = [];
 if (byChange && !proving) {
-    const base = from.hash, files = changedFiles(repo, base), head = faultsAt(repo, base);
-    const edited = !files.includes('kit/web/test/faults.mjs') ? [] : head !== null ? await editedOf(head, faults) : faults;
-    touched = touchedBy(files, faults, repo, f => changedLines(repo, f, base), edited);
-    const harness = harnessIn(files, faults, repo, f => changedLines(repo, f, base));
-    const through = harness.faults.filter(f => !touched.includes(f));
-    touched.push(...through);
-    const linesOf = f => changedLines(repo, f, base), wasOf = f => textAt(repo, base, f);
-    const checked = checksIn(files, faults, repo, linesOf, wasOf).filter(f => !touched.includes(f));
-    touched.push(...checked);
-    // Those whose check reaches a changed line only back to its page's load: listed, not run (12-11).
-    unrun = checksIn(files, faults, repo, linesOf, wasOf, 'sinceLoad').filter(f => !touched.includes(f));
+    // Each fault from where its change starts: the commit given, or a later one the run record holds
+    // it caught on (ran.mjs); one process for every start, as the selection reads the files as they are.
+    const starts = noRecord ? new Map() : startsSince(repo, from.hash), groups = new Map();
+    for (const f of faults) { const s = starts.get(f.name) ?? from.hash; groups.set(s, [...groups.get(s) ?? [], f]); }
+    const edited = [], through = [], checked = [];
+    const harness = { files: [], suites: [], none: [] };
+    for (const [base, list] of groups) {
+        const g = await gateFrom(base, list);
+        touched.push(...g.touched); unrun.push(...g.unrun); edited.push(...g.edited); through.push(...g.through); checked.push(...g.checked);
+        for (const k of Object.keys(harness)) harness[k] = [...new Set([...harness[k], ...g.harness[k]])];
+    }
     cleanAlso = harness.suites;
     console.log(`--changed: ${from.said}: ${touched.length} faults, ${edited.length} of them new or edited, ${through.length} through a changed harness function, ${checked.length} by a check its test file changed; the others planted in a changed test file, or in the rule or function of a changed kit line`);
+    const late = faults.filter(f => starts.has(f.name)).length;
+    console.log(noRecord ? `the run record not read (--no-record): every fault from ${from.hash.slice(0, 7)}`
+        : `the run record (${recordFile}): ${late} faults start from a later commit they were caught on, ${groups.size - (groups.has(from.hash) ? 1 : 0)} commits in all; ${faults.length - late} from ${from.hash.slice(0, 7)}`);
     if (unrun.length) console.log(`not run: ${unrun.length} faults whose check reaches a changed line of its test file only back to its page's load${listed ? ', listed below' : ` (${unrun.slice(0, 6).map(f => f.name).join(', ')}${unrun.length > 6 ? ', …; --list names them all' : ''})`}; the owner's to ask by name`);
     if (harness.files.length) console.log(`the harness changed (${harness.files.join(', ')}): the clean passes of ${harness.suites.join(', ')} run again`);
     if (harness.none.length) console.log(`a whole run may be asked for: harness lines in no function (${harness.none.slice(0, 6).join(', ')}${harness.none.length > 6 ? ', …' : ''}); the owner's to ask (--whole harness ${changedFrom}, run detached)`);
@@ -3094,8 +3199,15 @@ async function plant(copy, f, limit) {
 let bad = 0;
 const copies = [];
 const began = Date.now();
+// The tree the copies are made of, for the run record: read before and after they are made, and none
+// when the files changed meanwhile. The proof records nothing.
+let tree = '';
+const endings = [];
 try {
+    const before = proving ? '' : treeNow(repo);
     for (let i = 0; i < Math.max(1, Math.min(atOnce, chosen.length)); i++) copies.push(makeCopy());
+    tree = before && treeNow(repo) === before ? before : '';
+    if (before && !tree) console.log('kit/ or checks/ changed while the copies were made: nothing will be recorded');
     // The proof keeps its passes in its own scratch folder: it neither reads nor leaves one of a real run.
     const store = proving ? join(copies[0].scratch, 'kept') : keptPasses();
 
@@ -3132,6 +3244,7 @@ try {
         const right = !proving ? r.verdict === 'caught'
             : r.verdict === f.expect && !r.stuck && (f.left === undefined || f.left === r.left > 0) && (f.within === undefined || r.took <= f.within);
         const left = proving && r.left ? `, ended ${r.left} left running` : '';
+        endings.push([f.name, r.verdict]);
         say(right, r.verdict, f.name, `${r.took === undefined ? '' : ` (${seconds(r.took)}${left})`}${r.said ? ': ' + r.said : ''}`);
     });
     for (const [i, t] of tools.entries()) {
@@ -3147,5 +3260,6 @@ try {
     if (e.message !== 'not clean') { console.log(String(e.stack ?? e)); bad++; }
 } finally {
     await discard(copies);
+    if (tree) { const n = record(repo, tree, endings); if (n) console.log(`${n} caught written to ${recordFile}, on ${tree.slice(0, 7)}`); }
 }
 process.exit(bad ? 1 : 0);

@@ -42,9 +42,13 @@ against it first: all in H9 or the H10 list (A3 nothing to build, `part-1-design
 at the project's head first: Manhwara's `docs/carry-H9.md` and § Next entry (its 99272fd, from
 `2cfd256`; to start after its Round 71 closes), Agora's (its 69d2d46, from `069dc81`; to start once
 its New session pane is committed). The owner starts each with `Carry the house interface up to H9
-following C:\Coding\house-style\CARRY.md`. **Exact next step:** (6) the gate's run record (§ Next), after the tag (its log `gate-297.log` in session 203989807765's
-scratchpad, the by-name `named.log` and `box.log` in 744625235695's, both under `claude\s\`); then
-`agy`'s status line (§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
+following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-16, step 6): `faults-ran.json` (ran.mjs), see § Done.
+Its new faults were running detached at the handover (12-16, started ~15:50, ~35 min): `tests/faults-tool-faults.sh
+record:` (9) and `tests/house-hooks-faults.sh` (17, 2 new), logs `tool.log` and `hooks.log` (a `done` file at the end)
+in session 853133516514's scratchpad under `claude\s\`; the record proof proved, the gate proof proved (335 s at 0.8 GB
+free), `tests/house-hooks.sh` all pass (64). **Exact next step:** read those two logs, tell their numbers (ran, caught,
+missed), mend any missed and rerun it by name, and put the numbers in the next commit; then `agy`'s status line
+(§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
 `.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
@@ -66,20 +70,6 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
-
-**The gate's run record (after H9's tag; the owner asked 12-16 whether the gate could take only the
-faults needed, and left it to Claude).** `faults.mjs` run by name, every fault caught, writes the names
-and a fingerprint of the tree they ran on (the working tree as `git write-tree` of a temporary index
-would give it) into a tracked record; pre-commit refuses a record whose tree is not the one committed
-in kit/, checks/ and tests/; `--changed <tag>` starts each fault from its last record, not the tag, and
-keeps it only where the trace from that tree to now bears on it (never run cleanly since the tag: kept).
-Its trust is the trace's, as now; the record is what is new, made exact by the fingerprint. Proved by
-planted faults (a record of another tree; a change after the run that bears) before it is trusted; the
-whole gate kept behind a flag; the cost measured (one process for all the starting trees, not a worktree
-each: H9's by hand took 27 × ~70 s). Changes `AGENTS.md`' gate line. Not automated: *a function only
-reads the page* (124 of H9's 370), a wrong mark dropping faults silently; the owner's, by hand, at a tag.
-Weighed: by hand at each tag (H9's way); each commit's list stored (~70 s a commit, same answer);
-commit messages' word for what ran (H9's `gate-history.mjs`, unchecked).
 
 **Asked by Agora (12-13, through the owner), not begun: `agy`'s status line.** `agy` now and then
 shows *Statusline error: command failed: exit status 1 (stderr: )* (`statusline_runner.go:272`, always
@@ -464,6 +454,9 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
+- **2026-12-16 — the gate's run record** (this commit): `faults-ran.json` (`ran.mjs`), checked
+  by pre-commit; `--changed H8` on a record made from H8..H9's runs: 428 faults, not 671, in 216 s,
+  the hand-picked 297 among them but one run since. Not automated: *a function only reads the page*.
 - **2026-12-02 — `agy` plugin trial audit** (this commit): both plugins cost every `agy` session
   ~1.5k tokens and were never used in 149 Manhwara web edits; uninstalled with the
   `chrome-devtools` MCP (the owner's word), not promoted, no deliberate trial.

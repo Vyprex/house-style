@@ -9,7 +9,10 @@
 #   by hand, so a suite that comes to load one says so in the commit that does it (LESSONS.md,
 #   2026-11-23: a list stale for a day, as --proof runs only after a change to the tools); and in
 #   the same call the proof "faults edited since the last commit", under a second more, which
-#   failed two days unseen, a fault rerun for nothing at each gate (LESSONS.md, 2026-11-28).
+#   failed two days unseen, a fault rerun for nothing at each gate (LESSONS.md, 2026-11-28);
+# - a commit touching the run record (faults-ran.json) runs `ran.mjs --staged`: each entry new in it
+#   names the tree the commit holds in kit/ and checks/, or the gate would take a fault as caught on
+#   files it never ran on (STATUS.md, the gate's run record, 12-16).
 # Turned on in a clone with `git config core.hooksPath .githooks`, as in a project.
 
 here=$(dirname "$0")
@@ -22,6 +25,16 @@ if printf '%s\n' "$staged" | grep -q '^kit/'; then
     echo "pre-commit: the commit touches kit/, and faults.mjs --planted finds what would not be planted:" >&2
     printf '%s\n' "$out" | tail -n 20 | sed 's/^/  /' >&2
     echo "pre-commit: bring each fault's text or check up to date; never bypass the hook." >&2
+    exit 1
+  }
+fi
+
+if printf '%s\n' "$staged" | grep -qx 'faults-ran.json'; then
+  out=$(node "$here/../kit/web/test/ran.mjs" --staged 2>&1) || {
+    echo "pre-commit: faults-ran.json holds faults caught on other files than the commit holds:" >&2
+    printf '%s\n' "$out" | tail -n 5 | sed 's/^/  /' >&2
+    echo "pre-commit: run them again on what is committed, or put those entries back as HEAD has them" >&2
+    echo "pre-commit: (node kit/web/test/ran.mjs --drop); never bypass the hook." >&2
     exit 1
   }
 fi

@@ -89,6 +89,22 @@ printf '%s\n' '// /places.html' >> "$hs/kit/web/test/list.test.mjs"
 hs_accepted "a kit commit outside the suites, a list stale on disk" kit/web/kit.css -m "Kit" -m "A body."
 hs_refused  "a commit to the browser, a list stale on disk"       checks/browser.mjs -m "Browser" -m "A body."
 git -C "$hs" checkout -q -- .
+# The run record (faults-ran.json): an entry new in a commit names the tree it holds in kit/ and checks/.
+t=$(git -C "$hs" ls-tree HEAD kit checks | git -C "$hs" mktree)
+printf '{\n  "a": ["%s", "2026-12-16"]\n}\n' "$t" > "$hs/faults-ran.json"
+git -C "$hs" add faults-ran.json
+if git -C "$hs" commit -q -m "Ran" -m "A body." > "$tmp/hs-out" 2>&1; then pass "house hooks: accept a run record on the tree committed"; else
+  fail "house hooks: accept a run record on the tree committed"; sed 's/^/      said: /' "$tmp/hs-out"; git -C "$hs" reset -q --hard; fi
+printf '{\n  "a": ["%s", "2026-12-16"],\n  "b": ["%s", "2026-12-16"]\n}\n' "$t" "$(printf 'f%.0s' $(seq 40))" > "$hs/faults-ran.json"
+git -C "$hs" add faults-ran.json
+if git -C "$hs" commit -q -m "Ran" -m "A body." > "$tmp/hs-out" 2>&1; then
+  fail "house hooks: refuse a run record caught on other files"; git -C "$hs" reset -q --hard HEAD~1
+else
+  grep -q "1 entry new in the commit caught on other files than it holds in kit/ and checks/: b$" "$tmp/hs-out" &&
+    pass "house hooks: refuse a run record caught on other files, named" ||
+    { fail "house hooks: refuse a run record caught on other files, named"; sed 's/^/      said: /' "$tmp/hs-out"; }
+  git -C "$hs" reset -q --hard
+fi
 for h in commit-msg pre-commit; do
   case "$(git -C "$here" ls-files -s .githooks/$h)" in
     100755*) pass "house-style's own $h hook is committed as executable" ;;

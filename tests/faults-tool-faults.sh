@@ -43,6 +43,9 @@ due='a whole run only when due'
 low='under low memory one run at a time, said'
 emptied="a run's temp is emptied after it"
 words='a check found by its words'
+ran='the run record, as git says'
+gated="a change's faults from the run record"
+record="kit/web/test/ran.mjs"
 
 # The run's ending.
 fault "the run not ended at its check"       "$goes"   "$runs" 'clearTimeout(timer); ending = end();' ''
@@ -121,6 +124,16 @@ fault "no start taken as HEAD"               "$git"    "$tool" 'if (rev === unde
 fault "a start on another line taken"        "$git"    "$tool" "if (git('merge-base', '--is-ancestor', hash, 'HEAD').status !== 0)" 'if (false)'
 fault "a flag taken as the start"            "$due"    "$tool" "!args[at].startsWith('--')" 'true'
 fault "a fault's own text pointed home"      "$edited" "$tool" "/^(import [^'\n]* from )'\.\/([\w.-]+)'/gm" "/(from )'\.\/([\w.-]+)'/g"
+# The run record (ran.mjs): the tree a run ran on, what is written, what a commit may hold, where a fault starts.
+fault "record: the tree read as HEAD has it"   "$ran"   "$record" "git(top, ['add', '-A', '--', 'kit', 'checks'], { env });" ';'
+fault "record: the tree of every file"         "$ran"   "$record" "['ls-tree', treeish, '--', 'kit', 'checks']" "['ls-tree', treeish]"
+fault "record: a fault not caught written"     "$ran"   "$record" ".filter(([, v]) => v === 'caught')" '.filter(() => true)'
+fault "record: an entry on other files let through" "$ran" "$record" "const off = fresh(now, recordAt(top, 'HEAD')).filter(n => now[n][0] !== tree);" 'const off = [];'
+fault "record: an entry kept from before refused" "$ran" "$record" "fresh(now, recordAt(top, 'HEAD'))" 'Object.keys(now)'
+fault "record: a start before the commit given" "$ran"  "$record" '`${base}..HEAD`' "'HEAD'"
+fault "record: not read by the gate"           "$gated" "$tool"   'const starts = noRecord ? new Map() : startsSince(repo, from.hash)' 'const starts = new Map()'
+fault "record: --no-record not heeded"         "$gated" "$tool"   'noRecord ? new Map() :' 'false ? new Map() :'
+fault "record: a later start's change not weighed" "$gated" "$tool" 'const g = await gateFrom(base, list);' "const g = base === from.hash ? await gateFrom(base, list) : { touched: [], unrun: [], edited: [], through: [], checked: [], harness: { files: [], suites: [], none: [] } };"
 # A whole run only when one is due.
 fault "whole run: a whole run with no reason given"     "$due"    "$tool" '    if (why === undefined) return `' "    if (why === undefined) return '' && \`"
 fault "whole run: a tag with nothing since"             "$due"    "$tool" "return sinceTag > 0 ? '' :" "return sinceTag >= 0 ? '' :"

@@ -46,7 +46,10 @@ the owner wants.
   touching `kit/` (the owner's word, 2026-11-20); kit code is committed once its suites pass, and
   new and edited faults run by name as soon as they are written, while the check is fresh (misses
   are mostly theirs); the gate runs once, before the tag, over all its items together
-  (`faults.mjs --changed <the last tag>`, plus a re-run by name for anything missed), not after
+  (`faults.mjs --changed <the last tag>`, plus a re-run by name for anything missed; each fault
+  from the latest commit the run record `faults-ran.json` holds it caught on, which every run writes
+  and goes in the work's commit, its new entries on the tree committed or pre-commit refuses them;
+  `--no-record` takes every fault from the tag), not after
   each item (left to Claude by the owner, 12-13), its numbers in the next commit; § Now and `LESSONS.md` go into the work's own commit, a STATUS-only commit
   only at a handover; what its pre-commit lets through is in `.githooks/accepted`. Each commit is
   pushed as soon as it is made, on the owner's standing word; nothing waits to be pushed in a

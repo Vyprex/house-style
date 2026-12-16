@@ -43,6 +43,8 @@ plant "a suite commit not proved"       pre-commit "'^(kit/web/test/|" "'^(kit/w
 plant "a browser commit not proved"     pre-commit 'checks/browser\.mjs$)' 'checks/browsers\.mjs$)'
 plant "every kit commit proved"         pre-commit "'^(kit/web/test/|" "'^(kit/|"
 plant "a failing proof let through"     pre-commit '2>&1) && exit 0' '2>&1); exit 0'
+plant "a run record not checked"        pre-commit "grep -qx 'faults-ran.json'; then" "grep -qx 'faults-run.json'; then"
+plant "a run record let through"        pre-commit '--staged 2>&1) || {' '--staged 2>&1) || true || {'
 plant "the edited faults' proof not run" pre-commit ' "faults edited since the last commit" 2>&1)' ' 2>&1)'
 plant "the proof's failure unnamed"     pre-commit 'printf '"'"'%s\n'"'"' "$out" | tail -n 20 | sed '"'"'s/^/  /'"'"' >&2
 echo "pre-commit: for' 'echo "pre-commit: for'
