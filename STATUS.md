@@ -27,19 +27,16 @@ first carry, the owner's to choose).
 part 2 the owner's picks, numbers in the commits). Faults ~40–100 s each under 1 GB free. At their
 carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15). Read again
 12-15 (`sorting.md`): Manhwara's three H9 built (`e8c4ebf`, `d1467f9`, `d6101b6`), its failed reader page H10.
-Gate counted 12-15 after `d6101b6`: 665 to run (279 new or edited, 154 through `align.mjs`), 359
-listed unrun; not started. **Before it (found 12-15; all four left to Claude by the owner, "I'll trust you"):** Manhwara's H8
-carry closed (dc7627b, manifest H8) with two new H9 requests, both done in this commit:
-`hk-order-arrows` typed (`elements.d.ts`, types' new check *in HTMLElementTagNameMap and
-HkAttributes*, seen failing; 2 faults, 2 ran, 2 caught, 0 missed) and the bell kept for one kind of
-news (*What needs the owner*, Claude's call). **Done 12-15, the session after:** the small ring's
-fill against its track (`kit/measure/small-ring-contrast.mjs`): 3.26 at the lowest (grey words, the
-dark themes), 3.42 amber, light themes 3.57 or more; none under 3:1, nothing mended. *Changes* H9 in
-`interface/INTERFACE.md` now holds part 2's 8, 10–13, 15–18, the three read again, `hk-order-arrows`
-and the bell; its date at the tag. **Still to do, in order:** (3) the gate counted again
-(`--changed H8 --list`, 665 + the 2 types faults), its numbers and hours told, started detached only on
-the owner's go; (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5).
-**Exact next step:** (3).
+Manhwara's two requests at its H8 carry (7fc9948), the small ring (none under 3:1) and *Changes* H9
+(eb71bae) done 12-15; its date at the tag. **Still to do, in order:** (3) the gate: counted 12-15, 667 to
+run (281 new or edited, 154 through `align.mjs`), 359 listed unrun, ~13 h at 1 at once; told. The owner
+then asked: **are all needed, how many should run?** Half-answered, not told: (a) `align.mjs`' change
+bears on 202, but `alignAudit` only reads the page, so only checks reading its result can change: 41
+(`kit/measure/gate-reads-audit.mjs`); (b) each commit ran its new and edited faults by name, so a fault
+needs the gate only where a later commit bore on it: `kit/measure/gate-per-commit.sh` (each commit's
+own `--list` in a worktree; 8 of 24 done, ~70 s each) then `gate-history.mjs` (the commit's header says
+how). (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5). **Exact next step:** the
+per-commit lists, `gate-history.mjs`, the number told the owner; the worktree removed; gate on go.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
