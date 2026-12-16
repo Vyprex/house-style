@@ -23,28 +23,28 @@ No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 Manhwara, its H8 carry closed, still takes `CARRY.md`'s three files (rule 14's lines,
 `.githooks/pre-commit`, `.claude/hooks/session-start.sh`; the other nine 80204cc). The H0 projects are named behind at every session start (a
 first carry, the owner's to choose).
-**H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the owner's to change;
-part 2 the owner's picks, numbers in the commits). Faults ~40–100 s each under 1 GB free. At their
-carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 15). Read again
-12-15 (`sorting.md`): Manhwara's three H9 built (`e8c4ebf`, `d1467f9`, `d6101b6`), its failed reader page H10.
-Manhwara's two requests at its H8 carry (7fc9948), the small ring (none under 3:1) and *Changes* H9
-(eb71bae) done 12-15; its date at the tag. **Still to do, in order:** (3) the gate: counted 12-15, 667 to
-run (281 new or edited, 154 through `align.mjs`), 359 listed unrun, ~13 h at 1 at once; told. The owner
-then asked: **are all needed, how many should run?** Answered 12-16, told: **297 needed** (~6 h at 1
-at once), by (a) `align.mjs`' change bears on 202, but `alignAudit` only reads the page, so only the 41
-whose check reads its result can change (`kit/measure/gate-reads-audit.mjs`); (b) each commit ran its new
-and edited faults by name, so a fault needs the gate only where a later commit bore on it
-(`kit/measure/gate-per-commit.sh`, all 27 listed, then `gate-history.mjs`): of 667, 246 run by name
-since, 124 borne on only by the `align.mjs` change that cannot change them; the gate re-listed at HEAD
-12-16, the same 667. (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5). **Exact
-next step:** the 297 (the owner's word 12-16: those, not yet; run when the owner says): their names
-printed by `gate-history.mjs`, then run detached, watched. (6) After the tag, not before (a kit
-change now moves the 297): **the gate's run record** (§ Next), left to Claude by the owner 12-16.
-**Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
-prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
-Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
-`.creator` (600) to links. The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by
-`COLLECT.md`.
+**H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the
+owner's to change). At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180
+go (item 15); Manhwara's three H9 built, its failed reader page H10 (`sorting.md`, 12-15).
+**The gate** (the owner's go 12-16): 297 of `--changed H8`'s 667 (246 run by name since a change bore
+on them, 124 borne on only by `align.mjs`, which only reads; `gate-history.mjs`, 202e0f4, 185140b),
+run detached from 08:32, one at once, on the newer device, its end ~11:30–12:00. Its log
+`gate-297.log` (with `gate-297.txt`, `run-named.sh`) in the handing session's scratchpad, under the
+temp folder's `claude\s\`; it ends `… as they should be (…)`. By 10:13: 133 caught; *scrollbar arrows
+before its first measure* out of time (the laptop off a moment); *shell More items unmade* missed
+(a2716e1's `openAt` syncs a click-opened menu; the line serves only af8acb3's redraw of an open
+More, which no check read). Its mend written, **uncommitted**: a check *top bar stage at 400, More
+open, a mark changed*, the fault pointed at it, two new (`--planted`: 3 would be); and
+`gate-history.mjs`' `names=`. **Exact next step:** the gate's end (no fault run beside it);
+configurator's suite; `--changed HEAD --list` for what the test's change bears on, those, the three
+and the out-of-time one by name; one commit, the gate's numbers in it; (4) H9's tag, its date in
+*Changes*; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5): closes its two requests, names
+its times ago that go stale on a page left open (its own to renew), drops its links-in-ink
+departure, maps `.creator` (600) to links; (6) the gate's run record (§ Next), after the tag; then
+`agy`'s status line (§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
+several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
+failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag. The
+house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by `COLLECT.md`.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
