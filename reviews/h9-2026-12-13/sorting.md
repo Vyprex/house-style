@@ -146,3 +146,25 @@ new requests marked for H9 in its § Next, none in house-style yet, each read in
 4. **A page that failed in the reader**: a box over its place (sign, what went wrong, Retry) held in view while
    the page passes (Manhwara's `.page-error-box`, sticky). The kit has a page waiting, none failed. A new part with
    a look: recommended H10, its looks drawn with H10's.
+
+## Read again before the tag (12-16; Manhwara 9e44fd9, Agora c5b8c84; the owner's "sure" to each)
+
+Read while the gate ran, nothing run. Manhwara's other new lines in § Next since fb53c34 are its H8 requests moved or
+reworded (the icons, the re-audit) and two answered at H8 gone; the bell and `hk-order-arrows` are in H9 (7fc9948).
+Three new, each read in the kit's code:
+
+5. **The busy fade passes over answer cards** (`kit.css` 1758: `[aria-busy="true"] >` rows, row groups, cards and
+   cover cards, not `.hk-answer`), so Sync's *Find it yourself* holds its last results at full strength while a
+   search is out; Manhwara's `[aria-busy="true"] > .hk-answer` meanwhile (its `web/src/kit/kit.css`, Round 71). A
+   fault: H9, made after the gate ends (an edit in `kit/` under a running gate changes what its faults run on), its
+   faults by name.
+6. **A note in place of what could not be shown** (why, Try again under it) on Manhwara's Home, searches,
+   Downloads and series page; the kit has `.hk-notice` beside what is shown, nothing in its place. Its
+   `MissedNote` (`web/src/kit/missed.tsx`) meanwhile. A new part with a look: H10, beside 4.
+7. **A mark on `.hk-progress`** (Agora's limit bars: a 2 px line at a fraction, past the 4 px bar, its tooltip),
+   which the kit's `overflow: hidden` clips; Agora wraps the bar meanwhile (`ui/limits.js`, `ui/agora.css`). A
+   new look: H10.
+
+**The briefs:** H9 answers requests of both (Agora's 6 and 14 to 16, its icons, its two principles of part 4,
+the ring size and badges of part 2; Manhwara's A1–A5, B14 and the faults above), so by `KIT.md` Step 5 each gets a
+`docs/carry-H9.md` and its § Next entry, as at H8. § Now had named Manhwara's alone, unexplained.
