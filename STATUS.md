@@ -26,30 +26,25 @@ first carry, the owner's to choose).
 **H9's parts 1–4 committed** (`reviews/h9-2026-12-13/`; `part-3-icons.md`' icons Claude's, the
 owner's to change). At their carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180
 go (item 15); Manhwara's three H9 built, its failed reader page H10 (`sorting.md`, 12-15).
-**The gate** (the owner's go 12-16): 297 of `--changed H8`'s 667 (246 run by name since a change bore
-on them, 124 borne on only by `align.mjs`, which only reads; `gate-history.mjs`, 202e0f4, 185140b),
-run detached from 08:32, one at once, on the newer device, ~0.9 min a fault, its end ~13:00 (by
-11:37: 202 ran, 199 caught, the two below and *badge full size in a grey line* not run (threw at
-1.1 GB free, to rerun by name)). Its log
-`gate-297.log` (with `gate-297.txt`, `run-named.sh`) in the handing session's scratchpad, under the
-temp folder's `claude\s\`; it ends `… as they should be (…)`. By 10:13: 133 caught; *scrollbar arrows
-before its first measure* out of time (the laptop off a moment); *shell More items unmade* missed
-(a2716e1's `openAt` syncs a click-opened menu; the line serves only af8acb3's redraw of an open
-More, which no check read). Its mend written, **uncommitted**: a check *top bar stage at 400, More
-open, a mark changed*, the fault pointed at it, two new (`--planted`: 3 would be); and
-`gate-history.mjs`' `names=`. Both projects' § Next read again 12-16 (`sorting.md` 5–7, the owner's
-"sure"): the busy fade over `.hk-answer` joins H9 after the gate (`kit.css` 1758; no `kit/` edit
-under a running gate). **Exact next step:** the gate's end (no fault run beside it);
-configurator's suite; the busy fade, its check and fault; `--changed HEAD --list` for what the
-changes bear on, those, the three, the busy fade's, the out-of-time one and the badge one by name; one commit, the
-gate's numbers in it; (4) H9's tag, its date in *Changes*; (5) the briefs (KIT.md Step 5), both
+**The gate ran** (the owner's go 12-16): 297 of `--changed H8`'s 667 (`gate-history.mjs`, 202e0f4,
+185140b), 08:32 to 13:06, one at once, on the newer device: 297 ran, 293 caught, 2 missed, 2 did not
+run. Missed: *shell More items unmade* (a2716e1's `openAt` syncs a click-opened menu; the line
+serves only af8acb3's redraw of an open More), mended by a check *top bar stage at 400, More open, a
+mark changed* and two new faults on it; *facets set unseen* (since H9 several and one look alike,
+so the check read no change), mended by the check reading the items' roles. Did not run:
+*scrollbar arrows before its first measure* (out of time), *badge full size in a grey line*
+(threw at 1.1 GB free). The busy fade over `.hk-answer` joined H9 (`sorting.md` 5), its check and
+fault. Then by name: `--changed HEAD`'s 22, the two not run: 24 ran, 23 caught, 0 missed, 1 not
+planted (*box does not fade*, its text mended), then it: 1 ran, 1 caught, 0 missed. All committed
+with these numbers. **Exact next step:** (4) H9's tag, its date in *Changes*; (5) the briefs (KIT.md Step 5), both
 Manhwara's and Agora's (H9 answers each's requests, as at H8; the owner 12-16), drafted during the
 gate as `carry-H9-agora.md` and `carry-H9-manhwara.md` in session 281027124487's scratchpad (under
 `claude\s\`), their tag and date to fill (Manhwara's open requests sorted 12-16: two still open, three to check
 at its carry), each
 project's § Next entry *Bring the interface up to H9* still to write: Manhwara's `docs/carry-H9.md` closes its two requests, names its times ago that go stale on a
 page left open (its own to renew), drops its links-in-ink departure, maps `.creator` (600) to
-links; (6) the gate's run record (§ Next), after the tag; then
+links; (6) the gate's run record (§ Next), after the tag (its log `gate-297.log` in session 203989807765's
+scratchpad, the by-name `named.log` and `box.log` in 744625235695's, both under `claude\s\`); then
 `agy`'s status line (§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on

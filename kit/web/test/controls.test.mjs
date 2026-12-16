@@ -1126,6 +1126,15 @@ ok(grid.answers.every(a => JSON.stringify(a.picture) === '[28,40,"4px",8,8]' && 
 }
 await p.click('#answers-match .hk-grid > .hk-answer'); await settled();
 ok(await said() === 'Answered: The Lantern Keeper' && await attr('#answers-match .hk-grid > .hk-answer', 'aria-checked') === null, `answer grid: a press answers, no checked state left (${await said()})`);
+// Asked again (a search out), the answers shown stay, faint, until it comes, as rows and cards do (H9).
+{
+    const grid = `document.querySelector('#answers-match .hk-grid')`, faintness = () => p.js(`[...${grid}.children].map(b => getComputedStyle(b).opacity).join()`);
+    await p.js(`${grid}.setAttribute('aria-busy', 'true')`); await eased();
+    const busy = await faintness();
+    await p.js(`${grid}.removeAttribute('aria-busy')`); await eased();
+    const answered = await faintness();
+    ok(busy === '0.5,0.5,0.5' && answered === '1,1,1', `answer grid: asked again, the answers shown stay, faint, until it comes (${busy} → ${answered})`);
+}
 
 // The facts (H5, item 12; Manhwara's series page): a box 14 16 at 12 corners, 13 px; each name faint
 // at the start, its value full ink at the end, 6 apart. Checked on its own card, as wide as a detail

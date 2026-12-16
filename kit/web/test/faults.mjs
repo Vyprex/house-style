@@ -574,7 +574,7 @@ const faults = [
     { name: 'figures never in ink', file: css, text: '.hk-row .hk-figures:not(.hk-faint, .hk-ink) { color: var(--text-muted); }', with: '.hk-row .hk-figures:not(.hk-faint) { color: var(--text-muted); }', suite: lo, check: "a row's figures may be in full ink" },
     { name: 'ink under the secondary', file: css, text: '.hk-ink { color: var(--text); }', with: ':where(.hk-ink) { color: var(--text); }', suite: lo, check: "a row's figures may be in full ink" },
     { name: 'head top comes down', file: css, text: ' --hk-head-top: 0px;', with: '', suite: lo, check: "sub-rows: the outer list's head row's place" },
-    { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
+    { name: 'box does not fade', file: css, text: ':is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card, .hk-answer):not(.hk-waiting) { opacity: 0.5; }', with: ':is(.hk-row, .hk-card, .hk-cover-card, .hk-answer):not(.hk-waiting) { opacity: 0.5; }', suite: lo, check: 'sub-rows: a row with its box fades' },
     // The box's scrollbar and wheel.
     { name: 'scrollbar not drawn', file: bars, text: 'const read = () => this.draw();', with: 'const read = () => {};', suite: lo, check: "sub-rows: once opened, the box's scrollbar" },
     // History (12-06): no layer takes an entry; the mouse's back button and Alt+← close the topmost; a step arrived at closes every layer.
@@ -883,8 +883,10 @@ const faults = [
     // A placeholder shows at once, fades in, and a light passes over it (H7, D; at once, 11-25).
     { name: 'placeholder waits', file: css, text: 'animation: hk-waiting-in var(--motion-quick) var(--ease); }', with: 'animation: hk-waiting-in var(--motion-quick) var(--ease) 300ms backwards; }', suite: 'list', check: 'loading: a placeholder shows at once' },
     { name: 'placeholder pops in', file: css, text: 'animation: hk-waiting-in var(--motion-quick) var(--ease)', with: 'animation: hk-waiting-in 0s var(--ease)', suite: 'list', check: 'loading: a placeholder shows at once' },
-    { name: 'placeholder faint while busy', file: css, text: '.hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: '.hk-cover-card) { opacity: 0.5; }', suite: 'list', check: 'loading: a placeholder shows at once' },
-    { name: 'busy rows not faint', file: css, text: '.hk-cover-card):not(.hk-waiting) { opacity: 0.5; }', with: '.hk-cover-card):not(.hk-cover-card) { opacity: 0.5; }', suite: 'list', check: 'loading: asked again' },
+    { name: 'placeholder faint while busy', file: css, text: '.hk-answer):not(.hk-waiting) { opacity: 0.5; }', with: '.hk-answer) { opacity: 0.5; }', suite: 'list', check: 'loading: a placeholder shows at once' },
+    { name: 'busy rows not faint', file: css, text: '.hk-cover-card, .hk-answer):not(.hk-waiting) { opacity: 0.5; }', with: '.hk-answer):not(.hk-cover-card) { opacity: 0.5; }', suite: 'list', check: 'loading: asked again' },
+    // An answer card, as a row (H9; Manhwara's Find it yourself, 12-16).
+    { name: 'busy answers not faint', file: css, text: '.hk-cover-card, .hk-answer):not(.hk-waiting)', with: '.hk-cover-card):not(.hk-waiting)', suite: 'controls', check: 'answer grid: asked again' },
     { name: 'light off the scale', file: css, text: '--motion-shimmer: calc(1600ms * var(--motion-scale));', with: '--motion-shimmer: 1600ms;', suite: 'list', check: 'loading: no wait' },
     { name: 'light passes once', file: css, text: 'ease-in-out infinite; }', with: 'ease-in-out; }', suite: 'list', check: 'loading: no wait' },
     { name: 'light waits', file: css, text: 'ease-in-out infinite; }', with: 'ease-in-out 300ms infinite; }', suite: 'list', check: 'loading: no wait' },
@@ -1127,7 +1129,11 @@ const faults = [
     { name: 'shell search icon unfolds', file: 'kit/web/topbar.js', text: '            if (popup) return openDialog(popup, b);', with: '', suite: 'configurator', check: 'top bar stage at 400: the search\'s icon' },
     { name: 'shell search icon no popup sign', file: 'kit/web/topbar.js', text: "            b.setAttribute('aria-haspopup', 'dialog');", with: '', suite: 'configurator', check: 'top bar stage at 400: the search\'s icon' },
     { name: 'shell More items buttons', file: 'kit/web/topbar.js', text: "icon.localName === 'a' && icon.hasAttribute('href') ? 'a' : 'button'", with: "'button'", suite: 'configurator', check: 'top bar stage at 400: More lists' },
-    { name: 'shell More items unmade', file: 'kit/web/topbar.js', text: 'menu.sync();', with: '', suite: 'configurator', check: "top bar stage at 400: More's items look as a menu's" },
+    // Opened by a click, hk-menu's openAt makes the items its own (a2716e1); drawn again while open (a mark
+    // changed), drawMenu's sync alone does (missed on its first check, the H9 gate, 12-16).
+    { name: 'shell More items unmade', file: 'kit/web/topbar.js', text: 'menu.sync();', with: '', suite: 'configurator', check: 'top bar stage at 400, More open, a mark changed' },
+    { name: 'More open not drawn again', file: 'kit/web/topbar.js', text: "if (!menu?.matches(':popover-open')) return;", with: 'return;', suite: 'configurator', check: 'top bar stage at 400, More open, a mark changed' },
+    { name: 'More drawn again, focus lost', file: 'kit/web/topbar.js', text: 'if (at >= 0) menu.children[at]?.focus();', with: '', suite: 'configurator', check: 'top bar stage at 400, More open, a mark changed' },
     { name: 'shell More item does nothing', file: 'kit/web/topbar.js', text: '    else icon.click();', with: '', suite: 'configurator', check: 'top bar stage at 400: More lists' },
     // An icon's mark kept in More (H9 item 10, 12-14).
     { name: 'shell dot option dead', file: 'kit/configurator/recipes/shell.js', text: "const dot = o => (!o.dot || o.dot === 'none' ? ''", with: "const dot = o => (true ? ''", suite: 'configurator', check: 'topbar: dot=new changes' },

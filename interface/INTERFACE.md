@@ -829,7 +829,7 @@ the first built so (H5); a part built before follows when it is next changed.
   the line wide has no room for a column at its end (H5, item 11). *While loading:*
   placeholders, each the thing it stands for left blank, so nothing moves when the list comes,
   shown at once (*What waits*);
-  or the last rows kept, faint, while a query runs again. *Order:* rows moved within their group
+  or the last rows kept, faint, while a query runs again (cards and answer cards too, H9). *Order:* rows moved within their group
   by a handle at the row's start: dragged, the row lifted and the others making way; ↑ and ↓ on
   the keyboard (or Shift+↑ ↓), one row each; or a click on it, opening a menu (*Move up, Move down,
   Move to top, Move to bottom*, greyed with the reason at the ends), so dragging is never the only
@@ -1448,4 +1448,5 @@ never edits this file, the kit or its copy of it.
   40 high, every part on its middle; the house check
   `align.mjs` reads a radiogroup as one box, placed as its chosen pill's ground; `hk-order-arrows`
   typed for JSX (Manhwara's own typing of it goes); an app may keep its bell for one kind of news
-  (*What needs the owner*).
+  (*What needs the owner*); answer cards kept faint while a search is out, as rows are (Manhwara's
+  `[aria-busy="true"] > .hk-answer` goes).

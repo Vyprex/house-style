@@ -1097,12 +1097,15 @@ const lookOfOwn = `(() => { const m = document.getElementById('f-length'), b = m
         boxAndReset: [...s.querySelectorAll('hk-reset, .hk-slider-value')].filter(e => e.getClientRects().length).length }); })()`;
 const ownLook = await p.js(lookOfOwn);
 ok(ownLook === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }), `own value: in a pick-one menu a facet with no tick room, the slider no item, set in to the words and ending with the counts, no box or reset (${ownLook})`);
-// The menu's facets set to several from a script: no ✓'s room comes (H9), the slider still set in to the words.
+// The menu's facets set to several from a script: no ✓'s room comes (H9), the slider still set in to the words;
+// the items redrawn as tick boxes, which is all that shows the change was heard (missed, the H9 gate, 12-16).
+const rolesOfOwn = `[...new Set(document.getElementById('f-length').items.map(b => b.getAttribute('role')))].join()`;
 await p.js(`document.getElementById('f-length').facets = 'several'`); await settled();
-const ownSeveral = await p.js(lookOfOwn);
+const ownSeveral = await p.js(lookOfOwn), rolesSeveral = await p.js(rolesOfOwn);
 await p.js(`document.getElementById('f-length').facets = 'one'`); await settled();
-ok(ownSeveral === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook,
-    `own value: picking several, no ✓'s room and the slider still set in to the words; set back to one, as it was (${ownSeveral})`);
+const rolesOne = await p.js(rolesOfOwn);
+ok(ownSeveral === JSON.stringify({ items: 4, tick: false, from: 0, to: 0, boxAndReset: 0 }) && await p.js(lookOfOwn) === ownLook && rolesSeveral === 'menuitemcheckbox' && rolesOne === 'menuitemradio',
+    `own value: picking several, no ✓'s room and the slider still set in to the words, its items tick boxes; set back to one, as it was (${ownSeveral}; ${rolesSeveral} → ${rolesOne})`);
 ok(await ownState() === st('75+ chapters', 'own:75', 'false', '130', 'Length'), `own value: the facet's words and value from the slider's (${await ownState()})`);
 // Dragged, the words and the count follow, nothing picked yet; let go, it is picked, the menu open.
 const said0 = await said(), track = await rect(range), y = track.t + track.h / 2, x0 = track.l + 8 + (track.w - 16) * 74 / 299;

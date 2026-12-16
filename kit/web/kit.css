@@ -1755,7 +1755,9 @@ html.hk-picking, html.hk-picking * { user-select: none !important; }
     padding: var(--space-4); border-radius: var(--radius-small); text-align: center; }
 .hk-waiting.hk-page-waiting > * { visibility: visible; }
 .hk-page-waiting > strong { font-weight: var(--weight-strong); }
-[aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card):not(.hk-waiting) { opacity: 0.5; }
+/* What a busy holder shows stays, faint, until the answer comes: rows, cards and answers (H9; Manhwara's
+   Find it yourself, its results while a search is out). */
+[aria-busy="true"] > :is(.hk-row, .hk-row-group, .hk-card, .hk-cover-card, .hk-answer):not(.hk-waiting) { opacity: 0.5; }
 
 /* A badge: a count or a word on a thing, in the accent's tint; on a picture (.hk-on-picture), the
    accent itself; in a button, a chip or a grey line smaller (.small), so it keeps its height; grey

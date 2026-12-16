@@ -1253,8 +1253,18 @@ await onStage('gives=words-search-more&fold=bell-settings-downloads&dot=warn', 4
 const warned = await marksAt();
 await p.click('.hk-topbar-more'); await settled();
 const marked = await itemsAt();
-await p.key('Escape'); await settled();
+// A mark changed while More is open: its menu drawn again, still a menu's items, focus on the item it was on.
+const openItems = () => p.js(`JSON.stringify((() => { const m = document.querySelector('.hk-topbar > hk-menu');
+    return { open: m.matches(':popover-open'), at: [...m.children].indexOf(document.activeElement), items: [...m.children].map(i => [i.classList.contains('hk-menu-item') ? 'item' : 'not', i.getAttribute('role'), i.tabIndex, i.lastElementChild.matches('svg') ? 'no mark' : i.lastElementChild.className].join()) }; })())`).then(JSON.parse);
+await p.key('ArrowDown'); await settled();
+await p.key('ArrowDown'); await settled();
+const openBefore = await openItems();
 await p.js(`document.querySelector('.hk-topbar-end > [data-place="settings"] > .hk-dot').hidden = true`); await settled();
+const openAfter = await openItems();
+ok(openBefore.open && openBefore.at === 1 && openBefore.items.join('|') === 'item,menuitem,-1,hk-badge small|item,menuitem,-1,hk-dot warn'
+    && openAfter.open && openAfter.at === 1 && openAfter.items.join('|') === 'item,menuitem,-1,hk-badge small|item,menuitem,-1,no mark',
+    `top bar stage at 400, More open, a mark changed: its items drawn again, a menu's still, focus kept (${JSON.stringify({ openBefore, openAfter })})`);
+await p.key('Escape'); await settled();
 const unwarned = await marksAt();
 await p.js(`document.querySelector('.hk-topbar-end > [data-menu="bell-list"] > .hk-badge').remove()`); await settled();
 const unmarked = await marksAt();

@@ -3,12 +3,15 @@
 // own --list at C); E_C, the faults new or edited in faults.mjs at C (run by name at C, as each
 // commit's message says). A fault is needed unless it was in some E_C at or after the last C whose
 // G_C holds it. Usage: node history.mjs <repo> <scratch> [<names to take out of a commit's G>...]
-//   each extra argument: <commit>=<file of names>, those names not borne on by that commit after all.
-import { readFileSync, existsSync } from 'node:fs';
+//   each extra argument: <commit>=<file of names>, those names not borne on by that commit after all;
+//   or names=<file>: the needed faults' names written there, one a line, for faults.mjs to run by name.
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const [repo, scratch, ...outs] = process.argv.slice(2);
+const [repo, scratch, ...rest] = process.argv.slice(2);
+const namesTo = rest.find(o => o.startsWith('names='))?.slice('names='.length);
+const outs = rest.filter(o => !o.startsWith('names='));
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const commits = git('log', '--reverse', '--format=%h', 'H8..HEAD', '--', 'kit', 'checks', 'tests').trim().split('\n');
 
@@ -59,3 +62,4 @@ for (const c of commits) if (byLast.has(c)) console.log(`  ${c} ${byLast.get(c)}
 console.log('commits, G and E:');
 for (const c of commits) console.log(`  ${c}  G ${G.get(c).size}  E ${E.get(c).size}`);
 if (process.env.SHOW) for (const n of process.env.SHOW === 'nowhere' ? nowhere : needed) console.log(`- ${n}`);
+if (namesTo) { writeFileSync(namesTo, needed.join('\n') + '\n'); console.log(`${needed.length} names written to ${namesTo}`); }
