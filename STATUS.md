@@ -30,13 +30,16 @@ carries Agora's `ag-settings-grid` and Manhwara's centring of the 1180 go (item 
 Manhwara's two requests at its H8 carry (7fc9948), the small ring (none under 3:1) and *Changes* H9
 (eb71bae) done 12-15; its date at the tag. **Still to do, in order:** (3) the gate: counted 12-15, 667 to
 run (281 new or edited, 154 through `align.mjs`), 359 listed unrun, ~13 h at 1 at once; told. The owner
-then asked: **are all needed, how many should run?** Half-answered, not told: (a) `align.mjs`' change
-bears on 202, but `alignAudit` only reads the page, so only checks reading its result can change: 41
-(`kit/measure/gate-reads-audit.mjs`); (b) each commit ran its new and edited faults by name, so a fault
-needs the gate only where a later commit bore on it: `kit/measure/gate-per-commit.sh` (each commit's
-own `--list` in a worktree; 8 of 24 done, ~70 s each) then `gate-history.mjs` (the commit's header says
-how). (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5). **Exact next step:** the
-per-commit lists, `gate-history.mjs`, the number told the owner; the worktree removed; gate on go.
+then asked: **are all needed, how many should run?** Answered 12-16, told: **297 needed** (~6 h at 1
+at once), by (a) `align.mjs`' change bears on 202, but `alignAudit` only reads the page, so only the 41
+whose check reads its result can change (`kit/measure/gate-reads-audit.mjs`); (b) each commit ran its new
+and edited faults by name, so a fault needs the gate only where a later commit bore on it
+(`kit/measure/gate-per-commit.sh`, all 27 listed, then `gate-history.mjs`): of 667, 246 run by name
+since, 124 borne on only by the `align.mjs` change that cannot change them; the gate re-listed at HEAD
+12-16, the same 667. (4) H9's tag; (5) Manhwara's `docs/carry-H9.md` brief (KIT.md Step 5). **Exact
+next step:** the 297 (the owner's word 12-16: those, not yet; run when the owner says): their names
+printed by `gate-history.mjs`, then run detached, watched. (6) After the tag, not before (a kit
+change now moves the 297): **the gate's run record** (§ Next), left to Claude by the owner 12-16.
 **Asked by Agora, not begun:** `agy`'s status line (§ Next). H10 = the several-line and code fields, the diff, flyouts, the
 prototype bar, Agora's shell with no top bar, a failed page in the reader (Manhwara); over § Next's H9 entry, both read again before the tag.
 Manhwara's H9 brief closes its two requests, names its times ago that go stale on a page left open (its own to renew), drops its links-in-ink departure, maps
@@ -59,6 +62,20 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 ---
 
 ## Next
+
+**The gate's run record (after H9's tag; the owner asked 12-16 whether the gate could take only the
+faults needed, and left it to Claude).** `faults.mjs` run by name, every fault caught, writes the names
+and a fingerprint of the tree they ran on (the working tree as `git write-tree` of a temporary index
+would give it) into a tracked record; pre-commit refuses a record whose tree is not the one committed
+in kit/, checks/ and tests/; `--changed <tag>` starts each fault from its last record, not the tag, and
+keeps it only where the trace from that tree to now bears on it (never run cleanly since the tag: kept).
+Its trust is the trace's, as now; the record is what is new, made exact by the fingerprint. Proved by
+planted faults (a record of another tree; a change after the run that bears) before it is trusted; the
+whole gate kept behind a flag; the cost measured (one process for all the starting trees, not a worktree
+each: H9's by hand took 27 × ~70 s). Changes `AGENTS.md`' gate line. Not automated: *a function only
+reads the page* (124 of H9's 370), a wrong mark dropping faults silently; the owner's, by hand, at a tag.
+Weighed: by hand at each tag (H9's way); each commit's list stored (~70 s a commit, same answer);
+commit messages' word for what ran (H9's `gate-history.mjs`, unchecked).
 
 **Asked by Agora (12-13, through the owner), not begun: `agy`'s status line.** `agy` now and then
 shows *Statusline error: command failed: exit status 1 (stderr: )* (`statusline_runner.go:272`, always
