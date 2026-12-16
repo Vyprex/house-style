@@ -36,7 +36,9 @@ so the check read no change), mended by the check reading the items' roles. Did 
 (threw at 1.1 GB free). The busy fade over `.hk-answer` joined H9 (`sorting.md` 5), its check and
 fault. Then by name: `--changed HEAD`'s 22, the two not run: 24 ran, 23 caught, 0 missed, 1 not
 planted (*box does not fade*, its text mended), then it: 1 ran, 1 caught, 0 missed. All committed
-with these numbers. **Exact next step:** (4) H9's tag, its date in *Changes*; (5) the briefs (KIT.md Step 5), both
+with these numbers. **H9 tagged** (12-16) on that gate, *Changes* dated; § Next's H9 entry read
+against it first: all in H9 or the H10 list (A3 nothing to build, `part-1-designs.md` 9; the filled
+*New* dropped, `part-2-variants.md`). **Exact next step:** (5) the briefs (KIT.md Step 5), both
 Manhwara's and Agora's (H9 answers each's requests, as at H8; the owner 12-16), drafted during the
 gate as `carry-H9-agora.md` and `carry-H9-manhwara.md` in session 281027124487's scratchpad (under
 `claude\s\`), their tag and date to fill (Manhwara's open requests sorted 12-16: two still open, three to check
@@ -48,7 +50,7 @@ scratchpad, the by-name `named.log` and `box.log` in 744625235695's, both under 
 `agy`'s status line (§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
-`.hk-progress` (Agora); over § Next's H9 entry, both read again before the tag. The
+`.hk-progress` (Agora). The
 house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by `COLLECT.md`.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.

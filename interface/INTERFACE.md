@@ -1395,7 +1395,7 @@ never edits this file, the kit or its copy of it.
   carry from H8 adds `node house-kit/tools/closing-layout.mjs src` to the project's check step.
   Carried into each project at its next carry (Manhwara's items in its § Next; Agora drops its
   own guards and rules the kit now holds).
-- **H9** — open. The owner's picks of 2026-12-13
+- **H9** — 2026-12-16 — The owner's picks of 2026-12-13
   (`reviews/facet-menu-2026-12-13/taste.html`): a filter's facets with no ✓, no × and no room for
   them, a pick told by the accent and a thing left out by the strike; the search field over facets
   drawn as the menu's head; a link inside a grey line in ink, the accent under the pointer. Faults
