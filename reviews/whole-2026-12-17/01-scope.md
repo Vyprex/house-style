@@ -74,6 +74,21 @@ Numbered so Stage 2–6 can point at them. Each names the baselines it is judged
   compared only on mistakes plausibly theirs, on like work.
 - **S14 Open.** What the data shows that nothing above names.
 
+Added by the owner after the gate (2026-12-17), before Stage 2 began, verbatim and in short:
+
+> I sometimes heard that as the Models got better, long MD files aren't really necessary anymore
+> and just eat up context and get stale […] Also, you'll look into things like Skills and Agents
+> and everything like that anyways too, right?
+
+- **Under S1 and S6:** whether long instruction documents still earn their place with today's
+  models — what they cost per session, how stale they get, whether the rules in them are actually
+  followed — against short documents, tools, and instructions loaded only when needed. This is
+  judged on our data and the providers' published guidance, not on hearsay either way.
+- **Under S9 and S10:** every CLI's own mechanisms, across Claude Code, `agy` and Codex: skills,
+  subagents and agent types, hooks, plugins, slash commands, MCP servers, background and scheduled
+  tasks, and settings. For each: what it would replace or make easier in our workflow, and what
+  carries across the three CLIs.
+
 ## Baselines (fixed in Stage 2, judged in Stage 6)
 
 At least, wherever the data supports them:
