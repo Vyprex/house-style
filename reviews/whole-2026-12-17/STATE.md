@@ -13,7 +13,9 @@ Closed stages:
   `01-owner-answers.md`).
 
 If ChatGPT Plus has been bought, Codex joins at the next stage boundary (Stage 3) with a section of
-its own here (`00-process.md`, *When ChatGPT Plus (Codex) arrives*).
+its own here (`00-process.md`, *When ChatGPT Plus (Codex) arrives*). Its first task is a blind
+"what's missing" pass over `01-scope.md` and `02-evidence.md`, as the one model that neither built
+nor ran this system; scope-widening gaps go to the owner.
 
 ## Current stage: Stage 2 — Evidence inventory, scripts and baselines (no routine gate)
 
@@ -68,7 +70,10 @@ data in the inventories shows a strength. Update **Next** to step 2c, commit and
 The model that did not write `02-inventory.md` writes **`02-evidence.md`**. For each baseline in
 `01-scope.md`: the number, the `data/` file it comes from, and what it cannot tell (gaps, causes
 marked *unclear*). The other checks every pointer (blocking-only). Then **Next** becomes Stage 3a:
-blind whole views (`00-process.md`).
+blind whole views (`00-process.md`). Each 3a whole view **opens with a clean-sheet sketch**: how
+you would set up the whole system today for these seven projects, the owner and the three plans,
+written before re-reading the current structure, then compared with it. Every difference is either
+a gap or a reason to state.
 
 ## Files
 

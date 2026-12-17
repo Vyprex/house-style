@@ -104,6 +104,9 @@ At least, wherever the data supports them:
   caught)
 - the lesson loop: how long a lesson waits, the share leading to lasting change, how many recur
 - the house documents' size, and what a session reads at its start
+- **the owner's messages by kind** (corrections, asking again, re-explaining, decisions,
+  approvals, waiting), per project and month: the owner's own effort sets categories that neither
+  model chose (added 12-17 against the models' anchoring)
 
 ## Decisions at the gate (2026-12-17)
 
