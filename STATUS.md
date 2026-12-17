@@ -46,10 +46,11 @@ following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-1
 Its new faults run (12-17): `tests/house-hooks-faults.sh` 17 ran, 17 caught, 0 missed; `tests/faults-tool-faults.sh
 record:` first planted nothing (its unchanged proof killed by the 600 s limit at 1.0 GB free; now 1800 s), then 9 ran,
 9 caught, 0 missed. **The compiled status line built** (12-17, § Done; Agora's question answered, through the owner):
-on neither device yet. **Exact next step:** on each device, `node tools/check-device.mjs --apply`, the
-owner's to say: it also merges the rest of README's settings block, which this device's
-`~/.claude/settings.json` differs from (no `theme`, `tui`, `autoUpdatesChannel`,
-`switchModelsOnFlag`, `pluginConfigs`). H10 = the
+on this device (12-17) the build copied to both places and the two `statusLine` commands switched
+by hand, not `--apply` (left to Claude by the owner: this device's `~/.claude/settings.json` differs
+from README's block in more, no `theme`, `tui`, `autoUpdatesChannel`, `switchModelsOnFlag`,
+`pluginConfigs`, the owner's to settle); the old `statusline.js` left beside it. **Next:** the other
+device the same way, then watch `agy`'s log for *Statusline error*. H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
 `.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
