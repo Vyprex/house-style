@@ -84,6 +84,14 @@ remote these records hold (rule 4).
   Codex compacts itself by its own default (`model_auto_compact_token_limit`), where Claude Code
   here is set never to (README): left at its default for now, a Stage 4 question.
 - Codex's memories (`features.memories`) are off by default; rule 15 wants them off. Left so.
+- **Plugins:** seven come installed and on with the ChatGPT sign-in (`codex plugin list`, 12-17):
+  `openai-templates`, `pages`, `sites`, `plugin-management`, `work-pets`, `video-tool`,
+  `visualize`; none was added here. What they put in a session's context, and whether any
+  earns its place, is S9's (Stage 4), with Claude Code's and `agy`'s.
+- **Whether Codex deletes old transcripts** is *unknown*: the docs read name no setting for it
+  (only `history.max_bytes`, for `history.jsonl`) and none was found in the program. Claude Code
+  deletes after 30 days unless told not to (README). Settled by the docs or by the 12-17
+  transcripts still being there in late January; until then nothing is set.
 - The sandbox: Codex's default here (read-only folders, network closed, asking on request) holds
   until a Codex session must write and push; then the owner allows it in the session, as with
   Claude Code's prompts.
