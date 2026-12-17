@@ -17,6 +17,27 @@ Pass 2 and the gate summary. Questions shortened; the answers verbatim.
 | 8 | Ask the owner less afterwards? | not sure what the topic is, depends on what |
 | 9 | Run an extraction script on the older device? | I can do that if you think we should |
 
+## The owner's follow-up, verbatim (2026-12-17)
+
+> sounds good, just a quick question, this work will actually do it smart and not just add more
+> rules, will it actually look through the WHOLE concept, be it the House-Style in general, the
+> Kit, testing, sessions, context "limits", just the overall workflow, if it's even the right call
+> that so many things are copied into the single projects instead of just referencing to a
+> centralized point, and just everything like that?
+
+Opus 5.5's reply was yes, with three things made explicit for `01-scope.md`:
+- **Every part is open to question, down to whether it should exist:** house-style as a whole,
+  the kit, testing and fault runs, sessions and handovers, context limits (50k / 150k), the
+  overall workflow, and **copied versus referenced**. Today each project carries copies of
+  templates and hooks, and `CARRY.md` and `check-shared.sh` exist to keep those copies in step.
+  The alternative is projects referencing one central place, kept as an open design question.
+- **Removing comes before adding:** a plan item that adds a rule has to say why a tool, a change
+  of structure, or taking something away would not answer the finding. The documents end no
+  larger than they started (11-28's budget rule).
+- **A known bias:** both models built or ran much of today's structure, so both lean towards
+  patching it. Each Stage 3a whole view must ask, for each structure, "would we build it this way
+  from nothing?"
+
 ## What follows from them (Opus 5.5's reading; Neon's Pass 2 may disagree)
 
 - **Scope (1):** the seven house projects (Agora, Manhwara, Novara, Prospera, Sonora, Ventura,
