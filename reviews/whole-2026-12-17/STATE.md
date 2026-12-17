@@ -84,7 +84,7 @@ top-up, no more (`00-process.md`, *No loops*).
 
 ## Files
 
-- Stage 2: `02-inventory-opus.md` (waiting), `02-inventory-neon.md` (done), `02-inventory.md`,
+- Stage 2: `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md`,
   `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
