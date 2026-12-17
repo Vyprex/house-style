@@ -38,6 +38,10 @@ Opus 5.5's reply was yes, with three things made explicit for `01-scope.md`:
   patching it. Each Stage 3a whole view must ask, for each structure, "would we build it this way
   from nothing?"
 
+**ChatGPT Plus timing** (question 2's missed half, asked again 2026-12-17): the owner will buy
+it as soon as the card that pays for it activates, likely within days. Per `00-process.md`,
+Codex joins at the next stage boundary after it arrives. Stage 1 goes on without waiting.
+
 And a second follow-up, verbatim:
 
 > it also includes efficient self-improvement and maintenance, that's actually done well, not like
