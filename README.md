@@ -149,7 +149,7 @@ that is in the project's `DEVELOPMENT.md` (versions, what it runs); together, as
   `EclipseAdoptium.Temurin.25.JDK` or Microsoft's OpenJDK 25.
 - **Python 3.12** (`Python.Python.3.12`, with the `py` launcher): MacroManager (`pip install -r
   requirements.txt`), Novara's `.venv`, Vocara's `tools/.venv`, the Java language server.
-- **Rust** (Agora, Vocara): rustup and the Build Tools, steps 5 and 6 below; WebView2 comes with
+- **Rust** (Agora, Vocara, and house-style's status line): rustup and the Build Tools, steps 5 and 6 below; WebView2 comes with
   Windows. **By hand:** VB-Audio Virtual Cable (Vocara), `SumatraPDF.SumatraPDF` (Manhwara).
 
 **Signed in on each device,** each sign-in made again there and never copied: `gh` (`gh auth
@@ -169,9 +169,11 @@ session runs, not what it knows, so the work goes on without them; these steps m
 the same:
 
 1. Sign in. `~/.claude/.credentials.json` is never copied.
-2. Copy `tools/statusline.js` to `~/.claude/`: the status line the projects are worked under, with
-   the model and its effort, the context in use (red from 200k; the handover of rule 11 is told by
-   the session's context hook) and the folder. It also keeps `~/.model-router/accounts.jsonl`, the
+2. Build `tools/statusline` (`cargo build --release` there) and copy its
+   `target/release/statusline.exe` to `~/.claude/`: the status line the projects are worked under,
+   with the model and its effort, the context in use (red from 200k; the handover of rule 11 is told
+   by the session's context hook) and the folder. A compiled program, as `agy` kills a status line
+   run at 5 s and Node's start is what a stalled device stretches past it. It also keeps `~/.model-router/accounts.jsonl`, the
    account each session ran on and a fingerprint of any key, for the model router (the
    transcripts name neither all of it); that file stays on the device.
 3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
@@ -186,7 +188,7 @@ the same:
      "switchModelsOnFlag": true,
      "tui": "fullscreen",
      "env": { "CLAUDE_CODE_NATIVE_CURSOR": "1" },
-     "statusLine": { "type": "command", "command": "node ~/.claude/statusline.js" },
+     "statusLine": { "type": "command", "command": "~/.claude/statusline.exe" },
      "enabledPlugins": {
        "jdtls-lsp@claude-plugins-official": true,
        "pyright-lsp@claude-plugins-official": true,
@@ -228,7 +230,7 @@ the same:
 
 **Antigravity (`agy`)'s user settings** work the same way:
 
-1. Copy `tools/statusline.js` to `~/.gemini/antigravity-cli/` (the same script Claude Code uses;
+1. Copy the same build to `~/.gemini/antigravity-cli/` (the program Claude Code runs;
    for `agy` it is the only place the signed-in account is told, so the ledger is kept there too).
 2. Merge this into `~/.gemini/antigravity-cli/settings.json`, and change it here when it changes
    there:
@@ -237,7 +239,7 @@ the same:
    {
      "statusLine": {
        "type": "command",
-       "command": "node %USERPROFILE%\\.gemini\\antigravity-cli\\statusline.js"
+       "command": "%USERPROFILE%\\.gemini\\antigravity-cli\\statusline.exe"
      }
    }
    ```
@@ -249,8 +251,8 @@ the same:
 the programs listed above too, each on hand and at the version named (`--programs` checks them
 alone, in seconds; the paired phone it does not check). What fails is set up as above. A value set on a device and not in the block is only noted.
 `--apply` does what it can of that for both: it merges each settings block in (the block's value
-in place of one that differs, every other setting kept) and copies `tools/statusline.js` to both
-places, then checks the programs, the settings and the status line; the rest is the steps above.
+in place of one that differs, every other setting kept), builds `tools/statusline` and copies it to
+both places (removing the `statusline.js` it replaced), then checks the programs, the settings and the status line; the rest is the steps above.
 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
 what is worth keeping from a session is in the repositories (rule 15), and what the claude.ai

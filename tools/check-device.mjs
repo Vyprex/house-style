@@ -1,15 +1,15 @@
 // Says whether this device is set up as README.md, "A new device", asks: the programs it lists,
 // each on hand and at the version it names where it names one, Claude Code's and agy's user
 // settings against the blocks there, the plugins, each language server proved by an `initialize`
-// it answers, and what the builds need. Changes nothing but with --apply. Exits 1 if anything
-// is missing or differs.
+// it answers, and what the builds need. Changes nothing but with --apply, save building the
+// status line into its git-ignored target folder. Exits 1 if anything is missing or differs.
 //   node tools/check-device.mjs              everything (the language servers take minutes)
 //   node tools/check-device.mjs --programs   the programs alone
 //   node tools/check-device.mjs --apply      merges both settings blocks in (the block's value
-//     in place of one that differs, every other setting kept) and copies the status line to
-//     both places, then checks the programs, the settings and the status line
+//     in place of one that differs, every other setting kept) and copies the status line's
+//     build to both places, then checks the programs, the settings and the status line
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -141,20 +141,31 @@ const checkSettings = (heading, target, settingsFile) => {
 const block = checkSettings('settings', '~/.claude/settings.json', join(home, '.claude', 'settings.json'));
 checkSettings('agy settings', '~/.gemini/antigravity-cli/settings.json', join(home, '.gemini', 'antigravity-cli', 'settings.json'));
 
-// --- The status line, line ends aside.
+// --- The status line: tools/statusline built (into its git-ignored target folder, at once when
+// nothing changed), and each place holding that build. One in use cannot be overwritten, but can
+// be renamed: it is set aside and removed once it can be.
 console.log('--- status line');
-const text = (f) => readFileSync(f, 'utf8').replace(/\r/g, '');
-const src = text(join(house, 'tools', 'statusline.js'));
-for (const [label, file] of [
-  ['~/.claude/statusline.js', join(home, '.claude', 'statusline.js')],
-  ['~/.gemini/antigravity-cli/statusline.js', join(home, '.gemini', 'antigravity-cli', 'statusline.js')],
-]) {
-  if (apply && !(existsSync(file) && text(file) === src)) {
-    mkdirSync(dirname(file), { recursive: true });
-    copyFileSync(join(house, 'tools', 'statusline.js'), file);
-    note(`tools/statusline.js copied to ${label}`);
+const crate = join(house, 'tools', 'statusline');
+const built = join(crate, 'target', 'release', 'statusline.exe');
+const build = run(`cargo build --release --quiet --manifest-path "${join(crate, 'Cargo.toml')}"`);
+check(build.code === 0 && existsSync(built), 'tools/statusline builds', build.out.split(/\r?\n/).slice(-3).join(' ') || 'no program built');
+const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
+for (const [label, folder] of [['~/.claude', join(home, '.claude')], ['~/.gemini/antigravity-cli', join(home, '.gemini', 'antigravity-cli')]]) {
+  const file = join(folder, 'statusline.exe');
+  if (apply && existsSync(built) && !same(built, file)) {
+    mkdirSync(folder, { recursive: true });
+    if (existsSync(file)) renameSync(file, `${file}.${Date.now()}.old`);
+    copyFileSync(built, file);
+    note(`tools/statusline's build copied to ${label}`);
   }
-  check(existsSync(file) && text(file) === src, `${label} is tools/statusline.js`);
+  for (const old of entries(folder).filter((f) => /^statusline\.exe\.\d+\.old$/.test(f))) {
+    try { unlinkSync(join(folder, old)); } catch { /* still running: the next run takes it */ }
+  }
+  check(same(built, file), `${label}/statusline.exe is tools/statusline's build`);
+  // The Node script it replaced (2026-12-17).
+  const script = join(folder, 'statusline.js');
+  if (apply && existsSync(script)) { unlinkSync(script); note(`${label}/statusline.js removed`); }
+  else if (existsSync(script)) note(`${label}/statusline.js is no longer used: --apply removes it`);
 }
 if (apply) finish();
 

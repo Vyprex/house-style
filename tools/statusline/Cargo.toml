@@ -1,0 +1,12 @@
+# The status line Claude Code and agy run (src/main.rs says what it prints and keeps). No
+# dependencies, so the first build fetches nothing. Built and copied to both places by
+# `node tools/check-device.mjs --apply`; checked by tests/statusline.test.mjs.
+[package]
+name = "statusline"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+panic = "abort"
+strip = true
