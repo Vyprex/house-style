@@ -1,0 +1,2720 @@
+{
+  "openLessons": {
+    "entries": [
+      {
+        "added": "2026-11-05",
+        "removed": "2026-11-05",
+        "commit": "b9484ec",
+        "days": 0,
+        "outcome": "lasting"
+      },
+      {
+        "added": "2026-11-05",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 25.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-06",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 24.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-07",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 23.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-08",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 22.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-09",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 21.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-09",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 21.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-09",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 21.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-09",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 21.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-10",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 20.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-10",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 20.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-11",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 19.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-11",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 19.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-12",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 18,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 17.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 17.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 17.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 17.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-13",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 17.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-14",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 16.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-14",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 16.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-14",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 16.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-14",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 16.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 16,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 15.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 15.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 15.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 15.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-15",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 15.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-18",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 12.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-18",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 12.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-19",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 11.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-19",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 11.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-19",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 11.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-20",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 10.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-11-21",
+        "commit": "54fcdb8",
+        "days": 0,
+        "outcome": "lasting"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-11-23",
+        "commit": "b38a5b3",
+        "days": 1.9,
+        "outcome": "lasting"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-11-23",
+        "commit": "ec8f6a0",
+        "days": 1.7,
+        "outcome": "lasting"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 9.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 9.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 9.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 9.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-21",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 9.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-11-23",
+        "commit": "04bbeac",
+        "days": 0.4,
+        "outcome": "dropped"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-22",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 8.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-11-23",
+        "commit": "6d322f3",
+        "days": 0,
+        "outcome": "lasting"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-23",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 7.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-24",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 6.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-25",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.5,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-26",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 4.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-27",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 3.3,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.9,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.8,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.7,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-28",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 2.6,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-11-30",
+        "removed": "2026-12-01",
+        "commit": "3e01ad9",
+        "days": 0.4,
+        "outcome": "batch"
+      },
+      {
+        "added": "2026-12-02",
+        "removed": null,
+        "days": 15.2,
+        "outcome": "open"
+      },
+      {
+        "added": "2026-12-05",
+        "removed": null,
+        "days": 12.4,
+        "outcome": "open"
+      },
+      {
+        "added": "2026-12-06",
+        "removed": null,
+        "days": 11.1,
+        "outcome": "open"
+      },
+      {
+        "added": "2026-12-10",
+        "removed": null,
+        "days": 7.3,
+        "outcome": "open"
+      },
+      {
+        "added": "2026-12-15",
+        "removed": null,
+        "days": 2.4,
+        "outcome": "open"
+      }
+    ],
+    "summary": {
+      "commits": 179,
+      "entries": 147,
+      "open": 5,
+      "removed": 142,
+      "byOutcome": {
+        "lasting": 5,
+        "batch": 136,
+        "dropped": 1,
+        "open": 5
+      },
+      "daysMedian": 9.6,
+      "daysMax": 25.7,
+      "openAgeMedian": 11.1,
+      "batches": [
+        {
+          "commit": "3e01ad9",
+          "date": "2026-12-01",
+          "removed": 136
+        }
+      ]
+    }
+  },
+  "prunings": {
+    "reviews/whole-2026-11-28/step2.md": {
+      "Moot by step 1 decisions 1–4": 21,
+      "Already held by a tool, check or doc": 27,
+      "Slipped repeatedly → hook or check": 13,
+      "Folded into an existing rule or doc": 11,
+      "Dropped: kit CSS, DOM and test specifics": 47,
+      "Dropped: existing rule covers it, or one-off": 17
+    }
+  },
+  "archive": {
+    "entries": 74,
+    "byOutcome": {
+      "lifted": 61,
+      "rejected": 4,
+      "unmarked": 5,
+      "built": 2,
+      "kept": 1,
+      "notBuilt": 1
+    },
+    "byMonth": {
+      "2026-10": 45,
+      "2026-11": 26,
+      "2026-12": 3
+    },
+    "recurProxy": 7,
+    "collections": 5
+  },
+  "reviews": {
+    "folders": {
+      "carry-h7-retro-2026-12-12": {
+        "date": "2026-12-12",
+        "kind": "carry-h7-retro",
+        "files": 5,
+        "bytes": 66722,
+        "lines": 656,
+        "firstCommit": "2026-12-12"
+      },
+      "chikari-2026-11-18": {
+        "date": "2026-11-18",
+        "kind": "chikari",
+        "files": 2,
+        "bytes": 57314,
+        "lines": 419,
+        "firstCommit": "2026-11-18"
+      },
+      "downloads-2026-11-07": {
+        "date": "2026-11-07",
+        "kind": "downloads",
+        "files": 21,
+        "bytes": 1168536,
+        "lines": 221,
+        "firstCommit": "2026-11-07"
+      },
+      "facet-menu-2026-12-13": {
+        "date": "2026-12-13",
+        "kind": "facet-menu",
+        "files": 1,
+        "bytes": 19204,
+        "lines": 0,
+        "firstCommit": "2026-12-13"
+      },
+      "gemini-trial-2026-11-30": {
+        "date": "2026-11-30",
+        "kind": "gemini-trial",
+        "files": 2,
+        "bytes": 29602,
+        "lines": 392,
+        "firstCommit": "2026-11-30"
+      },
+      "h3-2026-11-13": {
+        "date": "2026-11-13",
+        "kind": "h",
+        "files": 2,
+        "bytes": 26106,
+        "lines": 136,
+        "firstCommit": "2026-11-13"
+      },
+      "h4-2026-11-15": {
+        "date": "2026-11-15",
+        "kind": "h",
+        "files": 2,
+        "bytes": 39126,
+        "lines": 276,
+        "firstCommit": "2026-11-15"
+      },
+      "h5-2026-11-18": {
+        "date": "2026-11-18",
+        "kind": "h",
+        "files": 17,
+        "bytes": 282994,
+        "lines": 1749,
+        "firstCommit": "2026-11-18"
+      },
+      "h6-2026-11-24": {
+        "date": "2026-11-24",
+        "kind": "h",
+        "files": 2,
+        "bytes": 39128,
+        "lines": 150,
+        "firstCommit": "2026-11-24"
+      },
+      "h7-2026-11-24": {
+        "date": "2026-11-24",
+        "kind": "h",
+        "files": 4,
+        "bytes": 38246,
+        "lines": 160,
+        "firstCommit": "2026-11-24"
+      },
+      "h9-2026-12-13": {
+        "date": "2026-12-13",
+        "kind": "h",
+        "files": 9,
+        "bytes": 141512,
+        "lines": 781,
+        "firstCommit": "2026-12-13"
+      },
+      "kit-html-2026-11-27": {
+        "date": "2026-11-27",
+        "kind": "kit-html",
+        "files": 2,
+        "bytes": 103766,
+        "lines": 629,
+        "firstCommit": "2026-11-27"
+      },
+      "library-2026-11-06": {
+        "date": "2026-11-06",
+        "kind": "library",
+        "files": 38,
+        "bytes": 4133606,
+        "lines": 176,
+        "firstCommit": "2026-11-06"
+      },
+      "manhwara-reaudit-2026-12-12": {
+        "date": "2026-12-12",
+        "kind": "manhwara-reaudit",
+        "files": 1,
+        "bytes": 8481,
+        "lines": 123,
+        "firstCommit": "2026-12-12"
+      },
+      "own-parts-2026-12-01": {
+        "date": "2026-12-01",
+        "kind": "own-parts",
+        "files": 1,
+        "bytes": 10036,
+        "lines": 67,
+        "firstCommit": "2026-12-01"
+      },
+      "search-2026-11-07": {
+        "date": "2026-11-07",
+        "kind": "search",
+        "files": 17,
+        "bytes": 1106927,
+        "lines": 360,
+        "firstCommit": "2026-11-07"
+      },
+      "search-sort-2026-11-08": {
+        "date": "2026-11-08",
+        "kind": "search-sort",
+        "files": 1,
+        "bytes": 14087,
+        "lines": 0,
+        "firstCommit": "2026-11-08"
+      },
+      "whole-2026-11-28": {
+        "date": "2026-11-28",
+        "kind": "whole",
+        "files": 5,
+        "bytes": 69404,
+        "lines": 839,
+        "firstCommit": "2026-11-28"
+      },
+      "whole-2026-12-17": {
+        "date": "2026-12-17",
+        "kind": "whole",
+        "files": 40,
+        "bytes": 467256,
+        "lines": 10308,
+        "firstCommit": "2026-12-17"
+      }
+    },
+    "summary": {
+      "folders": 19,
+      "files": 172,
+      "bytes": 7822053,
+      "byKind": {
+        "carry-h7-retro": 1,
+        "chikari": 1,
+        "downloads": 1,
+        "facet-menu": 1,
+        "gemini-trial": 1,
+        "h": 6,
+        "kit-html": 1,
+        "library": 1,
+        "manhwara-reaudit": 1,
+        "own-parts": 1,
+        "search": 1,
+        "search-sort": 1,
+        "whole": 2
+      }
+    }
+  },
+  "ownerWords": {
+    "perFile": {
+      "AGENTS.md": 5,
+      "CARRY.md": 2,
+      "COLLECT.md": 1,
+      "DEVICES.md": 1,
+      "KIT.md": 1,
+      "LESSONS.md": 1,
+      "LESSONS_ARCHIVE.md": 18,
+      "README.md": 2,
+      "STATUS.md": 18,
+      "templates/AGENTS.md": 4,
+      "templates/SPEC.md": 1,
+      "templates/STATUS.md": 2,
+      "interface/INTERFACE.md": 46,
+      "Agora/AGENTS.md": 4,
+      "Agora/STATUS.md": 9,
+      "Manhwara/AGENTS.md": 4,
+      "Manhwara/STATUS.md": 30,
+      "Manhwara/PROJECT_MANIFEST.md": 22,
+      "Novara/AGENTS.md": 4,
+      "Prospera/AGENTS.md": 5,
+      "Prospera/STATUS.md": 9,
+      "Sonora/AGENTS.md": 4,
+      "Sonora/STATUS.md": 2,
+      "Sonora/PROJECT_MANIFEST.md": 1,
+      "Ventura/AGENTS.md": 4,
+      "Ventura/STATUS.md": 7,
+      "Ventura/PROJECT_MANIFEST.md": 7,
+      "Ventura/DEVELOPMENT.md": 2,
+      "Vocara/AGENTS.md": 4,
+      "Vocara/STATUS.md": 6
+    },
+    "items": [
+      {
+        "file": "AGENTS.md",
+        "line": 12,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 26,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 29,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 46,
+        "date": "2026-11-20",
+        "kind": "word"
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 53,
+        "date": "2026-12-13",
+        "kind": "leftToClaude"
+      },
+      {
+        "file": "CARRY.md",
+        "line": 44,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "CARRY.md",
+        "line": 104,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "COLLECT.md",
+        "line": 56,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "DEVICES.md",
+        "line": 29,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "KIT.md",
+        "line": 35,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS.md",
+        "line": 34,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 47,
+        "date": "2026-10-25",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 48,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 54,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 253,
+        "date": "2026-10-29",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 325,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 433,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 438,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 439,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 478,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 503,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 505,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 513,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 525,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 535,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 550,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 620,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 627,
+        "date": "2026-12-03",
+        "kind": "word"
+      },
+      {
+        "file": "LESSONS_ARCHIVE.md",
+        "line": 634,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "README.md",
+        "line": 143,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "README.md",
+        "line": 295,
+        "date": "2026-12-05",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 6,
+        "date": "2026-12-17",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 28,
+        "date": "2026-12-16",
+        "kind": "go"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 48,
+        "date": "2026-12-17",
+        "kind": "leftToClaude"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 59,
+        "date": "2026-12-17",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 65,
+        "date": "2026-12-10",
+        "kind": "leftToClaude"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 75,
+        "date": "2026-12-06",
+        "kind": "go"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 77,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 131,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 139,
+        "date": "2026-12-05",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 143,
+        "date": "2026-12-05",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 153,
+        "date": "2026-12-05",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 168,
+        "date": "2026-11-13",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 301,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 334,
+        "date": "2026-11-10",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 415,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 425,
+        "date": "2026-12-02",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 444,
+        "date": "2026-12-17",
+        "kind": "word"
+      },
+      {
+        "file": "STATUS.md",
+        "line": 455,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/AGENTS.md",
+        "line": 44,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/AGENTS.md",
+        "line": 103,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/AGENTS.md",
+        "line": 109,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/AGENTS.md",
+        "line": 191,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/SPEC.md",
+        "line": 196,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/STATUS.md",
+        "line": 52,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "templates/STATUS.md",
+        "line": 71,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 32,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 70,
+        "date": "2026-11-13",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 109,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 122,
+        "date": "2026-12-13",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 168,
+        "date": "2026-11-25",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 180,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 189,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 199,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 230,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 277,
+        "date": "2026-11-08",
+        "kind": "pick"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 330,
+        "date": "2026-12-13",
+        "kind": "pick"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 337,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 569,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 580,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 587,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 634,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 655,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 680,
+        "date": "2026-12-15",
+        "kind": "leftToClaude"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 690,
+        "date": "2026-11-18",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 774,
+        "date": "2026-11-22",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 782,
+        "date": "2026-11-08",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 787,
+        "date": "2026-11-08",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 794,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 800,
+        "date": "2026-11-24",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 809,
+        "date": "2026-11-08",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 812,
+        "date": "2026-12-13",
+        "kind": "pick"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 839,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 842,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 858,
+        "date": "2026-11-22",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 871,
+        "date": "2026-11-22",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 874,
+        "date": "2026-11-22",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 897,
+        "date": "2026-11-22",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 938,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 983,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 985,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1058,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1130,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1133,
+        "date": "2026-12-04",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1151,
+        "date": "2026-11-19",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1193,
+        "date": "2026-11-19",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1195,
+        "date": "2026-11-23",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1262,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1273,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1275,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1288,
+        "date": "2026-11-21",
+        "kind": "word"
+      },
+      {
+        "file": "interface/INTERFACE.md",
+        "line": 1341,
+        "date": "2026-11-21",
+        "kind": "word"
+      },
+      {
+        "file": "Agora/AGENTS.md",
+        "line": 29,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/AGENTS.md",
+        "line": 88,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/AGENTS.md",
+        "line": 94,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/AGENTS.md",
+        "line": 176,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 13,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 515,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 560,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 585,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 618,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 717,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 778,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 793,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Agora/STATUS.md",
+        "line": 805,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/AGENTS.md",
+        "line": 30,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/AGENTS.md",
+        "line": 89,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/AGENTS.md",
+        "line": 95,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/AGENTS.md",
+        "line": 175,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 44,
+        "date": "2026-11-27",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 128,
+        "date": "2026-12-12",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 271,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 350,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 537,
+        "date": "2026-12-16",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 553,
+        "date": "2026-11-21",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 612,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 636,
+        "date": "2026-11-28",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 704,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 719,
+        "date": "2026-12-12",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 734,
+        "date": "2026-12-04",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 779,
+        "date": "2026-11-27",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 824,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 841,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 854,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 934,
+        "date": "2026-11-20",
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 944,
+        "date": "2026-12-02",
+        "kind": "go"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 977,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 985,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 994,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 996,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1005,
+        "date": "2026-12-05",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1047,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1060,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1084,
+        "date": "2026-12-06",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1118,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1179,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1221,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1325,
+        "date": "2026-12-10",
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/STATUS.md",
+        "line": 1449,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 365,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 710,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 831,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 966,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 974,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 979,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1224,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1242,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1245,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1258,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1282,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1641,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1918,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1932,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 1969,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2016,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2023,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2024,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2027,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2031,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2069,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Manhwara/PROJECT_MANIFEST.md",
+        "line": 2115,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Novara/AGENTS.md",
+        "line": 28,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Novara/AGENTS.md",
+        "line": 87,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Novara/AGENTS.md",
+        "line": 93,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Novara/AGENTS.md",
+        "line": 175,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/AGENTS.md",
+        "line": 28,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/AGENTS.md",
+        "line": 87,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/AGENTS.md",
+        "line": 93,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/AGENTS.md",
+        "line": 175,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/AGENTS.md",
+        "line": 184,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 41,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 83,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 190,
+        "date": "2026-10-24",
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 213,
+        "date": "2026-11-02",
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 228,
+        "date": "2026-11-03",
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 234,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 254,
+        "date": "2026-11-02",
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 266,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Prospera/STATUS.md",
+        "line": 354,
+        "date": "2026-10-28",
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/AGENTS.md",
+        "line": 28,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/AGENTS.md",
+        "line": 87,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/AGENTS.md",
+        "line": 93,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/AGENTS.md",
+        "line": 175,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/STATUS.md",
+        "line": 81,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Sonora/STATUS.md",
+        "line": 253,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Sonora/PROJECT_MANIFEST.md",
+        "line": 54,
+        "date": "2026-08-17",
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/AGENTS.md",
+        "line": 28,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/AGENTS.md",
+        "line": 87,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/AGENTS.md",
+        "line": 93,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/AGENTS.md",
+        "line": 175,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 5,
+        "date": "2026-10-15",
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 8,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 12,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 36,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 115,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 238,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/STATUS.md",
+        "line": 319,
+        "date": "2026-10-15",
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 471,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 875,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 900,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 938,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 950,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 1108,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/PROJECT_MANIFEST.md",
+        "line": 1135,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/DEVELOPMENT.md",
+        "line": 74,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Ventura/DEVELOPMENT.md",
+        "line": 76,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/AGENTS.md",
+        "line": 31,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/AGENTS.md",
+        "line": 90,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/AGENTS.md",
+        "line": 96,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/AGENTS.md",
+        "line": 178,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 23,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 64,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 68,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 939,
+        "date": null,
+        "kind": "pick"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 999,
+        "date": null,
+        "kind": "word"
+      },
+      {
+        "file": "Vocara/STATUS.md",
+        "line": 1010,
+        "date": null,
+        "kind": "word"
+      }
+    ],
+    "summary": {
+      "lines": 226,
+      "dated": 92,
+      "byKind": {
+        "word": 196,
+        "leftToClaude": 4,
+        "pick": 23,
+        "go": 3
+      },
+      "byMonth": {
+        "2026-12": 40,
+        "2026-11": 45,
+        "2026-10": 6,
+        "2026-08": 1
+      },
+      "byRepo": {
+        "house-style": 102,
+        "Agora": 13,
+        "Manhwara": 56,
+        "Novara": 4,
+        "Prospera": 14,
+        "Sonora": 7,
+        "Ventura": 20,
+        "Vocara": 10
+      }
+    }
+  },
+  "pendingEntries": {
+    "Agora": {
+      "rules": {
+        "Next": 1
+      },
+      "interface": {
+        "Next": 23
+      }
+    },
+    "Manhwara": {
+      "rules": {
+        "Next": 9
+      },
+      "interface": {
+        "Next": 55
+      }
+    },
+    "Novara": {
+      "rules": {},
+      "interface": {
+        "Next": 1
+      }
+    },
+    "Prospera": {
+      "rules": {},
+      "interface": {
+        "Next": 1
+      }
+    },
+    "Sonora": {
+      "rules": {},
+      "interface": {
+        "Next": 2
+      }
+    },
+    "Ventura": {
+      "rules": {},
+      "interface": {
+        "Next": 1
+      }
+    },
+    "Vocara": {
+      "rules": {},
+      "interface": {}
+    }
+  }
+}

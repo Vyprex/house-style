@@ -28,7 +28,8 @@
 //                 byKind, byMonth, byRepo}
 //   pendingEntries per house project's STATUS.md: "**For the house rules:**" and "**For the house
 //                 interface:**" lines by the ## section they stand under {rules: {Next, Done, ...},
-//                 interface: {...}}
+//                 interface: {...}}; a batch named before the colon ("**For the house interface
+//                 (for H9):**") is an entry too
 // Usage: node reviews/whole-2026-12-17/scripts/reviews-and-lessons.mjs [--house <dir>] [--projects <dir>]
 //        [--out <file> | --stdout]   (default: this clone, the Projects folder beside it,
 //        data/reviews-and-lessons.json)
@@ -284,8 +285,8 @@ function pendingEntries(projectsRoot, projects) {
     for (const line of read(full).split(/\r?\n/)) {
       const h = /^## (\S+)/.exec(line);
       if (h) { section = h[1]; continue; }
-      if (/\*\*For the house rules:\*\*/.test(line)) bump(res.rules, section);
-      if (/\*\*For the house interface:\*\*/.test(line)) bump(res.interface, section);
+      if (/\*\*For the house rules(?: \([^)]*\))?:\*\*/.test(line)) bump(res.rules, section);
+      if (/\*\*For the house interface(?: \([^)]*\))?:\*\*/.test(line)) bump(res.interface, section);
     }
     out[p] = res;
   }

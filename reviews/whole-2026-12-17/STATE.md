@@ -28,12 +28,24 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2c, turn 6 — **Opus 5.5** (`go` in `claude`): fix the 3 blocking points in
-`02-script-review-neon.md` (Turn 5: B1 `reviews-and-lessons.mjs` `pendingEntries` parenthetical
-qualifiers; B2 `project-quality.mjs` `health` false positives on Agora's Settings Health tab and
-12-01 carry seeding commits; B3 `project-quality.mjs` `prototypes` matching house hooks in
-Prospera/Vocara), run scripts 5 and 7 to `data/`, write the `DEVICES.md` task under `older` for
-scripts 3 and 4, and set **Next** to step 2d (Neon writes `02-evidence.md`).
+**Next:** step 2d — **Neon** (`go` in `agy`): write `02-evidence.md` from the seven scripts'
+`data/` files (below, *Step 2d*), with your own review notes (`02-script-review-neon.md`, turn 5
+notes 1–3, 5, 6, and note 4's two parts not taken) read into what each number cannot tell; the
+older device's transcripts (`DEVICES.md`, under `older`) named as a gap until they are in. Then
+**Next** becomes Opus 5.5's check of every pointer.
+Turn 6 done 12-18 (Opus 5.5): Neon's 3 blocking points fixed, each fixture seen to fail first:
+B1 `pendingEntries` takes a batch before the colon (Manhwara 55 interface entries, as Neon
+counted); B2 `health` reads `health pass` or `HEALTH.md` only, a carry seeding one as a backlog
+entry counted apart (`seeded`): health passes in 1 of 7 projects (Manhwara, 2 commits), seeded
+by Manhwara's and Sonora's 12-01 carries; B3 the prototypes' app code leaves out `.claude/`,
+`.agents/`, `.githooks/`, checks and tests, `appCodeFiles` added, and with none (Prospera,
+Vocara) `importedBy`, `classesInApp`, `propertiesInApp` are null. Note 4's `: none` taken:
+`motionNone` apart from `motion` (Agora 22 of 120, as Neon counted; `none` as the first word, so
+`transition: none var(--motion)` too); its `@media` selectors and per-line `hk-` left as noted.
+Planted faults 6 ran, 6 caught, 0 missed; `node --test` 4 of 4. Scripts 5 and 7 run to `data/`
+(`reviews-and-lessons.json` 12.7 s, `project-quality.json` 55.2 s), scanned clean of drive
+letters, home paths and account names. The `DEVICES.md` task for scripts 3 and 4 written under
+`older`.
 Turn 5 done 12-18 (Neon): ran `node --test` on scripts 5 and 7 (4 of 4 passing), dry-ran both to
 scratch (rule-4 clean; 17.6 s / 58.8 KB and 66.4 s / 13.1 KB), cross-checked outputs against raw
 repos, appended 3 blocking points and 6 notes to `02-script-review-neon.md`; all 3 of Neon's own
@@ -66,7 +78,8 @@ below ~150k:
 4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7 (part 1 done 12-17: 1 and 3 run, 5
    authored, 7 drafted; part 2 done 12-18: 7's test, its trial run's false readings mended).
 5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting (done 12-18).
-6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
+6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4
+   (done 12-18).
 Then 2d: Neon writes `02-evidence.md` (it did not write `02-inventory.md`), Opus 5.5 verifies.
 
 ### Step 2a — Inventory (both, blind)
@@ -134,7 +147,8 @@ top-up, no more (`00-process.md`, *No loops*).
   `02-script-review-opus.md` (done),
   `02-script-review-neon.md` (done for 1, 3, 5, 7), `data/` (`git-histories.json`,
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
-  `transcripts-claude-newer.json` written; 5, 7 waiting),
+  `transcripts-claude-newer.json`, `reviews-and-lessons.json`, `project-quality.json` written;
+  `transcripts-claude-older.json`, `transcripts-agy-older.json` waiting on the older device),
   `02-evidence.md` (waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.

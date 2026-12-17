@@ -1,8 +1,10 @@
 // Script 7 of 02-inventory.md § 6: the seven house projects' code, checks and records, for S3, S4,
 // S5 and S7. Read-only; only git-tracked files are read (scratch such as local/ never is).
 // Rule-4-clean output: counts, dates, short hashes, repo-relative names; no quoted text.
-//   health        per project: commits whose message names a health pass (/\bhealth\b/i), {count,
-//                 commits [{hash, date}]}, and STATUS.md lines naming one (/health pass/i)
+//   health        per project: commits whose message names a health pass or HEALTH.md (HEALTH_RE;
+//                 an app's own "Health" screen is none), {count, commits [{hash, date}]}; seeded
+//                 [{hash, date}], those that only seed one as a backlog entry (a carry, SEEDED_RE),
+//                 counted apart; and STATUS.md lines naming one (/health pass/i)
 //   ownerCaught   per project: commits whose message says the owner found, saw, caught, noticed,
 //                 reported, spotted, pointed out or flagged something (OWNER_CAUGHT_RE): {count,
 //                 byMonth, commits [{hash, date}]}. Only what a commit records; the owner's own
@@ -11,7 +13,8 @@
 //                 (the house-kit's parent folder; house-kit/, proto/, concept/, tests and checks left
 //                 out): {files, lines, css: {files, colourLiterals (#hex, rgb(), hsl() in CSS),
 //                 tokenUses (var(--)), important, motion (transition, animation, @keyframes
-//                 declarations), kitOverrides (selectors naming .hk- or an hk- element)},
+//                 declarations; those set to none counted apart, motionNone: stillness, not
+//                 motion), kitOverrides (selectors naming .hk- or an hk- element)},
 //                 nativeControls (<button|<input|<select|<textarea and createElement of them in
 //                 code), nativeWithKitClass (those on a line naming hk-), kitElementsDefined
 //                 (define('hk-…') in the kit), kitElementsUsed, kitClassesDefined (.hk-… at a
@@ -29,7 +32,9 @@
 //   prototypes    per tracked proto/ or concept/ folder: {files, bytes, importedBy (the app's code
 //                 files importing from it: a prototype run inside the app, its screens the app's
 //                 own, as Agora's and Manhwara's), lastCommit, appLastCommit (the rest of the
-//                 repo), classes (distinct class names in its CSS and <style>, and in its markup:
+//                 repo), appCodeFiles (the app's own code files: JS, TS, CSS, HTML outside the
+//                 prototypes, the kit, the house's hooks and the checks; with none, as in a
+//                 Kotlin or Rust app, importedBy, classesInApp and propertiesInApp are null), classes (distinct class names in its CSS and <style>, and in its markup:
 //                 literal class/className attributes and classList calls, in HTML, JS and TSX),
 //                 classesInApp (of those, named in the app's tracked code), properties (--custom
 //                 properties it defines), propertiesInApp}
@@ -83,10 +88,16 @@ function commitsMatching(repo, re) {
   return out;
 }
 
+const HEALTH_RE = /\bhealth[- ]pass\b|\bHEALTH\.md\b/i;
+const SEEDED_RE = /\bseeds?\b[^.\n]*\bhealth[- ]pass\b|\bhealth[- ]pass\b[^.\n]*\bbacklog\b/i;
+
 function health(repo, files) {
-  const commits = commitsMatching(repo, /\bhealth\b/i);
+  const all = commitsMatching(repo, HEALTH_RE);
+  const seededSet = new Set(commitsMatching(repo, SEEDED_RE).map((c) => c.hash));
+  const commits = all.filter((c) => !seededSet.has(c.hash));
+  const seeded = all.filter((c) => seededSet.has(c.hash));
   const status = files.includes('STATUS.md') ? readTracked(repo, 'STATUS.md') || '' : '';
-  return { count: commits.length, commits, statusLines: countRe(status, /^.*health pass.*$/gim) };
+  return { count: commits.length, commits, seeded, statusLines: countRe(status, /^.*health pass.*$/gim) };
 }
 
 function ownerCaught(repo) {
@@ -119,7 +130,7 @@ function kitUse(repo, files) {
     }
     const r = {
       files: appFiles.length, lines: 0,
-      css: { files: 0, colourLiterals: 0, tokenUses: 0, important: 0, motion: 0, kitOverrides: 0 },
+      css: { files: 0, colourLiterals: 0, tokenUses: 0, important: 0, motion: 0, motionNone: 0, kitOverrides: 0 },
       nativeControls: 0, nativeWithKitClass: 0,
       kitElementsDefined: elementsDefined.size, kitElementsUsed: 0,
       kitClassesDefined: classesDefined.size, kitClassesUsed: 0,
@@ -136,7 +147,9 @@ function kitUse(repo, files) {
         r.css.colourLiterals += countRe(css, /#[0-9a-f]{3,8}\b(?![-\w])|\b(?:rgba?|hsla?)\(/gi);
         r.css.tokenUses += countRe(css, /var\(--/g);
         r.css.important += countRe(css, /!important/g);
-        r.css.motion += countRe(css, /(?:^|[;{\s])(?:transition|animation)(?:-[a-z-]+)?\s*:|@keyframes\b/gim);
+        const none = countRe(css, /(?:^|[;{\s])(?:transition|animation)(?:-[a-z-]+)?\s*:\s*none(?![\w-])/gim);
+        r.css.motion += countRe(css, /(?:^|[;{\s])(?:transition|animation)(?:-[a-z-]+)?\s*:|@keyframes\b/gim) - none;
+        r.css.motionNone += none;
         r.css.kitOverrides += selectors(css).filter((s) => !s.startsWith('@') && /\.hk-|(?:^|[\s,>+~(])hk-[a-z]/.test(s)).length;
       } else {
         for (const line of t.split(/\r?\n/)) {
@@ -227,7 +240,11 @@ function markupClasses(t) {
 function prototypes(repo, files) {
   const out = {};
   const dirs = [...new Set(files.map((f) => /^(.*?(?:^|\/)(?:proto|concept))\//.exec(f)).filter(Boolean).map((m) => m[1]))];
-  const appCode = files.filter((f) => CODE_EXT.test(f) && !/(^|\/)(proto|concept|house-kit|node_modules)\//.test(f));
+  // The app's own code: the house's hooks and the checks are not it (a Kotlin or Rust app's only
+  // JS may be those). With none, what the app uses is unknown (null), not none.
+  const appCode = files.filter((f) => CODE_EXT.test(f)
+    && !/(^|\/)(proto|concept|house-kit|node_modules|\.claude|\.agents|\.githooks|checks|tests?)\//.test(f));
+  const known = (n) => (appCode.length ? n : null);
   let app = '';
   for (const f of appCode) app += '\n' + (readTracked(repo, f) || '');
   for (const d of dirs) {
@@ -253,13 +270,14 @@ function prototypes(repo, files) {
     out[d] = {
       files: own.length,
       bytes,
-      importedBy,
+      importedBy: known(importedBy),
       lastCommit: git(repo, ['log', '-1', '--format=%as', '--', d]).trim() || null,
       appLastCommit: git(repo, ['log', '-1', '--format=%as', '--', '.', `:(exclude)${d}`]).trim() || null,
+      appCodeFiles: appCode.length,
       classes: classes.size,
-      classesInApp: [...classes].filter(inApp).length,
+      classesInApp: known([...classes].filter(inApp).length),
       properties: props.size,
-      propertiesInApp: [...props].filter(inApp).length,
+      propertiesInApp: known([...props].filter(inApp).length),
     };
   }
   return out;

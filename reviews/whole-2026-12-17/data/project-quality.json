@@ -1,0 +1,617 @@
+{
+  "health": {
+    "Agora": {
+      "count": 0,
+      "commits": [],
+      "seeded": [],
+      "statusLines": 0
+    },
+    "Manhwara": {
+      "count": 2,
+      "commits": [
+        {
+          "hash": "2d2f26c",
+          "date": "2026-12-02"
+        },
+        {
+          "hash": "2c24799",
+          "date": "2026-12-02"
+        }
+      ],
+      "seeded": [
+        {
+          "hash": "6034047",
+          "date": "2026-12-01"
+        }
+      ],
+      "statusLines": 2
+    },
+    "Novara": {
+      "count": 0,
+      "commits": [],
+      "seeded": [],
+      "statusLines": 0
+    },
+    "Prospera": {
+      "count": 0,
+      "commits": [],
+      "seeded": [],
+      "statusLines": 0
+    },
+    "Sonora": {
+      "count": 0,
+      "commits": [],
+      "seeded": [
+        {
+          "hash": "5b6155a",
+          "date": "2026-12-01"
+        }
+      ],
+      "statusLines": 1
+    },
+    "Ventura": {
+      "count": 0,
+      "commits": [],
+      "seeded": [],
+      "statusLines": 0
+    },
+    "Vocara": {
+      "count": 0,
+      "commits": [],
+      "seeded": [],
+      "statusLines": 0
+    }
+  },
+  "ownerCaught": {
+    "Agora": {
+      "count": 2,
+      "byMonth": {
+        "2026-12": 2
+      },
+      "commits": [
+        {
+          "hash": "aebdb4b",
+          "date": "2026-12-12"
+        },
+        {
+          "hash": "c374816",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    "Manhwara": {
+      "count": 33,
+      "byMonth": {
+        "2026-12": 11,
+        "2026-11": 22
+      },
+      "commits": [
+        {
+          "hash": "7bfe3e5",
+          "date": "2026-12-16"
+        },
+        {
+          "hash": "dc4d707",
+          "date": "2026-12-12"
+        },
+        {
+          "hash": "6b4e728",
+          "date": "2026-12-11"
+        },
+        {
+          "hash": "513ff28",
+          "date": "2026-12-10"
+        },
+        {
+          "hash": "c9bbd0f",
+          "date": "2026-12-10"
+        },
+        {
+          "hash": "8e0ea73",
+          "date": "2026-12-05"
+        },
+        {
+          "hash": "745192c",
+          "date": "2026-12-05"
+        },
+        {
+          "hash": "1e57f6e",
+          "date": "2026-12-05"
+        },
+        {
+          "hash": "fb74371",
+          "date": "2026-12-04"
+        },
+        {
+          "hash": "d5b7ccf",
+          "date": "2026-12-03"
+        },
+        {
+          "hash": "1bc8896",
+          "date": "2026-12-02"
+        },
+        {
+          "hash": "16f6f67",
+          "date": "2026-11-27"
+        },
+        {
+          "hash": "3463cdc",
+          "date": "2026-11-24"
+        },
+        {
+          "hash": "79b5994",
+          "date": "2026-11-22"
+        },
+        {
+          "hash": "553a8df",
+          "date": "2026-11-21"
+        },
+        {
+          "hash": "1a07825",
+          "date": "2026-11-21"
+        },
+        {
+          "hash": "0bd2cf8",
+          "date": "2026-11-20"
+        },
+        {
+          "hash": "2491ac5",
+          "date": "2026-11-20"
+        },
+        {
+          "hash": "edecfa4",
+          "date": "2026-11-19"
+        },
+        {
+          "hash": "8f76915",
+          "date": "2026-11-19"
+        },
+        {
+          "hash": "779932b",
+          "date": "2026-11-19"
+        },
+        {
+          "hash": "d15e30b",
+          "date": "2026-11-18"
+        },
+        {
+          "hash": "ebfba54",
+          "date": "2026-11-18"
+        },
+        {
+          "hash": "54b205a",
+          "date": "2026-11-18"
+        },
+        {
+          "hash": "6c27c34",
+          "date": "2026-11-14"
+        },
+        {
+          "hash": "9393e6b",
+          "date": "2026-11-05"
+        },
+        {
+          "hash": "18c2302",
+          "date": "2026-11-04"
+        },
+        {
+          "hash": "f63acda",
+          "date": "2026-11-03"
+        },
+        {
+          "hash": "cb4f832",
+          "date": "2026-11-03"
+        },
+        {
+          "hash": "6ad872e",
+          "date": "2026-11-02"
+        },
+        {
+          "hash": "3b131ff",
+          "date": "2026-11-02"
+        },
+        {
+          "hash": "f5435eb",
+          "date": "2026-11-02"
+        },
+        {
+          "hash": "a9435a8",
+          "date": "2026-11-02"
+        }
+      ]
+    },
+    "Novara": {
+      "count": 0,
+      "byMonth": {},
+      "commits": []
+    },
+    "Prospera": {
+      "count": 5,
+      "byMonth": {
+        "2026-11": 4,
+        "2026-10": 1
+      },
+      "commits": [
+        {
+          "hash": "7a56fc1",
+          "date": "2026-11-03"
+        },
+        {
+          "hash": "e081673",
+          "date": "2026-11-03"
+        },
+        {
+          "hash": "42fa58c",
+          "date": "2026-11-03"
+        },
+        {
+          "hash": "f3f301f",
+          "date": "2026-11-02"
+        },
+        {
+          "hash": "25ee431",
+          "date": "2026-10-23"
+        }
+      ]
+    },
+    "Sonora": {
+      "count": 1,
+      "byMonth": {
+        "2026-09": 1
+      },
+      "commits": [
+        {
+          "hash": "13c67d6",
+          "date": "2026-09-12"
+        }
+      ]
+    },
+    "Ventura": {
+      "count": 5,
+      "byMonth": {
+        "2026-10": 3,
+        "2026-09": 2
+      },
+      "commits": [
+        {
+          "hash": "13017a4",
+          "date": "2026-10-05"
+        },
+        {
+          "hash": "917b028",
+          "date": "2026-10-02"
+        },
+        {
+          "hash": "d180d1e",
+          "date": "2026-10-02"
+        },
+        {
+          "hash": "57bf825",
+          "date": "2026-09-30"
+        },
+        {
+          "hash": "b1fba26",
+          "date": "2026-09-26"
+        }
+      ]
+    },
+    "Vocara": {
+      "count": 0,
+      "byMonth": {},
+      "commits": []
+    }
+  },
+  "kitUse": {
+    "Agora": {
+      "ui": {
+        "files": 24,
+        "lines": 41607,
+        "css": {
+          "files": 1,
+          "colourLiterals": 7,
+          "tokenUses": 2028,
+          "important": 17,
+          "motion": 98,
+          "motionNone": 22,
+          "kitOverrides": 167
+        },
+        "nativeControls": 543,
+        "nativeWithKitClass": 353,
+        "kitElementsDefined": 29,
+        "kitElementsUsed": 17,
+        "kitClassesDefined": 204,
+        "kitClassesUsed": 73
+      }
+    },
+    "Manhwara": {
+      "web": {
+        "files": 77,
+        "lines": 16040,
+        "css": {
+          "files": 1,
+          "colourLiterals": 39,
+          "tokenUses": 316,
+          "important": 3,
+          "motion": 10,
+          "motionNone": 0,
+          "kitOverrides": 65
+        },
+        "nativeControls": 175,
+        "nativeWithKitClass": 97,
+        "kitElementsDefined": 29,
+        "kitElementsUsed": 27,
+        "kitClassesDefined": 204,
+        "kitClassesUsed": 126
+      }
+    }
+  },
+  "checks": {
+    "Agora": {
+      "count": 13,
+      "wired": 13,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 3,
+      "lastTouchedMedian": "2026-12-15",
+      "stale": []
+    },
+    "Manhwara": {
+      "count": 270,
+      "wired": 242,
+      "unwired": 28,
+      "withMissingRefs": 1,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": "2026-12-03",
+      "stale": [
+        {
+          "file": "tools/checks/back-and-forth.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-acts.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-cover-titles.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-covers.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-enter.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-error.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-menus.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-more-tags.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-rows.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-search-tools.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/carry-sliders.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/cover-watch.js",
+          "missingRefs": 1,
+          "wired": true
+        },
+        {
+          "file": "tools/checks/focus-ring.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/menu-pick-address.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/merge-span.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/names-served.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/next-label.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/owner-scroll-copy.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/panel-looks.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/png-crop.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/probes/reader-outline.js",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/probes/smart-rows.js",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/probes/smart-trace.js",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/proto-panel.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/rating-boxes.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/screen-width-page.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/screens-tour.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/search-card-line.mjs",
+          "missingRefs": 0,
+          "wired": false
+        },
+        {
+          "file": "tools/checks/search-first-view.mjs",
+          "missingRefs": 0,
+          "wired": false
+        }
+      ]
+    },
+    "Novara": {
+      "count": 0,
+      "wired": 0,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": null,
+      "stale": []
+    },
+    "Prospera": {
+      "count": 0,
+      "wired": 0,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": null,
+      "stale": []
+    },
+    "Sonora": {
+      "count": 0,
+      "wired": 0,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": null,
+      "stale": []
+    },
+    "Ventura": {
+      "count": 0,
+      "wired": 0,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": null,
+      "stale": []
+    },
+    "Vocara": {
+      "count": 0,
+      "wired": 0,
+      "unwired": 0,
+      "withMissingRefs": 0,
+      "withOutsideRefs": 0,
+      "lastTouchedMedian": null,
+      "stale": []
+    }
+  },
+  "prototypes": {
+    "Agora": {
+      "ui/proto": {
+        "files": 2,
+        "bytes": 141642,
+        "importedBy": 2,
+        "lastCommit": "2026-12-16",
+        "appLastCommit": "2026-12-17",
+        "appCodeFiles": 25,
+        "classes": 25,
+        "classesInApp": 25,
+        "properties": 0,
+        "propertiesInApp": 0
+      }
+    },
+    "Manhwara": {
+      "web/src/proto": {
+        "files": 11,
+        "bytes": 159261,
+        "importedBy": 29,
+        "lastCommit": "2026-12-16",
+        "appLastCommit": "2026-12-17",
+        "appCodeFiles": 95,
+        "classes": 5,
+        "classesInApp": 5,
+        "properties": 0,
+        "propertiesInApp": 0
+      }
+    },
+    "Prospera": {
+      "concept": {
+        "files": 1,
+        "bytes": 259716,
+        "importedBy": null,
+        "lastCommit": "2026-11-05",
+        "appLastCommit": "2026-12-13",
+        "appCodeFiles": 0,
+        "classes": 108,
+        "classesInApp": null,
+        "properties": 17,
+        "propertiesInApp": null
+      }
+    },
+    "Vocara": {
+      "concept": {
+        "files": 5,
+        "bytes": 191067,
+        "importedBy": null,
+        "lastCommit": "2026-10-29",
+        "appLastCommit": "2026-12-13",
+        "appCodeFiles": 0,
+        "classes": 208,
+        "classesInApp": null,
+        "properties": 51,
+        "propertiesInApp": null
+      }
+    }
+  }
+}

@@ -93,7 +93,9 @@ test('analyzeReviewsAndLessons follows lessons, the archive, reviews, owner word
     put(projects, 'Agora/STATUS.md', [
       '# Agora', '', '## Now', '', '**For the house rules:** a', '', '## Next', '',
       '**For the house rules:** b', '- **For the house interface:** c', '**For the house interface:** d',
-      'The owner\'s pick here.', '', '## Done', '', '**For the house rules:** e',
+      'The owner\'s pick here.', '**For the house interface (for H9):** f',
+      '**For the house interface (H8, after the carry and its re-audit):** g',
+      '**For the house interface (an aside) with more:** not an entry', '', '## Done', '', '**For the house rules:** e',
     ].join('\n'));
     put(projects, 'justmymodig/STATUS.md', '**For the house rules:** never counted (the owner, 12-01)\n');
 
@@ -140,7 +142,7 @@ test('analyzeReviewsAndLessons follows lessons, the archive, reviews, owner word
     assert.equal(w.summary.dated, 3);
     assert.deepEqual(w.summary.byRepo, { 'house-style': 3, Agora: 1 });
 
-    assert.deepEqual(r.pendingEntries, { Agora: { rules: { Now: 1, Next: 1, Done: 1 }, interface: { Next: 2 } } });
+    assert.deepEqual(r.pendingEntries, { Agora: { rules: { Now: 1, Next: 1, Done: 1 }, interface: { Next: 4 } } });
     assert.ok(!JSON.stringify(r).includes(root.split('\\').join('/').slice(3)));
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -28,6 +28,16 @@ write its name, one word, alone on the file's first line. A third device takes a
   owner installs and signs in (README, *A new device*, Codex's steps 1 and 3); the block of step
   2 goes into `~/.codex/config.toml` with the owner's yes, by hand. `node tools/check-device.mjs`
   then says ok for Codex, signed in and its three keys; then this task goes.
+- **The whole review's transcripts** (`reviews/whole-2026-12-17/`, step 2c; `02-inventory.md` § 5:
+  house-style's Claude Code sessions before 11-06, the five Android and Rust projects', and its
+  `agy` records live only here). With the name file saying `older`, from house-style's root:
+  `node reviews/whole-2026-12-17/scripts/transcripts-claude.mjs` and
+  `node reviews/whole-2026-12-17/scripts/transcripts-agy.mjs` (each says what it wrote:
+  `data/transcripts-claude-older.json`, `data/transcripts-agy-older.json`; with no `agy` records
+  here, say so in § Now and commit the Claude one alone). Before committing, scan both for a drive
+  letter, a home or user path, an account name or a quoted line (rule 4); any found: not
+  committed, into § Now. Then commit them with this task taken out, and push. `02-evidence.md`
+  reads them beside the `-newer` files once they are in; until then it names the gap.
 
 ## newer
 

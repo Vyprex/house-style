@@ -47,6 +47,7 @@ test('analyzeProjectQuality reads health, owner-caught commits, kit use, checks 
       '.ag-x { color: #fff; background: rgb(0, 0, 0); border-color: var(--hk-line); transition: opacity 1s; }',
       '.hk-button.ag { color: var(--a) !important; }',
       'hk-switch { animation-name: none; }',
+      '.ag-still { transition: none var(--motion) ease; animation: nonesuch 1s }',
       '@keyframes fade { from { opacity: 0 } }',
       '.ag-open { }', '',
     ].join('\n');
@@ -70,7 +71,16 @@ test('analyzeProjectQuality reads health, owner-caught commits, kit use, checks 
     const c3 = commit(ag, '2026-11-20T10:00:00Z', "Fix the menu the owner's report named");
     put(ag, 'notes.txt', 'n\n');
     const c4 = commit(ag, '2026-12-02T10:00:00Z', 'Keep the app healthy; owner-reported crash fixed');
+    // The app's own Health tab is no health pass; a carry seeding one in § Next is counted apart.
+    put(ag, 'notes.txt', 'n3\n');
+    commit(ag, '2026-12-02T11:00:00Z', 'Add the Settings Health tab\n\nThe health dot shows each account healthy.');
+    put(ag, 'notes.txt', 'n4\n');
+    const c5 = commit(ag, '2026-12-02T12:00:00Z', 'AGENTS.md and hooks carry house rules\n\nSeeds a one-line *Health pass* entry in STATUS.md § Next.');
+    put(ag, 'notes.txt', 'n5\n');
+    const c6 = commit(ag, '2026-12-02T13:00:00Z', 'Record Round 9 audit\n\nAudited against the seven lenses in HEALTH.md.');
     put(ag, 'notes.txt', 'n2\n');
+    // A house hook is not app code: its words are no prototype class in use.
+    put(ag, '.claude/hooks/h.mjs', "const t = 'ag-tag';\n");
     commit(ag, '2026-12-03T10:00:00Z', 'The owner said go');
     put(ag, 'local/scratch.js', '<button>');
 
@@ -81,15 +91,28 @@ test('analyzeProjectQuality reads health, owner-caught commits, kit use, checks 
     commit(vo, '2026-10-20T10:00:00Z', 'Concept');
     put(vo, 'web/page.js', "export const k = 'c-card'; export const v = 'var(--c-ink)';\n");
     const v2 = commit(vo, '2026-11-05T10:00:00Z', 'Page; the owner noticed the gap');
+    // Prospera: a concept beside a Kotlin app; its only JS the house's hooks and checks.
+    const pr = join(projects, 'Prospera');
+    repo(pr);
+    put(pr, 'concept/index.html', '<style>.on { } .line { } :root { --p-ink: #000 }</style>\n');
+    put(pr, 'app/src/Main.kt', 'fun main() {}\n');
+    put(pr, '.claude/hooks/context.mjs', "if (on) line = '--p-ink';\n");
+    put(pr, '.agents/hooks/agy.mjs', 'const on = 1;\n');
+    put(pr, '.githooks/check.mjs', 'const line = 1;\n');
+    put(pr, 'tests/a.mjs', 'const on = 2;\n');
+    commit(pr, '2026-11-02T10:00:00Z', 'Concept and app');
     // Neither a house project nor a repo: left out.
     put(projects, 'Elsewhere/STATUS.md', 'health pass\n');
     mkdirSync(join(projects, 'Novara'));
 
     const r = analyzeProjectQuality({ projectsDir: projects });
 
-    assert.deepEqual(Object.keys(r.health), ['Agora', 'Vocara']);
-    assert.deepEqual(r.health.Agora, { count: 1, commits: [{ hash: c2, date: '2026-11-10' }], statusLines: 2 });
-    assert.deepEqual(r.health.Vocara, { count: 0, commits: [], statusLines: 0 });
+    assert.deepEqual(Object.keys(r.health), ['Agora', 'Prospera', 'Vocara']);
+    assert.deepEqual(r.health.Agora, {
+      count: 2, commits: [{ hash: c6, date: '2026-12-02' }, { hash: c2, date: '2026-11-10' }],
+      seeded: [{ hash: c5, date: '2026-12-02' }], statusLines: 2,
+    });
+    assert.deepEqual(r.health.Vocara, { count: 0, commits: [], seeded: [], statusLines: 0 });
     assert.deepEqual(r.ownerCaught.Agora, {
       count: 3, byMonth: { '2026-12': 1, '2026-11': 2 },
       commits: [{ hash: c4, date: '2026-12-02' }, { hash: c3, date: '2026-11-20' }, { hash: c2, date: '2026-11-10' }],
@@ -100,7 +123,7 @@ test('analyzeProjectQuality reads health, owner-caught commits, kit use, checks 
     assert.deepEqual(r.kitUse.Agora, {
       ui: {
         files: 2, lines: lines(appJs) + lines(appCss),
-        css: { files: 1, colourLiterals: 2, tokenUses: 2, important: 1, motion: 3, kitOverrides: 2 },
+        css: { files: 1, colourLiterals: 2, tokenUses: 3, important: 1, motion: 3, motionNone: 2, kitOverrides: 2 },
         nativeControls: 3, nativeWithKitClass: 2,
         kitElementsDefined: 2, kitElementsUsed: 1,
         kitClassesDefined: 3, kitClassesUsed: 1,
@@ -120,15 +143,22 @@ test('analyzeProjectQuality reads health, owner-caught commits, kit use, checks 
     assert.deepEqual(r.prototypes.Agora, {
       'ui/proto': {
         files: 2, bytes: bytes('ui/proto/bar.js') + bytes('ui/proto/Switch.tsx'), importedBy: 1,
-        lastCommit: '2026-11-01', appLastCommit: '2026-12-03',
+        lastCommit: '2026-11-01', appLastCommit: '2026-12-03', appCodeFiles: 2,
         classes: 5, classesInApp: 2, properties: 0, propertiesInApp: 0,
       },
     });
     assert.deepEqual(r.prototypes.Vocara, {
       concept: {
         files: 1, bytes: statSync(join(vo, 'concept/index.html')).size, importedBy: 0,
-        lastCommit: '2026-10-20', appLastCommit: '2026-11-05',
+        lastCommit: '2026-10-20', appLastCommit: '2026-11-05', appCodeFiles: 1,
         classes: 3, classesInApp: 1, properties: 2, propertiesInApp: 1,
+      },
+    });
+    assert.deepEqual(r.prototypes.Prospera, {
+      concept: {
+        files: 1, bytes: statSync(join(pr, 'concept/index.html')).size, importedBy: null,
+        lastCommit: '2026-11-02', appLastCommit: '2026-11-02', appCodeFiles: 0,
+        classes: 2, classesInApp: null, properties: 1, propertiesInApp: null,
       },
     });
     assert.equal(c1.length, 7);
