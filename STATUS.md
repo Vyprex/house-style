@@ -52,7 +52,7 @@ named `newer`), or asks a device with none to be named; the projects' copies of 
 at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on owner **`go`**: read
 `reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
 every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
-round, never solo). 0–1, 2a–2b, Codex setup, 2c turns 1–3 done 12-17; next turn 4 (`go` in `claude`).
+round, never solo). 0–1, 2a–2b, Codex setup, 2c turns 1–3, 4.1 done 12-17; next 4.2 (`go` in `claude`).
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until

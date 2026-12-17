@@ -1,0 +1,908 @@
+{
+  "houseDocs": {
+    "root": {
+      "files": {
+        "AGENTS.md": {
+          "bytes": 4295,
+          "lines": 56
+        },
+        "BOOTSTRAP.md": {
+          "bytes": 7706,
+          "lines": 108
+        },
+        "CARRY.md": {
+          "bytes": 7540,
+          "lines": 114
+        },
+        "COLLECT.md": {
+          "bytes": 6608,
+          "lines": 92
+        },
+        "DEVICES.md": {
+          "bytes": 2250,
+          "lines": 34
+        },
+        "HEALTH.md": {
+          "bytes": 5110,
+          "lines": 70
+        },
+        "KIT.md": {
+          "bytes": 5008,
+          "lines": 67
+        },
+        "LESSONS.md": {
+          "bytes": 4647,
+          "lines": 72
+        },
+        "LESSONS_ARCHIVE.md": {
+          "bytes": 56580,
+          "lines": 638
+        },
+        "MIGRATE.md": {
+          "bytes": 7667,
+          "lines": 107
+        },
+        "README.md": {
+          "bytes": 22376,
+          "lines": 302
+        },
+        "STATUS.md": {
+          "bytes": 43898,
+          "lines": 493
+        },
+        "WRITE_SPEC.md": {
+          "bytes": 5476,
+          "lines": 83
+        }
+      },
+      "bytes": 179161,
+      "lines": 2236
+    },
+    "templates": {
+      "files": {
+        "templates/AGENTS.md": {
+          "bytes": 19539,
+          "lines": 266
+        },
+        "templates/DEVELOPMENT.android.md": {
+          "bytes": 13694,
+          "lines": 225
+        },
+        "templates/DEVELOPMENT.md": {
+          "bytes": 8413,
+          "lines": 137
+        },
+        "templates/DEVELOPMENT.windows.md": {
+          "bytes": 6637,
+          "lines": 79
+        },
+        "templates/PROJECT_MANIFEST.md": {
+          "bytes": 5993,
+          "lines": 130
+        },
+        "templates/README.md": {
+          "bytes": 2933,
+          "lines": 94
+        },
+        "templates/SPEC.md": {
+          "bytes": 13175,
+          "lines": 226
+        },
+        "templates/STATUS.md": {
+          "bytes": 4293,
+          "lines": 73
+        },
+        "templates/agents/hooks.json": {
+          "bytes": 573,
+          "lines": 30
+        },
+        "templates/agents/hooks/agy.mjs": {
+          "bytes": 8342,
+          "lines": 211
+        },
+        "templates/claude/hooks/context.mjs": {
+          "bytes": 6539,
+          "lines": 147
+        },
+        "templates/claude/hooks/session-start.sh": {
+          "bytes": 9190,
+          "lines": 158
+        },
+        "templates/claude/hooks/shell-guard.mjs": {
+          "bytes": 5994,
+          "lines": 160
+        },
+        "templates/claude/settings.json": {
+          "bytes": 1184,
+          "lines": 53
+        },
+        "templates/githooks/commit-msg": {
+          "bytes": 2130,
+          "lines": 39
+        },
+        "templates/githooks/pre-commit": {
+          "bytes": 9741,
+          "lines": 173
+        }
+      },
+      "bytes": 118370,
+      "lines": 2201
+    },
+    "interface": {
+      "files": {
+        "interface/INTERFACE.md": {
+          "bytes": 127418,
+          "lines": 1452
+        }
+      },
+      "bytes": 127418,
+      "lines": 1452
+    },
+    "hooks": {
+      "files": {
+        ".agents/hooks/agy.mjs": {
+          "bytes": 8342,
+          "lines": 211
+        },
+        ".claude/hooks/context.mjs": {
+          "bytes": 6539,
+          "lines": 147
+        },
+        ".claude/hooks/session-start.sh": {
+          "bytes": 9190,
+          "lines": 158
+        },
+        ".claude/hooks/shell-guard.mjs": {
+          "bytes": 5994,
+          "lines": 160
+        },
+        ".githooks/accepted": {
+          "bytes": 588,
+          "lines": 16
+        },
+        ".githooks/commit-msg": {
+          "bytes": 1557,
+          "lines": 31
+        },
+        ".githooks/pre-commit": {
+          "bytes": 3036,
+          "lines": 49
+        }
+      },
+      "bytes": 35246,
+      "lines": 772
+    },
+    "checks": {
+      "files": {
+        "check-shared.sh": {
+          "bytes": 7875,
+          "lines": 176
+        },
+        "checks/align.mjs": {
+          "bytes": 10561,
+          "lines": 149
+        },
+        "checks/browser.mjs": {
+          "bytes": 8281,
+          "lines": 125
+        },
+        "checks/tokens.mjs": {
+          "bytes": 4527,
+          "lines": 68
+        },
+        "tests/agy-faults.sh": {
+          "bytes": 3712,
+          "lines": 59
+        },
+        "tests/agy.sh": {
+          "bytes": 14467,
+          "lines": 238
+        },
+        "tests/align-faults.html": {
+          "bytes": 5896,
+          "lines": 63
+        },
+        "tests/all-suites-faults.sh": {
+          "bytes": 4809,
+          "lines": 98
+        },
+        "tests/compare.test.mjs": {
+          "bytes": 20405,
+          "lines": 388
+        },
+        "tests/context-faults.sh": {
+          "bytes": 3602,
+          "lines": 57
+        },
+        "tests/context.sh": {
+          "bytes": 10473,
+          "lines": 123
+        },
+        "tests/faults-tool-faults.sh": {
+          "bytes": 16526,
+          "lines": 194
+        },
+        "tests/house-hooks-faults.sh": {
+          "bytes": 3294,
+          "lines": 53
+        },
+        "tests/house-hooks.sh": {
+          "bytes": 8275,
+          "lines": 119
+        },
+        "tests/icon-table.test.mjs": {
+          "bytes": 3427,
+          "lines": 60
+        },
+        "tests/own-parts.test.mjs": {
+          "bytes": 14881,
+          "lines": 294
+        },
+        "tests/session-start-faults.sh": {
+          "bytes": 6035,
+          "lines": 91
+        },
+        "tests/session-start.sh": {
+          "bytes": 17076,
+          "lines": 246
+        },
+        "tests/shared-hook-faults.sh": {
+          "bytes": 4877,
+          "lines": 79
+        },
+        "tests/shell-guard-faults.sh": {
+          "bytes": 2871,
+          "lines": 50
+        },
+        "tests/shell-guard.sh": {
+          "bytes": 7685,
+          "lines": 127
+        },
+        "tests/statusline-faults.sh": {
+          "bytes": 5339,
+          "lines": 81
+        },
+        "tests/statusline.test.mjs": {
+          "bytes": 15294,
+          "lines": 224
+        },
+        "tests/token-faults.html": {
+          "bytes": 764,
+          "lines": 13
+        },
+        "tests/tooling.sh": {
+          "bytes": 37020,
+          "lines": 533
+        }
+      },
+      "bytes": 237972,
+      "lines": 3708
+    }
+  },
+  "startReads": {
+    "house-style": {
+      "bytes": 10510,
+      "parts": {
+        "agents": 4295,
+        "statusNow": 6215
+      },
+      "whole": {
+        "bytes": 179161,
+        "files": {
+          "AGENTS.md": 4295,
+          "BOOTSTRAP.md": 7706,
+          "CARRY.md": 7540,
+          "COLLECT.md": 6608,
+          "DEVICES.md": 2250,
+          "HEALTH.md": 5110,
+          "KIT.md": 5008,
+          "LESSONS.md": 4647,
+          "LESSONS_ARCHIVE.md": 56580,
+          "MIGRATE.md": 7667,
+          "README.md": 22376,
+          "STATUS.md": 43898,
+          "WRITE_SPEC.md": 5476
+        }
+      }
+    },
+    "Agora": {
+      "bytes": 24988,
+      "parts": {
+        "agents": 20126,
+        "statusNow": 4626,
+        "manifestHeadings": 236
+      },
+      "whole": {
+        "bytes": 218549,
+        "files": {
+          "AGENTS.md": 20126,
+          "DEVELOPMENT.md": 18525,
+          "PROJECT_MANIFEST.md": 88847,
+          "README.md": 1783,
+          "STATUS.md": 89268
+        }
+      }
+    },
+    "Manhwara": {
+      "bytes": 22085,
+      "parts": {
+        "agents": 20315,
+        "statusNow": 1549,
+        "manifestHeadings": 221
+      },
+      "whole": {
+        "bytes": 576043,
+        "files": {
+          "AGENTS.md": 20315,
+          "DEVELOPMENT.md": 94879,
+          "PROJECT_MANIFEST.md": 327387,
+          "README.md": 1937,
+          "STATUS.md": 131525
+        }
+      }
+    },
+    "Novara": {
+      "bytes": 18699,
+      "parts": {
+        "agents": 18298,
+        "statusNow": 220,
+        "manifestHeadings": 181
+      },
+      "whole": {
+        "bytes": 69527,
+        "files": {
+          "AGENTS.md": 18298,
+          "DEVELOPMENT.md": 12765,
+          "PROJECT_MANIFEST.md": 29738,
+          "README.md": 6924,
+          "STATUS.md": 1802
+        }
+      }
+    },
+    "Prospera": {
+      "bytes": 22127,
+      "parts": {
+        "agents": 18998,
+        "statusNow": 2812,
+        "manifestHeadings": 317
+      },
+      "whole": {
+        "bytes": 192025,
+        "files": {
+          "AGENTS.md": 18998,
+          "DEVELOPMENT.md": 32810,
+          "PROJECT_MANIFEST.md": 108578,
+          "README.md": 3708,
+          "STATUS.md": 27931
+        }
+      }
+    },
+    "Sonora": {
+      "bytes": 22926,
+      "parts": {
+        "agents": 19067,
+        "statusNow": 1130,
+        "manifestHeadings": 2729
+      },
+      "whole": {
+        "bytes": 429189,
+        "files": {
+          "AGENTS.md": 19067,
+          "DEVELOPMENT.md": 83433,
+          "PROJECT_MANIFEST.md": 275812,
+          "README.md": 6879,
+          "STATUS.md": 43998
+        }
+      }
+    },
+    "Ventura": {
+      "bytes": 20887,
+      "parts": {
+        "agents": 18633,
+        "statusNow": 2058,
+        "manifestHeadings": 196
+      },
+      "whole": {
+        "bytes": 255675,
+        "files": {
+          "AGENTS.md": 18633,
+          "DEVELOPMENT.md": 55112,
+          "PROJECT_MANIFEST.md": 141027,
+          "README.md": 6739,
+          "STATUS.md": 34164
+        }
+      }
+    },
+    "Vocara": {
+      "bytes": 24596,
+      "parts": {
+        "agents": 20100,
+        "statusNow": 3861,
+        "manifestHeadings": 635
+      },
+      "whole": {
+        "bytes": 197109,
+        "files": {
+          "AGENTS.md": 20100,
+          "DEVELOPMENT.md": 32506,
+          "PROJECT_MANIFEST.md": 80088,
+          "README.md": 2431,
+          "STATUS.md": 61984
+        }
+      }
+    }
+  },
+  "driftShared": {
+    "Agora": {
+      "differs": true,
+      "behind": "H8 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    },
+    "Manhwara": {
+      "differs": true,
+      "behind": "H8 of H9",
+      "files": [
+        ".githooks/pre-commit",
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 6,
+      "other": []
+    },
+    "Novara": {
+      "differs": true,
+      "behind": "H0 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    },
+    "Prospera": {
+      "differs": true,
+      "behind": "H0 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    },
+    "Sonora": {
+      "differs": true,
+      "behind": "H0 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    },
+    "Ventura": {
+      "differs": true,
+      "behind": "H0 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    },
+    "Vocara": {
+      "differs": true,
+      "behind": "H0 of H9",
+      "files": [
+        ".claude/hooks/session-start.sh"
+      ],
+      "textDiffLines": 0,
+      "other": []
+    }
+  },
+  "driftSharedSummary": {
+    "projects": 7,
+    "differing": 7,
+    "byFile": {
+      ".claude/hooks/session-start.sh": 7,
+      ".githooks/pre-commit": 1
+    }
+  },
+  "driftStructure": {
+    "Agora": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 12
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 4
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 3
+      },
+      "README.md": {
+        "missing": [
+          "Requirements",
+          "Installing",
+          "Network use"
+        ],
+        "extra": 0
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Manhwara": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 10
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 3
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 10
+      },
+      "README.md": {
+        "missing": [
+          "Requirements",
+          "Installing",
+          "Network use"
+        ],
+        "extra": 0
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Novara": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 1
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 1
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 1
+      },
+      "README.md": {
+        "missing": [],
+        "extra": 1
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Prospera": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 14
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 7
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 6
+      },
+      "README.md": {
+        "missing": [
+          "Requirements"
+        ],
+        "extra": 0
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Sonora": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 7
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 23
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 25
+      },
+      "README.md": {
+        "missing": [],
+        "extra": 1
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Ventura": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 3
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 2
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 14
+      },
+      "README.md": {
+        "missing": [
+          "Requirements"
+        ],
+        "extra": 0
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    },
+    "Vocara": {
+      "AGENTS.md": {
+        "missing": [],
+        "extra": 0
+      },
+      "STATUS.md": {
+        "missing": [],
+        "extra": 9
+      },
+      "PROJECT_MANIFEST.md": {
+        "missing": [],
+        "extra": 21
+      },
+      "DEVELOPMENT.md": {
+        "missing": [],
+        "extra": 4
+      },
+      "README.md": {
+        "missing": [
+          "Requirements",
+          "Installing",
+          "Network use"
+        ],
+        "extra": 0
+      },
+      "SPEC.md": {
+        "absent": true
+      }
+    }
+  },
+  "driftManifest": {
+    "Agora": {
+      "pathsNamed": 69,
+      "pathsMissing": [
+        "cli-surface.md",
+        "research/agent-manager/",
+        "review-v0.4.md",
+        "t3.json"
+      ],
+      "pathsMissingCount": 4,
+      "pathsInHouseStyle": 3,
+      "npmScriptsNamed": 2,
+      "npmScriptsMissing": []
+    },
+    "Manhwara": {
+      "pathsNamed": 339,
+      "pathsMissing": [
+        "ComicInfo.xml",
+        "dist/app.js",
+        "prototype/",
+        "prototype/house-kit/",
+        "robots.txt",
+        "web/dist/index.html"
+      ],
+      "pathsMissingCount": 6,
+      "pathsInHouseStyle": 9,
+      "npmScriptsNamed": 3,
+      "npmScriptsMissing": []
+    },
+    "Novara": {
+      "pathsNamed": 17,
+      "pathsMissing": [
+        "novara/web/house-kit/",
+        "proto/",
+        "site.toml"
+      ],
+      "pathsMissingCount": 3,
+      "pathsInHouseStyle": 0,
+      "npmScriptsNamed": 0,
+      "npmScriptsMissing": []
+    },
+    "Prospera": {
+      "pathsNamed": 38,
+      "pathsMissing": [
+        "prototype/",
+        "prototype/house-kit/"
+      ],
+      "pathsMissingCount": 2,
+      "pathsInHouseStyle": 0,
+      "npmScriptsNamed": 0,
+      "npmScriptsMissing": []
+    },
+    "Sonora": {
+      "pathsNamed": 63,
+      "pathsMissing": [
+        "filesDir/books/",
+        "filesDir/covers/",
+        "prototype/",
+        "prototype/house-kit/"
+      ],
+      "pathsMissingCount": 4,
+      "pathsInHouseStyle": 0,
+      "npmScriptsNamed": 0,
+      "npmScriptsMissing": []
+    },
+    "Ventura": {
+      "pathsNamed": 81,
+      "pathsMissing": [
+        "Android/data/com.me.ventura/files/trips.json",
+        "backup.json",
+        "files/styles/",
+        "prototype/",
+        "prototype/house-kit/",
+        "street-names/"
+      ],
+      "pathsMissingCount": 6,
+      "pathsInHouseStyle": 0,
+      "npmScriptsNamed": 0,
+      "npmScriptsMissing": []
+    },
+    "Vocara": {
+      "pathsNamed": 34,
+      "pathsMissing": [
+        "proto/",
+        "settings.unreadable-N.json",
+        "state.json"
+      ],
+      "pathsMissingCount": 3,
+      "pathsInHouseStyle": 0,
+      "npmScriptsNamed": 0,
+      "npmScriptsMissing": []
+    }
+  },
+  "rules": {
+    "standing": [
+      {
+        "n": 1,
+        "title": "PROJECT_MANIFEST.md is the source of truth",
+        "words": 102,
+        "toolFiles": []
+      },
+      {
+        "n": 2,
+        "title": "Don't simplify, inline or delete anything the manifest marks as a deliberate decision.",
+        "words": 26,
+        "toolFiles": []
+      },
+      {
+        "n": 3,
+        "title": "A new dependency or outside service goes in the manifest's Environment table",
+        "words": 53,
+        "toolFiles": []
+      },
+      {
+        "n": 4,
+        "title": "Comments carry the code and its reason only",
+        "words": 245,
+        "toolFiles": [
+          "templates/githooks/pre-commit"
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Match existing style; don't restyle untouched code.",
+        "words": 59,
+        "toolFiles": []
+      },
+      {
+        "n": 6,
+        "title": "Moving state goes in STATUS.md, never in the manifest:",
+        "words": 29,
+        "toolFiles": []
+      },
+      {
+        "n": 7,
+        "title": "Search wide with a read-only subagent, not in this context.",
+        "words": 48,
+        "toolFiles": []
+      },
+      {
+        "n": 8,
+        "title": "One Round at a time.",
+        "words": 48,
+        "toolFiles": []
+      },
+      {
+        "n": 9,
+        "title": "Definition of done for a Round:",
+        "words": 185,
+        "toolFiles": []
+      },
+      {
+        "n": 10,
+        "title": "Explain behaviour, not code.",
+        "words": 208,
+        "toolFiles": []
+      },
+      {
+        "n": 11,
+        "title": "Checkpoints.",
+        "words": 234,
+        "toolFiles": [
+          ".agents/hooks/agy.mjs",
+          ".claude/hooks/context.mjs",
+          "templates/agents/hooks/agy.mjs",
+          "templates/claude/hooks/context.mjs",
+          "tools/statusline/src/main.rs"
+        ]
+      },
+      {
+        "n": 12,
+        "title": "Wind-down.",
+        "words": 181,
+        "toolFiles": []
+      },
+      {
+        "n": 13,
+        "title": "Measure; don't guess.",
+        "words": 71,
+        "toolFiles": []
+      },
+      {
+        "n": 14,
+        "title": "The house interface.",
+        "words": 253,
+        "toolFiles": [
+          "templates/githooks/pre-commit"
+        ]
+      },
+      {
+        "n": 15,
+        "title": "What is learnt goes into the repository.",
+        "words": 157,
+        "toolFiles": [
+          ".claude/hooks/session-start.sh",
+          "check-shared.sh",
+          "templates/claude/hooks/session-start.sh"
+        ]
+      }
+    ],
+    "summary": {
+      "rules": 15,
+      "namedByATool": 4,
+      "words": 1899
+    }
+  }
+}

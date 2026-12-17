@@ -1,0 +1,605 @@
+{
+  "source": "claude-code",
+  "device": "newer",
+  "generatedAt": "2026-12-17",
+  "totals": {
+    "sessions": 1148,
+    "byGroup": {
+      "house": 1098,
+      "excluded_project": 0,
+      "non_house": 47,
+      "unknown": 3
+    }
+  },
+  "house": {
+    "byProject": {
+      "Agora": {
+        "sessions": 3,
+        "subagentFiles": 0,
+        "calls": 78,
+        "tokens": {
+          "input": 162,
+          "cacheWrite": 347506,
+          "cacheRead": 7331550,
+          "output": 100653
+        },
+        "subagentTokens": {
+          "input": 0,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 0
+        },
+        "byModel": {
+          "claude-opus-5-5": 78
+        },
+        "clearCommands": 2,
+        "compactCommands": 0,
+        "hookRefusals": {
+          "total": 0,
+          "byRule": {}
+        },
+        "ownerDeclines": 1,
+        "shellFriction": {
+          "shellCalls": 56,
+          "errors": 0,
+          "byKind": {}
+        },
+        "editNotFound": 0,
+        "agentCalls": 0,
+        "ownerMessages": 9,
+        "activeMinutes": 20.9,
+        "context": {
+          "openingMedian": 47415,
+          "openingP90": 47415,
+          "peakMedian": 161211,
+          "peakP90": 161211,
+          "peakMax": 164596,
+          "sessionsPast50k": 3,
+          "sessionsPast150k": 2,
+          "sessionsPast200k": 0,
+          "endedPast150k": 2,
+          "contextWarnings": 6,
+          "compactions": 0
+        }
+      },
+      "house-style": {
+        "sessions": 505,
+        "subagentFiles": 29,
+        "calls": 29388,
+        "tokens": {
+          "input": 62102,
+          "cacheWrite": 65432698,
+          "cacheRead": 3210122108,
+          "output": 18863327
+        },
+        "subagentTokens": {
+          "input": 1416,
+          "cacheWrite": 3871479,
+          "cacheRead": 109009775,
+          "output": 801170
+        },
+        "byModel": {
+          "claude-opus-5-5": 28924,
+          "<synthetic>": 52,
+          "claude-fable-5-2": 410,
+          "claude-haiku-5-5": 2
+        },
+        "clearCommands": 463,
+        "compactCommands": 0,
+        "hookRefusals": {
+          "total": 123,
+          "byRule": {
+            "sedInPlace": 55,
+            "inlinePythonWrite": 27,
+            "commitEditmsg": 3,
+            "other": 1,
+            "tailFollow": 24,
+            "inlineNodeWrite": 13
+          }
+        },
+        "ownerDeclines": 21,
+        "shellFriction": {
+          "shellCalls": 19987,
+          "errors": 587,
+          "byKind": {
+            "gitHook": 302,
+            "other": 231,
+            "syntax": 23,
+            "testFail": 29,
+            "cmdNotFound": 2
+          }
+        },
+        "editNotFound": 32,
+        "agentCalls": 29,
+        "ownerMessages": 1318,
+        "activeMinutes": 15939.4,
+        "context": {
+          "openingMedian": 46552,
+          "openingP90": 53519,
+          "peakMedian": 147138,
+          "peakP90": 195601,
+          "peakMax": 330206,
+          "sessionsPast50k": 500,
+          "sessionsPast150k": 237,
+          "sessionsPast200k": 43,
+          "endedPast150k": 237,
+          "contextWarnings": 924,
+          "compactions": 0
+        }
+      },
+      "Manhwara": {
+        "sessions": 575,
+        "subagentFiles": 31,
+        "calls": 29717,
+        "tokens": {
+          "input": 61071,
+          "cacheWrite": 71575259,
+          "cacheRead": 3148016729,
+          "output": 19930314
+        },
+        "subagentTokens": {
+          "input": 1552,
+          "cacheWrite": 4691595,
+          "cacheRead": 83081643,
+          "output": 501311
+        },
+        "byModel": {
+          "claude-opus-5-5": 29591,
+          "<synthetic>": 37,
+          "claude-fable-5-2": 89
+        },
+        "clearCommands": 563,
+        "compactCommands": 0,
+        "hookRefusals": {
+          "total": 301,
+          "byRule": {
+            "inlinePythonWrite": 125,
+            "sedInPlace": 136,
+            "commitEditmsg": 2,
+            "inlineNodeWrite": 38
+          }
+        },
+        "ownerDeclines": 10,
+        "shellFriction": {
+          "shellCalls": 24530,
+          "errors": 494,
+          "byKind": {
+            "gitHook": 88,
+            "other": 363,
+            "testFail": 12,
+            "cmdNotFound": 7,
+            "syntax": 24
+          }
+        },
+        "editNotFound": 13,
+        "agentCalls": 31,
+        "ownerMessages": 1354,
+        "activeMinutes": 11584.9,
+        "context": {
+          "openingMedian": 52523,
+          "openingP90": 57790,
+          "peakMedian": 143989,
+          "peakP90": 178973,
+          "peakMax": 287156,
+          "sessionsPast50k": 575,
+          "sessionsPast150k": 247,
+          "sessionsPast200k": 28,
+          "endedPast150k": 247,
+          "contextWarnings": 693,
+          "compactions": 1
+        }
+      },
+      "Specs": {
+        "sessions": 15,
+        "subagentFiles": 13,
+        "calls": 657,
+        "tokens": {
+          "input": 1420,
+          "cacheWrite": 2831106,
+          "cacheRead": 95048199,
+          "output": 863840
+        },
+        "subagentTokens": {
+          "input": 612,
+          "cacheWrite": 2316279,
+          "cacheRead": 56237289,
+          "output": 376852
+        },
+        "byModel": {
+          "claude-opus-5-5": 570,
+          "<synthetic>": 3,
+          "claude-fable-5-2": 84
+        },
+        "clearCommands": 9,
+        "compactCommands": 0,
+        "hookRefusals": {
+          "total": 0,
+          "byRule": {}
+        },
+        "ownerDeclines": 1,
+        "shellFriction": {
+          "shellCalls": 336,
+          "errors": 12,
+          "byKind": {
+            "other": 11,
+            "gitHook": 1
+          }
+        },
+        "editNotFound": 4,
+        "agentCalls": 12,
+        "ownerMessages": 66,
+        "activeMinutes": 635.4,
+        "context": {
+          "openingMedian": 51308,
+          "openingP90": 73146,
+          "peakMedian": 180374,
+          "peakP90": 251988,
+          "peakMax": 305585,
+          "sessionsPast50k": 15,
+          "sessionsPast150k": 12,
+          "sessionsPast200k": 6,
+          "endedPast150k": 12,
+          "contextWarnings": 0,
+          "compactions": 0
+        }
+      }
+    },
+    "byModel": {
+      "claude-opus-5-5": {
+        "sessions": 1080,
+        "calls": 59163,
+        "tokens": {
+          "input": 123495,
+          "cacheWrite": 136672086,
+          "cacheRead": 6378024687,
+          "output": 38885013
+        }
+      },
+      "<synthetic>": {
+        "sessions": 78,
+        "calls": 92,
+        "tokens": {
+          "input": 0,
+          "cacheWrite": 0,
+          "cacheRead": 0,
+          "output": 0
+        }
+      },
+      "claude-fable-5-2": {
+        "sessions": 19,
+        "calls": 583,
+        "tokens": {
+          "input": 1256,
+          "cacheWrite": 3493660,
+          "cacheRead": 82440720,
+          "output": 872650
+        }
+      },
+      "claude-haiku-5-5": {
+        "sessions": 1,
+        "calls": 2,
+        "tokens": {
+          "input": 4,
+          "cacheWrite": 20823,
+          "cacheRead": 53179,
+          "output": 471
+        }
+      }
+    },
+    "byMonth": {
+      "2026-11": {
+        "sessions": 743,
+        "calls": 42641,
+        "tokens": {
+          "input": 89424,
+          "cacheWrite": 94592964,
+          "cacheRead": 4699572314,
+          "output": 28658700
+        }
+      },
+      "2026-12": {
+        "sessions": 355,
+        "calls": 17199,
+        "tokens": {
+          "input": 35331,
+          "cacheWrite": 45593605,
+          "cacheRead": 1760946272,
+          "output": 11099434
+        }
+      }
+    },
+    "workKinds": {
+      "coding": {
+        "sessions": 751,
+        "calls": 44446,
+        "tokens": {
+          "input": 92798,
+          "cacheWrite": 99593583,
+          "cacheRead": 4916299449,
+          "output": 30014293
+        },
+        "activeMinutes": 21420.9
+      },
+      "docs_and_review": {
+        "sessions": 101,
+        "calls": 4471,
+        "tokens": {
+          "input": 9633,
+          "cacheWrite": 11370892,
+          "cacheRead": 430539029,
+          "output": 2839785
+        },
+        "activeMinutes": 2266.9
+      },
+      "carry": {
+        "sessions": 168,
+        "calls": 8260,
+        "tokens": {
+          "input": 16802,
+          "cacheWrite": 21655950,
+          "cacheRead": 852841002,
+          "output": 5161509
+        },
+        "activeMinutes": 3214.2
+      },
+      "exploration_read_only": {
+        "sessions": 22,
+        "calls": 637,
+        "tokens": {
+          "input": 1336,
+          "cacheWrite": 1749881,
+          "cacheRead": 59067878,
+          "output": 373004
+        },
+        "activeMinutes": 250.6
+      },
+      "checks_and_tests": {
+        "sessions": 26,
+        "calls": 902,
+        "tokens": {
+          "input": 1862,
+          "cacheWrite": 2726323,
+          "cacheRead": 91748923,
+          "output": 648623
+        },
+        "activeMinutes": 463.2
+      },
+      "other": {
+        "sessions": 30,
+        "calls": 1124,
+        "tokens": {
+          "input": 2324,
+          "cacheWrite": 3089940,
+          "cacheRead": 110022305,
+          "output": 720920
+        },
+        "activeMinutes": 565.4
+      }
+    },
+    "subagents": {
+      "files": 73,
+      "byModel": {
+        "claude-opus-5-5": {
+          "calls": 1297,
+          "tokens": {
+            "input": 2612,
+            "cacheWrite": 6890763,
+            "cacheRead": 174005886,
+            "output": 1023817
+          }
+        },
+        "claude-haiku-5-5": {
+          "calls": 117,
+          "tokens": {
+            "input": 248,
+            "cacheWrite": 1736129,
+            "cacheRead": 4933641,
+            "output": 325956
+          }
+        },
+        "claude-fable-5-2": {
+          "calls": 356,
+          "tokens": {
+            "input": 720,
+            "cacheWrite": 2252461,
+            "cacheRead": 69389180,
+            "output": 329560
+          }
+        },
+        "<synthetic>": {
+          "calls": 7,
+          "tokens": {
+            "input": 0,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 0
+          }
+        }
+      }
+    },
+    "context": {
+      "openingMedian": 50799,
+      "peakMedian": 145772,
+      "sessionsPast150k": 498
+    },
+    "timeMinutes": {
+      "model": 7327.5,
+      "tool": 6776.7,
+      "owner": 5688.2,
+      "background": 8388.3,
+      "away": 34788.7
+    },
+    "ownerMessages": {
+      "total": 2747,
+      "quotaMentions": 6,
+      "byKind": {
+        "corrections": 22,
+        "asking_again": 27,
+        "re_explaining": 34,
+        "decisions": 133,
+        "approvals": 1369,
+        "waiting": 51,
+        "other": 1111
+      },
+      "byProject": {
+        "house-style": {
+          "total": 1318,
+          "corrections": 11,
+          "asking_again": 18,
+          "re_explaining": 12,
+          "decisions": 60,
+          "approvals": 596,
+          "waiting": 32,
+          "other": 589
+        },
+        "Agora": {
+          "total": 9,
+          "corrections": 0,
+          "asking_again": 0,
+          "re_explaining": 0,
+          "decisions": 0,
+          "approvals": 2,
+          "waiting": 0,
+          "other": 7
+        },
+        "Manhwara": {
+          "total": 1354,
+          "corrections": 11,
+          "asking_again": 8,
+          "re_explaining": 22,
+          "decisions": 71,
+          "approvals": 769,
+          "waiting": 18,
+          "other": 455
+        },
+        "Specs": {
+          "total": 66,
+          "corrections": 0,
+          "asking_again": 1,
+          "re_explaining": 0,
+          "decisions": 2,
+          "approvals": 2,
+          "waiting": 1,
+          "other": 60
+        }
+      },
+      "byMonth": {
+        "2026-11": {
+          "total": 1919,
+          "corrections": 14,
+          "asking_again": 22,
+          "re_explaining": 24,
+          "decisions": 108,
+          "approvals": 949,
+          "waiting": 34,
+          "other": 768
+        },
+        "2026-12": {
+          "total": 828,
+          "corrections": 8,
+          "asking_again": 5,
+          "re_explaining": 10,
+          "decisions": 25,
+          "approvals": 420,
+          "waiting": 17,
+          "other": 343
+        }
+      },
+      "byRule": {
+        "short_approval": 1347,
+        "unmatched": 1111,
+        "decision": 133,
+        "asking_again": 27,
+        "re_explaining": 34,
+        "waiting_status": 49,
+        "approval_phrase": 22,
+        "correction": 22,
+        "waiting_quota": 2
+      }
+    }
+  },
+  "excludedProjects": {
+    "sessions": 0,
+    "subagentFiles": 0,
+    "calls": 0,
+    "tokens": {
+      "input": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0
+    }
+  },
+  "nonHouse": {
+    "sessions": 47,
+    "subagentFiles": 30,
+    "calls": 2591,
+    "tokens": {
+      "input": 5918,
+      "cacheWrite": 15750333,
+      "cacheRead": 513877695,
+      "output": 3125363
+    }
+  },
+  "unknown": {
+    "sessions": 3,
+    "subagentFiles": 0,
+    "calls": 8,
+    "tokens": {
+      "input": 18,
+      "cacheWrite": 80590,
+      "cacheRead": 287995,
+      "output": 4519
+    }
+  },
+  "statsCache": {
+    "present": true,
+    "accountWide": true,
+    "lastComputedDate": "2026-12-16",
+    "firstSessionMonth": "2026-09",
+    "totalSessions": 1142,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "input": 283213,
+        "cacheWrite": 366975530,
+        "cacheRead": 15432326744,
+        "output": 116917996
+      },
+      "claude-sonnet-5": {
+        "input": 1180,
+        "cacheWrite": 3813019,
+        "cacheRead": 235193037,
+        "output": 822281
+      },
+      "claude-haiku-5-5": {
+        "input": 1022,
+        "cacheWrite": 7230591,
+        "cacheRead": 17987067,
+        "output": 1082439
+      },
+      "claude-fable-5-2": {
+        "input": 5932,
+        "cacheWrite": 20505374,
+        "cacheRead": 427044506,
+        "output": 4763517
+      }
+    },
+    "byMonth": {
+      "2026-09": {
+        "claude-sonnet-5": 2004354
+      },
+      "2026-10": {
+        "claude-opus-5-5": 537902057,
+        "claude-sonnet-5": 237825163
+      },
+      "2026-11": {
+        "claude-opus-5-5": 10894957151,
+        "claude-haiku-5-5": 19895103,
+        "claude-fable-5-2": 452319329
+      },
+      "2026-12": {
+        "claude-haiku-5-5": 6406016,
+        "claude-opus-5-5": 4483644275
+      }
+    }
+  }
+}

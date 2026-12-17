@@ -28,11 +28,21 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2c, turn 4 — **Opus 5.5** (`go` in `claude`): both scripts 1
-(`docs-and-drift.mjs`) and 3 (`transcripts-claude.mjs`) cleared with 0 blocking points in
-`02-script-review-neon.md`; run scripts 1 and 3 to `data/`, and author scripts 5
-(`reviews-and-lessons.mjs`) and 7 (`project-quality.mjs`) with their tests (each seen to fail
-first); commit and push; set **Next** to turn 5. Turn 3 done 12-17 (Neon): fixed B1
+**Next:** step 2c, turn 4 part 2 — **Opus 5.5** (`go` in `claude`): finish script 7
+(`project-quality.mjs`, drafted and trial-run, no test yet): write `project-quality.test.mjs` on a
+fixture (two git repos: a house-kit, a proto, checks wired and not, a missing ref, owner-caught and
+health commits), see it fail first by planted faults, and mend what the trial run showed: the
+prototypes of Agora (`ui/proto`) and Manhwara (`web/src/proto`) read 0 classes, their CSS held in
+JS/TSX, not `.css` or `<style>`; then commit and push, and set **Next** to turn 5. Its trial run
+(12-17, newer, 70 s): Manhwara 270 checks (242 wired, 16 with missing refs), Agora 13; the Android
+projects 0 (Kotlin tests left out by design); owner-caught commits Manhwara 33, Prospera 5, Ventura
+5, Agora 2. Turn 4 part 1 done 12-17 (Opus 5.5): scripts 1 and 3 run to `data/`
+(`docs-and-drift.json`: 8 repos, 7 of 7 differing, 4 of 15 rules named by a tool;
+`transcripts-claude-newer.json`: 1,148 sessions, 1,098 house), both scanned clean of paths and
+names; Neon's four notes left for `02-evidence.md`. Script 5 (`reviews-and-lessons.mjs`) authored
+with its test: planted faults 20 ran, 20 caught, 0 missed; its trial run agrees with
+`reviews/whole-2026-11-28/step2.md` (136 lessons pruned in 3e01ad9) and `LESSONS.md` (5 open).
+Turn 3 done 12-17 (Neon): fixed B1
 (`fixesAfterDelivery` narrowed to milestone/round/carry/tag closing subjects + git tags, 9 of 187
 fixes instead of 169 of 186) and B2 (`LOW_MEM_RE` narrowed to exclude generic "not run", shared
 between scripts 2 and 6: 41 low-memory/timeout commits vs 42 with not-run; added `runsNonZero`
@@ -46,7 +56,8 @@ below ~150k:
 2. Opus 5.5 reviews them (`02-script-review-opus.md`) and authors 1 and 3 (done 12-17).
 3. Neon fixes its own once if blocked and runs those cleared; reviews 1 and 3
    (`02-script-review-neon.md`) (done 12-17).
-4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7 (next).
+4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7 (part 1 done 12-17: 1 and 3 run, 5
+   authored, 7 drafted; part 2 next: 7's test).
 5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting.
 6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
 Then 2d: Neon writes `02-evidence.md` (it did not write `02-inventory.md`), Opus 5.5 verifies.
@@ -111,10 +122,12 @@ top-up, no more (`00-process.md`, *No loops*).
 
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
-  `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs` and
-  `*.test.mjs` authored; 5, 7 waiting), `02-script-review-opus.md` (done),
+  `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
+  `reviews-and-lessons.mjs` and `*.test.mjs` authored; `project-quality.mjs` drafted, its test
+  waiting), `02-script-review-opus.md` (done),
   `02-script-review-neon.md` (done for 1 and 3; 5 and 7 waiting), `data/` (`git-histories.json`,
-  `transcripts-agy-newer.json`, `checks-and-gates.json` written; 1, 3, 5, 7 waiting),
+  `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
+  `transcripts-claude-newer.json` written; 5, 7 waiting),
   `02-evidence.md` (waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
