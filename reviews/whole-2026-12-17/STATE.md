@@ -23,7 +23,17 @@ Read `01-scope.md` and `00-process.md` (rules, and *Stage 2*) at every step. Eac
 finish below ~150k. Under `data/` and in every commit, only rule-4-clean aggregates and
 repo-relative pointers (`01-scope.md`, § Decisions 3).
 
-**Next:** step 2c, turn 1 — **Neon** (`go` in `agy`): author scripts 2, 4 (with
+**Next, first: the Codex setup** (ChatGPT Plus bought 12-17; the owner: before Neon's next turn),
+one session of Opus 5.5 (`go` in `claude`), the minimal part only, each change to `~/.codex` the
+owner's to approve: install and sign in on this device, settings, a Codex block in README's *A new
+device* and in `tools/check-device.mjs`; proof Codex reads house-style's `AGENTS.md` (its byte cap);
+the start-of-session check and the compiled status line if Codex runs them; one short test session,
+then what its transcripts record (model, effort, tokens, time, the owner's turns, **the account
+used**) against what Agora's statistics need, read from Agora's repository (`STATUS.md` Parts 3, 4,
+7 and 8, its manifest); a `DEVICES.md` task under `older`. Plugins, skills and shared hook wrappers
+wait for the Stage 4 plan (S9). Then:
+
+**Next after it:** step 2c, turn 1 — **Neon** (`go` in `agy`): author scripts 2, 4 (with
 `scripts/owner-kinds.mjs`) and 6 of `02-inventory.md` § 6, as *Step 2c* says. Steps 2a and 2b are
 done (`02-inventory.md`). The turns of 2c, one `go` each, each below ~150k:
 1. Neon authors 2, 4, 6.
