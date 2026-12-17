@@ -45,8 +45,9 @@ its New session pane is committed). The owner starts each with `Carry the house 
 following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-16, step 6): `faults-ran.json` (ran.mjs), see § Done.
 Its new faults run (12-17): `tests/house-hooks-faults.sh` 17 ran, 17 caught, 0 missed; `tests/faults-tool-faults.sh
 record:` first planted nothing (its unchanged proof killed by the 600 s limit at 1.0 GB free; now 1800 s), then 9 ran,
-9 caught, 0 missed. **Exact next step:** `agy`'s status line (§ Next, asked by Agora), a session of its own (the
-owner, 12-16). H10 = the
+9 caught, 0 missed. **`agy`'s status line (§ Next, asked by Agora): found why** (12-17, a 5 s limit hit
+only when the device stalls); **exact next step:** build the compiled status line (§ Next, the owner's go
+12-17), a session of its own. H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
 `.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
@@ -69,7 +70,7 @@ once (item 8a); run controls alone first there (stepper timing limit kept, item 
 
 ## Next
 
-**Asked by Agora (12-13, through the owner), not begun: `agy`'s status line.** `agy` now and then
+**Asked by Agora (12-13, through the owner), its cause found 12-17: `agy`'s status line.** `agy` now and then
 shows *Statusline error: command failed: exit status 1 (stderr: )* (`statusline_runner.go:272`, always
 failure 1 of 30, runs before and after it fine). Agora measured `node statusline.js` at 1173 ms cold
 and 258–409 ms warm, nearly all Node starting, and takes it that `agy` ends the run midway (a time
@@ -77,10 +78,25 @@ limit, or a newer refresh). **A second wording, the owner's report (12-13, 19:42
 failed: exec: canceling Cmd: TerminateProcess: Access is denied.* Those are the words of Go's `os/exec`
 when it cancels a command it started and the kill fails, as it does on a process already ending; where the kill
 works, Windows gives *exit status 1* with no stderr, the first wording. So one fault, mended together: in that log
-(12-12 07:55 on, read 12-13 20:23) 30 of the first, 1 of the second, each failure 1 of 30. Still not
-known: a time limit or a newer refresh. Asked: a faster command (a small compiled
-program, 10–20 ms), or a setting of `agy`'s for the limit. First find why `agy` ends it, then choose.
-It touches `tools/statusline.js` (Claude Code runs it too), `tests/statusline.test.mjs`, README's two
+(12-12 07:55 on, read 12-13 20:23) 30 of the first, 1 of the second, each failure 1 of 30.
+**Found (12-17, `agy` 1.5.32, probes started with `--settings`, the owner's settings untouched):** both, and
+only the limit is logged. `agy` runs the command as `cmd /c "<command>"`; each new refresh kills the run
+before it (its `cmd` gone the moment the next appears; logged nowhere), and the latest run is killed at
+**5 s** (a probe of 4.5 s lived, 5.0 s did not; `"timeout"` in `statusLine`, as ms or as s, changes
+nothing; no other setting found in the binary). The kill reaches only `cmd`: Node runs on, and the failure is
+logged when Node lets go of the output. So a logged failure is a run that took over 5 s, where
+`statusline.js` takes 160–220 ms warm, 320–450 ms nine at once (`agy` starts up to nine in its first 3 s;
+12-17, 1.3 GB free): a device stalled. The owner's log bears it out: 22 of 12-16's 28 fell 10:00–11:59,
+during the gate (1.1 GB free), 12-17's two just after a wake. No setting hides the error either.
+**The owner's go (12-17), as recommended:** one compiled status line in Rust (on every device already,
+README *Programs*) in place of `statusline.js`, for Claude Code and `agy` both, the account ledger with it;
+10–20 ms to start and a fraction of Node's memory makes a 5 s stall rarer, not impossible (told). Its
+costs, told with the go: Rust code and a `cargo build` on each device in a Node-only repository; no status
+line on a device without Rust until `check-device.mjs` says so; two crates (JSON, SHA-256) fetched at the
+first build unless written by hand. `tests/statusline.test.mjs` feeds stdin and reads stdout, so it runs
+against the program as it is; `check-device.mjs --apply` builds it and copies it to both places.
+Weighed and dropped: `agy` showing a line the previous run cached while Node writes the next (always one
+refresh behind, and `agy` waits for any process holding its output, seen 12-17). It touches `tools/statusline.js` (Claude Code runs it too), `tests/statusline.test.mjs`, README's two
 settings blocks and `tools/check-device.mjs`, which copies it to both places.
 
 **Back, audited (the owner, 12-06): read, researched, the plan told and given the owner's go
