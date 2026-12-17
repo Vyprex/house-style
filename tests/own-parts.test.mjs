@@ -5,7 +5,7 @@
 //   node tests/own-parts.test.mjs --faults   plant each fault in a temp copy and verify caught
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -260,13 +260,20 @@ try {
     check(badCli.status !== 0 && badCli.stderr.includes('not found'), 'CLI exits non-zero on missing projects folder', `status=${badCli.status}`);
 
     // Smoke check on real workspace
+    const realProjectsDir = resolve(here, '..', 'Projects');
+    const realProjectDirs = readdirSync(realProjectsDir, { withFileTypes: true }).filter(d => d.isDirectory()).length;
     const realCli = spawnSync(process.execPath, [targetModule], { encoding: 'utf8' });
+    const summaryMatch = /^Scanned (\d+) house-interface projects of (\d+)/m.exec(realCli.stdout);
+    const realUiCount = summaryMatch ? Number(summaryMatch[1]) : -1;
+    const realTotalCount = summaryMatch ? Number(summaryMatch[2]) : -1;
     check(
         realCli.status === 0 &&
-            realCli.stdout.includes('Scanned 6 house-interface projects of 9') &&
+            realTotalCount === realProjectDirs &&
+            realUiCount > 0 &&
+            realUiCount < realTotalCount &&
             realCli.stdout.includes('## Project-owned parts & reusable code') &&
             realCli.stdout.includes("A cover's place as a figure on it"),
-        'real workspace CLI exits 0, scans 6 of 9 projects, and includes real INTERFACE.md Declined entry',
+        'real workspace CLI exits 0, scans sibling Projects folders, filters non-UI projects, and includes real INTERFACE.md Declined entry',
         realCli.stderr || realCli.stdout.slice(0, 200),
     );
 

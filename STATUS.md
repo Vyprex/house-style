@@ -17,9 +17,7 @@ aloud*, *stacked setting: the arrow puts the default back and goes*; the stepper
 quickly*, list-options' *sub-rows … 240 ms*.
 **Manhwara's re-audit (12-12):** `reviews/manhwara-reaudit-2026-12-12/sorted.md`; A1–A5, B14,
 its five icons and a greyed stacked setting in H9 (Back 4 the projects', Back 5 the first window
-with no toolbar). Asked, unanswered:
-`tests/own-parts.test.mjs` fails on the real workspace (7 of 10 projects scanned, 6 of 9
-expected), does the test follow?
+with no toolbar).
 No whole run (Chrome 158 → 159 since 11-24): the owner's to ask.
 Manhwara, its H8 carry closed, still takes `CARRY.md`'s three files (rule 14's lines,
 `.githooks/pre-commit`, `.claude/hooks/session-start.sh`; the other nine 80204cc). The H0 projects are named behind at every session start (a
@@ -51,12 +49,15 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next:** the owner's
-choice, H10 or the `own-parts.test.mjs` question below. H10 = the
-several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
-failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
-`.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
-(`web/src/kit/wait.ts`, Round 71). The house-rules entries (Manhwara 7, `check-shared.sh` 12-12) by `COLLECT.md`.
+at their next carry (`check-shared.sh` names them changed till then). **Next:** the owner's choice —
+**the whole structural review + `COLLECT.md`** (verbatim brief in
+`reviews/whole-2026-12-17/owner-brief.md`, `COLLECT.md` held for it; Neon and Opus 5.5 work every
+step together equally — interpreting, planning, implementing, testing; never solo), or **H10**
+(several-line and code fields, diff, flyouts, prototype bar, Agora's shell with no top bar, failed
+reader page and placeholder note for Manhwara, mark on `.hk-progress` for Agora; to sort: Manhwara's
+*a short wait shows nothing*, `web/src/kit/wait.ts`, Round 71). `tests/own-parts.test.mjs` fixed
+against live sibling `Projects` (15 ran, 15 caught, 0 missed); `newer` device calls cleared in
+`DEVICES.md`. House-rules entries waiting for the review: Manhwara 7, `check-shared.sh` 12-12.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.

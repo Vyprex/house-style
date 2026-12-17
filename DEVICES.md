@@ -27,20 +27,7 @@ write its name, one word, alone on the file's first line. A third device takes a
 
 ## newer
 
-- **`agy`'s log watched**: the compiled line in place here since 12-17 11:25, and `agy` not run
-  here since (`cli.log` last written 12-16, its one failure the Node line's, 1 of 30). After
-  `agy`'s next sessions here, look in `~/.gemini/antigravity-cli/cli.log` for `statusline:
-  command failed` later than 12-17 11:25. None: this task goes. Any: into `STATUS.md` § Now.
-- **The owner's call: `~/.claude/settings.json` against README's block.** It differs in more
-  than the status line: no `theme`, `tui`, `autoUpdatesChannel`, `switchModelsOnFlag` or
-  `pluginConfigs` (12-17). Merge README's block in (`check-device.mjs --apply`) or leave it.
-- **The owner's call: Manhwara's two archives** in its `local/`: `carry-h7-2026-12-04.zip`
-  (192 MB) and `app-2026-12-04.zip` (1.2 GB). Delete or keep.
-- **The owner's call: `house-chrome-*` folders in the temp folder** (309 on 12-17), left by
-  browser checks. Delete or keep.
-- **The owner's call: a WinGet Claude Code** (2.1.330, `Anthropic.ClaudeCode`) beside the one
-  in use. Uninstall or keep.
-- **The owner's call: the Context7 plugin**, installed here (`claude plugin uninstall
-  context7@claude-plugins-official`), taken out on 12-04 (README, *A new device*).
-- **The owner's call: `check-device.mjs`** fails here only `kotlin-lsp` (exits 7) and VB-Audio
-  Virtual Cable (not found). Install, mend or leave.
+- **`agy`'s log watched**: the compiled line in place here since 12-17 11:25; `agy` ran 12-17 13:02
+  with 0 `statusline: command failed` entries in `~/.gemini/antigravity-cli/cli.log`. After 1–2 more
+  `agy` sessions here, check `cli.log` again for `statusline: command failed` later than 12-17
+  11:25. None: this task goes. Any: into `STATUS.md` § Now.
