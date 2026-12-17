@@ -11,7 +11,7 @@ Files:
 - `00-process-neon.md` — Neon's blind proposal (committed).
 - `00-process-opus.md` — Opus 5.5's blind proposal (committed, 580bc67).
 - `00-review-opus.md` — Opus 5.5's response after reading `00-process-neon.md` (committed).
-- `00-review-neon.md` — Neon's response after reading `00-process-opus.md` (waiting).
+- `00-review-neon.md` — Neon's response after reading `00-process-opus.md` (committed).
 
 ### If you are Opus 5.5 (`claude`)
 
