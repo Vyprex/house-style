@@ -27,7 +27,4 @@ write its name, one word, alone on the file's first line. A third device takes a
 
 ## newer
 
-- **`agy`'s log watched**: the compiled line in place here since 12-17 11:25; `agy` ran 12-17 13:02
-  with 0 `statusline: command failed` entries in `~/.gemini/antigravity-cli/cli.log`. After 1–2 more
-  `agy` sessions here, check `cli.log` again for `statusline: command failed` later than 12-17
-  11:25. None: this task goes. Any: into `STATUS.md` § Now.
+(none)
