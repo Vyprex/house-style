@@ -54,6 +54,45 @@ projects (carries), and how house-style keeps itself small. It is judged by numb
 how long a lesson waits, how many lessons led to a lasting change and how many recurred, and the
 cost of upkeep per project. `COLLECT.md` runs in stage 7 in whatever form the plan gives it.
 
+Three more follow-ups, asked while Neon's Pass 1 ran and recorded after it (2026-12-17), verbatim
+with Opus 5.5's replies in short:
+
+> how will we decide which of the three models are worth using, and what the best way to use them
+> is? And how deep will we thing about it and for what kind of workflows are we open?
+
+- **Evidence, no staged trials:** (1) our own records per model and kind of work: the owner's
+  corrections after a delivery, work redone soon after, faults caught and missed, time and usage;
+  (2) published benchmarks, documentation and plan limits (Codex's only source at first, marked);
+  (3) this round's blind passes as live comparison; (4) what each Pro plan's limits buy.
+- **Result:** a table by kind of work (spec and design, planning, frontend with the kit, other
+  code, mechanical edits and carries, writing tests, reviewing, long reading). Each row names a
+  model, CLI and effort, weighed right-the-first-time, then limit cost, then speed. Both models
+  judge all three. It is an audit area of its own (Stages 2–4), tested on real items in Stages
+  5–6, and provisional with a set re-check.
+- **Workflows open:** one model doing everything (today), one planning and reviewing while others
+  build, builder never testing its own work, a model per kind of work or project, lower effort or
+  cheaper models for mechanical work, parallel sessions across the three plans, scripts instead
+  of models, and dropping a provider altogether.
+
+> we will also have to factor in circumstances though, since the cause of mistakes can be many
+> things, like for example the Environment and me.
+
+- Every counted mistake gets a likely cause: model, environment (shells, low memory, flaky
+  checks), the rules (unclear, conflicting, too long), the task (hard, context full), or the
+  owner (unclear request, changed decision, late information), or *unclear*. Models are compared
+  only on mistakes plausibly theirs, on like work. Owner-caused ones are a cause like any other,
+  answered by structure (e.g. a short brief form, one question asked up front), not a mark against
+  anyone.
+
+> We'll also take into account that Models can change, like Opus 5.5 or Gemini 4 Neon can get
+> worse if Anthropic or Google does something. And also that new models can come out
+
+- The policy names **roles, not models**: the current choice sits in one table, a swap is one
+  edit. The Stage 2 numbers (the owner's correction rate above all) keep being collected per
+  model and month by script, so a model that gets worse shows. A **fixed re-check** runs on a new
+  model, a provider's change, or a number past a set line: a small set of real past tasks whose
+  right outcome is known (existing data, unlike the 11-30 trial).
+
 ## What follows from them (Opus 5.5's reading; Neon's Pass 2 may disagree)
 
 - **Scope (1):** the seven house projects (Agora, Manhwara, Novara, Prospera, Sonora, Ventura,

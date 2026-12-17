@@ -22,7 +22,8 @@ Files:
   reads it **only after committing `01-interpret-neon.md`**, together with `01-interpret-opus.md`
   for its Pass 2; both models take it into Pass 2 and the gate summary.
 - `01-interpret-neon.md` — Neon's blind interpretation (written 2026-12-17).
-- `01-review-opus.md` — Opus 5.5's Pass 2 response (waiting; next: `go` in `claude`).
+- `01-review-opus.md` — Opus 5.5's Pass 2 response (written 2026-12-17). Next: the owner's Stage 1
+  gate call, then `01-scope.md` (`go` in `claude`).
 - `01-review-neon.md` — Neon's Pass 2 response (written 2026-12-17).
 
 What Pass 1 (`01-interpret-<model>.md`) must cover:
