@@ -23,8 +23,17 @@ Read `01-scope.md` and `00-process.md` (rules, and *Stage 2*) at every step. Eac
 finish below ~150k. Under `data/` and in every commit, only rule-4-clean aggregates and
 repo-relative pointers (`01-scope.md`, § Decisions 3).
 
-**Next:** step 2a, Opus 5.5 (`go` in `claude`; Neon's blind inventory is done, so Opus 5.5 writes
-`02-inventory-opus.md` blind and then merges both into `02-inventory.md` for step 2b).
+**Next:** step 2c, turn 1 — **Neon** (`go` in `agy`): author scripts 2, 4 (with
+`scripts/owner-kinds.mjs`) and 6 of `02-inventory.md` § 6, as *Step 2c* says. Steps 2a and 2b are
+done (`02-inventory.md`). The turns of 2c, one `go` each, each below ~150k:
+1. Neon authors 2, 4, 6.
+2. Opus 5.5 reviews them (`02-script-review-opus.md`) and authors 1 and 3.
+3. Neon fixes its own once if blocked and runs those cleared; reviews 1 and 3
+   (`02-script-review-neon.md`).
+4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7.
+5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting.
+6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
+Then 2d: Neon writes `02-evidence.md` (it did not write `02-inventory.md`), Opus 5.5 verifies.
 
 ### Step 2a — Inventory (both, blind)
 
@@ -84,8 +93,8 @@ top-up, no more (`00-process.md`, *No loops*).
 
 ## Files
 
-- Stage 2: `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md`,
-  `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
+- Stage 2: `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
+  the merge; § 6 the scripts and their authors), `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
 - Stage 0: `00-process.md` (agreed), `00-process-*.md`, `00-review-*.md`.
