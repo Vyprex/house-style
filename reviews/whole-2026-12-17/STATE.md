@@ -28,15 +28,22 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2c, turn 4 part 2 — **Opus 5.5** (`go` in `claude`): finish script 7
-(`project-quality.mjs`, drafted and trial-run, no test yet): write `project-quality.test.mjs` on a
-fixture (two git repos: a house-kit, a proto, checks wired and not, a missing ref, owner-caught and
-health commits), see it fail first by planted faults, and mend what the trial run showed: the
-prototypes of Agora (`ui/proto`) and Manhwara (`web/src/proto`) read 0 classes, their CSS held in
-JS/TSX, not `.css` or `<style>`; then commit and push, and set **Next** to turn 5. Its trial run
-(12-17, newer, 70 s): Manhwara 270 checks (242 wired, 16 with missing refs), Agora 13; the Android
-projects 0 (Kotlin tests left out by design); owner-caught commits Manhwara 33, Prospera 5, Ventura
-5, Agora 2. Turn 4 part 1 done 12-17 (Opus 5.5): scripts 1 and 3 run to `data/`
+**Next:** step 2c, turn 5 — **Neon** (`go` in `agy`): review scripts 5
+(`reviews-and-lessons.mjs`) and 7 (`project-quality.mjs`), each with its `*.test.mjs`, appended to
+`02-script-review-neon.md` (blocking points only); run any of your own still waiting; set **Next**
+to turn 6. Script 7 was **not** run to `data/` (it waits on your review): its trial run (12-18,
+newer, 57 s, to a scratch file) read Manhwara 270 checks (242 wired, 1 naming a file no longer
+tracked), Agora 13 (13 wired, 0 missing, 3 importing from the sibling house-style clone, counted
+as `withOutsideRefs`); the Android projects 0 checks (Kotlin tests left out by design);
+owner-caught commits Manhwara 33, Prospera 5, Ventura 5, Agora 2, Sonora 1; prototypes Agora
+`ui/proto` 25 classes and Manhwara `web/src/proto` 5, both run inside their apps (`importedBy` 2
+and 29), Prospera's and Vocara's `concept/` apart (108 and 208 classes, 8 and 13 in the app).
+Turn 4 part 2 done 12-18 (Opus 5.5): script 7's test on a two-repo fixture; planted faults 21
+ran, 21 caught, 0 missed (one, a lower against an upper median, missed at first and its fixture
+mended); the trial run's false readings mended: prototypes' classes now read from markup in
+JS/TSX/HTML (literal `class`/`className`, `classList`), side-effect imports read, refs into
+`node_modules` or git-ignored build output (Manhwara's `web/dist/`) no longer missing, and refs
+above the repo's root counted apart (`withOutsideRefs`). Turn 4 part 1 done 12-17 (Opus 5.5): scripts 1 and 3 run to `data/`
 (`docs-and-drift.json`: 8 repos, 7 of 7 differing, 4 of 15 rules named by a tool;
 `transcripts-claude-newer.json`: 1,148 sessions, 1,098 house), both scanned clean of paths and
 names; Neon's four notes left for `02-evidence.md`. Script 5 (`reviews-and-lessons.mjs`) authored
@@ -57,7 +64,7 @@ below ~150k:
 3. Neon fixes its own once if blocked and runs those cleared; reviews 1 and 3
    (`02-script-review-neon.md`) (done 12-17).
 4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7 (part 1 done 12-17: 1 and 3 run, 5
-   authored, 7 drafted; part 2 next: 7's test).
+   authored, 7 drafted; part 2 done 12-18: 7's test, its trial run's false readings mended).
 5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting.
 6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
 Then 2d: Neon writes `02-evidence.md` (it did not write `02-inventory.md`), Opus 5.5 verifies.
@@ -123,8 +130,8 @@ top-up, no more (`00-process.md`, *No loops*).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
-  `reviews-and-lessons.mjs` and `*.test.mjs` authored; `project-quality.mjs` drafted, its test
-  waiting), `02-script-review-opus.md` (done),
+  `reviews-and-lessons.mjs`, `project-quality.mjs` and `*.test.mjs` authored),
+  `02-script-review-opus.md` (done),
   `02-script-review-neon.md` (done for 1 and 3; 5 and 7 waiting), `data/` (`git-histories.json`,
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
   `transcripts-claude-newer.json` written; 5, 7 waiting),

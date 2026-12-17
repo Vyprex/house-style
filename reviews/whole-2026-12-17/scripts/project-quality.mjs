@@ -21,11 +21,16 @@
 //                 folder in their path (node_modules, house-kit, a kit's own tests left out):
 //                 {count, wired (named by basename in another tracked text file), withMissingRefs
 //                 (a relative import, or a quoted repo path from the root with an extension, that
-//                 no tracked file answers), lastTouchedMedian, stale (<= 40 names: missing refs, or
+//                 no tracked file answers, node_modules and git-ignored paths such as build output
+//                 left out), withOutsideRefs (a relative import reaching above the repo's root,
+//                 such as a sibling house-style clone), lastTouchedMedian, stale (<= 40 names: missing refs, or
 //                 unwired)}; the counts of each, and names, are proxies: a check run by hand from
 //                 a document is wired, one whose page moved is caught only if it names the path.
-//   prototypes    per tracked proto/ or concept/ folder: {files, bytes, lastCommit, appLastCommit
-//                 (the rest of the repo), classes (distinct .class names in its CSS and <style>),
+//   prototypes    per tracked proto/ or concept/ folder: {files, bytes, importedBy (the app's code
+//                 files importing from it: a prototype run inside the app, its screens the app's
+//                 own, as Agora's and Manhwara's), lastCommit, appLastCommit (the rest of the
+//                 repo), classes (distinct class names in its CSS and <style>, and in its markup:
+//                 literal class/className attributes and classList calls, in HTML, JS and TSX),
 //                 classesInApp (of those, named in the app's tracked code), properties (--custom
 //                 properties it defines), propertiesInApp}
 // Usage: node reviews/whole-2026-12-17/scripts/project-quality.mjs [--projects <dir>]
@@ -43,6 +48,7 @@ const CHECK_EXT = /\.(m?js|cjs|sh|ps1)$/i;
 const TEXT_EXT = /\.(m?js|cjs|ts|tsx|jsx|json|md|css|html?|sh|ps1|kts?|gradle|xml|ya?ml|toml|txt|py)$/i;
 const MAX_TEXT = 1024 * 1024;
 const MAX_LIST = 40;
+const IMPORT_RE = /(?:\bfrom\s+|\bimport\s*\(?\s*|\brequire\(\s*)['"]([^'"]+)['"]/g;
 
 const git = (dir, args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 const bump = (obj, key, by = 1) => { obj[key] = (obj[key] || 0) + by; };
@@ -160,6 +166,17 @@ function checks(repo, files, texts) {
   const resolves = (p) => fileSet.has(p) || ['.js', '.mjs', '.ts', '.tsx', '/index.js', '/index.ts'].some((x) => fileSet.has(p + x));
   let wired = 0;
   let withMissing = 0;
+  let withOutside = 0;
+  const ignoredCache = new Map();
+  /** A path git ignores (build output such as web/dist/): made by a build, not missing. */
+  const ignored = (p) => {
+    if (!ignoredCache.has(p)) {
+      let yes = true;
+      try { git(repo, ['check-ignore', '-q', '--no-index', '--', p]); } catch { yes = false; }
+      ignoredCache.set(p, yes);
+    }
+    return ignoredCache.get(p);
+  };
   const stale = [];
   const dates = [];
   for (const f of list) {
@@ -172,22 +189,39 @@ function checks(repo, files, texts) {
       if (other.includes(name) || (stem.length > 3 && new RegExp(`(?<![\\w-])${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(other))) { isWired = true; break; }
     }
     let missing = 0;
-    for (const m of t.matchAll(/(?:from\s+|import\(\s*|require\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
-      if (!resolves(posix.normalize(posix.join(posix.dirname(f), m[1])))) missing++;
+    let outside = 0;
+    const refTo = (p) => {
+      if (p.includes('node_modules') || resolves(p)) return;
+      if (p.startsWith('../')) outside++;
+      else if (!ignored(p)) missing++;
+    };
+    for (const m of t.matchAll(IMPORT_RE)) {
+      if (/^\.{1,2}\//.test(m[1])) refTo(posix.normalize(posix.join(posix.dirname(f), m[1])));
     }
     for (const m of t.matchAll(/['"`]([\w@-]+(?:\/[\w.@-]+)+\.[a-z]{1,5})['"`]/gi)) {
-      if (/^(node:|https?)/.test(m[1]) || m[1].includes('node_modules')) continue;
+      if (/^(node:|https?)/.test(m[1])) continue;
       const top = m[1].split('/')[0];
       if (!files.some((x) => x.startsWith(top + '/'))) continue; // not a path from this repo's root
-      if (!resolves(m[1])) missing++;
+      refTo(m[1]);
     }
     if (isWired) wired++;
     if (missing) withMissing++;
+    if (outside) withOutside++;
     if ((missing || !isWired) && stale.length < MAX_LIST) stale.push({ file: f, missingRefs: missing, wired: isWired });
     const d = lastTouched(repo, f);
     if (d) dates.push(d);
   }
-  return { count: list.length, wired, unwired: list.length - wired, withMissingRefs: withMissing, lastTouchedMedian: median(dates), stale };
+  return { count: list.length, wired, unwired: list.length - wired, withMissingRefs: withMissing, withOutsideRefs: withOutside, lastTouchedMedian: median(dates), stale };
+}
+
+/** Class names a page or script writes in markup: class/className attributes holding a literal
+ *  (interpolations dropped), and classList calls. */
+function markupClasses(t) {
+  const out = new Set();
+  const take = (v) => { for (const c of v.replace(/\$\{[^}]*\}/g, ' ').split(/\s+/)) if (/^[a-z_][\w-]*$/i.test(c)) out.add(c); };
+  for (const m of t.matchAll(/\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(['"`])([^'"`]*)\3\s*\})/g)) take(m[1] ?? m[2] ?? m[4]);
+  for (const m of t.matchAll(/\.classList\.(?:add|toggle|remove|contains)\(\s*['"]([\w-]+)['"]/g)) take(m[1]);
+  return out;
 }
 
 function prototypes(repo, files) {
@@ -204,16 +238,22 @@ function prototypes(repo, files) {
     for (const f of own) {
       const full = join(repo, f);
       if (existsSync(full)) bytes += statSync(full).size;
-      if (!/\.(css|html?)$/i.test(f)) continue;
+      if (!CODE_EXT.test(f)) continue;
       const t = readTracked(repo, f) || '';
-      const css = f.endsWith('.css') ? t : [...t.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
-      for (const sel of selectors(css)) for (const m of sel.matchAll(/\.([a-z_][\w-]*)/gi)) if (!/^\d/.test(m[1])) classes.add(m[1]);
-      for (const m of css.matchAll(/(--[\w-]+)\s*:/g)) props.add(m[1]);
+      if (/\.(css|html?)$/i.test(f)) {
+        const css = f.endsWith('.css') ? t : [...t.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+        for (const sel of selectors(css)) for (const m of sel.matchAll(/\.([a-z_][\w-]*)/gi)) classes.add(m[1]);
+        for (const m of css.matchAll(/(--[\w-]+)\s*:/g)) props.add(m[1]);
+      }
+      if (!f.endsWith('.css')) for (const c of markupClasses(t)) classes.add(c);
     }
+    const importedBy = appCode.filter((f) => [...(readTracked(repo, f) || '').matchAll(IMPORT_RE)]
+      .some((m) => m[1].startsWith('.') && posix.normalize(posix.join(posix.dirname(f), m[1])).startsWith(d + '/'))).length;
     const inApp = (s) => new RegExp(`(?<![\\w-])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(app);
     out[d] = {
       files: own.length,
       bytes,
+      importedBy,
       lastCommit: git(repo, ['log', '-1', '--format=%as', '--', d]).trim() || null,
       appLastCommit: git(repo, ['log', '-1', '--format=%as', '--', '.', `:(exclude)${d}`]).trim() || null,
       classes: classes.size,
