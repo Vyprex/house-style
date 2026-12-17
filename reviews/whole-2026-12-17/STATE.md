@@ -17,7 +17,7 @@ in `00-process.md`.
 Files:
 - `owner-brief.md` — verbatim owner brief (read by both).
 - `00-process.md` — agreed process (read by both).
-- `01-interpret-opus.md` — Opus 5.5's blind interpretation (waiting).
+- `01-interpret-opus.md` — Opus 5.5's blind interpretation (written 2026-12-17).
 - `01-interpret-neon.md` — Neon's blind interpretation (waiting).
 - `01-review-opus.md` — Opus 5.5's Pass 2 response (waiting).
 - `01-review-neon.md` — Neon's Pass 2 response (waiting).
