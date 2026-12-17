@@ -76,6 +76,12 @@ you would set up the whole system today for these seven projects, the owner and 
 written before re-reading the current structure, then compared with it. Every difference is either
 a gap or a reason to state.
 
+**Top-up after 3a (once, 12-17, left to Claude by the owner):** the scripts are designed from the
+scope, so a gap the clean sheets, the outside view or Codex find would otherwise have no data. Gaps
+3a names get their own extraction scripts — written, reviewed and run once as in 2c, added to
+`02-evidence.md` — and scope-widening ones go to the owner first. Only then does 3b begin. One
+top-up, no more (`00-process.md`, *No loops*).
+
 ## Files
 
 - Stage 2: `02-inventory-opus.md` (waiting), `02-inventory-neon.md` (done), `02-inventory.md`,
