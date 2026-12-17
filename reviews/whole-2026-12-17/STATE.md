@@ -23,7 +23,8 @@ Read `01-scope.md` and `00-process.md` (rules, and *Stage 2*) at every step. Eac
 finish below ~150k. Under `data/` and in every commit, only rule-4-clean aggregates and
 repo-relative pointers (`01-scope.md`, § Decisions 3).
 
-**Next:** step 2a, either model (`go` in `claude` or `agy`).
+**Next:** step 2a, Opus 5.5 (`go` in `claude`; Neon's blind inventory is done, so Opus 5.5 writes
+`02-inventory-opus.md` blind and then merges both into `02-inventory.md` for step 2b).
 
 ### Step 2a — Inventory (both, blind)
 
@@ -77,7 +78,7 @@ a gap or a reason to state.
 
 ## Files
 
-- Stage 2: `02-inventory-opus.md` (waiting), `02-inventory-neon.md` (waiting), `02-inventory.md`,
+- Stage 2: `02-inventory-opus.md` (waiting), `02-inventory-neon.md` (done), `02-inventory.md`,
   `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
