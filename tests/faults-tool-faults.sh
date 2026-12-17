@@ -146,8 +146,10 @@ fault "whole run: --whole taken with a fault named"     "$due"    "$tool" 'if (w
 [ "${#faults[@]}" -gt 0 ] || { echo "no fault called so: ${only[*]}" >&2; exit 2; }
 
 prove() {   # prove <what> ...: the copy's proof of those, its output in $out and its exit status in $code
+  # 30 min: the gate's proof lists the gate five times, 335 s alone at 0.8 GB free (12-16), and
+  # 600 s killed it under the run record's proof at 1.0 GB.
   code=0
-  out="$(timeout 600 node "$tmp/$tool" --proof "$@" 2>&1)" || code=$?
+  out="$(timeout 1800 node "$tmp/$tool" --proof "$@" 2>&1)" || code=$?
 }
 
 proofs=()

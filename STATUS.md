@@ -43,12 +43,10 @@ at the project's head first: Manhwara's `docs/carry-H9.md` and § Next entry (it
 `2cfd256`; to start after its Round 71 closes), Agora's (its 69d2d46, from `069dc81`; to start once
 its New session pane is committed). The owner starts each with `Carry the house interface up to H9
 following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-16, step 6): `faults-ran.json` (ran.mjs), see § Done.
-Its new faults were running detached at the handover (12-16, started ~15:50, ~35 min): `tests/faults-tool-faults.sh
-record:` (9) and `tests/house-hooks-faults.sh` (17, 2 new), logs `tool.log` and `hooks.log` (a `done` file at the end)
-in session 853133516514's scratchpad under `claude\s\`; the record proof proved, the gate proof proved (335 s at 0.8 GB
-free), `tests/house-hooks.sh` all pass (64). **Exact next step:** read those two logs, tell their numbers (ran, caught,
-missed), mend any missed and rerun it by name, and put the numbers in the next commit; then `agy`'s status line
-(§ Next, asked by Agora), a session of its own (the owner, 12-16). H10 = the
+Its new faults run (12-17): `tests/house-hooks-faults.sh` 17 ran, 17 caught, 0 missed; `tests/faults-tool-faults.sh
+record:` first planted nothing (its unchanged proof killed by the 600 s limit at 1.0 GB free; now 1800 s), then 9 ran,
+9 caught, 0 missed. **Exact next step:** `agy`'s status line (§ Next, asked by Agora), a session of its own (the
+owner, 12-16). H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
 `.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
