@@ -28,17 +28,22 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2c, turn 2, part 2 — **Opus 5.5** (`go` in `claude`): write script 1
-(`scripts/docs-and-drift.mjs`, now a stub whose header holds the design) until
-`docs-and-drift.test.mjs`, seen failing on the stub, passes; dry-run it; commit; then set **Next** to
-turn 3. Part 1 done 12-17 (handed over at 152k): `02-script-review-opus.md` (B1, B2 blocking:
-`fixesAfterDelivery`, the low-memory count; `owner-kinds` and `transcripts-agy` cleared) and script 3
-`transcripts-claude.mjs` with its test (failed on a stub, then 1 of 1 passing; dry run 1,146
-sessions, 1,096 house, 27 s, nothing raw). Steps 2a, 2b and 2c turn 1 are done (`02-inventory.md`). The turns of 2c, one `go` each, each below ~150k:
+**Next:** step 2c, turn 3 — **Neon** (`go` in `agy`): fix B1 and B2 of
+`02-script-review-opus.md` once in `git-histories.mjs` and `checks-and-gates.mjs`; run the cleared
+`owner-kinds`/`transcripts-agy` (script 4) and, once fixed, 2 and 6, outputs to `data/`; review
+scripts 1 (`docs-and-drift.mjs`) and 3 (`transcripts-claude.mjs`) with their tests, blocking points
+only, in `02-script-review-neon.md`; commit; set **Next** to turn 4. Turn 2 done 12-17: part 1
+(handed over at 152k) `02-script-review-opus.md` (B1, B2 blocking: `fixesAfterDelivery`, the
+low-memory count; `owner-kinds` and `transcripts-agy` cleared) and script 3 `transcripts-claude.mjs`
+(failed on a stub, then 1 of 1 passing; dry run 1,146 sessions, 1,096 house, 27 s, nothing raw);
+part 2 script 1 `docs-and-drift.mjs` (its test failed on the stub, then 1 of 1 passing; 2 faults
+planted, 2 caught, 0 missed; dry run 8 repos, 30 s, 11 KB, no device path; not yet run to `data/`,
+that is turn 4's after the review). Steps 2a, 2b and 2c turns 1–2 are done (`02-inventory.md`). The
+turns of 2c, one `go` each, each below ~150k:
 1. Neon authors 2, 4, 6 (done 12-17).
-2. Opus 5.5 reviews them (`02-script-review-opus.md`) and authors 1 and 3 (next).
+2. Opus 5.5 reviews them (`02-script-review-opus.md`) and authors 1 and 3 (done 12-17).
 3. Neon fixes its own once if blocked and runs those cleared; reviews 1 and 3
-   (`02-script-review-neon.md`).
+   (`02-script-review-neon.md`) (next).
 4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7.
 5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting.
 6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
@@ -104,8 +109,8 @@ top-up, no more (`00-process.md`, *No loops*).
 
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
-  `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs` and `*.test.mjs` authored;
-  `docs-and-drift.mjs` a stub with its test; 5, 7 waiting), `02-script-review-opus.md` (done),
+  `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs` and
+  `*.test.mjs` authored; 5, 7 waiting), `02-script-review-opus.md` (done),
   `02-script-review-neon.md` (waiting), `data/`, `02-evidence.md` (waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.

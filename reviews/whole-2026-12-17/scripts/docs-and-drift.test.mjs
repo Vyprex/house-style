@@ -15,11 +15,11 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
   try {
     const house = join(root, 'house-style');
     const projects = join(root, 'Projects');
-    put(house, 'AGENTS.md', '# house\n\nabcd\n'); // 15 bytes
+    put(house, 'AGENTS.md', '# house\n\nabcd\n'); // 14 bytes
     put(house, 'STATUS.md', '# Status\n\n## Now\n\nnow text\n\n## Next\n\nlater\n');
     put(house, 'templates/AGENTS.md', [
       '# <Project> — working instructions', '', '## Start of session', '', 'read', '', '## Standing rules', '',
-      '1. **One rule.** Words one two three.', '   more words here.', '2. **Two rule.** Four five.', '',
+      '1. **One rule.** Words one two three.', '   more words here.', '2. **Two', '   rule.** Four five.', '',
       '### Project constraints', '', '## Commits', '', 'text', '',
     ].join('\n'));
     put(house, 'templates/STATUS.md', '# <Project> — status\n\n## Now\n\n## Next\n\n## Done\n');
@@ -32,6 +32,7 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
       'echo "    < old line"',
       'echo "    .githooks/pre-commit differs from the template"',
       'echo "    .claude/hooks/session-start.sh differs from the template"',
+      'echo "    no .agents/hooks.json"',
       'echo "Novara: in sync"',
       'echo "justmymodig: DIFFERS"',
       'echo "    .claude/hooks/session-start.sh differs from the template"',
@@ -40,7 +41,8 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
 
     put(projects, 'Agora/AGENTS.md', '# Agora — working instructions\n\n## Standing rules\n\n## Commits\n\n## Our own\n');
     put(projects, 'Agora/STATUS.md', '# Agora — status\n\n## Now\n\nAB\n\n## Done\n\nold\n');
-    put(projects, 'Agora/PROJECT_MANIFEST.md', '# M\n\n## Layout\n\n`src/a.js` and `tools/gone.mjs`, not `a b`, `https://x.y/z`, `<dir>/x`, `*.css`.\n\n## Other\n');
+    put(projects, 'Agora/PROJECT_MANIFEST.md', '# M\n\n## Layout\n\n`src/a.js` and `tools/gone.mjs`, not `a b`, `https://x.y/z`, `<dir>/x`, `*.css`, `/index.html`, `../up/y.md`, `core/.../a.kt`, `api.host.com/v1/`, `cache.db`, `CARRY.md`.\n\n## Other\n');
+    put(house, 'CARRY.md', 'carry\n');
     put(projects, 'Agora/DEVELOPMENT.md', 'Run `npm test`, then `npm run build`.\n');
     put(projects, 'Agora/package.json', JSON.stringify({ scripts: { test: 'node t' } }));
     put(projects, 'Agora/src/a.js', '');
@@ -50,12 +52,12 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
 
     const r = analyzeDocsAndDrift({ houseDir: house, projectsDir: projects });
 
-    assert.equal(r.houseDocs.root.files['AGENTS.md'].bytes, 15);
+    assert.equal(r.houseDocs.root.files['AGENTS.md'].bytes, 14);
     assert.equal(r.houseDocs.root.files['AGENTS.md'].lines, 3);
     assert.ok(r.houseDocs.templates.bytes > 0);
 
     // A start in house-style reads AGENTS.md whole and STATUS.md § Now alone.
-    assert.equal(r.startReads['house-style'].bytes, 15 + '## Now\n\nnow text\n\n'.length);
+    assert.equal(r.startReads['house-style'].bytes, 14 + '## Now\n\nnow text\n\n'.length);
     // In a project, also the manifest's headings.
     assert.equal(r.startReads.Agora.parts.manifestHeadings, '# M\n## Layout\n## Other\n'.length);
 
@@ -63,6 +65,7 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
     assert.deepEqual(r.driftShared.Agora, {
       differs: true, behind: 'H8 of H9',
       files: ['.githooks/pre-commit', '.claude/hooks/session-start.sh'], textDiffLines: 2,
+      other: ['no .agents/hooks.json'],
     });
     assert.equal(r.driftShared.Novara.differs, false);
     assert.equal(r.driftShared.justmymodig, undefined);
@@ -74,11 +77,12 @@ test('analyzeDocsAndDrift measures documents, a start\'s reading, the three drif
     assert.deepEqual(r.driftStructure.Novara['AGENTS.md'], { missing: [], extra: 0 });
 
     // Drift c: what the manifest and DEVELOPMENT.md name that is not there.
-    assert.deepEqual(r.driftManifest.Agora, { pathsNamed: 2, pathsMissing: ['tools/gone.mjs'], npmScriptsNamed: 2, npmScriptsMissing: ['build'] });
+    assert.deepEqual(r.driftManifest.Agora, { pathsNamed: 3, pathsMissing: ['tools/gone.mjs'], pathsMissingCount: 1, pathsInHouseStyle: 1, npmScriptsNamed: 2, npmScriptsMissing: ['build'] });
 
     // Rules in words against tools: rule 2 is named by two tool files, rule 1 by none.
     assert.equal(r.rules.standing.length, 2);
     assert.deepEqual(r.rules.standing[0], { n: 1, title: 'One rule.', words: 9, toolFiles: [] });
+    assert.equal(r.rules.standing[1].title, 'Two rule.'); // a bold title over two lines
     assert.deepEqual(r.rules.standing[1].toolFiles, ['.claude/hooks/shell-guard.mjs', 'templates/githooks/pre-commit']);
     assert.deepEqual(r.rules.summary, { rules: 2, namedByATool: 1, words: 13 });
 
