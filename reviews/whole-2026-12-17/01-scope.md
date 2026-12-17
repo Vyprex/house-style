@@ -1,0 +1,137 @@
+# Stage 1 — the agreed scope (`01-scope.md`)
+
+Closed 2026-12-17 at the owner's gate. Built from `owner-brief.md`, `01-interpret-opus.md`,
+`01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md` and `01-owner-answers.md` (the
+owner's answers verbatim). Written by Opus 5.5. Every later stage works from this file.
+
+## The aim
+
+Change the whole system that makes the projects so it is **structured by design, not patched by
+incident**: work right when delivered, so audits find little, there is little drift, routine work
+lives in tools, and each model, CLI and effort is used where it is worth its cost. Judge from
+existing data. Every structure is open to question, down to whether it should exist: ask of each,
+"would we build it this way from nothing?" **Removing comes before adding.**
+
+## Projects
+
+house-style and the seven house projects: Agora, Manhwara, Novara, Prospera, Sonora, Ventura and
+Vocara. justmymodig, skyblocktorei and MacroManager are left out of the baselines and rollout. S2's
+routine to bring any outdated project up to date is designed so it can bring them in later.
+
+## Scope items
+
+Numbered so Stage 2–6 can point at them. Each names the baselines it is judged by (§ Baselines).
+
+- **S1 The shape of house-style.** Templates, prompts (`BOOTSTRAP`, `MIGRATE`, `CARRY`, `HEALTH`,
+  `KIT`, `WRITE_SPEC`, `COLLECT`), hooks and checks, `LESSONS.md`, `STATUS.md`, `DEVICES.md`, the
+  interface and kit as a whole, and the lifecycle (spec → bootstrap → rounds → health → carry →
+  collect). Covers what each costs a session to read, overlap, unclear ownership, and dead weight.
+- **S2 Distribution: copied or referenced.** Templates, hooks and kit copied into each project, kept
+  in step by `CARRY.md` and `check-shared.sh`, against referencing one central place, a scripted
+  sync, a narrower shared surface, or vendoring. Includes **one routine that brings any outdated
+  project fully up to date** (possibly replacing or joining `MIGRATE.md` and `CARRY.md`), and the
+  real cost and breakages of the carries so far.
+- **S3 Drift**, three kinds: (a) shared files off house-style, (b) structure off the templates with
+  no recorded reason, (c) a project off its own manifest. Deliberate decisions (rule 2) are not
+  drift.
+- **S4 Quality at creation.** Why defects `HEALTH.md` finds could be made at all, and what would
+  have stopped them when they were written: scaffold, generator, linter, gate, or independent
+  review. Includes prototype-to-app drift and frontend quality. Ends with `HEALTH.md` retired, or
+  replaced by something complete (owner, answer 6).
+- **S5 Agora**, the project built with the kit from the start. Its setup against what was planned,
+  and its repeated mistakes. The owner's leads (answer 5) are to be confirmed or refuted: the kit
+  not used where it applies, weak frontend work, kit rules (Stillness) broken again and again,
+  rounds delivered with mistakes the owner saw at once, and inconsistency. Each failure is split by
+  origin (S13).
+- **S6 Freedom against tools.** Each rule class gets a decision: tool, hook, scaffold or
+  generator, or short prose. Prose goes when a tool takes its job. Hook refusals that are wrong are
+  counted as a cost (11-28: 104 of 129 false).
+- **S7 Checks and their cost.** Suites, fault runs, gates and low-memory reruns, against the faults
+  and defects they actually catch.
+- **S8 Sessions and context.** What a session reads at its start, handovers (50k / 150k),
+  `STATUS.md` churn, the two-device workflow (an earlier round aimed at seamless switching: does it
+  work?), and Windows shell friction. Terminal juggling is Agora's to solve as the owner's future
+  interface. Here only what the projects themselves can do.
+- **S9 Models, CLIs, providers, effort.** A table **by kind of work, naming roles, not models**:
+  spec and design, planning, frontend with the kit, other code, mechanical edits and carries,
+  writing tests, reviewing, long reading. Covers Claude Pro, Gemini Pro and ChatGPT Plus (Codex
+  from published data until local data exists), each provider judged on whether it is worth using
+  at all. Covers the cost of switching CLIs: a new session re-reads its context and no provider's
+  cache carries to another. Covers watching models over time (S13) and a re-check when one changes
+  (§ Decisions 2). One CLI-neutral repository contract, with no third copy of the configuration.
+- **S10 Roles.** Orchestrator, implementer and tester as one model today, against splits: fresh
+  contexts and subagents within one CLI as the cheap form, and cross-model review or testing for
+  higher-stakes work. Weighed against coordination cost. The owner's own switching effort can be
+  ignored (owner, follow-up to Q1). Handoffs between providers may later be built into Agora.
+- **S11 Self-improvement and upkeep.** How lessons are caught, sorted and turned into lasting
+  change (`LESSONS.md`, `COLLECT.md`), how quality is kept (S4), how shared parts reach projects
+  (S2), and how house-style keeps itself small. `COLLECT.md` runs in stage 7 in the form this round
+  gives it.
+- **S12 The owner's standing preferences.** An inventory of the standing preferences and owner's
+  words, with their dates. Each is kept, changed or dropped at the Stage 4 gate.
+- **S13 Efficiency and causes.** Tokens, time and Pro-plan usage by kind of work. Every counted
+  mistake gets a likely cause: model, environment, rules, task, owner, or *unclear*. Models are
+  compared only on mistakes plausibly theirs, on like work.
+- **S14 Open.** What the data shows that nothing above names.
+
+## Baselines (fixed in Stage 2, judged in Stage 6)
+
+At least, wherever the data supports them:
+
+- health-pass findings per project, and the share a tool or gate could have caught
+- recurring mistakes (the same kind, repeated), with causes
+- **mistakes the owner caught after a delivery**, per round and project, Agora's above all
+- drift, the three kinds
+- carry cost: sessions, hours, breakages
+- session cost, time and usage by kind of work and model
+- rules held in words against rules held in tools, and wrong hook refusals
+- **check and gate overhead against what they catch** (fault-run hours, low-memory reruns, faults
+  caught)
+- the lesson loop: how long a lesson waits, the share leading to lasting change, how many recur
+- the house documents' size, and what a session reads at its start
+
+## Decisions at the gate (2026-12-17)
+
+1. **What to optimise** (owner: "I'll trust you both"): right when delivered (the owner's
+   correction time) first, then the Pro plans' usage. Speed is a **runtime ceiling**, a constraint
+   rather than an afterthought, because long hooks and gates interrupt the owner (Neon's
+   calibration, adopted).
+2. **Checking a model change** (owner: trusts both; Opus 5.5's recommendation, which Neon has not
+   answered). Real work stays the main evidence. Published benchmarks are one marked input for
+   every model. A small fixed set of real past tasks with known right outcomes is rerun when a
+   model or provider changes, or when a watched number passes a set line. Neon may object once, in
+   its Stage 2 inventory; if it does, it goes to the owner.
+3. **Reading data** (owner: "You can read anything you think helps"): Stage 2 scripts may read
+   anything on either device, transcripts included. Commits hold only rule-4-clean aggregates and
+   repo-relative pointers, never raw transcript text, device paths or secrets.
+4. **Other work** stays paused until the Stage 4 plan. Stage 4 schedules how the H9 carries
+   resume.
+5. **Codex** joins at the first stage boundary after ChatGPT Plus is bought (expected within days).
+
+## Out of scope
+
+- New product features in any project, H10 and kit batches, and `kit/android/`.
+- `COLLECT.md`'s run (stage 7) and redoing closed stages.
+- Staged bake-offs as primary evidence (§ Decisions 2 is not one).
+- Rebuilding apps wholesale. Project changes only as approved Stage 4 items, and per-project code
+  cleanup remains project work.
+- Changing the CLIs themselves; purchases; installing global CLIs or plugins, or changing
+  `~/.claude`, `~/.gemini` or `~/.codex`, without the owner's approval.
+- Any new script or check that does not trace to a measured Stage 3 finding and justify its
+  upkeep.
+
+## Done
+
+1. `02-evidence.md` and `data/` with the baselines; `03-findings.md` with verified root causes.
+2. `04-plan.md`, approved by the owner, as one integrated design. Each item names its finding,
+   cost, test and baseline. It includes the routing policy (S9, S10) and a decision for each rule
+   class (S6).
+3. Each item built on `whole/<item>`, swap-tested by the other model, merged, and carried in a
+   reviewed batch where planned.
+4. Stage 6: the scripts rerun, blind verdicts written, every item's baseline moved or the item sent
+   back by name. **The house documents end no larger than they started** unless a growth is agreed
+   with its reason.
+5. A clean handoff: `STATUS.md` and the projects' pointers describe the new way of working, so
+   `COLLECT.md`, the H9 carries and H10 resume.
+6. Stage 4 names when and how the real test runs: the next new project, or the next quality pass
+   after the round, finds markedly less than the baseline.

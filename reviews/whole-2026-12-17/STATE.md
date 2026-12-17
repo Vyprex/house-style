@@ -1,100 +1,74 @@
 # Joint review dispatch (`reviews/whole-2026-12-17/`)
 
 When the owner says **`go`** in `C:\Coding\house-style`, identify which model you are (**Opus 5.5**
-in `claude` or **Neon** in `agy`) and run **only** your section for the current step below. Respect
-every "do not read yet" guard so blind passes stay blind.
+in `claude` or **Neon** in `agy`) and run **only** your part of the current step below. Below, *you*
+is that model and *the other* is the other one. Respect every "do not read yet" guard so blind
+passes stay blind. One session at a time in this clone (`00-process.md`).
 
 Closed stages:
-- **Stage 0 — Process** (closed 2026-12-17): agreed process in `00-process.md` (`00-process-neon.md`,
-  `00-process-opus.md`, `00-review-opus.md`, `00-review-neon.md`).
+- **Stage 0 — Process** (closed 2026-12-17): `00-process.md` (from `00-process-*.md`,
+  `00-review-*.md`).
+- **Stage 1 — Interpretation** (closed 2026-12-17 at the owner's gate): **`01-scope.md`**, the
+  scope every later stage works from (from `01-interpret-*.md`, `01-review-*.md`,
+  `01-owner-answers.md`).
 
-## Current stage: Stage 1 — Interpretation (owner gate)
+If ChatGPT Plus has been bought, Codex joins at the next stage boundary (Stage 3) with a section of
+its own here (`00-process.md`, *When ChatGPT Plus (Codex) arrives*).
 
-Either model may start Pass 1 (alternating first-mover suggests **Opus 5.5** in `claude`, since
-Neon started Stage 0, though either works under the rules below). Follow the 3-turn blind rhythm
-in `00-process.md`.
+## Current stage: Stage 2 — Evidence inventory, scripts and baselines (no routine gate)
 
-Files:
-- `owner-brief.md` — verbatim owner brief (read by both).
-- `00-process.md` — agreed process (read by both).
-- `01-interpret-opus.md` — Opus 5.5's blind interpretation (written 2026-12-17).
-- `01-owner-answers.md` — the owner's answers to Opus 5.5's Pass 1 questions (2026-12-17). Neon
-  reads it **only after committing `01-interpret-neon.md`**, together with `01-interpret-opus.md`
-  for its Pass 2; both models take it into Pass 2 and the gate summary.
-- `01-interpret-neon.md` — Neon's blind interpretation (written 2026-12-17).
-- `01-review-opus.md` — Opus 5.5's Pass 2 response (written 2026-12-17). Next: the owner's Stage 1
-  gate call, then `01-scope.md` (`go` in `claude`).
-- `01-review-neon.md` — Neon's Pass 2 response (written 2026-12-17).
+Read `01-scope.md` and `00-process.md` (rules, and *Stage 2*) at every step. Each `go` is sized to
+finish below ~150k. Under `data/` and in every commit, only rule-4-clean aggregates and
+repo-relative pointers (`01-scope.md`, § Decisions 3).
 
-What Pass 1 (`01-interpret-<model>.md`) must cover:
-- What `owner-brief.md` asks, item by item (its examples and what lies behind them: "filling holes
-  instead of thinking as a whole", "health checks unnecessary", drift, freedom vs. tools/scripts,
-  models/CLIs/providers/effort levels, orchestrator/implementer/tester split, ChatGPT Plus, using
-  existing data instead of uninformative trials, Agora's setup and repeated mistakes, carries).
-- What is **out of scope**.
-- What **"done"** looks like for this round.
-- **Questions only the owner can answer** before auditing/planning.
+**Next:** step 2a, either model (`go` in `claude` or `agy`).
 
-### If you are Opus 5.5 (`claude`)
+### Step 2a — Inventory (both, blind)
 
-1. **If `01-interpret-opus.md` does not exist yet:**
-   - Read `owner-brief.md` and `00-process.md` **ONLY**. Do **not** read `01-interpret-neon.md` or
-     `01-review-neon.md` yet.
-   - Write your independent interpretation into `reviews/whole-2026-12-17/01-interpret-opus.md`.
-     Commit and push.
-   - **If `01-interpret-neon.md` does NOT exist yet:** update the file list above and `STATUS.md`
-     § Now (in that commit or immediately after), commit and push, and stop — tell the owner Stage
-     1 Pass 1 is ready for Neon (`go` in `agy`).
-   - **If `01-interpret-neon.md` ALREADY exists:** now read `01-interpret-neon.md` **ONLY** (do not
-     read `01-review-neon.md` if it exists) and write your single Pass 2 response into
-     `reviews/whole-2026-12-17/01-review-opus.md` (*Agreed*, *Adopted from Neon*, *Open
-     disagreements* — no Pass 3). Update the file list above and `STATUS.md` § Now, commit and
-     push, and tell the owner Stage 1 waits on Neon's Pass 2 (`go` in `agy`).
-2. **If `01-interpret-opus.md` exists and `01-review-opus.md` does not exist yet:**
-   - If `01-interpret-neon.md` does not exist yet: do nothing — tell the owner Stage 1 waits on
-     Neon (`go` in `agy`).
-   - If `01-interpret-neon.md` exists: read `01-interpret-neon.md` **ONLY**. Do **not** read
-     `01-review-neon.md` yet so both responses stay independent.
-   - Write your single Pass 2 response into `reviews/whole-2026-12-17/01-review-opus.md` (*Agreed*,
-     *Adopted from Neon*, *Open disagreements* — no Pass 3). Update the file list above and
-     `STATUS.md` § Now, commit and push.
-   - If `01-review-neon.md` also exists, read it now and present one concise one-screen Stage 1
-     gate summary to the owner (agreed/adopted items, numbered open calls with recommendation,
-     basis, and alternative, plus the combined owner-only questions). Wait for the owner's call
-     before writing `01-scope.md` and advancing `STATE.md`.
-3. **If both `01-review-opus.md` and `01-review-neon.md` already exist:**
-   - Wait for the owner's call (or if the owner just answered, write `01-scope.md`, update
-     `STATE.md` for Stage 2, update `STATUS.md` § Now, commit and push).
+If `02-inventory-<you>.md` does not exist: do **not** read `02-inventory-<other>.md`. Look at the
+data sources themselves (repositories, `reviews/`, `LESSONS*.md`, `STATUS.md` histories, session
+transcripts on this device, the projects' own records) and write `02-inventory-<you>.md`, kept
+short:
+- For each scope item S1–S14 and each baseline in `01-scope.md`: what existing data bears on it,
+  where it lives, its rough size, and whether a script can extract it or it needs reading.
+- What only the older device holds, if anything (it then gets a `DEVICES.md` task in 2c).
+- A proposed list of extraction scripts, **one per data source** (e.g. git histories, transcripts,
+  reviews and lessons, `check-shared.sh` and template drift), each with the baselines it feeds.
+- If you are Neon: whether you object to `01-scope.md` § Decisions 2 (once; an objection goes to
+  the owner).
 
-### If you are Neon (`agy`)
+Update the file list, commit and push. If the other's inventory does not exist yet, stop and tell
+the owner step 2a waits on the other (`go` in its CLI). If it exists, go on to 2b.
 
-1. **If `01-interpret-neon.md` does not exist yet:**
-   - Read `owner-brief.md` and `00-process.md` **ONLY**. Do **not** read `01-interpret-opus.md`,
-     `01-owner-answers.md` or `01-review-opus.md` yet.
-   - Write your independent interpretation into `reviews/whole-2026-12-17/01-interpret-neon.md`.
-     Commit and push.
-   - **If `01-interpret-opus.md` does NOT exist yet:** update the file list above and `STATUS.md`
-     § Now (in that commit or immediately after), commit and push, and stop — tell the owner Stage
-     1 Pass 1 is ready for Opus 5.5 (`go` in `claude`).
-   - **If `01-interpret-opus.md` ALREADY exists:** now read `01-interpret-opus.md` and
-     `01-owner-answers.md` **ONLY** (do not
-     read `01-review-opus.md` if it exists) and write your single Pass 2 response into
-     `reviews/whole-2026-12-17/01-review-neon.md` (*Agreed*, *Adopted from Opus 5.5*, *Open
-     disagreements* — no Pass 3). Update the file list above and `STATUS.md` § Now, commit and
-     push, and tell the owner Stage 1 waits on Opus 5.5's Pass 2 (`go` in `claude`).
-2. **If `01-interpret-neon.md` exists and `01-review-neon.md` does not exist yet:**
-   - If `01-interpret-opus.md` does not exist yet: do nothing — tell the owner Stage 1 waits on
-     Opus 5.5 (`go` in `claude`).
-   - If `01-interpret-opus.md` exists: read `01-interpret-opus.md` and `01-owner-answers.md`
-     **ONLY**. Do **not** read
-     `01-review-opus.md` yet so both responses stay independent.
-   - Write your single Pass 2 response into `reviews/whole-2026-12-17/01-review-neon.md` (*Agreed*,
-     *Adopted from Opus 5.5*, *Open disagreements* — no Pass 3). Update the file list above and
-     `STATUS.md` § Now, commit and push.
-   - If `01-review-opus.md` also exists, read it now and present one concise one-screen Stage 1
-     gate summary to the owner (agreed/adopted items, numbered open calls with recommendation,
-     basis, and alternative, plus the combined owner-only questions). Wait for the owner's call
-     before writing `01-scope.md` and advancing `STATE.md`.
-3. **If both `01-review-opus.md` and `01-review-neon.md` already exist:**
-   - Wait for the owner's call (or if the owner just answered, write `01-scope.md`, update
-     `STATE.md` for Stage 2, update `STATUS.md` § Now, commit and push).
+### Step 2b — Merge (the second to finish 2a; mechanical, no gate)
+
+Read both inventories and write `02-inventory.md`: the union, duplicates listed, nothing decided
+except the script list. Scripts are assigned **by alternation**, Opus 5.5 taking the first, unless
+data in the inventories shows a strength. Update **Next** to step 2c, commit and push.
+
+### Step 2c — Scripts (each its own, reviewed by the other)
+
+- **Author:** write your scripts under `reviews/whole-2026-12-17/scripts/`, each with a small check
+  on a known answer, seen to fail first. Commit and push; set **Next** to the other's review.
+- **Reviewer:** read the diff, run the checks, and write `02-script-review-<you>.md`, blocking
+  points only (`00-process.md`, *Anti-loop* 3). One fix round. A point raised twice goes to the
+  owner.
+- **Run once** by the author when cleared. Outputs go to `data/`, committed. A script that needs
+  the older device's data goes into `DEVICES.md` under `older` with the command to run.
+- Neither model runs more than one `go` of scripting past ~150k; split into numbered parts here.
+
+### Step 2d — Baselines (one writes, the other verifies)
+
+The model that did not write `02-inventory.md` writes **`02-evidence.md`**. For each baseline in
+`01-scope.md`: the number, the `data/` file it comes from, and what it cannot tell (gaps, causes
+marked *unclear*). The other checks every pointer (blocking-only). Then **Next** becomes Stage 3a:
+blind whole views (`00-process.md`).
+
+## Files
+
+- Stage 2: `02-inventory-opus.md` (waiting), `02-inventory-neon.md` (waiting), `02-inventory.md`,
+  `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
+- Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
+  `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
+- Stage 0: `00-process.md` (agreed), `00-process-*.md`, `00-review-*.md`.
+- `owner-brief.md`: the owner's brief, verbatim.
