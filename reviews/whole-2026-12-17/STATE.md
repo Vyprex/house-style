@@ -34,6 +34,12 @@ short:
 - What only the older device holds, if anything (it then gets a `DEVICES.md` task in 2c).
 - A proposed list of extraction scripts, **one per data source** (e.g. git histories, transcripts,
   reviews and lessons, `check-shared.sh` and template drift), each with the baselines it feeds.
+- **The outside view** (the owner's word, 12-17): research how agentic coding is done today —
+  the providers' own documentation and guidance for Claude Code, `agy` and Codex (instruction
+  files, skills, subagents, hooks, memory, context handling) and published practice from others
+  doing multi-project, multi-model work — and end with a section **"What `01-scope.md` is
+  missing"**. A gap that fits a scope item goes under it; one that would widen the scope is listed
+  for the owner, decided at the start of Stage 3 before any audit.
 - If you are Neon: whether you object to `01-scope.md` § Decisions 2 (once; an objection goes to
   the owner).
 
